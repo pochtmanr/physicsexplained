@@ -27,110 +27,104 @@ import { AdiabaticDemagnetisationScene } from "@/components/physics/the-approach
 
 <Section index={1} title="Door meten tot weten">
 
-On 10 July 1908, in a laboratory on the Steenschuur in Leiden, <PhysicistLink slug="heike-kamerlingh-onnes" /> spent sixteen hours running a cascade of liquefiers. At half past six in the evening his assistant noticed that the vessel appeared empty — and then that it was not empty at all, but held a liquid so clear, with a meniscus so sharp and a refractive index so close to vacuum's, that it had been invisible against the glass. Helium, the last of the permanent gases, had condensed at 4.2 K. He had made 60 cubic centimetres of it, and he had beaten every rival in Europe by a decade.
+On 10 July 1908, in a laboratory in Leiden, <PhysicistLink slug="heike-kamerlingh-onnes" /> spent sixteen hours running a cascade of liquefiers. At half past six that evening his assistant noticed the vessel appeared empty — and then that it was not empty at all, but held a liquid so clear, with a refractive index so close to vacuum's, that it had been invisible against the glass. Helium, the last of the permanent gases, had condensed at 4.2 K.
 
-Onnes had built the world's first genuinely industrial low-temperature laboratory: a cryogenics factory with its own glassblowing school, its own instrument-makers, and a fifteen-year construction programme aimed at exactly this evening. Over the door was his motto — *Door meten tot weten*, "through measurement to knowledge." He meant it as a research programme, not decoration. You do not understand a thing until you can put a number on it, and you cannot put a number on it until you have built the machine that measures it.
+Onnes had built the world's first industrial low-temperature laboratory, with its own glassblowing school and a fifteen-year construction programme aimed at exactly this evening. Over the door was his motto — *Door meten tot weten*, "through measurement to knowledge." He meant it as a research programme. You do not understand a thing until you can put a number on it, and you cannot put a number on it until you have built the machine that measures it.
 
-Three years later the machine paid out. In April 1911, cooling a thread of mercury in his new liquid helium, Onnes watched its electrical resistance fall — and then, at 4.2 K, vanish. Not decrease. Vanish, to the limit of his ability to detect it. He had discovered superconductivity, and he had done it not by looking for it but by making a place cold enough for it to happen. He took the 1913 Nobel Prize.
+Three years later the machine paid out. In April 1911, cooling a thread of mercury in his liquid helium, Onnes watched its electrical resistance fall — and then, at 4.2 K, vanish. Not decrease. Vanish. He had discovered superconductivity, not by looking for it but by making a place cold enough for it to happen, and took the 1913 Nobel Prize.
 
-This is the pattern of the whole cold frontier, and it is worth stating before the techniques: **every new decade of cold is a new state of matter**. Superconductivity at 4 K, superfluidity at 2 K, [Bose–Einstein condensation](/thermodynamics/bose-einstein-condensation) at 170 nK. Nobody predicted these in advance. They were found by people building refrigerators.
+That is the pattern of the whole cold frontier: **every new decade of cold is a new state of matter**, and nobody predicted any of them. They were found by people building refrigerators.
 
 <Callout variant="intuition">
-Deep space is not cold. The cosmic microwave background sits at 2.725 K, and every laboratory on this timeline has beaten it since 1908. The coldest cubic centimetre in the known universe is, almost certainly, inside a dilution refrigerator on Earth right now — and it is there because someone wanted to measure something.
+Deep space is not cold. The cosmic microwave background sits at 2.725 K, and every laboratory on this timeline has beaten it since 1908. The coldest cubic centimetre in the known universe is almost certainly inside a dilution refrigerator on Earth right now — because someone wanted to measure something.
 </Callout>
 
 </Section>
 
 <Section index={2} title="The cascade">
 
-<SceneCard caption="FIG.26a — the coldest achieved temperature, 1877 to 2015, on a logarithmic axis because no linear one could hold it: eleven orders of magnitude from liquid oxygen at 90 K to sub-nanokelvin optical lattices. The cyan line is the record envelope, and it only ever descends; the two faint markers hanging above it on dashed stems are the milestones that were landmarks rather than records — dilution refrigeration (1965), which was the first to hold millikelvin continuously, and laser cooling (1997), which was the technique that made the 1995 condensate reachable. The amber line at 2.725 K is the cosmic microwave background — the temperature of empty space, passed in 1908. The red line at the bottom is T = 0, which the curve approaches and never touches. Click any milestone for its technique and story. Note that each new decade of cold is not a refinement of the previous method but a replacement of it.">
+<SceneCard caption="FIG.26a — the coldest achieved temperature, 1877 to 2015, on a logarithmic axis because no linear one could hold it: eleven orders of magnitude from liquid oxygen at 90 K to sub-nanokelvin optical lattices. The cyan line is the record envelope, and it only ever descends; the two faint markers hanging above it on dashed stems are landmarks rather than records — dilution refrigeration (1965), the first to hold millikelvin continuously, and laser cooling (1997), the technique that made the 1995 condensate reachable. The amber line at 2.725 K is the cosmic microwave background, passed in 1908. The red line is T = 0, which the curve approaches and never touches. Click any milestone for its story.">
   <CoolingTimelineScene />
 </SceneCard>
 
-For most of the nineteenth century, six gases were called *permanent*: oxygen, nitrogen, hydrogen, carbon monoxide, nitric oxide, and methane. No pressure would liquefy them. Michael Faraday had squeezed chlorine and ammonia into liquids by 1823, but the permanent gases resisted every pressure he could raise, and it was widely assumed they simply had no liquid state.
+For most of the nineteenth century six gases were called *permanent*: no pressure would liquefy them. Faraday had squeezed chlorine and ammonia into liquids by 1823, but these resisted everything, and it was assumed they simply had no liquid state. They were wrong for a reason Andrews established in 1869: above a substance's **critical temperature**, no pressure whatsoever will liquefy it. The permanent gases were not permanent. They were merely warm.
 
-They were wrong for a reason [Andrews established in 1869](/thermodynamics/phase-changes-and-latent-heat): above a substance's **critical temperature**, no pressure whatsoever will liquefy it. The permanent gases were not permanent. They were merely warm — sitting far above critical temperatures that nobody had yet reached.
+So the problem changed from pressure to cold, and the answer was the **cascade**: liquefy a gas you can, use it to pre-cool the next below *its* critical temperature, and repeat. Each rung buys the next.
 
-So the problem changed from pressure to cold, and the answer was the **cascade**: liquefy a gas you can, use it as a bath to pre-cool the next gas below *its* critical temperature, liquefy that, and repeat. Each rung buys the next.
-
-- **1877** — Louis Cailletet in Paris and Raoul Pictet in Geneva independently produce a mist of liquid oxygen, at about 90 K, within days of each other.
-- **1883** — Zygmunt Wróblewski and Karol Olszewski in Kraków collect the first stable pool of liquid oxygen and nitrogen rather than a fleeting fog. Nitrogen boils at 77 K.
+- **1877** — Cailletet in Paris and Pictet in Geneva independently produce a mist of liquid oxygen at about 90 K.
+- **1883** — Wróblewski and Olszewski in Kraków collect the first stable pool rather than a fleeting fog. Nitrogen boils at 77 K.
 - **1898** — <PhysicistLink slug="james-dewar" /> liquefies hydrogen at 20 K in London.
-- **1908** — Onnes liquefies helium at 4.2 K in Leiden. The cascade is finished; there is nothing left to condense.
+- **1908** — Onnes liquefies helium at 4.2 K. The cascade is finished; nothing is left to condense.
 
-Each step took roughly a decade, and each was harder than the last — not because the engineers got worse, but because the physics did. The colder you are, the less there is to work with. That sentence will return, in more precise form, as [the third law](/thermodynamics/the-third-law).
+Each step took roughly a decade, and each was harder than the last — not because the engineers got worse, but because the physics did. The colder you are, the less there is to work with. That sentence returns, in precise form, as [the third law](/thermodynamics/the-third-law).
 
 </Section>
 
 <Section index={3} title="Joule–Thomson: the throttle that cools">
 
-The engine of the cascade is a piece of physics that looks like nothing at all: push a high-pressure gas through a porous plug and let it expand into a lower pressure, extracting no work. Joule and Thomson studied it in the 1850s. The gas emerges at a different temperature.
+The engine of the cascade looks like nothing at all: push a high-pressure gas through a porous plug into a lower pressure, extracting no work. The gas emerges at a different temperature.
 
-It is not obvious that it should. An [ideal gas](/thermodynamics/the-ideal-gas-law) throttled this way emerges at *exactly* the same temperature: no work is done, no heat flows, the enthalpy is unchanged, and for an ideal gas enthalpy depends only on temperature. The entire effect is a real-gas effect — it exists only because molecules attract each other and take up space.
+It is not obvious that it should. An [ideal gas](/thermodynamics/the-ideal-gas-law) throttled this way emerges at *exactly* the same temperature: no work is done, no heat flows, enthalpy is unchanged, and for an ideal gas enthalpy depends only on temperature. The entire effect exists only because real molecules attract each other and take up space.
 
-The figure of merit is the <Term slug="joule-thomson-effect" /> coefficient, and for a van der Waals gas it is:
+The figure of merit is the <Term slug="joule-thomson-effect" /> coefficient, which for a van der Waals gas is:
 
 <EquationBlock id="EQ.01">$$\mu_{JT} = \left(\frac{\partial T}{\partial P}\right)_H \approx \frac{1}{C_p}\left(\frac{2a}{RT} - b\right)$$</EquationBlock>
 
-Read this as a tug-of-war between the two van der Waals corrections. The term $2a/RT$ is molecular *attraction*: as the gas expands, molecules must climb out of each other's attractive wells, and the energy for that climb is taken from their kinetic energy — which is to say, from the temperature. The term $b$ is molecular *volume*, and it pushes the other way. Since $a$ enters divided by $T$, attraction dominates when the gas is cold and loses when it is hot.
+Read this as a tug-of-war. The term $2a/RT$ is molecular *attraction*: expanding molecules must climb out of each other's attractive wells, and the energy for that climb comes from their kinetic energy — from the temperature. The term $b$ is molecular *volume*, pushing the other way. Since $a$ enters divided by $T$, attraction dominates when the gas is cold and loses when it is hot.
 
-The temperature where they exactly cancel is the **inversion temperature**:
+Where they cancel is the **inversion temperature**:
 
 <EquationBlock id="EQ.02">$$T_{\text{inv}} = \frac{2a}{Rb}$$</EquationBlock>
 
-Below it, throttling cools. Above it, throttling *warms*. This single number is why the cascade had to exist, and it explains the whole shape of the history:
+Below it, throttling cools. Above it, throttling *warms*. This single number explains the shape of the history. Air's inversion temperature is around 600 K, above room temperature, so Linde could compress room-temperature air, throttle it, and feed the cold back to pre-cool the incoming stream — a counter-current exchanger that bootstraps itself to liquefaction, and made liquid air an industrial commodity in the 1890s. But hydrogen's is about 205 K and helium's about 45 K. Throttle either at room temperature and it gets *hotter*: Dewar had to pre-cool hydrogen with liquid air first, and Onnes had to pre-cool helium with Dewar's liquid hydrogen, before their throttles would work at all.
 
-- Air's inversion temperature is around 600 K, comfortably above room temperature. Carl von Linde could take room-temperature air, compress it, throttle it, and get cold — then feed the cold back to pre-cool the incoming stream, a **counter-current heat exchanger** that bootstraps itself down to liquefaction. This is why liquid air became an industrial commodity in the 1890s.
-- Hydrogen's inversion temperature is about 205 K. Throttle hydrogen at room temperature and it gets *hotter*. Dewar had to pre-cool it with liquid air first — below 205 K — before the throttle would work at all.
-- Helium's is about 45 K. Onnes had to pre-cool helium with Dewar's liquid hydrogen, boiling under reduced pressure, before *his* throttle would work.
-
-Each gas in the cascade could only be liquefied once the previous gas had dragged it below its own inversion temperature. The chain was not a convenience. It was compulsory.
+Each gas could only be liquefied once the previous one had dragged it below its own inversion temperature. The chain was not a convenience. It was compulsory.
 
 </Section>
 
 <Section index={4} title="Dewar's flask">
 
-None of this survives contact with the real world without a way to *keep* things cold, and that is <PhysicistLink slug="james-dewar" />'s contribution — the one you own.
+None of this survives contact with the real world without a way to *keep* things cold — and that is <PhysicistLink slug="james-dewar" />'s contribution, the one you own.
 
-In 1892, Dewar built a double-walled glass vessel and evacuated the space between the walls. The vacuum kills conduction and convection at a stroke: with no medium between the walls, there is nothing to carry heat across. That leaves radiation, so he silvered both facing surfaces to reflect it back. The result loses heat so slowly that liquid air can sit in an open-topped one on a bench for hours.
+In 1892 Dewar built a double-walled glass vessel and evacuated the space between the walls. The vacuum kills conduction and convection at a stroke: with no medium between the walls, nothing carries heat across. That leaves radiation, so he silvered both facing surfaces to reflect it back. Liquid air can sit in an open-topped one on a bench for hours.
 
-The <Term slug="dewar-flask" /> made <Term slug="cryogenics" /> a science rather than a stunt. Before it, a liquefied gas was a fleeting mist you photographed and lost; after it, it was a *material* you could store, pour, measure, and run experiments in. Onnes's helium simply could not have existed without it — you cannot spend sixteen hours running a cascade if your liquid hydrogen pre-cooler evaporates in twenty minutes.
+The <Term slug="dewar-flask" /> made <Term slug="cryogenics" /> a science rather than a stunt. Before it, a liquefied gas was a fleeting mist you photographed and lost; after it, a *material* you could store, pour, and run experiments in. Onnes's helium could not have existed without it — you cannot spend sixteen hours running a cascade if your pre-coolant evaporates in twenty minutes.
 
-Dewar never patented it. In 1904 the German firm Thermos GmbH commercialised the design, and Dewar sued and lost, on the grounds that he had published freely and could claim no priority. The vacuum flask in your bag is his invention, produced by a company he never had a share in. He was reportedly not gracious about it.
+Dewar never patented it. In 1904 the German firm Thermos GmbH commercialised the design; Dewar sued and lost, having published freely and so able to claim no priority. The vacuum flask in your bag is his invention, made by a company he never had a share in.
 
 </Section>
 
 <Section index={5} title="Adiabatic demagnetisation: cooling with disorder">
 
-<SceneCard caption="FIG.26b — adiabatic demagnetisation in three steps. Left: the paramagnetic salt as a grid of spins, with a helium bath below. Right: the entropy-vs-temperature plot with S(T) curves for near-zero field (cyan) and the applied field (magenta). Step through the cycle: magnetising isothermally drives the state *down* between the curves as entropy leaves the salt as heat; decoupling changes nothing; demagnetising adiabatically drives it *left* along a horizontal line — entropy fixed, so temperature is the only thing that can give. The horizontal leg is the cooling. Raise the field slider and the vertical drop gets bigger, so the horizontal leg lands colder.">
+<SceneCard caption="FIG.26b — adiabatic demagnetisation in three steps. Left: the salt as a grid of spins, with a helium bath below. Right: entropy versus temperature, with S(T) curves for near-zero field (cyan) and the applied field (magenta). Step through the cycle: magnetising isothermally drives the state *down* between the curves as entropy leaves as heat; decoupling changes nothing; demagnetising adiabatically drives it *left* along a horizontal line — entropy fixed, so temperature is the only thing that can give. The horizontal leg is the cooling. Raise the field and the vertical drop grows, so the horizontal leg lands colder.">
   <AdiabaticDemagnetisationScene />
 </SceneCard>
 
-By 1922 Onnes had pushed to 0.83 K by pumping hard on the vapour above liquid helium — evaporative cooling, the same physics as sweating. Below about 1 K the helium's vapour pressure collapses toward nothing, there is no vapour left to pump away, and the method dies. The frontier stopped there for a decade.
+By 1922 Onnes had reached 0.83 K by pumping hard on the vapour above liquid helium — evaporative cooling, the physics of sweating. Below about 1 K the vapour pressure collapses toward nothing, there is nothing left to pump away, and the method dies. The frontier stopped there for a decade.
 
-The way through was proposed by <PhysicistLink slug="peter-debye" /> in 1926 and, independently, by William Giauque, and it abandons gases entirely. It cools with *spin*.
+The way through, proposed by <PhysicistLink slug="peter-debye" /> in 1926 and independently by William Giauque, abandons gases entirely. It cools with *spin*.
 
-Take a paramagnetic salt: a crystal whose magnetic ions each carry a spin that can point either way. In zero field the spins are disordered, and that disorder is entropy — for spin-½ ions, $R \ln 2$ per mole, one bit each. The crucial fact is that the spin entropy depends on the field $B$ and the temperature $T$ **only through their ratio**:
+Take a paramagnetic salt: a crystal whose magnetic ions each carry a spin that can point either way. In zero field the spins are disordered, and that disorder is entropy — $R \ln 2$ per mole, one bit each. The crucial fact is that the spin entropy depends on field $B$ and temperature $T$ **only through their ratio**:
 
 <EquationBlock id="EQ.03">$$\frac{S}{R} = \ln(2\cosh x) - x\tanh x, \qquad x = \frac{\mu B}{k_B T}$$</EquationBlock>
 
-Read this as: how much disorder a mole of spins carries, given how the magnetic energy $\mu B$ compares with the thermal energy $k_B T$. When $x$ is small, thermal jostling wins, the spins point every which way and $S \to R\ln 2$. When $x$ is large, the field wins, they line up and $S \to 0$. Nothing else matters — only the ratio.
+Read this as: how much disorder a mole of spins carries, given how the magnetic energy $\mu B$ compares with the thermal energy $k_B T$. When $x$ is small, thermal jostling wins and $S \to R\ln 2$. When $x$ is large, the field wins and $S \to 0$. Only the ratio matters.
 
 The cycle exploits that in three steps:
 
-1. **Magnetise isothermally.** With the salt still touching a pumped-helium bath at ~1 K, switch on a strong field. The spins align, their entropy drops from $R\ln 2$ toward zero, and that entropy leaves the salt as heat into the bath. The temperature does not change; the bath absorbs everything.
-2. **Decouple.** Break the thermal link — mechanically, or by quenching a superconducting heat switch. Nothing happens. But from now on, entropy has nowhere to go.
-3. **Demagnetise adiabatically.** Turn the field down slowly. Entropy is now conserved, so $S$ must stay where it is — and since $S$ depends only on $B/T$, holding $S$ fixed *holds $B/T$ fixed*. Drop $B$ by a factor of ten and $T$ must drop by a factor of ten with it.
+1. **Magnetise isothermally.** With the salt touching a pumped-helium bath at ~1 K, switch on a strong field. The spins align, their entropy drops, and it leaves as heat into the bath. The temperature does not change.
+2. **Decouple.** Break the thermal link. Nothing happens — but entropy now has nowhere to go.
+3. **Demagnetise adiabatically.** Turn the field down. Entropy is conserved, so $S$ must stay put — and since $S$ depends only on $B/T$, holding $S$ fixed *holds $B/T$ fixed*. Drop $B$ tenfold and $T$ drops tenfold with it.
 
 <EquationBlock id="EQ.04">$$T_f = T_i \cdot \frac{B_f}{B_i}$$</EquationBlock>
 
-Which says: the temperature falls in exactly the proportion you turn the magnet down. The spins re-randomise as the field weakens, and the entropy they reclaim has to be paid for — it is extracted from the lattice vibrations, which is to say from the temperature of the crystal.
+The temperature falls in exactly the proportion you turn the magnet down. The spins re-randomise as the field weakens, and the entropy they reclaim is paid for out of the lattice vibrations — out of the crystal's temperature.
 
-<PhysicistLink slug="william-giauque" /> ran it at Berkeley in 1933 and reached 0.25 K on the first attempt, then pushed into the millikelvin range. He received the 1949 Nobel Prize in Chemistry.
+<PhysicistLink slug="william-giauque" /> ran it at Berkeley in 1933, reached 0.25 K on the first attempt, and received the 1949 Nobel Prize in Chemistry.
 
-Now look at EQ.04 again and set $B_f = 0$. It says $T_f = 0$. Absolute zero, in one step, by switching off a magnet.
+Now set $B_f = 0$ in EQ.04. It says $T_f = 0$: absolute zero, in one step, by switching off a magnet.
 
-It does not work, and the reason is the entire subject of the next topic. No sample ever sits in zero field: each spin feels the residual magnetic field of its neighbours, some small $b_{\text{res}}$ that no external coil can cancel. The honest formula is $T_f = T_i\sqrt{B_f^2 + b_{\text{res}}^2}\,/\,\sqrt{B_i^2 + b_{\text{res}}^2}$, which is bounded strictly above zero no matter what you do to $B_f$. Turn the magnet fully off and you land on a floor, not on zero. Run the cycle again from there and you get a smaller drop, and again a smaller one — a staircase with infinitely many steps and a finite destination that is not $T = 0$.
+It does not work, and why is the subject of the next topic. No sample sits in zero field: each spin feels the residual field of its neighbours, some small $b_{\text{res}}$ no coil can cancel. The honest formula, $T_f = T_i\sqrt{B_f^2 + b_{\text{res}}^2}\,/\,\sqrt{B_i^2 + b_{\text{res}}^2}$, is bounded strictly above zero whatever you do to $B_f$. Turn the magnet fully off and you land on a floor. Run the cycle again and you get a smaller drop, and again a smaller one.
 
 </Section>
 
@@ -138,29 +132,27 @@ It does not work, and the reason is the entire subject of the next topic. No sam
 
 Two more techniques carry the story to the present, and both are again *replacements* rather than refinements.
 
-**Dilution refrigeration.** Adiabatic demagnetisation is a one-shot cycle: you magnetise, you demagnetise, you get one plunge, and then you must reset. The ³He/⁴He dilution refrigerator, proposed by Heinz London in 1951 and built through the 1960s, runs *continuously*. It exploits a quantum-mechanical accident: below 0.87 K, a mixture of the two helium isotopes separates into a ³He-rich phase floating on a ³He-poor one — and even at absolute zero the dilute phase still holds about 6.6% ³He. Pumping ³He atoms across that boundary costs energy, exactly like evaporation, except that the "evaporation" never runs out because the dilute phase can never be emptied. It holds millikelvin indefinitely, and it is the standard platform under essentially every superconducting quantum computer operating today. If you have seen a photograph of a gold chandelier hanging in a lab, you have seen one.
+**Dilution refrigeration.** Demagnetisation is one-shot: one plunge, then reset. The ³He/⁴He dilution refrigerator, proposed by Heinz London in 1951, runs *continuously*, exploiting a quantum accident: below 0.87 K the two helium isotopes separate into a ³He-rich phase floating on a ³He-poor one, and even at absolute zero the dilute phase still holds about 6.6% ³He. Pumping ³He across that boundary costs energy exactly like evaporation — except this "evaporation" never runs out, because the dilute phase can never be emptied. It holds millikelvin indefinitely, and sits under essentially every superconducting quantum computer today.
 
-**Laser cooling.** The strangest of them: cool atoms by shining light on them. Tune a laser slightly *below* an atomic transition and aim beams from all six directions. An atom moving toward a beam sees it Doppler-shifted up, into resonance, and absorbs a photon — taking a momentum kick opposing its motion. An atom moving away sees it shifted further out of resonance and absorbs nothing. Every atom is therefore preferentially slowed, from whatever direction it moves — a viscous "optical molasses" made of light. <PhysicistLink slug="steven-chu" />, <PhysicistLink slug="claude-cohen-tannoudji" />, and <PhysicistLink slug="william-phillips" /> shared the 1997 Nobel Prize for it. <Term slug="laser-cooling" /> reaches microkelvin; adding evaporative cooling in a magnetic trap — letting the hottest atoms escape, exactly as a cup of tea cools — reaches nanokelvin and below.
+**Laser cooling.** The strangest: cool atoms by shining light on them. Tune a laser slightly *below* an atomic transition and aim beams from all six directions. An atom moving toward a beam sees it Doppler-shifted up into resonance and absorbs a photon, taking a kick opposing its motion; an atom moving away sees it shifted further out of resonance and absorbs nothing. Every atom is preferentially slowed whichever way it moves — a viscous "optical molasses" made of light. <PhysicistLink slug="steven-chu" />, <PhysicistLink slug="claude-cohen-tannoudji" />, and <PhysicistLink slug="william-phillips" /> shared the 1997 Nobel Prize for it. <Term slug="laser-cooling" /> reaches microkelvin; adding evaporative cooling in a magnetic trap reaches nanokelvin and below.
 
 <Callout variant="math">
-Laser cooling looks like it violates the second law: light is disordered, and it is *ordering* the atoms. It does not. The cooling beams are near-monochromatic and directional — a very low-entropy light field — while the photons scattered out are re-emitted in random directions across a broader spectrum. Entropy is carried away in the scattered light, and the books balance handsomely. What the laser really provides is a low-entropy resource to spend, which is exactly what [free energy](/thermodynamics/free-energies-and-maxwells-demon) always is.
+Laser cooling looks like a second-law violation: light is disordered, and it is *ordering* the atoms. It is not. The cooling beams are near-monochromatic and directional — a very low-entropy light field — while the scattered photons leave in random directions across a broader spectrum. Entropy departs in the scattered light and the books balance handsomely. What the laser provides is a low-entropy resource to spend, which is exactly what [free energy](/thermodynamics/free-energies-and-maxwells-demon) always is.
 </Callout>
 
-The current records sit near 5 × 10⁻¹⁰ K — half a billionth of a degree, achieved in optical lattices and magnetic traps in the 2000s and 2010s. That is eleven orders of magnitude below Cailletet's liquid oxygen.
-
-And the floor is no closer than it was in 1877.
+Current records sit near 5 × 10⁻¹⁰ K — half a billionth of a degree, eleven orders of magnitude below Cailletet's liquid oxygen. And the floor is no closer than it was in 1877.
 
 </Section>
 
 <Section index={7} title="The floor you cannot touch">
 
-Read the timeline in FIG.26a as a single curve and one feature dominates: it is a descent that never lands. Eleven orders of magnitude, a century and a half, six independent technologies — and $T = 0$ is exactly as far away as when Cailletet started, because eleven orders of magnitude of a quantity that reaches zero only asymptotically is no progress toward zero at all.
+Read FIG.26a as a single curve and one feature dominates: it is a descent that never lands. Eleven orders of magnitude, a century and a half, six independent technologies — and $T = 0$ is exactly as far away as when Cailletet started, because eleven orders of magnitude of a quantity that reaches zero only asymptotically is no progress toward zero at all.
 
-Notice too what each technique had in common at the end of its life. Cascade liquefaction ran out when there were no more gases to condense. Evaporative cooling of helium ran out when the vapour pressure collapsed near 1 K. Adiabatic demagnetisation runs out at the residual internal field. In each case the technique did not fail through poor engineering. It failed because the *physical resource it exploited was exhausted by the cold it had already produced*. The colder you get, the less there is left to work with — which is the same statement, made three ways, that we met in FIG.25 as $\mathrm{COP}_{\text{fridge}} = T_c/(T_h - T_c) \to 0$: each joule extracted near the floor costs more work than the last, without limit.
+Notice what each technique had in common at the end of its life. Cascade liquefaction ran out when there were no more gases to condense. Evaporative cooling ran out when the vapour pressure collapsed near 1 K. Demagnetisation runs out at the residual internal field. None failed through poor engineering. Each failed because the *physical resource it exploited was exhausted by the cold it had already produced*. The colder you get, the less there is left to work with — the same statement we met in FIG.25 as $\mathrm{COP}_{\text{fridge}} = T_c/(T_h - T_c) \to 0$.
 
-That is not a coincidence, and it is not an accident of the particular machines. It is a law — one that cannot be derived from the first two, and one that had to be discovered separately, in Berlin, in 1906, by a physical chemist studying battery voltages.
+That is not an accident of the particular machines. It is a law — one that cannot be derived from the first two, and that had to be discovered separately, in Berlin, in 1906, by a physical chemist studying battery voltages.
 
-Next: [the third law](/thermodynamics/the-third-law), which explains why the floor exists, why you can never touch it, and what the universe looks like from just above it. And after that, [Bose–Einstein condensation](/thermodynamics/bose-einstein-condensation) — because the atoms Chu, Cohen-Tannoudji, and Phillips learned to hold at a millionth of a degree turned out to do something nobody had seen in eighty years of waiting.
+Next: [the third law](/thermodynamics/the-third-law), which explains why the floor exists and why you can never touch it. And after that, [Bose–Einstein condensation](/thermodynamics/bose-einstein-condensation) — because the atoms Chu, Cohen-Tannoudji, and Phillips learned to hold at a millionth of a degree turned out to do something nobody had seen in eighty years of waiting.
 
 </Section>
 
