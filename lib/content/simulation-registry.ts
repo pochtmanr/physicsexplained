@@ -1806,6 +1806,15 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   RgFlowScene: lazyScene(() =>
     import("@/components/physics/critical-phenomena-and-universality/rg-flow-scene").then((m) => ({ default: m.RgFlowScene })),
   ),
+  Ising1dScene: lazyScene(() =>
+    import("@/components/physics/the-ising-model/ising-1d-scene").then((m) => ({ default: m.Ising1dScene })),
+  ),
+  Ising2dScene: lazyScene(() =>
+    import("@/components/physics/the-ising-model/ising-2d-scene").then((m) => ({ default: m.Ising2dScene })),
+  ),
+  IsingPhaseScene: lazyScene(() =>
+    import("@/components/physics/the-ising-model/ising-phase-scene").then((m) => ({ default: m.IsingPhaseScene })),
+  ),
 };
 
 export type SimulationName = keyof typeof SIMULATION_REGISTRY;

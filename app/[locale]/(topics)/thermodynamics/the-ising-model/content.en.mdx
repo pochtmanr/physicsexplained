@@ -1,0 +1,143 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { Ising1dScene } from "@/components/physics/the-ising-model/ising-1d-scene";
+import { Ising2dScene } from "@/components/physics/the-ising-model/ising-2d-scene";
+import { IsingPhaseScene } from "@/components/physics/the-ising-model/ising-phase-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Wilhelm Lenz", href: "/physicists/wilhelm-lenz" },
+  { type: "physicist", label: "Ernst Ising", href: "/physicists/ernst-ising" },
+  { type: "physicist", label: "Lars Onsager", href: "/physicists/lars-onsager" },
+  { type: "term", label: "Ising model", href: "/dictionary/ising-model" },
+  { type: "term", label: "Ferromagnet", href: "/dictionary/ferromagnet" },
+  { type: "term", label: "Spin", href: "/dictionary/spin" },
+  { type: "term", label: "Monte Carlo method", href: "/dictionary/monte-carlo-method" },
+  { type: "term", label: "Universality", href: "/dictionary/universality" },
+  { type: "term", label: "Order parameter", href: "/dictionary/order-parameter" },
+]}>
+
+<TopicHeader
+  eyebrow="FIG.24 · PHASE TRANSITIONS"
+  title="THE ISING MODEL"
+  subtitle="The most-studied model in physics, dismissed by the man who solved it."
+/>
+
+<Section index={1} title="A thesis problem, and a wrong conclusion">
+
+Hamburg, 1920. <PhysicistLink slug="wilhelm-lenz" /> gives his doctoral student a problem. Magnetism, he suspects, might come from nothing more than little atomic magnets that can point one of two ways and that prefer to agree with their neighbours. Work out, he says, whether that is enough to produce a real magnet — a material that stays magnetised once you remove the field, and that loses the ability abruptly at a definite temperature, as iron does at 770 °C.
+
+<PhysicistLink slug="ernst-ising" /> took the simplest version, a line of such magnets in a row, and solved it exactly in his 1924 thesis. His answer was no. The chain has no magnetisation at any temperature above absolute zero. No transition, no Curie temperature, nothing. He published, concluded the model had failed to describe ferromagnetism, and reasoned that higher dimensions would behave the same way.
+
+He was right about the chain and wrong about everything after it — and the model he gave up on became the most-studied model in the history of physics. Twenty years later <PhysicistLink slug="lars-onsager" /> solved the two-dimensional case and found the transition Lenz had been looking for, sitting exactly where Ising had said nothing would be. The story of how that reversal happened is also the story of how physicists learned what a phase transition actually *is*.
+
+Ising himself did not find out for decades. He left research, taught school, and — being Jewish — lost his position in Nazi Germany in 1933; he and his wife survived the war in Luxembourg, where he was forced into labour on the railways. He emigrated to the United States in 1947 and became a professor at Bradley University, and only then discovered that in his absence his name had been attached to a model that half of statistical physics was working on. He never published in the field again. He died in 1998, aged 98.
+
+</Section>
+
+<Section index={2} title="The whole model">
+
+Here is the entire specification. Put a variable on each site of a lattice — call it a **spin** — that can take only two values, $\sigma_i = +1$ or $\sigma_i = -1$. Let each spin interact only with its nearest neighbours, and only through whether they agree. Then the energy of a configuration is
+
+<EquationBlock id="EQ.01">$$H = -J \sum_{\langle ij \rangle} \sigma_i \sigma_j - h \sum_i \sigma_i$$</EquationBlock>
+
+The first sum runs over neighbouring pairs. With $J > 0$, a pair that agrees contributes $-J$ and a pair that disagrees $+J$, so agreement is cheaper and the system is **ferromagnetic**. The second term is an external field $h$ pulling every spin one way. That is all of it: no molecules, no positions, no velocities, nothing that could be called realistic.
+
+The tension is entirely between two terms of the free energy $F = E - TS$. Energy wants order — every spin aligned, all bonds happy. Entropy wants disorder — there are astronomically more scrambled configurations than aligned ones, exactly as [microstates and macrostates](/thermodynamics/microstates-and-macrostates) laid out. Temperature sets the exchange rate. At $T = 0$ energy wins outright; at $T = \infty$ entropy does. The question is what happens in between: does the changeover come gradually, or at a sharp temperature?
+
+<Callout variant="intuition">
+Nothing about EQ.01 says "magnet". Read $\sigma_i = \pm1$ as *this lattice site holds an atom of copper rather than zinc* and you have a binary alloy. Read it as *this cell of the fluid is liquid rather than gas* and you have the critical point of FIG.23. Read it as *this neuron is firing or not* and you are in a Hopfield network. The model is a currency, and that is exactly why it matters.
+</Callout>
+
+</Section>
+
+<Section index={3} title="One dimension: Ising's disappointment">
+
+Take a ring of spins and ask whether order can survive. Start with all of them aligned and break the chain once — flip everything to the right of some bond. The cost is exactly $2J$: one unhappy bond, and only one, no matter how long the chain is. That is the crucial fact, and it is a fact about *one dimension*, where the boundary between two domains is a single point.
+
+Now count the entropy that break buys. The wall can sit at any of $N$ places, so it carries entropy $k_B \ln N$. The free-energy change of putting a domain wall into an ordered chain is therefore
+
+<EquationBlock id="EQ.02">$$\Delta F = 2J - k_B T \ln N$$</EquationBlock>
+
+and the verdict is immediate. For any temperature above zero, however small, $\ln N$ grows without bound as the chain gets longer, so $\Delta F$ eventually goes **negative**. Making a domain wall always lowers the free energy. So the chain makes one, then another, then as many as it likes — and long-range order is destroyed at every $T > 0$. Order exists only at $T = 0$ exactly. This is Ising's result, and the argument (due to Landau, and later made rigorous by Peierls) fits in a paragraph.
+
+<SceneCard caption="FIG.24a — the 1D chain under Monte Carlo, and why Ising gave up. Drag the temperature down to 0.4 — far below the 2D model's T_c of 2.269, where a square lattice would be frozen solid — and the chain still refuses to order. Domain walls (amber) appear, drift and dissolve; m(t) wanders around zero and never commits. The dashed green lines mark where a 2D lattice would be pinned at the same temperature: that gap is the whole surprise.">
+  <Ising1dScene />
+</SceneCard>
+
+Ising's mistake was to assume the argument's *conclusion* would survive into higher dimensions when its *premise* does not. In two dimensions a domain is enclosed by a wall that is a closed loop, and a loop around a region of linear size $\ell$ costs energy proportional to $\ell$ — the bigger the domain, the more it costs. Entropy still grows with the number of ways to draw that loop, but now it is a competition between two quantities that both scale with $\ell$, rather than a fixed cost against an unbounded gain. A competition can be won by either side depending on temperature. And that is a phase transition.
+
+</Section>
+
+<Section index={4} title="Two dimensions: Onsager's tour de force">
+
+In 1944, <PhysicistLink slug="lars-onsager" /> — a Norwegian physical chemist at Yale, already known for the reciprocal relations that would win him the 1968 Nobel in chemistry — solved the two-dimensional Ising model exactly, at zero field, by transfer-matrix methods and an algebra of enormous difficulty. It remains one of the great feats of mathematical physics: an interacting many-body system in more than one dimension, solved in closed form, with no approximation anywhere.
+
+He found a transition, at
+
+<EquationBlock id="EQ.03">$$k_B T_c = \frac{2J}{\ln(1 + \sqrt{2})} \approx 2.269\,J$$</EquationBlock>
+
+An exact critical temperature, in closed form, containing $\sqrt{2}$ — the sort of answer that tells you the problem was worth the trouble. And below it, a spontaneous magnetisation:
+
+<EquationBlock id="EQ.04">$$m = \left[1 - \sinh^{-4}\!\left(\frac{2J}{k_B T}\right)\right]^{1/8}$$</EquationBlock>
+
+Look at the exponent. Not $1/2$, as every mean-field theory of the day insisted, but $1/8$. Near $T_c$ this behaves as $m \sim (T_c - T)^{1/8}$ — and Onsager's $1/8$ was the first exact critical exponent anyone had ever seen, hard proof that mean-field theory was not merely imprecise but wrong about the *shape* of the transition. It took the physics community years to absorb.
+
+<SceneCard caption="FIG.24b — the 2D Ising model, running. A 96×96 torus under Glauber dynamics; every pixel is the Monte Carlo actually stepping. Drag across T_c = 2.269 and watch three regimes fall out of one rule: salt-and-pepper above, one domain below, and — at T_c — clusters of every size at once. Snap to T_c and look closely: the pattern is scale-invariant, the discrete twin of FIG.23a's milky CO₂. The trace tracks m(t) against Onsager's exact ±⟨|m|⟩.">
+  <Ising2dScene />
+</SceneCard>
+
+Three things in that scene deserve to be noticed. Above $T_c$ the correlations die within a site or two — the lattice has no memory. Below $T_c$ a single domain takes over, and *which* one is not determined by anything in EQ.01: up and down are exactly equally good, and the system picks. That is spontaneous symmetry breaking, seen directly. And at $T_c$ the clusters have no characteristic size at all. Zoom in and the picture looks the same. That is the diverging correlation length of [critical phenomena](/thermodynamics/critical-phenomena-and-universality), made of pixels.
+
+<SceneCard caption="FIG.24c — the order parameter, measured rather than plotted. This anneals a 32×32 lattice from T = 4 down to T = 0.8, stopping at forty temperatures to equilibrate and average ⟨|m|⟩. Onsager's exact curve is the target underneath. Notice the shape: the curve does not ramp up at T_c, it comes off the axis vertically — an eighth-root has infinite slope. Order arrives fully formed. The points sitting slightly above zero past T_c are not a bug: on a finite lattice ⟨|m|⟩ keeps a 1/√N residue that only vanishes as N → ∞.">
+  <IsingPhaseScene />
+</SceneCard>
+
+</Section>
+
+<Section index={5} title="Three dimensions: the one that matters, and the one nobody can solve">
+
+Here the story turns awkward. The 3D Ising model — the case that describes actual iron, actual xenon, actual reality — has never been solved exactly, and there is good reason to think it never will be. Onsager's method does not generalise; the transfer matrix becomes intractable, and no one has found a substitute.
+
+What we have instead is numbers, to a precision that makes the lack of a formula almost academic. Monte Carlo simulation on enormous lattices gives $T_c \approx 4.511\,J/k_B$ and $\beta = 0.3264$. Since around 2012 an entirely different technique — the **conformal bootstrap**, which extracts the answer from symmetry and self-consistency alone, without ever simulating anything — has given $\beta = 0.326419$, agreeing with the simulations to six figures. Two methods with nothing in common, converging on a number no one can derive in closed form.
+
+And now the payoff, which is why this crude model is worth all that effort. That exponent, 0.3264, computed for a lattice of abstract $\pm1$ variables with nearest-neighbour interactions and no physical content whatsoever, is *the same number* Guggenheim measured in liquid xenon in 1945. It is the same number that describes a binary alloy unmixing, and a fluid at its critical point, and a real ferromagnet losing its magnetisation.
+
+<Callout variant="math">
+This is <Term slug="universality" /> cashed out, and it is worth being precise about what it does and does not claim. The Ising model is a terrible model of xenon: it gets $T_c$ wrong, the density wrong, the equation of state wrong, everything wrong. It gets the *exponents* exactly right. Those are the quantities that survive the renormalisation-group flow, and they depend on dimensionality and symmetry alone — both of which the crude model shares with the real fluid. The details it gets wrong are precisely the irrelevant directions that wash out under coarse-graining. Being wrong about everything except what matters is not a flaw in the model; it is the discovery.
+</Callout>
+
+</Section>
+
+<Section index={6} title="How you actually compute one">
+
+Since 3D has no formula, you simulate — and the method used is worth a word, because it is one of the most widely used algorithms in science.
+
+You cannot average over all configurations: a mere 32×32 lattice has $2^{1024}$ of them, more than there are atoms in any universe you like. But you do not need to. The Boltzmann factor makes almost all of them irrelevant — only states near the typical energy carry any weight at all. So instead of summing over everything, take a random walk *through* configuration space, biased so that you visit each state with exactly the probability $e^{-E/k_BT}$ that [the partition function](/thermodynamics/the-partition-function) assigns it. Then a plain average over the states you visit is the thermodynamic average.
+
+The rule that achieves this is local and cheap. Pick a site, work out the energy cost $\Delta E$ of flipping it — which depends only on its four neighbours, never on the whole lattice — and accept the flip with probability
+
+<EquationBlock id="EQ.05">$$P_{\text{flip}} = \frac{1}{1 + e^{\Delta E / k_B T}}$$</EquationBlock>
+
+That is **Glauber dynamics**; the sibling rule $P = \min(1, e^{-\Delta E/k_BT})$ is Metropolis. Either one satisfies detailed balance with respect to the Boltzmann distribution, which is what guarantees that the walk's long-run visiting frequencies are the equilibrium probabilities. Downhill moves are usually accepted; uphill moves are accepted sometimes, more often when it is hot — and that occasional uphill step is exactly what keeps the system exploring rather than freezing into the first local minimum it finds.
+
+This is the **Monte Carlo method**, born at Los Alamos in the 1940s with Ulam, von Neumann and Metropolis, and named for the casino. Every scene on this page is running it live. It is also the reason the Ising model became so central: it is the simplest system on which a phase transition can be *watched*, on hardware, by anyone.
+
+</Section>
+
+<Section index={7} title="Forward — the model that escaped its subject">
+
+The Ising model long ago stopped being about magnets. Wherever things take one of two states and care what their neighbours are doing, it turns up:
+
+**Neural networks.** John Hopfield's 1982 associative-memory network is an Ising model with the couplings $J_{ij}$ tuned to store patterns; memories are its energy minima, and recall is a relaxation to the nearest one. That line of work won a share of the 2024 Nobel Prize in Physics. **Spin glasses.** Make the couplings random and competing and you get a system with a rugged landscape of near-degenerate minima — Giorgio Parisi's solution of it won the 2021 Nobel, and its mathematics reappears in optimisation and in the theory of learning. **Epidemics and opinions.** Infected or susceptible, one view or the other, on a social network rather than a lattice. **Lattice gases and alloys.** Occupied or empty, copper or zinc — mathematically the same model, which is the concrete content of the universality claim.
+
+Not bad for a thesis problem its author threw away. And the reason it travels is the reason this module has been circling all along: near a critical point, what a system is made of stops mattering. Only its dimension and its symmetry survive the coarse-graining, so a lattice of $\pm1$ variables and a flask of xenon become, at the only level that counts, the same physics.
+
+That closes the phase-transitions module. What remains is the branch's last turn — outward, to what thermodynamics *does*. Heat pumped uphill against the second law's bill, the hundred-year race toward absolute zero and the law that says the last step is never free, atoms cooled so far they collapse into one quantum state, and finally the two systems where the whole subject is at stake: the universe, and life. That is [refrigerators and heat pumps](/thermodynamics/refrigerators-and-heat-pumps), and Module 8.
+
+</Section>
+
+</TopicPageLayout>
