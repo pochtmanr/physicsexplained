@@ -4560,6 +4560,59 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
     ],
   },
+
+  // ─── Module 8a applications (thermo sprint 2026-06-20) ───
+  {
+    slug: "refrigerator",
+    category: "instrument",
+    visualization: "VapourCompressionScene",
+    relatedPhysicists: ["jacob-perkins", "albert-einstein", "leo-szilard"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "the-second-law" },
+    ],
+  },
+  {
+    slug: "heat-pump",
+    category: "instrument",
+    visualization: "ReverseCarnotScene",
+    relatedPhysicists: ["jacob-perkins", "sadi-carnot"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+    ],
+  },
+  {
+    slug: "coefficient-of-performance",
+    category: "concept",
+    visualization: "ReverseCarnotScene",
+    relatedPhysicists: ["sadi-carnot"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+    ],
+  },
+  {
+    slug: "reverse-carnot-cycle",
+    category: "concept",
+    visualization: "ReverseCarnotScene",
+    relatedPhysicists: ["sadi-carnot"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+      { branchSlug: "thermodynamics", topicSlug: "the-second-law" },
+    ],
+  },
+  {
+    slug: "vapour-compression-cycle",
+    category: "concept",
+    visualization: "VapourCompressionScene",
+    relatedPhysicists: ["jacob-perkins", "thomas-midgley"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
+    ],
+  },
 ];
 
 export function getTerm(slug: string): GlossaryTerm | undefined {

@@ -1821,6 +1821,45 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
     ],
   },
+
+  // ─── Module 8a applications (thermo sprint 2026-06-20) ───
+  {
+    slug: "jacob-perkins",
+    born: "1766",
+    died: "1849",
+    nationality: "Anglo-American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+    ],
+  },
+  {
+    slug: "thomas-midgley",
+    born: "1889",
+    died: "1944",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+    ],
+  },
+  {
+    slug: "mario-molina",
+    born: "1943",
+    died: "2020",
+    nationality: "Mexican",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+    ],
+  },
+  {
+    slug: "sherwood-rowland",
+    born: "1927",
+    died: "2012",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+    ],
+  },
 ];
 
 export function getPhysicist(slug: string): Physicist | undefined {

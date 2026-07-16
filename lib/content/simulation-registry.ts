@@ -1789,6 +1789,14 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   JohnsonNyquistScene: lazyScene(() =>
     import("@/components/physics/fluctuations-and-dissipation/johnson-nyquist-scene").then((m) => ({ default: m.JohnsonNyquistScene })),
   ),
+
+  // ─── Module 8a applications (thermo sprint 2026-06-20) ───
+  ReverseCarnotScene: lazyScene(() =>
+    import("@/components/physics/refrigerators-and-heat-pumps/reverse-carnot-scene").then((m) => ({ default: m.ReverseCarnotScene })),
+  ),
+  VapourCompressionScene: lazyScene(() =>
+    import("@/components/physics/refrigerators-and-heat-pumps/vapour-compression-scene").then((m) => ({ default: m.VapourCompressionScene })),
+  ),
 };
 
 export type SimulationName = keyof typeof SIMULATION_REGISTRY;

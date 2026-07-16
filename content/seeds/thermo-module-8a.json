@@ -1,0 +1,201 @@
+{
+  "glossary": [
+    {
+      "slug": "refrigerator",
+      "title": "Refrigerator",
+      "subtitle": "A heat engine run backwards: pay work, and heat flows from cold to hot.",
+      "category": "instrument",
+      "definition": [
+        "A refrigerator is a cyclic machine that absorbs heat Q_c from a cold reservoir at temperature T_c, takes in work W, and rejects heat Q_h = Q_c + W to a hot reservoir at T_h. It does not create cold — there is no such quantity — it relocates heat, moving it up the temperature gradient in the direction it would never travel on its own. The kitchen therefore receives more energy than the food loses, by exactly the work paid, which is why an open refrigerator door warms a room rather than cooling it.",
+        "The second law does not forbid the transfer. Clausius's statement is that no process can have as its sole result the passage of heat from a colder to a hotter body; the words 'sole result' are the loophole, and every refrigerator lives inside them. The price is set by the reservoir temperatures alone: the coefficient of performance Q_c/W cannot exceed T_c/(T_h − T_c), a ceiling reached only by a perfectly reversible (reverse Carnot) cycle. Real machines achieve roughly 40–50% of it, losing the rest to compressor irreversibility, throttling, and the finite temperature differences their heat exchangers need in order to move heat at a useful rate.",
+        "Practical refrigerators do not run a literal Carnot cycle. Almost all use the vapour-compression cycle patented by Jacob Perkins in 1834, in which a working fluid alternately boils (absorbing latent heat inside the cold box) and condenses (releasing it outside), because latent heat carries an order of magnitude more energy per kilogram of circulating fluid than merely warming and cooling a gas could. The exception is absorption refrigeration — the Einstein–Szilard design of 1926–1933 — which is driven by heat rather than work and has no moving parts."
+      ],
+      "history": "Jacob Perkins received British patent No. 6662 in August 1834 for the first practical vapour-compression machine, using ether; his mechanic John Hague built it and made a small quantity of ice. It was never commercialised, and London continued importing lake ice from Norway and New England for decades. Domestic refrigeration arrived only in the 1920s, and its early refrigerants — ammonia, sulphur dioxide, methyl chloride — were toxic enough to kill families in their sleep. Thomas Midgley Jr.'s Freon (1928) made the appliance safe and ubiquitous, at a cost to the ozone layer that took until the 1987 Montreal Protocol to undo. There are now more than two billion refrigeration units on Earth, consuming on the order of a fifth of global electricity.",
+      "relatedPhysicists": ["jacob-perkins", "albert-einstein", "leo-szilard"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-second-law" }
+      ]
+    },
+    {
+      "slug": "heat-pump",
+      "title": "Heat pump",
+      "subtitle": "The same machine as a refrigerator, read from the warm side — and the reason it beats a resistive heater threefold.",
+      "category": "instrument",
+      "definition": [
+        "A heat pump is a refrigerator whose useful output is the heat delivered to the hot reservoir rather than the heat removed from the cold one. It is physically the same device: the same compressor, the same working fluid, the same four components. Only the accounting changes. Its coefficient of performance is COP_pump = Q_h/W, bounded by T_h/(T_h − T_c), and it always exceeds the same machine's refrigerator COP by exactly 1 — because Q_h = Q_c + W, so the work paid also lands in the warm room as heat.",
+        "The consequence is that a heat pump is not a marginally better heater than a resistive element; it is a categorically better one. A resistive heater converts one joule of electricity into exactly one joule of heat and can never do better: its COP is pinned at 1. A heat pump delivering 20 °C indoors from 0 °C outdoors has a Carnot ceiling near 14.7 and, at real-world efficiencies, still delivers three to four joules of heat per joule of electricity. It achieves this not by making heat more cleverly but by importing heat that already exists outdoors and paying only for the transport.",
+        "The formula also names the technology's weakness: COP_pump = T_h/(T_h − T_c) falls as the outdoor temperature drops, so a heat pump performs worst exactly when it is needed most. Engineering answers this by finding a warmer cold reservoir — ground loops tap soil at a steady ~10 °C instead of frigid air — rather than by arguing with the thermodynamics, which is not negotiable. Because building heat is roughly a quarter of global energy demand, this factor of three is load-bearing in most decarbonisation plans."
+      ],
+      "history": "The heat pump is as old as the refrigerator — William Thomson (Lord Kelvin) proposed using a reversed heat engine for heating in 1852, calling it a 'heat multiplier' — but it stayed a curiosity while fuel was cheap. Robert Webber built an experimental ground-source unit in the late 1940s, and Norway, Sweden, and Switzerland adopted heat pumps at scale after the 1970s oil shocks. Their current prominence is a policy story rather than a physics one: the thermodynamics has been unchanged since Carnot, but the exhaust is now counted.",
+      "relatedPhysicists": ["jacob-perkins", "sadi-carnot"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" },
+        { "branchSlug": "thermodynamics", "topicSlug": "heat-engines-and-carnot" }
+      ]
+    },
+    {
+      "slug": "coefficient-of-performance",
+      "title": "Coefficient of performance",
+      "subtitle": "Heat moved per unit work paid — the figure of merit for any machine that pumps heat uphill.",
+      "category": "concept",
+      "definition": [
+        "The coefficient of performance (COP) is the ratio of the heat a refrigeration device usefully moves to the work it consumes. For a refrigerator, COP = Q_c/W; for a heat pump, COP = Q_h/W. It replaces 'efficiency' because a refrigerator produces no work, so work-out-over-heat-in is meaningless for it. Applying the Carnot heat ratio Q_h/Q_c = T_h/T_c gives the ceilings COP_fridge ≤ T_c/(T_h − T_c) and COP_pump ≤ T_h/(T_h − T_c), attainable only by a reversible cycle.",
+        "A COP greater than 1 is routine and is not a violation of anything. A domestic freezer at −18 °C in a 25 °C kitchen has a reversible ceiling near 5.9: six joules of heat moved per joule of electricity. No energy is created — the machine is a pump, not a source, and there is no law requiring that relocating a joule cost as much as the joule itself. The two COPs of a single machine differ by exactly one, COP_pump = COP_fridge + 1, which is the first law read from the warm side.",
+        "The ceiling depends only on the two temperatures, and its behaviour at the extremes is instructive. As T_h → T_c the ceiling diverges: moving heat across no gradient is free. As T_c → 0 the fridge ceiling collapses toward zero, so each joule extracted costs more work than the last, without bound. That divergence in cost is the third law of thermodynamics appearing, unbidden, in a formula about kitchen appliances. Second-law efficiency — actual COP divided by the Carnot COP — is the honest way to grade a real device; domestic units score 0.4–0.5."
+      ],
+      "history": "The concept follows directly from Sadi Carnot's 1824 analysis, though Carnot himself wrote about engines rather than refrigerators. The term and its regulatory use are twentieth-century: COP and its seasonal variants (SEER, SCOP) are now the legal efficiency labels on appliances in most jurisdictions, which makes the coefficient of performance one of the few quantities in this branch to appear on a sticker in a shop.",
+      "relatedPhysicists": ["sadi-carnot"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" },
+        { "branchSlug": "thermodynamics", "topicSlug": "heat-engines-and-carnot" }
+      ]
+    },
+    {
+      "slug": "reverse-carnot-cycle",
+      "title": "Reverse Carnot cycle",
+      "subtitle": "The ideal refrigeration cycle — the Carnot engine's four reversible legs, traced counter-clockwise.",
+      "category": "concept",
+      "definition": [
+        "The reverse Carnot cycle is the Carnot cycle traversed in the opposite direction: adiabatic expansion cooling the working fluid from T_h to T_c, isothermal expansion at T_c absorbing Q_c, adiabatic compression warming it back to T_h, and isothermal compression at T_h rejecting Q_h. On the P–V plane it traces the same closed loop as the engine but counter-clockwise, and the enclosed area — work produced by the engine — becomes work consumed by the refrigerator. Every heat flow keeps the same magnitude and reverses its sign.",
+        "The two adiabatic legs are what make the cycle possible without violating anything. They render the fluid colder than the cold reservoir before it is asked to absorb heat, and hotter than the hot reservoir before it is asked to reject it, so at every instant heat flows in the only direction heat ever flows: downhill. The refrigerator never breaks the second law locally; it repeatedly rearranges which way 'downhill' points, and the work it consumes is the cost of that rearrangement.",
+        "Because every leg is reversible, the cycle achieves the maximum possible coefficient of performance for its reservoir temperatures — COP_fridge = T_c/(T_h − T_c), COP_pump = T_h/(T_h − T_c) — and no device operating between the same two reservoirs can beat it, by the same argument Carnot used for engines. It is a limiting idealisation, not a blueprint: real refrigerators use the vapour-compression cycle, whose throttle valve is irreversible by design, and reach roughly half the reverse-Carnot ceiling."
+      ],
+      "history": "Sadi Carnot's 1824 Réflexions sur la puissance motrice du feu established that his cycle's reversibility implies a maximum efficiency depending only on the two temperatures. The reversed reading — the refrigeration bound — followed once Clausius and Kelvin had put the second law on a firm footing in the 1850s, by which time Jacob Perkins had already built a working refrigerator (1834) without any of the theory.",
+      "relatedPhysicists": ["sadi-carnot"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" },
+        { "branchSlug": "thermodynamics", "topicSlug": "heat-engines-and-carnot" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-second-law" }
+      ]
+    },
+    {
+      "slug": "vapour-compression-cycle",
+      "title": "Vapour-compression cycle",
+      "subtitle": "The loop inside every real refrigerator — and the reason it boils something.",
+      "category": "concept",
+      "definition": [
+        "The vapour-compression cycle is the practical refrigeration cycle used by essentially every refrigerator, freezer, air conditioner, and heat pump in service. A working fluid circulates through four components. The compressor — the only place work enters — raises cold low-pressure vapour to high pressure and, in doing so, to a temperature above the surroundings'. The condenser lets that hot vapour give up heat and condense to liquid: this is Q_h. The throttle valve, a narrow capillary, drops the high-pressure liquid to the low-pressure side with no work extracted, a Joule–Thomson expansion that flashes part of it to vapour and plunges its temperature below the cold space's. The evaporator lets the remaining liquid boil, absorbing latent heat from inside the box: this is Q_c.",
+        "The phase changes are the point. Latent heat dwarfs sensible heat: boiling a kilogram of isobutane absorbs roughly 300 kJ, while warming the same kilogram by ten degrees absorbs about 17 kJ. By condensing and boiling rather than merely cooling and warming, a given mass of circulating fluid moves an order of magnitude more heat per lap, which is why every practical refrigerator boils something and why the cycle's performance is governed by the refrigerant's saturation curve rather than by its heat capacity.",
+        "The cycle is deliberately irreversible in one place. The throttle is an unrestrained expansion that produces no work and generates entropy, and replacing it with a turbine that recovered that work would raise the COP — but the gain is small, the extracted work is minuscule, and the hardware is expensive and unreliable. Accepting the throttling loss is the main reason a real device sits near half of its reverse-Carnot ceiling rather than at it."
+      ],
+      "history": "Jacob Perkins patented the cycle in London in 1834 using ether as the working fluid. The refrigerant, not the cycle, is what changed over the next two centuries: toxic ammonia, sulphur dioxide, and methyl chloride until the 1920s; Thomas Midgley Jr.'s chlorofluorocarbons from 1928, banned by the Montreal Protocol after Molina and Rowland showed in 1974 that they destroy stratospheric ozone; hydrofluorocarbons until the 2016 Kigali Amendment began phasing down those as potent greenhouse gases; and now a return to natural fluids — isobutane in domestic fridges, carbon dioxide in supermarket and heat-pump systems.",
+      "relatedPhysicists": ["jacob-perkins", "thomas-midgley"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" },
+        { "branchSlug": "thermodynamics", "topicSlug": "phase-changes-and-latent-heat" }
+      ]
+    }
+  ],
+  "physicists": [
+    {
+      "slug": "jacob-perkins",
+      "name": "Jacob Perkins",
+      "subtitle": "The engineer who patented the refrigerator ninety years before anyone wanted one.",
+      "born": "1766",
+      "died": "1849",
+      "nationality": "Anglo-American",
+      "bio": [
+        "Jacob Perkins was born in Newburyport, Massachusetts, on July 9, 1766, and apprenticed to a goldsmith at twelve. He never received a formal scientific education and spent his life as a working inventor of the pre-professional kind: by twenty-one he was making dies for the Massachusetts state coinage, and he went on to develop a nail-making machine, a pioneering method of steel-plate engraving for banknotes, and a pressure-based depth gauge. He held more than twenty American and nineteen British patents.",
+        "In 1819 he moved to London, chasing a Bank of England contract for anti-counterfeiting banknote engraving. He did not win it outright, but the firm he founded, Perkins Bacon, went on to print the Penny Black — the world's first adhesive postage stamp. London also gave him room for his obsession with high-pressure steam. He built experimental boilers running at pressures other engineers considered suicidal, and a steam gun that fired projectiles by pressure alone; the Duke of Wellington watched a demonstration in 1825 and declined to arm the British Army with it.",
+        "His enduring work came almost as an afterthought. In August 1834, at sixty-eight, Perkins was granted British patent No. 6662, describing a closed cycle in which a volatile fluid — he used ether — is compressed, condensed, throttled through a valve, and evaporated again, absorbing heat as it boils. His mechanic John Hague built the machine, and it produced a small quantity of ice. This is the vapour-compression cycle, and it is the cycle running in every refrigerator, freezer, air conditioner, and heat pump on Earth today.",
+        "He did nothing with it. Perkins never commercialised the machine, the patent lapsed into obscurity, and ice continued to reach London by ship from Norway and the frozen lakes of New England. He died in London on July 30, 1849, remembered as a steam engineer. It took roughly ninety years for his refrigerator to reach an ordinary kitchen — and when it did, it arrived permanently: there are now more than two billion of them, running Perkins's loop essentially unchanged."
+      ],
+      "contributions": [
+        "Patented the first practical vapour-compression refrigeration cycle (British patent No. 6662, 1834) — the cycle used by essentially every refrigerator, air conditioner, and heat pump today",
+        "Pioneered steel-plate engraving for banknotes, an anti-counterfeiting method that led to the printing of the Penny Black",
+        "Built the first high-pressure steam boilers and experimental apparatus, decades ahead of contemporary practice",
+        "Invented an early nail-making machine, a bathometer for measuring water depth by pressure, and improvements to the Massachusetts coinage dies"
+      ],
+      "majorWorks": [
+        "British patent No. 6662, 'Apparatus and means for producing ice, and in cooling fluids' (1834) — the vapour-compression refrigerator",
+        "On the Compressibility of Water (1820), reporting measurements made with his own high-pressure apparatus"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" },
+        { "branchSlug": "thermodynamics", "topicSlug": "heat-engines-and-carnot" }
+      ]
+    },
+    {
+      "slug": "thomas-midgley",
+      "name": "Thomas Midgley Jr.",
+      "subtitle": "The engineer who solved two problems perfectly and damaged the atmosphere twice.",
+      "born": "1889",
+      "died": "1944",
+      "nationality": "American",
+      "bio": [
+        "Thomas Midgley Jr. was born in Beaver Falls, Pennsylvania, on May 18, 1889, into a family of inventors, and trained as a mechanical engineer at Cornell. He joined Charles Kettering's research laboratory at Dayton in 1916 and spent his career there and at General Motors — a chemist by practice rather than by training, and an exceptionally effective one, eventually holding more than a hundred patents and the presidency of the American Chemical Society.",
+        "His first assignment was engine knock. After years of systematic screening he found in 1921 that tetraethyl lead suppressed it beautifully, and GM marketed it as 'Ethyl', conspicuously omitting the word lead. The dangers were known immediately: workers at the production plants suffered hallucinations and several died. Midgley himself was diagnosed with lead poisoning in 1923, and at a 1924 press conference he poured tetraethyl lead over his hands and inhaled its vapour for a minute to demonstrate its safety, then spent months convalescing. Leaded petrol went on to be burned worldwide until phase-outs beginning in the 1970s, raising blood-lead levels across an entire species.",
+        "His second assignment was refrigerant safety. Early refrigerators used ammonia, sulphur dioxide, and methyl chloride, and leaks were killing families in their sleep; after a run of fatal accidents in the late 1920s, GM asked Midgley for something inert. In three days in 1928 he produced dichlorodifluoromethane — CFC-12, trade-named Freon. He demonstrated it at a 1930 American Chemical Society meeting by inhaling a lungful and using it to blow out a candle: non-toxic and non-flammable, in a single theatrical breath. It went into every fridge, air conditioner, and aerosol can on Earth.",
+        "The property that made Freon safe made it catastrophic. Nothing in the lower atmosphere attacks a CFC, so the molecules drift intact for decades to the stratosphere, where ultraviolet light frees their chlorine and each atom catalytically destroys on the order of 100,000 ozone molecules — a chain Mario Molina and Sherwood Rowland worked out in 1974, thirty years after Midgley's death. Midgley contracted polio in 1940 and, disabled, engineered a system of ropes and pulleys to lift himself from bed; he was strangled by it on November 2, 1944. The environmental historian J. R. McNeill wrote that he 'had more impact on the atmosphere than any other single organism in Earth's history'. He was, both times, solving the problem in front of him."
+      ],
+      "contributions": [
+        "Discovered tetraethyl lead as an anti-knock additive (1921), enabling high-compression engines at the cost of global lead pollution",
+        "Synthesised dichlorodifluoromethane (CFC-12, Freon) in 1928, making domestic refrigeration safe and ubiquitous",
+        "Established the chlorofluorocarbon family as refrigerants, propellants, and solvents — later found to destroy stratospheric ozone and banned by the Montreal Protocol",
+        "Held over 100 patents; awarded the Priestley Medal and the Perkin Medal, and served as president of the American Chemical Society"
+      ],
+      "majorWorks": [
+        "Organic Fluorides as Refrigerants (1930), with Albert Henne — the paper introducing Freon",
+        "The Application of Fluorine Chemistry to Refrigerants, American Chemical Society address (1930)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" }
+      ]
+    },
+    {
+      "slug": "mario-molina",
+      "name": "Mario Molina",
+      "subtitle": "The chemist who worked out that refrigerants were destroying the ozone layer — and spent a decade being told he was wrong.",
+      "born": "1943",
+      "died": "2020",
+      "nationality": "Mexican",
+      "bio": [
+        "Mario José Molina-Pasquel Henríquez was born in Mexico City on March 19, 1943. He converted a bathroom in the family home into a childhood laboratory, encouraged by an aunt who was a chemist, and studied chemical engineering at UNAM before postgraduate work in Freiburg and a doctorate at Berkeley in 1972. In 1973 he joined F. Sherwood Rowland's group at the University of California, Irvine, as a postdoctoral fellow, and chose from Rowland's list of projects the one that interested nobody: what eventually happens to the chlorofluorocarbons accumulating in the atmosphere.",
+        "The answer took three months. CFCs are inert in the troposphere, so nothing removes them; they drift to the stratosphere, where ultraviolet light finally photolyses them and liberates atomic chlorine. Chlorine then attacks ozone catalytically — it destroys an O₃ molecule, is regenerated, and repeats — so a single atom can remove on the order of 100,000 ozone molecules before being scavenged. Molina and Rowland published the calculation in Nature in June 1974 and concluded that continued CFC use would measurably thin the ozone layer that shields the surface from ultraviolet radiation.",
+        "The reception was hostile. The aerosol and refrigeration industries disputed the work for a decade, and Rowland found himself effectively blacklisted from industrial consulting. Vindication came from an unexpected direction: in 1985 the British Antarctic Survey reported that the springtime ozone column over Halley Bay had collapsed by more than 40%. Satellites had been recording the hole for years and discarding it as instrument error, because the software had been written to reject readings that extreme. The Montreal Protocol was signed in 1987, and the ozone layer is now measurably recovering — the most successful environmental treaty ever written.",
+        "Molina and Rowland shared the 1995 Nobel Prize in Chemistry with Paul Crutzen, making Molina the first Mexican-born scientist to win a Nobel in the sciences. He moved to MIT and later UC San Diego, founded a policy centre in Mexico City bearing his name, advised the Mexican and US governments on climate, and served on President Obama's science council. He died in Mexico City on October 7, 2020 — having spent his final months publishing on aerosol transmission of SARS-CoV-2 and arguing for masks."
+      ],
+      "contributions": [
+        "Showed with F. Sherwood Rowland (1974) that chlorofluorocarbons reach the stratosphere and catalytically destroy ozone, each chlorine atom removing ~100,000 O₃ molecules",
+        "Provided the scientific basis for the Montreal Protocol (1987), the most successful environmental treaty in history",
+        "Later work on the chemistry of polar stratospheric clouds, explaining the severity of the Antarctic ozone hole",
+        "Shared the 1995 Nobel Prize in Chemistry with Rowland and Paul Crutzen — the first Mexican-born science laureate"
+      ],
+      "majorWorks": [
+        "Stratospheric sink for chlorofluoromethanes: chlorine atom-catalysed destruction of ozone, Nature 249, 810 (1974), with F. S. Rowland",
+        "Production of Cl₂O₂ from the self-reaction of the ClO radical, Journal of Physical Chemistry (1987) — the polar ozone-hole mechanism"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" }
+      ]
+    },
+    {
+      "slug": "sherwood-rowland",
+      "name": "F. Sherwood Rowland",
+      "subtitle": "The atmospheric chemist who asked what happens to Freon in the end, and was punished for the answer.",
+      "born": "1927",
+      "died": "2012",
+      "nationality": "American",
+      "bio": [
+        "Frank Sherwood Rowland was born in Delaware, Ohio, on June 28, 1927, the son of a mathematics professor. He was academically accelerated to the point of entering Ohio Wesleyan University at sixteen, served briefly in the US Navy at the end of the Second World War, and took his doctorate at the University of Chicago in 1952 under the radiochemist Willard Libby, the inventor of carbon dating. He spent his career from 1964 at the University of California, Irvine, as the founding chair of its chemistry department, working on the chemistry of radioactive atoms.",
+        "In 1972 Rowland heard a talk about James Lovelock's measurements showing chlorofluorocarbons present in the atmosphere everywhere on Earth — presented as a curiosity, a demonstration of instrument sensitivity, since CFCs were famously inert and therefore harmless. Rowland asked the question nobody had: if nothing destroys them down here, where do they eventually go? He put it on the project list for his new postdoc, Mario Molina, in 1973.",
+        "Their answer, published in Nature in June 1974, was that CFCs survive to the stratosphere, where UV photolysis frees chlorine atoms that catalytically shred ozone. The industry response was a decade of dispute; Rowland was accused of alarmism, largely dropped from industrial consulting work, and asked by his own university's administration to explain himself. He kept publishing and testifying. When the British Antarctic Survey found the ozone hole in 1985, the mechanism was already on the record, and the Montreal Protocol followed in 1987.",
+        "Rowland shared the 1995 Nobel Prize in Chemistry with Molina and Paul Crutzen. He used the platform relentlessly, serving as president of the American Association for the Advancement of Science and turning to climate change with the same argument he had made about ozone. In his 1997 AAAS address he asked the sentence that became his epitaph: 'What is the use of having developed a science well enough to make predictions if, in the end, all we're willing to do is stand around and wait for them to come true?' He died in Corona del Mar, California, on March 10, 2012."
+      ],
+      "contributions": [
+        "Posed and answered the question of the ultimate atmospheric fate of chlorofluorocarbons, with Mario Molina (1974)",
+        "Co-developed the chlorine-catalysed ozone-destruction mechanism underpinning the Montreal Protocol",
+        "Sustained the scientific case publicly through a decade of industry opposition, until the 1985 discovery of the Antarctic ozone hole confirmed it",
+        "Shared the 1995 Nobel Prize in Chemistry; served as president of the American Association for the Advancement of Science"
+      ],
+      "majorWorks": [
+        "Stratospheric sink for chlorofluoromethanes: chlorine atom-catalysed destruction of ozone, Nature 249, 810 (1974), with M. J. Molina",
+        "Chlorofluorocarbons and the Depletion of Stratospheric Ozone, American Scientist 77, 36 (1989)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" }
+      ]
+    }
+  ]
+}
