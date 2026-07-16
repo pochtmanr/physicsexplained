@@ -1821,6 +1821,76 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
     ],
   },
+
+  // ─── Module 7 phase-transitions (thermo sprint 2026-06-20) ───
+  {
+    slug: "thomas-andrews",
+    born: "1813",
+    died: "1885",
+    nationality: "Irish",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
+    ],
+  },
+  {
+    slug: "johannes-van-der-waals",
+    born: "1837",
+    died: "1923",
+    nationality: "Dutch",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+    ],
+  },
+  {
+    slug: "lev-landau",
+    born: "1908",
+    died: "1968",
+    nationality: "Soviet",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "kenneth-wilson",
+    born: "1936",
+    died: "2013",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "wilhelm-lenz",
+    born: "1888",
+    died: "1957",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "ernst-ising",
+    born: "1900",
+    died: "1998",
+    nationality: "German-American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "lars-onsager",
+    born: "1903",
+    died: "1976",
+    nationality: "Norwegian-American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+    ],
+  },
 ];
 
 export function getPhysicist(slug: string): Physicist | undefined {

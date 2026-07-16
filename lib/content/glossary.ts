@@ -4560,6 +4560,123 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
     ],
   },
+
+  // ─── Module 7 phase-transitions (thermo sprint 2026-06-20) ───
+  {
+    slug: "clausius-clapeyron-relation",
+    category: "concept",
+    visualization: "ClausiusClapeyronScene",
+    relatedPhysicists: ["benoit-clapeyron", "rudolf-clausius"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
+      { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
+    ],
+  },
+  {
+    slug: "coexistence-curve",
+    category: "concept",
+    visualization: "ClausiusClapeyronScene",
+    relatedPhysicists: ["benoit-clapeyron", "rudolf-clausius"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+    ],
+  },
+  {
+    slug: "phase-diagram",
+    category: "concept",
+    visualization: "ClausiusClapeyronScene",
+    relatedPhysicists: ["thomas-andrews", "benoit-clapeyron"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
+      { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
+    ],
+  },
+  {
+    slug: "critical-exponent",
+    category: "concept",
+    visualization: "CriticalExponentScene",
+    relatedPhysicists: ["kenneth-wilson", "lev-landau"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "universality",
+    category: "concept",
+    visualization: "CriticalExponentScene",
+    relatedPhysicists: ["kenneth-wilson", "lars-onsager"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "renormalisation-group",
+    category: "concept",
+    visualization: "RgFlowScene",
+    relatedPhysicists: ["kenneth-wilson"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+    ],
+  },
+  {
+    slug: "order-parameter",
+    category: "concept",
+    visualization: "CriticalExponentScene",
+    relatedPhysicists: ["lev-landau"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "mean-field-theory",
+    category: "concept",
+    relatedPhysicists: ["lev-landau", "johannes-van-der-waals"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "ising-model",
+    category: "concept",
+    visualization: "Ising2dScene",
+    relatedPhysicists: ["ernst-ising", "wilhelm-lenz", "lars-onsager"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+    ],
+  },
+  {
+    slug: "ferromagnet",
+    category: "phenomenon",
+    visualization: "Ising2dScene",
+    relatedPhysicists: ["ernst-ising", "wilhelm-lenz"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "spin",
+    category: "concept",
+    relatedPhysicists: ["ernst-ising", "wilhelm-lenz"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "monte-carlo-method",
+    category: "concept",
+    visualization: "Ising2dScene",
+    relatedPhysicists: ["lars-onsager"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+    ],
+  },
 ];
 
 export function getTerm(slug: string): GlossaryTerm | undefined {

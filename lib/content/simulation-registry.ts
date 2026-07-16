@@ -1789,6 +1789,14 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   JohnsonNyquistScene: lazyScene(() =>
     import("@/components/physics/fluctuations-and-dissipation/johnson-nyquist-scene").then((m) => ({ default: m.JohnsonNyquistScene })),
   ),
+
+  // ─── Module 7 phase-transitions (thermo sprint 2026-06-20) ───
+  ClausiusClapeyronScene: lazyScene(() =>
+    import("@/components/physics/the-clausius-clapeyron-relation/clausius-clapeyron-scene").then((m) => ({ default: m.ClausiusClapeyronScene })),
+  ),
+  BoilingAltitudeScene: lazyScene(() =>
+    import("@/components/physics/the-clausius-clapeyron-relation/boiling-altitude-scene").then((m) => ({ default: m.BoilingAltitudeScene })),
+  ),
 };
 
 export type SimulationName = keyof typeof SIMULATION_REGISTRY;
