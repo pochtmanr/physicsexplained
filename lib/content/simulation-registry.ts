@@ -1797,6 +1797,15 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   BoilingAltitudeScene: lazyScene(() =>
     import("@/components/physics/the-clausius-clapeyron-relation/boiling-altitude-scene").then((m) => ({ default: m.BoilingAltitudeScene })),
   ),
+  CriticalOpalescenceScene: lazyScene(() =>
+    import("@/components/physics/critical-phenomena-and-universality/critical-opalescence-scene").then((m) => ({ default: m.CriticalOpalescenceScene })),
+  ),
+  CriticalExponentScene: lazyScene(() =>
+    import("@/components/physics/critical-phenomena-and-universality/critical-exponent-scene").then((m) => ({ default: m.CriticalExponentScene })),
+  ),
+  RgFlowScene: lazyScene(() =>
+    import("@/components/physics/critical-phenomena-and-universality/rg-flow-scene").then((m) => ({ default: m.RgFlowScene })),
+  ),
 };
 
 export type SimulationName = keyof typeof SIMULATION_REGISTRY;
