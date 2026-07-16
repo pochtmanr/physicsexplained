@@ -195,6 +195,10 @@ function draw(
 ) {
   ctx.fillStyle = tokens.bg;
   ctx.fillRect(0, 0, W, H);
+  // drawSectionTitle inherits the context's alignment, which the previous
+  // frame left in an arbitrary state — pin it before drawing.
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
   drawSectionTitle(ctx, 16, 8, "2D Ising · Glauber dynamics · 96×96 torus", tokens.textMute);
 
   // ── The lattice ──────────────────────────────────────────────────────────

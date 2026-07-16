@@ -199,6 +199,10 @@ function draw(
 ) {
   ctx.fillStyle = tokens.bg;
   ctx.fillRect(0, 0, W, H);
+  // drawSectionTitle inherits the context's alignment, which the previous
+  // frame left in an arbitrary state — pin it before drawing.
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
   drawSectionTitle(
     ctx,
     16,
@@ -260,8 +264,9 @@ function draw(
   ctx.fillStyle = tokens.red;
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
-  ctx.fillText("T_c = 2/ln(1+√2)", xOf(TC_2D) + 5, gy0 + 2);
-  ctx.fillText("= 2.269  (Onsager, 1944)", xOf(TC_2D) + 5, gy0 + 14);
+  // Kept clear of the legend, which occupies the top-left of the plot area.
+  ctx.fillText("T_c = 2/ln(1+√2)", xOf(TC_2D) + 5, gy0 + 44);
+  ctx.fillText("= 2.269  (Onsager, 1944)", xOf(TC_2D) + 5, gy0 + 56);
 
   // ── Onsager's exact curve ────────────────────────────────────────────────
   ctx.strokeStyle = tokens.mint;

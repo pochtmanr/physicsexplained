@@ -43,7 +43,7 @@ import { createRng, gaussian } from "@/lib/physics/thermodynamics/random";
  */
 
 const PAD_L = 58;
-const PAD_R = 130;
+const PAD_R = 152; // wide enough for the eight-fluid legend and its notes
 const PAD_T = 30;
 const PAD_B = 42;
 
@@ -169,6 +169,10 @@ function draw(
 ) {
   ctx.fillStyle = tokens.bg;
   ctx.fillRect(0, 0, W, H);
+  // drawSectionTitle inherits the context's alignment, which the previous
+  // frame left in an arbitrary state — pin it before drawing.
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
   drawSectionTitle(
     ctx,
     16,
@@ -291,12 +295,12 @@ function draw(
     ly += 15;
   });
 
-  ly += 6;
+  ly += 8;
   ctx.fillStyle = tokens.textFaint;
   ctx.font = FONT_HUD_SMALL;
-  ctx.fillText("T_c spans 44 → 290 K", lx, ly);
+  ctx.fillText("T_c: 44 → 290 K", lx, ly);
   ly += 13;
-  ctx.fillText("ρ_c spans 162 → 1110", lx, ly);
+  ctx.fillText("ρ_c: 162 → 1110", lx, ly);
   ly += 13;
   ctx.fillStyle = tokens.mint;
   ctx.fillText("one exponent", lx, ly);

@@ -111,6 +111,10 @@ function draw(
   const gy0 = PAD_T;
   const gy1 = H - PAD_B;
 
+  // drawSectionTitle inherits the context's alignment, which the previous
+  // frame left in an arbitrary state — pin it before drawing.
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
   drawSectionTitle(
     ctx,
     gx0,

@@ -225,6 +225,10 @@ function draw(
     );
   };
 
+  // drawSectionTitle inherits the context's alignment, which the previous
+  // frame left in an arbitrary state — pin it before drawing.
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
   drawSectionTitle(ctx, gx0, 8, `${label} · P–T phase diagram`, tokens.textMute);
 
   const tp = model.diagram.triplePoint;
@@ -370,9 +374,17 @@ function draw(
     ctx.arc(x, y, 4, 0, Math.PI * 2);
     ctx.fill();
     ctx.font = FONT_HUD_SMALL;
-    ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(text, x + 7, y + dy);
+    // The critical point sits near the right edge, so a label drawn rightward
+    // would run off the canvas — flip it to the other side when it won't fit.
+    const w = ctx.measureText(text).width;
+    if (x + 7 + w > gx1) {
+      ctx.textAlign = "right";
+      ctx.fillText(text, x - 7, y + dy);
+    } else {
+      ctx.textAlign = "left";
+      ctx.fillText(text, x + 7, y + dy);
+    }
   };
   dot(tp, tokens.mint, "triple point", -10);
   dot(cp, tokens.red, "critical point", -10);
@@ -397,10 +409,12 @@ function draw(
     yOf(Math.pow(10, frame.logPMin + 0.5)),
   );
   ctx.fillStyle = hexToRgba(tokens.purple, 0.85);
+  // Sits at the same height as SOLID/LIQUID rather than up near the top, where
+  // the melting-line inset lives.
   ctx.fillText(
     "SUPERCRIT.",
     (xOf(cp.tempK) + gx1) / 2,
-    yOf(Math.pow(10, frame.logPMax - 0.5)),
+    yOf(Math.pow(10, midLogSolid)),
   );
 
   // ── State marker ─────────────────────────────────────────────────────────
@@ -425,7 +439,7 @@ function draw(
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  drawMeltingInset(ctx, tokens, model, gx1, gy0, W);
+  drawMeltingInset(ctx, tokens, model, gx1, gy1, W);
 }
 
 /**
@@ -440,13 +454,16 @@ function drawMeltingInset(
   tokens: SceneTokens,
   model: SubstanceModel,
   gx1: number,
-  gy0: number,
+  gy1: number,
   W: number,
 ) {
   const iw = Math.min(132, W * 0.24);
   const ih = 92;
+  // Bottom-right: the deep-vapour corner is the only large empty area, and it
+  // keeps the panel clear of the critical point, which sits high and to the
+  // right on both substances' diagrams.
   const ix = gx1 - iw - 6;
-  const iy = gy0 + 6;
+  const iy = gy1 - ih - 6;
 
   ctx.save();
   ctx.fillStyle = hexToRgba(tokens.bg, 0.92);

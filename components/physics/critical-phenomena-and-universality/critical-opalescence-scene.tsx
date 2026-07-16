@@ -43,12 +43,16 @@ import { createRng } from "@/lib/physics/thermodynamics/random";
 const GW = 88; // fluctuation grid, cells across
 const GH = 116; // cells down (the cell is portrait)
 const TC_CO2 = 304.13;
+/** Octaves of the fluctuation spectrum: blob sizes 2, 4, 8, 16, 32, 64 cells. */
+const OCTAVES = 6;
 
 export function CriticalOpalescenceScene() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const gridRef = useRef<HTMLCanvasElement | null>(null);
-  const fieldRef = useRef<Float32Array>(new Float32Array(GW * GH));
+  const fieldRef = useRef<Float32Array>(new Float32Array(GW * GH)); // white-noise source
+  const workRef = useRef<Float32Array>(new Float32Array(GW * GH)); // per-octave buffer
+  const outRef = useRef<Float32Array>(new Float32Array(GW * GH)); // synthesised field
   const scratchRef = useRef<Float32Array>(new Float32Array(GW * GH));
   const rngRef = useRef(createRng(20_240_623));
   const tokens = useSceneTokens();
@@ -78,8 +82,15 @@ export function CriticalOpalescenceScene() {
     const loop = () => {
       const t = trRef.current - 1; // reduced temperature
       const xi = correlationCells(t);
-      stepField(fieldRef.current, scratchRef.current, rngRef.current, xi);
-      draw(ctx, tokens, gridRef.current!, fieldRef.current, trRef.current, xi, width, height);
+      stepField(
+        fieldRef.current,
+        workRef.current,
+        outRef.current,
+        scratchRef.current,
+        rngRef.current,
+        xi,
+      );
+      draw(ctx, tokens, gridRef.current!, outRef.current, trRef.current, xi, width, height);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -132,46 +143,103 @@ function correlationCells(t: number): number {
 /**
  * Advance the density-fluctuation field one frame.
  *
- * Relax toward a fresh white-noise draw at rate `relax`, then blur to a blob
- * size of ξ. The relaxation rate falls as ξ grows, which reproduces critical
- * slowing down: near T_c the pattern crawls.
+ * The key physical point is that critical fluctuations are **scale-free**: near
+ * T_c the fluid is not mottled at one characteristic blob size, it is mottled at
+ * *every* size up to ξ simultaneously. So the field is synthesised as a sum of
+ * octaves — successive blurs of one relaxing white-noise source, each octave
+ * carrying a blob size s = 2^j — weighted by the Ornstein–Zernike spectrum
+ * S(k) = 1/(k² + ξ⁻²).
+ *
+ * The variance an octave contributes in 2D goes as S(k)·k², so its amplitude is
+ *
+ *     a(s) = kξ / √(1 + k²ξ²),   k = 1/s
+ *
+ * which is the whole behaviour in one line. For s ≪ ξ it is 1: small blobs are
+ * always there. For s ≫ ξ it falls off as ξ/s: the correlation length is the
+ * ceiling on how big a blob can get. Push ξ up and octave after octave joins in
+ * with equal weight — structure at every scale at once, which is what makes the
+ * cell scatter every wavelength and glow white.
+ *
+ * Each octave is renormalised to unit RMS before weighting, because blurring
+ * destroys variance; without that the spectrum above would be multiplied by an
+ * accidental one, and the fluctuations would appear to die exactly where they
+ * take over. The relaxation rate falls with ξ, giving critical slowing down.
  */
 function stepField(
   field: Float32Array,
+  work: Float32Array,
+  out: Float32Array,
   scratch: Float32Array,
   rng: () => number,
   xi: number,
 ): void {
-  const relax = Math.max(0.012, 0.5 / (1 + xi * xi * 0.12));
+  const relax = Math.max(0.015, 0.5 / (1 + xi * xi * 0.1));
   for (let i = 0; i < field.length; i++) {
     field[i] += relax * (rng() * 2 - 1 - field[i]);
   }
-  const radius = Math.max(1, Math.round(xi));
-  boxBlur(field, scratch, radius);
+
+  work.set(field);
+  out.fill(0);
+  let radius = 1;
+  for (let j = 0; j < OCTAVES; j++) {
+    boxBlur(work, scratch, radius);
+    normalize(work, 1);
+    const s = 2 * radius; // blob size carried by this octave, in cells
+    const k = 1 / s;
+    const kx = k * xi;
+    const amp = kx / Math.sqrt(1 + kx * kx); // Ornstein–Zernike weight
+    for (let i = 0; i < out.length; i++) out[i] += work[i] * amp;
+    radius *= 2;
+  }
+  normalize(out, 0.5);
 }
 
-/** Separable box blur over the GW×GH grid, in place via `scratch`. */
+/** Rescale a field to a target RMS about zero mean. */
+function normalize(field: Float32Array, targetRms: number): void {
+  let sum = 0;
+  for (let i = 0; i < field.length; i++) sum += field[i];
+  const mean = sum / field.length;
+  let sq = 0;
+  for (let i = 0; i < field.length; i++) {
+    const d = field[i] - mean;
+    sq += d * d;
+  }
+  const rms = Math.sqrt(sq / field.length);
+  if (rms < 1e-6) return; // degenerate — leave it alone
+  const k = targetRms / rms;
+  for (let i = 0; i < field.length; i++) field[i] = (field[i] - mean) * k;
+}
+
+/**
+ * Separable box blur over the GW×GH grid, in place via `scratch`.
+ *
+ * Uses a sliding running sum, so the cost is O(cells) regardless of radius —
+ * which is what makes six octaves affordable every frame even at radius 32.
+ * Edges clamp.
+ */
 function boxBlur(field: Float32Array, scratch: Float32Array, radius: number): void {
   const norm = 1 / (2 * radius + 1);
+
   // horizontal
   for (let y = 0; y < GH; y++) {
     const row = y * GW;
+    let sum = 0;
+    for (let k = -radius; k <= radius; k++) sum += field[row + clampIdx(k, GW)];
     for (let x = 0; x < GW; x++) {
-      let sum = 0;
-      for (let k = -radius; k <= radius; k++) {
-        sum += field[row + clampIdx(x + k, GW)];
-      }
       scratch[row + x] = sum * norm;
+      sum -= field[row + clampIdx(x - radius, GW)];
+      sum += field[row + clampIdx(x + radius + 1, GW)];
     }
   }
+
   // vertical
   for (let x = 0; x < GW; x++) {
+    let sum = 0;
+    for (let k = -radius; k <= radius; k++) sum += scratch[clampIdx(k, GH) * GW + x];
     for (let y = 0; y < GH; y++) {
-      let sum = 0;
-      for (let k = -radius; k <= radius; k++) {
-        sum += scratch[clampIdx(y + k, GH) * GW + x];
-      }
       field[y * GW + x] = sum * norm;
+      sum -= scratch[clampIdx(y - radius, GH) * GW + x];
+      sum += scratch[clampIdx(y + radius + 1, GH) * GW + x];
     }
   }
 }
@@ -192,6 +260,10 @@ function draw(
 ) {
   ctx.fillStyle = tokens.bg;
   ctx.fillRect(0, 0, W, H);
+  // drawSectionTitle inherits the context's alignment, which the previous
+  // frame left in an arbitrary state — pin it before drawing.
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
   drawSectionTitle(
     ctx,
     16,
