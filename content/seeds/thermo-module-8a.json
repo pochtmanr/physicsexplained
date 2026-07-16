@@ -85,6 +85,89 @@
         { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" },
         { "branchSlug": "thermodynamics", "topicSlug": "phase-changes-and-latent-heat" }
       ]
+    },
+    {
+      "slug": "cryogenics",
+      "title": "Cryogenics",
+      "subtitle": "The science of the very cold — and of the machines without which there is nothing to study.",
+      "category": "concept",
+      "definition": [
+        "Cryogenics is the production and study of temperatures below roughly 120 K, the point beneath which the permanent gases liquefy. The conventional boundary is not arbitrary: it is set by the normal boiling points of methane (112 K), oxygen (90 K), nitrogen (77 K), hydrogen (20 K), and helium (4.2 K), which are both the milestones of the field's history and the working fluids of its apparatus. Below 1 K the gases are exhausted and the discipline changes character entirely, moving to magnetic and optical techniques.",
+        "Cryogenics is unusual among sciences in that its instruments and its subject matter are the same thing. There is no cold to study until someone has built a machine to make it, and each generation of machine has revealed physics nobody predicted: superconductivity at 4.2 K (Kamerlingh Onnes, 1911), superfluidity in helium below 2.17 K (Kapitsa, Allen, and Misener, 1938), and Bose–Einstein condensation at 170 nK (Cornell and Wieman, 1995). In each case the discovery followed the refrigerator rather than the other way round — the pattern Onnes's motto Door meten tot weten, 'through measurement to knowledge', was meant to describe.",
+        "The field rests on three inventions. The Dewar flask (1892) makes a cold thing storable by removing conduction and convection with a vacuum and radiation with a silvered wall. The counter-current heat exchanger lets a liquefier bootstrap itself, using its own cold outgoing stream to pre-cool the incoming one. And the Joule–Thomson throttle converts pressure into cold — but only below a gas's inversion temperature, which is why the cascade of successive cryogens was compulsory rather than merely convenient. Modern cryogenics is infrastructure: MRI magnets, the LHC, infrared astronomy, liquefied natural gas, and the dilution refrigerators under every superconducting quantum computer."
+      ],
+      "history": "The permanent gases resisted liquefaction until Andrews's 1869 discovery of the critical temperature explained why: above it, no pressure liquefies anything. The problem was cold, not pressure. Cailletet and Pictet made a mist of liquid oxygen in 1877, Wróblewski and Olszewski collected stable liquid oxygen and nitrogen in Kraków in 1883, Dewar liquefied hydrogen in 1898, and Kamerlingh Onnes took the last gas — helium — on 10 July 1908 in Leiden. Each rung required the previous cryogen as a pre-coolant. The record has since fallen to about 5 × 10⁻¹⁰ K, eleven orders of magnitude below Cailletet's oxygen, and absolute zero remains exactly as unreachable as it was in 1877.",
+      "relatedPhysicists": ["heike-kamerlingh-onnes", "james-dewar"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" }
+      ]
+    },
+    {
+      "slug": "joule-thomson-effect",
+      "title": "Joule–Thomson effect",
+      "subtitle": "Squeeze a gas through a plug and it changes temperature — but only cools if it is already cold enough.",
+      "category": "phenomenon",
+      "definition": [
+        "The Joule–Thomson (or Joule–Kelvin) effect is the temperature change of a real gas forced through a porous plug or throttle from high to low pressure with no work extracted and no heat exchanged. The process conserves enthalpy, and the figure of merit is the Joule–Thomson coefficient μ_JT = (∂T/∂P)_H. Since the pressure always falls across the plug, a positive μ_JT means the gas cools and a negative one means it warms.",
+        "The effect exists only because gases are not ideal. An ideal gas throttled this way emerges at exactly the same temperature: its enthalpy depends on temperature alone, and the enthalpy has not changed. For a van der Waals gas, μ_JT ≈ (2a/RT − b)/C_p — a tug-of-war between molecular attraction (the a term), which cools the expanding gas because molecules must climb out of each other's attractive wells at the expense of kinetic energy, and molecular volume (the b term), which does the reverse. Because a enters divided by T, attraction wins when the gas is cold and loses when it is hot.",
+        "The temperature at which they cancel, T_inv = 2a/(Rb), is the inversion temperature, and it dictated the entire history of liquefaction. Air's is around 600 K, so Linde could throttle room-temperature air directly and build an industry on it. Hydrogen's is about 205 K and helium's about 45 K — both below room temperature — so throttling them warm merely heats them. Each had to be pre-cooled below its own inversion point by the previous cryogen in the cascade before its throttle would work at all. The same throttling appears, unglamorously, as the capillary tube in every domestic refrigerator."
+      ],
+      "history": "James Prescott Joule and William Thomson (Lord Kelvin) performed the porous-plug experiments between 1852 and 1862, refining Joule's earlier free-expansion work, which had been too insensitive to detect the effect. Carl von Linde and William Hampson independently turned it into industrial air liquefaction in 1895 by adding a counter-current heat exchanger, which lets the apparatus bootstrap itself to cryogenic temperatures. James Dewar used it, with pre-cooling, for hydrogen in 1898, and Kamerlingh Onnes for helium in 1908.",
+      "relatedPhysicists": ["james-prescott-joule", "james-dewar"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" },
+        { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" }
+      ]
+    },
+    {
+      "slug": "dewar-flask",
+      "title": "Dewar flask",
+      "subtitle": "The double-walled vacuum vessel that made cryogenics a science — and your thermos.",
+      "category": "instrument",
+      "definition": [
+        "A Dewar flask is a double-walled vessel with the space between the walls evacuated and the facing surfaces silvered. It defeats all three modes of heat transfer at once. The vacuum removes conduction and convection, because there is no medium between the walls to carry heat across. The silvering reflects thermal radiation back, leaving only the small conduction path through the neck. A liquefied gas can therefore sit in an open-topped Dewar on a laboratory bench for hours, boiling away slowly enough to be worked with.",
+        "This turned cryogenics from a stunt into a science. Before the flask, a liquefied permanent gas was a fleeting mist to be photographed and lost; afterwards it was a material that could be stored, poured, measured, and used as a bath in which to run other experiments. Kamerlingh Onnes's sixteen-hour helium liquefaction of 1908 would have been impossible without it — the liquid-hydrogen pre-coolant would have evaporated long before the run finished. Every subsequent cryogenic technique presupposes it.",
+        "The design is unchanged in principle in the vacuum flask sold for carrying coffee, and scaled versions hold the liquid helium in MRI magnets and the liquefied natural gas in tankers. Its one weakness is the neck, which must physically connect the walls and therefore conducts; research Dewars minimise it with long, thin, low-conductivity necks, and often nest one Dewar inside another so that the outer bath shields the inner one."
+      ],
+      "history": "James Dewar built the first vacuum flask at the Royal Institution in 1892 and used it to hold the liquid hydrogen he first produced in 1898. He never patented it. In 1904 the German firm Thermos GmbH commercialised the design; Dewar sued and lost, the court finding that he had published freely and could claim no priority. The flask in a schoolbag today is his invention, made by a company in which he never held a share, and he was reportedly not gracious about the outcome.",
+      "relatedPhysicists": ["james-dewar", "heike-kamerlingh-onnes"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" }
+      ]
+    },
+    {
+      "slug": "adiabatic-demagnetisation",
+      "title": "Adiabatic demagnetisation",
+      "subtitle": "Cooling with disorder: turn a magnet down and the spins take their entropy back out of the temperature.",
+      "category": "concept",
+      "definition": [
+        "Adiabatic demagnetisation, or magnetic refrigeration, cools a paramagnetic salt by exploiting the entropy of its spins. The key fact is that the spin entropy depends on the applied field B and the temperature T only through their ratio: S/R = ln(2 cosh x) − x tanh x with x = μB/(k_B T). At small x thermal jostling wins and the spins are disordered, carrying R ln 2 per mole — one bit each. At large x the field wins, the spins align, and the entropy falls toward zero.",
+        "The cycle has three steps. First, magnetise isothermally: with the salt still touching a pumped-helium bath near 1 K, switch on a strong field; the spins align, their entropy drops, and the difference leaves as heat into the bath, with no change in temperature. Second, decouple: break the thermal link, so that entropy now has nowhere to go. Third, demagnetise adiabatically: turn the field down at constant entropy. Since S depends only on B/T, holding S fixed holds B/T fixed, so T_f = T_i · B_f/B_i — the temperature falls in exactly the proportion the field does. The spins re-randomise, and the entropy they reclaim is paid for out of the lattice vibrations.",
+        "Setting B_f = 0 in that formula appears to deliver absolute zero in a single step, and it is the cleanest illustration of why the third law is needed. No sample sits in zero field: each spin feels the residual dipole field of its neighbours, a small b_res that no external coil cancels. The honest result, T_f = T_i √(B_f² + b_res²)/√(B_i² + b_res²), is bounded strictly above zero however far the magnet is turned down. Repeating the cycle from the new floor yields a smaller drop, and then a smaller one — a staircase with infinitely many steps converging on a temperature that is not zero."
+      ],
+      "history": "Peter Debye proposed the method in 1926 and William Giauque independently in 1927. Giauque built it at Berkeley and reached 0.25 K in 1933, breaking a decade-long deadlock: evaporative cooling of liquid helium had stalled near 0.83 K when the vapour pressure collapsed and there was nothing left to pump away. He was awarded the 1949 Nobel Prize in Chemistry. Successive demagnetisation stages later reached the millikelvin range, and nuclear demagnetisation — using the far smaller nuclear moments — reaches microkelvin. The technique was largely superseded for continuous operation by the ³He/⁴He dilution refrigerator in the 1960s, but survives in space missions, where it needs no gravity and no pumped liquids.",
+      "relatedPhysicists": ["william-giauque", "peter-debye"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-third-law" }
+      ]
+    },
+    {
+      "slug": "laser-cooling",
+      "title": "Laser cooling",
+      "subtitle": "Cooling atoms by shining light on them — down to a millionth of a degree.",
+      "category": "concept",
+      "definition": [
+        "Laser cooling slows atoms using the momentum carried by photons. Tune a laser slightly below an atomic resonance and aim beams from all six directions. An atom moving toward a beam sees that light Doppler-shifted up into resonance and absorbs a photon, taking a momentum kick that opposes its motion; an atom moving away sees the light shifted further out of resonance and absorbs nothing. Every atom is therefore preferentially slowed whichever way it moves, producing a viscous 'optical molasses' made entirely of light. Absorption is directional but re-emission is random, so the recoils from emission average to zero and only the slowing survives.",
+        "Doppler cooling alone has a floor set by that random re-emission — the Doppler limit, a few hundred microkelvin for typical alkalis. Sub-Doppler mechanisms, notably the Sisyphus cooling identified by Cohen-Tannoudji's group when experiments inexplicably beat the limit, reach a few microkelvin. Going lower means abandoning light: atoms are transferred to a magnetic or optical trap and cooled evaporatively, letting the most energetic atoms escape exactly as a cup of tea cools, which reaches nanokelvin and below and produces Bose–Einstein condensates.",
+        "Laser cooling appears to violate the second law — an ordered light field is imposing order on a gas — but the books balance. The incoming beams are near-monochromatic and directional, a very low-entropy resource; the photons scattered out leave in random directions across a broader spectrum, carrying the entropy away with them. What the laser supplies is free energy, and the cooling spends it. Beyond cold itself, the technique underpins atomic fountain clocks, atom interferometers, and neutral-atom quantum computing."
+      ],
+      "history": "Hänsch and Schawlow proposed Doppler cooling of neutral atoms in 1975, and Wineland and Dehmelt proposed the ion analogue the same year. William Phillips slowed a sodium beam with the Zeeman slower in 1982 and later found that optical molasses was reaching temperatures below the Doppler limit, which theory said was impossible; Claude Cohen-Tannoudji explained it with the Sisyphus mechanism, and Steven Chu's group at Bell Labs demonstrated molasses and the optical trap. The three shared the 1997 Nobel Prize in Physics. Their cold atoms became the raw material for the first Bose–Einstein condensate in 1995.",
+      "relatedPhysicists": ["steven-chu", "claude-cohen-tannoudji", "william-phillips"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" },
+        { "branchSlug": "thermodynamics", "topicSlug": "bose-einstein-condensation" }
+      ]
     }
   ],
   "physicists": [
@@ -195,6 +278,150 @@
       ],
       "relatedTopics": [
         { "branchSlug": "thermodynamics", "topicSlug": "refrigerators-and-heat-pumps" }
+      ]
+    },
+    {
+      "slug": "james-dewar",
+      "name": "James Dewar",
+      "subtitle": "Liquefied hydrogen, invented the vacuum flask, and lost it in court.",
+      "born": "1842",
+      "died": "1923",
+      "nationality": "Scottish",
+      "bio": [
+        "James Dewar was born in Kincardine-on-Forth on 20 September 1842, the youngest of six sons of a vintner. At ten he fell through the ice of the village pond and spent two years recovering from rheumatic fever; during the convalescence a local joiner taught him to make fiddles, and Dewar credited that work with the manual dexterity that later made him a formidable experimentalist. He studied at Edinburgh under Lyon Playfair, and in 1877 took the Jacksonian Professorship at Cambridge and the Fullerian Professorship at the Royal Institution in London, where he stayed for forty-six years.",
+        "His central obsession was cold. He built a research programme aimed at the last unliquefied gases and, in 1892, produced the invention that made the whole field possible: a double-walled glass vessel with the space between the walls evacuated and both facing surfaces silvered. The vacuum defeats conduction and convection; the silver reflects radiation. A cryogenic liquid could now be stored and worked with rather than merely glimpsed. Every technique in cryogenics since presupposes the Dewar flask.",
+        "In 1898 he liquefied hydrogen at 20 K, and in 1899 froze it solid at 14 K — the coldest temperature reached by anyone to that point. Hydrogen warms rather than cools on Joule–Thomson throttling at room temperature, so he had to pre-cool it below its 205 K inversion temperature with liquid air first, then throttle it in a regenerative cycle and catch the product in his own flasks. He tried for helium next and was beaten to it in 1908 by Kamerlingh Onnes in Leiden, partly for want of a supply of helium gas, of which Britain then had almost none.",
+        "He never patented the vacuum flask. When the German firm Thermos GmbH commercialised it in 1904, Dewar sued and lost: he had published the design freely and could claim no priority. He was, by all accounts, permanently embittered, and he was already difficult — he feuded with Ramsay over the noble gases and with Liveing's successors over spectroscopy, and he refused to allow women in his laboratory. He was knighted in 1904 and died in London on 27 March 1923, still holding his Royal Institution chair. His flask is in every schoolbag in the world."
+      ],
+      "contributions": [
+        "Invented the vacuum (Dewar) flask in 1892, making the storage of cryogenic liquids — and therefore practical cryogenics — possible",
+        "First to liquefy hydrogen (1898, 20 K) and to solidify it (1899, 14 K), holding the low-temperature record until Onnes's helium in 1908",
+        "Co-invented cordite with Frederick Abel (1889), the smokeless propellant used by the British forces for a century",
+        "Extensive spectroscopic work with George Liveing, and early studies of the electrical and magnetic properties of matter at low temperature"
+      ],
+      "majorWorks": [
+        "Collected Papers of Sir James Dewar (1927, posthumous, 2 vols.)",
+        "Preliminary note on the liquefaction of hydrogen and helium, Proceedings of the Royal Society (1898)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" }
+      ]
+    },
+    {
+      "slug": "william-giauque",
+      "name": "William Giauque",
+      "subtitle": "Broke the millikelvin barrier by cooling with disorder — and found the third law had a loophole.",
+      "born": "1895",
+      "died": "1982",
+      "nationality": "Canadian-American",
+      "bio": [
+        "William Francis Giauque was born in Niagara Falls, Ontario, on 12 May 1895, to American parents. His father died when he was in his teens and he left school to work at the Hooker Electrochemical Company in Niagara Falls, New York, intending to become an engineer; the two years he spent in its laboratory redirected him to chemistry. He entered the University of California, Berkeley, in 1916, took his doctorate there in 1922 under George Ernest Gibson, and never left — he taught at Berkeley for the rest of his life.",
+        "Giauque's subject was the third law of thermodynamics, and specifically its verification. Nernst's heat theorem asserts that entropy tends to a constant as T → 0, and Planck sharpened it to zero for a perfect crystal, but these were claims about a limit nobody could reach. Giauque's programme was to measure low-temperature heat capacities precisely enough to integrate S = ∫ C/T dT up from near zero and compare the answer with the spectroscopic entropy calculated from statistical mechanics. Where the two disagreed, something interesting was happening.",
+        "They disagreed, informatively. Giauque and Herrick Johnston's analysis of the entropy of oxygen led them in 1929 to discover the isotopes ¹⁷O and ¹⁸O — found in a thermodynamic discrepancy rather than a mass spectrometer, and forcing a revision of the atomic-weight scale. Other discrepancies turned out to be residual entropy: substances like CO and ice whose ground states are not unique, frozen into disorder as they cool, and which therefore keep a stubborn entropy at T → 0 in apparent defiance of Planck's statement.",
+        "To reach the temperatures the programme demanded, Giauque proposed in 1927 — independently of Debye's 1926 suggestion — cooling by adiabatic demagnetisation of a paramagnetic salt, and in 1933 built the apparatus and reached 0.25 K on the first run. It broke a deadlock that had held since Onnes stalled near 0.83 K a decade earlier, and it opened the millikelvin range. He received the 1949 Nobel Prize in Chemistry. He died in Berkeley on 28 March 1982."
+      ],
+      "contributions": [
+        "Proposed (1927) and first demonstrated (1933) adiabatic demagnetisation, reaching 0.25 K and opening the sub-kelvin range",
+        "Established the experimental basis of the third law of thermodynamics through precise low-temperature heat-capacity measurements",
+        "Discovered the oxygen isotopes ¹⁷O and ¹⁸O with Herrick Johnston (1929), from a discrepancy between calorimetric and spectroscopic entropies",
+        "Identified and explained residual entropy in substances with degenerate ground states, such as carbon monoxide",
+        "Awarded the 1949 Nobel Prize in Chemistry for his contributions to chemical thermodynamics, particularly the behaviour of substances at extremely low temperatures"
+      ],
+      "majorWorks": [
+        "A thermodynamic treatment of certain magnetic effects: a proposed method of producing temperatures considerably below 1° absolute, Journal of the American Chemical Society 49, 1864 (1927)",
+        "Attainment of temperatures below 1° absolute by demagnetization of Gd₂(SO₄)₃·8H₂O, Physical Review 43, 768 (1933), with D. P. MacDougall",
+        "An isotope of oxygen, mass 18, Nature 123, 318 (1929), with H. L. Johnston"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-third-law" }
+      ]
+    },
+    {
+      "slug": "steven-chu",
+      "name": "Steven Chu",
+      "subtitle": "Trapped atoms with light, then ran the US Department of Energy.",
+      "born": "1948",
+      "died": "—",
+      "nationality": "American",
+      "bio": [
+        "Steven Chu was born in St. Louis, Missouri, on 28 February 1948, to Chinese immigrant parents in a family of formidable academic achievement — he has described himself as the family's academic underachiever for taking only a Berkeley doctorate. He studied at Rochester and took his PhD at Berkeley in 1976, then joined Bell Laboratories in 1978, where he spent the most productive decade of his research life.",
+        "At Bell Labs in the mid-1980s, Chu's group built the first optical molasses: six laser beams, tuned just below an atomic resonance, arranged so that a sodium atom moving in any direction sees the light it approaches Doppler-shifted into resonance and is preferentially slowed. The atoms behaved as though immersed in a viscous fluid made of light, and cooled to around 240 microkelvin. In 1986 he added the optical dipole trap — the 'optical tweezers' — holding the cold atoms in place with a focused beam, a technique that later escaped physics entirely and became a standard tool in biology for manipulating single cells and molecules.",
+        "Chu moved to Stanford in 1987 and to a joint Berkeley/Lawrence Berkeley National Laboratory position, later directing the national laboratory. He shared the 1997 Nobel Prize in Physics with Claude Cohen-Tannoudji and William Phillips for the development of methods to cool and trap atoms with laser light. The cold atoms their techniques produced became the raw material for Bose–Einstein condensation, atomic fountain clocks, and atom interferometry.",
+        "In 2009 he became US Secretary of Energy under President Obama — the first working scientist and the first Nobel laureate to hold a US cabinet post — serving until 2013 and pushing hard on renewable energy and efficiency. He famously took personal charge of the technical response to the Deepwater Horizon blowout in 2010, including insisting on gamma-ray imaging of the failed blowout preventer. He returned to Stanford afterwards and has continued to work on both biophysics and climate."
+      ],
+      "contributions": [
+        "Built the first optical molasses (1985), cooling neutral atoms to ~240 µK with six counter-propagating laser beams",
+        "Developed the optical dipole trap and optical tweezers (1986), now a standard tool in molecular biology as well as atomic physics",
+        "Shared the 1997 Nobel Prize in Physics with Cohen-Tannoudji and Phillips for laser cooling and trapping",
+        "Pioneered atom interferometry for precision measurement of gravity and fundamental constants",
+        "Served as US Secretary of Energy (2009–2013), the first scientist to hold the post"
+      ],
+      "majorWorks": [
+        "Three-dimensional viscous confinement and cooling of atoms by resonance radiation pressure, Physical Review Letters 55, 48 (1985)",
+        "Experimental observation of optically trapped atoms, Physical Review Letters 57, 314 (1986)",
+        "The Manipulation of Neutral Particles, Nobel Lecture (1997)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" }
+      ]
+    },
+    {
+      "slug": "claude-cohen-tannoudji",
+      "name": "Claude Cohen-Tannoudji",
+      "subtitle": "Explained why laser cooling worked better than it was allowed to.",
+      "born": "1933",
+      "died": "—",
+      "nationality": "French",
+      "bio": [
+        "Claude Cohen-Tannoudji was born in Constantine, Algeria, on 1 April 1933, into a Sephardic Jewish family whose name records their origins in Tangier and Tunisia. The family survived the Vichy years in Algeria, where he was expelled from school under the antisemitic laws, and he came to Paris in 1953 to study at the École Normale Supérieure. There he attended Alfred Kastler's lectures, took his doctorate under Kastler and Jean Brossel, and stayed within their optical-pumping tradition — the French school that had been manipulating atoms with light since well before lasers existed.",
+        "He is known to every physics student for a second reason: the textbook. Quantum Mechanics, written with Bernard Diu and Franck Laloë and published in 1973, is two enormous volumes that have taught the subject to generations, and his later Atom-Photon Interactions with Jacques Dupont-Roc and Gilbert Grynberg did the same for quantum optics. He held the chair of atomic and molecular physics at the Collège de France from 1973.",
+        "His decisive contribution was theoretical. When William Phillips measured the temperature of optical molasses in 1988, he found it far below the Doppler limit — the floor that theory said random photon re-emission imposed. The result was, on the accepted theory, impossible. Cohen-Tannoudji and Jean Dalibard worked out the mechanism: in the polarisation gradients of the interfering beams, an atom repeatedly climbs a potential hill, is optically pumped to a different sublevel at the top, and must climb again, losing kinetic energy each time. They named it Sisyphus cooling, and it explained an entire order of magnitude of unexpected cold.",
+        "He shared the 1997 Nobel Prize in Physics with Steven Chu and William Phillips. His group went further still, developing velocity-selective coherent population trapping, which parks atoms in a dark state that cannot absorb light and pushes below even the single-photon recoil limit — into nanokelvin. He remains emeritus at the ENS and the Collège de France."
+      ],
+      "contributions": [
+        "Explained sub-Doppler cooling via the Sisyphus mechanism with Jean Dalibard (1989), accounting for temperatures an order of magnitude below the theoretical Doppler limit",
+        "Developed velocity-selective coherent population trapping, cooling below the single-photon recoil limit",
+        "Developed the dressed-atom formalism for atom–light interaction, now standard in quantum optics",
+        "Shared the 1997 Nobel Prize in Physics with Chu and Phillips",
+        "Wrote the standard graduate texts Quantum Mechanics (1973) and Atom-Photon Interactions (1992)"
+      ],
+      "majorWorks": [
+        "Quantum Mechanics (1973), with B. Diu and F. Laloë",
+        "Laser cooling below the Doppler limit by polarization gradients: simple theoretical models, Journal of the Optical Society of America B 6, 2023 (1989), with J. Dalibard",
+        "Atom-Photon Interactions: Basic Processes and Applications (1992), with J. Dupont-Roc and G. Grynberg"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" }
+      ]
+    },
+    {
+      "slug": "william-phillips",
+      "name": "William Phillips",
+      "subtitle": "Slowed an atomic beam to a standstill, then measured a temperature that could not exist.",
+      "born": "1948",
+      "died": "—",
+      "nationality": "American",
+      "bio": [
+        "William Daniel Phillips was born in Wilkes-Barre, Pennsylvania, on 5 November 1948, to two social workers, and has described a childhood laboratory in the family basement of the standard hazardous kind. He studied at Juniata College and took his doctorate at MIT in 1976 under Daniel Kleppner, measuring the magnetic moment of the proton in water. In 1978 he joined the National Bureau of Standards — now NIST — in Gaithersburg, Maryland, and has stayed there for his whole career, an unusually long tenure at a single government laboratory for a Nobel laureate.",
+        "His first major contribution was the Zeeman slower (1982), a device of great practical importance. A laser can slow an atomic beam by radiation pressure, but as the atoms slow they Doppler-shift out of resonance and stop absorbing. Phillips's answer was a tapered magnetic field along the beam path that Zeeman-shifts the atomic levels by exactly the amount needed to keep the atoms in resonance the whole way down. Sodium atoms could now be brought from a thermal beam to a near standstill, and the Zeeman slower is still standard equipment in cold-atom laboratories.",
+        "His second was an accident of good metrology. In 1988 Phillips's group measured the temperature of optical molasses carefully, using a time-of-flight method, and found about 40 µK where the Doppler theory predicted a floor of 240 µK. The atoms were six times colder than they were allowed to be. Rather than dismiss the result he pressed it, and it triggered the theoretical work by Cohen-Tannoudji and Dalibard that produced the Sisyphus mechanism — an example, often cited, of an experiment being trusted over a theory and being right.",
+        "Phillips shared the 1997 Nobel Prize in Physics with Chu and Cohen-Tannoudji. His group at NIST went on to work on atomic fountain clocks — which underpin the modern definition of the second — Bose–Einstein condensates, optical lattices, and quantum information. He is a noted and enthusiastic public lecturer, and a devout Methodist who has spoken often about seeing no conflict between his science and his faith."
+      ],
+      "contributions": [
+        "Invented the Zeeman slower (1982), compensating the Doppler shift with a tapered magnetic field to bring an atomic beam to rest — still standard cold-atom equipment",
+        "Measured optical-molasses temperatures far below the Doppler limit (1988), the anomaly that led directly to the discovery of Sisyphus cooling",
+        "Developed the magneto-optical trap and magnetic trapping techniques for neutral atoms",
+        "Shared the 1997 Nobel Prize in Physics with Chu and Cohen-Tannoudji",
+        "Applied laser-cooled atoms to atomic fountain clocks, which realise the SI second"
+      ],
+      "majorWorks": [
+        "Laser deceleration of an atomic beam, Physical Review Letters 48, 596 (1982), with H. Metcalf",
+        "Optical molasses and multilevel atoms: experiment, Journal of the Optical Society of America B 6, 2072 (1989)",
+        "Laser Cooling and Trapping of Neutral Atoms, Nobel Lecture (1997)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" }
       ]
     }
   ]

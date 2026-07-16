@@ -4613,6 +4613,51 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
     ],
   },
+  {
+    slug: "cryogenics",
+    category: "concept",
+    visualization: "CoolingTimelineScene",
+    relatedPhysicists: ["heike-kamerlingh-onnes", "james-dewar"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "joule-thomson-effect",
+    category: "phenomenon",
+    relatedPhysicists: ["james-prescott-joule", "james-dewar"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+    ],
+  },
+  {
+    slug: "dewar-flask",
+    category: "instrument",
+    relatedPhysicists: ["james-dewar", "heike-kamerlingh-onnes"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "adiabatic-demagnetisation",
+    category: "concept",
+    visualization: "AdiabaticDemagnetisationScene",
+    relatedPhysicists: ["william-giauque", "peter-debye"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+    ],
+  },
+  {
+    slug: "laser-cooling",
+    category: "concept",
+    relatedPhysicists: ["steven-chu", "claude-cohen-tannoudji", "william-phillips"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+    ],
+  },
 ];
 
 export function getTerm(slug: string): GlossaryTerm | undefined {

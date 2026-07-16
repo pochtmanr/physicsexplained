@@ -1860,6 +1860,52 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
     ],
   },
+  {
+    slug: "james-dewar",
+    born: "1842",
+    died: "1923",
+    nationality: "Scottish",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "william-giauque",
+    born: "1895",
+    died: "1982",
+    nationality: "Canadian-American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+    ],
+  },
+  {
+    slug: "steven-chu",
+    born: "1948",
+    died: "—",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "claude-cohen-tannoudji",
+    born: "1933",
+    died: "—",
+    nationality: "French",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "william-phillips",
+    born: "1948",
+    died: "—",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
 ];
 
 export function getPhysicist(slug: string): Physicist | undefined {
