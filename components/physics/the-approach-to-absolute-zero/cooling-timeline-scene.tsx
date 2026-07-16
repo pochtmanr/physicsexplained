@@ -15,8 +15,12 @@ import {
 import {
   CMB_TEMPERATURE,
   COLD_MILESTONES,
+  recordEnvelope,
   type ColdMilestone,
 } from "@/lib/physics/thermodynamics/cooling";
+
+/** Which milestones actually set a record, and the envelope at each one. */
+const ENVELOPE = recordEnvelope();
 
 /**
  * FIG.26a — the coldest achieved temperature, 1877 → 2015.
@@ -107,6 +111,12 @@ export function CoolingTimelineScene() {
           <span className="text-[var(--color-cyan)]">{formatK(milestone.tK)}</span>
           <span className="text-[var(--color-fg-3)]">{milestone.year}</span>
           <span className="text-[var(--color-amber)]">{milestone.technique}</span>
+          {!ENVELOPE[selected].isRecord && (
+            <span className="text-[var(--color-fg-3)]">
+              — not a record; the coldest then stood at{" "}
+              {formatK(ENVELOPE[selected].envelopeK)}
+            </span>
+          )}
         </div>
         <p className="mt-2 leading-relaxed text-[var(--color-fg-2)]">
           {milestone.note}
@@ -130,7 +140,10 @@ interface Layout {
   plotX1: number;
   plotY0: number;
   plotY1: number;
+  /** Each milestone at its own temperature. */
   points: { x: number; y: number }[];
+  /** The running-minimum record line — monotonically descending. */
+  envelope: { x: number; y: number }[];
   ok: boolean;
 }
 
@@ -158,6 +171,10 @@ function computeLayout(W: number, H: number): Layout {
     plotY1,
     ok,
     points: COLD_MILESTONES.map((m) => ({ x: sx(m.year), y: sy(m.tK) })),
+    envelope: ENVELOPE.map((e) => ({
+      x: sx(e.milestone.year),
+      y: sy(e.envelopeK),
+    })),
   };
 }
 
@@ -255,16 +272,37 @@ function draw(
   ctx.fillText("T = 0 — never reached", plotX0 + 4, plotY1 - 3);
 
   // ── The descent ─────────────────────────────────────────────────────────
+  // The line is the record envelope, not a join-the-dots through every
+  // milestone: dilution refrigeration (1965) and laser cooling (1997) both run
+  // warmer than what came before, and connecting them directly would draw an
+  // upward tick that never happened. The record only ever went down.
   ctx.strokeStyle = hexToRgba(tokens.cyan, 0.55);
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  points.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+  layout.envelope.forEach((p, i) =>
+    i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y),
+  );
   ctx.stroke();
+
+  // Non-record milestones: a faint stem down to the envelope, so the point
+  // reads as "this happened here, but the record was already lower".
+  ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.6);
+  ctx.setLineDash([2, 3]);
+  ctx.lineWidth = 1;
+  ENVELOPE.forEach((e, i) => {
+    if (e.isRecord) return;
+    ctx.beginPath();
+    ctx.moveTo(points[i].x, points[i].y);
+    ctx.lineTo(layout.envelope[i].x, layout.envelope[i].y);
+    ctx.stroke();
+  });
+  ctx.setLineDash([]);
 
   // ── Milestone markers ───────────────────────────────────────────────────
   points.forEach((p, i) => {
     const m = COLD_MILESTONES[i];
     const active = i === selected;
+    const isRecord = ENVELOPE[i].isRecord;
 
     if (active) {
       const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 16);
@@ -277,23 +315,33 @@ function draw(
     }
 
     ctx.fillStyle = active ? tokens.cyan : tokens.bg;
-    ctx.strokeStyle = active ? tokens.cyan : tokens.textDim;
+    ctx.strokeStyle = active
+      ? tokens.cyan
+      : isRecord
+        ? tokens.textDim
+        : hexToRgba(tokens.textFaint, 0.9);
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.arc(p.x, p.y, active ? 5 : 3.2, 0, Math.PI * 2);
+    ctx.arc(p.x, p.y, active ? 5 : isRecord ? 3.2 : 2.4, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
-    // Label the selected point, and the endpoints for orientation.
-    if (active || i === 0 || i === COLD_MILESTONES.length - 1) {
+    // Label the selected point, plus the final one for orientation. The first
+    // point needs no label — it sits on the axis, which is already labelled.
+    if (active || i === COLD_MILESTONES.length - 1) {
       ctx.font = FONT_HUD_SMALL;
       ctx.fillStyle = active ? tokens.cyan : tokens.textFaint;
       const label = `${m.year}  ${formatK(m.tK)}`;
-      // Keep labels inside the frame near the right edge.
       const nearRight = p.x > plotX1 - 90;
       ctx.textAlign = nearRight ? "right" : "left";
-      ctx.textBaseline = "bottom";
-      ctx.fillText(label, p.x + (nearRight ? -8 : 8), p.y - 6);
+      // Flip the label below the marker when it would collide with the frame.
+      const nearTop = p.y - 6 < plotY0 + 10;
+      ctx.textBaseline = nearTop ? "top" : "bottom";
+      ctx.fillText(
+        label,
+        p.x + (nearRight ? -8 : 8),
+        p.y + (nearTop ? 6 : -6),
+      );
     }
   });
 

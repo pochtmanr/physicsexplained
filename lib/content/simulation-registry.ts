@@ -1803,6 +1803,12 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   AdiabaticDemagnetisationScene: lazyScene(() =>
     import("@/components/physics/the-approach-to-absolute-zero/adiabatic-demagnetisation-scene").then((m) => ({ default: m.AdiabaticDemagnetisationScene })),
   ),
+  ThirdLawEntropyScene: lazyScene(() =>
+    import("@/components/physics/the-third-law/third-law-entropy-scene").then((m) => ({ default: m.ThirdLawEntropyScene })),
+  ),
+  UnattainabilityScene: lazyScene(() =>
+    import("@/components/physics/the-third-law/unattainability-scene").then((m) => ({ default: m.UnattainabilityScene })),
+  ),
 };
 
 export type SimulationName = keyof typeof SIMULATION_REGISTRY;

@@ -46,7 +46,14 @@ const PAD = 16;
 const GAMMA = 5 / 3;
 const N_MOLES = 1;
 const V_START = 1e-3;
-const EXPANSION_RATIO = 2;
+/**
+ * Isothermal expansion ratio. Kept modest on purpose: a domestic fridge spans
+ * only T_c/T_h ≈ 255/298, so its adiabats stretch the volume by just ~26%. A
+ * large isothermal ratio would dwarf them and collapse the loop into an
+ * unreadable crescent. At ~1.4 all four legs are comparable and the cycle
+ * reads as the closed counter-clockwise loop it is.
+ */
+const EXPANSION_RATIO = 1.4;
 
 /** Semantic scene roles, branch-wide: hot = red, cold = cyan, work = amber. */
 function roles(tokens: SceneTokens) {
@@ -330,7 +337,12 @@ function draw(
   }
 
   // Running marker — one lap every 4 s, in the refrigeration direction.
-  const markerIdx = Math.floor(((t / 4) % 1) * path.length);
+  // Positive modulo: on the first frame the ticker can report a slightly
+  // negative t (the rAF timestamp is the frame's start, which may precede the
+  // performance.now() captured when the effect ran), and a bare `% 1` would
+  // then index path[-1].
+  const lapPhase = (((t / 4) % 1) + 1) % 1;
+  const markerIdx = Math.min(path.length - 1, Math.floor(lapPhase * path.length));
   const m = path[markerIdx];
   ctx.fillStyle = role.work;
   ctx.beginPath();

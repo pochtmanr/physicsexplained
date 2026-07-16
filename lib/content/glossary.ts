@@ -4658,6 +4658,35 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
     ],
   },
+  {
+    slug: "third-law-of-thermodynamics",
+    category: "concept",
+    visualization: "UnattainabilityScene",
+    relatedPhysicists: ["walther-nernst", "max-planck", "william-giauque"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "nernst-theorem",
+    category: "concept",
+    visualization: "ThirdLawEntropyScene",
+    relatedPhysicists: ["walther-nernst", "max-planck"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+    ],
+  },
+  {
+    slug: "residual-entropy",
+    category: "concept",
+    visualization: "ThirdLawEntropyScene",
+    relatedPhysicists: ["linus-pauling", "william-giauque"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
+    ],
+  },
 ];
 
 export function getTerm(slug: string): GlossaryTerm | undefined {

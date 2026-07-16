@@ -168,6 +168,56 @@
         { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" },
         { "branchSlug": "thermodynamics", "topicSlug": "bose-einstein-condensation" }
       ]
+    },
+    {
+      "slug": "third-law-of-thermodynamics",
+      "title": "Third law of thermodynamics",
+      "subtitle": "The entropy of a perfect crystal goes to zero at absolute zero — and absolute zero cannot be reached in finitely many steps.",
+      "category": "concept",
+      "definition": [
+        "The third law of thermodynamics fixes the low-temperature boundary condition that the first two laws leave open. It has three statements, which are equivalent. Nernst's (1906): the entropy change of any isothermal process tends to zero as T → 0, so every substance converges on the same entropy at the bottom. Planck's sharpening (1911): that common value is zero for a perfect crystal, because its ground state is unique — Ω = 1, so S = k ln Ω = 0. And the unattainability statement: no finite sequence of operations can bring a system to T = 0.",
+        "The unattainability form is not an extra postulate but a consequence of the first two, proven equivalent by Fowler and Guggenheim in 1939. Any cooling cycle works by exploiting a gap between two entropy curves — for adiabatic demagnetisation, the salt's S(T) in weak and strong fields. Nernst's theorem says all such curves converge to the same S(0), so the gap the cycle exploits closes exactly where the cycle is trying to arrive. Each step remains finite and genuinely cooling; the sequence T_n = T_0·rⁿ is positive for every finite n and reaches zero only as a limit. There are always more steps.",
+        "The law's significance is that it cannot be derived from the first two, which constrain only changes and are silent about the low-temperature limit. Classical physics does not merely fail to predict it — it contradicts it, since a classical solid's constant equipartition heat capacity makes ∫C/T dT diverge to −∞ at the bottom, and a continuous classical phase space has no notion of 'one arrangement' at all. Quantum mechanics supplies the floor: energy levels are discrete, so there is a lowest one, and it is usually unique. The third law is the thermodynamic shadow of the fact that the world is quantised — which Nernst measured in 1906, five years before the nucleus and nineteen before matrix mechanics."
+      ],
+      "history": "Walther Nernst announced his Wärmetheorem to the Göttingen Academy in 1906, seeking a way to compute chemical equilibria from calorimetry alone by eliminating the unknown constant of integration in the entropy. Max Planck sharpened it in 1911 by identifying the constant as zero, using Boltzmann's S = k ln Ω, which made absolute entropy meaningful and every thermodynamic entropy table possible. Nernst received the 1920 Nobel Prize in Chemistry. William Giauque spent his career testing the law calorimetrically at Berkeley, and the discrepancies he found turned out to be the residual entropies of substances such as ice and carbon monoxide, whose ground states are degenerate — denting Planck's sharpening, which carries the qualifier 'perfect crystal', while leaving Nernst's statement about entropy differences exactly true.",
+      "relatedPhysicists": ["walther-nernst", "max-planck", "william-giauque"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-third-law" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" }
+      ]
+    },
+    {
+      "slug": "nernst-theorem",
+      "title": "Nernst's heat theorem",
+      "subtitle": "As T → 0, entropy stops depending on anything you can change — the statement that made absolute entropy possible.",
+      "category": "concept",
+      "definition": [
+        "Nernst's heat theorem states that the entropy change accompanying any isothermal process tends to zero as the temperature approaches absolute zero: lim(T→0) ΔS = 0. Equivalently, all substances converge on the same entropy at the bottom, whatever that common value may be. Nernst deliberately did not say what the value was; his measurements — of galvanic cell voltages and reaction heats — could not have told him, and the theorem does not need it.",
+        "The motivation was industrial rather than philosophical. The Gibbs free energy change ΔG = ΔH − TΔS decides whether a reaction proceeds, and ΔH is straightforward to measure with a calorimeter. But classical thermodynamics defines only entropy differences, via dS = δQ_rev/T, so integrating from a reference state always leaves an unknown constant, and no calorimetry could pin it down. Nernst's theorem eliminates it: if every substance shares the same entropy at T = 0, the constant is common and cancels from every ΔS. Chemical equilibrium becomes computable from thermal data alone — which is what Nernst, then consulting for the German chemical industry, actually wanted.",
+        "Planck's 1911 sharpening — that the common value is exactly zero for a perfect crystal — is the form usually quoted, but it is the weaker claim in one important sense: it carries a qualifier that Nernst's does not. Ice and carbon monoxide have degenerate ground states and retain a residual entropy at T → 0, denting Planck's zero. Nernst's statement survives untouched, because a constant entropy offset cancels out of every difference. The theorem that looks vaguer is the one that is exactly true."
+      ],
+      "history": "Nernst presented the theorem to the Göttingen Academy on 23 December 1906, based on measurements of galvanic cells and reaction heats at low temperature. It was contested for years — Nernst's evidence was indirect and his extrapolation bold — and its verification drove much of the low-temperature research programme of the following decades, notably William Giauque's at Berkeley. Nernst was awarded the 1920 Nobel Prize in Chemistry for it. He never much liked quantum theory, despite having measured one of its most direct consequences nineteen years before matrix mechanics existed.",
+      "relatedPhysicists": ["walther-nernst", "max-planck"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-third-law" }
+      ]
+    },
+    {
+      "slug": "residual-entropy",
+      "title": "Residual entropy",
+      "subtitle": "The disorder a substance keeps at absolute zero, because its ground state is not unique — or because it froze before it could find one.",
+      "category": "concept",
+      "definition": [
+        "Residual entropy is the entropy a substance retains as T → 0, in apparent defiance of Planck's statement that S → 0. It arises when the ground state is degenerate: if a substance has Ω equally good lowest-energy configurations per molecule rather than one, then S(0) = R ln Ω per mole instead of zero. Planck's sharpening carries the qualifier 'for a perfect crystal' precisely to exclude these cases, and residual entropy is that qualifier earning its keep.",
+        "The canonical case is ice, worked out by Linus Pauling in 1935. Ice's oxygen atoms sit on a perfectly ordered lattice, but its protons do not: the Bernal–Fowler ice rules require two hydrogens close to each oxygen and two far, with one proton per O–O bond, which leaves enormous freedom in which two are close — and cooling never resolves it. Counting: 2^(2N) proton placements on 2N bonds, of which 6 of 16 local arrangements survive the rules at each oxygen, giving Ω ≈ (3/2)^N and S₀ = R ln(3/2) ≈ 3.37 J/(mol·K). Giauque and Stout measured 3.4 ± 0.2 the following year. Carbon monoxide does something similar: CO and OC are nearly the same shape, so the molecule freezes either way round, stranding about R ln 2 ≈ 5.76 J/(mol·K) (measured ~4.6).",
+        "A glass strands residual entropy for a different reason entirely: it is not in equilibrium. Cooled through its glass transition, it stops being able to explore configurations at all and freezes a snapshot of wherever it happened to be — so its residual entropy is a record of the cooling rate rather than a property of the substance. Neither case violates the third law in Nernst's form. Residual entropy is a constant offset, and a constant offset cancels out of every isothermal ΔS, which is all Nernst's theorem claims. In practice, residual entropy was how such degeneracies were discovered: it appeared as a stubborn discrepancy between calorimetric and spectroscopic entropies."
+      ],
+      "history": "The discrepancies turned up in William Giauque's low-temperature calorimetry programme at Berkeley in the late 1920s and early 1930s, which compared entropies integrated from measured heat capacities against those computed spectroscopically. Linus Pauling explained ice's in 1935 with a counting argument he admitted was crude; it matched Giauque and Stout's 1936 measurement within error. The same technique of taking thermodynamic discrepancies seriously led Giauque and Johnston to discover the oxygen isotopes ¹⁷O and ¹⁸O in 1929. Ice's proton disorder remains an active subject: 'spin ice' materials, whose magnetic moments obey the same ice rules, were found in the 1990s to carry the identical Pauling residual entropy, and to host emergent magnetic monopoles.",
+      "relatedPhysicists": ["linus-pauling", "william-giauque"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-third-law" },
+        { "branchSlug": "thermodynamics", "topicSlug": "boltzmanns-entropy-formula" }
+      ]
     }
   ],
   "physicists": [
@@ -422,6 +472,66 @@
       ],
       "relatedTopics": [
         { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" }
+      ]
+    },
+    {
+      "slug": "walther-nernst",
+      "name": "Walther Nernst",
+      "subtitle": "Found the third law of thermodynamics while trying to predict chemical equilibria — and never liked what it implied.",
+      "born": "1864",
+      "died": "1941",
+      "nationality": "German",
+      "bio": [
+        "Walther Hermann Nernst was born in Briesen, West Prussia (now Wąbrzeźno, Poland), on 25 June 1864, the son of a district judge. He studied at Zurich, Berlin, Graz, and Würzburg, and became an assistant to Wilhelm Ostwald at Leipzig in 1887 — arriving at the exact moment when Ostwald, van 't Hoff, and Arrhenius were inventing physical chemistry as a discipline. Nernst became its third generation immediately: at twenty-five he derived the Nernst equation, relating an electrochemical cell's voltage to the concentrations of its reactants, which is still taught in every chemistry course and still printed on every ion-selective electrode's data sheet.",
+        "He was, unusually for a theorist of his stature, a relentless inventor. His Nernst lamp — a ceramic filament that glowed without needing a vacuum — was sold to Westinghouse in 1898 for about a million marks, made him wealthy, and was promptly obliterated by the tungsten bulb. He built an early electric piano, drove some of the first motorcars in Göttingen, and applied thermodynamics to his own carp pond. He held chairs at Göttingen and then Berlin, where he was a fixture of the extraordinary physics community that included Planck, Einstein, and von Laue.",
+        "His central discovery came from a practical frustration. ΔG = ΔH − TΔS decides whether a reaction proceeds; ΔH was measurable, but ΔS carried an unknown constant of integration that no calorimetry could determine. On 23 December 1906 he presented to the Göttingen Academy his Wärmetheorem: as T → 0, the entropy change of any isothermal process goes to zero, so all substances converge on a common entropy at the bottom and the constant cancels. Chemical equilibrium became calculable from thermal data alone. Planck sharpened it in 1911 by setting the constant to zero, and it became the third law of thermodynamics. Nernst took the 1920 Nobel Prize in Chemistry.",
+        "The rest is more complicated. He was among the first to grasp the importance of Einstein's and Planck's quantum work — he organised the 1911 Solvay Congress largely to force the physics establishment to confront it, and personally recruited Einstein to Berlin — yet he remained temperamentally unhappy with quantum theory, having measured one of its most direct consequences before it existed. He signed the 1914 Manifesto of the Ninety-Three defending German war conduct, worked on chemical weapons, and lost both sons at the front. When the Nazis came to power he was forced out for his opposition and for his Jewish sons-in-law, retreated to his country estate at Zibelle, and died there on 18 November 1941. He is buried near Planck and Hilbert in Göttingen."
+      ],
+      "contributions": [
+        "Formulated the heat theorem (1906), which with Planck's sharpening became the third law of thermodynamics — and made absolute entropy, and every thermodynamic entropy table, possible",
+        "Derived the Nernst equation (1889), relating electrode potential to reactant concentrations, foundational to electrochemistry",
+        "Discovered the Nernst effect (with Ettingshausen) — a transverse voltage from a thermal gradient in a magnetic field",
+        "Organised the first Solvay Congress (1911), which forced quantum theory onto the agenda of European physics, and recruited Einstein to Berlin",
+        "Awarded the 1920 Nobel Prize in Chemistry for his thermochemical work"
+      ],
+      "majorWorks": [
+        "Über die Berechnung chemischer Gleichgewichte aus thermischen Messungen (1906) — the heat theorem",
+        "Theoretische Chemie vom Standpunkte der Avogadroschen Regel und der Thermodynamik (1893), the standard textbook of the new physical chemistry, through fifteen editions",
+        "Die theoretischen und experimentellen Grundlagen des neuen Wärmesatzes (1918)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-third-law" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-approach-to-absolute-zero" }
+      ]
+    },
+    {
+      "slug": "linus-pauling",
+      "name": "Linus Pauling",
+      "subtitle": "Counted the ways ice can be disordered on the back of an envelope, and got it right to within experimental error.",
+      "born": "1901",
+      "died": "1994",
+      "nationality": "American",
+      "bio": [
+        "Linus Carl Pauling was born in Portland, Oregon, on 28 February 1901. His father, a druggist, died when he was nine, leaving the family poor; Pauling worked through school, was refused a high-school diploma for skipping a civics requirement, and entered Oregon Agricultural College anyway. He took his doctorate at Caltech in 1925 and then spent a transformative year in Europe on a Guggenheim fellowship, visiting Sommerfeld in Munich, Bohr in Copenhagen, and Schrödinger in Zurich, at the precise moment quantum mechanics was being written. He returned to Caltech and set about applying it to chemistry.",
+        "That programme made him the most influential chemist of the twentieth century. He explained the chemical bond in quantum-mechanical terms — orbital hybridisation, resonance, electronegativity — and gathered it into The Nature of the Chemical Bond (1939), one of the most cited scientific books ever written. He determined the alpha helix and the beta sheet, the two fundamental structures of proteins, in 1951, reasoning from the planarity of the peptide bond while working in bed with a kidney ailment. He identified sickle-cell anaemia as a molecular disease in 1949, founding molecular medicine. He won the 1954 Nobel Prize in Chemistry. He also, famously, got DNA wrong in 1953 — proposing a triple helix with the phosphates inside — months before Watson and Crick got it right.",
+        "The ice calculation is a small piece of this and a perfect miniature of how he worked. Giauque's calorimetry had left a stubborn ~3.4 J/(mol·K) discrepancy in ice's entropy that should have been zero. In 1935 Pauling explained it by counting: the oxygens are perfectly ordered but the protons are not, and the Bernal–Fowler ice rules — two hydrogens near each oxygen, two far, one per bond — leave (3/2)^N arrangements standing all the way to absolute zero. So S₀ = R ln(3/2) = 3.37 J/(mol·K). Giauque and Stout measured 3.4 ± 0.2 the following year. Pauling had used an approximation he cheerfully called crude, and it was exactly right.",
+        "His second career was political. Horrified by the bomb, he campaigned against atmospheric nuclear testing, was pursued by McCarthy-era investigators, had his passport confiscated in 1952, and in 1958 presented the United Nations with a petition signed by more than 11,000 scientists. The Partial Test Ban Treaty took effect on 10 October 1963 — the day he was awarded the 1962 Nobel Peace Prize, making him the only person ever to receive two unshared Nobel Prizes. His last decades were spent advocating megadose vitamin C, a position the evidence did not support and which cost him much of his late scientific standing. He died in Big Sur, California, on 19 August 1994."
+      ],
+      "contributions": [
+        "Calculated the residual entropy of ice as R ln(3/2) = 3.37 J/(mol·K) from proton disorder (1935), confirmed by measurement the following year",
+        "Applied quantum mechanics to chemical bonding — hybridisation, resonance, and electronegativity — in The Nature of the Chemical Bond (1939)",
+        "Determined the alpha helix and beta sheet, the fundamental secondary structures of proteins (1951)",
+        "Identified sickle-cell anaemia as the first molecular disease (1949), founding molecular medicine",
+        "The only person to receive two unshared Nobel Prizes: Chemistry (1954) and Peace (1962), the latter for his campaign against atmospheric nuclear testing"
+      ],
+      "majorWorks": [
+        "The Structure and Entropy of Ice and of Other Crystals with Some Randomness of Atomic Arrangement, Journal of the American Chemical Society 57, 2680 (1935)",
+        "The Nature of the Chemical Bond (1939)",
+        "The Structure of Proteins: Two Hydrogen-Bonded Helical Configurations of the Polypeptide Chain, PNAS 37, 205 (1951), with R. B. Corey and H. R. Branson",
+        "No More War! (1958)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-third-law" }
       ]
     }
   ]

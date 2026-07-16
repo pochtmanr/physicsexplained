@@ -156,14 +156,21 @@ export function VapourCompressionScene() {
 }
 
 /**
- * The loop as a rounded rectangle, parameterised by arc length. Each of the
- * four sides carries one component; corners are the plumbing between them.
+ * The loop as a rectangle, parameterised by arc length. Each side carries one
+ * component; corners are the plumbing between them.
  *
- * Travel direction (matching VAPOUR_COMPRESSION_STAGES):
- *   bottom-left → up the left side   : compressor   (cold box → kitchen)
- *   left → right across the top      : condenser    (dumping Q_h)
- *   top-right → down the right side  : throttle     (kitchen → cold box)
- *   right → left across the bottom   : evaporator   (drinking Q_c)
+ * The layout is dictated by where each component physically lives. Only the
+ * evaporator is inside the cold box; the compressor and condenser are out in
+ * the kitchen, and the throttle sits on the boundary feeding the evaporator.
+ * So the loop is arranged with the cold box on the left:
+ *
+ *   left edge, bottom → top     : EVAPORATOR (inside the box, drinking Q_c)
+ *   top edge, left → right      : COMPRESSOR (out in the kitchen, taking W)
+ *   right edge, top → bottom    : CONDENSER  (in the kitchen, dumping Q_h)
+ *   bottom edge, right → left   : THROTTLE   (back across the boundary)
+ *
+ * This is the same cycle as VAPOUR_COMPRESSION_STAGES, entered at the
+ * evaporator rather than at the compressor.
  */
 interface LoopGeom {
   x0: number;
@@ -186,45 +193,50 @@ function loopGeom(x0: number, y0: number, x1: number, y1: number): LoopGeom {
 function pointAt(g: LoopGeom, s: number): { x: number; y: number; side: number } {
   let d = ((s % 1) + 1) % 1;
   d *= g.total;
-  // Side 0: left edge, bottom → top (compressor).
+  // Side 0: left edge, bottom → top (evaporator, inside the cold box).
   if (d < g.sideLen[0]) {
     return { x: g.x0, y: g.y1 - d, side: 0 };
   }
   d -= g.sideLen[0];
-  // Side 1: top edge, left → right (condenser).
+  // Side 1: top edge, left → right (compressor).
   if (d < g.sideLen[1]) {
     return { x: g.x0 + d, y: g.y0, side: 1 };
   }
   d -= g.sideLen[1];
-  // Side 2: right edge, top → bottom (throttle).
+  // Side 2: right edge, top → bottom (condenser, in the kitchen).
   if (d < g.sideLen[2]) {
     return { x: g.x1, y: g.y0 + d, side: 2 };
   }
   d -= g.sideLen[2];
-  // Side 3: bottom edge, right → left (evaporator).
+  // Side 3: bottom edge, right → left (throttle).
   return { x: g.x1 - d, y: g.y1, side: 3 };
 }
 
 /**
- * Refrigerant phase at fractional position along a side. The condenser
- * (side 1) turns vapour to liquid across its length; the evaporator (side 3)
- * turns the mixture back to vapour. The throttle (side 2) flashes liquid to a
- * mixture at its midpoint.
+ * Refrigerant phase at fractional position along a side, as a blend from
+ * vapour (0) to liquid (1). The two phase changes are the whole point of the
+ * cycle, so they are the two sides that animate a colour sweep:
+ *
+ *   evaporator (side 0) boils the mixture back to vapour,
+ *   condenser  (side 2) condenses vapour to liquid,
+ *
+ * while the compressor (side 1) carries dry vapour throughout and the throttle
+ * (side 3) flashes liquid to a mixture at its midpoint.
  */
 function phaseAt(side: number, f: number): { phase: Phase; blend: number } {
   switch (side) {
     case 0:
-      return { phase: "vapour", blend: 0 };
+      // mixture → vapour up the evaporator
+      return { phase: "mixture", blend: 0.75 * (1 - clamp01((f - 0.1) / 0.75)) };
     case 1:
-      // vapour → liquid across the condenser
-      return { phase: "mixture", blend: clamp01((f - 0.15) / 0.7) };
+      return { phase: "vapour", blend: 0 };
     case 2:
+      // vapour → liquid down the condenser
+      return { phase: "mixture", blend: clamp01((f - 0.15) / 0.7) };
+    default:
       return f < 0.5
         ? { phase: "liquid", blend: 1 }
         : { phase: "mixture", blend: 0.75 };
-    default:
-      // mixture → vapour across the evaporator (travelling right → left)
-      return { phase: "mixture", blend: 0.75 * (1 - clamp01((f - 0.1) / 0.75)) };
   }
 }
 
@@ -277,8 +289,10 @@ function draw(
   const boxY1 = H - PAD - 20;
   const loopX0 = PAD + 92;
   const loopX1 = W - PAD - 92;
-  const loopY0 = boxY0 + 42;
-  const loopY1 = boxY1 - 42;
+  // Leave real headroom above the top edge: the W arrow lands there, and a
+  // 40 px gap would leave it as little more than an arrowhead.
+  const loopY0 = boxY0 + 64;
+  const loopY1 = boxY1 - 48;
   if (loopX1 - loopX0 < 80 || loopY1 - loopY0 < 80) return;
 
   const g = loopGeom(loopX0, loopY0, loopX1, loopY1);
@@ -303,11 +317,12 @@ function draw(
 
   ctx.textAlign = "left";
   drawSectionTitle(ctx, PAD + 6, PAD, "INSIDE THE COLD BOX  −18 °C", role.cold);
+  // Right-hand title is inset to clear the SceneCard's expand affordance.
   ctx.textAlign = "right";
   ctx.font = "11px ui-monospace, monospace";
   ctx.fillStyle = role.hot;
   ctx.textBaseline = "top";
-  ctx.fillText("KITCHEN  25 °C", W - PAD - 6, PAD);
+  ctx.fillText("KITCHEN  25 °C", W - PAD - 28, PAD);
 
   // ── The loop pipe ───────────────────────────────────────────────────────
   ctx.strokeStyle = tokens.textFaint;
@@ -329,109 +344,78 @@ function draw(
     ctx.fill();
   }
 
-  // ── The four components ─────────────────────────────────────────────────
-  const compW = 74;
+  // ── The four components, each in the room it belongs to ─────────────────
+  const compW = 78;
   const compH = 26;
-  const stages = VAPOUR_COMPRESSION_STAGES;
+  const midY = (loopY0 + loopY1) / 2;
+  const byStage = (s: VapourStageInfo["stage"]) =>
+    VAPOUR_COMPRESSION_STAGES.find((v) => v.stage === s)!;
 
-  // Compressor — left edge midpoint (cold vapour, entering the kitchen side).
-  drawComponent(
-    ctx,
-    tokens,
-    loopX0,
-    (loopY0 + loopY1) / 2,
-    compH,
-    compW,
-    true,
-    stages[0],
-    role.work,
-  );
-  // Condenser — top edge midpoint.
-  drawComponent(
-    ctx,
-    tokens,
-    midX,
-    loopY0,
-    compW,
-    compH,
-    false,
-    stages[1],
-    role.hot,
-  );
-  // Throttle — right edge midpoint.
-  drawComponent(
-    ctx,
-    tokens,
-    loopX1,
-    (loopY0 + loopY1) / 2,
-    compH,
-    compW,
-    true,
-    stages[2],
-    tokens.textDim,
-  );
-  // Evaporator — bottom edge midpoint.
-  drawComponent(
-    ctx,
-    tokens,
-    midX,
-    loopY1,
-    compW,
-    compH,
-    false,
-    stages[3],
-    role.cold,
-  );
+  // Evaporator — left edge, inside the cold box. The only component in there.
+  drawComponent(ctx, tokens, loopX0, midY, compH, compW, true, byStage("evaporator"), role.cold);
+  // Compressor — top edge, out on the kitchen side.
+  const compressorX = midX + (loopX1 - midX) * 0.42;
+  drawComponent(ctx, tokens, compressorX, loopY0, compW, compH, false, byStage("compressor"), role.work);
+  // Condenser — right edge, in the kitchen.
+  drawComponent(ctx, tokens, loopX1, midY, compH, compW, true, byStage("condenser"), role.hot);
+  // Throttle — bottom edge, on the boundary, feeding the evaporator.
+  drawComponent(ctx, tokens, midX, loopY1, compW, compH, false, byStage("throttle"), tokens.textDim);
 
   // ── Heat and work arrows ────────────────────────────────────────────────
-  // Q_h leaves the condenser, upward into the kitchen.
   const pulse = 0.55 + 0.45 * Math.sin(t * 2);
+  ctx.font = FONT_HUD_SMALL;
+
+  // Heat arrows sit clear of the vertical components' temperature captions,
+  // which hang ~50 px below their boxes.
+  const qY = midY + 108;
+
+  // Q_c: out of the cold box, into the evaporator.
   drawArrow(
     ctx,
-    midX + 54,
-    loopY0 - 16,
-    midX + 54,
-    boxY0 + 16,
-    hexToRgba(role.hot, 0.5 + 0.5 * pulse),
+    PAD + 18,
+    qY,
+    loopX0 - 10,
+    qY,
+    hexToRgba(role.cold, 0.45 + 0.55 * pulse),
     2,
     7,
   );
-  ctx.font = FONT_HUD_SMALL;
+  // Labels stay short: the run from the frame to the pipe is only ~70 px.
+  ctx.fillStyle = role.cold;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "bottom";
+  ctx.fillText("Q_c in", PAD + 18, qY - 6);
+
+  // Q_h: out of the condenser, into the kitchen.
+  drawArrow(
+    ctx,
+    loopX1 + 10,
+    qY,
+    W - PAD - 18,
+    qY,
+    hexToRgba(role.hot, 0.45 + 0.55 * pulse),
+    2,
+    7,
+  );
   ctx.fillStyle = role.hot;
   ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  ctx.fillText("Q_h", midX + 60, (boxY0 + loopY0) / 2);
+  ctx.fillText("Q_h out", loopX1 + 10, qY - 6);
 
-  // Q_c enters the evaporator from the cold box, downward → upward into pipe.
+  // W: down into the compressor — the only energy input to the whole loop.
   drawArrow(
     ctx,
-    midX - 54,
-    boxY1 - 16,
-    midX - 54,
-    loopY1 + 16,
-    hexToRgba(role.cold, 0.5 + 0.5 * pulse),
-    2,
-    7,
-  );
-  ctx.fillStyle = role.cold;
-  ctx.textAlign = "right";
-  ctx.fillText("Q_c", midX - 60, (boxY1 + loopY1) / 2);
-
-  // W enters the compressor from the left — the only energy input.
-  drawArrow(
-    ctx,
-    PAD + 14,
-    (loopY0 + loopY1) / 2,
-    loopX0 - 20,
-    (loopY0 + loopY1) / 2,
+    compressorX,
+    boxY0 + 16,
+    compressorX,
+    loopY0 - compH / 2 - 6,
     hexToRgba(role.work, 0.55 + 0.45 * pulse),
     2,
     7,
   );
   ctx.fillStyle = role.work;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "bottom";
-  ctx.fillText("W", (PAD + loopX0) / 2 - 4, (loopY0 + loopY1) / 2 - 6);
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  ctx.fillText("W in", compressorX - 10, boxY0 + 30);
 
   // ── Phase legend ────────────────────────────────────────────────────────
   const legendY = boxY1 - 12;
@@ -462,12 +446,17 @@ function drawComponent(
   tokens: SceneTokens,
   cx: number,
   cy: number,
-  w: number,
+  wIn: number,
   h: number,
   vertical: boolean,
   stage: VapourStageInfo,
   accent: string,
 ): void {
+  // A horizontal box grows to fit its label rather than letting the text spill.
+  ctx.font = FONT_HUD_SMALL;
+  const w = vertical
+    ? wIn
+    : Math.max(wIn, ctx.measureText(stage.label).width + 18);
   const x = cx - w / 2;
   const y = cy - h / 2;
 
@@ -483,23 +472,28 @@ function drawComponent(
   ctx.textBaseline = "middle";
 
   if (vertical) {
+    // Rotated label: the box's long axis is vertical, so shrink the text if it
+    // would overrun the box rather than let it spill past the ends.
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(-Math.PI / 2);
+    let size = 11;
+    while (size > 8 && ctx.measureText(stage.label).width > h - 8) {
+      size -= 1;
+      ctx.font = `${size}px ui-monospace, monospace`;
+    }
     ctx.fillText(stage.label, 0, 0);
     ctx.restore();
-    // Outlet temperature, printed beside the box.
+    ctx.font = FONT_HUD_SMALL;
+    // Temperature span, printed below the box.
     ctx.fillStyle = tokens.textMute;
     ctx.textAlign = "center";
-    ctx.fillText(`${stage.tOutC} °C`, cx, cy + h / 2 + 14);
+    ctx.fillText(`${stage.tInC} → ${stage.tOutC} °C`, cx, cy + h / 2 + 14);
   } else {
     ctx.fillText(stage.label, cx, cy);
     ctx.fillStyle = tokens.textMute;
-    ctx.fillText(
-      `${stage.tInC} → ${stage.tOutC} °C`,
-      cx,
-      cy + (h / 2 + 12) * (stage.stage === "condenser" ? -1 : 1),
-    );
+    // Always below the box: above the compressor is where the W arrow lands.
+    ctx.fillText(`${stage.tInC} → ${stage.tOutC} °C`, cx, cy + h / 2 + 12);
   }
 
   ctx.textAlign = "left";

@@ -1,0 +1,165 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { ThirdLawEntropyScene } from "@/components/physics/the-third-law/third-law-entropy-scene";
+import { UnattainabilityScene } from "@/components/physics/the-third-law/unattainability-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Walther Nernst", href: "/physicists/walther-nernst" },
+  { type: "physicist", label: "Max Planck", href: "/physicists/max-planck" },
+  { type: "physicist", label: "Linus Pauling", href: "/physicists/linus-pauling" },
+  { type: "term", label: "Third law of thermodynamics", href: "/dictionary/third-law-of-thermodynamics" },
+  { type: "term", label: "Nernst's theorem", href: "/dictionary/nernst-theorem" },
+  { type: "term", label: "Residual entropy", href: "/dictionary/residual-entropy" },
+  { type: "term", label: "Absolute zero", href: "/dictionary/absolute-zero" },
+  { type: "term", label: "Adiabatic demagnetisation", href: "/dictionary/adiabatic-demagnetisation" },
+]}>
+
+<TopicHeader
+  eyebrow="FIG.27 · APPLICATIONS"
+  title="THE THIRD LAW"
+  subtitle="The universe has a floor, and you can never quite touch it."
+/>
+
+<Section index={1} title="A theorem about batteries">
+
+<PhysicistLink slug="walther-nernst" /> was not looking for a law of nature. He was looking for a way to predict chemical equilibria from thermal measurements, which is a much more useful thing to want.
+
+The problem was practical and it was blocking an industry. The [Gibbs free energy](/thermodynamics/free-energies-and-maxwells-demon) change of a reaction, $\Delta G = \Delta H - T\Delta S$, tells you whether it will proceed. Chemists could measure $\Delta H$ — the heat of reaction — with a calorimeter, easily and accurately. But $\Delta S$ was another matter: thermodynamics defines only entropy *differences*, via $dS = \delta Q_{\text{rev}}/T$, so integrating up from some reference state always leaves an unknown constant of integration. Every reaction carried an undetermined additive constant, and no amount of calorimetry would pin it down. You could not calculate an equilibrium from thermal data alone, and Nernst — who was consulting for the chemical industry and would shortly help make the Haber–Bosch process work — very much wanted to.
+
+In 1906, presenting to the Göttingen Academy, he proposed what he called his *Wärmetheorem*, the heat theorem. Stated in the form his data supported: as the temperature approaches absolute zero, the entropy change of any isothermal process approaches zero.
+
+<EquationBlock id="EQ.01">$$\lim_{T \to 0} \Delta S = 0$$</EquationBlock>
+
+Read this as: at the bottom, rearranging matter — changing its phase, its crystal structure, its chemical composition — costs no entropy at all. Every substance's entropy converges on the *same* value as $T \to 0$, whatever that value is. And that is enough to solve his problem: if all substances agree at the bottom, the constant of integration is common to all of them and cancels out of every $\Delta S$. Calorimetry alone now determines chemical equilibrium. Nernst received the 1920 Nobel Prize in Chemistry for it.
+
+Notice that this is a strange kind of law. The first two laws of thermodynamics are statements about what *processes* can do — energy is conserved, entropy does not decrease. The third is a statement about a *boundary condition*: what happens at one particular temperature, one that no experiment has ever reached or ever will. It is a law about the edge of the map.
+
+</Section>
+
+<Section index={2} title="Planck's sharpening">
+
+Nernst said the entropy of every substance converges to the same constant. He was careful not to say what the constant was, and he was right to be careful — his experiments could not have told him.
+
+<PhysicistLink slug="max-planck" /> said, in 1911, that the constant is zero.
+
+This is not a small tightening. It converts a statement about differences into a statement about absolute entropy, and it does so by leaning on machinery Nernst did not have: [Boltzmann's formula](/thermodynamics/boltzmanns-entropy-formula).
+
+<EquationBlock id="EQ.02">$$S = k_B \ln \Omega \quad \xrightarrow{\;\Omega \to 1\;} \quad S \to 0$$</EquationBlock>
+
+Read this as: entropy counts the ways a system can be arranged, and a perfect crystal at absolute zero has exactly one way — every atom on its lattice site, every mode in its ground state, nothing left to choose. One arrangement, $\ln 1 = 0$, and the entropy is not merely constant but *zero*.
+
+That is <Term slug="nernst-theorem" /> in its modern form, and it does something Nernst's version could not: it makes entropy an absolute quantity. Before Planck, "the entropy of a mole of copper at 300 K" was a meaningless phrase — you could only speak of differences. Afterwards it is a number you can look up, because the integration now starts from a known floor:
+
+<EquationBlock id="EQ.03">$$S(T) = \int_0^T \frac{C_p(T')}{T'}\,dT'$$</EquationBlock>
+
+Read this as: heat the substance from absolute zero, adding $\delta Q/T$ as you go, and the total is its entropy — no unknown constant, because $S(0) = 0$. Every entropy in every thermodynamic table descends from this integral. The third law is what makes those tables exist.
+
+<Callout variant="intuition">
+The first law says you cannot win. The second says you cannot break even. The third says you cannot get out of the game — you cannot even reach the temperature at which the other two would stop charging you.
+</Callout>
+
+</Section>
+
+<Section index={3} title="Unattainability">
+
+<SceneCard caption="FIG.27b — the unattainability staircase. Two entropy curves for a paramagnetic salt: weak field (cyan) and strong field (magenta). One cooling cycle is a two-move hop between them — straight down (isothermal magnetisation, entropy leaving to the bath at fixed T) then straight left (adiabatic demagnetisation, entropy fixed, so temperature is the only thing that can give). Drag the step count up and watch the staircase march toward T = 0 without arriving. The red dot is the reason: both curves are pinned to the same point at T = 0, which is exactly what Nernst's theorem asserts, so the vertical gap the cycle exploits closes as fast as the staircase descends. If the curves met anywhere else, one step would land on zero.">
+  <UnattainabilityScene />
+</SceneCard>
+
+There is a third statement of the law, which sounds entirely different and is not:
+
+**No finite sequence of operations can cool a system to absolute zero.**
+
+The equivalence was proven by Fowler and Guggenheim in 1939, and the argument is visible in the scene above. Consider the best cooling technique anyone has: [adiabatic demagnetisation](/thermodynamics/the-approach-to-absolute-zero). Each cycle is two moves — magnetise isothermally, which drops you from the weak-field curve to the strong-field curve at constant $T$; then demagnetise adiabatically, which slides you back at constant $S$, landing at a lower temperature. A staircase.
+
+Now ask what would let a step land exactly on $T = 0$. You would need the strong-field curve, at some finite temperature, to have already reached the entropy that the weak-field curve has at zero. You would need the two curves to be *separated* at $T = 0$ — one of them arriving at the axis at a lower entropy than the other.
+
+Nernst's theorem says they are not separated. Every curve, whatever the field, converges on the same $S(0)$. So the vertical gap between the curves — the gap the isothermal step exploits, the entire mechanism of the cooling — shrinks to nothing at exactly the same place you are trying to reach. Each step still works. Each step is finite, real, and genuinely colder than the last. There are simply always more of them.
+
+<EquationBlock id="EQ.04">$$T_n = T_0 \cdot r^n > 0 \quad \text{for every finite } n$$</EquationBlock>
+
+Read this as: if each step retains a fraction $r$ of the temperature, then after $n$ steps you are at $T_0 r^n$ — which is positive for every finite $n$, and reaches zero only in a limit you never arrive at. Halve a metre, halve it again, forever: you get arbitrarily close to the wall and you never touch it. The staircase has infinitely many steps and a destination it does not include.
+
+This is why unattainability is not a fourth postulate bolted onto the third law. It *is* the third law, seen from the engineering side. And it is why every technique in FIG.26 died the way it did — cascade liquefaction, evaporative cooling, demagnetisation each exhausted the very resource that made it work. The colder you are, the less you have left to work with.
+
+</Section>
+
+<Section index={4} title="Ice cheats">
+
+<SceneCard caption="FIG.27a — S(T) as T → 0 for three substances. All three carry the same Debye T³ tail and differ only in where they land at the axis: a perfect crystal (cyan) at exactly zero, ice (magenta) at Pauling's R ln(3/2) = 3.37 J/(mol·K), and a glass (amber) at whatever configurational disorder it froze in at T_g. Drag the cursor to read S off each curve. Note that ice's curve is the crystal's, shifted up by a constant — which is precisely why ice does not violate Nernst, whose claim is about entropy *differences*.">
+  <ThirdLawEntropyScene />
+</SceneCard>
+
+Planck's sharpening carries a qualifier — *for a perfect crystal* — and the qualifier earns its keep.
+
+In 1935, <PhysicistLink slug="linus-pauling" /> looked at a nagging discrepancy in ice. Giauque's group had measured ice's entropy calorimetrically, integrating $\int C_p/T\,dT$ from near zero, and compared it with the entropy calculated spectroscopically from statistical mechanics. The two disagreed by about $3.4$ J/(mol·K). This is a small number, but it is not measurement error, and it should have been zero.
+
+Pauling's explanation is a page of counting. In ice, the oxygen atoms sit on a perfectly ordered lattice — that part is a proper crystal. The hydrogens do not. The Bernal–Fowler ice rules say each oxygen has two protons close to it and two far, and each O–O bond carries exactly one proton, sitting nearer one end or the other. That leaves enormous freedom in *which* two are close, and the freedom survives all the way down: cooling ice does not tell the protons where to go.
+
+Count the arrangements. There are $2N$ bonds, each with two proton positions, giving $2^{2N}$ configurations. At each oxygen, only 6 of the 16 possible local arrangements satisfy the ice rules. So:
+
+<EquationBlock id="EQ.05">$$\Omega \approx 2^{2N}\left(\tfrac{6}{16}\right)^{N} = \left(\tfrac{3}{2}\right)^{N} \quad \Longrightarrow \quad S_0 = N k_B \ln\tfrac{3}{2} = R\ln\tfrac{3}{2} \approx 3.37\ \mathrm{J/(mol \cdot K)}$$</EquationBlock>
+
+Read this as: ice has about $(3/2)^N$ equally good ground states rather than one, so its entropy bottoms out at $k_B\ln(3/2)$ per molecule instead of at zero. Pauling's number was $3.37$. Giauque and Stout's measurement, published the following year, was $3.4 \pm 0.2$. He had done it on the back of an envelope, with an approximation he cheerfully admitted was crude, and he was right.
+
+This is <Term slug="residual-entropy" />, and ice is not alone. Carbon monoxide is nearly symmetric — CO and OC are almost the same shape, and the molecule cannot tell which way round to freeze — so it strands about $R\ln 2 \approx 5.76$ J/(mol·K) worth of orientational disorder (measured: $4.6$). A glass strands far more, for a different reason: it is not in equilibrium at all. Cooled through its glass transition, it simply stops being able to find its ground state, and freezes a snapshot of wherever it happened to be. The residual entropy of a glass is a record of how fast you cooled it.
+
+So what survives? Look at FIG.27a again: ice's curve is the crystal's curve, *shifted up by a constant*. And a constant offset cancels out of every difference. Nernst's statement — $\Delta S \to 0$ for isothermal processes — is completely untouched by residual entropy, which is why his theorem, the weaker-looking one, is the one that is exactly true. Planck's sharpening is the one with a qualifier, and "perfect crystal" is that qualifier doing its job. Ice does not break the third law. It breaks a stronger claim that the third law was careful not to make.
+
+</Section>
+
+<Section index={5} title="Why it is deep">
+
+The third law cannot be derived from the first two. This is worth sitting with, because it is unusual.
+
+The first and second laws are complete as far as they go, and they go a long way — but they constrain only *changes*. They are silent about the low-temperature limit, and deliberately so: classical thermodynamics is a theory of differences, and it has no vocabulary for an absolute entropy. Nernst had to go and find the boundary condition experimentally, in the behaviour of galvanic cells and reaction heats, because no amount of reasoning from the first two laws would produce it.
+
+And classical physics does not merely fail to predict it — it actively contradicts it. Apply [equipartition](/thermodynamics/equipartition-and-degrees-of-freedom) to a classical solid and every atom gets $3k_B$ of heat capacity, at *every* temperature, all the way down. A constant heat capacity makes $\int_0^T (C/T')\,dT'$ diverge logarithmically at the bottom: the entropy of a classical crystal at absolute zero is $-\infty$. Worse, a classical system's phase space is continuous, so $\Omega$ is a volume, not a count — there is no such thing as "one arrangement". The classical world has no floor. It has an infinite basement.
+
+Quantum mechanics is the reason there is a floor at all, and it supplies it in one word: **discrete**. Energy levels are quantised, so a system has a lowest one; and the ground state is typically unique. At $T = 0$ every degree of freedom is in it, $\Omega = 1$, and $S = 0$ exactly. Not approximately, not by convention. The countability of quantum states is what makes entropy an absolute quantity, and the third law is the thermodynamic shadow of the fact that the world is quantised.
+
+Which reframes the history rather sharply. Nernst announced his theorem in 1906, five years before Rutherford's nucleus, nineteen before matrix mechanics. He was measuring the consequences of quantum mechanics before quantum mechanics existed — reading off, from the calorimetry of batteries, that the world has a discrete bottom. He did not know that, and he never much liked the quantum theory. But Planck saw it immediately, which is why it was Planck who supplied the zero: he had been staring at discreteness since 1900, and he recognised $\Omega = 1$ when he saw it.
+
+</Section>
+
+<Section index={6} title="What the floor does to matter">
+
+A law about an unreachable temperature would be idle if it had no consequences at reachable ones. It has several, and they are all measurable.
+
+**Heat capacities vanish.** This is the sharpest consequence, and it follows directly from EQ.03: if $S(T) = \int_0^T (C_p/T')\,dT'$ is to converge at all, $C_p$ must go to zero at least as fast as $T$. It does. [Debye's 1912 model](/thermodynamics/equipartition-and-degrees-of-freedom) gives the lattice contribution for an insulating solid:
+
+<EquationBlock id="EQ.06">$$C_v = \frac{12\pi^4}{5}\,R\left(\frac{T}{\theta_D}\right)^3 \quad\text{(lattice)}, \qquad C_v = \gamma T \quad\text{(electrons in a metal)}$$</EquationBlock>
+
+Read these as: as a solid cools, its vibrational modes freeze out one by one and the lattice heat capacity dies as $T^3$; in a metal, only the electrons within $k_BT$ of the Fermi surface can be excited, so their contribution dies more slowly, as $T$. Both vanish. Sommerfeld's linear term is smaller at room temperature and *outlives* the cubic one at the bottom, which is why the low-temperature heat capacity of copper is dominated by its electrons — and why plotting $C/T$ against $T^2$ and reading off the intercept is a standard undergraduate measurement of $\gamma$.
+
+The practical meaning is brutal. Heat capacity is how much heat you must remove to lower the temperature by a degree — but it is also how much heat the sample can *absorb from its surroundings* before warming up. As $C \to 0$, a vanishing stray heat leak produces a large temperature rise. Below a millikelvin, the sample has almost no thermal inertia at all, and holding it there is less like cooling something than like balancing a pencil.
+
+**Thermal expansion vanishes.** A Maxwell relation ties the expansion coefficient to an entropy derivative, $\alpha \propto (\partial S/\partial P)_T$, and since $S \to 0$ regardless of pressure, that derivative must vanish too. Cold materials stop changing size. Cryogenic engineers rely on it: below about 30 K, differential contraction between dissimilar materials essentially stops, which is why a dilution refrigerator does not tear itself apart.
+
+**Coefficients of performance collapse.** We have already met this one, in [FIG.25](/thermodynamics/refrigerators-and-heat-pumps): $\mathrm{COP}_{\text{fridge}} = T_c/(T_h - T_c) \to 0$ as $T_c \to 0$. Every joule you extract near the floor costs more work than the last, without bound. The third law and the second law shake hands here — the second sets the price of pumping heat uphill, and the third says the price diverges at the bottom.
+
+</Section>
+
+<Section index={7} title="What lives near the floor">
+
+The picture the third law paints is austere: as $T \to 0$, entropy goes to zero, heat capacity goes to zero, expansion goes to zero. Everything goes to zero. Matter runs out of things to do.
+
+That is exactly wrong, and it is the best joke in this branch.
+
+What actually happens near the floor is that thermal noise — which has been drowning everything out at every temperature above it — finally falls quiet enough for quantum mechanics to be *audible at human scale*. The atoms have not stopped moving; zero-point motion is untouchable, and liquid helium stays liquid down to absolute zero because its zero-point energy will not let it crystallise under its own vapour pressure. What has stopped is the *randomness*. And when the randomness stops, what is left is coherence.
+
+The list is the whole of modern condensed-matter physics. Superconductivity, which Onnes fell over in 1911 while measuring mercury in his new liquid helium: electrons pair up and carry current with exactly zero resistance. Superfluidity, found in 1938: helium below 2.17 K flows with zero viscosity, climbs the walls of its container in a thirty-nanometre film, and escapes. [Bose–Einstein condensation](/thermodynamics/bose-einstein-condensation), predicted in 1925 and made in 1995 at 170 nanokelvin: an entire population of atoms drops into a single quantum state and becomes, in a real and measurable sense, one thing.
+
+Every one of these was found by someone building a refrigerator, and not one was predicted by the person who found it. That is the pattern of the cold frontier and the reason it was worth the century: the floor is not where physics stops. It is where physics becomes visible.
+
+So the third law's last word is not a prohibition but an invitation. You cannot reach $T = 0$ — the staircase has infinitely many steps and you will be climbing down it forever. But you were never trying to arrive. Every decade of the descent has paid out in physics nobody knew was there, and the interesting country was never the destination. It was the approach.
+
+Next: [Bose–Einstein condensation](/thermodynamics/bose-einstein-condensation), where the atoms that Chu, Cohen-Tannoudji, and Phillips learned to hold at a millionth of a degree do the thing Einstein predicted in 1925 and then waited seventy years to see.
+
+</Section>
+
+</TopicPageLayout>

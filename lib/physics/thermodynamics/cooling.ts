@@ -453,6 +453,27 @@ export function coldestMilestone(): ColdMilestone {
 }
 
 /**
+ * The record envelope: the coldest temperature achieved *as of* each milestone,
+ * i.e. the running minimum in year order.
+ *
+ * Not every milestone is a record. Dilution refrigeration (1965) runs warmer
+ * than the demagnetisation records that preceded it but was the first to hold
+ * millikelvin *continuously*; laser cooling (1997) is warmer than the 1995
+ * condensate but is the technique that made it reachable. Plotting a
+ * "coldest achieved" line straight through those points would draw an upward
+ * tick that never happened — the record never went back up. The envelope is
+ * what descends monotonically; the milestones sit on or above it.
+ */
+export function recordEnvelope(): { milestone: ColdMilestone; envelopeK: number; isRecord: boolean }[] {
+  let best = Infinity;
+  return COLD_MILESTONES.map((m) => {
+    const isRecord = m.tK < best;
+    if (isRecord) best = m.tK;
+    return { milestone: m, envelopeK: best, isRecord };
+  });
+}
+
+/**
  * The temperature of the cosmic microwave background, K — the ambient
  * temperature of empty space, and the number every laboratory cryostat has
  * beaten since the 1930s. Deep space is not cold by laboratory standards.

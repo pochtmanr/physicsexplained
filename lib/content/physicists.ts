@@ -1906,6 +1906,25 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
     ],
   },
+  {
+    slug: "walther-nernst",
+    born: "1864",
+    died: "1941",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "linus-pauling",
+    born: "1901",
+    died: "1994",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+    ],
+  },
 ];
 
 export function getPhysicist(slug: string): Physicist | undefined {
