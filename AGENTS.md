@@ -8,6 +8,7 @@ This product reports to Business OS, the company's internal dashboard (code in `
 
 - Google Analytics loads only after cookie consent (`components/cookie-consent.tsx`, `lib/consent.ts`). The legal pages describe this; keep them in step with any tracking change, in every locale.
 - `app/api/internal/business-os/accounts` serves account counts and the account list to Business OS behind `BOS_ACCOUNTS_TOKEN`. Its SQL is in `supabase/migrations/0018_business_os_accounts.sql`. Changing the response shape breaks the Business OS sync.
+- `app/api/business-os/v1/*` is the signed finance export Business OS pulls (web sales, refunds, paid-plan counts). Code in `lib/business-os/export/`, SQL in `supabase/migrations/0019_business_os_export.sql`. Its responses must stay valid against the contract in `/Volumes/RomanSSD/simnetiqcom/contracts/business-os/v1`; `tests/business-os/export.test.ts` checks every route against a copy of those schemas.
 
 ## Deploy
 
