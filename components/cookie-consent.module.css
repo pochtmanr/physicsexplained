@@ -1,0 +1,57 @@
+.banner {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline: 1rem;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-fg-4);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-1);
+  color: var(--color-fg-0);
+}
+
+.body {
+  flex: 1 1 22rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-fg-1);
+}
+
+.body a {
+  color: var(--color-fg-0);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+/* Accept and decline carry the same weight: neither choice is nudged. */
+.button {
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border: 1px solid var(--color-fg-4);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-fg-0);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--color-fg-0);
+  color: var(--color-bg);
+}

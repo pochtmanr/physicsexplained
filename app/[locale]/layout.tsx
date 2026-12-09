@@ -11,6 +11,7 @@ import { HtmlDirSync } from "@/components/layout/html-dir-sync";
 import { RouteScrollManager } from "@/components/layout/route-scroll-manager";
 import { RouteProgress } from "@/components/layout/route-progress";
 import { HtmlShell } from "@/app/html-shell";
+import { CookieConsent } from "@/components/cookie-consent";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -41,6 +42,9 @@ export default async function LocaleLayout({
       <FooterGate>
         <Footer />
       </FooterGate>
+      {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ? (
+        <CookieConsent gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+      ) : null}
     </NextIntlClientProvider>
     </HtmlShell>
   );

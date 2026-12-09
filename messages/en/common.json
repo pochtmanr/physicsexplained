@@ -23,7 +23,8 @@
     "newsletterHeading": "Stay in the loop",
     "newsletterPlaceholder": "you@example.com",
     "newsletterSubmit": "Subscribe",
-    "newsletterSubmitting": "..."
+    "newsletterSubmitting": "...",
+    "cookieSettings": "Cookie settings"
   },
   "cookieBanner": {
     "message": "This site uses localStorage for your theme preference. No tracking cookies.",
@@ -152,5 +153,12 @@
       "challenge": "Challenge",
       "exam": "Exam"
     }
+  },
+  "cookieConsent": {
+    "label": "Analytics consent",
+    "body": "With your consent we use Google Analytics to see which pages are read, so we can improve them. Nothing is loaded until you choose.",
+    "policy": "Cookie policy",
+    "accept": "Accept analytics",
+    "decline": "Decline"
   }
 }

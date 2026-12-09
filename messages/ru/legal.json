@@ -14,7 +14,7 @@
     "whatWeCollect": {
       "title": "What we collect",
       "themePreference": "Theme preference — stored in your browser's localStorage as physics-theme. Never sent to any server.",
-      "analytics": "Analytics — we do not use any third-party analytics service. Our own web server keeps standard access logs (such as IP address and requested page) for security and troubleshooting.",
+      "analytics": "Аналитика — только если вы разрешите аналитику в баннере согласия, мы загружаем Google Analytics 4, сервис Google. Он устанавливает cookie _ga и записывает, какие страницы вы посещаете, примерно откуда и с какого типа устройства, чтобы мы видели, что читают, и улучшали это. Если вы откажетесь, ничего не загружается. Изменить выбор можно в любой момент через «Настройки cookie» внизу каждой страницы; при отзыве согласия cookie _ga удаляются. Наш веб-сервер также ведёт стандартные журналы доступа (например, IP-адрес и запрошенная страница) для безопасности и устранения неполадок.",
       "contactForm": "Contact form submissions — if you use the contact form, your name, email address, and message are stored in our Supabase database so we can respond to your inquiry.",
       "newsletter": "Newsletter subscriptions — if you sign up for our newsletter, your email address is stored in our Supabase database to send you updates about new content."
     },
@@ -83,7 +83,7 @@
     },
     "shortVersion": {
       "title": "The short version",
-      "body": "physics.explained does not set any cookies. We use browser localStorage for two things: remembering your theme preference and whether you have seen this consent notice. That is it."
+      "body": "physics.explained не устанавливает cookie, если вы не разрешили аналитику; в этом случае Google Analytics устанавливает cookie _ga. Кроме того, мы используем localStorage браузера, чтобы запомнить выбранную тему и ваш выбор насчёт аналитики."
     },
     "localStorageItems": {
       "title": "localStorage items",
@@ -99,18 +99,18 @@
       },
       "cookieConsent": {
         "key": "physics-cookie-consent",
-        "purpose": "Records that you have acknowledged this notice",
-        "values": "\"accepted\""
+        "purpose": "Запоминает ваш выбор насчёт аналитики",
+        "values": "\"granted\" или \"denied\""
       },
       "note": "These values never leave your browser. They are not sent to any server or third party."
     },
     "analytics": {
-      "title": "Analytics",
-      "body": "We do not use any analytics service and set no analytics cookies. Our web server keeps standard access logs for security and troubleshooting; they are not used to track individuals."
+      "title": "Аналитика (Google Analytics 4)",
+      "body": "Только если вы разрешите аналитику в баннере согласия, мы загружаем Google Analytics 4. Он устанавливает собственные cookie сайта _ga и _ga_XXXXXXXXXX (хранятся до 2 лет), чтобы считать посещения и видеть, какие страницы читают. Google обрабатывает эти данные по нашему поручению. Если вы отказались или ещё не сделали выбор, Google Analytics не загружается и cookie аналитики не устанавливаются. Чтобы отозвать согласие, нажмите «Настройки cookie» внизу любой страницы и выберите «Отказаться»: cookie _ga будут удалены, а страница перезагрузится без аналитики. Наш веб-сервер ведёт стандартные журналы доступа для безопасности и устранения неполадок; они не используются для отслеживания отдельных людей."
     },
     "thirdPartyCookies": {
       "title": "Third-party cookies",
-      "body": "None. We do not embed advertising, social media widgets, or any third-party services that set cookies."
+      "body": "По умолчанию — никаких. Мы не встраиваем рекламу и виджеты соцсетей. Если вы разрешите аналитику, Google Analytics устанавливает на этом сайте cookie _ga (см. раздел «Аналитика» выше)."
     },
     "howToClear": {
       "title": "How to clear localStorage",

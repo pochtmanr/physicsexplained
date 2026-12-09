@@ -14,7 +14,7 @@
     "whatWeCollect": {
       "title": "What we collect",
       "themePreference": "Theme preference — stored in your browser's localStorage as physics-theme. Never sent to any server.",
-      "analytics": "Analytics — we do not use any third-party analytics service. Our own web server keeps standard access logs (such as IP address and requested page) for security and troubleshooting.",
+      "analytics": "Analytics — only if you accept analytics in the consent banner, we load Google Analytics 4, a Google service. It sets _ga cookies and records which pages you visit, roughly where from and on what kind of device, so we can see what is read and improve it. If you decline, nothing is loaded. You can change your choice at any time with “Cookie settings” at the bottom of every page; withdrawing consent deletes the _ga cookies. Our own web server also keeps standard access logs (such as IP address and requested page) for security and troubleshooting.",
       "contactForm": "Contact form submissions — if you use the contact form, your name, email address, and message are stored in our Supabase database so we can respond to your inquiry.",
       "newsletter": "Newsletter subscriptions — if you sign up for our newsletter, your email address is stored in our Supabase database to send you updates about new content."
     },
@@ -83,7 +83,7 @@
     },
     "shortVersion": {
       "title": "The short version",
-      "body": "physics.explained does not set any cookies. We use browser localStorage for two things: remembering your theme preference and whether you have seen this consent notice. That is it."
+      "body": "physics.explained sets no cookies unless you accept analytics; then Google Analytics sets _ga cookies. We also use browser localStorage to remember your theme preference and your analytics choice."
     },
     "localStorageItems": {
       "title": "localStorage items",
@@ -99,18 +99,18 @@
       },
       "cookieConsent": {
         "key": "physics-cookie-consent",
-        "purpose": "Records that you have acknowledged this notice",
-        "values": "\"accepted\""
+        "purpose": "Remembers your analytics choice",
+        "values": "\"granted\" or \"denied\""
       },
       "note": "These values never leave your browser. They are not sent to any server or third party."
     },
     "analytics": {
-      "title": "Analytics",
-      "body": "We do not use any analytics service and set no analytics cookies. Our web server keeps standard access logs for security and troubleshooting; they are not used to track individuals."
+      "title": "Analytics (Google Analytics 4)",
+      "body": "Only if you accept analytics in the consent banner, we load Google Analytics 4. It sets first-party cookies named _ga and _ga_XXXXXXXXXX (kept for up to 2 years) to count visits and see which pages are read. Google processes this data on our behalf. If you decline, or have not chosen yet, Google Analytics is not loaded and no analytics cookies are set. To withdraw consent, use “Cookie settings” at the bottom of any page and choose Decline: the _ga cookies are deleted and the page reloads without analytics. Our web server keeps standard access logs for security and troubleshooting; they are not used to track individuals."
     },
     "thirdPartyCookies": {
       "title": "Third-party cookies",
-      "body": "None. We do not embed advertising, social media widgets, or any third-party services that set cookies."
+      "body": "None by default. We do not embed advertising or social media widgets. If you accept analytics, Google Analytics sets _ga cookies on this site (see Analytics above)."
     },
     "howToClear": {
       "title": "How to clear localStorage",

@@ -18,7 +18,8 @@
     "products": {
       "doppler": "приватный VPN",
       "smsCode": "виртуальные номера для SMS-кодов"
-    }
+    },
+    "cookieSettings": "Настройки cookie"
   },
   "cookieBanner": {
     "message": "This site uses localStorage for your theme preference. No tracking cookies.",
@@ -46,5 +47,12 @@
   "backLinks": {
     "dictionary": "← Dictionary",
     "physicists": "← All physicists"
+  },
+  "cookieConsent": {
+    "label": "Согласие на аналитику",
+    "body": "С вашего согласия мы используем Google Analytics, чтобы видеть, какие страницы читают, и улучшать их. Ничего не загружается, пока вы не сделаете выбор.",
+    "policy": "Политика cookie",
+    "accept": "Разрешить аналитику",
+    "decline": "Отказаться"
   }
 }

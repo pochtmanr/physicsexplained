@@ -23,7 +23,8 @@
     "newsletterHeading": "הישארו מעודכנים",
     "newsletterPlaceholder": "you@example.com",
     "newsletterSubmit": "הרשמה",
-    "newsletterSubmitting": "..."
+    "newsletterSubmitting": "...",
+    "cookieSettings": "הגדרות עוגיות"
   },
   "cookieBanner": {
     "message": "האתר משתמש ב-localStorage לשמירת העדפת ערכת הצבעים בלבד. אין עוגיות מעקב.",
@@ -152,5 +153,12 @@
       "challenge": "אתגר",
       "exam": "מבחן"
     }
+  },
+  "cookieConsent": {
+    "label": "הסכמה לאנליטיקה",
+    "body": "בהסכמתך אנו משתמשים ב-Google Analytics כדי לראות אילו עמודים נקראים, וכך לשפר אותם. דבר אינו נטען עד שתבחר.",
+    "policy": "מדיניות עוגיות",
+    "accept": "אישור אנליטיקה",
+    "decline": "דחייה"
   }
 }

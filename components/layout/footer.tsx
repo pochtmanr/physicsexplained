@@ -7,6 +7,7 @@ import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { buttonVariants } from "@/components/ui/button";
 import { SUPPORT_PRODUCTS } from "@/components/support/products";
 import { SITE } from "@/lib/seo/config";
+import { CookieSettingsButton } from "@/components/cookie-consent";
 
 const navLinkClass = buttonVariants({
   variant: "ghost",
@@ -129,6 +130,12 @@ export async function Footer() {
                 {label}
               </Link>
             ))}
+            {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ? (
+              <CookieSettingsButton
+                label={t("cookieSettings")}
+                className="font-mono text-xs text-[var(--color-fg-3)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-fg-1)]"
+              />
+            ) : null}
             {/* Plain-text index for AI agents (llmstxt.org). */}
             <a
               href="/llms.txt"
