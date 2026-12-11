@@ -50,7 +50,7 @@ export function TopicBreadcrumb() {
       >
         {branchLabel}
       </Link>
-      <span className="text-[var(--color-fg-4)]">/</span>
+      <span aria-hidden="true" className="text-[var(--color-fg-3)]">/</span>
       <span className="text-[var(--color-fg-0)]">{topicLabel}</span>
     </nav>
   );

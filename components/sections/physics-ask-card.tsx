@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import styles from "./physics-ask-card.module.css";
 
 type Variant = "default" | "inverted" | "accent";

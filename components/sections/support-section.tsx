@@ -11,7 +11,7 @@ export async function SupportSection() {
   const tStores = await getTranslations("common.stores");
 
   return (
-    <section id="support" className={`${WIDE_CONTAINER} mt-32 md:mt-48`}>
+    <section id="support" className={`${WIDE_CONTAINER} mt-20 md:mt-32 lg:mt-48`}>
       <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
         {t("tag")}
       </div>
@@ -46,7 +46,7 @@ export async function SupportSection() {
                         : undefined,
                     }}
                     className="group block"
-                    ctaClassName="mt-2 block font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)] transition-colors group-hover:text-[var(--color-cyan)]"
+                    ctaClassName="mt-2 block font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)] transition-colors group-hover:text-[var(--color-cyan)]"
                   >
                     <span className="flex items-center gap-1.5 text-[var(--color-fg-0)]">
                       <span className="text-sm font-medium transition-colors group-hover:text-[var(--color-cyan)]">

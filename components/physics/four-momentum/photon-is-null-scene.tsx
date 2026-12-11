@@ -203,7 +203,7 @@ export function PhotonIsNullScene() {
         style={{ width, height, display: "block" }}
         className={SCENE_CANVAS_CLASS}
       />
-      <p className="mt-2 font-mono text-xs text-[var(--color-fg-4)]">
+      <p className="mt-2 font-mono text-xs text-[var(--color-fg-3)]">
         Left: massive particle (β = 0.60) — proper right triangle. Right: photon
         (m = 0) — triangle degenerates, vertical leg vanishes, E = pc.
       </p>

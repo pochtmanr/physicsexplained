@@ -13,7 +13,7 @@ export async function DictionarySection() {
   const preview = entries.slice(0, 8);
 
   return (
-    <section id="dictionary" className={`${WIDE_CONTAINER} mt-32 md:mt-48`}>
+    <section id="dictionary" className={`${WIDE_CONTAINER} mt-20 md:mt-32 lg:mt-48`}>
       <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
         {t("tag")}
       </div>
@@ -36,7 +36,7 @@ export async function DictionarySection() {
               className="group relative flex h-full min-h-[120px] flex-col border border-[var(--color-fg-4)] bg-[var(--color-bg-1)] p-4 transition-colors duration-[180ms] hover:z-10 hover:border-[var(--color-cyan)] md:min-h-[140px]"
             >
               <div className="flex items-start justify-between">
-                <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
                   {tDict(`categorySingular.${category}`)}
                 </span>
                 <span
@@ -49,7 +49,7 @@ export async function DictionarySection() {
               <div className="mt-2 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] md:text-xs">
                 {displayTerm}
               </div>
-              <p className="mt-1.5 text-[10px] leading-snug text-[var(--color-fg-3)] md:text-[11px] line-clamp-2">
+              <p className="mt-1.5 text-xs leading-snug text-[var(--color-fg-3)] line-clamp-2">
                 {displayShort}
               </p>
             </Link>

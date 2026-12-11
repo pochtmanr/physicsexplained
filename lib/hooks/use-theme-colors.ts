@@ -27,9 +27,9 @@ export interface ThemeColors {
 const DARK_FALLBACK: ThemeColors = {
   fg0: "#EEF2F9",
   fg1: "#B6C4D8",
-  fg2: "#56687F",
+  fg2: "#7F8EA5",
   fg3: "#2A3448",
-  fgLabel: "#7D8DA6",
+  fgLabel: "#9AA9BF",
   bg0: "#1A1D24",
   bg1: "#1A1D24",
   cyan: "#6FB8C6",

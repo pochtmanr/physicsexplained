@@ -4,13 +4,12 @@
     "description": "הסברי פיזיקה חזותיים עם סימולציות חיות ומדויקות — מכניקה קלאסית, אלקטרומגנטיות, תורת היחסות ותרמודינמיקה."
   },
   "hero": {
-    "tag": "physics.it.com · גרסה 0.5",
-    "appBadge": "חדש",
-    "appAnnounce": "האפליקציה ל‑iPhone ול‑iPad כבר ב‑App Store",
     "titleLead": "אם ראיתי רחוק יותר מאחרים, זה מכיוון שעמדתי על",
     "titleHighlight": "כתפי ענקים.",
     "subtitle": "הפיזיקה איננה רק נוסחאות. היא השפה שבה היקום מדבר. הפכנו אותה לנראית.",
-    "ctaAsk": "נסו את Physics.Ask",
+    "ctaAppStore": "App Store",
+    "ctaAppStoreAria": "להורדה ב‑App Store",
+    "figCta": "לגלות את המכניקה הקלאסית",
     "ctaPrimary": "להתחיל במכניקה קלאסית",
     "ctaSecondary": "לכל הענפים",
     "fig1Label": "איור 01 · האפיציקל",
@@ -18,7 +17,9 @@
   },
   "branches": {
     "tag": "§ ענפים",
-    "sectionTitle": "ששת הענפים של הפיזיקה.",
+    "sectionTitleLead": "ששת הענפים של",
+    "sectionTitleHighlight": "הפיזיקה.",
+    "sectionStats": "{live} פעילים · {topics} נושאים · {soon} בדרך",
     "sectionSubtitle": "התחילו במה שכבר קיים. השאר בדרך.",
     "menuLabel": "ענפים",
     "menuStats": "{total} סה\"כ · {live} פעילים",

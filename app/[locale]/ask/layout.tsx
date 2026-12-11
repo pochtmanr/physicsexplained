@@ -53,7 +53,7 @@ export default async function AskLayout({
     <AccountDrawerProvider>
       <MobileChatRailProvider>
         <OpenDrawerFromQuery />
-        <div className="flex h-[calc(100dvh-3rem)] md:h-[calc(100dvh-3.5rem)] overflow-hidden">
+        <div className="flex h-[calc(100dvh-var(--nav-h))] overflow-hidden">
           <ConversationRail
             locale={locale}
             conversations={convs ?? []}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
+import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import { useThemeColors } from "@/lib/hooks/use-theme-colors";
 
 const RATIO = 0.7;
@@ -12,6 +13,7 @@ export function EpicycleScene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const trailRef = useRef<Array<{ x: number; y: number }>>([]);
   const colors = useThemeColors();
+  const reducedMotion = useReducedMotion();
   const [size, setSize] = useState({ width: 480, height: 400 });
   const R = 120, r = 45, Td = 20, Te = 6;
 
@@ -33,7 +35,9 @@ export function EpicycleScene() {
 
   useAnimationFrame({
     elementRef: canvasRef,
-    onFrame: (t) => {
+    onFrame: (elapsed) => {
+      // Reduced motion: hold one frame, with the planet partway round its loop.
+      const t = reducedMotion ? 2.2 : elapsed;
       const canvas = canvasRef.current;
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
@@ -48,8 +52,12 @@ export function EpicycleScene() {
       const ecX = cx + R * Math.cos(dA), ecY = cy - R * Math.sin(dA);
       const eA = -(2 * Math.PI * t) / Te;
       const px = ecX + r * Math.cos(eA), py = ecY - r * Math.sin(eA);
-      trailRef.current.push({ x: px, y: py });
-      if (trailRef.current.length > 600) trailRef.current.shift();
+      if (reducedMotion) {
+        trailRef.current = [];
+      } else {
+        trailRef.current.push({ x: px, y: py });
+        if (trailRef.current.length > 600) trailRef.current.shift();
+      }
 
       ctx.clearRect(0, 0, width, height);
 

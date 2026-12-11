@@ -108,7 +108,7 @@ export function TangentSpaceScene() {
           <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: tokens.magenta }} />
           <span>∂/∂φ — azimuthal basis vector at the point</span>
         </div>
-        <p className="mt-1 text-[var(--color-fg-4)]">
+        <p className="mt-1 text-[var(--color-fg-3)]">
           T_pM is spanned by these two vectors. Every tangent vector at p is a
           linear combination v = v^θ ∂/∂θ + v^φ ∂/∂φ.
         </p>

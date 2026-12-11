@@ -83,7 +83,7 @@ export function ShareButtons({ shareTitle, sceneId, aiPromptKey }: Props) {
         aria-label={t("explain")}
         className={buttonVariants({ variant: "primary", size: "sm", className: "nav-link" })}
       >
-        <Sparkles size={14} className="text-white" />
+        <Sparkles size={14} />
         <span>{t("explain")}</span>
       </a>
     </div>

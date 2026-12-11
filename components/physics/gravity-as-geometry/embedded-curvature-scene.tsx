@@ -74,7 +74,7 @@ export function EmbeddedCurvatureScene() {
             style={{ accentColor: "var(--color-amber)" }}
           />
         </label>
-        <p className="font-mono text-xs text-[var(--color-fg-4)]">
+        <p className="font-mono text-xs text-[var(--color-fg-3)]">
           Drag M. The sheet is the picture; the math underneath is a metric on a manifold —
           §07 makes that rigorous, without ever invoking a fourth dimension to embed into.
         </p>

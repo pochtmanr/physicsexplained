@@ -33,7 +33,7 @@ export function NavBreadcrumbs() {
 
   return (
     <div className="flex items-center">
-      <span className="mx-2 font-mono text-xs text-[var(--color-fg-4)]">
+      <span className="mx-2 font-mono text-xs text-[var(--color-fg-3)]">
         {"\u00B7"}
       </span>
       {isBranchFinal ? (
@@ -50,7 +50,7 @@ export function NavBreadcrumbs() {
       )}
       {topicLabel && (
         <>
-          <span className="mx-2 font-mono text-xs text-[var(--color-fg-4)]">
+          <span className="mx-2 font-mono text-xs text-[var(--color-fg-3)]">
             {"\u00B7"}
           </span>
           <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-fg-0)]">

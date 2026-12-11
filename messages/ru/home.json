@@ -4,13 +4,12 @@
     "description": "Наглядные объяснения физики с живыми и точными симуляциями — классическая механика, электромагнетизм, теория относительности и термодинамика."
   },
   "hero": {
-    "tag": "physics.it.com · V0.5",
-    "appBadge": "Новое",
-    "appAnnounce": "Приложение для iPhone и iPad уже в App Store",
     "titleLead": "Если я видел дальше других, то лишь потому, что стоял",
     "titleHighlight": "на плечах гигантов.",
     "subtitle": "From pendulums to planets — real physics, real simulations, no videos.",
-    "ctaAsk": "Попробовать Physics.Ask",
+    "ctaAppStore": "App Store",
+    "ctaAppStoreAria": "Загрузить в App Store",
+    "figCta": "Открыть классическую механику",
     "ctaPrimary": "Начать с классической механики",
     "ctaSecondary": "Смотреть ветви",
     "fig1Label": "РИС.01 · ЭПИЦИКЛ",

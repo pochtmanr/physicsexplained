@@ -89,7 +89,7 @@ export function CenterEverywhereScene() {
         />
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[var(--color-fg-3)]">
-        <span className="text-[var(--color-fg-4)]">viewpoint:</span>
+        <span className="text-[var(--color-fg-3)]">viewpoint:</span>
         {GALAXIES.map((_, i) => (
           <Button
             key={i}

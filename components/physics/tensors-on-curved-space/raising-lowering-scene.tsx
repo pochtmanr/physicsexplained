@@ -372,7 +372,7 @@ export function RaisingLoweringScene() {
         >
           curved (spherical)
         </Button>
-        <span className="text-[var(--color-fg-4)]">
+        <span className="text-[var(--color-fg-3)]">
           {mode === "flat"
             ? "η = diag(1, −1, −1)"
             : "g = diag(1, r², r²sin²θ)  r=2, θ=45°"}

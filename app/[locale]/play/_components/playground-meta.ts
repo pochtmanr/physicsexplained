@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { z } from "zod";
 import type { UrlMode } from "./encode-state";
 import { orbitalSchema } from "@/components/playgrounds/orbital-mechanics/schema";
+import { spacecraftSchema } from "@/components/playgrounds/spacecraft-globe/schema";
 
 export interface PlaygroundMeta<S extends z.ZodTypeAny = z.ZodTypeAny> {
   slug: string;
@@ -31,6 +32,19 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     loader: () =>
       import("@/components/playgrounds/orbital-mechanics").then((m) => ({
         default: (m as { OrbitalMechanicsPlayground: ComponentType }).OrbitalMechanicsPlayground,
+      })),
+  },
+  spacecraft: {
+    slug: "spacecraft",
+    titleKey: "play.spacecraft.title",
+    aiPromptKey: "play.spacecraft.aiPrompt",
+    sceneId: "SpacecraftGlobePlayground",
+    schema: spacecraftSchema,
+    urlMode: "blob",
+    beta: true,
+    loader: () =>
+      import("@/components/playgrounds/spacecraft-globe").then((m) => ({
+        default: m.SpacecraftGlobePlayground,
       })),
   },
 };

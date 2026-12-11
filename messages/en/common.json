@@ -4,8 +4,15 @@
     "physicists": "Physicists",
     "dictionary": "Dictionary",
     "play": "Playgrounds",
-    "homeAriaLabel": "Physics.explained — home"
+    "homeAriaLabel": "Physics.explained — home",
+    "ask": "Ask",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "explore": "Explore",
+    "language": "Language"
   },
+  "loading": "Loading…",
   "footer": {
     "branches": "Branches",
     "physicists": "Physicists",
@@ -24,7 +31,14 @@
     "newsletterPlaceholder": "you@example.com",
     "newsletterSubmit": "Subscribe",
     "newsletterSubmitting": "...",
-    "cookieSettings": "Cookie settings"
+    "cookieSettings": "Cookie settings",
+    "navLabel": "Footer navigation",
+    "legalLabel": "Legal",
+    "emailLabel": "Email address",
+    "newsletterSuccess": "You're in — welcome aboard.",
+    "newsletterInvalid": "Please enter a valid email.",
+    "newsletterRateLimited": "Too many attempts. Please try again later.",
+    "newsletterError": "Something went wrong. Please try again."
   },
   "cookieBanner": {
     "message": "This site uses localStorage for your theme preference. No tracking cookies.",

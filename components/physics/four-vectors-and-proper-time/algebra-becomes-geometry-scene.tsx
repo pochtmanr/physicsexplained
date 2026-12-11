@@ -333,7 +333,7 @@ export function AlgebraBecomesGeometryScene() {
             style={{ accentColor: "var(--color-cyan)" }}
           />
         </label>
-        <p className="font-mono text-xs text-[var(--color-fg-4)]">
+        <p className="font-mono text-xs text-[var(--color-fg-3)]">
           Drag β rightward. Each §02 formula lights up as the same rapidity η = atanh(β) unlocks it.
           The vector on the right sweeps the hyperbola u^μ u_μ = c² — one object, all formulas.
         </p>

@@ -14,7 +14,7 @@ export async function PhysicsAskSection() {
   return (
     <section
       id="physics-ask"
-      className={`${WIDE_CONTAINER} mt-32 md:mt-48`}
+      className={`${WIDE_CONTAINER} mt-20 md:mt-32 lg:mt-48`}
     >
       <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
         {t("tag")}

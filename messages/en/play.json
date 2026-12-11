@@ -74,5 +74,47 @@
       "star-b": "Star B",
       "planet": "Planet"
     }
+  },
+  "spacecraft": {
+    "title": "Spacecraft",
+    "subtitle": "The first orbits of the space age",
+    "indexCardDescription": "Sputnik, Gagarin's Vostok, Hubble and the ISS on their real orbits around a particle Earth.",
+    "aiPrompt": "I'm looking at Sputnik 1, Vostok 1, the Hubble Space Telescope and the ISS on their orbits around Earth. Explain what sets the period and speed of an orbit, why these four orbits differ in height and tilt, and why a low orbit takes about ninety minutes.",
+    "canvasLabel": "Earth with four spacecraft orbits. Drag or use the arrow keys to turn the view, scroll or press plus and minus to zoom, Home resets.",
+    "pickCraft": "Spacecraft",
+    "timeRate": "Time",
+    "trueScale": "True scale",
+    "scaleNoteExaggerated": "Orbit heights are drawn four times too high so the paths can be told apart. Switch on true scale to see how close to the ground they really are.",
+    "scaleNoteTrue": "This is the real proportion: low Earth orbit sits only a few percent of Earth's radius above the surface.",
+    "facts": {
+      "orbit": "Lowest × highest",
+      "inclination": "Tilt to equator",
+      "period": "One orbit",
+      "altitude": "Altitude now",
+      "speed": "Speed now"
+    },
+    "units": {
+      "km": "km",
+      "min": "min",
+      "kmPerS": "km/s"
+    },
+    "crafts": {
+      "sputnik-1": {
+        "name": "Sputnik 1",
+        "story": "The first artificial satellite, launched on 4 October 1957: a 58 cm polished sphere with four antennas. Its radio beeped for three weeks, and it circled Earth about 1,400 times before burning up in January 1958. The orbit is clearly stretched, so watch it speed up near the low point."
+      },
+      "vostok-1": {
+        "name": "Vostok 1",
+        "story": "On 12 April 1961 Yuri Gagarin became the first human in space. Vostok 1 made a single trip around Earth: 108 minutes from launch to landing. Here the orbit repeats so you can follow it."
+      },
+      "hubble": {
+        "name": "Hubble",
+        "story": "The Hubble Space Telescope, launched in April 1990, carries a 2.4 m mirror above the blur of the atmosphere. Its orbit is nearly circular and only gently tilted, because it was launched due east from Florida."
+      },
+      "iss": {
+        "name": "ISS",
+        "story": "The International Space Station: its first module flew in November 1998, and people have lived aboard without a break since November 2000. It crosses the sky at about 7.7 km/s, some sixteen orbits a day."
+      }
+    }
   }
 }

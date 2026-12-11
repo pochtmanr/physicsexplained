@@ -68,7 +68,7 @@ export function EotvosBalanceScene() {
           {eta === 0 ? "no torque" : "torque visible"}
         </span>
       </label>
-      <p className="font-mono text-[10px] text-[var(--color-fg-4)]">
+      <p className="font-mono text-[10px] text-[var(--color-fg-3)]">
         η check from lib: {etaCheck.toExponential(3)}  ·  pedagogical angle gain ×{ANGLE_GAIN}
       </p>
     </div>

@@ -10,7 +10,7 @@ export async function FeaturedTopicSection() {
   const t = await getTranslations("home.featured");
 
   return (
-    <section className="relative isolate overflow-hidden mt-32 md:mt-48 py-16 md:py-24">
+    <section className="relative isolate overflow-hidden mt-20 md:mt-32 lg:mt-48 py-16 md:py-24">
       <div className={frameStyles.gridWash} aria-hidden="true" />
       <div className={`${WIDE_CONTAINER} relative z-10`}>
         <div className={frameStyles.shell}>

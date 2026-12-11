@@ -4,8 +4,12 @@ import { clsx } from "clsx";
 /**
  * Shared button styling for the whole UI. Controls read as raised panel keycaps
  * — a faint top-edge highlight + soft drop shadow at rest (--shadow-control),
- * a lift + glow on hover, and a 1px press on click — on the oscilloscope-panel
- * identity (cyan phosphor accent, hairline borders, the .btn-tracer sweep).
+ * a glow on hover (the key stays in place), and a pressed-in key on click — on the
+ * oscilloscope-panel identity (cyan phosphor accent, hairline borders).
+ *
+ * Filled variants take their text colour from --color-on-accent / --color-on-danger
+ * so the label stays AA in both themes. On touch screens every control gets an
+ * invisible ::before that extends its hit area to 44px+ without changing its size.
  *
  * Exported as both a `<button>` component and a `buttonVariants()` class string,
  * so the many `<Link>`-as-button call sites can share the exact same styling:
@@ -22,19 +26,31 @@ export type ButtonVariant =
 export type ButtonSize = "sm" | "icon" | "icon-lg" | "cta" | "cta-row" | "hero";
 
 const BASE =
-  "btn-tracer group relative inline-flex items-center justify-center gap-2 " +
+  "group relative inline-flex items-center justify-center gap-2 " +
   "font-mono uppercase tracking-wider rounded-[var(--radius-control)] " +
   "transition-[box-shadow,background-color,border-color,color,transform] " +
-  "duration-[var(--duration-fast)] ease-out active:translate-y-px " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 " +
-  "disabled:opacity-60 disabled:pointer-events-none";
+  "duration-[var(--duration-fast)] ease-out " +
+  "active:translate-y-px " +
+  "motion-reduce:transition-none motion-reduce:active:translate-y-0 " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] " +
+  "focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-0)] " +
+  "disabled:opacity-60 disabled:pointer-events-none " +
+  // Touch hit area: at least 2.75rem (49.5px) tall and wide, centred on the control.
+  "pointer-coarse:before:absolute pointer-coarse:before:content-[''] " +
+  "pointer-coarse:before:left-1/2 pointer-coarse:before:top-1/2 " +
+  "pointer-coarse:before:min-h-11 pointer-coarse:before:min-w-11 " +
+  "pointer-coarse:before:h-full pointer-coarse:before:w-full " +
+  "pointer-coarse:before:-translate-x-1/2 pointer-coarse:before:-translate-y-1/2";
+
+// Inset shadow for the pressed key — replaces the raised bevel while held down.
+const PRESS = "active:shadow-[inset_0_2px_4px_-1px_rgb(0_0_0/0.35)]";
 
 const VARIANTS: Record<ButtonVariant, string> = {
   // Filled cyan with a resting phosphor glow — the primary CTA. The transparent
   // border keeps padding-sized buttons the same height as bordered variants.
   primary:
-    "border border-transparent bg-[var(--color-cyan)] !text-white shadow-[var(--shadow-control-primary)] " +
-    "hover:bg-[color-mix(in_srgb,var(--color-cyan)_92%,white)] " +
+    "border border-transparent bg-[var(--color-cyan)] text-[var(--color-on-accent)] shadow-[var(--shadow-control-primary)] " +
+    "hover:bg-[color-mix(in_srgb,var(--color-cyan)_90%,var(--accent-hover-mix))] " +
     "hover:shadow-[var(--shadow-control-primary-hover)]",
   // Cyan outline over a faint cyan surface fill — secondary actions.
   secondary:
@@ -47,12 +63,14 @@ const VARIANTS: Record<ButtonVariant, string> = {
     "border border-[var(--color-fg-4)] text-[var(--color-fg-1)] " +
     "bg-[color-mix(in_srgb,var(--color-fg-4)_22%,transparent)] shadow-[var(--shadow-control)] " +
     "hover:border-[var(--color-cyan-dim)] hover:text-[var(--color-cyan-dim)] " +
+    "hover:bg-[color-mix(in_srgb,var(--color-fg-4)_45%,transparent)] " +
     "hover:shadow-[var(--shadow-control-hover)]",
   // Same chrome as ghost, used with the square `icon` size.
   icon:
     "border border-[var(--color-fg-4)] text-[var(--color-fg-1)] " +
     "bg-[color-mix(in_srgb,var(--color-fg-4)_22%,transparent)] shadow-[var(--shadow-control)] " +
     "hover:border-[var(--color-cyan-dim)] hover:text-[var(--color-cyan-dim)] " +
+    "hover:bg-[color-mix(in_srgb,var(--color-fg-4)_45%,transparent)] " +
     "hover:shadow-[var(--shadow-control-hover)]",
   // Magenta outline over a faint magenta fill — destructive secondary actions
   // (sign out, delete-all-chats, cancel). Mirrors `secondary` with the warning hue.
@@ -64,8 +82,8 @@ const VARIANTS: Record<ButtonVariant, string> = {
   // Filled magenta with a resting glow — the confirm step of a destructive action.
   // Mirrors `primary` with the warning hue.
   "danger-solid":
-    "border border-transparent bg-[var(--color-magenta)] !text-white shadow-[var(--shadow-control-danger)] " +
-    "hover:bg-[color-mix(in_srgb,var(--color-magenta)_92%,white)] " +
+    "border border-transparent bg-[var(--color-magenta)] text-[var(--color-on-danger)] shadow-[var(--shadow-control-danger)] " +
+    "hover:bg-[color-mix(in_srgb,var(--color-magenta)_90%,var(--accent-hover-mix))] " +
     "hover:shadow-[var(--shadow-control-danger-hover)]",
 };
 
@@ -74,12 +92,12 @@ const VARIANTS: Record<ButtonVariant, string> = {
 // back to the `ghost` chrome.
 const ACTIVE =
   "border border-[var(--color-cyan)] text-[var(--color-cyan)] " +
-  "bg-[color-mix(in_srgb,var(--color-cyan)_18%,transparent)] " +
+  "bg-[color-mix(in_srgb,var(--color-cyan)_var(--toggle-active-tint),transparent)] " +
   "shadow-[inset_0_2px_4px_-1px_color-mix(in_srgb,var(--color-cyan)_35%,transparent)]";
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: "h-6 px-3 text-xs md:h-8",
-  icon: "h-6 w-6 md:h-8 md:w-8",
+  sm: "h-8 px-3 text-xs",
+  icon: "h-8 w-8",
   "icon-lg": "h-9 w-9",
   cta: "px-4 py-2 text-xs md:px-6 md:py-3 md:text-sm",
   // Landing-section CTA — a full-width keycap row on mobile (same px-4/py-3
@@ -111,7 +129,7 @@ export function buttonVariants({
 }: ButtonVariantsOptions = {}): string {
   const look =
     active === undefined ? VARIANTS[variant] : active ? ACTIVE : VARIANTS.ghost;
-  return clsx(BASE, look, SIZES[size], className);
+  return clsx(BASE, PRESS, look, SIZES[size], className);
 }
 
 export interface ButtonProps

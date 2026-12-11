@@ -110,7 +110,7 @@ export default async function PhysicistsIndexPage({
   }));
 
   return (
-    <main className={`${WIDE_CONTAINER} py-20`}>
+    <main className={`${WIDE_CONTAINER} py-12 md:py-20`}>
       <JsonLd
         data={buildCollectionPageJsonLd({
           url: SITE.localizedUrl("/physicists", locale),
@@ -142,7 +142,7 @@ export default async function PhysicistsIndexPage({
           <section
             key={block.century}
             id={`century-${block.slug}`}
-            className="scroll-mt-28"
+            className="scroll-mt-[calc(var(--nav-h)+4rem)]"
           >
             <h2 className="mb-8 font-mono text-sm uppercase tracking-[0.2em] text-[var(--color-cyan-dim)]">
               {t("centuryHeader", {

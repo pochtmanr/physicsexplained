@@ -148,7 +148,7 @@ function RuleCard({ rule, number, href, external, tint }: RuleCardProps) {
           </span>
         </div>
       ) : (
-        <div className="relative mt-auto flex flex-wrap gap-2 pt-8 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
+        <div className="relative mt-auto flex flex-wrap gap-2 pt-8 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)]">
           <TechChip>odex</TechChip>
           <TechChip>Newton-Raphson</TechChip>
           <TechChip>analytic</TechChip>

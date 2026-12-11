@@ -40,7 +40,7 @@ export default async function BranchPage({
 
   if (branch.status !== "live") {
     return (
-      <main className={`${WIDE_CONTAINER} py-20`}>
+      <main className={`${WIDE_CONTAINER} py-12 md:py-20`}>
         <BranchHero branch={branch} />
         <div className="mt-16">
           <EmailSignup branchSlug={branch.slug} />
@@ -78,7 +78,7 @@ export default async function BranchPage({
   // original flat grid — the graded depth tint is part of that aesthetic.
   if (populatedModules.length === 0) {
     return (
-      <main className={`${WIDE_CONTAINER} py-20`}>
+      <main className={`${WIDE_CONTAINER} py-12 md:py-20`}>
         <JsonLd data={collectionJsonLd} />
         <BranchHero branch={branch} />
         <div className="mt-16 grid grid-cols-1 gap-0 md:grid-cols-2 [&>*]:-mt-px [&>*]:-ms-px">
@@ -103,7 +103,7 @@ export default async function BranchPage({
   }));
 
   return (
-    <main className={`${WIDE_CONTAINER} py-20`}>
+    <main className={`${WIDE_CONTAINER} py-12 md:py-20`}>
       <JsonLd data={collectionJsonLd} />
       <BranchHero branch={branch} />
       <ModuleChips modules={chipModules} />
@@ -113,7 +113,7 @@ export default async function BranchPage({
           <section
             key={mod.slug}
             id={`module-${mod.slug}`}
-            className="mt-16 scroll-mt-28"
+            className="mt-16 scroll-mt-[calc(var(--nav-h)+4rem)]"
           >
             <h2 className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-fg-3)]">
               {tMeta("moduleHeading", {

@@ -4,8 +4,15 @@
     "physicists": "פיזיקאים",
     "dictionary": "מילון",
     "play": "מגרשי משחקים",
-    "homeAriaLabel": "Physics.explained — דף הבית"
+    "homeAriaLabel": "Physics.explained — דף הבית",
+    "ask": "Ask",
+    "menu": "תפריט",
+    "openMenu": "פתיחת תפריט",
+    "closeMenu": "סגירת תפריט",
+    "explore": "עוד באתר",
+    "language": "שפה"
   },
+  "loading": "טוען…",
   "footer": {
     "branches": "ענפים",
     "physicists": "פיזיקאים",
@@ -24,7 +31,14 @@
     "newsletterPlaceholder": "you@example.com",
     "newsletterSubmit": "הרשמה",
     "newsletterSubmitting": "...",
-    "cookieSettings": "הגדרות עוגיות"
+    "cookieSettings": "הגדרות עוגיות",
+    "navLabel": "ניווט תחתון",
+    "legalLabel": "מידע משפטי",
+    "emailLabel": "כתובת אימייל",
+    "newsletterSuccess": "נרשמתם — ברוכים הבאים.",
+    "newsletterInvalid": "נא להזין כתובת אימייל תקינה.",
+    "newsletterRateLimited": "יותר מדי ניסיונות. נסו שוב מאוחר יותר.",
+    "newsletterError": "משהו השתבש. נסו שוב."
   },
   "cookieBanner": {
     "message": "האתר משתמש ב-localStorage לשמירת העדפת ערכת הצבעים בלבד. אין עוגיות מעקב.",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useMemo } from "react";
-import Link from "next/link";
+import { Link, usePathname } from "@/i18n/navigation";
 import { GitBranch } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { BRANCHES } from "@/lib/content/branches";
@@ -32,7 +32,8 @@ export function NavBranchMenu() {
   useEffect(() => {
     if (!open) return;
 
-    function handleMouseDown(event: MouseEvent) {
+    // pointerdown covers mouse, touch and pen; focusin covers tabbing away.
+    function handleOutside(event: Event) {
       if (
         containerRef.current &&
         !containerRef.current.contains(event.target as Node)
@@ -48,14 +49,21 @@ export function NavBranchMenu() {
       }
     }
 
-    document.addEventListener("mousedown", handleMouseDown);
+    document.addEventListener("pointerdown", handleOutside);
+    document.addEventListener("focusin", handleOutside);
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.removeEventListener("mousedown", handleMouseDown);
+      document.removeEventListener("pointerdown", handleOutside);
+      document.removeEventListener("focusin", handleOutside);
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [open]);
+
+  const pathname = usePathname();
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   const close = () => setOpen(false);
 
@@ -67,10 +75,12 @@ export function NavBranchMenu() {
         size="sm"
         aria-haspopup="menu"
         aria-expanded={open}
+        aria-label={t("menuLabel")}
+        title={t("menuLabel")}
         onClick={() => setOpen((v) => !v)}
       >
         <GitBranch aria-hidden="true" size={14} strokeWidth={1.5} />
-        <span className="hidden md:inline">{t("menuLabel")}</span>
+        <span className="hidden xl:inline">{t("menuLabel")}</span>
         <span className="text-[10px] leading-none">{"\u25BE"}</span>
       </Button>
 
@@ -79,7 +89,8 @@ export function NavBranchMenu() {
       <div
         role="menu"
         aria-hidden={!open}
-        className={`absolute inset-x-0 top-full z-30 max-h-[calc(100vh-4rem)] overflow-y-auto overscroll-contain border-b border-[var(--color-fg-4)]/40 bg-[var(--color-bg-0)] transition-all duration-[200ms] ease-out ${
+        inert={!open}
+        className={`absolute inset-x-0 top-full z-30 max-h-[calc(100dvh-var(--nav-h))] overflow-y-auto overscroll-contain border-b border-[var(--color-fg-4)]/40 bg-[var(--color-bg-0)] transition-all duration-[200ms] ease-out motion-reduce:transition-none ${
           open
             ? "opacity-100 translate-y-0"
             : "opacity-0 -translate-y-1 pointer-events-none"
@@ -90,7 +101,7 @@ export function NavBranchMenu() {
             <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-cyan-dim)]">
               {t("tag")}
             </div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
+            <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)]">
               {t("menuStats", stats)}
             </div>
           </div>
@@ -109,7 +120,7 @@ export function NavBranchMenu() {
                     className="group relative flex h-full min-h-[72px] flex-col border border-[var(--color-fg-4)] bg-[var(--color-bg-1)] p-3 transition-colors duration-[180ms] hover:z-10 hover:border-[var(--color-cyan)] md:min-h-[140px] md:p-5"
                   >
                     <div className="flex items-start justify-between">
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+                      <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
                         {b.eyebrow}
                       </div>
                       <span
@@ -133,11 +144,11 @@ export function NavBranchMenu() {
                     </p>
                     <div className="mt-auto hidden pt-4 md:block">
                       {isComingSoon ? (
-                        <span className="inline-block border border-[var(--color-magenta)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[var(--color-magenta)]">
+                        <span className="inline-block border border-[var(--color-magenta)] px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-magenta)]">
                           {t("comingSoon")}
                         </span>
                       ) : (
-                        <span className="inline-block border border-[var(--color-cyan-dim)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+                        <span className="inline-block border border-[var(--color-cyan-dim)] px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
                           {t("topicsCount", { count: b.topics.length })}
                         </span>
                       )}

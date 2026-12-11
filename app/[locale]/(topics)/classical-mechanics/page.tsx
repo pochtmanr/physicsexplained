@@ -57,7 +57,7 @@ export default async function ClassicalMechanicsPage({
   });
 
   return (
-    <main className={`${WIDE_CONTAINER} py-20`}>
+    <main className={`${WIDE_CONTAINER} py-12 md:py-20`}>
       <JsonLd data={collectionJsonLd} />
       <BranchHero branch={branch} />
       <ModuleChips modules={chipModules} />
@@ -67,7 +67,7 @@ export default async function ClassicalMechanicsPage({
           <section
             key={mod.slug}
             id={`module-${mod.slug}`}
-            className="mt-16 scroll-mt-28"
+            className="mt-16 scroll-mt-[calc(var(--nav-h)+4rem)]"
           >
             <h2 className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-fg-3)]">
               {tMeta("moduleHeading", {

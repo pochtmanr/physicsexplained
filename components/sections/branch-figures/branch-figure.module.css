@@ -1,0 +1,39 @@
+/* The static SVG is what renders on the server and with reduced motion; the
+   canvas takes over once the animation is running. */
+.figure {
+  position: relative;
+  aspect-ratio: 7 / 5;
+}
+
+.figure > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.figure[data-animated="true"] > svg {
+  visibility: hidden;
+}
+
+.figure[data-animated="true"] > .canvas {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure[data-animated="true"] > svg {
+    visibility: visible;
+  }
+
+  .figure[data-animated="true"] > .canvas {
+    visibility: hidden;
+  }
+}

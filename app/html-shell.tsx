@@ -20,8 +20,9 @@ const archiveGrotesk = localFont({
   display: "swap",
 });
 
-// Runs before hydration to prevent a flash of the wrong theme.
-const noFlashScript = `(function(){try{var t=localStorage.getItem('physics-theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+// Runs before hydration to prevent a flash of the wrong theme. The storage key
+// and the two chrome colours mirror lib/theme.ts.
+const noFlashScript = `(function(){try{var t=localStorage.getItem('physics-theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);if(t==='light'){var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content','#FAFBFD');}}}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
 
 /**
  * The document shell. Rendered by the locale layout (and the root not-found
@@ -38,6 +39,9 @@ export function HtmlShell({ locale, children }: { locale: string; children: Reac
       suppressHydrationWarning
     >
       <head>
+        {/* Browser chrome follows the site theme, not the OS: the script below
+            and applyTheme() in lib/theme.ts keep it in step. */}
+        <meta name="theme-color" content="#1A1D24" />
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
       </head>
       <body className="min-h-full flex flex-col font-sans antialiased">

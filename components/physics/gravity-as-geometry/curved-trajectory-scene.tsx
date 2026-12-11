@@ -72,7 +72,7 @@ export function CurvedTrajectoryScene() {
             style={{ accentColor: "var(--color-cyan)" }}
           />
         </label>
-        <p className="font-mono text-xs text-[var(--color-fg-4)]">
+        <p className="font-mono text-xs text-[var(--color-fg-3)]">
           Same trajectory, two interpretations. Newton: a force pulls. Einstein: spacetime is curved
           and the apple takes the straightest available path. The observed motion is identical;
           the explanation is geometric.

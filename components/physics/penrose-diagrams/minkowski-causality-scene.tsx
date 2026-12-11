@@ -134,7 +134,7 @@ export function MinkowskiCausalityScene() {
                 : "SPACELIKE — no signal connects A and B"}
           </span>
         </span>
-        <span className="text-[var(--color-fg-4)]">drag B anywhere in the diamond</span>
+        <span className="text-[var(--color-fg-3)]">drag B anywhere in the diamond</span>
       </div>
     </div>
   );

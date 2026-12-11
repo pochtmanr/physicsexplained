@@ -135,7 +135,7 @@ export default async function DictionaryIndexPage({
   ];
 
   return (
-    <main className={`${WIDE_CONTAINER} py-20`}>
+    <main className={`${WIDE_CONTAINER} py-12 md:py-20`}>
       <JsonLd
         data={buildCollectionPageJsonLd({
           url: SITE.localizedUrl("/dictionary", locale),
@@ -167,7 +167,7 @@ export default async function DictionaryIndexPage({
 
       <nav
         aria-label="Filter by category"
-        className="mt-10 -mx-6 md:-mx-8 sticky top-12 md:top-14 z-40 border-y border-[var(--color-fg-4)]/60 bg-[var(--color-bg-0)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--color-bg-0)]/85"
+        className="mt-10 -mx-6 md:-mx-8 sticky top-[var(--nav-h)] z-40 border-y border-[var(--color-fg-4)]/60 bg-[var(--color-bg-0)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--color-bg-0)]/85"
       >
         <div className="no-scrollbar flex items-center gap-2 overflow-x-auto px-6 py-2.5 md:px-8">
           {tabs.map((tab) => {

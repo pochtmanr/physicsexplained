@@ -48,7 +48,7 @@ export function CenturyChips({
 
   return (
     <div
-      className="sticky top-12 md:top-14 z-40 -mx-6 md:-mx-8 mt-10 border-y border-[var(--color-fg-4)]/60 bg-[var(--color-bg-0)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--color-bg-0)]/85"
+      className="sticky top-[var(--nav-h)] z-40 -mx-6 md:-mx-8 mt-10 border-y border-[var(--color-fg-4)]/60 bg-[var(--color-bg-0)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--color-bg-0)]/85"
       role="navigation"
       aria-label="Centuries"
     >

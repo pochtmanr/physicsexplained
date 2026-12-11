@@ -36,10 +36,11 @@ export const metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#1A1D24" },
-    { media: "(prefers-color-scheme: light)", color: "#FAFBFD" },
-  ],
+  // Lets the page paint under the notch and home indicator; the chrome that
+  // sits on an edge pads itself with env(safe-area-inset-*).
+  viewportFit: "cover",
+  // theme-color is rendered in app/html-shell.tsx so it can follow the site
+  // theme rather than the OS colour scheme.
 };
 
 // The <html> shell lives in app/html-shell.tsx and is rendered by the locale

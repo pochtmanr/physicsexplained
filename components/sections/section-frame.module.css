@@ -22,6 +22,28 @@
 .scBl { bottom: -3px; left: -3px; }
 .scBr { bottom: -3px; right: -3px; }
 
+/* Clickable frame: lights up when the wrapping link (a `group`) is hovered or focused. */
+.interactive,
+.interactive .shellCorner {
+  transition:
+    border-color 240ms ease-out,
+    background-color 240ms ease-out,
+    box-shadow 240ms ease-out;
+}
+:global(.group):hover .interactive,
+:global(.group):focus-visible .interactive {
+  border-color: var(--color-cyan);
+  box-shadow: 0 24px 56px -24px color-mix(in srgb, var(--color-cyan) 35%, transparent);
+}
+:global(.group):hover .interactive .shellCorner,
+:global(.group):focus-visible .interactive .shellCorner {
+  background: var(--color-cyan);
+}
+:global(.group):focus-visible .interactive {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 4px;
+}
+
 /* Grid wash that fades out toward the section edges */
 .gridWash {
   position: absolute;

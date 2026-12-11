@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Logo } from "./logo";
 
 const SHOW_DELAY_MS = 120;
@@ -16,6 +17,7 @@ const SAFETY_TIMEOUT_MS = 15_000;
  * opt the whole locale subtree out of static rendering.
  */
 export function RouteProgress() {
+  const t = useTranslations("common");
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   const pendingRef = useRef(false);
@@ -103,11 +105,11 @@ export function RouteProgress() {
     <div
       role="status"
       aria-live="polite"
-      aria-label="Loading"
-      className="pointer-events-none fixed bottom-4 right-4 z-[60] inline-flex items-center gap-2 border border-[var(--color-fg-4)] bg-[var(--color-bg-0)]/95 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-fg-2)] shadow-[0_8px_24px_-12px_var(--color-glow)] backdrop-blur rtl:right-auto rtl:left-4"
+      aria-label={t("loading")}
+      className="pointer-events-none fixed end-[max(1rem,env(safe-area-inset-right),env(safe-area-inset-left))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-[60] inline-flex items-center gap-2 border border-[var(--color-fg-4)] bg-[var(--color-bg-0)]/95 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-fg-2)] shadow-[0_8px_24px_-12px_var(--color-glow)] backdrop-blur"
     >
       <Logo className="h-3.5 w-3.5 motion-safe:animate-[page-loader-spin_1.2s_linear_infinite]" />
-      <span>Loading…</span>
+      <span>{t("loading")}</span>
     </div>
   );
 }

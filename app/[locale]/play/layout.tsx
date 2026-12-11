@@ -15,12 +15,12 @@ export default async function PlayLayout({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // Sits below the sticky site nav (h-12 mobile / md:h-14). Each playground
+  // Sits below the sticky site nav (--nav-h). Each playground
   // page is a relative container the canvas can fill via absolute inset-0.
   return (
     <div
       className="relative w-full bg-[var(--color-bg-0)]"
-      style={{ height: "calc(100dvh - 3rem)" }}
+      style={{ height: "calc(100dvh - var(--nav-h))" }}
     >
       {children}
     </div>
