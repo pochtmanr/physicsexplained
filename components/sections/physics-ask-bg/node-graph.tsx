@@ -20,6 +20,8 @@ export function NodeGraph() {
     if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let inView = false;
+    let running = false;
     let W = 0;
     let H = 0;
     let dpr = 1;
@@ -104,29 +106,57 @@ export function NodeGraph() {
         ctx.fill();
       }
 
-      raf = requestAnimationFrame(draw);
+      if (running) raf = requestAnimationFrame(draw);
     }
 
-    resize();
-    readColor();
-    seed();
-    raf = requestAnimationFrame(draw);
+    // The loop runs only while the card is on screen, the tab is visible and
+    // motion is allowed; otherwise a single frame is drawn when needed.
+    function sync() {
+      const shouldRun = inView && !document.hidden && !reduce;
+      if (shouldRun === running) return;
+      running = shouldRun;
+      cancelAnimationFrame(raf);
+      if (running) {
+        last = performance.now();
+        raf = requestAnimationFrame(draw);
+      }
+    }
 
-    const onResize = () => {
+    function drawOnce() {
+      if (!running) draw(performance.now());
+    }
+
+    readColor();
+
+    const resizeObserver = new ResizeObserver(() => {
       resize();
       seed();
-    };
-    window.addEventListener("resize", onResize);
+      drawOnce();
+    });
+    resizeObserver.observe(cvs);
 
-    const themeObserver = new MutationObserver(() => readColor());
+    const viewObserver = new IntersectionObserver((entries) => {
+      inView = entries[0]?.isIntersecting ?? false;
+      sync();
+    });
+    viewObserver.observe(cvs);
+    document.addEventListener("visibilitychange", sync);
+
+    const themeObserver = new MutationObserver(() => {
+      readColor();
+      drawOnce();
+    });
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-theme"],
     });
 
     return () => {
+      running = false;
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", onResize);
+      resizeObserver.disconnect();
+      viewObserver.disconnect();
+      document.removeEventListener("visibilitychange", sync);
       themeObserver.disconnect();
     };
   }, []);

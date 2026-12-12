@@ -1,8 +1,9 @@
 /* The static SVG is what renders on the server and with reduced motion; the
    canvas takes over once the animation is running. */
+/* The host takes whatever box its parent gives it; the figure is scaled
+   evenly to fit (see FIT_BOX), so it is never stretched. */
 .figure {
   position: relative;
-  aspect-ratio: 7 / 5;
 }
 
 .figure > svg {

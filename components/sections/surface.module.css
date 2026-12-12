@@ -1,0 +1,43 @@
+/* The home page's nested surfaces: a section's shell, the tray inside it, and
+   the cards in the tray. Tokens are in app/globals.css. */
+
+.shell {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 60%, transparent);
+  border-radius: var(--radius-shell);
+  background: var(--color-surface-1);
+}
+
+.tray {
+  border-radius: var(--radius-tray);
+  background: var(--color-surface-2);
+}
+
+/* A card in a tray. Add `.tonePlay` for the playground (magenta) hover. */
+.card {
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-3);
+  transition:
+    border-color 240ms ease-out,
+    box-shadow 240ms ease-out;
+}
+
+a.card:hover,
+a.card:focus-visible {
+  border-color: var(--color-cyan);
+  box-shadow: 0 18px 44px -22px color-mix(in srgb, var(--color-cyan) 45%, transparent);
+}
+
+a.card.tonePlay:hover,
+a.card.tonePlay:focus-visible {
+  border-color: var(--color-magenta);
+  box-shadow: 0 18px 44px -22px color-mix(in srgb, var(--color-magenta) 45%, transparent);
+}
+
+/* A sunken area inside a shell or a card, for a figure. */
+.well {
+  border-radius: var(--radius-tray);
+  background: var(--color-surface-2);
+}

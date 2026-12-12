@@ -22,6 +22,20 @@
 .scBl { bottom: -3px; left: -3px; }
 .scBr { bottom: -3px; right: -3px; }
 
+/* Rounded variant, used on the home page: a darker well with no corner squares. */
+.rounded {
+  border-color: color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: var(--radius-tray);
+  background: var(--color-surface-2);
+}
+.rounded .shellInner {
+  border-radius: inherit;
+  background: transparent;
+}
+.rounded .shellCorner {
+  display: none;
+}
+
 /* Clickable frame: lights up when the wrapping link (a `group`) is hovered or focused. */
 .interactive,
 .interactive .shellCorner {

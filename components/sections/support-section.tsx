@@ -1,31 +1,29 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { WIDE_CONTAINER } from "@/lib/layout";
-import { FramedCard } from "@/components/layout/framed-card";
 import { SUPPORT_PRODUCTS, storePlatforms } from "@/components/support/products";
 import { PrimaryProductLink } from "@/components/support/primary-product-link";
+import { SectionShell } from "./section-shell";
+import surface from "./surface.module.css";
 
 export async function SupportSection() {
   const t = await getTranslations("home.support");
   const tStores = await getTranslations("common.stores");
 
   return (
-    <section id="support" className={`${WIDE_CONTAINER} mt-20 md:mt-32 lg:mt-48`}>
-      <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
-        {t("tag")}
-      </div>
-      <h2 className="mt-4 text-3xl md:text-4xl uppercase tracking-tight text-[var(--color-fg-0)]">
-        {t("title")}
-      </h2>
-      <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--color-fg-2)]">
-        {t("body")}
-      </p>
-      <div className="mt-10 grid max-w-3xl gap-4 sm:grid-cols-2 md:gap-6">
+    <SectionShell
+      id="support"
+      layout="split-end"
+      tag={t("tag")}
+      title={t("title")}
+      titleClassName="uppercase"
+      intro={t("body")}
+    >
+      <div className="grid gap-2 sm:grid-cols-2 md:gap-3">
         {SUPPORT_PRODUCTS.map((product) => {
           const stores = storePlatforms(product);
           return (
-            <FramedCard key={product.key} innerClassName="p-5 md:p-6">
+            <div key={product.key} className={`${surface.card} h-full p-5 md:p-6`}>
               <div className="flex items-start gap-4">
                 <Image
                   src={product.logo}
@@ -81,10 +79,10 @@ export async function SupportSection() {
                   )}
                 </div>
               </div>
-            </FramedCard>
+            </div>
           );
         })}
       </div>
-    </section>
+    </SectionShell>
   );
 }

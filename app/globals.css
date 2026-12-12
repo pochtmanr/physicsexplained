@@ -24,6 +24,11 @@
   --radius-control: 6px;
   /* Card radius — the cards of a figure's full view (docs/figure-full-view.md). */
   --radius-card: 12px;
+  /* Home page surfaces, outermost first: a section's shell, the tray inside
+     it, and a card in the tray. Each is the one outside it minus the gap. */
+  --radius-shell: 28px;
+  --radius-tray: 20px;
+  --radius-tile: 14px;
 }
 
 /* Default (dark) theme — applies when no data-theme or data-theme="dark".
@@ -101,6 +106,12 @@
     0 0 48px color-mix(in srgb, var(--color-magenta) 25%, transparent);
 
   color-scheme: dark;
+
+  /* Home page surfaces. The shell lifts off the page, the tray sinks below
+     it, and cards in the tray sit between the two. */
+  --color-surface-1: #21252E;
+  --color-surface-2: #14171D;
+  --color-surface-3: #1E222A;
 }
 
 /* Light — re-derived, not mechanically desaturated. Cyan becomes teal, magenta
@@ -170,6 +181,10 @@
     0 0 40px color-mix(in srgb, var(--color-magenta) 22%, transparent);
 
   color-scheme: light;
+
+  --color-surface-1: #F3F5F8;
+  --color-surface-2: #E9EDF3;
+  --color-surface-3: #FFFFFF;
 }
 
 /* Invert dictionary SVG illustrations on light theme (designed for dark bg) */
@@ -186,6 +201,15 @@
 @media (min-width: 48rem) {
   :root {
     --nav-h: 3.5rem;
+  }
+}
+
+/* Tighter corners on phones, where the surfaces are small. */
+@media (max-width: 47.99rem) {
+  :root {
+    --radius-shell: 20px;
+    --radius-tray: 14px;
+    --radius-tile: 10px;
   }
 }
 

@@ -104,9 +104,9 @@ const SIZES: Record<ButtonSize, string> = {
   // metrics as the mobile-nav drawer rows), collapsing to the compact `sm`
   // chrome from md up.
   "cta-row": "w-full px-4 py-3 text-xs md:w-auto md:h-8 md:px-3 md:py-0",
-  // Hero CTA — `cta-row` on mobile, but keeps the prominent `cta` metrics
-  // from md up so it outweighs the nav chrome instead of matching it.
-  hero: "w-full px-4 py-3 text-xs md:w-auto md:px-6 md:text-sm",
+  // Hero CTA — `cta-row` on mobile; from md up one step taller than the
+  // section CTAs, so it leads without dwarfing the heading beside it.
+  hero: "w-full px-4 py-3 text-xs md:w-auto md:h-9 md:px-4 md:py-0",
 };
 
 export interface ButtonVariantsOptions {

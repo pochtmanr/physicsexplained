@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useInView } from "motion/react";
 import styles from "./branch-figure.module.css";
 import {
+  FIT_BOX,
   VIEW_H,
   VIEW_W,
   dotOf,
@@ -55,7 +56,10 @@ export function BranchFigureMotion({ kind, className, children }: Props) {
       for (let i = 0; i < points.length; i++) posePoint(kind, points[i], t, posed[i]);
       ordered.sort((a, b) => a.z - b.z);
 
-      context.clearRect(0, 0, VIEW_W, VIEW_H);
+      context.save();
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.restore();
       context.fillStyle = color;
       // Hovering brightens the whole figure a little as it speeds up.
       const lift = 1 + (rate - 1) * 0.12;
@@ -72,7 +76,16 @@ export function BranchFigureMotion({ kind, className, children }: Props) {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.round(host.clientWidth * ratio));
       canvas.height = Math.max(1, Math.round(host.clientHeight * ratio));
-      context.setTransform(canvas.width / VIEW_W, 0, 0, canvas.height / VIEW_H, 0, 0);
+      // One scale for both axes, centred: the figure fills the smaller side.
+      const scale = Math.min(canvas.width, canvas.height) / FIT_BOX;
+      context.setTransform(
+        scale,
+        0,
+        0,
+        scale,
+        canvas.width / 2 - (VIEW_W / 2) * scale,
+        canvas.height / 2 - (VIEW_H / 2) * scale,
+      );
       draw();
     };
 

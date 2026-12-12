@@ -1,9 +1,10 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { User } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getContentEntriesByKind } from "@/lib/content/fetch";
 import { buttonVariants } from "@/components/ui/button";
-import { WIDE_CONTAINER } from "@/lib/layout";
+import { SectionShell } from "./section-shell";
+import surface from "./surface.module.css";
 
 export async function PhysicistsSection() {
   const t = await getTranslations("home.physicists");
@@ -12,17 +13,26 @@ export async function PhysicistsSection() {
   const preview = physicists.slice(0, 8);
 
   return (
-    <section id="physicists" className={`${WIDE_CONTAINER} mt-20 md:mt-32 lg:mt-48`}>
-      <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
-        {t("tag")}
-      </div>
-      <h2 className="mt-4 text-3xl md:text-4xl uppercase tracking-tight text-[var(--color-fg-0)]">
-        {t("title")}
-      </h2>
-      <p className="mt-6 text-sm md:text-xl text-[var(--color-fg-1)] max-w-[48ch]">
-        {t("subtitle")}
-      </p>
-      <div className="mt-12 grid grid-cols-2 gap-0 sm:grid-cols-3 md:grid-cols-4 [&>*]:-mt-px [&>*]:-ms-px">
+    <SectionShell
+      id="physicists"
+      layout="split-end"
+      tag={t("tag")}
+      title={t("title")}
+      titleClassName="uppercase"
+      intro={t("subtitle")}
+      actions={
+        physicists.length > 8 ? (
+          <Link
+            href="/physicists"
+            className={buttonVariants({ variant: "ghost", size: "cta-row", className: "nav-link" })}
+          >
+            <User aria-hidden="true" size={14} strokeWidth={1.6} />
+            {t("viewAll", { count: physicists.length })}
+          </Link>
+        ) : null
+      }
+    >
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:gap-3 lg:grid-cols-2 xl:grid-cols-4">
         {preview.map((p) => {
           const born = typeof p.meta.born === "string" ? p.meta.born : "";
           const died = typeof p.meta.died === "string" ? p.meta.died : "";
@@ -33,7 +43,7 @@ export async function PhysicistsSection() {
             <Link
               key={p.slug}
               href={`/physicists/${p.slug}`}
-              className="group relative flex h-full min-h-[120px] flex-col border border-[var(--color-fg-4)] bg-[var(--color-bg-1)] p-4 transition-colors duration-[180ms] hover:z-10 hover:border-[var(--color-cyan)] md:min-h-[140px]"
+              className={`${surface.card} group relative flex h-full min-h-[120px] flex-col p-4 md:min-h-[140px]`}
             >
               <div className="flex items-start justify-between">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
@@ -56,17 +66,6 @@ export async function PhysicistsSection() {
           );
         })}
       </div>
-      {physicists.length > 8 && (
-        <div className="mt-10 flex justify-center">
-          <Link
-            href="/physicists"
-            className={buttonVariants({ variant: "ghost", size: "cta-row", className: "nav-link" })}
-          >
-            <User aria-hidden="true" size={14} strokeWidth={1.6} />
-            {t("viewAll", { count: physicists.length })}
-          </Link>
-        </div>
-      )}
-    </section>
+    </SectionShell>
   );
 }

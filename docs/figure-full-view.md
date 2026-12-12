@@ -37,7 +37,12 @@ The shell is `components/layout/figure-popup.tsx` + `.figure-popup-*` in
 ## 2. Cards
 
 The parts of a figure are separate rounded cards. The outer panel keeps the
-square frame; cards are the only rounded surfaces.
+square frame; cards are the only rounded surfaces in a figure.
+
+The home page has its own rounded system, unrelated to figures: a section
+shell (`--color-surface-1`, `--radius-shell`), a tray inside it
+(`--color-surface-2`, `--radius-tray`) and cards in the tray
+(`--color-surface-3`, `--radius-tile`). See `components/sections/surface.module.css`.
 
 | Card | Component | Contents |
 | --- | --- | --- |

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   BRANCH_FIGURE_KINDS,
+  FIT_BOX,
   VIEW_H,
   VIEW_W,
   dotOf,
@@ -19,7 +20,7 @@ describe("branch figures", () => {
   it.each(BRANCH_FIGURE_KINDS)("%s builds the same points every time", (kind) => {
     const points = figurePoints(kind);
     expect(points.length).toBeGreaterThan(100);
-    expect(points.length).toBeLessThan(700);
+    expect(points.length).toBeLessThan(1200);
     expect(figurePoints(kind)).toBe(points);
   });
 
@@ -39,5 +40,23 @@ describe("branch figures", () => {
         expect(dot.opacity).toBeLessThanOrEqual(1);
       }
     }
+  });
+
+  it.each(BRANCH_FIGURE_KINDS)("%s never leaves the square both renderers fit", (kind) => {
+    const out: PosedPoint = { x: 0, y: 0, z: 0, light: 1, size: 1 };
+    const half = FIT_BOX / 2;
+    let reach = 0;
+    for (let t = 0; t < 120; t += 0.1) {
+      for (const p of figurePoints(kind)) {
+        posePoint(kind, p, t, out);
+        const dot = dotOf(out);
+        reach = Math.max(
+          reach,
+          Math.abs(dot.cx - VIEW_W / 2) + dot.r,
+          Math.abs(dot.cy - VIEW_H / 2) + dot.r,
+        );
+      }
+    }
+    expect(reach).toBeLessThanOrEqual(half);
   });
 });

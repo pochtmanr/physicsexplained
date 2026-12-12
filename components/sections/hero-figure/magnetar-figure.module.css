@@ -1,0 +1,62 @@
+/* The static SVG is what renders on the server and with reduced motion; the
+   canvas takes over once the animation is running. The figure is scaled
+   evenly to fit the host's box (see FIT_BOX), so it is never stretched. */
+.figure {
+  position: relative;
+  color: var(--color-cyan-dim);
+  pointer-events: none;
+  user-select: none;
+}
+
+.figure > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.figure[data-animated="true"] > svg {
+  visibility: hidden;
+}
+
+.figure[data-animated="true"] > .canvas {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure[data-animated="true"] > svg {
+    visibility: visible;
+  }
+
+  .figure[data-animated="true"] > .canvas {
+    visibility: hidden;
+  }
+}
+
+/* In the hero: a square a little larger than its column, so the figure
+   floats free in the panel. It spills past the column toward the panel's end
+   edge and above and below, without making the hero any taller. */
+.hero {
+  --bleed-inline: 2.5rem;
+  --bleed-block: 3.5rem;
+  aspect-ratio: 1;
+  inline-size: calc(100% + var(--bleed-inline));
+  max-inline-size: 620px;
+  margin-block: calc(var(--bleed-block) * -1);
+  margin-inline-end: calc(var(--bleed-inline) * -1);
+}
+
+@media (min-width: 1280px) {
+  .hero {
+    --bleed-inline: 4rem;
+    --bleed-block: 4.5rem;
+  }
+}

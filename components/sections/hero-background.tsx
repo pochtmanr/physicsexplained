@@ -43,7 +43,8 @@ function readPalette(): Palette {
   };
 }
 
-export function HeroBackground() {
+/** `corners` draws the four L-ticks; the home page hero leaves them off. */
+export function HeroBackground({ corners = true }: { corners?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -53,6 +54,8 @@ export function HeroBackground() {
     if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let inView = false;
+    let running = false;
     let W = 0;
     let H = 0;
     let dpr = 1;
@@ -130,22 +133,44 @@ export function HeroBackground() {
         ctx.fill();
       }
 
-      raf = requestAnimationFrame(draw);
+      if (running) raf = requestAnimationFrame(draw);
     }
 
-    resize();
-    seed();
-    raf = requestAnimationFrame(draw);
+    // The loop runs only while the hero is on screen, the tab is visible and
+    // motion is allowed; otherwise a single frame is drawn when needed.
+    function sync() {
+      const shouldRun = inView && !document.hidden && !reduce;
+      if (shouldRun === running) return;
+      running = shouldRun;
+      cancelAnimationFrame(raf);
+      if (running) {
+        last = performance.now();
+        raf = requestAnimationFrame(draw);
+      }
+    }
 
-    const onResize = () => {
+    function drawOnce() {
+      if (!running) draw(performance.now());
+    }
+
+    const resizeObserver = new ResizeObserver(() => {
       resize();
       seed();
-    };
-    window.addEventListener("resize", onResize);
+      drawOnce();
+    });
+    resizeObserver.observe(cvs);
+
+    const viewObserver = new IntersectionObserver((entries) => {
+      inView = entries[0]?.isIntersecting ?? false;
+      sync();
+    });
+    viewObserver.observe(cvs);
+    document.addEventListener("visibilitychange", sync);
 
     const themeObserver = new MutationObserver(() => {
       palette = readPalette();
       isLight = document.documentElement.getAttribute("data-theme") === "light";
+      drawOnce();
     });
     themeObserver.observe(document.documentElement, {
       attributes: true,
@@ -153,8 +178,11 @@ export function HeroBackground() {
     });
 
     return () => {
+      running = false;
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", onResize);
+      resizeObserver.disconnect();
+      viewObserver.disconnect();
+      document.removeEventListener("visibilitychange", sync);
       themeObserver.disconnect();
     };
   }, []);
@@ -164,10 +192,14 @@ export function HeroBackground() {
       <div className={styles.gridWash} />
       <div className={styles.glow} />
       <canvas ref={canvasRef} className={styles.particles} />
-      <span className={`${styles.corner} ${styles.tl}`} />
-      <span className={`${styles.corner} ${styles.tr}`} />
-      <span className={`${styles.corner} ${styles.bl}`} />
-      <span className={`${styles.corner} ${styles.br}`} />
+      {corners ? (
+        <>
+          <span className={`${styles.corner} ${styles.tl}`} />
+          <span className={`${styles.corner} ${styles.tr}`} />
+          <span className={`${styles.corner} ${styles.bl}`} />
+          <span className={`${styles.corner} ${styles.br}`} />
+        </>
+      ) : null}
     </div>
   );
 }

@@ -1,49 +1,48 @@
-/* Default surface: matches site card system. */
+/* A rounded card in a section's tray (see surface.module.css). The background
+   art owns the top of the card; the copy is pinned to the bottom. */
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 280px;
+  min-height: 240px;
   overflow: hidden;
-  border: 1px solid var(--color-fg-4);
-  background: var(--color-bg-1);
-  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-3);
+  padding: 1.25rem;
   transition: border-color 280ms ease-out, box-shadow 280ms ease-out;
 }
 
 @media (min-width: 768px) {
   .card {
-    min-height: 340px;
-    padding: 2rem;
+    min-height: 300px;
+    padding: 1.5rem;
   }
 }
 
-.card:hover {
-  z-index: 10;
+.card:hover,
+.card:focus-visible {
   border-color: var(--color-cyan);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-cyan) 30%, transparent),
-    0 24px 56px -20px color-mix(in srgb, var(--color-cyan) 35%, transparent);
+  box-shadow: 0 18px 44px -22px color-mix(in srgb, var(--color-cyan) 45%, transparent);
 }
 
 /* Cards that carry the playground tone hover with magenta instead of cyan, so
    the eye learns "cyan = ask, magenta = play" at a glance. */
-.tonePlay:hover {
+.tonePlay:hover,
+.tonePlay:focus-visible {
   border-color: var(--color-magenta);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-magenta) 30%, transparent),
-    0 24px 56px -20px color-mix(in srgb, var(--color-magenta) 35%, transparent);
+  box-shadow: 0 18px 44px -22px color-mix(in srgb, var(--color-magenta) 45%, transparent);
 }
 
 /* Accent variant: subtle cyan-tinted surface. */
 .accent {
-  background: color-mix(in srgb, var(--color-cyan) 8%, var(--color-bg-1));
+  background: color-mix(in srgb, var(--color-cyan) 8%, var(--color-surface-3));
   border-color: color-mix(in srgb, var(--color-cyan-dim) 35%, transparent);
 }
 
 .tonePlay.accent {
-  background: color-mix(in srgb, var(--color-magenta) 6%, var(--color-bg-1));
+  background: color-mix(in srgb, var(--color-magenta) 6%, var(--color-surface-3));
   border-color: color-mix(in srgb, var(--color-magenta) 30%, transparent);
 }
 
@@ -107,6 +106,12 @@
   display: flex;
   height: 100%;
   flex-direction: column;
+}
+
+/* Title and body sit at the bottom of the card. */
+.topRow + div {
+  margin-top: auto;
+  padding-top: 2.5rem;
 }
 
 /* Top row */
@@ -214,10 +219,10 @@
   position: relative;
   isolation: isolate;
   max-width: 38ch;
-  margin-top: 0.5rem;
+  border-radius: calc(var(--radius-tile) - 4px);
   padding: 0.75rem 1rem 0.85rem;
   margin-inline-start: -0.25rem;
-  background: color-mix(in srgb, var(--color-bg-1) 78%, transparent);
+  background: color-mix(in srgb, var(--color-surface-3) 78%, transparent);
   backdrop-filter: blur(8px) saturate(1.05);
   -webkit-backdrop-filter: blur(8px) saturate(1.05);
 }
@@ -231,4 +236,17 @@
 
 .copyBlock .title {
   margin-top: 0;
+}
+
+/* With an image behind it, the copy block is a panel of its own, so it does
+   not need the extra space above that plain copy gets. */
+.imageBleed .topRow + .copyBlock {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .imageBleed .topRow + .copyBlock {
+    padding-top: 1rem;
+  }
 }

@@ -36,7 +36,7 @@ export async function Nav() {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-[var(--color-fg-4)]/40 bg-[var(--color-bg-0)]">
-      <div className="flex h-[var(--nav-h)] w-full items-center justify-between gap-4 px-6 md:px-8">
+      <div className="mx-auto flex h-[var(--nav-h)] w-full max-w-[1920px] items-center justify-between gap-4 px-6 md:px-8">
         <div className="flex min-w-0 items-center">
           <Link
             href="/"

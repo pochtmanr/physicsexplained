@@ -1,12 +1,12 @@
-import { Link } from "@/i18n/navigation";
 import { GitBranch } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { EpicycleScene } from "@/components/physics/epicycle-scene";
-import { FramedCard } from "@/components/layout/framed-card";
 import { buttonVariants } from "@/components/ui/button";
-import { WIDE_CONTAINER } from "@/lib/layout";
+import { PAGE_SHELL } from "@/lib/layout";
 import { SITE } from "@/lib/seo/config";
 import { HeroBackground } from "./hero-background";
+import { MagnetarFigure } from "./hero-figure/magnetar-figure";
+import figure from "./hero-figure/magnetar-figure.module.css";
+import surface from "./surface.module.css";
 
 /** Apple's logomark — lucide's `Apple` is a fruit, not the brand. */
 function AppleMark({ className }: { className?: string }) {
@@ -26,21 +26,23 @@ export async function HeroSection() {
   const t = await getTranslations("home.hero");
 
   return (
-    <section className="relative isolate overflow-hidden pt-8 pb-12 md:pt-20 md:pb-32 md:min-h-[720px] lg:min-h-[95vh] flex items-center">
-      <HeroBackground />
-      <div className={`${WIDE_CONTAINER} relative z-10`}>
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
+    <section className={`${PAGE_SHELL} pt-2 md:pt-4`}>
+      <div
+        className={`${surface.shell} flex items-center overflow-hidden px-6 py-10 md:px-12 md:py-16 lg:min-h-[min(68vh,620px)] xl:px-16`}
+      >
+        <HeroBackground corners={false} />
+        <div className="relative z-10 grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-12 xl:gap-16">
           <div className="min-w-0">
-            <h1 className="text-[2.5rem] md:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-[var(--color-fg-0)]">
+            <h1 className="max-w-[24ch] text-[2rem] md:text-[2.5rem] xl:text-5xl tracking-tight leading-[1.1] text-[var(--color-fg-0)]">
               {t("titleLead")}{" "}
               <span className="font-display italic text-[var(--color-cyan)]">
                 {t("titleHighlight")}
               </span>
             </h1>
-            <p className="mt-6 text-sm md:mt-8 md:text-xl text-[var(--color-fg-1)] max-w-[48ch]">
+            <p className="mt-5 text-sm md:mt-6 md:text-base xl:text-lg text-[var(--color-fg-1)] max-w-[46ch]">
               {t("subtitle")}
             </p>
-            <div className="mt-8 flex flex-col gap-3 md:mt-10 md:flex-row md:flex-wrap md:items-center md:gap-6">
+            <div className="mt-7 flex flex-col gap-3 md:mt-8 md:flex-row md:flex-wrap md:items-center md:gap-3">
               <a
                 href={SITE.iosApp.url}
                 target="_blank"
@@ -61,21 +63,9 @@ export async function HeroSection() {
             </div>
           </div>
 
-          <div className="hidden lg:block min-w-0">
-            <Link
-              href="/classical-mechanics"
-              aria-label={t("figCta")}
-              className="nav-link group block focus-visible:outline-none"
-            >
-              <FramedCard
-                figLabel={t("fig1Label")}
-                figHint={t("figCta")}
-                captionTone="muted"
-                interactive
-              >
-                <EpicycleScene />
-              </FramedCard>
-            </Link>
+          {/* Decorative: a magnetar, floating free in the panel. */}
+          <div className="hidden min-w-0 lg:block">
+            <MagnetarFigure className={figure.hero} />
           </div>
         </div>
       </div>

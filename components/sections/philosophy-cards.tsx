@@ -18,18 +18,17 @@ interface PhilosophyCardsProps {
 const NEWTON_HREF = "/classical-mechanics/newtons-three-laws";
 const GITHUB_HREF = "https://github.com/pochtmanr/physicsexplained";
 
-// Graded depth — each card sinks a little deeper than the one before it.
-// First card stays on the page background; the third is darkest, with the
-// strongest cyan undertone and a denser grid wash.
+// Graded depth — each card carries a stronger cyan undertone and a denser
+// grid wash than the one before it.
 const TINTS = [
-  { darkPct: 0, cyanPct: 2, gridOpacity: 0.5 },
-  { darkPct: 45, cyanPct: 5, gridOpacity: 0.75 },
-  { darkPct: 85, cyanPct: 9, gridOpacity: 1 },
+  { cyanPct: 2, gridOpacity: 0.5 },
+  { cyanPct: 5, gridOpacity: 0.75 },
+  { cyanPct: 9, gridOpacity: 1 },
 ] as const;
 
 export function PhilosophyCards({ rules }: PhilosophyCardsProps) {
   return (
-    <div className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+    <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-3">
       {rules.map((rule, i) => {
         const tint = TINTS[i] ?? TINTS[TINTS.length - 1];
         const number = String(i + 1).padStart(2, "0");
@@ -39,6 +38,7 @@ export function PhilosophyCards({ rules }: PhilosophyCardsProps) {
         return (
           <motion.div
             key={rule.label}
+            className="h-full"
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
@@ -71,7 +71,7 @@ interface RuleCardProps {
 }
 
 function RuleCard({ rule, number, href, external, tint }: RuleCardProps) {
-  const background = `color-mix(in srgb, var(--color-cyan) ${tint.cyanPct}%, color-mix(in srgb, var(--color-bg-0) ${tint.darkPct}%, var(--color-bg-1)))`;
+  const background = `color-mix(in srgb, var(--color-cyan) ${tint.cyanPct}%, var(--color-surface-3))`;
 
   const style = {
     background,
@@ -80,10 +80,10 @@ function RuleCard({ rule, number, href, external, tint }: RuleCardProps) {
 
   const className = [
     "group relative flex h-full min-h-[280px] flex-col overflow-hidden",
-    "border border-[var(--color-fg-4)] p-6 md:p-8",
+    "rounded-[var(--radius-tile)] border border-[var(--color-fg-4)]/70 p-6 md:p-8",
     "transition-[border-color,box-shadow] duration-[280ms] ease-out",
-    "hover:z-10 hover:border-[var(--color-cyan)]",
-    "hover:shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-cyan)_35%,transparent),0_24px_56px_-20px_color-mix(in_srgb,var(--color-cyan)_45%,transparent)]",
+    "hover:border-[var(--color-cyan)]",
+    "hover:shadow-[0_18px_44px_-22px_color-mix(in_srgb,var(--color-cyan)_45%,transparent)]",
     href ? "cursor-pointer" : "",
   ]
     .filter(Boolean)
@@ -186,7 +186,7 @@ function RuleCard({ rule, number, href, external, tint }: RuleCardProps) {
 
 function TechChip({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-block border border-[var(--color-fg-4)] px-2 py-1 transition-colors duration-[200ms] group-hover:border-[var(--color-cyan)] group-hover:text-[var(--color-cyan)]">
+    <span className="inline-block rounded-full border border-[var(--color-fg-4)] px-2.5 py-1 transition-colors duration-[200ms] group-hover:border-[var(--color-cyan)] group-hover:text-[var(--color-cyan)]">
       {children}
     </span>
   );

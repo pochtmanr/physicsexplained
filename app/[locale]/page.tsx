@@ -16,7 +16,6 @@ import {
   buildIosAppJsonLd,
 } from "@/lib/seo/jsonld";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
-import paper from "@/components/sections/notebook-paper.module.css";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -46,20 +45,18 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   return (
-    <main className="pb-16 md:pb-32">
+    <main className="pb-6 md:pb-10">
       <JsonLd data={buildWebSiteJsonLd()} />
       <JsonLd data={buildOrganizationJsonLd()} />
       <JsonLd data={buildIosAppJsonLd()} />
       <HeroSection />
-      <div className={paper.paper}>
-        <BranchesSection />
-        <PhysicsAskSection />
-        <PhysicistsSection />
-        <FeaturedTopicSection />
-        <DictionarySection />
-        <PhilosophySection />
-        <SupportSection />
-      </div>
+      <BranchesSection />
+      <PhysicsAskSection />
+      <PhysicistsSection />
+      <FeaturedTopicSection />
+      <DictionarySection />
+      <PhilosophySection />
+      <SupportSection />
     </main>
   );
 }

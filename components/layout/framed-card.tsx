@@ -8,6 +8,8 @@ interface Props {
   figHint?: string;
   /** "muted" drops the label to light gray so it does not compete with the page's main copy. */
   captionTone?: "accent" | "muted";
+  /** "rounded" is the home page's soft well: rounded corners, darker fill, no corner squares. */
+  shape?: "square" | "rounded";
   /** Marks the frame as a click target: hairline, corners and label light up when a `group` ancestor is hovered or focused. */
   interactive?: boolean;
   /** Extra classes for the outer shell (positioning, width). */
@@ -26,13 +28,22 @@ export function FramedCard({
   figLabel,
   figHint,
   captionTone = "accent",
+  shape = "square",
   interactive = false,
   className,
   innerClassName,
   children,
 }: Props) {
   return (
-    <div className={clsx(styles.shell, interactive && styles.interactive, "relative", className)}>
+    <div
+      className={clsx(
+        styles.shell,
+        shape === "rounded" && styles.rounded,
+        interactive && styles.interactive,
+        "relative",
+        className,
+      )}
+    >
       <span className={`${styles.shellCorner} ${styles.scTl}`} aria-hidden="true" />
       <span className={`${styles.shellCorner} ${styles.scTr}`} aria-hidden="true" />
       <span className={`${styles.shellCorner} ${styles.scBl}`} aria-hidden="true" />
@@ -40,7 +51,8 @@ export function FramedCard({
       {figLabel ? (
         <div
           className={clsx(
-            "pointer-events-none absolute -top-4 start-0 flex items-baseline gap-2 px-2 font-mono text-xs uppercase tracking-[0.2em] transition-colors duration-[var(--duration-fast)]",
+            "pointer-events-none absolute start-0 flex items-baseline gap-2 px-2 font-mono text-xs uppercase tracking-[0.2em] transition-colors duration-[var(--duration-fast)]",
+            shape === "rounded" ? "-top-6 ps-3" : "-top-4",
             captionTone === "muted" ? "text-[var(--color-fg-3)]" : "text-[var(--color-cyan-dim)]",
             interactive && "group-hover:text-[var(--color-cyan)] group-focus-visible:text-[var(--color-cyan)]",
           )}

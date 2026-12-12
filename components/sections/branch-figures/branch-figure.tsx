@@ -1,5 +1,6 @@
 import { BranchFigureMotion } from "./branch-figure-motion";
 import {
+  FIT_BOX,
   VIEW_H,
   VIEW_W,
   dotOf,
@@ -21,7 +22,11 @@ function StillFigure({ kind }: { kind: BranchFigureKind }) {
   posed.sort((a, b) => a.z - b.z);
 
   return (
-    <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} fill="currentColor" aria-hidden="true">
+    <svg
+      viewBox={`${(VIEW_W - FIT_BOX) / 2} ${(VIEW_H - FIT_BOX) / 2} ${FIT_BOX} ${FIT_BOX}`}
+      fill="currentColor"
+      aria-hidden="true"
+    >
       {posed.map((p, i) => {
         const dot = dotOf(p);
         return (

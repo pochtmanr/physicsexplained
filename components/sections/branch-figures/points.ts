@@ -46,6 +46,12 @@ export interface PosedPoint {
 /** Logical drawing space shared by the SVG and the canvas. */
 export const VIEW_W = 140;
 export const VIEW_H = 100;
+/**
+ * Side of the square, centred in the drawing space, that every figure stays
+ * inside at every moment. Both renderers fit this square to their box, so a
+ * figure fills a box of any shape without being stretched.
+ */
+export const FIT_BOX = 96;
 const CENTER_X = VIEW_W / 2;
 const CENTER_Y = VIEW_H / 2;
 const SCALE = 40;
@@ -104,21 +110,21 @@ const ORBIT_B = 0.62;
 
 function buildClassical(): FigurePoint[] {
   // A central body, an elliptical orbit, and a planet that rides it.
-  const points = sphere(0.3, 9, 18, 0);
-  for (let i = 0; i < 72; i++) points.push(point(0, 0, 0, 1, (TAU * i) / 72));
-  for (const p of sphere(0.085, 4, 6, 2)) points.push(p);
+  const points = sphere(0.3, 14, 28, 0);
+  for (let i = 0; i < 150; i++) points.push(point(0, 0, 0, 1, (TAU * i) / 150));
+  for (const p of sphere(0.085, 6, 10, 2)) points.push(p);
   return points;
 }
 
 function buildElectromagnetism(): FigurePoint[] {
   // Dipole field lines, r = L·sin²θ, around a small core.
-  const points = sphere(0.12, 5, 9, 0);
+  const points = sphere(0.12, 7, 13, 0);
   const shells = [0.55, 0.8, 1.05];
   for (const reach of shells) {
-    for (let k = 0; k < 8; k++) {
-      const phi = (TAU * k) / 8;
-      for (let j = 0; j <= 20; j++) {
-        const theta = 0.2 + ((Math.PI - 0.4) * j) / 20;
+    for (let k = 0; k < 10; k++) {
+      const phi = (TAU * k) / 10;
+      for (let j = 0; j <= 30; j++) {
+        const theta = 0.2 + ((Math.PI - 0.4) * j) / 30;
         const r = reach * Math.sin(theta) ** 2;
         if (r < 0.15) continue;
         points.push(
@@ -139,18 +145,18 @@ function buildElectromagnetism(): FigurePoint[] {
 function buildRelativity(): FigurePoint[] {
   // A light cone: past and future meeting at one event, with a worldline through it.
   const points: FigurePoint[] = [point(0, 0, 0, 0)];
-  for (let i = -8; i <= 8; i++) {
+  for (let i = -13; i <= 13; i++) {
     if (i === 0) continue;
-    const y = (i / 8) * 0.9;
+    const y = (i / 13) * 0.9;
     const radius = Math.abs(y) * 0.88;
-    const count = Math.max(6, Math.round(34 * Math.abs(y)));
+    const count = Math.max(8, Math.round(50 * Math.abs(y)));
     for (let j = 0; j < count; j++) {
       const angle = (TAU * (j + (i % 2) * 0.5)) / count;
       points.push(point(radius * Math.cos(angle), y, radius * Math.sin(angle), 1, Math.abs(y)));
     }
   }
-  for (let i = -9; i <= 9; i++) {
-    if (i !== 0) points.push(point(0, (i / 9) * 0.9, 0, 2));
+  for (let i = -16; i <= 16; i++) {
+    if (i !== 0) points.push(point(0, (i / 16) * 0.9, 0, 2));
   }
   return points;
 }
@@ -159,7 +165,7 @@ function buildThermodynamics(): FigurePoint[] {
   // Gas in a box: the cube's edges, and particles bouncing inside it.
   const points: FigurePoint[] = [];
   const h = 0.62;
-  const steps = 8;
+  const steps = 14;
   for (let axis = 0; axis < 3; axis++) {
     for (const u of [-h, h]) {
       for (const v of [-h, h]) {
@@ -173,7 +179,7 @@ function buildThermodynamics(): FigurePoint[] {
     }
   }
   const random = seeded(41);
-  for (let i = 0; i < 56; i++) {
+  for (let i = 0; i < 96; i++) {
     points.push(
       point(
         random() * 2 - 1,
@@ -196,7 +202,7 @@ function buildQuantum(): FigurePoint[] {
   const a = 0.17;
   const peak = (2 * a) ** 2 * Math.exp(-2);
   let guard = 0;
-  while (points.length < 300 && guard++ < 200000) {
+  while (points.length < 540 && guard++ < 400000) {
     const x = random() * 2 - 1;
     const y = random() * 2 - 1;
     const z = random() * 2 - 1;
@@ -205,8 +211,8 @@ function buildQuantum(): FigurePoint[] {
     if (random() * peak > y * y * Math.exp(-r / a)) continue;
     points.push(point(x, y, z, 1, random()));
   }
-  for (let i = 0; i < 28; i++) {
-    const angle = (TAU * i) / 28;
+  for (let i = 0; i < 52; i++) {
+    const angle = (TAU * i) / 52;
     points.push(point(0.5 * Math.cos(angle), 0, 0.5 * Math.sin(angle), 0));
   }
   return points;
@@ -215,16 +221,16 @@ function buildQuantum(): FigurePoint[] {
 function buildModern(): FigurePoint[] {
   // The atom: a nucleus and three electron orbits.
   const points: FigurePoint[] = [];
-  for (let i = 0; i < 12; i++) {
-    const y = 1 - (2 * (i + 0.5)) / 12;
+  for (let i = 0; i < 24; i++) {
+    const y = 1 - (2 * (i + 0.5)) / 24;
     const r = Math.sqrt(1 - y * y);
     const angle = i * 2.399963;
     points.push(point(0.13 * r * Math.cos(angle), 0.13 * y, 0.13 * r * Math.sin(angle), 0));
   }
   for (let k = 0; k < 3; k++) {
     const tilt = (Math.PI / 3) * k + Math.PI / 6;
-    for (let i = 0; i < 46; i++) {
-      const angle = (TAU * i) / 46;
+    for (let i = 0; i < 84; i++) {
+      const angle = (TAU * i) / 84;
       const x = 0.92 * Math.cos(angle);
       const z = 0.92 * Math.sin(angle);
       points.push(point(x * Math.cos(tilt), x * Math.sin(tilt), z, 1 + k, angle));
@@ -390,7 +396,8 @@ export function dotOf(p: PosedPoint): { cx: number; cy: number; r: number; opaci
   return {
     cx: CENTER_X + p.x * SCALE,
     cy: CENTER_Y - p.y * SCALE,
-    r: (0.55 + depth * 0.13) * p.size,
+    // Fine dots, matched to the hero's magnetar.
+    r: (0.33 + depth * 0.08) * p.size,
     opacity: Math.min(1, Math.max(0.12, (0.22 + depth * 0.3) * p.light)),
   };
 }
