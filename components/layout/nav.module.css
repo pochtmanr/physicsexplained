@@ -1,0 +1,468 @@
+/* The floating pill nav and its panels. Tokens are in app/globals.css; the
+   nested surfaces (shell, tray, card) come from sections/surface.module.css. */
+
+/* ---- Pill -------------------------------------------------------------- */
+
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+  height: var(--nav-pill-h);
+  padding-inline: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface-1) 82%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.55);
+  transition:
+    transform var(--duration-base) var(--ease-emphasized),
+    opacity var(--duration-base) var(--ease-standard),
+    height var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pill {
+    background: var(--color-surface-1);
+  }
+}
+
+@media (min-width: 48rem) {
+  .pill {
+    gap: 0.75rem;
+    padding-inline: 0.625rem;
+  }
+}
+
+/* Scrolled: a touch shorter, lifted further off the page. */
+.pill[data-scrolled="true"] {
+  height: calc(var(--nav-pill-h) - 0.25rem);
+  border-color: var(--color-fg-4);
+  box-shadow: 0 18px 44px -20px rgb(0 0 0 / 0.7);
+}
+
+/* Slid away while scrolling down. */
+.pill[data-hidden="true"] {
+  transform: translateY(calc(-100% - var(--nav-gap) - 0.5rem));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Links inside the pill --------------------------------------------- */
+
+.link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2rem;
+  padding-inline: 0.75rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-fg-1);
+  transition:
+    background-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out;
+}
+
+.link:hover {
+  background: color-mix(in srgb, var(--color-fg-4) 55%, transparent);
+  color: var(--color-fg-0);
+}
+
+.link[aria-current="page"],
+.link[aria-expanded="true"] {
+  background: var(--color-surface-3);
+  color: var(--color-cyan);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-fg-4) 80%, transparent);
+}
+
+.link:focus-visible,
+.row:focus-visible,
+.chip:focus-visible,
+.crumbs:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.caret {
+  width: 0.75rem;
+  height: 0.75rem;
+  transition: transform var(--duration-fast) ease-out;
+}
+
+.link[aria-expanded="true"] .caret {
+  transform: rotate(180deg);
+}
+
+/* ---- Middle of the pill: links, or where the reader is ------------------ */
+
+.middle {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+}
+
+.middle > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-emphasized),
+    visibility 0s linear 0s;
+}
+
+.middle > [data-shown="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    visibility 0s linear var(--duration-fast);
+}
+
+.crumbs {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2rem;
+  padding-inline: 0.75rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-fg-2);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease-out;
+}
+
+.crumbs:hover,
+.crumbs[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--color-fg-4) 55%, transparent);
+}
+
+.crumbHere {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-fg-0);
+}
+
+/* Reading progress: a hairline along the pill's bottom edge. The clip keeps
+   it inside the pill's rounded ends. */
+.progressClip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-cyan);
+  transform: scaleX(var(--nav-progress, 0));
+  transform-origin: left center;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+:global([dir="rtl"]) .progress {
+  transform-origin: right center;
+}
+
+.progress[data-shown="true"] {
+  opacity: 1;
+}
+
+/* ---- Panels under the pill ---------------------------------------------- */
+
+.panel {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 0.5rem);
+  max-height: calc(100dvh - var(--nav-h) - 1.5rem);
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 80%, transparent);
+  border-radius: var(--radius-shell);
+  background: var(--color-surface-1);
+  box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.75);
+  transform-origin: top center;
+  animation: nav-panel-in var(--duration-base) var(--ease-emphasized) both;
+}
+
+@keyframes nav-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.panes {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+.pane {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem;
+  scrollbar-width: thin;
+}
+
+.paneLabel {
+  padding: 0.375rem 0.75rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-fg-3);
+}
+
+/* A row in a pane: a link or a button, with an optional leading index and a
+   trailing count or arrow. */
+.row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-tile);
+  text-align: start;
+  color: var(--color-fg-1);
+  transition:
+    background-color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out;
+}
+
+a.row:hover,
+button.row:hover,
+.row[data-active="true"] {
+  border-color: color-mix(in srgb, var(--color-fg-4) 80%, transparent);
+  background: var(--color-surface-3);
+  color: var(--color-fg-0);
+}
+
+.row[data-active="true"] .rowTitle,
+a.row:hover .rowTitle {
+  color: var(--color-cyan);
+}
+
+.row[data-current="true"] {
+  border-color: color-mix(in srgb, var(--color-cyan) 55%, transparent);
+}
+
+.row[data-muted="true"] {
+  color: var(--color-fg-3);
+}
+
+.rowIndex {
+  flex-shrink: 0;
+  min-width: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-cyan-dim);
+}
+
+.row[data-muted="true"] .rowIndex {
+  color: var(--color-fg-3);
+}
+
+.rowTitle {
+  min-width: 0;
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color var(--duration-fast) ease-out;
+}
+
+.rowMeta {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  color: var(--color-fg-3);
+}
+
+/* Pill chip: counts, "coming soon", continue-reading links, toggles. */
+.chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  max-width: 100%;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-fg-2);
+  transition:
+    border-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out,
+    background-color var(--duration-fast) ease-out;
+}
+
+a.chip:hover,
+button.chip:hover {
+  border-color: var(--color-cyan-dim);
+  color: var(--color-cyan-dim);
+}
+
+.chip[aria-pressed="true"],
+.chip[data-active="true"] {
+  border-color: var(--color-cyan);
+  background: color-mix(in srgb, var(--color-cyan) var(--toggle-active-tint, 14%), transparent);
+  color: var(--color-cyan);
+}
+
+.chipSoon {
+  border-color: color-mix(in srgb, var(--color-magenta) 70%, transparent);
+  color: var(--color-magenta);
+}
+
+.chipText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Strip along the bottom of a panel. */
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 1rem 0.5rem;
+}
+
+.stripLabel {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-fg-3);
+}
+
+/* ---- Account popover ----------------------------------------------------- */
+
+.popover {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.75rem);
+  z-index: 10;
+  display: flex;
+  min-width: 13rem;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.375rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 80%, transparent);
+  border-radius: var(--radius-tray);
+  background: var(--color-surface-1);
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.75);
+  animation: nav-panel-in var(--duration-base) var(--ease-emphasized) both;
+}
+
+/* ---- Phone sheet --------------------------------------------------------- */
+
+.sheet {
+  animation: nav-sheet-in var(--duration-base) var(--ease-emphasized) both;
+}
+
+@keyframes nav-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* One level of the drill-down. It is re-keyed on every step, so the
+   animation replays; the direction comes from data-dir. */
+.level {
+  animation: nav-level-in var(--duration-base) var(--ease-emphasized) both;
+}
+
+.level[data-dir="back"] {
+  --nav-level-from: -18px;
+}
+
+:global([dir="rtl"]) .level {
+  --nav-level-from: -18px;
+}
+
+:global([dir="rtl"]) .level[data-dir="back"] {
+  --nav-level-from: 18px;
+}
+
+@keyframes nav-level-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--nav-level-from, 18px));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .middle > *,
+  .middle > [data-shown="false"],
+  .progress,
+  .caret {
+    transition: none;
+  }
+  .panel,
+  .popover,
+  .sheet,
+  .level {
+    animation: none;
+  }
+}

@@ -196,12 +196,23 @@
    the Ask and playground shells, the mega-menu) reads this, so they cannot
    drift apart. Media queries resolve rem against 16px, so 48rem is 768px. */
 :root {
-  --nav-h: 3rem;
+  /* The nav is a floating pill: a gap above it, then the pill itself. */
+  --nav-gap: 0.5rem;
+  --nav-pill-h: 3rem;
+  --nav-h: calc(var(--nav-gap) + var(--nav-pill-h));
+  /* Where a sticky rail under the nav should stop. Equal to --nav-h while
+     the pill is on screen and 0 once it has slid away (the nav sets
+     data-nav-hidden on <html>), so rails follow it instead of leaving a gap. */
+  --nav-offset: var(--nav-h);
 }
 @media (min-width: 48rem) {
   :root {
-    --nav-h: 3.5rem;
+    --nav-gap: 0.75rem;
+    --nav-pill-h: 3.25rem;
   }
+}
+:root[data-nav-hidden] {
+  --nav-offset: 0px;
 }
 
 /* Tighter corners on phones, where the surfaces are small. */

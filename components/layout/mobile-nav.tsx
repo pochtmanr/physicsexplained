@@ -1,293 +1,373 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, User, BookOpen, Search, Sun, Moon, Sparkles, Gamepad2 } from "lucide-react";
+import { clsx } from "clsx";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  ChevronRight,
+  Gamepad2,
+  GitBranch,
+  Moon,
+  Search,
+  Sparkles,
+  Sun,
+  User,
+  X,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
-import { BRANCHES } from "@/lib/content/branches";
+import { Link } from "@/i18n/navigation";
 import { useFocusTrap } from "@/lib/hooks/use-focus-trap";
+import type { NavBranch, NavLocation } from "@/lib/nav/tree";
 import { applyTheme, useTheme } from "@/lib/theme";
+import { buttonVariants } from "@/components/ui/button";
+import surface from "@/components/sections/surface.module.css";
 import { Logo } from "./logo";
+import styles from "./nav.module.css";
 
-// Bare icon control — no keycap body, just the glyph. The burger / close
-// triggers read as plain marks that tint cyan on hover, rather than boxed
-// buttons competing with the wordmark beside them. 2.75rem square: a full
-// touch target on its own.
-const ICON_BTN =
-  "inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] " +
-  "text-[var(--color-fg-1)] transition-colors duration-[var(--duration-fast)] ease-out " +
-  "hover:text-[var(--color-cyan)] active:translate-y-px " +
+/** One step of the drill-down. The stack always starts at "root". */
+type Level =
+  | { kind: "root" }
+  | { kind: "branch"; branch: string }
+  | { kind: "module"; branch: string; module: string };
+
+const levelKey = (level: Level) =>
+  [level.kind, "branch" in level ? level.branch : "", "module" in level ? level.module : ""].join("/");
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const ROUND_BTN =
+  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[var(--color-fg-1)] " +
+  "transition-colors duration-[var(--duration-fast)] ease-out hover:text-[var(--color-cyan)] " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]";
 
-// Keycap chrome for the menu rows. These are full-width panels with their own
-// internal layout (space-between, icon + label), not centered pills, so the
-// bevel is applied directly with the shared shadow tokens rather than through
-// the centered `Button` component — same look the topic-nav panels use.
-const ROW_BASE =
-  "nav-link rounded-[var(--radius-control)] min-h-12 " +
-  "transition-[box-shadow,background-color,border-color,color,transform] " +
-  "duration-[var(--duration-fast)] ease-out active:translate-y-px " +
-  "active:shadow-[inset_0_2px_4px_-1px_rgb(0_0_0/0.35)] motion-reduce:transition-none " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]";
-const ROW_GHOST =
-  "border border-[var(--color-fg-4)] bg-[var(--color-bg-1)] text-[var(--color-fg-0)] " +
-  "shadow-[var(--shadow-control)] hover:border-[var(--color-cyan-dim)] " +
-  "hover:text-[var(--color-cyan-dim)] hover:shadow-[var(--shadow-control-hover)]";
-const ROW_PRIMARY =
-  "border border-[var(--color-cyan)] bg-[var(--color-cyan)] text-[var(--color-on-accent)] " +
-  "shadow-[var(--shadow-control-primary)] " +
-  "hover:bg-[color-mix(in_srgb,var(--color-cyan)_90%,var(--accent-hover-mix))] " +
-  "hover:shadow-[var(--shadow-control-primary-hover)]";
-// Pressed-in keycap for the selected theme — cyan surface + inset shadow, the
-// inverse of the raised resting bevel (mirrors the shared button ACTIVE token).
-const ROW_ACTIVE =
-  "border border-[var(--color-cyan)] text-[var(--color-cyan)] " +
-  "bg-[color-mix(in_srgb,var(--color-cyan)_var(--toggle-active-tint),transparent)] " +
-  "shadow-[inset_0_2px_4px_-1px_color-mix(in_srgb,var(--color-cyan)_35%,transparent)]";
+const SECTION_LABEL = clsx(styles.paneLabel, "mt-5");
 
-const ROW_LABEL = "font-mono text-xs uppercase tracking-wider";
-const SECTION_LABEL =
-  "mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-cyan-dim)]";
+interface Props {
+  open: boolean;
+  onClose: () => void;
+  tree: readonly NavBranch[];
+  location: NavLocation | null;
+  recent: readonly NavLocation[];
+  next: NavLocation | null;
+}
 
-export function MobileNav() {
-  const tNav = useTranslations("common.nav");
+/**
+ * The menu for phones and small tablets (below 900px): a rounded sheet over
+ * the page that drills down one level at a time, branch → module → topics,
+ * with a back step at each level.
+ */
+export function MobileSheet({ open, onClose, tree, location, recent, next }: Props) {
+  const t = useTranslations("common.nav");
   const tBranches = useTranslations("home.branches");
   const tSearch = useTranslations("common.search");
   const tTheme = useTranslations("common.theme");
-
-  const [open, setOpen] = useState(false);
   const theme = useTheme();
-  const pathname = usePathname();
+
+  const [stack, setStack] = useState<Level[]>([{ kind: "root" }]);
+  const [dir, setDir] = useState<"forward" | "back">("forward");
 
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const levelRef = useRef<HTMLDivElement>(null);
 
   useFocusTrap(panelRef, open, closeRef);
 
-  // Lock the page behind the menu, and let Escape close it.
+  const level = stack[stack.length - 1];
+
+  // Each opening starts where the reader is: on a topic page, at its module.
+  useEffect(() => {
+    if (!open) return;
+    setDir("forward");
+    setStack(
+      location
+        ? [
+            { kind: "root" },
+            { kind: "branch", branch: location.branch.slug },
+            { kind: "module", branch: location.branch.slug, module: location.module.slug },
+          ]
+        : [{ kind: "root" }],
+    );
+    // Only when it opens; navigation while open closes it anyway.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  // Lock the page behind the sheet, and let Escape step back, then close.
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      if (stack.length > 1) back();
+      else onClose();
     };
     document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, stack.length, onClose]);
 
-  // Any navigation closes the menu, including back/forward.
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  // Widening past the menu's breakpoint while it is open must not leave the
-  // page scroll-locked behind a menu that CSS has just hidden.
+  // Widening past the sheet's breakpoint while it is open must not leave the
+  // page scroll-locked behind a sheet that CSS has just hidden.
   useEffect(() => {
     if (!open) return;
     const wide = window.matchMedia("(min-width: 900px)");
-    const onChange = () => {
-      if (wide.matches) setOpen(false);
-    };
+    const onChange = () => wide.matches && onClose();
     wide.addEventListener("change", onChange);
     return () => wide.removeEventListener("change", onChange);
-  }, [open]);
+  }, [open, onClose]);
 
-  const close = () => setOpen(false);
+  // The row that was pressed is gone after a step, so move focus into the
+  // new level instead of letting it fall back to the page.
+  const stepped = useRef(false);
+  useEffect(() => {
+    if (!stepped.current) return;
+    stepped.current = false;
+    levelRef.current?.scrollTo({ top: 0 });
+    levelRef.current?.querySelector<HTMLElement>("a[href], button")?.focus();
+  }, [stack]);
+
+  const push = (next: Level) => {
+    stepped.current = true;
+    setDir("forward");
+    setStack((s) => [...s, next]);
+  };
+  function back() {
+    stepped.current = true;
+    setDir("back");
+    setStack((s) => (s.length > 1 ? s.slice(0, -1) : s));
+  }
 
   const openSearch = () => {
-    close();
-    // Wait for the menu to close and hand focus back before the search
+    onClose();
+    // Wait for the sheet to close and hand focus back before the search
     // dialog takes it.
     setTimeout(() => {
       document.dispatchEvent(
-        new KeyboardEvent("keydown", {
-          key: "k",
-          metaKey: true,
-          bubbles: true,
-        }),
+        new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true }),
       );
     }, 120);
   };
 
-  const items = tBranches.raw("items") as Record<
-    string,
-    { title: string; subtitle: string } | undefined
-  >;
+  const branch = "branch" in level ? tree.find((b) => b.slug === level.branch) : undefined;
+  const mod = level.kind === "module" ? branch?.modules.find((m) => m.slug === level.module) : undefined;
 
-  const themes = [
-    { value: "light", label: tTheme("light"), Icon: Sun },
-    { value: "dark", label: tTheme("dark"), Icon: Moon },
-  ] as const;
+  const title =
+    level.kind === "branch" ? branch?.title : level.kind === "module" ? mod?.title : null;
 
-  const sections = [
-    { href: "/physicists", label: tNav("physicists"), Icon: User },
-    { href: "/dictionary", label: tNav("dictionary"), Icon: BookOpen },
-    { href: "/play", label: tNav("play"), Icon: Gamepad2 },
-  ] as const;
+  const row = clsx(styles.row, "min-h-12");
+  const linkRow = clsx("nav-link", row);
+  const chevron = (
+    <ChevronRight aria-hidden="true" size={16} strokeWidth={1.5} className="shrink-0 text-[var(--color-fg-3)] rtl:-scale-x-100" />
+  );
+  const arrow = (
+    <ArrowRight aria-hidden="true" size={14} strokeWidth={1.5} className="shrink-0 rtl:-scale-x-100" />
+  );
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={tNav("openMenu")}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        className={`${ICON_BTN} -me-3 min-[900px]:hidden`}
-      >
-        <Menu aria-hidden="true" size={22} strokeWidth={1.5} />
-      </button>
-
-      {/* The menu uses display:none when closed (not opacity:0) so iOS 26
-          Safari's Liquid Glass tinting algorithm can't sample its dark
-          bg and paint the bottom toolbar dark on every page. The entrance
-          animation replays each time `hidden` comes off. */}
+    // The sheet uses display:none when closed (not opacity:0) so iOS 26
+    // Safari's Liquid Glass tinting cannot sample its background and paint the
+    // bottom toolbar on every page. The entrance animation replays each time
+    // `hidden` comes off.
+    <div
+      ref={panelRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("menu")}
+      hidden={!open}
+      className="pointer-events-auto fixed inset-0 z-50 bg-[var(--color-bg-0)]/80 pt-[max(0.5rem,env(safe-area-inset-top))] pr-[max(0.5rem,env(safe-area-inset-right))] pb-[max(0.5rem,env(safe-area-inset-bottom))] pl-[max(0.5rem,env(safe-area-inset-left))] backdrop-blur-sm min-[900px]:hidden"
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
       <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={tNav("menu")}
-        hidden={!open}
-        className="menu-enter fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-[var(--color-bg-0)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] min-[900px]:hidden"
+        className={clsx(
+          surface.shell,
+          styles.sheet,
+          "mx-auto flex h-full w-full max-w-[640px] flex-col overflow-hidden",
+        )}
       >
-        <div className="sticky top-0 z-10 border-b border-[var(--color-fg-4)]/40 bg-[var(--color-bg-0)]">
-          <div className="flex h-[var(--nav-h)] w-full items-center justify-between gap-4 px-6 md:px-8">
+        {/* Top bar: back or the logo, the level's title, close. */}
+        <div className="flex h-14 shrink-0 items-center gap-1 px-2">
+          {stack.length > 1 ? (
+            <button type="button" onClick={back} aria-label={t("back")} className={ROUND_BTN}>
+              <ArrowLeft aria-hidden="true" size={20} strokeWidth={1.5} className="rtl:-scale-x-100" />
+            </button>
+          ) : (
             <Link
               href="/"
-              onClick={close}
-              aria-label={tNav("homeAriaLabel")}
-              className="nav-link inline-flex items-center gap-1 font-display text-base leading-none tracking-tight whitespace-nowrap md:text-lg"
+              onClick={onClose}
+              aria-label={t("homeAriaLabel")}
+              className="nav-link inline-flex items-center gap-1 ps-3 font-display text-base leading-none tracking-tight whitespace-nowrap"
             >
-              <Logo className="h-4 w-auto md:h-5" />
-              <div>
+              <Logo className="h-4 w-auto" />
+              <span>
                 <span className="text-[var(--color-fg-0)]">Physics.</span>
                 <span className="text-[var(--color-cyan)]">explained</span>
-              </div>
+              </span>
             </Link>
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={close}
-              aria-label={tNav("closeMenu")}
-              className={`${ICON_BTN} -me-3`}
-            >
-              <X aria-hidden="true" size={22} strokeWidth={1.5} />
-            </button>
+          )}
+          <div className="min-w-0 flex-1 truncate font-mono text-xs uppercase tracking-wider text-[var(--color-fg-0)]">
+            {title}
           </div>
+          <button ref={closeRef} type="button" onClick={onClose} aria-label={t("closeMenu")} className={ROUND_BTN}>
+            <X aria-hidden="true" size={22} strokeWidth={1.5} />
+          </button>
         </div>
 
-        <div className="mx-auto w-full max-w-[640px] px-6 py-6 md:max-w-3xl md:px-8 md:py-10">
-          <Link
-            href="/ask"
-            onClick={close}
-            className={`flex items-center gap-3 px-4 py-3 ${ROW_LABEL} ${ROW_BASE} ${ROW_PRIMARY}`}
-          >
-            <Sparkles aria-hidden="true" size={16} strokeWidth={1.5} />
-            {tNav("ask")}
-          </Link>
-
-          <div className={`mt-8 ${SECTION_LABEL}`}>{tBranches("tag")}</div>
-          <ul className="grid grid-cols-1 gap-2 md:grid-cols-2">
-            {BRANCHES.map((b) => {
-              const isComingSoon = b.status === "coming-soon";
-              const item = items[b.slug];
-              const title = item?.title ?? b.title;
-              return (
-                <li key={b.slug}>
-                  <Link
-                    href={`/${b.slug}`}
-                    onClick={close}
-                    className={`group flex h-full items-center justify-between px-4 py-3 ${ROW_BASE} ${ROW_GHOST}`}
-                  >
-                    <div className="flex min-w-0 items-baseline gap-3">
-                      <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
-                        {b.eyebrow}
-                      </span>
-                      <span
-                        className={`truncate ${ROW_LABEL} ${
-                          isComingSoon
-                            ? "text-[var(--color-fg-3)]"
-                            : "text-[var(--color-fg-0)]"
-                        }`}
-                      >
-                        {title}
-                      </span>
-                    </div>
-                    {isComingSoon ? (
-                      <span className="ms-3 shrink-0 border border-[var(--color-magenta)] px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-magenta)]">
-                        {tBranches("comingSoon")}
-                      </span>
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="ms-3 inline-flex h-5 w-5 shrink-0 items-center justify-center text-base text-[var(--color-fg-3)] group-hover:text-[var(--color-cyan)] rtl:-scale-x-100"
-                      >
-                        →
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className={`mt-8 ${SECTION_LABEL}`}>{tNav("explore")}</div>
-          <ul className="grid grid-cols-1 gap-2 md:grid-cols-2">
-            {sections.map(({ href, label, Icon }) => (
-              <li key={href}>
+        <div ref={levelRef} className={clsx(surface.tray, "mx-2 mb-2 min-h-0 flex-1 overflow-y-auto overscroll-contain p-2")}>
+          <div key={levelKey(level)} data-dir={dir} className={clsx(styles.level, "flex flex-col gap-0.5")}>
+            {level.kind === "root" ? (
+              <>
                 <Link
-                  href={href}
-                  onClick={close}
-                  className={`flex items-center gap-3 px-4 py-3 ${ROW_LABEL} ${ROW_BASE} ${ROW_GHOST}`}
+                  href="/ask"
+                  onClick={onClose}
+                  className={buttonVariants({
+                    variant: "primary",
+                    size: "cta-row",
+                    className: "nav-link !rounded-full",
+                  })}
                 >
-                  <Icon aria-hidden="true" size={16} strokeWidth={1.5} />
-                  {label}
+                  <Sparkles aria-hidden="true" size={16} strokeWidth={1.5} />
+                  {t("ask")}
                 </Link>
-              </li>
-            ))}
-            <li>
-              <button
-                type="button"
-                onClick={openSearch}
-                className={`flex w-full items-center gap-3 px-4 py-3 ${ROW_LABEL} ${ROW_BASE} ${ROW_GHOST}`}
-              >
-                <Search aria-hidden="true" size={16} strokeWidth={1.5} />
-                {tSearch("triggerText")}
-              </button>
-            </li>
-          </ul>
 
-          <div className="mt-8 md:max-w-[calc(50%-0.25rem)]">
-            <div>
-              <div className={SECTION_LABEL}>{tTheme("initial")}</div>
-              <div className="grid grid-cols-2 gap-2">
-                {themes.map(({ value, label, Icon }) => {
-                  const isActive = theme === value;
-                  return (
+                {recent.length > 0 ? (
+                  <>
+                    <div className={SECTION_LABEL}>{t("continueReading")}</div>
+                    {next ? (
+                      <Link href={next.topic.href} onClick={onClose} className={linkRow} data-active="true">
+                        <span className={styles.rowIndex}>{t("next")}</span>
+                        <span className={styles.rowTitle}>{next.topic.title}</span>
+                        {arrow}
+                      </Link>
+                    ) : null}
+                    {recent.slice(0, 3).map((r) => (
+                      <Link key={r.topic.href} href={r.topic.href} onClick={onClose} className={linkRow}>
+                        <span className={styles.rowTitle}>{r.topic.title}</span>
+                        <span className={styles.rowMeta}>{r.branch.eyebrow}</span>
+                      </Link>
+                    ))}
+                  </>
+                ) : null}
+
+                <div className={SECTION_LABEL}>{t("branches")}</div>
+                {tree.map((b) =>
+                  b.modules.length > 0 ? (
+                    <button key={b.slug} type="button" className={row} onClick={() => push({ kind: "branch", branch: b.slug })}>
+                      <span className={styles.rowIndex}>{b.eyebrow}</span>
+                      <span className={styles.rowTitle}>{b.title}</span>
+                      <span className={styles.rowMeta}>{b.liveCount}</span>
+                      {chevron}
+                    </button>
+                  ) : (
+                    <Link key={b.slug} href={b.href} onClick={onClose} className={linkRow} data-muted>
+                      <span className={styles.rowIndex}>{b.eyebrow}</span>
+                      <span className={styles.rowTitle}>{b.title}</span>
+                      <span className={clsx(styles.chip, styles.chipSoon)}>{tBranches("comingSoon")}</span>
+                    </Link>
+                  ),
+                )}
+
+                <div className={SECTION_LABEL}>{t("explore")}</div>
+                <Link href="/physicists" onClick={onClose} className={linkRow}>
+                  <User aria-hidden="true" size={16} strokeWidth={1.5} />
+                  <span className={styles.rowTitle}>{t("physicists")}</span>
+                </Link>
+                <Link href="/dictionary" onClick={onClose} className={linkRow}>
+                  <BookOpen aria-hidden="true" size={16} strokeWidth={1.5} />
+                  <span className={styles.rowTitle}>{t("dictionary")}</span>
+                </Link>
+                <Link href="/play" onClick={onClose} className={linkRow}>
+                  <Gamepad2 aria-hidden="true" size={16} strokeWidth={1.5} />
+                  <span className={styles.rowTitle}>{t("play")}</span>
+                </Link>
+                <button type="button" className={row} onClick={openSearch}>
+                  <Search aria-hidden="true" size={16} strokeWidth={1.5} />
+                  <span className={styles.rowTitle}>{tSearch("triggerText")}</span>
+                </button>
+
+                <div className={SECTION_LABEL}>{tTheme("initial")}</div>
+                <div className="grid grid-cols-2 gap-2 px-1 pb-2">
+                  {(
+                    [
+                      { value: "light", label: tTheme("light"), Icon: Sun },
+                      { value: "dark", label: tTheme("dark"), Icon: Moon },
+                    ] as const
+                  ).map(({ value, label, Icon }) => (
                     <button
                       key={value}
                       type="button"
+                      aria-pressed={theme === value}
                       onClick={() => applyTheme(value)}
-                      aria-pressed={isActive}
-                      className={`flex items-center justify-center gap-2 px-4 py-3 ${ROW_LABEL} ${ROW_BASE} ${
-                        isActive ? ROW_ACTIVE : ROW_GHOST
-                      }`}
+                      className={clsx(styles.chip, "min-h-11 justify-center")}
                     >
                       <Icon aria-hidden="true" size={16} strokeWidth={1.5} />
                       {label}
                     </button>
-                  );
-                })}
-              </div>
-            </div>
+                  ))}
+                </div>
+              </>
+            ) : null}
+
+            {level.kind === "branch" && branch ? (
+              <>
+                <Link href={branch.href} onClick={onClose} className={linkRow} data-active="true">
+                  <GitBranch aria-hidden="true" size={16} strokeWidth={1.5} />
+                  <span className={styles.rowTitle}>{t("allOfBranch", { branch: branch.title })}</span>
+                  {arrow}
+                </Link>
+                <div className={SECTION_LABEL}>{t("modules")}</div>
+                {branch.modules.map((m) => (
+                  <button
+                    key={m.slug}
+                    type="button"
+                    className={row}
+                    data-current={location?.module.slug === m.slug || undefined}
+                    data-muted={!m.href || undefined}
+                    onClick={() => push({ kind: "module", branch: branch.slug, module: m.slug })}
+                  >
+                    <span className={styles.rowIndex}>{pad(m.index)}</span>
+                    <span className={styles.rowTitle}>{m.title}</span>
+                    <span className={styles.rowMeta}>{m.href ? m.liveCount : tBranches("comingSoon")}</span>
+                    {chevron}
+                  </button>
+                ))}
+              </>
+            ) : null}
+
+            {level.kind === "module" && mod ? (
+              <>
+                <div className={styles.paneLabel}>{t("topics")}</div>
+                {mod.topics.map((topic) =>
+                  topic.live ? (
+                    <Link
+                      key={topic.slug}
+                      href={topic.href}
+                      onClick={onClose}
+                      className={linkRow}
+                      data-current={location?.topic.slug === topic.slug || undefined}
+                      aria-current={location?.topic.slug === topic.slug ? "page" : undefined}
+                    >
+                      <span className={styles.rowIndex}>{topic.fig === null ? "·" : pad(topic.fig)}</span>
+                      <span className={styles.rowTitle}>{topic.title}</span>
+                      <span className={styles.rowMeta}>{t("minutes", { count: topic.minutes })}</span>
+                    </Link>
+                  ) : (
+                    <div key={topic.slug} className={row} data-muted>
+                      <span className={styles.rowIndex}>{topic.fig === null ? "·" : pad(topic.fig)}</span>
+                      <span className={styles.rowTitle}>{topic.title}</span>
+                      <span className={styles.rowMeta}>{tBranches("comingSoon")}</span>
+                    </div>
+                  ),
+                )}
+              </>
+            ) : null}
           </div>
-          <div className="h-8" />
         </div>
       </div>
-    </>
+    </div>
   );
 }

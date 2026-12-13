@@ -14,7 +14,10 @@ export function SearchTrigger() {
     setIsMac(navigator.platform.toUpperCase().includes("MAC"));
   }, []);
 
-  const open = () => {
+  const open = (e: React.MouseEvent<HTMLButtonElement>) => {
+    // Safari does not focus a button on click; the dialog returns focus to
+    // whatever had it when it opened.
+    e.currentTarget.focus();
     document.dispatchEvent(
       new KeyboardEvent("keydown", {
         key: "k",
@@ -31,7 +34,7 @@ export function SearchTrigger() {
       onClick={open}
       aria-label={t("triggerLabel")}
       title={t("triggerLabel")}
-      className="max-[1439px]:w-8 max-[1439px]:px-0"
+      className="!rounded-full max-[1439px]:w-8 max-[1439px]:px-0"
     >
       <Search aria-hidden="true" size={14} strokeWidth={1.5} />
       <kbd

@@ -1,31 +1,29 @@
-import { GitBranch, User, BookOpen } from "lucide-react";
+import { clsx } from "clsx";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Logo } from "./logo";
-import { FULL_BLEED } from "@/lib/layout";
-import { NewsletterForm } from "@/components/layout/newsletter-form";
-import { buttonVariants } from "@/components/ui/button";
-import { SUPPORT_PRODUCTS } from "@/components/support/products";
+import { PAGE_SHELL } from "@/lib/layout";
 import { SITE } from "@/lib/seo/config";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { SUPPORT_PRODUCTS } from "@/components/support/products";
 import { CookieSettingsButton } from "@/components/cookie-consent";
+import { Logo } from "./logo";
+import { SimnetiqLogo } from "./simnetiq-logo";
 
-const navLinkClass = buttonVariants({
-  variant: "ghost",
-  size: "cta-row",
-  className: "nav-link",
-});
-
-// Quiet text link for the bottom rows: readable at rest, cyan on hover, and
-// padded so each one is a full-height touch target without looking bigger.
-const TEXT_LINK =
-  "nav-link inline-flex min-h-11 items-center font-mono text-xs text-[var(--color-fg-2)] " +
-  "transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-cyan)] " +
+const FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] rounded-[var(--radius-control)]";
 
-const SOCIAL_LINK =
-  "nav-link inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] " +
-  "text-[var(--color-fg-2)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-cyan)] " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]";
+// Quiet text link for the bottom row.
+const TEXT_LINK = clsx(
+  "nav-link inline-flex min-h-11 items-center font-mono text-xs text-[var(--color-fg-2)]",
+  "transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-cyan)]",
+  FOCUS,
+);
+
+const SOCIAL_LINK = clsx(
+  "nav-link inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-fg-2)]",
+  "transition-colors duration-[var(--duration-fast)] hover:text-[var(--color-cyan)]",
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]",
+);
 
 const SOCIALS = [
   {
@@ -45,105 +43,90 @@ const SOCIALS = [
   },
 ] as const;
 
+/**
+ * Site footer. Its colours are the home sections' turned inside out: a sunken
+ * outer card with a raised card inside it, so it reads as the end of the page
+ * and not as one more section. The oversized site mark rising from the inner
+ * card's bottom corner is decoration only.
+ */
 export async function Footer() {
-  const t = await getTranslations("common.footer");
+  const [t, tHero] = await Promise.all([
+    getTranslations("common.footer"),
+    getTranslations("home.hero"),
+  ]);
 
-  const NAV_LINKS = [
-    { href: "/#branches", label: t("branches"), icon: GitBranch },
-    { href: "/physicists", label: t("physicists"), icon: User },
-    { href: "/dictionary", label: t("dictionary"), icon: BookOpen },
-  ] as const;
-
-  const LEGAL_LINKS = [
+  const legal = [
     { href: "/privacy", label: t("privacyPolicy") },
     { href: "/terms", label: t("termsOfService") },
     { href: "/cookies", label: t("cookiePolicy") },
-  ] as const;
+  ];
 
   return (
-    <footer className="mt-8 border-t border-[var(--color-fg-4)]/40 md:mt-12">
-      <div
-        className={`${FULL_BLEED} pt-10 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:pt-16 md:pb-[max(2.5rem,env(safe-area-inset-bottom))]`}
-      >
-        {/* Brand · links · newsletter. One column on phones, brand above a
-            two-column row on tablets, three columns from lg. */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-[1fr_auto_minmax(0,24rem)] lg:gap-16">
-          <div className="flex items-center justify-between gap-4 md:col-span-2 lg:col-span-1 lg:flex-col lg:items-start lg:justify-start">
-            <Link
-              href="/"
-              className="nav-link inline-flex items-center gap-2.5 font-display text-xl"
-            >
-              <Logo className="h-6 w-auto" />
-              <div>
-                <span className="font-semibold text-[var(--color-fg-0)]">
-                  Physics.
-                </span>
-                <span className="font-semibold text-[var(--color-cyan)]">
-                  explained
-                </span>
-              </div>
-            </Link>
+    <footer
+      className={`${PAGE_SHELL} mt-10 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:mt-16 md:pb-[max(1rem,env(safe-area-inset-bottom))]`}
+    >
+      <div className="rounded-[var(--radius-shell)] border border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] bg-[var(--color-surface-2)] p-2 md:p-3">
+        {/* Raised card: brand on one side, the studio's links on the other. */}
+        <div className="relative isolate overflow-hidden rounded-[var(--radius-tray)] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-1)] px-6 py-10 md:px-12 md:py-14 lg:min-h-[20rem] xl:px-16">
+          {/* Only the top of the mark shows; the card's edge crops the rest. */}
+          <Logo className="pointer-events-none absolute end-[-3rem] bottom-[-9rem] -z-10 h-[18rem] w-auto opacity-[0.08] md:end-[-2rem] md:bottom-[-14rem] md:h-[28rem] lg:end-8 lg:bottom-[-17rem] lg:h-[34rem]" />
 
-            <div className="-me-3 flex items-center lg:-ms-3 lg:me-0">
-              {SOCIALS.map(({ href, label, path }) => (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className={SOCIAL_LINK}
-                >
-                  <svg
-                    aria-hidden="true"
-                    className="h-[18px] w-[18px]"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <path d={path} />
-                  </svg>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <nav
-            className="grid grid-cols-2 gap-2 md:flex md:flex-wrap md:content-start md:gap-3 lg:flex-col lg:flex-nowrap"
-            aria-label={t("navLabel")}
-          >
-            {NAV_LINKS.map(({ href, label, icon: Icon }) => (
-              <Link key={href} href={href} className={navLinkClass}>
-                <Icon aria-hidden="true" className="h-3.5 w-3.5" />
-                {label}
+          <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between md:gap-16">
+            <div>
+              <Link
+                href="/"
+                className={clsx("nav-link inline-flex items-center gap-2.5 font-display text-xl md:text-2xl", FOCUS)}
+              >
+                <Logo className="h-6 w-auto md:h-7" />
+                <span>
+                  <span className="font-semibold text-[var(--color-fg-0)]">Physics.</span>
+                  <span className="font-semibold text-[var(--color-cyan)]">explained</span>
+                </span>
               </Link>
-            ))}
-          </nav>
+              <p className="mt-5 max-w-[44ch] text-sm text-[var(--color-fg-1)] md:text-base">
+                {tHero("subtitle")}
+              </p>
+              <div className="mt-6 -ms-3 flex items-center">
+                {SOCIALS.map(({ href, label, path }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className={SOCIAL_LINK}
+                  >
+                    <svg aria-hidden="true" className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                      <path d={path} />
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            </div>
 
-          <NewsletterForm />
+            <nav aria-label={t("navLabel")} className="md:text-end">
+              <ul className="flex flex-col md:items-end">
+                <li>
+                  <Link href="/about" className={TEXT_LINK}>
+                    {t("about")}
+                  </Link>
+                </li>
+                {SUPPORT_PRODUCTS.map((product) => (
+                  <li key={product.key}>
+                    <a href={product.links.web} target="_blank" rel="noopener" className={TEXT_LINK}>
+                      {product.name} — {t(`products.${product.key}`)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
 
-        {/* Sibling products by the same studio */}
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 border-t border-[var(--color-fg-4)]/40 pt-4 font-mono text-xs text-[var(--color-fg-3)] md:mt-12 md:pt-6">
-          <span className="w-full py-2 sm:w-auto">
-            {t("moreFrom", { company: "Simnetiq" })}
-          </span>
-          {SUPPORT_PRODUCTS.map((product) => (
-            <a
-              key={product.key}
-              href={product.links.web}
-              target="_blank"
-              rel="noopener"
-              className={TEXT_LINK}
-            >
-              {product.name} — {t(`products.${product.key}`)}
-            </a>
-          ))}
-        </div>
-
-        {/* Bottom bar */}
-        <div className="mt-4 flex flex-col gap-2 border-t border-[var(--color-fg-4)]/40 pt-4 md:flex-row md:items-center md:justify-between md:gap-6">
+        {/* Legal row, on the sunken outer card. */}
+        <div className="flex flex-col gap-2 px-4 pt-3 pb-2 md:flex-row md:items-center md:justify-between md:gap-6 md:px-9 md:pt-4 md:pb-3 xl:px-13">
           <nav className="flex flex-wrap gap-x-5" aria-label={t("legalLabel")}>
-            {LEGAL_LINKS.map(({ href, label }) => (
+            {legal.map(({ href, label }) => (
               <Link key={href} href={href} className={TEXT_LINK}>
                 {label}
               </Link>
@@ -160,18 +143,17 @@ export async function Footer() {
             </a>
           </nav>
 
-          <div className="font-mono text-xs text-[var(--color-fg-3)]">
-            <div>
-              &copy; 2026{" "}
-              <a
-                href={`${SITE.company.url}/`}
-                target="_blank"
-                rel="noopener"
-                className="nav-link text-[var(--color-fg-2)] transition-colors hover:text-[var(--color-cyan)]"
-              >
-                {SITE.company.name}
-              </a>
-            </div>
+          <div className="flex items-center justify-between gap-5 md:justify-end">
+            <a
+              href={`${SITE.company.url}/`}
+              target="_blank"
+              rel="noopener"
+              className={clsx(TEXT_LINK, "gap-2")}
+            >
+              <SimnetiqLogo className="h-4 w-auto text-[var(--color-fg-0)]" />
+              <span>&copy; {new Date().getFullYear()} {SITE.company.name}</span>
+            </a>
+            <ThemeToggle />
           </div>
         </div>
       </div>

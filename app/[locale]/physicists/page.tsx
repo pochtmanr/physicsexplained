@@ -7,6 +7,11 @@ import type { ContentEntry } from "@/lib/content/fetch";
 import { WIDE_CONTAINER } from "@/lib/layout";
 import { CenturyChips } from "@/components/layout/century-chips";
 import { PHYSICISTS } from "@/lib/content/physicists";
+import {
+  buildCenturyLabel,
+  centurySlug,
+  getCentury,
+} from "@/lib/content/centuries";
 import { SITE } from "@/lib/seo/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 import { buildCollectionPageJsonLd } from "@/lib/seo/jsonld";
@@ -30,38 +35,11 @@ export async function generateMetadata({
   });
 }
 
-function getCentury(born: string): number {
-  const match = born.match(/\d+/);
-  if (!match) return 0;
-  const year = parseInt(match[0], 10);
-  return Math.ceil(year / 100);
-}
-
-function buildCenturyLabel(
-  century: number,
-  t: (key: string, values?: Record<string, string | number>) => string,
-): string {
-  if (century <= 0) return t("centuryAncient");
-  const lastTwo = century % 100;
-  const lastOne = century % 10;
-  let suffix: string;
-  if (lastTwo >= 11 && lastTwo <= 13) suffix = t("suffixTh");
-  else if (lastOne === 1) suffix = t("suffixSt");
-  else if (lastOne === 2) suffix = t("suffixNd");
-  else if (lastOne === 3) suffix = t("suffixRd");
-  else suffix = t("suffixTh");
-  return t("centuryFormat", { n: century, suffix });
-}
-
 interface CenturyBlock {
   century: number;
   slug: string;
   label: string;
   entries: ContentEntry[];
-}
-
-function centurySlug(century: number): string {
-  return century <= 0 ? "ancient" : `c${century}`;
 }
 
 export function generateStaticParams() {

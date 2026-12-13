@@ -1,0 +1,554 @@
+/* The search dialog (Cmd/Ctrl+K). Same nested surfaces as the nav panel: a
+   rounded shell, a sunken tray of results, rows as tiles, pill chips. Tokens
+   are in app/globals.css, so both themes follow. */
+
+/* ---- Overlay ------------------------------------------------------------ */
+
+.overlay {
+  /* Phones: near the top, small side margins, as tall as the screen allows.
+     --search-vh is the visible height, set from the visual viewport so the
+     on-screen keyboard does not cover the results. */
+  --search-pad-top: max(0.5rem, env(safe-area-inset-top));
+  --search-pad-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: var(--search-pad-top);
+  padding-bottom: var(--search-pad-bottom);
+  padding-left: max(0.5rem, env(safe-area-inset-left));
+  padding-right: max(0.5rem, env(safe-area-inset-right));
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-bg-0) 78%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: search-backdrop-in var(--duration-fast) var(--ease-standard) both;
+}
+
+/* ---- Shell -------------------------------------------------------------- */
+
+.dialog {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 42rem;
+  max-height: calc(
+    var(--search-vh, 100dvh) - var(--search-pad-top) - var(--search-pad-bottom)
+  );
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 80%, transparent);
+  border-radius: var(--radius-shell);
+  background: var(--color-surface-1);
+  box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.75);
+  transform-origin: top center;
+  animation: search-dialog-in var(--duration-base) var(--ease-emphasized) both;
+}
+
+@media (min-width: 40rem) {
+  .overlay {
+    --search-pad-top: min(14vh, 7.5rem);
+    --search-pad-bottom: 1.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .dialog {
+    max-height: min(
+      40rem,
+      calc(var(--search-vh, 100dvh) - var(--search-pad-top) - var(--search-pad-bottom))
+    );
+  }
+}
+
+@keyframes search-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes search-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---- Input row ---------------------------------------------------------- */
+
+.head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  height: 3.25rem;
+  padding-inline: 1.125rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 80%, transparent);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  color: var(--color-fg-3);
+  transition:
+    border-color var(--duration-fast) ease-out,
+    box-shadow var(--duration-fast) ease-out;
+}
+
+.field:focus-within {
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-cyan) 18%, transparent);
+  color: var(--color-cyan-dim);
+}
+
+.fieldIcon {
+  flex-shrink: 0;
+}
+
+.input {
+  min-width: 0;
+  flex: 1;
+  align-self: stretch;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  /* 16px or more: iOS zooms the page into smaller inputs. */
+  font-size: 1rem;
+  color: var(--color-fg-0);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--color-fg-3);
+  opacity: 1;
+}
+
+.iconButton {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--color-fg-3);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out;
+}
+
+.iconButton:hover {
+  background: color-mix(in srgb, var(--color-fg-4) 55%, transparent);
+  color: var(--color-fg-0);
+}
+
+.close {
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 80%, transparent);
+  background: var(--color-surface-2);
+}
+
+.iconButton:focus-visible,
+.chip:focus-visible,
+.textButton:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+/* ---- Category chips ----------------------------------------------------- */
+
+.filters {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.375rem;
+  /* Room for the chips' focus ring inside the scroll box. */
+  margin: -0.25rem;
+  padding: 0.25rem 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-fg-2);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out,
+    background-color var(--duration-fast) ease-out;
+}
+
+.chip:hover:not(:disabled) {
+  border-color: var(--color-cyan-dim);
+  color: var(--color-cyan-dim);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--color-cyan);
+  background: color-mix(in srgb, var(--color-cyan) var(--toggle-active-tint, 14%), transparent);
+  color: var(--color-cyan);
+}
+
+.chip:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.chipCount {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+/* ---- Results tray ------------------------------------------------------- */
+
+.tray {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.375rem;
+  border-radius: var(--radius-tray);
+  background: var(--color-surface-2);
+  scrollbar-width: thin;
+}
+
+.group + .group {
+  margin-top: 0.375rem;
+}
+
+.groupLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-fg-3);
+}
+
+.groupCount {
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-tile);
+  color: var(--color-fg-1);
+  cursor: pointer;
+  scroll-margin-block: 0.375rem;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out;
+}
+
+.row + .row {
+  margin-top: 2px;
+}
+
+.row[aria-selected="true"] {
+  border-color: color-mix(in srgb, var(--color-fg-4) 80%, transparent);
+  background: var(--color-surface-3);
+}
+
+.row[aria-disabled="true"] {
+  cursor: default;
+}
+
+.rowIcon {
+  flex-shrink: 0;
+  color: var(--color-fg-3);
+  transition: color var(--duration-fast) ease-out;
+}
+
+.row[aria-selected="true"] .rowIcon {
+  color: var(--color-cyan-dim);
+}
+
+.rowBody {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.1875rem;
+}
+
+.title {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-fg-0);
+  transition: color var(--duration-fast) ease-out;
+}
+
+.row[aria-selected="true"] .title {
+  color: var(--color-cyan);
+}
+
+.row[aria-disabled="true"] .title,
+.rowMore .title {
+  color: var(--color-fg-2);
+}
+
+.row[aria-disabled="true"] .title {
+  color: var(--color-fg-3);
+}
+
+/* The part of a title the query matched. It keeps the title's colour, so it
+   reads the same on an active (cyan) row. */
+.mark {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-cyan) 26%, transparent);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.subtitle {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-fg-3);
+}
+
+.crumbSep {
+  display: inline-block;
+  margin-inline: 0.25rem;
+  vertical-align: -0.125em;
+}
+
+.meta {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-fg-3);
+}
+
+.soon {
+  flex-shrink: 0;
+  padding: 0.1875rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-magenta) 70%, transparent);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-magenta);
+}
+
+/* Always takes its space, so a row does not reflow when it becomes active. */
+.enter {
+  flex-shrink: 0;
+  color: var(--color-cyan);
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease-out;
+}
+
+.row[aria-selected="true"] .enter {
+  opacity: 1;
+}
+
+.note {
+  padding: 0.5rem 0.75rem 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--color-fg-3);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2.25rem 1rem;
+  text-align: center;
+}
+
+.emptyTitle {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+  color: var(--color-fg-0);
+}
+
+.emptyHint {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-fg-3);
+}
+
+.textButton {
+  margin-top: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--color-cyan);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease-out;
+}
+
+.textButton:hover {
+  background: color-mix(in srgb, var(--color-cyan) var(--toggle-active-tint, 14%), transparent);
+}
+
+/* ---- Footer: keyboard hints --------------------------------------------- */
+
+/* Only where there is a keyboard to hint at. */
+.foot {
+  display: none;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 1rem;
+  padding: 0.125rem 0.75rem 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--color-fg-3);
+}
+
+.hints {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.key {
+  display: inline-flex;
+  min-width: 1.375rem;
+  height: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.3125rem;
+  border: 1px solid var(--color-fg-4);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1;
+  color: var(--color-fg-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .foot {
+    display: flex;
+  }
+}
+
+/* ---- Touch: 44px targets ------------------------------------------------ */
+
+@media (pointer: coarse) {
+  .iconButton {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .close {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .field {
+    padding-inline-end: 0.25rem;
+  }
+
+  .chip,
+  .textButton {
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+  }
+
+  .row {
+    min-height: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .dialog {
+    animation: none;
+  }
+
+  .field,
+  .iconButton,
+  .chip,
+  .row,
+  .rowIcon,
+  .title,
+  .enter,
+  .textButton {
+    transition: none;
+  }
+}

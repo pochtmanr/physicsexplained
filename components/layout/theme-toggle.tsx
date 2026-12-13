@@ -20,6 +20,7 @@ export function ThemeToggle() {
       onClick={() => applyTheme(theme === "dark" ? "light" : "dark")}
       aria-label={ariaLabel}
       title={ariaLabel}
+      className="!rounded-full"
     >
       <IconComponent aria-hidden="true" size={14} strokeWidth={1.5} />
     </Button>
