@@ -129,13 +129,40 @@
       "perigee": "Perigee",
       "apogee": "Apogee",
       "earth": "Earth",
+      "radiiTitle": "Radii from Earth's centre",
+      "fromCentre": "to scale",
+      "earthRadius": "Earth",
+      "perigeeRadius": "Perigee",
+      "apogeeRadius": "Apogee",
+      "semiMajor": "Semi-major axis",
+      "eccentricity": "e",
+      "surface": "mean radius",
+      "altitude": "alt.",
       "tilt": "Inclination",
-      "tiltHint": "Inclination is the angle between the orbital plane and Earth's equator — drawn to true scale.",
+      "tiltHint": "Inclination is the angle between the orbital plane and Earth's equator — drawn to true scale. The shaded band is the latitude range the craft can reach.",
       "equator": "Equator",
       "orbitPlane": "Orbit plane",
+      "latBand": "±i° band",
+      "maxLatitude": "Highest latitude",
+      "covers": "Coverage",
+      "tiltKinds": {
+        "nearEquatorial": "Near-equatorial",
+        "mid": "Mid-inclination",
+        "high": "High inclination",
+        "polar": "Near-polar",
+        "sunSync": "Sun-synchronous"
+      },
+      "tiltCovers": {
+        "nearEquatorial": "Stays near the tropics; never sees the poles.",
+        "mid": "Sweeps mid-latitudes; good for many populated regions.",
+        "high": "Reaches high latitudes; ISS-class coverage of Earth.",
+        "polar": "Passes near both poles; can see the whole globe over time.",
+        "sunSync": "Almost polar and retrograde — keeps the same local sun angle each pass."
+      },
       "periodAltitude": "Period vs altitude",
-      "periodAltitudeHint": "Higher orbits take longer (Kepler's third law). Tap a point to select; only visible craft are shown.",
-      "meanAltitude": "Mean altitude (km)"
+      "periodAltitudeHint": "Higher orbits take longer (Kepler's third law). Tap a point or a row to select; only visible craft are shown.",
+      "meanAltitude": "Mean altitude (km)",
+      "meanAltitudeShort": "Mean alt."
     },
     "units": {
       "km": "km",

@@ -144,25 +144,29 @@ export function OrbitEllipseDiagram({
 }
 
 /**
- * Inclination as a true geometric angle: horizontal equator, orbit plane at
- * inclinationDeg, drawn in a square viewBox so degrees read at 1:1 scale.
+ * Inclination as a true geometric angle: equator + orbit plane at inclinationDeg
+ * (1:1 in a square viewBox), with a small Earth showing the latitude band the
+ * craft can reach (±i°).
  */
 export function InclinationDiagram({
   inclinationDeg,
   labels,
 }: {
   inclinationDeg: number;
-  labels: { equator: string; orbit: string; angle: string };
+  labels: { equator: string; orbit: string; angle: string; latitudes: string };
 }) {
-  const titleId = useId();
-  const size = 160;
-  const cx = 80;
-  const cy = 88;
-  const len = 58;
+  const reactId = useId().replace(/:/g, "");
+  const titleId = `${reactId}-tilt-title`;
+  const clipId = `${reactId}-tilt-globe`;
+  const size = 200;
+  const cx = 108;
+  const cy = 108;
+  const len = 64;
   const rad = (inclinationDeg * Math.PI) / 180;
+  const clamped = Math.min(Math.max(inclinationDeg, 0), 90);
   const cos = Math.cos(rad);
   const sin = Math.sin(rad);
-  const arcR = 28;
+  const arcR = 30;
   const tipX = cx + cos * len;
   const tipY = cy - sin * len;
   const baseX = cx - cos * len;
@@ -170,21 +174,68 @@ export function InclinationDiagram({
   const arcEndX = cx + cos * arcR;
   const arcEndY = cy - sin * arcR;
   const labelAngle = rad / 2;
-  const labelR = arcR + 14;
+  const labelR = arcR + 16;
   const labelX = cx + Math.cos(labelAngle) * labelR;
   const labelYPos = cy - Math.sin(labelAngle) * labelR;
 
+  // Globe inset: y = −R·sin(lat); band from −i to +i.
+  const globeCx = 44;
+  const globeCy = 108;
+  const globeR = 34;
+  const latY = (latDeg: number) => globeCy - Math.sin((latDeg * Math.PI) / 180) * globeR;
+  const bandTop = latY(clamped);
+  const bandBot = latY(-clamped);
+  const bandH = Math.max(2, bandBot - bandTop);
+
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} className="mx-auto h-auto w-full max-w-[14rem]" role="img" aria-labelledby={titleId}>
+    <svg viewBox={`0 0 ${size} ${size}`} className="mx-auto h-auto w-full max-w-[16rem]" role="img" aria-labelledby={titleId}>
       <title id={titleId}>
         {labels.angle} {inclinationDeg.toFixed(1)}°
       </title>
-      {/* Equator */}
-      <line x1={16} y1={cy} x2={144} y2={cy} stroke="var(--color-fg-3)" strokeWidth={1.4} />
-      <text x={144} y={cy + 14} textAnchor="end" fill="var(--color-fg-3)" style={{ ...MONO, fontSize: 9 }}>
+      {/* Latitude-band globe */}
+      <circle
+        cx={globeCx}
+        cy={globeCy}
+        r={globeR}
+        fill="color-mix(in srgb, var(--color-cyan) 14%, transparent)"
+        stroke="color-mix(in srgb, var(--color-cyan) 50%, var(--color-fg-3))"
+        strokeWidth={1.1}
+      />
+      <clipPath id={clipId}>
+        <circle cx={globeCx} cy={globeCy} r={globeR} />
+      </clipPath>
+      <rect
+        x={globeCx - globeR}
+        y={bandTop}
+        width={globeR * 2}
+        height={bandH}
+        fill="color-mix(in srgb, var(--color-cyan) 38%, transparent)"
+        clipPath={`url(#${clipId})`}
+      />
+      <line
+        x1={globeCx - globeR + 2}
+        y1={globeCy}
+        x2={globeCx + globeR - 2}
+        y2={globeCy}
+        stroke="var(--color-fg-3)"
+        strokeWidth={0.9}
+        strokeDasharray="2 2"
+      />
+      <text
+        x={globeCx}
+        y={globeCy + globeR + 12}
+        textAnchor="middle"
+        fill="var(--color-fg-3)"
+        style={{ ...MONO, fontSize: 8 }}
+      >
+        {labels.latitudes}
+      </text>
+
+      {/* Equator / orbit plane */}
+      <line x1={cx - 72} y1={cy} x2={cx + 72} y2={cy} stroke="var(--color-fg-3)" strokeWidth={1.4} />
+      <text x={cx + 72} y={cy + 14} textAnchor="end" fill="var(--color-fg-3)" style={{ ...MONO, fontSize: 9 }}>
         {labels.equator}
       </text>
-      {/* Orbit plane — true angle */}
       <line x1={baseX} y1={baseY} x2={tipX} y2={tipY} stroke="var(--color-cyan)" strokeWidth={2.2} strokeLinecap="round" />
       <text
         x={tipX + (cos > 0.2 ? 4 : -4)}
@@ -195,7 +246,6 @@ export function InclinationDiagram({
       >
         {labels.orbit}
       </text>
-      {/* Angle arc */}
       <path
         d={`M ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 0 0 ${arcEndX} ${arcEndY}`}
         fill="none"
@@ -208,7 +258,7 @@ export function InclinationDiagram({
         textAnchor="middle"
         dominantBaseline="middle"
         fill="var(--color-fg-0)"
-        style={{ ...MONO, fontSize: 11, fontWeight: 600 }}
+        style={{ ...MONO, fontSize: 12, fontWeight: 600 }}
       >
         {inclinationDeg.toFixed(1)}°
       </text>
