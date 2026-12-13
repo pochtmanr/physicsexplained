@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { useLocale, useTranslations } from "next-intl";
 import { usePlaygroundState } from "@/app/[locale]/play/_components/use-playground-state";
 import { usePanelOpen } from "@/components/playgrounds/_panel";
+import { PlaygroundLoading } from "@/components/playgrounds/_panel/playground-loading";
+import { useTheme } from "@/lib/theme";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
-import { GLOBE, GlobeScene, type GlobeClock, type GlobeInput } from "./globe-scene";
+import { GLOBE, GLOBE_THEME, GlobeScene, type GlobeClock, type GlobeInput } from "./globe-scene";
 import { MIN_ZOOM, wheelZoom } from "./globe-navigation";
 import { OrbitLayer, type Telemetry } from "./orbit-layer";
 import { setEllipseMarker } from "./diagrams";
@@ -20,11 +22,30 @@ const INFO_OPEN_KEY = "play.spacecraft.infoOpen";
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
+/** If WebGL never draws, the loader still has to go. */
+const LOADER_TIMEOUT_MS = 8000;
+
+/** Reports once, on the frame after the first one was drawn. */
+function FirstFrame({ onDrawn }: { onDrawn: () => void }) {
+  const frames = useRef(0);
+  useFrame(() => {
+    frames.current += 1;
+    if (frames.current === 2) onDrawn();
+  });
+  return null;
+}
+
 export function SpacecraftGlobePlayground() {
   const [state, setState, resetUrlState] = usePlaygroundState(spacecraftSchema, "blob");
   const t = useTranslations("play.spacecraft");
   const locale = useLocale();
   const reduced = useReducedMotion();
+  const theme = useTheme();
+  const [drawn, setDrawn] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setDrawn(true), LOADER_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, []);
   const [isPlaying, setIsPlaying] = useState(true);
   // With reduced motion the scene starts still; pressing play is an explicit choice.
   useEffect(() => {
@@ -145,11 +166,10 @@ export function SpacecraftGlobePlayground() {
 
   return (
     <div className="absolute inset-0">
-      {/* The globe is a dark space viewport in both themes: a rounded well
-          inset like the page shell, so in light theme it reads as a window. */}
+      {/* A rounded well inset like the page shell, in the globe's own colours. */}
       <div
         className="absolute inset-2 overflow-hidden rounded-[var(--radius-tray)] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] md:inset-3"
-        style={{ background: GLOBE.background }}
+        style={{ background: GLOBE_THEME[theme].background }}
       >
         <div
           ref={host}
@@ -200,16 +220,30 @@ export function SpacecraftGlobePlayground() {
             camera={{ fov: 30, near: 0.001, far: 60, position: [0, 0, 5.5] }}
             gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           >
-            <GlobeScene clock={clock} input={input}>
+            <GlobeScene theme={theme} clock={clock} input={input}>
               <OrbitLayer
                 selected={state.craft}
                 visible={state.visible}
                 trueScale={state.trueScale}
+                theme={theme}
                 clock={clock}
                 onTelemetry={onTelemetry}
               />
             </GlobeScene>
+            <FirstFrame onDrawn={() => setDrawn(true)} />
           </Canvas>
+        </div>
+        {/* Carries on from the page's loader, so it shows at once, no fade-in. */}
+        <div
+          aria-hidden={drawn}
+          className="pointer-events-none absolute inset-0 transition-[opacity,visibility] duration-500 motion-reduce:transition-none [&_[role=status]]:animate-none [&_[role=status]]:opacity-100"
+          style={{
+            background: GLOBE_THEME[theme].background,
+            opacity: drawn ? 0 : 1,
+            visibility: drawn ? "hidden" : "visible",
+          }}
+        >
+          <PlaygroundLoading />
         </div>
       </div>
 

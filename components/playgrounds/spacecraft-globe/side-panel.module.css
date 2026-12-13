@@ -1,21 +1,7 @@
-.glassPill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 2.25rem;
-  width: 2.25rem;
-  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-surface-1) 84%, transparent);
-  box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.55);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-}
-
 .photo {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
   border: 1px solid color-mix(in srgb, var(--craft, var(--color-fg-4)) 40%, var(--color-fg-4));
   border-radius: var(--radius-tile);
   background: color-mix(in srgb, var(--craft, var(--color-cyan)) 10%, var(--color-surface-2));
@@ -27,6 +13,41 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease-out;
+}
+
+.photoImg[data-loaded] {
+  opacity: 1;
+}
+
+.photoCaption {
+  margin-top: 0.375rem;
+  padding-inline: 0.25rem;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: var(--color-fg-3);
+}
+
+/* Picker: a small photo with the flag pinned to its corner. */
+.thumb {
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border-radius: calc(var(--radius-tile) - 4px);
+  background: color-mix(in srgb, var(--craft, var(--color-cyan)) 10%, var(--color-surface-1));
+}
+
+.pickerPhoto {
+  position: relative;
+  flex: none;
+}
+
+.pickerPhoto > .flagAvatar,
+.pickerPhoto > .flagAvatarStack {
+  position: absolute;
+  inset-inline-end: -0.25rem;
+  bottom: -0.25rem;
 }
 
 .photoFallback {
@@ -40,6 +61,11 @@
 .photoFallback svg {
   width: 3rem;
   height: 3rem;
+}
+
+.thumb .photoFallback svg {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .picker {
@@ -198,8 +224,8 @@
 .flagAvatar {
   position: relative;
   flex: none;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.125rem;
+  height: 1.125rem;
   overflow: hidden;
   border-radius: 999px;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-fg-4) 70%, transparent);
@@ -213,8 +239,8 @@
 }
 
 .flagAvatarStack .flagAvatar {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
 }
 
 .flagAvatarStack .flagAvatar + .flagAvatar {
@@ -257,9 +283,8 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-fg-0);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .pickerYear {

@@ -52,14 +52,7 @@ export default async function PlaygroundPage({
   const title = t(meta.titleKey);
 
   return (
-    <PlaygroundShell
-      title={title}
-      shareTitle={title}
-      sceneId={meta.sceneId}
-      aiPromptKey={meta.aiPromptKey}
-      beta={meta.beta ?? false}
-      hideHeader={meta.hideHeader ?? false}
-    >
+    <PlaygroundShell title={title}>
       <PlaygroundLoader slug={slug} />
     </PlaygroundShell>
   );

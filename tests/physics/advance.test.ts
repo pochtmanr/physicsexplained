@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { resolveCollisions, step, type Body } from "@/lib/physics/n-body";
+import type { Body } from "@/lib/physics/n-body";
+import { stepWithEncounters } from "@/lib/physics/collisions";
 import { advanceSimulation, SIM_DT, MAX_STEPS_PER_FRAME } from "@/lib/physics/advance";
 
 // Chaotic starting state (Burrau's pythagorean problem) — maximally sensitive
@@ -15,7 +16,7 @@ function startBodies(): Body[] {
 /** Ground truth: n integration steps of exactly SIM_DT each. */
 function integrateReference(bodies: Body[], nSteps: number): Body[] {
   let bs = bodies;
-  for (let i = 0; i < nSteps; i++) bs = resolveCollisions(step(bs, SIM_DT));
+  for (let i = 0; i < nSteps; i++) bs = stepWithEncounters(bs, SIM_DT).bodies;
   return bs;
 }
 
@@ -38,6 +39,33 @@ describe("advanceSimulation", () => {
       }
       // toEqual on numbers is exact — proves every step used exactly SIM_DT.
       expect(bs).toEqual(integrateReference(startBodies(), total));
+    }
+  });
+
+  it("is just as independent of frame pacing through a collision", () => {
+    const start: Body[] = [
+      { id: "a", mass: 5, x: -1, y: 0, vx: 0, vy: 0.3 },
+      { id: "b", mass: 4, x: 1, y: 0, vx: 0, vy: -0.3 },
+      { id: "c", mass: 2, x: 0, y: 2, vx: -0.5, vy: 0 },
+    ];
+    const run = (dts: number[]) => {
+      let bs = start;
+      let acc = 0;
+      let total = 0;
+      let events = 0;
+      for (const dt of dts) {
+        const r = advanceSimulation(bs, acc, dt, 1);
+        bs = r.bodies;
+        acc = r.accumulator;
+        total += r.steps;
+        events += r.events.length;
+      }
+      return { bs, total, events };
+    };
+    for (const dt of [1 / 60, 1 / 144, 1 / 24]) {
+      const { bs, total, events } = run(Array.from({ length: Math.round(6 / dt) }, () => dt));
+      expect(events).toBeGreaterThan(0);
+      expect(bs).toEqual(integrateReference(start, total));
     }
   });
 

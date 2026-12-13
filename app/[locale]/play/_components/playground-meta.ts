@@ -14,10 +14,8 @@ export interface PlaygroundMeta<S extends z.ZodTypeAny = z.ZodTypeAny> {
   sceneId: string;
   schema: S;
   urlMode: UrlMode;
-  /** Show a BETA badge in the playground header */
+  /** Show a BETA badge on the index card */
   beta?: boolean;
-  /** Hide the floating title bar; the playground supplies its own chrome. */
-  hideHeader?: boolean;
   /** The actual playground component, lazily loaded */
   loader: () => Promise<{ default: ComponentType }>;
 }
@@ -43,7 +41,6 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     sceneId: "SpacecraftGlobePlayground",
     schema: spacecraftSchema,
     urlMode: "blob",
-    hideHeader: true,
     loader: () =>
       import("@/components/playgrounds/spacecraft-globe").then((m) => ({
         default: m.SpacecraftGlobePlayground,

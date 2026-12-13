@@ -4,24 +4,19 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   PanelDock,
   PanelGroup,
-  PanelSelect,
   PanelSlider,
-  PanelStat,
   PanelSwitch,
   PanelValueButton,
   Transport,
 } from "@/components/playgrounds/_panel";
 import type { OrbitalState } from "./schema";
-import { PRESET_IDS, type PresetId } from "./presets";
 
 interface Props {
   state: OrbitalState;
   isPlaying: boolean;
-  bodyCount: number;
   onTogglePlay: () => void;
   onChangeSpeed: (s: number) => void;
   onChangeTrails: (b: boolean) => void;
-  onChangePreset: (p: PresetId) => void;
   onChangePlaceMass: (m: number) => void;
   onReset: () => void;
 }
@@ -29,21 +24,17 @@ interface Props {
 export function Controls({
   state,
   isPlaying,
-  bodyCount,
   onTogglePlay,
   onChangeSpeed,
   onChangeTrails,
-  onChangePreset,
   onChangePlaceMass,
   onReset,
 }: Props) {
   const t = useTranslations("play.controls");
-  const tPresets = useTranslations("play.orbital-mechanics.presets");
   const locale = useLocale();
   const nf = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }), [locale]);
   const massId = useId();
   const speedId = useId();
-  const presetId = useId();
 
   const speedText = `${nf.format(state.speed)}×`;
 
@@ -101,27 +92,6 @@ export function Controls({
 
       <PanelGroup>
         <PanelSwitch label={t("trails")} checked={state.trails} onChange={onChangeTrails} />
-      </PanelGroup>
-
-      <PanelGroup label={t("preset")} htmlFor={presetId}>
-        <PanelSelect
-          id={presetId}
-          value={state.preset}
-          onChange={(e) => onChangePreset(e.target.value as PresetId)}
-        >
-          {PRESET_IDS.map((p: PresetId) => (
-            <option key={p} value={p}>
-              {tPresets(p)}
-            </option>
-          ))}
-          <option value="custom" disabled={state.preset !== "custom"}>
-            {t("custom")}
-          </option>
-        </PanelSelect>
-      </PanelGroup>
-
-      <PanelGroup label={t("bodies")}>
-        <PanelStat>{nf.format(bodyCount)}</PanelStat>
       </PanelGroup>
     </PanelDock>
   );

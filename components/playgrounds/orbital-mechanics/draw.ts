@@ -1,7 +1,9 @@
+import { rootId } from "@/lib/physics/collisions";
 import { step, type Body } from "@/lib/physics/n-body";
 import type { ThemeColors } from "@/lib/hooks/use-theme-colors";
 import { worldToScreen, type Camera } from "./camera";
-import { colorPalette, colorIndexForId } from "./palette";
+import { colorIndexForId } from "./palette";
+import { DUST_LIFE_S, FLASH_LIFE_S, GLOW_LIFE_S, type Effects } from "./effects";
 import type { TrailBuffers } from "./trails";
 import { TRAIL_MAX_AGE_S } from "./trails";
 import { visibleRadiusPx } from "./hit-test";
@@ -17,17 +19,24 @@ export interface DrawContext {
   bodyMeta?: Record<string, { label?: string; color?: string }>;
 }
 
-/** Preset color override → palette-by-id → theme fallback. */
-function bodyColor(d: DrawContext, id: string): string {
+/**
+ * Preset color override → palette-by-id → theme fallback. Pieces of a broken
+ * body keep its color.
+ */
+export function bodyColor(
+  d: Pick<DrawContext, "bodyMeta" | "palette" | "colors">,
+  id: string,
+): string {
+  const root = rootId(id);
   return (
-    d.bodyMeta?.[id]?.color ??
-    d.palette[colorIndexForId(id, d.palette.length)] ??
+    d.bodyMeta?.[root]?.color ??
+    d.palette[colorIndexForId(root, d.palette.length)] ??
     d.colors.cyan
   );
 }
 
 export interface DragArrow {
-  index: number;
+  id: string;
   toX: number;
   toY: number;
 }
@@ -131,6 +140,62 @@ export function drawBodies(d: DrawContext, bodies: Body[]): void {
   }
 }
 
+/** Collision visuals on top of the bodies: dust, hot glow, flash. */
+export function drawEffects(
+  d: DrawContext,
+  fx: Effects,
+  bodies: Body[],
+  isLight: boolean,
+): void {
+  const { ctx, width, height, cam } = d;
+  // White heat reads on the dark canvas only; the light one needs ember tones.
+  const hot = isLight ? "230 110 30" : "255 238 200";
+  const warm = isLight ? "214 84 20" : "255 150 60";
+  ctx.save();
+
+  for (const speck of fx.dust) {
+    const p = worldToScreen(cam, width, height, speck.x, speck.y);
+    ctx.globalAlpha = 0.9 * (1 - speck.age / speck.life);
+    ctx.fillStyle = bodyColor(d, speck.from);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 0.8 + (speck.life / DUST_LIFE_S) * 0.8, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  for (const b of bodies) {
+    const age = fx.glows.get(b.id);
+    if (age === undefined) continue;
+    const heat = (1 - age / GLOW_LIFE_S) ** 2;
+    const p = worldToScreen(cam, width, height, b.x, b.y);
+    const r = visibleRadiusPx(b.mass, cam.scale);
+    const reach = r * (1.6 + 1.6 * heat) + 3;
+    const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, reach);
+    glow.addColorStop(0, `rgb(${hot} / ${0.95 * heat})`);
+    glow.addColorStop(Math.min(0.9, r / reach), `rgb(${warm} / ${0.65 * heat})`);
+    glow.addColorStop(1, `rgb(${warm} / 0)`);
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, reach, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  for (const flash of fx.flashes) {
+    const t = flash.age / FLASH_LIFE_S;
+    const p = worldToScreen(cam, width, height, flash.x, flash.y);
+    const r = Math.max(6, flash.radius * cam.scale * (0.5 + 0.5 * t));
+    const burst = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+    burst.addColorStop(0, `rgb(${hot} / ${0.9 * (1 - t)})`);
+    burst.addColorStop(0.4, `rgb(${warm} / ${0.4 * (1 - t)})`);
+    burst.addColorStop(1, `rgb(${warm} / 0)`);
+    ctx.fillStyle = burst;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 /** Small name tags next to bodies that carry preset metadata (sun, earth…). */
 export function drawLabels(d: DrawContext, bodies: Body[]): void {
   const meta = d.bodyMeta;
@@ -156,8 +221,8 @@ export function drawLabels(d: DrawContext, bodies: Body[]): void {
  * `seconds` of future sim time. Only worth running when the simulation is
  * paused — otherwise the live trail shows the same information in real time.
  *
- * Skips the slow elastic-bounce/absorb pass: collisions during the predicted
- * window would invalidate the rest of the trace anyway, and pure
+ * Ignores collisions: one during the predicted window would invalidate the
+ * rest of the trace anyway, and pure
  * Velocity-Verlet is plenty for "what does this orbit look like?".
  */
 export function drawPredictiveTraces(
@@ -214,7 +279,7 @@ export function drawDragArrow(
   drag: DragArrow,
 ): void {
   const { ctx, width, height, cam } = d;
-  const b = bodies[drag.index];
+  const b = bodies.find((body) => body.id === drag.id);
   if (!b) return;
   const p = worldToScreen(cam, width, height, b.x, b.y);
   ctx.strokeStyle = bodyColor(d, b.id);

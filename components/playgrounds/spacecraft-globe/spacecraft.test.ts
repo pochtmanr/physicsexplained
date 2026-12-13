@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   EARTH_RADIUS_KM,
@@ -94,5 +96,14 @@ describe("spacecraft orbits", () => {
     const meanAlt = meanAltitudeKm(hubble);
     expect(circularPeriodSeconds(meanAlt)).toBeCloseTo(periodSeconds(hubble), 0);
     expect(semiMajorAxisKm(hubble)).toBeCloseTo(EARTH_RADIUS_KM + meanAlt, 6);
+  });
+});
+
+describe("craft photos", () => {
+  it("every craft's photo exists", () => {
+    for (const id of SPACECRAFT_IDS) {
+      const file = path.join(process.cwd(), "public", SPACECRAFT[id].imageSrc);
+      expect(existsSync(file), file).toBe(true);
+    }
   });
 });

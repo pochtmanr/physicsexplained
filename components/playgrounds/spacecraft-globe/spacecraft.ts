@@ -7,6 +7,8 @@
  * it drifts from day to day, so no single value is "the" answer.
  */
 
+import type { Theme } from "@/lib/theme";
+
 /** Earth's gravitational parameter GM, km³/s². */
 export const EARTH_MU = 398600.4418;
 /** Earth's mean radius, km. */
@@ -49,13 +51,14 @@ export interface Spacecraft {
   perigeeArgDeg: number;
   /** Where on the orbit it starts, as a fraction of one period. */
   phase: number;
-  /** Marker and orbit colour. */
+  /** Marker and orbit colour on dark. */
   color: string;
-  /**
-   * Optional photo under `public/play/spacecraft/<id>.webp`.
-   * Absent until you drop the file in; the UI falls back to the glyph.
-   */
+  /** The same hue, dark enough to read on the light theme. */
+  colorLight: string;
+  /** Photo under `public/`; the UI falls back to a glyph if it fails to load. */
   imageSrc: string;
+  /** CSS object-position, for photos that do not crop well about their centre. */
+  imagePosition?: string;
   /** Operator / nation flag shown in the picker. */
   flag: CraftFlag;
   /** Existing dictionary slugs to surface in the info panel. */
@@ -75,6 +78,7 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 58,
     phase: 0.1,
     color: "#F5C451",
+    colorLight: "#96690A",
     imageSrc: "/play/spacecraft/sputnik-1.webp",
     flag: "ussr",
     relatedTerms: ["ellipse", "eccentricity", "semi-major-axis"],
@@ -90,6 +94,7 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 121,
     phase: 0.22,
     color: "#82AAFF",
+    colorLight: "#3A5FC2",
     imageSrc: "/play/spacecraft/explorer-1.webp",
     flag: "usa",
     relatedTerms: ["ellipse", "eccentricity", "semi-major-axis"],
@@ -105,7 +110,9 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 40,
     phase: 0.55,
     color: "#FFAB70",
+    colorLight: "#B4541A",
     imageSrc: "/play/spacecraft/tiros-1.webp",
+    imagePosition: "50% 36%",
     flag: "usa",
     relatedTerms: ["ellipse", "semi-major-axis"],
     relatedPhysicists: ["johannes-kepler"],
@@ -120,6 +127,7 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 82,
     phase: 0.45,
     color: "#FF6ADE",
+    colorLight: "#B3288C",
     imageSrc: "/play/spacecraft/vostok-1.webp",
     flag: "ussr",
     relatedTerms: ["ellipse", "semi-major-axis", "escape-velocity"],
@@ -135,7 +143,9 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 15,
     phase: 0.18,
     color: "#E2A6FF",
+    colorLight: "#8444B0",
     imageSrc: "/play/spacecraft/telstar-1.webp",
+    imagePosition: "50% 60%",
     flag: "usa",
     relatedTerms: ["ellipse", "eccentricity", "semi-major-axis"],
     relatedPhysicists: ["johannes-kepler", "isaac-newton"],
@@ -150,6 +160,7 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 0,
     phase: 0.7,
     color: "#5BFFAE",
+    colorLight: "#0E7C4E",
     imageSrc: "/play/spacecraft/hubble.webp",
     flag: "usa",
     relatedTerms: ["ellipse", "semi-major-axis"],
@@ -165,6 +176,7 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 0,
     phase: 0.25,
     color: "#6FB8C6",
+    colorLight: "#2B6E7D",
     imageSrc: "/play/spacecraft/iss.webp",
     flag: { stack: ["usa", "russia", "japan", "eu"] },
     relatedTerms: ["ellipse", "semi-major-axis", "rocket-equation"],
@@ -180,12 +192,19 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 90,
     phase: 0.35,
     color: "#FFD166",
+    colorLight: "#66751A",
     imageSrc: "/play/spacecraft/envisat.webp",
+    imagePosition: "50% 30%",
     flag: "eu",
     relatedTerms: ["ellipse", "semi-major-axis"],
     relatedPhysicists: ["johannes-kepler", "isaac-newton"],
   },
 };
+
+/** The craft's marker colour for the current site theme. */
+export function craftColor(craft: Spacecraft, theme: Theme): string {
+  return theme === "light" ? craft.colorLight : craft.color;
+}
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 

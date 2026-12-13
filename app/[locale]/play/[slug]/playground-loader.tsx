@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import dynamic from "next/dynamic";
-import { SceneSkeleton } from "@/components/layout/scene-skeleton";
+import { PlaygroundLoading } from "@/components/playgrounds/_panel/playground-loading";
 import { getPlayground } from "../_components/playground-meta";
 
 /**
@@ -16,7 +16,7 @@ export function PlaygroundLoader({ slug }: { slug: string }) {
   const Component = useMemo(
     () =>
       meta
-        ? dynamic(meta.loader, { ssr: false, loading: () => <SceneSkeleton /> })
+        ? dynamic(meta.loader, { ssr: false, loading: () => <PlaygroundLoading /> })
         : null,
     // meta is a registry constant per slug.
     // eslint-disable-next-line react-hooks/exhaustive-deps

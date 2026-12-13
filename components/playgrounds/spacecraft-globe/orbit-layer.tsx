@@ -2,10 +2,12 @@ import { useEffect, useMemo, useRef } from "react";
 import type { RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import type { GlobeClock } from "./globe-scene";
+import type { Theme } from "@/lib/theme";
+import { shaderColor, type GlobeClock } from "./globe-scene";
 import {
   SPACECRAFT,
   SPACECRAFT_IDS,
+  craftColor,
   displayRadius,
   orbitState,
   periodSeconds,
@@ -36,14 +38,14 @@ const DOT_FRAGMENT = /* glsl */ `
   }
 `;
 
-function dotMaterial(color: string) {
+function dotMaterial(color: THREE.Color) {
   return new THREE.ShaderMaterial({
     vertexShader: DOT_VERTEX,
     fragmentShader: DOT_FRAGMENT,
     transparent: true,
     depthWrite: false,
     uniforms: {
-      uColor: { value: new THREE.Color(color) },
+      uColor: { value: color },
       uSize: { value: 2 },
       uOpacity: { value: 1 },
     },
@@ -58,13 +60,14 @@ export interface Telemetry {
 
 interface OrbitProps {
   craft: Spacecraft;
+  theme: Theme;
   selected: boolean;
   exaggeration: number;
   clock: RefObject<GlobeClock>;
   onTelemetry?: (telemetry: Telemetry) => void;
 }
 
-function Orbit({ craft, selected, exaggeration, clock, onTelemetry }: OrbitProps) {
+function Orbit({ craft, theme, selected, exaggeration, clock, onTelemetry }: OrbitProps) {
   const pixelRatio = useThree((state) => state.gl.getPixelRatio());
 
   const path = useMemo(() => {
@@ -83,9 +86,11 @@ function Orbit({ craft, selected, exaggeration, clock, onTelemetry }: OrbitProps
     () => new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array(3), 3)),
     [],
   );
-  const pathMaterial = useMemo(() => dotMaterial(craft.color), [craft.color]);
-  const markerMaterial = useMemo(() => dotMaterial(craft.color), [craft.color]);
-  const haloMaterial = useMemo(() => dotMaterial(craft.color), [craft.color]);
+  const light = theme === "light";
+  const color = useMemo(() => shaderColor(craftColor(craft, theme), light), [craft, theme, light]);
+  const pathMaterial = useMemo(() => dotMaterial(color), [color]);
+  const markerMaterial = useMemo(() => dotMaterial(color), [color]);
+  const haloMaterial = useMemo(() => dotMaterial(color), [color]);
 
   useEffect(
     () => () => {
@@ -108,7 +113,7 @@ function Orbit({ craft, selected, exaggeration, clock, onTelemetry }: OrbitProps
     position.needsUpdate = true;
 
     pathMaterial.uniforms.uSize.value = (selected ? 2.6 : 2) * pixelRatio;
-    pathMaterial.uniforms.uOpacity.value = selected ? 0.85 : 0.3;
+    pathMaterial.uniforms.uOpacity.value = selected ? 0.85 : light ? 0.45 : 0.3;
     markerMaterial.uniforms.uSize.value = (selected ? 11 : 7) * pixelRatio;
     markerMaterial.uniforms.uOpacity.value = selected ? 1 : 0.75;
     const pulse = 0.5 + (clock.current.reduced ? 0 : 0.5 * Math.sin(clock.current.time * 3));
@@ -141,12 +146,14 @@ export function OrbitLayer({
   selected,
   visible,
   trueScale,
+  theme,
   clock,
   onTelemetry,
 }: {
   selected: SpacecraftId;
   visible: readonly SpacecraftId[];
   trueScale: boolean;
+  theme: Theme;
   clock: RefObject<GlobeClock>;
   onTelemetry: (telemetry: Telemetry) => void;
 }) {
@@ -158,6 +165,7 @@ export function OrbitLayer({
         <Orbit
           key={id}
           craft={SPACECRAFT[id]}
+          theme={theme}
           selected={id === selected}
           exaggeration={exaggeration}
           clock={clock}

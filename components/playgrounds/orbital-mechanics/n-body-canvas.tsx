@@ -6,6 +6,9 @@ import { useTheme } from "@/lib/theme";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import type { Body } from "@/lib/physics/n-body";
 import { advanceSimulation, SIM_DT } from "@/lib/physics/advance";
+import { MAX_BODIES, type ImpactEvent } from "@/lib/physics/collisions";
+import { addImpact, clearEffects, createEffects, updateEffects } from "./effects";
+import { bodiesSignature, shouldAdopt } from "./live-sync";
 import { attachGestures, type GestureCallbacks } from "./gestures";
 import { normalizeWheelDelta } from "./wheel";
 import {
@@ -28,6 +31,7 @@ import {
   drawBodies,
   drawDebugHud,
   drawDragArrow,
+  drawEffects,
   drawHoverGhost,
   drawLabels,
   drawPredictiveTraces,
@@ -59,13 +63,17 @@ interface Props {
   initialScale?: number;
   /** Per-body-id label/color overrides, already translated by the parent. */
   bodyMeta?: Record<string, { label?: string; color?: string }>;
+  /** Collisions and break-ups, as they happen. */
+  onImpacts?: (events: ImpactEvent[]) => void;
+  /** The live bodies, several times a second, for the readouts. */
+  onTelemetry?: (bodies: Body[]) => void;
 }
 
-const BODY_CAP = 16;
+const TELEMETRY_INTERVAL_S = 0.12;
 /**
- * Slingshot amplification on the empty-canvas drag-to-launch gesture. The
- * gestures module emits a small px→px/s scaling (`0.02`) tuned for nudging
- * existing bodies. For a satisfying "fling" launch we multiply that by this
+ * Amplification for drag gestures: launching a new body and flinging an
+ * existing one. The gestures module emits a small px→px/s scaling (`0.02`),
+ * far too weak to notice on its own. For a satisfying "fling" launch we multiply that by this
  * factor — at the default camera scale (80 px/unit) a 150 px drag now yields
  * ~5.6 world u/s, comfortably below the solar-mini orbital velocity (~8 u/s)
  * so a typical drag tends to fall into orbit rather than ejecting.
@@ -73,11 +81,6 @@ const BODY_CAP = 16;
 const LAUNCH_BOOST = 200;
 /** Forward sim time used for the predictive-orbit overlay when paused. */
 const PREDICTION_SECONDS = 5;
-
-/** Signature that changes whenever the *set* of body ids changes. */
-function bodiesSignature(bodies: Body[]): string {
-  return bodies.map((b) => b.id).sort().join("|");
-}
 
 export function NBodyCanvas({
   bodies,
@@ -89,6 +92,8 @@ export function NBodyCanvas({
   resetKey,
   initialScale,
   bodyMeta,
+  onImpacts,
+  onTelemetry,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -107,6 +112,33 @@ export function NBodyCanvas({
   const placeMassRef = useRef(placeMass);
   const onBodiesChangeRef = useRef(onBodiesChange);
   const accumulatorRef = useRef(0);
+  const effectsRef = useRef(createEffects());
+  const telemetryAgeRef = useRef(TELEMETRY_INTERVAL_S);
+  /** Id of the body under the finger; indices shift when bodies collide. */
+  const heldIdRef = useRef<string | null>(null);
+  /** Body lists this canvas sent to React since the last reset. */
+  const reportedRef = useRef(new Set<string>());
+
+  /** Make `next` the live list and tell React, which also updates the URL. */
+  function commit(next: Body[]) {
+    bodiesRef.current = next;
+    reportedRef.current.add(bodiesSignature(next));
+    onBodiesChangeRef.current(next);
+  }
+
+  function removeBody(id: string) {
+    trailsRef.current.delete(id);
+    commit(bodiesRef.current.filter((b) => b.id !== id));
+  }
+
+  /** Add a body, dropping the oldest ones past the cap. */
+  function addBody(x: number, y: number, vx: number, vy: number) {
+    const id = `u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+    const next = [...bodiesRef.current, { id, mass: placeMassRef.current, x, y, vx, vy }];
+    const excess = Math.max(0, next.length - MAX_BODIES);
+    for (const dropped of next.slice(0, excess)) trailsRef.current.delete(dropped.id);
+    commit(next.slice(excess));
+  }
 
   // ?debug=1 HUD. Read once on mount: usePlaygroundState's router.replace()
   // rewrites the query string with only the ?s= blob, so live URL reads would
@@ -125,16 +157,13 @@ export function NBodyCanvas({
   });
 
   // ── Ref ←→ prop sync ──
-  // Only re-pull `bodies` into the live ref when the *id set* changes (place,
-  // remove, merge, preset switch, URL back-nav). For same-id-set updates
-  // (drag-to-set-velocity, speed/trails toggles, sim-merge that already
-  // propagated through React) we'd otherwise overwrite the freshly-stepped
-  // simulation with a stale React snapshot — visible as a jitter every time
-  // a merge is reported.
+  // Only re-pull `bodies` into the live ref when the id set is new to us
+  // (URL back-nav). Anything else would overwrite the freshly-stepped
+  // simulation with a stale React snapshot; see `shouldAdopt`.
   const incomingSig = bodiesSignature(bodies);
   useEffect(() => {
-    if (bodiesSignature(bodiesRef.current) === incomingSig) return;
-    bodiesRef.current = bodies;
+    const live = bodiesSignature(bodiesRef.current);
+    if (shouldAdopt(incomingSig, live, reportedRef.current)) bodiesRef.current = bodies;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [incomingSig]);
 
@@ -150,9 +179,9 @@ export function NBodyCanvas({
     onBodiesChangeRef.current = onBodiesChange;
   }, [onBodiesChange]);
 
-  // Prune orphan trail entries (bodies that disappeared via removal or merge).
+  // Prune orphan trail entries (bodies replaced from outside).
   useEffect(() => {
-    pruneOrphans(trailsRef.current, new Set(bodies.map((b) => b.id)));
+    pruneOrphans(trailsRef.current, new Set(bodiesRef.current.map((b) => b.id)));
     // `incomingSig` encodes the id set (string).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [incomingSig]);
@@ -161,6 +190,9 @@ export function NBodyCanvas({
   // frame, drop trails, recenter camera, abort any in-flight gesture state.
   useEffect(() => {
     clearTrails(trailsRef.current);
+    clearEffects(effectsRef.current);
+    reportedRef.current.clear();
+    heldIdRef.current = null;
     camRef.current = defaultCamera();
     if (initialScale) camRef.current.scale = clampScale(initialScale);
     bodiesRef.current = bodies.map((b) => ({ ...b }));
@@ -200,11 +232,7 @@ export function NBodyCanvas({
       const r = el!.getBoundingClientRect();
       const idx = hit(e.clientX - r.left, e.clientY - r.top);
       if (idx < 0) return;
-      const removed = bodiesRef.current[idx]!;
-      const bs = bodiesRef.current.filter((_, i) => i !== idx);
-      bodiesRef.current = bs;
-      trailsRef.current.delete(removed.id);
-      onBodiesChangeRef.current(bs);
+      removeBody(bodiesRef.current[idx]!.id);
     }
 
     function onWheel(e: WheelEvent) {
@@ -314,54 +342,29 @@ export function NBodyCanvas({
 
     const cb: GestureCallbacks = {
       onTap: (x, y) => {
-        const { x: wx, y: wy } = toWorld(x, y);
-        const next: Body[] = [
-          ...bodiesRef.current,
-          {
-            id: `u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`,
-            mass: placeMassRef.current,
-            x: wx,
-            y: wy,
-            vx: 0,
-            vy: 0,
-          },
-        ];
-        const trimmed =
-          next.length > BODY_CAP ? next.slice(next.length - BODY_CAP) : next;
-        if (trimmed.length < next.length) {
-          // Cap eviction: prune trail state for evicted ids in the same tick
-          // so stale ids can't outlive their bodies in the trails map.
-          for (const dropped of next.slice(0, next.length - trimmed.length)) {
-            trailsRef.current.delete(dropped.id);
-          }
-        }
-        bodiesRef.current = trimmed;
-        onBodiesChangeRef.current(trimmed);
+        const world = toWorld(x, y);
+        addBody(world.x, world.y, 0, 0);
       },
-      onBodyDown: () => {},
-      onBodyDrag: (index, x, y) => {
-        dragRef.current = { index, toX: x, toY: y };
+      onBodyDown: (index) => {
+        heldIdRef.current = bodiesRef.current[index]?.id ?? null;
       },
-      onBodyUp: (index, dragVx, dragVy) => {
-        // Bail if the body is gone — Reset / preset switch / merge can wipe
-        // the index mid-drag.
-        if (index < 0 || index >= bodiesRef.current.length) {
-          dragRef.current = null;
-          return;
-        }
-        const bs = [...bodiesRef.current];
-        const b = bs[index];
-        if (!b) {
-          dragRef.current = null;
-          return;
-        }
-        if (dragVx !== 0 || dragVy !== 0) {
-          const cam = camRef.current;
-          bs[index] = { ...b, vx: dragVx / cam.scale, vy: dragVy / cam.scale };
-          bodiesRef.current = bs;
-          onBodiesChangeRef.current(bs);
-        }
+      onBodyDrag: (_index, x, y) => {
+        const id = heldIdRef.current;
+        dragRef.current = id ? { id, toX: x, toY: y } : null;
+      },
+      onBodyUp: (_index, dragVx, dragVy) => {
+        const id = heldIdRef.current;
+        heldIdRef.current = null;
         dragRef.current = null;
+        if (dragVx === 0 && dragVy === 0) return;
+        // The body may be gone: merged, removed or reset mid-drag.
+        if (!bodiesRef.current.some((b) => b.id === id)) return;
+        const k = LAUNCH_BOOST / camRef.current.scale;
+        commit(
+          bodiesRef.current.map((b) =>
+            b.id === id ? { ...b, vx: dragVx * k, vy: dragVy * k } : b,
+          ),
+        );
       },
       onPinch: (ratio) => {
         // ratio is per-frame relative; multiply the live scale so wheel-zoom
@@ -373,42 +376,20 @@ export function NBodyCanvas({
         cam.panX -= dx / cam.scale;
         cam.panY -= dy / cam.scale;
       },
-      onLongPress: (index) => {
-        const removed = bodiesRef.current[index];
-        if (!removed) return;
-        const bs = bodiesRef.current.filter((_, i) => i !== index);
-        bodiesRef.current = bs;
-        trailsRef.current.delete(removed.id);
-        onBodiesChangeRef.current(bs);
+      onLongPress: () => {
+        const id = heldIdRef.current;
+        heldIdRef.current = null;
+        if (id && bodiesRef.current.some((b) => b.id === id)) removeBody(id);
       },
       onPlaceDrag: (downX, downY, curX, curY) => {
         placeAimRef.current = { downX, downY, curX, curY };
       },
       onPlaceUp: (downX, downY, dragVx, dragVy) => {
         placeAimRef.current = null;
-        const { x: wx, y: wy } = toWorld(downX, downY);
-        const cam = camRef.current;
+        const world = toWorld(downX, downY);
         // Slingshot semantics: pull back, body launches forward. Angry Birds.
-        const next: Body[] = [
-          ...bodiesRef.current,
-          {
-            id: `u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`,
-            mass: placeMassRef.current,
-            x: wx,
-            y: wy,
-            vx: (-dragVx * LAUNCH_BOOST) / cam.scale,
-            vy: (-dragVy * LAUNCH_BOOST) / cam.scale,
-          },
-        ];
-        const trimmed =
-          next.length > BODY_CAP ? next.slice(next.length - BODY_CAP) : next;
-        if (trimmed.length < next.length) {
-          for (const dropped of next.slice(0, next.length - trimmed.length)) {
-            trailsRef.current.delete(dropped.id);
-          }
-        }
-        bodiesRef.current = trimmed;
-        onBodiesChangeRef.current(trimmed);
+        const k = -LAUNCH_BOOST / camRef.current.scale;
+        addBody(world.x, world.y, dragVx * k, dragVy * k);
       },
       onPlaceCancel: () => {
         placeAimRef.current = null;
@@ -429,11 +410,9 @@ export function NBodyCanvas({
       const width = cv.clientWidth;
       const height = cv.clientHeight;
 
-      // Step physics + resolve collisions (hybrid bounce/absorb) in fixed
-      // SIM_DT steps — identical trajectories on every machine by construction.
+      // Step physics and collisions in fixed SIM_DT steps — identical trajectories on every machine by construction.
       let stepsThisFrame = 0;
       if (isPlaying && !reducedMotion) {
-        const startLen = bodiesRef.current.length;
         const r = advanceSimulation(
           bodiesRef.current,
           accumulatorRef.current,
@@ -443,11 +422,25 @@ export function NBodyCanvas({
         bodiesRef.current = r.bodies;
         accumulatorRef.current = r.accumulator;
         stepsThisFrame = r.steps;
-        // If any bodies merged this frame, surface the new list to React so
-        // URL state, the body counter, and trail pruning all stay in sync.
-        if (r.bodies.length < startLen) {
-          onBodiesChangeRef.current(r.bodies);
+        const fx = effectsRef.current;
+        for (const event of r.events) {
+          addImpact(fx, event);
+          for (const id of event.removedIds) trailsRef.current.delete(id);
         }
+        updateEffects(fx, r.bodies, dt, r.steps * SIM_DT);
+        // Surface the new list to React so URL state and readouts follow.
+        if (r.events.length > 0) {
+          if (r.events.some((e) => e.kind !== "graze")) commit(r.bodies);
+          onImpacts?.(r.events);
+        }
+      } else if (reducedMotion) {
+        clearEffects(effectsRef.current);
+      }
+
+      telemetryAgeRef.current += dt;
+      if (telemetryAgeRef.current >= TELEMETRY_INTERVAL_S) {
+        telemetryAgeRef.current = 0;
+        onTelemetry?.(bodiesRef.current);
       }
 
       // Trails: append latest position once per frame.
@@ -480,6 +473,7 @@ export function NBodyCanvas({
       }
 
       drawBodies(d, bodiesRef.current);
+      drawEffects(d, effectsRef.current, bodiesRef.current, isLight);
       drawLabels(d, bodiesRef.current);
 
       if (dragRef.current) drawDragArrow(d, bodiesRef.current, dragRef.current);

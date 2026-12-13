@@ -38,8 +38,8 @@
     "aiPrompt": "I'm exploring an n-body gravitational simulation. Walk me through what's happening physically — the forces involved, why orbits form (or don't), and what makes this configuration stable or chaotic. Use the current state as your starting point.",
     "info": {
       "title": "What you're seeing",
-      "intro": "Each dot is a point mass attracted to every other by gravity (Newton's 1/r²). The integrator is symplectic Velocity-Verlet, so energy is conserved over long runs.",
-      "chaos": "With three or more bodies the motion becomes chaotic — there is no closed-form solution. Tiny changes in starting conditions blow up exponentially.",
+      "intro": "Each body pulls on every other with Newton's gravity, which weakens with the square of the distance. The simulation moves in small fixed steps that keep the total energy steady between collisions.",
+      "chaos": "With three or more bodies the motion is usually chaotic. There is no general formula for it, and a tiny change at the start soon leads to a completely different ending.",
       "interactionsTitle": "How to interact",
       "interactions": [
         "Click empty space to drop a new body",
@@ -47,7 +47,9 @@
         "Long-press / right-click a body to remove it",
         "Pinch or scroll to zoom, two-finger drag to pan"
       ],
-      "scenariosTitle": "Scenarios"
+      "scenariosTitle": "Scenarios",
+      "collisions": "When bodies meet, speed decides. Bodies that simply fall together merge and glow with the heat. Faster glancing hits scrape past each other, and violent ones shatter. A light body that comes too close to a heavy one is pulled apart by tides: its near side is pulled harder than its far side.",
+      "custom": "Your own arrangement. Pick a scenario to start over from a known one."
     },
     "presets": {
       "figure-8": "Figure-8",
@@ -62,8 +64,8 @@
     "presetsInfo": {
       "figure-8": "Three equal masses chase each other along a single ∞-shaped track. A choreographic solution discovered by Chenciner and Montgomery (2000). Zero total momentum, zero angular momentum.",
       "solar-mini": "A Sun-like body with three small orbiting planets. Stable Keplerian orbits — each planet sweeps equal areas in equal times.",
-      "pythagorean": "Burrau's 1913 problem: masses 3, 4, 5 placed at rest on a 3-4-5 right triangle. Notoriously chaotic — bodies eject and rejoin unpredictably.",
-      "random-cluster": "Five random masses with random velocities. Every reload is the same seed, but every preset switch in your session looks different physical.",
+      "pythagorean": "Burrau's 1913 problem: masses 3, 4 and 5 start at rest on the corners of a 3-4-5 triangle. As ideal points they would whirl around each other for a long time. Here the bodies have size, so close passes end in collisions and all three merge into one.",
+      "random-cluster": "Five bodies with random masses and speeds, the same every time you load it. Gravity draws them together, and within a few seconds most have merged.",
       "sun-earth-moon": "A hierarchy of orbits: the Moon circles the Earth while both circle the Sun. Watch the Moon's path — it orbits the Sun too, with a gentle wobble. Masses are compressed for visibility; velocities are computed for genuinely circular orbits.",
       "inner-solar-system": "The Sun with Mercury, Venus, Earth and Mars. Kepler's third law at a glance: the farther the planet, the slower its orbit — Mars takes about five times longer than Mercury.",
       "earth-moon": "Two bodies orbiting their common center of mass — the barycenter. The heavy body wobbles too; that same wobble is how we detect exoplanets around distant stars.",
@@ -79,6 +81,25 @@
       "star-a": "Star A",
       "star-b": "Star B",
       "planet": "Planet"
+    },
+    "live": {
+      "title": "Live",
+      "collisions": "Collisions",
+      "fastest": "Top speed",
+      "energy": "Total energy",
+      "name": "Body",
+      "body": "Body",
+      "piece": "Fragment",
+      "pieceOf": "{name} fragment",
+      "noBodies": "No bodies yet. Click empty space to add one."
+    },
+    "events": {
+      "title": "Recent collisions",
+      "none": "None yet. Fling one body at another to see what happens.",
+      "merge": "{main} absorbed {other}",
+      "graze": "{main} and {other} scraped past each other",
+      "fragment": "{main} and {other} hit and shattered",
+      "tidal": "Tides from {main} tore {other} apart"
     }
   },
   "spacecraft": {
@@ -210,6 +231,9 @@
         "nameMeaning": "Short for Environmental Satellite — ESA's flagship Earth-observation mission of the 2000s.",
         "story": "Launched on 1 March 2002 by the European Space Agency. At eight tonnes it was then the largest civilian Earth-observation satellite, carrying radars and spectrometers that mapped oceans, ice, land and air. It flies a sun-synchronous polar orbit near 800 km, tilted about 98.5° so it crosses the same local time on every pass."
       }
+    },
+    "photo": {
+      "tiros-1": "Pictured: TIROS-7, a later satellite of the same series and design."
     }
   }
 }

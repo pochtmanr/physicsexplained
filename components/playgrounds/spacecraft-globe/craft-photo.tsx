@@ -1,40 +1,47 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { CraftGlyph } from "./diagrams";
 import { SPACECRAFT, type SpacecraftId } from "./spacecraft";
 import styles from "./side-panel.module.css";
 
 /**
- * Shows `/play/spacecraft/<id>.webp` when present; otherwise the craft glyph.
- * Drop files into `public/play/spacecraft/` — no code change needed.
+ * The photo of a craft from `public/play/spacecraft/`, large at the top of the
+ * card or small in the picker. The frame holds its size while the file loads;
+ * if it never does, the craft glyph takes its place. Render with `key={id}`.
  */
 export function CraftPhoto({
   craftId,
   alt,
   color,
+  caption,
+  thumb = false,
 }: {
   craftId: SpacecraftId;
+  /** Empty in the picker, where the craft's name stands next to it. */
   alt: string;
   color: string;
+  caption?: string;
+  thumb?: boolean;
 }) {
-  const craft = SPACECRAFT[craftId];
-  const [failed, setFailed] = useState(false);
+  const { imageSrc, imagePosition } = SPACECRAFT[craftId];
+  const [status, setStatus] = useState<"loading" | "loaded" | "failed">("loading");
 
-  useEffect(() => {
-    setFailed(false);
-  }, [craftId]);
-
-  return (
-    <div className={styles.photo} style={{ "--craft": color } as CSSProperties}>
-      {!failed ? (
-        // eslint-disable-next-line @next/next/no-img-element -- optional local asset; avoid next/image until files exist
+  const frame = (
+    <div
+      className={thumb ? styles.thumb : styles.photo}
+      style={{ "--craft": color } as CSSProperties}
+    >
+      {status !== "failed" ? (
+        // eslint-disable-next-line @next/next/no-img-element -- small local webp files, already sized
         <img
-          key={craft.imageSrc}
-          src={craft.imageSrc}
+          src={imageSrc}
           alt={alt}
           className={styles.photoImg}
-          onError={() => setFailed(true)}
+          data-loaded={status === "loaded" ? "true" : undefined}
+          style={{ objectPosition: imagePosition }}
+          onLoad={() => setStatus("loaded")}
+          onError={() => setStatus("failed")}
         />
       ) : (
         <div className={styles.photoFallback}>
@@ -42,5 +49,15 @@ export function CraftPhoto({
         </div>
       )}
     </div>
+  );
+
+  if (thumb) return frame;
+  return (
+    <figure>
+      {frame}
+      {caption && status !== "failed" ? (
+        <figcaption className={styles.photoCaption}>{caption}</figcaption>
+      ) : null}
+    </figure>
   );
 }

@@ -1,16 +1,9 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { Link2, Sparkles, Check } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
-
-interface Props {
-  /** Kept for call-site compatibility; tweet share was removed. */
-  shareTitle?: string;
-  sceneId: string;
-  aiPromptKey: string;
-}
 
 const ASK_LINK_CLASS = buttonVariants({
   variant: "ghost",
@@ -45,17 +38,12 @@ export function AskAiLink({ sceneId, aiPromptKey }: { sceneId: string; aiPromptK
   );
 }
 
-export function ShareButtons({ sceneId, aiPromptKey }: Props) {
+/** Copies the current URL, which carries the whole playground state. */
+export function CopyLinkButton() {
   const t = useTranslations("play.share");
-  const [mounted, setMounted] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   async function copyLink() {
-    if (!mounted) return;
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
@@ -66,21 +54,18 @@ export function ShareButtons({ sceneId, aiPromptKey }: Props) {
   }
 
   return (
-    <div className="flex shrink-0 items-center gap-1">
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={copyLink}
-        aria-label={copied ? t("copied") : t("copyLink")}
-        title={t("copyLink")}
-      >
-        {copied ? (
-          <Check size={14} aria-hidden="true" className="text-[var(--color-mint)]" />
-        ) : (
-          <Link2 size={14} aria-hidden="true" />
-        )}
-      </Button>
-      <AskAiLink sceneId={sceneId} aiPromptKey={aiPromptKey} />
-    </div>
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={copyLink}
+      aria-label={copied ? t("copied") : t("copyLink")}
+      title={t("copyLink")}
+    >
+      {copied ? (
+        <Check size={14} aria-hidden="true" className="text-[var(--color-mint)]" />
+      ) : (
+        <Link2 size={14} aria-hidden="true" />
+      )}
+    </Button>
   );
 }

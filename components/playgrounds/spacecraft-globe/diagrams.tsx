@@ -5,6 +5,7 @@ import {
   EARTH_RADIUS_KM,
   SPACECRAFT,
   circularPeriodSeconds,
+  craftColor,
   eccentricity,
   meanAltitudeKm,
   periodSeconds,
@@ -13,6 +14,7 @@ import {
   type Spacecraft,
   type SpacecraftId,
 } from "./spacecraft";
+import { useTheme } from "@/lib/theme";
 
 const ELLIPSE_STEPS = 96;
 const MONO: CSSProperties = { fontFamily: "var(--font-mono)" };
@@ -61,6 +63,7 @@ export function OrbitEllipseDiagram({
   const a = semiMajorAxisKm(craft);
   const e = eccentricity(craft);
   const scale = ellipseScale(craft);
+  const color = craftColor(craft, useTheme());
   const earthR = EARTH_RADIUS_KM * scale;
   const path = useMemo(() => orbitPath(craft, scale), [craft, scale]);
   const perigee = ellipsePoint(craft, 0, scale);
@@ -98,9 +101,9 @@ export function OrbitEllipseDiagram({
       >
         {labels.earth}
       </text>
-      <path d={path} fill="none" stroke={craft.color} strokeWidth={1.6} strokeOpacity={0.95} />
-      <circle cx={perigee.x} cy={perigee.y} r={2.1} fill={craft.color} opacity={0.85} />
-      <circle cx={apogee.x} cy={apogee.y} r={2.1} fill={craft.color} opacity={0.55} />
+      <path d={path} fill="none" stroke={color} strokeWidth={1.6} strokeOpacity={0.95} />
+      <circle cx={perigee.x} cy={perigee.y} r={2.1} fill={color} opacity={0.85} />
+      <circle cx={apogee.x} cy={apogee.y} r={2.1} fill={color} opacity={0.55} />
       <text
         x={perigee.x}
         y={labelY(perigee.y, 9, -5)}
@@ -124,7 +127,7 @@ export function OrbitEllipseDiagram({
         cx={perigee.x}
         cy={perigee.y}
         r={3.4}
-        fill={craft.color}
+        fill={color}
         stroke="var(--color-fg-0)"
         strokeWidth={0.85}
       />
@@ -318,6 +321,7 @@ export function PeriodAltitudeChart({
   formatPeriod: (min: number) => string;
 }) {
   const titleId = useId();
+  const theme = useTheme();
   const { width, height, pad, curveSteps } = CHART_FRAME;
   const plotW = width - pad.l - pad.r;
   const plotH = height - pad.t - pad.b;
@@ -343,7 +347,7 @@ export function PeriodAltitudeChart({
     const periodMinutes = periodSeconds(craft) / 60;
     return {
       id,
-      color: craft.color,
+      color: craftColor(craft, theme),
       meanAlt,
       periodMinutes,
       x: pad.l + ((meanAlt - altMin) / (altMax - altMin)) * plotW,

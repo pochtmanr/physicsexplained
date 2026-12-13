@@ -1,4 +1,5 @@
-import { resolveCollisions, step, type Body } from "./n-body";
+import { stepWithEncounters, type ImpactEvent } from "./collisions";
+import type { Body } from "./n-body";
 
 /**
  * The one and only integration step size. Every machine integrates with
@@ -20,6 +21,8 @@ export interface AdvanceResult {
   accumulator: number;
   /** Integration steps actually taken this frame. */
   steps: number;
+  /** Collisions and break-ups, in the order they happened. */
+  events: ImpactEvent[];
 }
 
 /**
@@ -38,13 +41,16 @@ export function advanceSimulation(
   let acc = accumulator + frameDt * speed;
   let bs = bodies;
   let steps = 0;
+  const events: ImpactEvent[] = [];
   while (acc >= simDt && steps < maxSteps) {
-    bs = resolveCollisions(step(bs, simDt));
+    const next = stepWithEncounters(bs, simDt);
+    bs = next.bodies;
+    if (next.events.length > 0) events.push(...next.events);
     acc -= simDt;
     steps++;
   }
   // Guard tripped: drop the un-integrated backlog so time debt can't
   // snowball across frames — the sim runs slower instead of freezing.
   if (acc >= simDt) acc = acc % simDt;
-  return { bodies: bs, accumulator: acc, steps };
+  return { bodies: bs, accumulator: acc, steps, events };
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { resolveCollisions, step, totalMomentum } from "@/lib/physics/n-body";
+import { totalMomentum } from "@/lib/physics/n-body";
+import { stepWithEncounters } from "@/lib/physics/collisions";
 import { PRESETS, getPreset, type PresetId } from "./presets";
 
 describe("orbital presets", () => {
@@ -46,21 +47,21 @@ describe("real-life presets", () => {
       let bs = getPreset(id);
       const n = bs.length;
       for (let s = 0; s < 12000; s++) {
-        bs = resolveCollisions(step(bs, 0.005));
+        bs = stepWithEncounters(bs, 0.005).bodies;
         if (s % 200 === 0) {
           for (const b of bs) {
             expect(Math.hypot(b.x, b.y), `${b.id} at step ${s}`).toBeLessThan(15);
           }
         }
       }
-      expect(bs).toHaveLength(n); // no absorb/merge happened
+      expect(bs).toHaveLength(n); // no merge or break-up happened
     });
   }
 
   it("sun-earth-moon: the moon stays bound to the earth", () => {
     let bs = getPreset("sun-earth-moon");
     for (let s = 0; s < 12000; s++) {
-      bs = resolveCollisions(step(bs, 0.005));
+      bs = stepWithEncounters(bs, 0.005).bodies;
       if (s % 200 === 0) {
         const earth = bs.find((b) => b.id === "earth")!;
         const moon = bs.find((b) => b.id === "moon")!;

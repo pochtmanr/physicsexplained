@@ -1,10 +1,9 @@
 /* The playground control panel: one glass material for the dock and the side
    card, so both simulations read as the same instrument. Tokens: globals.css.
 
-   Positions are relative to the playground container. Two custom properties
-   tune them from outside:
-     --panel-top     where the side card starts (the playground shell sets it
-                     so the card clears the floating title bar)
+   Positions are relative to the playground container. One custom property
+   tunes them from outside:
+     --panel-top     where the side card starts (set by the playground shell)
    Panels sit `--_inset` from the container edges: 1rem on phones, 1.25rem up. */
 
 .dock,
@@ -194,83 +193,9 @@ button.value:focus-visible {
   }
 }
 
-/* ---- Select (compact, for the dock) ---- */
-
-.select {
-  position: relative;
-  display: block;
-}
-
-.select select {
-  appearance: none;
-  display: block;
-  width: 100%;
-  max-width: 13rem;
-  height: 1.75rem;
-  padding-inline: 0.75rem 1.75rem;
-  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
-  border-radius: 999px;
-  background: var(--color-surface-2);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-fg-0);
-  cursor: pointer;
-  text-overflow: ellipsis;
-  transition:
-    border-color var(--duration-fast) ease-out,
-    box-shadow var(--duration-fast) ease-out;
-}
-
-.select select:hover {
-  border-color: var(--color-fg-3);
-}
-
-.select select:focus-visible {
-  outline: none;
-  border-color: var(--color-cyan);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-cyan) 22%, transparent);
-}
-
-.select option {
-  background: var(--color-surface-1);
-  color: var(--color-fg-0);
-  text-transform: none;
-}
-
-.selectIcon {
-  position: absolute;
-  top: 50%;
-  inset-inline-end: 0.625rem;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: var(--color-fg-2);
-}
-
-/* A plain figure in a group (e.g. a body count). */
-.stat {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.75rem;
-  color: var(--color-fg-0);
-}
-
 @media (max-width: 47.99rem) {
   .slider {
     width: 100%;
-  }
-
-  .select select {
-    max-width: none;
-  }
-
-  /* Label and figure on one line on phones. */
-  .group:has(> .stat) {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
   }
 }
 
@@ -491,6 +416,12 @@ button.value:focus-visible {
   gap: 0.75rem;
 }
 
+/* The card scrolls; its blocks never shrink. Without this, a block with
+   hidden overflow (a photo) collapses to nothing. */
+.sideBody > * {
+  flex: none;
+}
+
 .sideOpener {
   position: absolute;
   top: var(--_top);
@@ -523,6 +454,12 @@ button.value:focus-visible {
 .opener:focus-visible {
   outline: 2px solid var(--color-cyan);
   outline-offset: 2px;
+}
+
+.backPill {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
 }
 
 /* ---- Hint pill (top end, wide screens only) ---- */

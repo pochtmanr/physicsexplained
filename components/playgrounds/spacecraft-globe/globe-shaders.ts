@@ -35,15 +35,18 @@ export const surfaceVertex = /* glsl */ `
 `
 export const surfaceFragment = /* glsl */ `
   uniform vec3 uColor, uAccent;
-  uniform float uGlow, uCoast;
+  uniform float uGlow, uCoast, uLight;
   varying float vAlpha, vEdge, vGlint, vScan;
   void main() {
     float d = length(gl_PointCoord - .5) * 2.0;
     float core = 1.0 - smoothstep(.15,.48,d);
-    float bloom = exp(-d*d*4.8) * uGlow * .28;
+    float bloom = exp(-d*d*4.8) * uGlow * .28 * mix(1.0, .35, uLight);
     vec3 c = mix(uColor, vec3(1.0), clamp(vEdge*uCoast*.45 + vGlint*.3,0.0,1.0));
     c += uAccent * vScan * .7;
-    gl_FragColor = vec4(c * (1.25 + vGlint*.5), (core+bloom) * vAlpha * (1.0 + vEdge*uCoast*.5 + vScan));
+    c *= 1.25 + vGlint*.5;
+    // On the light theme dots are ink: they take the accent instead of brightening.
+    c = mix(c, mix(uColor, uAccent, clamp(vScan*.7,0.0,1.0)), uLight);
+    gl_FragColor = vec4(c, (core+bloom) * vAlpha * (1.0 + vEdge*uCoast*.5 + vScan));
   }
 `
 

@@ -1,11 +1,11 @@
 "use client";
-import { Suspense, useMemo, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useMemo, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeft, Eye, EyeOff, Gauge, Mountain, type LucideIcon } from "lucide-react";
+import { Eye, EyeOff, Gauge, Mountain, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { AskAiLink } from "@/app/[locale]/play/_components/share-buttons";
-import { buttonVariants } from "@/components/ui/button";
-import { PanelSection, PanelSide } from "@/components/playgrounds/_panel";
+import { useTheme } from "@/lib/theme";
+import { PanelSection } from "@/components/playgrounds/_panel";
+import { PlaygroundSide } from "@/components/playgrounds/_panel/playground-side";
 import {
   InclinationDiagram,
   OrbitEllipseDiagram,
@@ -17,6 +17,7 @@ import {
   EARTH_RADIUS_KM,
   SPACECRAFT,
   SPACECRAFT_IDS,
+  craftColor,
   eccentricity,
   meanAltitudeKm,
   periodSeconds,
@@ -37,20 +38,6 @@ interface Props {
   altitudeRef: RefObject<HTMLSpanElement | null>;
   speedRef: RefObject<HTMLSpanElement | null>;
   anomalyMarkerRef: RefObject<SVGCircleElement | null>;
-}
-
-function BackLink({ className }: { className?: string }) {
-  const t = useTranslations("play");
-  return (
-    <Link
-      href="/play"
-      aria-label={t("back")}
-      title={t("back")}
-      className={className}
-    >
-      <ArrowLeft size={15} aria-hidden="true" className="rtl:-scale-x-100" />
-    </Link>
-  );
 }
 
 function LiveMetric({
@@ -99,7 +86,6 @@ export function SidePanel({
   anomalyMarkerRef,
 }: Props) {
   const t = useTranslations("play.spacecraft");
-  const tControls = useTranslations("play.controls");
   const locale = useLocale();
   const nf = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }), [locale]);
   const nf1 = useMemo(
@@ -111,7 +97,9 @@ export function SidePanel({
     [locale],
   );
 
+  const theme = useTheme();
   const craft = SPACECRAFT[craftId];
+  const color = craftColor(craft, theme);
   const periodMin = periodSeconds(craft) / 60;
   const perigeeRadius = EARTH_RADIUS_KM + craft.perigeeKm;
   const apogeeRadius = EARTH_RADIUS_KM + craft.apogeeKm;
@@ -128,40 +116,32 @@ export function SidePanel({
         const item = SPACECRAFT[id];
         return {
           id,
-          color: item.color,
+          color: craftColor(item, theme),
           meanAlt: meanAltitudeKm(item),
           periodMinutes: periodSeconds(item) / 60,
         };
       })
       .sort((left, right) => left.meanAlt - right.meanAlt);
-  }, [visible]);
+  }, [visible, theme]);
 
   return (
-    <PanelSide
+    <PlaygroundSide
       title={t("title")}
+      sceneId="SpacecraftGlobePlayground"
+      aiPromptKey="play.spacecraft.aiPrompt"
       open={open}
       onOpenChange={onOpenChange}
-      openLabel={tControls("info")}
-      closeLabel={tControls("closeInfo")}
-      wide
-      headerStart={
-        <BackLink className={buttonVariants({ variant: "ghost", size: "icon", className: "nav-link shrink-0" })} />
-      }
-      headerEnd={
-        <Suspense fallback={null}>
-          <AskAiLink sceneId="SpacecraftGlobePlayground" aiPromptKey="play.spacecraft.aiPrompt" />
-        </Suspense>
-      }
-      closedExtra={
-        <BackLink
-          className={`${styles.glassPill} ${buttonVariants({ variant: "ghost", size: "icon", className: "nav-link" })}`}
-        />
-      }
     >
-      <CraftPhoto craftId={craftId} alt={t(`crafts.${craftId}.name`)} color={craft.color} />
+      <CraftPhoto
+        key={craftId}
+        craftId={craftId}
+        alt={t(`crafts.${craftId}.name`)}
+        color={color}
+        caption={craftId === "tiros-1" ? t("photo.tiros-1") : undefined}
+      />
 
       <PanelSection>
-        <div className={styles.craftHead} style={{ "--craft": craft.color } as CSSProperties}>
+        <div className={styles.craftHead} style={{ "--craft": color } as CSSProperties}>
           <p className={styles.craftYear}>{craft.year}</p>
           <h3 className={styles.craftTitle}>{t(`crafts.${craftId}.name`)}</h3>
         </div>
@@ -201,7 +181,7 @@ export function SidePanel({
               className={styles.pickerTile}
               data-active={active ? "true" : undefined}
               data-hidden={shown ? undefined : "true"}
-              style={{ "--craft": item.color } as CSSProperties}
+              style={{ "--craft": craftColor(item, theme) } as CSSProperties}
               role="option"
               aria-selected={active}
             >
@@ -211,7 +191,10 @@ export function SidePanel({
                 onClick={() => onChangeCraft(id)}
                 aria-label={t(`crafts.${id}.name`)}
               >
-                <CraftFlags id={id} />
+                <span className={styles.pickerPhoto}>
+                  <CraftPhoto craftId={id} alt="" color={craftColor(item, theme)} thumb />
+                  <CraftFlags id={id} />
+                </span>
                 <span className={styles.pickerText}>
                   <span className={styles.pickerName}>{t(`crafts.${id}.name`)}</span>
                   <span className={styles.pickerYear}>{item.year}</span>
@@ -251,7 +234,7 @@ export function SidePanel({
       </PanelSection>
 
       <PanelSection title={t("diagrams.orbitShape")}>
-        <div className={styles.diagramCard} style={{ "--craft": craft.color } as CSSProperties}>
+        <div className={styles.diagramCard} style={{ "--craft": color } as CSSProperties}>
           <OrbitEllipseDiagram
             key={`ellipse-${craftId}`}
             craft={craft}
@@ -318,7 +301,7 @@ export function SidePanel({
       </PanelSection>
 
       <PanelSection title={t("diagrams.tilt")}>
-        <div className={styles.tiltLayout} style={{ "--craft": craft.color } as CSSProperties}>
+        <div className={styles.tiltLayout} style={{ "--craft": color } as CSSProperties}>
           <div className={styles.diagramCard}>
             <InclinationDiagram
               key={`inc-${craftId}`}
@@ -354,7 +337,7 @@ export function SidePanel({
       </PanelSection>
 
       <PanelSection title={t("diagrams.periodAltitude")}>
-        <div className={styles.diagramCard} style={{ "--craft": craft.color } as CSSProperties}>
+        <div className={styles.diagramCard} style={{ "--craft": color } as CSSProperties}>
           <PeriodAltitudeChart
             selected={craftId}
             ids={visible}
@@ -413,6 +396,6 @@ export function SidePanel({
           {trueScale ? t("scaleNoteTrue") : t("scaleNoteExaggerated")}
         </p>
       </PanelSection>
-    </PanelSide>
+    </PlaygroundSide>
   );
 }

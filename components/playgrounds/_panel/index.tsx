@@ -14,7 +14,8 @@
  *   <PanelHint items={[…]} />                          top-end pill, lg+ only
  *
  * Panels are positioned against the playground container. The playground
- * shell sets `--panel-top` so the side card clears its floating title bar.
+ * shell sets `--panel-top`, where the side card starts. Full playground pages
+ * use `PlaygroundSide` (playground-side.tsx), which adds back, share and Ask AI.
  *
  * Styling lives in panel.module.css and uses theme tokens only, so dark and
  * light both work. Strings come from the caller (namespace `play.controls`).
@@ -29,10 +30,9 @@ import {
   type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
-  type SelectHTMLAttributes,
 } from "react";
 import clsx from "clsx";
-import { ChevronDown, Info, Pause, Play, RotateCcw, SlidersHorizontal, X } from "lucide-react";
+import { Info, Pause, Play, RotateCcw, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SceneRange } from "@/components/physics/_shared/scene-range";
 import styles from "./panel.module.css";
@@ -257,31 +257,6 @@ export function PanelSlider({
   );
 }
 
-/* ---------------------------------------------------------------- select */
-
-/** A compact pill select that fits the dock. Label it with `PanelGroup htmlFor`. */
-export function PanelSelect({
-  className,
-  children,
-  ...rest
-}: SelectHTMLAttributes<HTMLSelectElement>) {
-  return (
-    <div className={clsx(styles.select, className)}>
-      <select {...rest}>{children}</select>
-      <ChevronDown size={13} aria-hidden="true" className={styles.selectIcon} />
-    </div>
-  );
-}
-
-/** A plain figure in a `PanelGroup` (e.g. how many bodies are on screen). */
-export function PanelStat({ children }: { children: ReactNode }) {
-  return (
-    <span className={styles.stat} dir="ltr">
-      {children}
-    </span>
-  );
-}
-
 /* ---------------------------------------------------------------- switch */
 
 export function PanelSwitch({
@@ -335,6 +310,8 @@ export function PanelSegmented<T extends string>({
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const enabled = options.filter((o) => !o.disabled);
+  // With nothing selected the first option still has to be reachable by Tab.
+  const tabStop = enabled.find((o) => o.value === value) ?? enabled[0];
 
   function onKey(e: KeyboardEvent<HTMLDivElement>) {
     const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
@@ -377,7 +354,7 @@ export function PanelSegmented<T extends string>({
             type="button"
             role="radio"
             aria-checked={active}
-            tabIndex={active ? 0 : -1}
+            tabIndex={o === tabStop ? 0 : -1}
             disabled={o.disabled}
             onClick={() => onChange(o.value)}
             className={styles.segment}

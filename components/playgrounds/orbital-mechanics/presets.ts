@@ -108,8 +108,8 @@ function twoBodyCircular(
 
 // Compression: Sun 100 / Earth 1 / Moon 0.05 (real 333k / 1 / 0.0123).
 // Earth at r=4 (Earth "year" ≈ 5 s at 1×); Moon 0.3 from Earth — inside the
-// Hill radius 4·(1/300)^⅓ ≈ 0.6, and Earth:Moon = 20 < ABSORB_MASS_RATIO so
-// a grazing contact bounces instead of deleting the Moon.
+// Hill radius 4·(1/300)^⅓ ≈ 0.6, and outside Earth's Roche limit (≈ 0.16, see
+// collisions.ts), so tides leave it whole.
 const SUN_EARTH_MOON: Body[] = zeroMomentum(
   (() => {
     const rE = 4;
