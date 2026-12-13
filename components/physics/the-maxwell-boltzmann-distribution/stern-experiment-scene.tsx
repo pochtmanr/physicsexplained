@@ -1,306 +1,347 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
-  useSceneTick,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { maxwellBoltzmannSpeed, K_B } from "@/lib/physics/thermodynamics/distributions";
-import { speciesMass, vRms, SPECIES } from "@/lib/physics/thermodynamics/maxwell-boltzmann";
-import { mulberry32, gaussian } from "@/lib/physics/thermodynamics/random";
+} from "@/components/physics/_shared";
+import { K_B, maxwellBoltzmannSpeed } from "@/lib/physics/thermodynamics/distributions";
+import { SPECIES, speciesMass, vMostProbable, vRms } from "@/lib/physics/thermodynamics/maxwell-boltzmann";
+import { gaussian, mulberry32 } from "@/lib/physics/thermodynamics/random";
+import {
+  PLOT_MARGIN,
+  drawCurve,
+  drawDot,
+  drawMeasure,
+  drawPlotFrame,
+  plotHoverX,
+  plotX,
+  plotY,
+  type Plot,
+} from "./plot";
 
 /**
- * FIG.16c — Otto Stern's rotating-disc experiment (1920s). Molecules stream
- * from a hot oven through a slit toward a spinning chopper. Only molecules whose
- * flight time matches the disc rotation slip through the slot and reach the
- * detector, where they pile up by speed. Over seconds the deposition profile
- * (bars) climbs to match Maxwell's predicted f(v) (the curve) — the first direct
- * measurement of molecular speeds. Speed up the disc and the apparatus runs hot.
+ * FIG.16c — Stern's rotating disc. The slot lets one short burst of molecules
+ * through per turn; on the way to the detector a burst spreads out, fast
+ * molecules first, so arrival time sorts them by speed. The histogram fills
+ * up towards Maxwell's f(v).
+ *
+ * The bars are drawn as a share of a full run, so they climb from zero to the
+ * curve instead of jumping about while the count is small.
  */
 
-const NB = 50; // detector bins
-const N2 = SPECIES.find((s) => s.name === "N₂")!;
+const N2 = speciesMass(SPECIES.find((s) => s.name === "N₂")!);
+const T_MIN = 200;
+const T_MAX = 1200;
+const V_MAX = 2.5 * vRms(T_MAX, N2);
+const BINS = 56;
+/** Molecules in a full run, and how many one turn of the disc lets through. */
+const FULL_RUN = 6000;
+const PER_TURN = 500;
+/** Dots drawn per burst: each stands for many molecules. */
+const DOTS = 12;
+/** Share of the disc–detector gap a molecule at V_MAX crosses per second. */
+const FLIGHT = 1.9;
+const UNIT = 1e3;
+
+interface Run {
+  bins: number[];
+  caught: number;
+  /** Turns made by the disc. */
+  turns: number;
+  /** Molecules in flight: speed, and share of the gap crossed. */
+  flying: { v: number; at: number; lane: number }[];
+  rng: () => number;
+}
+
+const newRun = (): Run => ({
+  bins: new Array<number>(BINS).fill(0),
+  caught: 0,
+  turns: 0.5, // slot starts opposite the beam
+  flying: [],
+  rng: mulberry32(20250620),
+});
+
+function drawSpeed(rng: () => number, tempK: number): number {
+  const sigma = Math.sqrt((K_B * tempK) / N2);
+  return sigma * Math.hypot(gaussian(rng), gaussian(rng), gaussian(rng));
+}
 
 export function SternExperimentScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.sternExperiment");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [tempK, setTempK] = useState(500);
-  const [discSpeed, setDiscSpeed] = useState(1.4);
-
-  const tickRef = useSceneTick(true);
-  const histRef = useRef<Float64Array>(new Float64Array(NB));
-  const rngRef = useRef(mulberry32(20250620));
-  const lastRef = useRef(0);
-
   const { width, height } = useSceneSize(containerRef, {
     ratio: 0.62,
-    maxHeight: SCENE_HEIGHT_DEFAULT + 40,
-    minHeight: 320,
+    maxHeight: 430,
+    minHeight: 360,
+    fullView: "fill",
+  });
+  const [tempK, setTempK] = useState(500);
+  const [rate, setRate] = useState(1.4);
+  const runRef = useRef<Run>(newRun());
+
+  const u = (n: number) => n * tokens.scale;
+  // The apparatus on top, the graph under it.
+  const rigH = Math.max(u(112), height * 0.3);
+  const density = (v: number, T = tempK) => UNIT * maxwellBoltzmannSpeed(v, T, N2);
+  const plot: Plot = {
+    left: u(PLOT_MARGIN.left),
+    top: rigH + u(PLOT_MARGIN.top),
+    width: width - u(PLOT_MARGIN.left + PLOT_MARGIN.right),
+    height: height - rigH - u(PLOT_MARGIN.top + PLOT_MARGIN.bottom),
+    xMax: V_MAX,
+    yMin: 0,
+    yMax: 1.1 * density(vMostProbable(T_MIN, N2), T_MIN),
+  };
+  const radius = rigH * 0.27;
+  const beamY = rigH * 0.3;
+  const ovenX = plot.left + u(14);
+  const discX = plot.left + plot.width * 0.42;
+  const detectorX = plot.left + plot.width - u(6);
+
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    if (y < rigH) {
+      if (Math.abs(x - ovenX) < u(28)) return "temperature";
+      if (Math.hypot(x - discX, y - beamY - radius) < radius + u(9)) return "disc";
+      return null;
+    }
+    const v = plotHoverX(plot, { x, y });
+    if (v === null) return null;
+    return Math.abs(y - plotY(plot, density(v))) < u(12) ? "peak" : "caught";
   });
 
-  // reset the accumulated profile whenever the target distribution changes
-  useEffect(() => {
-    histRef.current = new Float64Array(NB);
-    lastRef.current = 0;
-  }, [tempK]);
+  const playback = useScenePlayback({
+    elementRef: containerRef,
+    simulation: {
+      reset: () => {
+        runRef.current = newRun();
+      },
+      isDone: () => runRef.current.caught >= FULL_RUN,
+      step: (dt) => {
+        const run = runRef.current;
+        const before = run.turns;
+        run.turns += rate * dt;
+        // Slot in line with the beam: a burst goes through.
+        if (Math.floor(run.turns) > Math.floor(before)) {
+          for (let i = 0; i < DOTS; i++) {
+            run.flying.push({ v: drawSpeed(run.rng, tempK), at: 0, lane: run.rng() * 2 - 1 });
+          }
+        }
+        for (const dot of run.flying) dot.at += FLIGHT * (dot.v / V_MAX) * dt;
+        run.flying = run.flying.filter((dot) => dot.at < 1);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
-    if (!ctx) return;
+        // The catch is counted evenly over each turn.
+        const target = Math.min(FULL_RUN, Math.floor((run.turns - 0.5) * PER_TURN));
+        for (; run.caught < target; run.caught++) {
+          const bin = Math.floor((drawSpeed(run.rng, tempK) / V_MAX) * BINS);
+          if (bin < BINS) run.bins[bin] += 1;
+        }
+      },
+    },
+    draw: (time) => {
+      const canvas = canvasRef.current;
+      const ctx = canvas && syncCanvas(canvas, width, height);
+      if (!ctx) return;
+      const bounds = { width, height };
+      const run = runRef.current;
 
-    const m = speciesMass(N2);
-    const sigma = Math.sqrt((K_B * tempK) / m);
-    const vMax = 3.2 * vRms(tempK, m);
+      // ---- Apparatus ----
+      const name = (text: string, x: number, on: boolean) =>
+        drawLabel(ctx, text, x, rigH - u(4), {
+          bounds,
+          color: on ? tokens.textBright : tokens.textLabel,
+          align: "center",
+          font: tokens.fontHudSmall,
+        });
 
-    let raf = 0;
-    const loop = () => {
-      const now = tickRef.current / 1000;
-      const dt = lastRef.current === 0 ? 0 : Math.min(0.05, now - lastRef.current);
-      lastRef.current = now;
+      ctx.strokeStyle = tokens.gridHeavy;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(3), u(4)]);
+      ctx.beginPath();
+      ctx.moveTo(ovenX, beamY);
+      ctx.lineTo(detectorX, beamY);
+      ctx.stroke();
+      ctx.setLineDash([]);
 
-      // deposit a few molecules per frame, sampled from the 3D MB speed law
-      const rng = rngRef.current;
-      const draws = Math.max(1, Math.round(dt * 600 * discSpeed));
-      const hist = histRef.current;
-      for (let k = 0; k < draws; k++) {
-        const vx = gaussian(rng) * sigma;
-        const vy = gaussian(rng) * sigma;
-        const vz = gaussian(rng) * sigma;
-        const speed = Math.hypot(vx, vy, vz);
-        const bin = Math.floor((speed / vMax) * NB);
-        if (bin >= 0 && bin < NB) hist[bin] += 1;
+      // Oven: redder when hotter.
+      const ovenOn = activeKey === "temperature";
+      const heat = (tempK - T_MIN) / (T_MAX - T_MIN);
+      ctx.fillStyle = hexToRgba(tokens.red, 0.3 + 0.6 * heat);
+      ctx.strokeStyle = tokens.red;
+      ctx.lineWidth = u(ovenOn ? 2.5 : 1.5);
+      ctx.beginPath();
+      ctx.roundRect(ovenX - u(14), beamY - u(15), u(28), u(30), u(4));
+      ctx.fill();
+      ctx.stroke();
+
+      // The slit that makes a beam of what the oven lets out.
+      const slitX = ovenX + (discX - ovenX) * 0.35;
+      ctx.strokeStyle = tokens.axes;
+      ctx.lineWidth = u(2.5);
+      ctx.beginPath();
+      ctx.moveTo(slitX, beamY - u(18));
+      ctx.lineTo(slitX, beamY - u(5));
+      ctx.moveTo(slitX, beamY + u(5));
+      ctx.lineTo(slitX, beamY + u(18));
+      ctx.stroke();
+
+      // Beam from the oven to the disc: steady, and stopped there.
+      for (let i = 0; i < 10; i++) {
+        const along = (time * (0.35 + 0.06 * (i % 4)) + i * 0.31) % 1;
+        const x = ovenX + u(16) + along * (discX - ovenX - u(18));
+        drawDot(ctx, x, beamY + Math.sin(i * 2.1) * u(2.5), u(2), tokens.cyan);
+      }
+      // Bursts past the disc, spreading out by speed.
+      for (const dot of run.flying) {
+        const x = discX + u(4) + dot.at * (detectorX - discX - u(6));
+        drawDot(ctx, x, beamY + dot.lane * u(4), u(2), tokens.cyan);
       }
 
-      draw(ctx, tokens, tempK, discSpeed, now, hist, vMax, width, height);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [tokens, tempK, discSpeed, tickRef, width, height]);
+      // The disc, turned to face the reader; its rim crosses the beam at the
+      // top, and a burst passes when the slot is there.
+      const cy = beamY + radius;
+      const slot = -Math.PI / 2 + (run.turns % 1) * Math.PI * 2;
+      const half = 0.24;
+      ctx.fillStyle = hexToRgba(tokens.amber, 0.12);
+      ctx.beginPath();
+      ctx.arc(discX, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = u(3);
+      ctx.beginPath();
+      ctx.arc(discX, cy, radius, slot + half, slot - half + Math.PI * 2);
+      ctx.stroke();
+      drawDot(ctx, discX, cy, u(2.5), tokens.amber);
+      if (activeKey === "disc") {
+        drawFocusRing(ctx, discX, cy, radius + u(7), tokens.amber, tokens.scale);
+      }
+
+      ctx.fillStyle = tokens.mint;
+      ctx.fillRect(detectorX, beamY - u(18), u(4), u(36));
+
+      name(t("oven"), ovenX, ovenOn);
+      name(t("disc"), discX, activeKey === "disc");
+      name(t("detector"), detectorX, false);
+
+      // ---- Histogram against the prediction ----
+      drawPlotFrame(ctx, tokens, plot, {
+        bounds,
+        title: "f(v)  (10⁻³ s/m)",
+        xLabel: "v (m/s)",
+      });
+      const binV = V_MAX / BINS;
+      const binW = plot.width / BINS;
+      const floor = plot.top + plot.height;
+      ctx.fillStyle = hexToRgba(tokens.cyan, activeKey === "caught" ? 0.75 : 0.5);
+      run.bins.forEach((count, i) => {
+        const y = plotY(plot, (UNIT * count) / (FULL_RUN * binV));
+        ctx.fillRect(plot.left + i * binW + 0.5, y, Math.max(1, binW - 1), floor - y);
+      });
+      drawCurve(ctx, plot, density, tokens.amber, u(activeKey === "peak" ? 3 : 2));
+      if (activeKey === "peak") {
+        const v = vMostProbable(tempK, N2);
+        drawFocusRing(ctx, plotX(plot, v), plotY(plot, density(v)), u(9), tokens.amber, tokens.scale);
+      }
+
+      const v = plotHoverX(plot, pointer);
+      if (v !== null) {
+        drawMeasure(
+          ctx,
+          tokens,
+          plot,
+          {
+            x: v,
+            y: density(v),
+            xText: `${v.toFixed(0)} m/s`,
+            yText: density(v).toFixed(2),
+            color: tokens.amber,
+          },
+          bounds,
+        );
+      }
+    },
+  });
+
+  // Molecules from two temperatures on one film would match neither curve,
+  // so a new temperature starts with a clean film.
+  const changeTemperature = (value: number) => {
+    setTempK(value);
+    runRef.current = { ...newRun(), turns: 0.5 };
+  };
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="Stern's rotating-disc apparatus: a hot oven emits molecules through a slit toward a spinning slotted disc and onto a detector. Below, a histogram of detected speeds builds up over time and converges to the Maxwell-Boltzmann distribution curve."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-36 shrink-0">oven T: {tempK.toFixed(0)} K</span>
-        <input
-          type="range"
-          min={200}
-          max={1200}
-          step={10}
-          value={tempK}
-          onChange={(e) => setTempK(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-cyan)" }}
-        />
-      </div>
-      <div className="mt-2 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-36 shrink-0">disc rate: {discSpeed.toFixed(1)}×</span>
-        <input
-          type="range"
-          min={0.4}
-          max={3}
-          step={0.1}
-          value={discSpeed}
-          onChange={(e) => setDiscSpeed(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-amber)" }}
-        />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} />
+          <SceneReadout
+            items={[
+              {
+                label: t("caught"),
+                value: String(runRef.current.caught),
+                color: "var(--color-cyan)",
+                guideKey: "caught",
+              },
+              {
+                label: t("peak"),
+                value: `${vMostProbable(tempK, N2).toFixed(0)} m/s`,
+                color: "var(--color-amber)",
+                guideKey: "peak",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("temperature")}
+            guideKey="temperature"
+            value={tempK}
+            min={T_MIN}
+            max={T_MAX}
+            step={10}
+            onChange={changeTemperature}
+            onCommit={() => {
+              if (playback.status === "ended" && runRef.current.caught === 0) playback.replay();
+            }}
+            display={`${tempK} K`}
+          />
+          <SceneSlider
+            label={t("discRate")}
+            guideKey="disc"
+            value={rate}
+            min={0.4}
+            max={3}
+            step={0.1}
+            onChange={setRate}
+            display={t("turnsPerSecond", { value: rate.toFixed(1) })}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  tempK: number,
-  discSpeed: number,
-  t: number,
-  hist: Float64Array,
-  vMax: number,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-  drawSectionTitle(ctx, 30, 8, "STERN ROTATING-DISC · N₂", tokens.textMute);
-
-  const apparatusH = H * 0.42;
-  drawApparatus(ctx, tokens, discSpeed, t, W, apparatusH);
-  drawHistogram(ctx, tokens, tempK, hist, vMax, W, apparatusH, H);
-}
-
-function drawApparatus(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  discSpeed: number,
-  t: number,
-  W: number,
-  topH: number,
-) {
-  const cy = topH * 0.55 + 18;
-  const ovenX = 40;
-  const discX = W * 0.5;
-  const detX = W - 40;
-
-  // beam line
-  ctx.strokeStyle = hexToRgba(tokens.gridHeavy, 0.4);
-  ctx.lineWidth = 1;
-  ctx.setLineDash([3, 4]);
-  ctx.beginPath();
-  ctx.moveTo(ovenX, cy);
-  ctx.lineTo(detX, cy);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // oven (hot source)
-  ctx.fillStyle = hexToRgba(tokens.red, 0.85);
-  ctx.fillRect(ovenX - 22, cy - 16, 22, 32);
-  ctx.fillStyle = tokens.textFaint;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "top";
-  ctx.fillText("oven", ovenX - 11, cy + 20);
-
-  // flying molecules between oven and disc (decorative)
-  ctx.fillStyle = tokens.cyan;
-  for (let i = 0; i < 9; i++) {
-    const phase = (t * (0.25 + i * 0.05) + i * 0.13) % 1;
-    const x = ovenX + phase * (discX - ovenX);
-    const y = cy + Math.sin(i * 2.1) * 3;
-    ctx.globalAlpha = 0.5 + 0.5 * Math.sin(phase * Math.PI);
-    ctx.beginPath();
-    ctx.arc(x, y, 2, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-
-  // spinning chopper disc with a slot
-  const R = Math.min(34, topH * 0.32);
-  const ang = t * discSpeed * 2.2;
-  ctx.strokeStyle = tokens.amber;
-  ctx.lineWidth = 3;
-  const slotHalf = 0.32; // radians
-  ctx.beginPath();
-  ctx.arc(discX, cy, R, ang + slotHalf, ang - slotHalf + Math.PI * 2);
-  ctx.stroke();
-  // hub + slot markers
-  ctx.fillStyle = tokens.amber;
-  ctx.beginPath();
-  ctx.arc(discX, cy, 3, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = hexToRgba(tokens.amber, 0.6);
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(discX, cy);
-  ctx.lineTo(discX + Math.cos(ang) * R, cy + Math.sin(ang) * R);
-  ctx.stroke();
-  ctx.fillStyle = tokens.textFaint;
-  ctx.fillText("chopper", discX, cy + R + 6);
-
-  // detector
-  ctx.fillStyle = hexToRgba(tokens.mint, 0.7);
-  ctx.fillRect(detX, cy - 20, 6, 40);
-  ctx.fillStyle = tokens.textFaint;
-  ctx.fillText("detector", detX - 3, cy + 24);
-}
-
-function drawHistogram(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  tempK: number,
-  hist: Float64Array,
-  vMax: number,
-  W: number,
-  topH: number,
-  H: number,
-) {
-  const padL = 30;
-  const padR = 14;
-  const gx0 = padL;
-  const gx1 = W - padR;
-  const gy0 = topH + 16;
-  const gy1 = H - 24;
-
-  const m = speciesMass(N2);
-
-  // normalise the histogram to a density for comparison with f(v)
-  const total = hist.reduce((a, b) => a + b, 0);
-  const binW = vMax / NB;
-  let densMax = 0;
-  const dens = new Float64Array(NB);
-  for (let i = 0; i < NB; i++) {
-    dens[i] = total > 0 ? hist[i] / (total * binW) : 0;
-    if (dens[i] > densMax) densMax = dens[i];
-  }
-
-  // analytic f(v) max for shared y-scale
-  let fMax = 0;
-  for (let i = 0; i <= 200; i++) {
-    const v = (i / 200) * vMax;
-    const f = maxwellBoltzmannSpeed(v, tempK, m);
-    if (f > fMax) fMax = f;
-  }
-  const yScale = Math.max(densMax, fMax) * 1.12;
-  const yOf = (d: number) => gy1 - (d / yScale) * (gy1 - gy0);
-  const xOf = (v: number) => gx0 + (v / vMax) * (gx1 - gx0);
-
-  // axis
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(gx0, gy0);
-  ctx.lineTo(gx0, gy1);
-  ctx.lineTo(gx1, gy1);
-  ctx.stroke();
-
-  // deposition bars
-  const bw = (gx1 - gx0) / NB;
-  ctx.fillStyle = hexToRgba(tokens.cyan, 0.55);
-  for (let i = 0; i < NB; i++) {
-    const h = gy1 - yOf(dens[i]);
-    if (h > 0) ctx.fillRect(gx0 + i * bw + 0.5, yOf(dens[i]), bw - 1, h);
-  }
-
-  // analytic curve
-  ctx.strokeStyle = tokens.amber;
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  for (let i = 0; i <= 200; i++) {
-    const v = (i / 200) * vMax;
-    const x = xOf(v);
-    const y = yOf(maxwellBoltzmannSpeed(v, tempK, m));
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.stroke();
-
-  // labels
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "top";
-  ctx.fillText("detected speed →", gx1, gy1 + 6);
-  ctx.textAlign = "left";
-  ctx.fillStyle = tokens.amber;
-  ctx.fillText("Maxwell f(v)", gx0 + 6, gy0 - 2);
-  ctx.fillStyle = hexToRgba(tokens.cyan, 0.9);
-  ctx.fillText(`deposited: ${total.toFixed(0)}`, gx0 + 90, gy0 - 2);
 }

@@ -7,8 +7,10 @@ import {
   ArrowRight,
   BookOpen,
   ChevronRight,
+  Dumbbell,
   Gamepad2,
   GitBranch,
+  LogIn,
   Moon,
   Search,
   Sparkles,
@@ -18,6 +20,8 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { ACCOUNT_LINKS } from "@/components/app-shell/menu-items";
+import type { NavAccountInfo } from "@/lib/auth/use-nav-session";
 import { useFocusTrap } from "@/lib/hooks/use-focus-trap";
 import type { NavBranch, NavLocation } from "@/lib/nav/tree";
 import { applyTheme, useTheme } from "@/lib/theme";
@@ -45,6 +49,8 @@ const ROUND_BTN =
 const SECTION_LABEL = clsx(styles.paneLabel, "mt-5");
 
 interface Props {
+  /** From `useNavSession`: undefined until known, null when signed out. */
+  account: NavAccountInfo | null | undefined;
   open: boolean;
   onClose: () => void;
   tree: readonly NavBranch[];
@@ -58,7 +64,7 @@ interface Props {
  * the page that drills down one level at a time, branch → module → topics,
  * with a back step at each level.
  */
-export function MobileSheet({ open, onClose, tree, location, recent, next }: Props) {
+export function MobileSheet({ open, onClose, tree, location, recent, next, account }: Props) {
   const t = useTranslations("common.nav");
   const tBranches = useTranslations("home.branches");
   const tSearch = useTranslations("common.search");
@@ -221,18 +227,68 @@ export function MobileSheet({ open, onClose, tree, location, recent, next }: Pro
           <div key={levelKey(level)} data-dir={dir} className={clsx(styles.level, "flex flex-col gap-0.5")}>
             {level.kind === "root" ? (
               <>
-                <Link
-                  href="/ask"
-                  onClick={onClose}
-                  className={buttonVariants({
-                    variant: "primary",
-                    size: "cta-row",
-                    className: "nav-link !rounded-full",
-                  })}
-                >
-                  <Sparkles aria-hidden="true" size={16} strokeWidth={1.5} />
-                  {t("ask")}
-                </Link>
+                {/* One accent button: "Sign in" when signed out, Ask once in. */}
+                {account === null ? (
+                  <Link
+                    href="/sign-in"
+                    onClick={onClose}
+                    className={buttonVariants({
+                      variant: "primary",
+                      size: "cta-row",
+                      className: "nav-link !rounded-full",
+                    })}
+                  >
+                    <LogIn aria-hidden="true" size={16} strokeWidth={1.5} className="rtl:-scale-x-100" />
+                    {t("signIn")}
+                  </Link>
+                ) : (
+                  <Link
+                    href="/ask"
+                    onClick={onClose}
+                    className={buttonVariants({
+                      variant: "primary",
+                      size: "cta-row",
+                      className: "nav-link !rounded-full",
+                    })}
+                  >
+                    <Sparkles aria-hidden="true" size={16} strokeWidth={1.5} />
+                    {t("ask")}
+                  </Link>
+                )}
+
+                {/* The reader's own area. */}
+                {account ? (
+                  <>
+                    <div className={SECTION_LABEL}>{t("yourSpace")}</div>
+                    <div className="flex items-center gap-3 px-3 pb-2">
+                      <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-3)] font-mono text-xs text-[var(--color-fg-0)]">
+                        {account.avatarUrl ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={account.avatarUrl} alt="" width={36} height={36} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+                        ) : (
+                          (account.name || "?").slice(0, 1).toUpperCase()
+                        )}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm text-[var(--color-fg-0)]">{account.name}</span>
+                        {account.email && account.email !== account.name ? (
+                          <span dir="ltr" className="block truncate font-mono text-[11px] text-[var(--color-fg-3)] rtl:text-right">
+                            {account.email}
+                          </span>
+                        ) : null}
+                      </span>
+                    </div>
+                    {ACCOUNT_LINKS.map(({ item, navKey }) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link key={item.id} href={item.href} onClick={onClose} className={linkRow}>
+                          <Icon aria-hidden="true" size={16} strokeWidth={1.5} />
+                          <span className={styles.rowTitle}>{t(navKey)}</span>
+                        </Link>
+                      );
+                    })}
+                  </>
+                ) : null}
 
                 {recent.length > 0 ? (
                   <>
@@ -279,6 +335,10 @@ export function MobileSheet({ open, onClose, tree, location, recent, next }: Pro
                 <Link href="/dictionary" onClick={onClose} className={linkRow}>
                   <BookOpen aria-hidden="true" size={16} strokeWidth={1.5} />
                   <span className={styles.rowTitle}>{t("dictionary")}</span>
+                </Link>
+                <Link href="/train" onClick={onClose} className={linkRow}>
+                  <Dumbbell aria-hidden="true" size={16} strokeWidth={1.5} />
+                  <span className={styles.rowTitle}>{t("train")}</span>
                 </Link>
                 <Link href="/play" onClick={onClose} className={linkRow}>
                   <Gamepad2 aria-hidden="true" size={16} strokeWidth={1.5} />

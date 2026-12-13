@@ -4,7 +4,7 @@ import { defaultLocale, locales } from "@/i18n/config";
 
 // Paths under the default locale have no prefix; every other locale repeats
 // them under `/<locale>`.
-const PRIVATE_PAGES = ["/sign-in", "/account", "/sandbox", "/billing", "/ask"];
+const PRIVATE_PAGES = ["/sign-in", "/account", "/sandbox", "/billing", "/ask", "/dashboard"];
 
 const DISALLOWED_PATHS = [
   "/api/",

@@ -1,178 +1,201 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
   SCENE_HEIGHT_DEFAULT,
-  applyDpr,
-  hexToRgba,
-  drawSectionTitle,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { boltzmannFactor, K_B } from "@/lib/physics/thermodynamics/distributions";
+} from "@/components/physics/_shared";
+import { boltzmannFactor } from "@/lib/physics/thermodynamics/distributions";
+import {
+  PLOT_MARGIN,
+  drawCurve,
+  drawDot,
+  drawMeasure,
+  drawPlotFrame,
+  formatFraction,
+  plotHoverX,
+  plotX,
+  plotY,
+  powerOfTen,
+  type Plot,
+} from "./plot";
 
 /**
- * FIG.16b — the Boltzmann factor exp(−E/kT) on a logarithmic axis, so each
- * temperature is a straight line. Slide the activation energy E_a: the fraction
- * of molecules above it (the readout) plummets as you cool the gas and climbs
- * steeply as you heat it. This single exponential is the engine of reaction
- * rates, evaporation, and all of statistical mechanics.
+ * FIG.16b — the Boltzmann factor exp(−E/kT) on a logarithmic axis, where each
+ * temperature is a straight line of slope −1/kT. The barrier E_a cuts all
+ * four lines; the readouts give the factor at each crossing.
  */
 
-const EV = 1.602176634e-19; // joule per electron-volt
-const E_MAX_EV = 1.0; // x-axis runs 0 → 1 eV
-const LOG_MIN = -18; // y-axis floor: exp factor down to 1e-18
+/** Joules per electronvolt. */
+const EV = 1.602176634e-19;
+const E_MAX = 1;
+const LOG_MIN = -18;
+const LINES = [
+  { key: "t300", T: 300, color: "blue" },
+  { key: "t600", T: 600, color: "mint" },
+  { key: "t1200", T: 1200, color: "amber" },
+  { key: "t2400", T: 2400, color: "red" },
+] as const;
 
-const TEMPS: { T: number; color: keyof Pick<SceneTokens, "blue" | "cyan" | "amber" | "red"> }[] = [
-  { T: 300, color: "blue" },
-  { T: 600, color: "cyan" },
-  { T: 1200, color: "amber" },
-  { T: 2400, color: "red" },
-];
+const factor = (eV: number, T: number) => boltzmannFactor(eV * EV, T);
+const logFactor = (eV: number, T: number) => Math.log10(factor(eV, T));
 
 export function BoltzmannFactorScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.boltzmannFactor");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [eaEv, setEaEv] = useState(0.4);
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.5,
+    ratio: 0.52,
     maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 260,
+    minHeight: 270,
+    fullView: "fill",
+  });
+  const [barrier, setBarrier] = useState(0.4);
+
+  const u = (n: number) => n * tokens.scale;
+  const plot: Plot = {
+    left: u(PLOT_MARGIN.left),
+    top: u(PLOT_MARGIN.top),
+    width: width - u(PLOT_MARGIN.left + PLOT_MARGIN.right),
+    height: height - u(PLOT_MARGIN.top + PLOT_MARGIN.bottom),
+    xMax: E_MAX,
+    yMin: LOG_MIN,
+    yMax: 0,
+  };
+
+  /** The line nearest to a height on the graph, at energy `eV`. */
+  const nearestLine = (eV: number, y: number) =>
+    LINES.map((line) => ({ line, d: Math.abs(y - plotY(plot, logFactor(eV, line.T))) })).sort(
+      (a, b) => a.d - b.d,
+    )[0];
+
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    const eV = plotHoverX(plot, { x, y });
+    if (eV === null) return null;
+    if (Math.abs(x - plotX(plot, barrier)) < u(9)) return "barrier";
+    const near = nearestLine(eV, y);
+    return near.d < u(24) ? near.line.key : null;
   });
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = canvas && syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, eaEv, width, height);
-  }, [tokens, eaEv, width, height]);
+    const bounds = { width, height };
+
+    drawPlotFrame(ctx, tokens, plot, {
+      bounds,
+      title: "e^(−E/kT)",
+      xLabel: "E (eV)",
+      yTicks: Array.from({ length: 7 }, (_, i) => ({
+        value: -3 * i,
+        label: i === 0 ? "1" : powerOfTen(-3 * i),
+      })),
+    });
+
+    const focus = LINES.find((l) => l.key === activeKey);
+    for (const line of LINES) {
+      ctx.globalAlpha = focus && focus !== line ? 0.35 : 1;
+      drawCurve(ctx, plot, (e) => logFactor(e, line.T), tokens[line.color], u(focus === line ? 3 : 2));
+    }
+    ctx.globalAlpha = 1;
+
+    const bx = plotX(plot, barrier);
+    const barrierOn = activeKey === "barrier";
+    ctx.strokeStyle = tokens.magenta;
+    ctx.lineWidth = u(barrierOn ? 2.5 : 1.75);
+    ctx.beginPath();
+    ctx.moveTo(bx, plot.top);
+    ctx.lineTo(bx, plot.top + plot.height);
+    ctx.stroke();
+    for (const { T, color } of LINES) {
+      drawDot(ctx, bx, plotY(plot, logFactor(barrier, T)), u(4), tokens[color]);
+    }
+
+    // Each line carries its temperature near its right-hand end: the top one
+    // above it, the others below, where a falling line leaves clear space.
+    for (const { T, color } of LINES) {
+      const e = T === 300 ? 0.9 : 0.98;
+      const offset = T === 2400 ? -10 : 13;
+      drawLabel(ctx, `${T} K`, plotX(plot, e), plotY(plot, logFactor(e, T)) + u(offset), {
+        bounds,
+        color: tokens[color],
+        align: "right",
+        font: tokens.fontHudSmall,
+      });
+    }
+    drawLabel(ctx, "Eₐ", bx + u(7), plot.top + plot.height - u(12), {
+      bounds,
+      color: tokens.magenta,
+      font: tokens.fontLabel,
+    });
+
+    const eV = plotHoverX(plot, pointer);
+    if (eV !== null && pointer) {
+      const { line } = nearestLine(eV, pointer.y);
+      drawMeasure(
+        ctx,
+        tokens,
+        plot,
+        {
+          x: eV,
+          y: logFactor(eV, line.T),
+          xText: `${eV.toFixed(2)} eV`,
+          yText: formatFraction(factor(eV, line.T)),
+          color: tokens[line.color],
+        },
+        bounds,
+      );
+    }
+  });
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="The Boltzmann factor exp of minus E over kT plotted on a logarithmic vertical axis for four temperatures. Each temperature is a straight line; a vertical activation-energy marker shows the fraction of molecules above the barrier for each temperature."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-40 shrink-0">E_a: {eaEv.toFixed(2)} eV</span>
-        <input
-          type="range"
-          min={0.02}
-          max={E_MAX_EV}
-          step={0.01}
-          value={eaEv}
-          onChange={(e) => setEaEv(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-magenta)" }}
-        />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={LINES.map(({ key, T, color }) => ({
+              label: `${T} K`,
+              value: formatFraction(factor(barrier, T)),
+              color: `var(--color-${color})`,
+              guideKey: key,
+            }))}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("barrier")}
+            guideKey="barrier"
+            value={barrier}
+            min={0.02}
+            max={E_MAX}
+            step={0.01}
+            onChange={setBarrier}
+            display={`${barrier.toFixed(2)} eV`}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  eaEv: number,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-  drawSectionTitle(ctx, 36, 8, "BOLTZMANN FACTOR · exp(−E/kT)", tokens.textMute);
-
-  const padL = 42;
-  const padR = 70;
-  const padT = 24;
-  const padB = 28;
-  const gx0 = padL;
-  const gx1 = W - padR;
-  const gy0 = padT;
-  const gy1 = H - padB;
-
-  const xOf = (eV: number) => gx0 + (eV / E_MAX_EV) * (gx1 - gx0);
-  // y is log10 of the factor, mapped from [LOG_MIN, 0]
-  const yOf = (log10: number) => gy1 - ((log10 - LOG_MIN) / (0 - LOG_MIN)) * (gy1 - gy0);
-
-  // log gridlines
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "middle";
-  for (let p = 0; p >= LOG_MIN; p -= 3) {
-    ctx.strokeStyle = hexToRgba(tokens.gridHeavy, 0.22);
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(gx0, yOf(p));
-    ctx.lineTo(gx1, yOf(p));
-    ctx.stroke();
-    ctx.fillStyle = tokens.textFaint;
-    ctx.fillText(p === 0 ? "1" : `1e${p}`, gx0 - 4, yOf(p));
-  }
-
-  // axes
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(gx0, gy0);
-  ctx.lineTo(gx0, gy1);
-  ctx.lineTo(gx1, gy1);
-  ctx.stroke();
-  ctx.fillStyle = tokens.textMute;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "top";
-  ctx.fillText("E (eV) →", gx1, gy1 + 8);
-
-  // one straight line per temperature
-  const ln10 = Math.LN10;
-  for (const { T, color } of TEMPS) {
-    const col = tokens[color];
-    ctx.strokeStyle = col;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    let started = false;
-    for (let i = 0; i <= 120; i++) {
-      const eV = (i / 120) * E_MAX_EV;
-      const log10 = Math.log(boltzmannFactor(eV * EV, T)) / ln10;
-      const x = xOf(eV);
-      const y = yOf(Math.max(LOG_MIN, log10));
-      if (!started) {
-        ctx.moveTo(x, y);
-        started = true;
-      } else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-  }
-
-  // activation-energy marker
-  ctx.strokeStyle = tokens.magenta;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(xOf(eaEv), gy0);
-  ctx.lineTo(xOf(eaEv), gy1);
-  ctx.stroke();
-  ctx.fillStyle = tokens.magenta;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "bottom";
-  ctx.fillText(`E_a ${eaEv.toFixed(2)} eV`, xOf(eaEv), gy0 + 12);
-
-  // per-temperature readout of the fraction above E_a
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  let ry = gy0 + 6;
-  for (const { T, color } of TEMPS) {
-    const frac = boltzmannFactor(eaEv * EV, T);
-    const kt = ((K_B * T) / EV).toFixed(3);
-    ctx.fillStyle = tokens[color];
-    const txt = frac < 1e-4 ? frac.toExponential(1) : frac.toFixed(4);
-    ctx.fillText(`${T}K (kT=${kt}eV): ${txt}`, gx1 + 6, ry);
-    ry += 14;
-  }
 }

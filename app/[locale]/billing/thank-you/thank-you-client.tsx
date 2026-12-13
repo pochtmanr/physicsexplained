@@ -108,7 +108,7 @@ export function ThankYouClient({ orderId, locale }: { orderId: string; locale: s
               {(phase === "failed" || phase === "error") && (
                 <div className="mt-8">
                   <Link
-                    href={`/${locale}/ask?drawer=billing`}
+                    href={`/${locale}/dashboard/billing`}
                     className={buttonVariants({ variant: "secondary", size: "hero", className: "nav-link" })}
                   >
                     Back to billing

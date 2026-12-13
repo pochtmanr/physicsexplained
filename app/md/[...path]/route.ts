@@ -1,5 +1,6 @@
 import { getContentEntry, type ContentKind } from "@/lib/content/fetch";
 import { entryToMarkdown } from "@/lib/content/markdown";
+import { physicistMarkdown } from "@/lib/content/physicist-markdown";
 import { isPublished } from "@/lib/seo/published";
 import { SITE } from "@/lib/seo/config";
 
@@ -38,6 +39,8 @@ export async function GET(
   const markdown = entryToMarkdown(entry, {
     baseUrl: SITE.baseUrl,
     url: SITE.buildUrl(target.pagePath),
+    sections:
+      target.kind === "physicist" ? physicistMarkdown(target.slug, entry.meta, SITE.baseUrl) : [],
   });
 
   return new Response(markdown, {

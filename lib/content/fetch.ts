@@ -70,15 +70,18 @@ async function fetchMany(
   kind: ContentKind,
   locale: string,
   includeBlocks: boolean,
+  slugs?: readonly string[],
 ): Promise<Omit<ContentEntry, "localeFallback">[]> {
   const columns = includeBlocks
     ? "*"
     : "kind, slug, locale, title, subtitle, meta, source_hash, updated_at";
-  const { data, error } = await supabase
+  let query = supabase
     .from("content_entries")
     .select(columns)
     .eq("kind", kind)
     .eq("locale", locale);
+  if (slugs) query = query.in("slug", [...slugs]);
+  const { data, error } = await query;
 
   if (error) throw error;
   if (!data) return [];
@@ -132,3 +135,25 @@ export const getContentEntriesByKind = cache(
     return merged;
   },
 );
+
+/**
+ * Titles and meta (no blocks) for a few entries, in the order asked for, with
+ * the English row standing in for a missing translation.
+ */
+export async function getContentEntriesBySlug(
+  kind: ContentKind,
+  slugs: readonly string[],
+  locale: string,
+): Promise<ContentEntry[]> {
+  if (slugs.length === 0) return [];
+  const [primary, english] = await Promise.all([
+    fetchMany(kind, locale, false, slugs),
+    locale === "en" ? [] : fetchMany(kind, "en", false, slugs),
+  ]);
+  return slugs.flatMap((slug): ContentEntry[] => {
+    const own = primary.find((e) => e.slug === slug);
+    if (own) return [{ ...own, localeFallback: false }];
+    const fallback = english.find((e) => e.slug === slug);
+    return fallback ? [{ ...fallback, localeFallback: true }] : [];
+  });
+}

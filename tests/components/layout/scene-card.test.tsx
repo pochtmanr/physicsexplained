@@ -3,8 +3,14 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { NextIntlClientProvider } from "next-intl";
 import { useState } from "react";
 import scenes from "@/messages/en/scenes.json";
+import common from "@/messages/en/common.json";
 import { SceneCard } from "@/components/layout/scene-card";
 import { useSceneView } from "@/components/physics/_shared/scene-tokens";
+
+vi.mock("@/i18n/navigation", () => ({
+  usePathname: () => "/classical-mechanics/kepler",
+  useRouter: () => ({ push: vi.fn() }),
+}));
 
 let mounts = 0;
 
@@ -31,7 +37,7 @@ function Counter() {
 // the root and React would not deliver its events.
 function renderCard() {
   return render(
-    <NextIntlClientProvider locale="en" messages={{ scenes }}>
+    <NextIntlClientProvider locale="en" messages={{ scenes, common }}>
       <SceneCard caption="FIG.01 — test">
         <Counter />
       </SceneCard>
@@ -66,6 +72,27 @@ describe("SceneCard full view", () => {
     } finally {
       Object.assign(window, { innerWidth, innerHeight });
     }
+  });
+
+  it("shows only the title in the article, and the whole text above the opened figure", () => {
+    render(
+      <NextIntlClientProvider locale="en" messages={{ scenes, common }}>
+        <SceneCard caption="FIG.16c — Stern's experiment. Molecules leave the hot oven.">
+          <Counter />
+        </SceneCard>
+      </NextIntlClientProvider>,
+      { container: document.body },
+    );
+    expect(screen.getByText("FIG.16c — Stern's experiment")).toBeInTheDocument();
+    expect(screen.queryByText(/hot oven/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Expand figure" }));
+    const dialog = within(screen.getByRole("dialog"));
+    const title = dialog.getByRole("heading", { name: "Stern's experiment" });
+    const text = dialog.getByText("Molecules leave the hot oven.");
+    const scene = dialog.getByRole("button", { name: /count 0/ });
+    const follows = Node.DOCUMENT_POSITION_FOLLOWING;
+    expect(title.compareDocumentPosition(text) & follows).toBeTruthy();
+    expect(text.compareDocumentPosition(scene) & follows).toBeTruthy();
   });
 
   it("keeps the scene's state when expanding and closing", () => {
@@ -119,7 +146,7 @@ describe("SceneCard full view", () => {
 
   it("omits the expand button when not expandable", () => {
     render(
-      <NextIntlClientProvider locale="en" messages={{ scenes }}>
+      <NextIntlClientProvider locale="en" messages={{ scenes, common }}>
         <SceneCard caption="FIG.02" expandable={false}>
           <Counter />
         </SceneCard>
@@ -133,7 +160,7 @@ describe("SceneCard full view", () => {
 describe("SceneCard guide", () => {
   function renderWithGuide() {
     return render(
-      <NextIntlClientProvider locale="en" messages={{ scenes }}>
+      <NextIntlClientProvider locale="en" messages={{ scenes, common }}>
         <SceneCard caption="FIG.01 — test" guide={<a href="/dictionary/derivative">derivative</a>}>
           <Counter />
         </SceneCard>

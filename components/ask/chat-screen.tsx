@@ -8,6 +8,7 @@ import { MessageBubble } from "./message-bubble";
 import { StreamingMessage } from "./streaming-message";
 import { MobileChatRailTrigger } from "./mobile-chat-rail";
 import { UpgradeModal } from "@/components/account/upgrade-modal";
+import type { PlanId } from "@/lib/billing/plans";
 
 // Pin a fixed-position composer above the iOS / Android virtual keyboard.
 // Writes `bottom` straight to the DOM via ref to avoid a React re-render on
@@ -46,9 +47,11 @@ interface Props {
   userName?: string | null;
   children?: React.ReactNode; // Transcript for conversation variant
   deeplink?: { sceneId: string; params: string; prompt: string } | null;
+  /** The reader's plan, so the upgrade prompt marks the right one as current. */
+  plan?: PlanId;
 }
 
-export function ChatScreen({ conversationId, variant, userName, children, deeplink }: Props) {
+export function ChatScreen({ conversationId, variant, userName, children, deeplink, plan = "free" }: Props) {
   const { locale } = useParams() as { locale: string };
   const router = useRouter();
 
@@ -204,7 +207,7 @@ export function ChatScreen({ conversationId, variant, userName, children, deepli
         open={quotaModal !== null}
         onClose={() => setQuotaModal(null)}
         reason={quotaModal ?? "tokens_exhausted"}
-        currentPlan={"free"}
+        currentPlan={plan}
       />
     </div>
   );

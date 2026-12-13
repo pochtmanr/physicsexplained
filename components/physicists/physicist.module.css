@@ -1,0 +1,89 @@
+/* Text with pictures beside it: a physicist's biography and formulas.
+
+   The text keeps its 72ch measure. In a wide column the pictures float into
+   the space beside it; in a narrower one the text wraps around them. On a
+   phone everything stacks, and a picture follows the block it belongs to:
+   in the markup it comes just before that block, which a float needs, so
+   the component sets `order` for the stacked layout. */
+
+.container {
+  container-type: inline-size;
+}
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.flow > .block {
+  margin: 0;
+  max-inline-size: 72ch;
+}
+
+.figure {
+  margin: 0.5rem 0;
+}
+
+.figure img {
+  max-height: 60svh;
+}
+
+@container (min-width: 44rem) {
+  .flow {
+    display: flow-root;
+  }
+
+  .flow > .block {
+    margin-block-end: 1.25rem;
+  }
+
+  /* A card beside a float has to narrow with it, not slide under it. */
+  .flow > div.block {
+    display: flow-root;
+  }
+
+  .figure {
+    float: inline-end;
+    clear: inline-end;
+    inline-size: clamp(17rem, 100cqi - 72ch - 2.5rem, 30rem);
+    margin: 0.25rem 0 1.75rem;
+    margin-inline-start: 2.5rem;
+  }
+
+  .figure img {
+    max-height: 26rem;
+  }
+}
+
+/* The dated works: a rule down the side with a tick at each year. */
+.timeline > li {
+  position: relative;
+  padding-block-end: 1.75rem;
+  padding-inline-start: 1.5rem;
+  border-inline-start: 1px solid var(--color-fg-4);
+}
+
+.timeline > li:last-child {
+  padding-block-end: 0;
+  border-inline-start-color: transparent;
+}
+
+.timeline > li::before {
+  position: absolute;
+  inset-block-start: 0.45rem;
+  inset-inline-start: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--color-cyan-dim);
+  content: "";
+}
+
+@media (min-width: 48rem) {
+  .timeline > li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+}

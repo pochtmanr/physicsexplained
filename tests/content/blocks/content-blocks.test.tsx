@@ -57,6 +57,13 @@ import scenes from "@/messages/en/scenes.json";
 import type { Block } from "@/lib/content/blocks";
 import { ContentBlocks } from "@/components/content/content-blocks";
 
+// Figure cards read the path to offer a bookmark; outside a topic page there is none.
+vi.mock("@/i18n/navigation", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({ push: vi.fn() }),
+}));
+
+
 // jsdom lacks matchMedia + ResizeObserver; PendulumScene pulls both via
 // useReducedMotion and its own container-width effect. Stub them so the
 // simulation-figure test can mount the client component. We're not asserting

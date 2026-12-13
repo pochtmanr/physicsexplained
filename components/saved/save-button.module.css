@@ -1,0 +1,14 @@
+/* The bookmark gives a small bounce when something is saved. */
+.pop {
+  animation: save-pop 420ms var(--ease-emphasized);
+}
+
+@keyframes save-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation: none; }
+}

@@ -110,12 +110,17 @@ export function blocksToMarkdown(blocks: Block[], opts: MarkdownOptions): string
 /** Full Markdown document for a content entry, with a canonical-source footer. */
 export function entryToMarkdown(
   entry: EntryLike,
-  opts: MarkdownOptions & { url: string },
+  opts: MarkdownOptions & {
+    url: string;
+    /** More Markdown after the body, e.g. a physicist's works and formulas. */
+    sections?: readonly string[];
+  },
 ): string {
   const parts = [`# ${entry.title}`];
   if (entry.subtitle) parts.push(entry.subtitle);
   const body = blocksToMarkdown(entry.blocks, opts);
   if (body) parts.push(body);
+  parts.push(...(opts.sections ?? []));
   parts.push(`---\n\nSource: ${opts.url}`);
   return parts.join("\n\n") + "\n";
 }

@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 
-const HIDDEN_SEGMENTS = ["ask", "play"];
+const HIDDEN_SEGMENTS = ["ask", "play", "dashboard"];
 
 export function FooterGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "";

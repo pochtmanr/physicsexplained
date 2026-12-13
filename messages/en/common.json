@@ -27,7 +27,12 @@
     "account": "Account",
     "billing": "Billing",
     "signOut": "Sign out",
-    "signingOut": "Signing out…"
+    "signingOut": "Signing out…",
+    "train": "Train",
+    "dashboard": "Dashboard",
+    "saved": "Saved",
+    "myTraining": "My training",
+    "yourSpace": "Your space"
   },
   "loading": "Loading…",
   "loadingLabel": "Loading",
@@ -188,7 +193,19 @@
         "Italian-French": "Italian-French",
         "Polish": "Polish",
         "Serbian-American": "Serbian-American"
-      }
+      },
+      "sectionFormulas": "The work in formulas",
+      "sectionElsewhere": "Read elsewhere",
+      "topicLink": "More in {topic}",
+      "enlarge": "Enlarge image: {title}",
+      "close": "Close",
+      "modified": "Cropped",
+      "publicDomain": "Public domain",
+      "imageSource": "Image source",
+      "wikipedia": "Wikipedia (English)",
+      "wikidata": "Wikidata",
+      "sectionTerms": "Ideas and instruments",
+      "termLink": "In the dictionary: {term}"
     }
   },
   "search": {
@@ -233,7 +250,8 @@
       "hard": "Hard",
       "challenge": "Challenge",
       "exam": "Exam"
-    }
+    },
+    "allTrainings": "All practice problems"
   },
   "cookieConsent": {
     "label": "Analytics consent",
@@ -241,5 +259,11 @@
     "policy": "Cookie policy",
     "accept": "Accept analytics",
     "decline": "Decline"
+  },
+  "save": {
+    "save": "Save",
+    "saved": "Saved",
+    "remove": "Remove from saved",
+    "error": "Could not save. Try again"
   }
 }

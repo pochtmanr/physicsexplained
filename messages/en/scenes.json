@@ -1198,5 +1198,132 @@
       },
       "limits": "One fixed curve, with constant acceleration. Real motion can follow any curve; the step from secant to tangent is the same."
     }
+  },
+  "maxwellBoltzmann": {
+    "aria": "The spread of molecular speeds in a gas: a curve that rises from zero to a peak and falls off in a long tail. Three dashed lines mark the most probable, mean and root-mean-square speeds, and the tail beyond a chosen speed is shaded",
+    "mostProbable": "most probable",
+    "mean": "mean",
+    "rms": "rms",
+    "fast": "faster than v*",
+    "temperature": "Temperature",
+    "threshold": "Speed v*",
+    "gas": "Gas",
+    "guide": {
+      "items": {
+        "mostProbable": {
+          "label": "Most probable",
+          "text": "The speed at the peak of the curve: √(2kT/m)."
+        },
+        "mean": {
+          "label": "Mean",
+          "text": "The average speed: √(8kT/πm). The long tail pulls it to the right of the peak."
+        },
+        "rms": {
+          "label": "rms",
+          "text": "The root-mean-square speed: √(3kT/m). A molecule at this speed has the average kinetic energy."
+        },
+        "fast": {
+          "label": "Faster than v*",
+          "text": "The share of molecules beyond v*: the shaded part of the area under the curve."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Heating moves the curve to the right and flattens it. The faint dashed curve stays at 300 K for comparison."
+        },
+        "threshold": {
+          "label": "Speed v*",
+          "text": "Moves the line where the shading starts."
+        }
+      },
+      "formulas": {
+        "density": "The share of molecules near speed v. The whole area under it is 1.",
+        "speeds": "The three speeds always come in this order, for any gas at any temperature."
+      },
+      "try": {
+        "1": "Go from 300 K to 600 K. The peak moves right by a factor of √2, not 2, and drops by the same factor.",
+        "2": "Set v* to about 1000 m/s and heat the gas. The shaded share grows far faster than the mean speed does.",
+        "3": "Switch from N₂ to H₂ and read the speed axis. Hydrogen is 14 times lighter, so its molecules are about 3.7 times faster."
+      },
+      "limits": "The gas is in equilibrium, its molecules do not attract each other and none moves near the speed of light. The speed axis is rescaled for each gas, so compare gases by the numbers, not by the shape."
+    }
+  },
+  "boltzmannFactor": {
+    "aria": "The Boltzmann factor against energy on a logarithmic axis: four straight lines falling from 1, steepest for 300 K and shallowest for 2400 K, crossed by a vertical line at the energy barrier",
+    "barrier": "Barrier Eₐ",
+    "guide": {
+      "items": {
+        "t300": {
+          "label": "300 K",
+          "text": "The factor at the barrier at room temperature. This line is the steepest: kT is only 0.026 eV."
+        },
+        "t600": {
+          "label": "600 K",
+          "text": "Twice as hot, so half the slope."
+        },
+        "t1200": {
+          "label": "1200 K",
+          "text": "A bright orange glow, like a furnace. The line falls four times more slowly than at 300 K."
+        },
+        "t2400": {
+          "label": "2400 K",
+          "text": "The shallowest line: high energies cost the least here."
+        },
+        "barrier": {
+          "label": "Barrier Eₐ",
+          "text": "The energy a molecule needs. Each dot marks the factor at that energy for one temperature."
+        }
+      },
+      "formulas": {
+        "factor": "How likely a state of energy E is, compared with one of zero energy.",
+        "log": "On a logarithmic axis the exponential becomes a straight line with slope set by 1/T."
+      },
+      "try": {
+        "1": "Set Eₐ to 0.40 eV and compare 300 K with 600 K. Doubling the temperature raises the factor more than two thousand times.",
+        "2": "Move Eₐ down to 0.05 eV. The four values draw together: with a low barrier, temperature matters far less.",
+        "3": "Move Eₐ up to 1 eV. At 300 K the factor is about 10⁻¹⁷, so the reaction practically stops."
+      },
+      "limits": "The factor compares single states. It does not count how many states share an energy, or how often molecules meet, so a real reaction rate has another factor in front."
+    }
+  },
+  "sternExperiment": {
+    "aria": "An oven sends a beam of molecules through a slit to a spinning disc with a slot. Bursts pass the slot and spread out on the way to a detector. Below, a histogram of their speeds fills up to match Maxwell's curve",
+    "oven": "oven",
+    "disc": "disc",
+    "detector": "detector",
+    "caught": "molecules caught",
+    "peak": "peak of Maxwell's curve",
+    "temperature": "Oven",
+    "discRate": "Disc",
+    "turnsPerSecond": "{value} turns/s",
+    "guide": {
+      "items": {
+        "caught": {
+          "label": "Molecules caught",
+          "text": "How many have reached the detector. The bars sort them by speed."
+        },
+        "peak": {
+          "label": "Peak of Maxwell's curve",
+          "text": "The most probable speed the theory gives for nitrogen at the oven's temperature."
+        },
+        "temperature": {
+          "label": "Oven",
+          "text": "A hotter oven sends out faster molecules. Changing it starts a clean film."
+        },
+        "disc": {
+          "label": "Disc",
+          "text": "The slot lets one burst through per turn. A faster disc fills the histogram sooner and does not change its shape."
+        }
+      },
+      "formulas": {
+        "flight": "Every molecule in a burst covers the same distance L, so its arrival time gives its speed.",
+        "density": "Maxwell's prediction: the amber curve."
+      },
+      "try": {
+        "1": "Press Replay and watch the first bursts. Ragged bars settle onto the curve as the count grows.",
+        "2": "Set the oven to 200 K, then to 1200 K. The peak moves to a higher speed and the bars spread out.",
+        "3": "Change the disc speed only. The bars arrive sooner or later, in the same places."
+      },
+      "limits": "The flight is slowed down about a thousand times, and each dot stands for many molecules. A real beam holds extra fast molecules, because they leave the oven more often; here that is already corrected for."
+    }
   }
 }

@@ -100,6 +100,8 @@ The reference for an animated scene is `components/physics/free-fall-scene.tsx` 
 
     **How the full view looks is a standard of its own: [`docs/figure-full-view.md`](../../../docs/figure-full-view.md).** In short: the canvas goes in `<SceneStage>`, the playback bar and readouts in `<ScenePanel>` (cards in full view, plain blocks inline); every pixel size is multiplied by `tokens.scale` so text and objects grow on large screens; and readouts, sliders and the canvas (`useSceneHover`) carry the guide's keys so pointing at one side marks the other.
 
+    The caption is one string, `FIG.01 — short title. Explanation…`. The article shows the number and title only; the full view shows the title and the explanation above the figure (`lib/content/figure-caption.ts`). Keep the first sentence short enough to be a title.
+
 13. **Text is translated.** Visible strings and the canvas `aria-label` come from `useTranslations("scenes.<sceneName>")` (`messages/<locale>/scenes.json`). The canvas gets `role="img"`.
 
 Conversion checklist for an existing scene:

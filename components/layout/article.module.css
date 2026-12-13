@@ -5,8 +5,9 @@
    The article's children are grid items. The breadcrumb and the header mark
    themselves with `data-article-slot`, which places them in rows 1 and 2
    across both columns; everything else flows down the first column from row
-   3, beside the aside. A page without a breadcrumb or header just leaves those
-   rows empty (they are zero high, and the grid has no row gap). */
+   3, beside the aside. Without a breadcrumb everything moves up one row:
+   an empty first row would be filled by the first block after the header,
+   which would then show above it. */
 
 .grid {
   display: grid;
@@ -27,6 +28,10 @@
 .grid > [data-article-slot="header"] {
   grid-column: 1 / -1;
   grid-row: 2;
+}
+
+.grid:not(:has(> [data-article-slot="breadcrumb"])) > [data-article-slot="header"] {
+  grid-row: 1;
 }
 
 /* The column under the header: inset so prose lines up with the header
@@ -63,6 +68,10 @@
     grid-column: 2;
     grid-row: 3 / span 120;
     padding-inline: 0;
+  }
+
+  .grid:not(:has(> [data-article-slot="breadcrumb"])) > .aside {
+    grid-row: 2 / span 120;
   }
 }
 

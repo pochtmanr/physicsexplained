@@ -13,9 +13,10 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const legal = (await import(`../messages/${locale}/legal.json`)).default;
   const play = (await import(`../messages/${locale}/play.json`)).default;
   const scenes = (await import(`../messages/${locale}/scenes.json`)).default;
+  const dashboard = (await import(`../messages/${locale}/dashboard.json`)).default;
 
   return {
     locale,
-    messages: { common, home, about, legal, play, scenes },
+    messages: { common, home, about, legal, play, scenes, dashboard },
   };
 });

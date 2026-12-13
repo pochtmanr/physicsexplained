@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { clsx } from "clsx";
 import {
   BookOpen,
+  Dumbbell,
   ChevronDown,
   ChevronRight,
   Gamepad2,
@@ -15,6 +16,7 @@ import {
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { BRANCHES } from "@/lib/content/branches";
+import { useNavSession } from "@/lib/auth/use-nav-session";
 import { useHoverIntent } from "@/lib/hooks/use-hover-intent";
 import { useScrollDirection } from "@/lib/hooks/use-scroll-direction";
 import { recordVisit, useRecentTopics } from "@/lib/nav/recent";
@@ -38,7 +40,7 @@ import { ThemeToggle } from "./theme-toggle";
 import styles from "./nav.module.css";
 
 // Full-height app screens: the pill stays put there.
-const PINNED_ROUTES = /^\/(ask|play)(\/|$)/;
+const PINNED_ROUTES = /^\/(ask|play|dashboard)(\/|$)/;
 
 const PANEL_ID = "nav-panel-branches";
 
@@ -264,9 +266,12 @@ export function NavShell() {
     else setSheetOpen(true);
   };
 
+  const { account, recheck } = useNavSession();
+
   const sections = [
     { href: "/physicists", label: t("physicists"), Icon: User },
     { href: "/dictionary", label: t("dictionary"), Icon: BookOpen },
+    { href: "/train", label: t("train"), Icon: Dumbbell },
     { href: "/play", label: t("play"), Icon: Gamepad2 },
   ] as const;
 
@@ -382,24 +387,32 @@ export function NavShell() {
               <div className="hidden md:block">
                 <ThemeToggle />
               </div>
-              {/* Account and Ask are desktop-only; the sheet carries Ask on phones. */}
+              {/* Desktop-only; the sheet carries both on phones. Exactly one
+                  accent button shows: "Sign in" when signed out, Ask once in. */}
               <div className="hidden min-[900px]:block">
-                <NavAccount open={accountOpen} onOpenChange={onAccountOpenChange} />
+                <NavAccount
+                  open={accountOpen}
+                  onOpenChange={onAccountOpenChange}
+                  account={account}
+                  recheck={recheck}
+                />
               </div>
-              {/* Wrapped, not classed: the button's own inline-flex beats `hidden`. */}
-              <div className="hidden min-[900px]:block">
-                <Link
-                  href="/ask"
-                  className={buttonVariants({
-                    variant: "primary",
-                    size: "sm",
-                    className: "nav-link !rounded-full",
-                  })}
-                >
-                  <Sparkles aria-hidden="true" size={14} strokeWidth={1.5} />
-                  <span>{t("ask")}</span>
-                </Link>
-              </div>
+              {account ? (
+                // Wrapped, not classed: the button's own inline-flex beats `hidden`.
+                <div className="hidden min-[900px]:block">
+                  <Link
+                    href="/ask"
+                    className={buttonVariants({
+                      variant: "primary",
+                      size: "sm",
+                      className: "nav-link !rounded-full",
+                    })}
+                  >
+                    <Sparkles aria-hidden="true" size={14} strokeWidth={1.5} />
+                    <span>{t("ask")}</span>
+                  </Link>
+                </div>
+              ) : null}
               <button
                 type="button"
                 onClick={() => setSheetOpen(true)}
@@ -436,6 +449,7 @@ export function NavShell() {
       </div>
 
       <MobileSheet
+        account={account}
         open={sheetOpen}
         onClose={closeSheet}
         tree={tree}

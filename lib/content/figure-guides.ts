@@ -617,6 +617,70 @@ const FIGURE_GUIDES: Readonly<Record<string, FigureGuide>> = {
     equations: [],
     problems: [],
   },
+  MaxwellBoltzmannScene: {
+    namespace: "maxwellBoltzmann",
+    prose: { before: 1, after: 0 },
+    readouts: [
+      { key: "mostProbable", color: "var(--color-mint)" },
+      { key: "mean", color: "var(--color-amber)" },
+      { key: "rms", color: "var(--color-orange)" },
+      { key: "fast", color: "var(--color-magenta)" },
+    ],
+    controls: [{ key: "temperature" }, { key: "threshold" }],
+    formulas: [
+      {
+        key: "density",
+        tex: "f(v) = 4\\pi \\left(\\dfrac{m}{2\\pi k_B T}\\right)^{3/2} v^2 \\, e^{-mv^2 / 2k_B T}",
+      },
+      { key: "speeds", tex: "v_{\\text{mp}} < \\langle v\\rangle < v_{\\text{rms}}" },
+    ],
+    trySteps: 3,
+    terms: ["maxwell-boltzmann-distribution", "most-probable-speed", "rms-speed", "temperature"],
+    physicists: ["james-clerk-maxwell"],
+    equations: [],
+    problems: [],
+  },
+  BoltzmannFactorScene: {
+    namespace: "boltzmannFactor",
+    prose: { before: 1, after: 0 },
+    readouts: [
+      { key: "t300", color: "var(--color-blue)" },
+      { key: "t600", color: "var(--color-mint)" },
+      { key: "t1200", color: "var(--color-amber)" },
+      { key: "t2400", color: "var(--color-red)" },
+    ],
+    controls: [{ key: "barrier" }],
+    formulas: [
+      { key: "factor", tex: "P(E) \\propto e^{-E / k_B T}" },
+      { key: "log", tex: "\\log_{10} e^{-E / k_B T} = -\\dfrac{E}{k_B T \\ln 10}" },
+    ],
+    trySteps: 3,
+    terms: ["boltzmann-factor", "arrhenius-equation", "boltzmann-constant"],
+    physicists: ["ludwig-boltzmann"],
+    equations: [],
+    problems: [],
+  },
+  SternExperimentScene: {
+    namespace: "sternExperiment",
+    prose: { before: 2, after: 0 },
+    readouts: [
+      { key: "caught", color: "var(--color-cyan)" },
+      { key: "peak", color: "var(--color-amber)" },
+    ],
+    controls: [{ key: "temperature" }, { key: "disc" }],
+    formulas: [
+      { key: "flight", tex: "v = \\dfrac{L}{t}" },
+      {
+        key: "density",
+        tex: "f(v) = 4\\pi \\left(\\dfrac{m}{2\\pi k_B T}\\right)^{3/2} v^2 \\, e^{-mv^2 / 2k_B T}",
+      },
+    ],
+    trySteps: 3,
+    terms: ["maxwell-boltzmann-distribution", "most-probable-speed"],
+    physicists: ["otto-stern", "james-clerk-maxwell"],
+    equations: [],
+    problems: [],
+  },
 };
 
 /** The guide for a scene, by its component name; undefined if it has none. */

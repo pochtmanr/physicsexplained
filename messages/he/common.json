@@ -27,7 +27,12 @@
     "account": "חשבון",
     "billing": "חיוב",
     "signOut": "יציאה",
-    "signingOut": "יוצאים…"
+    "signingOut": "יוצאים…",
+    "train": "תרגול",
+    "dashboard": "האזור האישי",
+    "saved": "שמורים",
+    "myTraining": "התרגול שלי",
+    "yourSpace": "האזור שלי"
   },
   "loading": "טוען…",
   "loadingLabel": "טוען",
@@ -188,7 +193,19 @@
         "Italian-French": "איטלקי-צרפתי",
         "Polish": "פולני",
         "Serbian-American": "סרבי-אמריקני"
-      }
+      },
+      "sectionFormulas": "העבודה בנוסחאות",
+      "sectionElsewhere": "לקריאה נוספת",
+      "topicLink": "להרחבה: {topic}",
+      "enlarge": "הגדלת התמונה: {title}",
+      "close": "סגירה",
+      "modified": "נחתך",
+      "publicDomain": "נחלת הכלל",
+      "imageSource": "מקור התמונה",
+      "wikipedia": "ויקיפדיה (באנגלית)",
+      "wikidata": "ויקינתונים",
+      "sectionTerms": "רעיונות ומכשירים",
+      "termLink": "במילון: {term}"
     }
   },
   "search": {
@@ -233,7 +250,8 @@
       "hard": "קשה",
       "challenge": "אתגר",
       "exam": "מבחן"
-    }
+    },
+    "allTrainings": "כל התרגילים"
   },
   "cookieConsent": {
     "label": "הסכמה לאנליטיקה",
@@ -241,5 +259,11 @@
     "policy": "מדיניות עוגיות",
     "accept": "אישור אנליטיקה",
     "decline": "דחייה"
+  },
+  "save": {
+    "save": "שמירה",
+    "saved": "נשמר",
+    "remove": "הסרה מהשמורים",
+    "error": "השמירה נכשלה. נסו שוב"
   }
 }

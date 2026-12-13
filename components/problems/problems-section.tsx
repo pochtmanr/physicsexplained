@@ -25,9 +25,18 @@ export async function ProblemsSection({ topicSlug, branchSlug, locale }: Props) 
   return (
     <section className="mb-14 md:mb-20">
       <div className={SECTION_TAG}>{t("eyebrow")}</div>
-      <h2 className="mt-3 mb-5 text-2xl leading-[1.15] tracking-tight text-[var(--color-fg-0)] md:mb-6 md:text-3xl">
-        {t("heading")}
-      </h2>
+      <div className="mt-3 mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 md:mb-6">
+        <h2 className="text-2xl leading-[1.15] tracking-tight text-[var(--color-fg-0)] md:text-3xl">
+          {t("heading")}
+        </h2>
+        <Link
+          href={`/${locale}/train`}
+          className="nav-link inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-2)] outline-none transition-colors hover:text-[var(--color-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+        >
+          {t("allTrainings")}
+          <ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" className="rtl:-scale-x-100" />
+        </Link>
+      </div>
       <div className={clsx(surface.tray, "p-2 md:p-3")}>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           {problems.map((problem, i) => {

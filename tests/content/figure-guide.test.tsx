@@ -71,6 +71,13 @@ vi.mock("@/components/content/physicist-link", () => ({
 
 import { FigureGuide } from "@/components/content/figure-guide";
 
+// Figure cards read the path to offer a bookmark; outside a topic page there is none.
+vi.mock("@/i18n/navigation", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({ push: vi.fn() }),
+}));
+
+
 afterEach(() => {
   cleanup();
   missing.length = 0;

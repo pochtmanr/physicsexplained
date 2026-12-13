@@ -6,15 +6,14 @@ import {
   useEffect,
   useState,
 } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ChevronRight, X } from "lucide-react";
-import { ProfileChip } from "@/components/auth/profile-chip";
+import { useLocale, useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
+import { MENU_ITEMS } from "@/components/app-shell/menu-items";
 import { Button, buttonVariants } from "@/components/ui/button";
 import clsx from "clsx";
 import styles from "@/components/sections/surface.module.css";
 import { ConversationRow } from "./conversation-row";
-import { RAIL_PROFILE } from "./conversation-rail";
 
 type Ctx = { open: boolean; setOpen: (v: boolean) => void };
 const MobileChatRailCtx = createContext<Ctx | null>(null);
@@ -34,12 +33,13 @@ export function MobileChatRailProvider({ children }: { children: React.ReactNode
 
 export function MobileChatRailTrigger() {
   const { setOpen } = useMobileChatRail();
+  const t = useTranslations("dashboard.menu");
   return (
     <Button
       variant="icon"
       size="icon-lg"
       onClick={() => setOpen(true)}
-      aria-label="Show chat list"
+      aria-label={t("showChats")}
       className="md:hidden shrink-0"
     >
       <ChevronRight size={16} strokeWidth={2} aria-hidden="true" className="rtl:-scale-x-100" />
@@ -48,24 +48,19 @@ export function MobileChatRailTrigger() {
 }
 
 interface RailProps {
-  locale: string;
-  conversations: Array<{ id: string; title: string | null; updated_at: string; starred: boolean }>;
-  activeId?: string;
-  user: { fullName: string | null; email: string | null; avatarUrl: string | null };
-  planLabel: string;
-  percentUsed: number;
+  conversations: ReadonlyArray<{ id: string; title: string | null; updated_at: string; starred: boolean }>;
 }
 
-export function MobileChatRail({
-  locale,
-  conversations,
-  activeId,
-  user,
-  planLabel,
-  percentUsed,
-}: RailProps) {
+/**
+ * Ask's drawer on a phone: the chat list, and the way out to the rest of the
+ * signed-in area (the tab bar is hidden while in a chat).
+ */
+export function MobileChatRail({ conversations }: RailProps) {
   const { open, setOpen } = useMobileChatRail();
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
+  const locale = useLocale();
+  const t = useTranslations("dashboard.menu");
+  const activeId = /^\/ask\/([^/]+)/.exec(pathname)?.[1];
 
   const close = useCallback(() => setOpen(false), [setOpen]);
 
@@ -109,7 +104,7 @@ export function MobileChatRail({
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Chat history"
+        aria-label={t("chatHistory")}
         className={clsx(
           styles.shell,
           "absolute inset-y-2 start-2 flex w-[82vw] max-w-[320px] flex-col overflow-hidden p-2",
@@ -120,7 +115,7 @@ export function MobileChatRail({
       >
         <div className="flex h-11 shrink-0 items-center gap-2 px-1">
           <Link
-            href={`/${locale}/ask`}
+            href="/ask"
             onClick={close}
             className={buttonVariants({
               variant: "primary",
@@ -129,13 +124,13 @@ export function MobileChatRail({
             })}
           >
             <PlusIcon size={14} />
-            <span>New Chat</span>
+            <span>{t("newChat")}</span>
           </Link>
           <Button
             variant="icon"
             size="icon-lg"
             onClick={close}
-            aria-label="Close chat list"
+            aria-label={t("closeChats")}
             className="shrink-0"
           >
             <X size={14} strokeWidth={1.75} aria-hidden="true" />
@@ -145,7 +140,7 @@ export function MobileChatRail({
         <ul className="mt-2 flex flex-1 flex-col gap-1 overflow-y-auto px-0.5 py-1">
           {conversations.length === 0 && (
             <li className="px-3 py-3 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
-              No chats yet
+              {t("noChats")}
             </li>
           )}
           {conversations.map((c) => (
@@ -155,13 +150,25 @@ export function MobileChatRail({
           ))}
         </ul>
 
-        <div className={clsx(RAIL_PROFILE, "mt-2")}>
-          <ProfileChip
-            user={user}
-            planLabel={planLabel}
-            percentUsed={percentUsed}
-          />
-        </div>
+        <nav
+          aria-label={t("label")}
+          className="mt-2 grid shrink-0 grid-cols-4 gap-1 rounded-[var(--radius-tile)] bg-[var(--color-surface-2)] p-1"
+        >
+          {MENU_ITEMS.filter((item) => item.tab && item.id !== "ask").map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                onClick={close}
+                className="nav-link flex h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-[calc(var(--radius-tile)-4px)] font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-2)] outline-none transition-colors hover:text-[var(--color-fg-0)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-cyan)]"
+              >
+                <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
+                <span className="max-w-full truncate px-1">{t(item.id)}</span>
+              </Link>
+            );
+          })}
+        </nav>
       </aside>
     </div>
   );

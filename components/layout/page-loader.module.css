@@ -1,6 +1,5 @@
-/* Page loader: a phosphor-dot atom inside a ring, with an oscilloscope trace
-   under it. Pure CSS/SVG. The whole thing fades in after a short delay so a
-   fast navigation never flashes it. Tokens are in app/globals.css. */
+/* Page loader: a line-drawn atom in one colour. Pure CSS/SVG. It fades in
+   after a short delay so a fast navigation never flashes it. */
 
 .root {
   display: grid;
@@ -9,7 +8,7 @@
   min-height: calc(100dvh - var(--nav-h));
   padding: 2rem 1rem;
   opacity: 0;
-  animation: loader-in 480ms var(--ease-emphasized) 150ms forwards;
+  animation: loader-in 320ms var(--ease-emphasized) 150ms forwards;
 }
 
 /* Fill the parent instead of the viewport (for a nested boundary). */
@@ -22,303 +21,61 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.25rem;
 }
 
-/* ── The ring ─────────────────────────────────────────────────────────── */
-
-.stage {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  width: 13.5rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
-  background:
-    radial-gradient(
-      circle at 50% 50%,
-      color-mix(in srgb, var(--color-cyan) 12%, var(--color-surface-2)) 0%,
-      var(--color-surface-2) 62%
-    );
-  box-shadow:
-    inset 0 0 0 6px color-mix(in srgb, var(--color-surface-1) 70%, transparent),
-    inset 0 0 40px -12px color-mix(in srgb, var(--color-cyan) 35%, transparent),
-    0 24px 60px -32px color-mix(in srgb, var(--color-cyan) 55%, transparent);
-}
-
-/* Phosphor-screen dot grid, fading out toward the rim. */
-.stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background-image: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--color-fg-3) 40%, transparent) 0.7px,
-    transparent 1.2px
-  );
-  background-size: 11px 11px;
-  background-position: center;
-  -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 68%);
-  mask-image: radial-gradient(circle, #000 20%, transparent 68%);
-}
-
-/* A bright arc sweeping around the rim. */
-.stage::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg 250deg,
-    color-mix(in srgb, var(--color-cyan) 70%, transparent) 345deg,
-    var(--color-cyan) 360deg
-  );
-  -webkit-mask-image: radial-gradient(
-    farthest-side,
-    transparent calc(100% - 2px),
-    #000 calc(100% - 1.5px)
-  );
-  mask-image: radial-gradient(
-    farthest-side,
-    transparent calc(100% - 2px),
-    #000 calc(100% - 1.5px)
-  );
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-cyan) 70%, transparent));
-  animation: spin 3.2s linear infinite;
-}
-
-/* ── The atom ─────────────────────────────────────────────────────────── */
-
+/* Everything in the drawing takes this one colour. */
 .atom {
-  width: 78%;
-  height: 78%;
-  overflow: visible;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--color-cyan) 45%, transparent));
-  animation: spin 36s linear infinite;
+  width: 6rem;
+  height: 6rem;
+  color: var(--color-cyan);
 }
 
-.orbitRing {
+.orbit {
   fill: none;
-  stroke: var(--color-cyan);
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-dasharray: 0.01 5.2;
-  opacity: 0.38;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  opacity: 0.35;
 }
 
+/* A round-capped dash of no length is a dot; moving the dash offset carries
+   it along the orbit. */
 .electron {
   fill: none;
-  stroke: var(--color-cyan);
+  stroke: currentColor;
+  stroke-width: 13;
   stroke-linecap: round;
   stroke-dasharray: 0.001 99.999;
   animation: orbit var(--dur) linear infinite;
   animation-delay: var(--delay);
 }
 
-.electronMagenta {
-  stroke: var(--color-magenta);
-}
-
-/* The white-hot core riding on the head of each electron. */
-.core {
-  stroke: var(--color-fg-0);
-}
-
-.halo {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: breathe 2.4s ease-in-out infinite;
-}
-
 .nucleus {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: breathe 2.4s ease-in-out infinite;
-}
-
-.nucleonCyan {
-  fill: var(--color-cyan);
-}
-
-.nucleonMagenta {
-  fill: var(--color-magenta);
-}
-
-/* ── The label ────────────────────────────────────────────────────────── */
-
-.readout {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.scope {
-  width: 8.5rem;
-  height: 1.25rem;
-  overflow: visible;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-}
-
-/* The trace runs in the reading direction. */
-:global([dir="rtl"]) .scope {
-  transform: scaleX(-1);
-}
-
-.scopeBase {
-  fill: none;
-  stroke: var(--color-fg-4);
-  stroke-width: 1;
-}
-
-.scopeTrace {
-  fill: none;
-  stroke: var(--color-cyan);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-dasharray: 22 200;
-  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--color-cyan) 80%, transparent));
-  animation: sweep 1.8s var(--ease-standard) infinite;
+  fill: currentColor;
 }
 
 .label {
-  display: inline-flex;
-  align-items: baseline;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.875rem;
   line-height: 1;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
   color: var(--color-fg-2);
 }
 
-.ellipsis {
-  display: inline-flex;
-  margin-inline-start: 0.1em;
-  letter-spacing: 0.12em;
-}
-
-.ellipsis span {
-  animation: blink 1.4s ease-in-out infinite;
-}
-.ellipsis span:nth-child(2) {
-  animation-delay: 0.2s;
-}
-.ellipsis span:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-/* ── Keyframes ────────────────────────────────────────────────────────── */
-
 @keyframes loader-in {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
   to {
     opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
   }
 }
 
 @keyframes orbit {
-  from {
-    stroke-dashoffset: 0;
-  }
   to {
     stroke-dashoffset: -100;
   }
 }
 
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.85;
-  }
-  50% {
-    transform: scale(1.14);
-    opacity: 1;
-  }
-}
-
-@keyframes sweep {
-  from {
-    stroke-dashoffset: 22;
-  }
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 0.2;
-  }
-  40% {
-    opacity: 1;
-  }
-}
-
-@keyframes calm {
-  0%,
-  100% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* Reduced motion: a still atom with its electrons parked on their orbits and a
-   slow glow on the nucleus. No travel, no spin, no sweep. */
+/* Reduced motion: a still atom with its electrons parked on their orbits. */
 @media (prefers-reduced-motion: reduce) {
-  .root {
-    animation-name: loader-in-still;
-  }
-  .atom,
-  .stage::after,
-  .halo,
-  .ellipsis span {
-    animation: none;
-  }
   .electron {
     animation: none;
     stroke-dashoffset: var(--rest);
-  }
-  .trail,
-  .scopeTrace {
-    display: none;
-  }
-  .nucleus {
-    animation: calm 4s ease-in-out infinite;
-  }
-  .stage::after {
-    opacity: 0.45;
-  }
-  .ellipsis span {
-    opacity: 0.6;
-  }
-}
-
-@keyframes loader-in-still {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }

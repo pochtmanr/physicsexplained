@@ -1,225 +1,263 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
   SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
 import { maxwellBoltzmannSpeed } from "@/lib/physics/thermodynamics/distributions";
 import {
   SPECIES,
-  speciesMass,
-  vMostProbable,
-  vMean,
-  vRms,
   fastFraction,
+  speciesMass,
+  vMean,
+  vMostProbable,
+  vRms,
 } from "@/lib/physics/thermodynamics/maxwell-boltzmann";
+import {
+  PLOT_MARGIN,
+  drawCurve,
+  drawDot,
+  drawMeasure,
+  drawPlotFrame,
+  plotHoverX,
+  plotX,
+  plotY,
+  type Plot,
+} from "./plot";
 
 /**
- * FIG.16a — the Maxwell–Boltzmann speed distribution f(v). Choose a gas and a
- * temperature: the curve shifts right and flattens as you heat it or lighten
- * the molecule. Three speeds are always ordered v_mp < ⟨v⟩ < v_rms (dashed
- * markers). Drag the threshold to shade the high-speed tail — the "fast
- * fraction" that drives escape, evaporation, and reaction rates.
+ * FIG.16a — the Maxwell–Boltzmann speed distribution f(v).
+ *
+ * The axes belong to the gas, not to the temperature: they are sized once for
+ * the whole temperature range. So heating visibly moves the curve right and
+ * flattens it, and a threshold speed stays put while the curve moves past it.
+ * A faint curve at 300 K stays behind for comparison.
  */
 
-export function MaxwellBoltzmannScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const tokens = useSceneTokens();
-  const [tempK, setTempK] = useState(300);
-  const [speciesName, setSpeciesName] = useState("N₂");
-  const [threshFrac, setThreshFrac] = useState(0.55);
+const T_MIN = 100;
+const T_MAX = 1000;
+const T_REFERENCE = 300;
+/** f(v) is a few thousandths per m/s, so the axis counts in 10⁻³ s/m. */
+const UNIT = 1e3;
 
+export function MaxwellBoltzmannScene() {
+  const t = useTranslations("scenes.maxwellBoltzmann");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.5,
+    ratio: 0.52,
     maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 260,
+    minHeight: 270,
+    fullView: "fill",
+  });
+  const [tempK, setTempK] = useState(T_REFERENCE);
+  const [gas, setGas] = useState("N₂");
+  // A share of the speed axis, so it stays on screen when the gas changes.
+  const [threshold, setThreshold] = useState(0.35);
+
+  const u = (n: number) => n * tokens.scale;
+  const m = speciesMass(SPECIES.find((s) => s.name === gas) ?? SPECIES[2]);
+  const density = (v: number, T = tempK) => UNIT * maxwellBoltzmannSpeed(v, T, m);
+  const plot: Plot = {
+    left: u(PLOT_MARGIN.left),
+    top: u(PLOT_MARGIN.top),
+    width: width - u(PLOT_MARGIN.left + PLOT_MARGIN.right),
+    height: height - u(PLOT_MARGIN.top + PLOT_MARGIN.bottom),
+    xMax: 2.6 * vRms(T_MAX, m),
+    yMin: 0,
+    yMax: 1.06 * density(vMostProbable(T_MIN, m), T_MIN),
+  };
+  const vThreshold = threshold * plot.xMax;
+  const speeds = [
+    { key: "mostProbable", v: vMostProbable(tempK, m), color: tokens.mint },
+    { key: "mean", v: vMean(tempK, m), color: tokens.amber },
+    { key: "rms", v: vRms(tempK, m), color: tokens.orange },
+  ];
+
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    if (y < plot.top || y > plot.top + plot.height || x < plot.left) return null;
+    const reach = u(9);
+    if (Math.abs(x - plotX(plot, vThreshold)) < reach) return "threshold";
+    const nearest = speeds
+      .map((s) => ({ key: s.key, d: Math.abs(x - plotX(plot, s.v)) }))
+      .sort((a, b) => a.d - b.d)[0];
+    if (nearest.d < reach) return nearest.key;
+    if (x > plotX(plot, vThreshold)) return "fast";
+    return "temperature";
   });
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = canvas && syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, tempK, speciesName, threshFrac, width, height);
-  }, [tokens, tempK, speciesName, threshFrac, width, height]);
+    const bounds = { width, height };
+    const floor = plot.top + plot.height;
 
-  const species = SPECIES.find((s) => s.name === speciesName) ?? SPECIES[2];
-  const m = speciesMass(species);
-  const vAxisMax = 3.2 * vRms(tempK, m);
-  const vThresh = threshFrac * vAxisMax;
-  const frac = fastFraction(vThresh, tempK, m);
+    drawPlotFrame(ctx, tokens, plot, {
+      bounds,
+      title: "f(v)  (10⁻³ s/m)",
+      xLabel: "v (m/s)",
+    });
+
+    if (tempK !== T_REFERENCE) {
+      ctx.setLineDash([u(3), u(4)]);
+      drawCurve(ctx, plot, (v) => density(v, T_REFERENCE), tokens.axes, u(1.25));
+      ctx.setLineDash([]);
+    }
+
+    // The fast tail: everything to the right of the threshold.
+    const xt = plotX(plot, vThreshold);
+    const tailOn = activeKey === "fast" || activeKey === "threshold";
+    ctx.fillStyle = hexToRgba(tokens.magenta, tailOn ? 0.4 : 0.24);
+    ctx.beginPath();
+    ctx.moveTo(xt, floor);
+    for (let i = 0; i <= 160; i++) {
+      const v = vThreshold + (i / 160) * (plot.xMax - vThreshold);
+      ctx.lineTo(plotX(plot, v), plotY(plot, density(v)));
+    }
+    ctx.lineTo(plot.left + plot.width, floor);
+    ctx.closePath();
+    ctx.fill();
+
+    drawCurve(ctx, plot, density, tokens.cyan, u(activeKey === "temperature" ? 3 : 2));
+
+    // The three speeds: a line from the axis up to the curve, dot on top.
+    // Their names and values are in the readouts, in the same colours.
+    for (const { key, v, color } of speeds) {
+      const on = activeKey === key;
+      const x = plotX(plot, v);
+      const y = plotY(plot, density(v));
+      ctx.strokeStyle = color;
+      ctx.lineWidth = u(on ? 2 : 1.25);
+      ctx.setLineDash([u(4), u(3)]);
+      ctx.beginPath();
+      ctx.moveTo(x, floor);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      drawDot(ctx, x, y, u(on ? 5 : 3.5), color);
+    }
+
+    ctx.strokeStyle = tokens.magenta;
+    ctx.lineWidth = u(tailOn ? 2.5 : 1.75);
+    ctx.beginPath();
+    ctx.moveTo(xt, plot.top);
+    ctx.lineTo(xt, floor);
+    ctx.stroke();
+    drawLabel(ctx, "v*", xt + u(6), plot.top + u(9), {
+      bounds,
+      color: tokens.magenta,
+      font: tokens.fontLabel,
+    });
+
+    const v = plotHoverX(plot, pointer);
+    if (v !== null) {
+      drawMeasure(
+        ctx,
+        tokens,
+        plot,
+        {
+          x: v,
+          y: density(v),
+          xText: `${v.toFixed(0)} m/s`,
+          yText: density(v).toFixed(2),
+          color: tokens.cyan,
+        },
+        bounds,
+      );
+    }
+  });
+
+  const speed = (v: number) => `${v.toFixed(0)} m/s`;
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="The Maxwell-Boltzmann speed distribution: probability density versus molecular speed, with dashed markers for the most-probable, mean, and root-mean-square speeds and a shaded high-speed tail above an adjustable threshold."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-40 shrink-0">T: {tempK.toFixed(0)} K</span>
-        <input
-          type="range"
-          min={80}
-          max={1500}
-          step={10}
-          value={tempK}
-          onChange={(e) => setTempK(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-cyan)" }}
-        />
-      </div>
-      <div className="mt-2 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-40 shrink-0">
-          v* {vThresh.toFixed(0)} m/s · {(frac * 100).toFixed(1)}% faster
-        </span>
-        <input
-          type="range"
-          min={0.05}
-          max={0.95}
-          step={0.01}
-          value={threshFrac}
-          onChange={(e) => setThreshFrac(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-magenta)" }}
-        />
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2 font-mono text-xs">
-        {SPECIES.map((s) => {
-          const active = s.name === speciesName;
-          return (
-            <button
-              key={s.name}
-              type="button"
-              onClick={() => setSpeciesName(s.name)}
-              className="cursor-pointer rounded-sm border px-2 py-0.5"
-              style={{
-                borderColor: active ? "var(--color-cyan)" : "var(--color-fg-4)",
-                color: active ? "var(--color-cyan)" : "var(--color-fg-3)",
-              }}
-            >
-              {s.name}
-            </button>
-          );
-        })}
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              {
+                label: t("mostProbable"),
+                value: speed(speeds[0].v),
+                color: "var(--color-mint)",
+                guideKey: "mostProbable",
+              },
+              {
+                label: t("mean"),
+                value: speed(speeds[1].v),
+                color: "var(--color-amber)",
+                guideKey: "mean",
+              },
+              {
+                label: t("rms"),
+                value: speed(speeds[2].v),
+                color: "var(--color-orange)",
+                guideKey: "rms",
+              },
+              {
+                label: t("fast"),
+                value: `${(fastFraction(vThreshold, tempK, m) * 100).toFixed(1)} %`,
+                color: "var(--color-magenta)",
+                guideKey: "fast",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("temperature")}
+            guideKey="temperature"
+            value={tempK}
+            min={T_MIN}
+            max={T_MAX}
+            step={10}
+            onChange={setTempK}
+            display={`${tempK} K`}
+          />
+          <SceneSlider
+            label={t("threshold")}
+            guideKey="threshold"
+            value={threshold}
+            min={0.02}
+            max={0.98}
+            step={0.01}
+            onChange={setThreshold}
+            display={speed(vThreshold)}
+          />
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("gas")}>
+            {SPECIES.map((s) => (
+              <Button key={s.name} active={s.name === gas} onClick={() => setGas(s.name)}>
+                {/* Chemical symbols: "He", never "HE". */}
+                <span className="normal-case">{s.name}</span>
+              </Button>
+            ))}
+          </div>
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  tempK: number,
-  speciesName: string,
-  threshFrac: number,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-  drawSectionTitle(ctx, 30, 8, `f(v) · ${speciesName} · ${tempK.toFixed(0)} K`, tokens.textMute);
-
-  const species = SPECIES.find((s) => s.name === speciesName) ?? SPECIES[2];
-  const m = speciesMass(species);
-
-  const padL = 30;
-  const padR = 14;
-  const padT = 26;
-  const padB = 26;
-  const gx0 = padL;
-  const gx1 = W - padR;
-  const gy0 = padT;
-  const gy1 = H - padB;
-
-  const vAxisMax = 3.2 * vRms(tempK, m);
-  const xOf = (v: number) => gx0 + (v / vAxisMax) * (gx1 - gx0);
-
-  // sample the curve, find its max for y-scaling
-  const N = 220;
-  const pts: { v: number; f: number }[] = [];
-  let fMax = 0;
-  for (let i = 0; i <= N; i++) {
-    const v = (i / N) * vAxisMax;
-    const f = maxwellBoltzmannSpeed(v, tempK, m);
-    if (f > fMax) fMax = f;
-    pts.push({ v, f });
-  }
-  const yOf = (f: number) => gy1 - (f / (fMax * 1.1)) * (gy1 - gy0);
-
-  // axes
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(gx0, gy0);
-  ctx.lineTo(gx0, gy1);
-  ctx.lineTo(gx1, gy1);
-  ctx.stroke();
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "top";
-  ctx.fillText("speed v (m/s) →", gx1, gy1 + 8);
-
-  // shaded fast tail above threshold
-  const vThresh = threshFrac * vAxisMax;
-  ctx.fillStyle = hexToRgba(tokens.magenta, 0.22);
-  ctx.beginPath();
-  ctx.moveTo(xOf(vThresh), gy1);
-  for (const p of pts) {
-    if (p.v >= vThresh) ctx.lineTo(xOf(p.v), yOf(p.f));
-  }
-  ctx.lineTo(xOf(vAxisMax), gy1);
-  ctx.closePath();
-  ctx.fill();
-
-  // the curve
-  ctx.strokeStyle = tokens.cyan;
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  pts.forEach((p, i) => {
-    const x = xOf(p.v);
-    const y = yOf(p.f);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-  ctx.stroke();
-
-  // characteristic-speed markers
-  const marks: [number, string, string][] = [
-    [vMostProbable(tempK, m), "v_mp", tokens.mint],
-    [vMean(tempK, m), "⟨v⟩", tokens.amber],
-    [vRms(tempK, m), "v_rms", tokens.orange],
-  ];
-  ctx.textAlign = "center";
-  for (const [v, label, color] of marks) {
-    ctx.strokeStyle = hexToRgba(color, 0.8);
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    ctx.moveTo(xOf(v), gy0);
-    ctx.lineTo(xOf(v), gy1);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = color;
-    ctx.fillText(label, xOf(v), gy0 - 2);
-  }
-
-  // threshold line
-  ctx.strokeStyle = tokens.magenta;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(xOf(vThresh), gy0);
-  ctx.lineTo(xOf(vThresh), gy1);
-  ctx.stroke();
 }

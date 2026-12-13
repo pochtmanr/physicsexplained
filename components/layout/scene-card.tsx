@@ -11,7 +11,11 @@ import {
 import { useTranslations } from "next-intl";
 import { BookOpenText, Maximize2 } from "lucide-react";
 import surface from "@/components/sections/surface.module.css";
+import { splitCaption } from "@/lib/content/figure-caption";
 import { FigurePopup } from "@/components/layout/figure-popup";
+import { SaveButton } from "@/components/saved/save-button";
+import { usePathname } from "@/i18n/navigation";
+import { figureAnchor, figureIdFromTag, figureKey } from "@/lib/saved/keys";
 import { Reveal } from "@/components/layout/reveal";
 import { FigureLinkProvider } from "@/components/physics/_shared/figure-link";
 import {
@@ -21,7 +25,10 @@ import {
 } from "@/components/physics/_shared/scene-tokens";
 
 export interface SceneCardProps {
-  /** "FIG.01 — the pendulum" style caption */
+  /**
+   * "FIG.01 — the pendulum. How it works…" style caption. The card shows the
+   * number and title; the rest is for the full view.
+   */
   caption?: string;
   /** Scene content (usually a canvas or JSXGraph container) */
   children: ReactNode;
@@ -69,7 +76,12 @@ export function SceneCard({
 }: SceneCardProps) {
   const t = useTranslations("scenes.card");
   const tGuide = useTranslations("scenes.guide");
+  const { tag, title } = splitCaption(caption ?? "");
   const hasGuide = expandable && Boolean(guide);
+  const pathname = usePathname();
+  // Numbered figures on a topic page can be saved and linked to.
+  const figureId = figureIdFromTag(tag);
+  const saveKey = expandable ? figureKey(pathname ?? "", tag) : null;
   const [expanded, setExpanded] = useState(false);
   const [initialGuide, setInitialGuide] = useState<"auto" | "open">("auto");
   /** The button that opened the popup: focus goes back to it on close. */
@@ -133,7 +145,12 @@ export function SceneCard({
     // The hover link between figure and guide exists only where both show.
     <FigureLinkProvider enabled={expanded && hasGuide}>
     <figure
-      className={clsx(surface.card, "relative mx-auto my-10 p-1.5 md:my-12 md:p-2", className)}
+      id={figureId ? figureAnchor(figureId) : undefined}
+      className={clsx(
+        surface.card,
+        "relative mx-auto my-10 scroll-mt-[calc(var(--nav-h)+1rem)] p-1.5 md:my-12 md:p-2",
+        className,
+      )}
     >
       {/* The caption row also reserves room for the buttons, so they never
           sit on top of the figure itself. */}
@@ -141,10 +158,14 @@ export function SceneCard({
         <figcaption
           className={clsx(
             "mb-1.5 flex min-h-8 items-center ps-2.5 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)] md:mb-2",
-            expandable && (hasGuide ? "pe-36" : "pe-11"),
+            expandable &&
+              (saveKey
+                ? hasGuide ? "pe-[7.5rem] sm:pe-[11.5rem]" : "pe-20"
+                : hasGuide ? "pe-20 sm:pe-36" : "pe-11"),
           )}
         >
-          {caption}
+          {/* Three lines at most; nothing is lost, the full view has it all. */}
+          <span className="line-clamp-3">{[tag, title].filter(Boolean).join(" — ")}</span>
         </figcaption>
       ) : (
         expandable && <div className="mb-1.5 h-8 md:mb-2" aria-hidden="true" />
@@ -157,11 +178,18 @@ export function SceneCard({
           title={tGuide("open")}
           // Labelled, unlike the expand icon: this is the way into the
           // explanation, and a bare book glyph reads as decoration.
-          className="absolute end-11 top-1.5 inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] px-3 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-1)] outline-none transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:border-[var(--color-cyan-dim)] hover:text-[var(--color-fg-0)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 motion-reduce:transition-none md:end-12 md:top-2"
+          className={clsx(
+            saveKey ? "end-[5.125rem] md:end-[5.5rem]" : "end-11 md:end-12",
+            "absolute top-1.5 inline-flex h-8 min-w-8 items-center justify-center gap-1.5 rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] font-mono sm:px-3 text-[11px] uppercase tracking-wider text-[var(--color-fg-1)] outline-none transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:border-[var(--color-cyan-dim)] hover:text-[var(--color-fg-0)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 motion-reduce:transition-none md:top-2",
+          )}
         >
           <BookOpenText size={14} strokeWidth={1.6} aria-hidden="true" />
-          {tGuide("title")}
+          {/* On a phone the title needs the room more than the word does. */}
+          <span className="hidden sm:inline">{tGuide("title")}</span>
         </button>
+      )}
+      {saveKey && (
+        <SaveButton itemKey={saveKey} className="!absolute end-11 top-1.5 md:end-12 md:top-2" />
       )}
       {expandable && (
         <button
@@ -202,6 +230,7 @@ export function SceneCard({
           guide={guide}
           initialGuide={initialGuide}
           scale={scale}
+          saveKey={saveKey}
         />
       )}
     </figure>

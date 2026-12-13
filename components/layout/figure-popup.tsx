@@ -3,10 +3,15 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode 
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { BookOpenText, X } from "lucide-react";
+import { splitCaption } from "@/lib/content/figure-caption";
+import { SaveButton } from "@/components/saved/save-button";
 import { figureTextScale } from "@/components/physics/_shared/scene-tokens";
 
 export interface FigurePopupProps {
-  /** "FIG.01 — the pendulum" style caption, shown in the popup header */
+  /**
+   * "FIG.01 — the pendulum. How it works…" style caption: the number goes in
+   * the header bar, the title and the whole text above the figure.
+   */
   caption?: string;
   /** Close the popup */
   onClose: () => void;
@@ -34,6 +39,8 @@ export interface FigurePopupProps {
    * and the guide follow the damped `figureTextScale`. Default 1.
    */
   scale?: number;
+  /** Saved-item key of this figure; adds a bookmark to the header bar. */
+  saveKey?: string | null;
 }
 
 /**
@@ -73,6 +80,12 @@ function writeGuidePreference(open: boolean) {
   }
 }
 
+/**
+ * The most of the screen the text above a figure may take from it. Past this
+ * the figure keeps its size and the view scrolls.
+ */
+const INTRO_MAX_SHARE = 0.35;
+
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -91,6 +104,7 @@ export function FigurePopup({
   guide,
   initialGuide = "auto",
   scale = 1,
+  saveKey,
 }: FigurePopupProps) {
   const t = useTranslations("scenes.card");
   const tGuide = useTranslations("scenes.guide");
@@ -102,6 +116,8 @@ export function FigurePopup({
   const [guideBeside, setGuideBeside] = useState(true);
   const panelRef = useRef<HTMLDivElement>(null);
   const areaRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const { tag, title, text } = splitCaption(caption ?? "");
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -183,11 +199,15 @@ export function FigurePopup({
     const report = () => {
       const style = getComputedStyle(area);
       const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-      onAvailableHeight(Math.max(0, area.clientHeight - padding));
+      const height = area.clientHeight - padding;
+      const intro = Math.min(introRef.current?.offsetHeight ?? 0, height * INTRO_MAX_SHARE);
+      onAvailableHeight(Math.max(0, height - intro));
     };
     report();
     const ro = new ResizeObserver(report);
     ro.observe(area);
+    // The text above the figure gets taller when its column gets narrower.
+    if (introRef.current) ro.observe(introRef.current);
     return () => ro.disconnect();
   }, [mounted, onAvailableHeight]);
 
@@ -235,12 +255,8 @@ export function FigurePopup({
         className={`figure-popup-panel popup-panel-enter relative flex h-dvh w-screen flex-col lg:h-[92dvh] lg:w-[96vw] lg:max-w-[1960px] border-[var(--color-fg-4)] bg-[var(--color-bg-1)] shadow-2xl lg:rounded-[var(--radius-shell)] lg:border`}
       >
         <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-fg-4)] px-4 py-3 lg:px-6">
-          {/* One line: a long caption must not take height from the figure. */}
-          <span
-            title={caption}
-            className="min-w-0 flex-1 truncate font-mono text-xs uppercase tracking-wider text-[var(--color-fg-2)]"
-          >
-            {caption}
+          <span className="min-w-0 flex-1 truncate font-mono text-xs uppercase tracking-wider text-[var(--color-fg-2)]">
+            {tag || t("figure")}
           </span>
           {guide ? (
             <button
@@ -263,6 +279,7 @@ export function FigurePopup({
               <span className="hidden min-[480px]:inline">{tGuide("title")}</span>
             </button>
           ) : null}
+          {saveKey ? <SaveButton itemKey={saveKey} className="-my-1.5" /> : null}
           <button
             ref={closeRef}
             type="button"
@@ -280,9 +297,25 @@ export function FigurePopup({
             // Same inset as the guide column, so the cards on both sides line up.
             className="min-h-0 min-w-0 flex-1 overflow-auto p-3 [scrollbar-width:thin]"
           >
-            {/* `min-h-full` + the host's `m-auto`: a figure that fits is centred,
+            <div className="flex min-h-full flex-col">
+            {title ? (
+              // Offset height includes the bottom padding, so the gap to the
+              // figure is part of what is reported as taken.
+              <div ref={introRef} className="shrink-0 px-1 pb-3">
+                <h2 className="text-base font-medium leading-snug text-[var(--color-fg-0)]">
+                  {title}
+                </h2>
+                {text ? (
+                  <p className="mt-1 max-w-[80ch] text-sm leading-relaxed text-[var(--color-fg-2)]">
+                    {text}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+            {/* `flex-1` + the host's `m-auto`: a figure that fits is centred,
                 one that does not scrolls from its top instead of being cut off. */}
-            <div ref={slotRef} className="flex min-h-full w-full" />
+            <div ref={slotRef} className="flex w-full flex-1" />
+            </div>
             {/* Stacked: the guide's cards follow the figure's in one scroll,
                 so the figure keeps the whole screen until the reader scrolls. */}
             {guideBeside ? null : guidePanel}

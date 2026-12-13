@@ -10,11 +10,13 @@ const EXPECTED_DISALLOWS = [
   "/sandbox",
   "/billing",
   "/ask",
+  "/dashboard",
   "/he/sign-in",
   "/he/account",
   "/he/sandbox",
   "/he/billing",
   "/he/ask",
+  "/he/dashboard",
 ];
 
 describe("robots.txt", () => {

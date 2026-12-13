@@ -1,0 +1,184 @@
+{
+  "menu": {
+    "label": "Your space",
+    "home": "Home",
+    "saved": "Saved",
+    "train": "Train",
+    "ask": "Ask",
+    "account": "Account",
+    "billing": "Billing",
+    "chats": "Chats",
+    "newChat": "New chat",
+    "noChats": "No chats yet",
+    "planUsage": "{plan} · {percent}% used",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
+    "showChats": "Show chat list",
+    "closeChats": "Close chat list",
+    "chatHistory": "Chat history"
+  },
+  "home": {
+    "tag": "Your space",
+    "greeting": "Welcome back, {name}",
+    "greetingPlain": "Welcome back",
+    "intro": "Everything you saved, the problems you are working through and your questions, in one place.",
+    "askCta": "Ask a question",
+    "browseCta": "Browse branches",
+    "seeAll": "See all",
+    "stats": {
+      "saved": "Saved",
+      "savedNote": "{count, plural, =0 {Nothing saved yet} one {item in your library} other {items in your library}}",
+      "train": "Training",
+      "trainNote": "{left, plural, =0 {Every problem solved} one {# problem left} other {# problems left}}",
+      "ask": "Ask allowance used",
+      "askNote": "{plan} plan, this month"
+    },
+    "reading": {
+      "title": "Continue reading",
+      "emptyTitle": "Nothing opened yet",
+      "emptyText": "Topics you read on this device show up here, so you can pick up where you stopped.",
+      "browse": "Browse branches"
+    },
+    "saved": {
+      "title": "Recently saved",
+      "emptyTitle": "Your library is empty",
+      "emptyText": "Press the bookmark on any article, dictionary term or figure to keep it here."
+    },
+    "train": {
+      "title": "Next up in training",
+      "doneTitle": "All solved",
+      "doneText": "You have solved every practice problem on the site. More are on the way."
+    },
+    "chats": {
+      "title": "Ask",
+      "new": "New chat",
+      "untitled": "Untitled chat",
+      "emptyTitle": "No questions yet",
+      "emptyText": "Ask anything about physics and get an answer with figures from the site."
+    }
+  },
+  "saved": {
+    "tag": "Library",
+    "title": "Saved",
+    "intro": "Articles, terms, figures and problems you bookmarked. Topics you save in the iPhone app appear here too.",
+    "kind": {
+      "topic": "Article",
+      "dictionary": "Term",
+      "figure": "Figure",
+      "equation": "Equation",
+      "physicist": "Physicist",
+      "problem": "Problem"
+    },
+    "kindPlural": {
+      "topic": "Articles",
+      "dictionary": "Terms",
+      "figure": "Figures",
+      "equation": "Equations",
+      "physicist": "Physicists",
+      "problem": "Problems"
+    },
+    "all": "All",
+    "filterLabel": "Filter by type",
+    "search": "Search saved",
+    "savedOn": "Saved {date}",
+    "remove": "Remove {title} from saved",
+    "removeShort": "Remove from saved",
+    "removed": "Removed: {title}",
+    "undo": "Undo",
+    "removeFailed": "That did not go through. Check your connection and try again.",
+    "noMatch": "Nothing saved matches this.",
+    "empty": {
+      "title": "Nothing saved yet",
+      "text": "Press the bookmark on an article, a dictionary term or a figure and it will be waiting for you here.",
+      "browse": "Browse branches",
+      "dictionary": "Open the dictionary"
+    }
+  },
+  "train": {
+    "tag": "Practice",
+    "title": "Train",
+    "intro": "Every practice problem on the site, by topic. Solved problems are ticked off as you go.",
+    "filterLabel": "Filter by difficulty",
+    "all": "All",
+    "progress": "{done} / {total} solved",
+    "hideSolved": "Hide solved",
+    "solved": "Solved",
+    "noMatch": "No problems match this filter."
+  },
+  "trainPage": {
+    "metaTitle": "Physics practice problems",
+    "metaDescription": "Step-by-step physics practice problems, from easy to exam level, with every step checked as you go.",
+    "eyebrow": "§ TRAIN",
+    "title": "Practice problems",
+    "intro": "Work through a problem one step at a time. Each step is checked as you enter it, and a wrong step gets an explanation instead of just a red mark.",
+    "stats": "{count} problems · {topics} topics"
+  },
+  "account": {
+    "tag": "Account",
+    "title": "Your account",
+    "intro": "Your profile, your usage and the controls for your data.",
+    "usage": "Usage",
+    "plan": "Plan:",
+    "upgrade": "Upgrade plan",
+    "manage": "Manage subscription",
+    "info": "Info",
+    "userId": "User ID",
+    "provider": "Signed in with",
+    "joined": "Joined",
+    "session": "Session",
+    "sessionText": "Sign out of this browser.",
+    "danger": "Delete data",
+    "deleteChats": "Delete all chats",
+    "deleteChatsText": "This permanently removes every conversation and message. This cannot be undone.",
+    "deleteAccount": "Delete account",
+    "deleteAccountText": "This cancels your subscription, deletes all chats and data, and removes your account. This cannot be undone."
+  },
+  "billing": {
+    "tag": "Billing",
+    "title": "Plan and payments",
+    "intro": "Your Physics.Ask plan, what you have used this month and your receipts.",
+    "noData": "No billing data.",
+    "checkoutFailed": "Checkout failed",
+    "paymentError": "Payment error",
+    "cancelFailed": "Cancel failed ({status})",
+    "currentPlan": "Current plan",
+    "status": {
+      "active": "Active",
+      "past_due": "Past due",
+      "canceled": "Canceled"
+    },
+    "free": "Free",
+    "perMonth": "{price}/mo",
+    "nextCharge": "Next charge:",
+    "accessUntil": "Access until",
+    "apple": "Managed via Apple. Manage this subscription on your iPhone (Settings → your name → Subscriptions).",
+    "changePlan": "Change plan",
+    "cancelling": "Cancelling…",
+    "cancel": "Cancel subscription",
+    "payments": "Payments"
+  },
+  "signIn": {
+    "tag": "Sign in · Physics.explained",
+    "titleLead": "Your own",
+    "titleAccent": "physics shelf",
+    "intro": "Sign in to keep what you find, track the problems you solve and ask your own questions.",
+    "google": "Continue with Google",
+    "connecting": "Connecting…",
+    "legal": "By continuing you agree to the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>.",
+    "perksTitle": "With an account",
+    "perks": {
+      "save": {
+        "title": "Save what matters",
+        "text": "Bookmark articles, dictionary terms and figures, and find them again in one place."
+      },
+      "train": {
+        "title": "Track your training",
+        "text": "See which practice problems you have solved and what to try next."
+      },
+      "ask": {
+        "title": "Ask Physics.Ask",
+        "text": "Put your own question and get an answer with figures from the site. Three questions a month are free."
+      }
+    }
+  }
+}

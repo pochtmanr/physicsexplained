@@ -1,0 +1,46 @@
+/**
+ * The site's own portraits, in the "images" storage bucket under physicists/:
+ * file, width, height, and the centre of the face in percent.
+ */
+export const ORIGINAL_PORTRAITS: Readonly<
+  Record<string, readonly [file: string, width: number, height: number, focusX: number, focusY: number]>
+> = {
+  "adrien-marie-legendre": ["adrien-marie-legendre.avif", 250, 336, 45, 20],
+  "albert-einstein": ["albert-einstein.webp", 2048, 1420, 48, 40],
+  "archimedes": ["archimedes.avif", 3750, 2500, 38, 35],
+  "christiaan-huygens": ["christiaan-huygens.avif", 1500, 969, 52, 30],
+  "claudius-ptolemy": ["claudius-ptolemy.avif", 1920, 1080, 48, 40],
+  "david-hilbert": ["david-hilbert.avif", 620, 313, 54, 30],
+  "elmer-sperry": ["elmer-sperry.avif", 1000, 793, 38, 22],
+  "emilie-du-chatelet": ["emilie-du-chatelet.webp", 554, 554, 54, 32],
+  "emmy-noether": ["emmy-noether.webp", 1200, 800, 54, 33],
+  "evangelista-torricelli": ["evangelista-torricelli.avif", 1200, 630, 50, 42],
+  "felix-klein": ["felix-klein.webp", 437, 600, 45, 33],
+  "galileo-galilei": ["galileo-galilei.avif", 720, 530, 52, 33],
+  "george-gabriel-stokes": ["george-gabriel-stokes.avif", 1160, 490, 50, 36],
+  "gottfried-wilhelm-leibniz": ["gottfried-wilhelm-leibniz.webp", 656, 468, 50, 36],
+  "guillaume-amontons": ["guillaume-amontons.avif", 530, 502, 54, 26],
+  "henri-poincare": ["henri-poincare.avif", 888, 1260, 48, 28],
+  "henry-cavendish": ["henry-cavendish.avif", 701, 438, 62, 37],
+  "hipparchus": ["hipparchus.avif", 332, 400, 52, 20],
+  "isaac-newton": ["isaac-newton.avif", 786, 496, 51, 40],
+  "jacob-steiner": ["jacob-steiner.avif", 500, 704, 56, 37],
+  "james-prescott-joule": ["james-prescott-joule.webp", 706, 434, 51, 32],
+  "james-watt": ["james-watt.webp", 1500, 844, 53, 42],
+  "johannes-kepler": ["johannes-kepler.avif", 1920, 1080, 52, 40],
+  "john-wallis": ["john-wallis.avif", 305, 165, 50, 32],
+  "joseph-louis-lagrange": ["joseph-louis-lagrange.avif", 250, 346, 37, 32],
+  "jules-lissajous": ["jules-lissajous.avif", 450, 281, 46, 40],
+  "leon-foucault": ["leon-foucault.avif", 1500, 972, 53, 36],
+  "leonhard-euler": ["leonhard-euler.avif", 1400, 933, 44, 27],
+  "nicolaus-copernicus": ["nicolaus-copernicus.avif", 1200, 675, 53, 33],
+  "nicole-oresme": ["nicole-oresme.avif", 3787, 3742, 25, 22],
+  "nikola-tesla": ["nikola-tesla.avif", 1914, 2500, 60, 26],
+  "pierre-bouguer": ["pierre-bouguer.avif", 786, 1000, 47, 32],
+  "rene-descartes": ["rene-descartes.avif", 299, 168, 28, 22],
+  "robert-hooke": ["robert-hooke.avif", 1209, 907, 42, 34],
+  "seth-carlo-chandler": ["seth-carlo-chandler.avif", 768, 432, 50, 37],
+  "thomas-young": ["thomas-young.avif", 1200, 1016, 62, 36],
+  "tycho-brahe": ["tycho-brahe.avif", 1200, 573, 49, 36],
+  "urbain-le-verrier": ["urbain-le-verrier.avif", 445, 286, 45, 26],
+};

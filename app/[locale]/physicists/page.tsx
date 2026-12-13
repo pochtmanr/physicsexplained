@@ -12,6 +12,7 @@ import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 import dict from "@/components/dictionary/dictionary.module.css";
 import { PHYSICISTS } from "@/lib/content/physicists";
+import { getPortrait, initials } from "@/lib/content/physicist-portraits";
 import {
   buildCenturyLabel,
   centurySlug,
@@ -45,15 +46,6 @@ interface CenturyBlock {
   slug: string;
   label: string;
   entries: ContentEntry[];
-}
-
-/** Up to two initials for the avatar when a profile has no portrait. */
-function initials(name: string): string {
-  const words = name.split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "";
-  const first = words[0][0] ?? "";
-  const last = words.length > 1 ? (words[words.length - 1][0] ?? "") : "";
-  return (first + last).toUpperCase();
 }
 
 export function generateStaticParams() {
@@ -150,7 +142,7 @@ export default async function PhysicistsIndexPage({
                   const died = typeof e.meta.died === "string" ? e.meta.died : "";
                   const nationality =
                     typeof e.meta.nationality === "string" ? e.meta.nationality : "";
-                  const image = typeof e.meta.image === "string" ? e.meta.image : null;
+                  const portrait = getPortrait(e.slug);
                   return (
                     <li key={e.slug}>
                       <Link
@@ -159,12 +151,13 @@ export default async function PhysicistsIndexPage({
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex min-w-0 items-center gap-3">
-                            {image ? (
+                            {portrait ? (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img
-                                src={image}
+                                src={portrait.src}
                                 alt=""
                                 loading="lazy"
+                                style={{ objectPosition: `${portrait.focusX}% ${portrait.focusY}%` }}
                                 className="size-11 shrink-0 rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] object-cover"
                               />
                             ) : (

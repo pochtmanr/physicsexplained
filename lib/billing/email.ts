@@ -78,7 +78,7 @@ export async function sendReceiptEmail(input: ReceiptInput): Promise<void> {
   const amountHtml = escapeHtml(amount);
   const dateHtml = escapeHtml(dateStr);
 
-  const manageBillingUrl = `${siteUrl}/en/ask?drawer=billing`;
+  const manageBillingUrl = `${siteUrl}/en/dashboard/billing`;
   const startAskingUrl = `${siteUrl}/en/ask`;
 
   const companyAddress = process.env.BILLING_COMPANY_ADDRESS?.trim() || null;

@@ -1,5 +1,6 @@
 import katex from "katex";
 import type { Block } from "@/lib/content/blocks";
+import { setFormulasApart } from "@/lib/content/display-equations";
 import { ContentInline } from "@/components/content/content-inline";
 import { Section } from "@/components/layout/section";
 import { SceneCard } from "@/components/layout/scene-card";
@@ -34,6 +35,10 @@ export function figureProse(blocks: readonly Block[], index: number, guide: Guid
 }
 
 export function ContentBlocks({ blocks }: { blocks: Block[] }) {
+  return <BlockList blocks={setFormulasApart(blocks)} />;
+}
+
+function BlockList({ blocks }: { blocks: Block[] }) {
   return (
     <>
       {blocks.map((block, i) => (
@@ -57,7 +62,7 @@ function BlockNode({
     case "section":
       return (
         <Section index={block.index} title={block.title}>
-          <ContentBlocks blocks={block.children} />
+          <BlockList blocks={block.children} />
         </Section>
       );
 
@@ -108,7 +113,7 @@ function BlockNode({
     case "callout":
       return (
         <Callout variant={block.variant}>
-          <ContentBlocks blocks={block.children} />
+          <BlockList blocks={block.children} />
         </Callout>
       );
 

@@ -6,13 +6,16 @@ import { DeleteConfirm } from "./delete-confirm";
 import { Button } from "@/components/ui/button";
 import { UsageMeter } from "./usage-meter";
 import type { BillingSnapshot } from "@/lib/billing/snapshot";
+import { useFormatter, useTranslations } from "next-intl";
 import { deleteAllChats, deleteAccount } from "@/app/actions/account";
-import { useAccountDrawer } from "./account-drawer-context";
+import { SignOutButton } from "@/components/auth/sign-out-button";
+import { buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import surface from "@/components/sections/surface.module.css";
 import { ACCOUNT_LABEL } from "./account-ui";
 
 interface Props {
-  user: { id: string; email: string | null; fullName: string | null; avatarUrl: string | null; provider: string; joined: string };
+  user: { id: string; email: string | null; fullName: string | null; avatarUrl: string | null; provider: string; joinedAt: string | null };
   snapshot: BillingSnapshot | null;
 }
 
@@ -20,14 +23,16 @@ const HAIRLINE = "border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)]"
 
 export function ProfileTab({ user, snapshot }: Props) {
   const [modal, setModal] = useState<"none" | "chats" | "account">("none");
-  const { setTab } = useAccountDrawer();
+  const t = useTranslations("dashboard.account");
+  const format = useFormatter();
+  const joined = user.joinedAt ? format.dateTime(new Date(user.joinedAt), { dateStyle: "medium" }) : "—";
 
   return (
     <div className="space-y-4">
       <header className={clsx(surface.card, "flex items-center gap-4 p-4")}>
         {user.avatarUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={user.avatarUrl} alt="" width={48} height={48} className={clsx("shrink-0 rounded-full border", HAIRLINE)} />
+          <img src={user.avatarUrl} alt="" width={48} height={48} referrerPolicy="no-referrer" className={clsx("shrink-0 rounded-full border", HAIRLINE)} />
         ) : (
           <div className={clsx("flex h-12 w-12 shrink-0 items-center justify-center rounded-full border bg-[var(--color-surface-2)] font-mono text-sm text-[var(--color-fg-1)]", HAIRLINE)}>
             {(user.fullName ?? user.email ?? "?").slice(0, 1).toUpperCase()}
@@ -42,47 +47,52 @@ export function ProfileTab({ user, snapshot }: Props) {
       {snapshot && (
         <section className={clsx(surface.tray, "p-4")}>
           <div className="mb-3 flex items-baseline justify-between gap-3">
-            <h3 className={ACCOUNT_LABEL}>Usage</h3>
+            <h3 className={ACCOUNT_LABEL}>{t("usage")}</h3>
             <div className="text-sm text-[var(--color-fg-3)]">
-              Plan: <span className="text-[var(--color-fg-0)]">{snapshot.plan.label}</span>
+              {t("plan")} <span className="text-[var(--color-fg-0)]">{snapshot.plan.label}</span>
             </div>
           </div>
           <UsageMeter snapshot={snapshot} />
           {snapshot.plan.id === "free" && (
-            <Button
-              variant="primary"
-              size="cta"
-              onClick={() => setTab("billing")}
-              className="mt-4 w-full"
+            <Link
+              href="/dashboard/billing"
+              className={buttonVariants({ variant: "primary", size: "cta", className: "nav-link mt-4 w-full" })}
             >
-              Upgrade plan
+              {t("upgrade")}
               <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
-            </Button>
+            </Link>
           )}
           {snapshot.plan.id !== "free" && (
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setTab("billing")}
-              className="mt-4 w-full"
+            <Link
+              href="/dashboard/billing"
+              className={buttonVariants({ variant: "secondary", size: "sm", className: "nav-link mt-4 w-full" })}
             >
-              Manage subscription
+              {t("manage")}
               <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
-            </Button>
+            </Link>
           )}
         </section>
       )}
 
       <section className={clsx(surface.tray, "p-4")}>
-        <h3 className={ACCOUNT_LABEL}>Info</h3>
+        <h3 className={ACCOUNT_LABEL}>{t("info")}</h3>
         <dl className="mt-2">
-          <Row label="User ID" value={user.id} mono />
-          <Row label="Provider" value={user.provider} />
-          <Row label="Joined" value={user.joined} last />
+          <Row label={t("userId")} value={user.id} mono />
+          <Row label={t("provider")} value={user.provider} />
+          <Row label={t("joined")} value={joined} last />
         </dl>
       </section>
 
-      <section className="grid gap-2 pt-2 sm:grid-cols-2">
+      <section className={clsx(surface.tray, "flex flex-wrap items-center justify-between gap-3 p-4")}>
+        <div>
+          <h3 className={ACCOUNT_LABEL}>{t("session")}</h3>
+          <p className="mt-1 text-sm text-[var(--color-fg-2)]">{t("sessionText")}</p>
+        </div>
+        <SignOutButton />
+      </section>
+
+      <h3 className={clsx(ACCOUNT_LABEL, "px-1 pt-3 !text-[var(--color-magenta)]")}>{t("danger")}</h3>
+      <section className="grid gap-2 sm:grid-cols-2">
         <Button
           variant="danger"
           size="sm"
@@ -90,7 +100,7 @@ export function ProfileTab({ user, snapshot }: Props) {
           aria-expanded={modal === "chats"}
           className="w-full"
         >
-          Delete all chats
+          {t("deleteChats")}
         </Button>
         <Button
           variant="danger-solid"
@@ -99,23 +109,23 @@ export function ProfileTab({ user, snapshot }: Props) {
           aria-expanded={modal === "account"}
           className="w-full"
         >
-          Delete account
+          {t("deleteAccount")}
         </Button>
       </section>
 
       <DeleteConfirm
         open={modal === "chats"}
         onClose={() => setModal("none")}
-        title="Delete all chats"
-        description="This permanently removes every conversation and message. This cannot be undone."
+        title={t("deleteChats")}
+        description={t("deleteChatsText")}
         expected="delete chats"
         action={async (t) => deleteAllChats(t)}
       />
       <DeleteConfirm
         open={modal === "account"}
         onClose={() => setModal("none")}
-        title="Delete account"
-        description="This cancels your subscription, deletes all chats and data, and removes your account. This cannot be undone."
+        title={t("deleteAccount")}
+        description={t("deleteAccountText")}
         expected={user.email ?? ""}
         action={async (t) => deleteAccount(t)}
       />

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useParams } from "next/navigation";
+import { useFormatter, useTranslations } from "next-intl";
 import clsx from "clsx";
 import { Button } from "@/components/ui/button";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
@@ -24,9 +25,12 @@ export function BillingTab({ snapshot, orders }: Props) {
   const [err, setErr] = useState<string | null>(null);
   const params = useParams<{ locale?: string }>();
   const locale = params?.locale ?? "en";
+  const t = useTranslations("dashboard.billing");
+  const format = useFormatter();
+  const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
 
   if (!snapshot) {
-    return <div className={clsx(surface.tray, "px-4 py-5 text-sm text-[var(--color-fg-3)]")}>No billing data.</div>;
+    return <div className={clsx(surface.tray, "px-4 py-5 text-sm text-[var(--color-fg-3)]")}>{t("noData")}</div>;
   }
 
   const checkout = async (plan: "starter" | "pro") => {
@@ -38,7 +42,7 @@ export function BillingTab({ snapshot, orders }: Props) {
       });
       if (!res.ok) {
         const { message } = await res.json().catch(() => ({ message: `HTTP ${res.status}` }));
-        setErr(typeof message === "string" ? message : "Checkout failed");
+        setErr(typeof message === "string" ? message : t("checkoutFailed"));
         setBusy(null);
         return;
       }
@@ -48,7 +52,7 @@ export function BillingTab({ snapshot, orders }: Props) {
         onSuccess: () => {
           window.location.href = `/${locale}/billing/thank-you?order=${encodeURIComponent(orderId)}`;
         },
-        onError: (e) => { setErr((e as Error)?.message ?? "Payment error"); setBusy(null); },
+        onError: (e) => { setErr((e as Error)?.message ?? t("paymentError")); setBusy(null); },
         onCancel: () => setBusy(null),
       });
     } catch (e) {
@@ -60,7 +64,7 @@ export function BillingTab({ snapshot, orders }: Props) {
   const cancel = () => startCancel(async () => {
     setErr(null);
     const res = await fetch("/api/billing/cancel", { method: "POST" });
-    if (!res.ok) setErr(`Cancel failed (${res.status})`);
+    if (!res.ok) setErr(t("cancelFailed", { status: res.status }));
     else window.location.reload();
   });
 
@@ -72,37 +76,37 @@ export function BillingTab({ snapshot, orders }: Props) {
     <div className="space-y-4">
       <section className={clsx(surface.card, "space-y-4 p-4 md:p-5")}>
         <div className="flex items-center justify-between gap-3">
-          <h3 className={ACCOUNT_LABEL}>Current plan</h3>
-          <StatusBadge status={status} />
+          <h3 className={ACCOUNT_LABEL}>{t("currentPlan")}</h3>
+          <Badge tone={STATUS_TONE[status]} dot={status === "active"}>{t(`status.${status}`)}</Badge>
         </div>
         <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-2xl tracking-tight text-[var(--color-fg-0)]">{snapshot.plan.label}</span>
           <span aria-hidden="true" className="text-[var(--color-fg-3)]">·</span>
           <span className="text-lg tabular-nums text-[var(--color-fg-1)]">
-            {snapshot.plan.priceCents === 0 ? "Free" : `$${(snapshot.plan.priceCents / 100).toFixed(0)}/mo`}
+            {snapshot.plan.priceCents === 0 ? t("free") : t("perMonth", { price: `$${(snapshot.plan.priceCents / 100).toFixed(0)}` })}
           </span>
         </div>
         <UsageMeter snapshot={snapshot} />
         {snapshot.nextChargeAt && status === "active" && snapshot.plan.id !== "free" && (
           <p className="text-sm text-[var(--color-fg-3)]">
-            Next charge: <span className="text-[var(--color-fg-1)]">{new Date(snapshot.nextChargeAt).toLocaleDateString()}</span>
+            {t("nextCharge")} <span className="text-[var(--color-fg-1)]">{date(snapshot.nextChargeAt)}</span>
           </p>
         )}
         {status === "canceled" && (
           <p className="text-sm text-[var(--color-fg-3)]">
-            Access until <span className="text-[var(--color-fg-1)]">{new Date(snapshot.cycleEnd).toLocaleDateString()}</span>
+            {t("accessUntil")} <span className="text-[var(--color-fg-1)]">{date(snapshot.cycleEnd)}</span>
           </p>
         )}
       </section>
 
       {isApple ? (
         <div className={clsx(surface.tray, "px-4 py-4 text-sm leading-relaxed text-[var(--color-fg-2)]")}>
-          Managed via Apple — manage this subscription on your iPhone (Settings → your name → Subscriptions).
+          {t("apple")}
         </div>
       ) : (
         <>
           <section className={clsx(surface.tray, "p-2 md:p-3")}>
-            <h3 className={clsx(ACCOUNT_LABEL, "px-2 pb-3 pt-1")}>Change plan</h3>
+            <h3 className={clsx(ACCOUNT_LABEL, "px-2 pb-3 pt-1")}>{t("changePlan")}</h3>
             <PlanCards currentPlan={snapshot.plan.id as PlanId} onSelect={checkout} busy={busy} />
           </section>
 
@@ -111,13 +115,13 @@ export function BillingTab({ snapshot, orders }: Props) {
           {snapshot.plan.id !== "free" && status === "active" && (
             <div className="flex justify-end">
               <Button variant="danger" size="sm" onClick={cancel} disabled={cancelling}>
-                {cancelling ? "Cancelling…" : "Cancel subscription"}
+                {cancelling ? t("cancelling") : t("cancel")}
               </Button>
             </div>
           )}
 
           <section>
-            <h3 className={clsx(ACCOUNT_LABEL, "mb-3")}>Payments</h3>
+            <h3 className={clsx(ACCOUNT_LABEL, "mb-3 px-1")}>{t("payments")}</h3>
             <OrderHistory orders={orders} />
           </section>
         </>
@@ -131,12 +135,3 @@ const STATUS_TONE: Record<"active" | "past_due" | "canceled", BadgeTone> = {
   past_due: "amber",
   canceled: "neutral",
 };
-
-function StatusBadge({ status }: { status: "active" | "past_due" | "canceled" }) {
-  return (
-    <Badge tone={STATUS_TONE[status]} dot={status === "active"}>
-      {status.replace("_", " ")}
-    </Badge>
-  );
-}
-
