@@ -10,6 +10,8 @@ import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import { GLOBE, GlobeScene, type GlobeClock, type GlobeInput } from "./globe-scene";
 import { MIN_ZOOM, wheelZoom } from "./globe-navigation";
 import { OrbitLayer, type Telemetry } from "./orbit-layer";
+import { setEllipseMarker } from "./diagrams";
+import { SPACECRAFT, type SpacecraftId } from "./spacecraft";
 import { spacecraftSchema } from "./schema";
 import { Controls } from "./controls";
 import { SidePanel } from "./side-panel";
@@ -40,6 +42,7 @@ export function SpacecraftGlobePlayground() {
   const pinch = useRef(0);
   const altitudeRef = useRef<HTMLSpanElement>(null);
   const speedRef = useRef<HTMLSpanElement>(null);
+  const anomalyMarkerRef = useRef<SVGCircleElement>(null);
 
   const [infoOpen, changeInfoOpen] = usePanelOpen(INFO_OPEN_KEY);
 
@@ -48,22 +51,51 @@ export function SpacecraftGlobePlayground() {
     () => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
     [locale],
   );
+  const focusedCraft = SPACECRAFT[state.craft];
+
   // Live figures change every frame, so they are written straight to the DOM.
-  const onTelemetry = (telemetry: Telemetry) => {
+  function onTelemetry(telemetry: Telemetry) {
     if (altitudeRef.current) altitudeRef.current.textContent = altitudeFormat.format(telemetry.altitudeKm);
     if (speedRef.current) speedRef.current.textContent = speedFormat.format(telemetry.speedKmS);
-  };
+    if (anomalyMarkerRef.current) {
+      setEllipseMarker(anomalyMarkerRef.current, focusedCraft, telemetry.trueAnomalyRad);
+    }
+  }
+
+  function focusCraft(craft: SpacecraftId) {
+    setState({
+      ...state,
+      craft,
+      visible: state.visible.includes(craft) ? state.visible : [...state.visible, craft],
+    });
+  }
+
+  function toggleCraftVisible(id: SpacecraftId) {
+    if (!state.visible.includes(id)) {
+      setState({ ...state, visible: [...state.visible, id] });
+      return;
+    }
+    if (state.visible.length <= 1) return;
+    const visible = state.visible.filter((craftId) => craftId !== id);
+    setState({
+      ...state,
+      visible,
+      craft: state.craft === id ? visible[0]! : state.craft,
+    });
+  }
 
   useEffect(() => {
     const element = host.current;
     if (!element) return;
-    const wheel = (event: WheelEvent) => {
+    const onWheel = (event: WheelEvent) => {
       event.preventDefault();
-      const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element.clientHeight : 1;
+      let multiplier = 1;
+      if (event.deltaMode === 1) multiplier = 16;
+      else if (event.deltaMode === 2) multiplier = element.clientHeight;
       input.current.zoom = wheelZoom(input.current.zoom, event.deltaY * multiplier, GLOBE.maxZoom);
     };
-    element.addEventListener("wheel", wheel, { passive: false });
-    return () => element.removeEventListener("wheel", wheel);
+    element.addEventListener("wheel", onWheel, { passive: false });
+    return () => element.removeEventListener("wheel", onWheel);
   }, []);
 
   function pointerDown(event: ReactPointerEvent<HTMLDivElement>) {
@@ -132,17 +164,34 @@ export function SpacecraftGlobePlayground() {
           onKeyDown={(event) => {
             const m = input.current;
             const step = 0.15 / Math.pow(Math.max(1, clock.current.zoom), 0.65);
-            if (event.key === "ArrowLeft") m.yaw -= step;
-            else if (event.key === "ArrowRight") m.yaw += step;
-            else if (event.key === "ArrowUp") m.pitch = Math.max(-1.4, m.pitch - step);
-            else if (event.key === "ArrowDown") m.pitch = Math.min(1.4, m.pitch + step);
-            else if (event.key === "+" || event.key === "=") m.zoom = Math.min(GLOBE.maxZoom, m.zoom * 1.4);
-            else if (event.key === "-") m.zoom = Math.max(MIN_ZOOM, m.zoom / 1.4);
-            else if (event.key === "Home") {
-              m.yaw = 0;
-              m.pitch = 0;
-              m.zoom = 1;
-            } else return;
+            switch (event.key) {
+              case "ArrowLeft":
+                m.yaw -= step;
+                break;
+              case "ArrowRight":
+                m.yaw += step;
+                break;
+              case "ArrowUp":
+                m.pitch = clamp(m.pitch - step, -1.4, 1.4);
+                break;
+              case "ArrowDown":
+                m.pitch = clamp(m.pitch + step, -1.4, 1.4);
+                break;
+              case "+":
+              case "=":
+                m.zoom = clamp(m.zoom * 1.4, MIN_ZOOM, GLOBE.maxZoom);
+                break;
+              case "-":
+                m.zoom = clamp(m.zoom / 1.4, MIN_ZOOM, GLOBE.maxZoom);
+                break;
+              case "Home":
+                m.yaw = 0;
+                m.pitch = 0;
+                m.zoom = 1;
+                break;
+              default:
+                return;
+            }
             event.preventDefault();
           }}
         >
@@ -154,6 +203,7 @@ export function SpacecraftGlobePlayground() {
             <GlobeScene clock={clock} input={input}>
               <OrbitLayer
                 selected={state.craft}
+                visible={state.visible}
                 trueScale={state.trueScale}
                 clock={clock}
                 onTelemetry={onTelemetry}
@@ -165,12 +215,15 @@ export function SpacecraftGlobePlayground() {
 
       <SidePanel
         craft={state.craft}
+        visible={state.visible}
         trueScale={state.trueScale}
         open={infoOpen}
         onOpenChange={changeInfoOpen}
-        onChangeCraft={(craft) => setState({ ...state, craft })}
+        onChangeCraft={focusCraft}
+        onToggleVisible={toggleCraftVisible}
         altitudeRef={altitudeRef}
         speedRef={speedRef}
+        anomalyMarkerRef={anomalyMarkerRef}
       />
 
       <Controls

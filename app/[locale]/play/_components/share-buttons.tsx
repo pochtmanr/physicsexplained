@@ -1,52 +1,58 @@
 "use client";
 import { useEffect, useState } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
-import { Link2, X as XIcon, Sparkles, Check } from "lucide-react";
+import { Link2, Sparkles, Check } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 
 interface Props {
-  shareTitle: string;
+  /** Kept for call-site compatibility; tweet share was removed. */
+  shareTitle?: string;
   sceneId: string;
   aiPromptKey: string;
 }
 
-export function ShareButtons({ shareTitle, sceneId, aiPromptKey }: Props) {
+const ASK_LINK_CLASS = buttonVariants({
+  variant: "ghost",
+  size: "sm",
+  className:
+    "nav-link hidden text-[var(--color-cyan)] hover:bg-[color-mix(in_srgb,var(--color-cyan)_14%,transparent)] hover:text-[var(--color-cyan)] md:inline-flex",
+});
+
+function buildAskHref(locale: string, sceneId: string, params: string, prompt: string): string {
+  const search = new URLSearchParams();
+  search.set("scene", sceneId);
+  search.set("params", params);
+  search.set("prompt", prompt);
+  return `/${locale}/ask?${search.toString()}`;
+}
+
+/** Opens Ask with the current playground scene + prompt. Needs Suspense (search params). */
+export function AskAiLink({ sceneId, aiPromptKey }: { sceneId: string; aiPromptKey: string }) {
   const t = useTranslations("play.share");
   const tRoot = useTranslations();
   const locale = useLocale();
-  const pathname = usePathname() ?? "";
   const searchParams = useSearchParams();
+  const qs = searchParams?.toString() ?? "";
+  const sParam = searchParams?.get("s") ?? "";
+  const href = buildAskHref(locale, sceneId, sParam || qs, tRoot(aiPromptKey));
+
+  return (
+    <a href={href} aria-label={t("explain")} className={ASK_LINK_CLASS}>
+      <Sparkles size={14} aria-hidden="true" />
+      <span>{t("explain")}</span>
+    </a>
+  );
+}
+
+export function ShareButtons({ sceneId, aiPromptKey }: Props) {
+  const t = useTranslations("play.share");
   const [mounted, setMounted] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  // Build URLs from the router-tracked pathname + search params. These match
-  // on server and client (next/navigation gives the same values), so no
-  // hydration mismatch. We still gate origin-dependent strings on `mounted`.
-  const qs = searchParams?.toString() ?? "";
-  const sParam = searchParams?.get("s") ?? "";
-
-  const fullPath = qs ? `${pathname}?${qs}` : pathname;
-  const absoluteUrl = mounted ? `${window.location.origin}${fullPath}` : fullPath;
-
-  const tweetUrl = (() => {
-    const text = encodeURIComponent(`${shareTitle} · Physics`);
-    const url = encodeURIComponent(absoluteUrl);
-    return `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
-  })();
-
-  const askUrl = (() => {
-    const aiPrompt = tRoot(aiPromptKey);
-    const params = new URLSearchParams();
-    params.set("scene", sceneId);
-    params.set("params", sParam || qs);
-    params.set("prompt", aiPrompt);
-    return `/${locale}/ask?${params.toString()}`;
-  })();
 
   async function copyLink() {
     if (!mounted) return;
@@ -74,28 +80,7 @@ export function ShareButtons({ shareTitle, sceneId, aiPromptKey }: Props) {
           <Link2 size={14} aria-hidden="true" />
         )}
       </Button>
-      <a
-        href={tweetUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={t("tweet")}
-        title={t("tweet")}
-        className={buttonVariants({ variant: "ghost", size: "icon", className: "nav-link" })}
-      >
-        <XIcon size={14} aria-hidden="true" />
-      </a>
-      <a
-        href={askUrl}
-        aria-label={t("explain")}
-        className={buttonVariants({
-          variant: "ghost",
-          size: "sm",
-          className: "nav-link max-sm:w-8 max-sm:px-0",
-        })}
-      >
-        <Sparkles size={14} aria-hidden="true" className="text-[var(--color-cyan)]" />
-        <span className="max-sm:sr-only">{t("explain")}</span>
-      </a>
+      <AskAiLink sceneId={sceneId} aiPromptKey={aiPromptKey} />
     </div>
   );
 }

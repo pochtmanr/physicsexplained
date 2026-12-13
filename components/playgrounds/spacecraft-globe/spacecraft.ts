@@ -1,7 +1,6 @@
 /**
- * Four spacecraft that mark the first decades of the space age, with the
- * orbits they actually flew, and the Kepler maths to place them on those
- * orbits. Pure functions, no rendering.
+ * Landmark Earth-orbiting craft with the orbits they actually flew, and the
+ * Kepler maths to place them on those orbits. Pure functions, no rendering.
  *
  * Perigee, apogee and inclination are historical values. The orientation of
  * each orbit in space (ascending node, argument of perigee) is illustrative:
@@ -15,8 +14,24 @@ export const EARTH_RADIUS_KM = 6371;
 /** One rotation of Earth relative to the stars (a sidereal day), seconds. */
 export const SIDEREAL_DAY_S = 86164.1;
 
-export const SPACECRAFT_IDS = ["sputnik-1", "vostok-1", "hubble", "iss"] as const;
+/** Chronological order for the picker. */
+export const SPACECRAFT_IDS = [
+  "sputnik-1",
+  "explorer-1",
+  "tiros-1",
+  "vostok-1",
+  "telstar-1",
+  "hubble",
+  "iss",
+  "envisat",
+] as const;
 export type SpacecraftId = (typeof SPACECRAFT_IDS)[number];
+
+export type CraftFlag =
+  | "ussr"
+  | "usa"
+  | "eu"
+  | { stack: Array<"usa" | "russia" | "japan" | "eu"> };
 
 export interface Spacecraft {
   id: SpacecraftId;
@@ -36,6 +51,17 @@ export interface Spacecraft {
   phase: number;
   /** Marker and orbit colour. */
   color: string;
+  /**
+   * Optional photo under `public/play/spacecraft/<id>.webp`.
+   * Absent until you drop the file in; the UI falls back to the glyph.
+   */
+  imageSrc: string;
+  /** Operator / nation flag shown in the picker. */
+  flag: CraftFlag;
+  /** Existing dictionary slugs to surface in the info panel. */
+  relatedTerms: readonly string[];
+  /** Existing physicist slugs to surface in the info panel. */
+  relatedPhysicists: readonly string[];
 }
 
 export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
@@ -49,6 +75,40 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 58,
     phase: 0.1,
     color: "#F5C451",
+    imageSrc: "/play/spacecraft/sputnik-1.webp",
+    flag: "ussr",
+    relatedTerms: ["ellipse", "eccentricity", "semi-major-axis"],
+    relatedPhysicists: ["johannes-kepler", "konstantin-tsiolkovsky"],
+  },
+  "explorer-1": {
+    id: "explorer-1",
+    year: 1958,
+    perigeeKm: 358,
+    apogeeKm: 2550,
+    inclinationDeg: 33.24,
+    nodeDeg: 80,
+    perigeeArgDeg: 121,
+    phase: 0.22,
+    color: "#82AAFF",
+    imageSrc: "/play/spacecraft/explorer-1.webp",
+    flag: "usa",
+    relatedTerms: ["ellipse", "eccentricity", "semi-major-axis"],
+    relatedPhysicists: ["johannes-kepler", "isaac-newton"],
+  },
+  "tiros-1": {
+    id: "tiros-1",
+    year: 1960,
+    perigeeKm: 693,
+    apogeeKm: 750,
+    inclinationDeg: 48.4,
+    nodeDeg: 200,
+    perigeeArgDeg: 40,
+    phase: 0.55,
+    color: "#FFAB70",
+    imageSrc: "/play/spacecraft/tiros-1.webp",
+    flag: "usa",
+    relatedTerms: ["ellipse", "semi-major-axis"],
+    relatedPhysicists: ["johannes-kepler"],
   },
   "vostok-1": {
     id: "vostok-1",
@@ -60,6 +120,25 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 82,
     phase: 0.45,
     color: "#FF6ADE",
+    imageSrc: "/play/spacecraft/vostok-1.webp",
+    flag: "ussr",
+    relatedTerms: ["ellipse", "semi-major-axis", "escape-velocity"],
+    relatedPhysicists: ["johannes-kepler", "konstantin-tsiolkovsky"],
+  },
+  "telstar-1": {
+    id: "telstar-1",
+    year: 1962,
+    perigeeKm: 952,
+    apogeeKm: 5933,
+    inclinationDeg: 44.8,
+    nodeDeg: 40,
+    perigeeArgDeg: 15,
+    phase: 0.18,
+    color: "#E2A6FF",
+    imageSrc: "/play/spacecraft/telstar-1.webp",
+    flag: "usa",
+    relatedTerms: ["ellipse", "eccentricity", "semi-major-axis"],
+    relatedPhysicists: ["johannes-kepler", "isaac-newton"],
   },
   hubble: {
     id: "hubble",
@@ -71,6 +150,10 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 0,
     phase: 0.7,
     color: "#5BFFAE",
+    imageSrc: "/play/spacecraft/hubble.webp",
+    flag: "usa",
+    relatedTerms: ["ellipse", "semi-major-axis"],
+    relatedPhysicists: ["edwin-hubble", "isaac-newton"],
   },
   iss: {
     id: "iss",
@@ -82,14 +165,38 @@ export const SPACECRAFT: Record<SpacecraftId, Spacecraft> = {
     perigeeArgDeg: 0,
     phase: 0.25,
     color: "#6FB8C6",
+    imageSrc: "/play/spacecraft/iss.webp",
+    flag: { stack: ["usa", "russia", "japan", "eu"] },
+    relatedTerms: ["ellipse", "semi-major-axis", "rocket-equation"],
+    relatedPhysicists: ["johannes-kepler", "konstantin-tsiolkovsky"],
+  },
+  envisat: {
+    id: "envisat",
+    year: 2002,
+    perigeeKm: 780,
+    apogeeKm: 820,
+    inclinationDeg: 98.55,
+    nodeDeg: 100,
+    perigeeArgDeg: 90,
+    phase: 0.35,
+    color: "#FFD166",
+    imageSrc: "/play/spacecraft/envisat.webp",
+    flag: "eu",
+    relatedTerms: ["ellipse", "semi-major-axis"],
+    relatedPhysicists: ["johannes-kepler", "isaac-newton"],
   },
 };
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
+/** Mean altitude above the surface, km. */
+export function meanAltitudeKm(craft: Spacecraft): number {
+  return (craft.perigeeKm + craft.apogeeKm) / 2;
+}
+
 /** Half the long axis of the orbit, km (measured from Earth's centre). */
 export function semiMajorAxisKm(craft: Spacecraft): number {
-  return EARTH_RADIUS_KM + (craft.perigeeKm + craft.apogeeKm) / 2;
+  return EARTH_RADIUS_KM + meanAltitudeKm(craft);
 }
 
 /** How stretched the orbit is: 0 is a circle. */
@@ -121,6 +228,8 @@ export interface OrbitState {
   altitudeKm: number;
   /** Speed, km/s, from the vis-viva equation v² = GM·(2/r − 1/a). */
   speedKmS: number;
+  /** True anomaly in the orbital plane, radians (0 at perigee). */
+  trueAnomalyRad: number;
 }
 
 /** Where the craft is after `seconds` of flight. */
@@ -155,7 +264,21 @@ export function orbitState(craft: Spacecraft, seconds: number): OrbitState {
     radiusKm,
     altitudeKm: radiusKm - EARTH_RADIUS_KM,
     speedKmS: Math.sqrt(EARTH_MU * (2 / radiusKm - 1 / a)),
+    trueAnomalyRad: trueAnomaly,
   };
+}
+
+/** Polar radius from Earth's centre for a true anomaly on this orbit, km. */
+export function radiusAtTrueAnomalyKm(craft: Spacecraft, trueAnomalyRad: number): number {
+  const a = semiMajorAxisKm(craft);
+  const e = eccentricity(craft);
+  return (a * (1 - e * e)) / (1 + e * Math.cos(trueAnomalyRad));
+}
+
+/** Circular-orbit period for a given altitude above the surface, seconds. */
+export function circularPeriodSeconds(altitudeKm: number): number {
+  const a = EARTH_RADIUS_KM + altitudeKm;
+  return 2 * Math.PI * Math.sqrt((a * a * a) / EARTH_MU);
 }
 
 /**

@@ -3,20 +3,29 @@ import {
   EARTH_RADIUS_KM,
   SPACECRAFT,
   SPACECRAFT_IDS,
+  circularPeriodSeconds,
   displayRadius,
   earthRotation,
   eccentricAnomaly,
   eccentricity,
+  meanAltitudeKm,
   orbitState,
   periodSeconds,
+  radiusAtTrueAnomalyKm,
+  semiMajorAxisKm,
 } from "./spacecraft";
 
 describe("spacecraft orbits", () => {
   it("reproduces the historical orbital periods from altitude alone", () => {
     expect(periodSeconds(SPACECRAFT["sputnik-1"]) / 60).toBeCloseTo(96.2, 0);
+    expect(periodSeconds(SPACECRAFT["explorer-1"]) / 60).toBeCloseTo(114.8, 0);
+    expect(periodSeconds(SPACECRAFT["tiros-1"]) / 60).toBeCloseTo(99.2, 0);
     expect(periodSeconds(SPACECRAFT["vostok-1"]) / 60).toBeCloseTo(89.1, 0);
+    // Published mission cards often quote ~158 min; Kepler from the listed altitudes is ~161.
+    expect(periodSeconds(SPACECRAFT["telstar-1"]) / 60).toBeCloseTo(161, 0);
     expect(periodSeconds(SPACECRAFT.hubble) / 60).toBeCloseTo(95.3, 0);
     expect(periodSeconds(SPACECRAFT.iss) / 60).toBeCloseTo(92.8, 0);
+    expect(periodSeconds(SPACECRAFT.envisat) / 60).toBeCloseTo(100.6, 0);
   });
 
   it("solves Kepler's equation", () => {
@@ -69,5 +78,21 @@ describe("spacecraft orbits", () => {
     expect(displayRadius(EARTH_RADIUS_KM, 1)).toBe(2);
     expect(displayRadius(637.1, 3)).toBeCloseTo(1.3, 9);
     expect(earthRotation(86164.1)).toBeCloseTo(Math.PI * 2, 9);
+  });
+
+  it("reports true anomaly and radius at perigee and apogee", () => {
+    const sputnik = SPACECRAFT["sputnik-1"];
+    const period = periodSeconds(sputnik);
+    const atPerigee = orbitState(sputnik, -sputnik.phase * period);
+    expect(atPerigee.trueAnomalyRad).toBeCloseTo(0, 3);
+    expect(radiusAtTrueAnomalyKm(sputnik, 0)).toBeCloseTo(EARTH_RADIUS_KM + sputnik.perigeeKm, 3);
+    expect(radiusAtTrueAnomalyKm(sputnik, Math.PI)).toBeCloseTo(EARTH_RADIUS_KM + sputnik.apogeeKm, 3);
+  });
+
+  it("matches circular period to Kepler period for nearly circular craft", () => {
+    const hubble = SPACECRAFT.hubble;
+    const meanAlt = meanAltitudeKm(hubble);
+    expect(circularPeriodSeconds(meanAlt)).toBeCloseTo(periodSeconds(hubble), 0);
+    expect(semiMajorAxisKm(hubble)).toBeCloseTo(EARTH_RADIUS_KM + meanAlt, 6);
   });
 });

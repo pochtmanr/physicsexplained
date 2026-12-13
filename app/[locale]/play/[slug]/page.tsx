@@ -58,6 +58,7 @@ export default async function PlaygroundPage({
       sceneId={meta.sceneId}
       aiPromptKey={meta.aiPromptKey}
       beta={meta.beta ?? false}
+      hideHeader={meta.hideHeader ?? false}
     >
       <PlaygroundLoader slug={slug} />
     </PlaygroundShell>

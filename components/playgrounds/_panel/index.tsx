@@ -294,15 +294,9 @@ export function PanelSwitch({
   onChange: (next: boolean) => void;
 }) {
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      className={styles.switch}
-      onClick={() => onChange(!checked)}
-    >
-      <span className={styles.track} aria-hidden="true" />
+    <button type="button" role="switch" aria-checked={checked} className={styles.switch} onClick={() => onChange(!checked)}>
       <span>{label}</span>
+      <span className={styles.track} aria-hidden="true" />
     </button>
   );
 }
@@ -471,6 +465,10 @@ export function PanelSide({
   closeLabel,
   children,
   className,
+  headerStart,
+  headerEnd,
+  closedExtra,
+  wide = false,
 }: {
   title: ReactNode;
   open: boolean;
@@ -480,11 +478,21 @@ export function PanelSide({
   closeLabel: string;
   children: ReactNode;
   className?: string;
+  /** Optional control before the title (e.g. back link). */
+  headerStart?: ReactNode;
+  /** Optional controls between the title and the close button. */
+  headerEnd?: ReactNode;
+  /** Extra chrome shown next to the opener when the card is closed. */
+  closedExtra?: ReactNode;
+  /** Slightly wider card for denser teaching diagrams. */
+  wide?: boolean;
 }) {
   const headingId = useId();
+
   if (!open) {
     return (
       <div className={styles.sideOpener}>
+        {closedExtra}
         <button
           type="button"
           onClick={() => onOpenChange(true)}
@@ -497,21 +505,34 @@ export function PanelSide({
       </div>
     );
   }
+
   return (
-    <aside aria-labelledby={headingId} className={clsx(styles.glass, styles.side, className)}>
+    <aside
+      aria-labelledby={headingId}
+      className={clsx(styles.glass, styles.side, wide && styles.sideWide, className)}
+    >
       <div className={styles.sideHeader}>
-        <h2 id={headingId} className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
-          {title}
-        </h2>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => onOpenChange(false)}
-          aria-label={closeLabel}
-          aria-expanded={true}
-        >
-          <X size={15} aria-hidden="true" />
-        </Button>
+        <div className={styles.sideHeaderLead}>
+          {headerStart}
+          <h2
+            id={headingId}
+            className="min-w-0 truncate font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]"
+          >
+            {title}
+          </h2>
+        </div>
+        <div className={styles.sideHeaderTrail}>
+          {headerEnd}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => onOpenChange(false)}
+            aria-label={closeLabel}
+            aria-expanded
+          >
+            <X size={15} aria-hidden="true" />
+          </Button>
+        </div>
       </div>
       <div className={styles.sideBody}>{children}</div>
     </aside>

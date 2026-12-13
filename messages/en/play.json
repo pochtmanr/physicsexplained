@@ -83,22 +83,59 @@
   },
   "spacecraft": {
     "title": "Spacecraft",
-    "subtitle": "The first orbits of the space age",
-    "indexCardDescription": "Sputnik, Gagarin's Vostok, Hubble and the ISS on their real orbits around a particle Earth.",
-    "aiPrompt": "I'm looking at Sputnik 1, Vostok 1, the Hubble Space Telescope and the ISS on their orbits around Earth. Explain what sets the period and speed of an orbit, why these four orbits differ in height and tilt, and why a low orbit takes about ninety minutes.",
-    "canvasLabel": "Earth with four spacecraft orbits. Drag or use the arrow keys to turn the view, scroll or press plus and minus to zoom, Home resets.",
+    "subtitle": "Landmark orbits around Earth",
+    "indexCardDescription": "Sputnik, Explorer, TIROS, Vostok, Telstar, Hubble, the ISS and Envisat on their real orbits around a particle Earth.",
+    "aiPrompt": "I'm looking at landmark Earth-orbiting craft — Sputnik 1, Explorer 1, TIROS-1, Vostok 1, Telstar 1, Hubble, the ISS and Envisat — on their orbits around Earth. Explain what sets the period and speed of an orbit, why these orbits differ in height, stretch and tilt, and why a low orbit takes about ninety minutes.",
+    "canvasLabel": "Earth with spacecraft orbits. Drag or use the arrow keys to turn the view, scroll or press plus and minus to zoom, Home resets. Use the side panel to focus a craft and show or hide orbits.",
     "pickCraft": "Spacecraft",
+    "showCraft": "Show orbit",
+    "hideCraft": "Hide orbit",
     "timeRate": "Time",
     "trueScale": "True scale",
     "rateReset": "Reset time to ×{rate}",
     "scaleNoteExaggerated": "Orbit heights are drawn four times too high so the paths can be told apart. Switch on true scale to see how close to the ground they really are.",
     "scaleNoteTrue": "This is the real proportion: low Earth orbit sits only a few percent of Earth's radius above the surface.",
+    "about": {
+      "title": "About this craft",
+      "nameMeaning": "Name",
+      "related": "In our library",
+      "terms": {
+        "ellipse": "Ellipse",
+        "eccentricity": "Eccentricity",
+        "semi-major-axis": "Semi-major axis",
+        "escape-velocity": "Escape velocity",
+        "rocket-equation": "Rocket equation"
+      },
+      "physicists": {
+        "johannes-kepler": "Kepler",
+        "isaac-newton": "Newton",
+        "konstantin-tsiolkovsky": "Tsiolkovsky",
+        "edwin-hubble": "Edwin Hubble"
+      }
+    },
     "facts": {
       "orbit": "Lowest × highest",
-      "inclination": "Tilt to equator",
-      "period": "One orbit",
-      "altitude": "Altitude now",
-      "speed": "Speed now"
+      "inclination": "Inclination",
+      "period": "Period",
+      "altitude": "Altitude",
+      "speed": "Speed"
+    },
+    "live": {
+      "title": "Flying now"
+    },
+    "diagrams": {
+      "orbitShape": "Orbit shape",
+      "orbitShapeHint": "Earth is at one focus of the ellipse. Closest point is perigee; farthest is apogee. The craft moves faster when it is lower.",
+      "perigee": "Perigee",
+      "apogee": "Apogee",
+      "earth": "Earth",
+      "tilt": "Inclination",
+      "tiltHint": "Inclination is the angle between the orbital plane and Earth's equator — drawn to true scale.",
+      "equator": "Equator",
+      "orbitPlane": "Orbit plane",
+      "periodAltitude": "Period vs altitude",
+      "periodAltitudeHint": "Higher orbits take longer (Kepler's third law). Tap a point to select; only visible craft are shown.",
+      "meanAltitude": "Mean altitude (km)"
     },
     "units": {
       "km": "km",
@@ -108,19 +145,43 @@
     "crafts": {
       "sputnik-1": {
         "name": "Sputnik 1",
+        "nameMeaning": "Russian for \"fellow traveler\" (спутник) — a companion on the road, here a companion of Earth.",
         "story": "The first artificial satellite, launched on 4 October 1957: a 58 cm polished sphere with four antennas. Its radio beeped for three weeks, and it circled Earth about 1,400 times before burning up in January 1958. The orbit is clearly stretched, so watch it speed up near the low point."
+      },
+      "explorer-1": {
+        "name": "Explorer 1",
+        "nameMeaning": "Named for exploration — the first US satellite, and the first to discover Earth's radiation belts.",
+        "story": "Launched on 1 February 1958 on a Juno I rocket. Its Geiger counter found the Van Allen belts: zones of trapped charged particles that later craft had to fly through or avoid. The orbit is highly eccentric — perigee near 360 km, apogee above 2,500 km — so the period is longer than a low circular pass."
+      },
+      "tiros-1": {
+        "name": "TIROS-1",
+        "nameMeaning": "Television Infrared Observation Satellite — the first weather satellite to send cloud pictures from orbit.",
+        "story": "Launched on 1 April 1960. Two TV cameras returned the first systematic images of Earth's cloud cover, proving that satellites could watch the weather from above. The orbit is nearly circular at about 700 km, with a moderate tilt that sweeps mid-latitudes."
       },
       "vostok-1": {
         "name": "Vostok 1",
+        "nameMeaning": "Russian for \"east\" or \"orient\" (восток) — the dawn direction, and the name of Gagarin's ship.",
         "story": "On 12 April 1961 Yuri Gagarin became the first human in space. Vostok 1 made a single trip around Earth: 108 minutes from launch to landing. Here the orbit repeats so you can follow it."
+      },
+      "telstar-1": {
+        "name": "Telstar 1",
+        "nameMeaning": "A portmanteau of \"telecommunications\" and \"star\" — the first satellite to relay live TV across the Atlantic.",
+        "story": "Launched on 10 July 1962 by AT&T and NASA. For a few minutes each pass it could bounce television, telephone and fax between ground stations in the US and Europe. The orbit is a long ellipse that reaches nearly 6,000 km — watch how slowly it moves near apogee."
       },
       "hubble": {
         "name": "Hubble",
+        "nameMeaning": "Named for Edwin Hubble, who showed that galaxies recede and the universe expands.",
         "story": "The Hubble Space Telescope, launched in April 1990, carries a 2.4 m mirror above the blur of the atmosphere. Its orbit is nearly circular and only gently tilted, because it was launched due east from Florida."
       },
       "iss": {
         "name": "ISS",
+        "nameMeaning": "International Space Station — a laboratory built and crewed by many nations.",
         "story": "The International Space Station: its first module flew in November 1998, and people have lived aboard without a break since November 2000. It crosses the sky at about 7.7 km/s, some sixteen orbits a day."
+      },
+      "envisat": {
+        "name": "Envisat",
+        "nameMeaning": "Short for Environmental Satellite — ESA's flagship Earth-observation mission of the 2000s.",
+        "story": "Launched on 1 March 2002 by the European Space Agency. At eight tonnes it was then the largest civilian Earth-observation satellite, carrying radars and spectrometers that mapped oceans, ice, land and air. It flies a sun-synchronous polar orbit near 800 km, tilted about 98.5° so it crosses the same local time on every pass."
       }
     }
   }

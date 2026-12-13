@@ -53,6 +53,7 @@ function dotMaterial(color: string) {
 export interface Telemetry {
   altitudeKm: number;
   speedKmS: number;
+  trueAnomalyRad: number;
 }
 
 interface OrbitProps {
@@ -86,15 +87,15 @@ function Orbit({ craft, selected, exaggeration, clock, onTelemetry }: OrbitProps
   const markerMaterial = useMemo(() => dotMaterial(craft.color), [craft.color]);
   const haloMaterial = useMemo(() => dotMaterial(craft.color), [craft.color]);
 
-  useEffect(() => () => path.dispose(), [path]);
   useEffect(
     () => () => {
+      path.dispose();
       marker.dispose();
       pathMaterial.dispose();
       markerMaterial.dispose();
       haloMaterial.dispose();
     },
-    [marker, pathMaterial, markerMaterial, haloMaterial],
+    [path, marker, pathMaterial, markerMaterial, haloMaterial],
   );
 
   const sinceReport = useRef(1);
@@ -110,7 +111,7 @@ function Orbit({ craft, selected, exaggeration, clock, onTelemetry }: OrbitProps
     pathMaterial.uniforms.uOpacity.value = selected ? 0.85 : 0.3;
     markerMaterial.uniforms.uSize.value = (selected ? 11 : 7) * pixelRatio;
     markerMaterial.uniforms.uOpacity.value = selected ? 1 : 0.75;
-    const pulse = clock.current.reduced ? 0.5 : 0.5 + 0.5 * Math.sin(clock.current.time * 3);
+    const pulse = 0.5 + (clock.current.reduced ? 0 : 0.5 * Math.sin(clock.current.time * 3));
     haloMaterial.uniforms.uSize.value = (20 + 8 * pulse) * pixelRatio;
     haloMaterial.uniforms.uOpacity.value = selected ? 0.28 - 0.12 * pulse : 0;
 
@@ -118,7 +119,11 @@ function Orbit({ craft, selected, exaggeration, clock, onTelemetry }: OrbitProps
       sinceReport.current += delta;
       if (sinceReport.current > 0.12) {
         sinceReport.current = 0;
-        onTelemetry({ altitudeKm: state.altitudeKm, speedKmS: state.speedKmS });
+        onTelemetry({
+          altitudeKm: state.altitudeKm,
+          speedKmS: state.speedKmS,
+          trueAnomalyRad: state.trueAnomalyRad,
+        });
       }
     }
   });
@@ -134,19 +139,22 @@ function Orbit({ craft, selected, exaggeration, clock, onTelemetry }: OrbitProps
 
 export function OrbitLayer({
   selected,
+  visible,
   trueScale,
   clock,
   onTelemetry,
 }: {
   selected: SpacecraftId;
+  visible: readonly SpacecraftId[];
   trueScale: boolean;
   clock: RefObject<GlobeClock>;
   onTelemetry: (telemetry: Telemetry) => void;
 }) {
   const exaggeration = trueScale ? 1 : EXAGGERATION;
+  const drawn = SPACECRAFT_IDS.filter((id) => visible.includes(id));
   return (
     <>
-      {SPACECRAFT_IDS.map((id) => (
+      {drawn.map((id) => (
         <Orbit
           key={id}
           craft={SPACECRAFT[id]}
