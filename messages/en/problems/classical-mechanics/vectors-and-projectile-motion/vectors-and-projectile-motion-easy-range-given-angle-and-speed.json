@@ -1,6 +1,30 @@
 {
   "statement": "A soccer ball is kicked from flat ground at 20 m/s and 30° above horizontal. Find the horizontal and vertical components of the launch velocity, the total time the ball spends in the air, and the horizontal range — the distance from kick to landing.",
   "steps": {
+    "approach": {
+      "prompt": "The launch angle θ is measured from the horizontal. How does the launch velocity split into components?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "vₓ = v₀·cos θ and v_y = v₀·sin θ"
+        },
+        {
+          "id": "b",
+          "text": "vₓ = v₀·sin θ and v_y = v₀·cos θ",
+          "why": "These are swapped. With the angle measured from the horizontal, cosine goes with the horizontal part."
+        },
+        {
+          "id": "c",
+          "text": "vₓ = v₀ and v_y = v₀·sin θ",
+          "why": "Only part of the speed is horizontal. Both components must be smaller than v₀."
+        },
+        {
+          "id": "d",
+          "text": "vₓ = cos θ and v_y = sin θ",
+          "why": "The speed v₀ is missing: these are pure numbers, not velocities."
+        }
+      ]
+    },
     "vx": {
       "prompt": "What is the horizontal component of the launch velocity?",
       "hint": "The horizontal component is the projection of the velocity vector onto the x-axis: v₀ times the cosine of the angle.",

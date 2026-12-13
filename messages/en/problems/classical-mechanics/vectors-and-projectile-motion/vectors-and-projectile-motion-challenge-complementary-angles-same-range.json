@@ -1,9 +1,33 @@
 {
   "statement": "A cannon fires at 50 m/s. The target is 200 m away on flat ground. There are two launch angles that reach exactly that range: a shallow trajectory and a steep one. Find both angles. Then compute the time of flight for each and the difference in hang time between them.",
   "steps": {
+    "approach": {
+      "prompt": "Which equation links range, launch speed and launch angle on flat ground?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "R = v₀²·sin(θ) / g",
+          "why": "The angle inside the sine is doubled. With sin θ the range would be largest at 90°, straight up."
+        },
+        {
+          "id": "b",
+          "text": "R = v₀²·sin(2θ) / g"
+        },
+        {
+          "id": "c",
+          "text": "R = v₀·sin(2θ) / g",
+          "why": "The speed must be squared, otherwise the units come out as seconds, not metres."
+        },
+        {
+          "id": "d",
+          "text": "R = v₀²·cos(2θ) / g",
+          "why": "This would give zero range at 45°, which is where the range is largest."
+        }
+      ]
+    },
     "sin2theta": {
-      "prompt": "What value of sin(2θ) is needed to reach the target at 200 m?",
-      "hint": "Rearrange the range formula R = v₀²·sin(2θ)/g to get sin(2θ) = R·g/v₀².",
+      "prompt": "Write a formula for the value sin(2θ) must take, in terms of R_target, g and v_0.",
+      "hint": "Rearrange the range equation R = v₀²·sin(2θ)/g.",
       "commonMistakes": [
         "Writing sin(θ) = R·g/v₀² instead of sin(2θ) — leaving out the factor of 2 inside the sine",
         "Dividing by v₀ instead of v₀²",

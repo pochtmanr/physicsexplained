@@ -251,7 +251,89 @@
       "challenge": "Challenge",
       "exam": "Exam"
     },
-    "allTrainings": "All practice problems"
+    "allTrainings": "All practice problems",
+    "stepLabel": "Step {n}",
+    "progress": "{done} of {total} steps done",
+    "progressShort": "{done} / {total}",
+    "check": "Check",
+    "checking": "Checking…",
+    "showMe": "Show me",
+    "showing": "Loading…",
+    "hint": "Hint",
+    "edit": "Try again",
+    "editLabel": "Try step {n} again",
+    "startOver": "Start over",
+    "status": {
+      "correct": "Correct",
+      "revealed": "Shown",
+      "locked": "Locked",
+      "current": "Your turn"
+    },
+    "lockedNote": "Finish step {n} first.",
+    "answerLabel": "Answer",
+    "numeric": {
+      "label": "Your answer for {name}",
+      "placeholder": "e.g. 3.12",
+      "help": "A number to {n} significant figures. An expression such as 2*pi*sqrt(2/9.81) works too.",
+      "unitless": "no unit"
+    },
+    "formula": {
+      "label": "Your formula for {name}",
+      "placeholder": "e.g. 2*pi*sqrt(L/g)",
+      "help": "Write a formula, not a number. You can use: {vars}.",
+      "keys": "Formula keys",
+      "preview": "Reads as"
+    },
+    "choice": {
+      "legend": "Choose one answer",
+      "option": "Option {letter}"
+    },
+    "feedback": {
+      "correct": "Step {n} is correct.",
+      "wrong": "That does not match. Check your working and try again, or use Show me.",
+      "wrongChoice": "That is not the one. Try another option."
+    },
+    "errors": {
+      "empty": "Type an answer first.",
+      "syntax": "That could not be read as maths. Check brackets and operators, for example 2*pi*sqrt(L/g).",
+      "unknownSymbol": "This step does not know “{symbol}”.",
+      "unknownSymbolVars": "This step does not know “{symbol}”. You can use: {vars}.",
+      "needsFormula": "This step asks for a formula, not a number. Use: {vars}.",
+      "rateLimited": "Too many checks in a short time. Wait a few minutes and try again.",
+      "network": "Could not reach the server. Check your connection and try again.",
+      "server": "Something went wrong on our side. Your answer was not checked; try again."
+    },
+    "signIn": {
+      "text": "That does not match. Sign in to get an explanation of where the working went off.",
+      "action": "Sign in"
+    },
+    "quota": {
+      "text": "That does not match. You have used today's 5 free explanations.",
+      "action": "Upgrade"
+    },
+    "selfCheck": {
+      "question": "Did you have it?",
+      "yes": "Yes",
+      "partly": "Partly",
+      "no": "No",
+      "saved": "Noted."
+    },
+    "walkthrough": "Solution walkthrough",
+    "equations": "Linked equations",
+    "givens": "Given",
+    "sections": {
+      "solveTitle": "Solve it step by step",
+      "solveIntro": "One step at a time. Each answer is checked at once, and a hint is there if you need it.",
+      "aiTitle": "Ask the tutor",
+      "aiIntro": "Carry on in Physics.Ask with this problem already in the message box.",
+      "aiAction": "Open in Physics.Ask",
+      "aiPrompt": "Help me with this problem, one step at a time, without giving the final answer straight away:"
+    },
+    "nav": {
+      "label": "More problems",
+      "previous": "Previous problem",
+      "backTo": "Back to topic"
+    }
   },
   "cookieConsent": {
     "label": "Analytics consent",

@@ -58,10 +58,12 @@
     "viewAll": "All physicists →"
   },
   "featured": {
-    "tag": "§ FEATURED",
-    "title": "Start here: The Pendulum.",
-    "body1": "The pendulum is the first serious toy physics ever gave us. It was how Galileo discovered that time could be measured by motion, and how three hundred years of clocks kept pace with the turning of the Earth.",
-    "body2": "Its motion looks simple — a bob swinging back and forth — but hiding inside that swing is the most important equation in all of oscillations. Pull it out, and you get music, lasers, bridges, and the guts of quantum mechanics."
+    "tag": "§ ИЗБРАННОЕ",
+    "title": "Начните отсюда: маятник.",
+    "body1": "Груз на нити. Галилей утверждал, что любое качание, широкое или узкое, длится одинаково. Гюйгенс построил на этой идее часы, и почти три столетия ничто не измеряло время точнее.",
+    "body2": "Галилей был почти прав. Узнайте, почему масса ни на что не влияет, а длина влияет, и как то же уравнение описывает гитарные струны, пружины и атомы.",
+    "meta": "10 МИН ЧТЕНИЯ · 6 ЖИВЫХ РИСУНКОВ · 7 ЗАДАЧ · КЛАССИЧЕСКАЯ МЕХАНИКА",
+    "cta": "Читать о маятнике"
   },
   "philosophy": {
     "tag": "§ HOW WE TEACH",

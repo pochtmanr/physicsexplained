@@ -1,9 +1,33 @@
 {
   "statement": "A clock pendulum of length L = 1.0 m is pulled to θ₀ = 1.4 rad (≈ 80.2°) and released. (a) Compute the small-angle period T₀. (b) Compute the exact period T_exact using the elliptic integral formula. (c) By what percentage does the true period exceed T₀? (d) After how many complete swings does the large-angle pendulum lag behind an identical small-angle pendulum by exactly one full period T₀?",
   "steps": {
+    "approach": {
+      "prompt": "The large-angle pendulum has the longer period. When has it fallen behind by one full T₀?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "After n swings, where n·T_exact = T₀.",
+          "why": "That would make n less than one. The lag builds up by the difference each swing."
+        },
+        {
+          "id": "b",
+          "text": "After n = T_exact / T₀ swings.",
+          "why": "That ratio is about 1.14. It says how much longer each swing is, not how many it takes."
+        },
+        {
+          "id": "c",
+          "text": "After n swings, where n·(T_exact − T₀) = T₀."
+        },
+        {
+          "id": "d",
+          "text": "It never falls behind; both keep the same time.",
+          "why": "Each swing of the large-angle pendulum takes longer, so the lag grows steadily."
+        }
+      ]
+    },
     "T_small": {
-      "prompt": "Compute T₀ = 2π√(L/g) for L = 1.0 m.",
-      "hint": "T₀ ≈ 2.006 s.",
+      "prompt": "Write the small-angle period T₀ as a formula in L and g.",
+      "hint": "It is the standard pendulum period; the amplitude does not appear in it.",
       "commonMistakes": [
         "Using g = 9.8 instead of 9.80665 — acceptable for estimation but introduces a 0.007% error."
       ]

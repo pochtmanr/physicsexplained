@@ -1,6 +1,30 @@
 {
   "statement": "A 15 kg block is released from rest on a ramp inclined at 35° to the horizontal. The coefficient of kinetic friction between the block and the ramp is 0.20. Find the component of gravity along the incline, the normal force, the kinetic friction force, the net force, and the acceleration of the block down the ramp.",
   "steps": {
+    "approach": {
+      "prompt": "On an incline at angle θ to the horizontal, how does the weight split?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Along the slope: m·g·cos θ. Into the slope: m·g·sin θ.",
+          "why": "Check a flat ramp, θ = 0: the part along the slope must vanish, and sine does that, not cosine."
+        },
+        {
+          "id": "b",
+          "text": "Along the slope: m·g. Into the slope: m·g·cos θ.",
+          "why": "Only part of the weight points along the slope; the two parts cannot both be that large."
+        },
+        {
+          "id": "c",
+          "text": "Along the slope: m·g·tan θ. Into the slope: m·g.",
+          "why": "Neither component can exceed the weight, and tan θ grows without limit."
+        },
+        {
+          "id": "d",
+          "text": "Along the slope: m·g·sin θ. Into the slope: m·g·cos θ."
+        }
+      ]
+    },
     "theta_rad": {
       "prompt": "Convert the incline angle from degrees to radians.",
       "hint": "Multiply the angle in degrees by π/180.",

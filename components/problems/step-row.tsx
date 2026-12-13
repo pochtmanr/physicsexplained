@@ -1,164 +1,292 @@
 "use client";
+import { useId } from "react";
 import clsx from "clsx";
-import Link from "next/link";
-import { useLocale } from "next-intl";
-import { Button } from "@/components/ui/button";
-import type { ProblemStep } from "@/lib/content/types";
+import { Check, ChevronDown, Eye, Lock } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
+import { Link } from "@/i18n/navigation";
+import { Notice } from "@/components/account/notice";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { FIELD_LABEL } from "@/components/ui/field";
+import surface from "@/components/sections/surface.module.css";
+import type { ChoiceId } from "@/lib/content/types";
+import type { ClientStep } from "@/lib/problems/answer";
+import { AnswerChoice } from "./answer-choice";
+import { AnswerInput } from "./answer-input";
+import { MathText, Tex, symbolTex } from "./math-text";
 
-export type StepStatus = "locked" | "active" | "checking" | "correct" | "wrong" | "skipped";
+export type StepStatus = "locked" | "active" | "checking" | "revealing" | "correct" | "wrong" | "skipped";
+
+/** Why an answer was not checked. None of these mean the physics is wrong. */
+export type StepIssue =
+  | "empty" | "syntax" | "unknownSymbol" | "needsFormula"
+  | "rateLimited" | "network" | "server";
+
+export type SelfRating = "yes" | "partly" | "no";
+
+/** The step's answer as the server formats it, sent once the step is settled. */
+export interface SettledAnswer {
+  kind: ClientStep["kind"];
+  value?: string;
+  units?: string;
+  tex?: string;
+  choiceId?: ChoiceId;
+}
+
+export interface StepState {
+  status: StepStatus;
+  /** What is typed, or the chosen option's id. */
+  value: string;
+  answer?: SettledAnswer;
+  issue?: StepIssue;
+  unknownSymbol?: string;
+  /** Wrong options already tried on a choice step. */
+  rejected: ChoiceId[];
+  /** Why the chosen option is wrong. */
+  why?: string;
+  diagnosis?: string;
+  /** Signed out and wrong: an explanation needs an account. */
+  requiresAuthForDiagnosis?: boolean;
+  /** Today's free explanations are used up. */
+  quotaExhausted?: boolean;
+  attemptId?: string;
+  selfRating?: SelfRating;
+}
 
 interface Props {
-  step: ProblemStep;
+  step: ClientStep;
+  index: number;
   prompt: string;
   hint?: string;
-  status: StepStatus;
-  studentExpr: string;
-  diagnosis?: string;
-  /** Set when the user is anonymous and got a wrong answer — show sign-in CTA. */
-  requiresAuthForDiagnosis?: boolean;
-  /** Set when the user has used up their free 5/day diagnoses. */
-  quotaExhausted?: boolean;
-  onSubmit: (expr: string) => void;
-  onChange: (expr: string) => void;
+  choices?: readonly { id: ChoiceId; text: string }[];
+  state: StepState;
+  domId: string;
+  onChange: (value: string) => void;
+  onSubmit: () => void;
   onShowMe: () => void;
-  /** Re-open a CORRECT or SKIPPED step for editing. */
   onEdit: () => void;
-  index: number;
+  onRate: (rating: SelfRating) => void;
+}
+
+const TEXT_BUTTON =
+  "relative inline-flex min-h-8 items-center gap-1.5 rounded-full px-2 font-mono text-xs uppercase tracking-wider " +
+  "text-[var(--color-cyan-dim)] transition-colors hover:text-[var(--color-cyan)] motion-reduce:transition-none " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] pointer-coarse:min-h-11";
+
+/** State colour of the card's edge and wash; undefined keeps the plain card. */
+function toneOf(status: StepStatus): string | undefined {
+  if (status === "correct") return "var(--color-mint)";
+  if (status === "skipped") return "var(--color-amber)";
+  if (status === "wrong") return "var(--color-red)";
+  if (status === "locked") return undefined;
+  return "var(--color-cyan)";
 }
 
 export function StepRow({
-  step, prompt, hint, status, studentExpr, diagnosis,
-  requiresAuthForDiagnosis, quotaExhausted,
-  onSubmit, onChange, onShowMe, onEdit, index,
+  step, index, prompt, hint, choices, state, domId, onChange, onSubmit, onShowMe, onEdit, onRate,
 }: Props) {
-  const locale = useLocale();
-  const isInputVisible = status === "active" || status === "wrong" || status === "checking";
+  const t = useTranslations("common.problems");
+  const pathname = usePathname();
+  const feedbackId = useId();
+  const { status } = state;
+  const n = index + 1;
+  const busy = status === "checking" || status === "revealing";
+  const isOpen = status === "active" || status === "wrong" || busy;
   const isResolved = status === "correct" || status === "skipped";
+  const tone = toneOf(status);
+  const vars = step.variables.join(", ");
+  const hasFeedback = status === "wrong" || Boolean(state.issue);
 
   return (
-    <div
+    <li
+      id={domId}
+      aria-disabled={status === "locked" || undefined}
+      aria-current={isOpen ? "step" : undefined}
+      style={
+        tone
+          ? {
+              borderColor: `color-mix(in srgb, ${tone} ${isOpen && status !== "wrong" ? 70 : 45}%, transparent)`,
+              background: isResolved || status === "wrong"
+                ? `color-mix(in srgb, ${tone} 6%, var(--color-surface-3))`
+                : undefined,
+            }
+          : undefined
+      }
       className={clsx(
-        "rounded-[var(--radius-tile)] border p-4 mb-3 transition-colors",
-        status === "locked"   && "opacity-50 border-[var(--color-fg-4)]",
-        status === "correct"  && "border-emerald-700/60 bg-emerald-950/15",
-        status === "wrong"    && "border-rose-700/60 bg-rose-950/10",
-        status === "active"   && "border-[var(--color-cyan)]",
-        status === "checking" && "border-[var(--color-cyan)]",
-        status === "skipped"  && "border-amber-700/50 bg-amber-950/10",
+        surface.card,
+        "flex flex-col gap-4 p-3 transition-[border-color,background-color,opacity] duration-[var(--duration-fast)] motion-reduce:transition-none md:p-5",
+        status === "locked" && "opacity-60",
       )}
     >
-      <div className="flex items-baseline justify-between gap-3 mb-2">
-        <div className="flex items-baseline gap-3">
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
-            Step {index + 1}
+            {t("stepLabel", { n })}
           </span>
-          <h3 className="text-sm text-[var(--color-fg-0)]">{prompt}</h3>
+          {status === "correct" && <Badge tone="mint"><Check size={12} aria-hidden="true" />{t("status.correct")}</Badge>}
+          {status === "skipped" && <Badge tone="amber"><Eye size={12} aria-hidden="true" />{t("status.revealed")}</Badge>}
+          {status === "locked" && <Badge><Lock size={12} aria-hidden="true" />{t("status.locked")}</Badge>}
+          {isOpen && <Badge tone="cyan" dot>{t("status.current")}</Badge>}
+          {isResolved && (
+            <button type="button" onClick={onEdit} aria-label={t("editLabel", { n })} className={clsx(TEXT_BUTTON, "ms-auto")}>
+              {t("edit")}
+            </button>
+          )}
         </div>
-        {isResolved && (
-          <button
-            onClick={onEdit}
-            className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)] underline-offset-2 hover:text-[var(--color-cyan)] hover:underline"
-          >
-            Edit
-          </button>
+        <h3 className="m-0 text-base leading-snug text-[var(--color-fg-0)] md:text-lg">{prompt}</h3>
+        {status === "locked" && n > 1 && (
+          <p className="m-0 text-sm text-[var(--color-fg-3)]">{t("lockedNote", { n: n - 1 })}</p>
         )}
       </div>
 
-      {status === "correct" && (
-        <div className="flex items-center gap-2 mt-1">
-          <span className="text-sm text-emerald-400">✓</span>
-          <code className="font-mono text-sm text-[var(--color-fg-1)]">
-            {step.varName} = {studentExpr}
-          </code>
+      {isResolved && state.answer && (
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-[var(--radius-tile)] bg-[var(--color-surface-2)] px-4 py-3">
+          <span className={FIELD_LABEL}>{t("answerLabel")}</span>
+          <span className="min-w-0 max-w-full overflow-x-auto text-base text-[var(--color-fg-0)]">
+            <SettledValue step={step} answer={state.answer} choices={choices} />
+          </span>
         </div>
       )}
 
       {status === "skipped" && (
-        <div className="flex items-center gap-2 mt-1">
-          <span className="font-mono text-xs uppercase tracking-wider text-amber-400">
-            revealed
-          </span>
-          <code className="font-mono text-sm text-[var(--color-fg-1)]">
-            {step.varName} = {step.canonicalExpr}
-          </code>
+        <div role="group" aria-label={t("selfCheck.question")} className="flex flex-wrap items-center gap-2">
+          <span className="text-sm text-[var(--color-fg-1)]">{t("selfCheck.question")}</span>
+          {(["yes", "partly", "no"] as const).map((rating, i) => (
+            <Button
+              key={rating}
+              variant="ghost"
+              size="sm"
+              active={state.selfRating === rating}
+              data-self-check={i === 0 ? "" : undefined}
+              onClick={() => onRate(rating)}
+            >
+              {t(`selfCheck.${rating}`)}
+            </Button>
+          ))}
+          {state.selfRating && (
+            <span role="status" className="text-sm text-[var(--color-fg-3)]">{t("selfCheck.saved")}</span>
+          )}
         </div>
       )}
 
-      {isInputVisible && (
+      {isOpen && (
         <>
-          <div className="flex flex-wrap gap-2 mt-2">
-            <input
-              type="text"
-              value={studentExpr}
-              onChange={(e) => onChange(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter") onSubmit(studentExpr); }}
-              disabled={status === "checking"}
-              placeholder={`Enter ${step.varName} ...`}
-              className="flex-1 min-w-[12rem] rounded-full border border-[var(--color-fg-4)] bg-transparent px-4 py-2 font-mono text-sm text-[var(--color-fg-0)] outline-none placeholder:text-[var(--color-fg-3)] focus:border-[var(--color-cyan)]"
+          {step.kind === "choice" && choices ? (
+            <AnswerChoice
+              name={step.varName}
+              options={choices}
+              value={state.value as ChoiceId | ""}
+              rejected={state.rejected}
+              disabled={busy}
+              describedBy={hasFeedback ? feedbackId : undefined}
+              onChange={onChange}
+              onSubmit={onSubmit}
             />
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => onSubmit(studentExpr)}
-              disabled={status === "checking" || !studentExpr.trim()}
-            >
-              {status === "checking" ? "Checking…" : "Check"}
+          ) : (
+            <AnswerInput
+              kind={step.kind === "formula" ? "formula" : "numeric"}
+              varName={step.varName}
+              units={step.units}
+              sigFigs={step.sigFigs}
+              variables={step.variables}
+              value={state.value}
+              disabled={busy}
+              invalid={hasFeedback}
+              describedBy={hasFeedback ? feedbackId : undefined}
+              onChange={onChange}
+              onSubmit={onSubmit}
+            />
+          )}
+
+          <div className="flex flex-col gap-2 md:flex-row md:items-center">
+            <Button variant="primary" size="hero" onClick={onSubmit} disabled={busy || !state.value.trim()}>
+              {status === "checking" ? t("checking") : t("check")}
             </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={onShowMe}
-            >
-              Show me
+            <Button variant="ghost" size="hero" onClick={onShowMe} disabled={busy}>
+              {status === "revealing" ? t("showing") : t("showMe")}
             </Button>
           </div>
 
+          <div id={feedbackId} className="empty:hidden">
+            <Feedback state={state} vars={vars} signInHref={`/sign-in?next=${encodeURIComponent(pathname ?? "")}`} />
+          </div>
+
           {hint && (
-            <details className="mt-3 text-sm text-[var(--color-fg-1)]">
-              <summary className="cursor-pointer select-none hover:text-[var(--color-fg-0)]">
-                Hint
+            <details className="group/hint">
+              <summary className={clsx(TEXT_BUTTON, "-ms-2 w-fit cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden")}>
+                <ChevronDown
+                  size={14}
+                  aria-hidden="true"
+                  className="transition-transform group-open/hint:rotate-180 motion-reduce:transition-none"
+                />
+                {t("hint")}
               </summary>
-              <p className="mt-1 border-s border-[var(--color-fg-4)] ps-3">{hint}</p>
+              <p className="m-0 mt-2 border-s-2 border-[color-mix(in_srgb,var(--color-cyan-dim)_50%,transparent)] ps-3 text-sm leading-relaxed text-[var(--color-fg-1)]">
+                {hint}
+              </p>
             </details>
-          )}
-
-          {status === "wrong" && diagnosis && !requiresAuthForDiagnosis && !quotaExhausted && (
-            <p className="mt-3 text-sm leading-relaxed text-rose-300">{diagnosis}</p>
-          )}
-
-          {status === "wrong" && !diagnosis && !requiresAuthForDiagnosis && !quotaExhausted && (
-            <p className="mt-3 text-sm text-rose-300">
-              Not quite — try again, or use <em>Show me</em> to reveal the canonical step.
-            </p>
-          )}
-
-          {requiresAuthForDiagnosis && (
-            <div className="mt-3 rounded-[10px] border border-cyan-800/40 bg-cyan-950/15 p-3 text-sm text-[var(--color-fg-0)]">
-              That answer didn&apos;t match.{" "}
-              <Link
-                href={`/${locale}/sign-in?next=${encodeURIComponent(typeof window !== "undefined" ? window.location.pathname : "")}`}
-                className="text-[var(--color-cyan)] underline-offset-2 hover:underline"
-              >
-                Sign in
-              </Link>{" "}
-              to get an AI tutor explanation of where the algebra went off — or use <em>Show me</em> for the canonical step.
-            </div>
-          )}
-
-          {quotaExhausted && (
-            <div className="mt-3 rounded-[10px] border border-amber-800/40 bg-amber-950/15 p-3 text-sm text-[var(--color-fg-0)]">
-              You&apos;ve used today&apos;s free AI feedback (5/day).{" "}
-              <Link
-                href={`/${locale}/billing`}
-                className="text-[var(--color-cyan)] underline-offset-2 hover:underline"
-              >
-                Upgrade
-              </Link>{" "}
-              for unlimited diagnoses, or use <em>Show me</em> for the canonical step.
-            </div>
           )}
         </>
       )}
-    </div>
+    </li>
   );
+}
+
+function SettledValue({
+  step, answer, choices,
+}: {
+  step: ClientStep;
+  answer: SettledAnswer;
+  choices?: readonly { id: ChoiceId; text: string }[];
+}) {
+  if (answer.choiceId) {
+    const option = choices?.find((c) => c.id === answer.choiceId);
+    return (
+      <>
+        <span className="me-2 font-mono text-sm uppercase text-[var(--color-fg-2)]">{answer.choiceId}</span>
+        {option ? <MathText text={option.text} /> : null}
+      </>
+    );
+  }
+  if (answer.tex) return <Tex tex={`${symbolTex(step.varName)} = ${answer.tex}`} />;
+  // "3.1 × 10^-4" from the server → TeX.
+  const value = (answer.value ?? "").replace(/ × 10\^(-?\d+)/, "\\times 10^{$1}");
+  return (
+    <span dir="ltr" className="inline-flex flex-wrap items-baseline gap-x-1.5">
+      <Tex tex={`${symbolTex(step.varName)} = ${value}`} />
+      {answer.units ? <span className="font-mono text-sm text-[var(--color-fg-1)]">{answer.units}</span> : null}
+    </span>
+  );
+}
+
+function Feedback({ state, vars, signInHref }: { state: StepState; vars: string; signInHref: string }) {
+  const t = useTranslations("common.problems");
+  const action = (href: string, label: string) => (
+    <Link href={href} className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}>
+      {label}
+    </Link>
+  );
+
+  if (state.issue) {
+    const text =
+      state.issue === "unknownSymbol"
+        ? vars
+          ? t("errors.unknownSymbolVars", { symbol: state.unknownSymbol ?? "", vars })
+          : t("errors.unknownSymbol", { symbol: state.unknownSymbol ?? "" })
+        : state.issue === "needsFormula"
+          ? t("errors.needsFormula", { vars })
+          : t(`errors.${state.issue}`);
+    return <Notice tone="amber">{text}</Notice>;
+  }
+  if (state.status !== "wrong") return null;
+  if (state.requiresAuthForDiagnosis) {
+    return <Notice tone="red" action={action(signInHref, t("signIn.action"))}>{t("signIn.text")}</Notice>;
+  }
+  if (state.quotaExhausted) {
+    return <Notice tone="red" action={action("/billing", t("quota.action"))}>{t("quota.text")}</Notice>;
+  }
+  if (state.why) return <Notice tone="red"><MathText text={state.why} /></Notice>;
+  if (state.diagnosis) return <Notice tone="red">{state.diagnosis}</Notice>;
+  return <Notice tone="red">{t(state.rejected.length ? "feedback.wrongChoice" : "feedback.wrong")}</Notice>;
 }

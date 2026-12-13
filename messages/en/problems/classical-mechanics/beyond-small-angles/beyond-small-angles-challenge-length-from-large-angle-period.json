@@ -1,9 +1,33 @@
 {
   "statement": "A pendulum is released from rest at θ₀ = 1.0 rad (≈ 57.3°) and its period is measured to be T = 3.0 s. Using the exact formula T = 4√(L/g) · K(sin(θ₀/2)), find the pendulum length L. Show why the small-angle inversion L = g(T/2π)² gives a significantly wrong answer.",
   "steps": {
+    "approach": {
+      "prompt": "Why does the small-angle inversion L = g(T/2π)² give the wrong length here?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It underestimates L, because large swings are faster.",
+          "why": "Large swings are slower, so the same period needs a shorter pendulum."
+        },
+        {
+          "id": "b",
+          "text": "It is exact; amplitude does not matter.",
+          "why": "At 57° the period is about 7% longer than the small-angle value."
+        },
+        {
+          "id": "c",
+          "text": "Because g depends on the amplitude.",
+          "why": "g is fixed by the location. It is the period formula that changes."
+        },
+        {
+          "id": "d",
+          "text": "At 57° the real period is longer than 2π√(L/g), so that formula overestimates L."
+        }
+      ]
+    },
     "k": {
-      "prompt": "Compute the elliptic modulus k = sin(θ₀/2) for θ₀ = 1.0 rad.",
-      "hint": "θ₀/2 = 0.5 rad. sin(0.5) ≈ 0.4794.",
+      "prompt": "Write the elliptic modulus k as a formula in theta_0.",
+      "hint": "The modulus is the sine of half the amplitude.",
       "commonMistakes": [
         "Using k = θ₀/2 = 0.5 directly (confusing the modulus with the half-angle in radians)."
       ]

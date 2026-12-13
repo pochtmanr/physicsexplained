@@ -1,0 +1,59 @@
+{
+  "statement": "In 1672 Jean Richer took a pendulum clock from Paris to Cayenne, near the equator, and found that it ran slow. Take a clock that keeps perfect time in Paris, where g_P = 9.8093 m/s². In Cayenne, with the same pendulum length, it loses 2 min 30 s per day: in t_day = 86400 s of true time the clock shows only 86250 s, so t_lost = 150 s. Assume small swings and that only gravity has changed. Find the ratio of the periods T_C/T_P (Cayenne to Paris), the local gravity g_C, and the amount ΔL, in millimetres, by which a pendulum of length L = 0.994 m must be shortened for the clock to keep true time in Cayenne.",
+  "steps": {
+    "approach": {
+      "prompt": "The clock runs slow in Cayenne. What does that say about its pendulum?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Its period is shorter there, so gravity is stronger.",
+          "why": "A shorter period means more swings per day, which makes a clock run fast."
+        },
+        {
+          "id": "b",
+          "text": "Its period is longer there, so gravity is weaker."
+        },
+        {
+          "id": "c",
+          "text": "Its period is longer there, so gravity is stronger.",
+          "why": "T is proportional to 1/√g: a longer period means a smaller g."
+        },
+        {
+          "id": "d",
+          "text": "The pendulum became shorter.",
+          "why": "The length is the same in both places, and a shorter pendulum would run fast."
+        }
+      ]
+    },
+    "ratio": {
+      "prompt": "In 86400 s of true time the clock counts only enough swings for 86250 s. What is the ratio of the periods, T_C/T_P?",
+      "hint": "The clock counts N swings and shows N × T_P = 86250 s. Those same N swings really took N × T_C = 86400 s. Divide one by the other. Keep at least eight digits, because the ratio is very close to 1.",
+      "commonMistakes": [
+        "Inverting the ratio: 86250/86400 is less than 1, but a slow clock has a longer period",
+        "Using 86550/86400 — the 86400 s is the true time, so the clock's reading is 86250 s and it belongs in the denominator",
+        "Rounding the ratio to 1.002, which loses most of the small difference that the next steps depend on"
+      ]
+    },
+    "g_C": {
+      "prompt": "Write a formula for the gravity in Cayenne, g_C, in terms of g_P, t_day and t_lost.",
+      "hint": "For a fixed length g is proportional to 1/T², and T_C/T_P = t_day/(t_day − t_lost).",
+      "commonMistakes": [
+        "Forgetting to square the ratio: g_C = g_P/(T_C/T_P) ≈ 9.792 m/s²",
+        "Multiplying by the squared ratio instead of dividing, which makes gravity stronger in Cayenne",
+        "Including the length of the pendulum — it cancels because it is the same in both places"
+      ]
+    },
+    "dL": {
+      "prompt": "To run true again, the pendulum must have its Paris period under the gravity g_C. By how many millimetres must a 0.994 m pendulum be shortened?",
+      "hint": "The period stays the same if L/g stays the same, so L_new = L × g_C/g_P. The shortening is ΔL = L − L_new. Multiply by 1000 to convert metres to millimetres, and use the unrounded g_C.",
+      "commonMistakes": [
+        "Giving the answer in metres (about 0.0034) instead of millimetres",
+        "Scaling the length by the ratio of periods instead of its square, which gives about 1.7 mm, half the correct value",
+        "Giving the new length, about 990.6 mm, instead of the change in length",
+        "Rounding g_C before subtracting — L and L_new are nearly equal, so a small rounding error becomes a large error in ΔL"
+      ]
+    }
+  },
+  "finalAnswerProse": "The periods are in the ratio T_C/T_P ≈ 1.001739, which gives g_C ≈ 9.775 m/s². A 0.994 m pendulum must be shortened by ΔL ≈ 3.45 mm to keep true time. The gravity found this way is slightly below the modern value for Cayenne, roughly 9.780 m/s², because the historical loss of 2 min 30 s per day is a little too large.",
+  "walkthrough": "A clock that loses time is a sensitive gravity meter: a tiny change in the period adds up over tens of thousands of swings a day.\n\nStep 1 — ratio of periods: suppose the clock makes N swings in one true day in Cayenne. Their real duration is N × T_C = 86400 s. The hands move forward by the Paris period for each swing, so they show N × T_P = 86250 s. Dividing, T_C/T_P = 86400/86250 ≈ 1.00173913. Each swing takes about 0.17% longer than in Paris.\n\nStep 2 — local gravity: with the same length in both places, T_C/T_P = √(g_P/g_C). Squaring and solving gives g_C = g_P × (86250/86400)² = 9.8093 × 0.99653079 ≈ 9.7753 m/s². The fractional drop in g, about 0.35%, is twice the fractional change in the period, because the period depends on the square root of g.\n\nStep 3 — shortening the pendulum: the Paris period returns when L_new/g_C = L/g_P, so L_new = 0.994 × 0.99653079 ≈ 0.99055 m. The change is ΔL = 994 mm × (1 − 0.99653079) ≈ 3.45 mm.\n\nCheck: 2π√(0.994/9.8093) and 2π√(0.99055/9.7753) both give about 2.0001 s, so the clock beats as it did in Paris.\n\nHow far to trust the result: the value 9.775 m/s² is slightly below the modern one for Cayenne, roughly 9.780 m/s². The calculation is sound, but the historical loss is a little too large. With g = 9.780 m/s² the clock would lose about 129 s per day, not 150 s, and the correction would be close to 3.0 mm. Richer himself reported a shortening of one and a quarter lignes, about 2.8 mm, which matches a loss of about 2 minutes per day, so the two historical figures do not agree exactly. The extra digits above help you check your arithmetic; they are not a measure of how well gravity was known in 1672. The main finding holds all the same: gravity is weaker near the equator, partly because the Earth spins and partly because it bulges there."
+}

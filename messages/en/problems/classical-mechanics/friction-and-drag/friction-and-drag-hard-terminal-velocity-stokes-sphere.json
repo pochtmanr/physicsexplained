@@ -1,6 +1,30 @@
 {
   "statement": "A steel sphere of radius r = 3 mm and mass m = 0.15 g falls through still water (dynamic viscosity η = 0.001 Pa·s). Using Stokes' law for a sphere, find the linear drag coefficient b, the terminal velocity v_t the sphere reaches, and the time constant τ that describes how quickly it approaches v_t.",
   "steps": {
+    "approach": {
+      "prompt": "Which drag law applies to a small sphere falling slowly through water?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Linear (Stokes) drag: F = 6π·η·r·v"
+        },
+        {
+          "id": "b",
+          "text": "Quadratic drag: F = ½·ρ·C_d·A·v²",
+          "why": "That law is for fast, turbulent flow. Slow creeping flow round a small sphere follows Stokes' law."
+        },
+        {
+          "id": "c",
+          "text": "F = 6·η·r·v",
+          "why": "The factor π is missing."
+        },
+        {
+          "id": "d",
+          "text": "F = 6π·η·d·v, with d the diameter",
+          "why": "Stokes' law uses the radius. With the diameter the drag comes out twice too large."
+        }
+      ]
+    },
     "b": {
       "prompt": "What is the Stokes drag coefficient b for this sphere?",
       "hint": "Stokes' law for a sphere: F_drag = 6πηrv, so b = 6πηr. Units of b are N·s/m (or kg/s).",
@@ -11,8 +35,8 @@
       ]
     },
     "v_t": {
-      "prompt": "At what speed does the sphere reach terminal velocity?",
-      "hint": "At terminal velocity, gravity equals drag: m·g = b·v_t. Solve for v_t = m·g / b.",
+      "prompt": "Write a formula for the terminal velocity v_t in terms of m, g, eta and r.",
+      "hint": "At terminal velocity the drag 6π·η·r·v equals the weight m·g.",
       "commonMistakes": [
         "Setting ½ρC_d Av² = mg — that is the quadratic (Newtonian) drag formula; Stokes regime uses F = b·v.",
         "Forgetting to use g in m·g — v_t = m/b gives the wrong units.",

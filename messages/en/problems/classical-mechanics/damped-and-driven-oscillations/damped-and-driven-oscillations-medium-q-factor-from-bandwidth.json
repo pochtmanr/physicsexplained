@@ -1,6 +1,30 @@
 {
   "statement": "A tuning fork vibrates at the musical note A₄ (440 Hz), modelled as an underdamped oscillator with natural angular frequency ω₀ = 2π × 440 rad/s and damping coefficient γ = 8.796 rad/s. (a) Compute the quality factor Q. (b) Find how many full oscillation cycles pass before the amplitude falls to 1/e of its initial value. (c) State the half-power bandwidth Δω of this resonator.",
   "steps": {
+    "approach": {
+      "prompt": "In this problem's convention, what is the quality factor?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Q = γ / ω₀",
+          "why": "This is upside down: lighter damping must give a larger Q."
+        },
+        {
+          "id": "b",
+          "text": "Q = ω₀ / (2γ)",
+          "why": "Some textbooks define γ so that this holds, but here the equation of motion is x″ + γx′ + ω₀²x = 0."
+        },
+        {
+          "id": "c",
+          "text": "Q = 440 / γ",
+          "why": "The frequency must be the angular frequency in rad/s, not the value in hertz."
+        },
+        {
+          "id": "d",
+          "text": "Q = ω₀ / γ"
+        }
+      ]
+    },
     "Q": {
       "prompt": "Calculate the quality factor Q = ω₀ / γ.",
       "hint": "Q is a dimensionless ratio comparing the oscillation frequency to the damping rate. A higher Q means the oscillator rings for longer.",

@@ -35,7 +35,7 @@ async function fetchOne(
   if (error) throw error;
   if (!data) return null;
 
-  return {
+  const entry = {
     kind: data.kind as ContentKind,
     slug: data.slug,
     locale: data.locale,
@@ -47,6 +47,30 @@ async function fetchOne(
     sourceHash: data.source_hash,
     updatedAt: data.updated_at ?? null,
   };
+
+  // Local preview of unpublished articles: `CONTENT_FROM_MDX=1 pnpm dev` reads a
+  // topic's MDX from the working tree in place of its published blocks. The
+  // conditions stay written out around the import: that is how webpack drops it
+  // from production and from the edge routes, which have no file system.
+  if (
+    process.env.NODE_ENV === "development" &&
+    process.env.NEXT_RUNTIME !== "edge" &&
+    process.env.CONTENT_FROM_MDX === "1" &&
+    kind === "topic"
+  ) {
+    const { loadTopicPreview } = await import("./mdx-preview");
+    const parsed = await loadTopicPreview(slug, locale);
+    if (parsed) {
+      return {
+        ...entry,
+        title: parsed.title,
+        subtitle: parsed.subtitle || null,
+        blocks: parsed.blocks,
+        meta: { ...entry.meta, eyebrow: parsed.eyebrow, aside: parsed.aside },
+      };
+    }
+  }
+  return entry;
 }
 
 export const getContentEntry = cache(

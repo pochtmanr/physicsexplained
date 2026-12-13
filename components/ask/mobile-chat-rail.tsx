@@ -40,7 +40,7 @@ export function MobileChatRailTrigger() {
       size="icon-lg"
       onClick={() => setOpen(true)}
       aria-label={t("showChats")}
-      className="md:hidden shrink-0"
+      className="lg:hidden shrink-0"
     >
       <ChevronRight size={16} strokeWidth={2} aria-hidden="true" className="rtl:-scale-x-100" />
     </Button>
@@ -52,8 +52,9 @@ interface RailProps {
 }
 
 /**
- * Ask's drawer on a phone: the chat list, and the way out to the rest of the
- * signed-in area (the tab bar is hidden while in a chat).
+ * Ask's drawer below 1024px, where the chat list has no pane of its own: the
+ * chat list and, on a phone, the way out to the rest of the signed-in area
+ * (the tab bar is hidden while in a chat).
  */
 export function MobileChatRail({ conversations }: RailProps) {
   const { open, setOpen } = useMobileChatRail();
@@ -86,7 +87,7 @@ export function MobileChatRail({ conversations }: RailProps) {
 
   return (
     <div
-      className={clsx("md:hidden fixed inset-0 z-50", open ? "pointer-events-auto" : "pointer-events-none")}
+      className={clsx("lg:hidden fixed inset-0 z-50", open ? "pointer-events-auto" : "pointer-events-none")}
       aria-hidden={!open}
     >
       {/* Backdrop */}
@@ -113,14 +114,14 @@ export function MobileChatRail({ conversations }: RailProps) {
           open ? "translate-x-0" : "-translate-x-[calc(100%+1rem)] rtl:translate-x-[calc(100%+1rem)]",
         )}
       >
-        <div className="flex h-11 shrink-0 items-center gap-2 px-1">
+        <div className="flex shrink-0 items-center gap-2 px-1 pt-1">
           <Link
             href="/ask"
             onClick={close}
             className={buttonVariants({
               variant: "primary",
-              size: "sm",
-              className: "nav-link min-w-0 flex-1 gap-1.5 !h-9 px-3",
+              size: "hero",
+              className: "nav-link min-w-0 flex-1",
             })}
           >
             <PlusIcon size={14} />
@@ -152,7 +153,7 @@ export function MobileChatRail({ conversations }: RailProps) {
 
         <nav
           aria-label={t("label")}
-          className="mt-2 grid shrink-0 grid-cols-4 gap-1 rounded-[var(--radius-tile)] bg-[var(--color-surface-2)] p-1"
+          className="mt-2 grid shrink-0 grid-cols-4 gap-1 rounded-[var(--radius-tile)] bg-[var(--color-surface-2)] p-1 md:hidden"
         >
           {MENU_ITEMS.filter((item) => item.tab && item.id !== "ask").map((item) => {
             const Icon = item.icon;

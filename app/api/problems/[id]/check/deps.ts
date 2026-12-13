@@ -8,11 +8,22 @@ import { diagnoseStep } from "@/lib/problems/diagnoser";
 import { getProblem } from "@/lib/content/problems";
 import { getSsrClient, getServiceClient } from "@/lib/supabase-server";
 import { getProblemStringsForLocale } from "@/lib/problems/strings";
-import type { Problem } from "@/lib/content/types";
+import type { Problem, StepAnswerKind } from "@/lib/content/types";
+import type { ProblemStrings } from "@/lib/problems/strings";
 
-export interface ProblemStrings {
-  statement: string;
-  steps: Record<string, { prompt: string; hint?: string; commonMistakes?: readonly string[] }>;
+export type { ProblemStrings };
+
+export type AttemptOutcome = "correct" | "wrong" | "revealed";
+export type SelfRating = "yes" | "partly" | "no";
+
+export interface AttemptRow {
+  userId: string;
+  problemId: string;
+  stepId: string;
+  studentExpr: string;
+  correct: boolean;
+  answerKind?: StepAnswerKind;
+  outcome?: AttemptOutcome;
 }
 
 export interface CheckRouteDeps {
@@ -21,7 +32,9 @@ export interface CheckRouteDeps {
   getUser: () => Promise<{ id: string } | null>;
   getQuota: (userId: string) => Promise<{ plan: string; diagnosesUsedToday: number }>;
   bumpDiagnosesQuota: (userId: string) => Promise<void>;
-  insertAttempt: (row: { userId: string; problemId: string; stepId: string; studentExpr: string; correct: boolean }) => Promise<{ id: string }>;
+  insertAttempt: (row: AttemptRow) => Promise<{ id: string }>;
+  /** Record what the learner said after a reveal. Only touches their own attempt. */
+  rateAttempt: (row: { userId: string; attemptId: string; selfRating: SelfRating }) => Promise<void>;
   diagnoseStep: typeof diagnoseStep;
   insertDiagnosis: (row: { attemptId: string; cacheKey: string; cacheHit: boolean }) => Promise<void>;
 }
@@ -54,9 +67,18 @@ export function makeDefaultDeps(): CheckRouteDeps {
       const { data, error } = await db.from("problem_attempts").insert({
         user_id: row.userId, problem_id: row.problemId, step_id: row.stepId,
         student_expr: row.studentExpr, correct: row.correct,
+        answer_kind: row.answerKind ?? "numeric",
+        outcome: row.outcome ?? (row.correct ? "correct" : "wrong"),
       }).select("id").single();
       if (error) throw error;
       return { id: data.id };
+    },
+    rateAttempt: async (row) => {
+      const db = getServiceClient();
+      const { error } = await db.from("problem_attempts")
+        .update({ self_rating: row.selfRating })
+        .eq("id", row.attemptId).eq("user_id", row.userId).eq("outcome", "revealed");
+      if (error) throw error;
     },
     diagnoseStep,
     insertDiagnosis: async (row) => {

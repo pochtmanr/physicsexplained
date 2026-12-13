@@ -47,14 +47,15 @@ export function isAskPath(pathname: string): boolean {
 }
 
 /**
- * The signed-in destinations as the navbar lists them (Ask has its own
- * button there). `navKey` is the label under `common.nav`.
+ * The signed-in destinations as the navbar's avatar menu lists them.
+ * `navKey` is the label under `common.nav`.
  */
 export const ACCOUNT_LINKS = (
   [
     ["home", "dashboard"],
     ["saved", "saved"],
     ["train", "myTraining"],
+    ["ask", "ask"],
     ["account", "account"],
     ["billing", "billing"],
   ] as const

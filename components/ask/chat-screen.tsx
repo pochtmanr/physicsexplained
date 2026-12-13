@@ -148,8 +148,8 @@ export function ChatScreen({ conversationId, variant, userName, children, deepli
         />
       </div>
 
-      {/* Mobile chat header — opens the conversation list drawer */}
-      <div className="relative md:hidden shrink-0 px-2 pt-2">
+      {/* Chat header below 1024px — opens the conversation list drawer */}
+      <div className="relative lg:hidden shrink-0 px-2 pt-2">
         <div className="flex items-center gap-2.5 rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[color-mix(in_srgb,var(--color-surface-1)_82%,transparent)] p-1 pe-4 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.55)] backdrop-blur-[16px] backdrop-saturate-[1.4]">
           <MobileChatRailTrigger />
           <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">

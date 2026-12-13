@@ -1,6 +1,30 @@
 {
   "statement": "A pendulum of length L = 2.0 m is released from rest at θ₀ = 1.2 rad (≈ 68.8°). (a) Find the elliptic modulus k = sin(θ₀/2). (b) Compute the small-angle period T₀. (c) Compute the exact period T = 4√(L/g) · K(k). (d) Find the ratio T/T₀. How much longer is the true period compared with the small-angle prediction?",
   "steps": {
+    "approach": {
+      "prompt": "What is the elliptic modulus k for amplitude θ₀?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "k = sin(θ₀ / 2)"
+        },
+        {
+          "id": "b",
+          "text": "k = sin θ₀",
+          "why": "The half angle is essential; it comes from the substitution that turns the integral into K."
+        },
+        {
+          "id": "c",
+          "text": "k = θ₀ / 2",
+          "why": "The modulus is the sine of the half angle, not the half angle."
+        },
+        {
+          "id": "d",
+          "text": "k = sin²(θ₀ / 2)",
+          "why": "That is the parameter m = k², which some tables use in place of k."
+        }
+      ]
+    },
     "k": {
       "prompt": "Compute the elliptic modulus k = sin(θ₀/2) for θ₀ = 1.2 rad.",
       "hint": "θ₀/2 = 0.6 rad. sin(0.6) ≈ 0.5646.",
@@ -10,8 +34,8 @@
       ]
     },
     "T_small": {
-      "prompt": "Compute T₀ = 2π√(L/g) for L = 2.0 m.",
-      "hint": "√(2/9.80665) ≈ 0.4515 s, so T₀ ≈ 2.837 s.",
+      "prompt": "Write the small-angle period T₀ as a formula in L and g.",
+      "hint": "It is the standard pendulum period; the amplitude does not appear in it.",
       "commonMistakes": [
         "Used small-angle formula for both pendulums — that is the whole point of this problem: the small-angle period is the baseline, not the answer."
       ]

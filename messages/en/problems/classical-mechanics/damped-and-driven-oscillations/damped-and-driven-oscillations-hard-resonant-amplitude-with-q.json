@@ -1,6 +1,30 @@
 {
   "statement": "A driven oscillator has mass m = 0.5 kg, natural frequency ω₀ = 10 rad/s, and quality factor Q = 8. It is driven by an external force F(t) = F₀ cos(ωd t) with amplitude F₀ = 4 N. (a) Find the steady-state amplitude at resonance (ωd = ω₀). (b) Find the steady-state amplitude when driven off-resonance at ωd = 6 rad/s. (c) Compute the ratio of the two amplitudes.",
   "steps": {
+    "approach": {
+      "prompt": "For a lightly damped driven oscillator, where is the steady-state amplitude largest?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "At very low driving frequency.",
+          "why": "There the response settles to the static value F₀/(m·ω₀²), which is Q times smaller."
+        },
+        {
+          "id": "b",
+          "text": "At very high driving frequency.",
+          "why": "There the mass cannot keep up and the amplitude falls off as 1/ωd²."
+        },
+        {
+          "id": "c",
+          "text": "Near ωd = ω₀"
+        },
+        {
+          "id": "d",
+          "text": "It is the same at every driving frequency.",
+          "why": "The response has a sharp peak; that peak is what resonance means."
+        }
+      ]
+    },
     "gamma": {
       "prompt": "Recover the damping coefficient γ from Q and ω₀.",
       "hint": "Q = ω₀/γ, so γ = ω₀/Q.",
@@ -18,8 +42,8 @@
       ]
     },
     "A_res": {
-      "prompt": "Evaluate the steady-state amplitude at exact resonance ωd = ω₀.",
-      "hint": "At resonance ω₀² − ωd² = 0, so the denominator of the amplitude formula collapses to γ ωd = γ ω₀.",
+      "prompt": "Write a formula for the steady-state amplitude at resonance in terms of F_0, m, omega_0 and Q_given.",
+      "hint": "At resonance A = (F₀/m)/(γ·ω₀), and γ = ω₀/Q.",
       "commonMistakes": [
         "Leaving in the (ω₀² − ωd²)² term even at resonance — this is zero at ωd = ω₀ and should cancel",
         "Forgetting the m in the numerator, inflating the amplitude by a factor of m"

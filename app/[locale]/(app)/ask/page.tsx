@@ -20,8 +20,10 @@ export default async function AskLanding({ params, searchParams }: Props) {
   const firstName = user ? firstNameOf(user) : null;
   const plan = (await loadBillingSnapshot())?.plan.id;
 
-  const deeplink = sp.scene
-    ? { sceneId: sp.scene, params: sp.params ?? "", prompt: sp.prompt ?? "" }
+  // `?prompt=` alone (a problem page's "Open in Physics.Ask") fills the
+  // message box; with `?scene=` it arrives alongside a scene.
+  const deeplink = sp.scene || sp.prompt
+    ? { sceneId: sp.scene ?? "", params: sp.params ?? "", prompt: sp.prompt ?? "" }
     : null;
 
   return (

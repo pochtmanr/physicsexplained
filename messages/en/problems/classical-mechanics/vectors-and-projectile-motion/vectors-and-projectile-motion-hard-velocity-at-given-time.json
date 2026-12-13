@@ -1,6 +1,30 @@
 {
   "statement": "A projectile is launched from the origin at 40 m/s and 60° above horizontal. At t = 2 s after launch, find the horizontal velocity component, the vertical velocity component, the overall speed, and the angle the velocity vector makes with the horizontal.",
   "steps": {
+    "approach": {
+      "prompt": "With no air resistance, how do the velocity components change during the flight?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Both components decrease with time.",
+          "why": "Nothing pushes sideways, so the horizontal component cannot change."
+        },
+        {
+          "id": "b",
+          "text": "Horizontal is v₀·cos θ − g·t; vertical stays v₀·sin θ.",
+          "why": "These are swapped: gravity acts vertically, so the g·t term belongs to the vertical component."
+        },
+        {
+          "id": "c",
+          "text": "Horizontal stays v₀·cos θ; vertical is v₀·sin θ − g·t."
+        },
+        {
+          "id": "d",
+          "text": "Neither changes; the speed is constant.",
+          "why": "Gravity changes the vertical component every second, so the speed changes too."
+        }
+      ]
+    },
     "vx": {
       "prompt": "Find the horizontal component of velocity at t = 2 s.",
       "hint": "There is no horizontal force, so the horizontal velocity never changes. It equals v₀·cos(θ) from launch to landing.",
@@ -10,8 +34,8 @@
       ]
     },
     "vy_t": {
-      "prompt": "Find the vertical component of velocity at t = 2 s.",
-      "hint": "The vertical velocity starts at v₀·sin(θ) and decreases by g each second: vy(t) = v₀·sin(θ) - g·t.",
+      "prompt": "Write a formula for the vertical velocity at time t in terms of v_0, theta, g and t.",
+      "hint": "Start from the launch value v₀·sin θ. Gravity takes away g·t.",
       "commonMistakes": [
         "Forgetting the minus sign — gravity subtracts from the vertical velocity",
         "Using t_peak or the time of flight instead of the given t = 2 s",

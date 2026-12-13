@@ -1,6 +1,30 @@
 {
   "statement": "A 0.5 kg block is attached to a spring with spring constant k = 200 N/m on a frictionless surface. Find the angular frequency ω of oscillation and the period T. (Use x″ + ω²x = 0 — the universal oscillator equation.)",
   "steps": {
+    "approach": {
+      "prompt": "What is the angular frequency of a mass on a spring?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ω = k / m",
+          "why": "The square root is missing; k/m is ω²."
+        },
+        {
+          "id": "b",
+          "text": "ω = √(k / m)"
+        },
+        {
+          "id": "c",
+          "text": "ω = √(m / k)",
+          "why": "This is upside down: a stiffer spring oscillates faster."
+        },
+        {
+          "id": "d",
+          "text": "ω = 2π·√(m / k)",
+          "why": "That is the period T, not the angular frequency."
+        }
+      ]
+    },
     "omega": {
       "prompt": "Compute the angular frequency ω of the mass-spring oscillator using ω = √(k/m) with k = 200 N/m and m = 0.5 kg.",
       "hint": "Compare x″ + (k/m)x = 0 with the standard form x″ + ω²x = 0. The coefficient of x is ω².",

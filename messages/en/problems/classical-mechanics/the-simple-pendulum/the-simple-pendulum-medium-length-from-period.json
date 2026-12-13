@@ -1,6 +1,30 @@
 {
   "statement": "A clockmaker needs a pendulum that completes exactly one full oscillation every 3.0 seconds (T = 3.0 s). Using g = 9.80665 m/s² and the small-angle formula, calculate the required pendulum length L. Express your answer in metres.",
   "steps": {
+    "approach": {
+      "prompt": "Starting from T = 2π√(L/g), what is L?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "L = g·(T / 2π)²"
+        },
+        {
+          "id": "b",
+          "text": "L = g·T / (2π)",
+          "why": "The square is missing. Undoing the square root squares T/2π."
+        },
+        {
+          "id": "c",
+          "text": "L = g·(2π / T)²",
+          "why": "The fraction is upside down: a longer period needs a longer pendulum."
+        },
+        {
+          "id": "d",
+          "text": "L = (T / 2π)² / g",
+          "why": "g ends up on the wrong side. Multiply by g, do not divide."
+        }
+      ]
+    },
     "tau": {
       "prompt": "Rearrange T = 2π√(L/g). Isolate √(L/g) first by dividing both sides by 2π. What is τ = T/(2π)?",
       "hint": "This normalised value τ equals √(L/g). You will square it in the next step to find L/g.",

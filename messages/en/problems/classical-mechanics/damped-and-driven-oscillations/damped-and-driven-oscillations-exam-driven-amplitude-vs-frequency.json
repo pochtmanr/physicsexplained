@@ -1,6 +1,30 @@
 {
   "statement": "A mechanical oscillator has mass m = 2 kg, natural frequency ω₀ = 8 rad/s, and damping coefficient γ = 2 rad/s. It is driven by F(t) = 20 cos(ωd t) N. (a) Find Q and classify the damping regime. (b) Compute the steady-state amplitude at ωd = 2 rad/s, ωd = ω₀ (resonance), and ωd = 14 rad/s. (c) Compute the phase lag φ at each of the three driving frequencies. (d) Find the static amplitude A_static (ωd → 0 limit) and confirm that A_res / A_static ≈ Q.",
   "steps": {
+    "approach": {
+      "prompt": "At exact resonance, by how much does the displacement lag the driving force?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "By π/2, a quarter of a cycle."
+        },
+        {
+          "id": "b",
+          "text": "By zero; they are in step.",
+          "why": "That is the low-frequency limit, where the mass follows the force directly."
+        },
+        {
+          "id": "c",
+          "text": "By π; they are opposite.",
+          "why": "That is the high-frequency limit."
+        },
+        {
+          "id": "d",
+          "text": "It depends on the size of F₀.",
+          "why": "The phase lag depends on the frequencies and the damping, not on how hard you drive."
+        }
+      ]
+    },
     "Q": {
       "prompt": "Compute the quality factor Q and state the damping regime.",
       "hint": "Q = ω₀/γ. The regime is determined by comparing γ to 2ω₀: underdamped if γ < 2ω₀, critically damped if γ = 2ω₀, overdamped if γ > 2ω₀.",
@@ -60,8 +84,8 @@
       ]
     },
     "A_static": {
-      "prompt": "Find the static amplitude A_static, i.e. the response in the limit ωd → 0.",
-      "hint": "As ωd → 0, both terms in the denominator vanish except ω₀⁴, so A_static = (F₀/m)/ω₀². This is the static deflection under a constant force F₀.",
+      "prompt": "Write a formula for the static amplitude A_static (the limit ωd → 0) in terms of F_0, m and omega_0.",
+      "hint": "Let ωd → 0 in the amplitude formula: only ω₀² is left in the denominator.",
       "commonMistakes": [
         "Evaluating the formula numerically at ωd = 0 without simplifying — both denominator terms go to zero and may cause confusion"
       ]

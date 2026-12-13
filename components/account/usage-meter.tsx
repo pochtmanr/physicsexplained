@@ -1,11 +1,6 @@
 import clsx from "clsx";
+import { useFormatter, useTranslations } from "next-intl";
 import type { BillingSnapshot } from "@/lib/billing/snapshot";
-
-function fmtTokens(n: number): string {
-  if (n >= 1_000_000) return (n / 1_000_000).toFixed(1) + "M";
-  if (n >= 1_000) return (n / 1_000).toFixed(1) + "k";
-  return String(n);
-}
 
 function daysUntil(iso: string): number {
   const d = new Date(iso).getTime() - Date.now();
@@ -20,18 +15,17 @@ function tone(percent: number): string {
 }
 
 export function UsageMeter({ snapshot }: { snapshot: BillingSnapshot }) {
+  const t = useTranslations("dashboard.usage");
+  const format = useFormatter();
   const percent = Math.max(0, Math.min(100, snapshot.percentUsed));
   const fill = tone(snapshot.percentUsed);
+  const tokens = (n: number) => format.number(n, { notation: "compact", maximumFractionDigits: 1 });
+  const free = snapshot.plan.id === "free";
 
-  const main =
-    snapshot.plan.id === "free"
-      ? `${snapshot.freeQuestionsUsed} / ${snapshot.plan.freeQuestions} questions used`
-      : `${fmtTokens(snapshot.tokensUsed)} / ${fmtTokens(snapshot.tokensAllowance)} tokens`;
-
-  const sub =
-    snapshot.plan.id === "free"
-      ? `resets in ${daysUntil(snapshot.cycleEnd)}d`
-      : `~ ${snapshot.questionsRemaining.toLocaleString()} questions · resets in ${daysUntil(snapshot.cycleEnd)}d`;
+  const main = free
+    ? t("questions", { used: snapshot.freeQuestionsUsed, total: snapshot.plan.freeQuestions })
+    : t("tokens", { used: tokens(snapshot.tokensUsed), total: tokens(snapshot.tokensAllowance) });
+  const resets = t("resets", { days: daysUntil(snapshot.cycleEnd) });
 
   return (
     <div className="space-y-2">
@@ -41,7 +35,7 @@ export function UsageMeter({ snapshot }: { snapshot: BillingSnapshot }) {
           className={clsx("font-mono text-sm tabular-nums", snapshot.percentUsed < 75 && "text-[var(--color-fg-0)]")}
           style={snapshot.percentUsed >= 75 ? { color: fill } : undefined}
         >
-          {snapshot.percentUsed}%
+          {format.number(snapshot.percentUsed / 100, { style: "percent" })}
         </span>
       </div>
       <div
@@ -61,7 +55,10 @@ export function UsageMeter({ snapshot }: { snapshot: BillingSnapshot }) {
           }}
         />
       </div>
-      <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)]">{sub}</div>
+      <div className="flex flex-wrap justify-between gap-x-3 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)]">
+        {free ? null : <span>{t("left", { count: snapshot.questionsRemaining })}</span>}
+        <span>{resets}</span>
+      </div>
     </div>
   );
 }

@@ -9,9 +9,12 @@ import { SupportAside } from "@/components/support/support-aside";
 export function TopicPageLayout({
   children,
   aside,
+  nav = <TopicNav />,
 }: {
   children: ReactNode;
   aside: AsideLink[];
+  /** What closes the page. Defaults to the previous / next topic cards. */
+  nav?: ReactNode;
 }) {
   return (
     <ArticleLayout
@@ -19,7 +22,7 @@ export function TopicPageLayout({
     >
       <TopicBreadcrumb />
       {children}
-      <TopicNav />
+      {nav}
     </ArticleLayout>
   );
 }

@@ -1,40 +1,41 @@
 {
   "title": "THE SIMPLE PENDULUM",
-  "subtitle": "Why every clock that ever ticked ticked the same way.",
+  "subtitle": "A weight on a string kept the world's time for nearly three centuries. One short formula explains why.",
   "eyebrow": "§ 01 · CLASSICAL MECHANICS",
   "blocks": [
     {
       "type": "section",
       "index": 1,
-      "title": "The question",
+      "title": "The lamp in Pisa",
       "children": [
         {
           "type": "paragraph",
           "inlines": [
-            "In 1583, a bored nineteen-year-old sat in Pisa cathedral watching a bronze chandelier sway above his head. The breeze coming through the open doors nudged it this way and that. Sometimes it swung in a wide arc; sometimes it settled into a small one."
+            "The story goes like this. Around 1583 a student of nineteen sat in Pisa cathedral and watched a lamp sway on its long chain. Sometimes it swung wide, sometimes it barely moved. He timed it with the only clock he had, his own pulse, and every swing seemed to take the same time."
           ]
         },
         {
           "type": "paragraph",
           "inlines": [
+            "The student was ",
             {
               "kind": "physicist",
               "slug": "galileo-galilei",
               "text": "Galileo"
             },
-            " timed the swings against his own pulse. No matter how wide the chandelier swung, each full cycle took the same amount of time."
+            ", and the story comes from his last pupil, Vincenzo Viviani, who wrote it down in 1654, twelve years after Galileo's death. Nobody can check it. The famous lamp that hangs in the cathedral today was made a few years after 1583, so it cannot be the one."
           ]
         },
         {
           "type": "paragraph",
           "inlines": [
-            "He had just discovered something that would define physics for four centuries."
+            "What we do have is a letter. On 29 November 1602 Galileo told his patron Guidobaldo del Monte that two pendulums of the same length, one swinging wide and one swinging gently, stay together for hundreds of swings. He admitted that he could not prove it. Guidobaldo did not believe him."
           ]
         },
         {
           "type": "paragraph",
           "inlines": [
-            "What he had noticed was ",
+            "The property he described is called ",
             {
               "kind": "strong",
               "inlines": [
@@ -45,19 +46,7 @@
                 }
               ]
             },
-            ": the property of oscillating with a constant period regardless of amplitude. It seemed almost too convenient to be real. It wasn't intuitive — you might expect a larger swing to take longer. But the chandelier didn't care about your expectations."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "inlines": [
-            "This observation led, within a generation, to the ",
-            {
-              "kind": "term",
-              "slug": "pendulum-clock",
-              "text": "pendulum clock"
-            },
-            " — the first timekeeper accurate enough to measure longitude at sea and to synchronize scientific experiments across continents. All from watching a lamp swing in a breeze."
+            ": every swing takes the same time, however wide it is. It is a strange claim. The wide swing has much farther to go, so why doesn't it take longer? This article answers that question, and then shows that Galileo was slightly wrong."
           ]
         }
       ]
@@ -65,30 +54,44 @@
     {
       "type": "section",
       "index": 2,
-      "title": "The restoring force",
+      "title": "What pulls it back",
       "children": [
         {
           "type": "paragraph",
           "inlines": [
-            "A pendulum, at rest, hangs straight down. If you pull it aside and let go, gravity pulls it back toward straight-down. The further you pull, the harder gravity tugs. That relationship — the force scales with the displacement — is the heart of the story."
+            "Start with an ideal pendulum: a small heavy bob on a string that has no weight and does not stretch. Only two things act on the bob. Gravity pulls it straight down with force mg. The string pulls it towards the pivot."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "The string can only pull along its own length, so it can never speed the bob up or slow it down. It just keeps the bob on its circle. To see what drives the motion, split gravity into two parts: one along the string and one along the arc. The string pulls against the first part, and a little harder than that while the bob is moving, which is what bends its path into a circle. Neither of these changes the speed. Only the second part does."
+          ]
+        },
+        {
+          "type": "figure",
+          "caption": "FIG.01 — the forces on the bob. Gravity is split into a part along the string and a part along the arc. Only the part along the arc changes the speed.",
+          "content": {
+            "kind": "simulation",
+            "component": "PendulumForcesScene",
+            "props": {}
+          }
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "The part along the arc has size mg sin θ, where θ is the angle between the string and the vertical. It always points back to the lowest point, so it carries a minus sign."
           ]
         },
         {
           "type": "equation",
           "id": "EQ.01",
-          "tex": "",
-          "prose": "F = −kx"
+          "tex": "F = -\\,m g \\sin\\theta"
         },
         {
           "type": "paragraph",
           "inlines": [
-            "Read it out loud: \"force equals negative stiffness times displacement.\" The minus sign is the whole point — the force always pushes back toward zero."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "inlines": [
-            "This kind of force — proportional to displacement, directed back toward equilibrium — is called a ",
+            "A force that always points back to the resting position is called a ",
             {
               "kind": "strong",
               "inlines": [
@@ -99,20 +102,37 @@
                 }
               ]
             },
-            ". It doesn't just describe pendulums. It describes every spring, every plucked string, every atom in a solid vibrating about its equilibrium position. The equation is the same everywhere. Only the constants change."
+            ". At the lowest point it is zero. But the bob arrives there at full speed, overshoots, and climbs the other side until the same force has stopped it. Then everything happens again in reverse."
           ]
         },
         {
-          "type": "figure",
-          "caption": "FIG.01 — the pendulum",
-          "content": {
-            "kind": "simulation",
-            "component": "PendulumScene",
-            "props": {
-              "theta0": 0.3,
-              "length": 1.2
-            }
-          }
+          "type": "paragraph",
+          "inlines": [
+            "Now use Newton's second law, F = ma. The bob moves along an arc of length Lθ, so its acceleration along the arc is L times the second derivative of θ. The mass appears on both sides and cancels."
+          ]
+        },
+        {
+          "type": "equation",
+          "id": "EQ.02",
+          "tex": "\\frac{d^2\\theta}{dt^2} = -\\frac{g}{L}\\,\\sin\\theta"
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "That cancellation is the same one that makes a hammer and a feather ",
+            {
+              "kind": "link",
+              "href": "/classical-mechanics/motion-in-a-straight-line",
+              "text": "fall together"
+            },
+            " in a vacuum. ",
+            {
+              "kind": "physicist",
+              "slug": "isaac-newton",
+              "text": "Newton"
+            },
+            " used it as a test. He hung two equal wooden boxes on eleven-foot threads, filled one with wood and the other with the same weight of gold, then silver, lead, glass, sand, salt, water and wheat, and watched them swing side by side. A difference of one part in a thousand would have shown. He saw none."
+          ]
         }
       ]
     },
@@ -124,13 +144,28 @@
         {
           "type": "paragraph",
           "inlines": [
-            "When we write F = −kx, we are making a quiet but powerful assumption: that the angle is small enough for sin θ to equal θ. This is the small-angle approximation, and it deserves to be examined."
+            "The sine in EQ.02 is a nuisance. With it, the equation has no solution in terms of sines, cosines or any other everyday function. So we do what physicists often do: look for the range where the awkward part is nearly something simple."
           ]
         },
         {
           "type": "paragraph",
           "inlines": [
-            "Expand sin θ as a Taylor series:"
+            "Measure the angle in radians. On a circle of radius 1, θ is the length of the arc, and sin θ is the straight distance from the end of the arc across to the vertical line. For a small angle these two lengths are almost the same."
+          ]
+        },
+        {
+          "type": "figure",
+          "caption": "FIG.02 — the angle and its sine. On a circle of radius 1 the angle is the length of an arc and its sine is a straight line. At small angles the two are almost equal.",
+          "content": {
+            "kind": "simulation",
+            "component": "SmallAngleScene",
+            "props": {}
+          }
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "At 5° the two differ by 0.13%. At 15° the difference is 1.2%, and at 30° it is 4.7%. Below about 15° you can replace sin θ with θ and hardly notice."
           ]
         },
         {
@@ -148,14 +183,35 @@
         {
           "type": "paragraph",
           "inlines": [
-            "For small θ, everything past the first term is negligible. At 5°, the error is just 0.1%. At 15°, it is about 1%. At 30°, the cubic term grows to 4.5% of the linear — still small, but no longer invisible."
+            "That is the sine written as a series, with θ in radians. The trick is to keep the first term and drop the rest. The force is then proportional to the distance from the middle, and the equation becomes one of the most useful in physics."
           ]
+        },
+        {
+          "type": "equation",
+          "id": "EQ.03",
+          "tex": "\\frac{d^2\\theta}{dt^2} = -\\frac{g}{L}\\,\\theta"
         },
         {
           "type": "paragraph",
           "inlines": [
-            "This simplification is what turns the pendulum equation from a nonlinear problem (no closed-form solution) into a linear one (clean sinusoids). It is the reason we can write T = 2π√(L/g) at all."
+            "Anything that obeys it is a ",
+            {
+              "kind": "strong",
+              "inlines": [
+                {
+                  "kind": "term",
+                  "slug": "simple-harmonic-oscillator",
+                  "text": "simple harmonic oscillator"
+                }
+              ]
+            },
+            ": a mass on a spring, a plucked string, an atom jostling in a crystal. The equation asks for a function whose second derivative is itself, times a negative number. A cosine does exactly that. If you let the bob go from rest at an angle θ₀, then"
           ]
+        },
+        {
+          "type": "equation",
+          "id": "EQ.04",
+          "tex": "\\theta(t) = \\theta_0 \\cos(\\omega t), \\qquad \\omega = \\sqrt{\\frac{g}{L}}"
         }
       ]
     },
@@ -167,132 +223,162 @@
         {
           "type": "paragraph",
           "inlines": [
-            "The thing Galileo heard in his pulse had a name: the ",
+            "One full swing, there and back, is complete when ωt has grown by 2π. The time that takes is the ",
             {
               "kind": "strong",
               "inlines": [
                 "period"
               ]
             },
-            ", the time it takes the pendulum to complete one full swing and return. For a small-angle pendulum of length L, that time works out to:"
+            "."
           ]
         },
         {
           "type": "equation",
-          "id": "EQ.02",
-          "tex": "",
-          "prose": "T = 2π √(L / g)"
+          "id": "EQ.05",
+          "tex": "T = 2\\pi\\sqrt{\\frac{L}{g}}"
         },
         {
           "type": "paragraph",
           "inlines": [
-            "Notice what's not in that equation: the mass of the bob, the initial amplitude, the color of the string. Only the length matters."
+            "Look at what is missing. The mass is not there, because it cancelled. The starting angle θ₀ is not there either, and that is the answer to the riddle of the lamp. A wider swing has farther to go, but it starts where the pull is stronger, so it moves faster. In the small-angle world, twice the distance is covered at exactly twice the speed."
           ]
         },
         {
           "type": "paragraph",
           "inlines": [
-            "A one-meter pendulum has a period of about two seconds. A four-meter pendulum has a period of four seconds — double the length, double the period? No: double the period requires four times the length. The square root is the tell. This is why tall grandfather clocks tick slowly and small pocket watches tick fast."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "inlines": [
-            "The bar below the pendulum marks one complete cycle. Watch the timeline fill. That duration is the period, and it doesn't change no matter how you start the pendulum."
+            "Only the length and the gravity are left, and both sit under a square root. To make a pendulum twice as slow you must make it four times as long. On Earth a pendulum one metre long has a period of 2.006 seconds, and one of four metres takes 4.01."
           ]
         },
         {
           "type": "figure",
-          "caption": "FIG.02 — one full period",
+          "caption": "FIG.03 — length, gravity and the period. Change the length of the string or move the pendulum to another world, and read the period off the graph.",
           "content": {
             "kind": "simulation",
-            "component": "PendulumScene",
-            "props": {
-              "theta0": 0.25,
-              "length": 1.2,
-              "showTimer": true
-            }
+            "component": "PendulumPeriodScene",
+            "props": {}
           }
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "The number of swings per second is the ",
+            {
+              "kind": "strong",
+              "inlines": [
+                {
+                  "kind": "term",
+                  "slug": "frequency",
+                  "text": "frequency"
+                }
+              ]
+            },
+            ", f = 1/T. The one-metre pendulum makes about half a swing each second, so it crosses the middle almost exactly once a second. That is no accident. In 1790 the French National Assembly voted to define its new unit of length as the pendulum that beats seconds, which is 0.994 m long. A year later its scientists chose a fraction of the Earth's meridian instead, partly because a length should not depend on how we happen to divide the day. The two proposals differ by less than one per cent."
+          ]
         }
       ]
     },
     {
       "type": "section",
       "index": 5,
-      "title": "The surprise",
+      "title": "Almost the same time",
       "children": [
         {
           "type": "paragraph",
           "inlines": [
-            "Here is the thing that blew ",
-            {
-              "kind": "physicist",
-              "slug": "galileo-galilei",
-              "text": "Galileo"
-            },
-            "'s mind, and should blow ours. Take three pendulums. Give them different masses. Pull them to different angles — one gentle, one moderate, one wild. Let them go."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "inlines": [
-            "Watch what happens."
+            "Now test the claim. Take three pendulums of the same length, give them different masses, pull them to different angles, and let them go together. The figure below does not use the small-angle trick. It solves EQ.02 with the sine left in."
           ]
         },
         {
           "type": "figure",
-          "caption": "FIG.03a — 1 kg · 10°",
+          "caption": "FIG.04 — three pendulums, one length. The masses make no difference. The angles make a small one, and it adds up swing after swing.",
           "content": {
             "kind": "simulation",
-            "component": "PendulumScene",
-            "props": {
-              "theta0": 0.17453292519943295,
-              "length": 1.2
-            }
-          }
-        },
-        {
-          "type": "figure",
-          "caption": "FIG.03b — 3 kg · 25°",
-          "content": {
-            "kind": "simulation",
-            "component": "PendulumScene",
-            "props": {
-              "theta0": 0.4363323129985824,
-              "length": 1.2,
-              "bobRadius": 14
-            }
-          }
-        },
-        {
-          "type": "figure",
-          "caption": "FIG.03c — 10 kg · 40°",
-          "content": {
-            "kind": "simulation",
-            "component": "PendulumScene",
-            "props": {
-              "theta0": 0.6981317007977318,
-              "length": 1.2,
-              "bobRadius": 18
-            }
+            "component": "PendulumRaceScene",
+            "props": {}
           }
         },
         {
           "type": "paragraph",
           "inlines": [
-            "Different masses. Different amplitudes. Same length. And they swing in perfect lockstep, crossing the center at exactly the same moment, swing after swing after swing."
+            "For the first few swings they look perfectly in step. Keep watching. The widest one starts to come back late, and after eight or nine swings the 40° pendulum is a quarter of a swing behind the 10° one. Change the masses and nothing happens. Change the angle and the delay changes."
           ]
         },
         {
           "type": "paragraph",
           "inlines": [
-            "The period depends only on L and g. Galileo saw it in a chandelier in 1583. ",
-            {
-              "kind": "physicist",
-              "slug": "isaac-newton",
-              "text": "Isaac Newton"
-            },
-            " explained it, eighty years later."
+            "The reason is in FIG.02. At large angles the sine falls below the angle, so the real force is weaker than the trick assumes, and the bob takes longer to return. For moderate angles, with θ₀ in radians, the correction is"
+          ]
+        },
+        {
+          "type": "equation",
+          "id": "EQ.06",
+          "tex": "T \\approx 2\\pi\\sqrt{\\frac{L}{g}}\\left(1 + \\frac{\\theta_0^2}{16}\\right)"
+        },
+        {
+          "type": "table",
+          "header": [
+            [
+              "Release angle"
+            ],
+            [
+              "Period longer by"
+            ],
+            [
+              "A clock would lose, per day"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "5°"
+              ],
+              [
+                "0.05%"
+              ],
+              [
+                "41 seconds"
+              ]
+            ],
+            [
+              [
+                "10°"
+              ],
+              [
+                "0.19%"
+              ],
+              [
+                "2 min 44 s"
+              ]
+            ],
+            [
+              [
+                "25°"
+              ],
+              [
+                "1.2%"
+              ],
+              [
+                "17 minutes"
+              ]
+            ],
+            [
+              [
+                "40°"
+              ],
+              [
+                "3.1%"
+              ],
+              [
+                "44 minutes"
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "So isochronism is an approximation. It is so good at small angles that Galileo took it for an exact law, and later claimed it even for swings of 80°. A pulse, or an eye, would never notice the error at 5°. A clock does."
           ]
         }
       ]
@@ -305,17 +391,51 @@
         {
           "type": "paragraph",
           "inlines": [
-            "In 1656, the Dutch mathematician ",
+            "Galileo saw that a pendulum could regulate a clock. In 1641, old and blind, he described a design to his son Vincenzo, but no working clock is known to have come of it. On Christmas Day 1656 the Dutch mathematician ",
             {
               "kind": "physicist",
               "slug": "christiaan-huygens",
               "text": "Christiaan Huygens"
             },
-            " did what Galileo had only dreamed of: he built a working ",
+            " had one running, and the clockmaker Salomon Coster was soon selling them in The Hague."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "The ",
             {
               "kind": "term",
               "slug": "pendulum-clock",
               "text": "pendulum clock"
+            },
+            " changed what a clock was for. Earlier ones could drift by a quarter of an hour a day. The new ones were good to about a minute, and within a few decades to around ten seconds."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "Huygens knew that wide swings run slow, and early clocks needed wide swings to work. So he asked a beautiful question: along what curve would a bob reach the bottom in exactly the same time from any starting point? In December 1659 he found it. It is not a circle. It is a ",
+            {
+              "kind": "strong",
+              "inlines": [
+                {
+                  "kind": "term",
+                  "slug": "cycloid",
+                  "text": "cycloid"
+                }
+              ]
+            },
+            ", the curve drawn by a point on the rim of a rolling wheel. This equal-time property has its own name, the ",
+            {
+              "kind": "strong",
+              "inlines": [
+                {
+                  "kind": "term",
+                  "slug": "tautochrone",
+                  "text": "tautochrone"
+                }
+              ]
             },
             "."
           ]
@@ -323,25 +443,34 @@
         {
           "type": "paragraph",
           "inlines": [
-            "The new clocks were accurate to about a minute a day — a vast improvement over the quarter-hour daily drift of their predecessors. Within a decade, pendulum clocks were standard across Europe."
+            "To make a bob follow a cycloid, he hung the string between two curved metal cheeks. As the pendulum swings out, the string wraps around a cheek and its free part gets shorter. The right shape for the cheeks turns out to be a cycloid as well."
+          ]
+        },
+        {
+          "type": "figure",
+          "caption": "FIG.05 — Huygens' cheeks. The string wraps around the curved cheeks and lifts the bob onto a cycloid. With them every swing takes the same time. Without them the wide swing falls behind.",
+          "content": {
+            "kind": "simulation",
+            "component": "CycloidPendulumScene",
+            "props": {}
+          }
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "In the mathematics the cure is perfect. In brass and thread it was not: real strings stretch and resist bending, and Huygens himself found that the timing was still not perfect. The practical answer was simpler. Around 1670 English clockmakers began to use the anchor escapement, a mechanism that needs a swing of only a few degrees. At that size a plain circle is close enough. ",
+            {
+              "kind": "physicist",
+              "slug": "robert-hooke",
+              "text": "Robert Hooke"
+            },
+            " said the idea was his, others credited the clockmaker William Clement, and historians still argue about it."
           ]
         },
         {
           "type": "paragraph",
           "inlines": [
-            "But Huygens noticed a problem. Isochronism is only approximate: a pendulum swung to a large angle takes slightly longer than one swung gently. For a precision clock, \"slightly\" matters."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "inlines": [
-            "His solution was elegant. He showed that a bead sliding along a cycloid — the curve traced by a point on the rim of a rolling wheel — reaches the bottom in the same time regardless of where it starts. This is the tautochrone property, and it is exact, not approximate."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "inlines": [
-            "Huygens added curved metal \"cheeks\" near the pivot to constrain the string, bending the bob's path from a circular arc into a cycloid. The result was a clock that kept perfect time at any amplitude."
+            "One job was beyond the pendulum. Finding longitude at sea needs an accurate clock on a moving ship, and a ship does not let a pendulum swing in peace. After decades of trials the problem was solved by a different oscillator: the balance wheel and spring in John Harrison's watch H4, finished in 1759."
           ]
         }
       ]
@@ -349,18 +478,162 @@
     {
       "type": "section",
       "index": 7,
-      "title": "The shape of motion",
+      "title": "Measuring gravity with a clock",
       "children": [
         {
           "type": "paragraph",
           "inlines": [
-            "If you plot a pendulum's position and velocity against each other, the motion draws a perfect circle (well — an ellipse, if the units disagree). Every swing retraces the same curve, over and over."
+            "Turn EQ.05 around and a pendulum stops being a clock and becomes an instrument for measuring gravity. Measure the length, time the swings, and you have g."
+          ]
+        },
+        {
+          "type": "equation",
+          "id": "EQ.07",
+          "tex": "g = \\frac{4\\pi^2 L}{T^2}"
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "In 1672 the astronomer Jean Richer took a pendulum clock from Paris to Cayenne, near the equator in South America. There it ran slow by about two and a half minutes a day. To make a pendulum beat true seconds he had to shorten it by one and a quarter ",
+            {
+              "kind": "em",
+              "inlines": [
+                "lignes"
+              ]
+            },
+            ", a little under three millimetres."
           ]
         },
         {
           "type": "paragraph",
           "inlines": [
-            "This curve has a name. It's called a ",
+            "Newton saw what this meant. Gravity is weaker near the equator, as it should be if the Earth spins and bulges at the equator. In the ",
+            {
+              "kind": "em",
+              "inlines": [
+                "Principia"
+              ]
+            },
+            " he worked out how flat the planet ought to be and used Richer's pendulum as evidence. A weight on a string had given an early sign that the Earth is not a perfect sphere."
+          ]
+        },
+        {
+          "type": "table",
+          "header": [
+            [
+              "Place"
+            ],
+            [
+              "g (m/s²)"
+            ],
+            [
+              "Period of a 1 m pendulum"
+            ]
+          ],
+          "rows": [
+            [
+              [
+                "Equator, sea level"
+              ],
+              [
+                "9.780"
+              ],
+              [
+                "2.009 s"
+              ]
+            ],
+            [
+              [
+                "Pole, sea level"
+              ],
+              [
+                "9.832"
+              ],
+              [
+                "2.004 s"
+              ]
+            ],
+            [
+              [
+                "Moon"
+              ],
+              [
+                "1.62"
+              ],
+              [
+                "4.94 s"
+              ]
+            ],
+            [
+              [
+                "Mars"
+              ],
+              [
+                "3.73"
+              ],
+              [
+                "3.25 s"
+              ]
+            ],
+            [
+              [
+                "Jupiter, 1 bar level"
+              ],
+              [
+                "25.9"
+              ],
+              [
+                "1.23 s"
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "From equator to pole the period changes by only five thousandths of a second. Over a day that adds up to nearly four minutes, which is why a good clock had to be adjusted whenever it moved to a different latitude."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "You can do this at home. Tie something small and heavy to a string and hang it up so that it swings freely, about a metre long. Measure from the point where the string is fixed at the top to the middle of the weight. Pull it aside by no more than about ten degrees, let go, and time twenty full swings, there and back, with your phone. Divide by twenty and use EQ.07. With a little care you will land within one or two per cent of 9.8."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "index": 8,
+      "title": "The shape of motion",
+      "children": [
+        {
+          "type": "paragraph",
+          "inlines": [
+            "There is a second way to look at a swing: follow the energy. At the top of the swing the bob is still, and all its energy is ",
+            {
+              "kind": "term",
+              "slug": "potential-energy",
+              "text": "potential"
+            },
+            ". At the bottom it is moving fastest, and all of it is ",
+            {
+              "kind": "term",
+              "slug": "kinetic-energy",
+              "text": "kinetic"
+            },
+            ". In between, one turns into the other and the total stays fixed. Set the energy at the top equal to the energy at the bottom and the speed at the lowest point drops out, with no calculus at all."
+          ]
+        },
+        {
+          "type": "equation",
+          "id": "EQ.08",
+          "tex": "v_{\\max} = \\sqrt{2 g L\\,(1 - \\cos\\theta_0)}"
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "There is also a way to see the whole motion at once. Plot the angle along one axis and the angular velocity along the other. At every moment the pendulum is one point in this picture, and as it swings the point travels round a closed loop. The picture is called a ",
             {
               "kind": "strong",
               "inlines": [
@@ -371,44 +644,96 @@
                 }
               ]
             },
-            ", and it's the shape of every oscillator that ever existed."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "inlines": [
-            "Read this diagram as follows: the horizontal axis is the angle — how far the bob has swung from center. The vertical axis is angular velocity — how fast it's moving. When the pendulum passes through the center, the angle is zero but the speed is maximum. At the extremes, speed is zero but the angle is at its peak. That trade-off — position and velocity never both at zero at the same time — is what keeps the pendulum going. Energy sloshes back and forth between position and motion, forever, and the orbit in phase space is the footprint of that exchange."
+            "."
           ]
         },
         {
           "type": "figure",
-          "caption": "FIG.04 — phase portrait",
+          "caption": "FIG.06 — one swing, three views. The pendulum, its energy and its path in the phase portrait, all at the same moment.",
           "content": {
             "kind": "simulation",
-            "component": "PhasePortrait",
-            "props": {
-              "theta0": 0.3,
-              "length": 1.2
-            }
+            "component": "PendulumEnergyScene",
+            "props": {}
           }
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "The loop crosses the horizontal axis where the bob stops to turn, and the vertical axis where it rushes through the bottom. A small swing draws an ellipse. A wide one draws a flatter loop with more pointed ends, because far from the middle the pull back is weaker than the small-angle formula says. The loop closes because no energy is lost. With friction it would spiral in to the centre, which is what a ",
+            {
+              "kind": "link",
+              "href": "/classical-mechanics/damped-and-driven-oscillations",
+              "text": "real pendulum"
+            },
+            " does."
+          ]
         }
       ]
     },
     {
       "type": "section",
-      "index": 8,
-      "title": "What comes next",
+      "index": 9,
+      "title": "The floor turns",
       "children": [
         {
           "type": "paragraph",
           "inlines": [
-            "Everything we have seen so far rests on one assumption: that the angle stays small. Small enough that sin θ ≈ θ. Small enough that the pendulum equation stays linear and the solutions stay sinusoidal."
+            "A pendulum has one more trick. Nothing in EQ.01 pushes the bob sideways, so it should keep swinging in the same plane for ever. In January 1851 ",
+            {
+              "kind": "physicist",
+              "slug": "leon-foucault",
+              "text": "Léon Foucault"
+            },
+            " hung a two-metre pendulum in his cellar in Paris and saw the plane slowly turn."
           ]
         },
         {
           "type": "paragraph",
           "inlines": [
-            "But what happens when we push harder — when the angle grows past fifteen degrees, past forty-five, past ninety? The approximation breaks, the period stretches, and the pendulum reveals something much deeper about the physics of motion."
+            "In late March he repeated it in public, under the dome of the Panthéon: a 28-kilogram bob on a wire 67 metres long, taking about 16.5 seconds for each swing. Hour by hour its path crept round by about eleven degrees. No force was turning the pendulum. It was the Earth that turned. At a pole the floor simply rotates under the pendulum, and the plane goes round once in a day. Elsewhere the direction we call down is carried round with the Earth too, and only part of the rotation shows. In Paris a full turn takes nearly 32 hours, and at the equator the plane does not turn at all."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "For the first time people could watch the Earth rotate without looking at the sky. How a straight swing can appear to turn is a question about ",
+            {
+              "kind": "link",
+              "href": "/classical-mechanics/non-inertial-frames",
+              "text": "rotating frames"
+            },
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "index": 10,
+      "title": "What comes next",
+      "children": [
+        {
+          "type": "paragraph",
+          "inlines": [
+            "Take away three things from the pendulum. The force that pulls it back is gravity times a sine. For small angles that sine is nearly the angle, and every swing then takes the same time, 2π√(L/g). And the word \"nearly\" is not small print: it cost Huygens years of work."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "inlines": [
+            "What happens when the angle is not small at all, when the pendulum is pulled to 90° or almost to the top? The period keeps growing, without limit as the starting point nears the very top, and the phase portrait splits into two kinds of motion: swinging back and forth, and going right round. That is the subject of ",
+            {
+              "kind": "link",
+              "href": "/classical-mechanics/beyond-small-angles",
+              "text": "Beyond small angles"
+            },
+            ". If you would rather see where else EQ.03 turns up, go to ",
+            {
+              "kind": "link",
+              "href": "/classical-mechanics/oscillators-everywhere",
+              "text": "Oscillators everywhere"
+            },
+            "."
           ]
         }
       ]
@@ -423,13 +748,23 @@
     },
     {
       "type": "physicist",
+      "label": "Christiaan Huygens",
+      "href": "/physicists/christiaan-huygens"
+    },
+    {
+      "type": "physicist",
+      "label": "Robert Hooke",
+      "href": "/physicists/robert-hooke"
+    },
+    {
+      "type": "physicist",
       "label": "Isaac Newton",
       "href": "/physicists/isaac-newton"
     },
     {
       "type": "physicist",
-      "label": "Christiaan Huygens",
-      "href": "/physicists/christiaan-huygens"
+      "label": "Léon Foucault",
+      "href": "/physicists/leon-foucault"
     },
     {
       "type": "term",
@@ -438,23 +773,33 @@
     },
     {
       "type": "term",
-      "label": "Pendulum Clock",
-      "href": "/dictionary/pendulum-clock"
-    },
-    {
-      "type": "term",
       "label": "Restoring Force",
       "href": "/dictionary/restoring-force"
     },
     {
       "type": "term",
-      "label": "Phase Portrait",
-      "href": "/dictionary/phase-portrait"
+      "label": "Simple Harmonic Oscillator",
+      "href": "/dictionary/simple-harmonic-oscillator"
     },
     {
       "type": "term",
-      "label": "Simple Harmonic Oscillator",
-      "href": "/dictionary/simple-harmonic-oscillator"
+      "label": "Pendulum Clock",
+      "href": "/dictionary/pendulum-clock"
+    },
+    {
+      "type": "term",
+      "label": "Cycloid",
+      "href": "/dictionary/cycloid"
+    },
+    {
+      "type": "term",
+      "label": "Tautochrone",
+      "href": "/dictionary/tautochrone"
+    },
+    {
+      "type": "term",
+      "label": "Phase Portrait",
+      "href": "/dictionary/phase-portrait"
     }
   ]
 }

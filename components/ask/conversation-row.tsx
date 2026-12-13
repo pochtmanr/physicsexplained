@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MoreHorizontal, Pencil, Star, Trash2 } from "lucide-react";
 import clsx from "clsx";
+import { useFormatter, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { CONTROL } from "@/components/ui/field";
@@ -24,6 +25,8 @@ interface Props {
 
 export function ConversationRow({ conv, locale, active }: Props) {
   const router = useRouter();
+  const t = useTranslations("dashboard.chatList.row");
+  const format = useFormatter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [renaming, setRenaming] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -90,6 +93,14 @@ export function ConversationRow({ conv, locale, active }: Props) {
     void patch({ title: next });
   };
 
+  const title = conv.title ?? t("untitled");
+  // Recent chats read as "2 hours ago"; older ones as a date.
+  const updated = new Date(conv.updated_at);
+  const when =
+    Date.now() - updated.getTime() < 7 * 86_400_000
+      ? format.relativeTime(updated, new Date())
+      : format.dateTime(updated, { month: "short", day: "numeric" });
+
   const toggleStar = () => {
     setMenuOpen(false);
     void patch({ starred: !conv.starred });
@@ -110,7 +121,7 @@ export function ConversationRow({ conv, locale, active }: Props) {
       {renaming ? (
         <div className="px-3 py-2">
           <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
-            {formatRelative(conv.updated_at)}
+            {when}
           </div>
           <input
             ref={inputRef}
@@ -133,7 +144,7 @@ export function ConversationRow({ conv, locale, active }: Props) {
           className="block rounded-[inherit] ps-3 pe-10 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
         >
           <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
-            {formatRelative(conv.updated_at)}
+            {when}
           </div>
           <div
             className={clsx(
@@ -144,7 +155,7 @@ export function ConversationRow({ conv, locale, active }: Props) {
             {conv.starred && (
               <Star size={11} strokeWidth={1.5} className="shrink-0 fill-[var(--color-cyan)] text-[var(--color-cyan)]" />
             )}
-            <span className="truncate">{conv.title ?? "Untitled"}</span>
+            <span className="truncate">{title}</span>
           </div>
         </Link>
       )}
@@ -153,7 +164,7 @@ export function ConversationRow({ conv, locale, active }: Props) {
         <Button
           variant="icon"
           size="icon"
-          aria-label="Conversation actions"
+          aria-label={t("actions")}
           aria-haspopup="menu"
           aria-expanded={menuOpen}
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); setMenuOpen((v) => !v); }}
@@ -178,7 +189,7 @@ export function ConversationRow({ conv, locale, active }: Props) {
             className={navStyles.row}
           >
             <Pencil size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
-            <span className={navStyles.rowTitle}>Rename</span>
+            <span className={navStyles.rowTitle}>{t("rename")}</span>
           </button>
           <button
             type="button"
@@ -192,7 +203,7 @@ export function ConversationRow({ conv, locale, active }: Props) {
               aria-hidden="true"
               className={clsx("shrink-0", conv.starred && "fill-[var(--color-cyan)] text-[var(--color-cyan)]")}
             />
-            <span className={navStyles.rowTitle}>{conv.starred ? "Unstar" : "Star"}</span>
+            <span className={navStyles.rowTitle}>{conv.starred ? t("unstar") : t("star")}</span>
           </button>
           <button
             type="button"
@@ -204,7 +215,7 @@ export function ConversationRow({ conv, locale, active }: Props) {
             )}
           >
             <Trash2 size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
-            <span className={navStyles.rowTitle}>Delete</span>
+            <span className={navStyles.rowTitle}>{t("delete")}</span>
           </button>
         </div>
       )}
@@ -214,33 +225,19 @@ export function ConversationRow({ conv, locale, active }: Props) {
         onClose={() => setConfirmDelete(false)}
         tone="danger"
         size="sm"
-        title="Delete chat"
-        description={<>Permanently delete “{conv.title ?? "Untitled"}”? This cannot be undone.</>}
+        title={t("deleteTitle")}
+        description={t("deleteText", { title })}
         footer={
           <>
             <Button variant="secondary" size="sm" onClick={() => setConfirmDelete(false)}>
-              Cancel
+              {t("cancel")}
             </Button>
             <Button variant="danger-solid" size="sm" onClick={remove}>
-              Delete
+              {t("delete")}
             </Button>
           </>
         }
       />
     </div>
   );
-}
-
-function formatRelative(iso: string): string {
-  const then = new Date(iso).getTime();
-  const now = Date.now();
-  const diff = Math.max(0, now - then);
-  const m = Math.floor(diff / 60_000);
-  if (m < 1) return "just now";
-  if (m < 60) return `${m}m ago`;
-  const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
-  const d = Math.floor(h / 24);
-  if (d < 7) return `${d}d ago`;
-  return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }

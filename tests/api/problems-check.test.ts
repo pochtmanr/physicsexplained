@@ -16,7 +16,7 @@ const PROBLEM: Problem = {
   relatedTopicSlugs: [],
   difficulty: "easy",
   equationSlugs: ["projectile-range"],
-  inputs: { v_0: { value: 30, units: "m/s" }, theta: { value: 0.785, units: "rad" } },
+  inputs: { v_0: { value: 30, units: "m/s" }, theta: { value: 0.5, units: "rad" } },
   steps: [{
     id: "vx",
     varName: "v_x",
@@ -30,7 +30,7 @@ const PROBLEM: Problem = {
 };
 
 const STRINGS = {
-  statement: "A ball at v_0 = 30 m/s, theta = 45°.",
+  statement: "A ball at v_0 = 30 m/s, theta = 0.5 rad.",
   steps: { vx: { prompt: "Find x-velocity.", hint: "Project onto x.", commonMistakes: ["Used sin."] } },
 };
 
@@ -163,5 +163,112 @@ describe("POST /api/problems/[id]/check", () => {
   it("inserts a problem_diagnoses row when diagnosis runs", async () => {
     await POST(makeReq({ stepId: "vx", studentExpr: "v_0 * sin(theta)", locale: "en" }), { params: Promise.resolve({ id: "p1" }) });
     expect(mockInsertDiag).toHaveBeenCalledWith({ attemptId: "attempt1", cacheKey: "k", cacheHit: false });
+  });
+
+  // ── Answer types beyond a typed number ─────────────────────────────────────
+  const MULTI: Problem = {
+    ...PROBLEM,
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "b" } },
+      { ...PROBLEM.steps[0], id: "vx_formula", answer: { kind: "formula" } },
+      PROBLEM.steps[0],
+    ],
+  };
+  const MULTI_STRINGS = {
+    ...STRINGS,
+    steps: {
+      ...STRINGS.steps,
+      approach: {
+        prompt: "Which component?",
+        choices: [
+          { id: "a", text: "v_0 sin", why: "That is the vertical part." },
+          { id: "b", text: "v_0 cos" },
+          { id: "c", text: "v_0", why: "Only part is horizontal." },
+          { id: "d", text: "cos", why: "The speed is missing." },
+        ],
+      },
+    },
+  };
+  const post = (body: object) => POST(makeReq(body), { params: Promise.resolve({ id: "p1" }) });
+
+  describe("choice, formula, reveal and rating", () => {
+    let mockRate: ReturnType<typeof vi.fn>;
+    beforeEach(() => {
+      mockGetProblem.mockReturnValue(MULTI);
+      mockGetStrings.mockResolvedValue(MULTI_STRINGS);
+      mockRate = vi.fn(async () => undefined);
+      _resetCheckRouteDeps({
+        getProblem: mockGetProblem, getProblemStrings: mockGetStrings, getUser: mockGetUser,
+        getQuota: mockGetQuota, bumpDiagnosesQuota: mockBumpQuota, insertAttempt: mockInsertAttempt,
+        diagnoseStep: mockDiagnose, insertDiagnosis: mockInsertDiag, rateAttempt: mockRate,
+      } as Parameters<typeof _resetCheckRouteDeps>[0]);
+    });
+
+    it("accepts the right option and logs it as a choice", async () => {
+      const body = await (await post({ stepId: "approach", choiceId: "b", locale: "en" })).json();
+      expect(body.verify.ok).toBe(true);
+      expect(body.answer).toEqual({ kind: "choice", choiceId: "b" });
+      expect(mockInsertAttempt).toHaveBeenCalledWith(expect.objectContaining({ studentExpr: "b", answerKind: "choice", outcome: "correct" }));
+    });
+
+    it("explains a wrong option without calling the model or naming the right one", async () => {
+      const body = await (await post({ stepId: "approach", choiceId: "a", locale: "en" })).json();
+      expect(body.verify.ok).toBe(false);
+      expect(body.why).toBe("That is the vertical part.");
+      expect(body.answer).toBeUndefined();
+      expect(mockDiagnose).not.toHaveBeenCalled();
+    });
+
+    it("refuses an answer of the wrong shape for the step", async () => {
+      expect((await post({ stepId: "approach", studentExpr: "b", locale: "en" })).status).toBe(400);
+      expect((await post({ stepId: "vx", choiceId: "b", locale: "en" })).status).toBe(400);
+    });
+
+    it("accepts a number to 3 significant figures, and returns the value with its unit", async () => {
+      const body = await (await post({ stepId: "vx", studentExpr: "26.3 m/s", locale: "en" })).json();
+      expect(body.verify.ok).toBe(true);
+      expect(body.answer).toEqual({ kind: "numeric", value: "26.33", units: "m/s" });
+    });
+
+    it("wants a formula on a formula step, and accepts an equivalent one", async () => {
+      const number = await (await post({ stepId: "vx_formula", studentExpr: "26.33", locale: "en" })).json();
+      expect(number.verify.errorCode).toBe("needs_formula");
+      const formula = await (await post({ stepId: "vx_formula", studentExpr: "cos(theta) v_0", locale: "en" })).json();
+      expect(formula.verify.ok).toBe(true);
+      expect(formula.answer.tex).toContain("cos");
+    });
+
+    it("reports unreadable input as such, without logging a try or diagnosing", async () => {
+      const syntax = await (await post({ stepId: "vx", studentExpr: "30 * (", locale: "en" })).json();
+      expect(syntax.verify.errorCode).toBe("syntax");
+      const symbol = await (await post({ stepId: "vx", studentExpr: "v_0 * cos(alpha)", locale: "en" })).json();
+      expect(symbol.verify).toMatchObject({ errorCode: "unknown_symbol", unknownSymbol: "alpha" });
+      expect(mockInsertAttempt).not.toHaveBeenCalled();
+      expect(mockDiagnose).not.toHaveBeenCalled();
+    });
+
+    it("reveals a step's answer and logs it as revealed, never as correct", async () => {
+      const body = await (await post({ stepId: "vx", action: "reveal", locale: "en" })).json();
+      expect(body.reveal).toEqual({ kind: "numeric", value: "26.33", units: "m/s" });
+      expect(body.attemptId).toBe("attempt1");
+      expect(mockInsertAttempt).toHaveBeenCalledWith(expect.objectContaining({ correct: false, outcome: "revealed" }));
+    });
+
+    it("reveals to a signed-out visitor without logging", async () => {
+      mockGetUser.mockResolvedValue(null);
+      const body = await (await post({ stepId: "approach", action: "reveal", locale: "en" })).json();
+      expect(body.reveal).toEqual({ kind: "choice", choiceId: "b" });
+      expect(body.attemptId).toBeUndefined();
+      expect(mockInsertAttempt).not.toHaveBeenCalled();
+    });
+
+    it("records a self-rating against the learner's own attempt only when signed in", async () => {
+      const attemptId = "3f0e8a52-5b1c-4c8e-9d55-0a4c1f6f1a11";
+      await post({ stepId: "vx", action: "rate", attemptId, selfRating: "partly", locale: "en" });
+      expect(mockRate).toHaveBeenCalledWith({ userId: "user1", attemptId, selfRating: "partly" });
+      mockGetUser.mockResolvedValue(null);
+      expect((await post({ stepId: "vx", action: "rate", attemptId, selfRating: "yes", locale: "en" })).status).toBe(401);
+    });
   });
 });

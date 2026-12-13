@@ -1325,5 +1325,335 @@
       },
       "limits": "The flight is slowed down about a thousand times, and each dot stands for many molecules. A real beam holds extra fast molecules, because they leave the oven more often; here that is already corrected for."
     }
+  },
+  "pendulumForces": {
+    "aria": "A swinging pendulum with arrows for its weight, the tension in the string, and the two parts of the weight: along the string and along the arc",
+    "release": "Release angle (θ₀)",
+    "mass": "Mass (m)",
+    "restoring": "restoring force",
+    "tension": "tension",
+    "weight": "weight",
+    "tensionArrow": "tension",
+    "slowMotion": "½× speed",
+    "guide": {
+      "items": {
+        "theta": {
+          "label": "Angle θ",
+          "text": "The angle between the string and the vertical right now: positive to the right, negative to the left, zero at the lowest point."
+        },
+        "restoring": {
+          "label": "Restoring force",
+          "text": "The part of the weight that points along the arc, −mg sin θ. It always pulls the bob back towards the lowest point, so its sign is opposite to that of θ. It is the only force that changes the bob's speed."
+        },
+        "tension": {
+          "label": "Tension",
+          "text": "The pull of the string on the bob. It balances the part of the weight along the string and also bends the path into an arc, so it is largest at the bottom, where the bob is fastest."
+        },
+        "weight": {
+          "label": "Weight mg",
+          "text": "The pull of gravity. It always points straight down and never changes during the swing."
+        },
+        "stringPart": {
+          "label": "mg cos θ",
+          "text": "The part of the weight that points along the string. It only keeps the string taut; it does not speed the bob up or slow it down."
+        },
+        "scale": {
+          "label": "Scale bar",
+          "text": "The force that a length on the drawing stands for. The weight arrow is always drawn at the same length, so with a heavier bob the same bar stands for more newtons."
+        },
+        "slowMotion": {
+          "label": "½× speed",
+          "text": "The swing is played at half speed so you can follow the arrows. The times shown are real seconds."
+        },
+        "release": {
+          "label": "Release angle θ₀",
+          "text": "How far to the side the bob is let go, from rest. It also sets how far it climbs on the other side."
+        },
+        "mass": {
+          "label": "Mass m",
+          "text": "The mass of the bob. Every force here is proportional to it, so the arrows keep their pattern and the motion stays the same."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to stop anywhere in the swing and read the forces there."
+        }
+      },
+      "formulas": {
+        "restoring": "The part of the weight along the arc. The minus sign says that it points back towards the middle.",
+        "tension": "The string holds up its share of the weight and also supplies the pull that bends the path, where v is the speed of the bob."
+      },
+      "try": {
+        "1": "Set the angle to 30° and the mass to 1 kg, then move the time bar to the start. The restoring force is 4.90 N, exactly half of the weight, because sin 30° = ½.",
+        "2": "Set the angle to 80° and stop at the lowest point. The restoring force is zero there, and the tension is 2.65 times the weight.",
+        "3": "Pause, and raise the mass from 0.5 kg to 5 kg. Every force becomes ten times larger, yet the angle at that moment does not change."
+      },
+      "limits": "The string is 1 m long, weightless and does not stretch; the bob is a point. Air drag and friction at the pivot are left out."
+    }
+  },
+  "smallAngle": {
+    "aria": "A slice of a circle of radius 1 comparing the arc θ with the straight distance sin θ, beside a graph of both against the angle",
+    "angle": "Angle (θ)",
+    "theta": "θ in radians",
+    "error": "error",
+    "guide": {
+      "items": {
+        "theta": {
+          "label": "θ in radians",
+          "text": "The length of the arc on a circle of radius 1. That is what a radian measures: distance along the circle divided by the radius. On the graph it is a straight line."
+        },
+        "sine": {
+          "label": "sin θ",
+          "text": "The straight distance from the end of the arc across to the vertical, on the same circle. For a pendulum, the restoring force is proportional to this length."
+        },
+        "error": {
+          "label": "Error",
+          "text": "How much too large the answer gets if you use θ in place of sin θ: θ / sin θ − 1. On the graph it is the shaded gap, compared with the height of the lower curve."
+        },
+        "angle": {
+          "label": "Angle θ",
+          "text": "The angle between the string and the vertical, in degrees. Changing it moves the end of the arc and the marker on the graph together."
+        }
+      },
+      "formulas": {
+        "approximation": "The small-angle approximation. It holds only when θ is in radians.",
+        "series": "The first term left out grows as the cube of the angle, so for small angles the error grows as its square."
+      },
+      "try": {
+        "1": "Set 5°, then 15°, then 30°. The error is 0.13 %, 1.15 % and 4.72 %.",
+        "2": "Compare the error at 10° and at 20°: 0.51 % and 2.06 %. Twice the angle gives about four times the error.",
+        "3": "Find the angle at which the error first passes 10 %. It is 43°, close to half a right angle."
+      },
+      "limits": "This is the error in the force at one angle, not in the period. The period is off by less, because a swinging pendulum spends most of its time at smaller angles than the largest one."
+    }
+  },
+  "pendulumPeriod": {
+    "aria": "A pendulum swinging beside a graph of its angle against time, with one period marked",
+    "length": "Length (L)",
+    "frequency": "frequency",
+    "world": "Where the pendulum swings",
+    "earth": "Earth",
+    "moon": "Moon",
+    "mars": "Mars",
+    "jupiter": "Jupiter",
+    "guide": {
+      "items": {
+        "period": {
+          "label": "Period T",
+          "text": "Time for one full swing, there and back. On the graph it is the distance from one peak to the next, marked from t = 0."
+        },
+        "frequency": {
+          "label": "Frequency",
+          "text": "How many full swings fit into one second: 1 / T, in hertz."
+        },
+        "theta": {
+          "label": "θ(t)",
+          "text": "The angle of the string over time, a cosine curve. The bob is always released at 10°, so the height of the curve never changes, only its rhythm."
+        },
+        "length": {
+          "label": "Length L",
+          "text": "From the pivot to the centre of the bob. The drawing is to scale, with marks every metre. A longer pendulum swings more slowly."
+        },
+        "gravity": {
+          "label": "Gravity g",
+          "text": "The strength of gravity on each world: 9.81 m/s² on Earth, 1.62 on the Moon, 3.73 on Mars and 25.9 on Jupiter. Stronger gravity makes the swing quicker."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to move along the curve and see where the bob is at that moment."
+        }
+      },
+      "formulas": {
+        "period": "The period depends on the length and on gravity. The mass does not appear in it.",
+        "frequency": "Frequency is the inverse of the period."
+      },
+      "try": {
+        "1": "On Earth, set the length to 1 m, then to 4 m. The period goes from 2.01 s to 4.01 s: four times the length, twice the time.",
+        "2": "Set 1 m and go from Earth to the Moon. Gravity is about six times weaker, but the period grows only about 2.5 times, from 2.01 s to 4.94 s.",
+        "3": "Compare 1 m on Earth with 2.65 m on Jupiter. Both swing in 2.01 s, because the period depends only on the ratio L / g."
+      },
+      "limits": "The figure uses the small-angle formula. At 10° the real period is 0.19 % longer. Air drag is left out, and Jupiter has no solid surface, so g is taken at the height where the pressure is 1 bar."
+    }
+  },
+  "pendulumRace": {
+    "aria": "Three pendulums of equal length released together from different angles, with a graph of how far the two wider swings fall behind the gentlest one",
+    "lagTitle": "lag behind the 10° one (swings)",
+    "quarter": "quarter swing",
+    "swings": "swings at 10°",
+    "lag": "widest lags by (swings)",
+    "amplitude": "Widest swing",
+    "masses": "Masses",
+    "different": "1, 3, 10 kg",
+    "equal": "All 3 kg",
+    "speed": "Playback speed",
+    "guide": {
+      "items": {
+        "periodGentle": {
+          "label": "Period at 10°",
+          "text": "Time for one full swing, there and back, of the gentlest pendulum. It is only 0.2 % longer than the small-angle formula 2π√(L/g) gives."
+        },
+        "periodMiddle": {
+          "label": "Period of the middle pendulum",
+          "text": "The same for the middle pendulum. Its release angle is always halfway between 10° and the widest one."
+        },
+        "periodWide": {
+          "label": "Period of the widest pendulum",
+          "text": "The same for the widest pendulum. The wider the swing, the longer the period."
+        },
+        "swings": {
+          "label": "Swings at 10°",
+          "text": "Full swings the gentlest pendulum has made since the release. One swing is there and back."
+        },
+        "lag": {
+          "label": "Lag",
+          "text": "How many swings the widest pendulum is behind the gentlest one. At 0.25 it is a quarter of a swing late: one pendulum is at its turning point while the other crosses the middle."
+        },
+        "amplitude": {
+          "label": "Widest swing",
+          "text": "Release angle of the right-hand pendulum. The left one always starts at 10°, and the middle one halfway between the two."
+        },
+        "masses": {
+          "label": "Masses",
+          "text": "Gives the bobs different masses or the same one. The size of a ball shows its mass. No period changes, because a heavier bob is pulled harder and is harder to move in the same proportion."
+        },
+        "speed": {
+          "label": "Playback speed",
+          "text": "Plays the run faster, so the lag builds up sooner on screen. The times shown are still real seconds."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to stop on any instant and compare where the three pendulums are."
+        }
+      },
+      "formulas": {
+        "exact": "The exact period. K is the complete elliptic integral; the mass does not appear.",
+        "series": "For moderate angles (θ₀ in radians): the first correction grows as the square of the release angle."
+      },
+      "try": {
+        "1": "Keep the widest swing at 40° and play. At first the three look in step. After about 19 s, between the eighth and ninth swing, the 40° pendulum is a quarter of a swing behind the 10° one.",
+        "2": "Set the widest swing to 10°. All three stay exactly in step to the end, although one bob weighs ten times as much as another.",
+        "3": "Set the widest swing to 80°. Its period is now 2.500 s instead of 2.202 s, and it falls a quarter of a swing behind in under 5 s."
+      },
+      "limits": "The bobs are points on weightless strings that do not stretch. There is no air drag, so the swings never shrink; on real pendulums they do, and the lag grows more slowly as they fade."
+    }
+  },
+  "cycloidPendulum": {
+    "aria": "A string pendulum swinging between two curved cheeks, with a second pendulum swinging gently for comparison and marks for each time they cross the middle",
+    "cheeks": "Cheeks",
+    "on": "On",
+    "off": "Off",
+    "noteOn": "The string wraps on the cheeks, and the bob runs on a cycloid.",
+    "noteOff": "The string is free, and the bob runs on a circle.",
+    "amplitude": "String angle at release",
+    "circle": "circle",
+    "cycloid": "cycloid",
+    "crossings": "each crossing of the middle",
+    "wide": "wide",
+    "small": "small",
+    "periodWide": "period, wide",
+    "periodSmall": "period, small",
+    "difference": "difference",
+    "guide": {
+      "items": {
+        "periodWide": {
+          "label": "Period of the wide swing",
+          "text": "Time for one full swing, there and back, of the pendulum you set. With the cheeks on it does not depend on the angle."
+        },
+        "periodSmall": {
+          "label": "Period of the small swing",
+          "text": "The same for the faint pendulum, which is always released at 10° and has the same string and the same cheeks."
+        },
+        "difference": {
+          "label": "Difference",
+          "text": "How much longer one wide swing takes than one small swing. The lines between the two rows of marks show it adding up: upright means in step, leaning means the wide swing is late."
+        },
+        "crossings": {
+          "label": "Crossings of the middle",
+          "text": "One mark each time a pendulum passes its lowest point, in either direction. With the cheeks on the two rows match."
+        },
+        "paths": {
+          "label": "Circle and cycloid",
+          "text": "The path of the bob without and with the cheeks. The one in use is solid. They almost coincide near the bottom; further out the cycloid is steeper, and that makes up for the longer way."
+        },
+        "cheeks": {
+          "label": "Cheeks",
+          "text": "Two curved plates at the top of the string. As the pendulum swings out, the string wraps on one of them and its free part gets shorter. The dashed outline shows where they were when they are off."
+        },
+        "amplitude": {
+          "label": "String angle at release",
+          "text": "Angle between the free part of the string and the vertical when the bob is let go. It means the same with and without cheeks, and gives the same pull along the path. The height is not the same: at 60° the bob starts 0.38 m up with the cheeks and 0.50 m up without."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to stop on any instant, for example when the small pendulum crosses the middle."
+        }
+      },
+      "formulas": {
+        "pull": "On the cycloid the pull along the path is exactly proportional to the distance s along it.",
+        "period": "So the period is the same for every swing, not only for small ones.",
+        "cheek": "Each cheek is half an arch of the cycloid drawn by a rolling circle a quarter of the string long in radius."
+      },
+      "try": {
+        "1": "Keep the cheeks on and move the release angle from 10° to 70°. The period stays at 2.006 s, and the pendulums cross the middle together every time.",
+        "2": "Set 60° and turn the cheeks off. The wide swing now takes 2.153 s against 2.010 s, and after 7.6 s it is a quarter of a swing behind.",
+        "3": "Leave the cheeks off and set 20°. The difference drops to 0.012 s. Small swings make the cheeks almost unnecessary."
+      },
+      "limits": "The string is perfectly flexible, does not stretch, and wraps without rubbing, and there is no air drag. In a real clock the string stretched and resisted bending, so the timing was never as perfect as it is here."
+    }
+  },
+  "pendulumEnergy": {
+    "aria": "A swinging pendulum, a bar that splits its energy into kinetic and potential, and its path in a graph of angular velocity against angle",
+    "amplitude": "Release angle",
+    "speed": "speed",
+    "kinetic": "kinetic",
+    "potential": "potential",
+    "total": "total",
+    "energyTitle": "energy (J)",
+    "phaseTitle": "angular velocity (rad/s)",
+    "guide": {
+      "items": {
+        "theta": {
+          "label": "θ",
+          "text": "Angle between the rod and the vertical, positive to the right. It is the horizontal position of the dot in the phase portrait."
+        },
+        "speed": {
+          "label": "Speed",
+          "text": "Speed of the bob along its path: the rod length times the angular velocity. It is greatest at the lowest point and zero at each turn."
+        },
+        "kinetic": {
+          "label": "Kinetic energy",
+          "text": "Energy of motion, ½mv². It fills the whole bar as the bob passes the lowest point."
+        },
+        "potential": {
+          "label": "Potential energy",
+          "text": "Energy of height, mgh, counted from the lowest point. It fills the whole bar at each turn."
+        },
+        "total": {
+          "label": "Total",
+          "text": "Kinetic and potential energy together. It stays constant during the swing. The bar is always drawn full width, so read its size from the numbers under it."
+        },
+        "orbit": {
+          "label": "Phase portrait",
+          "text": "Angle across, angular velocity up. The dot runs clockwise around the closed curve, once per swing. The dashed ellipse is what the small-angle formula predicts. The faint curves are swings of 30°, 60°, 90° and 120°; the axes never change, so you can compare sizes."
+        },
+        "amplitude": {
+          "label": "Release angle",
+          "text": "The angle the pendulum is let go from, at rest. It sets the total energy and the size of the curve."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to stop on any instant. The pendulum, the bar and the dot always show the same moment."
+        }
+      },
+      "formulas": {
+        "energy": "Kinetic energy plus potential energy. The sum does not change.",
+        "orbit": "The same law solved for the angular velocity ω. This is the curve in the phase portrait."
+      },
+      "try": {
+        "1": "Set 60° and stop when the bar is split in half. The angle is about 41°, not 30°. At every smaller angle most of the energy is kinetic.",
+        "2": "Compare the total at 10° and at 20°: 0.179 J and 0.710 J. Twice the angle takes about four times the energy.",
+        "3": "Set 20°: the curve lies on the dashed ellipse. Then set 120°: the ellipse reaches 6.0 rad/s, but the real curve only 4.95 rad/s, and its ends are more pointed."
+      },
+      "limits": "The bob hangs on a rigid, weightless rod, because a string would go slack above 90°. Friction and air drag are left out, so the energy never fades and the curve stays closed."
+    }
   }
 }

@@ -1,6 +1,30 @@
 {
   "statement": "A physicist measures two pendulums at the same location. Pendulum 1 has length L₁ = 0.50 m and measured period T₁ = 1.4187 s. Pendulum 2 has length L₂ = 2.00 m and measured period T₂ = 2.8375 s. From each measurement determine g independently, then average the two estimates and compute the fractional discrepancy between them.",
   "steps": {
+    "approach": {
+      "prompt": "How do you get g from one pendulum's length and period?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "g = L·T² / (4π²)",
+          "why": "This is upside down: a longer period at the same length means weaker gravity."
+        },
+        {
+          "id": "b",
+          "text": "g = 2π·L / T",
+          "why": "Both 2π and T must be squared, because T contains a square root of L/g."
+        },
+        {
+          "id": "c",
+          "text": "g = L / T²",
+          "why": "The factor 4π² is missing, so the answer comes out about 40 times too small."
+        },
+        {
+          "id": "d",
+          "text": "g = 4π²·L / T²"
+        }
+      ]
+    },
     "omega_1": {
       "prompt": "Compute the angular frequency ω₁ = 2π / T₁ for pendulum 1. What is ω₁ in rad/s?",
       "hint": "ω is related to period by T = 2π/ω, so ω = 2π/T.",
@@ -10,8 +34,8 @@
       ]
     },
     "g_1": {
-      "prompt": "Use ω₁² = g / L₁ to find g₁ = L₁ × ω₁². What is g₁ in m/s²?",
-      "hint": "The small-angle pendulum gives ω² = g/L, so g = L × ω².",
+      "prompt": "Write a formula for g₁ in terms of L_1 and T_1.",
+      "hint": "Rearrange T = 2π√(L/g) for g.",
       "commonMistakes": [
         "Dividing L by ω² instead of multiplying: g = L/ω²",
         "Using L₂ with ω₁ by accident",

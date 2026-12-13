@@ -10,7 +10,6 @@ import {
   Gamepad2,
   GitBranch,
   Menu,
-  Sparkles,
   User,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -30,7 +29,6 @@ import {
   type NavLocation,
 } from "@/lib/nav/tree";
 import { SearchTrigger } from "@/components/search/search-trigger";
-import { buttonVariants } from "@/components/ui/button";
 import { Logo } from "./logo";
 import { MobileSheet } from "./mobile-nav";
 import { NavAccount } from "./nav-account";
@@ -387,8 +385,8 @@ export function NavShell() {
               <div className="hidden md:block">
                 <ThemeToggle />
               </div>
-              {/* Desktop-only; the sheet carries both on phones. Exactly one
-                  accent button shows: "Sign in" when signed out, Ask once in. */}
+              {/* Desktop-only; the sheet carries it on phones. Signed out this is
+                  "Sign in"; signed in, the avatar and its menu into the dashboard. */}
               <div className="hidden min-[900px]:block">
                 <NavAccount
                   open={accountOpen}
@@ -397,22 +395,6 @@ export function NavShell() {
                   recheck={recheck}
                 />
               </div>
-              {account ? (
-                // Wrapped, not classed: the button's own inline-flex beats `hidden`.
-                <div className="hidden min-[900px]:block">
-                  <Link
-                    href="/ask"
-                    className={buttonVariants({
-                      variant: "primary",
-                      size: "sm",
-                      className: "nav-link !rounded-full",
-                    })}
-                  >
-                    <Sparkles aria-hidden="true" size={14} strokeWidth={1.5} />
-                    <span>{t("ask")}</span>
-                  </Link>
-                </div>
-              ) : null}
               <button
                 type="button"
                 onClick={() => setSheetOpen(true)}

@@ -1,6 +1,30 @@
 {
   "statement": "A simple pendulum of length L = 1.0 m is pulled to θ₀ = 30° (π/6 rad) and released from rest. The small-angle approximation gives T₀ = 2π√(L/g). The true period is larger. By what percentage does the small-angle formula underestimate the true period?",
   "steps": {
+    "approach": {
+      "prompt": "Which way does the small-angle formula err at 30°?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It gives a period that is too long.",
+          "why": "The real restoring pull, sin θ, is weaker than θ, so the real swing is slower."
+        },
+        {
+          "id": "b",
+          "text": "It does not err; the formula is exact at any amplitude.",
+          "why": "It is exact only in the limit of small swings."
+        },
+        {
+          "id": "c",
+          "text": "It gives a period that is too short."
+        },
+        {
+          "id": "d",
+          "text": "It errs only for long strings.",
+          "why": "The fractional error depends on the amplitude alone, not on L."
+        }
+      ]
+    },
     "T_small": {
       "prompt": "Compute the small-angle period T₀ = 2π√(L/g) for L = 1.0 m.",
       "hint": "Use g = 9.80665 m/s². The result is the familiar isochronous period — independent of amplitude.",

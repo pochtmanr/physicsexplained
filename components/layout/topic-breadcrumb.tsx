@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { usePathname } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { getBranch, getTopic } from "@/lib/content/branches";
 
 function uppercaseSlug(slug: string): string {
@@ -13,6 +12,7 @@ export function TopicBreadcrumb() {
   const pathname = usePathname();
   const tBranches = useTranslations("home.branches");
   const tTopics = useTranslations("home.topics");
+  const tProblems = useTranslations("common.problems");
 
   if (!pathname || pathname === "/") return null;
 
@@ -20,6 +20,8 @@ export function TopicBreadcrumb() {
   if (segments.length < 2) return null;
 
   const [branchSlug, topicSlug] = segments;
+  // On a problem page the topic is one level up, so it becomes a link.
+  const isProblemPage = segments[2] === "problems" && segments.length > 3;
 
   const branch = getBranch(branchSlug);
   const branchItems = tBranches.raw("items") as Record<
@@ -55,9 +57,24 @@ export function TopicBreadcrumb() {
         {branchLabel}
       </Link>
       <span aria-hidden="true" className="text-[var(--color-fg-4)]">/</span>
-      <span aria-current="page" className="min-w-0 truncate text-[var(--color-fg-1)]">
-        {topicLabel}
-      </span>
+      {isProblemPage ? (
+        <>
+          <Link
+            href={`/${branchSlug}/${topicSlug}`}
+            className="nav-link relative min-w-0 truncate rounded-full text-[var(--color-fg-2)] transition-colors hover:text-[var(--color-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] motion-reduce:transition-none pointer-coarse:before:absolute pointer-coarse:before:-inset-y-3.5 pointer-coarse:before:inset-x-0 pointer-coarse:before:content-['']"
+          >
+            {topicLabel}
+          </Link>
+          <span aria-hidden="true" className="text-[var(--color-fg-4)]">/</span>
+          <span aria-current="page" className="shrink-0 text-[var(--color-fg-1)]">
+            {tProblems("eyebrow")}
+          </span>
+        </>
+      ) : (
+        <span aria-current="page" className="min-w-0 truncate text-[var(--color-fg-1)]">
+          {topicLabel}
+        </span>
+      )}
     </nav>
   );
 }

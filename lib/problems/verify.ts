@@ -27,7 +27,21 @@ export interface VerifyInput {
    * mode is still used by the symbolic-equivalence unit tests.
    */
   concreteInputs?: Record<string, number>;
+  /** Relative tolerance for the concrete-inputs path. Defaults to the step's own. */
+  toleranceRel?: number;
+  /**
+   * Require a formula: the answer must use at least one of the step's
+   * variables, and is compared at sampled points even if `concreteInputs`
+   * is supplied. A bare number is refused with `needs_formula`.
+   */
+  requireFormula?: boolean;
 }
+
+/**
+ * Why an answer could not be compared at all. The page words each one
+ * differently; none of them means "your physics is wrong".
+ */
+export type VerifyErrorCode = "empty" | "syntax" | "unknown_symbol" | "needs_formula";
 
 export interface VerifyResult {
   ok: boolean;
@@ -35,6 +49,25 @@ export interface VerifyResult {
   canonicalValue: number;
   diff: number;
   parseError?: string;
+  errorCode?: VerifyErrorCode;
+  /** The symbol the answer used that this step does not know. */
+  unknownSymbol?: string;
+}
+
+function failure(errorCode: VerifyErrorCode, parseError: string, unknownSymbol?: string): VerifyResult {
+  return { ok: false, studentValue: NaN, canonicalValue: NaN, diff: NaN, parseError, errorCode, unknownSymbol };
+}
+
+/** mathjs reports a missing variable as `Undefined symbol x`. */
+function evalFailure(e: unknown): VerifyResult {
+  const message = (e as Error).message;
+  const m = /^Undefined symbol (\S+)/.exec(message);
+  return m ? failure("unknown_symbol", message, m[1]) : failure("syntax", message);
+}
+
+/** `3 m` or `45 %` evaluate to mathjs objects, not numbers. */
+function isPlainNumber(v: unknown): v is number {
+  return typeof v === "number" && Number.isFinite(v);
 }
 
 const SAMPLE_COUNT = 5;
@@ -100,22 +133,28 @@ export function verifyStep({
   step,
   studentExpr,
   concreteInputs,
+  toleranceRel,
+  requireFormula,
 }: VerifyInput): VerifyResult {
   const normalized = normalizeStudentExpr(studentExpr);
-  if (!normalized) {
-    return { ok: false, studentValue: NaN, canonicalValue: NaN, diff: NaN, parseError: "empty input" };
-  }
+  if (!normalized) return failure("empty", "empty input");
 
   let studentNode, canonicalNode;
   try {
     studentNode = math.parse(normalized);
   } catch (e) {
-    return { ok: false, studentValue: NaN, canonicalValue: NaN, diff: NaN, parseError: (e as Error).message };
+    return failure("syntax", (e as Error).message);
   }
   // Student input reaches this from an anonymous endpoint: scalar arithmetic only.
   const safe = checkSafeExpr(studentNode);
-  if (!safe.ok) {
-    return { ok: false, studentValue: NaN, canonicalValue: NaN, diff: NaN, parseError: safe.reason };
+  if (!safe.ok) return failure("syntax", safe.reason);
+
+  if (requireFormula) {
+    const variables = new Set(Object.keys(step.inputDomain));
+    const usesVariable = studentNode.filter(
+      (n) => n.type === "SymbolNode" && variables.has((n as unknown as { name: string }).name),
+    ).length > 0;
+    if (!usesVariable) return failure("needs_formula", "a formula in the step's variables is required");
   }
   try {
     canonicalNode = math.parse(step.canonicalExpr);
@@ -130,17 +169,18 @@ export function verifyStep({
   // Concrete-inputs path: evaluate canonical + student at the problem's
   // stated numerical inputs and accept on numerical match. This is what
   // lets a student type "200" for v=25 m/s, t=8 s.
-  if (concreteInputs) {
+  if (concreteInputs && !requireFormula) {
     const scope = concreteScopeForStep(step, concreteInputs);
     let cv: number, sv: number;
     try {
       cv = canonicalFn.evaluate(scope);
       sv = studentFn.evaluate(scope);
     } catch (e) {
-      return { ok: false, studentValue: NaN, canonicalValue: NaN, diff: NaN, parseError: (e as Error).message };
+      return evalFailure(e);
     }
+    if (!isPlainNumber(sv)) return failure("syntax", "the answer is not a plain number");
     const denom = Math.max(Math.abs(cv), 1e-12);
-    const ok = Math.abs(cv - sv) / denom <= step.toleranceRel;
+    const ok = Math.abs(cv - sv) / denom <= (toleranceRel ?? step.toleranceRel);
     return {
       ok,
       studentValue: Number(sv),
@@ -158,8 +198,9 @@ export function verifyStep({
     canonicalValue = canonicalFn.evaluate(mid);
     studentValue = studentFn.evaluate(mid);
   } catch (e) {
-    return { ok: false, studentValue: NaN, canonicalValue: NaN, diff: NaN, parseError: (e as Error).message };
+    return evalFailure(e);
   }
+  if (!isPlainNumber(studentValue)) return failure("syntax", "the answer is not a plain number");
 
   let ok = true;
   for (const scope of sampleScopes(step)) {
@@ -184,4 +225,14 @@ export function verifyStep({
     canonicalValue: Number(canonicalValue),
     diff: Math.abs(Number(studentValue) - Number(canonicalValue)),
   };
+}
+
+/** The step's own answer at the problem's stated inputs. */
+export function canonicalValueAt(step: ProblemStep, concreteInputs: Record<string, number>): number {
+  return Number(math.parse(step.canonicalExpr).compile().evaluate(concreteScopeForStep(step, concreteInputs)));
+}
+
+/** The step's canonical formula as TeX, for showing a revealed formula step. */
+export function canonicalTex(step: ProblemStep): string {
+  return math.parse(step.canonicalExpr).toTex({ parenthesis: "auto" });
 }

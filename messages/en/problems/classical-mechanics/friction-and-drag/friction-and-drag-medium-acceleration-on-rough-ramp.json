@@ -1,6 +1,30 @@
 {
   "statement": "A 5 kg block is released from rest on a ramp inclined at 30° (π/6 rad). The kinetic coefficient of friction between block and ramp surface is μk = 0.25. Find the normal force perpendicular to the slope, the kinetic friction force, the net force down the slope, and the resulting acceleration.",
   "steps": {
+    "approach": {
+      "prompt": "What is the normal force on a block resting on a ramp at angle θ?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "m·g",
+          "why": "That is the level-floor value. On a ramp only part of the weight presses into the surface."
+        },
+        {
+          "id": "b",
+          "text": "m·g·cos θ"
+        },
+        {
+          "id": "c",
+          "text": "m·g·sin θ",
+          "why": "That is the part of the weight along the slope, the part that makes the block slide."
+        },
+        {
+          "id": "d",
+          "text": "μk·m·g·cos θ",
+          "why": "That is the friction force, which is built from the normal force."
+        }
+      ]
+    },
     "F_N": {
       "prompt": "What is the normal force the ramp exerts perpendicular to its surface?",
       "hint": "Weight m·g acts vertically. Only its component perpendicular to the slope contributes to the normal force: F_N = m · g · cos θ.",

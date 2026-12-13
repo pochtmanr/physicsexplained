@@ -1,6 +1,30 @@
 {
   "statement": "A 12 kg crate is pushed along a horizontal floor with a constant horizontal force of 80 N. The coefficient of kinetic friction between the crate and the floor is 0.35. Find the kinetic friction force, the net force, and the resulting acceleration.",
   "steps": {
+    "approach": {
+      "prompt": "On a level floor with a horizontal push, what sets the size of the kinetic friction force?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "μk times the applied force.",
+          "why": "Friction depends on how hard the surfaces press together, not on how hard you push sideways."
+        },
+        {
+          "id": "b",
+          "text": "μk times the mass.",
+          "why": "A coefficient times a mass is not a force. The mass must be multiplied by g first."
+        },
+        {
+          "id": "c",
+          "text": "μk times the normal force, and here the normal force is m·g."
+        },
+        {
+          "id": "d",
+          "text": "The applied force minus m·g.",
+          "why": "Those two forces are at right angles, so they cannot be subtracted from each other."
+        }
+      ]
+    },
     "F_normal": {
       "prompt": "Find the normal force the floor exerts on the crate.",
       "hint": "On a flat surface the normal force balances the crate's weight. Weight is mass times gravitational acceleration.",

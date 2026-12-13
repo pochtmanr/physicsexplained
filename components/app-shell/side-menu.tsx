@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { clsx } from "clsx";
-import { ChevronsLeft, ChevronsRight, Plus } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { ConversationRow } from "@/components/ask/conversation-row";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import surface from "@/components/sections/surface.module.css";
 import { useSaved } from "@/lib/saved/client-store";
 import { isActiveItem, isAskPath, MENU_ITEMS, type MenuItem } from "./menu-items";
@@ -14,42 +13,37 @@ import styles from "./app-shell.module.css";
 
 const STORAGE_KEY = "app.menuCollapsed";
 
-export interface ShellConversation {
-  id: string;
-  title: string | null;
-  updated_at: string;
-  starred: boolean;
-}
-
 export interface SideMenuProps {
   user: { name: string | null; email: string | null; avatarUrl: string | null };
   planLabel: string;
   percentUsed: number;
-  conversations: readonly ShellConversation[];
   /** Counts as the server saw them; the saved count then follows the browser. */
   savedCount: number;
   solvedCount: number;
   problemTotal: number;
 }
 
+// In Ask the chat list takes a pane of its own; on a narrow desktop the menu
+// gives it the room by showing as its strip of icons.
+const ASK_STRIP = "(min-width: 1024px) and (max-width: 1279px)";
+
 /**
- * The signed-in area's side menu (768px and up): sections on top, the chat
- * list while in Ask, account at the foot. Collapses to a strip of icons.
+ * The signed-in area's side menu (768px and up): sections on top, account at
+ * the foot. Collapses to a strip of icons.
  */
 export function SideMenu({
   user,
   planLabel,
   percentUsed,
-  conversations,
   savedCount,
   solvedCount,
   problemTotal,
 }: SideMenuProps) {
   const t = useTranslations("dashboard.menu");
-  const locale = useLocale();
   const pathname = usePathname() ?? "";
   const saved = useSaved();
-  const [collapsed, setCollapsed] = useState(false);
+  const [stored, setCollapsed] = useState(false);
+  const [narrow, setNarrow] = useState(false);
 
   useEffect(() => {
     try {
@@ -69,8 +63,18 @@ export function SideMenu({
       return !prev;
     });
 
-  const inAsk = isAskPath(pathname);
-  const activeChat = /^\/ask\/([^/]+)/.exec(pathname)?.[1];
+  useEffect(() => {
+    const query = window.matchMedia?.(ASK_STRIP);
+    if (!query) return;
+    const read = () => setNarrow(query.matches);
+    read();
+    query.addEventListener("change", read);
+    return () => query.removeEventListener("change", read);
+  }, []);
+
+  // Forced to the strip, the menu offers no toggle: there is no room to open into.
+  const forced = narrow && isAskPath(pathname);
+  const collapsed = stored || forced;
   const liveSaved = saved.status === "ready" ? saved.keys.size : savedCount;
 
   const badge = (item: MenuItem): string | null => {
@@ -110,38 +114,7 @@ export function SideMenu({
           {MENU_ITEMS.filter((i) => i.group === "main").map(row)}
         </ul>
 
-        {inAsk ? (
-          <div className={clsx(styles.whenOpen, "mt-1 flex min-h-0 flex-1 flex-col")}>
-            <div className={styles.rule} />
-            <div className="flex items-center justify-between gap-2 pe-1">
-              <div className={styles.groupLabel}>{t("chats")}</div>
-              <Link
-                href="/ask"
-                className={buttonVariants({
-                  variant: "primary",
-                  size: "sm",
-                  className: "nav-link !h-7 gap-1 px-2.5",
-                })}
-              >
-                <Plus size={13} strokeWidth={2.2} aria-hidden="true" />
-                <span>{t("newChat")}</span>
-              </Link>
-            </div>
-            <ul className="mt-1 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-0.5 py-1 [scrollbar-width:thin]">
-              {conversations.length === 0 ? (
-                <li className="px-3 py-2 text-sm text-[var(--color-fg-3)]">{t("noChats")}</li>
-              ) : (
-                conversations.map((c) => (
-                  <li key={c.id}>
-                    <ConversationRow conv={c} locale={locale} active={c.id === activeChat} />
-                  </li>
-                ))
-              )}
-            </ul>
-          </div>
-        ) : (
-          <div className="flex-1" />
-        )}
+        <div className="flex-1" />
 
         <div className={styles.rule} />
         <ul className="flex flex-col gap-0.5">
@@ -183,6 +156,7 @@ export function SideMenu({
             </span>
           </span>
         </Link>
+        {forced ? null : (
         <Button
           variant="icon"
           size="icon"
@@ -196,6 +170,7 @@ export function SideMenu({
             {collapsed ? <ChevronsRight size={15} strokeWidth={1.8} /> : <ChevronsLeft size={15} strokeWidth={1.8} />}
           </span>
         </Button>
+        )}
       </div>
     </aside>
   );

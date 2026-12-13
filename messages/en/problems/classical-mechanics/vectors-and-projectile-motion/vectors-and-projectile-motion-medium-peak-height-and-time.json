@@ -1,6 +1,30 @@
 {
   "statement": "A ball is launched at 35 m/s and 50° above horizontal from flat ground. Find the vertical component of the launch velocity, the time it takes to reach maximum height, and the peak height above the ground.",
   "steps": {
+    "approach": {
+      "prompt": "What is true at the highest point of the flight?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The speed is zero.",
+          "why": "The ball still moves sideways at v₀·cos θ. Only the vertical part of the velocity vanishes."
+        },
+        {
+          "id": "b",
+          "text": "The acceleration is zero.",
+          "why": "Gravity acts all the way through the flight; the acceleration is g downward at the top too."
+        },
+        {
+          "id": "c",
+          "text": "The ball has been in the air for the full time of flight.",
+          "why": "The peak comes halfway through the flight on level ground."
+        },
+        {
+          "id": "d",
+          "text": "The vertical velocity is zero."
+        }
+      ]
+    },
     "vy": {
       "prompt": "Find the vertical component of the initial velocity.",
       "hint": "Decompose the velocity vector: the vertical piece is v₀ times sin(θ).",

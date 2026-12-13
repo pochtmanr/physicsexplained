@@ -14,12 +14,6 @@ vi.mock("@/i18n/navigation", () => ({
     </a>
   ),
 }));
-vi.mock("@/components/ask/conversation-row", () => ({
-  ConversationRow: ({ conv, active }: { conv: { title: string }; active: boolean }) => (
-    <span data-active={active}>{conv.title}</span>
-  ),
-}));
-
 import { SideMenu } from "@/components/app-shell/side-menu";
 import { isActiveItem, MENU_ITEMS } from "@/components/app-shell/menu-items";
 import { _resetSavedStore } from "@/lib/saved/client-store";
@@ -31,7 +25,6 @@ function renderMenu() {
         user={{ name: "Ada Lovelace", email: "ada@example.com", avatarUrl: null }}
         planLabel="Free"
         percentUsed={33}
-        conversations={[{ id: "c1", title: "Why is the sky blue?", updated_at: "", starred: false }]}
         savedCount={12}
         solvedCount={9}
         problemTotal={40}
@@ -77,15 +70,11 @@ describe("SideMenu", () => {
     expect(screen.getByRole("link", { name: /^Train/ }).textContent).toContain("9/40");
   });
 
-  it("lists chats only while in Ask, with the open one marked", () => {
-    renderMenu();
-    expect(screen.queryByText("Why is the sky blue?")).toBeNull();
-    cleanup();
-
+  it("stays navigation in Ask: the chat list has its own pane", () => {
     pathname = "/ask/c1";
     renderMenu();
-    expect(screen.getByText("Why is the sky blue?").getAttribute("data-active")).toBe("true");
-    expect(screen.getByRole("link", { name: /New chat/ }).getAttribute("href")).toBe("/ask");
+    expect(screen.queryByRole("link", { name: /New chat/ })).toBeNull();
+    expect(screen.getByRole("link", { name: /^Ask/ }).getAttribute("aria-current")).toBe("page");
   });
 
   it("collapses to icons and remembers it", () => {

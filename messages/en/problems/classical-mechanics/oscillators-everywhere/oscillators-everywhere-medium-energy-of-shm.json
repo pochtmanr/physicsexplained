@@ -1,6 +1,30 @@
 {
   "statement": "A spring with constant k = 80 N/m oscillates with amplitude A = 0.15 m, carrying a 2 kg mass. Find: (a) the total mechanical energy E of the system, (b) the maximum speed v_max reached at the equilibrium point, and (c) the angular frequency ω.",
   "steps": {
+    "approach": {
+      "prompt": "Where in the motion is all the oscillator's energy kinetic?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "At the equilibrium position, x = 0."
+        },
+        {
+          "id": "b",
+          "text": "At maximum displacement.",
+          "why": "There the mass is momentarily at rest, so all the energy is in the spring."
+        },
+        {
+          "id": "c",
+          "text": "Halfway between equilibrium and maximum displacement.",
+          "why": "There the energy is shared between the spring and the motion."
+        },
+        {
+          "id": "d",
+          "text": "Nowhere; the two forms are always equal.",
+          "why": "The split changes all the time; only the total stays fixed."
+        }
+      ]
+    },
     "E": {
       "prompt": "Write the total mechanical energy of a spring oscillator in terms of k and amplitude A.",
       "hint": "At the turning points (x = ±A) the mass is momentarily at rest, so all energy is potential: E = ½kA².",

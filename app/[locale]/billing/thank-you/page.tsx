@@ -16,7 +16,7 @@ export default async function ThankYouPage({
 
   return (
     <main className="pb-6 md:pb-10">
-      <ThankYouClient orderId={order} locale={locale} />
+      <ThankYouClient orderId={order} />
     </main>
   );
 }

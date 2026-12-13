@@ -1,6 +1,30 @@
 {
   "statement": "A skydiver of mass m = 75 kg falls belly-down through air (density ρ = 1.225 kg/m³) with cross-sectional area A = 0.7 m² and drag coefficient C_d = 1.0. Using the Newtonian quadratic drag law F_drag = ½ρC_dAv², find the quadratic drag constant k, the gravitational force, and the terminal velocity the skydiver approaches.",
   "steps": {
+    "approach": {
+      "prompt": "What condition defines terminal velocity?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The drag force is zero.",
+          "why": "With no drag, gravity would keep speeding the skydiver up."
+        },
+        {
+          "id": "b",
+          "text": "Drag equals mass: ½·ρ·C_d·A·v² = m",
+          "why": "A force cannot equal a mass. The weight m·g belongs on the right."
+        },
+        {
+          "id": "c",
+          "text": "Drag equals weight: ½·ρ·C_d·A·v² = m·g"
+        },
+        {
+          "id": "d",
+          "text": "The acceleration equals g.",
+          "why": "That is the very start of the fall. At terminal velocity the acceleration is zero."
+        }
+      ]
+    },
     "k": {
       "prompt": "What is the quadratic drag constant k = ½ρC_dA for this skydiver?",
       "hint": "k combines all the non-velocity factors in the quadratic drag law: k = ½ · ρ · C_d · A. The drag force is then F = k · v².",
@@ -20,8 +44,8 @@
       ]
     },
     "v_t": {
-      "prompt": "At terminal velocity, drag equals gravity. Solve for v_t.",
-      "hint": "Set k·v_t² = m·g and solve: v_t = √(m·g / k) = √(F_grav / k). Don't forget the square root.",
+      "prompt": "Write a formula for the terminal velocity v_t in terms of m, g, rho, C_d and A.",
+      "hint": "Set ½·ρ·C_d·A·v² equal to m·g and solve for v.",
       "commonMistakes": [
         "Forgetting the square root — the quadratic drag equation gives v_t² = mg/k, so you must take the square root for v_t.",
         "Using the Stokes (linear) formula v_t = mg/b — that applies only to slow, viscous flow. At skydiving speeds, drag is quadratic.",

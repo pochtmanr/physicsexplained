@@ -1,6 +1,8 @@
 // app/[locale]/(topics)/classical-mechanics/[topic]/problems/[problemId]/page.tsx
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import clsx from "clsx";
+import { ArrowRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import {
   getProblem,
   getProblemsForTopic,
@@ -13,7 +15,6 @@ import {
 } from "@/lib/content/problem-title";
 import { getTranslations } from "next-intl/server";
 import { compareByDifficulty } from "@/lib/content/difficulty";
-import { DifficultyChip } from "@/components/problems/difficulty-chip";
 import { buttonVariants } from "@/components/ui/button";
 import { defaultLocale } from "@/i18n/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
@@ -23,6 +24,11 @@ import { TopicHeader } from "@/components/layout/topic-header";
 import { Section } from "@/components/layout/section";
 import { StepPad } from "@/components/problems/step-pad";
 import { EquationRail } from "@/components/problems/equation-rail";
+import { ProblemNav } from "@/components/problems/problem-nav";
+import { Tex, symbolTex } from "@/components/problems/math-text";
+import { toClientProblem } from "@/lib/problems/answer";
+import { SECTION_TAG } from "@/components/sections/section-shell";
+import surface from "@/components/sections/surface.module.css";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -67,92 +73,86 @@ export default async function ProblemPage({ params }: PageProps) {
   const title = deriveProblemTitle(problemId, topic, problem.difficulty);
   const topicTitle = deriveTopicTitle(topic);
   const t = await getTranslations({ locale, namespace: "common.problems" });
-  const eyebrow = `${t(`difficulty.${problem.difficulty}`).toUpperCase()} · ${topicTitle.toUpperCase()}`;
+  const eyebrow = `${t(`difficulty.${problem.difficulty}`)} · ${topicTitle}`;
 
-  // Find the next problem in this topic, sorted by difficulty.
-  // If we're on the last problem, fall back to undefined and the link is hidden.
+  // Neighbours in this topic, easiest first. The first problem goes back to the topic.
   const ordered = [...getProblemsForTopic(topic)].sort(compareByDifficulty);
   const currentIndex = ordered.findIndex((p) => p.id === problemId);
-  const nextProblem =
-    currentIndex >= 0 && currentIndex < ordered.length - 1
-      ? ordered[currentIndex + 1]
-      : undefined;
-  const nextName = nextProblem
-    ? deriveProblemTitle(
-        nextProblem.id,
-        nextProblem.primaryTopicSlug,
-        nextProblem.difficulty,
-      )
+  const linkTo = (p: (typeof ordered)[number], label: string) => ({
+    href: `/classical-mechanics/${p.primaryTopicSlug}/problems/${p.id}`,
+    label: `${label} · ${t(`difficulty.${p.difficulty}`)}`,
+    title: deriveProblemTitle(p.id, p.primaryTopicSlug, p.difficulty),
+  });
+  const prev = currentIndex > 0
+    ? linkTo(ordered[currentIndex - 1], t("nav.previous"))
+    : { href: `/classical-mechanics/${topic}`, label: t("nav.backTo"), title: topicTitle };
+  const next = currentIndex >= 0 && currentIndex < ordered.length - 1
+    ? linkTo(ordered[currentIndex + 1], t("nextProblem"))
     : undefined;
 
-  return (
-    <TopicPageLayout aside={[]}>
-      <TopicHeader eyebrow={eyebrow} title={title.toUpperCase()} subtitle="" />
+  // The browser gets the steps without their answers, and the options without
+  // the lines that say why each wrong one is wrong.
+  const clientStrings = {
+    walkthrough: strings.walkthrough,
+    steps: Object.fromEntries(
+      Object.entries(strings.steps).map(([id, s]) => [
+        id,
+        { prompt: s.prompt, hint: s.hint, choices: s.choices?.map(({ id: choiceId, text }) => ({ id: choiceId, text })) },
+      ]),
+    ),
+  };
+  const givens = Object.entries(problem.inputs);
+  const askPrompt = `${t("sections.aiPrompt")}\n\n${strings.statement}`;
 
-      {/* Problem statement renders as the page lead, not as a numbered section,
-          so we don't duplicate the title content under a "The problem" header. */}
-      <p className="mt-6 mb-8 text-base leading-relaxed text-[var(--color-fg-0)] whitespace-pre-line md:text-lg">
-        {strings.statement}
-      </p>
+  return (
+    <TopicPageLayout aside={[]} nav={<ProblemNav label={t("nav.label")} prev={prev} next={next} />}>
+      <TopicHeader eyebrow={eyebrow} title={title} subtitle="" />
+
+      {/* The statement leads the page as a card, with the given values set out under it. */}
+      <div className={clsx(surface.card, "mt-2 p-4 md:mt-3 md:p-6")}>
+        <p className="m-0 max-w-[72ch] whitespace-pre-line text-base leading-relaxed text-[var(--color-fg-0)] md:text-lg">
+          {strings.statement}
+        </p>
+        {givens.length > 0 && (
+          <div className="mt-4 border-t border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] pt-4">
+            <div className={SECTION_TAG}>{t("givens")}</div>
+            <dl className="m-0 mt-3 flex flex-wrap gap-2">
+              {givens.map(([name, input]) => (
+                <div
+                  key={name}
+                  dir="ltr"
+                  className="flex items-baseline gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-2)] px-3 py-1.5 text-sm"
+                >
+                  <dt className="m-0"><Tex tex={`${symbolTex(name)} =`} /></dt>
+                  <dd className="m-0 font-mono text-[var(--color-fg-0)]">
+                    {input.value}
+                    {input.units ? <span className="ms-1 text-[var(--color-fg-2)]">{input.units}</span> : null}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+      </div>
 
       <EquationRail locale={locale} equationSlugs={problem.equationSlugs} />
 
-      <Section index={1} title="Step-by-step solution">
-        <p className="mb-6 text-sm text-[var(--color-fg-1)]">
-          Work through one named subgoal at a time. Each step is checked
-          deterministically against the canonical solver — no AI required to
-          verify correctness. Get an AI explanation when you&apos;re stuck.
-        </p>
-        <StepPad problem={problem} strings={strings} />
-      </Section>
+      <div className="mt-10 md:mt-14">
+        <Section index={1} title={t("sections.solveTitle")}>
+          <p className="mb-5 text-sm text-[var(--color-fg-1)] md:text-base">{t("sections.solveIntro")}</p>
+          <StepPad problem={toClientProblem(problem)} strings={clientStrings} />
+        </Section>
 
-      <Section index={2} title="Try it with AI">
-        <p className="mb-4 text-sm text-[var(--color-fg-1)]">
-          Continue the conversation with the Physics tutor — the problem
-          context is pre-loaded.
-        </p>
-        <Link
-          href={`/${locale}/ask?seed=${encodeURIComponent(strings.statement)}&topic=${problem.primaryTopicSlug}`}
-          className={buttonVariants({ variant: "secondary", size: "cta", className: "nav-link" })}
-        >
-          Open in Physics.Ask
-          <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
-            →
-          </span>
-        </Link>
-      </Section>
-
-      <div className="mt-12 flex flex-col gap-4 border-t border-[var(--color-fg-4)] pt-6 font-mono text-xs uppercase tracking-wider sm:flex-row sm:items-center sm:justify-between">
-        <Link
-          href={`/${locale}/classical-mechanics/${topic}`}
-          className="inline-flex items-center gap-2 text-[var(--color-fg-3)] transition-colors hover:text-[var(--color-cyan)]"
-        >
-          <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
-            ←
-          </span>
-          Back to {topicTitle}
-        </Link>
-        {nextProblem && nextName && (
+        <Section index={2} title={t("sections.aiTitle")} className="mb-0 md:mb-0">
+          <p className="mb-4 text-sm text-[var(--color-fg-1)] md:text-base">{t("sections.aiIntro")}</p>
           <Link
-            href={`/${locale}/classical-mechanics/${topic}/problems/${nextProblem.id}`}
-            className="group inline-flex items-center gap-2 text-[var(--color-cyan-dim)] transition-colors hover:text-[var(--color-cyan)]"
+            href={`/ask?prompt=${encodeURIComponent(askPrompt)}`}
+            className={buttonVariants({ variant: "ghost", size: "hero", className: "nav-link not-prose" })}
           >
-            <span className="text-[var(--color-fg-3)]">{t("nextProblem")} ·</span>
-            <DifficultyChip
-              difficulty={nextProblem.difficulty}
-              label={t(`difficulty.${nextProblem.difficulty}`)}
-            />
-            <span className="normal-case text-[var(--color-fg-0)] group-hover:text-[var(--color-cyan)]">
-              {nextName}
-            </span>
-            <span
-              aria-hidden="true"
-              className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-            >
-              →
-            </span>
+            {t("sections.aiAction")}
+            <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
           </Link>
-        )}
+        </Section>
       </div>
     </TopicPageLayout>
   );

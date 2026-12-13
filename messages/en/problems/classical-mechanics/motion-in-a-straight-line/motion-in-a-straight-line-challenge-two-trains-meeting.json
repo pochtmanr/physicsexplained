@@ -1,6 +1,30 @@
 {
   "statement": "Train A starts at position x = 0 and travels in the +x direction at 20 m/s. At the same moment, Train B starts at x = 1200 m and travels in the −x direction at 10 m/s. Both travel at constant speed. Where and when do they meet?",
   "steps": {
+    "approach": {
+      "prompt": "The trains approach head-on. At what rate does the gap between them close?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "v_A − v_B",
+          "why": "The difference is the closing rate when both move the same way. Here they move toward each other."
+        },
+        {
+          "id": "b",
+          "text": "v_A only",
+          "why": "Train B is moving toward A as well, so it also shortens the gap."
+        },
+        {
+          "id": "c",
+          "text": "v_A + v_B"
+        },
+        {
+          "id": "d",
+          "text": "(v_A + v_B) / 2",
+          "why": "That is the average of the speeds. Each second the gap shrinks by both distances, not by their average."
+        }
+      ]
+    },
     "closing_speed": {
       "prompt": "The two trains are moving toward each other. What is their combined closing speed — the rate at which the gap between them shrinks?",
       "hint": "When two objects move directly toward each other, their closing speed is the sum of their individual speeds.",
@@ -11,8 +35,8 @@
       ]
     },
     "t_meet": {
-      "prompt": "Divide the initial separation L by the closing speed to find the time t_meet when the trains are at the same position.",
-      "hint": "Think of the gap as a distance that shrinks at the closing speed. Time = distance / speed.",
+      "prompt": "Write a formula for the meeting time t_meet in terms of L, v_A and v_B.",
+      "hint": "The gap L closes at the combined speed of the two trains.",
       "commonMistakes": [
         "Dividing by only one train's speed instead of the closing speed",
         "Using L = 1200 m in one equation but a different value elsewhere"

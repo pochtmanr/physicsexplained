@@ -1,6 +1,30 @@
 {
   "statement": "A 5 kg box sits on a frictionless surface. A single horizontal force of 30 N is applied to it. What is the acceleration of the box?",
   "steps": {
+    "approach": {
+      "prompt": "Which form of Newton's second law gives the acceleration?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "a = m / F_net",
+          "why": "This is upside down: it says a heavier box speeds up more under the same force."
+        },
+        {
+          "id": "b",
+          "text": "a = F_net · m",
+          "why": "A force times a mass has units N·kg, not m/s²."
+        },
+        {
+          "id": "c",
+          "text": "a = F_net − m·g",
+          "why": "The weight acts vertically and is balanced by the floor. It does not enter the horizontal motion."
+        },
+        {
+          "id": "d",
+          "text": "a = F_net / m"
+        }
+      ]
+    },
     "a": {
       "prompt": "Apply Newton's second law to find the acceleration.",
       "hint": "The net force equals the applied force because there is no friction. Divide net force by mass.",

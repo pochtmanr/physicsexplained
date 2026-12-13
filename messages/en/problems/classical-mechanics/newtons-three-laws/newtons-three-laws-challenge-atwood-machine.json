@@ -1,6 +1,30 @@
 {
   "statement": "Two masses are connected by a light inextensible string over a massless, frictionless pulley (an Atwood machine). Mass m₁ = 4 kg hangs on the left and mass m₂ = 6 kg hangs on the right. Find the acceleration of the system and the tension in the string.",
   "steps": {
+    "approach": {
+      "prompt": "What net force drives the two-mass system into motion?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(m₂ − m₁)·g"
+        },
+        {
+          "id": "b",
+          "text": "(m₁ + m₂)·g",
+          "why": "Round the pulley the two weights pull in opposite senses, so they subtract."
+        },
+        {
+          "id": "c",
+          "text": "m₂·g",
+          "why": "The lighter mass's weight pulls the other way and must be taken off."
+        },
+        {
+          "id": "d",
+          "text": "m₂ − m₁",
+          "why": "That is a mass, in kilograms. It needs the factor g to become a force."
+        }
+      ]
+    },
     "F_net_system": {
       "prompt": "Find the net force driving the system into motion.",
       "hint": "The heavier mass pulls down harder than the lighter one. The net driving force is the difference in their weights: (m₂ − m₁)g.",
@@ -20,8 +44,8 @@
       ]
     },
     "a": {
-      "prompt": "Find the acceleration of the system using Newton's second law.",
-      "hint": "Divide the net driving force by the total inertial mass.",
+      "prompt": "Write a formula for the acceleration of the system in terms of m_1, m_2 and g.",
+      "hint": "Net driving force divided by the total mass being moved.",
       "commonMistakes": [
         "used only m₂ in the denominator, giving a too-large acceleration",
         "forgot to divide by total mass and reported F_net_system as the acceleration",

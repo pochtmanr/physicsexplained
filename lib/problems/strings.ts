@@ -1,9 +1,26 @@
 // lib/problems/strings.ts — server-only loader for localized problem strings.
 import { getServiceClient } from "@/lib/supabase-server";
 
+import type { ChoiceId } from "@/lib/content/types";
+
+export interface StepChoice {
+  id: ChoiceId;
+  text: string;
+  /** Shown when this wrong option is picked. */
+  why?: string;
+}
+
+export interface StepStrings {
+  prompt: string;
+  hint?: string;
+  commonMistakes?: readonly string[];
+  /** Options of a multiple-choice step, in display order. */
+  choices?: readonly StepChoice[];
+}
+
 export interface ProblemStrings {
   statement: string;
-  steps: Record<string, { prompt: string; hint?: string; commonMistakes?: readonly string[] }>;
+  steps: Record<string, StepStrings>;
   walkthrough?: string;
 }
 

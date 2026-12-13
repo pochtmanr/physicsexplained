@@ -1,6 +1,30 @@
 {
   "statement": "A projectile is launched from the origin at 45 m/s and 37° above horizontal. Find the total time of flight, the position (x, y) of the projectile at exactly half the flight time, the vertical velocity at that moment, and the speed at that moment. Explain what is physically special about the mid-flight instant.",
   "steps": {
+    "approach": {
+      "prompt": "On flat ground, what is special about the instant t = T/2?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The projectile is at its highest point, so its vertical velocity is zero."
+        },
+        {
+          "id": "b",
+          "text": "It is at half its maximum height.",
+          "why": "Half the flight time puts it at the top. Half the height is reached earlier, on the way up."
+        },
+        {
+          "id": "c",
+          "text": "Its speed equals the launch speed.",
+          "why": "That happens at landing. At mid-flight the speed is at its smallest."
+        },
+        {
+          "id": "d",
+          "text": "Its velocity is zero.",
+          "why": "The horizontal component never changes, so the projectile is still moving sideways."
+        }
+      ]
+    },
     "vx": {
       "prompt": "Find the horizontal component of the initial velocity.",
       "hint": "vₓ = v₀·cos(θ). It stays constant for the whole flight.",
@@ -25,8 +49,8 @@
       ]
     },
     "x_mid": {
-      "prompt": "Find the x-coordinate of the projectile at t = T/2.",
-      "hint": "x = vₓ · t. At t = T/2 this is x_mid = vₓ · T/2.",
+      "prompt": "Write a formula for the x-coordinate at t = T/2 in terms of v_0, theta and g.",
+      "hint": "x = vₓ·t, with t = T/2 = v₀·sin θ / g.",
       "commonMistakes": [
         "Substituting T instead of T/2",
         "Adding a ½g·t² term to the horizontal equation (gravity has no horizontal component)"

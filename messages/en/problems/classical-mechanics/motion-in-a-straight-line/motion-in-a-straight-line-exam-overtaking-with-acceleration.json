@@ -1,6 +1,30 @@
 {
   "statement": "Car B has a 50 m head start and moves at a constant 15 m/s. Car A starts from rest at the same moment and accelerates at 3 m/s². At what time does Car A catch Car B, and how fast is Car A moving at that instant?",
   "steps": {
+    "approach": {
+      "prompt": "What condition marks the moment Car A catches Car B?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Their speeds are equal: a_A·t = v_B",
+          "why": "When the speeds match the gap is at its largest. Car A is still behind at that moment."
+        },
+        {
+          "id": "b",
+          "text": "Their positions are equal: ½·a_A·t² = d₀ + v_B·t"
+        },
+        {
+          "id": "c",
+          "text": "½·a_A·t² = v_B·t",
+          "why": "This leaves out Car B's 50 m head start."
+        },
+        {
+          "id": "d",
+          "text": "Car A has covered the head start: ½·a_A·t² = d₀",
+          "why": "By then Car B has moved on, so A has not caught it yet."
+        }
+      ]
+    },
     "discriminant": {
       "prompt": "Setting x_A = x_B gives a quadratic in t. Compute the discriminant Δ = v_B² + 2·a_A·d_0.",
       "hint": "The quadratic ½·a_A·t² − v_B·t − d_0 = 0 has discriminant b² − 4ac; identify a = ½·a_A, b = −v_B, c = −d_0.",
@@ -11,8 +35,8 @@
       ]
     },
     "t_equal": {
-      "prompt": "Solve for the positive root: t_equal = (v_B + √Δ) / a_A.",
-      "hint": "The quadratic has two roots; only the positive root has physical meaning — the negative root corresponds to a time before the motion began.",
+      "prompt": "Solve the quadratic for its positive root, and write t_equal as a formula in v_B, a_A and d_0.",
+      "hint": "The equation is ½·a_A·t² − v_B·t − d₀ = 0. Apply the quadratic formula and keep the + root.",
       "commonMistakes": [
         "Taking the negative root t = (v_B − √Δ)/a_A and reporting a smaller or negative time",
         "Forgetting to divide the full numerator by a_A (applying it only to the square root term)",

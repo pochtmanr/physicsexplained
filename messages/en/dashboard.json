@@ -7,7 +7,6 @@
     "ask": "Ask",
     "account": "Account",
     "billing": "Billing",
-    "chats": "Chats",
     "newChat": "New chat",
     "noChats": "No chats yet",
     "planUsage": "{plan} · {percent}% used",
@@ -116,31 +115,41 @@
   "account": {
     "tag": "Account",
     "title": "Your account",
-    "intro": "Your profile, your usage and the controls for your data.",
-    "usage": "Usage",
-    "plan": "Plan:",
+    "intro": "Your profile, your plan and the controls for your data.",
+    "signedInWith": "Signed in with {provider}",
+    "memberSince": "Member since {date}",
+    "planTitle": "Plan and usage",
     "upgrade": "Upgrade plan",
-    "manage": "Manage subscription",
-    "info": "Info",
+    "manage": "Manage billing",
+    "details": "Details",
     "userId": "User ID",
+    "copy": "Copy user ID",
+    "copied": "Copied",
     "provider": "Signed in with",
     "joined": "Joined",
-    "session": "Session",
-    "sessionText": "Sign out of this browser.",
-    "danger": "Delete data",
+    "danger": "Danger zone",
+    "dangerText": "These actions are permanent. Each one asks you to confirm first.",
     "deleteChats": "Delete all chats",
+    "deleteChatsHint": "Removes every conversation and message. Your plan and your saved items stay.",
     "deleteChatsText": "This permanently removes every conversation and message. This cannot be undone.",
+    "chatsDeleted": "{count, plural, =0 {There were no chats to delete.} one {# chat deleted.} other {# chats deleted.}}",
     "deleteAccount": "Delete account",
-    "deleteAccountText": "This cancels your subscription, deletes all chats and data, and removes your account. This cannot be undone."
+    "deleteAccountHint": "Cancels your plan and removes your account with everything in it.",
+    "deleteAccountText": "This removes your account for good. This cannot be undone.",
+    "deleteAccountPoints": {
+      "plan": "Your subscription is cancelled and you are not charged again",
+      "data": "Your chats, saved items and training progress are deleted",
+      "signIn": "Your sign-in to Physics.explained is removed"
+    }
   },
   "billing": {
     "tag": "Billing",
     "title": "Plan and payments",
     "intro": "Your Physics.Ask plan, what you have used this month and your receipts.",
     "noData": "No billing data.",
-    "checkoutFailed": "Checkout failed",
-    "paymentError": "Payment error",
-    "cancelFailed": "Cancel failed ({status})",
+    "checkoutFailed": "Checkout could not be started. Try again.",
+    "paymentError": "The payment did not go through.",
+    "cancelFailed": "The plan could not be cancelled ({status}). Try again.",
     "currentPlan": "Current plan",
     "status": {
       "active": "Active",
@@ -148,13 +157,40 @@
       "canceled": "Canceled"
     },
     "free": "Free",
-    "perMonth": "{price}/mo",
-    "nextCharge": "Next charge:",
-    "accessUntil": "Access until",
-    "apple": "Managed via Apple. Manage this subscription on your iPhone (Settings → your name → Subscriptions).",
-    "changePlan": "Change plan",
-    "cancelling": "Cancelling…",
+    "perMonth": "{price} a month",
+    "renews": "Renews on {date}",
+    "accessUntil": "Access until {date}",
+    "freeResets": "Your free questions reset on {date}",
+    "upgradeTo": "Upgrade to {plan}",
+    "topPlan": "You are on the largest plan.",
+    "opening": "Opening checkout…",
+    "pastDue": {
+      "title": "Your last payment did not go through",
+      "text": "Pay again to keep your {plan} plan. Until then, Ask is paused.",
+      "action": "Pay now"
+    },
+    "canceled": {
+      "title": "Your plan is cancelled",
+      "done": "Subscription cancelled",
+      "text": "You keep {plan} until {date}, and you are not charged again.",
+      "action": "Resubscribe"
+    },
+    "appleTitle": "Subscribed through Apple",
+    "apple": "Manage this subscription on your iPhone: Settings → your name → Subscriptions.",
+    "changePlan": "Plans",
+    "plansNote": "Prices are in US dollars, charged monthly. You can cancel at any time.",
     "cancel": "Cancel subscription",
+    "cancelling": "Cancelling…",
+    "cancelDialog": {
+      "title": "Cancel your {plan} plan?",
+      "text": "Your plan stays as it is until {date}. Nothing is deleted.",
+      "keep": "Keep my plan",
+      "points": {
+        "access": "Your allowance stays available until {date}",
+        "card": "Your saved card is removed, so you are not charged again",
+        "data": "Your chats, saved items and progress are kept"
+      }
+    },
     "payments": "Payments"
   },
   "signIn": {
@@ -180,5 +216,123 @@
         "text": "Put your own question and get an answer with figures from the site. Three questions a month are free."
       }
     }
+  },
+  "chatList": {
+    "title": "Chats",
+    "new": "New chat",
+    "hide": "Hide chat list",
+    "show": "Show chat list",
+    "search": "Search chats",
+    "history": "Chat history",
+    "emptyTitle": "No chats yet",
+    "emptyText": "Ask your first question and it will be kept here.",
+    "noMatch": "No chats match this.",
+    "group": {
+      "starred": "Starred",
+      "today": "Today",
+      "week": "Last 7 days",
+      "earlier": "Earlier"
+    },
+    "row": {
+      "untitled": "Untitled chat",
+      "actions": "Chat actions",
+      "rename": "Rename",
+      "star": "Star",
+      "unstar": "Unstar",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "deleteTitle": "Delete chat",
+      "deleteText": "Permanently delete “{title}”? This cannot be undone."
+    }
+  },
+  "usage": {
+    "questions": "{used} / {total} questions used",
+    "tokens": "{used} / {total} tokens",
+    "left": "About {count, number} questions left",
+    "resets": "{days, plural, =0 {Resets today} one {Resets in # day} other {Resets in # days}}"
+  },
+  "plans": {
+    "current": "Your plan",
+    "recommended": "Recommended",
+    "perMonth": "per month",
+    "questions": "{count} questions a month",
+    "tokens": "{tokens} tokens a month",
+    "estimate": "About {count, number} medium questions",
+    "figures": "Answers with figures from the site",
+    "upgradeTo": "Upgrade to {plan}",
+    "switchTo": "Switch to {plan}",
+    "opening": "Opening checkout…"
+  },
+  "orders": {
+    "empty": "No payments yet",
+    "emptyText": "Your receipts appear here after your first payment.",
+    "date": "Date",
+    "plan": "Plan",
+    "amount": "Amount",
+    "status": "Status",
+    "state": {
+      "pending": "Pending",
+      "completed": "Paid",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    }
+  },
+  "confirm": {
+    "type": "Type <code>{expected}</code> to confirm",
+    "cancel": "Cancel",
+    "working": "Working…",
+    "failed": "That did not go through. Try again."
+  },
+  "upgrade": {
+    "free_quota_exhausted": {
+      "title": "You have used your {count} free questions this month",
+      "text": "Pick a plan to keep going."
+    },
+    "tokens_exhausted": {
+      "title": "You have used your monthly allowance",
+      "text": "Pick a plan to keep going."
+    },
+    "past_due": {
+      "title": "Your last payment did not go through",
+      "text": "Pay for your plan again to pick up where you stopped."
+    },
+    "notNow": "Not now",
+    "openBilling": "Open billing"
+  },
+  "thankYou": {
+    "verifying": "Verifying payment",
+    "verifyingText": "One moment while the payment processor confirms it.",
+    "success": {
+      "title": "Payment confirmed",
+      "titlePlan": "You are on {plan}",
+      "text": "Your plan is active. You can start asking now."
+    },
+    "failed": {
+      "title": "Payment did not complete",
+      "text": "Nothing was charged. You can try again from the billing page."
+    },
+    "timeout": {
+      "title": "Still waiting",
+      "text": "The payment processor has not answered yet. Your plan starts by itself once it does. Reload this page in a minute."
+    },
+    "error": {
+      "title": "Could not check the payment",
+      "text": "We could not check this payment just now. It may still have gone through; the billing page will show it."
+    },
+    "state": {
+      "pending": "Pending",
+      "completed": "Paid",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    },
+    "plan": "Plan",
+    "amount": "Amount",
+    "date": "Date",
+    "orderId": "Order ID",
+    "startAsking": "Start asking",
+    "viewBilling": "View billing",
+    "tryAgain": "Try again",
+    "reload": "Reload",
+    "receipt": "A receipt has been emailed to you."
   }
 }

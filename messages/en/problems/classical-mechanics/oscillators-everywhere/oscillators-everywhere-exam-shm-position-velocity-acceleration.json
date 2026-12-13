@@ -1,6 +1,30 @@
 {
   "statement": "A 0.5 kg block on a spring oscillates with amplitude A = 0.20 m, angular frequency ω = 4.0 rad/s, and initial phase φ = π/3 rad, so its position is x(t) = A cos(ωt + φ). At t = 0.80 s, find: (a) position x, (b) velocity v, (c) acceleration a. Then verify energy conservation by computing the kinetic energy KE, potential energy PE, and total mechanical energy E, confirming KE + PE = E.",
   "steps": {
+    "approach": {
+      "prompt": "Given x(t) = A·cos(ωt + φ), what is the velocity v(t)?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "v = A·ω·sin(ωt + φ)",
+          "why": "The derivative of cosine is minus sine; the sign is missing."
+        },
+        {
+          "id": "b",
+          "text": "v = −A·ω·sin(ωt + φ)"
+        },
+        {
+          "id": "c",
+          "text": "v = −A·ω·cos(ωt + φ)",
+          "why": "Differentiating turns cosine into sine. A cosine here would put v in step with x."
+        },
+        {
+          "id": "d",
+          "text": "v = −A·sin(ωt + φ)",
+          "why": "The chain rule brings out a factor ω from the argument ωt + φ."
+        }
+      ]
+    },
     "k": {
       "prompt": "From ω = √(k/m), find the spring constant k.",
       "hint": "Rearrange to k = mω². This lets you compute PE = ½kx² later.",
@@ -19,8 +43,8 @@
       ]
     },
     "v": {
-      "prompt": "Differentiate x(t) = A cos(ωt + φ) to get velocity v(t). Evaluate at t = 0.80 s.",
-      "hint": "v(t) = dx/dt = −Aω sin(ωt + φ). The minus sign means velocity lags position by 90°.",
+      "prompt": "Differentiate x(t) = A cos(ωt + φ) and write the velocity v as a formula in A, omega, t and phi.",
+      "hint": "The derivative of cos is −sin, and the chain rule brings out a factor ω.",
       "commonMistakes": [
         "Writing v(t) = Aω cos(ωt + φ) — forgetting the minus sign from differentiation",
         "Using v(t) = −Aω cos(ωt + φ) — incorrect: d/dt [cos(u)] = −sin(u)·du/dt, giving −Aω sin"

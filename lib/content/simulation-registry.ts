@@ -70,6 +70,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   CoupledPendulumScene: lazyScene(() =>
     import("@/components/physics/coupled-pendulum-scene").then((m) => ({ default: m.CoupledPendulumScene })),
   ),
+  CycloidPendulumScene: lazyScene(() =>
+    import("@/components/physics/cycloid-pendulum-scene").then((m) => ({ default: m.CycloidPendulumScene })),
+  ),
   CycloidScene: lazyScene(() =>
     import("@/components/physics/cycloid-scene").then((m) => ({ default: m.CycloidScene })),
   ),
@@ -171,6 +174,18 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   ParallelAxisTheoremScene: lazyScene(() =>
     import("@/components/physics/parallel-axis-theorem-scene").then((m) => ({ default: m.ParallelAxisTheoremScene })),
+  ),
+  PendulumEnergyScene: lazyScene(() =>
+    import("@/components/physics/pendulum-energy-scene").then((m) => ({ default: m.PendulumEnergyScene })),
+  ),
+  PendulumForcesScene: lazyScene(() =>
+    import("@/components/physics/pendulum-forces-scene").then((m) => ({ default: m.PendulumForcesScene })),
+  ),
+  PendulumPeriodScene: lazyScene(() =>
+    import("@/components/physics/pendulum-period-scene").then((m) => ({ default: m.PendulumPeriodScene })),
+  ),
+  PendulumRaceScene: lazyScene(() =>
+    import("@/components/physics/pendulum-race-scene").then((m) => ({ default: m.PendulumRaceScene })),
   ),
   PendulumScene: lazyScene(() =>
     import("@/components/physics/pendulum-scene").then((m) => ({ default: m.PendulumScene })),

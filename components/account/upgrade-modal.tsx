@@ -1,14 +1,14 @@
 "use client";
-import { useState } from "react";
-import { useParams } from "next/navigation";
 import clsx from "clsx";
+import { useTranslations } from "next-intl";
 import { PlanCards } from "./plan-cards";
-import { ErrorTile } from "./account-ui";
+import { Notice } from "./notice";
+import { useCheckout } from "./use-checkout";
 import { Dialog } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import surface from "@/components/sections/surface.module.css";
-import { openRevolutCheckout } from "@/lib/billing/revolut-client";
-import type { PlanId } from "@/lib/billing/plans";
+import { PLANS, type PlanId } from "@/lib/billing/plans";
 
 interface Props {
   open: boolean;
@@ -17,70 +17,42 @@ interface Props {
   currentPlan: PlanId;
 }
 
-const TITLES: Record<Props["reason"], string> = {
-  free_quota_exhausted: "You've used your 3 free questions this month",
-  tokens_exhausted:     "You've used your monthly allowance",
-  past_due:             "Your last payment didn't go through",
-};
-
+/** Shown in Ask when a question is refused for lack of allowance. */
 export function UpgradeModal({ open, onClose, reason, currentPlan }: Props) {
-  const [busy, setBusy] = useState<"starter" | "pro" | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  const params = useParams<{ locale?: string }>();
-  const locale = params?.locale ?? "en";
+  const t = useTranslations("dashboard.upgrade");
+  const checkout = useCheckout();
   if (!open) return null;
-
-  const checkout = async (plan: "starter" | "pro") => {
-    setBusy(plan); setErr(null);
-    try {
-      const res = await fetch("/api/billing/checkout", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan }),
-      });
-      if (!res.ok) {
-        const { message } = await res.json().catch(() => ({ message: `HTTP ${res.status}` }));
-        setErr(typeof message === "string" ? message : "Checkout failed");
-        setBusy(null);
-        return;
-      }
-      const { publicId, orderId } = (await res.json()) as { publicId: string; orderId: string };
-      await openRevolutCheckout({
-        publicId,
-        onSuccess: () => {
-          window.location.href = `/${locale}/billing/thank-you?order=${encodeURIComponent(orderId)}`;
-        },
-        onError: (e) => { setErr((e as Error)?.message ?? "Payment error"); setBusy(null); },
-        onCancel: () => setBusy(null),
-      });
-    } catch (e) {
-      setErr((e as Error).message);
-      setBusy(null);
-    }
-  };
 
   return (
     <Dialog
       open={open}
       onClose={onClose}
-      title={TITLES[reason]}
-      description={
-        reason === "past_due"
-          ? "Update your payment to resume where you left off."
-          : "Pick a plan to keep going."
-      }
+      title={t(`${reason}.title`, { count: PLANS.free.freeQuestions })}
+      description={t(`${reason}.text`)}
       size="lg"
       tone={reason === "past_due" ? "danger" : "default"}
       footer={
-        <Button variant="ghost" size="sm" onClick={onClose}>
-          Not now
-        </Button>
+        <>
+          <Button variant="ghost" size="hero" onClick={onClose}>
+            {t("notNow")}
+          </Button>
+          {/* A plan in arrears is paid for from the billing page, not swapped here. */}
+          {reason === "past_due" ? (
+            <Link
+              href="/dashboard/billing"
+              className={buttonVariants({ variant: "primary", size: "hero", className: "nav-link" })}
+            >
+              {t("openBilling")}
+            </Link>
+          ) : null}
+        </>
       }
     >
       <div className="space-y-3">
         <div className={clsx(surface.tray, "p-2 md:p-3")}>
-          <PlanCards currentPlan={currentPlan} onSelect={checkout} busy={busy} hideFree />
+          <PlanCards currentPlan={currentPlan} onSelect={checkout.start} busy={checkout.busy} hideFree />
         </div>
-        {err && <ErrorTile>{err}</ErrorTile>}
+        {checkout.error ? <Notice tone="red">{checkout.error}</Notice> : null}
       </div>
     </Dialog>
   );

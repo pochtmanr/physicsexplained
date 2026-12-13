@@ -1,6 +1,30 @@
 {
   "statement": "A pendulum of length L = 1.5 m is released from θ₀ = 0.8 rad (≈ 45.8°). The period can be expanded as T = T₀(1 + θ₀²/16 + 11θ₀⁴/3072 + …). (a) Find T₀, the small-angle period. (b) Compute the first-order correction Δ T = T₀ · θ₀²/16. (c) Find the first-order corrected period T_corr = T₀ + ΔT. (d) Include the second correction term to get T_series = T₀(1 + θ₀²/16 + 11θ₀⁴/3072).",
   "steps": {
+    "approach": {
+      "prompt": "In the series T = T₀(1 + θ₀²/16 + …), in what units must θ₀ be?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Degrees",
+          "why": "With 45.8 in place of 0.8 the first correction would be over 130, not about 4%."
+        },
+        {
+          "id": "b",
+          "text": "Radians"
+        },
+        {
+          "id": "c",
+          "text": "Either; the units cancel.",
+          "why": "θ₀² is not a ratio of two angles, so nothing cancels."
+        },
+        {
+          "id": "d",
+          "text": "It must first be replaced by sin θ₀.",
+          "why": "The series is written in the amplitude itself."
+        }
+      ]
+    },
     "T_small": {
       "prompt": "Compute T₀ = 2π√(L/g) for L = 1.5 m, g = 9.80665 m/s².",
       "hint": "√(1.5/9.80665) ≈ 0.3909 s, so T₀ ≈ 2.457 s.",

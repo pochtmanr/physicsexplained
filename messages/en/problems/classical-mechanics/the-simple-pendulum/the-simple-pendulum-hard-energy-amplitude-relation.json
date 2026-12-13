@@ -1,6 +1,30 @@
 {
   "statement": "A pendulum bob of mass m = 0.5 kg hangs from a string of length L = 0.8 m. It is pulled aside to θ₀ = 0.15 rad and released from rest. Find the maximum height h the bob rises above the lowest point, the maximum potential energy PE_max, and the maximum speed v_max the bob reaches at the bottom of the swing.",
   "steps": {
+    "approach": {
+      "prompt": "How high does the bob rise above its lowest point when pulled aside to θ₀?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "h = L·θ₀",
+          "why": "That is the arc length along the swing, not the vertical rise."
+        },
+        {
+          "id": "b",
+          "text": "h = L·sin θ₀",
+          "why": "That is the sideways displacement of the bob."
+        },
+        {
+          "id": "c",
+          "text": "h = L·(1 − cos θ₀)"
+        },
+        {
+          "id": "d",
+          "text": "h = L·cos θ₀",
+          "why": "That is how far the bob hangs below the pivot. The rise is L minus this."
+        }
+      ]
+    },
     "h": {
       "prompt": "Express the height h in terms of L and θ₀ using the geometry of a circular arc. What is h in metres?",
       "hint": "The bob swings through an arc of a circle of radius L. At angle θ₀ from vertical, the bob's height above the bottom is h = L(1 − cos θ₀).",
@@ -28,8 +52,8 @@
       ]
     },
     "v_max": {
-      "prompt": "Use KE_max = (1/2)mv_max² to find v_max in m/s.",
-      "hint": "Rearrange to v_max = √(2 × KE_max / m). Equivalently, v_max = √(2gL(1 − cos θ₀)).",
+      "prompt": "Write a formula for the maximum speed v_max in terms of g, L and theta_0.",
+      "hint": "Energy conservation: m·g·h = ½·m·v², with h = L(1 − cos θ₀). The mass cancels.",
       "commonMistakes": [
         "Forgetting the factor of 2: writing v_max = √(KE_max / m)",
         "Forgetting to take the square root at the end",

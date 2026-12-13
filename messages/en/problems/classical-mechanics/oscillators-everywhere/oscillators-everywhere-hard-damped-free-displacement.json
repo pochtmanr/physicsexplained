@@ -1,6 +1,30 @@
 {
   "statement": "A 1 kg mass on a spring (k = 25 N/m) is released from rest at x₀ = 0.30 m. The damping force is F_d = −bẋ with b = 2 N·s/m. Determine: (a) the natural angular frequency ω₀, (b) the damping coefficient γ = b/m, (c) whether the system is underdamped, and (d) the damped angular frequency ω_D. Then find the displacement x at t = 1.5 s, and the amplitude decay time constant τ.",
   "steps": {
+    "approach": {
+      "prompt": "What makes a damped oscillator underdamped?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "γ > 2ω₀",
+          "why": "That is overdamping, where the mass creeps back without oscillating."
+        },
+        {
+          "id": "b",
+          "text": "γ = 2ω₀",
+          "why": "That is critical damping, the boundary case."
+        },
+        {
+          "id": "c",
+          "text": "b < k",
+          "why": "Those have different units. The comparison is between γ/2 and ω₀."
+        },
+        {
+          "id": "d",
+          "text": "ω₀² > γ²/4: it still oscillates while its amplitude decays."
+        }
+      ]
+    },
     "omega0": {
       "prompt": "Find the natural angular frequency ω₀ as if there were no damping (b = 0).",
       "hint": "ω₀ = √(k/m). This is the frequency the oscillator would have without any friction.",
@@ -18,8 +42,8 @@
       ]
     },
     "omegaD": {
-      "prompt": "Confirm underdamping (ω₀² > γ²/4) and find the damped angular frequency ω_D = √(ω₀² − γ²/4).",
-      "hint": "Underdamped means the system oscillates with a shrinking amplitude. The oscillation frequency shifts from ω₀ down to ω_D.",
+      "prompt": "The system is underdamped (ω₀² > γ²/4). Write a formula for the damped angular frequency ω_D in terms of k, m and b.",
+      "hint": "ω_D = √(ω₀² − γ²/4), with ω₀² = k/m and γ = b/m.",
       "commonMistakes": [
         "Writing ω_D = √(ω₀² − γ²) — the damping term is γ²/4, not γ²",
         "Checking ω₀ > γ instead of ω₀² > γ²/4 for the underdamping condition"

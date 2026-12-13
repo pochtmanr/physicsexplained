@@ -88,6 +88,23 @@ export type ProblemDifficulty =
   | "challenge"
   | "exam";
 
+export type ChoiceId = "a" | "b" | "c" | "d";
+
+/**
+ * How a step collects its answer. Absent means numeric.
+ *   numeric: a number (or an expression that evaluates to it) for the
+ *            problem's stated inputs, accepted to `sigFigs` significant figures.
+ *   formula: an expression in the step's `inputDomain` variables, compared
+ *            with `canonicalExpr` at sampled points; a bare number fails.
+ *   choice:  one of four options whose text lives in the problem's strings.
+ */
+export type StepAnswer =
+  | { kind: "numeric"; sigFigs?: number }
+  | { kind: "formula" }
+  | { kind: "choice"; correct: ChoiceId };
+
+export type StepAnswerKind = StepAnswer["kind"];
+
 export interface ProblemStep {
   id: string;
   varName: string;
@@ -95,6 +112,7 @@ export interface ProblemStep {
   units: string;
   inputDomain: Readonly<Record<string, readonly [number, number]>>;
   toleranceRel: number;
+  answer?: StepAnswer;
 }
 
 export interface Problem {

@@ -1,6 +1,30 @@
 {
   "statement": "A train leaves a station at 5 m/s and accelerates uniformly at 2 m/s² for 12 seconds. Find the train's final velocity and the total distance it covers during this interval.",
   "steps": {
+    "approach": {
+      "prompt": "The train speeds up uniformly from 5 m/s. Which pair of relations fits?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "v_f = v₀ + a·t and d = v₀·t + ½·a·t²"
+        },
+        {
+          "id": "b",
+          "text": "v_f = a·t and d = ½·a·t²",
+          "why": "Those hold only when starting from rest. The train already moves at v₀ = 5 m/s."
+        },
+        {
+          "id": "c",
+          "text": "v_f = v₀·a·t and d = v₀·t",
+          "why": "Acceleration adds speed; it does not multiply it. And d = v₀·t ignores the speeding up."
+        },
+        {
+          "id": "d",
+          "text": "v_f = v₀ + a·t and d = v_f·t",
+          "why": "The first is right, but the train only reaches v_f at the end, so v_f·t overstates the distance."
+        }
+      ]
+    },
     "v_f": {
       "prompt": "Use the velocity-time relation to find the final velocity v_f after time t.",
       "hint": "Velocity changes at the constant rate a each second: add a·t to the initial velocity.",

@@ -1,6 +1,30 @@
 {
   "statement": "Two identical pendulums (length L = 0.50 m, bob mass m = 0.25 kg) are connected by a weak coupling spring with constant k_c = 0.80 N/m. Find: (a) the natural frequency ω₀ of each uncoupled pendulum, (b) the coupling frequency ω_C = √(2k_c/m), (c) the two normal-mode angular frequencies ω₁ (in-phase) and ω₂ (anti-phase), (d) the beat period T_beat. Then, given the initial condition θ₁(0) = 0.1 rad and θ₂(0) = 0, both at rest, find θ₁ and θ₂ at t = 3 s.",
   "steps": {
+    "approach": {
+      "prompt": "In the in-phase mode both bobs swing together. What does the coupling spring do?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It raises the frequency above ω₀.",
+          "why": "That is the anti-phase mode, where the spring is stretched and adds to the restoring force."
+        },
+        {
+          "id": "b",
+          "text": "It lowers the frequency below ω₀.",
+          "why": "A spring can only add restoring force, never take it away."
+        },
+        {
+          "id": "c",
+          "text": "Nothing: it keeps its natural length, so ω₁ = ω₀."
+        },
+        {
+          "id": "d",
+          "text": "It stops the motion.",
+          "why": "The spring exerts no force at all in this mode."
+        }
+      ]
+    },
     "omega0": {
       "prompt": "Each pendulum has the same uncoupled equation θ″ + (g/L)θ = 0. What is its angular frequency ω₀?",
       "hint": "ω₀ = √(g/L). This is exactly the same universal oscillator pattern — θ plays the role of x, and g/L plays the role of k/m.",
@@ -26,8 +50,8 @@
       ]
     },
     "omega2": {
-      "prompt": "In the anti-phase normal mode, the bobs swing in opposite directions. The spring is always stretched or compressed by 2θ. What is ω₂?",
-      "hint": "The spring adds extra restoring force, raising the frequency: ω₂ = √(ω₀² + ω_C²).",
+      "prompt": "In the anti-phase mode the spring is stretched or compressed by 2θ. Write a formula for ω₂ in terms of g, L, k_c and m.",
+      "hint": "ω₂² = ω₀² + ω_C², with ω₀² = g/L and ω_C² = 2k_c/m.",
       "commonMistakes": [
         "Writing ω₂ = ω₀ + ω_C — frequencies add in quadrature (under the square root), not directly",
         "Using only the spring: ω₂ = ω_C — the pendulum restoring force must also be included"

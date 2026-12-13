@@ -295,9 +295,9 @@
   "featured": {
     "tag": "§ FEATURED",
     "title": "Start here: The Pendulum.",
-    "body1": "The pendulum is the first serious toy physics ever gave us. It was how Galileo discovered that time could be measured by motion, and how three hundred years of clocks kept pace with the turning of the Earth.",
-    "body2": "Its motion looks simple — a bob swinging back and forth — but hiding inside that swing is the most important equation in all of oscillations. Pull it out, and you get music, lasers, bridges, and the guts of quantum mechanics.",
-    "meta": "5 MIN READ · 5 LIVE FIGURES · CLASSICAL MECHANICS",
+    "body1": "A weight on a string. Galileo said every swing takes the same time, wide or narrow. Huygens built a clock on that idea, and for almost three centuries nothing kept time better.",
+    "body2": "Galileo was very nearly right. Find out why the mass makes no difference, why the length does, and how the same equation describes guitar strings, springs and atoms.",
+    "meta": "10 MIN READ · 6 LIVE FIGURES · 7 PROBLEMS · CLASSICAL MECHANICS",
     "cta": "Read the pendulum"
   },
   "dictionary": {

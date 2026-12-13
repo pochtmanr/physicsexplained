@@ -1,6 +1,30 @@
 {
   "statement": "A car moves along a straight highway at a constant velocity of 25 m/s. How far does it travel in 8 seconds? Assume no acceleration throughout the journey.",
   "steps": {
+    "approach": {
+      "prompt": "Before computing: which relation gives the distance covered at constant velocity?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "d = v / t",
+          "why": "Dividing a speed by a time gives m/s², an acceleration, not a distance."
+        },
+        {
+          "id": "b",
+          "text": "d = v · t"
+        },
+        {
+          "id": "c",
+          "text": "d = ½ · v · t²",
+          "why": "That shape belongs to motion from rest under constant acceleration, d = ½·a·t². Here the velocity is constant."
+        },
+        {
+          "id": "d",
+          "text": "d = v + t",
+          "why": "A speed and a time have different units and cannot be added."
+        }
+      ]
+    },
     "d": {
       "prompt": "Compute the distance d the car travels at constant velocity v = 25 m/s over time t = 8 s.",
       "hint": "When velocity is constant, distance is simply the product of speed and time.",

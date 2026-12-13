@@ -48,4 +48,22 @@ describe("normalizeStudentExpr — pre-parse cleanup", () => {
     expect(normalizeStudentExpr("")).toBe("");
     expect(normalizeStudentExpr("   ")).toBe("");
   });
+
+  it("keeps a trailing variable that looks like a unit", () => {
+    expect(normalizeStudentExpr("v_0 * sin(theta) / g")).toBe("v_0 * sin(theta) / g");
+    expect(normalizeStudentExpr("2 * L / s")).toBe("2 * L / s");
+  });
+
+  it("strips a unit glued to a lone number, and reads a decimal comma", () => {
+    expect(normalizeStudentExpr("3.1s")).toBe("3.1");
+    expect(normalizeStudentExpr("-2.5 m/s")).toBe("-2.5");
+    expect(normalizeStudentExpr("3,12")).toBe("3.12");
+    // Inside a formula, 2g still means 2 times g.
+    expect(normalizeStudentExpr("2g + 1")).toBe("2*g + 1");
+  });
+
+  it("leaves scientific notation as one number", () => {
+    expect(normalizeStudentExpr("8.86e+3")).toBe("8.86e+3");
+    expect(normalizeStudentExpr("1.5E-4 m")).toBe("1.5E-4");
+  });
 });

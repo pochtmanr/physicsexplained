@@ -1,6 +1,30 @@
 {
   "statement": "A hockey puck is given an initial speed of v₀ = 20 m/s across ice. The kinetic friction coefficient between puck and ice is μk = 0.5. Treating g = 9.807 m/s², find: the frictional deceleration, the time for the puck to stop, and the total distance it slides before coming to rest.",
   "steps": {
+    "approach": {
+      "prompt": "What is the puck's deceleration while it slides?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "μk·m·g",
+          "why": "That is the friction force. Dividing by the mass gives the deceleration, and the mass cancels."
+        },
+        {
+          "id": "b",
+          "text": "g",
+          "why": "That is free fall. Friction supplies only the fraction μk of it."
+        },
+        {
+          "id": "c",
+          "text": "μk",
+          "why": "A bare coefficient has no units; it must multiply g."
+        },
+        {
+          "id": "d",
+          "text": "μk·g"
+        }
+      ]
+    },
     "a_decel": {
       "prompt": "What is the magnitude of the frictional deceleration acting on the puck?",
       "hint": "On a flat surface, the friction force is μk·m·g. By Newton's second law, a = F/m = μk·g. The mass cancels entirely.",
@@ -20,8 +44,8 @@
       ]
     },
     "d_stop": {
-      "prompt": "What is the total distance the puck slides before stopping?",
-      "hint": "Use energy or kinematics: d = v₀² / (2·a_decel). Alternatively, d = v₀·t_stop − ½·a_decel·t_stop².",
+      "prompt": "Write a formula for the stopping distance d_stop in terms of v_0, mu_k and g.",
+      "hint": "Use v² = v₀² − 2·a·d with a = μk·g and a final speed of zero.",
       "commonMistakes": [
         "Using d = v₀·t_stop (constant-velocity formula) — the puck is decelerating, not at constant speed.",
         "Forgetting the ½ in the kinematic formula — d = v₀t − ½at², not v₀t − at².",

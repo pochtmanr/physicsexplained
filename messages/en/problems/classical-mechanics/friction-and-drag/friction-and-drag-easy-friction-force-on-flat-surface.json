@@ -1,6 +1,30 @@
 {
   "statement": "A wooden crate of mass 8 kg is dragged at constant velocity across a horizontal floor. The coefficient of kinetic friction between crate and floor is μk = 0.4. Find the normal force the floor exerts on the crate, then calculate the kinetic friction force opposing its motion.",
   "steps": {
+    "approach": {
+      "prompt": "The crate moves at constant velocity on a level floor. What is the normal force?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "μk·m·g",
+          "why": "That is the friction force. The normal force comes first and does not involve μk."
+        },
+        {
+          "id": "b",
+          "text": "m",
+          "why": "Mass is not a force; it must be multiplied by g."
+        },
+        {
+          "id": "c",
+          "text": "m·g, because the vertical forces balance."
+        },
+        {
+          "id": "d",
+          "text": "Zero, because the velocity is constant.",
+          "why": "Constant velocity means the net force is zero, not that each force is zero."
+        }
+      ]
+    },
     "F_N": {
       "prompt": "What is the normal force the floor exerts on the crate?",
       "hint": "On a flat horizontal surface, the normal force exactly balances gravity. There is no vertical acceleration, so F_N = m · g.",

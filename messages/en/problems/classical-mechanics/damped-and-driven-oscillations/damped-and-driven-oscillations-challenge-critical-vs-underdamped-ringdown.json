@@ -1,6 +1,30 @@
 {
   "statement": "A spring–mass system has spring constant k = 16 N/m and mass m = 1 kg, so ω₀ = 4 rad/s. It is released from x₀ = 0.25 m at rest. (a) For an underdamped system with γ = 1 rad/s, find the displacement at t = 2 s and estimate the fraction of initial energy remaining. (b) Identify the critical damping coefficient γ_crit. (c) For the critically-damped system, find the displacement at t = 2 s and the time t* at which the displacement first falls to 1% of x₀.",
   "steps": {
+    "approach": {
+      "prompt": "Which damping brings the system to rest fastest without oscillating?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Underdamping, γ < 2ω₀",
+          "why": "An underdamped system overshoots and oscillates on its way to rest."
+        },
+        {
+          "id": "b",
+          "text": "Critical damping, γ = 2ω₀"
+        },
+        {
+          "id": "c",
+          "text": "Overdamping, γ > 2ω₀",
+          "why": "It does not oscillate, but it creeps back more slowly than the critical case."
+        },
+        {
+          "id": "d",
+          "text": "No damping at all",
+          "why": "Without damping the system never comes to rest."
+        }
+      ]
+    },
     "omega_0": {
       "prompt": "Compute the natural angular frequency ω₀ from k and m.",
       "hint": "ω₀ = √(k/m) for a spring–mass system.",
@@ -10,8 +34,8 @@
       ]
     },
     "gamma_crit": {
-      "prompt": "Find the critical damping coefficient γ_crit.",
-      "hint": "Critical damping is the boundary between oscillatory and non-oscillatory return to equilibrium. It occurs when the discriminant ω₀² − γ²/4 = 0, i.e. γ = 2ω₀.",
+      "prompt": "Write a formula for the critical damping coefficient γ_crit in terms of k and m.",
+      "hint": "Critical damping is γ = 2ω₀, and ω₀ = √(k/m).",
       "commonMistakes": [
         "Writing γ_crit = ω₀ instead of 2ω₀ — missing the factor of 2",
         "Confusing γ (damping in the equation of motion x″ + γx′ + ω₀²x = 0) with b in the force law F = −bv, where b = mγ"

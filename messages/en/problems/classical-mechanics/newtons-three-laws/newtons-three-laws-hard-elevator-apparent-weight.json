@@ -1,6 +1,30 @@
 {
   "statement": "A 70 kg person stands on a bathroom scale inside an elevator. The elevator accelerates upward at 2.5 m/s². What does the scale read? (Find the person's true weight, the net force required for the acceleration, and the scale reading.)",
   "steps": {
+    "approach": {
+      "prompt": "The elevator accelerates upward. What does the scale read?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "N = m·g, the true weight",
+          "why": "If the scale force equalled the weight, the net force would be zero and the person would not accelerate."
+        },
+        {
+          "id": "b",
+          "text": "N = m·g + m·a"
+        },
+        {
+          "id": "c",
+          "text": "N = m·g − m·a",
+          "why": "That is the reading for a downward acceleration, when you feel lighter."
+        },
+        {
+          "id": "d",
+          "text": "N = m·a",
+          "why": "The scale must hold up the person's weight as well as provide the extra force."
+        }
+      ]
+    },
     "W": {
       "prompt": "Find the person's true gravitational weight.",
       "hint": "Weight is the gravitational force on the person: W = mg.",
@@ -20,8 +44,8 @@
       ]
     },
     "N": {
-      "prompt": "Find the normal force the scale exerts on the person (the apparent weight).",
-      "hint": "The scale must support the person's weight and also provide the extra upward net force. N = W + F_net.",
+      "prompt": "Write a formula for the scale reading N in terms of m, g and a_elevator.",
+      "hint": "Newton's second law for the person, taking up as positive: N − m·g = m·a.",
       "commonMistakes": [
         "subtracted F_net from W instead of adding, giving a lower apparent weight",
         "reported W alone as the scale reading, forgetting the additional net force",

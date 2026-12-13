@@ -1,0 +1,58 @@
+{
+  "statement": "A clock is driven by a pendulum of length L = 1.000 m, close to a 'seconds pendulum', which takes one second for each one-way swing. The clock keeps correct time on Earth, where g_E = 9.80665 m/s². It is then taken to the Moon, where g_M = 1.62 m/s², with the pendulum length unchanged. The mechanism only counts swings: for every full back-and-forth swing, the hands move forward by the pendulum's period on Earth, wherever the clock is. Assume small swings. Find the period on Earth T_E, the period on the Moon T_M, and the real time t_real, in seconds, that passes on the Moon while the hands show one hour (t_shown = 3600 s).",
+  "steps": {
+    "approach": {
+      "prompt": "Gravity is weaker on the Moon. What happens to the pendulum's period?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It gets shorter.",
+          "why": "A weaker pull brings the bob back more slowly, so each swing takes longer."
+        },
+        {
+          "id": "b",
+          "text": "It stays the same, because the length is unchanged.",
+          "why": "The period depends on g as well as on L."
+        },
+        {
+          "id": "c",
+          "text": "It gets longer in proportion to g_E / g_M.",
+          "why": "The dependence is on the square root: √(g_E / g_M), about 2.46, not 6.05."
+        },
+        {
+          "id": "d",
+          "text": "It gets longer: T is proportional to 1/√g."
+        }
+      ]
+    },
+    "T_E": {
+      "prompt": "Compute the period on Earth, T_E = 2π√(L/g_E). What is T_E in seconds?",
+      "hint": "Use the small-angle formula with L = 1.000 m and g_E = 9.80665 m/s². The period is the time for a full swing, there and back, so expect about 2 s.",
+      "commonMistakes": [
+        "Giving the one-way swing time (about 1 s) instead of the full period",
+        "Inverting the fraction: T = 2π√(g/L)",
+        "Rounding T_E to exactly 2 s — a 1.000 m pendulum is slightly longer than a true seconds pendulum"
+      ]
+    },
+    "T_M": {
+      "prompt": "Compute the period on the Moon for the same pendulum, T_M = 2π√(L/g_M). What is T_M in seconds?",
+      "hint": "Only g changes. Weaker gravity pulls the bob back more gently, so T_M must come out longer than T_E.",
+      "commonMistakes": [
+        "Using g_E instead of g_M",
+        "Changing L — the pendulum is the same one, only gravity is different",
+        "Scaling the period by g_E/g_M ≈ 6.05 instead of by its square root"
+      ]
+    },
+    "t_real": {
+      "prompt": "The hands show one hour after t_shown/T_E full swings, and each of those swings now lasts T_M. How much real time t_real passes, in seconds?",
+      "hint": "The number of swings is fixed by the mechanism: N = 3600/T_E. The real time is N × T_M, so t_real = t_shown × T_M/T_E. Keep unrounded values of the periods until the end.",
+      "commonMistakes": [
+        "Using the inverse ratio, t_shown × T_E/T_M ≈ 1463 s — that is what the clock shows during one real hour, not the real time for one shown hour",
+        "Dividing 3600 s by T_M to count the swings — the mechanism is set for the Earth period T_E",
+        "Multiplying by g_E/g_M without the square root, which gives about 6 hours"
+      ]
+    }
+  },
+  "finalAnswerProse": "The period grows from T_E ≈ 2.006 s on Earth to T_M ≈ 4.937 s on the Moon. While the clock shows one hour, t_real ≈ 8857 s of real time passes, which is about 2 h 28 min. The clock runs slow by a factor of √(g_E/g_M) ≈ 2.46.",
+  "walkthrough": "A pendulum clock does not measure time directly. It counts swings and assumes each one lasts as long as it did where the clock was set. If gravity changes, the count no longer matches real time.\n\nStep 1 — period on Earth: T_E = 2π√(L/g_E) = 2π√(1.000/9.80665) ≈ 2.0064 s. Each full swing moves the hands forward by this amount.\n\nStep 2 — period on the Moon: T_M = 2π√(L/g_M) = 2π√(1.000/1.62) ≈ 4.9365 s. Gravity is about 6.05 times weaker, but the period grows only by the square root of that, about 2.46.\n\nStep 3 — real time for one shown hour: the hands need N = 3600/2.0064 ≈ 1794.25 full swings to move forward one hour. On the Moon each swing takes 4.9365 s, so t_real = N × T_M = 3600 × (4.9365/2.0064) ≈ 8857.4 s, or about 2 h 27 min 37 s.\n\nThe length cancels in the last step: t_real = t_shown × √(g_E/g_M). Any pendulum clock taken from Earth to the Moon would slow down by the same factor, whatever the length of its pendulum. Seen the other way round, in one real hour on the Moon the hands would move forward only 3600/2.4604 ≈ 1463 s, a little over 24 minutes. A clock driven by a spring and a balance wheel would not have this problem, because its rhythm does not depend on gravity."
+}

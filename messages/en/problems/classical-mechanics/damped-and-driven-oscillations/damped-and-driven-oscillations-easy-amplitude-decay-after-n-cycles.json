@@ -1,6 +1,30 @@
 {
   "statement": "An underdamped spring–mass system starts from rest at displacement A₀ = 0.20 m. The natural angular frequency is ω₀ = 5 rad/s and the damping coefficient is γ = 0.4 rad/s. What is the amplitude of oscillation after exactly 8 complete damped cycles?",
   "steps": {
+    "approach": {
+      "prompt": "How does the amplitude of an underdamped oscillator fall with time?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "As A₀·e^(−γt/2)"
+        },
+        {
+          "id": "b",
+          "text": "Linearly, by the same amount each cycle.",
+          "why": "Each cycle removes the same fraction, not the same amount."
+        },
+        {
+          "id": "c",
+          "text": "As A₀·e^(−γt)",
+          "why": "That is how the energy falls. The amplitude falls half as fast in the exponent."
+        },
+        {
+          "id": "d",
+          "text": "As A₀·cos(ω_d·t)",
+          "why": "That is the oscillation itself, not the envelope that bounds it."
+        }
+      ]
+    },
     "omega_d": {
       "prompt": "Find the damped angular frequency ωd of this system.",
       "hint": "The damped frequency is lower than ω₀ because damping slows the oscillation. The discriminant is ω₀² − γ²/4.",

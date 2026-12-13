@@ -1,6 +1,30 @@
 {
   "statement": "A simple pendulum hangs from a fixed pivot. The string has length L = 1.2 m and the bob swings through small angles on Earth, where g = 9.80665 m/s². Assuming the small-angle approximation holds, find the angular frequency ω and the period T of the pendulum.",
   "steps": {
+    "approach": {
+      "prompt": "Which expression is the small-angle angular frequency of a pendulum?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ω = √(L / g)",
+          "why": "This is upside down. A longer pendulum swings more slowly, so L belongs underneath."
+        },
+        {
+          "id": "b",
+          "text": "ω = √(g / L)"
+        },
+        {
+          "id": "c",
+          "text": "ω = 2π·√(L / g)",
+          "why": "That is the period T, in seconds, not the angular frequency."
+        },
+        {
+          "id": "d",
+          "text": "ω = √(k / m)",
+          "why": "That is a mass on a spring. A pendulum's frequency does not depend on its mass."
+        }
+      ]
+    },
     "omega": {
       "prompt": "Find the angular frequency ω = √(g / L). What is ω in rad/s?",
       "hint": "The restoring force is F = −(mg/L)x for small angles, which gives ω² = g/L. Take the positive square root.",

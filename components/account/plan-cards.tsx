@@ -1,49 +1,81 @@
 "use client";
 import clsx from "clsx";
 import { Check } from "lucide-react";
-import { PLANS, type PlanId } from "@/lib/billing/plans";
+import { useFormatter, useTranslations } from "next-intl";
+import { estimateQuestions, PLANS, type PlanId } from "@/lib/billing/plans";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import surface from "@/components/sections/surface.module.css";
+import type { PaidPlan } from "./use-checkout";
+
+const ORDER: readonly PlanId[] = ["free", "starter", "pro"];
 
 interface Props {
   currentPlan: PlanId;
-  onSelect: (plan: "starter" | "pro") => void;
-  busy?: "starter" | "pro" | null;
+  onSelect: (plan: PaidPlan) => void;
+  busy?: PaidPlan | null;
   hideFree?: boolean;
 }
 
+/**
+ * The plans side by side. One card is the reader's own; the next one up is
+ * recommended and carries the only filled button.
+ */
 export function PlanCards({ currentPlan, onSelect, busy, hideFree }: Props) {
-  const entries = Object.values(PLANS).filter((p) => !(hideFree && p.id === "free"));
+  const t = useTranslations("dashboard.plans");
+  const format = useFormatter();
+  const rank = ORDER.indexOf(currentPlan);
+  const recommended = ORDER[rank + 1];
+  const entries = ORDER.filter((id) => !(hideFree && id === "free")).map((id) => PLANS[id]);
+
   return (
     <ul className={clsx("grid gap-2", entries.length === 2 ? "sm:grid-cols-2" : "md:grid-cols-3")}>
       {entries.map((p) => {
         const isCurrent = p.id === currentPlan;
-        const price = p.priceCents === 0 ? "$0" : `$${(p.priceCents / 100).toFixed(0)}`;
-        // The blurb is a " · "-separated list: show it as features.
-        const features = p.blurb.split(" · ").filter(Boolean);
+        const isRecommended = p.id === recommended;
+        const isUpgrade = ORDER.indexOf(p.id) > rank;
+        const features =
+          p.id === "free"
+            ? [t("questions", { count: p.freeQuestions }), t("figures")]
+            : [
+                t("tokens", {
+                  tokens: format.number(p.tokensAllowance, { notation: "compact", maximumFractionDigits: 1 }),
+                }),
+                t("estimate", { count: estimateQuestions(p.tokensAllowance) }),
+                t("figures"),
+              ];
         return (
           <li
             key={p.id}
             aria-current={isCurrent ? "true" : undefined}
             className={clsx(
               surface.card,
-              "flex flex-col p-4",
-              isCurrent &&
+              "flex flex-col p-4 md:p-5",
+              isRecommended &&
                 "!border-[var(--color-cyan)] shadow-[0_18px_44px_-22px_color-mix(in_srgb,var(--color-cyan)_45%,transparent)]",
             )}
           >
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex min-h-6 items-center justify-between gap-2">
               <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
                 {p.label}
               </span>
-              {isCurrent ? <Badge tone="cyan" dot>Current</Badge> : null}
+              {isCurrent ? (
+                <Badge tone="neutral">{t("current")}</Badge>
+              ) : isRecommended ? (
+                <Badge tone="cyan">{t("recommended")}</Badge>
+              ) : null}
             </div>
-            <div className="mt-3 flex items-baseline gap-1">
-              <span className="text-3xl tracking-tight tabular-nums text-[var(--color-fg-0)]">{price}</span>
-              {p.priceCents > 0 ? <span className="text-sm text-[var(--color-fg-3)]">/mo</span> : null}
+            <div className="mt-3 flex items-baseline gap-1.5">
+              <span className="text-3xl tracking-tight tabular-nums text-[var(--color-fg-0)]">
+                {format.number(p.priceCents / 100, {
+                  style: "currency",
+                  currency: p.currency,
+                  maximumFractionDigits: 0,
+                })}
+              </span>
+              <span className="text-sm text-[var(--color-fg-3)]">{t("perMonth")}</span>
             </div>
-            <ul className="mt-3 flex-1 space-y-1.5">
+            <ul className="mt-4 flex-1 space-y-2">
               {features.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm leading-snug text-[var(--color-fg-1)]">
                   <Check size={14} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--color-cyan)]" />
@@ -51,15 +83,19 @@ export function PlanCards({ currentPlan, onSelect, busy, hideFree }: Props) {
                 </li>
               ))}
             </ul>
-            {p.id !== "free" ? (
+            {p.id !== "free" && !isCurrent ? (
               <Button
-                variant={isCurrent ? "ghost" : "secondary"}
-                size="sm"
-                disabled={isCurrent || busy === p.id}
-                onClick={() => onSelect(p.id as "starter" | "pro")}
-                className="mt-4 w-full"
+                variant={isRecommended ? "primary" : isUpgrade ? "secondary" : "ghost"}
+                size="hero"
+                disabled={busy != null}
+                onClick={() => onSelect(p.id as PaidPlan)}
+                className="mt-5 !w-full"
               >
-                {isCurrent ? "Current" : busy === p.id ? "Opening…" : currentPlan === "pro" ? "Downgrade" : "Upgrade"}
+                {busy === p.id
+                  ? t("opening")
+                  : isUpgrade
+                    ? t("upgradeTo", { plan: p.label })
+                    : t("switchTo", { plan: p.label })}
               </Button>
             ) : null}
           </li>
