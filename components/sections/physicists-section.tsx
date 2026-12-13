@@ -1,9 +1,8 @@
 import { Link } from "@/i18n/navigation";
-import { User } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getContentEntriesByKind } from "@/lib/content/fetch";
-import { buttonVariants } from "@/components/ui/button";
 import { SectionShell } from "./section-shell";
+import { SeeAllCard } from "./see-all-card";
 import surface from "./surface.module.css";
 
 export async function PhysicistsSection() {
@@ -20,17 +19,6 @@ export async function PhysicistsSection() {
       title={t("title")}
       titleClassName="uppercase"
       intro={t("subtitle")}
-      actions={
-        physicists.length > 8 ? (
-          <Link
-            href="/physicists"
-            className={buttonVariants({ variant: "ghost", size: "cta-row", className: "nav-link" })}
-          >
-            <User aria-hidden="true" size={14} strokeWidth={1.6} />
-            {t("viewAll", { count: physicists.length })}
-          </Link>
-        ) : null
-      }
     >
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:gap-3 lg:grid-cols-2 xl:grid-cols-4">
         {preview.map((p) => {
@@ -65,6 +53,13 @@ export async function PhysicistsSection() {
             </Link>
           );
         })}
+        {physicists.length > preview.length ? (
+          <SeeAllCard
+            href="/physicists"
+            label={t("seeAll")}
+            meta={t("seeAllMeta", { count: physicists.length })}
+          />
+        ) : null}
       </div>
     </SectionShell>
   );

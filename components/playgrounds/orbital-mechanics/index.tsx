@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { usePlaygroundState } from "@/app/[locale]/play/_components/use-playground-state";
 import { encodeState } from "@/app/[locale]/play/_components/encode-state";
@@ -8,6 +8,7 @@ import { BODY_META, getPreset, getPresetDef, type PresetId } from "./presets";
 import { NBodyCanvas } from "./n-body-canvas";
 import { Controls } from "./controls";
 import { InfoPanel } from "./info-panel";
+import { PanelHint, usePanelOpen } from "@/components/playgrounds/_panel";
 import type { Body } from "@/lib/physics/n-body";
 
 const INFO_OPEN_KEY = "play.orbital-mechanics.infoOpen";
@@ -25,19 +26,8 @@ export function OrbitalMechanicsPlayground() {
   const [resetKey, setResetKey] = useState(0);
   const t = useTranslations("play.controls");
 
-  // Info panel: open by default the first time the user lands here, persist after.
-  const [infoOpen, setInfoOpen] = useState(true);
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const stored = window.localStorage.getItem(INFO_OPEN_KEY);
-    if (stored !== null) setInfoOpen(stored === "1");
-  }, []);
-  function changeInfoOpen(next: boolean) {
-    setInfoOpen(next);
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem(INFO_OPEN_KEY, next ? "1" : "0");
-    }
-  }
+  // Info panel: open on the first visit (closed on phones), remembered after.
+  const [infoOpen, changeInfoOpen] = usePanelOpen(INFO_OPEN_KEY);
 
   const bodies = useMemo(() => bodiesFor(state), [state]);
 
@@ -83,11 +73,7 @@ export function OrbitalMechanicsPlayground() {
         activePreset={state.preset}
         onOpenChange={changeInfoOpen}
       />
-      {/* Floating discoverability hint */}
-      <div className="pointer-events-none absolute top-16 right-3 z-30 hidden max-w-[16rem] flex-col gap-1 border border-[var(--color-fg-4)]/40 bg-[var(--color-bg-0)]/70 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-2)] backdrop-blur-md md:flex">
-        <span>› {t("placeHint")}</span>
-        <span>› {t("removeHint")}</span>
-      </div>
+      <PanelHint items={[t("placeHint"), t("removeHint")]} />
       <Controls
         state={state}
         isPlaying={isPlaying}

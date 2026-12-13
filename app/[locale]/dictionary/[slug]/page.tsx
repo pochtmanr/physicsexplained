@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { locales } from "@/i18n/config";
@@ -6,9 +6,9 @@ import { GLOSSARY } from "@/lib/content/glossary";
 import { getContentEntry } from "@/lib/content/fetch";
 import { getPhysicist } from "@/lib/content/physicists";
 import { getBranch, getTopic } from "@/lib/content/branches";
-import { TopicHeader } from "@/components/layout/topic-header";
 import { Section } from "@/components/layout/section";
 import { ArticleLayout } from "@/components/layout/article-layout";
+import { TopicHeader } from "@/components/layout/topic-header";
 import { AsideLinks } from "@/components/layout/aside-links";
 import type { AsideLink } from "@/components/layout/aside-links";
 import { SceneCard } from "@/components/layout/scene-card";
@@ -16,6 +16,10 @@ import { Visualization } from "@/components/physics/visualization-registry";
 import { RichText } from "@/components/content/rich-text";
 import { makeTopicMetadata } from "@/lib/seo/topic-metadata";
 import { TopicPageSeo } from "@/components/seo/topic-page-seo";
+import { buttonVariants } from "@/components/ui/button";
+import surface from "@/components/sections/surface.module.css";
+import dict from "@/components/dictionary/dictionary.module.css";
+import clsx from "clsx";
 
 const IMAGE_MARKER_RE = /^\[\[image:(\d+)\]\]$/;
 
@@ -29,8 +33,8 @@ function ProseImage({
   fallbackAlt: string;
 }) {
   return (
-    <figure className="not-prose my-8 flex flex-col border border-[var(--color-fg-4)] bg-[var(--color-bg-1)]">
-      <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--color-bg-2)]">
+    <figure data-measure="" className={clsx(surface.card, dict.figure, "not-prose my-8")}>
+      <div className={clsx(dict.figureImage, "aspect-[16/10] w-full")}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
@@ -40,7 +44,7 @@ function ProseImage({
         />
       </div>
       {caption && (
-        <figcaption className="border-t border-[var(--color-fg-4)] px-4 py-3 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
+        <figcaption className={clsx(dict.figureCaption, "font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]")}>
           {caption}
         </figcaption>
       )}
@@ -268,7 +272,7 @@ export default async function DictionaryTermPage({
             §{" "}
             <Link
               href="/dictionary"
-              className="transition-colors hover:text-[var(--color-fg-0)]"
+              className="rounded-sm transition-colors hover:text-[var(--color-fg-0)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] motion-reduce:transition-none"
             >
               {t("linkLabel")}
             </Link>
@@ -318,15 +322,15 @@ export default async function DictionaryTermPage({
           )}
 
           {showGallery && (
-            <div className="not-prose grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="not-prose grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
               {ungalleriedImages.map(({ img, i }) => {
                 const caption = captions[i];
                 return (
                   <figure
                     key={img.src}
-                    className="flex flex-col border border-[var(--color-fg-4)] bg-[var(--color-bg-1)]"
+                    className={clsx(surface.card, dict.figure)}
                   >
-                    <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--color-bg-2)]">
+                    <div className={clsx(dict.figureImage, "aspect-[4/3] w-full")}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={img.src}
@@ -336,7 +340,7 @@ export default async function DictionaryTermPage({
                       />
                     </div>
                     {caption && (
-                      <figcaption className="border-t border-[var(--color-fg-4)] px-4 py-3 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
+                      <figcaption className={clsx(dict.figureCaption, "font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]")}>
                         {caption}
                       </figcaption>
                     )}
@@ -375,12 +379,15 @@ export default async function DictionaryTermPage({
         </Section>
       )}
 
-      <div className="mt-12 border-t border-[var(--color-fg-4)] pt-8">
+      <div className="mt-12">
         <Link
           href="/dictionary"
-          className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-fg-3)] transition-colors hover:text-[var(--color-cyan)]"
+          className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
         >
-          {t("backLink")}
+          <span aria-hidden="true" className="rtl:-scale-x-100">
+            ←
+          </span>
+          <span>{t("backToDictionary")}</span>
         </Link>
       </div>
     </ArticleLayout>

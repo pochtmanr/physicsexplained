@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { Paperclip, X, FileText } from "lucide-react";
+import clsx from "clsx";
 import { Button } from "@/components/ui/button";
 
 interface ComposerProps {
@@ -63,19 +64,27 @@ export function Composer({
   const canSend = !disabled && value.trim().length > 0;
 
   return (
-    <div className="bg-[var(--color-fg-4)]/15 border border-[var(--color-fg-4)] flex flex-col">
+    <div
+      className={clsx(
+        "flex flex-col rounded-[var(--radius-tray)] border",
+        "border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[color-mix(in_srgb,var(--color-surface-1)_82%,transparent)]",
+        "shadow-[0_18px_44px_-24px_rgb(0_0_0/0.6)] backdrop-blur-[16px] backdrop-saturate-[1.4]",
+        "transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-out",
+        "focus-within:border-[var(--color-cyan)] focus-within:ring-4 focus-within:ring-[color-mix(in_srgb,var(--color-cyan)_18%,transparent)]",
+      )}
+    >
       {attachment && (
-        <div className="flex items-center gap-3 px-3 py-2 border-b border-[var(--color-fg-4)]">
-          <div className="relative">
+        <div className="m-2 mb-0 flex items-center gap-3 rounded-[var(--radius-tile)] bg-[var(--color-surface-2)] p-2 pe-3">
+          <div className="relative shrink-0">
             {attachment.kind === "image" && attachment.url ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={attachment.url}
                 alt={attachment.file.name}
-                className="h-12 w-12 object-cover border border-[var(--color-fg-4)]"
+                className="h-12 w-12 rounded-[10px] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] object-cover"
               />
             ) : (
-              <div className="h-12 w-12 flex items-center justify-center border border-[var(--color-fg-4)] bg-[var(--color-bg-1)]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)]">
                 <FileText size={20} strokeWidth={1.5} className="text-[var(--color-cyan-dim)]" aria-hidden="true" />
               </div>
             )}
@@ -84,16 +93,16 @@ export function Composer({
               size="icon"
               onClick={removeAttachment}
               aria-label="Remove attachment"
-              className="absolute -top-1.5 -right-1.5 !h-4 !w-4"
+              className="absolute -top-1.5 -end-1.5 !h-5 !w-5 bg-[var(--color-surface-1)]"
             >
-              <X size={10} strokeWidth={2.5} />
+              <X size={10} strokeWidth={2.5} aria-hidden="true" />
             </Button>
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-xs text-[var(--color-fg-1)] truncate">
+            <div className="truncate text-xs text-[var(--color-fg-1)]">
               {attachment.file.name}
             </div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)] mt-0.5">
+            <div className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
               {attachment.kind === "pdf" ? "PDF · " : "Image · "}
               Preview only · backend wiring pending
             </div>
@@ -101,61 +110,58 @@ export function Composer({
         </div>
       )}
 
-      <div className="relative">
-        <textarea
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          onKeyDown={onKey}
-          placeholder={disabled ? "Waiting for response…" : "Ask a physics question…"}
-          rows={2}
-          maxLength={4000}
-          readOnly={disabled}
-          autoFocus
-          className="w-full bg-transparent border-0 px-4 pt-3 pb-12 text-base md:text-sm text-[var(--color-fg-0)] placeholder:text-[var(--color-fg-3)] focus:outline-none resize-y min-h-[88px] max-h-[240px]"
-        />
+      <textarea
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={onKey}
+        placeholder={disabled ? "Waiting for response…" : "Ask a physics question…"}
+        rows={2}
+        maxLength={4000}
+        readOnly={disabled}
+        autoFocus
+        className="min-h-[72px] max-h-[240px] w-full resize-y border-0 bg-transparent px-4 pt-3.5 pb-1 text-base text-[var(--color-fg-0)] placeholder:text-[var(--color-fg-3)] focus:outline-none md:text-sm"
+      />
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept={ACCEPT}
+        className="hidden"
+        onChange={onPickFile}
+      />
+
+      <div className="flex items-center gap-2 px-2 pb-2">
         <Button
-          variant="ghost"
-          size="icon"
+          variant="icon"
+          size="icon-lg"
           onClick={() => fileInputRef.current?.click()}
           disabled={disabled}
           title="Attach image or PDF"
           aria-label="Attach image or PDF"
-          className="absolute bottom-2 start-2"
+          className="shrink-0"
         >
-          <Paperclip size={14} strokeWidth={1.75} aria-hidden="true" />
+          <Paperclip size={15} strokeWidth={1.75} aria-hidden="true" />
         </Button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept={ACCEPT}
-          className="hidden"
-          onChange={onPickFile}
-        />
-      </div>
 
-      <div className="flex items-center justify-between gap-2 px-3 py-2 border-t border-[var(--color-fg-4)]">
-        <span className="hidden md:inline-block font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
+        <span className="hidden min-w-0 truncate font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)] md:inline-block">
           Enter to send · Shift+Enter newline
         </span>
 
-        <div className="ms-auto flex shrink-0 items-center gap-3">
-          <Button
-            variant="primary"
-            size="icon"
-            onClick={onSubmit}
-            disabled={!canSend}
-            aria-label={disabled ? "Sending" : "Send"}
-            title={disabled ? "Sending…" : "Send"}
-            className="!h-9 !w-9"
+        <Button
+          variant="primary"
+          size="icon-lg"
+          onClick={onSubmit}
+          disabled={!canSend}
+          aria-label={disabled ? "Sending" : "Send"}
+          title={disabled ? "Sending…" : "Send"}
+          className="ms-auto shrink-0"
+        >
+          <span
+            aria-hidden="true"
+            className="inline-block text-base leading-none transition-transform duration-[180ms] ease-out group-hover:translate-x-0.5 group-disabled:translate-x-0 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
           >
-            <span
-              aria-hidden="true"
-              className="inline-block text-base leading-none transition-transform duration-[180ms] ease-out group-hover:translate-x-0.5 group-disabled:translate-x-0 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-            >
-              →
-            </span>
-          </Button>
-        </div>
+            →
+          </span>
+        </Button>
       </div>
     </div>
   );

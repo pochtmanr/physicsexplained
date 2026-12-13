@@ -1,28 +1,34 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { HtmlShell } from "@/app/html-shell";
+import { StatusPage } from "@/components/layout/status-page";
 import { defaultLocale } from "@/i18n/config";
 
+/**
+ * The fallback 404 for URLs no locale route matches. It renders outside the
+ * locale layout (no nav, no next-intl provider), so its copy is the English
+ * text of `common.pages.notFound`.
+ */
 export default function NotFound() {
   return (
     <HtmlShell locale={defaultLocale}>
-    <main className="mx-auto max-w-[720px] px-6 py-32 text-center">
-      <div className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-magenta)]">
-        ERROR · 404
-      </div>
-      <h1 className="mb-6 text-5xl uppercase text-[var(--color-fg-0)]">
-        A pendulum without a pivot.
-      </h1>
-      <p className="mb-12 text-lg text-[var(--color-fg-1)]">
-        This page is missing its fixed point. Nothing to swing around.
-      </p>
-      <Link
-        href="/"
-        className={buttonVariants({ variant: "secondary", size: "cta", className: "nav-link" })}
-      >
-        Return to origin
-      </Link>
-    </main>
+      <StatusPage
+        code="404"
+        eyebrow="Error · 404"
+        title="A pendulum without a pivot."
+        intro="This page is missing its fixed point. Nothing to swing around. It may have moved, or the link may be mistyped."
+        actions={
+          <>
+            <Link href="/" className={buttonVariants({ variant: "primary", size: "hero", className: "nav-link" })}>
+              Return to origin
+            </Link>
+            <Link href="/branches" className={buttonVariants({ variant: "ghost", size: "hero", className: "nav-link" })}>
+              <span>Browse the branches</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </>
+        }
+      />
     </HtmlShell>
   );
 }

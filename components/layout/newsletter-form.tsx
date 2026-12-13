@@ -44,7 +44,7 @@ export function NewsletterForm() {
             placeholder={t("newsletterPlaceholder")}
             aria-label={t("emailLabel")}
             dir="ltr"
-            className="min-h-11 min-w-0 flex-1 rounded-[var(--radius-control)] border border-[var(--color-fg-4)] bg-[color-mix(in_srgb,var(--color-fg-4)_22%,transparent)] px-3 font-mono text-xs text-[var(--color-fg-0)] shadow-[var(--shadow-control)] outline-none transition-colors duration-[var(--duration-fast)] placeholder:text-[var(--color-fg-3)] focus:border-[var(--color-cyan)] md:min-h-8 rtl:text-right"
+            className="min-h-11 min-w-0 flex-1 rounded-full border border-[var(--color-fg-4)] bg-[color-mix(in_srgb,var(--color-fg-4)_22%,transparent)] px-4 font-mono text-xs text-[var(--color-fg-0)] shadow-[var(--shadow-control)] outline-none transition-colors duration-[var(--duration-fast)] placeholder:text-[var(--color-fg-3)] focus:border-[var(--color-cyan)] md:min-h-8 rtl:text-right"
           />
           <Button
             variant="secondary"

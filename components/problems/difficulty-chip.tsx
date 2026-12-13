@@ -64,7 +64,7 @@ export function DifficultyChip({ difficulty, label, className }: DifficultyChipP
     <span
       style={{ "--chip": `var(${DIFFICULTY_COLOR[difficulty]})` } as CSSProperties}
       className={clsx(
-        "inline-flex items-center gap-1 rounded-[var(--radius-control)] border px-1.5 py-0.5",
+        "inline-flex items-center gap-1 rounded-full border px-2 py-1",
         "font-mono text-[10px] uppercase leading-none tracking-wider",
         "border-[color-mix(in_srgb,var(--chip)_45%,transparent)]",
         "bg-[color-mix(in_srgb,var(--chip)_9%,transparent)] text-[var(--chip)]",

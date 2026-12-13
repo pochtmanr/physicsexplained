@@ -25,6 +25,8 @@
     "menuStats": "{total} total · {live} live",
     "topicsCount": "{count} TOPICS",
     "comingSoon": "COMING SOON",
+    "seeAll": "See all",
+    "seeAllMeta": "{count} branches · {topics} topics",
     "items": {
       "classical-mechanics": {
         "title": "CLASSICAL MECHANICS",
@@ -286,7 +288,9 @@
     "tag": "§ PHYSICISTS",
     "title": "The people behind the laws.",
     "subtitle": "Galileo timed a chandelier against his pulse. Kepler ground eight years into the motion of Mars. The site's cast, in brief.",
-    "viewAll": "See all {count} physicists"
+    "viewAll": "See all {count} physicists",
+    "seeAll": "See all",
+    "seeAllMeta": "{count} physicists"
   },
   "featured": {
     "tag": "§ FEATURED",
@@ -300,7 +304,9 @@
     "tag": "§ DICTIONARY",
     "title": "The shared vocabulary.",
     "subtitle": "Instruments, concepts, phenomena, and units — the words that keep coming back across every chapter.",
-    "viewAll": "See all {count} terms"
+    "viewAll": "See all {count} terms",
+    "seeAll": "See all",
+    "seeAllMeta": "{count} terms"
   },
   "philosophy": {
     "tag": "§ HOW WE TEACH",

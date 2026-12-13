@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
 import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useTheme } from "@/lib/theme";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import type { Body } from "@/lib/physics/n-body";
 import { advanceSimulation, SIM_DT } from "@/lib/physics/advance";
@@ -92,6 +93,8 @@ export function NBodyCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const colors = useThemeColors();
+  // The four extra body hues have a darker set for the light canvas.
+  const isLight = useTheme() === "light";
   const reducedMotion = useReducedMotion();
 
   // ── Refs first so the effects below can read them without TDZ surprises ──
@@ -454,7 +457,7 @@ export function NBodyCanvas({
         clearTrails(trailsRef.current);
       }
 
-      const palette = colorPalette(colors);
+      const palette = colorPalette(colors, isLight);
       const d = {
         ctx,
         width,

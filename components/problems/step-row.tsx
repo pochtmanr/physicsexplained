@@ -38,7 +38,7 @@ export function StepRow({
   return (
     <div
       className={clsx(
-        "border p-4 mb-3 transition-colors",
+        "rounded-[var(--radius-tile)] border p-4 mb-3 transition-colors",
         status === "locked"   && "opacity-50 border-[var(--color-fg-4)]",
         status === "correct"  && "border-emerald-700/60 bg-emerald-950/15",
         status === "wrong"    && "border-rose-700/60 bg-rose-950/10",
@@ -94,7 +94,7 @@ export function StepRow({
               onKeyDown={(e) => { if (e.key === "Enter") onSubmit(studentExpr); }}
               disabled={status === "checking"}
               placeholder={`Enter ${step.varName} ...`}
-              className="flex-1 min-w-[12rem] border border-[var(--color-fg-4)] bg-transparent px-3 py-2 font-mono text-sm text-[var(--color-fg-0)] outline-none placeholder:text-[var(--color-fg-3)] focus:border-[var(--color-cyan)]"
+              className="flex-1 min-w-[12rem] rounded-full border border-[var(--color-fg-4)] bg-transparent px-4 py-2 font-mono text-sm text-[var(--color-fg-0)] outline-none placeholder:text-[var(--color-fg-3)] focus:border-[var(--color-cyan)]"
             />
             <Button
               variant="secondary"
@@ -118,7 +118,7 @@ export function StepRow({
               <summary className="cursor-pointer select-none hover:text-[var(--color-fg-0)]">
                 Hint
               </summary>
-              <p className="mt-1 border-l border-[var(--color-fg-4)] pl-3">{hint}</p>
+              <p className="mt-1 border-s border-[var(--color-fg-4)] ps-3">{hint}</p>
             </details>
           )}
 
@@ -133,7 +133,7 @@ export function StepRow({
           )}
 
           {requiresAuthForDiagnosis && (
-            <div className="mt-3 border border-cyan-800/40 bg-cyan-950/15 p-3 text-sm text-[var(--color-fg-0)]">
+            <div className="mt-3 rounded-[10px] border border-cyan-800/40 bg-cyan-950/15 p-3 text-sm text-[var(--color-fg-0)]">
               That answer didn&apos;t match.{" "}
               <Link
                 href={`/${locale}/sign-in?next=${encodeURIComponent(typeof window !== "undefined" ? window.location.pathname : "")}`}
@@ -146,7 +146,7 @@ export function StepRow({
           )}
 
           {quotaExhausted && (
-            <div className="mt-3 border border-amber-800/40 bg-amber-950/15 p-3 text-sm text-[var(--color-fg-0)]">
+            <div className="mt-3 rounded-[10px] border border-amber-800/40 bg-amber-950/15 p-3 text-sm text-[var(--color-fg-0)]">
               You&apos;ve used today&apos;s free AI feedback (5/day).{" "}
               <Link
                 href={`/${locale}/billing`}

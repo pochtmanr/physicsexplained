@@ -5,9 +5,9 @@
 /* ---- Overlay ------------------------------------------------------------ */
 
 .overlay {
-  /* Phones: near the top, small side margins, as tall as the screen allows.
-     --search-vh is the visible height, set from the visual viewport so the
-     on-screen keyboard does not cover the results. */
+  /* --search-vh and --search-vt are the visible height and its offset, set
+     from the visual viewport so the on-screen keyboard does not cover the
+     results. */
   --search-pad-top: max(0.5rem, env(safe-area-inset-top));
   --search-pad-bottom: max(0.5rem, env(safe-area-inset-bottom));
   position: fixed;
@@ -29,6 +29,9 @@
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   animation: search-backdrop-in var(--duration-fast) var(--ease-standard) both;
+  /* A drag on the backdrop must not scroll the page behind (iOS ignores the
+     overflow lock on body). */
+  touch-action: none;
 }
 
 /* ---- Shell -------------------------------------------------------------- */
@@ -37,6 +40,7 @@
   position: relative;
   display: flex;
   width: 100%;
+  min-width: 0;
   max-width: 42rem;
   max-height: calc(
     var(--search-vh, 100dvh) - var(--search-pad-top) - var(--search-pad-bottom)
@@ -52,7 +56,34 @@
   animation: search-dialog-in var(--duration-base) var(--ease-emphasized) both;
 }
 
-@media (min-width: 40rem) {
+/* Phones and small tablets: a sheet that fills the visible screen. The
+   overlay follows the visual viewport (top and height set from script), so
+   with the keyboard up the sheet ends right above it and nothing is pushed
+   off screen. Block layout, not flex: the shell gets a definite height, so
+   the results tray has a real box to scroll in, and the chip row can never
+   widen the shell to its own min-content width. */
+@media (max-width: 47.99rem) {
+  .overlay {
+    display: block;
+    top: var(--search-vt, 0px);
+    bottom: auto;
+    height: var(--search-vh, 100dvh);
+    padding-top: max(0.375rem, env(safe-area-inset-top));
+    padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+    padding-left: max(0.375rem, env(safe-area-inset-left));
+    padding-right: max(0.375rem, env(safe-area-inset-right));
+  }
+
+  .dialog {
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    gap: 0.375rem;
+    padding: 0.375rem;
+  }
+}
+
+@media (min-width: 48rem) {
   .overlay {
     --search-pad-top: min(14vh, 7.5rem);
     --search-pad-bottom: 1.5rem;
@@ -178,20 +209,22 @@
 
 /* ---- Category chips ----------------------------------------------------- */
 
+/* A horizontal rail (scrollbar hidden by the global .no-scrollbar). */
 .filters {
   display: flex;
+  min-width: 0;
   flex-shrink: 0;
+  flex-wrap: nowrap;
   gap: 0.375rem;
   /* Room for the chips' focus ring inside the scroll box. */
   margin: -0.25rem;
   padding: 0.25rem 0.5rem;
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-
-.filters::-webkit-scrollbar {
-  display: none;
+  scroll-padding-inline: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
 }
 
 .chip {
@@ -240,9 +273,12 @@
 
 .tray {
   min-height: 0;
-  flex: 1;
+  flex: 1 1 auto;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding: 0.375rem;
   border-radius: var(--radius-tray);
   background: var(--color-surface-2);
@@ -532,6 +568,133 @@
 
   .row {
     min-height: 3.25rem;
+  }
+}
+
+/* ---- Phones: a denser sheet --------------------------------------------- */
+
+/* After the touch block, so it wins there too. Icon buttons keep 44px; the
+   chips sit in a rail with room around them, so 30px is enough. */
+@media (max-width: 47.99rem) {
+  .head {
+    gap: 0.375rem;
+  }
+
+  .field {
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding-inline: 0.875rem 0.125rem;
+  }
+
+  .fieldIcon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* Stays at 16px: iOS zooms the page into smaller inputs. */
+  .input {
+    font-size: 1rem;
+  }
+
+  .iconButton {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .close {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .close svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .filters {
+    gap: 0.3125rem;
+    padding-inline: 0.375rem;
+    scroll-padding-inline: 0.375rem;
+  }
+
+  .chip {
+    min-height: 1.875rem;
+    gap: 0.3125rem;
+    padding: 0 0.6875rem;
+    font-size: 0.625rem;
+  }
+
+  .textButton {
+    min-height: 2.25rem;
+    padding-inline: 0.875rem;
+  }
+
+  .tray {
+    padding: 0.25rem;
+  }
+
+  .group + .group {
+    margin-top: 0.25rem;
+  }
+
+  .groupLabel {
+    padding: 0.375rem 0.625rem 0.25rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+  }
+
+  .row {
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .row + .row {
+    margin-top: 1px;
+  }
+
+  .rowIcon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .rowBody {
+    gap: 0.125rem;
+  }
+
+  .title {
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+
+  .subtitle,
+  .meta,
+  .soon {
+    font-size: 0.625rem;
+  }
+
+  .soon {
+    padding: 0.125rem 0.4375rem;
+  }
+
+  .note {
+    padding: 0.375rem 0.625rem 0.5rem;
+    font-size: 0.625rem;
+  }
+
+  .empty {
+    padding: 1.75rem 1rem;
+  }
+
+  .emptyTitle {
+    font-size: 0.875rem;
+  }
+}
+
+/* The arrow marks the keyboard's row; a finger does not need it. */
+@media (max-width: 47.99rem) and (pointer: coarse) {
+  .enter {
+    display: none;
   }
 }
 

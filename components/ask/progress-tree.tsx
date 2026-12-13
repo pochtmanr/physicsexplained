@@ -55,7 +55,7 @@ function shortUrl(u: string): string {
 export function ProgressTree({ steps }: { steps: ProgressStep[] }) {
   if (steps.length === 0) return null;
   return (
-    <div className="my-3 space-y-0.5">
+    <div className="my-3 w-fit max-w-full space-y-0.5 rounded-[var(--radius-tile)] border border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] bg-[var(--color-surface-2)] px-3.5 py-2.5">
       {steps.map((s) => (
         <ProgressRow key={s.id} step={s} />
       ))}
@@ -73,7 +73,7 @@ export function ThinkingChip({ startedAt, label = "Thinking" }: { startedAt: num
   useTick(true, 500);
   const elapsed = Date.now() - startedAt;
   return (
-    <div className="my-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-cyan-dim)]">
+    <div className="my-3 inline-flex h-8 items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-cyan)_35%,transparent)] bg-[color-mix(in_srgb,var(--color-cyan)_8%,transparent)] px-3.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
       <span>{label}</span>
       <span className="inline-flex gap-0.5">
         <span className="w-1 h-1 rounded-full bg-[var(--color-cyan-dim)] animate-pulse [animation-delay:-0.3s]" />
@@ -108,7 +108,7 @@ function ProgressRow({ step }: { step: ProgressStep }) {
         onClick={() => hasSub && setOpen((o) => !o)}
         disabled={!hasSub}
         className={[
-          "group flex items-center gap-2 w-full text-left text-[14px] leading-6",
+          "group flex items-center gap-2 w-full text-start text-[14px] leading-6 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]",
           hasSub ? "cursor-pointer" : "cursor-default",
           errored ? "text-[var(--color-magenta)]" : "text-[var(--color-fg-1)]",
         ].join(" ")}
@@ -116,18 +116,18 @@ function ProgressRow({ step }: { step: ProgressStep }) {
         <StepIcon name={step.name} status={step.status} />
         <span className={dim ? "opacity-70" : ""}>
           {label}
-          {dim && <span className="ml-1 opacity-60">…</span>}
+          {dim && <span className="ms-1 opacity-60">…</span>}
         </span>
         {showElapsed && (
-          <span className="ml-1 font-mono text-[11px] tracking-normal text-[var(--color-fg-3)]">
+          <span className="ms-1 font-mono text-[11px] tracking-normal text-[var(--color-fg-3)]">
             {formatElapsed(elapsedMs)}
           </span>
         )}
         {hasSub && (
           <span
             className={[
-              "ml-1 inline-block transition-transform text-[var(--color-fg-3)]",
-              open ? "rotate-90" : "rotate-0",
+              "ms-1 inline-block transition-transform text-[var(--color-fg-3)]",
+              open ? "rotate-90" : "rotate-0 rtl:-scale-x-100",
             ].join(" ")}
             aria-hidden
           >
@@ -136,7 +136,7 @@ function ProgressRow({ step }: { step: ProgressStep }) {
         )}
       </button>
       {hasSub && open && (
-        <ul className="ml-7 mt-0.5 mb-1 space-y-0.5">
+        <ul className="ms-7 mt-0.5 mb-1 space-y-0.5">
           {subItems.map((it, i) => (
             <li
               key={i}

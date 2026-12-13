@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
 import { PAGE_SHELL } from "@/lib/layout";
 import { SITE } from "@/lib/seo/config";
-import { HeroBackground } from "./hero-background";
+import { EquationDrift } from "./physics-ask-bg/equation-drift";
 import { MagnetarFigure } from "./hero-figure/magnetar-figure";
 import figure from "./hero-figure/magnetar-figure.module.css";
 import surface from "./surface.module.css";
@@ -27,12 +27,17 @@ export async function HeroSection() {
 
   return (
     <section className={`${PAGE_SHELL} pt-2 md:pt-4`}>
-      <div
-        className={`${surface.shell} flex items-center overflow-hidden px-6 py-10 md:px-12 md:py-16 lg:min-h-[min(68vh,620px)] xl:px-16`}
-      >
-        <HeroBackground corners={false} />
-        <div className="relative z-10 grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-12 xl:gap-16">
-          <div className="min-w-0">
+      <div className={`${surface.shell} p-2 md:p-4`}>
+        {/* Laid out like a branch card: text at the start, the figure in a
+            sunken well that runs the card's full height at the end. */}
+        <div
+          className={`${surface.card} grid grid-cols-1 gap-2 p-2 lg:min-h-[min(60vh,560px)] lg:grid-cols-[minmax(0,1fr)_minmax(18rem,44%)]`}
+        >
+          <div className="relative isolate flex min-w-0 flex-col justify-center overflow-hidden px-4 py-8 text-start md:px-8 md:py-12 xl:px-12">
+            {/* Drifting formulas, as on the Physics.Ask "answers" card. */}
+            <div className="absolute inset-0 -z-10">
+              <EquationDrift />
+            </div>
             <h1 className="max-w-[24ch] text-[2rem] md:text-[2.5rem] xl:text-5xl tracking-tight leading-[1.1] text-[var(--color-fg-0)]">
               {t("titleLead")}{" "}
               <span className="font-display italic text-[var(--color-cyan)]">
@@ -42,7 +47,7 @@ export async function HeroSection() {
             <p className="mt-5 text-sm md:mt-6 md:text-base xl:text-lg text-[var(--color-fg-1)] max-w-[46ch]">
               {t("subtitle")}
             </p>
-            <div className="mt-7 flex flex-col gap-3 md:mt-8 md:flex-row md:flex-wrap md:items-center md:gap-3">
+            <div className="mt-7 flex flex-col items-start gap-3 md:mt-8 md:flex-row md:flex-wrap md:items-center">
               <a
                 href={SITE.iosApp.url}
                 target="_blank"
@@ -63,9 +68,14 @@ export async function HeroSection() {
             </div>
           </div>
 
-          {/* Decorative: a magnetar, floating free in the panel. */}
-          <div className="hidden min-w-0 lg:block">
-            <MagnetarFigure className={figure.hero} />
+          {/* Decorative: a magnetar in a sunken well, from lg. */}
+          <div
+            className={`${surface.well} relative hidden min-w-0 overflow-hidden text-[var(--color-cyan-dim)] lg:block`}
+            // Inset from the card's corner like the branch card's well; set
+            // inline because the module's own radius would beat a utility.
+            style={{ borderRadius: "calc(var(--radius-tile) - 4px)" }}
+          >
+            <MagnetarFigure className={figure.inWell} />
           </div>
         </div>
       </div>

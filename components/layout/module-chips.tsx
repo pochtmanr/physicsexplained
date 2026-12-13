@@ -1,16 +1,29 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
+import { useTranslations } from "next-intl";
 import { useActiveSection } from "@/lib/hooks/use-active-section";
+import { ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
 
 interface ModuleChipsProps {
   modules: { slug: string; index: number; title: string }[];
-  /** Pixel offset from viewport top when scrolling — should clear sticky nav + chips bar. */
+  /**
+   * Pixel offset from the viewport top when scrolling to a module. By default
+   * it is measured: the full nav height, the bar's own top gap and height,
+   * plus a little air.
+   */
   scrollOffset?: number;
 }
 
-export function ModuleChips({ modules, scrollOffset = 120 }: ModuleChipsProps) {
+/** Breathing room between the bottom of the chip bar and a module's heading. */
+const AIR_PX = 12;
+
+export function ModuleChips({ modules, scrollOffset }: ModuleChipsProps) {
+  const t = useTranslations("common.nav");
   const containerRef = useRef<HTMLDivElement>(null);
+  // Resolves `--nav-h` to pixels. The nav hides on scroll down, but a jump can
+  // go either way, so always clear the nav at its full height.
+  const navProbeRef = useRef<HTMLSpanElement>(null);
   const slugs = useMemo(() => modules.map((m) => m.slug), [modules]);
   const { activeSlug, lock } = useActiveSection(slugs, "module-", {
     activationOffset: 160,
@@ -20,70 +33,64 @@ export function ModuleChips({ modules, scrollOffset = 120 }: ModuleChipsProps) {
   useEffect(() => {
     const container = containerRef.current;
     if (!container || !activeSlug) return;
-    const chip = container.querySelector<HTMLAnchorElement>(
-      `[data-slug="${activeSlug}"]`,
-    );
+    const chip = container.querySelector<HTMLAnchorElement>(`[data-slug="${activeSlug}"]`);
     if (!chip) return;
     const cRect = container.getBoundingClientRect();
     const bRect = chip.getBoundingClientRect();
     if (bRect.left < cRect.left || bRect.right > cRect.right) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       chip.scrollIntoView({
-        behavior: "smooth",
+        behavior: reduce ? "auto" : "smooth",
         block: "nearest",
         inline: "center",
       });
     }
   }, [activeSlug]);
 
+  function measuredOffset(): number {
+    const navH = navProbeRef.current?.offsetHeight ?? 64;
+    const bar = containerRef.current;
+    const barH = bar?.offsetHeight ?? 48;
+    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    // ChipBar sits at `top: calc(var(--nav-offset) + 0.5rem)`.
+    return navH + 0.5 * rootPx + barH + AIR_PX;
+  }
+
   function handleClick(e: React.MouseEvent<HTMLAnchorElement>, slug: string) {
     const target = document.getElementById(`module-${slug}`);
     if (!target) return;
     e.preventDefault();
-    const y = target.getBoundingClientRect().top + window.scrollY - scrollOffset;
+    const offset = scrollOffset ?? measuredOffset();
+    const y = target.getBoundingClientRect().top + window.scrollY - offset;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     lock(slug);
     history.replaceState(null, "", `#module-${slug}`);
-    window.scrollTo({ top: y, behavior: "smooth" });
+    window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
   }
 
   return (
-    <div
-      className="sticky top-[var(--nav-offset)] z-40 transition-[top] duration-[var(--duration-base)] ease-[var(--ease-emphasized)] motion-reduce:transition-none -mx-6 md:-mx-8 mt-10 border-y border-[var(--color-fg-4)]/60 bg-[var(--color-bg-0)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--color-bg-0)]/85"
-      role="navigation"
-      aria-label="Modules"
-    >
-      <div
-        ref={containerRef}
-        className="no-scrollbar flex items-center gap-2 overflow-x-auto px-6 py-2.5 md:px-8"
-      >
-        {modules.map((m) => {
-          const isActive = m.slug === activeSlug;
-          return (
-            <a
-              key={m.slug}
-              href={`#module-${m.slug}`}
-              data-slug={m.slug}
-              onClick={(e) => handleClick(e, m.slug)}
-              aria-current={isActive ? "true" : undefined}
-              className={`nav-link group inline-flex shrink-0 items-center gap-2 border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
-                isActive
-                  ? "border-[var(--color-cyan)] bg-[var(--color-cyan)] text-[var(--color-bg-0)] shadow-[0_0_0_1px_var(--color-cyan),0_8px_24px_-12px_var(--color-glow)]"
-                  : "border-[var(--color-fg-4)] text-[var(--color-fg-2)] hover:border-[var(--color-cyan-dim)] hover:text-[var(--color-cyan-dim)]"
-              }`}
-            >
-              <span
-                className={`font-semibold ${
-                  isActive
-                    ? "text-[var(--color-bg-0)] opacity-70"
-                    : "text-[var(--color-fg-3)]"
-                }`}
-              >
-                {String(m.index).padStart(2, "0")}
-              </span>
-              <span>{m.title}</span>
-            </a>
-          );
-        })}
-      </div>
-    </div>
+    <ChipBar ref={containerRef} label={t("modules")}>
+      <span
+        ref={navProbeRef}
+        aria-hidden="true"
+        className="pointer-events-none invisible absolute top-0 h-[var(--nav-h)] w-0"
+      />
+      {modules.map((m) => {
+        const isActive = m.slug === activeSlug;
+        return (
+          <a
+            key={m.slug}
+            href={`#module-${m.slug}`}
+            data-slug={m.slug}
+            onClick={(e) => handleClick(e, m.slug)}
+            aria-current={isActive ? "true" : undefined}
+            className={chipClass(isActive)}
+          >
+            <span className={chipCountClass(isActive)}>{String(m.index).padStart(2, "0")}</span>
+            <span>{m.title}</span>
+          </a>
+        );
+      })}
+    </ChipBar>
   );
 }

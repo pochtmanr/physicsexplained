@@ -11,7 +11,10 @@ import { usePathname } from "next/navigation";
 import { ChevronRight, X } from "lucide-react";
 import { ProfileChip } from "@/components/auth/profile-chip";
 import { Button, buttonVariants } from "@/components/ui/button";
+import clsx from "clsx";
+import styles from "@/components/sections/surface.module.css";
 import { ConversationRow } from "./conversation-row";
+import { RAIL_PROFILE } from "./conversation-rail";
 
 type Ctx = { open: boolean; setOpen: (v: boolean) => void };
 const MobileChatRailCtx = createContext<Ctx | null>(null);
@@ -33,11 +36,11 @@ export function MobileChatRailTrigger() {
   const { setOpen } = useMobileChatRail();
   return (
     <Button
-      variant="ghost"
-      size="icon"
+      variant="icon"
+      size="icon-lg"
       onClick={() => setOpen(true)}
       aria-label="Show chat list"
-      className="md:hidden shrink-0 !h-9 !w-9"
+      className="md:hidden shrink-0"
     >
       <ChevronRight size={16} strokeWidth={2} aria-hidden="true" className="rtl:-scale-x-100" />
     </Button>
@@ -88,52 +91,60 @@ export function MobileChatRail({
 
   return (
     <div
-      className={`md:hidden fixed inset-0 z-50 ${open ? "pointer-events-auto" : "pointer-events-none"}`}
+      className={clsx("md:hidden fixed inset-0 z-50", open ? "pointer-events-auto" : "pointer-events-none")}
       aria-hidden={!open}
     >
       {/* Backdrop */}
       <div
         onClick={close}
-        className={`absolute inset-0 bg-[var(--color-bg-0)]/70 backdrop-blur-sm transition-opacity duration-200 ${
-          open ? "opacity-100" : "opacity-0"
-        }`}
+        className={clsx(
+          "absolute inset-0 bg-[color-mix(in_srgb,var(--color-bg-0)_62%,transparent)] backdrop-blur-[10px]",
+          "transition-opacity duration-[var(--duration-base)] ease-[var(--ease-standard)] motion-reduce:transition-none",
+          open ? "opacity-100" : "opacity-0",
+        )}
       />
 
-      {/* Panel — slides in from start (left LTR / right RTL) */}
+      {/* Panel — a rounded shell set in from the edge, sliding in from the
+          start (left LTR / right RTL). */}
       <aside
         role="dialog"
+        aria-modal="true"
         aria-label="Chat history"
-        className={`absolute inset-y-0 start-0 flex w-[82vw] max-w-[320px] flex-col border-e border-[var(--color-fg-4)] bg-[var(--color-bg-0)] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] rtl:[transform-origin:right] ${
-          open ? "translate-x-0" : "-translate-x-full rtl:translate-x-full"
-        }`}
+        className={clsx(
+          styles.shell,
+          "absolute inset-y-2 start-2 flex w-[82vw] max-w-[320px] flex-col overflow-hidden p-2",
+          "shadow-[0_40px_90px_-40px_rgb(0_0_0/0.6)]",
+          "transition-transform duration-[var(--duration-base)] ease-[var(--ease-emphasized)] motion-reduce:transition-none",
+          open ? "translate-x-0" : "-translate-x-[calc(100%+1rem)] rtl:translate-x-[calc(100%+1rem)]",
+        )}
       >
-        <div className="flex h-12 shrink-0 items-center gap-2 border-b border-[var(--color-fg-4)] p-2">
+        <div className="flex h-11 shrink-0 items-center gap-2 px-1">
           <Link
             href={`/${locale}/ask`}
             onClick={close}
             className={buttonVariants({
               variant: "primary",
-              size: "cta",
-              className: "nav-link min-w-0 flex-1 gap-1.5 px-3 py-2 text-xs",
+              size: "sm",
+              className: "nav-link min-w-0 flex-1 gap-1.5 !h-9 px-3",
             })}
           >
             <PlusIcon size={14} />
             <span>New Chat</span>
           </Link>
           <Button
-            variant="ghost"
-            size="icon"
+            variant="icon"
+            size="icon-lg"
             onClick={close}
             aria-label="Close chat list"
-            className="shrink-0 !h-8 !w-8"
+            className="shrink-0"
           >
             <X size={14} strokeWidth={1.75} aria-hidden="true" />
           </Button>
         </div>
 
-        <ul className="flex-1 overflow-y-auto py-2">
+        <ul className="mt-2 flex flex-1 flex-col gap-1 overflow-y-auto px-0.5 py-1">
           {conversations.length === 0 && (
-            <li className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
+            <li className="px-3 py-3 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
               No chats yet
             </li>
           )}
@@ -144,11 +155,13 @@ export function MobileChatRail({
           ))}
         </ul>
 
-        <ProfileChip
-          user={user}
-          planLabel={planLabel}
-          percentUsed={percentUsed}
-        />
+        <div className={clsx(RAIL_PROFILE, "mt-2")}>
+          <ProfileChip
+            user={user}
+            planLabel={planLabel}
+            percentUsed={percentUsed}
+          />
+        </div>
       </aside>
     </div>
   );

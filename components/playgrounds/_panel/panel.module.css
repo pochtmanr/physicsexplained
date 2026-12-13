@@ -1,0 +1,559 @@
+/* The playground control panel: one glass material for the dock and the side
+   card, so both simulations read as the same instrument. Tokens: globals.css.
+
+   Positions are relative to the playground container. Two custom properties
+   tune them from outside:
+     --panel-top     where the side card starts (the playground shell sets it
+                     so the card clears the floating title bar)
+   Panels sit `--_inset` from the container edges: 1rem on phones, 1.25rem up. */
+
+.dock,
+.side,
+.sideOpener,
+.hint {
+  --_inset: 1rem;
+  --_top: var(--panel-top, var(--_inset));
+  /* Room the side card leaves for the dock under it. */
+  --_dock-space: 5.75rem;
+}
+
+@media (max-width: 47.99rem) {
+  .dock,
+  .side,
+  .sideOpener,
+  .hint {
+    --_dock-space: 4.5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .dock,
+  .side,
+  .sideOpener,
+  .hint {
+    --_inset: 1.25rem;
+  }
+}
+
+.glass {
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: var(--radius-tray);
+  background: color-mix(in srgb, var(--color-surface-1) 84%, transparent);
+  box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  color: var(--color-fg-1);
+}
+
+/* ---- Dock (bottom centre) ---- */
+
+.dock {
+  position: absolute;
+  inset-inline: var(--_inset);
+  bottom: var(--_inset);
+  /* Above the side card, so the expanded phone dock covers it, not the reverse. */
+  z-index: 41;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dockInner {
+  pointer-events: auto;
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.375rem;
+}
+
+@media (min-width: 48rem) {
+  /* A single row reads as one instrument; the pill keeps its round ends. */
+  .dockInner {
+    border-radius: 999px;
+    padding-inline: 0.5rem;
+  }
+}
+
+.dockPrimary {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.dockGroups {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.dockToggle {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .dockInner {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .dockPrimary {
+    justify-content: space-between;
+  }
+
+  .dockToggle {
+    display: inline-flex;
+  }
+
+  .dockGroups {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    max-height: 40dvh;
+    overflow-y: auto;
+    border-top: 1px solid color-mix(in srgb, var(--color-fg-4) 55%, transparent);
+    padding-top: 0.25rem;
+  }
+
+  .collapsed .dockGroups {
+    display: none;
+  }
+}
+
+/* ---- Group (one labelled control in the dock) ---- */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.375rem 0.875rem;
+}
+
+.dockGroups > .group + .group,
+.dockPrimary + .dockGroups > .group:first-child {
+  border-inline-start: 1px solid color-mix(in srgb, var(--color-fg-4) 55%, transparent);
+}
+
+@media (max-width: 47.99rem) {
+  .dockGroups > .group + .group,
+  .dockPrimary + .dockGroups > .group:first-child {
+    border-inline-start: 0;
+  }
+
+  .group {
+    padding: 0.5rem 0.5rem;
+  }
+}
+
+.groupLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fg-3);
+  white-space: nowrap;
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-fg-0);
+}
+
+button.value {
+  color: var(--color-cyan);
+  border-radius: 999px;
+  padding: 0 0.25rem;
+  margin-inline-end: -0.25rem;
+}
+
+button.value:hover {
+  background: color-mix(in srgb, var(--color-cyan) 12%, transparent);
+}
+
+button.value:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 1px;
+}
+
+.slider {
+  width: 8.5rem;
+}
+
+@media (max-width: 79.99rem) {
+  .slider {
+    width: 6.5rem;
+  }
+}
+
+/* ---- Select (compact, for the dock) ---- */
+
+.select {
+  position: relative;
+  display: block;
+}
+
+.select select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  max-width: 13rem;
+  height: 1.75rem;
+  padding-inline: 0.75rem 1.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-fg-0);
+  cursor: pointer;
+  text-overflow: ellipsis;
+  transition:
+    border-color var(--duration-fast) ease-out,
+    box-shadow var(--duration-fast) ease-out;
+}
+
+.select select:hover {
+  border-color: var(--color-fg-3);
+}
+
+.select select:focus-visible {
+  outline: none;
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-cyan) 22%, transparent);
+}
+
+.select option {
+  background: var(--color-surface-1);
+  color: var(--color-fg-0);
+  text-transform: none;
+}
+
+.selectIcon {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.625rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-fg-2);
+}
+
+/* A plain figure in a group (e.g. a body count). */
+.stat {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.75rem;
+  color: var(--color-fg-0);
+}
+
+@media (max-width: 47.99rem) {
+  .slider {
+    width: 100%;
+  }
+
+  .select select {
+    max-width: none;
+  }
+
+  /* Label and figure on one line on phones. */
+  .group:has(> .stat) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ---- Switch ---- */
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 1.5rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-fg-1);
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: 2.125rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 80%, transparent);
+  background: var(--color-surface-2);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 2px;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--color-fg-2);
+  transform: translateY(-50%);
+  transition:
+    inset-inline-start var(--duration-fast) var(--ease-emphasized),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.switch[aria-checked="true"] .track {
+  border-color: var(--color-cyan);
+  background: color-mix(in srgb, var(--color-cyan) 22%, transparent);
+}
+
+.switch[aria-checked="true"] .track::after {
+  inset-inline-start: calc(100% - 0.875rem - 2px);
+  background: var(--color-cyan);
+}
+
+.switch:focus-visible {
+  outline: none;
+}
+
+.switch:focus-visible .track {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-cyan) 35%, transparent);
+}
+
+/* ---- Segmented (radiogroup of pills) ---- */
+
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.1875rem;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+}
+
+.segmentedGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--seg-cols, 2), minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-fg-2);
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) ease-out,
+    background-color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out;
+}
+
+.segmentedGrid .segment {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-tile);
+  border-color: color-mix(in srgb, var(--color-fg-4) 60%, transparent);
+  background: var(--color-surface-3);
+  text-align: start;
+  white-space: normal;
+}
+
+.segment:hover {
+  color: var(--color-fg-0);
+}
+
+.segment[aria-checked="true"] {
+  border-color: var(--color-cyan);
+  background: color-mix(in srgb, var(--color-cyan) var(--toggle-active-tint, 14%), transparent);
+  color: var(--color-cyan);
+}
+
+.segmentedGrid .segment[aria-checked="true"] {
+  color: var(--color-fg-0);
+  box-shadow: 0 10px 28px -18px color-mix(in srgb, var(--color-cyan) 60%, transparent);
+}
+
+.segment:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.swatch {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+/* ---- Readout ---- */
+
+.readout {
+  display: grid;
+  grid-template-columns: repeat(var(--readout-cols, 2), minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.readoutItem {
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-2);
+}
+
+.readoutItem dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fg-3);
+}
+
+.readoutItem dd {
+  margin-top: 0.125rem;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-fg-0);
+}
+
+/* ---- Side card ---- */
+
+.side {
+  position: absolute;
+  top: var(--_top);
+  inset-inline-start: var(--_inset);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(21rem, calc(100% - 2 * var(--_inset)));
+  max-height: calc(100% - var(--_top) - var(--_dock-space));
+  overflow: hidden;
+}
+
+.sideHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.75rem 0.5rem;
+  padding-inline: 1rem 0.75rem;
+}
+
+.sideBody {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 0.75rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sideOpener {
+  position: absolute;
+  top: var(--_top);
+  inset-inline-start: var(--_inset);
+  z-index: 40;
+}
+
+.opener {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding-inline: 0.875rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fg-1);
+  transition: color var(--duration-fast) ease-out;
+}
+
+.opener:hover {
+  color: var(--color-fg-0);
+}
+
+.opener:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+/* ---- Hint pill (top end, wide screens only) ---- */
+
+.hint {
+  position: absolute;
+  top: var(--_top);
+  inset-inline-end: var(--_inset);
+  z-index: 30;
+  display: none;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: calc(100% - 23rem - 3 * var(--_inset));
+  padding: 0.4375rem 0.875rem;
+  border-radius: 999px;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fg-2);
+}
+
+.hint > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hintDot {
+  flex: none;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--color-cyan-dim);
+}
+
+@media (min-width: 64rem) {
+  .hint {
+    display: inline-flex;
+  }
+}
+
+.section {
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-2);
+}
+
+.sectionTitle {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-cyan-dim);
+}

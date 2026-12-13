@@ -20,7 +20,7 @@ export function EquationRail({ locale, equationSlugs }: Props) {
           <Link
             key={slug}
             href={`/${locale}/equations/${slug}`}
-            className="border border-[var(--color-fg-4)] px-2 py-1 font-mono text-xs text-[var(--color-fg-1)] transition-[border-color,color] hover:border-[var(--color-cyan)] hover:text-[var(--color-cyan)]"
+            className="rounded-full border border-[var(--color-fg-4)] px-3 py-1 font-mono text-xs text-[var(--color-fg-1)] transition-[border-color,color] hover:border-[var(--color-cyan)] hover:text-[var(--color-cyan)]"
           >
             {eq.latex}
           </Link>

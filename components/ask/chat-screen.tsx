@@ -146,11 +146,13 @@ export function ChatScreen({ conversationId, variant, userName, children, deepli
       </div>
 
       {/* Mobile chat header — opens the conversation list drawer */}
-      <div className="relative md:hidden shrink-0 flex items-center gap-2 border-b border-[var(--color-fg-4)]/40 px-3 py-2">
-        <MobileChatRailTrigger />
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-cyan-dim)]">
-          Physics.Ask
-        </span>
+      <div className="relative md:hidden shrink-0 px-2 pt-2">
+        <div className="flex items-center gap-2.5 rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[color-mix(in_srgb,var(--color-surface-1)_82%,transparent)] p-1 pe-4 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.55)] backdrop-blur-[16px] backdrop-saturate-[1.4]">
+          <MobileChatRailTrigger />
+          <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+            Physics.Ask
+          </span>
+        </div>
       </div>
 
       {showEmpty ? (
@@ -187,9 +189,9 @@ export function ChatScreen({ conversationId, variant, userName, children, deepli
           avoid React renders during keyboard slide. */}
       <div
         ref={composerRef}
-        className="fixed inset-x-0 bottom-0 z-30 md:relative md:inset-auto md:bottom-auto shrink-0 border-t border-[var(--color-fg-4)]/40 bg-[var(--color-bg-0)] pb-[env(safe-area-inset-bottom)] md:pb-0"
+        className="fixed inset-x-0 bottom-0 z-30 md:relative md:inset-auto md:bottom-auto shrink-0 bg-[linear-gradient(to_top,var(--color-bg-0)_72%,transparent)] pb-[env(safe-area-inset-bottom)] md:bg-none md:pb-0"
       >
-        <div className="mx-auto w-full max-w-4xl px-4 md:px-6 pb-3 pt-2 md:pb-4">
+        <div className="mx-auto w-full max-w-4xl px-2 pb-2 pt-4 md:px-6 md:pb-0 md:pt-2">
           <Composer
             value={text}
             onChange={setText}

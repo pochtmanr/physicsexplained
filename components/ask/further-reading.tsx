@@ -1,13 +1,22 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
+import clsx from "clsx";
+import surface from "@/components/sections/surface.module.css";
 import type {
   GlossaryCard,
   PhysicistCard,
   SourcesPayload,
   TopicCard,
 } from "@/lib/ask/glossary-card";
+
+/** A source card: a surface card in the Sources tray, cyan on hover. */
+const SOURCE_CARD = clsx(
+  surface.card,
+  "nav-link group block px-3.5 py-3 no-underline",
+  "hover:border-[var(--color-cyan)] hover:shadow-[0_18px_44px_-22px_color-mix(in_srgb,var(--color-cyan)_45%,transparent)]",
+  "focus-visible:border-[var(--color-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]",
+);
 
 interface SourcesInput {
   topicSlugs: string[];
@@ -59,8 +68,8 @@ export function FurtherReading({
   if (rendered === 0) return null;
 
   return (
-    <section className="mt-6 pt-4 border-t border-[var(--color-fg-4)]/40">
-      <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-cyan-dim)] mb-3">
+    <section className={clsx(surface.tray, "mt-6 p-2 md:p-3")}>
+      <h4 className="mb-3 px-1.5 pt-1 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
         Sources
       </h4>
       {sources.topics.length > 0 && (
@@ -101,7 +110,7 @@ export function FurtherReading({
 function SourceGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mb-4 last:mb-0">
-      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-fg-3)] mb-2">
+      <div className="mb-2 px-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
         {label}
       </div>
       <div className="grid gap-2 sm:grid-cols-2">{children}</div>
@@ -119,7 +128,7 @@ function TopicOrPhysicistCardView({
   return (
     <Link
       href={href}
-      className="nav-link group block border border-[var(--color-fg-4)]/40 bg-[var(--color-fg-4)]/5 hover:bg-[var(--color-fg-4)]/15 hover:border-[var(--color-cyan-dim)]/60 px-3.5 py-3 no-underline rounded-[var(--radius-control)] shadow-[var(--shadow-control)] hover:shadow-[var(--shadow-control-hover)] active:translate-y-px transition-[box-shadow,border-color,transform] duration-[var(--duration-fast)] ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+      className={SOURCE_CARD}
     >
       <div className="flex items-start justify-between gap-2 mb-1">
         <div className="font-semibold text-[14px] leading-snug text-[var(--color-fg-0)] group-hover:text-[var(--color-cyan)]">
@@ -143,7 +152,7 @@ function GlossaryCardView({ card, locale }: { card: GlossaryCard; locale: string
   return (
     <Link
       href={href}
-      className="nav-link group block border border-[var(--color-fg-4)]/40 bg-[var(--color-fg-4)]/5 hover:bg-[var(--color-fg-4)]/15 hover:border-[var(--color-cyan-dim)]/60 px-3.5 py-3 no-underline rounded-[var(--radius-control)] shadow-[var(--shadow-control)] hover:shadow-[var(--shadow-control-hover)] active:translate-y-px transition-[box-shadow,border-color,transform] duration-[var(--duration-fast)] ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+      className={SOURCE_CARD}
     >
       <div className="flex items-start justify-between gap-2 mb-1">
         <div className="font-semibold text-[14px] leading-snug text-[var(--color-fg-0)] group-hover:text-[var(--color-cyan)]">

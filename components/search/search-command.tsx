@@ -233,15 +233,25 @@ function SearchDialog({ data, pathname, onClose }: DialogProps) {
     };
   }, []);
 
-  /* --- Follow the visible height, so a phone keyboard does not cover results --- */
+  /* --- Follow the visible area, so a phone keyboard does not cover results ---
+     iOS keeps fixed elements on the layout viewport and slides the visual one
+     over it when the keyboard opens; the phone sheet is pinned to the visual
+     one (height and offset), so it always ends right above the keyboard. */
   useEffect(() => {
     const viewport = window.visualViewport;
     const overlay = overlayRef.current;
     if (!viewport || !overlay) return;
-    const update = () => overlay.style.setProperty("--search-vh", `${viewport.height}px`);
+    const update = () => {
+      overlay.style.setProperty("--search-vh", `${viewport.height}px`);
+      overlay.style.setProperty("--search-vt", `${Math.max(0, viewport.offsetTop)}px`);
+    };
     update();
     viewport.addEventListener("resize", update);
-    return () => viewport.removeEventListener("resize", update);
+    viewport.addEventListener("scroll", update);
+    return () => {
+      viewport.removeEventListener("resize", update);
+      viewport.removeEventListener("scroll", update);
+    };
   }, []);
 
   /* --- Results --- */
@@ -478,7 +488,7 @@ function SearchDialog({ data, pathname, onClose }: DialogProps) {
 
         {/* Category chips, once there is something to count */}
         {trimmed ? (
-          <div role="group" aria-label={t("filtersLabel")} className={styles.filters}>
+          <div role="group" aria-label={t("filtersLabel")} className={clsx(styles.filters, "no-scrollbar")}>
             {FILTERS.map((f) => {
               const count = filterCount(f);
               const pressed = f.id === filter;
@@ -618,8 +628,11 @@ function ResultRow({ row, selected, minutesLabel, soonLabel, onPoint, onChoose }
     role: "option",
     "aria-selected": selected,
     // pointermove, not mouseenter: rows sliding under a still pointer while
-    // the list scrolls must not change the selection.
-    onPointerMove: onPoint,
+    // the list scrolls must not change the selection. A finger dragging the
+    // list is a scroll, not a pointing, so touch is left out.
+    onPointerMove: (e: React.PointerEvent) => {
+      if (e.pointerType !== "touch") onPoint();
+    },
     onMouseDown: (e: React.MouseEvent) => e.preventDefault(),
     onClick: onChoose,
   } as const;

@@ -41,22 +41,9 @@
   }
 }
 
-/* In the hero: a square a little larger than its column, so the figure
-   floats free in the panel. It spills past the column toward the panel's end
-   edge and above and below, without making the hero any taller. */
-.hero {
-  --bleed-inline: 2.5rem;
-  --bleed-block: 3.5rem;
-  aspect-ratio: 1;
-  inline-size: calc(100% + var(--bleed-inline));
-  max-inline-size: 620px;
-  margin-block: calc(var(--bleed-block) * -1);
-  margin-inline-end: calc(var(--bleed-inline) * -1);
-}
-
-@media (min-width: 1280px) {
-  .hero {
-    --bleed-inline: 4rem;
-    --bleed-block: 4.5rem;
-  }
+/* In the hero's well: fill the sunken area. The figure scales itself evenly
+   to fit (see FIT_BOX), so it keeps its aspect and stays centred. */
+.inWell {
+  position: absolute;
+  inset: 0.75rem;
 }

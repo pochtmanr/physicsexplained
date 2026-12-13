@@ -1,0 +1,114 @@
+/* Top navigation progress bar: a glowing cyan beam that creeps across the
+   top edge while a client navigation is in flight, with a bright shimmering
+   head. It never completes on its own; the component unmounts it when the
+   new route arrives. */
+
+.bar {
+  position: fixed;
+  top: 0;
+  inset-inline-start: 0;
+  z-index: 70;
+  height: 3px;
+  width: 0;
+  pointer-events: none;
+  overflow: visible;
+  border-start-end-radius: 999px;
+  border-end-end-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-cyan) 55%, transparent),
+    var(--color-cyan)
+  );
+  box-shadow:
+    0 0 8px color-mix(in srgb, var(--color-cyan) 75%, transparent),
+    0 1px 14px color-mix(in srgb, var(--color-cyan) 45%, transparent);
+  animation:
+    progress-in 200ms ease-out both,
+    progress-trickle 12s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+}
+
+:global([dir="rtl"]) .bar {
+  background: linear-gradient(
+    270deg,
+    color-mix(in srgb, var(--color-cyan) 55%, transparent),
+    var(--color-cyan)
+  );
+}
+
+/* Shimmer running along the beam. */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-fg-0) 55%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: progress-shimmer 1.3s linear infinite;
+}
+
+:global([dir="rtl"]) .bar::before {
+  animation-direction: reverse;
+}
+
+/* The head: a hot spot at the leading edge. */
+.bar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-end: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  translate: 0 -50%;
+  background: var(--color-fg-0);
+  box-shadow:
+    0 0 6px 2px var(--color-cyan),
+    0 0 18px 6px color-mix(in srgb, var(--color-cyan) 55%, transparent);
+  animation: progress-head 0.9s ease-in-out infinite;
+}
+
+@keyframes progress-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes progress-trickle {
+  0%   { width: 0%; }
+  8%   { width: 28%; }
+  25%  { width: 55%; }
+  55%  { width: 78%; }
+  100% { width: 92%; }
+}
+
+@keyframes progress-shimmer {
+  from { background-position: -60% 0; }
+  to   { background-position: 160% 0; }
+}
+
+@keyframes progress-head {
+  0%, 100% { opacity: 0.75; scale: 0.85; }
+  50%      { opacity: 1;    scale: 1.15; }
+}
+
+@keyframes progress-calm {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    width: 100%;
+    border-radius: 0;
+    animation: progress-calm 2.4s ease-in-out infinite;
+  }
+  .bar::before,
+  .bar::after {
+    display: none;
+  }
+}

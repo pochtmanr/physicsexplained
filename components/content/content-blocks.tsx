@@ -124,7 +124,10 @@ function BlockNode({
     }
 
     case "table":
+      // A rounded well that scrolls sideways when the table is wider than
+      // the column.
       return (
+        <div className="my-8 overflow-x-auto rounded-[var(--radius-tile)] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-2)] px-2 py-1.5 [-webkit-overflow-scrolling:touch] [scrollbar-width:thin]">
         <table>
           {block.header ? (
             <thead>
@@ -139,6 +142,7 @@ function BlockNode({
             ))}
           </tbody>
         </table>
+        </div>
       );
   }
 }

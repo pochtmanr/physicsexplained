@@ -1,11 +1,16 @@
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { locales } from "@/i18n/config";
 import { getContentEntriesByKind, type ContentEntry } from "@/lib/content/fetch";
 import type { GlossaryCategory } from "@/lib/content/types";
-import { WIDE_CONTAINER } from "@/lib/layout";
+import clsx from "clsx";
+import { PAGE_SHELL } from "@/lib/layout";
 import { buttonVariants } from "@/components/ui/button";
+import { PageHero } from "@/components/layout/page-hero";
+import { ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
+import surface from "@/components/sections/surface.module.css";
+import dict from "@/components/dictionary/dictionary.module.css";
 import { GLOSSARY } from "@/lib/content/glossary";
 import { SITE } from "@/lib/seo/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
@@ -135,7 +140,7 @@ export default async function DictionaryIndexPage({
   ];
 
   return (
-    <main className={`${WIDE_CONTAINER} py-12 md:py-20`}>
+    <main className="pb-6 md:pb-10">
       <JsonLd
         data={buildCollectionPageJsonLd({
           url: SITE.localizedUrl("/dictionary", locale),
@@ -145,133 +150,120 @@ export default async function DictionaryIndexPage({
           numberOfItems: GLOSSARY.length,
         })}
       />
-      <div>
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-cyan-dim)]">
-          {t("eyebrow")}
-        </div>
-        <h1 className="mt-6 text-3xl md:text-5xl lg:text-6xl uppercase tracking-tight font-display text-[var(--color-fg-0)] max-w-[20ch]">
-          {t("title")}
-        </h1>
-        <p className="mt-6 text-sm md:mt-8 md:text-lg text-[var(--color-fg-1)] max-w-[60ch]">
-          {t("subtitle")}
-        </p>
-        <div className="mt-8 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
-          {t("statsFiltered", {
-            shown: filteredTotal,
-            total,
-            page: currentPage,
-            pages: totalPages,
-          })}
-        </div>
-      </div>
+      <PageHero
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        titleClassName="uppercase"
+        intro={t("subtitle")}
+        meta={t("statsFiltered", {
+          shown: filteredTotal,
+          total,
+          page: currentPage,
+          pages: totalPages,
+        })}
+      />
 
-      <nav
-        aria-label="Filter by category"
-        className="mt-10 -mx-6 md:-mx-8 sticky top-[var(--nav-offset)] z-40 transition-[top] duration-[var(--duration-base)] ease-[var(--ease-emphasized)] motion-reduce:transition-none border-y border-[var(--color-fg-4)]/60 bg-[var(--color-bg-0)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--color-bg-0)]/85"
-      >
-        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto px-6 py-2.5 md:px-8">
-          {tabs.map((tab) => {
-            const isActive = tab.value === selected;
-            return (
-              <Link
-                key={tab.value}
-                href={buildHref(tab.value, 1)}
-                aria-current={isActive ? "true" : undefined}
-                className={`nav-link inline-flex shrink-0 items-center gap-2 border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
-                  isActive
-                    ? "border-[var(--color-cyan)] bg-[var(--color-cyan)] text-[var(--color-bg-0)] shadow-[0_0_0_1px_var(--color-cyan),0_8px_24px_-12px_var(--color-glow)]"
-                    : "border-[var(--color-fg-4)] text-[var(--color-fg-2)] hover:border-[var(--color-cyan-dim)] hover:text-[var(--color-cyan-dim)]"
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span
-                  className={`font-semibold tabular-nums ${
-                    isActive
-                      ? "text-[var(--color-bg-0)] opacity-70"
-                      : "text-[var(--color-fg-3)]"
-                  }`}
-                >
-                  {tab.count}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
+      <ChipBar label="Filter by category">
+        {tabs.map((tab) => {
+          const isActive = tab.value === selected;
+          return (
+            <Link
+              key={tab.value}
+              href={buildHref(tab.value, 1)}
+              aria-current={isActive ? "true" : undefined}
+              className={chipClass(isActive)}
+            >
+              <span>{tab.label}</span>
+              <span className={chipCountClass(isActive)}>{tab.count}</span>
+            </Link>
+          );
+        })}
+      </ChipBar>
 
-      <div className="mt-16">
-        {pageEntries.length === 0 ? (
-          <p className="text-[var(--color-fg-2)]">{t("emptyCategory")}</p>
-        ) : (
-          <div className="grid grid-cols-1 gap-0 md:grid-cols-2 lg:grid-cols-3 [&>*]:-mt-px [&>*]:-ms-px">
-            {pageEntries.map((entry) => {
-              const category = readCategory(entry.meta.category);
-              return (
-                <Link
-                  key={entry.slug}
-                  href={`/dictionary/${entry.slug}`}
-                  className="group relative flex h-full min-h-[200px] flex-col border border-[var(--color-fg-4)] bg-[var(--color-bg-1)] p-8 transition-colors duration-[180ms] hover:z-10 hover:border-[var(--color-cyan)]"
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
-                      {category ? t(`categorySingular.${category}`) : ""}
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-6 w-6 shrink-0 items-center justify-center text-xl leading-none text-[var(--color-fg-3)] transition-all duration-[240ms] ease-out group-hover:-rotate-45 group-hover:text-[var(--color-cyan)] rtl:-scale-x-100 rtl:group-hover:rotate-45"
-                    >
+      <section className={`${PAGE_SHELL} mt-2 md:mt-4`}>
+        <div className={clsx(surface.shell, "p-2 md:p-4")}>
+          <div className={clsx(surface.tray, "p-2 md:p-3")}>
+            {pageEntries.length === 0 ? (
+              <p className="px-4 py-12 text-center text-[var(--color-fg-2)] md:py-16">
+                {t("emptyCategory")}
+              </p>
+            ) : (
+              <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3 lg:grid-cols-3">
+                {pageEntries.map((entry) => {
+                  const category = readCategory(entry.meta.category);
+                  return (
+                    <li key={entry.slug}>
+                      <Link
+                        href={`/dictionary/${entry.slug}`}
+                        className={clsx(surface.card, dict.term)}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="pt-1 font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+                            {category ? t(`categorySingular.${category}`) : ""}
+                          </span>
+                          <span aria-hidden="true" className={dict.arrow}>
+                            →
+                          </span>
+                        </div>
+                        <h2
+                          className={clsx(
+                            dict.title,
+                            "mt-4 text-xl uppercase leading-[1.15] tracking-tight text-[var(--color-fg-0)] break-words md:text-2xl",
+                          )}
+                        >
+                          {entry.title}
+                        </h2>
+                        {entry.subtitle ? (
+                          <p className="mt-3 text-sm text-[var(--color-fg-1)]">
+                            {entry.subtitle}
+                          </p>
+                        ) : null}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+
+          {totalPages > 1 ? (
+            <nav
+              aria-label="Pagination"
+              className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-1 pt-2 md:px-2 md:pt-4"
+            >
+              <div className="flex justify-start">
+                {currentPage > 1 ? (
+                  <Link
+                    href={buildHref(selected, currentPage - 1)}
+                    className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
+                  >
+                    <span aria-hidden="true" className="rtl:-scale-x-100">
+                      ←
+                    </span>
+                    <span>{t("pagePrevious")}</span>
+                  </Link>
+                ) : null}
+              </div>
+              <div className="text-center font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
+                {t("pageLabel", { page: currentPage, pages: totalPages })}
+              </div>
+              <div className="flex justify-end">
+                {currentPage < totalPages ? (
+                  <Link
+                    href={buildHref(selected, currentPage + 1)}
+                    className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
+                  >
+                    <span>{t("pageNext")}</span>
+                    <span aria-hidden="true" className="rtl:-scale-x-100">
                       →
                     </span>
-                  </div>
-                  <h3 className="mt-4 text-xl md:text-2xl uppercase tracking-tight text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)]">
-                    {entry.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-[var(--color-fg-1)]">
-                    {entry.subtitle ?? ""}
-                  </p>
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {totalPages > 1 ? (
-        <nav
-          aria-label="Pagination"
-          className="mt-12 flex items-center justify-between gap-3"
-        >
-          {currentPage > 1 ? (
-            <Link
-              href={buildHref(selected, currentPage - 1)}
-              className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
-            >
-              <span aria-hidden="true" className="rtl:-scale-x-100">
-                ←
-              </span>
-              <span>{t("pagePrevious")}</span>
-            </Link>
-          ) : (
-            <div />
-          )}
-          <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
-            {t("pageLabel", { page: currentPage, pages: totalPages })}
-          </div>
-          {currentPage < totalPages ? (
-            <Link
-              href={buildHref(selected, currentPage + 1)}
-              className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
-            >
-              <span>{t("pageNext")}</span>
-              <span aria-hidden="true" className="rtl:-scale-x-100">
-                →
-              </span>
-            </Link>
-          ) : (
-            <div />
-          )}
-        </nav>
-      ) : null}
+                  </Link>
+                ) : null}
+              </div>
+            </nav>
+          ) : null}
+        </div>
+      </section>
     </main>
   );
 }

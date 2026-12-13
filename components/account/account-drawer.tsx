@@ -1,9 +1,9 @@
 "use client";
-import { useEffect } from "react";
-import { X } from "lucide-react";
+import { useId, useRef, type KeyboardEvent } from "react";
 import { useAccountDrawer } from "./account-drawer-context";
 import { SignOutButton } from "@/components/auth/sign-out-button";
-import { Button } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
+import { chipClass } from "@/components/layout/chip-bar";
 import type { BillingSnapshot } from "@/lib/billing/snapshot";
 import { ProfileTab } from "./profile-tab";
 import { BillingTab } from "./billing-tab";
@@ -14,70 +14,66 @@ interface Props {
   orders: Array<{ id: string; plan: string; amount_cents: number; currency: string; state: string; created_at: string }>;
 }
 
+const TABS = ["profile", "billing"] as const;
+const TAB_LABEL: Record<(typeof TABS)[number], string> = { profile: "Profile", billing: "Billing" };
+
 export function AccountDrawer({ user, snapshot, orders }: Props) {
   const { open, tab, setTab, closeDrawer } = useAccountDrawer();
+  const baseId = useId();
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeDrawer(); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, closeDrawer]);
-
-  useEffect(() => {
-    if (!open) return;
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    document.body.style.overflow = "hidden";
-    document.body.style.paddingRight = `${scrollbarWidth}px`;
-    return () => {
-      document.body.style.overflow = "";
-      document.body.style.paddingRight = "";
-    };
-  }, [open]);
-
-  if (!open) return null;
+  // Two tabs: either arrow key moves to the other one (same in LTR and RTL).
+  const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
+    e.preventDefault();
+    const nextTab =
+      e.key === "Home" ? TABS[0]
+      : e.key === "End" ? TABS[TABS.length - 1]
+      : tab === "profile" ? "billing" : "profile";
+    setTab(nextTab);
+    tabRefs.current[nextTab]?.focus();
+  };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[min(10vh,4rem)] px-4 pb-4"
-      role="dialog"
-      aria-label="Account"
+    <Dialog
+      open={open}
+      onClose={closeDrawer}
+      title="Account"
+      variant="sheet"
+      size="lg"
+      closeLabel="Close"
+      footer={<SignOutButton />}
     >
       <div
-        className="absolute inset-0 bg-[var(--color-bg-0)]/70 backdrop-blur-sm"
-        onClick={closeDrawer}
-        aria-hidden="true"
-      />
-      <div className="relative w-full max-w-lg max-h-full flex flex-col border border-[var(--color-fg-4)] bg-[var(--color-bg-0)] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[var(--color-fg-4)] px-4 py-3 shrink-0">
-          <div className="inline-flex items-stretch gap-1">
-            {(["profile", "billing"] as const).map((t) => (
-              <Button
-                key={t}
-                size="sm"
-                active={tab === t}
-                onClick={() => setTab(t)}
-              >
-                {t}
-              </Button>
-            ))}
-          </div>
+        role="tablist"
+        aria-label="Account"
+        className="sticky top-0 z-10 -mx-1 mb-5 flex w-fit items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-2)] p-1.5"
+      >
+        {TABS.map((t) => (
           <button
+            key={t}
+            ref={(el) => { tabRefs.current[t] = el; }}
             type="button"
-            onClick={closeDrawer}
-            aria-label="Close"
-            className="text-[var(--color-fg-3)] hover:text-[var(--color-fg-0)]"
+            role="tab"
+            id={`${baseId}-tab-${t}`}
+            aria-selected={tab === t}
+            aria-controls={`${baseId}-panel`}
+            tabIndex={tab === t ? 0 : -1}
+            onClick={() => setTab(t)}
+            onKeyDown={onTabKey}
+            className={chipClass(tab === t)}
           >
-            <X size={18} strokeWidth={1.5} />
+            {TAB_LABEL[t]}
           </button>
-        </div>
-        <div className="flex-1 overflow-y-auto p-5 min-h-0">
-          {tab === "profile" ? <ProfileTab user={user} snapshot={snapshot} /> : <BillingTab snapshot={snapshot} orders={orders} />}
-        </div>
-        <div className="border-t border-[var(--color-fg-4)] p-4 shrink-0">
-          <SignOutButton />
-        </div>
+        ))}
       </div>
-    </div>
+      <div
+        role="tabpanel"
+        id={`${baseId}-panel`}
+        aria-labelledby={`${baseId}-tab-${tab}`}
+      >
+        {tab === "profile" ? <ProfileTab user={user} snapshot={snapshot} /> : <BillingTab snapshot={snapshot} orders={orders} />}
+      </div>
+    </Dialog>
   );
 }

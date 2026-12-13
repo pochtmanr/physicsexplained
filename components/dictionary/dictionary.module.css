@@ -1,0 +1,93 @@
+/* Page-local pieces of the dictionary pages. The surfaces themselves come
+   from components/sections/surface.module.css. */
+
+/* A term card: hook for the arrow and title hover. */
+.term {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 11rem;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .term {
+    min-height: 12.5rem;
+    padding: 1.5rem;
+  }
+}
+
+.title {
+  transition: color 240ms ease-out;
+}
+
+.term:hover .title,
+.term:focus-visible .title {
+  color: var(--color-cyan);
+}
+
+/* The round bordered arrow, as on the branch cards: it turns −45° on hover. */
+.arrow {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--color-fg-2);
+  transition:
+    transform 240ms ease-out,
+    color 240ms ease-out,
+    border-color 240ms ease-out;
+}
+
+.term:hover .arrow,
+.term:focus-visible .arrow {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+  transform: rotate(-45deg);
+}
+
+:global([dir="rtl"]) .arrow {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .term:hover .arrow,
+:global([dir="rtl"]) .term:focus-visible .arrow {
+  transform: scaleX(-1) rotate(-45deg);
+}
+
+/* A figure on the term page: a rounded card, the image in an inner rounded
+   box, the caption in a rounded footer. */
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  overflow: hidden;
+  padding: 0.375rem;
+}
+
+.figureImage {
+  overflow: hidden;
+  border-radius: calc(var(--radius-tile) - 4px);
+  background: var(--color-surface-2);
+}
+
+.figureCaption {
+  border-radius: calc(var(--radius-tile) - 4px);
+  background: color-mix(in srgb, var(--color-surface-2) 55%, transparent);
+  padding: 0.6rem 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .title {
+    transition: none;
+  }
+}

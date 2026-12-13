@@ -1,0 +1,84 @@
+/* The article page in the rounded system: one shell as wide as the home page
+   sections, holding the breadcrumb and header card across its full width,
+   then the article's column and, from `lg`, the aside tray at the end.
+
+   The article's children are grid items. The breadcrumb and the header mark
+   themselves with `data-article-slot`, which places them in rows 1 and 2
+   across both columns; everything else flows down the first column from row
+   3, beside the aside. A page without a breadcrumb or header just leaves those
+   rows empty (they are zero high, and the grid has no row gap). */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+}
+
+.grid > * {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.grid > [data-article-slot="breadcrumb"] {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.grid > [data-article-slot="header"] {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+/* The column under the header: inset so prose lines up with the header
+   card's text. */
+.grid > :not([data-article-slot]) {
+  padding-inline: 0.5rem;
+}
+
+.aside {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .grid > :not([data-article-slot]) {
+    padding-inline: 1rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 1rem;
+  }
+
+  .grid > :not([data-article-slot]) {
+    padding-inline: 1.5rem 0.5rem;
+  }
+
+  /* Rows 3 onward, spanning far past the article's last child: the extra
+     implicit rows are empty and zero high. The aside's content is sticky
+     inside this tall cell. */
+  .grid > .aside {
+    display: block;
+    grid-column: 2;
+    grid-row: 3 / span 120;
+    padding-inline: 0;
+  }
+}
+
+@media (min-width: 80rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+
+/* Long-form prose keeps a reading measure in the wide column. Figures,
+   tables, problem cards and the prev/next cards use the full column. */
+.measure > :where(p, ul, ol, h3, h4, h5, h6, blockquote, aside, [data-measure]) {
+  max-inline-size: 72ch;
+}
+
+/* The same measure for prose blocks a page builds by hand (`.prose`). */
+.measure :where(.prose) > :where(p, ul, ol, h3, h4, h5, h6, blockquote) {
+  max-inline-size: 72ch;
+}

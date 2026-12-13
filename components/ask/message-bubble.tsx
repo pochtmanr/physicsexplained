@@ -13,12 +13,12 @@ const MathPlot = lazy(() => import("./math-plot").then((m) => ({ default: m.Math
 
 function ScenePlaceholder() {
   return (
-    <div className="my-4 w-full border rounded p-2 h-[320px] animate-pulse bg-[var(--color-fg-4)]/10" aria-label="Loading scene…" />
+    <div className="my-4 h-[320px] w-full animate-pulse rounded-[var(--radius-tray)] bg-[var(--color-surface-2)]" aria-label="Loading scene…" />
   );
 }
 function PlotPlaceholder() {
   return (
-    <div className="my-4 w-full border rounded p-2 aspect-[16/9] min-h-72 max-h-[440px] animate-pulse bg-[var(--color-fg-4)]/10" aria-label="Loading plot…" />
+    <div className="my-4 aspect-[16/9] min-h-72 max-h-[440px] w-full animate-pulse rounded-[var(--radius-tray)] bg-[var(--color-surface-2)]" aria-label="Loading plot…" />
   );
 }
 
@@ -30,7 +30,7 @@ export function MessageBubble({
 
   if (isUser) {
     return (
-      <div className="my-3 ml-auto max-w-xl bg-[var(--color-fg-4)]/35 border-l-2 border-[var(--color-cyan-dim)]/60 px-4 py-3">
+      <div className="my-3 ms-auto w-fit max-w-xl rounded-[var(--radius-tray)] rounded-se-[6px] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] px-4 py-3">
         {parts.map((p, i) => renderPart(p, i, locale))}
       </div>
     );
@@ -47,8 +47,9 @@ export function MessageBubble({
   // Full-width wrapper: prose is capped to a readable measure per-part below,
   // while scenes/plots stretch to the whole chat column.
   return (
-    <div className="my-4 mr-auto w-full">
-      <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-cyan-dim)] mb-1.5">
+    <div className="my-4 me-auto w-full">
+      <div className="mb-2 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
         Physics.AI
       </div>
       <div className="text-[var(--color-fg-0)]">

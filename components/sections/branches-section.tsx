@@ -1,15 +1,12 @@
-import { Atom } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { buttonVariants } from "@/components/ui/button";
 import { BRANCHES } from "@/lib/content/branches";
-import { Link } from "@/i18n/navigation";
 import { BranchCard } from "./branch-card";
 import { isBranchFigureKind } from "./branch-figures/points";
 import { SectionShell } from "./section-shell";
+import { SeeAllCard } from "./see-all-card";
 
 export async function BranchesSection() {
   const t = await getTranslations("home.branches");
-  const tHero = await getTranslations("home.hero");
 
   const items = t.raw("items") as Record<
     string,
@@ -31,15 +28,6 @@ export async function BranchesSection() {
         </>
       }
       intro={t("sectionSubtitle")}
-      actions={
-        <Link
-          href="/classical-mechanics"
-          className={buttonVariants({ variant: "ghost", size: "cta-row", className: "nav-link" })}
-        >
-          <Atom aria-hidden="true" size={14} strokeWidth={1.6} />
-          {tHero("ctaPrimary")}
-        </Link>
-      }
       aside={
         <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
           {t("sectionStats", {
@@ -73,6 +61,11 @@ export async function BranchesSection() {
             />
           );
         })}
+        <SeeAllCard
+          href="/branches"
+          label={t("seeAll")}
+          meta={t("seeAllMeta", { count: BRANCHES.length, topics })}
+        />
       </div>
     </SectionShell>
   );

@@ -1,9 +1,8 @@
 import { Link } from "@/i18n/navigation";
-import { BookOpen } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getContentEntriesByKind } from "@/lib/content/fetch";
-import { buttonVariants } from "@/components/ui/button";
 import { SectionShell } from "./section-shell";
+import { SeeAllCard } from "./see-all-card";
 import surface from "./surface.module.css";
 
 export async function DictionarySection() {
@@ -21,17 +20,6 @@ export async function DictionarySection() {
       title={t("title")}
       titleClassName="uppercase"
       intro={t("subtitle")}
-      actions={
-        entries.length > 8 ? (
-          <Link
-            href="/dictionary"
-            className={buttonVariants({ variant: "ghost", size: "cta-row", className: "nav-link" })}
-          >
-            <BookOpen aria-hidden="true" size={14} strokeWidth={1.6} />
-            {t("viewAll", { count: entries.length })}
-          </Link>
-        ) : null
-      }
     >
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:gap-3 lg:grid-cols-2 xl:grid-cols-4">
         {preview.map((entry) => {
@@ -65,6 +53,13 @@ export async function DictionarySection() {
             </Link>
           );
         })}
+        {entries.length > preview.length ? (
+          <SeeAllCard
+            href="/dictionary"
+            label={t("seeAll")}
+            meta={t("seeAllMeta", { count: entries.length })}
+          />
+        ) : null}
       </div>
     </SectionShell>
   );

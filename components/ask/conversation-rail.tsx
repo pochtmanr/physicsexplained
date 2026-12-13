@@ -2,10 +2,21 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ProfileChip } from "@/components/auth/profile-chip";
+import clsx from "clsx";
 import { Button, buttonVariants } from "@/components/ui/button";
+import styles from "@/components/sections/surface.module.css";
 import { ConversationRow } from "./conversation-row";
 
 const STORAGE_KEY = "ask.railCollapsed";
+
+/**
+ * The plan/usage block at the foot of the chat list: a sunken tile around
+ * ProfileChip (whose own hairline top border and square hover are reset here).
+ */
+export const RAIL_PROFILE =
+  "shrink-0 overflow-hidden rounded-[var(--radius-tile)] bg-[var(--color-surface-2)] " +
+  // The wrapper clips, so draw ProfileChip's focus ring inside its edge.
+  "[&>button:focus-visible]:ring-inset";
 
 interface Props {
   locale: string;
@@ -50,22 +61,21 @@ export function ConversationRail({
   return (
     <aside
       data-collapsed={collapsed}
-      className={`hidden md:flex shrink-0 flex-col overflow-hidden border-r border-[var(--color-fg-4)] bg-[var(--color-bg-0)] transition-[width] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
-        collapsed ? "w-14" : "w-64"
-      }`}
+      className={clsx(
+        styles.shell,
+        "hidden md:flex shrink-0 flex-col overflow-hidden p-2",
+        "transition-[width] duration-[var(--duration-base)] ease-[var(--ease-emphasized)] motion-reduce:transition-none",
+        collapsed ? "w-16" : "w-72",
+      )}
     >
-      <div
-        className={`flex h-12 items-center gap-2 border-b border-[var(--color-fg-4)] p-2 ${
-          collapsed ? "justify-center" : ""
-        }`}
-      >
+      <div className={clsx("flex h-11 shrink-0 items-center gap-2 px-1", collapsed && "justify-center")}>
         {!collapsed && (
           <Link
             href={`/${locale}/ask`}
             className={buttonVariants({
               variant: "primary",
               size: "sm",
-              className: "nav-link min-w-0 flex-1 gap-1.5 !h-8 px-3",
+              className: "nav-link min-w-0 flex-1 gap-1.5 !h-9 px-3",
             })}
           >
             <PlusIcon size={13} />
@@ -73,27 +83,29 @@ export function ConversationRail({
           </Link>
         )}
         <Button
-          variant="ghost"
-          size="icon"
+          variant="icon"
+          size="icon-lg"
           onClick={toggle}
           aria-label={collapsed ? "Show chat list" : "Hide chat list"}
           title={collapsed ? "Show chat list" : "Hide chat list"}
-          className="shrink-0 !h-8 !w-8"
+          className="shrink-0"
         >
-          {collapsed ? <ChevronRightIcon /> : <ChevronLeftIcon />}
+          <span aria-hidden="true" className="inline-flex rtl:-scale-x-100">
+            {collapsed ? <ChevronRightIcon /> : <ChevronLeftIcon />}
+          </span>
         </Button>
       </div>
 
       {collapsed && (
-        <div className="flex justify-center pt-3">
+        <div className="flex justify-center pt-2">
           <Link
             href={`/${locale}/ask`}
             aria-label="New chat"
             title="New chat"
             className={buttonVariants({
               variant: "primary",
-              size: "icon",
-              className: "nav-link !h-8 !w-8",
+              size: "icon-lg",
+              className: "nav-link",
             })}
           >
             <PlusIcon size={16} />
@@ -103,12 +115,13 @@ export function ConversationRail({
 
       <ul
         aria-hidden={collapsed || undefined}
-        className={`flex-1 overflow-y-auto py-2 transition-opacity duration-200 ease-out ${
-          collapsed ? "pointer-events-none opacity-0" : "opacity-100"
-        }`}
+        className={clsx(
+          "mt-2 flex flex-1 flex-col gap-1 overflow-y-auto px-0.5 py-1 transition-opacity duration-200 ease-out",
+          collapsed ? "pointer-events-none opacity-0" : "opacity-100",
+        )}
       >
         {conversations.length === 0 && (
-          <li className="px-4 py-3 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
+          <li className="px-3 py-3 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
             No chats yet
           </li>
         )}
@@ -119,12 +132,14 @@ export function ConversationRail({
         ))}
       </ul>
 
-      <ProfileChip
-        user={user}
-        planLabel={planLabel}
-        percentUsed={percentUsed}
-        collapsed={collapsed}
-      />
+      <div className={clsx(RAIL_PROFILE, "mt-2")}>
+        <ProfileChip
+          user={user}
+          planLabel={planLabel}
+          percentUsed={percentUsed}
+          collapsed={collapsed}
+        />
+      </div>
     </aside>
   );
 }

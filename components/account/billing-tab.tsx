@@ -1,6 +1,11 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useParams } from "next/navigation";
+import clsx from "clsx";
+import { Button } from "@/components/ui/button";
+import { Badge, type BadgeTone } from "@/components/ui/badge";
+import surface from "@/components/sections/surface.module.css";
+import { ACCOUNT_LABEL, ErrorTile } from "./account-ui";
 import { UsageMeter } from "./usage-meter";
 import { PlanCards } from "./plan-cards";
 import { OrderHistory } from "./order-history";
@@ -21,7 +26,7 @@ export function BillingTab({ snapshot, orders }: Props) {
   const locale = params?.locale ?? "en";
 
   if (!snapshot) {
-    return <div className="text-[var(--color-fg-3)] font-mono text-xs uppercase tracking-wider">No billing data.</div>;
+    return <div className={clsx(surface.tray, "px-4 py-5 text-sm text-[var(--color-fg-3)]")}>No billing data.</div>;
   }
 
   const checkout = async (plan: "starter" | "pro") => {
@@ -64,56 +69,55 @@ export function BillingTab({ snapshot, orders }: Props) {
   // display them read-only (no checkout, no cancel, no Revolut order history).
   const isApple = snapshot.provider === "apple";
   return (
-    <div className="space-y-6">
-      <section className="border border-[var(--color-fg-4)] p-4 space-y-3">
-        <div className="flex items-baseline justify-between">
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-cyan-dim)]">Current plan</div>
-          <StatusPill status={status} />
+    <div className="space-y-4">
+      <section className={clsx(surface.card, "space-y-4 p-4 md:p-5")}>
+        <div className="flex items-center justify-between gap-3">
+          <h3 className={ACCOUNT_LABEL}>Current plan</h3>
+          <StatusBadge status={status} />
         </div>
-        <div className="text-xl text-[var(--color-fg-0)]">
-          {snapshot.plan.label}
-          <span className="text-[var(--color-fg-3)]"> · </span>
-          {snapshot.plan.priceCents === 0 ? "Free" : `$${(snapshot.plan.priceCents / 100).toFixed(0)}/mo`}
+        <div className="flex flex-wrap items-baseline gap-x-2">
+          <span className="text-2xl tracking-tight text-[var(--color-fg-0)]">{snapshot.plan.label}</span>
+          <span aria-hidden="true" className="text-[var(--color-fg-3)]">·</span>
+          <span className="text-lg tabular-nums text-[var(--color-fg-1)]">
+            {snapshot.plan.priceCents === 0 ? "Free" : `$${(snapshot.plan.priceCents / 100).toFixed(0)}/mo`}
+          </span>
         </div>
         <UsageMeter snapshot={snapshot} />
         {snapshot.nextChargeAt && status === "active" && snapshot.plan.id !== "free" && (
-          <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
-            Next charge: {new Date(snapshot.nextChargeAt).toLocaleDateString()}
-          </div>
+          <p className="text-sm text-[var(--color-fg-3)]">
+            Next charge: <span className="text-[var(--color-fg-1)]">{new Date(snapshot.nextChargeAt).toLocaleDateString()}</span>
+          </p>
         )}
         {status === "canceled" && (
-          <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
-            Access until {new Date(snapshot.cycleEnd).toLocaleDateString()}
-          </div>
+          <p className="text-sm text-[var(--color-fg-3)]">
+            Access until <span className="text-[var(--color-fg-1)]">{new Date(snapshot.cycleEnd).toLocaleDateString()}</span>
+          </p>
         )}
       </section>
 
       {isApple ? (
-        <div className="font-mono text-xs uppercase tracking-wider leading-relaxed text-[var(--color-fg-3)]">
+        <div className={clsx(surface.tray, "px-4 py-4 text-sm leading-relaxed text-[var(--color-fg-2)]")}>
           Managed via Apple — manage this subscription on your iPhone (Settings → your name → Subscriptions).
         </div>
       ) : (
         <>
-          <section>
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-cyan-dim)] mb-3">Change plan</div>
+          <section className={clsx(surface.tray, "p-2 md:p-3")}>
+            <h3 className={clsx(ACCOUNT_LABEL, "px-2 pb-3 pt-1")}>Change plan</h3>
             <PlanCards currentPlan={snapshot.plan.id as PlanId} onSelect={checkout} busy={busy} />
           </section>
 
+          {err && <ErrorTile>{err}</ErrorTile>}
+
           {snapshot.plan.id !== "free" && status === "active" && (
-            <button
-              type="button"
-              onClick={cancel}
-              disabled={cancelling}
-              className="font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)] underline hover:text-[var(--color-magenta)]"
-            >
-              {cancelling ? "Cancelling…" : "Cancel subscription"}
-            </button>
+            <div className="flex justify-end">
+              <Button variant="danger" size="sm" onClick={cancel} disabled={cancelling}>
+                {cancelling ? "Cancelling…" : "Cancel subscription"}
+              </Button>
+            </div>
           )}
 
-          {err && <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-magenta)]">{err}</div>}
-
           <section>
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-cyan-dim)] mb-3">Payments</div>
+            <h3 className={clsx(ACCOUNT_LABEL, "mb-3")}>Payments</h3>
             <OrderHistory orders={orders} />
           </section>
         </>
@@ -122,15 +126,17 @@ export function BillingTab({ snapshot, orders }: Props) {
   );
 }
 
-function StatusPill({ status }: { status: "active" | "past_due" | "canceled" }) {
-  const cls =
-    status === "active" ? "border-[var(--color-cyan-dim)] text-[var(--color-cyan-dim)]"
-    : status === "canceled" ? "border-[var(--color-fg-3)] text-[var(--color-fg-3)]"
-    : "border-[var(--color-magenta)] text-[var(--color-magenta)]";
+const STATUS_TONE: Record<"active" | "past_due" | "canceled", BadgeTone> = {
+  active: "mint",
+  past_due: "amber",
+  canceled: "neutral",
+};
+
+function StatusBadge({ status }: { status: "active" | "past_due" | "canceled" }) {
   return (
-    <span className={`inline-block border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${cls}`}>
-      {status}
-    </span>
+    <Badge tone={STATUS_TONE[status]} dot={status === "active"}>
+      {status.replace("_", " ")}
+    </Badge>
   );
 }
 

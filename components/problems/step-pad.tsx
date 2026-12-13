@@ -135,7 +135,7 @@ export function StepPad({ problem, strings }: Props) {
         <details
           open={walkthroughOpen}
           onToggle={(e) => setWalkthroughOpen((e.target as HTMLDetailsElement).open)}
-          className="mt-6 border border-[var(--color-fg-4)] p-4"
+          className="mt-6 rounded-[var(--radius-tile)] border border-[var(--color-fg-4)] p-4"
         >
           <summary className="cursor-pointer select-none font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)] hover:text-[var(--color-cyan)]">
             Solution walkthrough

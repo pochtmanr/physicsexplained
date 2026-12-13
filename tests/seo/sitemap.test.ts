@@ -64,7 +64,7 @@ describe("sitemap", () => {
     const entries = await sitemap();
     const urls = entries.map((e) => e.url);
 
-    for (const path of ["", "/dictionary", "/physicists", "/play", "/privacy", "/classical-mechanics"]) {
+    for (const path of ["", "/branches", "/dictionary", "/physicists", "/play", "/privacy", "/classical-mechanics"]) {
       expect(urls).toContain(`https://physics.it.com/he${path}`);
     }
     const heHome = entries.find((e) => e.url === "https://physics.it.com/he")!;

@@ -1,4 +1,6 @@
 {
+  "indexEyebrow": "§ PLAY",
+  "betaBadge": "Beta",
   "indexTitle": "Playgrounds",
   "indexSubtitle": "Drag, drop, share. Physics that fits in a tweet.",
   "indexBetaNotice": "Playgrounds are in active development. Expect rough edges — feedback welcome.",
@@ -23,7 +25,11 @@
     "preset": "Scenario",
     "bodies": "Bodies",
     "info": "Info",
-    "closeInfo": "Close info"
+    "closeInfo": "Close info",
+    "toolbar": "Simulation controls",
+    "moreControls": "More controls",
+    "lessControls": "Hide controls",
+    "custom": "Custom"
   },
   "orbital-mechanics": {
     "title": "Orbital Mechanics",
@@ -84,6 +90,7 @@
     "pickCraft": "Spacecraft",
     "timeRate": "Time",
     "trueScale": "True scale",
+    "rateReset": "Reset time to ×{rate}",
     "scaleNoteExaggerated": "Orbit heights are drawn four times too high so the paths can be told apart. Switch on true scale to see how close to the ground they really are.",
     "scaleNoteTrue": "This is the real proportion: low Earth orbit sits only a few percent of Earth's radius above the surface.",
     "facts": {

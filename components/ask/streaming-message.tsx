@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { MessageBubble } from "./message-bubble";
 import { ProgressTree, ThinkingChip, type ProgressStep } from "./progress-tree";
 
@@ -169,7 +170,7 @@ export function StreamingMessage({
   const chipLabel = lastRunning ? "Working" : tools.length > 0 ? "Finishing" : "Thinking";
 
   return (
-    <div className="mr-auto w-full">
+    <div className="me-auto w-full">
       {tools.length > 0 && <ProgressTree steps={tools} />}
       {text && <MessageBubble role="assistant" text={text} locale={locale} />}
       {err && (
@@ -197,11 +198,15 @@ function ErrorCard({
 }) {
   const label = [error.status && `HTTP ${error.status}`, error.code].filter(Boolean).join(" · ");
   return (
-    <div className="my-4 max-w-2xl border-l-2 border-red-500/70 bg-red-500/10 px-4 py-3">
-      <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-red-400">
+    <div
+      role="alert"
+      className="my-4 max-w-2xl rounded-[var(--radius-tile)] border border-[color-mix(in_srgb,var(--color-red)_35%,var(--color-fg-4))] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-red)_9%,var(--color-surface-3))_0%,var(--color-surface-3)_60%)] px-5 py-4"
+    >
+      <div className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--color-red)_45%,transparent)] bg-[color-mix(in_srgb,var(--color-red)_10%,transparent)] px-2.5 py-1 font-mono text-[10px] uppercase leading-none tracking-wider text-[var(--color-red)]">
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
         Something went wrong{label ? ` — ${label}` : ""}
       </div>
-      <p className="mt-1.5 whitespace-pre-wrap break-words text-sm leading-relaxed text-[var(--color-fg-0)]">
+      <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-[var(--color-fg-0)]">
         {error.message}
       </p>
       {hasPartialText && (
@@ -209,23 +214,15 @@ function ErrorCard({
           The partial answer above was not saved to this conversation.
         </p>
       )}
-      <div className="mt-3 flex gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
         {onRetry && (
-          <button
-            type="button"
-            onClick={onRetry}
-            className="inline-flex items-center gap-1.5 border border-[var(--color-fg-4)] px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-0)] transition-colors hover:border-[var(--color-cyan-dim)] hover:text-[var(--color-cyan-dim)]"
-          >
-            <RotateCcw size={12} strokeWidth={1.5} /> Retry
-          </button>
+          <Button variant="secondary" size="sm" onClick={onRetry} className="gap-1.5">
+            <RotateCcw size={12} strokeWidth={1.75} aria-hidden="true" /> Retry
+          </Button>
         )}
-        <button
-          type="button"
-          onClick={onDismiss}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)] transition-colors hover:text-[var(--color-fg-0)]"
-        >
-          <X size={12} strokeWidth={1.5} /> Dismiss
-        </button>
+        <Button variant="ghost" size="sm" onClick={onDismiss} className="gap-1.5">
+          <X size={12} strokeWidth={1.75} aria-hidden="true" /> Dismiss
+        </Button>
       </div>
     </div>
   );

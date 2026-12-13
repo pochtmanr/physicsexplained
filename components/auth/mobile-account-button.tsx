@@ -16,7 +16,7 @@ export function MobileAccountButton({ avatarUrl, initial }: Props) {
       type="button"
       onClick={() => openDrawer("profile")}
       aria-label="Open account"
-      className="md:hidden fixed top-3 right-3 z-30 !rounded-full backdrop-blur"
+      className="md:hidden fixed top-3 end-3 z-30 !rounded-full backdrop-blur"
     >
       {avatarUrl ? (
         // eslint-disable-next-line @next/next/no-img-element

@@ -1,7 +1,7 @@
 "use client";
-import { Info, X } from "lucide-react";
+import clsx from "clsx";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
+import { PanelSection, PanelSide } from "@/components/playgrounds/_panel";
 import type { PresetId } from "./presets";
 import { PRESET_IDS } from "./presets";
 
@@ -17,81 +17,63 @@ export function InfoPanel({ open, activePreset, onOpenChange }: Props) {
   const tPresetsInfo = useTranslations("play.orbital-mechanics.presetsInfo");
   const tControls = useTranslations("play.controls");
 
-  if (!open) {
-    return (
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => onOpenChange(true)}
-        aria-label={tControls("info")}
-        className="absolute top-16 left-3 z-40 backdrop-blur-md"
-      >
-        <Info size={14} />
-        <span>{tControls("info")}</span>
-      </Button>
-    );
-  }
-
   const interactions = t.raw("interactions") as string[];
 
   return (
-    <aside className="absolute top-16 bottom-20 left-3 z-40 flex w-[min(20rem,calc(100vw-1.5rem))] flex-col border border-[var(--color-fg-4)]/40 bg-[var(--color-bg-0)]/85 backdrop-blur-md">
-      <header className="flex items-center justify-between border-b border-[var(--color-fg-4)]/40 px-3 py-2">
-        <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
-          {t("title")}
-        </span>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => onOpenChange(false)}
-          aria-label={tControls("closeInfo")}
-        >
-          <X size={14} />
-        </Button>
-      </header>
-      <div className="flex-1 space-y-4 overflow-y-auto px-3 py-3 text-sm leading-relaxed text-[var(--color-fg-1)]">
+    <PanelSide
+      title={t("title")}
+      open={open}
+      onOpenChange={onOpenChange}
+      openLabel={tControls("info")}
+      closeLabel={tControls("closeInfo")}
+    >
+      <div className="space-y-3 px-1 text-sm leading-relaxed text-[var(--color-fg-1)]">
         <p>{t("intro")}</p>
         <p>{t("chaos")}</p>
+      </div>
 
-        <div>
-          <h3 className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-fg-2)]">
-            {t("interactionsTitle")}
-          </h3>
-          <ul className="space-y-1 text-xs">
-            {interactions.map((line, i) => (
-              <li key={i} className="flex gap-2">
-                <span className="text-[var(--color-cyan-dim)]">›</span>
-                <span>{line}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <PanelSection title={t("interactionsTitle")}>
+        <ul className="space-y-1.5 text-xs leading-relaxed text-[var(--color-fg-1)]">
+          {interactions.map((line, i) => (
+            <li key={i} className="flex gap-2">
+              <span aria-hidden="true" className="inline-block text-[var(--color-cyan-dim)] rtl:-scale-x-100">
+                ›
+              </span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+      </PanelSection>
 
-        <div>
-          <h3 className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--color-fg-2)]">
-            {t("scenariosTitle")}
-          </h3>
-          <ul className="space-y-2.5 text-xs">
-            {PRESET_IDS.map((id) => (
+      <PanelSection title={t("scenariosTitle")}>
+        <ul className="space-y-1.5">
+          {PRESET_IDS.map((id) => {
+            const active = activePreset === id;
+            return (
               <li
                 key={id}
-                className={
-                  activePreset === id
-                    ? "border-l-2 border-[var(--color-cyan)] bg-[var(--color-cyan)]/5 pl-2"
-                    : "pl-2 opacity-80"
-                }
+                aria-current={active ? "true" : undefined}
+                className={clsx(
+                  "rounded-[var(--radius-tile)] border px-3 py-2 text-xs leading-relaxed transition-colors duration-[var(--duration-fast)]",
+                  active
+                    ? "border-[var(--color-cyan)] bg-[color-mix(in_srgb,var(--color-cyan)_10%,transparent)]"
+                    : "border-transparent",
+                )}
               >
-                <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-0)]">
+                <div
+                  className={clsx(
+                    "font-mono text-[11px] uppercase tracking-wider",
+                    active ? "text-[var(--color-cyan)]" : "text-[var(--color-fg-0)]",
+                  )}
+                >
                   {tPresets(id)}
                 </div>
-                <div className="mt-0.5 text-[var(--color-fg-1)]">
-                  {tPresetsInfo(id)}
-                </div>
+                <div className="mt-0.5 text-[var(--color-fg-2)]">{tPresetsInfo(id)}</div>
               </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </aside>
+            );
+          })}
+        </ul>
+      </PanelSection>
+    </PanelSide>
   );
 }

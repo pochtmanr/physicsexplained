@@ -42,16 +42,22 @@ export function TopicBreadcrumb() {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-wider"
+      data-article-slot="breadcrumb"
+      className="flex min-w-0 items-center gap-2 px-1 pb-2 font-mono text-[11px] uppercase tracking-wider md:pb-3"
     >
       <Link
         href={`/${branchSlug}`}
-        className="text-[var(--color-fg-3)] transition-colors hover:text-[var(--color-cyan)]"
+        className="nav-link inline-flex h-8 shrink-0 items-center gap-2 rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] px-3.5 text-[var(--color-fg-2)] transition-[border-color,color] duration-[var(--duration-fast)] ease-out hover:border-[var(--color-cyan)] hover:text-[var(--color-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] motion-reduce:transition-none"
       >
+        <span aria-hidden="true" className="rtl:-scale-x-100">
+          ←
+        </span>
         {branchLabel}
       </Link>
-      <span aria-hidden="true" className="text-[var(--color-fg-3)]">/</span>
-      <span className="text-[var(--color-fg-0)]">{topicLabel}</span>
+      <span aria-hidden="true" className="text-[var(--color-fg-4)]">/</span>
+      <span aria-current="page" className="min-w-0 truncate text-[var(--color-fg-1)]">
+        {topicLabel}
+      </span>
     </nav>
   );
 }

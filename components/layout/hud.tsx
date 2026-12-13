@@ -14,7 +14,7 @@ export function HUD({ children, className }: HUDProps) {
   return (
     <div
       className={clsx(
-        " border border-[var(--color-fg-4)] bg-[var(--color-bg-0)]/70 px-2 py-1",
+        "rounded-[10px] border border-[var(--color-fg-4)] bg-[color-mix(in_srgb,var(--color-surface-1)_75%,transparent)] px-2.5 py-1",
         "font-mono text-xs text-[var(--color-fg-1)] backdrop-blur-sm",
         className,
       )}

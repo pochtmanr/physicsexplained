@@ -16,7 +16,6 @@ export function TopicPageLayout({
   return (
     <ArticleLayout
       aside={<AsideLinks links={aside} footer={<SupportAside />} />}
-      asideTopClass="lg:mt-[7.25rem]"
     >
       <TopicBreadcrumb />
       {children}

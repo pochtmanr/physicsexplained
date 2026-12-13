@@ -1,38 +1,40 @@
+import clsx from "clsx";
 import Image from "next/image";
 import { Heart } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { SUPPORT_PRODUCTS, storePlatforms } from "@/components/support/products";
 import { PrimaryProductLink } from "@/components/support/primary-product-link";
+import surface from "@/components/sections/surface.module.css";
 
 /**
  * Compact "from our team" promo rendered under the Terms group in the essay
- * sidebar. Mirrors the AsideLinks visual language (mono heading, border-s rows).
+ * sidebar. A card in the AsideLinks tray, with the same rounded rows.
  */
 export async function SupportAside() {
   const t = await getTranslations("common.aside");
   const tStores = await getTranslations("common.stores");
 
   return (
-    <div className="mt-8 border-t border-[var(--color-fg-4)] pt-6">
-      <h3 className="mb-3 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--color-fg-3)]">
+    <div className={clsx(surface.card, "p-1.5")}>
+      <h3 className="flex px-2.5 pt-2 pb-1.5 items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
         <Heart aria-hidden="true" size={12} strokeWidth={1.5} />
         {t("fromOurTeam")}
       </h3>
-      <ul className="space-y-2">
+      <ul>
         {SUPPORT_PRODUCTS.map((product) => {
           const stores = storePlatforms(product);
           const label = t(`products.${product.key}`);
           return (
             <li
               key={product.key}
-              className="flex items-start gap-2.5 border-s-2 border-transparent py-1.5 ps-3 transition-colors hover:border-[var(--color-cyan-dim)]"
+              className="flex items-start gap-2.5 rounded-[calc(var(--radius-tile)-4px)] px-2.5 py-2 transition-colors hover:bg-[color-mix(in_srgb,var(--color-fg-4)_45%,transparent)] motion-reduce:transition-none"
             >
               <Image
                 src={product.logo}
                 alt=""
                 width={20}
                 height={20}
-                className="mt-0.5 size-5 shrink-0 rounded border border-[var(--color-fg-4)] object-cover"
+                className="mt-0.5 size-5 shrink-0 rounded-md border border-[var(--color-fg-4)] object-cover"
               />
               <div className="min-w-0">
                 <PrimaryProductLink

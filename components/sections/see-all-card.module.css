@@ -1,0 +1,115 @@
+/* "See all" tile: a full-row bar at the end of a card grid. Shares the round
+   arrow of branch-card.module.css. */
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  color: var(--color-cyan-dim);
+  background:
+    radial-gradient(
+      120% 180% at 100% 50%,
+      color-mix(in srgb, currentColor 9%, transparent) 0%,
+      transparent 55%
+    ),
+    var(--color-surface-3);
+}
+
+:global([dir="rtl"]) .card {
+  padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+  background:
+    radial-gradient(
+      120% 180% at 0% 50%,
+      color-mix(in srgb, currentColor 9%, transparent) 0%,
+      transparent 55%
+    ),
+    var(--color-surface-3);
+}
+
+.tonePlay {
+  color: var(--color-magenta);
+}
+
+.text {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+}
+
+.label {
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  color: var(--color-fg-0);
+  transition: color 240ms ease-out;
+}
+
+.meta {
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-fg-3);
+}
+
+.card:hover .label,
+.card:focus-visible .label {
+  color: currentColor;
+}
+
+.arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--color-fg-2);
+  transition:
+    transform 240ms ease-out,
+    color 240ms ease-out,
+    border-color 240ms ease-out,
+    background-color 240ms ease-out;
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  border-color: currentColor;
+  color: currentColor;
+  background: color-mix(in srgb, currentColor 12%, var(--color-surface-2));
+  transform: rotate(-45deg);
+}
+
+:global([dir="rtl"]) .arrow {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .card:hover .arrow,
+:global([dir="rtl"]) .card:focus-visible .arrow {
+  transform: scaleX(-1) rotate(-45deg);
+}
+
+@media (min-width: 48rem) {
+  .card {
+    min-height: 4rem;
+  }
+  .label {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .label {
+    transition: none;
+  }
+}

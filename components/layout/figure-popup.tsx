@@ -3,7 +3,6 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode 
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { BookOpenText, X } from "lucide-react";
-import frame from "@/components/layout/corner-frame.module.css";
 import { figureTextScale } from "@/components/physics/_shared/scene-tokens";
 
 export interface FigurePopupProps {
@@ -233,13 +232,9 @@ export function FigurePopup({
             "--figure-text-scale": figureTextScale(scale),
           } as CSSProperties
         }
-        className={`figure-popup-panel popup-panel-enter relative flex h-dvh w-screen flex-col lg:h-[92dvh] lg:w-[96vw] lg:max-w-[1960px] ${frame.frame} bg-[var(--color-bg-1)] shadow-2xl`}
+        className={`figure-popup-panel popup-panel-enter relative flex h-dvh w-screen flex-col lg:h-[92dvh] lg:w-[96vw] lg:max-w-[1960px] border-[var(--color-fg-4)] bg-[var(--color-bg-1)] shadow-2xl lg:rounded-[var(--radius-shell)] lg:border`}
       >
-        <span className={`${frame.corner} ${frame.tl}`} aria-hidden="true" />
-        <span className={`${frame.corner} ${frame.tr}`} aria-hidden="true" />
-        <span className={`${frame.corner} ${frame.bl}`} aria-hidden="true" />
-        <span className={`${frame.corner} ${frame.br}`} aria-hidden="true" />
-        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-fg-4)] px-4 py-3">
+        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-fg-4)] px-4 py-3 lg:px-6">
           {/* One line: a long caption must not take height from the figure. */}
           <span
             title={caption}
@@ -257,7 +252,7 @@ export function FigurePopup({
               title={guideOpen ? tGuide("hide") : tGuide("show")}
               // Pressed: accent border and tint, text in the text colour
               // (the accent alone is too faint for small text on white).
-              className={`-my-1.5 inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-control)] border px-2 py-1.5 font-mono text-[length:var(--figure-fs-11,11px)] uppercase tracking-wider outline-none transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 motion-reduce:transition-none ${
+              className={`-my-1.5 inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono text-[length:var(--figure-fs-11,11px)] uppercase tracking-wider outline-none transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 motion-reduce:transition-none ${
                 guideOpen
                   ? "border-[var(--color-cyan)] bg-[color-mix(in_srgb,var(--color-cyan)_14%,transparent)] text-[var(--color-fg-0)]"
                   : "border-[var(--color-fg-4)] text-[var(--color-fg-1)] hover:border-[var(--color-cyan-dim)] hover:text-[var(--color-fg-0)]"
@@ -274,7 +269,7 @@ export function FigurePopup({
             onClick={onClose}
             aria-label={t("close")}
             title={t("close")}
-            className="-m-2 shrink-0 rounded-[var(--radius-control)] p-2 text-[var(--color-fg-2)] outline-none transition-colors hover:text-[var(--color-fg-0)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-cyan)]/50"
+            className="-m-2 shrink-0 rounded-full p-2 text-[var(--color-fg-2)] outline-none transition-colors hover:text-[var(--color-fg-0)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-cyan)]/50"
           >
             <X size={18} strokeWidth={1.5} aria-hidden="true" />
           </button>

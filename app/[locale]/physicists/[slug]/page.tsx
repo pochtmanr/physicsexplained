@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,6 +8,9 @@ import { getBranch, getTopic } from "@/lib/content/branches";
 import { getContentEntry } from "@/lib/content/fetch";
 import { TopicHeader } from "@/components/layout/topic-header";
 import { ArticleLayout } from "@/components/layout/article-layout";
+import { Section } from "@/components/layout/section";
+import { buttonVariants } from "@/components/ui/button";
+import surface from "@/components/sections/surface.module.css";
 import { AsideLinks } from "@/components/layout/aside-links";
 import type { AsideLink } from "@/components/layout/aside-links";
 import type { MajorWork, TopicRef } from "@/lib/content/types";
@@ -108,70 +112,44 @@ export default async function PhysicistPage({
       ) : null}
 
       {image && (
-        <div className="mb-16 overflow-hidden rounded-lg border border-[var(--color-fg-4)]">
+        <div className={clsx(surface.card, "mb-12 overflow-hidden p-1.5 md:mb-16")}>
           <img
             src={image}
             alt={t("portraitAlt", { name: entry.title })}
-            className="w-full max-h-[400px] object-cover"
+            className="max-h-[440px] w-full rounded-[calc(var(--radius-tile)-4px)] object-cover"
           />
         </div>
       )}
 
-      <section className="mb-12">
-        <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="text-2xl font-semibold tracking-tight text-[var(--color-cyan)] tabular-nums md:text-3xl">
-            §&#8239;01
-          </span>
-          <h2 className="text-2xl text-[var(--color-fg-0)] md:text-3xl">
-            {t("sectionBiography")}
-          </h2>
-        </div>
-        <div className="prose prose-invert max-w-none text-[var(--color-fg-0)]">
-          {bioParagraphs.map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
-        </div>
-      </section>
+      <Section index={1} title={t("sectionBiography")}>
+        {bioParagraphs.map((para, i) => (
+          <p key={i}>{para}</p>
+        ))}
+      </Section>
 
-      <section className="mb-12">
-        <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="text-2xl font-semibold tracking-tight text-[var(--color-cyan)] tabular-nums md:text-3xl">
-            §&#8239;02
-          </span>
-          <h2 className="text-2xl text-[var(--color-fg-0)] md:text-3xl">
-            {t("sectionContributions")}
-          </h2>
-        </div>
-        <ol className="mt-6 space-y-3">
+      <Section index={2} title={t("sectionContributions")}>
+        <ol className={clsx(surface.tray, "grid grid-cols-1 gap-2 p-2 md:p-3")}>
           {contributions.map((c, i) => (
             <li
               key={i}
-              className="flex gap-4 border-l border-[var(--color-fg-4)] pl-4 text-[var(--color-fg-1)]"
+              className={clsx(surface.card, "flex gap-4 px-4 py-3.5 text-[var(--color-fg-1)] md:px-5 md:py-4")}
             >
-              <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)] tabular-nums pt-1">
+              <span className="shrink-0 font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)] tabular-nums pt-1">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span>{c}</span>
             </li>
           ))}
         </ol>
-      </section>
+      </Section>
 
       {majorWorks.length > 0 && (
-        <section className="mb-12">
-          <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="text-2xl font-semibold tracking-tight text-[var(--color-cyan)] tabular-nums md:text-3xl">
-              §&#8239;03
-            </span>
-            <h2 className="text-2xl text-[var(--color-fg-0)] md:text-3xl">
-              {t("sectionMajorWorks")}
-            </h2>
-          </div>
-          <div className="mt-6 space-y-6">
+        <Section index={3} title={t("sectionMajorWorks")}>
+          <div className={clsx(surface.tray, "grid grid-cols-1 gap-2 p-2 md:p-3")}>
             {majorWorks.map((work, i) => (
               <div
                 key={i}
-                className="border-l border-[var(--color-fg-4)] pl-4"
+                className={clsx(surface.card, "px-4 py-4 md:px-5 md:py-5")}
               >
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)] tabular-nums">
@@ -181,31 +159,23 @@ export default async function PhysicistPage({
                     {work.title}
                   </span>
                 </div>
-                <p className="mt-1 text-[var(--color-fg-1)]">
+                <p className="mt-2 max-w-[72ch] text-[var(--color-fg-1)]">
                   {work.description}
                 </p>
               </div>
             ))}
           </div>
-        </section>
+        </Section>
       )}
 
       {relatedTopics.length > 0 && (
-        <section className="mb-12">
-          <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="text-2xl font-semibold tracking-tight text-[var(--color-cyan)] tabular-nums md:text-3xl">
-              §&#8239;{majorWorks.length > 0 ? "04" : "03"}
-            </span>
-            <h2 className="text-2xl text-[var(--color-fg-0)] md:text-3xl">
-              {t("sectionRelatedTopics")}
-            </h2>
-          </div>
-          <div className="mt-6 grid grid-cols-1 gap-0 [&>*]:-mt-px">
+        <Section index={majorWorks.length > 0 ? 4 : 3} title={t("sectionRelatedTopics")}>
+          <div className={clsx(surface.tray, "grid grid-cols-1 gap-2 p-2 md:grid-cols-2 md:p-3")}>
             {relatedTopics.map(({ branch, topic }) => (
               <Link
                 key={`${branch.slug}/${topic.slug}`}
                 href={`/${branch.slug}/${topic.slug}`}
-                className="group flex items-center justify-between border border-[var(--color-fg-4)] bg-[var(--color-bg-1)] p-6 transition-colors hover:z-10 hover:border-[var(--color-cyan)]"
+                className={clsx(surface.card, "group flex items-center justify-between gap-4 p-5 md:p-6")}
               >
                 <div>
                   <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
@@ -217,20 +187,20 @@ export default async function PhysicistPage({
                 </div>
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-6 w-6 items-center justify-center text-xl leading-none text-[var(--color-fg-3)] transition-all duration-[240ms] ease-out group-hover:-rotate-45 group-hover:text-[var(--color-cyan)] rtl:-scale-x-100 rtl:group-hover:rotate-45"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] text-base leading-none text-[var(--color-fg-2)] transition-[transform,color,border-color] duration-[240ms] ease-out group-hover:-rotate-45 group-hover:border-[var(--color-cyan)] group-hover:text-[var(--color-cyan)] motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:rotate-45"
                 >
                   →
                 </span>
               </Link>
             ))}
           </div>
-        </section>
+        </Section>
       )}
 
-      <div className="mt-12 border-t border-[var(--color-fg-4)] pt-8">
+      <div>
         <Link
           href="/physicists"
-          className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-fg-3)] transition-colors hover:text-[var(--color-cyan)]"
+          className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
         >
           {t("backLink")}
         </Link>

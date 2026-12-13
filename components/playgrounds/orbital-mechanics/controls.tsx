@@ -1,9 +1,17 @@
 "use client";
-import { Play, Pause, RotateCcw } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
+import { useId, useMemo } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  PanelDock,
+  PanelGroup,
+  PanelSelect,
+  PanelSlider,
+  PanelStat,
+  PanelSwitch,
+  PanelValueButton,
+  Transport,
+} from "@/components/playgrounds/_panel";
 import type { OrbitalState } from "./schema";
-import { LogSlider } from "./log-slider";
 import { PRESET_IDS, type PresetId } from "./presets";
 
 interface Props {
@@ -31,82 +39,90 @@ export function Controls({
 }: Props) {
   const t = useTranslations("play.controls");
   const tPresets = useTranslations("play.orbital-mechanics.presets");
+  const locale = useLocale();
+  const nf = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }), [locale]);
+  const massId = useId();
+  const speedId = useId();
+  const presetId = useId();
+
+  const speedText = `${nf.format(state.speed)}×`;
 
   return (
-    <div className="absolute bottom-4 left-1/2 z-40 flex max-w-[96vw] -translate-x-1/2 flex-wrap items-center justify-center gap-2 border border-[var(--color-fg-4)]/40 bg-[var(--color-bg-0)]/85 px-3 py-2 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-1)] backdrop-blur-md">
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={onTogglePlay}
-        aria-label={isPlaying ? t("pause") : t("play")}
-      >
-        {isPlaying ? <Pause size={14} /> : <Play size={14} />}
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={onReset}
-        aria-label={t("reset")}
-      >
-        <RotateCcw size={14} />
-      </Button>
-
-      <div className="flex items-center gap-1 border-l border-[var(--color-fg-4)]/40 pl-2">
-        <LogSlider
+    <PanelDock
+      label={t("toolbar")}
+      moreLabel={t("moreControls")}
+      lessLabel={t("lessControls")}
+      primary={
+        <Transport
+          playing={isPlaying}
+          onToggle={onTogglePlay}
+          onReset={onReset}
+          playLabel={t("play")}
+          pauseLabel={t("pause")}
+          resetLabel={t("reset")}
+        />
+      }
+    >
+      <PanelGroup label={t("mass")} htmlFor={massId} value={nf.format(state.placeMass)}>
+        <PanelSlider
+          id={massId}
           label={t("mass")}
-          ariaLabel={t("mass")}
+          scale="log"
           value={state.placeMass}
           min={0.1}
           max={50}
           detents={[0.5, 1, 5, 20]}
+          valueText={nf.format(state.placeMass)}
           onChange={onChangePlaceMass}
         />
-      </div>
+      </PanelGroup>
 
-      <div className="flex items-center gap-1 border-l border-[var(--color-fg-4)]/40 pl-2">
-        <LogSlider
+      <PanelGroup
+        label={t("speed")}
+        htmlFor={speedId}
+        value={
+          <PanelValueButton label={t("speedReset")} onClick={() => onChangeSpeed(1)}>
+            {speedText}
+          </PanelValueButton>
+        }
+      >
+        <PanelSlider
+          id={speedId}
           label={t("speed")}
-          ariaLabel={t("speed")}
+          scale="log"
           value={state.speed}
           min={0.1}
           max={10}
           detents={[0.25, 0.5, 1, 2, 4]}
-          format={(v) => `${v}×`}
+          valueText={speedText}
           onChange={onChangeSpeed}
-          resetTo={1}
-          resetAriaLabel={t("speedReset")}
         />
-      </div>
+      </PanelGroup>
 
-      <label className="flex items-center gap-1 border-l border-[var(--color-fg-4)]/40 pl-2">
-        <input
-          type="checkbox"
-          checked={state.trails}
-          onChange={(e) => onChangeTrails(e.target.checked)}
-          className="accent-[var(--color-cyan)]"
-        />
-        <span>{t("trails")}</span>
-      </label>
+      <PanelGroup>
+        <PanelSwitch label={t("trails")} checked={state.trails} onChange={onChangeTrails} />
+      </PanelGroup>
 
-      <select
-        value={state.preset}
-        onChange={(e) => onChangePreset(e.target.value as PresetId)}
-        className="border-l border-[var(--color-fg-4)]/40 bg-transparent pl-2 pr-1 text-[var(--color-fg-0)] outline-none"
-        aria-label={t("preset")}
-      >
-        {PRESET_IDS.map((p: PresetId) => (
-          <option key={p} value={p}>
-            {tPresets(p)}
+      <PanelGroup label={t("preset")} htmlFor={presetId}>
+        <PanelSelect
+          id={presetId}
+          value={state.preset}
+          onChange={(e) => onChangePreset(e.target.value as PresetId)}
+        >
+          {PRESET_IDS.map((p: PresetId) => (
+            <option key={p} value={p}>
+              {tPresets(p)}
+            </option>
+          ))}
+          <option value="custom" disabled={state.preset !== "custom"}>
+            {t("custom")}
           </option>
-        ))}
-        <option value="custom" disabled={state.preset !== "custom"}>
-          custom
-        </option>
-      </select>
+        </PanelSelect>
+      </PanelGroup>
 
-      <span className="border-l border-[var(--color-fg-4)]/40 pl-2 opacity-60">
-        {t("bodies")}: {bodyCount}
-      </span>
-    </div>
+      <PanelGroup label={t("bodies")}>
+        <PanelStat>{nf.format(bodyCount)}</PanelStat>
+      </PanelGroup>
+    </PanelDock>
   );
 }

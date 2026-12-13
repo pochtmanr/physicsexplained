@@ -27,7 +27,7 @@ export type ButtonSize = "sm" | "icon" | "icon-lg" | "cta" | "cta-row" | "hero";
 
 const BASE =
   "group relative inline-flex items-center justify-center gap-2 " +
-  "font-mono uppercase tracking-wider rounded-[var(--radius-control)] " +
+  "font-mono uppercase tracking-wider rounded-full " +
   "transition-[box-shadow,background-color,border-color,color,transform] " +
   "duration-[var(--duration-fast)] ease-out " +
   "active:translate-y-px " +

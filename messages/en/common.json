@@ -30,6 +30,7 @@
     "signingOut": "Signing out…"
   },
   "loading": "Loading…",
+  "loadingLabel": "Loading",
   "footer": {
     "branches": "Branches",
     "physicists": "Physicists",
@@ -93,6 +94,30 @@
     "switchToDark": "Switch to dark mode"
   },
   "pages": {
+    "notFound": {
+      "eyebrow": "Error · 404",
+      "title": "A pendulum without a pivot.",
+      "intro": "This page is missing its fixed point. Nothing to swing around. It may have moved, or the link may be mistyped.",
+      "home": "Return to origin",
+      "branches": "Browse the branches"
+    },
+    "error": {
+      "eyebrow": "Error · 500",
+      "title": "The simulation diverged.",
+      "intro": "Something went wrong while loading this page. Try again, and if it keeps happening, let us know.",
+      "retry": "Try again",
+      "home": "Return to origin",
+      "digest": "Reference: {digest}"
+    },
+    "branches": {
+      "eyebrow": "§ BRANCHES",
+      "title": "Every branch of physics",
+      "intro": "From falling apples to black holes. Open a branch to read it module by module, or jump straight to any topic below.",
+      "stats": "{live} LIVE · {soon} ON THE WAY · {topics} TOPICS",
+      "catalogueTag": "{eyebrow} · ALL TOPICS",
+      "moduleTopics": "{count, plural, one {# TOPIC} other {# TOPICS}}",
+      "topicSoon": "SOON"
+    },
     "dictionary": {
       "eyebrow": "§ DICTIONARY",
       "title": "THE VOCABULARY",
@@ -121,9 +146,18 @@
       "sectionHistory": "History",
       "interactive": "Interactive: {term}",
       "illustrationAlt": "Illustration of {term}",
-      "backLink": "← Dictionary"
+      "backLink": "← Dictionary",
+      "backToDictionary": "Back to dictionary"
+    },
+    "equations": {
+      "eyebrow": "§ REFERENCE",
+      "title": "Equations",
+      "subtitle": "Every equation, what it solves, when to use it.",
+      "description": "Every equation on the site — what it solves, when to use it, and the mistakes to avoid.",
+      "stats": "{count, plural, one {# EQUATION} other {# EQUATIONS}}"
     },
     "physicists": {
+      "centuriesNav": "Centuries",
       "eyebrow": "§ PHYSICISTS",
       "eyebrowSingular": "PHYSICIST",
       "title": "THE PEOPLE",

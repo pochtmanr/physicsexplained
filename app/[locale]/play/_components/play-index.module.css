@@ -1,0 +1,55 @@
+/* The playground index cards: the dictionary card's shape with the
+   playground (magenta) hover. Surfaces come from
+   components/sections/surface.module.css (.card + .tonePlay). */
+
+.title {
+  transition: color 240ms ease-out;
+}
+
+.card:hover .title,
+.card:focus-visible .title {
+  color: var(--color-magenta);
+}
+
+/* The round bordered arrow: it turns −45° on hover. */
+.arrow {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--color-fg-2);
+  transition:
+    transform 240ms ease-out,
+    color 240ms ease-out,
+    border-color 240ms ease-out;
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  border-color: var(--color-magenta);
+  color: var(--color-magenta);
+  transform: rotate(-45deg);
+}
+
+:global([dir="rtl"]) .arrow {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .card:hover .arrow,
+:global([dir="rtl"]) .card:focus-visible .arrow {
+  transform: scaleX(-1) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .title {
+    transition: none;
+  }
+}

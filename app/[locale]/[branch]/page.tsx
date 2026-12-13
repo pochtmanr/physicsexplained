@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { locales } from "@/i18n/config";
@@ -7,11 +8,14 @@ import { BranchHero } from "@/components/layout/branch-hero";
 import { ModuleChips } from "@/components/layout/module-chips";
 import { TopicCard } from "@/components/layout/topic-card";
 import { EmailSignup } from "@/components/forms/email-signup";
-import { WIDE_CONTAINER } from "@/lib/layout";
+import { SECTION_TAG } from "@/components/sections/section-shell";
+import surface from "@/components/sections/surface.module.css";
+import { PAGE_SHELL } from "@/lib/layout";
 import { SITE } from "@/lib/seo/config";
 import { toTitleCase } from "@/lib/seo/title";
 import { buildCollectionPageJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/jsonld";
+import type { Topic } from "@/lib/content/types";
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -28,6 +32,19 @@ export async function generateMetadata({
   return makeBranchMetadata(branch)({ params: Promise.resolve({ locale }) });
 }
 
+/** Topic cards in a tray: one column on phones, two from md, three from lg. */
+function TopicTray({ branchSlug, topics }: { branchSlug: string; topics: readonly Topic[] }) {
+  return (
+    <div className={clsx(surface.tray, "p-2 md:p-3")}>
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3 lg:grid-cols-3">
+        {topics.map((t) => (
+          <TopicCard key={t.slug} branchSlug={branchSlug} topic={t} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default async function BranchPage({
   params,
 }: {
@@ -40,11 +57,15 @@ export default async function BranchPage({
 
   if (branch.status !== "live") {
     return (
-      <main className={`${WIDE_CONTAINER} py-12 md:py-20`}>
+      <main className="pb-6 md:pb-10">
         <BranchHero branch={branch} />
-        <div className="mt-16">
-          <EmailSignup branchSlug={branch.slug} />
-        </div>
+        <section className={`${PAGE_SHELL} mt-2 md:mt-4`}>
+          <div className={clsx(surface.shell, "p-2 md:p-4")}>
+            <div className={clsx(surface.card, "px-4 py-8 md:px-8 md:py-12")}>
+              <EmailSignup branchSlug={branch.slug} />
+            </div>
+          </div>
+        </section>
       </main>
     );
   }
@@ -61,7 +82,6 @@ export default async function BranchPage({
       })),
   });
 
-  const tMeta = await getTranslations("home.topics.meta");
   const tTopics = await getTranslations("home.topics");
   const moduleItems = tTopics.raw("modules") as Record<string, string>;
 
@@ -74,24 +94,18 @@ export default async function BranchPage({
     }))
     .filter(({ topics }) => topics.length > 0);
 
-  // Branches without a module structure (or with empty modules) keep the
-  // original flat grid — the graded depth tint is part of that aesthetic.
+  // Branches without a module structure (or with empty modules) get one
+  // shell holding a single tray of every topic.
   if (populatedModules.length === 0) {
     return (
-      <main className={`${WIDE_CONTAINER} py-12 md:py-20`}>
+      <main className="pb-6 md:pb-10">
         <JsonLd data={collectionJsonLd} />
         <BranchHero branch={branch} />
-        <div className="mt-16 grid grid-cols-1 gap-0 md:grid-cols-2 [&>*]:-mt-px [&>*]:-ms-px">
-          {branch.topics.map((t, i) => (
-            <TopicCard
-              key={t.slug}
-              branchSlug={branch.slug}
-              topic={t}
-              tintIndex={i}
-              tintTotal={branch.topics.length}
-            />
-          ))}
-        </div>
+        <section className={`${PAGE_SHELL} mt-2 md:mt-4`}>
+          <div className={clsx(surface.shell, "p-2 md:p-4")}>
+            <TopicTray branchSlug={branch.slug} topics={branch.topics} />
+          </div>
+        </section>
       </main>
     );
   }
@@ -103,7 +117,7 @@ export default async function BranchPage({
   }));
 
   return (
-    <main className={`${WIDE_CONTAINER} py-12 md:py-20`}>
+    <main className="pb-6 md:pb-10">
       <JsonLd data={collectionJsonLd} />
       <BranchHero branch={branch} />
       <ModuleChips modules={chipModules} />
@@ -113,22 +127,18 @@ export default async function BranchPage({
           <section
             key={mod.slug}
             id={`module-${mod.slug}`}
-            className="mt-16 scroll-mt-[calc(var(--nav-h)+4rem)]"
+            // Clears the nav, the sticky chip bar under it, and a little air.
+            className={`${PAGE_SHELL} mt-2 scroll-mt-[calc(var(--nav-h)+4.5rem)] md:mt-4`}
           >
-            <h2 className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-fg-3)]">
-              {tMeta("moduleHeading", {
-                index: mod.index,
-                title: moduleTitle,
-              })}
-            </h2>
-            <div className="grid grid-cols-1 gap-0 md:grid-cols-2 lg:grid-cols-3 [&>*]:-mt-px [&>*]:-ms-px">
-              {moduleTops.map((t) => (
-                <TopicCard
-                  key={t.slug}
-                  branchSlug={branch.slug}
-                  topic={t}
-                />
-              ))}
+            <div className={clsx(surface.shell, "p-2 md:p-4")}>
+              <header className="px-4 pt-7 pb-5 md:px-8 md:pt-10 md:pb-7">
+                <div className={SECTION_TAG}>§ {String(mod.index).padStart(2, "0")}</div>
+                {/* SECTION_TITLE's colour and rhythm, one step smaller. */}
+                <h2 className="mt-4 text-2xl uppercase leading-[1.1] tracking-tight text-[var(--color-fg-0)] md:text-3xl xl:text-4xl">
+                  {moduleTitle}
+                </h2>
+              </header>
+              <TopicTray branchSlug={branch.slug} topics={moduleTops} />
             </div>
           </section>
         );

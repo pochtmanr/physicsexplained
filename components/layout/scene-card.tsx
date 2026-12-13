@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useTranslations } from "next-intl";
 import { BookOpenText, Maximize2 } from "lucide-react";
-import frame from "@/components/layout/corner-frame.module.css";
+import surface from "@/components/sections/surface.module.css";
 import { FigurePopup } from "@/components/layout/figure-popup";
 import { Reveal } from "@/components/layout/reveal";
 import { FigureLinkProvider } from "@/components/physics/_shared/figure-link";
@@ -44,7 +44,8 @@ const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /**
- * Frame around a figure, with an expand-to-full-view button.
+ * Frame around a figure: a rounded card with the caption and buttons on top
+ * and the scene in a sunken well, with an expand-to-full-view button.
  *
  * The scene always stays at one place in the React tree, inside the host
  * `<div>` below. Opening the full view moves that DOM node into the popup;
@@ -131,20 +132,22 @@ export function SceneCard({
   return (
     // The hover link between figure and guide exists only where both show.
     <FigureLinkProvider enabled={expanded && hasGuide}>
-    <figure className={clsx("relative my-16 mx-auto", className)}>
-      {/* The caption row also reserves room for the expand button, so the
-          button never sits on top of the figure itself. */}
+    <figure
+      className={clsx(surface.card, "relative mx-auto my-10 p-1.5 md:my-12 md:p-2", className)}
+    >
+      {/* The caption row also reserves room for the buttons, so they never
+          sit on top of the figure itself. */}
       {caption ? (
         <figcaption
           className={clsx(
-            "mb-3 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]",
-            expandable && (hasGuide ? "pe-32" : "pe-8"),
+            "mb-1.5 flex min-h-8 items-center ps-2.5 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)] md:mb-2",
+            expandable && (hasGuide ? "pe-36" : "pe-11"),
           )}
         >
           {caption}
         </figcaption>
       ) : (
-        expandable && <div className="mb-3 h-4" aria-hidden="true" />
+        expandable && <div className="mb-1.5 h-8 md:mb-2" aria-hidden="true" />
       )}
       {hasGuide && (
         <button
@@ -154,7 +157,7 @@ export function SceneCard({
           title={tGuide("open")}
           // Labelled, unlike the expand icon: this is the way into the
           // explanation, and a bare book glyph reads as decoration.
-          className="absolute end-10 top-0 -mt-1.5 inline-flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--color-fg-4)] px-2 py-1 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-1)] outline-none transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:border-[var(--color-cyan-dim)] hover:text-[var(--color-fg-0)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 motion-reduce:transition-none"
+          className="absolute end-11 top-1.5 inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] px-3 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-1)] outline-none transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:border-[var(--color-cyan-dim)] hover:text-[var(--color-fg-0)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 motion-reduce:transition-none md:end-12 md:top-2"
         >
           <BookOpenText size={14} strokeWidth={1.6} aria-hidden="true" />
           {tGuide("title")}
@@ -167,16 +170,14 @@ export function SceneCard({
           onClick={(e) => open(false, e.currentTarget)}
           aria-label={t("expand")}
           title={t("expand")}
-          className="absolute end-0 top-0 -m-2 p-2 text-[var(--color-fg-2)] transition-colors hover:text-[var(--color-fg-0)]"
+          className="absolute end-1.5 top-1.5 inline-flex size-8 items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] text-[var(--color-fg-2)] outline-none transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] hover:border-[var(--color-cyan)] hover:text-[var(--color-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 motion-reduce:transition-none md:end-2 md:top-2"
         >
-          <Maximize2 size={16} strokeWidth={1.5} aria-hidden="true" />
+          <Maximize2 size={14} strokeWidth={1.6} aria-hidden="true" />
         </button>
       )}
-      <Reveal className={`${frame.frame} bg-[var(--color-bg-1)]`}>
-        <span className={`${frame.corner} ${frame.tl}`} aria-hidden="true" />
-        <span className={`${frame.corner} ${frame.tr}`} aria-hidden="true" />
-        <span className={`${frame.corner} ${frame.bl}`} aria-hidden="true" />
-        <span className={`${frame.corner} ${frame.br}`} aria-hidden="true" />
+      {/* The figure's well. Its fill is the scene background, so canvases
+          that paint their own background sit in it without a seam. */}
+      <Reveal className="relative overflow-hidden rounded-[calc(var(--radius-tile)-4px)] border border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] bg-[var(--color-bg-1)]">
         <div className="overflow-x-auto [-webkit-overflow-scrolling:touch] [scrollbar-width:thin]">
           <div ref={homeRef} className="mx-auto">
             {/* `m-auto` centres the host in the popup's flex slot; inline it

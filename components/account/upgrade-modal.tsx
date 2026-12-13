@@ -1,7 +1,12 @@
 "use client";
 import { useState } from "react";
 import { useParams } from "next/navigation";
+import clsx from "clsx";
 import { PlanCards } from "./plan-cards";
+import { ErrorTile } from "./account-ui";
+import { Dialog } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import surface from "@/components/sections/surface.module.css";
 import { openRevolutCheckout } from "@/lib/billing/revolut-client";
 import type { PlanId } from "@/lib/billing/plans";
 
@@ -54,40 +59,29 @@ export function UpgradeModal({ open, onClose, reason, currentPlan }: Props) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-bg-0)]/70 backdrop-blur-sm"
-      onClick={onClose}
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title={TITLES[reason]}
+      description={
+        reason === "past_due"
+          ? "Update your payment to resume where you left off."
+          : "Pick a plan to keep going."
+      }
+      size="lg"
+      tone={reason === "past_due" ? "danger" : "default"}
+      footer={
+        <Button variant="ghost" size="sm" onClick={onClose}>
+          Not now
+        </Button>
+      }
     >
-      <div
-        className="w-full max-w-xl border border-[var(--color-fg-4)] bg-[var(--color-bg-1)] p-6"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-cyan-dim)]">
-          {TITLES[reason]}
-        </div>
-        <p className="mt-3 text-sm text-[var(--color-fg-1)]">
-          {reason === "past_due"
-            ? "Update your payment to resume where you left off."
-            : "Pick a plan to keep going."}
-        </p>
-        <div className="mt-5">
+      <div className="space-y-3">
+        <div className={clsx(surface.tray, "p-2 md:p-3")}>
           <PlanCards currentPlan={currentPlan} onSelect={checkout} busy={busy} hideFree />
         </div>
-        {err && (
-          <div className="mt-4 font-mono text-xs uppercase tracking-wider text-[var(--color-magenta)]">
-            {err}
-          </div>
-        )}
-        <div className="mt-5 text-right">
-          <button
-            type="button"
-            onClick={onClose}
-            className="font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)] hover:text-[var(--color-fg-0)]"
-          >
-            Not now
-          </button>
-        </div>
+        {err && <ErrorTile>{err}</ErrorTile>}
       </div>
-    </div>
+    </Dialog>
   );
 }

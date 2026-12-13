@@ -3,7 +3,11 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MoreHorizontal, Pencil, Star, Trash2 } from "lucide-react";
+import clsx from "clsx";
 import { Button } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
+import { CONTROL } from "@/components/ui/field";
+import navStyles from "@/components/layout/nav.module.css";
 
 interface Conv {
   id: string;
@@ -94,14 +98,17 @@ export function ConversationRow({ conv, locale, active }: Props) {
   return (
     <div
       ref={containerRef}
-      className={`group relative border-s-2 transition-colors ${
+      className={clsx(
+        "group relative rounded-[var(--radius-tile)] border",
+        "transition-[border-color,background-color] duration-[var(--duration-fast)] ease-out",
         active
-          ? "border-[var(--color-cyan)] bg-[var(--color-fg-4)]/15"
-          : "border-transparent hover:border-[var(--color-fg-4)] hover:bg-[var(--color-fg-4)]/10"
-      }`}
+          ? "border-[var(--color-cyan)] bg-[color-mix(in_srgb,var(--color-cyan)_var(--toggle-active-tint,14%),transparent)]"
+          : "border-transparent hover:border-[color-mix(in_srgb,var(--color-fg-4)_80%,transparent)] hover:bg-[var(--color-surface-3)]",
+        menuOpen && !active && "border-[color-mix(in_srgb,var(--color-fg-4)_80%,transparent)] bg-[var(--color-surface-3)]",
+      )}
     >
       {renaming ? (
-        <div className="ps-9 pe-3 py-2">
+        <div className="px-3 py-2">
           <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
             {formatRelative(conv.updated_at)}
           </div>
@@ -116,18 +123,24 @@ export function ConversationRow({ conv, locale, active }: Props) {
               else if (e.key === "Escape") { e.preventDefault(); setRenaming(false); }
             }}
             maxLength={120}
-            className="mt-1 w-full bg-transparent text-sm text-[var(--color-fg-0)] border border-[var(--color-cyan-dim)] px-1.5 py-0.5 outline-none"
+            className={clsx(CONTROL, "mt-1 !px-2.5 !py-1 text-sm")}
           />
         </div>
       ) : (
         <Link
           href={`/${locale}/ask/${conv.id}`}
-          className="block ps-9 pe-3 py-2"
+          aria-current={active ? "page" : undefined}
+          className="block rounded-[inherit] ps-3 pe-10 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
         >
           <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
             {formatRelative(conv.updated_at)}
           </div>
-          <div className={`mt-0.5 flex items-center gap-1.5 text-[13px] truncate ${active ? "text-[var(--color-fg-0)]" : "text-[var(--color-fg-1)]"}`}>
+          <div
+            className={clsx(
+              "mt-0.5 flex items-center gap-1.5 text-[13px] truncate",
+              active ? "text-[var(--color-fg-0)]" : "text-[var(--color-fg-1)]",
+            )}
+          >
             {conv.starred && (
               <Star size={11} strokeWidth={1.5} className="shrink-0 fill-[var(--color-cyan)] text-[var(--color-cyan)]" />
             )}
@@ -138,82 +151,82 @@ export function ConversationRow({ conv, locale, active }: Props) {
 
       {!renaming && (
         <Button
-          variant="ghost"
+          variant="icon"
           size="icon"
           aria-label="Conversation actions"
+          aria-haspopup="menu"
+          aria-expanded={menuOpen}
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); setMenuOpen((v) => !v); }}
-          className={`absolute start-2 top-[11px] !h-6 !w-6 transition-opacity ${
-            menuOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus:opacity-100"
-          }`}
+          className={clsx(
+            "absolute end-1.5 top-3 !h-7 !w-7",
+            menuOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100",
+          )}
         >
-          <MoreHorizontal size={14} strokeWidth={1.5} />
+          <MoreHorizontal size={14} strokeWidth={1.5} aria-hidden="true" />
         </Button>
       )}
 
       {menuOpen && (
         <div
           role="menu"
-          className="absolute start-2 top-8 z-20 w-40 border border-[var(--color-fg-4)] bg-[var(--color-bg-0)] shadow-lg py-1 font-mono text-xs uppercase tracking-wider"
+          className={clsx(navStyles.popover, "!top-[calc(100%+0.25rem)] !z-20 !min-w-[11rem]")}
         >
           <button
             type="button"
             role="menuitem"
             onClick={() => { setMenuOpen(false); setRenaming(true); }}
-            className="flex items-center gap-2 w-full px-3 py-2 text-start text-[var(--color-fg-1)] hover:bg-[var(--color-fg-4)]/20"
+            className={navStyles.row}
           >
-            <Pencil size={12} strokeWidth={1.5} /> Rename
+            <Pencil size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
+            <span className={navStyles.rowTitle}>Rename</span>
           </button>
           <button
             type="button"
             role="menuitem"
             onClick={toggleStar}
-            className="flex items-center gap-2 w-full px-3 py-2 text-start text-[var(--color-fg-1)] hover:bg-[var(--color-fg-4)]/20"
+            className={navStyles.row}
           >
             <Star
-              size={12}
+              size={13}
               strokeWidth={1.5}
-              className={conv.starred ? "fill-[var(--color-cyan)] text-[var(--color-cyan)]" : ""}
+              aria-hidden="true"
+              className={clsx("shrink-0", conv.starred && "fill-[var(--color-cyan)] text-[var(--color-cyan)]")}
             />
-            {conv.starred ? "Unstar" : "Star"}
+            <span className={navStyles.rowTitle}>{conv.starred ? "Unstar" : "Star"}</span>
           </button>
           <button
             type="button"
             role="menuitem"
             onClick={() => { setConfirmDelete(true); setMenuOpen(false); }}
-            className="flex items-center gap-2 w-full px-3 py-2 text-start text-[var(--color-magenta)] hover:bg-[var(--color-magenta)]/10"
+            className={clsx(
+              navStyles.row,
+              "!text-[var(--color-magenta)] hover:!border-[color-mix(in_srgb,var(--color-magenta)_40%,transparent)] hover:!bg-[color-mix(in_srgb,var(--color-magenta)_10%,transparent)]",
+            )}
           >
-            <Trash2 size={12} strokeWidth={1.5} /> Delete
+            <Trash2 size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
+            <span className={navStyles.rowTitle}>Delete</span>
           </button>
         </div>
       )}
 
-      {confirmDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog">
-          <div className="absolute inset-0 bg-[var(--color-bg-0)]/70 backdrop-blur-sm" onClick={() => setConfirmDelete(false)} />
-          <div className="relative w-full max-w-sm border border-[var(--color-fg-4)] bg-[var(--color-bg-1)] p-5">
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-magenta)]">Delete chat</div>
-            <p className="mt-3 text-sm text-[var(--color-fg-1)]">
-              Permanently delete “{conv.title ?? "Untitled"}”? This cannot be undone.
-            </p>
-            <div className="mt-5 flex justify-end gap-2">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => setConfirmDelete(false)}
-              >
-                Cancel
-              </Button>
-              <Button
-                variant="danger-solid"
-                size="sm"
-                onClick={remove}
-              >
-                Delete
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <Dialog
+        open={confirmDelete}
+        onClose={() => setConfirmDelete(false)}
+        tone="danger"
+        size="sm"
+        title="Delete chat"
+        description={<>Permanently delete “{conv.title ?? "Untitled"}”? This cannot be undone.</>}
+        footer={
+          <>
+            <Button variant="secondary" size="sm" onClick={() => setConfirmDelete(false)}>
+              Cancel
+            </Button>
+            <Button variant="danger-solid" size="sm" onClick={remove}>
+              Delete
+            </Button>
+          </>
+        }
+      />
     </div>
   );
 }

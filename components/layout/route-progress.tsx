@@ -3,14 +3,14 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Logo } from "./logo";
+import styles from "./route-progress.module.css";
 
 const SHOW_DELAY_MS = 120;
 const SAFETY_TIMEOUT_MS = 15_000;
 
 /**
- * Global navigation progress pill. Renders a small spinning logo + label in the
- * bottom-right corner while a client navigation is in flight. Click-capture
+ * Global navigation progress bar. Renders a glowing cyan beam across the top
+ * edge (see route-progress.module.css) while a client navigation is in flight. Click-capture
  * detects same-origin anchor navigations; pathname change clears the state.
  * Query-only changes on the same pathname are ignored (and fall through to the
  * safety timeout) to avoid pulling useSearchParams into the layout — that would
@@ -102,14 +102,9 @@ export function RouteProgress() {
   if (!visible) return null;
 
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      aria-label={t("loading")}
-      className="pointer-events-none fixed end-[max(1rem,env(safe-area-inset-right),env(safe-area-inset-left))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-[60] inline-flex items-center gap-2 border border-[var(--color-fg-4)] bg-[var(--color-bg-0)]/95 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-fg-2)] shadow-[0_8px_24px_-12px_var(--color-glow)] backdrop-blur"
-    >
-      <Logo className="h-3.5 w-3.5 motion-safe:animate-[page-loader-spin_1.2s_linear_infinite]" />
-      <span>{t("loading")}</span>
+    <div role="status" aria-live="polite">
+      <span className="sr-only">{t("loading")}</span>
+      <div className={styles.bar} aria-hidden="true" />
     </div>
   );
 }

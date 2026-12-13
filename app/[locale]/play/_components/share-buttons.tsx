@@ -60,31 +60,41 @@ export function ShareButtons({ shareTitle, sceneId, aiPromptKey }: Props) {
   }
 
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex shrink-0 items-center gap-1">
       <Button
         variant="ghost"
         size="icon"
         onClick={copyLink}
-        aria-label={t("copyLink")}
+        aria-label={copied ? t("copied") : t("copyLink")}
+        title={t("copyLink")}
       >
-        {copied ? <Check size={14} /> : <Link2 size={14} />}
+        {copied ? (
+          <Check size={14} aria-hidden="true" className="text-[var(--color-mint)]" />
+        ) : (
+          <Link2 size={14} aria-hidden="true" />
+        )}
       </Button>
       <a
         href={tweetUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t("tweet")}
+        title={t("tweet")}
         className={buttonVariants({ variant: "ghost", size: "icon", className: "nav-link" })}
       >
-        <XIcon size={14} />
+        <XIcon size={14} aria-hidden="true" />
       </a>
       <a
         href={askUrl}
         aria-label={t("explain")}
-        className={buttonVariants({ variant: "primary", size: "sm", className: "nav-link" })}
+        className={buttonVariants({
+          variant: "ghost",
+          size: "sm",
+          className: "nav-link max-sm:w-8 max-sm:px-0",
+        })}
       >
-        <Sparkles size={14} />
-        <span>{t("explain")}</span>
+        <Sparkles size={14} aria-hidden="true" className="text-[var(--color-cyan)]" />
+        <span className="max-sm:sr-only">{t("explain")}</span>
       </a>
     </div>
   );

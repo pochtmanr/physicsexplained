@@ -3,11 +3,13 @@
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { useTranslations } from "next-intl";
+import clsx from "clsx";
 import {
   signupForBranchUpdates,
   type SignupResult,
 } from "@/app/actions/email-signup";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/field";
 import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 
 interface EmailSignupProps {
@@ -19,7 +21,7 @@ function SubmitButton() {
   const t = useTranslations("home.emailSignup");
   const { pending } = useFormStatus();
   return (
-    <Button variant="secondary" size="cta-row" type="submit" disabled={pending}>
+    <Button variant="secondary" size="cta" type="submit" disabled={pending}>
       {pending ? t("submitting") : t("submit")}
     </Button>
   );
@@ -33,8 +35,8 @@ export function EmailSignup({ branchSlug, className }: EmailSignupProps) {
   );
 
   return (
-    <div className={`max-w-md ${className ?? ""}`}>
-      <div className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-cyan-dim)]">
+    <div className={clsx("max-w-md", className)}>
+      <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
         {t("eyebrow")}
       </div>
       <p className="mt-3 text-sm text-[var(--color-fg-1)]">{t("body")}</p>
@@ -47,15 +49,17 @@ export function EmailSignup({ branchSlug, className }: EmailSignupProps) {
           tabIndex={-1}
           autoComplete="off"
           aria-hidden="true"
-          className="absolute left-[-9999px] h-0 w-0 opacity-0"
+          className="absolute start-[-9999px] h-0 w-0 opacity-0"
         />
         <div className="flex flex-col gap-3 md:flex-row">
-          <input
+          <Input
             type="email"
             name="email"
             required
+            autoComplete="email"
+            aria-label={t("placeholder")}
             placeholder={t("placeholder")}
-            className="flex-1 min-w-0 bg-[var(--color-bg-1)] border border-[var(--color-fg-4)] px-4 py-2.5 md:py-0 md:h-8 font-mono text-sm text-[var(--color-fg-0)] placeholder:text-[var(--color-fg-3)] focus:outline-none focus:border-[var(--color-cyan)] focus:ring-2 focus:ring-[var(--color-cyan)]/30"
+            className="min-w-0 flex-1"
           />
           <SubmitButton />
         </div>
@@ -63,11 +67,11 @@ export function EmailSignup({ branchSlug, className }: EmailSignupProps) {
       </form>
       {state && (
         <div
-          className={`mt-4 font-mono text-xs uppercase tracking-wider ${
-            state.ok
-              ? "text-[var(--color-mint)]"
-              : "text-[var(--color-magenta)]"
-          }`}
+          role="status"
+          className={clsx(
+            "mt-4 font-mono text-xs uppercase tracking-wider",
+            state.ok ? "text-[var(--color-mint)]" : "text-[var(--color-magenta)]",
+          )}
         >
           {state.message}
         </div>

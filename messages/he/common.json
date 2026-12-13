@@ -30,6 +30,7 @@
     "signingOut": "יוצאים…"
   },
   "loading": "טוען…",
+  "loadingLabel": "טוען",
   "footer": {
     "branches": "ענפים",
     "physicists": "פיזיקאים",
@@ -93,6 +94,21 @@
     "switchToDark": "מעבר למצב כהה"
   },
   "pages": {
+    "notFound": {
+      "eyebrow": "שגיאה · 404",
+      "title": "מטוטלת בלי נקודת תלייה.",
+      "intro": "לעמוד הזה חסרה נקודת העיגון שלו. אין סביב מה להתנדנד. ייתכן שהוא הועבר, או שיש טעות בקישור.",
+      "home": "חזרה לראשית",
+      "branches": "לעיון בענפים"
+    },
+    "error": {
+      "eyebrow": "שגיאה · 500",
+      "title": "הסימולציה התבדרה.",
+      "intro": "משהו השתבש בטעינת העמוד. נסו שוב, ואם זה ממשיך לקרות, ספרו לנו.",
+      "retry": "לנסות שוב",
+      "home": "חזרה לראשית",
+      "digest": "מזהה: {digest}"
+    },
     "dictionary": {
       "eyebrow": "§ מילון",
       "title": "אוצר המילים",
@@ -121,9 +137,27 @@
       "sectionHistory": "היסטוריה",
       "interactive": "אינטראקטיבי: {term}",
       "illustrationAlt": "איור של {term}",
-      "backLink": "מילון →"
+      "backLink": "מילון →",
+      "backToDictionary": "חזרה למילון"
+    },
+    "branches": {
+      "eyebrow": "§ ענפים",
+      "title": "כל ענפי הפיזיקה",
+      "intro": "מתפוחים נופלים ועד חורים שחורים. פתחו ענף כדי לקרוא אותו פרק אחר פרק, או קפצו ישר לכל נושא למטה.",
+      "stats": "{live} פעילים · {soon} בדרך · {topics} נושאים",
+      "catalogueTag": "{eyebrow} · כל הנושאים",
+      "moduleTopics": "{count, plural, one {נושא אחד} other {# נושאים}}",
+      "topicSoon": "בקרוב"
+    },
+    "equations": {
+      "eyebrow": "§ עיון",
+      "title": "משוואות",
+      "subtitle": "כל משוואה: מה היא פותרת ומתי להשתמש בה.",
+      "description": "כל המשוואות באתר: מה כל אחת פותרת, מתי להשתמש בה ואילו טעויות כדאי להימנע מהן.",
+      "stats": "{count, plural, one {משוואה אחת} other {# משוואות}}"
     },
     "physicists": {
+      "centuriesNav": "מאות",
       "eyebrow": "§ פיזיקאים",
       "eyebrowSingular": "פיזיקאי",
       "title": "האנשים",

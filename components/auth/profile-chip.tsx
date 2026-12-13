@@ -17,17 +17,17 @@ export function ProfileChip({ user, planLabel, percentUsed, collapsed = false }:
     <button
       type="button"
       onClick={() => openDrawer("profile")}
-      className={`flex w-full items-center gap-3 border-t border-[var(--color-fg-4)] py-3 hover:bg-[var(--color-fg-4)]/10 ${
-        collapsed ? "justify-center px-2" : "px-3 text-left"
+      className={`flex w-full items-center gap-3 rounded-[var(--radius-tile)] py-2.5 transition-colors duration-[var(--duration-fast)] hover:bg-[color-mix(in_srgb,var(--color-fg-4)_35%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] ${
+        collapsed ? "justify-center px-2" : "px-3 text-start"
       }`}
       aria-label="Open account"
       title={collapsed ? display : undefined}
     >
       {user.avatarUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={user.avatarUrl} alt="" width={28} height={28} className="rounded-full border border-[var(--color-fg-4)]" />
+        <img src={user.avatarUrl} alt="" width={28} height={28} className="shrink-0 rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)]" />
       ) : (
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-fg-4)]/20 font-mono text-xs text-[var(--color-fg-1)]">
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] font-mono text-xs text-[var(--color-fg-1)]">
           {initial}
         </div>
       )}

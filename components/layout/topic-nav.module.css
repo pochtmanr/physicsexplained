@@ -1,0 +1,121 @@
+/* Previous / next topic: two cards at the end of an article, each with the
+   round bordered arrow of the branch cards and "See all" tiles. */
+.card {
+  display: flex;
+  min-height: 5.5rem;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.875rem;
+  padding-inline: 1.25rem 1rem;
+  color: var(--color-cyan-dim);
+}
+
+.next {
+  justify-content: space-between;
+}
+
+/* Previous: arrow first, text after it, the whole card reads from the start. */
+.prev {
+  padding-inline: 1rem 1.25rem;
+}
+
+.text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.next .text {
+  align-items: flex-end;
+  text-align: end;
+}
+
+.label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-fg-3);
+}
+
+.title {
+  font-size: 1rem;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--color-fg-0);
+  transition: color 240ms ease-out;
+}
+
+.card:hover .title,
+.card:focus-visible .title {
+  color: currentColor;
+}
+
+.arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--color-fg-2);
+  transition:
+    transform 240ms ease-out,
+    color 240ms ease-out,
+    border-color 240ms ease-out,
+    background-color 240ms ease-out;
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  border-color: currentColor;
+  color: currentColor;
+  background: color-mix(in srgb, currentColor 12%, var(--color-surface-2));
+}
+
+.next:hover .arrow,
+.next:focus-visible .arrow {
+  transform: rotate(-45deg);
+}
+
+.prev:hover .arrow,
+.prev:focus-visible .arrow {
+  transform: rotate(45deg);
+}
+
+:global([dir="rtl"]) .arrow {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .next:hover .arrow,
+:global([dir="rtl"]) .next:focus-visible .arrow {
+  transform: scaleX(-1) rotate(-45deg);
+}
+
+:global([dir="rtl"]) .prev:hover .arrow,
+:global([dir="rtl"]) .prev:focus-visible .arrow {
+  transform: scaleX(-1) rotate(45deg);
+}
+
+@media (min-width: 48rem) {
+  .card {
+    min-height: 6.5rem;
+  }
+  .title {
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .title {
+    transition: none;
+  }
+}
