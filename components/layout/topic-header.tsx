@@ -44,16 +44,13 @@ export function TopicHeader({
   wideMedia = false,
   className,
 }: TopicHeaderProps) {
-  const text = (
-    <>
-      {/* The bookmark shows only on pages that can be saved (it reads the path). */}
-      <div className="flex items-start justify-between gap-3">
-        <div className={SECTION_TAG}>{eyebrow}</div>
-        <SaveButton variant="labelled" className="-my-1.5" />
-      </div>
+  // Shows only on pages that can be saved (it reads the path).
+  const save = <SaveButton variant="labelled" />;
+  const heading = (
+    <div>
       <h1
         className={clsx(
-          "mt-4 max-w-[24ch] uppercase leading-[1.06] tracking-tight text-[var(--color-fg-0)] break-words",
+          "max-w-[24ch] uppercase leading-[1.06] tracking-tight text-[var(--color-fg-0)] break-words",
           media ? mediaTitleSize(title) : "text-4xl md:text-6xl xl:text-7xl",
         )}
       >
@@ -64,7 +61,7 @@ export function TopicHeader({
           {subtitle}
         </p>
       ) : null}
-    </>
+    </div>
   );
 
   return (
@@ -91,12 +88,28 @@ export function TopicHeader({
               : "md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]",
           )}
         >
-          <div className="min-w-0 self-center px-3 pt-5 pb-7 md:px-6 md:py-10 xl:px-8">{text}</div>
+          {/* Beside the picture the text starts at its top edge and the
+              bookmark sits at its foot, however tall the picture is. */}
+          <div className="flex min-w-0 flex-col items-start justify-between gap-6 px-3 pt-4 pb-3 md:gap-10 md:px-5 md:pt-5 md:pb-4 xl:px-6 xl:pt-6 xl:pb-5">
+            <div className="flex w-full min-w-0 flex-col gap-4">
+              <div className={SECTION_TAG}>{eyebrow}</div>
+              {heading}
+            </div>
+            {save}
+          </div>
           {/* After the title in reading order, above it on a phone. */}
           <div className="order-first min-w-0 md:order-none">{media}</div>
         </div>
       ) : (
-        <div className="relative">{text}</div>
+        <div className="relative flex flex-col gap-4">
+          {/* The eyebrow is as tall as the button, so both share a centre line
+              and the button stays level with the first line if it wraps. */}
+          <div className="flex items-start justify-between gap-4">
+            <div className={clsx(SECTION_TAG, "min-w-0 py-[calc((2rem_-_1lh)/2)]")}>{eyebrow}</div>
+            {save}
+          </div>
+          {heading}
+        </div>
       )}
     </header>
   );

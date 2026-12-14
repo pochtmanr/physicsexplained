@@ -13,7 +13,7 @@ describe("TopicHeader", () => {
     const header = container.querySelector("header")!;
     expect(header.className).toContain("md:px-8 md:py-14");
     expect(screen.getByRole("heading").className).toBe(
-      "mt-4 max-w-[24ch] uppercase leading-[1.06] tracking-tight text-[var(--color-fg-0)] break-words text-4xl md:text-6xl xl:text-7xl",
+      "max-w-[24ch] uppercase leading-[1.06] tracking-tight text-[var(--color-fg-0)] break-words text-4xl md:text-6xl xl:text-7xl",
     );
   });
 

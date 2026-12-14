@@ -9,8 +9,9 @@ const RATIO = 0.42;
 const MAX_HEIGHT = 260;
 
 /**
- * A single emission line at a rest wavelength of 656.3 nm (H-alpha). Slider
- * controls the source velocity v/c. Positive v = receding = redshift.
+ * One dark line in a continuous spectrum, at a rest wavelength of 656.3 nm
+ * (H-alpha in air). Slider controls the source velocity v/c. Positive v =
+ * receding = redshift.
  *
  * Spectrum strip covers 400–750 nm (the visible range). The line shifts and
  * the strip colour underneath it tells you where it landed.
@@ -70,7 +71,7 @@ export function RedshiftScene() {
 
       const marginL = 40;
       const marginR = 16;
-      const stripTop = 44;
+      const stripTop = 56;
       const stripH = 52;
       const stripW = width - marginL - marginR;
 
@@ -180,7 +181,7 @@ export function RedshiftScene() {
       <canvas ref={canvasRef} style={{ width, height }} className="block" />
       <div className="mt-2 flex items-center gap-3 px-2">
         <label className="text-sm text-[var(--color-fg-3)]">
-          Source velocity (\u03B2)
+          Source velocity (β)
         </label>
         <input
           type="range"

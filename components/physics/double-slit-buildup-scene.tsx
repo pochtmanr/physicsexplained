@@ -1,679 +1,289 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
-import { huygensSum, doubleSlitFringeSpacing } from "@/lib/physics/electromagnetism/diffraction";
+import { useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-
-const RATIO = 0.6;
-const MAX_HEIGHT = 560;
-
-const AMBER = "rgba(255, 180, 80,";
-const CYAN = "rgba(120, 220, 240,";
-const LILAC = "rgba(200, 160, 255,";
-const MAGENTA = "rgba(255, 100, 200,";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  hexToRgba,
+  niceTicks,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useScenePlayback,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import {
+  SLIT_FIGURE_SIZE,
+  drawAxes,
+  drawProbe,
+  drawSlits,
+  drawStrip,
+  drawStripFrame,
+  lightColor,
+  slitLayout,
+  traceCurve,
+  wallHit,
+} from "@/components/physics/slit-figure";
+import {
+  PHOTONS,
+  RUN_SECONDS,
+  binShares,
+  fringeSpacing,
+  landingPoints,
+  photonsLanded,
+  seededRandom,
+  twoSlits,
+  twoSlitsPathKnown,
+} from "@/lib/physics/double-slit";
 
 type Mode = "particle" | "wave";
 
+/** Width of each slit, mm: narrow, so the fringes keep nearly the same height. */
+const SLIT = 0.02;
+/** Half of the screen shown, mm. */
+const HALF = 8;
+const BINS = 160;
+/** Top of the wave graph, in units of one slit's peak. */
+const WAVE_TOP = 4.4;
+
 /**
- * FIG.49 — THE MONEY SHOT.
- *
- * Young 1801, redone at 60 Hz. A single coherent source illuminates two
- * narrow slits separated by `d`; the light lands on a screen a distance
- * `L` away. The scene runs in two reveal modes:
- *
- *   - particle-view: a stream of photons is accumulated dot-by-dot at
- *     screen positions SAMPLED from the Huygens-Fresnel intensity pattern
- *     as a probability density. Every photon hits ONE spot. But the
- *     ensemble histogram builds up the wave-interference fringe pattern.
- *     This is the classical-to-quantum emotional apex of the topic.
- *
- *   - wave-view: the continuous intensity I(y) from huygensSum is drawn
- *     as a filled curve on the screen — the "classical" reveal.
- *
- * Sliders: slit separation d, wavelength λ, screen distance L, play speed.
- * The analytical fringe spacing Δy = λL/d is pinned to the readout so the
- * reader can check that fringe pitch matches the formula live.
+ * FIG.49: the fringes, as a steady wave pattern or built from single photons.
+ * Every photon keeps one random number for the whole run and lands where that
+ * share of the light lies below it, so the picture is a function of time and
+ * the sliders. With the path recorded the two slits add without fringes.
  */
 export function DoubleSlitBuildupScene() {
+  const t = useTranslations("scenes.doubleSlitBuildup");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, SLIT_FIGURE_SIZE);
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
 
-  const [size, setSize] = useState({ width: 880, height: 520 });
-  // Physical units throughout: mm for lengths, nm for wavelength
-  const [slitSepMm, setSlitSepMm] = useState(0.25);     // d
-  const [wavelengthNm, setWavelengthNm] = useState(550); // λ
-  const [screenDistMm, setScreenDistMm] = useState(500); // L
   const [mode, setMode] = useState<Mode>("particle");
-  const [playSpeed, setPlaySpeed] = useState(1.0);       // 0.1 – 8.0 ×
-  const [paused, setPaused] = useState(false);
+  const [recorded, setRecorded] = useState(false);
+  const [d, setD] = useState(0.25); // mm
+  const [nm, setNm] = useState(550);
+  const [distance, setDistance] = useState(500); // mm
 
-  // Resize observer — make the canvas fluid.
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-      }
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+  const spacing = fringeSpacing(d, nm, distance);
+  const intensity = (y: number) =>
+    recorded ? twoSlitsPathKnown(y, SLIT, nm, distance) : twoSlits(y, d, SLIT, nm, distance);
 
-  // Recompute the intensity curve (and CDF for sampling) when physical
-  // sliders change. 1024 bins is plenty for smooth sampling.
-  const BINS = 1024;
-  const SCREEN_HALF_WIDTH_MM = 10; // total visible screen 20 mm wide
-  const { intensity, cdf } = useMemo(() => {
-    const lambdaMm = wavelengthNm * 1e-6;
-    const I = huygensSum({
-      slitPositions: [-slitSepMm / 2, +slitSepMm / 2],
-      // Narrow slits — the single-slit envelope is broad and flat across
-      // the screen. Set slitWidth small compared to d.
-      slitWidth: Math.max(0.005, slitSepMm * 0.08),
-      wavelengthMm: lambdaMm,
-      distanceToScreen: screenDistMm,
-      screenHalfWidth: SCREEN_HALF_WIDTH_MM,
-      bins: BINS,
-    });
-    // Build a CDF so we can sample photon landing positions by inverse
-    // transform on [0, 1). Accumulate I into a non-normalised cdf then
-    // normalise the tail.
-    const c = new Float64Array(BINS);
-    let running = 0;
-    for (let i = 0; i < BINS; i += 1) {
-      running += I[i];
-      c[i] = running;
-    }
-    const total = c[BINS - 1] || 1;
-    for (let i = 0; i < BINS; i += 1) c[i] /= total;
-    return { intensity: I, cdf: c };
-  }, [slitSepMm, wavelengthNm, screenDistMm]);
-
-  // Photon histogram — SAMPLED from the intensity CDF. Reset whenever the
-  // sliders change (so each reveal builds cleanly from zero).
-  const HISTOGRAM_BINS = 240;
-  const histogramRef = useRef<Uint32Array>(new Uint32Array(HISTOGRAM_BINS));
-  const photonCountRef = useRef(0);
-  const photonsRef = useRef<{ x: number; y: number; bornAt: number }[]>([]);
-  const dotsCapRef = useRef(2400); // how many dots are drawn ghosted; older ones fade
-  useEffect(() => {
-    histogramRef.current = new Uint32Array(HISTOGRAM_BINS);
-    photonCountRef.current = 0;
-    photonsRef.current = [];
-  }, [slitSepMm, wavelengthNm, screenDistMm, mode]);
-
-  // Animation loop — at each frame, launch a batch of photons proportional
-  // to playSpeed × dt. Each photon's screen position is sampled by
-  // inverse-CDF lookup.
-  const frameStateRef = useRef({
-    slitSepMm,
-    wavelengthNm,
-    screenDistMm,
-    mode,
-    playSpeed,
-    paused,
-  });
-  useEffect(() => {
-    frameStateRef.current = {
-      slitSepMm,
-      wavelengthNm,
-      screenDistMm,
-      mode,
-      playSpeed,
-      paused,
+  const photons = useMemo(() => {
+    const across = seededRandom(1909);
+    const along = seededRandom(1801);
+    return {
+      across: Float32Array.from({ length: PHOTONS }, across),
+      along: Float32Array.from({ length: PHOTONS }, along),
     };
-  }, [slitSepMm, wavelengthNm, screenDistMm, mode, playSpeed, paused]);
+  }, []);
+  const { points, bins, shares, peakShare } = useMemo(() => {
+    const pattern = (y: number) =>
+      recorded ? twoSlitsPathKnown(y, SLIT, nm, distance) : twoSlits(y, d, SLIT, nm, distance);
+    const landed = landingPoints(photons.across, pattern, HALF);
+    const share = binShares(pattern, HALF, BINS);
+    return {
+      points: landed,
+      bins: Uint8Array.from(landed, (y) =>
+        Math.min(BINS - 1, Math.floor(((y + HALF) / (2 * HALF)) * BINS)),
+      ),
+      shares: share,
+      peakShare: Math.max(...share),
+    };
+  }, [photons, recorded, d, nm, distance]);
 
-  const elapsedRef = useRef(0);
+  const lay = slitLayout(width, height, scale, HALF, { strip: 0.18 });
+  const inPlot = (x: number, y: number) =>
+    x >= lay.left && x <= lay.right && y >= lay.plotTop && y <= lay.plotBottom;
 
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (t, dt) => {
-      elapsedRef.current = t;
-      const { mode: m, playSpeed: sp, paused: p } = frameStateRef.current;
-      if (p || m !== "particle") return;
-      // photons per second at speed = 1: ~120. Scale with playSpeed.
-      const photonsPerSec = 120 * sp;
-      const count = Math.floor(photonsPerSec * dt + Math.random()); // stochastic rounding
-      for (let i = 0; i < count; i += 1) {
-        const r = Math.random();
-        // Binary search in CDF for inverse-transform sample
-        let lo = 0;
-        let hi = BINS - 1;
-        while (lo < hi) {
-          const mid = (lo + hi) >> 1;
-          if (cdf[mid] < r) lo = mid + 1;
-          else hi = mid;
-        }
-        const binIdx = lo;
-        const yMm =
-          -SCREEN_HALF_WIDTH_MM +
-          ((binIdx + Math.random()) / BINS) * 2 * SCREEN_HALF_WIDTH_MM;
-        const histIdx = Math.min(
-          HISTOGRAM_BINS - 1,
-          Math.floor(((yMm + SCREEN_HALF_WIDTH_MM) / (2 * SCREEN_HALF_WIDTH_MM)) * HISTOGRAM_BINS),
-        );
-        histogramRef.current[histIdx] += 1;
-        photonCountRef.current += 1;
-        photonsRef.current.push({ x: 0, y: yMm, bornAt: t });
-      }
-      if (photonsRef.current.length > dotsCapRef.current) {
-        photonsRef.current.splice(0, photonsRef.current.length - dotsCapRef.current);
-      }
-    },
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    if (x < lay.left || x > lay.right) return null;
+    if (y < lay.stripTop) {
+      if (y > lay.wall + u(4) && x < lay.left + u(30)) return "distance";
+      const hit = wallHit(lay, { d, a: SLIT }, x, y);
+      return hit === "width" ? "path" : hit;
+    }
+    if (y <= lay.stripBottom) return "dots";
+    if (!recorded && y < lay.stripBottom + u(8)) return "fringe";
+    return inPlot(x, y) ? "graph" : null;
   });
+  const linkMode = useFigureLinkTarget("view", "scene");
+  const linkPath = useFigureLinkTarget("path", "scene");
 
-  // Render — painted every frame.
-  useEffect(() => {
+  const draw = (time: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    let raf = 0;
+    drawSlits(ctx, lay, tokens, { d, a: SLIT, nm, watched: recorded, activeKey });
 
-    const render = () => {
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.scale(dpr, dpr);
+    const xTitle = t("positionAxis");
+    if (mode === "wave") {
+      drawStrip(ctx, lay, nm, (mm) => intensity(mm) / 4);
+      drawAxes(ctx, lay, tokens, {
+        top: WAVE_TOP,
+        yTicks: [0, 1, 2, 3, 4],
+        yTitle: t("intensityAxis"),
+        xTitle,
+      });
+      ctx.strokeStyle = tokens.cyan;
+      ctx.lineWidth = u(activeKey === "graph" ? 3 : 2);
+      ctx.lineJoin = "round";
+      traceCurve(ctx, lay, WAVE_TOP, intensity);
+      if (pointer && inPlot(pointer.x, pointer.y)) {
+        drawProbe(ctx, lay, tokens, pointer.x, WAVE_TOP, intensity, tokens.cyan);
       }
-      ctx.clearRect(0, 0, width, height);
+    } else {
+      const n = photonsLanded(time);
+      drawStrip(ctx, lay, nm, () => 0);
+      // Smaller dots for a full screen, or the bright bands fill up
+      const dot = u(n < 300 ? 2.4 : n < 3000 ? 1.7 : 1.2);
+      const room = lay.stripBottom - lay.stripTop - 2 * u(3);
+      ctx.fillStyle = lightColor(nm);
+      ctx.globalAlpha = n < 1500 ? 1 : 0.75;
+      const counts = new Array<number>(BINS).fill(0);
+      for (let i = 0; i < n; i++) {
+        counts[bins[i]]++;
+        ctx.fillRect(
+          lay.toX(points[i]) - dot / 2,
+          lay.stripTop + u(3) + photons.along[i] * room - dot / 2,
+          dot,
+          dot,
+        );
+      }
+      ctx.globalAlpha = 1;
 
-      // Layout — left 35% is the apparatus (source → slits), right 65% is
-      // the screen column (fringe pattern / photon scatter).
-      const apparatusW = width * 0.36;
-      const gapW = width * 0.02;
-      const screenW = width - apparatusW - gapW;
-      const apparatusX = 0;
-      const screenX = apparatusW + gapW;
-
-      drawApparatus(ctx, colors, apparatusX, 0, apparatusW, height, {
-        slitSepMm,
-        wavelengthNm,
+      const top = Math.max(5, 1.15 * Math.max(n * peakShare, ...counts));
+      drawAxes(ctx, lay, tokens, {
+        top,
+        yTicks: niceTicks(0, top, 4).ticks.filter(Number.isInteger),
+        yTitle: t("countAxis"),
+        xTitle,
       });
-
-      drawScreenColumn(ctx, colors, screenX, 0, screenW, height, {
-        mode,
-        intensity,
-        histogram: histogramRef.current,
-        photons: photonsRef.current,
-        photonCount: photonCountRef.current,
-        screenHalfWidthMm: SCREEN_HALF_WIDTH_MM,
-        slitSepMm,
-        wavelengthNm,
-        screenDistMm,
-        elapsed: elapsedRef.current,
+      const binW = (lay.right - lay.left) / BINS;
+      const perPx = (lay.plotBottom - lay.plotTop) / top;
+      ctx.fillStyle = hexToRgba(tokens.cyan, activeKey === "graph" ? 0.9 : 0.6);
+      counts.forEach((c, b) => {
+        if (c > 0) ctx.fillRect(lay.left + b * binW, lay.plotBottom - c * perPx, binW, c * perPx);
       });
+      // What the wave pattern leads us to expect for this many photons
+      ctx.strokeStyle = tokens.textBright;
+      ctx.lineWidth = u(1.2);
+      const total = shares.reduce((sum, _, b) => sum + intensity(-HALF + ((b + 0.5) * 2 * HALF) / BINS), 0);
+      traceCurve(ctx, lay, top, (mm) => (n * intensity(mm)) / total);
+    }
+    drawStripFrame(ctx, lay, tokens, activeKey === "dots");
 
-      raf = requestAnimationFrame(render);
-    };
-    raf = requestAnimationFrame(render);
-    return () => cancelAnimationFrame(raf);
-  }, [size, mode, intensity, colors, slitSepMm, wavelengthNm, screenDistMm]);
+    if (!recorded) {
+      // Where λL/d puts the bright fringes
+      const on = activeKey === "fringe" || activeKey === "spacing";
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = u(on ? 3 : 2);
+      for (let m = -Math.floor(HALF / spacing); m <= HALF / spacing; m++) {
+        ctx.beginPath();
+        ctx.moveTo(lay.toX(m * spacing), lay.stripBottom + u(1));
+        ctx.lineTo(lay.toX(m * spacing), lay.stripBottom + u(6));
+        ctx.stroke();
+      }
+    }
+  };
 
-  const fringeSpacingMm = doubleSlitFringeSpacing(
-    wavelengthNm * 1e-6,
-    screenDistMm,
-    slitSepMm,
-  );
+  const playback = useScenePlayback({ elementRef: containerRef, duration: RUN_SECONDS, draw });
+  const landed = photonsLanded(playback.time);
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
-
-      {/* Controls row 1 — sliders */}
-      <div className="mt-3 grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2 px-2 text-sm">
-        <label className="text-[var(--color-fg-3)]">Slit separation d</label>
-        <input
-          type="range"
-          min={0.05}
-          max={1.0}
-          step={0.01}
-          value={slitSepMm}
-          onChange={(e) => setSlitSepMm(parseFloat(e.target.value))}
-          className="accent-[rgb(120,220,240)]"
-        />
-        <span className="w-20 text-right font-mono text-[var(--color-fg-1)]">
-          {slitSepMm.toFixed(2)} mm
-        </span>
-
-        <label className="text-[var(--color-fg-3)]">Wavelength λ</label>
-        <input
-          type="range"
-          min={400}
-          max={700}
-          step={1}
-          value={wavelengthNm}
-          onChange={(e) => setWavelengthNm(parseFloat(e.target.value))}
-          className="accent-[rgb(255,180,80)]"
-        />
-        <span className="w-20 text-right font-mono text-[var(--color-fg-1)]">
-          {wavelengthNm.toFixed(0)} nm
-        </span>
-
-        <label className="text-[var(--color-fg-3)]">Screen distance L</label>
-        <input
-          type="range"
-          min={100}
-          max={1200}
-          step={10}
-          value={screenDistMm}
-          onChange={(e) => setScreenDistMm(parseFloat(e.target.value))}
-          className="accent-[rgb(200,160,255)]"
-        />
-        <span className="w-20 text-right font-mono text-[var(--color-fg-1)]">
-          {(screenDistMm / 1000).toFixed(2)} m
-        </span>
-
-        <label className="text-[var(--color-fg-3)]">Play speed</label>
-        <input
-          type="range"
-          min={0.1}
-          max={8}
-          step={0.1}
-          value={playSpeed}
-          onChange={(e) => setPlaySpeed(parseFloat(e.target.value))}
-          className="accent-[rgb(255,100,200)]"
-        />
-        <span className="w-20 text-right font-mono text-[var(--color-fg-1)]">
-          {playSpeed.toFixed(1)}×
-        </span>
-      </div>
-
-      {/* Controls row 2 — mode toggle, pause, readouts */}
-      <div className="mt-3 flex flex-wrap items-center gap-3 px-2 font-mono text-[11px] text-[var(--color-fg-3)]">
-        <div className="flex gap-1">
-          <Button
-            active={mode === "particle"}
-            onClick={() => setMode("particle")}
-          >
-            particle-view
-          </Button>
-          <Button
-            active={mode === "wave"}
-            onClick={() => setMode("wave")}
-          >
-            wave-view
-          </Button>
-        </div>
-        <Button
-          variant="ghost"
-          onClick={() => setPaused((p) => !p)}
-        >
-          {paused ? "resume" : "pause"}
-        </Button>
-        <Button
-          variant="ghost"
-          onClick={() => {
-            histogramRef.current = new Uint32Array(HISTOGRAM_BINS);
-            photonCountRef.current = 0;
-            photonsRef.current = [];
-          }}
-        >
-          reset
-        </Button>
-        <span>
-          Δy<sub>fringe</sub> = λL/d ={" "}
-          <span style={{ color: "rgb(120,220,240)" }}>
-            {fringeSpacingMm.toFixed(3)} mm
-          </span>
-        </span>
-        {mode === "particle" ? (
-          <span>
-            photons{" "}
-            <span style={{ color: "rgb(255,100,200)" }}>
-              {photonCountRef.current.toLocaleString()}
-            </span>
-          </span>
-        ) : null}
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          {mode === "particle" ? <SceneControls playback={playback} scrub scrubKey="time" /> : null}
+          <SceneReadout
+            items={[
+              ...(mode === "particle"
+                ? [{ label: t("photons"), value: landed.toLocaleString("en-US"), guideKey: "photons" }]
+                : []),
+              {
+                label: t("fringe"),
+                value: recorded ? "–" : `λL/d = ${spacing.toFixed(2)} mm`,
+                color: "var(--color-amber)",
+                guideKey: "fringe",
+              },
+            ]}
+          />
+          <p aria-live="polite" className="mt-1 px-2 text-xs text-[var(--color-fg-1)]">
+            {t(recorded ? "pathKnown" : "pathOpen")}
+          </p>
+        </ScenePanel>
+        <SceneControlGroup>
+          <div className="figure-link flex flex-wrap items-center gap-2" {...linkMode.props}>
+            {(["particle", "wave"] as const).map((m) => (
+              <Button key={m} active={mode === m} aria-pressed={mode === m} onClick={() => setMode(m)}>
+                {t(m === "particle" ? "particleView" : "waveView")}
+              </Button>
+            ))}
+          </div>
+          <div className="figure-link flex flex-wrap items-center gap-2" {...linkPath.props}>
+            {[false, true].map((r) => (
+              <Button
+                key={String(r)}
+                active={recorded === r}
+                aria-pressed={recorded === r}
+                onClick={() => setRecorded(r)}
+              >
+                {t(r ? "recordPath" : "leavePath")}
+              </Button>
+            ))}
+          </div>
+          <SceneSlider
+            label={t("spacing")}
+            guideKey="spacing"
+            value={d}
+            min={0.1}
+            max={0.5}
+            step={0.01}
+            onChange={setD}
+            display={`d = ${d.toFixed(2)} mm`}
+          />
+          <SceneSlider
+            label={t("wavelength")}
+            guideKey="wavelength"
+            value={nm}
+            min={400}
+            max={700}
+            step={10}
+            onChange={setNm}
+            display={`λ = ${nm} nm`}
+          />
+          <SceneSlider
+            label={t("distance")}
+            guideKey="distance"
+            value={distance}
+            min={500}
+            max={1000}
+            step={50}
+            onChange={setDistance}
+            display={`L = ${(distance / 1000).toFixed(2)} m`}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-// ──────────────────────────────────────────────────────────────────────────
-// Apparatus painter — source → two slits, with a few travelling-wave ticks
-// sketched between them to suggest coherence.
-// ──────────────────────────────────────────────────────────────────────────
-function drawApparatus(
-  ctx: CanvasRenderingContext2D,
-  colors: { fg0: string; fg1: string; fg2: string; fg3: string },
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  p: { slitSepMm: number; wavelengthNm: number },
-) {
-  // Background tint
-  ctx.fillStyle = `${CYAN} 0.04)`;
-  ctx.fillRect(x, y, w, h);
-
-  const cy = y + h / 2;
-  const sourceX = x + w * 0.12;
-  const slitsX = x + w * 0.78;
-  // Slit Y offsets scale visually — slider range 0.05..1 mm → pixel 8..60
-  const slitSepPx = 8 + 52 * ((p.slitSepMm - 0.05) / (1.0 - 0.05));
-  const slit1Y = cy - slitSepPx / 2;
-  const slit2Y = cy + slitSepPx / 2;
-
-  // Amber laser body
-  ctx.fillStyle = `${AMBER} 0.8)`;
-  ctx.fillRect(sourceX - 26, cy - 8, 26, 16);
-  ctx.fillStyle = `${colors.fg1}`;
-  ctx.font = "9.5px monospace";
-  ctx.textAlign = "center";
-  ctx.fillText("source", sourceX - 13, cy - 12);
-
-  // Wavelength colour hint — map 400–700 nm to a reasonable visible RGB
-  const rgb = wavelengthToRgb(p.wavelengthNm);
-  const laserCol = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]},`;
-
-  // Plane wavefronts between source and slits — short vertical ticks
-  const waveCount = 6;
-  const wavelengthPx = Math.max(6, 28 * (p.wavelengthNm / 550));
-  ctx.strokeStyle = `${laserCol} 0.55)`;
-  ctx.lineWidth = 1;
-  for (let i = 0; i < waveCount; i += 1) {
-    const wx = sourceX + 18 + i * wavelengthPx * 0.6;
-    if (wx > slitsX - 12) break;
-    ctx.beginPath();
-    ctx.moveTo(wx, cy - 22);
-    ctx.lineTo(wx, cy + 22);
-    ctx.stroke();
-  }
-
-  // The wall: a vertical bar with two slits cut in it.
-  ctx.fillStyle = `${colors.fg3}`;
-  ctx.fillRect(slitsX - 3, y + 10, 6, slit1Y - y - 16);
-  ctx.fillRect(slitsX - 3, slit1Y + 2, 6, slit2Y - slit1Y - 4);
-  ctx.fillRect(slitsX - 3, slit2Y + 2, 6, y + h - 10 - (slit2Y + 2));
-
-  // Slit labels + tiny dimension arrow
-  ctx.strokeStyle = `${CYAN} 0.7)`;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(slitsX + 14, slit1Y);
-  ctx.lineTo(slitsX + 14, slit2Y);
-  ctx.stroke();
-  ctx.fillStyle = `${CYAN} 0.95)`;
-  ctx.font = "10px monospace";
-  ctx.textAlign = "left";
-  ctx.fillText(`d = ${p.slitSepMm.toFixed(2)} mm`, slitsX + 18, (slit1Y + slit2Y) / 2 + 3);
-  ctx.textAlign = "center";
-  ctx.fillStyle = colors.fg2;
-  ctx.fillText("slit 1", slitsX, slit1Y - 6);
-  ctx.fillText("slit 2", slitsX, slit2Y + 12);
-
-  // Light rays from each slit, fanning forward — stops at the right edge
-  const rayCount = 7;
-  const fanHalfAngle = 0.55; // radians
-  ctx.strokeStyle = `${laserCol} 0.16)`;
-  ctx.lineWidth = 1;
-  for (const sy of [slit1Y, slit2Y]) {
-    for (let i = 0; i < rayCount; i += 1) {
-      const t = (i / (rayCount - 1)) * 2 - 1;
-      const ang = t * fanHalfAngle;
-      ctx.beginPath();
-      ctx.moveTo(slitsX + 3, sy);
-      ctx.lineTo(x + w + 400, sy + 400 * Math.tan(ang));
-      ctx.stroke();
-    }
-  }
-
-  // Caption strip
-  ctx.fillStyle = colors.fg2;
-  ctx.textAlign = "center";
-  ctx.font = "9.5px monospace";
-  ctx.fillText("Young 1801", x + w / 2, y + h - 6);
-}
-
-// ──────────────────────────────────────────────────────────────────────────
-// Screen column — fringe pattern painter. Draws:
-//  - the pattern as a side-on intensity plot (always visible, subtle when
-//    in particle mode)
-//  - the photon dot scatter + histogram (particle mode only)
-//  - the live huygensSum intensity curve (wave mode, bold)
-// ──────────────────────────────────────────────────────────────────────────
-function drawScreenColumn(
-  ctx: CanvasRenderingContext2D,
-  colors: { fg0: string; fg1: string; fg2: string; fg3: string },
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  p: {
-    mode: Mode;
-    intensity: number[];
-    histogram: Uint32Array;
-    photons: { x: number; y: number; bornAt: number }[];
-    photonCount: number;
-    screenHalfWidthMm: number;
-    slitSepMm: number;
-    wavelengthNm: number;
-    screenDistMm: number;
-    elapsed: number;
-  },
-) {
-  // Vertical guides — screen is tall, light comes in from the LEFT side
-  const padT = 18;
-  const padB = 28;
-  const top = y + padT;
-  const bot = y + h - padB;
-  const screenH = bot - top;
-
-  // The "screen" — a vertical strip on the right. Scatter dots fall into
-  // a 2D area to left of it; the histogram sits attached to its right.
-  const scatterW = w * 0.58;
-  const screenLineX = x + scatterW;
-  const histogramW = w - scatterW - 6;
-  const histX = screenLineX + 6;
-
-  // Background columns
-  ctx.fillStyle = `${MAGENTA} 0.03)`;
-  ctx.fillRect(x, top, scatterW, screenH);
-  ctx.fillStyle = `${LILAC} 0.05)`;
-  ctx.fillRect(histX, top, histogramW, screenH);
-
-  // Screen line
-  ctx.strokeStyle = `${colors.fg3}`;
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.moveTo(screenLineX, top - 4);
-  ctx.lineTo(screenLineX, bot + 4);
-  ctx.stroke();
-
-  const yToPx = (yMm: number) =>
-    top + ((yMm + p.screenHalfWidthMm) / (2 * p.screenHalfWidthMm)) * screenH;
-
-  // Millimetre ticks on the screen axis (five labelled ticks)
-  ctx.fillStyle = colors.fg2;
-  ctx.font = "9px monospace";
-  ctx.textAlign = "right";
-  for (let i = -2; i <= 2; i += 1) {
-    const yMm = (i / 2) * p.screenHalfWidthMm;
-    const py = yToPx(yMm);
-    ctx.strokeStyle = `${colors.fg3}`;
-    ctx.setLineDash([2, 4]);
-    ctx.beginPath();
-    ctx.moveTo(x, py);
-    ctx.lineTo(screenLineX, py);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillText(`${yMm.toFixed(0)} mm`, x + 34, py + 3);
-  }
-
-  // ── Particle mode: draw photon dots + histogram bars ─────────────────
-  if (p.mode === "particle") {
-    // Faint guide: the target intensity curve, drawn very softly inside the
-    // scatter region (so readers can see dots are sampling a distribution)
-    ctx.strokeStyle = `${CYAN} 0.12)`;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let i = 0; i < p.intensity.length; i += 1) {
-      const yMm =
-        -p.screenHalfWidthMm + (i / (p.intensity.length - 1)) * 2 * p.screenHalfWidthMm;
-      const py = yToPx(yMm);
-      const px = x + 38 + (scatterW - 54) * (1 - p.intensity[i]);
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-
-    // Dot cloud — most-recent photons bright, older photons faded
-    const now = p.elapsed;
-    const dotFadeTime = 2.2; // seconds — how long a dot stays "bright"
-    for (const ph of p.photons) {
-      const age = now - ph.bornAt;
-      const alpha = Math.max(0.12, 1 - age / dotFadeTime);
-      const py = yToPx(ph.y);
-      const px = x + 40 + Math.random() * (scatterW - 60);
-      ctx.fillStyle = `${AMBER} ${alpha.toFixed(2)})`;
-      ctx.fillRect(px, py, 2, 2);
-    }
-
-    // Accumulated histogram bars on the screen side — this is the reveal
-    let maxH = 1;
-    for (let i = 0; i < p.histogram.length; i += 1) {
-      if (p.histogram[i] > maxH) maxH = p.histogram[i];
-    }
-    const binH = screenH / p.histogram.length;
-    for (let i = 0; i < p.histogram.length; i += 1) {
-      const yMm =
-        -p.screenHalfWidthMm + (i / p.histogram.length) * 2 * p.screenHalfWidthMm;
-      const py = yToPx(yMm);
-      const frac = p.histogram[i] / maxH;
-      ctx.fillStyle = `${MAGENTA} ${(0.35 + 0.55 * frac).toFixed(2)})`;
-      ctx.fillRect(histX, py - binH / 2, histogramW * frac, binH + 0.5);
-    }
-
-    // Legend / caption
-    ctx.fillStyle = colors.fg2;
-    ctx.font = "9.5px monospace";
-    ctx.textAlign = "left";
-    ctx.fillText("one photon → one spot", x + 40, top - 4);
-    ctx.textAlign = "right";
-    ctx.fillStyle = `${MAGENTA} 0.95)`;
-    ctx.fillText("histogram of landings", x + w - 6, top - 4);
-  } else {
-    // ── Wave mode: continuous intensity plot on the screen line ─────────
-    const plotMaxX = x + 40;
-    const plotWPx = scatterW - 60;
-    ctx.fillStyle = `${CYAN} 0.18)`;
-    ctx.beginPath();
-    ctx.moveTo(plotMaxX + plotWPx, top);
-    for (let i = 0; i < p.intensity.length; i += 1) {
-      const yMm =
-        -p.screenHalfWidthMm + (i / (p.intensity.length - 1)) * 2 * p.screenHalfWidthMm;
-      const py = yToPx(yMm);
-      const px = plotMaxX + plotWPx * (1 - p.intensity[i]);
-      ctx.lineTo(px, py);
-    }
-    ctx.lineTo(plotMaxX + plotWPx, bot);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.strokeStyle = `${CYAN} 0.95)`;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    for (let i = 0; i < p.intensity.length; i += 1) {
-      const yMm =
-        -p.screenHalfWidthMm + (i / (p.intensity.length - 1)) * 2 * p.screenHalfWidthMm;
-      const py = yToPx(yMm);
-      const px = plotMaxX + plotWPx * (1 - p.intensity[i]);
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-
-    // Envelope fill on the screen side (histogram column gets a painted curve too)
-    ctx.fillStyle = `${LILAC} 0.35)`;
-    for (let i = 0; i < p.intensity.length; i += 1) {
-      const yMm =
-        -p.screenHalfWidthMm + (i / (p.intensity.length - 1)) * 2 * p.screenHalfWidthMm;
-      const py = yToPx(yMm);
-      ctx.fillRect(histX, py, histogramW * p.intensity[i], 1);
-    }
-
-    ctx.fillStyle = colors.fg2;
-    ctx.font = "9.5px monospace";
-    ctx.textAlign = "left";
-    ctx.fillText("I(y) = |ψ₁ + ψ₂|²", x + 40, top - 4);
-    ctx.textAlign = "right";
-    ctx.fillStyle = `${LILAC} 0.95)`;
-    ctx.fillText("intensity on screen", x + w - 6, top - 4);
-  }
-
-  // Overlay the expected fringe pitch — a thin horizontal tick set with
-  // spacing λL/d so readers can eye-calibrate the pattern.
-  const fringeMm = (p.wavelengthNm * 1e-6 * p.screenDistMm) / p.slitSepMm;
-  if (fringeMm < p.screenHalfWidthMm * 0.8 && fringeMm > 0) {
-    ctx.strokeStyle = `${AMBER} 0.55)`;
-    ctx.setLineDash([1, 3]);
-    ctx.lineWidth = 1;
-    for (let k = -10; k <= 10; k += 1) {
-      const yMm = k * fringeMm;
-      if (Math.abs(yMm) > p.screenHalfWidthMm) continue;
-      const py = yToPx(yMm);
-      ctx.beginPath();
-      ctx.moveTo(screenLineX - 8, py);
-      ctx.lineTo(screenLineX + 4, py);
-      ctx.stroke();
-    }
-    ctx.setLineDash([]);
-  }
-
-  // Bottom caption
-  ctx.fillStyle = colors.fg2;
-  ctx.textAlign = "center";
-  ctx.font = "9.5px monospace";
-  ctx.fillText(
-    `amber ticks = predicted fringes at λL/d = ${fringeMm.toFixed(3)} mm`,
-    x + w / 2,
-    y + h - 6,
-  );
-}
-
-// Rough visible-wavelength → RGB mapping (good enough for UI accents).
-function wavelengthToRgb(nm: number): [number, number, number] {
-  let r = 0;
-  let g = 0;
-  let b = 0;
-  if (nm >= 380 && nm < 440) {
-    r = -(nm - 440) / 60;
-    g = 0;
-    b = 1;
-  } else if (nm < 490) {
-    r = 0;
-    g = (nm - 440) / 50;
-    b = 1;
-  } else if (nm < 510) {
-    r = 0;
-    g = 1;
-    b = -(nm - 510) / 20;
-  } else if (nm < 580) {
-    r = (nm - 510) / 70;
-    g = 1;
-    b = 0;
-  } else if (nm < 645) {
-    r = 1;
-    g = -(nm - 645) / 65;
-    b = 0;
-  } else if (nm <= 780) {
-    r = 1;
-    g = 0;
-    b = 0;
-  }
-  return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
 }

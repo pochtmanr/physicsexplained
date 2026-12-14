@@ -37,6 +37,12 @@ const MAX_HEIGHT = 460;
 /** Shortest run, so a launch at 0° still has a clock. */
 const MIN_DURATION = 0.1;
 
+/**
+ * Widths of the plot in metres. The window follows the speed in these steps
+ * and ignores the angle, so a longer or higher shot also looks longer or higher.
+ */
+const WINDOWS = [5, 10, 20, 40, 60, 100];
+
 /** Guide keys that are about the trajectory as a whole. */
 const PATH_KEYS = ["range", "peak", "flightTime"];
 
@@ -82,12 +88,17 @@ export function ProjectileScene() {
   const padB = u(36);
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
-  // World bounds: pad around R and H so the arc is visible.
-  const worldXMax = Math.max(R * 1.05, 4);
-  const worldYMax = Math.max(H * 1.25, 2);
+  // World bounds: a metre is as long upwards as it is sideways, so the arrows
+  // lie along the path, and both the farthest shot at this speed (45°) and the
+  // highest (90°) fit.
+  const farthest = (speed * speed) / G_EARTH;
+  const needed = Math.max(farthest * 1.05, (farthest / 2) * 1.08 * (plotW / plotH));
+  const worldXMax = WINDOWS.find((w) => w >= needed) ?? needed;
+  const perMetre = plotW / worldXMax;
+  const worldYMax = plotH / perMetre;
   const toPx = (x: number, y: number) => ({
-    px: padL + (x / worldXMax) * plotW,
-    py: padT + plotH - (y / worldYMax) * plotH,
+    px: padL + x * perMetre,
+    py: padT + plotH - y * perMetre,
   });
   const origin = toPx(0, 0);
   const launchLen = Math.min(0.18 * plotH, o(70));
@@ -265,7 +276,9 @@ export function ProjectileScene() {
       // Axis numbers and units, after the curves.
       const tickY = padT + plotH + u(18);
       for (const tick of xTicks) {
-        drawLabel(ctx, formatTick(tick, xStep), toPx(tick, 0).px, tickY, {
+        const text = formatTick(tick, xStep);
+        // The last number carries the unit.
+        drawLabel(ctx, tick === xTicks[xTicks.length - 1] ? `${text} m` : text, toPx(tick, 0).px, tickY, {
           bounds, color: tokens.textLabel, align: "center", font: tokens.fontHudSmall,
         });
       }
@@ -278,14 +291,11 @@ export function ProjectileScene() {
       drawLabel(ctx, "y (m)", padL + u(6), padT + u(4), {
         bounds, color: tokens.textLabel, font: tokens.fontHudSmall, plate: tokens.bg1, scale,
       });
-      drawLabel(ctx, "x (m)", padL + plotW, tickY + u(14), {
-        bounds, color: tokens.textLabel, align: "right", font: tokens.fontHudSmall,
-      });
 
       // Measurement guidelines: while the pointer is over the plot, read the
       // arc at that distance off both axes.
       const p = hover.pointer;
-      if (p && p.x >= padL && p.x <= padL + plotW && p.y >= padT && p.y <= padT + plotH && R > 0) {
+      if (p && p.x >= padL && p.x <= padL + plotW && p.y >= padT && p.y <= padT + plotH && R > 0.01) {
         const x = Math.min(R, Math.max(0, ((p.x - padL) / plotW) * worldXMax));
         const y = x * Math.tan(angle) - (G_EARTH / (2 * speed * speed * Math.cos(angle) ** 2)) * x * x;
         const at = toPx(x, Math.max(0, y));

@@ -4,13 +4,13 @@ import { locales } from "@/i18n/config";
 import { SceneCard } from "@/components/layout/scene-card";
 import { HUD } from "@/components/layout/hud";
 import { FigureLabel } from "@/components/layout/figure-label";
-import { Callout } from "@/components/layout/callout";
 import { PageHero } from "@/components/layout/page-hero";
 import { SectionShell } from "@/components/sections/section-shell";
-import { EquationBlock } from "@/components/math/equation-block";
+import { ContentBlocks } from "@/components/content/content-blocks";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
+import type { Block } from "@/lib/content/blocks";
 import surface from "@/components/sections/surface.module.css";
 import { DialogDemo, PanelDemo } from "./kit-demos";
 
@@ -23,7 +23,67 @@ export function generateStaticParams() {
 
 const BADGE_TONES: BadgeTone[] = ["neutral", "cyan", "mint", "amber", "magenta", "red"];
 const CARD = clsx(surface.card, "p-5 md:p-6");
+const ARTICLE = clsx(CARD, "prose prose-invert max-w-none text-[var(--color-fg-0)]");
 const CARD_TAG = "mb-4 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]";
+
+const text = (value: string): Block => ({ type: "paragraph", inlines: [value] });
+
+const EQUATION_DEMO: Block[] = [
+  text("The spring pulls back in proportion to the stretch."),
+  { type: "equation", id: "EQ.01", tex: "F = -kx" },
+  text("The same card without a number:"),
+  { type: "equation", tex: "T = 2\\pi\\sqrt{\\frac{L}{g}}" },
+  text("A long formula scrolls sideways beside its number:"),
+  {
+    type: "equation",
+    id: "EQ.02",
+    tex: "T = 2\\pi\\sqrt{\\frac{L}{g}}\\left(1 + \\frac{1}{4}\\sin^2\\frac{\\theta_0}{2} + \\frac{9}{64}\\sin^4\\frac{\\theta_0}{2} + \\frac{25}{256}\\sin^6\\frac{\\theta_0}{2} + \\frac{1225}{16384}\\sin^8\\frac{\\theta_0}{2} + \\cdots\\right)",
+  },
+];
+
+const CALLOUT_DEMO: Block[] = [
+  {
+    type: "callout",
+    variant: "intuition",
+    children: [text("The further you pull, the harder it pulls back. That is the whole idea.")],
+  },
+  {
+    type: "callout",
+    variant: "math",
+    children: [
+      text("The approximation holds while the angle is small:"),
+      { type: "equation", tex: "\\sin\\theta \\approx \\theta" },
+      {
+        type: "list",
+        ordered: false,
+        items: [["At 10° the error is 0.5%."], ["At 30° it is 4.7%."]],
+      },
+    ],
+  },
+  {
+    type: "callout",
+    variant: "warning",
+    children: [text("At large angles the period depends on the amplitude.")],
+  },
+  text("Two cards in a row are above this line, a table in a card is below."),
+  {
+    type: "callout",
+    variant: "info",
+    children: [
+      text("The period of a one-metre pendulum on three worlds."),
+      {
+        type: "table",
+        header: [["World"], ["g, m/s²"], ["Period, s"]],
+        rows: [
+          [["Earth"], ["9.81"], ["2.01"]],
+          [["Mars"], ["3.71"], ["3.26"]],
+          [["Moon"], ["1.62"], ["4.94"]],
+        ],
+      },
+    ],
+  },
+  { type: "callout", variant: "note", children: [text("A note adds a detail the argument can do without.")] },
+];
 
 export default async function SandboxPage({
   params,
@@ -54,26 +114,23 @@ export default async function SandboxPage({
         </div>
       </SectionShell>
 
-      <SectionShell tag="§ 02" title="Equation blocks">
-        <div className={clsx(CARD, "flex flex-col gap-4")}>
-          <EquationBlock id="EQ.01">
-            <span className="font-mono text-lg">F = -kx</span>
-          </EquationBlock>
-          <EquationBlock id="EQ.02">
-            <span className="font-mono text-lg">T = 2π √(L / g)</span>
-          </EquationBlock>
+      <SectionShell
+        tag="§ 02"
+        title="Equation cards"
+        intro="With a number, without one, and a formula too long for a phone."
+      >
+        <div className={ARTICLE}>
+          <ContentBlocks blocks={EQUATION_DEMO} />
         </div>
       </SectionShell>
 
-      <SectionShell tag="§ 03" title="Callouts">
-        <div className={clsx(surface.card, "px-5 md:px-6")}>
-          <Callout variant="intuition">
-            The further you pull, the harder it pulls back. That&apos;s the whole idea.
-          </Callout>
-          <Callout variant="math">This approximation holds only while sin θ ≈ θ.</Callout>
-          <Callout variant="warning">
-            At large angles, the period depends on amplitude.
-          </Callout>
+      <SectionShell
+        tag="§ 03"
+        title="Callouts"
+        intro="Every kind, then one with a list and a formula, one with a table, and two in a row."
+      >
+        <div className={ARTICLE}>
+          <ContentBlocks blocks={CALLOUT_DEMO} />
         </div>
       </SectionShell>
 

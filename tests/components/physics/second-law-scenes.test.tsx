@@ -4,6 +4,9 @@
 // not exercised (the registry lazy-loads them via dynamic import).
 import { describe, it, expect, afterEach, beforeAll, vi } from "vitest";
 import { render, cleanup, act } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+
+import scenes from "@/messages/en/scenes.json";
 
 import { CarnotCycleScene } from "@/components/physics/heat-engines-and-carnot/carnot-cycle-scene";
 import { EngineEfficiencyBarsScene } from "@/components/physics/heat-engines-and-carnot/engine-efficiency-bars-scene";
@@ -66,7 +69,11 @@ const SCENES = [
 describe("second-law scenes", () => {
   for (const [name, Scene] of SCENES) {
     it(`${name} mounts and draws without throwing`, () => {
-      const { container } = render(<Scene />);
+      const { container } = render(
+        <NextIntlClientProvider locale="en" messages={{ scenes }}>
+          <Scene />
+        </NextIntlClientProvider>,
+      );
       // Animated scenes set up a rAF loop; run one frame to exercise draw().
       act(() => {
         rafCb?.(16);

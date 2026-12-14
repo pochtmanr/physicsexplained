@@ -109,6 +109,9 @@ export function MonkeyHunterScene() {
   });
   const cannonPx = toPx(CANNON.x, CANNON.y);
   const monkeyHome = toPx(MONKEY.x, MONKEY.y);
+  // The aim as drawn. Inline a metre is not equally long both ways, so this can
+  // differ a little from the true angle; the barrel has to lie on the aim line.
+  const drawnAim = Math.atan2(cannonPx.py - monkeyHome.py, monkeyHome.px - cannonPx.px);
 
   /** Monkey and dart at scene time `time` (seconds since the trigger). */
   const stateAt = (time: number) => {
@@ -181,14 +184,14 @@ export function MonkeyHunterScene() {
       ctx.setLineDash([]);
       if (aimFocused) {
         ctx.beginPath();
-        ctx.arc(cannonPx.px, cannonPx.py, o(34) + u(6), -AIM_ANGLE, 0);
+        ctx.arc(cannonPx.px, cannonPx.py, o(34) + u(6), -drawnAim, 0);
         ctx.stroke();
         const r = o(34) + u(18);
         drawLabel(
           ctx,
           `θ = ${AIM_DEG.toFixed(1)}°`,
-          cannonPx.px + r * Math.cos(AIM_ANGLE / 2),
-          cannonPx.py - r * Math.sin(AIM_ANGLE / 2),
+          cannonPx.px + r * Math.cos(drawnAim / 2),
+          cannonPx.py - r * Math.sin(drawnAim / 2),
           { bounds, color: tokens.cyan, font: tokens.fontLabel, plate: tokens.bg1, scale },
         );
       }
@@ -224,7 +227,7 @@ export function MonkeyHunterScene() {
       // Cannon: a barrel rotated to the aim angle on a block.
       ctx.save();
       ctx.translate(cannonPx.px, cannonPx.py);
-      ctx.rotate(-AIM_ANGLE); // screen y is inverted
+      ctx.rotate(-drawnAim); // screen y is inverted
       ctx.fillStyle = tokens.axes;
       ctx.fillRect(o(-4), o(-8), o(34), o(16));
       ctx.fillStyle = tokens.gridHeavy;

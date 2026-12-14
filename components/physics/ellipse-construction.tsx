@@ -1,188 +1,264 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { pencilPoint, stringSemiMinor } from "@/lib/physics/ellipse";
+
+const MAX_HEIGHT = 380;
+/** Length shown for a = 1, cm. The string is twice the half-width a. */
+const CM_PER_UNIT = 10;
+/** Widest the pins can stand, as a share of the string. */
+const MAX_SHARE = 0.95;
 
 export interface EllipseConstructionProps {
-  /** Semi-major axis */
+  /** Half the long axis, in units of 10 cm: the string is 2a long. */
   a?: number;
-  /** Eccentricity */
+  /** Distance between the pins at the start, as a share of the string. */
   e?: number;
-  /** Orbit period in wall-time seconds for the tracer */
+  /** Seconds for one trip of the pencil round the curve. */
   T?: number;
 }
 
-export function EllipseConstruction({
-  a = 1,
-  e = 0.5,
-  T = 12,
-}: EllipseConstructionProps) {
+/**
+ * Two pins, a string and a pencil. The pencil keeps the string tight, so the
+ * two pieces always add up to its length, and the curve it leaves is an
+ * ellipse. The pencil moves at a steady drawing pace, not like a planet.
+ */
+export function EllipseConstruction({ a = 1, e = 0.5, T = 12 }: EllipseConstructionProps) {
+  const t = useTranslations("scenes.ellipseConstruction");
   const containerRef = useRef<HTMLDivElement>(null);
-  const jxgboxRef = useRef<HTMLDivElement>(null);
-  const boardRef = useRef<any>(null);
-  const [size, setSize] = useState({ width: 600, height: 380 });
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.6,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 240,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const halfString = a * CM_PER_UNIT;
+  const string = 2 * halfString;
+  const [pins, setPins] = useState(Math.min(MAX_SHARE, Math.max(0, e)) * string);
+  const c = pins / 2;
+  const b = stringSemiMinor(halfString, c);
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          const h = Math.min(w * 0.6, 380);
-          setSize({ width: w, height: h });
-          if (boardRef.current) {
-            boardRef.current.resizeContainer(w, h);
-          }
-        }
-      }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
-  const ptRef = useRef<any>(null);
-  const seg1Ref = useRef<any>(null);
-  const seg2Ref = useRef<any>(null);
-  const jxgRef = useRef<any>(null);
-  const colors = useThemeColors();
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
 
-  const [readout, setReadout] = useState({ d1: 0, d2: 0 });
+  // ---- Layout: room for the circle, so the scale holds at every setting ----
+  const centerX = width / 2;
+  const centerY = height / 2;
+  const reach = Math.min(width / 2 - u(30), height / 2 - u(26));
+  const perCm = reach / halfString;
+  const toX = (x: number) => centerX + x * perCm;
+  const toY = (y: number) => centerY - y * perCm;
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const JXG = (await import("jsxgraph")).default;
-      jxgRef.current = JXG;
+  const getTimeRef = useRef<() => number>(() => 0);
+  const pencilAt = (time: number) => pencilPoint((2 * Math.PI * time) / T, halfString, c);
 
-      if (cancelled || !jxgboxRef.current) return;
-      if (!jxgboxRef.current.id) {
-        jxgboxRef.current.id = `ellipse-${Math.random().toString(36).slice(2)}`;
-      }
-
-      const c = a * e;
-      const b = a * Math.sqrt(1 - e * e);
-      const pad = 1.3;
-
-      const board = JXG.JSXGraph.initBoard(jxgboxRef.current.id, {
-        boundingbox: [-a * pad - c, b * pad, a * pad - c, -b * pad],
-        axis: false,
-        showNavigation: false,
-        showCopyright: false,
-        keepAspectRatio: true,
-      });
-
-      // Draw ellipse
-      board.create(
-        "curve",
-        [
-          (t: number) => a * Math.cos(t) - c,
-          (t: number) => b * Math.sin(t),
-          0,
-          2 * Math.PI,
-        ],
-        { strokeColor: "#6FB8C6", strokeWidth: 2 },
-      );
-
-      // Foci: F1 is the sun-focus at origin (which is +c from ellipse center)
-      // With our ellipse centered at (-c, 0), origin is the right focus.
-      board.create("point", [0, 0], {
-        name: "F₁",
-        fixed: true,
-        size: 4,
-        fillColor: "#6FB8C6",
-        strokeColor: "#6FB8C6",
-        label: {
-          offset: [8, 8],
-          fontSize: 12,
-          strokeColor: colors.fg1,
-          cssClass: "font-mono",
-        },
-      });
-      board.create("point", [-2 * c, 0], {
-        name: "F₂",
-        fixed: true,
-        size: 4,
-        fillColor: colors.fg2,
-        strokeColor: colors.fg2,
-        label: {
-          offset: [8, 8],
-          fontSize: 12,
-          strokeColor: colors.fg1,
-          cssClass: "font-mono",
-        },
-      });
-
-      // Tracer point P
-      const pt = board.create("point", [a - c, 0], {
-        name: "P",
-        fixed: true,
-        size: 5,
-        fillColor: colors.fg0,
-        strokeColor: colors.fg0,
-        showInfobox: false,
-        label: { fontSize: 12, strokeColor: colors.fg0 },
-      });
-
-      const seg1 = board.create(
-        "segment",
-        [[0, 0], pt],
-        { strokeColor: "#6FB8C6", strokeWidth: 1.5 },
-      );
-      const seg2 = board.create(
-        "segment",
-        [[-2 * c, 0], pt],
-        { strokeColor: colors.fg2, strokeWidth: 1.5 },
-      );
-
-      boardRef.current = board;
-      ptRef.current = pt;
-      seg1Ref.current = seg1;
-      seg2Ref.current = seg2;
-    })();
-    return () => {
-      cancelled = true;
-      if (boardRef.current && jxgRef.current) {
-        try {
-          jxgRef.current.JSXGraph.freeBoard(boardRef.current);
-        } catch {
-          // noop
-        }
-      }
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const near = u(9);
+    const p = pencilAt(getTimeRef.current());
+    const x = toX(p.x);
+    const y = toY(p.y);
+    if (Math.hypot(px - x, py - y) <= near) return "sum";
+    for (const s of [-1, 1]) {
+      if (Math.hypot(px - toX(s * c), py - centerY) <= near) return "pins";
+    }
+    const toSegment = (x0: number) => {
+      const dx = x - x0;
+      const dy = y - centerY;
+      const len2 = dx * dx + dy * dy || 1;
+      const f = Math.min(1, Math.max(0, ((px - x0) * dx + (py - centerY) * dy) / len2));
+      return Math.hypot(px - x0 - f * dx, py - centerY - f * dy);
     };
-  }, [a, e, colors]);
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (t) => {
-      if (!ptRef.current) return;
-      const c = a * e;
-      const b = a * Math.sqrt(1 - e * e);
-      // Parametric ellipse, uniform angular speed (for visualization, not Keplerian)
-      const phase = (t / T) * 2 * Math.PI;
-      const px = a * Math.cos(phase) - c;
-      const py = b * Math.sin(phase);
-      ptRef.current.moveTo([px, py], 0);
-      // Update readout
-      const d1 = Math.hypot(px - 0, py - 0);
-      const d2 = Math.hypot(px - -2 * c, py - 0);
-      setReadout({ d1, d2 });
-    },
+    const left = toSegment(toX(-c));
+    const right = toSegment(toX(c));
+    if (Math.min(left, right) <= near) return left <= right ? "left" : "right";
+    const onAxis =
+      (Math.abs(py - centerY) <= near && Math.abs(px - centerX) <= reach) ||
+      (Math.abs(px - centerX) <= near && Math.abs(py - centerY) <= b * perCm);
+    const r = Math.hypot((px - centerX) / reach, (py - centerY) / Math.max(b * perCm, 1));
+    return onAxis || Math.abs(r - 1) <= 0.06 ? "size" : null;
   });
 
+  const playback = useScenePlayback({
+    elementRef: containerRef,
+    duration: T,
+    draw: (now) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = syncCanvas(canvas, width, height);
+      if (!ctx) return;
+      const bounds = { width, height };
+      const p = pencilAt(now);
+      const x = toX(p.x);
+      const y = toY(p.y);
+      const sizeOn = activeKey === "size";
+      const sumOn = activeKey === "sum";
+
+      // The whole curve, faint, with its two axes
+      ctx.strokeStyle = tokens.axes;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(3), u(4)]);
+      ctx.beginPath();
+      ctx.ellipse(centerX, centerY, reach, b * perCm, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = sizeOn ? tokens.mint : tokens.axes;
+      ctx.lineWidth = sizeOn ? u(2) : 1;
+      ctx.beginPath();
+      ctx.moveTo(centerX - reach, centerY);
+      ctx.lineTo(centerX + reach, centerY);
+      ctx.moveTo(centerX, centerY - b * perCm);
+      ctx.lineTo(centerX, centerY + b * perCm);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // The part drawn so far, anticlockwise from the right end
+      ctx.strokeStyle = tokens.textBright;
+      ctx.lineWidth = u(sizeOn ? 3 : 2);
+      ctx.beginPath();
+      ctx.ellipse(
+        centerX,
+        centerY,
+        reach,
+        b * perCm,
+        0,
+        0,
+        -2 * Math.PI * Math.min(1, now / T),
+        true,
+      );
+      ctx.stroke();
+
+      // The two pieces of string
+      const piece = (key: "left" | "right", from: number, color: string) => {
+        const other = activeKey === (key === "left" ? "right" : "left");
+        ctx.globalAlpha = other ? 0.35 : 1;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = u(activeKey === key || sumOn ? 3.5 : 2);
+        ctx.beginPath();
+        ctx.moveTo(toX(from), centerY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      };
+      piece("left", -c, tokens.cyan);
+      piece("right", c, tokens.amber);
+
+      // Pins, named on the side the string is not on
+      const below = y <= centerY ? 1 : -1;
+      const together = pins === 0;
+      const inward = c / halfString > 0.5;
+      for (const side of together ? [1] : [-1, 1]) {
+        const pinX = toX(side * c);
+        ctx.fillStyle = side < 0 ? tokens.cyan : tokens.amber;
+        ctx.beginPath();
+        ctx.arc(pinX, centerY, u(4.5), 0, Math.PI * 2);
+        ctx.fill();
+        if (activeKey === "pins") {
+          drawFocusRing(ctx, pinX, centerY, u(9), tokens.textBright, scale);
+        }
+        const toRight = inward ? side < 0 : side > 0;
+        drawLabel(
+          ctx,
+          together ? "F₁ = F₂" : side < 0 ? "F₁" : "F₂",
+          pinX + (together ? 0 : (toRight ? 1 : -1) * u(3)),
+          centerY + below * u(17),
+          {
+            bounds,
+            color: tokens.textBright,
+            align: together ? "center" : toRight ? "left" : "right",
+            font: tokens.fontHud,
+            plate: tokens.bg,
+            scale,
+          },
+        );
+      }
+
+      // Pencil, named straight out from the curve
+      ctx.fillStyle = tokens.textBright;
+      ctx.beginPath();
+      ctx.arc(x, y, u(5), 0, Math.PI * 2);
+      ctx.fill();
+      if (sumOn) drawFocusRing(ctx, x, y, u(10), tokens.textBright, scale);
+      const outX = p.x / (halfString * halfString);
+      const outY = p.y / (b * b);
+      const out = Math.hypot(outX, outY);
+      drawLabel(ctx, "P", x + (outX / out) * u(16), y - (outY / out) * u(16), {
+        bounds,
+        color: tokens.textBright,
+        align: "center",
+        font: tokens.fontHudLarge,
+      });
+    },
+  });
+  getTimeRef.current = playback.getTime;
+
+  const now = pencilAt(playback.getTime());
+  // Round one piece and take the other from the total, so the numbers add up.
+  const leftCm = now.left.toFixed(1);
+  const rightCm = (string - Number(leftCm)).toFixed(1);
+
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <div
-        ref={jxgboxRef}
-        className="jxgbox"
-        style={{ width: size.width, height: size.height, backgroundColor: "transparent" }}
-      />
-      <div
-        className="flex flex-wrap justify-center gap-x-3 gap-y-1 font-mono text-xs text-[var(--color-fg-1)] mt-3"
-      >
-        <span>|PF₁| = {readout.d1.toFixed(3)}</span>
-        <span>|PF₂| = {readout.d2.toFixed(3)}</span>
-        <span>sum = {(readout.d1 + readout.d2).toFixed(3)}</span>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" />
+          <SceneReadout
+            items={[
+              { label: "PF₁", value: `${leftCm} cm`, color: "var(--color-cyan)", guideKey: "left" },
+              {
+                label: "PF₂",
+                value: `${rightCm} cm`,
+                color: "var(--color-amber)",
+                guideKey: "right",
+              },
+              { label: t("sum"), value: `${string.toFixed(1)} cm`, guideKey: "sum" },
+              {
+                label: t("size"),
+                value: `${string.toFixed(1)} × ${(2 * b).toFixed(1)} cm`,
+                guideKey: "size",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("pins")}
+            guideKey="pins"
+            value={pins}
+            min={0}
+            max={MAX_SHARE * string}
+            step={string / 200}
+            onChange={setPins}
+            display={`${pins.toFixed(1)} cm`}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );

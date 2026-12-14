@@ -1,214 +1,283 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useRef } from "react";
+import { useTranslations } from "next-intl";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneStage,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import {
+  outsideLineHeight,
+  settledShare,
+  shieldedAxisField,
+  shieldedSurfaceCharge,
+  wallAngle,
+} from "@/lib/physics/faraday-cage";
 
-const RATIO = 0.6;
-const MAX_HEIGHT = 380;
-
-// Decay timescale (seconds) for the interior field collapse.
-// Real conductors equilibrate in ~10⁻¹⁹ s — this is a pedagogical animation.
-const TAU = 1.4;
+/** Length of the run, and how fast the charge settles, s on screen. */
+const DURATION = 6;
+const TAU = 1.3;
+/** Outside field between neighbouring field lines, in units of the cage's radius. */
+const LINE_STEP = 0.34;
+/** Top of the graph, in units of the outside field. */
+const FIELD_TOP = 2.2;
+/** Places on the wall where a sign is drawn, 15° apart. */
+const SIGNS = 24;
 
 /**
- * A hollow rectangular metal box dropped into a uniform external field.
- * t = 0: external arrows pierce straight through the cavity.
- * t → ∞: induced surface charges (+ on the right face, − on the left face)
- *        accumulate, their field cancels the applied field inside, and the
- *        interior arrows shrink to zero. HUD tracks |E_inside| / |E_ext|.
+ * A long metal tube seen end-on in a uniform electric field. Charge gathers
+ * on its two sides, the lines inside thin out and vanish, and the lines
+ * outside bend to meet the wall head-on. Below, the field along the middle.
  */
 export function FaradayCageScene() {
+  const t = useTranslations("scenes.faradayCage");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [size, setSize] = useState({ width: 640, height: 380 });
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.72,
+    maxHeight: 470,
+    minHeight: 380,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const u = (n: number) => n * tokens.scale;
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
-      }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
+  // ---- Layout: the drawing and the graph share their x axis ----
+  const drawH = height * 0.62;
+  const left = u(30);
+  const right = width - u(12);
+  const cx = (left + right) / 2;
+  const cy = drawH / 2;
+  const a = Math.min((right - left) * 0.2, drawH * 0.33);
+  const plot = { top: drawH + u(32), bottom: height - u(12) };
+  const toX = (x: number) => cx + x * a;
+  const toY = (e: number) => plot.bottom - (e / FIELD_TOP) * (plot.bottom - plot.top);
 
-  useAnimationFrame({
+  const { activeKey, pointer } = useSceneHover(canvasRef, (px, py) => {
+    const x = (px - cx) / a;
+    if (py >= plot.top) return Math.abs(x) < 1 ? "inside" : "outside";
+    if (py > drawH) return null;
+    const r = Math.hypot(x, (py - cy) / a);
+    if (Math.abs(r - 1) * a <= u(9)) return "charge";
+    return r < 1 ? "inside" : "outside";
+  });
+  const on = (key: string) => activeKey === key;
+
+  const playback = useScenePlayback({
     elementRef: containerRef,
-    onFrame: (t) => {
+    duration: DURATION,
+    draw: (now) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const ctx = canvas.getContext("2d");
+      const ctx = syncCanvas(canvas, width, height);
       if (!ctx) return;
+      const bounds = { width, height };
+      const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+      const settled = settledShare(now, DURATION, TAU);
+      const line = (x0: number, y0: number, x1: number, y1: number) => {
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+      };
+      const head = (x: number, y: number, angle: number) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        ctx.moveTo(u(5), 0);
+        ctx.lineTo(-u(4), -u(3.5));
+        ctx.lineTo(-u(4), u(3.5));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
 
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
+      // ---- Field lines ----
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, width, drawH);
+      ctx.clip();
+      ctx.fillStyle = hexToRgba(tokens.cyan, on("inside") ? 0.12 : 0.04);
+      ctx.beginPath();
+      ctx.arc(cx, cy, a, 0, 2 * Math.PI);
+      ctx.fill();
 
-      ctx.clearRect(0, 0, width, height);
+      const edge = Math.max(cx, width - cx) / a;
+      const rows = Math.ceil(cy / a / LINE_STEP) + 3;
+      const step = Math.max(0.02, u(4) / a);
+      for (let k = 0; k < rows; k++) {
+        const stream = (k + 0.5) * LINE_STEP;
+        ctx.strokeStyle = ctx.fillStyle = on("outside") ? tokens.textBright : tokens.textDim;
+        ctx.lineWidth = u(on("outside") ? 1.75 : 1.25);
+        // Right half of the upper line; the other three are its mirror images.
+        const angle = wallAngle(stream, settled);
+        const points: [number, number][] = [];
+        const start = angle === null ? 0 : Math.cos(angle);
+        if (angle !== null) points.push([start, Math.sin(angle)]);
+        for (let x = start; x <= edge + step; x += step) {
+          const y = outsideLineHeight(x, stream, settled);
+          if (y !== null) points.push([x, y]);
+        }
+        const arrowAt = (1 + edge) / 2;
+        const h0 = outsideLineHeight(arrowAt - 0.05, stream, settled);
+        const h1 = outsideLineHeight(arrowAt + 0.05, stream, settled);
+        for (const side of [1, -1]) {
+          for (const way of [1, -1]) {
+            ctx.beginPath();
+            points.forEach(([x, y], i) => {
+              if (i === 0) ctx.moveTo(toX(side * x), cy - way * y * a);
+              else ctx.lineTo(toX(side * x), cy - way * y * a);
+            });
+            ctx.stroke();
+            if (h0 !== null && h1 !== null) {
+              // The field points to the right on both sides.
+              const slope = Math.atan2(-way * side * (h1 - h0), 0.1);
+              head(toX(side * arrowAt), cy - (way * (h0 + h1) * a) / 2, slope);
+            }
+          }
+        }
 
-      // Loop the equilibration every ~6s so the viewer sees it again.
-      const cycle = (t % 6) / 1; // seconds within cycle
-      const insideRatio = Math.exp(-cycle / TAU); // 1 → 0
-      const inducedFrac = 1 - insideRatio; // 0 → 1
-
-      const cx = width / 2;
-      const cy = height / 2;
-
-      // Box geometry — leave room on the sides for external arrows
-      const boxW = Math.min(width * 0.5, 320);
-      const boxH = Math.min(height * 0.55, 200);
-      const boxX = cx - boxW / 2;
-      const boxY = cy - boxH / 2;
-
-      // ── 1. External field arrows (left → right), unaffected outside ──
-      const arrowGapY = 36;
-      const externalArrowLen = 56;
-      ctx.strokeStyle = colors.fg2;
-      ctx.fillStyle = colors.fg2;
-      ctx.lineWidth = 1.4;
-      for (let y = arrowGapY; y < height - 10; y += arrowGapY) {
-        // Left side (always full)
-        if (y < boxY - 8 || y > boxY + boxH + 8) {
-          drawArrow(ctx, 16, y, 16 + externalArrowLen, y, colors.fg1, 1.4);
-          drawArrow(
-            ctx,
-            width - 16 - externalArrowLen,
-            y,
-            width - 16,
-            y,
-            colors.fg1,
-            1.4,
-          );
-        } else {
-          // Adjacent to the box
-          drawArrow(ctx, 16, y, boxX - 4, y, colors.fg1, 1.4);
-          drawArrow(ctx, boxX + boxW + 4, y, width - 16, y, colors.fg1, 1.4);
+        // Inside, the same flux per line, so a weaker field means fewer lines.
+        const y = settled < 1 ? stream / (1 - settled) : Infinity;
+        if (y < 1) {
+          const half = Math.sqrt(1 - y * y);
+          ctx.strokeStyle = ctx.fillStyle = tokens.cyan;
+          ctx.lineWidth = u(on("inside") ? 2.5 : 1.5);
+          for (const way of [1, -1]) {
+            line(toX(-half), cy - way * y * a, toX(half), cy - way * y * a);
+            head(cx, cy - way * y * a, 0);
+          }
         }
       }
 
-      // ── 2. Induced surface charge layer ──
-      // Left face accumulates negative; right face accumulates positive.
-      const layerThick = 6;
-      const negShade = `rgba(111, 184, 198, ${0.18 + 0.62 * inducedFrac})`;
-      const posShade = `rgba(255, 106, 222, ${0.18 + 0.62 * inducedFrac})`;
-      ctx.fillStyle = negShade;
-      ctx.fillRect(boxX, boxY, layerThick, boxH);
-      ctx.fillStyle = posShade;
-      ctx.fillRect(boxX + boxW - layerThick, boxY, layerThick, boxH);
-
-      // Surface ± labels
-      const signCount = 5;
-      ctx.font = "bold 12px monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const negLabelAlpha = 0.35 + 0.55 * inducedFrac;
-      const posLabelAlpha = 0.35 + 0.55 * inducedFrac;
-      for (let i = 0; i < signCount; i++) {
-        const sy = boxY + (boxH * (i + 0.5)) / signCount;
-        ctx.fillStyle = `rgba(111, 184, 198, ${negLabelAlpha})`;
-        ctx.fillText("−", boxX + layerThick / 2 - 0.5, sy);
-        ctx.fillStyle = `rgba(255, 106, 222, ${posLabelAlpha})`;
-        ctx.fillText("+", boxX + boxW - layerThick / 2 + 0.5, sy);
+      // ---- The wall and the charge on it ----
+      ctx.strokeStyle = tokens.bg1;
+      ctx.lineWidth = u(12);
+      ctx.beginPath();
+      ctx.arc(cx, cy, a, 0, 2 * Math.PI);
+      ctx.stroke();
+      ctx.strokeStyle = hexToRgba(tokens.textDim, 0.3);
+      ctx.stroke();
+      for (let i = 0; i < SIGNS; i++) {
+        const angle = (2 * Math.PI * i) / SIGNS;
+        const charge = shieldedSurfaceCharge(angle, settled) / 2;
+        if (Math.abs(charge) < 0.03) continue;
+        const x = cx + a * Math.cos(angle);
+        const y = cy - a * Math.sin(angle);
+        ctx.strokeStyle = hexToRgba(charge > 0 ? tokens.red : tokens.blue, Math.min(1, 0.15 + Math.abs(charge)));
+        ctx.lineWidth = u(on("charge") ? 2.5 : 1.75);
+        line(x - u(3.5), y, x + u(3.5), y);
+        if (charge > 0) line(x, y - u(3.5), x, y + u(3.5));
       }
-      ctx.textBaseline = "alphabetic";
-      ctx.textAlign = "left";
+      ctx.restore();
 
-      // ── 3. Box outline (the conductor) ──
-      ctx.strokeStyle = colors.fg1;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(boxX, boxY, boxW, boxH);
+      // ---- Graph ----
+      ctx.lineWidth = 1;
+      for (const e of [0, 1, 2]) {
+        ctx.strokeStyle = e === 0 ? tokens.axes : hexToRgba(tokens.axes, 0.35);
+        line(left, toY(e), right, toY(e));
+        drawLabel(ctx, String(e), left - u(6), toY(e), { ...small, align: "right" });
+      }
+      ctx.strokeStyle = tokens.axes;
+      line(left, plot.top, left, plot.bottom);
+      ctx.setLineDash([u(2), u(4)]);
+      for (const side of [-1, 1]) line(toX(side), cy, toX(side), plot.bottom);
+      ctx.setLineDash([]);
 
-      // ── 4. Interior arrows: shrink to zero as inducedFrac → 1 ──
-      const interiorArrowLenMax = 36;
-      const interiorArrowLen = interiorArrowLenMax * insideRatio;
-      const interiorAlpha = 0.25 + 0.55 * insideRatio;
-      const stepY = Math.max(28, boxH / 4);
-      for (let y = boxY + stepY / 2; y < boxY + boxH; y += stepY) {
-        const xStart = boxX + boxW / 2 - interiorArrowLen / 2;
-        const xEnd = xStart + interiorArrowLen;
-        if (interiorArrowLen > 4) {
-          drawArrow(
-            ctx,
-            xStart,
-            y,
-            xEnd,
-            y,
-            `rgba(111, 184, 198, ${interiorAlpha})`,
-            1.6,
-          );
-        } else {
-          // Just a dot — field has effectively vanished
-          ctx.fillStyle = `rgba(111, 184, 198, ${interiorAlpha})`;
-          ctx.beginPath();
-          ctx.arc(boxX + boxW / 2, y, 1.5, 0, Math.PI * 2);
-          ctx.fill();
+      const xl = (left - cx) / a;
+      const xr = (right - cx) / a;
+      for (const [from, to, key] of [
+        [xl, -1, "outside"],
+        [-0.9999, 0.9999, "inside"],
+        [1, xr, "outside"],
+      ] as const) {
+        ctx.strokeStyle = key === "inside" ? tokens.cyan : tokens.textDim;
+        ctx.lineWidth = u(on(key) ? 3.5 : 2);
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const x = from + ((to - from) * i) / 60;
+          const y = toY(shieldedAxisField(x, settled));
+          if (i === 0) ctx.moveTo(toX(x), y);
+          else ctx.lineTo(toX(x), y);
         }
+        ctx.stroke();
       }
+      drawLabel(ctx, t("fieldAxis"), left - u(22), drawH + u(16), {
+        bounds,
+        color: tokens.textDim,
+        font: tokens.fontLabel,
+        direction: "inherit",
+      });
 
-      // ── 5. HUD ──
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText("E_ext  →  applied", 12, 18);
-      ctx.textAlign = "right";
-      ctx.fillText(
-        `|E_inside| / |E_ext| = ${insideRatio.toFixed(3)}`,
-        width - 12,
-        18,
-      );
-      ctx.fillText(`σ_induced: ${(inducedFrac * 100).toFixed(0)}%`, width - 12, 36);
+      if (pointer && pointer.y >= plot.top && pointer.x >= left && pointer.x <= right) {
+        const value = shieldedAxisField((pointer.x - cx) / a, settled);
+        const y = toY(value);
+        ctx.strokeStyle = tokens.textBright;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([u(4), u(3)]);
+        line(left, y, pointer.x, y);
+        line(pointer.x, y, pointer.x, plot.bottom);
+        ctx.setLineDash([]);
+        ctx.fillStyle = tokens.bg1;
+        ctx.lineWidth = u(2);
+        ctx.beginPath();
+        ctx.arc(pointer.x, y, u(4), 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+        drawLabel(ctx, value.toFixed(2), left - u(2), y, {
+          ...small,
+          color: tokens.textBright,
+          plate: tokens.bg1,
+          scale: tokens.scale,
+          align: "right",
+        });
+      }
     },
   });
 
+  const settled = settledShare(playback.time, DURATION, TAU);
+  const percent = (v: number) => `${Math.round(100 * v)}%`;
+
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" note={t("slowed")} noteKey="slowed" />
+          <SceneReadout
+            items={[
+              {
+                label: t("inside"),
+                value: percent(shieldedAxisField(0, settled)),
+                color: "var(--color-cyan)",
+                guideKey: "inside",
+              },
+              { label: t("outside"), value: percent(shieldedAxisField(1, settled)), guideKey: "outside" },
+              { label: t("charge"), value: percent(settled), guideKey: "charge" },
+            ]}
+          />
+        </ScenePanel>
+      </div>
     </div>
   );
-}
-
-function drawArrow(
-  ctx: CanvasRenderingContext2D,
-  x0: number,
-  y0: number,
-  x1: number,
-  y1: number,
-  color: string,
-  lineWidth: number,
-) {
-  const dx = x1 - x0;
-  const dy = y1 - y0;
-  const len = Math.hypot(dx, dy);
-  if (len < 0.5) return;
-  const ux = dx / len;
-  const uy = dy / len;
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = lineWidth;
-  ctx.beginPath();
-  ctx.moveTo(x0, y0);
-  ctx.lineTo(x1, y1);
-  ctx.stroke();
-  const ah = 6;
-  ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(x1 - ux * ah - uy * ah * 0.5, y1 - uy * ah + ux * ah * 0.5);
-  ctx.lineTo(x1 - ux * ah + uy * ah * 0.5, y1 - uy * ah - ux * ah * 0.5);
-  ctx.closePath();
-  ctx.fill();
 }

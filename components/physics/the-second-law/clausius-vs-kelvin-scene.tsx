@@ -1,411 +1,354 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_TALL,
-  applyDpr,
-  hexToRgba,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
   drawArrow,
-  drawSectionTitle,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
 import {
-  kelvinViolatorImpliesClausius,
   clausiusViolatorImpliesKelvin,
+  kelvinViolatorImpliesClausius,
 } from "@/lib/physics/thermodynamics/second-law";
 
-/**
- * FIG.09a — The Clausius and Kelvin–Planck statements are one law.
- *
- * On its own, each statement forbids a different impossible machine: Clausius
- * bans heat flowing cold → hot for free; Kelvin–Planck bans heat turned fully
- * into work. The buttons wire one violator into an ordinary reversible machine
- * and show that it manufactures a violation of the other — so to forbid one is
- * to forbid both. Drag the reservoir temperatures to watch the energy ledger
- * rebalance.
- */
-
-const Q_HOT = 100; // arbitrary heat unit for the engine/violator
+/** Heat handled by the impossible machine, or taken in by the engine, J. */
+const HEAT = 100;
+/** Smallest gap kept between the two temperatures, K. */
+const GAP = 20;
 
 type Mode = "both" | "kToC" | "cToK";
+const MODES: readonly Mode[] = ["both", "kToC", "cToK"];
 
-export function ClausiusVsKelvinScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const tokens = useSceneTokens();
-  const [mode, setMode] = useState<Mode>("both");
-  const [tHot, setTHot] = useState(400);
-  const [tCold, setTCold] = useState(300);
+/** Energy in joules along each arrow of a machine; `up` is towards the hot side. */
+interface Machine {
+  forbidden: boolean;
+  hot: { joules: number; up: boolean };
+  cold: { joules: number; up: boolean } | null;
+}
 
-  const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.6,
-    maxHeight: SCENE_HEIGHT_TALL,
-    minHeight: 340,
-  });
+interface Setup {
+  machines: readonly [Machine, Machine];
+  /** Work out of the right machine, or passed from left to right. */
+  work: { joules: number; link: boolean };
+  /** Net change of heat in the hot and cold sides, and net work out, J. */
+  net: { hot: number; cold: number; work: number };
+}
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
-    if (!ctx) return;
-    draw(ctx, tokens, { mode, tHot, tCold }, width, height);
-  }, [mode, tHot, tCold, tokens, width, height]);
+function setup(mode: Mode, tHot: number, tCold: number): Setup {
+  if (mode === "kToC") {
+    const r = kelvinViolatorImpliesClausius(HEAT, tHot, tCold);
+    return {
+      machines: [
+        { forbidden: true, hot: { joules: HEAT, up: false }, cold: null },
+        {
+          forbidden: false,
+          hot: { joules: r.hotDelivered, up: true },
+          cold: { joules: r.coldExtracted, up: true },
+        },
+      ],
+      work: { joules: r.work, link: true },
+      net: { hot: r.hotDelivered - HEAT, cold: -r.coldExtracted, work: 0 },
+    };
+  }
+  if (mode === "cToK") {
+    const r = clausiusViolatorImpliesKelvin(HEAT, tHot, tCold);
+    return {
+      machines: [
+        {
+          forbidden: true,
+          hot: { joules: r.hotDelivered, up: true },
+          cold: { joules: r.coldExtracted, up: true },
+        },
+        {
+          forbidden: false,
+          hot: { joules: HEAT, up: false },
+          cold: { joules: r.coldExtracted, up: false },
+        },
+      ],
+      work: { joules: r.work, link: false },
+      net: { hot: r.hotDelivered - HEAT, cold: 0, work: r.work },
+    };
+  }
+  return {
+    machines: [
+      {
+        forbidden: true,
+        hot: { joules: HEAT, up: true },
+        cold: { joules: HEAT, up: true },
+      },
+      { forbidden: true, hot: { joules: HEAT, up: false }, cold: null },
+    ],
+    work: { joules: HEAT, link: false },
+    net: { hot: 0, cold: -HEAT, work: HEAT },
+  };
+}
 
+const signed = (value: number, digits: number) => {
+  const text = Math.abs(value).toFixed(digits);
+  if (Number(text) === 0) return text;
+  return `${value < 0 ? "−" : "+"}${text}`;
+};
+
+function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="Two forbidden engines between a hot and a cold reservoir, and the hybrid machines that prove the Clausius and Kelvin–Planck statements equivalent."
-      />
-      <div className="mt-3 flex flex-wrap gap-2 font-mono text-xs">
-        {(
-          [
-            ["both", "the two forbidden engines"],
-            ["kToC", "wire Kelvin → Clausius"],
-            ["cToK", "wire Clausius → Kelvin"],
-          ] as [Mode, string][]
-        ).map(([m, label]) => (
-          <button
-            key={m}
-            type="button"
-            onClick={() => setMode(m)}
-            className="cursor-pointer rounded-sm border px-2 py-0.5"
-            style={
-              mode === m
-                ? { borderColor: "var(--color-cyan)", color: "var(--color-cyan)" }
-                : { borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }
-            }
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <div className="mt-2 flex flex-col gap-2 font-mono text-xs text-[var(--color-fg-2)]">
-        <div className="flex items-center gap-3">
-          <span className="w-24 shrink-0" style={{ color: "var(--color-red)" }}>
-            T_h: {tHot} K
-          </span>
-          <input
-            type="range"
-            min={330}
-            max={600}
-            step={10}
-            value={tHot}
-            onChange={(e) => setTHot(Math.max(tCold + 20, parseFloat(e.target.value)))}
-            className="flex-1"
-            style={{ accentColor: "var(--color-red)" }}
-          />
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="w-24 shrink-0" style={{ color: "var(--color-blue)" }}>
-            T_c: {tCold} K
-          </span>
-          <input
-            type="range"
-            min={200}
-            max={380}
-            step={10}
-            value={tCold}
-            onChange={(e) => setTCold(Math.min(tHot - 20, parseFloat(e.target.value)))}
-            className="flex-1"
-            style={{ accentColor: "var(--color-blue)" }}
-          />
-        </div>
-      </div>
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
     </div>
   );
 }
 
-interface DrawState {
-  mode: Mode;
-  tHot: number;
-  tCold: number;
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: DrawState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const PAD = 16;
-  const hotY = PAD + 22;
-  const coldY = H - PAD - 30;
-  const barH = 16;
-
-  // reservoir bars
-  ctx.fillStyle = hexToRgba(tokens.red, 0.22);
-  ctx.fillRect(PAD, hotY, W - 2 * PAD, barH);
-  ctx.fillStyle = hexToRgba(tokens.blue, 0.22);
-  ctx.fillRect(PAD, coldY, W - 2 * PAD, barH);
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.red;
-  ctx.fillText(`HOT RESERVOIR  T_h = ${s.tHot} K`, PAD + 4, hotY - 4);
-  ctx.fillStyle = tokens.blue;
-  ctx.fillText(`COLD RESERVOIR  T_c = ${s.tCold} K`, PAD + 4, coldY + barH + 11);
-
-  const topY = hotY + barH;
-  const botY = coldY;
-
-  if (s.mode === "both") {
-    drawSectionTitle(ctx, PAD, 2, "TWO FORBIDDEN ENGINES", tokens.textMute);
-    // left: Clausius violator (heat cold -> hot, no work)
-    clausiusBox(ctx, tokens, W * 0.28, topY, botY, "CLAUSIUS VIOLATOR", [
-      "heat flows cold → hot",
-      "with no work in",
-    ]);
-    // right: Kelvin-Planck violator (heat fully -> work)
-    kelvinBox(ctx, tokens, W * 0.72, topY, botY, "KELVIN–PLANCK VIOLATOR", [
-      "all heat → work",
-      "nothing rejected",
-    ]);
-    footer(
-      ctx,
-      tokens,
-      "Each is independently impossible. The next two buttons show that one impossibility implies the other.",
-      W,
-      H,
-    );
-    return;
-  }
-
-  if (s.mode === "kToC") {
-    drawSectionTitle(ctx, PAD, 2, "KELVIN–PLANCK VIOLATOR DRIVES A FRIDGE", tokens.textMute);
-    const r = kelvinViolatorImpliesClausius(Q_HOT, s.tHot, s.tCold);
-    // left engine: K-P violator turns Q_h fully into work
-    machine(ctx, tokens, W * 0.3, topY, botY, {
-      title: "engine",
-      qUp: 0,
-      qDownFromHot: Q_HOT,
-      workOut: r.work,
-      workDir: "out",
-      forbidden: true,
-    });
-    // right fridge: uses work to pump heat cold -> hot
-    machine(ctx, tokens, W * 0.7, topY, botY, {
-      title: "Carnot fridge",
-      qUp: r.hotDelivered,
-      qFromCold: r.coldExtracted,
-      workIn: r.work,
-      workDir: "in",
-      forbidden: false,
-    });
-    footer(
-      ctx,
-      tokens,
-      `Net result: ${r.netColdToHot.toFixed(0)} units of heat moved cold → hot with no work consumed — a Clausius violation.`,
-      W,
-      H,
-    );
-    return;
-  }
-
-  // cToK
-  drawSectionTitle(ctx, PAD, 2, "CLAUSIUS VIOLATOR FEEDS AN ENGINE", tokens.textMute);
-  const r = clausiusViolatorImpliesKelvin(Q_HOT, s.tHot, s.tCold);
-  // left: Clausius violator pumps heat cold -> hot for free
-  machine(ctx, tokens, W * 0.3, topY, botY, {
-    title: "Clausius pump",
-    qUp: r.coldExtracted,
-    qFromCold: r.coldExtracted,
-    workIn: 0,
-    workDir: "none",
-    forbidden: true,
+/**
+ * The Clausius and Kelvin–Planck statements are one law. Each forbids its own
+ * impossible machine. Join either one to an ordinary reversible machine and
+ * the pair does what the other statement forbids.
+ */
+export function ClausiusVsKelvinScene() {
+  const t = useTranslations("scenes.clausiusVsKelvin");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const [mode, setMode] = useState<Mode>("both");
+  const [tHot, setTHot] = useState(400);
+  const [tCold, setTCold] = useState(300);
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.5,
+    maxHeight: 340,
+    minHeight: 290,
+    initialWidth: 640,
+    fullView: "fill",
   });
-  // right: ordinary Carnot engine
-  machine(ctx, tokens, W * 0.7, topY, botY, {
-    title: "Carnot engine",
-    qDownFromHot: Q_HOT,
-    qDownToCold: r.coldExtracted,
-    workOut: r.netWorkFromHot,
-    workDir: "out",
-    forbidden: false,
+  const { machines, work, net } = setup(mode, tHot, tCold);
+  const entropy = net.hot / tHot + net.cold / tCold;
+
+  // ---- Layout ----
+  const u = (n: number) => n * tokens.scale;
+  const bar = u(28);
+  const hotTop = u(10);
+  const coldTop = height - u(10) - bar;
+  const midY = height / 2;
+  const r = u(24);
+  const xs = [width * 0.2, width * 0.66] as const;
+
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    if (y <= hotTop + bar) return "hot";
+    if (y >= coldTop) return "cold";
+    if (Math.abs(y - midY) <= u(16)) {
+      const from = work.link ? xs[0] + r : xs[1] + r;
+      const to = work.link ? xs[1] - r : width;
+      if (x > from && x < to) return "work";
+    }
+    const near = xs.findIndex((c) => Math.hypot(x - c, y - midY) <= r);
+    return near >= 0 && machines[near]!.forbidden ? "broken" : null;
   });
-  footer(
-    ctx,
-    tokens,
-    `Net result: the cold reservoir breaks even and ${r.netWorkFromHot.toFixed(
-      0,
-    )} units of work come from the hot reservoir alone — a Kelvin–Planck violation.`,
-    W,
-    H,
+
+  // A static drawing: it repaints whenever the component renders.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const on = (key: string) => activeKey === key;
+
+    for (const [key, top, color, kelvin] of [
+      ["hot", hotTop, tokens.red, tHot],
+      ["cold", coldTop, tokens.blue, tCold],
+    ] as const) {
+      ctx.fillStyle = hexToRgba(color, on(key) ? 0.4 : 0.25);
+      ctx.fillRect(u(8), top, width - u(16), bar);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = u(on(key) ? 2 : 1);
+      ctx.strokeRect(u(8), top, width - u(16), bar);
+      drawLabel(ctx, t(`${key}Side`), u(16), top + bar / 2, {
+        bounds,
+        color: tokens.textBright,
+        font: tokens.fontHud,
+        direction: "inherit",
+      });
+      drawLabel(ctx, `${kelvin} K`, width - u(16), top + bar / 2, {
+        bounds,
+        color: tokens.textBright,
+        font: tokens.fontHud,
+        align: "right",
+      });
+    }
+
+    // More heat, thicker arrow; the steps are compressed so 1900 J still fits
+    const thick = (joules: number) => u(1.5 + 1.5 * Math.sqrt(joules / HEAT));
+    const arrow = (
+      x0: number,
+      y0: number,
+      x1: number,
+      y1: number,
+      joules: number,
+      color: string,
+      strong: boolean,
+    ) => {
+      const w = thick(joules) + (strong ? u(1) : 0);
+      drawArrow(ctx, x0, y0, x1, y1, color, w, w * 1.6 + u(6));
+    };
+    const gap = u(5);
+    machines.forEach((m, i) => {
+      const x = xs[i]!;
+      const amount = (joules: number, y: number, color: string) =>
+        drawLabel(ctx, `${joules.toFixed(0)} J`, x + u(16), y, {
+          bounds,
+          color,
+          font: tokens.fontHud,
+        });
+      const up0 = midY - r - gap;
+      const up1 = hotTop + bar + gap;
+      if (m.hot.up) arrow(x, up0, x, up1, m.hot.joules, tokens.red, on("hot"));
+      else arrow(x, up1, x, up0, m.hot.joules, tokens.red, on("hot"));
+      amount(m.hot.joules, (up0 + up1) / 2, tokens.red);
+      if (m.cold) {
+        const down0 = midY + r + gap;
+        const down1 = coldTop - gap;
+        if (m.cold.up) arrow(x, down1, x, down0, m.cold.joules, tokens.blue, on("cold"));
+        else arrow(x, down0, x, down1, m.cold.joules, tokens.blue, on("cold"));
+        amount(m.cold.joules, (down0 + down1) / 2, tokens.blue);
+      }
+
+      // The machine: a circle, crossed out when it cannot exist
+      const color = m.forbidden ? tokens.red : tokens.textDim;
+      ctx.fillStyle = hexToRgba(color, 0.15);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = u(2.5);
+      ctx.beginPath();
+      ctx.arc(x, midY, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      if (m.forbidden) {
+        const d = r * 0.5;
+        ctx.lineWidth = u(4);
+        ctx.beginPath();
+        ctx.moveTo(x - d, midY - d);
+        ctx.lineTo(x + d, midY + d);
+        ctx.moveTo(x - d, midY + d);
+        ctx.lineTo(x + d, midY - d);
+        ctx.stroke();
+        if (on("broken")) drawFocusRing(ctx, x, midY, r + u(6), tokens.red, tokens.scale);
+      } else {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, midY, u(5), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+
+    const from = (work.link ? xs[0] : xs[1]) + r + gap;
+    const to = work.link ? xs[1] - r - gap : width - u(10);
+    arrow(from, midY, to, midY, work.joules, tokens.mint, on("work"));
+    drawLabel(ctx, `${work.joules.toFixed(0)} J`, (from + to) / 2, midY - u(17), {
+      bounds,
+      color: tokens.mint,
+      font: tokens.fontHud,
+      align: "center",
+    });
+    drawLabel(ctx, t("work"), (from + to) / 2, midY + u(17), {
+      bounds,
+      color: tokens.textLabel,
+      font: tokens.fontHudSmall,
+      align: "center",
+      direction: "inherit",
+    });
+  });
+
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <p className="mt-2 px-2 text-sm text-[var(--color-fg-1)]" aria-live="polite">
+            {t(`${mode}Text`)}
+          </p>
+          <SceneReadout
+            items={[
+              {
+                label: t("hot"),
+                value: `${signed(net.hot, 0)} J`,
+                color: "var(--color-red)",
+                guideKey: "hot",
+              },
+              {
+                label: t("cold"),
+                value: `${signed(net.cold, 0)} J`,
+                color: "var(--color-blue)",
+                guideKey: "cold",
+              },
+              {
+                label: t("work"),
+                value: `${signed(net.work, 0)} J`,
+                color: "var(--color-mint)",
+                guideKey: "work",
+              },
+              {
+                label: t("entropy"),
+                value: `${signed(entropy, 3)} J/K`,
+                color: "var(--color-red)",
+                guideKey: "entropy",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedRow guideKey="wiring">
+            {MODES.map((m) => (
+              <Button
+                key={m}
+                active={mode === m}
+                aria-pressed={mode === m}
+                onClick={() => setMode(m)}
+              >
+                {t(m)}
+              </Button>
+            ))}
+          </LinkedRow>
+          <SceneSlider
+            label={t("hotSide")}
+            guideKey="hotSide"
+            value={tHot}
+            min={330}
+            max={600}
+            step={10}
+            onChange={(v) => setTHot(Math.max(tCold + GAP, v))}
+            display={`${tHot} K`}
+          />
+          <SceneSlider
+            label={t("coldSide")}
+            guideKey="coldSide"
+            value={tCold}
+            min={200}
+            max={380}
+            step={10}
+            onChange={(v) => setTCold(Math.min(tHot - GAP, v))}
+            display={`${tCold} K`}
+          />
+        </SceneControlGroup>
+      </div>
+    </div>
   );
-}
-
-function clausiusBox(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  cx: number,
-  topY: number,
-  botY: number,
-  title: string,
-  lines: string[],
-) {
-  const midY = (topY + botY) / 2;
-  // upward heat arrow cold -> hot
-  drawArrow(ctx, cx, botY, cx, topY, tokens.red, 2.5, 9);
-  box(ctx, tokens, cx, midY, title, lines, true);
-}
-
-function kelvinBox(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  cx: number,
-  topY: number,
-  botY: number,
-  title: string,
-  lines: string[],
-) {
-  const midY = (topY + botY) / 2;
-  // heat down from hot into box, then all to work (sideways)
-  drawArrow(ctx, cx, topY, cx, midY - 26, tokens.amber, 2.5, 9);
-  drawArrow(ctx, cx, midY, cx + 70, midY, tokens.mint, 2.5, 9);
-  ctx.fillStyle = tokens.mint;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillText("W", cx + 74, midY + 3);
-  box(ctx, tokens, cx, midY, title, lines, true);
-}
-
-interface MachineSpec {
-  title: string;
-  qUp?: number;
-  qDownFromHot?: number;
-  qDownToCold?: number;
-  qFromCold?: number;
-  workOut?: number;
-  workIn?: number;
-  workDir: "in" | "out" | "none";
-  forbidden: boolean;
-}
-
-function machine(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  cx: number,
-  topY: number,
-  botY: number,
-  m: MachineSpec,
-) {
-  const midY = (topY + botY) / 2;
-  // heat arrows
-  if (m.qDownFromHot) {
-    drawArrow(ctx, cx, topY, cx, midY - 26, tokens.amber, 2.5, 9);
-    label(ctx, tokens, `${m.qDownFromHot.toFixed(0)}`, cx + 6, (topY + midY) / 2 - 12, tokens.amber);
-  }
-  if (m.qUp) {
-    drawArrow(ctx, cx, midY - 26, cx, topY, tokens.red, 2.5, 9);
-    label(ctx, tokens, `${m.qUp.toFixed(0)}`, cx + 6, (topY + midY) / 2 - 12, tokens.red);
-  }
-  if (m.qFromCold) {
-    drawArrow(ctx, cx, botY, cx, midY + 26, tokens.blue, 2.5, 9);
-    label(ctx, tokens, `${m.qFromCold.toFixed(0)}`, cx + 6, (botY + midY) / 2 + 6, tokens.blue);
-  }
-  if (m.qDownToCold) {
-    drawArrow(ctx, cx, midY + 26, cx, botY, tokens.blue, 2.5, 9);
-    label(ctx, tokens, `${m.qDownToCold.toFixed(0)}`, cx + 6, (botY + midY) / 2 + 6, tokens.blue);
-  }
-  // work arrow
-  if (m.workDir === "out" && m.workOut) {
-    drawArrow(ctx, cx, midY, cx + 70, midY, tokens.mint, 2.5, 9);
-    label(ctx, tokens, `W=${m.workOut.toFixed(0)}`, cx + 50, midY - 8, tokens.mint);
-  } else if (m.workDir === "in" && m.workIn) {
-    drawArrow(ctx, cx - 70, midY, cx, midY, tokens.mint, 2.5, 9);
-    label(ctx, tokens, `W=${m.workIn.toFixed(0)}`, cx - 64, midY - 8, tokens.mint);
-  }
-  box(ctx, tokens, cx, midY, m.title, [], m.forbidden);
-}
-
-function box(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  cx: number,
-  cy: number,
-  title: string,
-  lines: string[],
-  forbidden: boolean,
-) {
-  const w = 96;
-  const h = 50;
-  const x = cx - w / 2;
-  const y = cy - h / 2;
-  ctx.fillStyle = forbidden ? hexToRgba(tokens.red, 0.12) : hexToRgba(tokens.cyan, 0.1);
-  ctx.fillRect(x, y, w, h);
-  ctx.strokeStyle = forbidden ? tokens.red : tokens.cyan;
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(x, y, w, h);
-  ctx.fillStyle = tokens.textBright;
-  ctx.font = FONT_HUD;
-  ctx.textAlign = "center";
-  ctx.fillText(title, cx, y - 6);
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = tokens.textMute;
-  lines.forEach((ln, i) => ctx.fillText(ln, cx, y + h + 12 + i * 11));
-  if (forbidden) {
-    ctx.fillStyle = tokens.red;
-    ctx.font = FONT_HUD_SMALL;
-    ctx.fillText("✕ FORBIDDEN", cx, cy + 3);
-  }
-  ctx.textAlign = "left";
-}
-
-function label(
-  ctx: CanvasRenderingContext2D,
-  _tokens: SceneTokens,
-  text: string,
-  x: number,
-  y: number,
-  color: string,
-) {
-  ctx.fillStyle = color;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "left";
-  ctx.fillText(text, x, y);
-}
-
-function footer(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  text: string,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.textDim;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "center";
-  wrapText(ctx, text, W / 2, H - 12, W - 40, 12);
-  ctx.textAlign = "left";
-}
-
-function wrapText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  cx: number,
-  y: number,
-  maxW: number,
-  lh: number,
-) {
-  const words = text.split(" ");
-  const lines: string[] = [];
-  let cur = "";
-  for (const w of words) {
-    const test = cur ? `${cur} ${w}` : w;
-    if (ctx.measureText(test).width > maxW && cur) {
-      lines.push(cur);
-      cur = w;
-    } else cur = test;
-  }
-  if (cur) lines.push(cur);
-  const startY = y - (lines.length - 1) * lh;
-  lines.forEach((ln, i) => ctx.fillText(ln, cx, startY + i * lh));
 }

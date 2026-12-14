@@ -1864,6 +1864,165 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   TelescopeResolutionScene: lazyScene(() =>
     import("@/components/physics/telescope-resolution-scene").then((m) => ({ default: m.TelescopeResolutionScene })),
   ),
+  ShmPhaseShiftScene: lazyScene(() =>
+    import("@/components/physics/shm-phase-shift-scene").then((m) => ({ default: m.ShmPhaseShiftScene })),
+  ),
+  RestoringForceGraphScene: lazyScene(() =>
+    import("@/components/physics/restoring-force-graph-scene").then((m) => ({ default: m.RestoringForceGraphScene })),
+  ),
+  PhasePortraitPendulumScene: lazyScene(() =>
+    import("@/components/physics/phase-portrait-pendulum-scene").then((m) => ({ default: m.PhasePortraitPendulumScene })),
+  ),
+  PhasePortraitDampingScene: lazyScene(() =>
+    import("@/components/physics/phase-portrait-damping-scene").then((m) => ({ default: m.PhasePortraitDampingScene })),
+  ),
+  InverseSquareSpreadScene: lazyScene(() =>
+    import("@/components/physics/inverse-square-spread-scene").then((m) => ({ default: m.InverseSquareSpreadScene })),
+  ),
+  InverseSquareDoublingScene: lazyScene(() =>
+    import("@/components/physics/inverse-square-doubling-scene").then((m) => ({ default: m.InverseSquareDoublingScene })),
+  ),
+  InverseSquareLimitsScene: lazyScene(() =>
+    import("@/components/physics/inverse-square-limits-scene").then((m) => ({ default: m.InverseSquareLimitsScene })),
+  ),
+  EccentricityConicsScene: lazyScene(() =>
+    import("@/components/physics/eccentricity-conics-scene").then((m) => ({ default: m.EccentricityConicsScene })),
+  ),
+  EccentricitySunlightScene: lazyScene(() =>
+    import("@/components/physics/eccentricity-sunlight-scene").then((m) => ({ default: m.EccentricitySunlightScene })),
+  ),
+  EllipseSquashScene: lazyScene(() =>
+    import("@/components/physics/ellipse-squash-scene").then((m) => ({ default: m.EllipseSquashScene })),
+  ),
+  EllipseConeCutScene: lazyScene(() =>
+    import("@/components/physics/ellipse-cone-cut-scene").then((m) => ({ default: m.EllipseConeCutScene })),
+  ),
+  FocusReflectionScene: lazyScene(() =>
+    import("@/components/physics/focus-reflection-scene").then((m) => ({ default: m.FocusReflectionScene })),
+  ),
+  FocusOrbitScene: lazyScene(() =>
+    import("@/components/physics/focus-orbit-scene").then((m) => ({ default: m.FocusOrbitScene })),
+  ),
+  SemiMajorAxisPeriodScene: lazyScene(() =>
+    import("@/components/physics/semi-major-axis-period-scene").then((m) => ({ default: m.SemiMajorAxisPeriodScene })),
+  ),
+  SemiMajorAxisAverageScene: lazyScene(() =>
+    import("@/components/physics/semi-major-axis-average-scene").then((m) => ({ default: m.SemiMajorAxisAverageScene })),
+  ),
+  SemiMajorAxisLawScene: lazyScene(() =>
+    import("@/components/physics/semi-major-axis-law-scene").then((m) => ({ default: m.SemiMajorAxisLawScene })),
+  ),
+  PotentialEnergyLandscapeScene: lazyScene(() =>
+    import("@/components/physics/potential-energy-landscape-scene").then((m) => ({ default: m.PotentialEnergyLandscapeScene })),
+  ),
+  PotentialEnergyZeroScene: lazyScene(() =>
+    import("@/components/physics/potential-energy-zero-scene").then((m) => ({ default: m.PotentialEnergyZeroScene })),
+  ),
+  TorqueWrenchScene: lazyScene(() =>
+    import("@/components/physics/torque-wrench-scene").then((m) => ({ default: m.TorqueWrenchScene })),
+  ),
+  TorquePowerCurvesScene: lazyScene(() =>
+    import("@/components/physics/torque-power-curves-scene").then((m) => ({ default: m.TorquePowerCurvesScene })),
+  ),
+  KineticEnergyStoppingScene: lazyScene(() =>
+    import("@/components/physics/kinetic-energy-stopping-scene").then((m) => ({ default: m.KineticEnergyStoppingScene })),
+  ),
+  KineticEnergyPushScene: lazyScene(() =>
+    import("@/components/physics/kinetic-energy-push-scene").then((m) => ({ default: m.KineticEnergyPushScene })),
+  ),
+  KineticEnergyObserverScene: lazyScene(() =>
+    import("@/components/physics/kinetic-energy-observer-scene").then((m) => ({ default: m.KineticEnergyObserverScene })),
+  ),
+  MomentumStoppingScene: lazyScene(() =>
+    import("@/components/physics/momentum-stopping-scene").then((m) => ({ default: m.MomentumStoppingScene })),
+  ),
+  MomentumImpulseScene: lazyScene(() =>
+    import("@/components/physics/momentum-impulse-scene").then((m) => ({ default: m.MomentumImpulseScene })),
+  ),
+  MomentumRecoilScene: lazyScene(() =>
+    import("@/components/physics/momentum-recoil-scene").then((m) => ({ default: m.MomentumRecoilScene })),
+  ),
+  CoriolisTwoViewsScene: lazyScene(() =>
+    import("@/components/physics/coriolis-two-views-scene").then((m) => ({ default: m.CoriolisTwoViewsScene })),
+  ),
+  CoriolisLatitudeScene: lazyScene(() =>
+    import("@/components/physics/coriolis-latitude-scene").then((m) => ({ default: m.CoriolisLatitudeScene })),
+  ),
+  ProjectileDropScene: lazyScene(() =>
+    import("@/components/physics/projectile-drop-scene").then((m) => ({ default: m.ProjectileDropScene })),
+  ),
+  ProjectileRangeScene: lazyScene(() =>
+    import("@/components/physics/projectile-range-scene").then((m) => ({ default: m.ProjectileRangeScene })),
+  ),
+  SkydiverSpeedScene: lazyScene(() =>
+    import("@/components/physics/skydiver-speed-scene").then((m) => ({ default: m.SkydiverSpeedScene })),
+  ),
+  TerminalSpeedSizeScene: lazyScene(() =>
+    import("@/components/physics/terminal-speed-size-scene").then((m) => ({ default: m.TerminalSpeedSizeScene })),
+  ),
+  BendGripScene: lazyScene(() =>
+    import("@/components/physics/bend-grip-scene").then((m) => ({ default: m.BendGripScene })),
+  ),
+  PushedSwingScene: lazyScene(() =>
+    import("@/components/physics/pushed-swing-scene").then((m) => ({ default: m.PushedSwingScene })),
+  ),
+  PassingSirenScene: lazyScene(() =>
+    import("@/components/physics/passing-siren-scene").then((m) => ({ default: m.PassingSirenScene })),
+  ),
+  DopplerWhoMovesScene: lazyScene(() =>
+    import("@/components/physics/doppler-who-moves-scene").then((m) => ({ default: m.DopplerWhoMovesScene })),
+  ),
+  DoubleSlitEnvelopeScene: lazyScene(() =>
+    import("@/components/physics/double-slit-envelope-scene").then((m) => ({ default: m.DoubleSlitEnvelopeScene })),
+  ),
+  RedshiftSpectrumScene: lazyScene(() =>
+    import("@/components/physics/redshift-spectrum-scene").then((m) => ({ default: m.RedshiftSpectrumScene })),
+  ),
+  RedshiftTravelTimeScene: lazyScene(() =>
+    import("@/components/physics/redshift-travel-time-scene").then((m) => ({ default: m.RedshiftTravelTimeScene })),
+  ),
+  HeatFlowBlocksScene: lazyScene(() =>
+    import("@/components/physics/heat-flow-blocks-scene").then((m) => ({ default: m.HeatFlowBlocksScene })),
+  ),
+  HeatEngineLimitScene: lazyScene(() =>
+    import("@/components/physics/heat-engine-limit-scene").then((m) => ({ default: m.HeatEngineLimitScene })),
+  ),
+  GasSpreadingScene: lazyScene(() =>
+    import("@/components/physics/gas-spreading-scene").then((m) => ({ default: m.GasSpreadingScene })),
+  ),
+  IceToSteamEntropyScene: lazyScene(() =>
+    import("@/components/physics/ice-to-steam-entropy-scene").then((m) => ({ default: m.IceToSteamEntropyScene })),
+  ),
+  GasToZeroScene: lazyScene(() =>
+    import("@/components/physics/gas-to-zero-scene").then((m) => ({ default: m.GasToZeroScene })),
+  ),
+  TemperatureLadderScene: lazyScene(() =>
+    import("@/components/physics/temperature-ladder-scene").then((m) => ({ default: m.TemperatureLadderScene })),
+  ),
+  WeighedInWaterScene: lazyScene(() =>
+    import("@/components/physics/weighed-in-water-scene").then((m) => ({ default: m.WeighedInWaterScene })),
+  ),
+  OhmsLawCurvesScene: lazyScene(() =>
+    import("@/components/physics/ohms-law-curves-scene").then((m) => ({ default: m.OhmsLawCurvesScene })),
+  ),
+  WireResistanceScene: lazyScene(() =>
+    import("@/components/physics/wire-resistance-scene").then((m) => ({ default: m.WireResistanceScene })),
+  ),
+  ChargeInsideCageScene: lazyScene(() =>
+    import("@/components/physics/charge-inside-cage-scene").then((m) => ({ default: m.ChargeInsideCageScene })),
+  ),
+  MeshLeakageScene: lazyScene(() =>
+    import("@/components/physics/mesh-leakage-scene").then((m) => ({ default: m.MeshLeakageScene })),
+  ),
+  ClusterCollisionScene: lazyScene(() =>
+    import("@/components/physics/dark-matter-and-dark-energy/cluster-collision-scene").then((m) => ({ default: m.ClusterCollisionScene })),
+  ),
+  EscapeLaunchScene: lazyScene(() =>
+    import("@/components/physics/escape-launch-scene").then((m) => ({ default: m.EscapeLaunchScene })),
+  ),
+  EscapeHeightScene: lazyScene(() =>
+    import("@/components/physics/escape-height-scene").then((m) => ({ default: m.EscapeHeightScene })),
+  ),
 };
 
 export type SimulationName = keyof typeof SIMULATION_REGISTRY;

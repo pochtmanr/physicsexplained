@@ -1,255 +1,254 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { longitudinalDoppler } from "@/lib/physics/relativity/doppler-relativistic";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  applyDpr,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
+import { wavelengthToRGB } from "@/lib/physics/electromagnetism/visible-color";
+import { VISIBLE, crests, dopplerStretch, shifted } from "@/lib/physics/redshift";
+
+/** Green light at the source, nm. */
+const SENT = 550;
+/** Ends of the wavelength strip, nm: all that ±0.95 c can reach. */
+const STRIP: readonly [number, number] = [80, 3700];
+/** One period of the source, scene seconds. */
+const PERIOD = 0.9;
+/** Rest wavelength as drawn, px. */
+const CREST_GAP = 24;
+
+const signed = (n: number, digits: number) =>
+  `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toFixed(digits)}`;
 
 /**
- * FIG.10a — Longitudinal relativistic Doppler.
+ * FIG.10a: a light source moving along the line of sight. Its crests are
+ * circles centred where the source was when each one left, so they are spread
+ * out behind it and crowded ahead of it. Below, the sent and the received
+ * wavelength to one scale, and where the received light falls in the spectrum.
  *
- *   λ_obs = λ_emit · √((1+β)/(1−β))
- *
- *   Physically meaningful colors: redshift → red, blueshift → blue,
- *   wavelength bar uses real visible-spectrum mapping.
+ *   λ_received = λ_sent · √((1+β)/(1−β)),  β > 0 when receding
  */
-
-const LAMBDA_EMIT_NM = 550;
-const VISIBLE_MIN_NM = 380;
-const VISIBLE_MAX_NM = 750;
-
 export function RedshiftBlueshiftScene() {
+  const t = useTranslations("scenes.redshiftBlueshift");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.55,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
+    ratio: 0.56,
+    maxHeight: 400,
+    minHeight: 330,
+    fullView: "fill",
   });
+  const u = (n: number) => n * tokens.scale;
 
   const [beta, setBeta] = useState(0.4);
-  const betaRef = useRef(beta);
-  useEffect(() => {
-    betaRef.current = beta;
-  }, [beta]);
+  const stretch = dopplerStretch(beta);
+  const received = shifted(SENT, stretch - 1);
+  const color = beta > 0 ? tokens.red : beta < 0 ? tokens.blue : tokens.textDim;
 
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (t) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = applyDpr(canvas, width, height);
-      if (!ctx) return;
+  // ---- Layout ---- waves on top, then the two lengths, then the strip.
+  const waveBottom = height - u(136);
+  const source = { x: width * 0.46, y: waveBottom / 2 };
+  const observer = { x: width - u(26), y: source.y };
+  const bars = { left: u(34), sent: waveBottom + u(14), received: waveBottom + u(32) };
+  const strip = { left: u(14), right: width - u(14), top: height - u(64), bottom: height - u(44) };
+  const toX = (nm: number) =>
+    strip.left +
+    (Math.log(nm / STRIP[0]) / Math.log(STRIP[1] / STRIP[0])) * (strip.right - strip.left);
 
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = tokens.bg;
-      ctx.fillRect(0, 0, width, height);
-
-      const b = betaRef.current;
-      const fRatio = longitudinalDoppler(1, b);
-      const lambdaObs = LAMBDA_EMIT_NM / fRatio;
-
-      const margin = 20;
-      const panelTop = margin;
-      const panelBottom = height * 0.62;
-      const panelMid = (panelTop + panelBottom) / 2;
-
-      ctx.strokeStyle = tokens.panelBorder;
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 4]);
-      ctx.beginPath();
-      ctx.moveTo(margin, panelMid);
-      ctx.lineTo(width - margin, panelMid);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Observer
-      const obsX = width - margin - 22;
-      ctx.fillStyle = tokens.cyan;
-      ctx.beginPath();
-      ctx.arc(obsX, panelMid, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = tokens.textMute;
-      ctx.font = "11px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("observer", obsX, panelMid + 22);
-
-      // Source
-      const tNorm = (t * 0.25) % 1;
-      const baseSrcX = margin + 60 + tNorm * 100 * (b > 0 ? -1 : 1);
-      const srcX = Math.max(margin + 30, Math.min(obsX - 60, baseSrcX + width * 0.2));
-      const srcColor = wavelengthToCss(lambdaObs);
-
-      const arrowLen = 24 + 60 * Math.min(0.95, Math.abs(b));
-      const arrowDir = b >= 0 ? -1 : 1;
-      ctx.strokeStyle = tokens.amber;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(srcX, panelMid - 18);
-      ctx.lineTo(srcX + arrowDir * arrowLen, panelMid - 18);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(srcX + arrowDir * arrowLen, panelMid - 18);
-      ctx.lineTo(srcX + arrowDir * arrowLen - arrowDir * 6, panelMid - 22);
-      ctx.lineTo(srcX + arrowDir * arrowLen - arrowDir * 6, panelMid - 14);
-      ctx.closePath();
-      ctx.fillStyle = tokens.amber;
-      ctx.fill();
-
-      ctx.shadowColor = srcColor;
-      ctx.shadowBlur = 16;
-      ctx.fillStyle = srcColor;
-      ctx.beginPath();
-      ctx.arc(srcX, panelMid, 9, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = tokens.textMute;
-      ctx.fillText("source", srcX, panelMid + 26);
-
-      // Wavefronts
-      ctx.lineWidth = 1.0;
-      const period = 0.9;
-      const nFronts = 5;
-      const cScene = 280;
-      for (let k = 0; k < nFronts; k++) {
-        const tEmit = (t - k * period) % (nFronts * period);
-        if (tEmit < 0) continue;
-        const r = cScene * tEmit * 0.55;
-        if (r < 1 || r > width) continue;
-        const alpha = Math.max(0.15, 1 - tEmit / (nFronts * period));
-        ctx.strokeStyle = withAlpha(srcColor, alpha);
-        ctx.beginPath();
-        ctx.arc(srcX, panelMid, r, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      // Spectrum bar
-      const barTop = panelBottom + 18;
-      const barH = 22;
-      const barLeft = margin + 4;
-      const barRight = width - margin - 4;
-      const barW = barRight - barLeft;
-
-      const grad = ctx.createLinearGradient(barLeft, 0, barRight, 0);
-      const stops = 12;
-      for (let i = 0; i <= stops; i++) {
-        const f = i / stops;
-        const lamNm = VISIBLE_MAX_NM - f * (VISIBLE_MAX_NM - VISIBLE_MIN_NM);
-        grad.addColorStop(f, wavelengthToCss(lamNm));
-      }
-      ctx.fillStyle = grad;
-      ctx.fillRect(barLeft, barTop, barW, barH);
-
-      const xRest = barLeft + ((VISIBLE_MAX_NM - LAMBDA_EMIT_NM) / (VISIBLE_MAX_NM - VISIBLE_MIN_NM)) * barW;
-      ctx.strokeStyle = tokens.textDim;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(xRest, barTop - 4);
-      ctx.lineTo(xRest, barTop + barH + 4);
-      ctx.stroke();
-      ctx.fillStyle = tokens.textMute;
-      ctx.font = "10px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("λ_emit", xRest, barTop - 7);
-
-      const lamClamped = Math.max(VISIBLE_MIN_NM, Math.min(VISIBLE_MAX_NM, lambdaObs));
-      const xObs =
-        barLeft +
-        ((VISIBLE_MAX_NM - lamClamped) / (VISIBLE_MAX_NM - VISIBLE_MIN_NM)) * barW;
-      ctx.strokeStyle = b > 0 ? tokens.red : b < 0 ? tokens.blue : tokens.textDim;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(xObs, barTop - 6);
-      ctx.lineTo(xObs, barTop + barH + 6);
-      ctx.stroke();
-      ctx.fillStyle = ctx.strokeStyle;
-      ctx.fillText(`λ_obs ${lambdaObs.toFixed(0)} nm`, xObs, barTop + barH + 16);
-
-      // HUD
-      ctx.fillStyle = tokens.textDim;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(`β = ${b.toFixed(2)}`, margin + 6, margin + 12);
-      ctx.fillStyle = b > 0 ? tokens.red : b < 0 ? tokens.blue : tokens.textMute;
-      const label = b > 0 ? "receding (redshift)" : b < 0 ? "approaching (blueshift)" : "at rest";
-      ctx.fillText(label, margin + 6, margin + 28);
-      ctx.fillStyle = tokens.textMute;
-      ctx.fillText(`f_obs / f_emit = ${fRatio.toFixed(3)}`, margin + 6, margin + 44);
-    },
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    if (y < waveBottom) {
+      return Math.hypot(x - source.x, y - source.y) < u(30) ? "speed" : "crests";
+    }
+    return y < strip.top - u(18) ? "received" : "spectrum";
   });
 
+  const draw = (time: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const small = {
+      bounds,
+      font: tokens.fontHudSmall,
+      scale: tokens.scale,
+      direction: "inherit",
+    } as const;
+
+    // ---- Crests ----
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, width, waveBottom);
+    ctx.clip();
+    const gap = u(CREST_GAP);
+    const gamma = 1 / Math.sqrt(1 - beta * beta);
+    const reach = (width * 1.2) / gap;
+    for (const c of crests(beta, (time / (PERIOD * gamma)) % 1, reach)) {
+      const fade = 1 - c.radius / reach;
+      ctx.strokeStyle = hexToRgba(tokens.amber, (activeKey === "crests" ? 0.95 : 0.65) * fade);
+      ctx.lineWidth = u(activeKey === "crests" ? 2 : 1.25);
+      ctx.beginPath();
+      ctx.arc(source.x + c.centre * gap, source.y, c.radius * gap, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Source, with its speed; observer
+    ctx.fillStyle = tokens.amber;
+    ctx.beginPath();
+    ctx.arc(source.x, source.y, u(7), 0, Math.PI * 2);
+    ctx.fill();
+    if (activeKey === "speed") {
+      drawFocusRing(ctx, source.x, source.y, u(13), tokens.amber, tokens.scale);
+    }
+    if (beta !== 0) {
+      const length = Math.max(u(9), Math.abs(beta) * u(80));
+      const tip = source.x - Math.sign(beta) * length;
+      const y = source.y - u(18);
+      drawArrow(ctx, source.x, y, tip, y, tokens.textBright, u(activeKey === "speed" ? 3 : 2), u(8));
+      drawLabel(ctx, "v", tip - Math.sign(beta) * u(10), y, {
+        ...small,
+        direction: "ltr",
+        font: tokens.fontHudLarge,
+        align: "center",
+        color: tokens.textBright,
+        plate: tokens.bg1,
+      });
+    }
+    ctx.fillStyle = tokens.cyan;
+    ctx.beginPath();
+    ctx.arc(observer.x, observer.y, u(6), 0, Math.PI * 2);
+    ctx.fill();
+    const name = { ...small, align: "center", color: tokens.textDim, plate: tokens.bg1 } as const;
+    drawLabel(ctx, t("source"), source.x, source.y + u(22), name);
+    drawLabel(ctx, t("observer"), observer.x, observer.y + u(22), name);
+
+    // ---- The two wavelengths, to one scale ----
+    const bar = (y: number, length: number, label: string, c: string, on: boolean) => {
+      drawLabel(ctx, label, u(12), y, {
+        ...small,
+        direction: "ltr",
+        font: tokens.fontHudLarge,
+        color: c,
+      });
+      ctx.strokeStyle = c;
+      ctx.lineWidth = u(on ? 3 : 2);
+      ctx.beginPath();
+      ctx.moveTo(bars.left, y);
+      ctx.lineTo(bars.left + length, y);
+      for (const x of [bars.left, bars.left + length]) {
+        ctx.moveTo(x, y - u(5));
+        ctx.lineTo(x, y + u(5));
+      }
+      ctx.stroke();
+      return bars.left + length + u(10);
+    };
+    const on = ["received", "ratio", "redshift"].includes(activeKey ?? "");
+    const sentEnd = bar(bars.sent, gap, "λ₀", tokens.textDim, false);
+    drawLabel(ctx, t("sentLabel"), sentEnd, bars.sent, { ...small, color: tokens.textDim });
+    const receivedEnd = bar(bars.received, gap * stretch, "λ", color, on);
+    drawLabel(ctx, t("receivedLabel"), receivedEnd, bars.received, { ...small, color });
+
+    // ---- Where the light falls ----
+    ctx.fillStyle = hexToRgba(tokens.axes, 0.22);
+    ctx.fillRect(strip.left, strip.top, strip.right - strip.left, strip.bottom - strip.top);
+    const from = toX(VISIBLE[0]);
+    const to = toX(VISIBLE[1]);
+    const rainbow = ctx.createLinearGradient(from, 0, to, 0);
+    for (let i = 0; i <= 24; i++) {
+      const { r, g, b } = wavelengthToRGB(VISIBLE[0] * (VISIBLE[1] / VISIBLE[0]) ** (i / 24));
+      rainbow.addColorStop(i / 24, `rgb(${r}, ${g}, ${b})`);
+    }
+    ctx.fillStyle = rainbow;
+    ctx.fillRect(from, strip.top, to - from, strip.bottom - strip.top);
+
+    const mark = (nm: number, c: string, w: number) => {
+      ctx.strokeStyle = tokens.bg1;
+      ctx.lineWidth = u(w + 2);
+      ctx.beginPath();
+      ctx.moveTo(toX(nm), strip.top - u(5));
+      ctx.lineTo(toX(nm), strip.bottom + u(5));
+      ctx.stroke();
+      ctx.strokeStyle = c;
+      ctx.lineWidth = u(w);
+      ctx.stroke();
+    };
+    mark(SENT, tokens.textDim, 1.5);
+    mark(received, color, activeKey === "spectrum" || on ? 4 : 2.5);
+    const value = { ...small, direction: "ltr", align: "center" } as const;
+    drawLabel(ctx, `λ₀ ${SENT} nm`, toX(SENT), strip.top - u(13), { ...value, color: tokens.textDim });
+    drawLabel(ctx, `λ ${received.toFixed(0)} nm`, toX(received), strip.bottom + u(13), {
+      ...value,
+      color,
+    });
+    const zone = { ...small, align: "center", color: tokens.textLabel } as const;
+    const zoneY = height - u(12);
+    drawLabel(ctx, t("ultraviolet"), (strip.left + from) / 2, zoneY, zone);
+    drawLabel(ctx, t("visible"), (from + to) / 2, zoneY, zone);
+    drawLabel(ctx, t("infrared"), (to + strip.right) / 2, zoneY, zone);
+  };
+
+  const playback = useScenePlayback({ elementRef: containerRef, duration: 20, draw });
+
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-      />
-      <div className="mt-2 flex items-center gap-3 px-2">
-        <label className="text-sm text-[var(--color-fg-3)]">β = v / c</label>
-        <input
-          type="range"
-          min={-0.95}
-          max={0.95}
-          step={0.01}
-          value={beta}
-          onChange={(e) => setBeta(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-amber)" }}
-        />
-        <span className="w-14 text-right text-sm font-mono text-[var(--color-fg-1)]">
-          {beta.toFixed(2)}
-        </span>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} />
+          <SceneReadout
+            items={[
+              { label: t("redshift"), value: `z = ${signed(stretch - 1, 3)}`, guideKey: "redshift" },
+              {
+                label: t("received"),
+                value: `${received.toFixed(0)} nm`,
+                color: beta > 0 ? "var(--color-red)" : beta < 0 ? "var(--color-blue)" : undefined,
+                guideKey: "received",
+              },
+              { label: t("ratio"), value: (1 / stretch).toFixed(3), guideKey: "ratio" },
+            ]}
+          />
+          <p aria-live="polite" className="mt-1 px-2 text-xs text-[var(--color-fg-1)]">
+            {t(beta > 0 ? "receding" : beta < 0 ? "approaching" : "still")}
+          </p>
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("speed")}
+            guideKey="speed"
+            value={beta}
+            min={-0.95}
+            max={0.95}
+            step={0.01}
+            onChange={setBeta}
+            display={`β = ${signed(beta, 2)}`}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function wavelengthToCss(lambdaNm: number): string {
-  let r = 0;
-  let g = 0;
-  let b = 0;
-  if (lambdaNm >= 380 && lambdaNm < 440) {
-    r = -(lambdaNm - 440) / (440 - 380);
-    g = 0;
-    b = 1;
-  } else if (lambdaNm >= 440 && lambdaNm < 490) {
-    r = 0;
-    g = (lambdaNm - 440) / (490 - 440);
-    b = 1;
-  } else if (lambdaNm >= 490 && lambdaNm < 510) {
-    r = 0;
-    g = 1;
-    b = -(lambdaNm - 510) / (510 - 490);
-  } else if (lambdaNm >= 510 && lambdaNm < 580) {
-    r = (lambdaNm - 510) / (580 - 510);
-    g = 1;
-    b = 0;
-  } else if (lambdaNm >= 580 && lambdaNm < 645) {
-    r = 1;
-    g = -(lambdaNm - 645) / (645 - 580);
-    b = 0;
-  } else if (lambdaNm >= 645 && lambdaNm <= 750) {
-    r = 1;
-    g = 0;
-    b = 0;
-  } else {
-    return "rgb(60, 60, 70)";
-  }
-  const ri = Math.round(255 * Math.pow(r, 0.8));
-  const gi = Math.round(255 * Math.pow(g, 0.8));
-  const bi = Math.round(255 * Math.pow(b, 0.8));
-  return `rgb(${ri}, ${gi}, ${bi})`;
-}
-
-function withAlpha(rgbCss: string, alpha: number): string {
-  const m = rgbCss.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
-  if (!m) return rgbCss;
-  return `rgba(${m[1]}, ${m[2]}, ${m[3]}, ${alpha.toFixed(3)})`;
 }

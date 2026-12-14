@@ -352,5 +352,12 @@
     "saved": "Saved",
     "remove": "Remove from saved",
     "error": "Could not save. Try again"
+  },
+  "callout": {
+    "intuition": "Intuition",
+    "math": "Math",
+    "warning": "Caution",
+    "info": "Info",
+    "note": "Note"
   }
 }

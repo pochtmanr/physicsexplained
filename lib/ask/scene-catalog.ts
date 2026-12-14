@@ -60,7 +60,7 @@ export const SCENE_CATALOG: SceneCatalogEntry[] = [
   {
     id: "EccentricitySlider",
     label: "Orbit eccentricity",
-    description: "Drag a slider to change orbit eccentricity from circle to parabola.",
+    description: "Drag a slider to change an orbit from a circle to a very long ellipse.",
     tags: ["orbit", "kepler", "ellipse"],
     topicSlugs: ["classical-mechanics/kepler"],
     paramsSchema: z.object({}).partial(),

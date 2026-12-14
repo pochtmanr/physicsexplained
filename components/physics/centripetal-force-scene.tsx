@@ -1,9 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
   SCENE_CANVAS_CLASS,
+  SceneControlGroup,
   SceneControls,
   ScenePanel,
   SceneReadout,
@@ -15,224 +17,276 @@ import {
   syncCanvas,
   type SceneTokens,
   type ScenePlayback,
+  useFigureLinkTarget,
   useSceneHover,
   useScenePlayback,
   useSceneSize,
   useSceneTokens,
-  useSceneView,
 } from "@/components/physics/_shared";
-import { centripetalAccel } from "@/lib/physics/circular-motion";
+import { releasedOrbit } from "@/lib/physics/bend-grip";
 
-/** Drawing size at which the three rows have their reference proportions. */
-const REF_W = 480;
-const REF_H = 360;
-/** Path radius (px) at the reference size, shared by all rows. */
-const PIVOT_R = 80;
+/** Animation seconds per lap, and laps per run. */
+const PERIOD = 4;
+const LAPS = 3;
+/** How long the bodies are followed once the force is gone, seconds. */
+const FLIGHT = 1.3;
+const START = Math.PI / 5;
+/** The force arrow ends at this fraction of the way out from the centre. */
+const ARROW_END = 0.18;
+/** Length of the velocity arrow, in radii. */
+const VELOCITY = 0.55;
 
-// Shared physical parameters: the three sources differ only in name.
-const M = 1.0; // kg
-const V = 2.5; // m/s
-const R = 1.0; // m
-/** Animation seconds per lap. */
-const PERIOD = 3.0;
-/** The force arrow runs from the body to this fraction of the way out from the centre. */
-const ARROW_END = 0.15;
+type Kind = "string" | "gravity" | "friction";
 
-type Kind = "ball" | "earth" | "car";
+/** The symbol of each force, and its size in the case named in the guide. */
+const CASES: readonly { key: Kind; title: string; symbol: string; value: string }[] = [
+  // 0.5 kg at 4 m/s on a string of 1 m
+  { key: "string", title: "ballString", symbol: "T", value: "8 N" },
+  // 5.97 × 10²⁴ kg at 29.8 km/s, 149.6 million km from the Sun
+  { key: "gravity", title: "earthSun", symbol: "F_g", value: "3.5 × 10²² N" },
+  // 1200 kg at 50 km/h on a bend of 50 m
+  { key: "friction", title: "carRoad", symbol: "f_s", value: "4630 N" },
+];
 
-interface Row {
-  key: "string" | "gravity" | "friction";
-  kind: Kind;
-  /** Name of the centre (translated). */
-  center: string;
-  /** Symbol of the force. */
-  force: string;
-  /** Title of the row (translated). */
-  title: string;
-}
-
-/** One cell of the layout: a row inline, a column in a wide full view. */
 interface Cell {
-  /** Region the cell covers, for the hit test. */
   x0: number;
   y0: number;
-  x1: number;
-  y1: number;
+  w: number;
+  h: number;
   cx: number;
   cy: number;
-  titleX: number;
-  titleY: number;
 }
 
 /** Distance from point (px, py) to the segment (x0, y0)–(x1, y1). */
 function segmentDistance(px: number, py: number, x0: number, y0: number, x1: number, y1: number) {
   const dx = x1 - x0;
   const dy = y1 - y0;
-  const len2 = dx * dx + dy * dy;
-  const s = len2 > 0 ? Math.min(1, Math.max(0, ((px - x0) * dx + (py - y0) * dy) / len2)) : 0;
+  const len2 = dx * dx + dy * dy || 1;
+  const s = Math.min(1, Math.max(0, ((px - x0) * dx + (py - y0) * dy) / len2));
   return Math.hypot(px - (x0 + s * dx), py - (y0 + s * dy));
 }
 
+function ReleaseRow({ children }: { children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget("release", "scene");
+  return (
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
+    </div>
+  );
+}
+
 /**
- * FIG.04b — three sources of the same role: string tension, gravity and
- * static friction each supply the same inward force m·v²/r.
+ * FIG.04b: string tension, gravity and friction each play the part of the
+ * centripetal force. Take the force away and every body leaves along the
+ * tangent. The three circles are drawn alike; the readouts give real sizes.
  */
 export function CentripetalForceScene() {
   const t = useTranslations("scenes.centripetalForce");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const { expanded } = useSceneView();
   const { width, height } = useSceneSize(containerRef, {
-    ratio: REF_H / REF_W,
-    maxHeight: REF_H,
-    minHeight: 240,
-    initialWidth: REF_W,
-    // Rows inline; side by side when the full view is wide enough.
+    ratio: 0.38,
+    maxHeight: 280,
+    minHeight: 156,
+    initialWidth: 640,
     fullView: "fill",
   });
+  const [releaseAt, setReleaseAt] = useState<number | null>(null);
   const playbackRef = useRef<ScenePlayback | null>(null);
-  const F = centripetalAccel(V, R) * M;
 
   const scale = tokens.scale;
   const u = (n: number) => n * scale;
 
-  const rows: Row[] = [
-    { key: "string", kind: "ball", center: t("pivot"), force: "T", title: t("ballString") },
-    { key: "gravity", kind: "earth", center: t("sun"), force: "F_g", title: t("earthSun") },
-    { key: "friction", kind: "car", center: t("axis"), force: "f_s", title: t("carRoad") },
-  ];
-
-  // Layout. Inline (and in a narrow full view) the three rows are stacked in
-  // a 480 × 360 frame, as the figure was drawn; a wide full view puts them
-  // side by side so the circles can grow.
-  const columns = expanded && width >= height * 1.5;
-  let pathR: number;
-  let objectScale: number;
-  const cells: Cell[] = [];
-  if (columns) {
-    const colW = width / 3;
-    pathR = Math.min(colW * 0.36, (height - u(48)) * 0.42);
-    objectScale = Math.min(2.6, pathR / PIVOT_R);
-    for (let i = 0; i < 3; i++) {
-      cells.push({
-        x0: colW * i,
-        y0: 0,
-        x1: colW * (i + 1),
-        y1: height,
-        cx: colW * (i + 0.5),
-        cy: height / 2 + u(12),
-        titleX: colW * i + u(12),
-        titleY: u(16),
-      });
-    }
-  } else {
-    // Inline this is at most 1: the frame never grows past 480 × 360.
-    objectScale = Math.min(2.6, width / REF_W, height / REF_H);
-    pathR = PIVOT_R * objectScale;
-    const frameW = REF_W * objectScale;
-    const frameX = (width - frameW) / 2;
-    const rowH = height / 3;
-    for (let i = 0; i < 3; i++) {
-      cells.push({
-        x0: frameX,
-        y0: rowH * i,
-        x1: frameX + frameW,
-        y1: rowH * (i + 1),
-        cx: width / 2,
-        cy: rowH * (i + 0.5),
-        titleX: frameX + u(12),
-        titleY: rowH * i + u(16),
-      });
-    }
-  }
-  const o = (n: number) => n * objectScale;
-
-  const bodyAt = (cell: Cell, theta: number) => ({
-    x: cell.cx + pathR * Math.cos(theta),
-    y: cell.cy + pathR * Math.sin(theta),
+  // Layout: side by side, or one above the other in a tall full view.
+  const columns = width >= height;
+  const titleH = u(26);
+  const cells: Cell[] = CASES.map((_, i) => {
+    const w = columns ? width / 3 : width;
+    const h = columns ? height : height / 3;
+    const x0 = columns ? i * w : 0;
+    const y0 = columns ? 0 : i * h;
+    return { x0, y0, w, h, cx: x0 + w / 2, cy: y0 + titleH + (h - titleH) / 2 };
   });
-  const thetaAt = (time: number) => ((time % PERIOD) / PERIOD) * 2 * Math.PI;
+  const R = Math.max(1, Math.min(cells[0].w, cells[0].h - titleH) * 0.33);
 
-  // A force arrow (the shared F) first, then a body (its row), the path
-  // circles (the shared m, v, r), then anywhere else in a row.
-  const hover = useSceneHover(canvasRef, (x, y) => {
-    const theta = thetaAt(playbackRef.current?.getTime() ?? 0);
-    const reach = u(9);
-    for (const cell of cells) {
-      const b = bodyAt(cell, theta);
-      const ex = cell.cx + (b.x - cell.cx) * ARROW_END;
-      const ey = cell.cy + (b.y - cell.cy) * ARROW_END;
-      if (Math.hypot(x - b.x, y - b.y) > o(12) + reach && segmentDistance(x, y, b.x, b.y, ex, ey) <= reach) {
-        return "force";
-      }
-    }
-    for (let i = 0; i < 3; i++) {
-      const cell = cells[i];
-      const b = bodyAt(cell, theta);
-      if (Math.hypot(x - b.x, y - b.y) <= o(12) + reach) return rows[i].key;
-    }
-    for (const cell of cells) {
-      if (Math.abs(Math.hypot(x - cell.cx, y - cell.cy) - pathR) <= u(6)) return "params";
-    }
-    for (let i = 0; i < 3; i++) {
-      const c = cells[i];
-      if (x >= c.x0 && x <= c.x1 && y >= c.y0 && y <= c.y1) return rows[i].key;
-    }
-    return null;
+  const stateAt = (time: number) => releasedOrbit(time, PERIOD, START, releaseAt);
+  const place = (cell: Cell, p: { x: number; y: number }) => ({
+    x: cell.cx + R * p.x,
+    y: cell.cy - R * p.y,
   });
-  const { activeKey } = hover;
+
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    const s = stateAt(playbackRef.current?.getTime() ?? 0);
+    const i = cells.findIndex((c) => x >= c.x0 && x < c.x0 + c.w && y >= c.y0 && y < c.y0 + c.h);
+    const cell = cells[i];
+    if (!cell) return null;
+    const b = place(cell, s);
+    const tip = place(cell, { x: s.x + VELOCITY * s.way.x, y: s.y + VELOCITY * s.way.y });
+    const inner = place(cell, { x: s.x * ARROW_END, y: s.y * ARROW_END });
+    const onBody = Math.hypot(x - b.x, y - b.y) <= u(9);
+    if (!onBody && segmentDistance(x, y, b.x, b.y, tip.x, tip.y) <= u(7)) return "velocity";
+    if (!onBody && !s.free && segmentDistance(x, y, b.x, b.y, inner.x, inner.y) <= u(7)) return "force";
+    return CASES[i].key;
+  });
 
   const playback = useScenePlayback({
     elementRef: containerRef,
+    duration: releaseAt === null ? LAPS * PERIOD : releaseAt + FLIGHT,
     draw: (time) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
       const ctx = syncCanvas(canvas, width, height);
       if (!ctx) return;
-      const bounds = { width, height };
-      const theta = thetaAt(time);
+      const s = stateAt(time);
+      cells.forEach((cell, i) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(cell.x0, cell.y0, cell.w, cell.h);
+        ctx.clip();
+        drawCase(ctx, tokens, cell, i);
+        ctx.restore();
+      });
 
-      for (let i = 0; i < 3; i++) {
-        drawCell(ctx, tokens, cells[i], rows[i], bodyAt(cells[i], theta), {
-          bounds,
-          pathR,
-          u,
-          o,
-          forceFocused: activeKey === "force",
-          rowFocused: activeKey === rows[i].key,
-          pathFocused: activeKey === "params",
-        });
-      }
-
-      // Separators between the cells
       ctx.strokeStyle = tokens.textFaint;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      for (let i = 1; i < 3; i++) {
-        if (columns) {
-          ctx.moveTo(cells[i].x0, u(8));
-          ctx.lineTo(cells[i].x0, height - u(8));
-        } else {
-          ctx.moveTo(cells[i].x0 + u(8), cells[i].y0);
-          ctx.lineTo(cells[i].x1 - u(8), cells[i].y0);
-        }
+      for (const cell of cells.slice(1)) {
+        ctx.moveTo(cell.x0 + (columns ? 0 : u(8)), cell.y0 + (columns ? u(8) : 0));
+        ctx.lineTo(
+          columns ? cell.x0 : cell.x0 + cell.w - u(8),
+          columns ? cell.y0 + cell.h - u(8) : cell.y0,
+        );
       }
       ctx.stroke();
 
-      // Titles, bright while their row is pointed at
-      for (let i = 0; i < 3; i++) {
-        drawLabel(ctx, rows[i].title, cells[i].titleX, cells[i].titleY, {
+      function drawCase(
+        c: CanvasRenderingContext2D,
+        tk: SceneTokens,
+        cell: Cell,
+        index: number,
+      ) {
+        const { key, title, symbol } = CASES[index];
+        const bounds = { width, height };
+        const on = activeKey === key;
+        const centre = { x: cell.cx, y: cell.cy };
+        const body = place(cell, s);
+        const size = Math.max(u(4), R * 0.1);
+
+        // The path: a road for the car, a thin circle for the others
+        c.lineWidth = 1;
+        if (key === "friction") {
+          c.strokeStyle = hexToRgba(tk.axes, 0.18);
+          c.lineWidth = size * 3;
+          c.beginPath();
+          c.arc(centre.x, centre.y, R, 0, Math.PI * 2);
+          c.stroke();
+          c.lineWidth = 1;
+        }
+        c.strokeStyle = hexToRgba(tk.axes, 0.7);
+        c.setLineDash([u(2), u(3)]);
+        c.beginPath();
+        c.arc(centre.x, centre.y, R, 0, Math.PI * 2);
+        c.stroke();
+        c.setLineDash([]);
+
+        // What is at the centre
+        c.fillStyle = key === "gravity" ? tk.amber : tk.textLabel;
+        c.beginPath();
+        c.arc(centre.x, centre.y, key === "gravity" ? size * 1.5 : u(2.5), 0, Math.PI * 2);
+        c.fill();
+        if (key === "string" && !s.free) {
+          c.strokeStyle = tk.textDim;
+          c.beginPath();
+          c.moveTo(centre.x, centre.y);
+          c.lineTo(body.x, body.y);
+          c.stroke();
+        }
+
+        if (s.free) {
+          // The straight line it takes, from the point where the force ended
+          const from = place(cell, { x: Math.cos(s.angle), y: Math.sin(s.angle) });
+          c.strokeStyle = tk.mint;
+          c.setLineDash([u(4), u(4)]);
+          c.beginPath();
+          c.moveTo(from.x, from.y);
+          c.lineTo(from.x + s.way.x * R * 4, from.y - s.way.y * R * 4);
+          c.stroke();
+          c.setLineDash([]);
+          c.beginPath();
+          c.arc(from.x, from.y, u(3), 0, Math.PI * 2);
+          c.stroke();
+        }
+
+        // Velocity along the tangent
+        const tip = place(cell, { x: s.x + VELOCITY * s.way.x, y: s.y + VELOCITY * s.way.y });
+        const vOn = activeKey === "velocity";
+        drawArrow(c, body.x, body.y, tip.x, tip.y, tk.mint, u(vOn ? 3 : 1.8), u(6));
+
+        // The force, towards the centre
+        const fOn = activeKey === "force";
+        if (!s.free) {
+          const end = place(cell, { x: s.x * ARROW_END, y: s.y * ARROW_END });
+          drawArrow(c, body.x, body.y, end.x, end.y, tk.magenta, u(fOn || on ? 3.5 : 2.2), u(7));
+        }
+
+        // The body
+        c.fillStyle = tk.cyan;
+        if (key === "friction") {
+          c.save();
+          c.translate(body.x, body.y);
+          c.rotate(Math.atan2(-s.way.y, s.way.x));
+          c.fillRect(-size * 1.7, -size * 0.8, size * 3.4, size * 1.6);
+          c.restore();
+        } else {
+          c.beginPath();
+          c.arc(body.x, body.y, size, 0, Math.PI * 2);
+          c.fill();
+        }
+        if (on) drawFocusRing(c, body.x, body.y, size + u(7), tk.cyan, scale);
+
+        // The symbols turn with their arrows: v past the tip, the force on
+        // the side of its arrow that the body has already left.
+        const label = { bounds, align: "center", font: tk.fontHudSmall } as const;
+        const v = { x: tip.x + s.way.x * u(9), y: tip.y - s.way.y * u(9) };
+        // Gone with its arrow: a label is otherwise kept inside the canvas.
+        if (v.x > cell.x0 && v.x < cell.x0 + cell.w && v.y > cell.y0 && v.y < cell.y0 + cell.h) {
+          drawLabel(c, "v", v.x, v.y, { ...label, color: tk.mint });
+        }
+        if (!s.free) {
+          const mid = place(cell, { x: s.x * 0.58, y: s.y * 0.58 });
+          drawLabel(c, symbol, mid.x - s.way.x * u(13), mid.y + s.way.y * u(13), {
+            ...label,
+            color: tk.magenta,
+          });
+        }
+        drawLabel(c, t(title), cell.cx, cell.y0 + u(13), {
           bounds,
-          color: activeKey === rows[i].key ? tokens.textBright : tokens.textDim,
+          align: "center",
+          color: on ? tk.textBright : tk.textDim,
           direction: "inherit",
-          font: tokens.fontHudSmall,
+          font: tk.fontHudSmall,
         });
       }
     },
   });
   // The hit test runs between renders and needs the live clock.
   playbackRef.current = playback;
+
+  const released = releaseAt !== null;
+  const toggleForce = () => {
+    if (released) {
+      setReleaseAt(null);
+      playback.replay();
+    } else if (playback.status === "ended") {
+      // The run ends after whole laps, where it began.
+      setReleaseAt(0);
+      playback.replay();
+    } else {
+      setReleaseAt(playback.getTime());
+      playback.play();
+    }
+  };
 
   return (
     <div ref={containerRef} className="scene-root w-full pb-4">
@@ -249,116 +303,23 @@ export function CentripetalForceScene() {
         <ScenePanel>
           <SceneControls playback={playback} />
           <SceneReadout
-            items={[
-              { label: "m", value: `${M.toFixed(1)} kg`, guideKey: "params" },
-              { label: "v", value: `${V.toFixed(1)} m/s`, guideKey: "params" },
-              { label: "r", value: `${R.toFixed(1)} m`, guideKey: "params" },
-              {
-                label: "F = m·v²/r",
-                value: `${F.toFixed(2)} N`,
-                color: "var(--color-magenta)",
-                guideKey: "force",
-              },
-            ]}
+            items={CASES.map(({ key, title, symbol, value }) => ({
+              label: t(title),
+              value: `${symbol} = ${value}`,
+              color: "var(--color-magenta)",
+              guideKey: key,
+            }))}
           />
           <p className="mt-1 px-2 text-xs text-[var(--color-fg-2)]">{t("sameForce")}</p>
         </ScenePanel>
+        <SceneControlGroup>
+          <ReleaseRow>
+            <Button active={released} aria-pressed={released} onClick={toggleForce}>
+              {t(released ? "restore" : "release")}
+            </Button>
+          </ReleaseRow>
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function drawCell(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  cell: Cell,
-  row: Row,
-  body: { x: number; y: number },
-  opts: {
-    bounds: { width: number; height: number };
-    pathR: number;
-    u: (n: number) => number;
-    o: (n: number) => number;
-    forceFocused: boolean;
-    rowFocused: boolean;
-    pathFocused: boolean;
-  },
-) {
-  const { bounds, pathR, u, o } = opts;
-  const { cx, cy } = cell;
-  const scale = tokens.scale;
-
-  // Path circle
-  ctx.strokeStyle = opts.pathFocused ? tokens.cyan : tokens.textFaint;
-  ctx.lineWidth = opts.pathFocused ? u(1.5) : 1;
-  ctx.setLineDash(opts.pathFocused ? [] : [u(2), u(3)]);
-  ctx.beginPath();
-  ctx.arc(cx, cy, pathR, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.lineWidth = 1;
-
-  // Centre point
-  ctx.fillStyle = tokens.textMute;
-  ctx.beginPath();
-  ctx.arc(cx, cy, o(3), 0, Math.PI * 2);
-  ctx.fill();
-  if (row.kind === "earth") {
-    // The Sun at the centre
-    ctx.fillStyle = tokens.amber;
-    ctx.beginPath();
-    ctx.arc(cx, cy, o(5), 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Force arrow, from the body toward the centre
-  const ex = cx + (body.x - cx) * ARROW_END;
-  const ey = cy + (body.y - cy) * ARROW_END;
-  const arrowWidth = opts.forceFocused ? u(3) : opts.rowFocused ? u(2.5) : u(1.8);
-  drawArrow(ctx, body.x, body.y, ex, ey, tokens.magenta, arrowWidth, o(6));
-
-  // Body
-  const glow = () => {
-    ctx.shadowColor = hexToRgba(tokens.cyan, 0.5);
-    ctx.shadowBlur = u(8);
-  };
-  ctx.fillStyle = tokens.cyan;
-  if (row.kind === "ball") {
-    glow();
-    ctx.beginPath();
-    ctx.arc(body.x, body.y, o(8), 0, Math.PI * 2);
-    ctx.fill();
-  } else if (row.kind === "earth") {
-    glow();
-    ctx.beginPath();
-    ctx.arc(body.x, body.y, o(6), 0, Math.PI * 2);
-    ctx.fill();
-  } else {
-    // Car: a small rectangle whose long side is tangent to the path
-    const tanAng = Math.atan2(body.y - cy, body.x - cx) + Math.PI / 2;
-    ctx.save();
-    ctx.translate(body.x, body.y);
-    ctx.rotate(tanAng);
-    glow();
-    ctx.fillRect(-o(12), -o(5), o(24), o(10));
-    ctx.restore();
-  }
-  ctx.shadowBlur = 0;
-  if (opts.rowFocused) drawFocusRing(ctx, body.x, body.y, o(14), tokens.cyan, scale);
-
-  // Labels: the centre's name and the force's symbol
-  drawLabel(ctx, row.center, cx + u(6) + o(3), cy, {
-    bounds,
-    color: tokens.textLabel,
-    direction: "inherit",
-    font: tokens.fontHudSmall,
-  });
-  const focused = opts.forceFocused || opts.rowFocused;
-  drawLabel(ctx, row.force, (body.x + cx) / 2 + u(6), (body.y + cy) / 2 - u(4), {
-    bounds,
-    color: tokens.magenta,
-    font: focused ? tokens.fontHudLarge : tokens.fontHudSmall,
-    plate: focused ? tokens.bg1 : undefined,
-    scale,
-  });
 }

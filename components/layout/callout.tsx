@@ -1,5 +1,9 @@
 import clsx from "clsx";
-import type { CSSProperties, ReactNode } from "react";
+import { Info, Lightbulb, NotebookPen, Sigma, TriangleAlert, type LucideIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+import surface from "@/components/sections/surface.module.css";
+import styles from "./callout.module.css";
 
 export type CalloutVariant = "intuition" | "math" | "warning" | "info" | "note";
 
@@ -9,47 +13,38 @@ export interface CalloutProps {
   className?: string;
 }
 
-/** Label and accent colour (a CSS variable name) per variant. */
-const INTUITION_STYLE = { label: "INTUITION", tone: "--color-amber" } as const;
-
-const VARIANT_STYLES: Record<CalloutVariant, { label: string; tone: string }> = {
-  intuition: INTUITION_STYLE,
-  math: { label: "MATH", tone: "--color-cyan" },
-  warning: { label: "CAUTION", tone: "--color-magenta" },
-  info: { label: "INFO", tone: "--color-cyan-dim" },
-  note: { label: "NOTE", tone: "--color-fg-3" },
+/** Icon and its colour per variant. Only a warning colours its label too. */
+const VARIANTS: Record<CalloutVariant, { icon: LucideIcon; tone: string }> = {
+  intuition: { icon: Lightbulb, tone: "text-[var(--color-amber)]" },
+  math: { icon: Sigma, tone: "text-[var(--color-cyan-dim)]" },
+  warning: { icon: TriangleAlert, tone: "text-[var(--color-magenta)]" },
+  info: { icon: Info, tone: "text-[var(--color-cyan-dim)]" },
+  note: { icon: NotebookPen, tone: "text-[var(--color-fg-2)]" },
 };
 
 /**
- * An aside in an article: a rounded tile tinted by its variant, with the
- * variant named in a pill.
+ * An aside in an article: the same neutral card as formulas and pictures,
+ * told apart by its icon and label.
  */
 export function Callout({ variant, children, className }: CalloutProps) {
-  const style = VARIANT_STYLES[variant] ?? INTUITION_STYLE;
+  const t = useTranslations("common.callout");
+  // The variant comes from stored content, so it can be one we do not know.
+  const kind: CalloutVariant = Object.hasOwn(VARIANTS, variant) ? variant : "intuition";
+  const { icon: Icon, tone } = VARIANTS[kind];
   return (
-    <aside
-      style={{ "--callout": `var(${style.tone})` } as CSSProperties}
-      className={clsx(
-        "my-8 rounded-[var(--radius-tile)] border px-5 py-5 md:px-6",
-        "border-[color-mix(in_srgb,var(--callout)_30%,var(--color-fg-4))]",
-        "bg-[linear-gradient(135deg,color-mix(in_srgb,var(--callout)_7%,var(--color-surface-3))_0%,var(--color-surface-3)_55%)]",
-        className,
-      )}
-    >
-      <div
-        className={clsx(
-          "mb-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1",
-          "font-mono text-[10px] uppercase leading-none tracking-wider",
-          "border-[color-mix(in_srgb,var(--callout)_45%,transparent)]",
-          "bg-[color-mix(in_srgb,var(--callout)_10%,transparent)] text-[var(--callout)]",
-        )}
-      >
-        <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-        {style.label}
+    <aside className={clsx(surface.card, "my-8 px-4 py-4 md:px-5", className)}>
+      <div className="mb-2 flex items-center gap-2.5">
+        <Icon size={20} strokeWidth={1.5} aria-hidden="true" className={clsx("shrink-0", tone)} />
+        <span
+          className={clsx(
+            "text-base leading-snug font-semibold",
+            kind === "warning" ? tone : "text-[var(--color-fg-0)]",
+          )}
+        >
+          {t(kind)}
+        </span>
       </div>
-      <div className="text-[var(--color-fg-1)] [&>:first-child]:mt-0 [&>:last-child]:mb-0">
-        {children}
-      </div>
+      <div className={clsx(styles.body, "text-[var(--color-fg-1)]")}>{children}</div>
     </aside>
   );
 }

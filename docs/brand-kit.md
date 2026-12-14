@@ -164,6 +164,19 @@ Base `1rem = 18px`. Line-height `1.65` on body.
 - **Faint grid overlay** — 8% cyan at `24px` pitch, optional background on scene pages.
 - **RTL** — every component must mirror. Use logical properties (`margin-inline-start`, `padding-inline-end`) — never `margin-left/right`. KaTeX stays LTR.
 
+### 7.1 Cards in an article
+
+- **One family.** Formulas, callouts, pictures and tables share the neutral surface, 1px border and tile radius (`.card` in `components/sections/surface.module.css`). No gradient, glow, tint or side stripe.
+- **Callouts** (`components/layout/callout.tsx`) are told apart by a 1.5-stroke icon and a sentence-case label. Colour is only in the icon; *Caution* colours its label too, so it is noticed first.
+- **Equations** (`components/math/equation-block.tsx`): the formula is centred, its number is quiet at the end of the row. No number, no gap. Long formulas scroll inside the card.
+- **No card in a card.** A formula inside a callout has no border of its own.
+- Cards are as wide as the text (`--article-measure`); never give one its own `max-width`.
+
+### 7.2 Heroes and title cards
+
+- Text starts at the card's top edge and the buttons sit at its foot. Never centre the text against the picture or figure beside it.
+- A title card without a picture has the Save button on the eyebrow's line, at the end.
+
 ---
 
 ## 8. Photography & Imagery

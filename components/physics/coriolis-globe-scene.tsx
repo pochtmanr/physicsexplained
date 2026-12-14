@@ -10,6 +10,7 @@ import {
   SceneSlider,
   SceneStage,
   applyDpr,
+  drawArrow,
   drawLabel,
   useSceneHover,
   useSceneSize,
@@ -23,15 +24,9 @@ const BASE_SIZE = 380;
 const GLOBE_R = 160;
 /** Latitudes drawn as faint reference rings. */
 const REFERENCE_LATS = [30, 60];
-/** Northern wind arrows: latitudes, at each of the four cardinal angles. */
-const NORTH_LATS = [60, 45, 30];
+/** Wind arrows: latitudes, at each of the four cardinal angles. */
+const ARROW_LATS = [60, 45, 30, 10];
 const ARROW_ANGLES = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2];
-/**
- * The southern arrows are drawn on a band near the rim (radius ≈ 28 px
- * inside the equator) with the curl reversed: a schematic of the other
- * hemisphere on the same picture.
- */
-const SOUTH_BAND_LAT = 10;
 /** Angle around the centre each wind arrow sweeps. */
 const ARROW_ARC = 0.55;
 /** How far outward an arrow travels over its sweep, at full inline size (px). */
@@ -41,11 +36,12 @@ const ARROW_STEPS = 14;
 const EARTH_DEG_PER_HOUR = 15;
 
 /**
- * Polar projection seen from above the North Pole: the pole at the centre,
- * the equator on the rim, distance from the centre GLOBE_R · (1 − sin lat).
+ * Polar projection of one hemisphere, seen from above its pole: the pole at
+ * the centre, the equator on the rim, distance from the centre
+ * GLOBE_R · (1 − sin |lat|).
  */
 function latitudeToRadius(latDeg: number, globeR: number): number {
-  return globeR * (1 - Math.sin((latDeg * Math.PI) / 180));
+  return globeR * (1 - Math.sin((Math.abs(latDeg) * Math.PI) / 180));
 }
 
 /** FIG.06c — winds on the rotating Earth, and the Foucault period at a latitude. */
@@ -74,6 +70,9 @@ export function CoriolisGlobeScene() {
   const cy = height / 2;
   const globeR = GLOBE_R * k;
   const ringR = latitudeToRadius(latitude, globeR);
+  // The picture shows the hemisphere of the chosen latitude from above its pole.
+  const south = latitude < 0;
+  const latitudeText = `${south ? "−" : ""}${Math.abs(latitude)}°`;
 
   // The chosen latitude ring stands for the latitude and the two numbers
   // that follow from it.
@@ -127,7 +126,8 @@ export function CoriolisGlobeScene() {
     ctx.beginPath();
     ctx.arc(cx, cy, o(3), 0, Math.PI * 2);
     ctx.fill();
-    drawLabel(ctx, t("northPole"), cx + o(3) + u(3), cy - u(10), {
+    // On the side the nearest arrow bends away from
+    drawLabel(ctx, t(south ? "southPole" : "northPole"), cx + o(3) + u(3), cy + (south ? u(10) : -u(10)), {
       bounds,
       color: tokens.textLabel,
       font: tokens.fontHudSmall,
@@ -140,6 +140,30 @@ export function CoriolisGlobeScene() {
       font: tokens.fontHudSmall,
       direction: "inherit",
     });
+
+    // Which way the Earth turns in this view: anticlockwise from above the
+    // North Pole, clockwise from above the South Pole.
+    const spin = south ? 1 : -1;
+    const spinR = globeR + u(9);
+    const spinFrom = -Math.PI / 4 - spin * 0.2;
+    const spinTo = -Math.PI / 4 + spin * 0.2;
+    ctx.strokeStyle = tokens.textDim;
+    ctx.lineWidth = u(1.5);
+    ctx.beginPath();
+    ctx.arc(cx, cy, spinR, spinFrom, spinTo, spin < 0);
+    ctx.stroke();
+    const spinX = cx + spinR * Math.cos(spinTo);
+    const spinY = cy + spinR * Math.sin(spinTo);
+    drawArrow(
+      ctx,
+      spinX,
+      spinY,
+      spinX - spin * Math.sin(spinTo) * u(8),
+      spinY + spin * Math.cos(spinTo) * u(8),
+      tokens.textDim,
+      u(1.5),
+      u(8),
+    );
 
     // Wind arrows: a short spiral outward (towards the equator), curling
     // right in the north and left in the south.
@@ -178,10 +202,9 @@ export function CoriolisGlobeScene() {
       ctx.closePath();
       ctx.fill();
     };
-    for (const lat of NORTH_LATS) {
-      for (const a of ARROW_ANGLES) arrow(a, lat, 1, tokens.cyan);
+    for (const lat of ARROW_LATS) {
+      for (const a of ARROW_ANGLES) arrow(a, lat, south ? -1 : 1, south ? tokens.magenta : tokens.cyan);
     }
-    for (const a of ARROW_ANGLES) arrow(a, SOUTH_BAND_LAT, -1, tokens.magenta);
 
     // The chosen latitude names itself on a plate while it is pointed at,
     // at the pointer if the pointer is on it, else at the top of the ring.
@@ -189,7 +212,7 @@ export function CoriolisGlobeScene() {
       const angle = pointer ? Math.atan2(pointer.y - cy, pointer.x - cx) : -Math.PI / 2;
       const lx = cx + ringR * Math.cos(angle);
       const ly = cy + ringR * Math.sin(angle);
-      drawLabel(ctx, `${latitude}°`, lx, ly - u(12), {
+      drawLabel(ctx, latitudeText, lx, ly - u(12), {
         bounds,
         color: tokens.cyan,
         align: "center",
@@ -204,7 +227,7 @@ export function CoriolisGlobeScene() {
 
   const period = foucaultRotationPeriodHours(latitude);
   const finite = Number.isFinite(period);
-  const rate = EARTH_DEG_PER_HOUR * Math.sin((latitude * Math.PI) / 180);
+  const rate = EARTH_DEG_PER_HOUR * Math.sin((Math.abs(latitude) * Math.PI) / 180);
 
   return (
     <div ref={containerRef} className="scene-root w-full pb-4">
@@ -240,11 +263,11 @@ export function CoriolisGlobeScene() {
             label={t("latitude")}
             guideKey="latitude"
             value={latitude}
-            min={0}
+            min={-90}
             max={90}
             step={1}
             onChange={setLatitude}
-            display={`${latitude}°`}
+            display={latitudeText}
           />
           <span className="text-xs text-[var(--color-fg-2)]">{t("note")}</span>
         </SceneControlGroup>

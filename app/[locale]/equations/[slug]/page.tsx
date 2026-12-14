@@ -77,7 +77,7 @@ export default async function EquationPage({ params }: PageProps) {
       <TopicHeader eyebrow="EQUATION" title={strings.name} subtitle={strings.whatItSolves.split(".")[0]} />
 
       <Section index={1} title="The equation">
-        <EquationBlock id={`EQ.${slug.toUpperCase()}`}>
+        <EquationBlock>
           <span className="font-mono text-2xl">{eq.latex}</span>
         </EquationBlock>
       </Section>

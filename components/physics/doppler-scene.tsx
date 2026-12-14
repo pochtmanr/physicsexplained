@@ -1,234 +1,231 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { generateWavefronts } from "@/lib/physics/doppler";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { C_SOUND_SI, generateWavefronts, machConeAngle } from "@/lib/physics/doppler";
+import { coneReach, sourceMovesRatio } from "@/lib/physics/doppler-pass";
 
-const RATIO = 0.62;
-const MAX_HEIGHT = 420;
+// Model units: the wave covers one unit per second.
+/** Width of the view. */
+const VIEW_W = 14;
+/** The source never starts left of this. */
+const START_MIN = 0.6;
+/** Where the source is at the end of the run. */
+const END_X = 9;
+/** Longest run, s: slow sources start further along, so they still end at END_X. */
+const RUN_MAX = 10;
+/** Time between wavefronts, s; also their spacing when the source is at rest. */
+const PERIOD = 0.5;
+const MACH_MAX = 2.2;
 
 /**
- * A source travels left to right across a "pond." It emits a spherical
- * wavefront every T seconds. The slider sets the Mach number (v / c).
- *
- *   M < 1  — wavefronts compress ahead, stretch behind. Classical Doppler.
- *   M = 1  — wavefronts all touch at the source. Sonic wall.
- *   M > 1  — wavefronts pile up on a cone. The Mach cone.
- *
- * Time and space are in unit-less scene coordinates (c = 1 in the scene).
+ * A source moving to the right sends out a wavefront every half second. Below
+ * the speed of the wave the fronts crowd together ahead and spread out
+ * behind; above it they pile up on a cone.
  */
 export function DopplerScene() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const t = useTranslations("scenes.doppler");
   const containerRef = useRef<HTMLDivElement>(null);
-  const colors = useThemeColors();
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.58,
+    maxHeight: 420,
+    minHeight: 260,
+    initialWidth: 640,
+    fullView: "fill",
+  });
   const [mach, setMach] = useState(0.6);
-  const [size, setSize] = useState({ width: 560, height: 360 });
-  const tStartRef = useRef<number | null>(null);
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
-      }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
+  const startX = Math.max(START_MIN, END_X - mach * RUN_MAX);
+  const duration = mach > 0 ? Math.min(RUN_MAX, (END_X - startX) / mach) : RUN_MAX;
+  const supersonic = mach > 1;
 
-  const { width, height } = size;
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const px = width / VIEW_W;
+  // Below the row of names, so the middle of the picture stays clear.
+  const midY = u(22) + (height - u(22)) / 2;
+  const sourceX = (time: number) => (startX + mach * time) * px;
 
-  // Scene constants — unitless. c = 1, so mach is literally the source speed.
-  const c = 1;
-  const period = 0.6;
-  const nWavefronts = 18;
-
-  // World coordinates: source travels from x = 0 to x = X_SPAN, resets.
-  const X_SPAN = 18;
-  const yMid = 0; // source stays on x-axis in world units
-
-  // View transform: fit [xMin, xMax] × [−H/2, H/2] into canvas.
-  const margin = 16;
-  const viewW = width - 2 * margin;
-  const viewH = height - 2 * margin - 8;
-  const scale = Math.min(viewW / X_SPAN, viewH / 6.5);
-  const ox = margin + viewW / 2 - (scale * X_SPAN) / 2;
-  const oyMid = margin + viewH / 2;
-
-  const worldToPx = (wx: number, wy: number) => ({
-    x: ox + wx * scale,
-    y: oyMid - wy * scale,
+  const getTimeRef = useRef<() => number>(() => 0);
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    const dx = x - sourceX(getTimeRef.current());
+    const dy = Math.abs(y - midY);
+    if (Math.hypot(dx, dy) <= u(12)) return "speed";
+    if (supersonic && dx < 0) {
+      const edge = -dx * Math.tan(machConeAngle(mach, 1));
+      if (Math.abs(dy - edge) <= u(9)) return "cone";
+    }
+    if (dy <= u(16)) return dx > 0 ? "ahead" : "behind";
+    return "fronts";
   });
 
-  useAnimationFrame({
+  const playback = useScenePlayback({
     elementRef: containerRef,
-    onFrame: (t) => {
+    duration,
+    draw: (now) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const ctx = canvas.getContext("2d");
+      const ctx = syncCanvas(canvas, width, height);
       if (!ctx) return;
+      const bounds = { width, height };
+      const sx = sourceX(now);
 
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-
-      if (tStartRef.current === null) tStartRef.current = t;
-      let tLocal = t - tStartRef.current;
-
-      // Loop: source crosses the scene, then restart. This stays visually
-      // clear without piling up stale wavefronts.
-      const traverseTime =
-        mach > 0.01 ? X_SPAN / (mach * c) : 1e9; // effectively paused at M=0
-      const tEffective = tLocal % traverseTime;
-
-      const fronts = generateWavefronts({
-        vSource: mach * c,
-        c,
-        period,
-        tNow: tEffective,
-        nWavefronts,
-      });
-
-      // Clear
-      ctx.clearRect(0, 0, width, height);
-
-      // Baseline
-      ctx.strokeStyle = colors.fg3;
+      // The path of the source
+      ctx.strokeStyle = hexToRgba(tokens.axes, 0.5);
       ctx.lineWidth = 1;
       ctx.beginPath();
-      const baseL = worldToPx(0, 0);
-      const baseR = worldToPx(X_SPAN, 0);
-      ctx.moveTo(baseL.x, baseL.y);
-      ctx.lineTo(baseR.x, baseR.y);
+      ctx.moveTo(0, midY);
+      ctx.lineTo(width, midY);
       ctx.stroke();
 
-      // Wavefronts (only the portions inside the canvas get drawn)
+      const fronts = generateWavefronts({
+        vSource: mach,
+        c: 1,
+        period: PERIOD,
+        tNow: now,
+        nWavefronts: 40,
+      });
+      ctx.lineWidth = u(activeKey === "fronts" ? 2 : 1.25);
       for (const f of fronts) {
-        const center = worldToPx(f.xEmit, f.yEmit);
-        const rPx = f.radius * scale;
-        if (rPx < 0.5) continue;
-
-        // Older fronts fade slightly
-        const age = tEffective - f.tEmit;
-        const ageMax = nWavefronts * period;
-        const alpha = Math.max(0.25, 1 - age / ageMax);
-        ctx.strokeStyle = withAlpha("#6FB8C6", alpha);
-        ctx.lineWidth = 1.25;
+        const fade = Math.max(0.3, 1 - (now - f.tEmit) / RUN_MAX);
+        ctx.strokeStyle = hexToRgba(tokens.cyan, activeKey === "fronts" ? 1 : fade);
         ctx.beginPath();
-        ctx.arc(center.x, center.y, rPx, 0, Math.PI * 2);
+        ctx.arc((startX + f.xEmit) * px, midY, f.radius * px, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // Mach cone overlay if M > 1
-      if (mach > 1) {
-        const sinTheta = 1 / mach;
-        const cosTheta = Math.sqrt(1 - sinTheta * sinTheta);
-        // Source position right now in world coordinates
-        const sxWorld = mach * c * tEffective;
-        const src = worldToPx(sxWorld, 0);
+      // One gap between neighbouring fronts on each side, marked on the path
+      const newest = fronts.length - 1;
+      const pair = [fronts[newest - 1], fronts[newest - 2]];
+      if (pair[0] && pair[1]) {
+        const gap = (side: 1 | -1, color: string, on: boolean) => {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = u(on ? 7 : 4);
+          ctx.beginPath();
+          pair.forEach((f, i) => {
+            const x = (startX + f!.xEmit + side * f!.radius) * px;
+            if (i === 0) ctx.moveTo(x, midY);
+            else ctx.lineTo(x, midY);
+          });
+          ctx.stroke();
+        };
+        gap(-1, tokens.amber, activeKey === "behind");
+        if (mach < 1) gap(1, tokens.magenta, activeKey === "ahead");
+      }
 
-        // Cone extends backward from source; project along ±y
-        const coneLenWorld = X_SPAN; // long enough to exit the view
-        const tipL = worldToPx(
-          sxWorld - coneLenWorld * sinTheta,
-          coneLenWorld * cosTheta,
-        );
-        const tipR = worldToPx(
-          sxWorld - coneLenWorld * sinTheta,
-          -coneLenWorld * cosTheta,
-        );
-
-        ctx.strokeStyle = "#FFD93D";
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([6, 5]);
+      // The cone reaches back to where it touches the oldest wavefront.
+      if (supersonic && now > 0) {
+        const { back, side } = coneReach(mach, now);
+        ctx.strokeStyle = tokens.red;
+        ctx.lineWidth = u(activeKey === "cone" ? 3.5 : 2);
+        ctx.setLineDash([u(7), u(4)]);
         ctx.beginPath();
-        ctx.moveTo(tipL.x, tipL.y);
-        ctx.lineTo(src.x, src.y);
-        ctx.lineTo(tipR.x, tipR.y);
+        ctx.moveTo(sx - back * px, midY - side * px);
+        ctx.lineTo(sx, midY);
+        ctx.lineTo(sx - back * px, midY + side * px);
         ctx.stroke();
         ctx.setLineDash([]);
       }
 
-      // Source
-      const sxWorld = mach * c * tEffective;
-      const src = worldToPx(sxWorld, 0);
-      ctx.shadowColor = "rgba(255, 107, 107, 0.7)";
-      ctx.shadowBlur = 14;
-      ctx.fillStyle = "#FF6B6B";
-      ctx.beginPath();
-      ctx.arc(src.x, src.y, 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      // HUD text
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(`v / c = ${mach.toFixed(2)}`, margin + 6, margin + 14);
-      const regime =
-        mach < 0.99
-          ? "subsonic"
-          : mach < 1.01
-            ? "sonic wall"
-            : "supersonic";
-      ctx.fillStyle =
-        regime === "supersonic"
-          ? "#FFD93D"
-          : regime === "sonic wall"
-            ? "#FF6B6B"
-            : colors.fg2;
-      ctx.fillText(regime, margin + 6, margin + 30);
-
-      if (mach > 1) {
-        const angleDeg = (Math.asin(1 / mach) * 180) / Math.PI;
-        ctx.fillStyle = colors.fg2;
-        ctx.textAlign = "right";
-        ctx.fillText(
-          `Mach cone half-angle = ${angleDeg.toFixed(1)}\u00B0`,
-          width - margin - 4,
-          margin + 14,
-        );
+      if (mach > 0) {
+        const tip = sx + u(16) + mach * u(16);
+        drawArrow(ctx, sx, midY, tip, midY, tokens.textBright, u(2), u(8));
       }
+      ctx.fillStyle = tokens.textBright;
+      ctx.beginPath();
+      ctx.arc(sx, midY, u(5), 0, Math.PI * 2);
+      ctx.fill();
+      if (activeKey === "speed") drawFocusRing(ctx, sx, midY, u(12), tokens.textBright, scale);
+
+      // Names in the two upper corners, left and right half each
+      const name = {
+        bounds,
+        font: tokens.fontLabel,
+        plate: tokens.bg1,
+        direction: "inherit",
+        scale,
+      } as const;
+      drawLabel(ctx, t("behind"), u(6), u(13), { ...name, color: tokens.amber });
+      drawLabel(ctx, t("ahead"), width - u(6), u(13), {
+        ...name,
+        color: tokens.magenta,
+        align: "right",
+      });
     },
   });
+  getTimeRef.current = playback.getTime;
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas ref={canvasRef} style={{ width, height }} className="block" />
-      <div className="mt-2 flex items-center gap-3 px-2">
-        <label className="text-sm text-[var(--color-fg-3)]">Source speed (v / c)</label>
-        <input
-          type="range"
-          min={0}
-          max={2.2}
-          step={0.02}
-          value={mach}
-          onChange={(e) => {
-            setMach(parseFloat(e.target.value));
-            tStartRef.current = null;
-          }}
-          className="flex-1 accent-[#6FB8C6]"
-        />
-        <span className="w-12 text-right text-sm font-mono text-[var(--color-fg-1)]">
-          {mach.toFixed(2)}
-        </span>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} />
+          <SceneReadout
+            items={[
+              {
+                label: t("behindHeard"),
+                value: `${sourceMovesRatio(-mach).toFixed(2)} × f`,
+                color: "var(--color-amber)",
+                guideKey: "behind",
+              },
+              {
+                label: t("aheadHeard"),
+                value: mach < 1 ? `${sourceMovesRatio(mach).toFixed(2)} × f` : t("silent"),
+                color: "var(--color-magenta)",
+                guideKey: "ahead",
+              },
+              {
+                label: t("cone"),
+                value: supersonic ? `${((machConeAngle(mach, 1) * 180) / Math.PI).toFixed(0)}°` : "–",
+                color: "var(--color-red)",
+                guideKey: "cone",
+              },
+              { label: t("inAir"), value: `${(mach * C_SOUND_SI).toFixed(0)} m/s`, guideKey: "speed" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("speed")}
+            guideKey="speed"
+            value={mach}
+            min={0}
+            max={MACH_MAX}
+            step={0.02}
+            onChange={setMach}
+            display={`v = ${mach.toFixed(2)} c`}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function withAlpha(hex: string, alpha: number): string {
-  // Convert "#RRGGBB" to "rgba(r,g,b,a)"
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
 }

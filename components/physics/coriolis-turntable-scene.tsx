@@ -27,12 +27,12 @@ const BASE_SIZE = 380;
 const TURNTABLE_R = 160;
 /** Pixels per metre at full inline size. */
 const PX_PER_M = 100;
-/** Turntable spin rate (rad/s). */
+/** Turntable spin rate (rad/s), anticlockwise seen from above. */
 const OMEGA = 1.4;
 /** Outward launch speed in the lab frame (m/s). */
 const V0 = 0.8;
-/** One flight (s). */
-const FLIGHT_TIME = 3.2;
+/** One flight (s): from the centre to the rim. */
+const FLIGHT_TIME = TURNTABLE_R / PX_PER_M / V0;
 /** Trail samples per second of flight. */
 const TRAIL_SAMPLES_PER_S = 90;
 
@@ -79,7 +79,8 @@ export function CoriolisTurntableScene() {
   const cy = height / 2;
   const rimR = TURNTABLE_R * k;
   const pxPerM = PX_PER_M * k;
-  const toPx = (p: Vec) => ({ x: cx + p.x * pxPerM, y: cy + p.y * pxPerM });
+  // Metres, y up, as seen from above: the table turns anticlockwise.
+  const toPx = (p: Vec) => ({ x: cx + p.x * pxPerM, y: cy - p.y * pxPerM });
 
   // Legend under the turntable's left edge, where it sat on the old 380 px
   // canvas; it moves with the drawing as the canvas grows.
@@ -130,6 +131,27 @@ export function CoriolisTurntableScene() {
       ctx.beginPath();
       ctx.arc(cx, cy, rimR, 0, Math.PI * 2);
       ctx.stroke();
+
+      // Which way the table turns: a short arrow outside the rim, upper left.
+      const spinR = rimR + u(9);
+      const spinColor = rimFocused ? tokens.textBright : tokens.textDim;
+      const [from, to] = [-2.2, -2.6];
+      ctx.strokeStyle = spinColor;
+      ctx.lineWidth = u(1.5);
+      ctx.beginPath();
+      ctx.arc(cx, cy, spinR, from, to, true);
+      ctx.stroke();
+      const spinTip = { x: cx + spinR * Math.cos(to), y: cy + spinR * Math.sin(to) };
+      drawArrow(
+        ctx,
+        spinTip.x,
+        spinTip.y,
+        spinTip.x + Math.sin(to) * u(8),
+        spinTip.y - Math.cos(to) * u(8),
+        spinColor,
+        u(1.5),
+        u(8),
+      );
 
       // Faint cross-axes
       ctx.strokeStyle = tokens.gridHeavy;
@@ -206,12 +228,12 @@ export function CoriolisTurntableScene() {
             rot.x,
             rot.y,
             rot.x + (a.x / mag) * len,
-            rot.y + (a.y / mag) * len,
+            rot.y - (a.y / mag) * len,
             tokens.magenta,
             u(2),
             u(8),
           );
-          drawLabel(ctx, "a_C", rot.x + (a.x / mag) * (len + u(14)), rot.y + (a.y / mag) * (len + u(14)), {
+          drawLabel(ctx, "a_C", rot.x + (a.x / mag) * (len + u(14)), rot.y - (a.y / mag) * (len + u(14)), {
             bounds,
             color: tokens.magenta,
             align: "center",

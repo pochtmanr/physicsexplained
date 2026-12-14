@@ -1,36 +1,34 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
+import surface from "@/components/sections/surface.module.css";
+import styles from "./equation-block.module.css";
 
 export interface EquationBlockProps {
-  /** Label shown on the left, e.g. "EQ.01" */
-  id: string;
-  /** KaTeX-rendered children (typically passed from MDX as `$$…$$` block) */
+  /** The number the text refers to, e.g. "EQ.01". Left out: no number. */
+  id?: string;
+  /** The formula, usually KaTeX output. */
   children: ReactNode;
   className?: string;
 }
 
 /**
- * A display-mode equation block: a sunken rounded well with the equation's
- * mono ID in a small pill. Keeps the article's reading measure
- * (`data-measure`, see components/layout/article.module.css).
+ * A formula set apart from the text: centred in an article card, with its
+ * number at the end of the row as in a textbook. A formula wider than the
+ * card scrolls sideways beside the number. Inside a callout it has no card of
+ * its own. Width comes from the article's measure (`data-measure`, see
+ * components/layout/article.module.css).
  */
 export function EquationBlock({ id, children, className }: EquationBlockProps) {
   return (
     <div
       data-measure=""
-      className={clsx(
-        "my-8 rounded-[var(--radius-tile)] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-2)] px-3 py-3 sm:px-5 sm:py-4",
-        className,
-      )}
+      data-equation=""
+      className={clsx(surface.card, styles.equation, id && styles.numbered, className)}
     >
-      {id ? (
-        <div className="mb-2 inline-flex items-center rounded-full border border-[color-mix(in_srgb,var(--color-cyan-dim)_40%,transparent)] bg-[color-mix(in_srgb,var(--color-cyan)_8%,transparent)] px-2.5 py-1 font-mono text-[10px] uppercase leading-none tracking-wider text-[var(--color-cyan-dim)]">
-          {id}
-        </div>
-      ) : null}
-      <div className="overflow-x-auto px-1 py-1 text-[var(--color-fg-0)] [-webkit-overflow-scrolling:touch] [scrollbar-width:thin]">
-        {children}
+      <div dir="ltr" className={styles.formula}>
+        <div className={styles.inner}>{children}</div>
       </div>
+      {id ? <span className={styles.number}><bdi>{id}</bdi></span> : null}
     </div>
   );
 }

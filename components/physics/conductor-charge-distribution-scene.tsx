@@ -1,247 +1,186 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { inducedCharge } from "@/lib/physics/faraday-cage";
 
-const RATIO = 0.62;
-const MAX_HEIGHT = 380;
-
-// Discretise the blob's outline into N samples. Each sample carries a
-// signed "induced charge" weight that depends on the relative direction
-// from the sample point to the external positive charge — more negative
-// where the blob faces the charge, slightly positive on the far side.
-const N_SAMPLES = 90;
+const SIDES = 120;
+/** The conductor: a smooth lump. Its mean radius is the unit of length. */
+const OUTLINE = Array.from({ length: SIDES }, (_, i) => {
+  const angle = (2 * Math.PI * i) / SIDES;
+  const r =
+    1 +
+    0.18 * Math.sin(2 * angle + 0.4) +
+    0.12 * Math.sin(3 * angle + 1.7) +
+    0.06 * Math.sin(5 * angle - 0.9);
+  return { x: r * Math.cos(angle), y: r * Math.sin(angle) };
+});
+/** Nearest and farthest place of the outside charge, from the middle of the conductor. */
+const NEAR = 1.7;
+const FAR = 3.6;
+/** Longest bar on the rim, drawn for the nearest place of the charge. */
+const BAR = 0.36;
+const peak = (density: readonly number[]) => Math.max(...density.map(Math.abs));
+const SCALE = BAR / peak(inducedCharge(OUTLINE, { x: NEAR, y: 0 }).density);
 
 /**
- * An irregular blob-shaped conductor with a positive point charge on the
- * right. Drag the slider to bring the charge closer or pull it away. The
- * blob's surface charge distribution shifts: the near face turns strongly
- * negative, the far face mildly positive (the conductor's net charge is
- * still zero — only its arrangement has changed). Density is shaded along
- * the rim and the strongest sites are tagged with ± symbols.
+ * A neutral lump of metal, in cross-section, beside a positive charge. Bars
+ * on the rim show the charge it draws to each place: negative on the near
+ * side, positive on the far side, and always zero in total.
  */
 export function ConductorChargeDistributionScene() {
+  const t = useTranslations("scenes.conductorChargeDistribution");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [size, setSize] = useState({ width: 640, height: 380 });
-  // Distance is in canvas-pixel space relative to the blob centre.
-  const [distance, setDistance] = useState(180);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.56,
+    maxHeight: 380,
+    minHeight: 200,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const u = (n: number) => n * tokens.scale;
+  const [distance, setDistance] = useState(2.2);
+  const rim = useMemo(() => inducedCharge(OUTLINE, { x: distance, y: 0 }), [distance]);
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
-      }
+  // ---- Layout: 1.25 units to the left of the conductor's middle, 3.9 to the right ----
+  const unit = Math.min((width - u(16)) / 5.15, (height - u(16)) / 3.1);
+  const cx = (width - 5.15 * unit) / 2 + 1.25 * unit;
+  const cy = height / 2;
+  const chargeR = Math.max(u(9), 0.16 * unit);
+
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const x = (px - cx) / unit;
+    const y = (cy - py) / unit;
+    if (Math.hypot(x - distance, y) * unit <= chargeR + u(6)) return "distance";
+    let best = 0;
+    rim.middle.forEach((m, i) => {
+      if (Math.hypot(m.x - x, m.y - y) < Math.hypot(rim.middle[best].x - x, rim.middle[best].y - y)) best = i;
     });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
-
-  // Build the blob outline once — a perturbed circle, deterministic.
-  const blobRef = useRef<{ x: number; y: number }[]>([]);
-  if (blobRef.current.length === 0) {
-    const baseR = 78;
-    const samples: { x: number; y: number }[] = [];
-    for (let i = 0; i < N_SAMPLES; i++) {
-      const theta = (i / N_SAMPLES) * Math.PI * 2;
-      // Smooth, low-frequency lumps
-      const r =
-        baseR *
-        (1 +
-          0.18 * Math.sin(2 * theta + 0.4) +
-          0.12 * Math.sin(3 * theta + 1.7) +
-          0.06 * Math.sin(5 * theta - 0.9));
-      samples.push({ x: r * Math.cos(theta), y: r * Math.sin(theta) });
-    }
-    blobRef.current = samples;
-  }
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Blob centred on the left third
-      const blobCx = width * 0.36;
-      const blobCy = height / 2;
-      const samples = blobRef.current;
-
-      // External point charge sits to the right of the blob centre.
-      // distance is the px gap; clamp so it never overlaps the blob.
-      const minGap = 110;
-      const maxGap = Math.min(width - blobCx - 30, 320);
-      const dist = Math.max(minGap, Math.min(maxGap, distance));
-      const chargeX = blobCx + dist;
-      const chargeY = blobCy;
-
-      // ── Compute induced "weight" w_i for each sample point ──
-      // Heuristic: w_i ∝ −cos(angle between outward normal and direction-from
-      // -sample-to-charge) / r_i².  The minus sign makes the side facing the
-      // positive charge negative (electrons accumulate there).
-      const weights = new Array<number>(samples.length).fill(0);
-      let wMax = 0;
-      for (let i = 0; i < samples.length; i++) {
-        const s = samples[i]!;
-        const sx = blobCx + s.x;
-        const sy = blobCy + s.y;
-        // Outward radial direction (good enough for a smoothly perturbed disc)
-        const nLen = Math.hypot(s.x, s.y);
-        const nx = s.x / nLen;
-        const ny = s.y / nLen;
-        // Vector from this surface point to the external charge
-        const dx = chargeX - sx;
-        const dy = chargeY - sy;
-        const r2 = dx * dx + dy * dy;
-        const r = Math.sqrt(r2);
-        const cosTheta = (nx * dx + ny * dy) / r;
-        // Negative on near face (cos > 0 there) — multiply by −1
-        weights[i] = (-cosTheta / r2) * 1e4;
-        if (Math.abs(weights[i]!) > wMax) wMax = Math.abs(weights[i]!);
-      }
-      // Normalise to [-1, 1]
-      if (wMax > 0) {
-        for (let i = 0; i < weights.length; i++) weights[i]! /= wMax;
-      }
-
-      // ── Draw faint blob fill ──
-      ctx.beginPath();
-      for (let i = 0; i < samples.length; i++) {
-        const s = samples[i]!;
-        const px = blobCx + s.x;
-        const py = blobCy + s.y;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fillStyle = "rgba(86, 104, 127, 0.10)";
-      ctx.fill();
-
-      // ── Draw the rim as short coloured segments shaded by |w_i| ──
-      ctx.lineWidth = 6;
-      for (let i = 0; i < samples.length; i++) {
-        const s0 = samples[i]!;
-        const s1 = samples[(i + 1) % samples.length]!;
-        const w = (weights[i]! + weights[(i + 1) % samples.length]!) / 2;
-        const mag = Math.min(1, Math.abs(w));
-        const alpha = 0.18 + 0.75 * mag;
-        const colour =
-          w < 0
-            ? `rgba(111, 184, 198, ${alpha})` // negative — cyan
-            : `rgba(255, 106, 222, ${alpha})`; // positive — magenta
-        ctx.strokeStyle = colour;
-        ctx.beginPath();
-        ctx.moveTo(blobCx + s0.x, blobCy + s0.y);
-        ctx.lineTo(blobCx + s1.x, blobCy + s1.y);
-        ctx.stroke();
-      }
-
-      // Thin outline on top for a clean silhouette
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = colors.fg2;
-      ctx.beginPath();
-      for (let i = 0; i < samples.length; i++) {
-        const s = samples[i]!;
-        const px = blobCx + s.x;
-        const py = blobCy + s.y;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.stroke();
-
-      // ── Place ± labels at the strongest negative + positive sample ──
-      let iMin = 0;
-      let iMax = 0;
-      for (let i = 1; i < weights.length; i++) {
-        if (weights[i]! < weights[iMin]!) iMin = i;
-        if (weights[i]! > weights[iMax]!) iMax = i;
-      }
-      ctx.font = "bold 14px monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const labelN = samples[iMin]!;
-      const labelP = samples[iMax]!;
-      ctx.fillStyle = "rgba(111, 184, 198, 0.95)";
-      ctx.fillText("−", blobCx + labelN.x * 1.18, blobCy + labelN.y * 1.18);
-      ctx.fillStyle = "rgba(255, 106, 222, 0.85)";
-      ctx.fillText("+", blobCx + labelP.x * 1.18, blobCy + labelP.y * 1.18);
-      ctx.textBaseline = "alphabetic";
-      ctx.textAlign = "left";
-
-      // ── External point charge ──
-      ctx.shadowColor = "rgba(255, 106, 222, 0.55)";
-      ctx.shadowBlur = 14;
-      ctx.fillStyle = "#FF6ADE";
-      ctx.beginPath();
-      ctx.arc(chargeX, chargeY, 11, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "#1A1D24";
-      ctx.font = "bold 13px monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("+", chargeX, chargeY + 1);
-      ctx.textBaseline = "alphabetic";
-      ctx.textAlign = "left";
-
-      // ── HUD ──
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.fillText("conductor (net charge = 0)", 12, 18);
-      ctx.textAlign = "right";
-      ctx.fillText(`distance = ${dist.toFixed(0)} px`, width - 12, 18);
-      ctx.fillText(
-        `σ_max ∝ 1/r² (closer = sharper)`,
-        width - 12,
-        36,
-      );
-      ctx.textAlign = "left";
-    },
+    const m = rim.middle[best];
+    const inside = Math.hypot(x, y) < Math.hypot(m.x, m.y);
+    const gap = Math.hypot(m.x - x, m.y - y);
+    if (gap <= u(6) / unit || (!inside && gap <= BAR)) return rim.density[best] < 0 ? "negative" : "positive";
+    return inside ? "inside" : null;
   });
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const on = (key: string) => activeKey === key;
+    const toX = (x: number) => cx + x * unit;
+    const toY = (y: number) => cy - y * unit;
+
+    ctx.beginPath();
+    OUTLINE.forEach((p, i) => (i === 0 ? ctx.moveTo(toX(p.x), toY(p.y)) : ctx.lineTo(toX(p.x), toY(p.y))));
+    ctx.closePath();
+    ctx.fillStyle = hexToRgba(tokens.textDim, on("inside") ? 0.35 : 0.2);
+    ctx.fill();
+
+    // Bars stand on the rim, at right angles to it.
+    const focused = on("negative") || on("positive");
+    OUTLINE.forEach((a, i) => {
+      const b = OUTLINE[(i + 1) % SIDES];
+      const d = rim.density[i];
+      const l = rim.length[i];
+      const nx = ((b.y - a.y) / l) * Math.abs(d) * SCALE;
+      const ny = (-(b.x - a.x) / l) * Math.abs(d) * SCALE;
+      const key = d < 0 ? "negative" : "positive";
+      ctx.fillStyle = hexToRgba(d < 0 ? tokens.blue : tokens.red, focused && !on(key) ? 0.35 : 0.85);
+      ctx.beginPath();
+      ctx.moveTo(toX(a.x), toY(a.y));
+      ctx.lineTo(toX(a.x + nx), toY(a.y + ny));
+      ctx.lineTo(toX(b.x + nx), toY(b.y + ny));
+      ctx.lineTo(toX(b.x), toY(b.y));
+      ctx.closePath();
+      ctx.fill();
+    });
+    ctx.strokeStyle = tokens.textBright;
+    ctx.lineWidth = u(1.5);
+    ctx.beginPath();
+    OUTLINE.forEach((p, i) => (i === 0 ? ctx.moveTo(toX(p.x), toY(p.y)) : ctx.lineTo(toX(p.x), toY(p.y))));
+    ctx.closePath();
+    ctx.stroke();
+
+    const x = toX(distance);
+    ctx.fillStyle = tokens.bg1;
+    ctx.strokeStyle = tokens.red;
+    ctx.lineWidth = u(2);
+    ctx.beginPath();
+    ctx.arc(x, cy, chargeR, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x - chargeR / 2, cy);
+    ctx.lineTo(x + chargeR / 2, cy);
+    ctx.moveTo(x, cy - chargeR / 2);
+    ctx.lineTo(x, cy + chargeR / 2);
+    ctx.stroke();
+    if (on("distance")) drawFocusRing(ctx, x, cy, chargeR + u(5), tokens.cyan, tokens.scale);
+  }, [tokens, width, height, rim, distance, activeKey, unit, cx, cy, chargeR]);
+
+  const moved = rim.density.reduce((sum, d, i) => sum + Math.max(0, d * rim.length[i]), 0);
+
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
-      <div className="mt-2 flex flex-wrap items-center gap-3 px-2 font-mono text-xs">
-        <label className="flex items-center gap-2 text-[var(--color-fg-1)]">
-          <span>charge distance</span>
-          <input
-            type="range"
-            min={110}
-            max={320}
-            step={2}
-            value={distance}
-            onChange={(e) => setDistance(parseInt(e.target.value, 10))}
-            className="w-44 accent-[#FF6ADE]"
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
           />
-        </label>
-        <span className="text-[var(--color-fg-3)]">
-          drag closer — induced − piles up on the near face
-        </span>
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              {
+                label: t("negative"),
+                value: `−${Math.round(100 * moved)}%`,
+                color: "var(--color-blue)",
+                guideKey: "negative",
+              },
+              {
+                label: t("positive"),
+                value: `+${Math.round(100 * moved)}%`,
+                color: "var(--color-red)",
+                guideKey: "positive",
+              },
+              { label: t("inside"), value: "0", guideKey: "inside" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("distance")}
+            guideKey="distance"
+            value={distance}
+            min={NEAR}
+            max={FAR}
+            step={0.05}
+            onChange={setDistance}
+            display={distance.toFixed(2)}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );

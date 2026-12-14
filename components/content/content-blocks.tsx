@@ -78,14 +78,14 @@ function BlockNode({
       if (block.tex) {
         const html = katex.renderToString(block.tex, { throwOnError: true, displayMode: true });
         return (
-          <EquationBlock id={block.id ?? ""}>
+          <EquationBlock id={block.id}>
             <span dangerouslySetInnerHTML={{ __html: html }} />
           </EquationBlock>
         );
       }
       if (block.prose) {
         return (
-          <EquationBlock id={block.id ?? ""}>
+          <EquationBlock id={block.id}>
             <span className="font-mono text-lg">{block.prose}</span>
           </EquationBlock>
         );

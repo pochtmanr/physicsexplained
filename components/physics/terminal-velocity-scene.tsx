@@ -12,7 +12,9 @@ import {
   SceneStage,
   drawFocusRing,
   drawLabel,
+  formatTick,
   hexToRgba,
+  niceTicks,
   syncCanvas,
   useSceneHover,
   useScenePlayback,
@@ -37,7 +39,7 @@ const SPHERE_MASS = 0.02; // kg
 /** Keys whose guide entry is about the falling sphere. */
 const SPHERE_KEYS = ["speed"];
 
-/** Length of the run for drag coefficient b: four time constants, at least 1.5 s. */
+/** Length of the run for drag coefficient b: four time constants, or 1.5 s if that is longer. */
 function runTime(b: number): number {
   return Math.max(4 * (SPHERE_MASS / b), 1.5);
 }
@@ -199,6 +201,30 @@ export function TerminalVelocityScene() {
       ctx.lineTo(plotR, plotB);
       ctx.stroke();
 
+      // Numbers on both axes. They are rescaled with b, so without them every
+      // value of b would seem to give the same terminal velocity.
+      const tick = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+      const vTicks = niceTicks(0, vt, 4);
+      for (const value of vTicks.ticks) {
+        const { py } = toPx(0, value);
+        ctx.beginPath();
+        ctx.moveTo(plotL - u(4), py);
+        ctx.lineTo(plotL, py);
+        ctx.stroke();
+        drawLabel(ctx, formatTick(value, vTicks.step), plotL - u(7), py, { ...tick, align: "right" });
+      }
+      const tTicks = niceTicks(0, tMax, 4);
+      tTicks.ticks.forEach((value, i) => {
+        const { px } = toPx(value, 0);
+        ctx.beginPath();
+        ctx.moveTo(px, plotB);
+        ctx.lineTo(px, plotB + u(4));
+        ctx.stroke();
+        const text = formatTick(value, tTicks.step);
+        const last = i === tTicks.ticks.length - 1;
+        drawLabel(ctx, last ? `${text} s` : text, px, plotB + u(15), { ...tick, align: "center" });
+      });
+
       // Terminal-velocity asymptote
       const terminalFocused = activeKey === "terminal";
       ctx.strokeStyle = terminalFocused ? tokens.textBright : tokens.gridHeavy;
@@ -282,22 +308,11 @@ export function TerminalVelocityScene() {
         color: terminalFocused ? tokens.textBright : tokens.textLabel,
         font: tokens.fontHudSmall,
       });
-      drawLabel(ctx, "t", (plotL + plotR) / 2, plotB + u(14), {
+      drawLabel(ctx, "v (m/s)", plotL - u(30), plotT - u(16), {
         bounds,
-        color: tokens.textLabel,
-        align: "center",
+        color: speedFocused ? tokens.textBright : tokens.textLabel,
         font: tokens.fontHudSmall,
       });
-      ctx.save();
-      ctx.translate(plotL - u(14), (plotT + plotB) / 2);
-      ctx.rotate(-Math.PI / 2);
-      ctx.font = tokens.fontHudSmall;
-      ctx.fillStyle = speedFocused ? tokens.textBright : tokens.textLabel;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.direction = "ltr";
-      ctx.fillText("v(t)", 0, 0);
-      ctx.restore();
 
       // Measurement guidelines: read the trace at the pointer's time off both
       // axes (only where it has been drawn).
@@ -344,8 +359,8 @@ export function TerminalVelocityScene() {
     },
   });
 
-  // Keep the sphere at the same point of its run (the same number of time
-  // constants) while b is dragged; the run length changes with b.
+  // Keep the sphere at the same fraction of its run while b is dragged; the
+  // run length changes with b.
   const changeDrag = (next: number) => {
     playback.seek((playback.getTime() / tMax) * runTime(next));
     setDragB(next);

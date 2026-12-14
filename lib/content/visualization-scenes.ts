@@ -33,6 +33,11 @@ const GUIDED: Readonly<Record<string, string>> = {
   "coriolis-turntable": "CoriolisTurntableScene",
   "coriolis-globe": "CoriolisGlobeScene",
   "rotating-projectile": "RotatingProjectileScene",
+  "ellipse-construction": "EllipseConstruction",
+  "eccentricity-slider": "EccentricitySlider",
+  "restoring-force": "RestoringForceScene",
+  "shm-oscillator": "ShmOscillatorScene",
+  "resonance-curve": "ResonanceCurveScene",
 };
 
 export function guidedScene(vizKey: string): string | undefined {

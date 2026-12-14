@@ -38,7 +38,7 @@ export const isochronism: TermArticle = {
       blocks: [
         {
           en: "An oscillator is isochronous when the [[term:restoring-force|restoring force]] is proportional to the distance from the middle. Double the swing and the force doubles, so do the acceleration and the speed at every stage, and the time stays the same. This is the [[term:simple-harmonic-oscillator|simple harmonic oscillator]].",
-          he: "מתנד הוא איזוכרוני כש[[term:restoring-force|הכוח המחזיר]] פרופורציוני למרחק מהאמצע. הכפילו את התנודה והכוח יוכפל, וכך גם התאוצה והמהירות בכל שלב, והזמן יישאר אותו זמן. זהו [[term:simple-harmonic-oscillator|המתנד ההרמוני הפשוט]].",
+          he: "מתנד הוא איזוכרוני כש[[term:restoring-force|הכוח המשחזר]] פרופורציוני למרחק מהאמצע. הכפילו את התנודה והכוח יוכפל, וכך גם התאוצה והמהירות בכל שלב, והזמן יישאר אותו זמן. זהו [[term:simple-harmonic-oscillator|המתנד ההרמוני הפשוט]].",
         },
         {
           en: "On a pendulum the pull along the arc is proportional to $\\sin\\theta$, not to $\\theta$. For small angles the two are almost equal, and the period depends only on the length of the string and the strength of gravity. For large angles $\\sin\\theta$ lags behind $\\theta$. The pull is weaker than it would have to be, and the swing takes longer.",

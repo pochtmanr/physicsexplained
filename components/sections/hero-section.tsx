@@ -33,7 +33,7 @@ export async function HeroSection() {
         <div
           className={`${surface.card} grid grid-cols-1 gap-2 p-2 lg:min-h-[min(60vh,560px)] lg:grid-cols-[minmax(0,1fr)_minmax(18rem,44%)]`}
         >
-          <div className="relative isolate flex min-w-0 flex-col justify-center overflow-hidden px-4 py-8 text-start md:px-8 md:py-12 xl:px-12">
+          <div className="relative isolate flex min-w-0 flex-col overflow-hidden px-4 py-6 text-start md:p-8 xl:p-10">
             {/* Drifting formulas, as on the Physics.Ask "answers" card. */}
             <div className="absolute inset-0 -z-10">
               <EquationDrift />
@@ -47,7 +47,8 @@ export async function HeroSection() {
             <p className="mt-5 text-sm md:mt-6 md:text-base xl:text-lg text-[var(--color-fg-1)] max-w-[46ch]">
               {t("subtitle")}
             </p>
-            <div className="mt-7 flex flex-col items-start gap-3 md:mt-8 md:flex-row md:flex-wrap md:items-center">
+            {/* The text starts at the card's top; the buttons sit at its foot. */}
+            <div className="mt-auto flex flex-col items-start gap-3 pt-8 md:pt-12 md:flex-row md:flex-wrap md:items-center">
               <a
                 href={SITE.iosApp.url}
                 target="_blank"

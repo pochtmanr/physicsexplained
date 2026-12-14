@@ -48,7 +48,8 @@ export function PageHero({
             figure && "lg:grid-cols-[minmax(0,1fr)_minmax(16rem,38%)]",
           )}
         >
-          <div className="min-w-0 px-4 py-8 md:px-8 md:py-12">
+          {/* The text starts at the card's top; the buttons sit at its foot. */}
+          <div className="flex min-w-0 flex-col px-4 py-6 md:p-8">
             <div className={SECTION_TAG}>{eyebrow}</div>
             <h1
               className={clsx(
@@ -74,7 +75,7 @@ export function PageHero({
               </div>
             ) : null}
             {actions ? (
-              <div className="mt-6 flex flex-col gap-3 md:mt-8 md:flex-row md:flex-wrap">
+              <div className="mt-auto flex flex-col gap-3 pt-8 md:pt-10 md:flex-row md:flex-wrap">
                 {actions}
               </div>
             ) : null}

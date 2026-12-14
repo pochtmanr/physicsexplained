@@ -1,289 +1,395 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  G_STANDARD,
-  RHO_WATER,
-  buoyantForce,
-  submergedFraction,
-} from "@/lib/physics/fluids";
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
+import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
+import { restingBody } from "@/lib/physics/buoyancy";
 
-const RATIO = 0.62;
-const MAX_HEIGHT = 420;
+/** The body is a cube of one litre, 10 cm along each edge, m³. */
+const VOLUME = 1e-3;
+/** Densities, kg/m³. */
+const BODIES = [
+  ["cork", 240],
+  ["ice", 917],
+  ["steel", 7850],
+] as const;
+const FLUIDS = [
+  ["fresh", 1000],
+  ["sea", 1025],
+  ["deadSea", 1240],
+  ["mercury", 13546],
+] as const;
+/** Right end of the density ratio axis. */
+const RATIO_TOP = 2;
+/** Canvas width (at scale 1) below which the tank sits above the graph. */
+const STACK_BELOW = 520;
+
+const density = (v: number) => `${v.toLocaleString("en-US")} kg/m³`;
+const newtons = (v: number) => `${v.toFixed(v < 100 ? 1 : 0)} N`;
+
+function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
+  return (
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
+    </div>
+  );
+}
 
 /**
- * Archimedes' principle, made tactile.
- *
- * A rectangular block of adjustable density is placed in a tank of fluid
- * of adjustable density. The block settles to the depth at which the weight
- * of displaced fluid equals its own weight. Sinks, floats, or hovers —
- * the scene picks the right outcome from the density ratio alone.
+ * A litre of any material let go in a tank of any liquid. It floats at the
+ * depth where the push of the liquid equals its weight, or sinks to the
+ * floor; beside it, the share under the surface against the density ratio.
  */
 export function BuoyancyScene() {
+  const t = useTranslations("scenes.buoyancy");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [bodyDensity, setBodyDensity] = useState(600);
-  const [fluidDensity, setFluidDensity] = useState(RHO_WATER);
-  const [size, setSize] = useState({ width: 640, height: 400 });
-  const fracRef = useRef(0);
+  const tokens = useSceneTokens();
+  const reducedMotion = useReducedMotion();
+  const [tall, setTall] = useState(false);
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: tall ? 1.3 : 0.58,
+    maxHeight: tall ? 500 : 400,
+    minHeight: tall ? 450 : 340,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const u = (n: number) => n * tokens.scale;
+  const stacked = width < u(STACK_BELOW);
+  useEffect(() => setTall(stacked), [stacked]);
 
+  const [body, setBody] = useState<number>(917);
+  const [fluid, setFluid] = useState<number>(1000);
+  const ratio = body / fluid;
+  const rest = restingBody(body, fluid, VOLUME);
+
+  // ---- Layout ----
+  const tank = {
+    left: u(12),
+    right: (stacked ? width : width * 0.42) - u(12),
+    top: u(10),
+    bottom: (stacked ? height * 0.48 : height) - u(12),
+  };
+  const tankW = tank.right - tank.left;
+  const tankH = tank.bottom - tank.top;
+  const edge = Math.min(tankH / 3.4, tankW * 0.42);
+  const surface = tank.top + tankH * 0.33;
+  const blockX = (tank.left + tank.right - edge) / 2;
+  const plot = {
+    left: (stacked ? 0 : tank.right) + u(48),
+    right: width - u(18),
+    top: (stacked ? tank.bottom : 0) + u(32),
+    bottom: height - u(44),
+  };
+  const toX = (r: number) => plot.left + (r / RATIO_TOP) * (plot.right - plot.left);
+  const toRatio = (x: number) => ((x - plot.left) / (plot.right - plot.left)) * RATIO_TOP;
+  const toY = (f: number) => plot.bottom - f * (plot.bottom - plot.top);
+
+  // How far the bottom of the block ends up below the surface, in edges.
+  const floor = (tank.bottom - surface) / edge;
+  const target =
+    rest.outcome === "floats" ? rest.fraction : rest.outcome === "hovers" ? (1 + floor) / 2 : floor;
+
+  // The block glides to its new place; the numbers are those of the end.
+  const shownRef = useRef(target);
+  const [moving, setMoving] = useState(false);
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
+    if (reducedMotion) shownRef.current = target;
+    setMoving(shownRef.current !== target);
+  }, [target, reducedMotion]);
+
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    const { left, right, top, bottom } = plot;
+    if (x >= left && x <= right && y >= top - u(6) && y <= bottom) {
+      const near = Math.abs(y - toY(Math.min(1, toRatio(x)))) <= u(10);
+      return near ? "fraction" : "ratio";
+    }
+    if (x < tank.left || x > tank.right || y < tank.top || y > tank.bottom) return null;
+    const foot = surface + shownRef.current * edge;
+    if (y >= foot - edge && y <= foot) {
+      if (x >= blockX && x <= blockX + edge) return y > surface ? "fraction" : "body";
+      if (x < blockX && x > blockX - u(28)) return "weight";
+      if (x > blockX && x < blockX + edge + u(28)) {
+        return foot - y < (rest.support / rest.weight) * edge ? "support" : "upthrust";
       }
+    }
+    return y > surface ? "fluid" : null;
+  });
+  const on = (key: string) => activeKey === key;
+
+  const draw = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    const line = (x0: number, y0: number, x1: number, y1: number) => {
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    };
+
+    // ---- Tank ----
+    // A denser liquid is drawn darker.
+    const shade = 0.12 + 0.2 * Math.min(1, Math.max(0, Math.log10(fluid / 500) / 1.45));
+    ctx.fillStyle = hexToRgba(tokens.blue, on("fluid") ? shade + 0.12 : shade);
+    ctx.fillRect(tank.left, surface, tankW, tank.bottom - surface);
+    ctx.strokeStyle = tokens.blue;
+    ctx.lineWidth = u(1.5);
+    line(tank.left, surface, tank.right, surface);
+
+    const foot = surface + shownRef.current * edge;
+    const top = foot - edge;
+    ctx.fillStyle = tokens.bg1;
+    ctx.fillRect(blockX, top, edge, edge);
+    ctx.fillStyle = hexToRgba(tokens.textDim, 0.4);
+    ctx.fillRect(blockX, top, edge, edge);
+    const wet = Math.max(top, surface);
+    ctx.fillStyle = hexToRgba(tokens.cyan, on("fraction") ? 0.8 : 0.5);
+    ctx.fillRect(blockX, wet, edge, foot - wet);
+    ctx.strokeStyle = on("body") ? tokens.cyan : tokens.textBright;
+    ctx.lineWidth = u(on("body") ? 2.5 : 1.25);
+    ctx.strokeRect(blockX, top, edge, edge);
+
+    ctx.strokeStyle = tokens.axes;
+    ctx.lineWidth = u(2);
+    ctx.beginPath();
+    ctx.moveTo(tank.left, tank.top);
+    ctx.lineTo(tank.left, tank.bottom);
+    ctx.lineTo(tank.right, tank.bottom);
+    ctx.lineTo(tank.right, tank.top);
+    ctx.stroke();
+
+    // Forces beside the block. Weight is always one edge long, and the two
+    // pushes are to the same scale, so together they reach the same length.
+    const arrow = (key: string, x: number, from: number, to: number, color: string) => {
+      const length = Math.abs(to - from);
+      if (length < 1) return;
+      drawArrow(ctx, x, from, x, to, color, u(on(key) ? 4 : 2.5), Math.min(u(9), length));
+    };
+    const pushX = blockX + edge + u(14);
+    const held = (rest.support / rest.weight) * edge;
+    arrow("weight", blockX - u(14), top, foot, tokens.amber);
+    arrow("support", pushX, foot, foot - held, tokens.mint);
+    arrow("upthrust", pushX, foot - held, top, tokens.cyan);
+
+    // ---- Graph ----
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = hexToRgba(tokens.axes, 0.35);
+    for (const f of [0.5, 1]) line(plot.left, toY(f), plot.right, toY(f));
+    ctx.strokeStyle = tokens.axes;
+    line(plot.left, plot.top, plot.left, plot.bottom);
+    line(plot.left, plot.bottom, plot.right, plot.bottom);
+    for (const f of [0, 0.5, 1]) {
+      drawLabel(ctx, `${f * 100}%`, plot.left - u(6), toY(f), { ...small, align: "right" });
+    }
+    for (const r of [0, 0.5, 1, 1.5, 2]) {
+      line(toX(r), plot.bottom, toX(r), plot.bottom + u(4));
+      drawLabel(ctx, String(r), toX(r), plot.bottom + u(14), { ...small, align: "center" });
+    }
+    ctx.strokeStyle = tokens.axes;
+    ctx.setLineDash([u(4), u(4)]);
+    line(toX(1), plot.top, toX(1), plot.bottom);
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = tokens.cyan;
+    ctx.lineWidth = u(on("fraction") ? 3 : 2);
+    ctx.beginPath();
+    ctx.moveTo(toX(0), toY(0));
+    ctx.lineTo(toX(1), toY(1));
+    ctx.lineTo(toX(RATIO_TOP), toY(1));
+    ctx.stroke();
+
+    // Where this body stands. Past the end of the axis, an arrow says so.
+    const x = toX(Math.min(ratio, RATIO_TOP));
+    const y = toY(rest.fraction);
+    ctx.strokeStyle = on("ratio") ? tokens.cyan : tokens.textBright;
+    ctx.lineWidth = u(on("ratio") ? 2 : 1);
+    ctx.setLineDash([u(3), u(3)]);
+    line(x, y, x, plot.bottom);
+    line(plot.left, y, x, y);
+    ctx.setLineDash([]);
+    if (ratio > RATIO_TOP) {
+      drawArrow(ctx, x - u(18), y, x + u(10), y, tokens.textBright, u(2.5), u(9));
+    } else {
+      ctx.fillStyle = tokens.bg1;
+      ctx.strokeStyle = tokens.textBright;
+      ctx.lineWidth = u(2);
+      ctx.beginPath();
+      ctx.arc(x, y, u(5), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    const prose = { bounds, color: tokens.textDim, font: tokens.fontLabel, direction: "inherit" } as const;
+    const plate = { plate: tokens.bg1, scale: tokens.scale } as const;
+    drawLabel(ctx, t("floats"), toX(0.68), toY(0.16), { ...prose, ...plate, align: "center" });
+    drawLabel(ctx, t("sinks"), toX(1.5), toY(0.16), { ...prose, ...plate, align: "center" });
+    drawLabel(ctx, t("fractionAxis"), plot.left - u(40), plot.top - u(17), prose);
+    drawLabel(ctx, t("ratioAxis"), (plot.left + plot.right) / 2, plot.bottom + u(33), {
+      ...prose,
+      align: "center",
     });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
 
-  const { submergedFraction: targetFrac, floats } = submergedFraction(
-    bodyDensity,
-    fluidDensity,
-  );
-
-  // Fixed-size block for display and force calculation (1 m × 1 m × 1 m).
-  const BLOCK_VOL = 1;
-  const weight = bodyDensity * BLOCK_VOL * G_STANDARD;
-  const fullBuoyancy = buoyantForce(BLOCK_VOL, fluidDensity);
+    // Measurement at the pointer
+    if (
+      pointer &&
+      pointer.x >= plot.left &&
+      pointer.x <= plot.right &&
+      pointer.y >= plot.top &&
+      pointer.y <= plot.bottom
+    ) {
+      const r = toRatio(pointer.x);
+      const f = Math.min(1, r);
+      ctx.strokeStyle = tokens.textBright;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(4), u(3)]);
+      line(plot.left, toY(f), pointer.x, toY(f));
+      line(pointer.x, toY(f), pointer.x, plot.bottom);
+      ctx.setLineDash([]);
+      ctx.fillStyle = tokens.bg1;
+      ctx.strokeStyle = tokens.cyan;
+      ctx.lineWidth = u(2);
+      ctx.beginPath();
+      ctx.arc(pointer.x, toY(f), u(4), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      drawLabel(ctx, `${(f * 100).toFixed(0)}%`, plot.left - u(2), toY(f), {
+        ...small,
+        ...plate,
+        color: tokens.cyan,
+        align: "right",
+      });
+      drawLabel(ctx, r.toFixed(2), pointer.x, plot.bottom + u(14), {
+        ...small,
+        ...plate,
+        color: tokens.textBright,
+        align: "center",
+      });
+    }
+  };
 
   useAnimationFrame({
     elementRef: containerRef,
-    onFrame: (_t, dt) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
+    paused: !moving,
+    onFrame: (_elapsed, dt) => {
+      const left = target - shownRef.current;
+      if (Math.abs(left) < 0.003) {
+        shownRef.current = target;
+        setMoving(false);
+      } else {
+        shownRef.current += left * Math.min(1, 7 * dt);
       }
-
-      // Approach equilibrium smoothly.
-      const speed = 3;
-      fracRef.current += (targetFrac - fracRef.current) * Math.min(1, speed * dt);
-      const frac = fracRef.current;
-
-      ctx.clearRect(0, 0, width, height);
-
-      // ---- Tank geometry ----------------------------------------------------
-      const tankPad = 28;
-      const tankTop = 40;
-      const tankBottom = height - 28;
-      const tankLeft = tankPad;
-      const tankRight = Math.min(width - tankPad, tankPad + 380);
-      const tankW = tankRight - tankLeft;
-      const tankH = tankBottom - tankTop;
-
-      // Waterline sits ~20 % from the top of the tank.
-      const surfaceY = tankTop + tankH * 0.22;
-
-      // Fluid fill (translucent cyan)
-      ctx.fillStyle = "rgba(111, 184, 198, 0.18)";
-      ctx.fillRect(tankLeft, surfaceY, tankW, tankBottom - surfaceY);
-
-      // Tank walls
-      ctx.strokeStyle = colors.fg3;
-      ctx.lineWidth = 1.25;
-      ctx.beginPath();
-      ctx.moveTo(tankLeft, tankTop);
-      ctx.lineTo(tankLeft, tankBottom);
-      ctx.lineTo(tankRight, tankBottom);
-      ctx.lineTo(tankRight, tankTop);
-      ctx.stroke();
-
-      // Waterline
-      ctx.strokeStyle = "rgba(111, 184, 198, 0.7)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(tankLeft, surfaceY);
-      ctx.lineTo(tankRight, surfaceY);
-      ctx.stroke();
-
-      // ---- Block geometry ---------------------------------------------------
-      const blockW = tankW * 0.28;
-      const blockH = Math.min(tankH * 0.36, 140);
-      const blockX = tankLeft + tankW / 2 - blockW / 2;
-      // When frac = 0: block sits entirely above surfaceY.
-      // When frac = 1: block is entirely below surfaceY.
-      const blockTop = surfaceY - blockH * (1 - frac);
-      const blockBottom = blockTop + blockH;
-
-      // If block fully submerged and sinking (floats=false, body > fluid),
-      // continue falling until it hits the floor.
-      let drawTop = blockTop;
-      let drawBottom = blockBottom;
-      if (!floats && frac >= 0.999) {
-        const maxSink = tankBottom - blockBottom;
-        drawTop = blockTop + maxSink;
-        drawBottom = blockBottom + maxSink;
-      }
-
-      // Displaced-fluid highlight: the fluid-filled portion of the block's
-      // footprint, rendered as a shaded rectangle behind the block.
-      const submergedTop = Math.max(drawTop, surfaceY);
-      const submergedBottom = Math.min(drawBottom, tankBottom);
-      if (submergedBottom > submergedTop) {
-        ctx.fillStyle = "rgba(255, 79, 216, 0.18)";
-        ctx.fillRect(
-          blockX - 6,
-          submergedTop,
-          blockW + 12,
-          submergedBottom - submergedTop,
-        );
-      }
-
-      // Block body
-      ctx.fillStyle = "#6FB8C6";
-      ctx.shadowColor = "rgba(111, 184, 198, 0.5)";
-      ctx.shadowBlur = 12;
-      ctx.fillRect(blockX, drawTop, blockW, blockH);
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = colors.fg1;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(blockX, drawTop, blockW, blockH);
-
-      // Force arrows (gravity down, buoyancy up) — from block centre.
-      const centerX = blockX + blockW / 2;
-      const centerY = drawTop + blockH / 2;
-      const maxArrow = Math.min(blockH * 0.9, 70);
-
-      // Buoyancy magnitude in the current configuration.
-      const liveBuoyancy = fullBuoyancy * (floats ? frac : 1);
-      const buoyScale = Math.min(1, liveBuoyancy / weight);
-
-      // Gravity (downward, gold)
-      ctx.strokeStyle = "#E4C27A";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(centerX - 12, centerY);
-      ctx.lineTo(centerX - 12, centerY + maxArrow);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(centerX - 16, centerY + maxArrow - 5);
-      ctx.lineTo(centerX - 12, centerY + maxArrow);
-      ctx.lineTo(centerX - 8, centerY + maxArrow - 5);
-      ctx.stroke();
-
-      ctx.fillStyle = "#E4C27A";
-      ctx.font = "11px monospace";
-      ctx.textAlign = "right";
-      ctx.fillText("mg", centerX - 18, centerY + maxArrow);
-
-      // Buoyancy (upward, magenta) — scaled by how much fluid is displaced.
-      const buoyLen = maxArrow * buoyScale;
-      ctx.strokeStyle = "#FF4FD8";
-      ctx.beginPath();
-      ctx.moveTo(centerX + 12, centerY);
-      ctx.lineTo(centerX + 12, centerY - buoyLen);
-      ctx.stroke();
-      if (buoyLen > 6) {
-        ctx.beginPath();
-        ctx.moveTo(centerX + 8, centerY - buoyLen + 5);
-        ctx.lineTo(centerX + 12, centerY - buoyLen);
-        ctx.lineTo(centerX + 16, centerY - buoyLen + 5);
-        ctx.stroke();
-      }
-      ctx.fillStyle = "#FF4FD8";
-      ctx.textAlign = "left";
-      ctx.fillText("F_b", centerX + 18, centerY - buoyLen + 4);
-
-      // Waterline label
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "10px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText("surface", tankLeft + 4, surfaceY - 4);
-
-      // ---- Side panel: readouts --------------------------------------------
-      const panelX = tankRight + 24;
-      if (panelX + 160 <= width) {
-        ctx.fillStyle = colors.fg2;
-        ctx.textAlign = "left";
-        ctx.font = "11px monospace";
-        let row = tankTop + 8;
-        const line = (label: string, value: string) => {
-          ctx.fillStyle = colors.fg3;
-          ctx.fillText(label, panelX, row);
-          ctx.fillStyle = colors.fg1;
-          ctx.fillText(value, panelX + 84, row);
-          row += 18;
-        };
-        line("ρ_body", `${bodyDensity.toFixed(0)} kg/m³`);
-        line("ρ_fluid", `${fluidDensity.toFixed(0)} kg/m³`);
-        line("weight", `${(weight / 1000).toFixed(2)} kN`);
-        line(
-          "F_b (max)",
-          `${(fullBuoyancy / 1000).toFixed(2)} kN`,
-        );
-        line(
-          "status",
-          floats
-            ? `floats · ${(targetFrac * 100).toFixed(0)}% sub`
-            : "sinks",
-        );
-      }
+      draw();
     },
   });
+  useEffect(draw);
+
+  // The sliders run over powers of ten, because the densities do.
+  const pick = (set: (v: number) => void) => (log: number) =>
+    set(Number((10 ** log).toPrecision(3)));
+  const percent = rest.fraction * 100;
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
-      <div className="mt-2 flex flex-col gap-2 px-2">
-        <div className="flex items-center gap-3">
-          <label className="w-32 text-sm text-[var(--color-fg-3)]">
-            ρ body (kg/m³)
-          </label>
-          <input
-            type="range"
-            min={100}
-            max={2500}
-            step={10}
-            value={bodyDensity}
-            onChange={(e) => setBodyDensity(parseFloat(e.target.value))}
-            className="flex-1 accent-[#6FB8C6]"
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
           />
-          <span className="w-16 text-right font-mono text-sm text-[var(--color-fg-1)]">
-            {bodyDensity.toFixed(0)}
-          </span>
-        </div>
-        <div className="flex items-center gap-3">
-          <label className="w-32 text-sm text-[var(--color-fg-3)]">
-            ρ fluid (kg/m³)
-          </label>
-          <input
-            type="range"
-            min={500}
-            max={1800}
-            step={10}
-            value={fluidDensity}
-            onChange={(e) => setFluidDensity(parseFloat(e.target.value))}
-            className="flex-1 accent-[#FF4FD8]"
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              {
+                label: t("fraction"),
+                value: `${percent < 10 ? percent.toFixed(1) : percent.toFixed(0)}%`,
+                color: "var(--color-cyan)",
+                guideKey: "fraction",
+              },
+              { label: t("ratio"), value: ratio.toFixed(ratio < 0.1 ? 3 : 2), guideKey: "ratio" },
+              {
+                label: t("weight"),
+                value: newtons(rest.weight),
+                color: "var(--color-amber)",
+                guideKey: "weight",
+              },
+              {
+                label: t("upthrust"),
+                value: newtons(rest.upthrust),
+                color: "var(--color-cyan)",
+                guideKey: "upthrust",
+              },
+              {
+                label: t("support"),
+                value: newtons(rest.support),
+                color: "var(--color-mint)",
+                guideKey: "support",
+              },
+            ]}
           />
-          <span className="w-16 text-right font-mono text-sm text-[var(--color-fg-1)]">
-            {fluidDensity.toFixed(0)}
-          </span>
-        </div>
-        <p className="px-1 text-xs text-[var(--color-fg-3)]">
-          The block settles where buoyant force equals weight. The submerged
-          fraction is exactly ρ_body / ρ_fluid — nothing more. Push the body
-          denser than the fluid and it sinks.
-        </p>
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedRow guideKey="body">
+            {BODIES.map(([key, value]) => (
+              <Button key={key} active={body === value} onClick={() => setBody(value)}>
+                {t(key)}
+              </Button>
+            ))}
+          </LinkedRow>
+          <SceneSlider
+            label={t("body")}
+            guideKey="body"
+            value={Math.log10(body)}
+            min={2}
+            max={4.3}
+            step={0.005}
+            onChange={pick(setBody)}
+            display={density(body)}
+          />
+          <LinkedRow guideKey="fluid">
+            {FLUIDS.map(([key, value]) => (
+              <Button key={key} active={fluid === value} onClick={() => setFluid(value)}>
+                {t(key)}
+              </Button>
+            ))}
+          </LinkedRow>
+          <SceneSlider
+            label={t("fluid")}
+            guideKey="fluid"
+            value={Math.log10(fluid)}
+            min={2.7}
+            max={4.15}
+            step={0.005}
+            onChange={pick(setFluid)}
+            display={density(fluid)}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
