@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { loadBillingSnapshot } from "@/app/actions/account";
 import { BillingTab } from "@/components/account/billing-tab";
 import { DashPage } from "@/components/dashboard/dash-page";
-import surface from "@/components/sections/surface.module.css";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getServiceClient } from "@/lib/supabase-server";
 
@@ -27,11 +26,7 @@ export default async function BillingPage({ params }: { params: Promise<{ locale
 
   return (
     <DashPage tag={t("tag")} title={t("title")} intro={t("intro")}>
-      <section className={`${surface.shell} p-2 md:p-3`}>
-        <div className="mx-auto w-full max-w-3xl p-1 md:p-2">
-          <BillingTab snapshot={snapshot} orders={orders ?? []} />
-        </div>
-      </section>
+      <BillingTab snapshot={snapshot} orders={orders ?? []} />
     </DashPage>
   );
 }

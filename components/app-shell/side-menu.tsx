@@ -1,17 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent } from "react";
 import { clsx } from "clsx";
-import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import { ChevronsLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import surface from "@/components/sections/surface.module.css";
 import { useSaved } from "@/lib/saved/client-store";
-import { isActiveItem, MENU_ITEMS, type MenuItem } from "./menu-items";
+import type { MenuChoice } from "./menu-cookie";
+import { MENU_ITEMS, type MenuItem } from "./menu-items";
+import { useActiveItem } from "./use-active-item";
+import { useMenuState } from "./use-menu-state";
 import styles from "./app-shell.module.css";
 
-const STORAGE_KEY = "app.menuCollapsed";
+const MAIN = MENU_ITEMS.filter((i) => i.group === "main");
+const ACCOUNT = MENU_ITEMS.filter((i) => i.group === "account");
 
 export interface SideMenuProps {
   user: { name: string | null; email: string | null; avatarUrl: string | null };
@@ -21,11 +24,29 @@ export interface SideMenuProps {
   savedCount: number;
   solvedCount: number;
   problemTotal: number;
+  /** The reader's choice from the cookie; leave out when there is none. */
+  initialCollapsed?: MenuChoice;
+}
+
+interface Tip {
+  text: string;
+  count: string | null;
+  /** Middle of the row it belongs to, from the top of the rail. */
+  top: number;
+}
+
+/** Where the highlight sits: main rows count from the top, account rows from the foot. */
+function highlightAt(id: MenuItem["id"]): string {
+  const main = MAIN.findIndex((i) => i.id === id);
+  if (main >= 0) return `calc(${main} * var(--step))`;
+  const fromEnd = ACCOUNT.length - ACCOUNT.findIndex((i) => i.id === id);
+  return `calc(100% - ${fromEnd} * var(--step) + var(--row-gap))`;
 }
 
 /**
  * The signed-in area's side menu (768px and up): sections on top, account at
- * the foot. Collapses to a strip of icons.
+ * the foot. Either the full menu or a strip of icons: the reader's choice, or
+ * by window width until there is one.
  */
 export function SideMenu({
   user,
@@ -34,29 +55,40 @@ export function SideMenu({
   savedCount,
   solvedCount,
   problemTotal,
+  initialCollapsed = null,
 }: SideMenuProps) {
   const t = useTranslations("dashboard.menu");
-  const pathname = usePathname() ?? "";
   const saved = useSaved();
-  const [collapsed, setCollapsed] = useState(false);
+  const { current, active, go } = useActiveItem();
+  const { choice, open, toggled, toggle } = useMenuState(initialCollapsed);
 
-  useEffect(() => {
-    try {
-      if (window.localStorage.getItem(STORAGE_KEY) === "1") setCollapsed(true);
-    } catch {
-      /* storage unavailable: stay open */
-    }
-  }, []);
+  const railRef = useRef<HTMLElement>(null);
+  // The last tip stays in place while it fades out.
+  const [tip, setTip] = useState<Tip | null>(null);
+  const [tipShown, setTipShown] = useState(false);
+  const hideTip = () => setTipShown(false);
 
-  const toggle = () =>
-    setCollapsed((prev) => {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, prev ? "0" : "1");
-      } catch {
-        /* ignore */
-      }
-      return !prev;
-    });
+  /** Shows `text` beside the row on hover and keyboard focus (seen on the strip only). */
+  const tipProps = (text: string, count: string | null = null) => {
+    const show = (row: HTMLElement) => {
+      const rail = railRef.current;
+      if (!rail) return;
+      const box = row.getBoundingClientRect();
+      setTip({ text, count, top: box.top + box.height / 2 - rail.getBoundingClientRect().top });
+      setTipShown(true);
+    };
+    return {
+      onPointerEnter: (e: PointerEvent<HTMLElement>) => {
+        if (e.pointerType !== "touch") show(e.currentTarget);
+      },
+      onPointerLeave: hideTip,
+      onPointerDown: hideTip,
+      onFocus: (e: FocusEvent<HTMLElement>) => {
+        if (e.currentTarget.matches(":focus-visible")) show(e.currentTarget);
+      },
+      onBlur: hideTip,
+    };
+  };
 
   const liveSaved = saved.status === "ready" ? saved.keys.size : savedCount;
 
@@ -74,84 +106,122 @@ export function SideMenu({
       <li key={item.id}>
         <Link
           href={item.href}
-          aria-current={isActiveItem(item, pathname) ? "page" : undefined}
-          title={collapsed ? label : undefined}
-          aria-label={collapsed ? label : undefined}
+          onNavigate={() => go(item.id)}
+          aria-current={item.id === current ? "page" : undefined}
+          data-active={item.id === active}
           className={clsx("nav-link", styles.item)}
+          {...tipProps(label, count)}
         >
-          <Icon size={16} strokeWidth={1.6} aria-hidden="true" className={styles.icon} />
-          <span className={styles.label}>{label}</span>
-          {count ? <span className={styles.badge}>{count}</span> : null}
+          <span className={styles.inner}>
+            <span className={styles.iconCell}>
+              <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+            <span className={styles.label}>{label}</span>
+            {count ? <span className={styles.badge}>{count}</span> : null}
+          </span>
         </Link>
       </li>
     );
   };
 
   const display = user.name ?? user.email ?? t("account");
-  const initial = display.slice(0, 1).toUpperCase();
+  const toggleLabel = open ? t("collapse") : t("expand");
 
   return (
-    <aside data-collapsed={collapsed} className={clsx(surface.shell, styles.menu)}>
-      <nav aria-label={t("label")} className="flex min-h-0 flex-1 flex-col">
-        <ul className="flex flex-col gap-0.5">
-          {MENU_ITEMS.filter((i) => i.group === "main").map(row)}
-        </ul>
+    <aside
+      ref={railRef}
+      data-menu={choice === null ? "auto" : choice ? "collapsed" : "open"}
+      data-animate={toggled}
+      className={styles.rail}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") hideTip();
+      }}
+    >
+      <div className={clsx(surface.shell, styles.panel)}>
+        <nav
+          aria-label={t("label")}
+          className={clsx("no-scrollbar", styles.list)}
+          onScroll={hideTip}
+        >
+          <div className={styles.track}>
+            {active ? (
+              <div aria-hidden="true" className={styles.highlightClip}>
+                <div
+                  className={styles.highlight}
+                  style={{ "--at": highlightAt(active) } as CSSProperties}
+                />
+              </div>
+            ) : null}
+            <ul className={styles.group}>{MAIN.map(row)}</ul>
+            <div className={styles.rule} />
+            <ul className={styles.group}>{ACCOUNT.map(row)}</ul>
+          </div>
+        </nav>
 
-        <div className="flex-1" />
+        <button
+          type="button"
+          onClick={() => {
+            hideTip();
+            toggle();
+          }}
+          aria-label={toggleLabel}
+          aria-expanded={open}
+          className={clsx("mt-2", styles.item)}
+          {...tipProps(toggleLabel)}
+        >
+          <span className={styles.inner}>
+            <span className={styles.iconCell}>
+              <span aria-hidden="true" className={styles.chevron}>
+                <ChevronsLeft size={16} strokeWidth={1.6} />
+              </span>
+            </span>
+            {/* Only seen while the menu is open, so it never has to change. */}
+            <span className={styles.label}>{t("collapse")}</span>
+          </span>
+        </button>
 
-        <div className={styles.rule} />
-        <ul className="flex flex-col gap-0.5">
-          {MENU_ITEMS.filter((i) => i.group === "account").map(row)}
-        </ul>
-      </nav>
-
-      <div
-        className={clsx(
-          "mt-2 flex shrink-0 items-center gap-2 rounded-[var(--radius-tile)] bg-[var(--color-surface-2)] p-1.5",
-          collapsed && "flex-col",
-        )}
-      >
         <Link
           href="/dashboard/account"
-          title={collapsed ? display : undefined}
-          aria-label={collapsed ? display : undefined}
-          className="nav-link flex min-w-0 flex-1 items-center gap-2.5 rounded-[calc(var(--radius-tile)-4px)] p-1 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+          onNavigate={() => go("account")}
+          className={clsx("nav-link", styles.user)}
+          {...tipProps(display)}
         >
-          {user.avatarUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={user.avatarUrl}
-              alt=""
-              width={28}
-              height={28}
-              referrerPolicy="no-referrer"
-              className="size-7 shrink-0 rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] object-cover"
-            />
-          ) : (
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] font-mono text-xs text-[var(--color-fg-1)]">
-              {initial}
+          <span className={styles.inner}>
+            <span className={styles.iconCell}>
+              {user.avatarUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={user.avatarUrl}
+                  alt=""
+                  width={28}
+                  height={28}
+                  referrerPolicy="no-referrer"
+                  className={styles.avatar}
+                />
+              ) : (
+                <span aria-hidden="true" className={styles.avatar}>
+                  {display.slice(0, 1).toUpperCase()}
+                </span>
+              )}
             </span>
-          )}
-          <span className={clsx(styles.whenOpen, "min-w-0 flex-1")}>
-            <span className="block truncate text-sm text-[var(--color-fg-0)]">{display}</span>
-            <span className="block truncate font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
-              {t("planUsage", { plan: planLabel, percent: percentUsed })}
+            <span className={styles.label}>
+              <span className={styles.userName}>{display}</span>
+              <span className={styles.userPlan}>
+                {t("planUsage", { plan: planLabel, percent: percentUsed })}
+              </span>
             </span>
           </span>
         </Link>
-        <Button
-          variant="icon"
-          size="icon"
-          onClick={toggle}
-          aria-label={collapsed ? t("expand") : t("collapse")}
-          title={collapsed ? t("expand") : t("collapse")}
-          aria-expanded={!collapsed}
-          className="shrink-0"
-        >
-          <span aria-hidden="true" className="inline-flex rtl:-scale-x-100">
-            {collapsed ? <ChevronsRight size={15} strokeWidth={1.8} /> : <ChevronsLeft size={15} strokeWidth={1.8} />}
-          </span>
-        </Button>
+      </div>
+
+      <div
+        aria-hidden="true"
+        data-shown={tipShown}
+        className={styles.tip}
+        style={{ top: tip?.top ?? 0 }}
+      >
+        {tip?.text}
+        {tip?.count ? <span className={styles.tipCount}>{tip.count}</span> : null}
       </div>
     </aside>
   );

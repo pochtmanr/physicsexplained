@@ -9,10 +9,13 @@ export function DashPage({
   title,
   intro,
   actions,
+  header,
   children,
 }: {
-  tag: ReactNode;
-  title: ReactNode;
+  /** Replaces the title card; `tag`, `title`, `intro` and `actions` are then unused. */
+  header?: ReactNode;
+  tag?: ReactNode;
+  title?: ReactNode;
   intro?: ReactNode;
   /** Buttons at the end of the title card. */
   actions?: ReactNode;
@@ -20,31 +23,33 @@ export function DashPage({
 }) {
   return (
     <main className="flex flex-col gap-2 px-2 pt-2 pb-4 md:gap-4 md:p-0">
-      <header
-        className={clsx(
-          surface.shell,
-          "relative overflow-hidden px-5 py-7 md:px-8 md:py-9",
-        )}
-      >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_140%_at_100%_0%,color-mix(in_srgb,var(--color-cyan)_9%,transparent)_0%,transparent_60%)] rtl:bg-[radial-gradient(70%_140%_at_0%_0%,color-mix(in_srgb,var(--color-cyan)_9%,transparent)_0%,transparent_60%)]"
-        />
-        <div className="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-          <div className="min-w-0">
-            <div className={SECTION_TAG}>{tag}</div>
-            <h1 className="mt-3 text-3xl leading-[1.1] tracking-tight text-[var(--color-fg-0)] md:text-4xl">
-              {title}
-            </h1>
-            {intro ? (
-              <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[var(--color-fg-1)] md:text-base">
-                {intro}
-              </p>
-            ) : null}
+      {header ?? (
+        <header
+          className={clsx(
+            surface.shell,
+            "relative overflow-hidden px-5 py-7 md:px-8 md:py-9",
+          )}
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_140%_at_100%_0%,color-mix(in_srgb,var(--color-cyan)_9%,transparent)_0%,transparent_60%)] rtl:bg-[radial-gradient(70%_140%_at_0%_0%,color-mix(in_srgb,var(--color-cyan)_9%,transparent)_0%,transparent_60%)]"
+          />
+          <div className="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+            <div className="min-w-0">
+              <div className={SECTION_TAG}>{tag}</div>
+              <h1 className="mt-3 text-3xl leading-[1.1] tracking-tight text-[var(--color-fg-0)] md:text-4xl">
+                {title}
+              </h1>
+              {intro ? (
+                <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[var(--color-fg-1)] md:text-base">
+                  {intro}
+                </p>
+              ) : null}
+            </div>
+            {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
           </div>
-          {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
-        </div>
-      </header>
+        </header>
+      )}
       {children}
     </main>
   );

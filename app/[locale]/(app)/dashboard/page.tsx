@@ -1,15 +1,16 @@
 import { redirect } from "next/navigation";
 import clsx from "clsx";
 import { ArrowRight, Bookmark, Check, Dumbbell, MessageCircleQuestion, Plus } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { loadBillingSnapshot } from "@/app/actions/account";
 import { UsageMeter } from "@/components/account/usage-meter";
+import { AskPromoCard } from "@/components/dashboard/ask-promo-card";
 import { ContinueReading } from "@/components/dashboard/continue-reading";
 import { DashPage, DashSection, EmptyState, SECTION_LINK } from "@/components/dashboard/dash-page";
+import { ProfileCard } from "@/components/dashboard/profile-card";
 import { SavedPreview } from "@/components/dashboard/saved-preview";
 import { DifficultyChip } from "@/components/problems/difficulty-chip";
 import surface from "@/components/sections/surface.module.css";
-import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { firstNameOf, getCurrentUser } from "@/lib/auth/current-user";
 import { resolveSaved } from "@/lib/saved/resolve";
@@ -37,6 +38,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
 
   const t = await getTranslations({ locale, namespace: "dashboard.home" });
   const tDifficulty = await getTranslations({ locale, namespace: "common.problems.difficulty" });
+  const format = await getFormatter({ locale });
   const db = await getSsrClient();
 
   const [saved, solvedIds, snapshot, chats] = await Promise.all([
@@ -70,7 +72,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
       className={clsx(
         "nav-link",
         surface.card,
-        "group flex flex-col gap-3 p-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 md:p-5",
+        "group flex flex-col gap-3 p-4 md:col-span-2 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 md:p-5",
       )}
     >
       <span className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
@@ -95,23 +97,25 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
 
   return (
     <DashPage
-      tag={t("tag")}
-      title={name ? t("greeting", { name }) : t("greetingPlain")}
-      intro={t("intro")}
-      actions={
-        <>
-          <Link href="/ask" className={buttonVariants({ variant: "primary", size: "cta", className: "nav-link" })}>
-            <MessageCircleQuestion size={15} strokeWidth={1.6} aria-hidden="true" />
-            {t("askCta")}
-          </Link>
-          <Link href="/branches" className={buttonVariants({ variant: "ghost", size: "cta", className: "nav-link" })}>
-            {t("browseCta")}
-          </Link>
-        </>
+      header={
+        <ProfileCard
+          tag={t("tag")}
+          title={name ? t("greeting", { name }) : t("greetingPlain")}
+          displayName={user.name ?? user.email ?? ""}
+          ownAvatarUrl={user.providerAvatarUrl}
+          avatarId={user.avatarId}
+          coverId={user.coverId}
+          planLabel={snapshot?.plan.label ?? "Free"}
+          memberSince={
+            user.joinedAt ? format.dateTime(new Date(user.joinedAt), { month: "long", year: "numeric" }) : null
+          }
+        />
       }
     >
       <section className={clsx(surface.shell, "p-2 md:p-3")}>
-        <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+        {/* Phones: Ask first, then the counts. From md: counts stacked beside it. */}
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-5 md:grid-rows-2">
+          <AskPromoCard className="md:col-span-3 md:col-start-3 md:row-span-2 md:row-start-1" />
           {stat(
             "/dashboard/saved",
             <Bookmark size={14} strokeWidth={1.6} aria-hidden="true" />,
@@ -128,13 +132,6 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
               <span className="text-xl text-[var(--color-fg-3)]"> / {problems.length}</span>
             </>,
             t("stats.trainNote", { left: problems.length - solvedCount }),
-          )}
-          {stat(
-            "/ask",
-            <MessageCircleQuestion size={14} strokeWidth={1.6} aria-hidden="true" />,
-            t("stats.ask"),
-            snapshot ? `${snapshot.percentUsed}%` : "—",
-            t("stats.askNote", { plan: snapshot?.plan.label ?? "Free" }),
           )}
         </div>
       </section>

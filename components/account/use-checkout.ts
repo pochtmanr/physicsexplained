@@ -55,3 +55,5 @@ export function useCheckout() {
 
   return { busy, error, start, clearError: useCallback(() => setError(null), []) };
 }
+
+export type Checkout = ReturnType<typeof useCheckout>;

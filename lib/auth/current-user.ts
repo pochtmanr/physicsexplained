@@ -1,5 +1,13 @@
 import "server-only";
 import { cache } from "react";
+import {
+  avatarIdOf,
+  coverIdOf,
+  providerAvatarUrl,
+  resolveAvatarUrl,
+  type AvatarId,
+  type CoverId,
+} from "@/lib/profile/appearance";
 import { getSsrClient } from "@/lib/supabase-server";
 
 export interface CurrentUser {
@@ -7,7 +15,13 @@ export interface CurrentUser {
   email: string | null;
   /** Full name from the sign-in provider, when it gave one. */
   name: string | null;
+  /** The picture to show: the one they chose, else the provider's. */
   avatarUrl: string | null;
+  /** The sign-in provider's own picture, whatever they chose. */
+  providerAvatarUrl: string | null;
+  avatarId: AvatarId;
+  /** Background of their card on the dashboard. */
+  coverId: CoverId;
   /** "google", "apple", "email"… */
   provider: string;
   /** ISO date the account was created. */
@@ -30,7 +44,10 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     id: user.id,
     email: user.email ?? null,
     name: text(meta.full_name) ?? text(meta.name),
-    avatarUrl: text(meta.avatar_url) ?? text(meta.picture),
+    avatarUrl: resolveAvatarUrl(meta),
+    providerAvatarUrl: providerAvatarUrl(meta),
+    avatarId: avatarIdOf(meta),
+    coverId: coverIdOf(meta),
     provider: text(user.app_metadata?.provider) ?? "email",
     joinedAt: user.created_at ?? null,
   };

@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 
 // Each language is named in itself, so a reader who cannot read the current
 // page can still find their own.
-const LOCALE_LABELS: Record<string, { code: string; name: string }> = {
+export const LOCALE_LABELS: Record<string, { code: string; name: string }> = {
   en: { code: "EN", name: "English" },
   he: { code: "עב", name: "עברית" },
 };

@@ -1,6 +1,6 @@
 {
   "tag": "Legal",
-  "lastUpdated": "Last updated: 12 April 2026",
+  "lastUpdated": "Last updated: 14 December 2026",
   "privacy": {
     "title": "Privacy Policy",
     "meta": {
@@ -83,7 +83,11 @@
     },
     "shortVersion": {
       "title": "The short version",
-      "body": "physics.explained sets no cookies unless you accept analytics; then Google Analytics sets _ga cookies. We also use browser localStorage to remember your theme preference and your analytics choice."
+      "body": "physics.explained sets no tracking cookies unless you accept analytics; then Google Analytics sets _ga cookies. A few cookies of our own keep you signed in and remember your choices. We also use browser localStorage to remember your theme preference and your analytics choice."
+    },
+    "ownCookies": {
+      "title": "Our own cookies",
+      "body": "These cookies are needed for what you ask the site to do. They are not used to track you. If you sign in, session cookies whose names start with sb- keep you signed in until you sign out. If you open or collapse the side menu in your space, app-menu remembers that for one year. If you switch language, NEXT_LOCALE remembers it."
     },
     "localStorageItems": {
       "title": "localStorage items",

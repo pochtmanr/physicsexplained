@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { loadBillingSnapshot } from "@/app/actions/account";
 import { AppShell } from "@/components/app-shell/app-shell";
+import { MENU_COOKIE, parseMenuChoice } from "@/components/app-shell/menu-cookie";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { PROBLEMS } from "@/lib/content/problems";
 import { listSaved } from "@/lib/saved/store";
@@ -39,6 +41,7 @@ export default async function AppLayout({
   const user = await getCurrentUser();
   if (!user) redirect(`/${locale}/sign-in?next=/${locale}/dashboard`);
 
+  const cookieStore = await cookies();
   const db = await getSsrClient();
   const [snapshot, savedCount, solvedCount] = await Promise.all([
     loadBillingSnapshot(),
@@ -54,6 +57,7 @@ export default async function AppLayout({
       savedCount={savedCount}
       solvedCount={solvedCount}
       problemTotal={PROBLEMS.length}
+      initialCollapsed={parseMenuChoice(cookieStore.get(MENU_COOKIE)?.value)}
     >
       {children}
     </AppShell>

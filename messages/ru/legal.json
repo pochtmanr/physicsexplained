@@ -1,6 +1,6 @@
 {
   "tag": "Legal",
-  "lastUpdated": "Last updated: 12 April 2026",
+  "lastUpdated": "Last updated: 14 December 2026",
   "privacy": {
     "title": "Privacy Policy",
     "meta": {
@@ -83,7 +83,11 @@
     },
     "shortVersion": {
       "title": "The short version",
-      "body": "physics.explained не устанавливает cookie, если вы не разрешили аналитику; в этом случае Google Analytics устанавливает cookie _ga. Кроме того, мы используем localStorage браузера, чтобы запомнить выбранную тему и ваш выбор насчёт аналитики."
+      "body": "physics.explained не устанавливает cookie для отслеживания, если вы не разрешили аналитику; в этом случае Google Analytics устанавливает cookie _ga. Несколько собственных cookie сохраняют ваш вход в аккаунт и запоминают ваши настройки. Кроме того, мы используем localStorage браузера, чтобы запомнить выбранную тему и ваш выбор насчёт аналитики."
+    },
+    "ownCookies": {
+      "title": "Наши собственные cookie",
+      "body": "Эти cookie нужны для того, о чём вы просите сайт, и не используются для отслеживания. Если вы вошли в аккаунт, cookie с именами на sb- сохраняют вход, пока вы не выйдете. Если вы раскрыли или свернули боковое меню в личном разделе, app-menu помнит это один год. Если вы сменили язык, NEXT_LOCALE запоминает ваш выбор."
     },
     "localStorageItems": {
       "title": "localStorage items",

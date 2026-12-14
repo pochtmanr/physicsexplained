@@ -15,17 +15,61 @@
     "tag": "Your space",
     "greeting": "Welcome back, {name}",
     "greetingPlain": "Welcome back",
-    "intro": "Everything you saved, the problems you are working through and your questions, in one place.",
-    "askCta": "Ask a question",
-    "browseCta": "Browse branches",
+    "profile": {
+      "plan": "{plan} plan",
+      "memberSince": "Member since {date}",
+      "edit": "Edit",
+      "settings": "Settings",
+      "editPicture": "Change picture and background"
+    },
+    "editor": {
+      "title": "Make it yours",
+      "text": "Choose the picture and background for your space.",
+      "picture": "Picture",
+      "background": "Background",
+      "ownPhoto": "Your photo",
+      "ownInitial": "Your initial",
+      "avatars": {
+        "albert-einstein": "Albert Einstein",
+        "isaac-newton": "Isaac Newton",
+        "emmy-noether": "Emmy Noether",
+        "galileo-galilei": "Galileo Galilei",
+        "nikola-tesla": "Nikola Tesla"
+      },
+      "covers": {
+        "light-trails": "Light trails",
+        "window-light": "Window light",
+        "halftone": "Halftone",
+        "temple": "Temple",
+        "highlands": "Highlands",
+        "equations": "Equations",
+        "network": "Network",
+        "plain": "Plain"
+      },
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "failed": "That did not save. Check your connection and try again."
+    },
+    "askCard": {
+      "tag": "Physics.Ask",
+      "title": "What do you want to know?",
+      "text": "Ask in your own words. You get an explanation with figures from the site.",
+      "cta": "Ask a question",
+      "questions": [
+        "Why is the sky blue?",
+        "What happens inside a black hole?",
+        "Why does a spinning top stay up?",
+        "Can anything go faster than light?"
+      ]
+    },
     "seeAll": "See all",
     "stats": {
       "saved": "Saved",
       "savedNote": "{count, plural, =0 {Nothing saved yet} one {item in your library} other {items in your library}}",
       "train": "Training",
-      "trainNote": "{left, plural, =0 {Every problem solved} one {# problem left} other {# problems left}}",
-      "ask": "Ask allowance used",
-      "askNote": "{plan} plan, this month"
+      "trainNote": "{left, plural, =0 {Every problem solved} one {# problem left} other {# problems left}}"
     },
     "reading": {
       "title": "Continue reading",
@@ -109,13 +153,19 @@
   },
   "account": {
     "tag": "Account",
-    "title": "Your account",
-    "intro": "Your profile, your plan and the controls for your data.",
-    "signedInWith": "Signed in with {provider}",
-    "memberSince": "Member since {date}",
-    "planTitle": "Plan and usage",
-    "upgrade": "Upgrade plan",
-    "manage": "Manage billing",
+    "subscription": "Subscription",
+    "settings": "Settings",
+    "theme": "Theme",
+    "themeHint": "Kept on this device.",
+    "language": "Language",
+    "languageHint": "The whole site changes with it.",
+    "analytics": "Analytics cookies",
+    "analyticsHint": "Help us see which pages are read.",
+    "analyticsOn": "On",
+    "analyticsOff": "Off",
+    "dark": "Dark",
+    "light": "Light",
+    "email": "Email",
     "details": "Details",
     "userId": "User ID",
     "copy": "Copy user ID",
@@ -135,10 +185,12 @@
       "plan": "Your subscription is cancelled and you are not charged again",
       "data": "Your chats, saved items and training progress are deleted",
       "signIn": "Your sign-in to Physics.explained is removed"
-    }
+    },
+    "plans": "Plans and payments"
   },
   "billing": {
     "tag": "Billing",
+    "subscription": "Subscription",
     "title": "Plan and payments",
     "intro": "Your Physics.Ask plan, what you have used this month and your receipts.",
     "noData": "No billing data.",

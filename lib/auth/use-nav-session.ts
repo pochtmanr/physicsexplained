@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
+import { resolveAvatarUrl } from "@/lib/profile/appearance";
 import { hasSessionCookie } from "./session-cookie";
 
 export interface NavAccountInfo {
@@ -58,7 +59,7 @@ export function useNavSession(): {
           setAccount({
             name: fullName ?? user.email ?? "",
             email: user.email ?? null,
-            avatarUrl: typeof meta.avatar_url === "string" ? meta.avatar_url : null,
+            avatarUrl: resolveAvatarUrl(meta),
           });
         };
         supabase.auth.getSession().then(({ data }) => apply(data.session?.user));

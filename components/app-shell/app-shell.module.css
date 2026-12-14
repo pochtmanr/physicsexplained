@@ -42,53 +42,193 @@
 
 /* ── Side menu ─────────────────────────────────────────────────────────── */
 
-.menu {
+/* The rail only places the menu; the panel inside it is a `surface.shell`.
+   Keep them two elements: both modules set `position`, and on one element the
+   winner would depend on which stylesheet loads first.
+
+   `--open` is 1 for the full menu and 0 for the strip of icons. Width, labels
+   and tooltips all follow it, so CSS alone can pick the default by width. */
+.rail {
+  --open: 0;
+  --dir: 1;
+  --row: 2.5rem;
+  --row-gap: 0.125rem;
+  --step: calc(var(--row) + var(--row-gap));
+  --pad: 0.5rem;
+  --menu-full: 16rem;
+  /* One square row, the panel's padding and its 1px borders. */
+  --menu-strip: calc(var(--row) + 2 * var(--pad) + 2px);
   display: none;
 }
 
-.item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  height: 2.5rem;
-  flex-shrink: 0;
-  padding-inline: 0.75rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-tile);
-  color: var(--color-fg-1);
-  font-size: 0.875rem;
-  white-space: nowrap;
-  outline: none;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
+:global([dir="rtl"]) .rail {
+  --dir: -1;
 }
 
-.item:hover {
-  background: color-mix(in srgb, var(--color-fg-4) 35%, transparent);
+@media (min-width: 1100px) {
+  .rail {
+    --open: 1;
+  }
+}
+
+/* The reader's own choice wins at every width. */
+.rail[data-menu="open"] {
+  --open: 1;
+}
+
+.rail[data-menu="collapsed"] {
+  --open: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--pad);
+}
+
+/* Scrolls when the window is too short; the toggle and the user stay put. */
+.list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+}
+
+.rule {
+  height: 1px;
+  margin: auto 0.5rem 0;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--color-fg-4) 60%, transparent);
+}
+
+/* The one highlight. It is as tall as the track, so that `--at` can count
+   from either end of it, and only its first row is drawn. */
+.highlightClip {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.highlight {
+  height: 100%;
+  transform: translateY(var(--at));
+}
+
+.highlight::before {
+  content: "";
+  display: block;
+  height: var(--row);
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-3);
+}
+
+.item,
+.user {
+  display: block;
+  width: 100%;
+  flex-shrink: 0;
+  overflow: clip;
+  border-radius: var(--radius-tile);
+  color: var(--color-fg-1);
+  text-align: start;
+  white-space: nowrap;
+  outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.item {
+  height: var(--row);
+  font-size: 0.875rem;
+}
+
+.user {
+  height: 3rem;
+  margin-top: 0.5rem;
+  background: var(--color-surface-2);
+}
+
+/* Always laid out at the full menu's width and cut off by the row, so nothing
+   inside it moves while the menu opens or closes. */
+.inner {
+  display: flex;
+  align-items: center;
+  width: calc(var(--menu-full) - 2 * var(--pad) - 2px);
+  height: 100%;
+  padding-inline-end: 0.75rem;
+}
+
+.iconCell {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--row);
+  color: var(--color-fg-2);
+}
+
+.item[data-active="true"] {
   color: var(--color-fg-0);
 }
 
-.item:focus-visible {
+.item[data-active="true"] .iconCell {
+  color: var(--color-cyan);
+}
+
+@media (hover: hover) {
+  .item:not([data-active="true"]):hover {
+    background: color-mix(in srgb, var(--color-fg-4) 35%, transparent);
+    color: var(--color-fg-0);
+  }
+
+  .item:hover .iconCell {
+    color: var(--color-cyan);
+  }
+
+  .user:hover {
+    background: color-mix(in srgb, var(--color-fg-4) 35%, var(--color-surface-2));
+  }
+}
+
+.item:not([data-active="true"]):active {
+  background: color-mix(in srgb, var(--color-fg-4) 60%, transparent);
+  color: var(--color-fg-0);
+}
+
+.user:active {
+  background: color-mix(in srgb, var(--color-fg-4) 60%, var(--color-surface-2));
+}
+
+.item:focus-visible,
+.user:focus-visible {
   box-shadow: inset 0 0 0 2px var(--color-cyan);
 }
 
-.item[aria-current="page"] {
-  border-color: color-mix(in srgb, var(--color-fg-4) 70%, transparent);
-  background: var(--color-surface-3);
-  color: var(--color-fg-0);
-}
-
-.icon {
-  flex-shrink: 0;
-  color: var(--color-fg-2);
-  transition: color var(--duration-fast) var(--ease-standard);
-}
-
-.item:hover .icon,
-.item[aria-current="page"] .icon {
-  color: var(--color-cyan);
+/* Faded, never removed: the text is also the link's accessible name. */
+.label,
+.badge {
+  opacity: var(--open);
 }
 
 .label {
@@ -100,6 +240,7 @@
 
 .badge {
   flex-shrink: 0;
+  padding-inline-start: 0.5rem;
   font-family: var(--font-mono);
   font-size: 10px;
   font-variant-numeric: tabular-nums;
@@ -107,6 +248,82 @@
   color: var(--color-fg-3);
 }
 
+.userName,
+.userPlan {
+  display: block;
+  overflow: hidden;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+.userName {
+  font-size: 0.875rem;
+  color: var(--color-fg-0);
+}
+
+.userPlan {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-fg-3);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: 9999px;
+  background: var(--color-surface-3);
+  color: var(--color-fg-1);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  object-fit: cover;
+}
+
+/* Points the way the menu will move. */
+.chevron {
+  display: inline-flex;
+  transform: scaleX(var(--dir)) rotate(calc((1 - var(--open)) * 180deg));
+}
+
+/* The strip's tooltip. It hangs off the rail, outside the scrolling list, so
+   nothing cuts it off. */
+.tip {
+  position: absolute;
+  inset-inline-start: calc(100% + 0.5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: 10px;
+  background: var(--color-surface-3);
+  box-shadow: 0 14px 36px -18px rgb(0 0 0 / 0.6);
+  color: var(--color-fg-0);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(calc(var(--dir) * -0.25rem), -50%);
+}
+
+.tip[data-shown="true"] {
+  opacity: calc(1 - var(--open));
+  transform: translate(0, -50%);
+}
+
+.tipCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-fg-3);
+}
+
+/* Also the headings of Ask's chat list (components/ask/chat-list.tsx). */
 .groupLabel {
   padding: 0.75rem 0.75rem 0.375rem;
   font-family: var(--font-mono);
@@ -117,62 +334,42 @@
   white-space: nowrap;
 }
 
-.rule {
-  height: 1px;
-  margin: 0.5rem 0.5rem;
-  flex-shrink: 0;
-  background: color-mix(in srgb, var(--color-fg-4) 60%, transparent);
-}
-
 @media (min-width: 768px) {
   .frame {
     --app-tabs-h: 0px;
     padding: 0.5rem 1rem 1rem;
   }
 
-  .menu {
+  /* `top` is the nav plus the frame's top padding: the place the rail has
+     anyway before any scrolling, level with the page's first card. The height
+     leaves the frame's bottom padding free. */
+  .rail {
     position: sticky;
     top: calc(var(--nav-h) + 0.5rem);
-    display: flex;
-    flex-direction: column;
+    z-index: 30;
+    display: block;
     flex-shrink: 0;
-    width: 16rem;
+    align-self: flex-start;
+    width: calc(var(--menu-strip) + var(--open) * (var(--menu-full) - var(--menu-strip)));
     height: calc(100dvh - var(--nav-h) - 1.5rem);
-    padding: 0.5rem;
-    overflow: hidden;
-    transition: width var(--duration-base) var(--ease-emphasized);
-  }
-
-  .menu[data-collapsed="true"] {
-    width: 4rem;
-  }
-
-  .menu[data-collapsed="true"] .item {
-    justify-content: center;
-    gap: 0;
-    padding-inline: 0;
-  }
-
-  .menu[data-collapsed="true"] .label,
-  .menu[data-collapsed="true"] .badge,
-  .menu[data-collapsed="true"] .groupLabel,
-  .menu[data-collapsed="true"] .whenOpen {
-    display: none;
   }
 }
 
 /* ── Phone tab bar ─────────────────────────────────────────────────────── */
 
 .tabs {
+  --dir: 1;
+  --tab-gap: 0.125rem;
+  --tab-pad: 0.25rem;
   position: fixed;
   inset-inline: 0.5rem;
   bottom: max(0.5rem, env(safe-area-inset-bottom));
   z-index: 40;
   display: grid;
-  grid-auto-columns: 1fr;
+  grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  gap: 0.125rem;
-  padding: 0.25rem;
+  gap: var(--tab-gap);
+  padding: var(--tab-pad);
   border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
   border-radius: 9999px;
   background: color-mix(in srgb, var(--color-surface-1) 84%, transparent);
@@ -181,7 +378,24 @@
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
 }
 
+:global([dir="rtl"]) .tabs {
+  --dir: -1;
+}
+
+/* One tab wide; `--i` is the active tab's place, `--n` how many there are. */
+.tabHighlight {
+  position: absolute;
+  inset-block: var(--tab-pad);
+  inset-inline-start: var(--tab-pad);
+  width: calc((100% - 2 * var(--tab-pad) - (var(--n) - 1) * var(--tab-gap)) / var(--n));
+  border-radius: 9999px;
+  background: var(--color-surface-3);
+  pointer-events: none;
+  transform: translateX(calc(var(--dir) * var(--i) * (100% + var(--tab-gap))));
+}
+
 .tab {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -196,9 +410,8 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   outline: none;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .tab span {
@@ -213,9 +426,13 @@
   box-shadow: inset 0 0 0 2px var(--color-cyan);
 }
 
-.tab[aria-current="page"] {
-  background: var(--color-surface-3);
+.tab[data-active="true"] {
   color: var(--color-cyan);
+}
+
+.tab:not([data-active="true"]):active {
+  background: color-mix(in srgb, var(--color-fg-4) 45%, transparent);
+  color: var(--color-fg-0);
 }
 
 @media (min-width: 768px) {
@@ -224,11 +441,65 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .menu,
+/* ── Motion ────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Set by the first press of the toggle. Until then (first paint, resizing
+     past a breakpoint) the menu takes its width at once. */
+  .rail[data-animate="true"] {
+    transition: width var(--duration-base) var(--ease-emphasized);
+  }
+
+  .rail[data-animate="true"] .label,
+  .rail[data-animate="true"] .badge {
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .rail[data-animate="true"] .chevron {
+    transition: transform var(--duration-base) var(--ease-emphasized);
+  }
+
+  .highlight,
+  .tabHighlight {
+    transition: transform var(--duration-base) var(--ease-emphasized);
+  }
+
   .item,
-  .icon,
+  .user,
   .tab {
-    transition: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .iconCell {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .iconCell > *,
+  .tab > * {
+    transition: scale var(--duration-fast) var(--ease-standard);
+  }
+
+  .tip {
+    transition:
+      opacity var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  /* A press shows at once and eases back on release. */
+  .item:active,
+  .user:active,
+  .tab:active,
+  .item:active .iconCell > *,
+  .user:active .iconCell > *,
+  .tab:active > * {
+    transition-duration: 0s;
+  }
+
+  .item:active .iconCell > *,
+  .user:active .iconCell > *,
+  .tab:active > * {
+    scale: 0.92;
   }
 }

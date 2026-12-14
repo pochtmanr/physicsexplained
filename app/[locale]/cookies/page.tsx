@@ -47,6 +47,7 @@ export default async function CookiesPage({
       title={t("title")}
       sections={[
         { title: t("shortVersion.title"), content: <p>{t("shortVersion.body")}</p> },
+        { title: t("ownCookies.title"), content: <p>{t("ownCookies.body")}</p> },
         {
           title: tItems("title"),
           content: (
