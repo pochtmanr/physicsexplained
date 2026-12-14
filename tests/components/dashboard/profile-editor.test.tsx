@@ -7,8 +7,6 @@ const refresh = vi.fn();
 const updateUser = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 vi.mock("@/lib/supabase-browser", () => ({ createClient: () => ({ auth: { updateUser } }) }));
-// Its canvas needs observers that jsdom does not have.
-vi.mock("@/components/sections/physics-ask-bg/node-graph", () => ({ NodeGraph: () => null }));
 
 import { ProfileEditor } from "@/components/dashboard/profile-editor";
 
@@ -22,7 +20,7 @@ function open(ownAvatarUrl: string | null = null) {
         title="Welcome back, Ada"
         displayName="Ada Lovelace"
         ownAvatarUrl={ownAvatarUrl}
-        initial={{ avatarId: "own", coverId: "light-trails" }}
+        initial={{ avatarId: "own", coverId: "signal" }}
         onClose={onClose}
         onSaved={onSaved}
       />
@@ -42,7 +40,7 @@ describe("ProfileEditor", () => {
   it("starts on the current choice", () => {
     open();
     expect(radio("Your initial").checked).toBe(true);
-    expect(radio("Light trails").checked).toBe(true);
+    expect(radio("Signal").checked).toBe(true);
   });
 
   it("offers the sign-in photo when there is one", () => {
@@ -53,11 +51,11 @@ describe("ProfileEditor", () => {
   it("saves both choices", async () => {
     open();
     fireEvent.click(radio("Nikola Tesla"));
-    fireEvent.click(radio("Network"));
+    fireEvent.click(radio("Shore"));
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
-    await waitFor(() => expect(onSaved).toHaveBeenCalledWith({ avatarId: "nikola-tesla", coverId: "network" }));
+    await waitFor(() => expect(onSaved).toHaveBeenCalledWith({ avatarId: "nikola-tesla", coverId: "shore" }));
     expect(updateUser).toHaveBeenCalledWith({
-      data: { profile_avatar: "nikola-tesla", profile_cover: "network" },
+      data: { profile_avatar: "nikola-tesla", profile_cover: "shore" },
     });
     expect(refresh).toHaveBeenCalled();
   });

@@ -37,13 +37,12 @@
         "nikola-tesla": "Nikola Tesla"
       },
       "covers": {
-        "light-trails": "Light trails",
-        "window-light": "Window light",
-        "halftone": "Halftone",
+        "signal": "Signal",
+        "shore": "Shore",
+        "lightfall": "Lightfall",
+        "spillway": "Spillway",
         "temple": "Temple",
-        "highlands": "Highlands",
         "equations": "Equations",
-        "network": "Network",
         "plain": "Plain"
       },
       "save": "Save",
@@ -157,8 +156,6 @@
     "settings": "Settings",
     "theme": "Theme",
     "themeHint": "Kept on this device.",
-    "language": "Language",
-    "languageHint": "The whole site changes with it.",
     "analytics": "Analytics cookies",
     "analyticsHint": "Help us see which pages are read.",
     "analyticsOn": "On",

@@ -35,6 +35,8 @@ describe("resolveAvatarUrl", () => {
 describe("coverIdOf", () => {
   it("keeps a known cover and replaces an unknown one", () => {
     expect(coverIdOf({ profile_cover: "temple" })).toBe("temple");
+    // One that was offered once and has since been removed.
+    expect(coverIdOf({ profile_cover: "light-trails" })).toBe(DEFAULT_COVER);
     expect(coverIdOf({ profile_cover: "javascript:" })).toBe(DEFAULT_COVER);
     expect(coverIdOf({})).toBe(DEFAULT_COVER);
   });
@@ -49,9 +51,9 @@ describe("choices", () => {
       expect(file(url), url).toBe(true);
       for (const m of [en, he]) expect(m.home.editor.avatars).toHaveProperty(id);
     }
-    for (const { id, kind } of COVERS) {
-      if (kind === "picture") expect(file(`/images/profile/covers/${id}.webp`), id).toBe(true);
-      for (const m of [en, he]) expect(m.home.editor.covers).toHaveProperty(id);
+    for (const cover of COVERS) {
+      if (cover.kind === "picture") expect(file(`/images/profile/covers/${cover.file}`), cover.id).toBe(true);
+      for (const m of [en, he]) expect(m.home.editor.covers).toHaveProperty(cover.id);
     }
   });
 });

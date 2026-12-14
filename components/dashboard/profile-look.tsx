@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import Image from "next/image";
 import { EquationDrift } from "@/components/sections/physics-ask-bg/equation-drift";
-import { NodeGraph } from "@/components/sections/physics-ask-bg/node-graph";
 import { COVERS, type CoverId } from "@/lib/profile/appearance";
 import styles from "./profile-card.module.css";
 
@@ -22,7 +21,7 @@ export function ProfileCover({ id, sizes, priority = false }: { id: CoverId; siz
     <div aria-hidden="true" className={styles.cover} data-kind={cover.kind}>
       {cover.kind === "picture" ? (
         <Image
-          src={`/images/profile/covers/${id}.webp`}
+          src={`/images/profile/covers/${cover.file}`}
           alt=""
           fill
           sizes={sizes}
@@ -32,7 +31,6 @@ export function ProfileCover({ id, sizes, priority = false }: { id: CoverId; siz
         />
       ) : null}
       {id === "equations" ? <EquationDrift /> : null}
-      {id === "network" ? <NodeGraph /> : null}
     </div>
   );
 }

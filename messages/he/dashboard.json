@@ -37,13 +37,12 @@
         "nikola-tesla": "ניקולה טסלה"
       },
       "covers": {
-        "light-trails": "שובלי אור",
-        "window-light": "אור בחלון",
-        "halftone": "רשת נקודות",
+        "signal": "אות",
+        "shore": "חוף",
+        "lightfall": "מפל אור",
+        "spillway": "סכר",
         "temple": "מקדש",
-        "highlands": "רמה ערפילית",
         "equations": "משוואות",
-        "network": "רשת קשרים",
         "plain": "חלק"
       },
       "save": "שמירה",
@@ -157,8 +156,6 @@
     "settings": "הגדרות",
     "theme": "ערכת נושא",
     "themeHint": "נשמרת במכשיר הזה.",
-    "language": "שפה",
-    "languageHint": "משנה את השפה בכל האתר.",
     "analytics": "עוגיות ניתוח",
     "analyticsHint": "עוזרות לנו לדעת אילו עמודים נקראים.",
     "analyticsOn": "פעיל",

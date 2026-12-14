@@ -2,11 +2,8 @@
 import { useSyncExternalStore, type ReactNode } from "react";
 import clsx from "clsx";
 import { Moon, Sun } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { LOCALE_LABELS } from "@/components/layout/locale-switcher";
-import { locales } from "@/i18n/config";
-import { Link, usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import { openConsentSettings, readConsent, subscribeConsent } from "@/lib/consent";
 import { applyTheme, useTheme } from "@/lib/theme";
 
@@ -16,8 +13,6 @@ export const HAIRLINE = "border-[color-mix(in_srgb,var(--color-fg-4)_60%,transpa
 export function SiteSettings() {
   const t = useTranslations("dashboard.account");
   const theme = useTheme();
-  const locale = useLocale();
-  const pathname = usePathname();
   const consent = useSyncExternalStore(subscribeConsent, readConsent, () => null);
 
   return (
@@ -31,21 +26,6 @@ export function SiteSettings() {
           <Sun size={13} strokeWidth={1.6} aria-hidden="true" />
           {t("light")}
         </Button>
-      </SettingRow>
-      <SettingRow label={t("language")} hint={t("languageHint")}>
-        {locales.map((l) => (
-          <Link
-            key={l}
-            href={pathname}
-            locale={l}
-            lang={l}
-            hrefLang={l}
-            aria-current={l === locale ? "true" : undefined}
-            className={buttonVariants({ active: l === locale, className: "nav-link" })}
-          >
-            {LOCALE_LABELS[l]?.name ?? l}
-          </Link>
-        ))}
       </SettingRow>
       <SettingRow label={t("analytics")} hint={t("analyticsHint")} last>
         {/* Opens the site's own consent banner, the one place the choice is made. */}

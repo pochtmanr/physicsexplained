@@ -8,9 +8,8 @@ import he from "@/messages/he/dashboard.json";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }), useParams: () => ({ locale: "en" }) }));
 vi.mock("@/i18n/navigation", () => ({
-  usePathname: () => "/dashboard/account",
-  Link: ({ href, children, locale, ...rest }: { href: string; locale?: string; children: ReactNode }) => (
-    <a href={locale ? `/${locale}${href}` : href} {...rest}>
+  Link: ({ href, children, ...rest }: { href: string; children: ReactNode }) => (
+    <a href={href} {...rest}>
       {children}
     </a>
   ),
@@ -49,7 +48,6 @@ describe("account page", () => {
       expect(screen.getByRole("heading", { name: title })).toBeTruthy();
     }
     expect(screen.getByRole("link", { name: m.account.plans }).getAttribute("href")).toBe("/dashboard/billing");
-    expect(screen.getByRole("link", { name: "עברית" }).getAttribute("href")).toBe("/he/dashboard/account");
   });
 
   it("still offers the rest when billing cannot be read", () => {

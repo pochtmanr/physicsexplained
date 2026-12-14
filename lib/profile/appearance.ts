@@ -27,19 +27,18 @@ export const AVATARS: readonly AvatarId[] = [OWN_AVATAR, ...SCIENTISTS];
 
 /** `focus` is the part of a picture kept in view when the card trims it. */
 export const COVERS = [
-  { id: "light-trails", kind: "picture", focus: "50% 45%" },
-  { id: "window-light", kind: "picture", focus: "60% 60%" },
-  { id: "halftone", kind: "picture", focus: "50% 48%" },
-  { id: "temple", kind: "picture", focus: "60% 35%" },
-  { id: "highlands", kind: "picture", focus: "50% 55%" },
+  { id: "signal", kind: "picture", file: "signal.avif", focus: "50% 75%" },
+  { id: "shore", kind: "picture", file: "shore.avif", focus: "50% 80%" },
+  { id: "lightfall", kind: "picture", file: "lightfall.avif", focus: "50% 55%" },
+  { id: "spillway", kind: "picture", file: "spillway.avif", focus: "50% 90%" },
+  { id: "temple", kind: "picture", file: "temple.webp", focus: "60% 35%" },
   { id: "equations", kind: "live" },
-  { id: "network", kind: "live" },
   { id: "plain", kind: "plain" },
 ] as const;
 
 export type Cover = (typeof COVERS)[number];
 export type CoverId = Cover["id"];
-export const DEFAULT_COVER: CoverId = "light-trails";
+export const DEFAULT_COVER: CoverId = "signal";
 
 const text = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v : null);
 
