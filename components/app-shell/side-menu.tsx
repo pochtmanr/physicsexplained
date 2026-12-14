@@ -8,7 +8,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import surface from "@/components/sections/surface.module.css";
 import { useSaved } from "@/lib/saved/client-store";
-import { isActiveItem, isAskPath, MENU_ITEMS, type MenuItem } from "./menu-items";
+import { isActiveItem, MENU_ITEMS, type MenuItem } from "./menu-items";
 import styles from "./app-shell.module.css";
 
 const STORAGE_KEY = "app.menuCollapsed";
@@ -22,10 +22,6 @@ export interface SideMenuProps {
   solvedCount: number;
   problemTotal: number;
 }
-
-// In Ask the chat list takes a pane of its own; on a narrow desktop the menu
-// gives it the room by showing as its strip of icons.
-const ASK_STRIP = "(min-width: 1024px) and (max-width: 1279px)";
 
 /**
  * The signed-in area's side menu (768px and up): sections on top, account at
@@ -42,8 +38,7 @@ export function SideMenu({
   const t = useTranslations("dashboard.menu");
   const pathname = usePathname() ?? "";
   const saved = useSaved();
-  const [stored, setCollapsed] = useState(false);
-  const [narrow, setNarrow] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   useEffect(() => {
     try {
@@ -63,18 +58,6 @@ export function SideMenu({
       return !prev;
     });
 
-  useEffect(() => {
-    const query = window.matchMedia?.(ASK_STRIP);
-    if (!query) return;
-    const read = () => setNarrow(query.matches);
-    read();
-    query.addEventListener("change", read);
-    return () => query.removeEventListener("change", read);
-  }, []);
-
-  // Forced to the strip, the menu offers no toggle: there is no room to open into.
-  const forced = narrow && isAskPath(pathname);
-  const collapsed = stored || forced;
   const liveSaved = saved.status === "ready" ? saved.keys.size : savedCount;
 
   const badge = (item: MenuItem): string | null => {
@@ -156,7 +139,6 @@ export function SideMenu({
             </span>
           </span>
         </Link>
-        {forced ? null : (
         <Button
           variant="icon"
           size="icon"
@@ -170,7 +152,6 @@ export function SideMenu({
             {collapsed ? <ChevronsRight size={15} strokeWidth={1.8} /> : <ChevronsLeft size={15} strokeWidth={1.8} />}
           </span>
         </Button>
-        )}
       </div>
     </aside>
   );

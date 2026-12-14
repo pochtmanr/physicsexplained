@@ -40,13 +40,7 @@ export default async function AppLayout({
   if (!user) redirect(`/${locale}/sign-in?next=/${locale}/dashboard`);
 
   const db = await getSsrClient();
-  const [{ data: conversations }, snapshot, savedCount, solvedCount] = await Promise.all([
-    db
-      .from("ask_conversations")
-      .select("id,title,updated_at,starred")
-      .order("starred", { ascending: false })
-      .order("updated_at", { ascending: false })
-      .limit(50),
+  const [snapshot, savedCount, solvedCount] = await Promise.all([
     loadBillingSnapshot(),
     count(() => listSaved(db)),
     count(() => getSolvedProblemIds(db, user.id)),
@@ -57,7 +51,6 @@ export default async function AppLayout({
       user={{ name: user.name, email: user.email, avatarUrl: user.avatarUrl }}
       planLabel={snapshot?.plan.label ?? "Free"}
       percentUsed={snapshot?.percentUsed ?? 0}
-      conversations={conversations ?? []}
       savedCount={savedCount}
       solvedCount={solvedCount}
       problemTotal={PROBLEMS.length}

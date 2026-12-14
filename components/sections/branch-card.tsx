@@ -9,10 +9,12 @@ interface Props {
   href: string;
   /** Section number, e.g. "§ 01". */
   eyebrow: string;
-  /** Short status chip, e.g. "12 topics" or "Coming soon". */
-  chip: string;
+  /** Status chip at the bottom of the card, e.g. "Coming soon". Replaces `footer`. */
+  chip?: string;
   title: string;
   body: string;
+  /** Line at the bottom of the card, e.g. "12 topics". */
+  footer?: string;
   /** The branch's dot figure. Omit for a branch that has none. */
   figure?: BranchFigureKind;
   /** `play` tints the card magenta, for branches that are not live yet. */
@@ -20,7 +22,7 @@ interface Props {
 }
 
 /** A branch of physics on the home page. The whole card is the link. */
-export function BranchCard({ href, eyebrow, chip, title, body, figure, tone = "ask" }: Props) {
+export function BranchCard({ href, eyebrow, chip, title, body, footer, figure, tone = "ask" }: Props) {
   return (
     <Link
       href={href}
@@ -33,12 +35,14 @@ export function BranchCard({ href, eyebrow, chip, title, body, figure, tone = "a
     >
       <div className={styles.inner}>
         <div className={styles.text}>
-          <div className={styles.meta}>
-            <span className={styles.eyebrow}>{eyebrow}</span>
-            <span className={styles.chip}>{chip}</span>
-          </div>
+          <span className={styles.eyebrow}>{eyebrow}</span>
           <h3 className={styles.title}>{title}</h3>
           <p className={styles.copy}>{body}</p>
+          {footer || chip ? (
+            <p className={styles.footer}>
+              {chip ? <span className={styles.chip}>{chip}</span> : footer}
+            </p>
+          ) : null}
         </div>
         <div className={styles.well}>
           <span aria-hidden="true" className={styles.arrow}>

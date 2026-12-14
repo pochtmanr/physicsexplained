@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { PAGE_SHELL } from "@/lib/layout";
 import surface from "@/components/sections/surface.module.css";
 import styles from "./article.module.css";
@@ -15,6 +15,7 @@ export function ArticleLayout({
   children,
   aside,
   asideTopClass,
+  evenWidth = false,
 }: {
   children: ReactNode;
   aside?: ReactNode;
@@ -24,10 +25,15 @@ export function ArticleLayout({
    * callers that pass one.
    */
   asideTopClass?: string;
+  /** Text fills the column, level with figures and tables, not 72 characters. */
+  evenWidth?: boolean;
 }) {
   return (
     <main className={clsx(PAGE_SHELL, "pt-2 pb-12 md:pt-4 md:pb-16")}>
-      <article className={clsx(surface.shell, styles.grid, styles.measure, "p-2 pb-8 md:p-4 md:pb-12")}>
+      <article
+        className={clsx(surface.shell, styles.grid, styles.measure, "p-2 pb-8 md:p-4 md:pb-12")}
+        style={evenWidth ? ({ "--article-measure": "100%" } as CSSProperties) : undefined}
+      >
         {children}
         {aside ? <aside className={clsx(styles.aside, asideTopClass)}>{aside}</aside> : null}
       </article>

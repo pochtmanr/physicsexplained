@@ -82,12 +82,13 @@
 }
 
 /* Long-form prose keeps a reading measure in the wide column. Figures,
-   tables, problem cards and the prev/next cards use the full column. */
+   tables, problem cards and the prev/next cards use the full column. A page
+   can set `--article-measure` (see ArticleLayout) to give both one width. */
 .measure > :where(p, ul, ol, h3, h4, h5, h6, blockquote, aside, [data-measure]) {
-  max-inline-size: 72ch;
+  max-inline-size: var(--article-measure, 72ch);
 }
 
 /* The same measure for prose blocks a page builds by hand (`.prose`). */
 .measure :where(.prose) > :where(p, ul, ol, h3, h4, h5, h6, blockquote) {
-  max-inline-size: 72ch;
+  max-inline-size: var(--article-measure, 72ch);
 }

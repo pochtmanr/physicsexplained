@@ -19,7 +19,6 @@
     "tag": "§ ענפים",
     "sectionTitleLead": "ששת הענפים של",
     "sectionTitleHighlight": "הפיזיקה.",
-    "sectionStats": "{live} פעילים · {topics} נושאים · {soon} בדרך",
     "sectionSubtitle": "התחילו במה שכבר קיים. השאר בדרך.",
     "menuLabel": "ענפים",
     "menuStats": "{total} סה\"כ · {live} פעילים",
@@ -255,8 +254,8 @@
     "tag": "§ PLAY · ASK",
     "title": "שחקו, שאלו, דברו עם הפיזיקה.",
     "subtitle": "שתי דרכים פנימה. שאלו את הפיזיקה כל דבר בשפה פשוטה, או היכנסו למגרש משחקים וכווננו את הפרמטרים בעצמכם — שניהם מעוגנים באותה פיזיקה כתובה ביד באתר הזה.",
-    "ctaAsk": "פתחו את Physics.Ask",
-    "ctaPlay": "פתחו את המגרשים",
+    "ctaAsk": "Physics.Ask",
+    "ctaPlay": "מגרשי משחקים",
     "cards": {
       "ask": {
         "eyebrow": "01 / שאלו",

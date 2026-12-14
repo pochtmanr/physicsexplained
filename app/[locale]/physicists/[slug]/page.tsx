@@ -1,28 +1,29 @@
 import clsx from "clsx";
-import katex from "katex";
 import { notFound } from "next/navigation";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { locales, type Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import { getPhysicist, PHYSICISTS } from "@/lib/content/physicists";
 import { getPortrait } from "@/lib/content/physicist-portraits";
-import { cellText, getExhibits, type ExhibitFormula } from "@/lib/content/physicist-exhibits";
+import { getExhibits } from "@/lib/content/physicist-exhibits";
 import { normalizeMajorWorks } from "@/lib/content/physicist-works";
 import { getPhysicistTerms } from "@/lib/content/physicist-terms";
-import { getBranch, getTopic } from "@/lib/content/branches";
+import { resolveTopics } from "@/lib/content/branches";
 import { getContentEntriesBySlug, getContentEntry } from "@/lib/content/fetch";
 import { TopicHeader } from "@/components/layout/topic-header";
 import { ArticleLayout } from "@/components/layout/article-layout";
 import { Section } from "@/components/layout/section";
 import { isWidePortrait, PhysicistPortrait } from "@/components/physicists/portrait";
 import { FigureFlow } from "@/components/physicists/figure-flow";
+import { ExhibitTable } from "@/components/content/exhibit-table";
+import { FormulaCard } from "@/components/content/formula-card";
+import { SourceLinks } from "@/components/content/source-links";
 import { TermCards } from "@/components/physicists/term-cards";
 import { WorksTimeline } from "@/components/physicists/works-timeline";
 import { buttonVariants } from "@/components/ui/button";
 import surface from "@/components/sections/surface.module.css";
 import { AsideLinks } from "@/components/layout/aside-links";
 import type { AsideLink } from "@/components/layout/aside-links";
-import type { TopicRef } from "@/lib/content/types";
 import { makeTopicMetadata } from "@/lib/seo/topic-metadata";
 import { TopicPageSeo } from "@/components/seo/topic-page-seo";
 
@@ -43,54 +44,6 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   return makeTopicMetadata("physicist", slug)({ params });
-}
-
-/** The topics a list of refs points at, skipping any that do not exist. */
-function resolveTopics(refs: readonly TopicRef[]) {
-  return refs.flatMap((ref) => {
-    const branch = getBranch(ref.branchSlug);
-    const topic = getTopic(ref.branchSlug, ref.topicSlug);
-    return branch && topic
-      ? [{ branch, topic, href: `/${branch.slug}/${topic.slug}` }]
-      : [];
-  });
-}
-
-function FormulaCard({
-  formula,
-  locale,
-  topicLabel,
-  className,
-  order,
-}: {
-  formula: ExhibitFormula;
-  locale: Locale;
-  topicLabel: (topic: string) => string;
-  className: string;
-  order: number;
-}) {
-  const html = katex.renderToString(formula.tex, { throwOnError: true, displayMode: true });
-  const topic = formula.topic ? resolveTopics([formula.topic])[0] : undefined;
-  return (
-    <div className={clsx(surface.card, className, "px-4 py-4 md:px-5")} style={{ order }}>
-      <div
-        dir="ltr"
-        className="overflow-x-auto [scrollbar-width:thin] [&_.katex-display]:my-2"
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
-      <p className="mt-2 mb-0 text-[var(--color-fg-1)]">{formula.text[locale]}</p>
-      {topic ? (
-        <p className="mt-2 mb-0 text-sm">
-          <Link
-            href={topic.href}
-            className="text-[var(--color-cyan-dim)] underline underline-offset-[3px] transition-colors hover:text-[var(--color-cyan)] motion-reduce:transition-none"
-          >
-            {topicLabel(topic.topic.title)}
-          </Link>
-        </p>
-      ) : null}
-    </div>
-  );
 }
 
 export default async function PhysicistPage({
@@ -190,7 +143,7 @@ export default async function PhysicistPage({
   let section = 0;
 
   return (
-    <ArticleLayout aside={asideLinks.length > 0 ? <AsideLinks links={asideLinks} /> : undefined}>
+    <ArticleLayout evenWidth aside={asideLinks.length > 0 ? <AsideLinks links={asideLinks} /> : undefined}>
       <TopicPageSeo kind="physicist" slug={slug} />
       <TopicHeader
         eyebrow={`§ ${t("eyebrowSingular")} · ${born}–${died} · ${localizedNationality.toUpperCase()}`}
@@ -210,9 +163,7 @@ export default async function PhysicistPage({
           locale={locale}
           termLinks={termLinks}
           figures={besideBiography}
-          blocks={bioParagraphs.map((text) => function Paragraph(className, style) {
-            return <p className={className} style={style}>{text}</p>;
-          })}
+          blocks={bioParagraphs.map((text) => <p key={text}>{text}</p>)}
         />
       </Section>
 
@@ -222,17 +173,15 @@ export default async function PhysicistPage({
             locale={locale}
             termLinks={termLinks}
             figures={besideFormulas}
-            blocks={exhibits.formulas.map((formula) => function Formula(className, { order }) {
-              return (
-                <FormulaCard
-                  formula={formula}
-                  locale={locale}
-                  topicLabel={(topic) => t("topicLink", { topic })}
-                  className={className}
-                  order={order}
-                />
-              );
-            })}
+            blocks={exhibits.formulas.map((formula) => (
+              <FormulaCard
+                key={formula.tex}
+                formula={formula}
+                locale={locale}
+                topicLabel={(topic) => t("topicLink", { topic })}
+                className="not-prose my-3"
+              />
+            ))}
           />
         </Section>
       )}
@@ -240,26 +189,7 @@ export default async function PhysicistPage({
       {table && (
         <Section index={++section} title={table.title[locale]}>
           {table.intro ? <p>{table.intro[locale]}</p> : null}
-          <div className="not-prose mt-5 max-w-[60rem] overflow-x-auto rounded-[var(--radius-tile)] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-2)] px-2 py-1.5 [scrollbar-width:thin]">
-            <table>
-              <thead>
-                <tr>
-                  {table.header.map((cell, i) => (
-                    <th key={i} scope="col">{cell[locale]}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {table.rows.map((row, i) => (
-                  <tr key={i}>
-                    {row.map((cell, j) => (
-                      <td key={j}><bdi>{cellText(cell, locale)}</bdi></td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ExhibitTable table={table} locale={locale} />
         </Section>
       )}
 
@@ -316,25 +246,7 @@ export default async function PhysicistPage({
 
       {elsewhere.length > 0 && (
         <Section index={++section} title={t("sectionElsewhere")}>
-          <ul className="not-prose max-w-[72ch] divide-y divide-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)]">
-            {elsewhere.map((link) => (
-              <li key={link.url}>
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="nav-link group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-3"
-                >
-                  <span className="text-[var(--color-fg-0)] underline decoration-[var(--color-fg-4)] underline-offset-[3px] transition-colors group-hover:text-[var(--color-cyan)] group-hover:decoration-[var(--color-cyan)] motion-reduce:transition-none">
-                    <bdi>{link.label}</bdi>
-                  </span>
-                  <span className="text-sm text-[var(--color-fg-3)]">
-                    <bdi>{link.publisher}</bdi>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SourceLinks links={elsewhere} />
         </Section>
       )}
 

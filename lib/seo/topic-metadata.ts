@@ -1,6 +1,8 @@
 import "server-only";
 import type { Metadata } from "next";
 import { getContentEntry, type ContentKind } from "@/lib/content/fetch";
+import { getTermArticle } from "@/lib/content/term-articles";
+import type { Locale } from "@/i18n/config";
 import { getBranch } from "@/lib/content/branches";
 import { defaultLocale, isRtlLocale } from "@/i18n/config";
 import { SITE } from "./config";
@@ -38,15 +40,25 @@ export function makeTopicMetadata(kind: ContentKind, slug: string) {
           })()
         : null;
 
+    // A full dictionary article brings its own title and description.
+    const seo = kind === "glossary" ? getTermArticle(slug)?.seo : undefined;
+    const pageMeta = seo
+      ? {
+          ...entry.meta,
+          seoTitle: seo.title[locale as Locale],
+          seoDescription: seo.description[locale as Locale],
+        }
+      : entry.meta;
+
     const title = buildTitle(
-      { title: entry.title, meta: entry.meta },
+      { title: entry.title, meta: pageMeta },
       branchTitle ? { title: branchTitle } : null,
     );
 
     const description = extractDescription({
       subtitle: entry.subtitle,
       blocks: entry.blocks as never,
-      meta: entry.meta,
+      meta: pageMeta,
     });
 
     // Self-referencing hreflang set + x-default. A page served as an English

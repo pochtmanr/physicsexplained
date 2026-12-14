@@ -4,12 +4,16 @@
 .copyCard {
   --copy-width: 29rem;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
   border-radius: var(--radius-tile);
   /* The picture's own darkest tone, seen while it loads. */
   background: #060b14;
+  padding: 0.5rem;
 }
 
 .picture {
@@ -27,24 +31,15 @@
   object-position: 54% top;
 }
 
-/* Darkens the picture under the copy, so the text reads at AA over its
-   bright columns too. Measured from the copy's width, not the card's, so it
-   covers the text at every card size. */
-.picture::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    rgb(5 10 20 / 0.88) 0%,
-    rgb(5 10 20 / 0.8) calc(var(--copy-width) - 1.5rem),
-    rgb(5 10 20 / 0.05) calc(var(--copy-width) + 10rem)
-  );
-}
-
+/* The text stands on a blurred panel over the picture, like the Play and Ask
+   cards, and the rest of the picture keeps its full colour. */
 .copy {
   max-width: var(--copy-width);
-  padding: 1.25rem 1rem 1.5rem;
+  border-radius: calc(var(--radius-tile) - 4px);
+  background: color-mix(in srgb, var(--color-surface-3) 80%, transparent);
+  padding: 1.25rem 1rem 1.25rem;
+  backdrop-filter: blur(10px) saturate(1.05);
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
 }
 
 .meta {
@@ -57,18 +52,10 @@
 }
 
 @media (max-width: 47.99rem) {
-  /* The copy takes the full width: the picture opens up below it. */
+  /* The panel takes the full width: the picture opens up above it. */
   .copyCard {
-    --copy-width: 34rem;
-    padding-bottom: 8rem;
-  }
-
-  .picture::after {
-    background: linear-gradient(
-      to bottom,
-      rgb(5 10 20 / 0.82) 65%,
-      rgb(5 10 20 / 0.1) 92%
-    );
+    --copy-width: 100%;
+    padding-top: 9rem;
   }
 
   .picture img {
@@ -77,8 +64,12 @@
 }
 
 @media (min-width: 48rem) {
+  .copyCard {
+    padding: 1rem;
+  }
+
   .copy {
-    padding: 2rem 1.75rem 2.25rem;
+    padding: 1.75rem 1.75rem 1.75rem;
   }
 }
 

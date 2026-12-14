@@ -1,0 +1,20 @@
+/* A picture in an article: a card as wide as the interactive figures, the
+   image at the start and its title and description beside it. In a narrow
+   column the description goes below. */
+.card {
+  container-type: inline-size;
+  margin: 2.5rem 0;
+}
+
+.body {
+  display: grid;
+  gap: 0.375rem;
+}
+
+@container (min-width: 36rem) {
+  .body {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+}

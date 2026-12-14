@@ -13,8 +13,26 @@
   padding-bottom: var(--app-tabs-h);
 }
 
-.frame[data-tabs="off"] {
+/* The keyboard is up (lib/use-keyboard-inset): the tab bar would only sit
+   between it and what is being typed. */
+:global(:root[data-keyboard]) .frame {
   --app-tabs-h: 0px;
+}
+
+:global(:root[data-keyboard]) .tabs {
+  display: none;
+}
+
+/* A phone on its side: Ask's card needs the height more than the bar does.
+   The site nav's menu still reaches every section. */
+@media (max-height: 480px) {
+  .frame[data-ask="true"] {
+    --app-tabs-h: 0px;
+  }
+
+  .tabs[data-ask="true"] {
+    display: none;
+  }
 }
 
 .main {
@@ -143,31 +161,6 @@
   }
 }
 
-/* ── Chat list pane (Ask) ──────────────────────────────────────────────── */
-
-.chats {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .chats {
-    position: sticky;
-    top: calc(var(--nav-h) + 0.5rem);
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-    width: 18rem;
-    height: calc(100dvh - var(--nav-h) - 1.5rem);
-    padding: 0.5rem;
-    overflow: hidden;
-    transition: width var(--duration-base) var(--ease-emphasized);
-  }
-
-  .chats[data-collapsed="true"] {
-    width: 4rem;
-  }
-}
-
 /* ── Phone tab bar ─────────────────────────────────────────────────────── */
 
 .tabs {
@@ -233,7 +226,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .menu,
-  .chats,
   .item,
   .icon,
   .tab {

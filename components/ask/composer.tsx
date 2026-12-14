@@ -67,14 +67,13 @@ export function Composer({
     <div
       className={clsx(
         "flex flex-col rounded-[var(--radius-tray)] border",
-        "border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[color-mix(in_srgb,var(--color-surface-1)_82%,transparent)]",
-        "shadow-[0_18px_44px_-24px_rgb(0_0_0/0.6)] backdrop-blur-[16px] backdrop-saturate-[1.4]",
+        "border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-2)]",
         "transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-out",
         "focus-within:border-[var(--color-cyan)] focus-within:ring-4 focus-within:ring-[color-mix(in_srgb,var(--color-cyan)_18%,transparent)]",
       )}
     >
       {attachment && (
-        <div className="m-2 mb-0 flex items-center gap-3 rounded-[var(--radius-tile)] bg-[var(--color-surface-2)] p-2 pe-3">
+        <div className="m-2 mb-0 flex items-center gap-3 rounded-[var(--radius-tile)] bg-[var(--color-surface-3)] p-2 pe-3">
           <div className="relative shrink-0">
             {attachment.kind === "image" && attachment.url ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -119,7 +118,7 @@ export function Composer({
         maxLength={4000}
         readOnly={disabled}
         autoFocus
-        className="min-h-[72px] max-h-[240px] w-full resize-y border-0 bg-transparent px-4 pt-3.5 pb-1 text-base text-[var(--color-fg-0)] placeholder:text-[var(--color-fg-3)] focus:outline-none md:text-sm"
+        className="min-h-[64px] max-h-[min(240px,30dvh)] w-full resize-none border-0 bg-transparent px-4 pt-3 pb-1 text-base text-[var(--color-fg-0)] placeholder:text-[var(--color-fg-3)] focus:outline-none md:text-sm [@media(max-height:480px)]:min-h-[40px] [@media(max-height:480px)]:pt-2"
       />
       <input
         ref={fileInputRef}
@@ -142,7 +141,7 @@ export function Composer({
           <Paperclip size={15} strokeWidth={1.75} aria-hidden="true" />
         </Button>
 
-        <span className="hidden min-w-0 truncate font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)] md:inline-block">
+        <span className="hidden min-w-0 truncate font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)] md:inline-block [@media(max-height:480px)]:!hidden">
           Enter to send · Shift+Enter newline
         </span>
 

@@ -19,7 +19,6 @@
     "tag": "§ BRANCHES",
     "sectionTitleLead": "Six branches of",
     "sectionTitleHighlight": "physics.",
-    "sectionStats": "{live} live · {topics} topics · {soon} on the way",
     "sectionSubtitle": "Start with what exists. The rest is on the way.",
     "menuLabel": "BRANCHES",
     "menuStats": "{total} total · {live} live",
@@ -255,8 +254,8 @@
     "tag": "§ PLAY · ASK",
     "title": "Play, ask, talk physics.",
     "subtitle": "Two ways in. Ask physics anything in plain language, or drop into a playground and tune the parameters yourself — both grounded in the same hand-written physics on this site.",
-    "ctaAsk": "Open Physics.Ask",
-    "ctaPlay": "Open Playgrounds",
+    "ctaAsk": "Physics.Ask",
+    "ctaPlay": "Playgrounds",
     "cards": {
       "ask": {
         "eyebrow": "01 / ASK",

@@ -8,16 +8,15 @@ import styles from "./app-shell.module.css";
 
 /**
  * The signed-in area's navigation on a phone: a floating bar at the thumb.
- * Hidden inside a chat, where the composer owns the foot of the screen (the
- * chat's own drawer links back out).
+ * It steps aside while the keyboard is up, and in Ask on a screen too short
+ * to hold both it and the conversation (see app-shell.module.css).
  */
 export function BottomTabs() {
   const t = useTranslations("dashboard.menu");
   const pathname = usePathname() ?? "";
-  if (isAskPath(pathname)) return null;
 
   return (
-    <nav aria-label={t("label")} className={styles.tabs}>
+    <nav aria-label={t("label")} data-ask={isAskPath(pathname)} className={styles.tabs}>
       {MENU_ITEMS.filter((item) => item.tab).map((item) => {
         const Icon = item.icon;
         return (

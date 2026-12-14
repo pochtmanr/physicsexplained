@@ -1828,6 +1828,42 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   JohnsonNyquistScene: lazyScene(() =>
     import("@/components/physics/fluctuations-and-dissipation/johnson-nyquist-scene").then((m) => ({ default: m.JohnsonNyquistScene })),
   ),
+  EnergyLedgerScene: lazyScene(() =>
+    import("@/components/physics/energy-ledger-scene").then((m) => ({ default: m.EnergyLedgerScene })),
+  ),
+  CollisionOutcomeScene: lazyScene(() =>
+    import("@/components/physics/collision-outcome-scene").then((m) => ({ default: m.CollisionOutcomeScene })),
+  ),
+  GlancingCollisionScene: lazyScene(() =>
+    import("@/components/physics/glancing-collision-scene").then((m) => ({ default: m.GlancingCollisionScene })),
+  ),
+  EpicycleEquivalenceScene: lazyScene(() =>
+    import("@/components/physics/epicycle-equivalence-scene").then((m) => ({ default: m.EpicycleEquivalenceScene })),
+  ),
+  QuadrantScene: lazyScene(() =>
+    import("@/components/physics/quadrant-scene").then((m) => ({ default: m.QuadrantScene })),
+  ),
+  QuadrantPrecisionScene: lazyScene(() =>
+    import("@/components/physics/quadrant-precision-scene").then((m) => ({ default: m.QuadrantPrecisionScene })),
+  ),
+  AstrolabeScene: lazyScene(() =>
+    import("@/components/physics/astrolabe-scene").then((m) => ({ default: m.AstrolabeScene })),
+  ),
+  StereographicScene: lazyScene(() =>
+    import("@/components/physics/stereographic-scene").then((m) => ({ default: m.StereographicScene })),
+  ),
+  EscapementScene: lazyScene(() =>
+    import("@/components/physics/escapement-scene").then((m) => ({ default: m.EscapementScene })),
+  ),
+  ClockRateScene: lazyScene(() =>
+    import("@/components/physics/clock-rate-scene").then((m) => ({ default: m.ClockRateScene })),
+  ),
+  TelescopeRaysScene: lazyScene(() =>
+    import("@/components/physics/telescope-rays-scene").then((m) => ({ default: m.TelescopeRaysScene })),
+  ),
+  TelescopeResolutionScene: lazyScene(() =>
+    import("@/components/physics/telescope-resolution-scene").then((m) => ({ default: m.TelescopeResolutionScene })),
+  ),
 };
 
 export type SimulationName = keyof typeof SIMULATION_REGISTRY;

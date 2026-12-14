@@ -15,6 +15,7 @@ export async function PhysicsAskSection() {
     <SectionShell
       id="physics-ask"
       layout="split-start"
+      titleBeside
       tag={t("tag")}
       title={t("title")}
       titleClassName="uppercase"
@@ -23,7 +24,7 @@ export async function PhysicsAskSection() {
         <>
           <Link
             href="/ask"
-            className={buttonVariants({ variant: "ghost", size: "cta-row", className: "nav-link" })}
+            className={buttonVariants({ variant: "primary", size: "cta-row", className: "nav-link" })}
           >
             <Sparkles aria-hidden="true" size={14} strokeWidth={1.6} />
             <span>{t("ctaAsk")}</span>

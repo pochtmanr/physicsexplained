@@ -7,14 +7,9 @@
     "ask": "Ask",
     "account": "Account",
     "billing": "Billing",
-    "newChat": "New chat",
-    "noChats": "No chats yet",
     "planUsage": "{plan} · {percent}% used",
     "collapse": "Collapse menu",
-    "expand": "Expand menu",
-    "showChats": "Show chat list",
-    "closeChats": "Close chat list",
-    "chatHistory": "Chat history"
+    "expand": "Expand menu"
   },
   "home": {
     "tag": "Your space",

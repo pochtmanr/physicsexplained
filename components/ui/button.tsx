@@ -46,11 +46,12 @@ const BASE =
 const PRESS = "active:shadow-[inset_0_2px_4px_-1px_rgb(0_0_0/0.35)]";
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  // Filled cyan with a resting phosphor glow — the primary CTA. The transparent
+  // Filled accent with a resting phosphor glow — the primary CTA. Its text is
+  // always white (see --color-accent-fill in globals.css). The transparent
   // border keeps padding-sized buttons the same height as bordered variants.
   primary:
-    "border border-transparent bg-[var(--color-cyan)] text-[var(--color-on-accent)] shadow-[var(--shadow-control-primary)] " +
-    "hover:bg-[color-mix(in_srgb,var(--color-cyan)_90%,var(--accent-hover-mix))] " +
+    "border border-transparent bg-[var(--color-accent-fill)] text-[var(--color-on-accent)] shadow-[var(--shadow-control-primary)] " +
+    "hover:bg-[var(--color-accent-fill-hover)] " +
     "hover:shadow-[var(--shadow-control-primary-hover)]",
   // Cyan outline over a faint cyan surface fill — secondary actions.
   secondary:

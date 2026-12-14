@@ -26,6 +26,11 @@ interface Props {
    * the tray, at the start or the end. Below `lg` they stack.
    */
   layout?: "stack" | "split-start" | "split-end";
+  /**
+   * Split layouts only: from `lg`, put the heading above the intro in the side
+   * column, so the tray starts at the top of the section.
+   */
+  titleBeside?: boolean;
   /** The cards. Rendered inside the tray. */
   children: ReactNode;
 }
@@ -43,20 +48,29 @@ export function SectionShell({
   actions,
   aside,
   layout = "stack",
+  titleBeside = false,
   children,
 }: Props) {
   const split = layout !== "stack";
   const hasLead = Boolean(intro || actions || aside);
+  const beside = split && titleBeside;
 
   return (
     <section id={id} className={`${PAGE_SHELL} mt-2 scroll-mt-[calc(var(--nav-h)+0.5rem)] md:mt-4`}>
       <div className={clsx(styles.shell, "p-2 md:p-4")}>
-        <div className={clsx(split && "lg:grid lg:grid-cols-12 lg:gap-x-4")}>
+        <div
+          className={clsx(
+            split && "lg:grid lg:grid-cols-12 lg:gap-x-4",
+            // The second row takes the tray's spare height, not the heading's.
+            beside && "lg:grid-rows-[auto_1fr]",
+          )}
+        >
           <header
             className={clsx(
               "px-4 pt-9 md:px-8 md:pt-12",
               hasLead ? "pb-5 md:pb-6" : "pb-7 md:pb-10",
-              split && "lg:col-span-12",
+              split && (beside ? "lg:col-span-4" : "lg:col-span-12"),
+              beside && layout === "split-end" && "lg:col-start-9",
             )}
           >
             <div className={SECTION_TAG}>{tag}</div>
@@ -70,7 +84,7 @@ export function SectionShell({
                 split
                   ? "lg:col-span-4 lg:sticky lg:top-[calc(var(--nav-h)+1.5rem)] lg:self-start"
                   : "flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10",
-                layout === "split-end" && "lg:order-2",
+                layout === "split-end" && (beside ? "lg:col-start-9" : "lg:order-2"),
               )}
             >
               <div className="min-w-0">
@@ -98,7 +112,9 @@ export function SectionShell({
             className={clsx(
               styles.tray,
               "p-2 md:p-3",
-              split && (hasLead ? "lg:col-span-8" : "lg:col-span-12"),
+              split && (hasLead || beside ? "lg:col-span-8" : "lg:col-span-12"),
+              beside && "lg:row-span-2 lg:row-start-1",
+              beside && (layout === "split-end" ? "lg:col-start-1" : "lg:col-start-5"),
             )}
           >
             {children}

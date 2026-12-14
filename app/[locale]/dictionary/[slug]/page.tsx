@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { locales } from "@/i18n/config";
+import { locales, type Locale } from "@/i18n/config";
 import { GLOSSARY } from "@/lib/content/glossary";
 import { getContentEntry } from "@/lib/content/fetch";
 import { getPhysicist } from "@/lib/content/physicists";
@@ -12,6 +12,12 @@ import { TopicHeader } from "@/components/layout/topic-header";
 import { AsideLinks } from "@/components/layout/aside-links";
 import type { AsideLink } from "@/components/layout/aside-links";
 import { SceneCard } from "@/components/layout/scene-card";
+import { TermArticle } from "@/components/dictionary/term-article";
+import type { TermPictureSource } from "@/components/dictionary/term-picture";
+import { FigureGuide } from "@/components/content/figure-guide";
+import { getFigureGuide } from "@/lib/content/figure-guides";
+import { getTermArticle } from "@/lib/content/term-articles";
+import { guidedScene } from "@/lib/content/visualization-scenes";
 import { Visualization } from "@/components/physics/visualization-registry";
 import { RichText } from "@/components/content/rich-text";
 import { makeTopicMetadata } from "@/lib/seo/topic-metadata";
@@ -174,7 +180,7 @@ export async function generateMetadata({
 export default async function DictionaryTermPage({
   params,
 }: {
-  params: Promise<{ locale: string; slug: string }>;
+  params: Promise<{ locale: Locale; slug: string }>;
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
@@ -246,6 +252,14 @@ export default async function DictionaryTermPage({
     })),
   ];
 
+  const article = getTermArticle(slug);
+  const pictures: TermPictureSource[] = [
+    ...(illustration ? [{ src: illustration, drawing: true }] : []),
+    ...images.map(({ src }) => ({ src, drawing: false })),
+  ];
+
+  const scene = visualization ? guidedScene(visualization) : undefined;
+  const guide = scene ? getFigureGuide(scene) : undefined;
   const hasViz = !!visualization;
   const hasIllustration = !!illustration;
   const fallbackAlt = t("illustrationAlt", { term: displayTerm });
@@ -264,7 +278,7 @@ export default async function DictionaryTermPage({
   let sectionIdx = 0;
 
   return (
-    <ArticleLayout aside={asideLinks.length > 0 ? <AsideLinks links={asideLinks} /> : undefined}>
+    <ArticleLayout evenWidth aside={asideLinks.length > 0 ? <AsideLinks links={asideLinks} /> : undefined}>
       <TopicPageSeo kind="glossary" slug={slug} />
       <TopicHeader
         eyebrow={
@@ -290,7 +304,9 @@ export default async function DictionaryTermPage({
         </p>
       ) : null}
 
-      {definitionParagraphs.length > 0 && (
+      {article ? <TermArticle article={article} locale={locale} pictures={pictures} /> : null}
+
+      {!article && definitionParagraphs.length > 0 && (
         <Section index={++sectionIdx} title={t("sectionDefinition")}>
           <ProseBlock
             block={definitionParagraphs[0]}
@@ -301,7 +317,18 @@ export default async function DictionaryTermPage({
           />
 
           {hasViz && (
-            <SceneCard caption={t("interactive", { term: displayTerm })} className="w-full">
+            <SceneCard
+              caption={t("interactive", { term: displayTerm })}
+              className="w-full"
+              guide={
+                guide ? (
+                  <FigureGuide
+                    guide={guide}
+                    prose={[{ type: "paragraph", inlines: [definitionParagraphs[0]] }]}
+                  />
+                ) : undefined
+              }
+            >
               <Visualization vizKey={visualization!} />
             </SceneCard>
           )}
@@ -364,7 +391,7 @@ export default async function DictionaryTermPage({
         </Section>
       )}
 
-      {historyParagraphs.length > 0 && (
+      {!article && historyParagraphs.length > 0 && (
         <Section index={++sectionIdx} title={t("sectionHistory")}>
           {historyParagraphs.map((para, i) => (
             <ProseBlock

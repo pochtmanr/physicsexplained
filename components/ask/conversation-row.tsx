@@ -7,7 +7,6 @@ import clsx from "clsx";
 import { useFormatter, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
-import { CONTROL } from "@/components/ui/field";
 import navStyles from "@/components/layout/nav.module.css";
 
 interface Conv {
@@ -106,75 +105,80 @@ export function ConversationRow({ conv, locale, active }: Props) {
     void patch({ starred: !conv.starred });
   };
 
+  // One line, the height of an app-menu item. The date is in the tooltip: the
+  // group the row sits under already says roughly when.
   return (
     <div
       ref={containerRef}
       className={clsx(
-        "group relative rounded-[var(--radius-tile)] border",
+        "group relative flex h-9 items-center rounded-[var(--radius-tile)] border",
         "transition-[border-color,background-color] duration-[var(--duration-fast)] ease-out",
-        active
-          ? "border-[var(--color-cyan)] bg-[color-mix(in_srgb,var(--color-cyan)_var(--toggle-active-tint,14%),transparent)]"
-          : "border-transparent hover:border-[color-mix(in_srgb,var(--color-fg-4)_80%,transparent)] hover:bg-[var(--color-surface-3)]",
-        menuOpen && !active && "border-[color-mix(in_srgb,var(--color-fg-4)_80%,transparent)] bg-[var(--color-surface-3)]",
+        renaming
+          ? "border-[var(--color-cyan)] bg-[var(--color-surface-3)]"
+          : active
+            ? "border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)]"
+            : "border-transparent hover:bg-[color-mix(in_srgb,var(--color-fg-4)_35%,transparent)]",
+        menuOpen && !active && "bg-[color-mix(in_srgb,var(--color-fg-4)_35%,transparent)]",
       )}
     >
       {renaming ? (
-        <div className="px-3 py-2">
-          <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
-            {when}
-          </div>
-          <input
-            ref={inputRef}
-            type="text"
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onBlur={submitRename}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") { e.preventDefault(); submitRename(); }
-              else if (e.key === "Escape") { e.preventDefault(); setRenaming(false); }
-            }}
-            maxLength={120}
-            className={clsx(CONTROL, "mt-1 !px-2.5 !py-1 text-sm")}
-          />
-        </div>
+        <input
+          ref={inputRef}
+          type="text"
+          value={draft}
+          aria-label={t("rename")}
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={submitRename}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") { e.preventDefault(); submitRename(); }
+            else if (e.key === "Escape") { e.preventDefault(); setRenaming(false); }
+          }}
+          maxLength={120}
+          className="h-full w-full min-w-0 rounded-[inherit] bg-transparent px-3 text-base text-[var(--color-fg-0)] outline-none md:text-[14px]"
+        />
       ) : (
         <Link
           href={`/${locale}/ask/${conv.id}`}
           aria-current={active ? "page" : undefined}
-          className="block rounded-[inherit] ps-3 pe-10 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+          title={`${title} · ${when}`}
+          suppressHydrationWarning
+          className={clsx(
+            "flex h-full min-w-0 flex-1 items-center gap-2 rounded-[inherit] ps-3 pe-9 text-[14px] outline-none",
+            "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-cyan)]",
+            active
+              ? "text-[var(--color-fg-0)]"
+              : "text-[var(--color-fg-1)] group-hover:text-[var(--color-fg-0)]",
+          )}
         >
-          <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
-            {when}
-          </div>
-          <div
-            className={clsx(
-              "mt-0.5 flex items-center gap-1.5 text-[13px] truncate",
-              active ? "text-[var(--color-fg-0)]" : "text-[var(--color-fg-1)]",
-            )}
-          >
-            {conv.starred && (
-              <Star size={11} strokeWidth={1.5} className="shrink-0 fill-[var(--color-cyan)] text-[var(--color-cyan)]" />
-            )}
-            <span className="truncate">{title}</span>
-          </div>
+          {conv.starred && (
+            <Star
+              size={12}
+              strokeWidth={1.5}
+              aria-hidden="true"
+              className="shrink-0 fill-[var(--color-cyan)] text-[var(--color-cyan)]"
+            />
+          )}
+          <span className="truncate">{title}</span>
         </Link>
       )}
 
       {!renaming && (
-        <Button
-          variant="icon"
-          size="icon"
-          aria-label={t("actions")}
-          aria-haspopup="menu"
-          aria-expanded={menuOpen}
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); setMenuOpen((v) => !v); }}
-          className={clsx(
-            "absolute end-1.5 top-3 !h-7 !w-7",
-            menuOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100",
-          )}
-        >
-          <MoreHorizontal size={14} strokeWidth={1.5} aria-hidden="true" />
-        </Button>
+        <span className="absolute inset-y-0 end-1 flex items-center">
+          <Button
+            variant="icon"
+            size="icon"
+            aria-label={t("actions")}
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            onClick={(e) => { e.preventDefault(); e.stopPropagation(); setMenuOpen((v) => !v); }}
+            className={clsx(
+              "!h-7 !w-7 !border-transparent !bg-transparent !shadow-none hover:!bg-[color-mix(in_srgb,var(--color-fg-4)_55%,transparent)]",
+              menuOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100",
+            )}
+          >
+            <MoreHorizontal size={15} strokeWidth={1.6} aria-hidden="true" />
+          </Button>
+        </span>
       )}
 
       {menuOpen && (

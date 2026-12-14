@@ -1,0 +1,184 @@
+/* Ask as one card: the chat list, the conversation and the message box share
+   a single shell that fills the frame's page area. The card is a container,
+   so the chat list is a column when the CARD is wide enough and a panel that
+   slides over the conversation when it is not, whatever the app menu is doing.
+   The same width is in ask-card.tsx (WIDE_PX), which also makes the card the
+   container (Tailwind's `@container`). */
+
+.page {
+  min-width: 0;
+  padding: 0.5rem 0.5rem 0;
+}
+
+.card {
+  /* What sits under the card: the phone tab bar, the keyboard, or the home
+     indicator, whichever is tallest. */
+  --ask-foot: max(
+    var(--app-tabs-h, 0px),
+    calc(var(--kb-inset, 0px) + 0.5rem),
+    calc(env(safe-area-inset-bottom) + 0.5rem)
+  );
+  display: flex;
+  height: calc(100dvh - var(--nav-h) - 0.5rem - var(--ask-foot));
+  min-height: 12rem;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: 0;
+  }
+
+  .card {
+    --ask-foot: max(1rem, calc(var(--kb-inset, 0px) + 0.5rem));
+  }
+}
+
+/* ── Chat list ─────────────────────────────────────────────────────────── */
+
+.list {
+  position: absolute;
+  inset-block: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(20rem, calc(100% - 3.5rem));
+  padding: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: var(--radius-tray);
+  background: var(--color-surface-2);
+  box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.65);
+  transform: translateX(calc(-100% - 1rem));
+  visibility: hidden;
+  transition:
+    transform var(--duration-base) var(--ease-emphasized),
+    visibility 0s linear var(--duration-base);
+}
+
+:global([dir="rtl"]) .list {
+  transform: translateX(calc(100% + 1rem));
+}
+
+.list[data-open="true"] {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--duration-base) var(--ease-emphasized);
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border: 0;
+  background: color-mix(in srgb, var(--color-bg-0) 58%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.scrim[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── Conversation ──────────────────────────────────────────────────────── */
+
+.body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-fg-4) 50%, transparent);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  color: var(--color-fg-0);
+}
+
+.title[data-brand="true"] {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-cyan-dim);
+}
+
+.newLabel {
+  display: none;
+}
+
+@container (min-width: 520px) {
+  .newLabel {
+    display: inline;
+  }
+}
+
+/* ── Wide card: the list is a column ───────────────────────────────────── */
+
+@container (min-width: 880px) {
+  .list,
+  :global([dir="rtl"]) .list {
+    position: static;
+    flex-shrink: 0;
+    width: 16rem;
+    margin: 0.5rem;
+    margin-inline-end: 0;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .card[data-collapsed="true"] .list {
+    display: none;
+  }
+
+  .scrim,
+  .closeList {
+    display: none;
+  }
+
+  /* The list has its own New chat while it is in view. */
+  .card[data-collapsed="false"] .headNew {
+    display: none;
+  }
+}
+
+/* ── Short screens (a phone on its side) ───────────────────────────────── */
+
+@media (max-height: 480px) {
+  .head {
+    height: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list,
+  .list[data-open="true"],
+  .scrim {
+    transition: none;
+  }
+}

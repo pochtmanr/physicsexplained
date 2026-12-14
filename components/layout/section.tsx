@@ -29,7 +29,7 @@ export function Section({ index, title, children, className }: SectionProps) {
             className="h-px w-10 bg-[color-mix(in_srgb,var(--color-cyan-dim)_50%,transparent)]"
           />
         </div>
-        <h2 className="mt-3 max-w-[32ch] text-2xl leading-[1.15] tracking-tight text-[var(--color-fg-0)] md:text-3xl xl:text-4xl">
+        <h2 className="mt-3 max-w-[var(--article-measure,32ch)] text-2xl leading-[1.15] tracking-tight text-[var(--color-fg-0)] md:text-3xl xl:text-4xl">
           {title}
         </h2>
       </div>

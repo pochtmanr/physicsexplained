@@ -1,4 +1,10 @@
-import { cellText, getExhibits } from "./physicist-exhibits";
+import {
+  cellText,
+  getExhibits,
+  type ExhibitFormula,
+  type ExhibitLink,
+  type ExhibitTable,
+} from "./physicist-exhibits";
 import { normalizeMajorWorks } from "./physicist-works";
 
 function list(items: readonly string[]): string {
@@ -7,6 +13,26 @@ function list(items: readonly string[]): string {
 
 function row(cells: readonly string[]): string {
   return `| ${cells.map((cell) => cell.replace(/\|/g, "\\|")).join(" | ")} |`;
+}
+
+export function formulasMarkdown(title: string, formulas: readonly ExhibitFormula[]): string {
+  return `## ${title}\n\n${formulas.map((f) => `$$\n${f.tex}\n$$\n\n${f.text.en}`).join("\n\n")}`;
+}
+
+export function tableMarkdown(table: ExhibitTable): string {
+  const lines = [
+    row(table.header.map((cell) => cell.en)),
+    row(table.header.map(() => "---")),
+    ...table.rows.map((cells) => row(cells.map((cell) => cellText(cell, "en")))),
+  ].join("\n");
+  return [`## ${table.title.en}`, table.intro?.en, lines].filter(Boolean).join("\n\n");
+}
+
+export function linksMarkdown(links: readonly ExhibitLink[], more: readonly string[] = []): string {
+  return `## Read elsewhere\n\n${list([
+    ...links.map((l) => `[${l.label.en}](${l.url}), ${l.publisher}`),
+    ...more,
+  ])}`;
 }
 
 /**
@@ -29,20 +55,9 @@ export function physicistMarkdown(
     );
   }
   if (formulas.length > 0) {
-    sections.push(
-      `## The work in formulas\n\n${formulas.map((f) => `$$\n${f.tex}\n$$\n\n${f.text.en}`).join("\n\n")}`,
-    );
+    sections.push(formulasMarkdown("The work in formulas", formulas));
   }
-  if (table) {
-    const lines = [
-      row(table.header.map((cell) => cell.en)),
-      row(table.header.map(() => "---")),
-      ...table.rows.map((cells) => row(cells.map((cell) => cellText(cell, "en")))),
-    ].join("\n");
-    sections.push(
-      [`## ${table.title.en}`, table.intro?.en, lines].filter(Boolean).join("\n\n"),
-    );
-  }
+  if (table) sections.push(tableMarkdown(table));
 
   const contributions = Array.isArray(meta.contributions)
     ? meta.contributions.filter((c): c is string => typeof c === "string")
@@ -58,8 +73,7 @@ export function physicistMarkdown(
   const sameAs = Array.isArray(meta.sameAs)
     ? meta.sameAs.filter((url): url is string => typeof url === "string")
     : [];
-  const elsewhere = [...links.map((l) => `[${l.label.en}](${l.url}), ${l.publisher}`), ...sameAs];
-  if (elsewhere.length > 0) sections.push(`## Read elsewhere\n\n${list(elsewhere)}`);
+  if (links.length + sameAs.length > 0) sections.push(linksMarkdown(links, sameAs));
 
   return sections;
 }

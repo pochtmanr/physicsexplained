@@ -7,14 +7,9 @@
     "ask": "Ask",
     "account": "חשבון",
     "billing": "חיוב",
-    "newChat": "שיחה חדשה",
-    "noChats": "אין עדיין שיחות",
     "planUsage": "{plan} · נוצלו {percent}%",
     "collapse": "כיווץ התפריט",
-    "expand": "הרחבת התפריט",
-    "showChats": "הצגת רשימת השיחות",
-    "closeChats": "סגירת רשימת השיחות",
-    "chatHistory": "היסטוריית שיחות"
+    "expand": "הרחבת התפריט"
   },
   "home": {
     "tag": "האזור שלי",

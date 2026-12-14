@@ -1,16 +1,26 @@
+import { AskCard } from "@/components/ask/ask-card";
 import { KillSwitchBanner } from "@/components/ask/kill-switch-banner";
+import { getSsrClient } from "@/lib/supabase-server";
 
 /**
- * The chat fills the frame's page area exactly, so the transcript scrolls
- * inside it and the composer stays at the foot. Sign-in, the chat list and
- * the side menu come from the signed-in layout above.
+ * Ask is one card that fills the frame's page area: the chat list, the open
+ * conversation and the message box. Sign-in and the side menu come from the
+ * signed-in layout above; the chat list is read here, so `router.refresh()`
+ * after a new, renamed or deleted chat brings it up to date.
  */
-export default function AskLayout({ children }: { children: React.ReactNode }) {
+export default async function AskLayout({ children }: { children: React.ReactNode }) {
   const enabled = process.env.ASK_ENABLED === "true";
+  const db = await getSsrClient();
+  const { data: conversations } = await db
+    .from("ask_conversations")
+    .select("id,title,updated_at,starred")
+    .order("starred", { ascending: false })
+    .order("updated_at", { ascending: false })
+    .limit(50);
+
   return (
-    <main className="flex h-[calc(100dvh-var(--nav-h))] min-h-0 w-full min-w-0 flex-col overflow-hidden md:h-[calc(100dvh-var(--nav-h)-1.5rem)]">
-      {!enabled && <KillSwitchBanner />}
+    <AskCard conversations={conversations ?? []} banner={enabled ? null : <KillSwitchBanner />}>
       {children}
-    </main>
+    </AskCard>
   );
 }

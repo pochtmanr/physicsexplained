@@ -37,10 +37,16 @@ export async function FeaturedTopicSection() {
               <div className={styles.meta}>{t("meta")}</div>
               <Link
                 href={ARTICLE}
-                className={buttonVariants({ variant: "primary", size: "cta-row", className: "nav-link mt-6" })}
+                className={buttonVariants({ variant: "primary", size: "hero", className: "nav-link mt-6" })}
               >
                 <BookOpen aria-hidden="true" size={14} strokeWidth={1.6} />
                 {t("cta")}
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-[var(--duration-fast)] group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                >
+                  →
+                </span>
               </Link>
             </div>
           </div>

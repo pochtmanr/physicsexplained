@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { SECTION_TAG, SECTION_TITLE } from "@/components/sections/section-shell";
+import { SECTION_TITLE } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 
 const PROMPTS = [
@@ -33,9 +33,13 @@ export function EmptyState({
   }, []);
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 text-center">
-      <div className={SECTION_TAG}>Physics.Ask</div>
-      <h1 className={clsx(SECTION_TITLE, "!text-3xl md:!text-4xl")}>
+    <div className="mx-auto w-full max-w-3xl px-2 text-center">
+      <h1
+        className={clsx(
+          SECTION_TITLE,
+          "!mt-0 !text-2xl md:!text-3xl xl:!text-4xl [@media(max-height:480px)]:!text-xl",
+        )}
+      >
         {greeting}
         {userName ? (
           <>
@@ -47,32 +51,34 @@ export function EmptyState({
         ) : null}
         , what do you want to learn today?
       </h1>
-      <div className={clsx(surface.tray, "mt-10 hidden p-2 text-start md:block md:p-3")}>
-        <div className="grid grid-cols-2 gap-2 md:gap-3">
-          {PROMPTS.map((p) => (
-            <button
-              key={p}
-              type="button"
-              onClick={() => onPick(p)}
-              className={clsx(
-                surface.card,
-                "group flex min-h-16 items-start gap-3 px-4 py-3.5 text-start",
-                "hover:border-[var(--color-cyan)] hover:shadow-[0_18px_44px_-22px_color-mix(in_srgb,var(--color-cyan)_45%,transparent)]",
-                "focus-visible:border-[var(--color-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]",
-              )}
+      {/* Two columns where the conversation is wide enough (the chat screen is
+          the container), one column of the first four where it is not; none on a
+          screen too short to show them above the message box. */}
+      <div className="mt-6 grid grid-cols-1 gap-2 text-start md:mt-8 @2xl:grid-cols-2 [@media(max-height:560px)]:hidden">
+        {PROMPTS.map((p, i) => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => onPick(p)}
+            className={clsx(
+              surface.card,
+              "group min-h-11 items-center gap-3 px-4 py-2.5 text-start",
+              i < 4 ? "flex" : "hidden @2xl:flex",
+              "hover:border-[var(--color-cyan)] hover:shadow-[0_18px_44px_-22px_color-mix(in_srgb,var(--color-cyan)_45%,transparent)]",
+              "focus-visible:border-[var(--color-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]",
+            )}
+          >
+            <span className="min-w-0 flex-1 text-sm leading-snug text-[var(--color-fg-1)] transition-colors duration-[var(--duration-fast)] group-hover:text-[var(--color-fg-0)]">
+              {p}
+            </span>
+            <span
+              aria-hidden="true"
+              className="shrink-0 text-[var(--color-fg-3)] transition-colors duration-[var(--duration-fast)] group-hover:text-[var(--color-cyan)] rtl:-scale-x-100"
             >
-              <span className="min-w-0 flex-1 text-sm leading-relaxed text-[var(--color-fg-1)] transition-colors duration-[var(--duration-fast)] group-hover:text-[var(--color-fg-0)]">
-                {p}
-              </span>
-              <span
-                aria-hidden="true"
-                className="mt-0.5 shrink-0 text-[var(--color-fg-3)] transition-colors duration-[var(--duration-fast)] group-hover:text-[var(--color-cyan)] rtl:-scale-x-100"
-              >
-                →
-              </span>
-            </button>
-          ))}
-        </div>
+              →
+            </span>
+          </button>
+        ))}
       </div>
     </div>
   );

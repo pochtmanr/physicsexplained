@@ -18,8 +18,10 @@ vi.mock("@/components/ask/conversation-row", () => ({
     <span data-active={active}>{conv.title}</span>
   ),
 }));
+vi.mock("@/lib/use-keyboard-inset", () => ({ useKeyboardInset: () => {} }));
 
-import { ChatsPane, groupOf, type ShellConversation } from "@/components/app-shell/chats-pane";
+import { AskCard } from "@/components/ask/ask-card";
+import { ChatList, groupOf, type ShellConversation } from "@/components/ask/chat-list";
 
 const NOW = new Date("2026-12-13T15:00:00").getTime();
 const ago = (days: number) => new Date(NOW - days * 86_400_000).toISOString();
@@ -33,7 +35,7 @@ const chat = (id: string, title: string, days: number, starred = false): ShellCo
 function renderPane(conversations: ShellConversation[]) {
   return render(
     <NextIntlClientProvider locale="en" messages={{ dashboard }}>
-      <ChatsPane conversations={conversations} />
+      <ChatList conversations={conversations} />
     </NextIntlClientProvider>,
   );
 }
@@ -71,7 +73,7 @@ describe("groupOf", () => {
   });
 });
 
-describe("ChatsPane", () => {
+describe("ChatList", () => {
   it("groups the chats and marks the open one", () => {
     pathname = "/ask/c2";
     renderPane([chat("c1", "Tides", 30, true), chat("c2", "Why is the sky blue?", 0), chat("c3", "Entropy", 20)]);
@@ -96,13 +98,35 @@ describe("ChatsPane", () => {
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
     expect(screen.getByText("No chats match this.")).toBeTruthy();
   });
+});
 
-  it("collapses to a strip that still starts a chat, and remembers it", () => {
-    const { container } = renderPane([chat("c1", "Tides", 0)]);
-    fireEvent.click(screen.getByRole("button", { name: "Hide chat list" }));
-    expect(container.querySelector("aside")!.getAttribute("data-collapsed")).toBe("true");
+describe("AskCard", () => {
+  const renderCard = (conversations: ShellConversation[]) =>
+    render(
+      <NextIntlClientProvider locale="en" messages={{ dashboard }}>
+        <AskCard conversations={conversations}>
+          <p>conversation</p>
+        </AskCard>
+      </NextIntlClientProvider>,
+    );
+
+  it("holds the chat list and the conversation, titled by the open chat", () => {
+    pathname = "/ask/c1";
+    renderCard([chat("c1", "Tides", 0)]);
+    expect(screen.getByRole("heading", { level: 1, name: "Tides" })).toBeTruthy();
+    expect(within(screen.getByRole("complementary", { name: "Chats" })).getByText("Tides")).toBeTruthy();
+    expect(screen.getByText("conversation")).toBeTruthy();
+  });
+
+  it("hides the chat list on request, and remembers it", () => {
+    const { container } = renderCard([chat("c1", "Tides", 0)]);
+    const card = container.querySelector("[data-collapsed]")!;
+    expect(card.getAttribute("data-collapsed")).toBe("false");
+    fireEvent.click(screen.getByRole("button", { name: "Hide chat list", expanded: true }));
+    expect(card.getAttribute("data-collapsed")).toBe("true");
     expect(store.get("app.chatsCollapsed")).toBe("1");
-    expect(screen.queryByText("Tides")).toBeNull();
-    expect(screen.getByRole("link", { name: "New chat" }).getAttribute("href")).toBe("/ask");
+    fireEvent.click(screen.getByRole("button", { name: "Show chat list" }));
+    expect(card.getAttribute("data-collapsed")).toBe("false");
+    expect(store.get("app.chatsCollapsed")).toBe("0");
   });
 });

@@ -18,6 +18,7 @@ export function TopicPageLayout({
 }) {
   return (
     <ArticleLayout
+      evenWidth
       aside={<AsideLinks links={aside} footer={<SupportAside />} />}
     >
       <TopicBreadcrumb />

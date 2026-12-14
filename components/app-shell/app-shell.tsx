@@ -2,35 +2,29 @@
 
 import type { ReactNode } from "react";
 import { usePathname } from "@/i18n/navigation";
-import { MobileChatRail, MobileChatRailProvider } from "@/components/ask/mobile-chat-rail";
 import { BottomTabs } from "./bottom-tabs";
-import { ChatsPane, type ShellConversation } from "./chats-pane";
 import { isAskPath } from "./menu-items";
 import { SideMenu, type SideMenuProps } from "./side-menu";
 import styles from "./app-shell.module.css";
 
 interface Props extends SideMenuProps {
-  conversations: readonly ShellConversation[];
   children: ReactNode;
 }
 
 /**
- * Frame of the signed-in area: the side menu beside the page, the phone tab
- * bar under it, and in Ask the chat list: a pane of its own from 1024px up,
- * a drawer below that.
+ * Frame of the signed-in area: the side menu beside the page and the phone
+ * tab bar under it. Ask fills the page area with one card, so there the tab
+ * bar gives its room back on a screen too short for both (`data-ask`).
  */
-export function AppShell({ children, conversations, ...menu }: Props) {
-  const pathname = usePathname() ?? "";
-  const inAsk = isAskPath(pathname);
+export function AppShell({ children, ...menu }: Props) {
+  const inAsk = isAskPath(usePathname() ?? "");
   return (
-    <MobileChatRailProvider>
-      <div className={styles.frame} data-tabs={inAsk ? "off" : "on"}>
+    <>
+      <div className={styles.frame} data-ask={inAsk}>
         <SideMenu {...menu} />
-        {inAsk ? <ChatsPane conversations={conversations} /> : null}
         <div className={styles.main}>{children}</div>
       </div>
       <BottomTabs />
-      <MobileChatRail conversations={conversations} />
-    </MobileChatRailProvider>
+    </>
   );
 }

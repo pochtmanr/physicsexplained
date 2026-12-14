@@ -95,7 +95,7 @@ export function AnswerChoice({ name, options, value, rejected, disabled, describ
               className={clsx(
                 "inline-flex size-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs uppercase",
                 checked
-                  ? "border-[var(--color-cyan)] bg-[var(--color-cyan)] text-[var(--color-on-accent)]"
+                  ? "border-[var(--color-accent-fill)] bg-[var(--color-accent-fill)] text-[var(--color-on-accent)]"
                   : "border-[var(--color-fg-4)] text-[var(--color-fg-2)]",
               )}
             >

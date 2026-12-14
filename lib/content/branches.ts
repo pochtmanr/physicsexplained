@@ -1,6 +1,6 @@
 import { GLOSSARY } from "./glossary";
 import { PHYSICISTS } from "./physicists";
-import type { Branch, Module, Topic } from "./types";
+import type { Branch, Module, Topic, TopicRef } from "./types";
 
 const CLASSICAL_MECHANICS_MODULES: readonly Module[] = [
   { slug: "kinematics-newton", title: "Kinematics & Newton", index: 1 },
@@ -1225,4 +1225,15 @@ export function getAllRoutes(): string[] {
     routes.push(`/dictionary/${term.slug}`);
   }
   return routes;
+}
+
+/** The topics a list of refs points at, skipping any that do not exist. */
+export function resolveTopics(refs: readonly TopicRef[]) {
+  return refs.flatMap((ref) => {
+    const branch = getBranch(ref.branchSlug);
+    const topic = getTopic(ref.branchSlug, ref.topicSlug);
+    return branch && topic
+      ? [{ branch, topic, href: `/${branch.slug}/${topic.slug}` }]
+      : [];
+  });
 }

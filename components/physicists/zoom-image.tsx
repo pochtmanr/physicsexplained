@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import clsx from "clsx";
 import { Maximize2 } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { ImageCredit } from "./image-credit";
@@ -15,12 +16,14 @@ interface Props {
   title: string;
   caption?: string;
   source: Credit | null;
+  /** For the picture in the dialog. */
+  imageClassName?: string;
   /** The picture as it sits on the page. */
   children: ReactNode;
 }
 
 /** A picture on the page that opens whole, with its credit, in a dialog. */
-export function ZoomImage({ src, width, height, alt, title, caption, source, children }: Props) {
+export function ZoomImage({ src, width, height, alt, title, caption, source, imageClassName, children }: Props) {
   const t = useTranslations("common.pages.physicists");
   const [open, setOpen] = useState(false);
   return (
@@ -34,7 +37,7 @@ export function ZoomImage({ src, width, height, alt, title, caption, source, chi
         {children}
         <span
           aria-hidden="true"
-          className="absolute end-2 top-2 inline-flex size-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--color-bg-0)_70%,transparent)] text-[var(--color-fg-0)] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100"
+          className="absolute end-2 top-2 inline-flex size-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--color-bg-0)_70%,transparent)] text-[var(--color-fg-0)] opacity-70 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none pointer-coarse:opacity-100"
         >
           <Maximize2 size={14} />
         </span>
@@ -53,7 +56,7 @@ export function ZoomImage({ src, width, height, alt, title, caption, source, chi
           width={width}
           height={height}
           alt={alt}
-          className="mx-auto h-auto max-h-[68dvh] w-auto max-w-full rounded-[var(--radius-tile)]"
+          className={clsx("mx-auto h-auto max-h-[68dvh] w-auto max-w-full rounded-[var(--radius-tile)]", imageClassName)}
         />
         {source ? (
           <p className="mt-3">

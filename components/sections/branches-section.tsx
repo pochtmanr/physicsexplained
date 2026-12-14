@@ -28,15 +28,6 @@ export async function BranchesSection() {
         </>
       }
       intro={t("sectionSubtitle")}
-      aside={
-        <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
-          {t("sectionStats", {
-            live: live.length,
-            topics,
-            soon: BRANCHES.length - live.length,
-          })}
-        </p>
-      }
     >
       {/* Column counts keep each card wide enough to put its figure beside
           the text; the card itself falls back to stacking on phones. */}
@@ -49,11 +40,8 @@ export async function BranchesSection() {
               key={branch.slug}
               href={`/${branch.slug}`}
               eyebrow={branch.eyebrow}
-              chip={
-                isLive
-                  ? t("topicsCount", { count: branch.topics.length })
-                  : t("comingSoon")
-              }
+              chip={isLive ? undefined : t("comingSoon")}
+              footer={isLive ? t("topicsCount", { count: branch.topics.length }) : undefined}
               title={item?.title ?? branch.title}
               body={item?.subtitle ?? branch.subtitle}
               tone={isLive ? "ask" : "play"}

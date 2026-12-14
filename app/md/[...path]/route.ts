@@ -1,6 +1,8 @@
 import { getContentEntry, type ContentKind } from "@/lib/content/fetch";
 import { entryToMarkdown } from "@/lib/content/markdown";
 import { physicistMarkdown } from "@/lib/content/physicist-markdown";
+import { termArticleMarkdown } from "@/lib/content/term-article-markdown";
+import { getTermArticle } from "@/lib/content/term-articles";
 import { isPublished } from "@/lib/seo/published";
 import { SITE } from "@/lib/seo/config";
 
@@ -36,11 +38,17 @@ export async function GET(
   const entry = await getContentEntry(target.kind, target.slug, "en");
   if (!entry) return new Response("Not found", { status: 404 });
 
-  const markdown = entryToMarkdown(entry, {
+  // A full article takes the place of the term's stored text, as on the page.
+  const article = target.kind === "glossary" ? getTermArticle(target.slug) : undefined;
+
+  const markdown = entryToMarkdown(article ? { ...entry, blocks: [] } : entry, {
     baseUrl: SITE.baseUrl,
     url: SITE.buildUrl(target.pagePath),
-    sections:
-      target.kind === "physicist" ? physicistMarkdown(target.slug, entry.meta, SITE.baseUrl) : [],
+    sections: article
+      ? termArticleMarkdown(article, { baseUrl: SITE.baseUrl })
+      : target.kind === "physicist"
+        ? physicistMarkdown(target.slug, entry.meta, SITE.baseUrl)
+        : [],
   });
 
   return new Response(markdown, {

@@ -59,7 +59,8 @@
   --color-fg-4: #CAD2DF;
   --color-cyan: #3D6B78;
   --color-cyan-dim: #3D6B78;
-  --color-on-accent: #FFFFFF;
+  --color-accent-fill: #3D6B78;
+  --color-accent-fill-hover: #335A65;
   --color-on-danger: #FFFFFF;
   --accent-hover-mix: black;
   --toggle-active-tint: 14%;
@@ -81,7 +82,8 @@
   --color-fg-4: #2A3448;
   --color-cyan: #6FB8C6;
   --color-cyan-dim: #6FB8C6;
-  --color-on-accent: #0B1220;
+  --color-accent-fill: #2F7A8C;
+  --color-accent-fill-hover: #286A7A;
   --color-on-danger: #0B1220;
   --accent-hover-mix: white;
   --toggle-active-tint: 18%;

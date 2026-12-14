@@ -1,6 +1,8 @@
 import "server-only";
 import { getLocale } from "next-intl/server";
 import { getContentEntry, type ContentKind } from "@/lib/content/fetch";
+import { getTermArticle } from "@/lib/content/term-articles";
+import type { Locale } from "@/i18n/config";
 import { getBranch } from "@/lib/content/branches";
 import { SITE } from "@/lib/seo/config";
 import { extractDescription } from "@/lib/seo/description";
@@ -77,12 +79,27 @@ export async function TopicPageSeo({ kind, slug }: Props) {
   } else if (kind === "glossary") {
     breadcrumb.push({ name: "Dictionary", url: SITE.localizedUrl("/dictionary", locale) });
     breadcrumb.push({ name: entry.title });
-    primary = buildDefinedTermJsonLd({
+    const term = buildDefinedTermJsonLd({
       url,
       name: entry.title,
       description,
       slug,
     });
+    const seo = getTermArticle(slug)?.seo;
+    // A full article is an Article about the term; a stub is just the term.
+    primary = seo
+      ? {
+          ...buildArticleJsonLd({
+            url,
+            headline: seo.title[locale as Locale],
+            description: seo.description[locale as Locale],
+            dateModified: entry.updatedAt ?? undefined,
+            locale,
+            image: ogImage,
+          }),
+          about: term,
+        }
+      : term;
   } else {
     breadcrumb.push({ name: "Physicists", url: SITE.localizedUrl("/physicists", locale) });
     breadcrumb.push({ name: entry.title });
