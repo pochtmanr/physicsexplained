@@ -46,9 +46,7 @@ export default async function PlayIndex({
     <div className="absolute inset-0 overflow-y-auto bg-[var(--color-bg-0)]">
       <main className="pb-6 md:pb-10">
         <PageHero
-          eyebrow={t("play.indexEyebrow")}
           title={t("play.indexTitle")}
-          titleClassName="uppercase"
           intro={t("play.indexSubtitle")}
           meta={
             <span className="flex flex-wrap items-center gap-3">

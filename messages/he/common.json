@@ -116,9 +116,8 @@
       "digest": "מזהה: {digest}"
     },
     "dictionary": {
-      "eyebrow": "§ מילון",
-      "title": "אוצר המילים",
-      "subtitle": "מכשירים, מושגים ותופעות — אוצר המילים המשותף של האתר.",
+      "title": "מילון",
+      "subtitle": "מכשירים, מושגים, תופעות ויחידות, מוסברים במילים פשוטות.",
       "stats": "{total} מונחים · {categories} קטגוריות",
       "categoryLabels": {
         "instrument": "מכשירים",
@@ -152,16 +151,13 @@
       "backToDictionary": "חזרה למילון"
     },
     "branches": {
-      "eyebrow": "§ ענפים",
-      "title": "כל ענפי הפיזיקה",
+      "title": "ענפים",
       "intro": "מתפוחים נופלים ועד חורים שחורים. פתחו ענף כדי לקרוא אותו פרק אחר פרק, או קפצו ישר לכל נושא למטה.",
       "stats": "{live} פעילים · {soon} בדרך · {topics} נושאים",
-      "catalogueTag": "{eyebrow} · כל הנושאים",
       "moduleTopics": "{count, plural, one {נושא אחד} other {# נושאים}}",
       "topicSoon": "בקרוב"
     },
     "equations": {
-      "eyebrow": "§ עיון",
       "title": "משוואות",
       "subtitle": "כל משוואה: מה היא פותרת ומתי להשתמש בה.",
       "description": "כל המשוואות באתר: מה כל אחת פותרת, מתי להשתמש בה ואילו טעויות כדאי להימנע מהן.",
@@ -169,12 +165,10 @@
     },
     "physicists": {
       "centuriesNav": "מאות",
-      "eyebrow": "§ פיזיקאים",
       "eyebrowSingular": "פיזיקאי",
-      "title": "האנשים",
+      "title": "פיזיקאים",
       "subtitle": "פרופילים קצרים של הפיזיקאים שעבודתם מופיעה ברחבי האתר.",
       "stats": "{count} פרופילים · {centuries} מאות",
-      "centuryHeader": "§ {label} · {count}",
       "centuryAncient": "עת עתיקה",
       "centuryFormat": "המאה ה-{n}",
       "suffixSt": "",

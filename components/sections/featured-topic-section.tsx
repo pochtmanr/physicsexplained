@@ -6,7 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { PAGE_SHELL } from "@/lib/layout";
 import styles from "./featured-topic.module.css";
 import { AsciiArtBg } from "./physics-ask-bg/ascii-art-bg";
-import { SECTION_TAG, SECTION_TITLE } from "./section-shell";
+import { SECTION_TITLE } from "./section-shell";
 import surface from "./surface.module.css";
 
 const ARTICLE = "/classical-mechanics/the-simple-pendulum";
@@ -28,8 +28,7 @@ export async function FeaturedTopicSection() {
               />
             </div>
             <div className={styles.copy}>
-              <div className={SECTION_TAG}>{t("tag")}</div>
-              <h2 className={`${SECTION_TITLE} uppercase`}>{t("title")}</h2>
+              <h2 className={SECTION_TITLE}>{t("title")}</h2>
               <div className="mt-5 space-y-3 text-sm text-[var(--color-fg-1)] md:text-base">
                 <p>{t("body1")}</p>
                 <p>{t("body2")}</p>

@@ -171,7 +171,6 @@
   "trainPage": {
     "metaTitle": "Physics practice problems",
     "metaDescription": "Step-by-step physics practice problems, from easy to exam level, with every step checked as you go.",
-    "eyebrow": "§ TRAIN",
     "title": "Practice problems",
     "intro": "Work through a problem one step at a time. Each step is checked as you enter it, and a wrong step gets an explanation instead of just a red mark.",
     "stats": "{count} problems · {topics} topics"

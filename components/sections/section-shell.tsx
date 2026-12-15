@@ -7,11 +7,10 @@ import styles from "./surface.module.css";
 export const SECTION_TAG =
   "font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]";
 export const SECTION_TITLE =
-  "mt-4 text-3xl tracking-tight leading-[1.1] text-[var(--color-fg-0)] md:text-4xl xl:text-5xl";
+  "text-[1.75rem] tracking-tight leading-[1.1] text-[var(--color-fg-0)] md:text-4xl xl:text-5xl";
 
 interface Props {
   id?: string;
-  tag: ReactNode;
   title: ReactNode;
   /** Classes added to the heading, e.g. `uppercase`. */
   titleClassName?: string;
@@ -41,7 +40,6 @@ interface Props {
  */
 export function SectionShell({
   id,
-  tag,
   title,
   titleClassName,
   intro,
@@ -73,7 +71,6 @@ export function SectionShell({
               beside && layout === "split-end" && "lg:col-start-9",
             )}
           >
-            <div className={SECTION_TAG}>{tag}</div>
             <h2 className={clsx(SECTION_TITLE, titleClassName)}>{title}</h2>
           </header>
 

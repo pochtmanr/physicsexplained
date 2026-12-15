@@ -30,9 +30,7 @@ export async function PhysicsAskSection() {
       id="physics-ask"
       layout="split-start"
       titleBeside
-      tag={t("tag")}
       title={t("title")}
-      titleClassName="uppercase"
       intro={t("subtitle")}
     >
       <div className="grid grid-cols-1 gap-2 md:grid-cols-6 md:gap-3">

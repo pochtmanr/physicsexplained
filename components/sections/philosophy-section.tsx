@@ -17,13 +17,7 @@ export async function PhilosophySection() {
   return (
     <SectionShell
       id="how-we-teach"
-      tag={t("tag")}
-      title={
-        <>
-          {t("titleLead")}{" "}
-          <span className="font-display italic text-[var(--color-cyan)]">{t("titleHighlight")}</span>
-        </>
-      }
+      title={t("title")}
       intro={t("intro")}
     >
       <PhilosophyCards rules={rules} />

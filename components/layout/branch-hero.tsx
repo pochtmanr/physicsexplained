@@ -33,9 +33,7 @@ export async function BranchHero({ branch, children }: BranchHeroProps) {
 
   return (
     <PageHero
-      eyebrow={`${branch.eyebrow} · ${title}`}
       title={subtitle}
-      titleClassName="uppercase"
       intro={description}
       meta={
         live

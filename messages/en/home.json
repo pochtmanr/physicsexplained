@@ -4,21 +4,18 @@
     "description": "Learn physics with live, accurate simulations, step-by-step practice problems and an AI tutor. Classical mechanics, from Newton's laws to orbits and waves. Free, with an iPhone app."
   },
   "hero": {
-    "titleLead": "If I have seen further, it is by standing on the",
-    "titleHighlight": "shoulders of giants.",
-    "subtitle": "Physics isn't just formulas. It's the language the universe speaks. We made it visible.",
+    "titleLead": "Physics you can",
+    "titleHighlight": "see and play with.",
+    "subtitle": "Interactive simulations, step-by-step problems and an AI tutor, from falling apples to black holes.",
     "ctaAppStore": "App Store",
     "ctaAppStoreAria": "Download on the App Store",
     "figCta": "Explore classical mechanics",
-    "ctaPrimary": "Start with classical mechanics",
+    "ctaPrimary": "Start learning",
     "ctaSecondary": "See the branches",
     "fig1Label": "FIG.01 · THE EPICYCLE",
     "fig2Label": "FIG.02 · SYMMETRY & CONSERVATION"
   },
   "branches": {
-    "tag": "§ BRANCHES",
-    "sectionTitleLead": "Six branches of",
-    "sectionTitleHighlight": "physics.",
     "sectionSubtitle": "Start with what exists. The rest is on the way.",
     "menuLabel": "BRANCHES",
     "menuStats": "{total} total · {live} live",
@@ -57,7 +54,8 @@
         "subtitle": "From the nucleus to the Standard Model and beyond.",
         "description": "Where quantum mechanics meets relativity, and where physics meets its open frontier. Particle physics, nuclear physics, cosmology, and the questions we still can't answer about what the universe is made of."
       }
-    }
+    },
+    "title": "Branches of physics"
   },
   "topics": {
     "items": {
@@ -251,8 +249,7 @@
     }
   },
   "physicsAsk": {
-    "tag": "§ ASK · PLAY · TRAIN",
-    "title": "Ask, play, train.",
+    "title": "Ask, play, train",
     "subtitle": "Three ways into physics. Ask any question in plain language, run a simulation and change it yourself, or solve practice problems step by step. All three are built on the same carefully checked physics as the rest of the site.",
     "cards": {
       "ask": {
@@ -292,41 +289,33 @@
     }
   },
   "popularTopics": {
-    "tag": "§ POPULAR TOPICS",
-    "titleLead": "Start with",
-    "titleHighlight": "the classics.",
     "intro": "The topics readers open most: pendulums, Newton's laws, orbits, waves and fluids. Each one has live simulations, worked problems and the history behind it.",
     "allTopics": "All topics",
-    "allTopicsMeta": "{count} topics"
+    "allTopicsMeta": "{count} topics",
+    "title": "Popular topics"
   },
   "physicists": {
-    "tag": "§ PHYSICISTS",
-    "title": "The people behind the laws.",
+    "title": "Physicists",
     "subtitle": "Galileo timed a chandelier against his pulse. Kepler ground eight years into the motion of Mars. The site's cast, in brief.",
     "viewAll": "See all {count} physicists",
     "seeAll": "See all",
     "seeAllMeta": "{count} physicists"
   },
   "featured": {
-    "tag": "§ FEATURED",
-    "title": "Start here: The Pendulum.",
+    "title": "Start here: the pendulum",
     "body1": "A weight on a string. Galileo said every swing takes the same time, wide or narrow. Huygens built a clock on that idea, and for almost three centuries nothing kept time better.",
     "body2": "Galileo was very nearly right. Find out why the mass makes no difference, why the length does, and how the same equation describes guitar strings, springs and atoms.",
     "meta": "10 MIN READ · 6 LIVE FIGURES · 7 PROBLEMS · CLASSICAL MECHANICS",
     "cta": "Read the pendulum"
   },
   "dictionary": {
-    "tag": "§ DICTIONARY",
-    "title": "The shared vocabulary.",
+    "title": "Dictionary",
     "subtitle": "Instruments, concepts, phenomena, and units — the words that keep coming back across every chapter.",
     "viewAll": "See all {count} terms",
     "seeAll": "See all",
     "seeAllMeta": "{count} terms"
   },
   "philosophy": {
-    "tag": "§ HOW WE TEACH",
-    "titleLead": "Two rules for",
-    "titleHighlight": "every topic.",
     "intro": "Every topic explains the physics with live, interactive simulations. You can see it move, change the numbers, and check the math underneath.",
     "rules": [
       {
@@ -340,7 +329,8 @@
         "body": "Every line of code, every equation and every solver is open source. Fork it, embed it, improve it. Everyone gets smarter when physics gets easier.",
         "cta": "Star on GitHub"
       }
-    ]
+    ],
+    "title": "How we teach"
   },
   "iosApp": {
     "eyebrow": "PHYSICS.EXPLAINED FOR IPHONE & IPAD",
@@ -358,8 +348,7 @@
     "screenAlt": "Physics.explained on iPhone, screen {n}"
   },
   "faq": {
-    "tag": "§ FAQ",
-    "title": "Questions, answered.",
+    "title": "Frequently asked questions",
     "items": {
       "free": {
         "q": "Is Physics.explained free?",
@@ -400,17 +389,20 @@
     "heading": "Sources & references"
   },
   "support": {
-    "tag": "§ FROM OUR TEAM",
-    "title": "Support what we build.",
+    "title": "Support the project",
     "body": "Physics.explained is free and has no ads. It's supported by the other products our small team builds — if they're useful to you, that's what keeps this site running.",
     "products": {
       "doppler": {
         "description": "Fast, private VPN by the team behind this site.",
-        "cta": { "web": "dopplervpn.org" }
+        "cta": {
+          "web": "dopplervpn.org"
+        }
       },
       "smsCode": {
         "description": "Private virtual numbers in 100+ countries for receiving SMS verification codes.",
-        "cta": { "web": "simnetiq.xyz" }
+        "cta": {
+          "web": "simnetiq.xyz"
+        }
       }
     }
   }

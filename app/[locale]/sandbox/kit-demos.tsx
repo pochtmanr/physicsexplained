@@ -40,7 +40,6 @@ export function DialogDemo() {
         open={open === "center" || open === "sheet"}
         onClose={close}
         variant={open === "sheet" ? "sheet" : "center"}
-        eyebrow="§ Sandbox"
         title="Name this pendulum"
         description="A dialog with a field in its body and actions in the footer. Esc, the backdrop or the close button dismiss it."
         closeLabel="Close"

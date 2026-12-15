@@ -151,9 +151,7 @@ export default async function DictionaryIndexPage({
         })}
       />
       <PageHero
-        eyebrow={t("eyebrow")}
         title={t("title")}
-        titleClassName="uppercase"
         intro={t("subtitle")}
         meta={t("statsFiltered", {
           shown: filteredTotal,

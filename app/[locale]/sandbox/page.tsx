@@ -97,17 +97,15 @@ export default async function SandboxPage({
   return (
     <main className="pb-6 md:pb-10">
       <PageHero
-        eyebrow="§ 99 · INTERNAL"
         title="SANDBOX"
-        titleClassName="uppercase"
         intro="A showcase of every primitive in the design system."
       />
 
-      <SectionShell tag="§ 00" title="Palette, elevation and icons">
+      <SectionShell title="Palette, elevation and icons">
         <PaletteDemo />
       </SectionShell>
 
-      <SectionShell tag="§ 01" title="Typography">
+      <SectionShell title="Typography">
         <div className={CARD}>
           <div className="prose prose-invert max-w-[68ch] text-[var(--color-fg-0)]">
             <p>
@@ -120,7 +118,7 @@ export default async function SandboxPage({
       </SectionShell>
 
       <SectionShell
-        tag="§ 02"
+       
         title="Equation cards"
         intro="With a number, without one, and a formula too long for a phone."
       >
@@ -130,7 +128,7 @@ export default async function SandboxPage({
       </SectionShell>
 
       <SectionShell
-        tag="§ 03"
+       
         title="Callouts"
         intro="Every kind, then one with a list and a formula, one with a table, and two in a row."
       >
@@ -139,7 +137,7 @@ export default async function SandboxPage({
         </div>
       </SectionShell>
 
-      <SectionShell tag="§ 04" title="Scene cards + HUD">
+      <SectionShell title="Scene cards + HUD">
         <SceneCard caption="FIG.00 — scene placeholder" hud={<HUD>θ = 0.27 rad · T = 2.01 s</HUD>}>
           <div className="flex h-64 items-center justify-center text-[var(--color-fg-3)]">
             (PendulumScene arrives in Phase 3)
@@ -147,13 +145,13 @@ export default async function SandboxPage({
         </SceneCard>
       </SectionShell>
 
-      <SectionShell tag="§ 05" title="Figure labels">
+      <SectionShell title="Figure labels">
         <div className={CARD}>
           <FigureLabel section="FIRST LAW" figure="FIG.01" />
         </div>
       </SectionShell>
 
-      <SectionShell tag="§ 06" title="Buttons and badges">
+      <SectionShell title="Buttons and badges">
         <div className="grid gap-2 md:grid-cols-2 md:gap-3">
           <div className={CARD}>
             <div className={CARD_TAG}>Button variants</div>
@@ -191,7 +189,7 @@ export default async function SandboxPage({
       </SectionShell>
 
       <SectionShell
-        tag="§ 07"
+       
         title="Form fields"
         layout="split-start"
         intro="Field wraps a control with its label, hint and error. Input, Textarea and Select share one CONTROL style."
@@ -220,7 +218,7 @@ export default async function SandboxPage({
       </SectionShell>
 
       <SectionShell
-        tag="§ 08"
+       
         title="Dialogs"
         intro="Centred card, bottom sheet on small screens, and the danger tone for destructive confirms."
       >
@@ -230,7 +228,7 @@ export default async function SandboxPage({
       </SectionShell>
 
       <SectionShell
-        tag="§ 09"
+       
         title="Playground panel kit"
         intro="PanelDock with Transport, PanelSlider, PanelSwitch and PanelValueButton; PanelSide with PanelSegmented and PanelReadout. State is local to this demo."
       >

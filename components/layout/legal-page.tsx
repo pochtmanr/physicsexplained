@@ -77,7 +77,7 @@ export async function LegalPage({
         </nav>
       }
     >
-      <TopicHeader eyebrow={<>§ {t("tag")}</>} title={title} subtitle={t("lastUpdated")} />
+      <TopicHeader eyebrow={t("tag")} title={title} subtitle={t("lastUpdated")} />
 
       {sections.map((s, i) => (
         <Section key={s.title} index={i + 1} title={s.title}>

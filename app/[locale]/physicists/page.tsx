@@ -8,7 +8,6 @@ import clsx from "clsx";
 import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
 import { CenturyBar } from "@/components/layout/century-bar";
-import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 import dict from "@/components/dictionary/dictionary.module.css";
 import { PHYSICISTS } from "@/lib/content/physicists";
@@ -105,9 +104,7 @@ export default async function PhysicistsIndexPage({
         })}
       />
       <PageHero
-        eyebrow={t("eyebrow")}
         title={t("title")}
-        titleClassName="uppercase"
         intro={t("subtitle")}
         meta={t("stats", { count: all.length, centuries: blocks.length })}
       />
@@ -116,7 +113,7 @@ export default async function PhysicistsIndexPage({
         <CenturyBar centuries={chipItems} label={t("centuriesNav")} />
       ) : null}
 
-      {blocks.map((block, blockIndex) => (
+      {blocks.map((block) => (
         <section
           key={block.century}
           id={`century-${block.slug}`}
@@ -126,8 +123,7 @@ export default async function PhysicistsIndexPage({
           <div className={clsx(surface.shell, "p-2 md:p-4")}>
             <header className="flex items-end justify-between gap-4 px-4 pt-7 pb-5 md:px-8 md:pt-10 md:pb-7">
               <div className="min-w-0">
-                <div className={SECTION_TAG}>§ {String(blockIndex + 1).padStart(2, "0")}</div>
-                <h2 className="mt-4 text-2xl uppercase leading-[1.1] tracking-tight text-[var(--color-fg-0)] md:text-3xl xl:text-4xl">
+                <h2 className="text-2xl leading-[1.1] tracking-tight text-[var(--color-fg-0)] md:text-3xl xl:text-4xl">
                   {block.label}
                 </h2>
               </div>

@@ -61,9 +61,7 @@ export default async function EquationsIndex({ params }: PageProps) {
         })}
       />
       <PageHero
-        eyebrow={t("eyebrow")}
         title={t("title")}
-        titleClassName="uppercase"
         intro={t("subtitle")}
         meta={t("stats", { count: items.length })}
       />

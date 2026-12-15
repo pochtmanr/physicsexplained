@@ -14,9 +14,7 @@ export async function SupportSection() {
     <SectionShell
       id="support"
       layout="split-end"
-      tag={t("tag")}
       title={t("title")}
-      titleClassName="uppercase"
       intro={t("body")}
     >
       <div className="grid gap-2 sm:grid-cols-2 md:gap-3">

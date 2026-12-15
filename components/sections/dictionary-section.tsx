@@ -16,9 +16,7 @@ export async function DictionarySection() {
     <SectionShell
       id="dictionary"
       layout="split-start"
-      tag={t("tag")}
       title={t("title")}
-      titleClassName="uppercase"
       intro={t("subtitle")}
     >
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:gap-3 lg:grid-cols-2 xl:grid-cols-4">

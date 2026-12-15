@@ -18,15 +18,7 @@ export async function BranchesSection() {
   return (
     <SectionShell
       id="branches"
-      tag={t("tag")}
-      title={
-        <>
-          {t("sectionTitleLead")}{" "}
-          <span className="font-display italic text-[var(--color-cyan)]">
-            {t("sectionTitleHighlight")}
-          </span>
-        </>
-      }
+      title={t("title")}
       intro={t("sectionSubtitle")}
     >
       {/* Column counts keep each card wide enough to put its figure beside

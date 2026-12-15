@@ -9,7 +9,6 @@ import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
 import { BranchCard } from "@/components/sections/branch-card";
 import { isBranchFigureKind } from "@/components/sections/branch-figures/points";
-import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 import { SITE } from "@/lib/seo/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
@@ -58,14 +57,11 @@ async function BranchCatalogue({ branch }: { branch: NavBranch }) {
       <div className={clsx(surface.shell, "p-2 md:p-4")}>
         <header className="flex flex-col gap-5 px-4 pt-7 pb-5 md:flex-row md:items-end md:justify-between md:gap-10 md:px-8 md:pt-10 md:pb-7">
           <div className="min-w-0">
-            <div className={SECTION_TAG}>
-              {tPage("catalogueTag", { eyebrow: branch.eyebrow })}
-            </div>
             <h2
               id={`branch-${branch.slug}-title`}
-              className="mt-4 text-2xl uppercase leading-[1.1] tracking-tight text-[var(--color-fg-0)] md:text-3xl xl:text-4xl"
+              className="text-2xl leading-[1.1] tracking-tight text-[var(--color-fg-0)] md:text-3xl xl:text-4xl"
             >
-              {branch.title}
+              {toTitleCase(branch.title)}
             </h2>
           </div>
           <Link
@@ -189,9 +185,7 @@ export default async function BranchesPage({
     <main className="pb-6 md:pb-10">
       <JsonLd data={jsonLd} />
       <PageHero
-        eyebrow={tPage("eyebrow")}
         title={tPage("title")}
-        titleClassName="uppercase"
         intro={tPage("intro")}
         meta={tPage("stats", {
           live: liveBranches.length,

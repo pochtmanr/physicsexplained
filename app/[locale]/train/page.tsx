@@ -51,9 +51,7 @@ export default async function TrainPage({ params }: PageProps) {
         })}
       />
       <PageHero
-        eyebrow={t("eyebrow")}
         title={t("title")}
-        titleClassName="uppercase"
         intro={t("intro")}
         meta={t("stats", { count, topics: groups.length })}
       />

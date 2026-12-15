@@ -116,19 +116,16 @@
       "digest": "Reference: {digest}"
     },
     "branches": {
-      "eyebrow": "§ BRANCHES",
-      "title": "Every branch of physics",
+      "title": "Branches",
       "intro": "From falling apples to black holes. Open a branch to read it module by module, or jump straight to any topic below.",
-      "stats": "{live} LIVE · {soon} ON THE WAY · {topics} TOPICS",
-      "catalogueTag": "{eyebrow} · ALL TOPICS",
+      "stats": "{live} live · {soon} on the way · {topics} topics",
       "moduleTopics": "{count, plural, one {# TOPIC} other {# TOPICS}}",
       "topicSoon": "SOON"
     },
     "dictionary": {
-      "eyebrow": "§ DICTIONARY",
-      "title": "THE VOCABULARY",
-      "subtitle": "Instruments, concepts, and phenomena — the shared vocabulary of the site.",
-      "stats": "{total} TERMS · {categories} CATEGORIES",
+      "title": "Dictionary",
+      "subtitle": "Instruments, concepts, phenomena and units, explained in plain words.",
+      "stats": "{total} terms · {categories} categories",
       "categoryLabels": {
         "instrument": "INSTRUMENTS",
         "concept": "CONCEPTS",
@@ -142,7 +139,7 @@
         "unit": "UNIT"
       },
       "filterAll": "ALL",
-      "statsFiltered": "{shown} OF {total} · PAGE {page}/{pages}",
+      "statsFiltered": "{shown} of {total} · page {page} of {pages}",
       "pagePrevious": "Previous",
       "pageNext": "Next",
       "pageLabel": "PAGE {page} / {pages}",
@@ -161,22 +158,19 @@
       "backToDictionary": "Back to dictionary"
     },
     "equations": {
-      "eyebrow": "§ REFERENCE",
       "title": "Equations",
       "subtitle": "Every equation, what it solves, when to use it.",
       "description": "Every equation on the site — what it solves, when to use it, and the mistakes to avoid.",
-      "stats": "{count, plural, one {# EQUATION} other {# EQUATIONS}}"
+      "stats": "{count, plural, one {# equation} other {# equations}}"
     },
     "physicists": {
       "centuriesNav": "Centuries",
-      "eyebrow": "§ PHYSICISTS",
       "eyebrowSingular": "PHYSICIST",
-      "title": "THE PEOPLE",
+      "title": "Physicists",
       "subtitle": "Brief profiles of the physicists whose work appears across the site.",
-      "stats": "{count} PROFILES · {centuries} CENTURIES",
-      "centuryHeader": "§ {label} · {count}",
+      "stats": "{count} profiles · {centuries} centuries",
       "centuryAncient": "Ancient",
-      "centuryFormat": "{n}{suffix} CENTURY",
+      "centuryFormat": "{n}{suffix} century",
       "suffixSt": "st",
       "suffixNd": "nd",
       "suffixRd": "rd",

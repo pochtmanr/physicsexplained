@@ -36,7 +36,7 @@ export async function FaqSection() {
   });
 
   return (
-    <SectionShell id="faq" layout="split-start" titleBeside tag={t("tag")} title={t("title")}>
+    <SectionShell id="faq" layout="split-start" titleBeside title={t("title")}>
       <JsonLd
         data={buildFaqPageJsonLd(
           rows.map((r) => ({ question: r.q, answer: r.a })),

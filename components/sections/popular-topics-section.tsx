@@ -52,13 +52,7 @@ export async function PopularTopicsSection() {
   return (
     <SectionShell
       id="popular-topics"
-      tag={t("tag")}
-      title={
-        <>
-          {t("titleLead")}{" "}
-          <span className="font-display italic text-[var(--color-cyan)]">{t("titleHighlight")}</span>
-        </>
-      }
+      title={t("title")}
       intro={t("intro")}
     >
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:gap-3 lg:grid-cols-3 xl:grid-cols-4">

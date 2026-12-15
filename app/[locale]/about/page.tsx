@@ -43,13 +43,11 @@ export default async function AboutPage({
     <main className="pb-6 md:pb-10">
       <JsonLd data={buildAboutPageJsonLd(SITE.buildUrl("/about"))} />
       <PageHero
-        eyebrow="§ 00 · ABOUT"
-        title="WHO WE ARE"
-        titleClassName="uppercase"
+        title="About us"
         intro="A small studio building a visual, honest reader's guide to physics."
       />
 
-      <SectionShell tag={<>§&#8239;01</>} title="The idea">
+      <SectionShell title="The idea">
         <div className={clsx(surface.card, "px-5 py-6 md:px-8 md:py-8")}>
           <div className={PROSE}>
             <p>
@@ -69,7 +67,7 @@ export default async function AboutPage({
         </div>
       </SectionShell>
 
-      <SectionShell tag={<>§&#8239;02</>} title="The studio">
+      <SectionShell title="The studio">
         <div className={clsx(surface.card, "px-5 py-6 md:px-8 md:py-8")}>
           <div className={PROSE}>
             <p>
@@ -91,7 +89,6 @@ export default async function AboutPage({
 
       <SectionShell
         id="contact"
-        tag={<>§&#8239;03</>}
         title="Contact"
         layout="split-start"
         intro="Spotted an error? Have a branch you'd like to see next? Want to collaborate? Drop us a line."

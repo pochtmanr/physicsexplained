@@ -1,11 +1,9 @@
 import type { ReactNode } from "react";
 import clsx from "clsx";
 import { PAGE_SHELL } from "@/lib/layout";
-import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 
 interface Props {
-  eyebrow: ReactNode;
   title: ReactNode;
   /** Classes added to the h1, e.g. `uppercase`. */
   titleClassName?: string;
@@ -23,12 +21,12 @@ interface Props {
 }
 
 /**
- * A page's opening block in the rounded system: a shell holding a raised card,
+ * A page's opening block in the rounded system: a plain title and intro, no label above.
+ * a shell holding a raised card,
  * text at the start and an optional figure in a full-height well at the end.
  * The same shape as the home hero and the branch cards.
  */
 export function PageHero({
-  eyebrow,
   title,
   titleClassName,
   intro,
@@ -49,11 +47,10 @@ export function PageHero({
           )}
         >
           {/* The text starts at the card's top; the buttons sit at its foot. */}
-          <div className="flex min-w-0 flex-col px-4 py-6 md:p-8">
-            <div className={SECTION_TAG}>{eyebrow}</div>
+          <div className="flex min-w-0 flex-col px-4 py-5 md:p-8">
             <h1
               className={clsx(
-                "mt-4 max-w-[22ch] text-3xl tracking-tight leading-[1.08] text-[var(--color-fg-0)] break-words md:text-5xl xl:text-6xl",
+                "max-w-[22ch] text-[1.75rem] tracking-tight leading-[1.08] text-[var(--color-fg-0)] break-words md:text-5xl xl:text-6xl",
                 titleClassName,
               )}
             >
@@ -67,7 +64,7 @@ export function PageHero({
             {meta ? (
               <div
                 className={clsx(
-                  "mt-6 ui-eyebrow text-xs text-[var(--color-fg-3)] md:mt-8",
+                  "mt-5 text-xs tabular-nums text-[var(--color-fg-2)] md:mt-6 md:text-sm",
                   metaClassName,
                 )}
               >

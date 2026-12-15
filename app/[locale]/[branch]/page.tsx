@@ -132,7 +132,7 @@ export default async function BranchPage({
           >
             <div className={clsx(surface.shell, "p-2 md:p-4")}>
               <header className="px-4 pt-7 pb-5 md:px-8 md:pt-10 md:pb-7">
-                <div className={SECTION_TAG}>§ {String(mod.index).padStart(2, "0")}</div>
+                <div className={SECTION_TAG}>{String(mod.index).padStart(2, "0")}</div>
                 {/* SECTION_TITLE's colour and rhythm, one step smaller. */}
                 <h2 className="mt-4 text-2xl uppercase leading-[1.1] tracking-tight text-[var(--color-fg-0)] md:text-3xl xl:text-4xl">
                   {moduleTitle}
