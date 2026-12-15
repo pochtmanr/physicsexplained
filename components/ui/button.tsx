@@ -19,6 +19,7 @@ import { clsx } from "clsx";
 export type ButtonVariant =
   | "primary"
   | "ink"
+  | "black"
   | "secondary"
   | "ghost"
   | "icon"
@@ -59,6 +60,13 @@ const VARIANTS: Record<ButtonVariant, string> = {
   ink:
     "border border-transparent bg-[var(--color-ink-fill)] text-[var(--color-on-ink)] shadow-[var(--shadow-control)] " +
     "hover:bg-[var(--color-ink-fill-hover)] " +
+    "hover:shadow-[var(--shadow-control-hover)]",
+  // Pure black in both themes, like GitHub's own buttons: the GitHub CTA and
+  // the final "Delete account". A faint hairline keeps it visible on the
+  // dark theme's near-black surfaces.
+  black:
+    "border border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] bg-[#000] text-white shadow-[var(--shadow-control)] " +
+    "hover:bg-[#24292f] " +
     "hover:shadow-[var(--shadow-control-hover)]",
   // Cyan outline over a faint cyan surface fill — secondary actions.
   secondary:

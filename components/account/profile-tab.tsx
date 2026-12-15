@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
-import { ArrowRight, Check, Copy } from "@/components/ui/icons";
+import { ArrowRight, Check, Copy, Trash2 } from "@/components/ui/icons";
 import { useFormatter, useTranslations } from "next-intl";
 import { deleteAllChats, deleteAccount } from "@/app/actions/account";
 import { DashSection } from "@/components/dashboard/dash-page";
@@ -120,7 +120,8 @@ export function ProfileTab({ user, snapshot }: Props) {
             </Button>
           </DangerRow>
           <DangerRow title={t("deleteAccount")} text={t("deleteAccountHint")} last>
-            <Button variant="danger-solid" size="hero" onClick={() => setModal("account")} aria-haspopup="dialog">
+            <Button variant="black" size="hero" onClick={() => setModal("account")} aria-haspopup="dialog">
+              <Trash2 size={14} aria-hidden="true" />
               {t("deleteAccount")}
             </Button>
           </DangerRow>
