@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { ArrowUpRight } from "@/components/ui/icons";
+import { ArrowUpRight, Heart } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { SUPPORT_PRODUCTS, storePlatforms } from "@/components/support/products";
 import { PrimaryProductLink } from "@/components/support/primary-product-link";
-import { SectionShell } from "./section-shell";
+import { IconTitle, SectionShell } from "./section-shell";
 import surface from "./surface.module.css";
 
 export async function SupportSection() {
@@ -14,7 +14,7 @@ export async function SupportSection() {
     <SectionShell
       id="support"
       layout="split-end"
-      title={t("title")}
+      title={<IconTitle icon={Heart}>{t("title")}</IconTitle>}
       intro={t("body")}
     >
       <div className="grid gap-2 sm:grid-cols-2 md:gap-3">
