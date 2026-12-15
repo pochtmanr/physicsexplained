@@ -16,8 +16,12 @@
     "greeting": "טוב לראות אותך שוב, {name}",
     "greetingPlain": "טוב לראות אותך שוב",
     "profile": {
-      "plan": "תוכנית {plan}",
-      "memberSince": "כאן מאז {date}",
+      "joined": "הצטרפות",
+      "planLabel": "תוכנית",
+      "renews": "מתחדשת ב־{date}",
+      "ends": "מסתיימת ב־{date}",
+      "signedInWith": "התחברות דרך",
+      "providers": { "google": "Google", "apple": "Apple", "email": "אימייל" },
       "edit": "עריכה",
       "settings": "הגדרות",
       "editPicture": "שינוי התמונה והרקע"

@@ -6,6 +6,7 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 import { DashPage } from "@/components/dashboard/dash-page";
 import { OVER_PICTURE } from "@/components/dashboard/over-picture";
 import { ProfileCard } from "@/components/dashboard/profile-card";
+import { planNoteOf } from "@/components/dashboard/profile-facts";
 import { getCurrentUser } from "@/lib/auth/current-user";
 
 export default async function AccountPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -14,6 +15,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   if (!user) redirect(`/${locale}/sign-in?next=/${locale}/dashboard/account`);
   const t = await getTranslations({ locale, namespace: "dashboard.account" });
   const format = await getFormatter({ locale });
+  const tProfile = await getTranslations({ locale, namespace: "dashboard.home.profile" });
   const snapshot = await loadBillingSnapshot();
   const name = user.name ?? user.email ?? t("tag");
 
@@ -28,6 +30,12 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
           avatarId={user.avatarId}
           coverId={user.coverId}
           planLabel={snapshot?.plan.label ?? "Free"}
+          planNote={planNoteOf(
+            snapshot,
+            (key, values) => tProfile(key, values),
+            (iso) => format.dateTime(new Date(iso), { day: "numeric", month: "long" }),
+          )}
+          provider={user.provider}
           memberSince={
             user.joinedAt ? format.dateTime(new Date(user.joinedAt), { month: "long", year: "numeric" }) : null
           }

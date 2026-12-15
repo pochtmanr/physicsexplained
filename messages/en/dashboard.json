@@ -16,8 +16,12 @@
     "greeting": "Welcome back, {name}",
     "greetingPlain": "Welcome back",
     "profile": {
-      "plan": "{plan} plan",
-      "memberSince": "Member since {date}",
+      "joined": "Joined",
+      "planLabel": "Plan",
+      "renews": "Renews {date}",
+      "ends": "Ends {date}",
+      "signedInWith": "Signed in with",
+      "providers": { "google": "Google", "apple": "Apple", "email": "Email" },
       "edit": "Edit",
       "settings": "Settings",
       "editPicture": "Change picture and background"

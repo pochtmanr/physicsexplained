@@ -21,11 +21,13 @@ export function SignOutButton({
       variant={variant}
       size={size}
       className={className}
+      aria-label={t("signOut")}
       onClick={() => start(async () => { await signOut(); })}
       disabled={pending}
     >
       <LogOut size={14} strokeWidth={1.6} aria-hidden="true" className="rtl:-scale-x-100" />
-      {pending ? t("signingOut") : t("signOut")}
+      {/* `data-label` lets a parent hide the text and keep the icon. */}
+      <span data-label>{pending ? t("signingOut") : t("signOut")}</span>
     </Button>
   );
 }

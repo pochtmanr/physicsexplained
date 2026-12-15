@@ -8,6 +8,7 @@ import { AskPromoCard } from "@/components/dashboard/ask-promo-card";
 import { ContinueReading } from "@/components/dashboard/continue-reading";
 import { DashPage, DashSection, EmptyState, SECTION_LINK } from "@/components/dashboard/dash-page";
 import { ProfileCard } from "@/components/dashboard/profile-card";
+import { planNoteOf } from "@/components/dashboard/profile-facts";
 import { SavedPreview } from "@/components/dashboard/saved-preview";
 import { DifficultyChip } from "@/components/problems/difficulty-chip";
 import surface from "@/components/sections/surface.module.css";
@@ -39,6 +40,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
   const t = await getTranslations({ locale, namespace: "dashboard.home" });
   const tDifficulty = await getTranslations({ locale, namespace: "common.problems.difficulty" });
   const format = await getFormatter({ locale });
+  const tProfile = await getTranslations({ locale, namespace: "dashboard.home.profile" });
   const db = await getSsrClient();
 
   const [saved, solvedIds, snapshot, chats] = await Promise.all([
@@ -106,6 +108,12 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
           avatarId={user.avatarId}
           coverId={user.coverId}
           planLabel={snapshot?.plan.label ?? "Free"}
+          planNote={planNoteOf(
+            snapshot,
+            (key, values) => tProfile(key, values),
+            (iso) => format.dateTime(new Date(iso), { day: "numeric", month: "long" }),
+          )}
+          provider={user.provider}
           memberSince={
             user.joinedAt ? format.dateTime(new Date(user.joinedAt), { month: "long", year: "numeric" }) : null
           }
