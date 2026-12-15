@@ -8,7 +8,11 @@ import { EquationDrift } from "./physics-ask-bg/equation-drift";
 import { MagnetarFigure } from "./hero-figure/magnetar-figure";
 import figure from "./hero-figure/magnetar-figure.module.css";
 
-/** Soft edges for the backdrop and the figure, so neither ends in a hard line. */
+/** The backdrop fades only in its outer band. */
+const SOFT_EDGES =
+  "[mask-image:radial-gradient(ellipse_95%_90%_at_50%_50%,#000_65%,transparent_100%)]";
+
+/** The figure fades out from its middle, so it has no hard edge. */
 const FADE_EDGES =
   "[mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,#000_40%,transparent_100%)]";
 
@@ -21,8 +25,9 @@ export async function HeroSection() {
 
   return (
     <section className={`${PAGE_SHELL} relative isolate`}>
-      {/* Drifting formulas behind the whole hero, faded at every edge. */}
-      <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 opacity-70 ${FADE_EDGES}`}>
+      {/* Drifting formulas behind the whole hero, as on the Ask section's
+          "answers" card; only the outer edges fade, so they never end in a line. */}
+      <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 ${SOFT_EDGES}`}>
         <EquationDrift />
       </div>
 
