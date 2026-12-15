@@ -2,9 +2,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import dashboard from "@/messages/en/dashboard.json";
+import common from "@/messages/en/common.json";
 import type { BillingSnapshot } from "@/lib/billing/snapshot";
 import { PLANS } from "@/lib/billing/plans";
 
+// The sign-out action is server-only; the card only needs to render its button.
+vi.mock("@/app/actions/auth", () => ({ signOut: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock("@/i18n/navigation", () => ({
   Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
@@ -19,7 +22,7 @@ import { planNoteOf } from "@/components/dashboard/profile-facts";
 
 function show(over: Partial<React.ComponentProps<typeof ProfileCard>> = {}) {
   render(
-    <NextIntlClientProvider locale="en" messages={{ dashboard }}>
+    <NextIntlClientProvider locale="en" messages={{ dashboard, common }}>
       <ProfileCard
         tag="Your space"
         title="Welcome back, Ada"
