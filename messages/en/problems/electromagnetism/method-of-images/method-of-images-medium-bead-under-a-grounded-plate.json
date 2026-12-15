@@ -1,0 +1,47 @@
+{
+  "statement": "A light foam bead of mass 0.050 g carries +5.0 nC. It is held below a large, horizontal, grounded metal plate. Treating the bead as a point charge, find its weight in millinewtons, and the distance below the plate, in cm, at which the plate's upward pull just balances that weight. Use g = 9.81 m/s². Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "What condition fixes the balance distance?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The force k·q²/d², with d the distance to the plate, equals the weight.",
+          "why": "The bead's partner is its image charge, a further d behind the plate's surface. The distance in Coulomb's law is 2d."
+        },
+        {
+          "id": "b",
+          "text": "The potential energy k·q²/(2d) equals the weight.",
+          "why": "An energy and a force cannot be equal; they have different units. Balance the forces."
+        },
+        {
+          "id": "c",
+          "text": "The image force k·q²/(2d)² equals the weight m·g, so d = √(k·q²/(4·m·g))."
+        },
+        {
+          "id": "d",
+          "text": "There is no balance distance: a grounded plate does not attract a charge.",
+          "why": "The plate draws opposite charge to the area above the bead, and that charge attracts it. The image charge describes exactly that pull."
+        }
+      ]
+    },
+    "W": {
+      "prompt": "Find the bead's weight, in millinewtons.",
+      "hint": "W = m·g with m = 5.0 × 10⁻⁵ kg.",
+      "commonMistakes": [
+        "used the mass in grams",
+        "gave the answer in newtons where millinewtons are asked for"
+      ]
+    },
+    "d": {
+      "prompt": "Find the distance below the plate where the upward pull equals the weight, in cm.",
+      "hint": "k·q²/(2d)² = m·g, so d = √(k·q² / (4·m·g)).",
+      "commonMistakes": [
+        "used d² instead of (2d)²",
+        "forgot the square root"
+      ]
+    }
+  },
+  "finalAnswerProse": "The bead weighs about 0.491 mN, and the plate's pull matches that about 1.07 cm below the plate. Any closer and the bead jumps up onto the plate.",
+  "walkthrough": "The bead's weight is m·g = 5.0 × 10⁻⁵ kg × 9.81 m/s² ≈ 4.91 × 10⁻⁴ N, or 0.491 mN.\n\nThe grounded plate's pull is the attraction to the bead's image, a charge −q at the mirror point above the plate's surface. At distance d below the plate, the bead and its image are 2d apart, so the pull is F = k·q²/(2d)², upward.\n\nSetting F = m·g and solving: (2d)² = k·q²/(m·g), so d = √(k·q²/(4·m·g)) = √(8.99 × 10⁹ × (5.0 × 10⁻⁹)² / (4 × 4.91 × 10⁻⁴)) ≈ √(1.15 × 10⁻⁴) ≈ 0.0107 m, about 1.07 cm.\n\nThe balance is unstable. A little farther away the pull weakens, as 1/d², and the bead falls; a little closer it strengthens and the bead flies up to the plate. That is the behaviour you see when you hold a charged balloon or rubbed comb near paper scraps: nothing happens, then suddenly they jump."
+}

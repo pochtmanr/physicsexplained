@@ -1,0 +1,7 @@
+{
+  "name": "Field with Spherical Symmetry",
+  "whatItSolves": "Gives the field at distance r from the centre of any spherically symmetric charge: E = Q_enc / (4π·ε₀·r²), where Q_enc is the charge inside radius r.",
+  "whenToUse": "Point charges, charged balls and spherical shells, metal spheres, the region inside a uniformly charged ball (where Q_enc grows as r³).",
+  "whenNotTo": "Charge that is not spread with spherical symmetry, such as a sphere with a charge placed off-centre next to it.",
+  "commonMistakes": "Using the total charge when the point is inside the ball. Measuring r from the surface instead of from the centre. Forgetting that charge on shells outside radius r adds nothing to the field at r."
+}

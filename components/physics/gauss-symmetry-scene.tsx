@@ -1,349 +1,203 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useTranslations } from "next-intl";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawChargeGlyph,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import {
+  fieldFromLineSymmetry,
+  fieldFromPlaneSymmetry,
+} from "@/lib/physics/gauss";
+import { K_COULOMB } from "@/lib/physics/constants";
+import { formatSi } from "@/lib/physics/format-si";
+
+/** Inline height cap; the drawing grows past it in full view. */
+const MAX_HEIGHT = 300;
+/** Point charge (C), line density (C/m), surface density (C/m²). */
+const Q = 1e-9;
+const LAMBDA = 1e-9;
+const SIGMA = 1e-9;
+/** Metres from the centre of each panel to its side edge. */
+const HALF = 1.1;
+/** Distances at which sample arrows are drawn, m. */
+const SAMPLES = [0.3, 0.6, 0.9];
+
+type Kind = "sphere" | "line" | "plane";
+const KINDS: readonly Kind[] = ["sphere", "line", "plane"];
+
+const fieldAt = (kind: Kind, d: number) =>
+  kind === "sphere" ? (K_COULOMB * Q) / (d * d) : kind === "line" ? fieldFromLineSymmetry(LAMBDA, d) : fieldFromPlaneSymmetry(SIGMA);
 
 /**
- * Three side-by-side panels showing the three classic Gauss-law symmetry
- * pictures: a charged ball wrapped in a Gaussian sphere, a charged line
- * wrapped in a Gaussian cylinder, and a charged sheet straddled by a
- * Gaussian pillbox. Each panel labels the resulting field magnitude.
- *
- * The Gaussian surface in each panel pulses gently in scale so the eye
- * sees it as a chosen mathematical surface, not part of the physics.
+ * FIG.03b — the three symmetries Gauss's law can solve in one line: a point
+ * (sphere), a long line (cylinder) and a flat sheet (pillbox). The arrows are
+ * drawn to scale within each panel, so their shrinking shows 1/r², 1/s and
+ * no fall-off at all. One slider sets the size of all three Gaussian surfaces.
  */
-
-const CYAN = "#6FB8C6";
-const MAGENTA = "#FF4FD8";
-
-type PanelKind = "spherical" | "cylindrical" | "planar";
-
-const PANELS: { kind: PanelKind; title: string; formula: string }[] = [
-  { kind: "spherical", title: "SPHERICAL", formula: "E = q / (4π ε₀ r²)" },
-  { kind: "cylindrical", title: "CYLINDRICAL", formula: "E = λ / (2π ε₀ s)" },
-  { kind: "planar", title: "PLANAR", formula: "E = σ / (2 ε₀)" },
-];
-
 export function GaussSymmetryScene() {
+  const t = useTranslations("scenes.gaussSymmetry");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [size, setSize] = useState({ width: 720, height: 280 });
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.42,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 200,
+    initialWidth: 720,
+    fullView: "fill",
+  });
+  const [distance, setDistance] = useState(0.5); // m
+
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const panelW = width / 3;
+  const titleH = u(24);
+  const pxPerM = Math.min((panelW / 2 - u(8)) / HALF, (height - titleH - u(10)) / 2 / HALF);
+  const centre = (i: number) => ({ x: panelW * (i + 0.5), y: titleH + (height - titleH) / 2 });
+
+  const { activeKey } = useSceneHover(canvasRef, (px) => {
+    const i = Math.min(2, Math.max(0, Math.floor(px / panelW)));
+    return KINDS[i];
+  });
 
   useEffect(() => {
-    const c = containerRef.current;
-    if (!c) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(Math.max(w * 0.42, 240), 320) });
-        }
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const on = (k: string) => activeKey === k;
+    const maxLen = 0.26 * pxPerM;
+
+    KINDS.forEach((kind, i) => {
+      const c = centre(i);
+      const focused = on(kind);
+      const dim = activeKey !== null && KINDS.includes(activeKey as Kind) && !focused;
+      const alpha = dim ? 0.4 : 1;
+
+      if (i > 0) {
+        ctx.strokeStyle = tokens.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(panelW * i, u(6));
+        ctx.lineTo(panelW * i, height - u(6));
+        ctx.stroke();
       }
-    });
-    ro.observe(c);
-    return () => ro.disconnect();
-  }, []);
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (t) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-      ctx.clearRect(0, 0, width, height);
-
-      const panelW = width / 3;
-      const pulse = 1 + 0.04 * Math.sin(t * 1.4);
-
-      PANELS.forEach((panel, i) => {
-        const x0 = i * panelW;
-        const cx = x0 + panelW / 2;
-        const cy = height / 2;
-
-        // Panel divider
-        if (i > 0) {
-          ctx.strokeStyle = colors.fg3;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(x0, height * 0.15);
-          ctx.lineTo(x0, height * 0.85);
-          ctx.stroke();
-        }
-
-        // Title
-        ctx.fillStyle = colors.fg2;
-        ctx.font = "10px monospace";
-        ctx.textAlign = "center";
-        ctx.fillText(panel.title, cx, 18);
-
-        // Formula at bottom
-        ctx.fillStyle = CYAN;
-        ctx.font = "12px monospace";
-        ctx.fillText(panel.formula, cx, height - 12);
-
-        // Draw geometry
-        if (panel.kind === "spherical") {
-          drawSpherical(ctx, cx, cy, panelW, height, pulse);
-        } else if (panel.kind === "cylindrical") {
-          drawCylindrical(ctx, cx, cy, panelW, height, pulse);
-        } else {
-          drawPlanar(ctx, cx, cy, panelW, height, pulse);
-        }
+      drawLabel(ctx, t(`panel.${kind}`), c.x, u(12), {
+        bounds, color: hexToRgba(tokens.textDim, alpha), font: tokens.fontLabel, align: "center", scale,
       });
-    },
+
+      const reference = fieldAt(kind, SAMPLES[0]);
+      const len = (d: number) => Math.max(u(5), (maxLen * fieldAt(kind, d)) / reference);
+      const arrowColor = hexToRgba(tokens.cyan, 0.8 * alpha);
+
+      // Source
+      if (kind === "sphere") {
+        for (let k = 0; k < 8; k++) {
+          const a = (k * Math.PI) / 4;
+          for (const d of SAMPLES) {
+            const x = c.x + Math.cos(a) * d * pxPerM;
+            const y = c.y - Math.sin(a) * d * pxPerM;
+            const l = len(d);
+            drawArrow(ctx, x, y, x + Math.cos(a) * l, y - Math.sin(a) * l, arrowColor, u(1.3), u(5));
+          }
+        }
+        drawChargeGlyph(ctx, tokens, c.x, c.y, u(8), 1, u(1.3));
+      } else {
+        for (const row of [-0.6, 0, 0.6]) {
+          for (const side of [-1, 1]) {
+            for (const d of SAMPLES) {
+              const x = c.x + side * d * pxPerM;
+              const y = c.y - row * pxPerM;
+              drawArrow(ctx, x, y, x + side * len(d), y, arrowColor, u(1.3), u(5));
+            }
+          }
+        }
+        ctx.strokeStyle = hexToRgba(tokens.red, alpha);
+        ctx.fillStyle = hexToRgba(tokens.red, 0.35 * alpha);
+        if (kind === "line") {
+          ctx.lineWidth = u(3);
+          ctx.beginPath();
+          ctx.moveTo(c.x, c.y - HALF * pxPerM);
+          ctx.lineTo(c.x, c.y + HALF * pxPerM);
+          ctx.stroke();
+        } else {
+          const w = u(8);
+          ctx.fillRect(c.x - w / 2, c.y - HALF * pxPerM, w, 2 * HALF * pxPerM);
+          ctx.lineWidth = u(1.3);
+          ctx.strokeRect(c.x - w / 2, c.y - HALF * pxPerM, w, 2 * HALF * pxPerM);
+        }
+      }
+
+      // Gaussian surface, sized by the slider
+      const surfOn = on(kind) || on("distance");
+      ctx.strokeStyle = hexToRgba(tokens.amber, (surfOn ? 1 : 0.75) * alpha);
+      ctx.lineWidth = surfOn ? u(2.2) : u(1.5);
+      ctx.setLineDash([u(5), u(4)]);
+      const d = distance * pxPerM;
+      if (kind === "sphere") {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, d, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        const h = kind === "line" ? 0.8 * pxPerM : 0.35 * pxPerM;
+        ctx.strokeRect(c.x - d, c.y - h, 2 * d, 2 * h);
+      }
+      ctx.setLineDash([]);
+      if (on(kind)) drawFocusRing(ctx, c.x, c.y, u(12), tokens.cyan, scale);
+    });
   });
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={KINDS.map((kind) => ({
+              label: t(`readout.${kind}`),
+              value: formatSi(fieldAt(kind, distance), "N/C"),
+              guideKey: kind,
+            }))}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label="r"
+            ariaLabel={t("distance")}
+            guideKey="distance"
+            value={distance}
+            min={0.2}
+            max={1}
+            step={0.05}
+            onChange={setDistance}
+            display={`${distance.toFixed(2)} m`}
+          />
+        </SceneControlGroup>
+      </div>
     </div>
   );
-}
-
-function drawSpherical(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  pw: number,
-  ph: number,
-  pulse: number,
-) {
-  const ballR = Math.min(pw, ph) * 0.09;
-  const surfR = ballR * 2.6 * pulse;
-
-  // Charged ball with glow
-  ctx.shadowColor = "rgba(255, 79, 216, 0.7)";
-  ctx.shadowBlur = 16;
-  ctx.fillStyle = MAGENTA;
-  ctx.beginPath();
-  ctx.arc(cx, cy, ballR, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  // Radial field arrows
-  const N = 12;
-  ctx.strokeStyle = "rgba(111, 184, 198, 0.45)";
-  ctx.lineWidth = 1;
-  for (let i = 0; i < N; i++) {
-    const a = (i / N) * Math.PI * 2;
-    const dx = Math.cos(a);
-    const dy = Math.sin(a);
-    const x1 = cx + dx * (surfR + 4);
-    const y1 = cy + dy * (surfR + 4);
-    const x2 = cx + dx * (surfR + 22);
-    const y2 = cy + dy * (surfR + 22);
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-    drawArrowhead(ctx, x2, y2, a, "rgba(111, 184, 198, 0.6)");
-  }
-
-  // Gaussian sphere
-  ctx.strokeStyle = CYAN;
-  ctx.lineWidth = 1.5;
-  ctx.setLineDash([5, 4]);
-  ctx.beginPath();
-  ctx.arc(cx, cy, surfR, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // r label
-  ctx.fillStyle = CYAN;
-  ctx.font = "10px monospace";
-  ctx.textAlign = "left";
-  ctx.fillText("r", cx + surfR / 2, cy - 4);
-  ctx.beginPath();
-  ctx.moveTo(cx, cy);
-  ctx.lineTo(cx + surfR, cy);
-  ctx.strokeStyle = "rgba(111, 184, 198, 0.4)";
-  ctx.lineWidth = 1;
-  ctx.stroke();
-}
-
-function drawCylindrical(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  pw: number,
-  ph: number,
-  pulse: number,
-) {
-  const lineHalfH = ph * 0.32;
-  const surfHx = pw * 0.13 * pulse;
-  const surfHy = lineHalfH * 0.92;
-
-  // Charged line (vertical)
-  ctx.shadowColor = "rgba(255, 79, 216, 0.7)";
-  ctx.shadowBlur = 12;
-  ctx.strokeStyle = MAGENTA;
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.moveTo(cx, cy - lineHalfH);
-  ctx.lineTo(cx, cy + lineHalfH);
-  ctx.stroke();
-  ctx.shadowBlur = 0;
-
-  // λ label
-  ctx.fillStyle = MAGENTA;
-  ctx.font = "11px monospace";
-  ctx.textAlign = "left";
-  ctx.fillText("λ", cx + 5, cy - lineHalfH + 12);
-
-  // Radial field arrows perpendicular to the line
-  ctx.strokeStyle = "rgba(111, 184, 198, 0.45)";
-  ctx.lineWidth = 1;
-  for (const sign of [-1, 1] as const) {
-    for (let yOff = -lineHalfH * 0.6; yOff <= lineHalfH * 0.6; yOff += 22) {
-      const x1 = cx + sign * (surfHx + 4);
-      const y1 = cy + yOff;
-      const x2 = cx + sign * (surfHx + 24);
-      const y2 = cy + yOff;
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-      drawArrowhead(
-        ctx,
-        x2,
-        y2,
-        sign > 0 ? 0 : Math.PI,
-        "rgba(111, 184, 198, 0.6)",
-      );
-    }
-  }
-
-  // Gaussian cylinder (rendered as a tall rectangle with elliptic top/bottom caps)
-  ctx.strokeStyle = CYAN;
-  ctx.lineWidth = 1.5;
-  ctx.setLineDash([5, 4]);
-  // Side rails
-  ctx.beginPath();
-  ctx.moveTo(cx - surfHx, cy - surfHy);
-  ctx.lineTo(cx - surfHx, cy + surfHy);
-  ctx.moveTo(cx + surfHx, cy - surfHy);
-  ctx.lineTo(cx + surfHx, cy + surfHy);
-  ctx.stroke();
-  // End caps as ellipses (perspective hint)
-  for (const sign of [-1, 1] as const) {
-    ctx.beginPath();
-    ctx.ellipse(cx, cy + sign * surfHy, surfHx, surfHx * 0.28, 0, 0, Math.PI * 2);
-    ctx.stroke();
-  }
-  ctx.setLineDash([]);
-
-  // s label
-  ctx.fillStyle = CYAN;
-  ctx.font = "10px monospace";
-  ctx.textAlign = "left";
-  ctx.fillText("s", cx + surfHx / 2 + 2, cy - 4);
-  ctx.beginPath();
-  ctx.moveTo(cx, cy);
-  ctx.lineTo(cx + surfHx, cy);
-  ctx.strokeStyle = "rgba(111, 184, 198, 0.4)";
-  ctx.lineWidth = 1;
-  ctx.stroke();
-}
-
-function drawPlanar(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  pw: number,
-  ph: number,
-  pulse: number,
-) {
-  const sheetHalfW = pw * 0.36;
-  const pillHx = pw * 0.13;
-  const pillHy = ph * 0.16 * pulse;
-
-  // Charged sheet (horizontal line with hatching)
-  ctx.strokeStyle = MAGENTA;
-  ctx.lineWidth = 2.5;
-  ctx.shadowColor = "rgba(255, 79, 216, 0.6)";
-  ctx.shadowBlur = 10;
-  ctx.beginPath();
-  ctx.moveTo(cx - sheetHalfW, cy);
-  ctx.lineTo(cx + sheetHalfW, cy);
-  ctx.stroke();
-  ctx.shadowBlur = 0;
-
-  // Hatching to suggest a sheet
-  ctx.strokeStyle = "rgba(255, 79, 216, 0.45)";
-  ctx.lineWidth = 1;
-  for (let x = -sheetHalfW; x <= sheetHalfW; x += 8) {
-    ctx.beginPath();
-    ctx.moveTo(cx + x, cy);
-    ctx.lineTo(cx + x + 5, cy + 6);
-    ctx.stroke();
-  }
-
-  // σ label
-  ctx.fillStyle = MAGENTA;
-  ctx.font = "11px monospace";
-  ctx.textAlign = "left";
-  ctx.fillText("σ", cx + sheetHalfW + 3, cy + 4);
-
-  // Field arrows up and down
-  ctx.strokeStyle = "rgba(111, 184, 198, 0.45)";
-  ctx.lineWidth = 1;
-  for (let xOff = -sheetHalfW * 0.7; xOff <= sheetHalfW * 0.7; xOff += 26) {
-    // Up
-    ctx.beginPath();
-    ctx.moveTo(cx + xOff, cy - 6);
-    ctx.lineTo(cx + xOff, cy - 30);
-    ctx.stroke();
-    drawArrowhead(ctx, cx + xOff, cy - 30, -Math.PI / 2, "rgba(111, 184, 198, 0.6)");
-    // Down
-    ctx.beginPath();
-    ctx.moveTo(cx + xOff, cy + 6);
-    ctx.lineTo(cx + xOff, cy + 30);
-    ctx.stroke();
-    drawArrowhead(ctx, cx + xOff, cy + 30, Math.PI / 2, "rgba(111, 184, 198, 0.6)");
-  }
-
-  // Gaussian pillbox (rectangle straddling the sheet)
-  ctx.strokeStyle = CYAN;
-  ctx.lineWidth = 1.5;
-  ctx.setLineDash([5, 4]);
-  ctx.strokeRect(cx - pillHx, cy - pillHy, pillHx * 2, pillHy * 2);
-  ctx.setLineDash([]);
-}
-
-function drawArrowhead(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  angle: number,
-  fill: string,
-) {
-  const head = 4;
-  ctx.fillStyle = fill;
-  ctx.beginPath();
-  ctx.moveTo(x, y);
-  ctx.lineTo(
-    x - head * Math.cos(angle - Math.PI / 6),
-    y - head * Math.sin(angle - Math.PI / 6),
-  );
-  ctx.lineTo(
-    x - head * Math.cos(angle + Math.PI / 6),
-    y - head * Math.sin(angle + Math.PI / 6),
-  );
-  ctx.closePath();
-  ctx.fill();
 }

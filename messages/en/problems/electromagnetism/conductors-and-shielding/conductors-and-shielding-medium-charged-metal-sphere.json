@@ -1,0 +1,47 @@
+{
+  "statement": "A metal sphere of radius 0.10 m carries a charge of +30 nC. Find the surface charge density in µC/m² and the field just outside the surface. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "Where is the charge, and how do you find the field at the surface?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The charge fills the sphere evenly, so use the charge inside the Gaussian sphere.",
+          "why": "In a conductor the free charges push each other apart until none is left inside. All of it ends up on the surface."
+        },
+        {
+          "id": "b",
+          "text": "All the charge spreads evenly over the surface, so σ = Q/(4π·R²). Just outside, E = σ/ε₀."
+        },
+        {
+          "id": "c",
+          "text": "The charge collects at the top of the sphere, so the field depends on where you look.",
+          "why": "A sphere has no special points. By symmetry the charge spreads evenly over the whole surface."
+        },
+        {
+          "id": "d",
+          "text": "The charge is on the surface, so the field just outside is σ/(2ε₀).",
+          "why": "σ/(2ε₀) is a free sheet's field. The field inside the metal is zero, so all the flux goes outward: σ/ε₀."
+        }
+      ]
+    },
+    "sigma": {
+      "prompt": "Find the surface charge density, in µC/m².",
+      "hint": "σ = Q / (4π·R²), with Q = 30 × 10⁻⁹ C.",
+      "commonMistakes": [
+        "divided by the volume instead of the area",
+        "used 2π·R² or π·R²"
+      ]
+    },
+    "E": {
+      "prompt": "Find the size of the field just outside the surface.",
+      "hint": "E = σ / ε₀. Check: it should match Q / (4π·ε₀·R²).",
+      "commonMistakes": [
+        "used σ/(2ε₀)",
+        "left σ in µC/m²"
+      ]
+    }
+  },
+  "finalAnswerProse": "The charge spreads over the surface at about 0.239 µC/m², and the field just outside is about 2.70 × 10⁴ N/C, pointing outward.",
+  "walkthrough": "Extra charge on a conductor repels itself out to the surface, and on a sphere symmetry spreads it evenly. The surface area is 4π·R² = 4π × 0.010 ≈ 0.126 m², so σ = 30 × 10⁻⁹ / 0.126 ≈ 2.39 × 10⁻⁷ C/m², or 0.239 µC/m².\n\nJust outside a conductor, E = σ/ε₀ = 2.39 × 10⁻⁷ / 8.85 × 10⁻¹² ≈ 2.70 × 10⁴ N/C.\n\nThe same answer comes from treating the sphere as a point charge at its centre: E = Q/(4π·ε₀·R²). Substitute σ = Q/(4π·R²) into σ/ε₀ and you get exactly that. The two descriptions of the field at the surface, one local and one global, agree.\n\nInside the metal the field is zero, and inside a hollow sphere it is zero too. Every charge sits on the outside, as far apart as the shape allows."
+}

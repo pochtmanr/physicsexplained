@@ -1,0 +1,55 @@
+{
+  "statement": "An air capacitor has plates of area A = 0.10 m² a distance d = 1.0 mm apart, charged to V = 200 V. Find the field in the gap, the energy density of that field, and, as a formula in ε₀, V, A and d, the total energy stored in the field in the gap. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "How do you count the energy stored in the field?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Multiply the energy density ½·ε₀·E² by the area of the plates.",
+          "why": "Energy density is energy per cubic metre. You need the volume of the field, A·d, not the area."
+        },
+        {
+          "id": "b",
+          "text": "The energy sits in the charges on the plates, not in the field, so the field cannot give it.",
+          "why": "Energy can be counted in the field: integrating ½·ε₀·E² over the gap gives exactly the same ½·C·V²."
+        },
+        {
+          "id": "c",
+          "text": "The field in the gap is uniform, E = V/d, so its energy density u = ½·ε₀·E² is the same everywhere. Multiply by the gap's volume, A·d."
+        },
+        {
+          "id": "d",
+          "text": "Use u = ε₀·E² times the volume.",
+          "why": "The energy density is ½·ε₀·E². Without the ½ you would get twice the energy the capacitor actually holds."
+        }
+      ]
+    },
+    "E": {
+      "prompt": "Find the field in the gap.",
+      "hint": "E = V / d, with d = 0.0010 m.",
+      "commonMistakes": [
+        "used d in millimetres",
+        "multiplied V by d"
+      ]
+    },
+    "u": {
+      "prompt": "Find the energy density of the field in the gap.",
+      "hint": "u = ½·ε₀·E².",
+      "commonMistakes": [
+        "forgot to square E",
+        "left out the ½"
+      ]
+    },
+    "U": {
+      "prompt": "Write the total energy in the gap as a formula in ε₀, V, A and d.",
+      "hint": "Energy = density × volume = ½·ε₀·(V/d)²·(A·d).",
+      "commonMistakes": [
+        "multiplied by the area alone",
+        "wrote V·d instead of V/d for the field"
+      ]
+    }
+  },
+  "finalAnswerProse": "The field is 2.0 × 10⁵ V/m and its energy density is about 0.177 J/m³. The total energy in the gap is U = ½·ε₀·(V/d)²·A·d ≈ 1.77 × 10⁻⁵ J (17.7 µJ), exactly ½·C·V² with C = ε₀·A/d.",
+  "walkthrough": "Between large plates close together the field is uniform: E = V/d = 200 / 0.0010 = 2.0 × 10⁵ V/m.\n\nThe field holds energy: u = ½·ε₀·E² per cubic metre. Here u = 0.5 × 8.85 × 10⁻¹² × (2.0 × 10⁵)² ≈ 0.177 J/m³. That seems small, but it is a strong field by everyday standards, about one fifteenth of the field that makes air spark.\n\nThe field fills a box of volume A·d = 0.10 × 0.0010 = 1.0 × 10⁻⁴ m³, with the same density everywhere, so U = ½·ε₀·(V/d)²·A·d ≈ 1.77 × 10⁻⁵ J.\n\nNow simplify the formula: ½·ε₀·(V²/d²)·A·d = ½·(ε₀·A/d)·V² = ½·C·V². The circuit answer and the field answer are the same number. One counts the work done moving charge onto the plates; the other counts the energy spread through the empty gap. The field view is the deeper one: it is the same ½·ε₀·E² that a light wave carries across empty space, with no plates anywhere."
+}

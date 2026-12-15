@@ -12,7 +12,12 @@ import { ChargeSuperpositionScene } from "@/components/physics/charge-superposit
   { type: "physicist", label: "Charles Coulomb", href: "/physicists/charles-augustin-de-coulomb" },
   { type: "physicist", label: "Benjamin Franklin", href: "/physicists/benjamin-franklin" },
   { type: "term", label: "Electric charge", href: "/dictionary/electric-charge" },
+  { type: "physicist", label: "Henry Cavendish", href: "/physicists/henry-cavendish" },
   { type: "term", label: "Coulomb (unit)", href: "/dictionary/coulomb-unit" },
+  { type: "term", label: "Inverse-square law", href: "/dictionary/inverse-square-law" },
+  { type: "term", label: "Superposition principle", href: "/dictionary/superposition-principle" },
+  { type: "term", label: "Permittivity", href: "/dictionary/permittivity" },
+  { type: "term", label: "Electric field", href: "/dictionary/electric-field" },
 ]}>
 
 
@@ -40,13 +45,15 @@ Charge has a sign. The next question is quantitative: how strong is the push or 
 
 <PhysicistLink slug="charles-augustin-de-coulomb">Charles-Augustin de Coulomb</PhysicistLink>, a French military engineer, answered it in 1785. He built a *torsion balance* — a thin silver wire suspending a horizontal rod with a small charged ball at one end — and measured how much the wire twisted when a second charged ball was brought near. The twist gave him the force directly. Vary the charges, vary the distance, read off the law.
 
-What Coulomb found looks exactly like Newton's gravity, with two changes.
+He was not quite the first. <PhysicistLink slug="henry-cavendish">Henry Cavendish</PhysicistLink> had found the same law around 1773, with a cleverer experiment — two nested metal shells, and no charge at all on the inner one — and told nobody. His notes surfaced only in 1879, when <PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink> edited them. The law kept Coulomb's name.
+
+What Coulomb found looks exactly like <PhysicistLink slug="isaac-newton">Newton</PhysicistLink>'s gravity, with two changes.
 
 <EquationBlock id="EQ.01">
   <span className="font-mono text-lg">F = k · q₁ · q₂ / r²</span>
 </EquationBlock>
 
-The force between two point charges is proportional to the product of the charges and inversely proportional to the square of the distance between them. Double the distance, quarter the force. Halve it, quadruple the force. The exponent is two — Coulomb pinned it to within a few percent, and modern experiments show it differs from two by less than a few parts in 10¹⁶.
+The force between two point charges is proportional to the product of the charges and <Term slug="inverse-square-law">inversely proportional to the square of the distance</Term> between them. Double the distance, quarter the force. Halve it, quadruple the force. The exponent is two — Coulomb pinned it to within a few percent, and modern experiments show it differs from two by less than a few parts in 10¹⁶.
 
 Two changes from gravity. First, charges can be *negative*, so the force can flip sign — like charges repel, opposite charges attract. Second, the constant `k` is enormous. The electric pull between the proton and the electron in a hydrogen atom is about 10³⁹ times stronger than their gravitational attraction. Gravity is by far the weakest of the known forces; we notice it only because it never cancels, while charge cancels almost perfectly.
 
@@ -54,7 +61,7 @@ Two changes from gravity. First, charges can be *negative*, so the force can fli
   <TwoChargeForceScene />
 </SceneCard>
 
-Slide the charges through their signs and watch the arrows flip: outward for like signs, inward for unlike ones, always equal in size, as Newton's third law demands. Pull the charges apart and the force collapses; push them together and it grows fast. Change only `r` and watch the last readout, `|F|·r²`: it does not move. That is what inverse-square means. At the sliders' extreme, 3 µC each at 10 cm, the force is about 8 N, close to the weight of a litre of water, from a speck of charge you could not see.
+Slide the charges through their signs and watch the arrows flip: outward for like signs, inward for unlike ones, always equal in size, as <Term slug="newtons-laws-of-motion">Newton's third law</Term> demands. Pull the charges apart and the force collapses; push them together and it grows fast. Change only `r` and watch the last readout, `|F|·r²`: it does not move. That is what inverse-square means. At the sliders' extreme, 3 µC each at 10 cm, the force is about 8 N, close to the weight of a litre of water, from a speck of charge you could not see.
 
 </Section>
 
@@ -62,13 +69,13 @@ Slide the charges through their signs and watch the arrows flip: outward for lik
 
 A single pair of charges is the easy case. The world is full of charges. What happens when a third one enters the picture?
 
-The answer is the most useful single fact in electromagnetism: forces add. Each pair contributes its own Coulomb force, computed as if the others were not there, and you sum the vectors. Nothing screens, nothing interferes. The force on a test charge from many sources is the sum of the forces it would feel from each source on its own.
+The answer is the most useful single fact in electromagnetism: forces add. Each pair contributes its own Coulomb force, computed as if the others were not there, and you sum the <Term slug="vector">vectors</Term>. Nothing screens, nothing interferes. The force on a test charge from many sources is the sum of the forces it would feel from each source on its own.
 
 <EquationBlock id="EQ.02">
   <span className="font-mono text-lg">F_total = F₁ + F₂ + F₃ + … = Σᵢ Fᵢ</span>
 </EquationBlock>
 
-This is **superposition**, and it is what physicists mean when they call electrostatics *linear*. Scale the input, scale the output; double the source charges, double the force; add two configurations, add their forces. The whole mathematics that follows — fields, potentials, capacitors, Maxwell's equations — is built on the floor superposition gives us.
+This is <Term slug="superposition-principle">superposition</Term>, and it is what physicists mean when they call electrostatics *linear*. Scale the input, scale the output; double the source charges, double the force; add two configurations, add their forces. The whole mathematics that follows — fields, potentials, capacitors, <Term slug="maxwell-equations-term">Maxwell's equations</Term> — is built on the floor superposition gives us.
 
 It is not a logical necessity. It happens to be true for electric forces in vacuum. The strong nuclear force does not superpose simply; even electromagnetism in some materials gets subtle. But the bare Coulomb force between point charges sums cleanly, and that fact is why an undergraduate can solve real problems by hand.
 
@@ -90,7 +97,7 @@ The dipole is interesting because, from far away, it looks neutral. Add up the t
   <DipoleFieldScene />
 </SceneCard>
 
-The arrows show the direction of the force a small positive test charge would feel at each grid point. They stream out of the positive charge and arc round into the negative one. That pattern is the *dipole field*, and we will meet it again in the next topic, when we trade "force on a test charge" for the cleaner concept of a field. Drag the amber probe outward along any straight line from the centre: once it is a few separations away, the readout `|F|·r³` settles to a constant. That is the 1/r³ law.
+The arrows show the direction of the force a small positive test charge would feel at each grid point. They stream out of the positive charge and arc round into the negative one. That pattern is the *dipole field*, and we will meet it again in the next topic, when we trade "force on a test charge" for the cleaner concept of an <Term slug="electric-field">electric field</Term>. Drag the amber probe outward along any straight line from the centre: once it is a few separations away, the readout `|F|·r³` settles to a constant. That is the 1/r³ law.
 
 Dipoles matter because matter is mostly made of them. A water molecule has its oxygen end slightly negative and its hydrogen ends slightly positive. That tiny separation is why water dissolves salt, why ice floats, and why your microwave heats your coffee. Coulomb's law, applied to a dipole, is half of chemistry.
 
@@ -112,7 +119,7 @@ That huge number is why a microcoulomb feels like anything at all. Since 2019 th
   <span className="font-mono text-lg">k = 1 / (4π ε₀)</span>
 </EquationBlock>
 
-where `ε₀ ≈ 8.854 × 10⁻¹² F/m` is the **permittivity of free space**. The 4π looks ugly until you meet Gauss's law, two topics from now, where the 4π *cancels* a 4π that comes from integrating over the surface of a sphere. SI was set up to make Gauss's law clean at the cost of making Coulomb's law slightly cluttered. It was the right trade.
+where `ε₀ ≈ 8.854 × 10⁻¹² F/m` is the <Term slug="permittivity">permittivity</Term> of free space. The 4π looks ugly until you meet <PhysicistLink slug="carl-friedrich-gauss">Gauss</PhysicistLink>'s law, two topics from now, where the 4π *cancels* a 4π that comes from integrating over the surface of a sphere. SI was set up to make Gauss's law clean at the cost of making Coulomb's law slightly cluttered. It was the right trade.
 
 </Section>
 

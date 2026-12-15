@@ -1,0 +1,47 @@
+{
+  "statement": "Under a thundercloud the field near the ground can reach 2.0 × 10⁴ V/m, pointing straight down. A car is parked beneath it. Treat the car's 3.0 m² metal roof as flat, with that field just above it. Find the surface charge density induced on the roof in µC/m², and the total charge on the roof in µC. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "How does the roof respond to the field?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It does not: the field passes through the metal, which is why the tyres are needed to protect you.",
+          "why": "A metal body does not let a static field through. Charges in it move until the field inside is zero. The tyres play no part."
+        },
+        {
+          "id": "b",
+          "text": "Charge flows onto the roof until it carries the cloud's charge.",
+          "why": "The roof only rearranges its own free charges (and those from the ground); it does not collect the cloud's charge. The amount is set by the field at the surface."
+        },
+        {
+          "id": "c",
+          "text": "Free charges move to the surface until the field inside is zero. The field just outside a conductor is σ/ε₀, so the roof carries σ = ε₀·E."
+        },
+        {
+          "id": "d",
+          "text": "The roof carries σ = 2ε₀·E, like a free sheet making the field.",
+          "why": "A free sheet's field is σ/(2ε₀) on each side. At a conductor the field is all on the outside, σ/ε₀, so σ = ε₀·E."
+        }
+      ]
+    },
+    "sigma": {
+      "prompt": "Find the size of the surface charge density on the roof, in µC/m².",
+      "hint": "σ = ε₀·E.",
+      "commonMistakes": [
+        "used 2ε₀·E",
+        "gave the answer in C/m² where µC/m² is asked for"
+      ]
+    },
+    "Q": {
+      "prompt": "Find the total charge induced on the roof, in µC.",
+      "hint": "Q = σ·A.",
+      "commonMistakes": [
+        "used the area of the whole car",
+        "divided by the area instead of multiplying"
+      ]
+    }
+  },
+  "finalAnswerProse": "The roof carries about 0.177 µC/m², about 0.53 µC in all. The field points down onto the roof, so this charge is negative. Inside the car the field stays at zero.",
+  "walkthrough": "The car body is a metal shell, a conductor. When the storm's field arrives, free electrons move through the metal, in about 10⁻¹⁹ s, until their own field cancels the outside field everywhere inside the metal. The field inside the cabin is cancelled too: the car is a Faraday cage.\n\nThe charge that does the cancelling sits on the outer surface. Just outside a conductor the field is σ/ε₀ and points straight out of or into the surface. Here the field points down into the roof, so σ is negative, with size σ = ε₀·E = 8.85 × 10⁻¹² × 2.0 × 10⁴ ≈ 1.77 × 10⁻⁷ C/m², or 0.177 µC/m².\n\nOver 3.0 m² of roof that is Q = σ·A ≈ 5.3 × 10⁻⁷ C, about 0.53 µC. That is a tiny charge, a few trillion electrons, which is the point: a conductor needs very little charge to cancel a strong field.\n\nIn a real car the field is not quite uniform. It is stronger at the edges and corners, where charge piles up more densely. But the conclusion inside the car is the same: zero field, whatever the storm does. The rubber tyres have nothing to do with it."
+}

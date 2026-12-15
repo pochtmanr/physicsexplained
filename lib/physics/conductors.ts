@@ -12,9 +12,11 @@ import { EPSILON_0 } from "./constants";
  * flux comes out of the outside face, and the magnitude doubles. The field
  * is perpendicular to the surface (E_tangential = 0 on a conductor in
  * equilibrium — otherwise free charges along the surface would drift).
+ * `eps0` defaults to the CODATA value; problems pass the rounded value they
+ * quote, as does induceChargeOnPlane below.
  */
-export function surfaceFieldFromSigma(sigma: number): number {
-  return sigma / EPSILON_0;
+export function surfaceFieldFromSigma(sigma: number, eps0: number = EPSILON_0): number {
+  return sigma / eps0;
 }
 
 /**
@@ -41,6 +43,7 @@ export function surfaceFieldFromSigma(sigma: number): number {
 export function induceChargeOnPlane(
   externalField: number,
   area: number,
+  eps0: number = EPSILON_0,
 ): number {
-  return EPSILON_0 * externalField * area;
+  return eps0 * externalField * area;
 }

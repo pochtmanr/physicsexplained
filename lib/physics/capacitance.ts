@@ -9,14 +9,16 @@ import { EPSILON_0 } from "./constants";
  * with a dielectric of relative permittivity `kappa` filling the gap. With
  * vacuum (κ = 1), this reduces to the geometric form C = ε₀ A / d.
  *
- * The result is in farads (F = C/V = A·s/V).
+ * The result is in farads (F = C/V = A·s/V). `eps0` defaults to the CODATA
+ * value; problems pass the rounded value they quote.
  */
 export function parallelPlateCapacitance(
   A: number,
   d: number,
   kappa: number = 1,
+  eps0: number = EPSILON_0,
 ): number {
-  return (EPSILON_0 * kappa * A) / d;
+  return (eps0 * kappa * A) / d;
 }
 
 /**
@@ -41,6 +43,6 @@ export function energyStored(C: number, V: number): number {
  * and you get the total energy stored in that region. For a parallel-plate
  * capacitor, ∫u dV recovers ½ C V² exactly.
  */
-export function energyDensity(E: number, kappa: number = 1): number {
-  return 0.5 * EPSILON_0 * kappa * E * E;
+export function energyDensity(E: number, kappa: number = 1, eps0: number = EPSILON_0): number {
+  return 0.5 * eps0 * kappa * E * E;
 }

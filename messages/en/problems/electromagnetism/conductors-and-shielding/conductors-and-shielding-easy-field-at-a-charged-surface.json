@@ -1,0 +1,39 @@
+{
+  "statement": "A charged metal plate, in equilibrium, carries 2.0 µC/m² on its outer surface. Find the size of the electric field just outside that surface. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "Which expression gives the field just outside the metal?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "E = σ/ε₀: a pillbox through the surface has no field on its inside face, so all the flux leaves through the outside face."
+        },
+        {
+          "id": "b",
+          "text": "E = σ/(2ε₀), the field of a charged sheet.",
+          "why": "That is for a free-standing sheet, whose flux leaves through both sides. Inside a conductor the field is zero, so all the flux leaves on the outside."
+        },
+        {
+          "id": "c",
+          "text": "E = 0, because the field inside a conductor is zero.",
+          "why": "Zero inside the metal, yes. Just outside, the surface charge makes a field."
+        },
+        {
+          "id": "d",
+          "text": "E = k·σ/r², treating the surface charge as a point charge.",
+          "why": "σ is charge per area, not a charge, and there is no single distance r to a flat surface. Gauss's law with a pillbox gives the field directly."
+        }
+      ]
+    },
+    "E": {
+      "prompt": "Find the size of the field just outside the surface.",
+      "hint": "E = σ / ε₀, with σ = 2.0 × 10⁻⁶ C/m².",
+      "commonMistakes": [
+        "used σ/(2ε₀)",
+        "left σ in µC/m²"
+      ]
+    }
+  },
+  "finalAnswerProse": "The field just outside the surface is about 2.26 × 10⁵ N/C, pointing straight out of the metal.",
+  "walkthrough": "In equilibrium the field inside a conductor is zero; if it were not, the free charges would move until it was. Any extra charge sits on the surface.\n\nDraw a small pillbox through the surface, one flat face inside the metal and one just outside. The inside face catches no flux, because there is no field there. The field just outside points straight out of the surface; a sideways part would push charges along the surface, and in equilibrium nothing moves. So all the flux leaves through the outer face: E·A = σ·A/ε₀, and E = σ/ε₀.\n\nWith σ = 2.0 × 10⁻⁶ C/m²: E = 2.0 × 10⁻⁶ / 8.85 × 10⁻¹² ≈ 2.26 × 10⁵ N/C.\n\nThis is twice the field of a free sheet with the same σ, which sends half its flux each way. The metal sends it all out one side."
+}

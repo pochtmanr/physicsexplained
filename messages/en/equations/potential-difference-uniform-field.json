@@ -1,0 +1,7 @@
+{
+  "name": "Potential Difference in a Uniform Field",
+  "whatItSolves": "Gives the voltage across a distance d measured along a uniform field E, such as the gap between parallel plates. Read the other way, the field is the voltage divided by the gap.",
+  "whenToUse": "Parallel-plate capacitors, Millikan's oil-drop experiment, the region between deflection plates, and any small region where the field is nearly constant.",
+  "whenNotTo": "Fields that change with position, such as near a point charge; there you need V = k·q/r or an integral of E along the path.",
+  "commonMistakes": "Using the distance across the field rather than along it. Leaving d in millimetres. Forgetting that the potential falls in the direction the field points."
+}

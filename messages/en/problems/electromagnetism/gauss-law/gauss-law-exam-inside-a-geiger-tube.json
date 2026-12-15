@@ -1,0 +1,63 @@
+{
+  "statement": "A Geiger counter is a metal tube of inner radius 1.0 cm with a thin wire of radius 0.050 mm along its axis. The wire carries +2.0 nC per metre and the tube wall carries the opposite charge. Find the charge on a 0.10 m length of wire, the field at the wire's surface, the field just inside the tube wall, and how many times stronger the field is at the wire than at the wall. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "What sets the field at a radius r between the wire and the wall?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The charge on both the wire and the wall, since both are part of the tube.",
+          "why": "The wall's charge sits outside any Gaussian cylinder drawn between the wire and the wall, so it adds nothing to the field there."
+        },
+        {
+          "id": "b",
+          "text": "Only the charge on the wire: a Gaussian cylinder of radius r encloses λ per metre, so E = λ / (2π·ε₀·r)."
+        },
+        {
+          "id": "c",
+          "text": "The field is the same everywhere inside, as between flat plates.",
+          "why": "Flat plates give a uniform field. Around a wire the same flux spreads over a larger cylinder as r grows, so the field weakens as 1/r."
+        },
+        {
+          "id": "d",
+          "text": "The field is zero inside, because the metal tube is a Faraday cage.",
+          "why": "A metal shell shields its inside from charges outside it. The wire is inside the tube, so its field is not cancelled there."
+        }
+      ]
+    },
+    "Q_enc": {
+      "prompt": "Find the charge on 0.10 m of wire, in nanocoulombs.",
+      "hint": "Q = λ·L.",
+      "commonMistakes": [
+        "used 1 m of wire",
+        "multiplied by the radius instead of the length"
+      ]
+    },
+    "E_a": {
+      "prompt": "Find the size of the field at the surface of the wire.",
+      "hint": "E = λ / (2π·ε₀·a), with a = 0.050 mm = 5.0 × 10⁻⁵ m.",
+      "commonMistakes": [
+        "used 0.050 m for the radius",
+        "used r² instead of r"
+      ]
+    },
+    "E_b": {
+      "prompt": "Find the size of the field just inside the tube wall.",
+      "hint": "The same formula, with b = 1.0 cm = 0.010 m.",
+      "commonMistakes": [
+        "included the wall's charge",
+        "used the diameter instead of the radius"
+      ]
+    },
+    "ratio": {
+      "prompt": "How many times stronger is the field at the wire than at the wall?",
+      "hint": "The field goes as 1/r, so the ratio is b/a. Put both radii in the same units first.",
+      "commonMistakes": [
+        "compared 1.0 with 0.050 without converting units",
+        "used (b/a)², as for a point charge"
+      ]
+    }
+  },
+  "finalAnswerProse": "A 0.10 m length of wire carries 0.20 nC. The field is about 7.19 × 10⁵ N/C at the wire's surface and about 3.60 × 10³ N/C at the wall: 200 times stronger at the wire.",
+  "walkthrough": "The tube is long and round, so the field between the wire and the wall points straight out from the wire and depends only on the distance r. A Gaussian cylinder of radius r and length L, between the wire and the wall, encloses the wire's charge λ·L and nothing else; the wall's charge is outside it. All the flux goes through the curved side, so E·2π·r·L = λ·L/ε₀ and E = λ/(2π·ε₀·r).\n\nA 0.10 m length of wire carries 2.0 nC/m × 0.10 m = 0.20 nC.\n\nAt the wire's surface, r = 5.0 × 10⁻⁵ m: E = 2.0 × 10⁻⁹ / (2π × 8.85 × 10⁻¹² × 5.0 × 10⁻⁵) ≈ 7.19 × 10⁵ N/C. At the wall, r = 0.010 m: E ≈ 3.60 × 10³ N/C. The ratio is b/a = 0.010 / 5.0 × 10⁻⁵ = 200.\n\nOutside the tube, a Gaussian cylinder encloses the wire's +λ and the wall's −λ, which add to zero, so there is no field outside.\n\nThis is why a Geiger tube uses a thin wire. An ionising particle frees a few electrons in the gas; they drift toward the wire, and only in the strong field close to it do they gain enough energy between collisions to knock loose more electrons. That avalanche, a few wire radii from the wire, is the click you hear."
+}

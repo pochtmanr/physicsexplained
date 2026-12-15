@@ -12,7 +12,11 @@ import { FieldLinesParallelPlatesScene } from "@/components/physics/field-lines-
   { type: "physicist", label: "Michael Faraday", href: "/physicists/michael-faraday" },
   { type: "physicist", label: "Charles Coulomb", href: "/physicists/charles-augustin-de-coulomb" },
   { type: "term", label: "Electric field", href: "/dictionary/electric-field" },
+  { type: "physicist", label: "James Clerk Maxwell", href: "/physicists/james-clerk-maxwell" },
   { type: "term", label: "Field line", href: "/dictionary/field-line" },
+  { type: "term", label: "Superposition principle", href: "/dictionary/superposition-principle" },
+  { type: "term", label: "Inverse-square law", href: "/dictionary/inverse-square-law" },
+  { type: "term", label: "Field energy density", href: "/dictionary/field-energy-density" },
 ]}>
 
 
@@ -26,7 +30,7 @@ import { FieldLinesParallelPlatesScene } from "@/components/physics/field-lines-
 
 <PhysicistLink slug="michael-faraday">Michael Faraday</PhysicistLink> was a bookbinder's apprentice. He had no university education, almost no mathematics, and no business reaching the conclusion he reached. In the 1830s, working at the Royal Institution in London, he stared at iron filings sprinkled around a magnet and saw something his contemporaries refused to see: the empty space between the filings was not empty. Something filled it. Something stretched from one pole to the other and pulled the filings into curves. He called the curves *lines of force*, and he insisted — to a community of mathematicians who thought him a brilliant experimentalist with peculiar metaphysics — that those lines were physically real.
 
-This is the move. <PhysicistLink slug="charles-augustin-de-coulomb">Coulomb's law</PhysicistLink> tells you the force one charge exerts on another. But it never tells you what is happening in the space between them. Faraday's answer was that the space itself is the medium. A charge changes its surroundings. Place a second charge anywhere nearby and it feels what the first charge has already done to that location. The field is the bookkeeping for "what the first charge did," and it exists whether or not a second charge is ever there to feel it.
+This is the move. <PhysicistLink slug="charles-augustin-de-coulomb">Coulomb</PhysicistLink>'s law tells you the force one charge exerts on another. But it never tells you what is happening in the space between them. Faraday's answer was that the space itself is the medium. A charge changes its surroundings. Place a second charge anywhere nearby and it feels what the first charge has already done to that location. The field is the bookkeeping for "what the first charge did," and it exists whether or not a second charge is ever there to feel it.
 
 The mathematical move is one division. Take Coulomb's law for the force on a small test charge `q` placed at a point, and divide both sides by `q`:
 
@@ -34,25 +38,25 @@ The mathematical move is one division. Take Coulomb's law for the force on a sma
   <span className="font-mono text-lg">E = F / q = k · Q / r²</span>
 </EquationBlock>
 
-The result is the <Term slug="electric-field">electric field</Term>: force per unit charge, in newtons per coulomb. It is the property of the *point in space*, not of any particular test charge you might happen to put there. Drop the test charge and the field stays. Drop in a different test charge and you predict the force on it by multiplying — `F = q·E` — and you are done. Two charges become one charge plus one field. Then *n* charges become one shared field. The whole rest of electromagnetism is what you learn to do once you start thinking about fields instead of pairs.
+The result is the <Term slug="electric-field">electric field</Term>: force per unit charge, in newtons per <Term slug="coulomb-unit">coulomb</Term>. It is the property of the *point in space*, not of any particular test charge you might happen to put there. Drop the test charge and the field stays. Drop in a different test charge and you predict the force on it by multiplying — `F = q·E` — and you are done. Two charges become one charge plus one field. Then *n* charges become one shared field. The whole rest of electromagnetism is what you learn to do once you start thinking about fields instead of pairs.
 
 </Section>
 
 <Section index={2} title="Field lines">
 
-Faraday's other gift was the picture. To make a field visible, draw lines that everywhere point along E. Each <Term slug="field-line">field line</Term> is a curve a tiny positive test charge would trace if you let it go and let the field push it. Where the lines are dense, the field is strong; where they spread out, the field weakens. That convention — density equals strength — is not a coincidence. It falls out of geometry. As you move farther from a point charge, a fixed number of lines fan out across larger and larger spheres. The lines per unit area drops as 1/r², which is exactly how E itself drops.
+Faraday's other gift was the picture. To make a field visible, draw lines that everywhere point along E. Each <Term slug="field-line">field line</Term> is a curve a tiny positive test charge would trace if you let it go and let the field push it. Where the lines are dense, the field is strong; where they spread out, the field weakens. That convention — density equals strength — is not a coincidence. It falls out of geometry. As you move farther from a point charge, a fixed number of lines fan out across larger and larger spheres. The number of lines per unit area drops as 1/r², which is exactly how E itself drops — the <Term slug="inverse-square-law">inverse-square law</Term>, read off a picture.
 
 <SceneCard caption="FIG.02a — radial lines from a point charge" className="w-full">
   <FieldLinesPointScene />
 </SceneCard>
 
-The rules are simple. Lines start on positive charges. Lines end on negative charges, or run out to infinity. Lines never cross — if they did, the field at the crossing would have two different directions, which is incoherent. Toggle the sign in the scene above and the arrows reverse: positive charges push outward, negative charges pull inward.
+The rules are simple. Lines start on positive charges. Lines end on negative charges, or run out to infinity. Lines never cross — if they did, the field at the crossing would have two different directions, which is incoherent. Switch the sign in the figure and the arrowheads reverse: the field points away from a positive charge and toward a negative one. Double the charge and the lines double with it. Then grow the dashed circle: every line still crosses it once, while the field on it, in the readout, falls as 1/r². That observation — the count of lines through a closed curve depends only on the charge inside — is Gauss's law in embryo.
 
 </Section>
 
 <Section index={3} title="Superposition of fields">
 
-When you have many charges, you do not multiply or convolve or do anything clever. You add the field vectors, one source at a time. This is the **principle of superposition**, and it is the same principle that worked for forces in §01 — once you divide forces by the test charge, the principle survives the division.
+When you have many charges, you do not multiply or convolve or do anything clever. You add the field <Term slug="vector">vectors</Term>, one source at a time. This is the <Term slug="superposition-principle">principle of superposition</Term>, the same principle that worked for forces in Coulomb's law — once you divide forces by the test charge, the principle survives the division.
 
 <EquationBlock id="EQ.02">
   <span className="font-mono text-lg">E_total(r) = Σ_i  k · q_i · (r − r_i) / |r − r_i|³</span>
@@ -70,31 +74,31 @@ The simplest non-trivial arrangement is a **dipole**: a positive charge and an e
   <FieldLinesDipoleScene />
 </SceneCard>
 
-Lines leave the positive charge in every direction, but they cannot escape — every one of them eventually curves back and lands on the negative charge. Far from the pair, the two contributions almost cancel. What survives is a residual field that falls off as 1/r³ instead of 1/r². The intuition: from far away, you cannot resolve the two charges as separate, so the leading 1/r² piece subtracts itself, and the next-order correction takes over. The rate is set by the **dipole moment** `p = q · d`, where `d` is the separation vector pointing from − to +.
+Lines leave the positive charge in every direction, but they cannot escape — every one of them eventually curves back and lands on the negative charge. Drag the probe through the figure: the amber arrow always runs along the line through it. Far from the pair, the two contributions almost cancel. What survives is a residual field that falls off as 1/r³ instead of 1/r². The intuition: from far away, you cannot resolve the two charges as separate, so the leading 1/r² piece subtracts itself, and the next-order correction takes over. The rate is set by the **dipole moment** `p = q · d`, where `d` is the separation vector pointing from − to +. The readout `|E|·r³` makes it visible: move the probe outward and the product levels off, at `2kp` along the axis and half that across the middle.
 
 </Section>
 
 <Section index={5} title="Parallel plates">
 
-Take a positive sheet of charge and a negative sheet of charge and hold them parallel a small distance apart. The field of an infinite sheet is constant — it does not weaken with distance, because spreading the lines into more area is exactly cancelled by the larger amount of charge they see. Stack two such sheets with opposite signs and almost everything cancels outside, while inside the fields add. The result is a region of nearly uniform field running straight from + to −.
+Take a positive sheet of charge and a negative sheet of charge and hold them parallel a small distance apart. The field of an infinite sheet is constant — it does not weaken with distance at all. Its field lines leave the sheet straight and parallel, and parallel lines never spread out, so their density never drops. Gauss's law, in the next topic, gives the value: `σ/(2ε₀)` on each side, where σ is the charge per square metre. Stack two such sheets with opposite signs and the fields cancel outside, while inside they add to `σ/ε₀`. The result is a region of nearly uniform field running straight from + to −.
 
 <SceneCard caption="FIG.02c — parallel plates with edge fringing" className="w-full">
   <FieldLinesParallelPlatesScene />
 </SceneCard>
 
-In the middle of the plates the lines are evenly spaced and parallel — a textbook uniform field. Out at the edges they bow outward in graceful arcs. That bowing is called **fringing**, and it is what real capacitors look like once you stop pretending the plates are infinite. The next topic, FIG.04 on capacitance, picks this geometry up and gives it a number: the energy stored per volt squared is `½·ε₀·E²` per unit volume of field, and a parallel-plate capacitor is the cleanest place to see that formula at work.
+In the middle of the plates the lines are evenly spaced and parallel — a textbook uniform field. Out at the edges they bow outward in graceful arcs. That bowing is called **fringing**, and it is what real capacitors look like once you stop pretending the plates are infinite. The figure computes it exactly for plates 4 m wide: close the gap and the field in the middle approaches the ideal `σ/ε₀`, while the field leaking outside shrinks; open it and both effects reverse. FIG.05, on <Term slug="capacitance-term">capacitance</Term>, picks this geometry up and gives it a number: the energy stored in a field is `½·ε₀·E²` per unit volume — the <Term slug="field-energy-density">field energy density</Term> — and a parallel-plate capacitor is the cleanest place to see that formula at work.
 
 </Section>
 
 <Section index={6} title="Where it matters">
 
-A century-and-a-half after Faraday, the field is no longer a metaphysical luxury. It is the explanation. Cathode-ray television sets, the dominant display technology of the twentieth century, steered electron beams across a screen by sweeping them through the electric field between two charged plates — the parallel-plate scene above, electrified at thirty kilohertz. Inkjet printers do the same trick at smaller scale: ink droplets pick up a charge as they exit the nozzle, fall through a programmable E-field, and land where the field tells them to. Atomic physics is electric fields all the way down — the electrons in every atom you have ever touched are bound by the field of the nucleus, and the chemistry of every reaction is the rearrangement of those bound configurations under the influence of neighbouring fields.
+A century-and-a-half after Faraday, the field is no longer a metaphysical luxury. It is the explanation. The cathode-ray oscilloscope, the instrument on every electronics bench of the twentieth century, steered its electron beam across the screen by passing it between two pairs of charged plates — the parallel-plate figure above, with the voltage swept thousands of times a second. (Television tubes did the same job with magnetic coils.) Industrial inkjet printers, the kind that stamp dates on cans and bottles, use the same trick: each ink droplet picks up a charge as it leaves the nozzle, falls between charged plates, and lands where the field sends it. Atomic physics is electric fields all the way down — the electrons in every atom you have ever touched are bound by the field of the nucleus, and the chemistry of every reaction is the rearrangement of those bound configurations under the influence of neighbouring fields.
 
 <Callout variant="intuition">
-The hardest mental switch in the whole module is this one. Stop thinking "charges pull on charges across empty space." Start thinking "charges source a field, and the field pushes the charges that sit in it." Faraday made the switch in 1832 by looking at iron filings. Maxwell, thirty years later, would write the equations that prove it.
+The hardest mental switch in the whole module is this one. Stop thinking "charges pull on charges across empty space." Start thinking "charges source a field, and the field pushes the charges that sit in it." Faraday made the switch in the 1830s by looking at iron filings. <PhysicistLink slug="james-clerk-maxwell">Maxwell</PhysicistLink>, thirty years later, would write the equations that prove it.
 </Callout>
 
-The field as a real, independent thing is the foundation everything that follows is built on. Gauss's law, the next topic, is what happens when you ask how much of the field is poking through a closed surface. Maxwell's equations, four modules from now, are what happens when you let the field move.
+The field as a real, independent thing is the foundation everything that follows is built on. <PhysicistLink slug="carl-friedrich-gauss">Gauss</PhysicistLink>'s law, the next topic, is what happens when you ask how much of the field is poking through a closed surface — its <Term slug="flux">flux</Term>. <Term slug="maxwell-equations-term">Maxwell's equations</Term>, six modules from now, are what happens when you let the field move.
 
 </Section>
 

@@ -1,0 +1,40 @@
+{
+  "statement": "A small metal sphere carries +5.0 nC. Find the size of the electric field at a point 0.30 m from its centre. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "Which expression gives the field at that point?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "E = k·q / r²: Coulomb's force on a test charge, divided by that test charge."
+        },
+        {
+          "id": "b",
+          "text": "E = k·q / r.",
+          "why": "That is the potential, in volts, not the field. The field falls off as 1/r², like the force it comes from."
+        },
+        {
+          "id": "c",
+          "text": "E = k·q² / r².",
+          "why": "That is the force between two equal charges q. The field needs only the charge that makes it; the test charge has been divided out."
+        },
+        {
+          "id": "d",
+          "text": "It cannot be found without knowing the charge of a test charge placed there.",
+          "why": "The field is a property of the point, not of whatever charge you put there. Any test charge gives the same F/q."
+        }
+      ]
+    },
+    "E": {
+      "prompt": "Find the size of the field 0.30 m from the sphere.",
+      "hint": "E = k·q / r², with q = 5.0 × 10⁻⁹ C and r² = 0.090 m².",
+      "commonMistakes": [
+        "left the charge in nanocoulombs",
+        "forgot to square r, giving about 150 N/C",
+        "divided by r² twice"
+      ]
+    }
+  },
+  "finalAnswerProse": "The field is about 499 N/C (roughly 5.0 × 10² N/C), pointing straight away from the sphere.",
+  "walkthrough": "The field is the force a charge would feel per coulomb of its own charge. Coulomb's law for a test charge q₀ at distance r is F = k·q·q₀/r², so dividing by q₀ leaves E = k·q/r², which depends only on the source charge and the distance.\n\nWith q = 5.0 × 10⁻⁹ C and r = 0.30 m: E = 8.99 × 10⁹ × 5.0 × 10⁻⁹ / 0.090 ≈ 44.95 / 0.090 ≈ 499 N/C.\n\nThe sphere is positive, so the field points straight away from it. A proton placed there would be pushed outward with a force of 499 N/C × 1.6 × 10⁻¹⁹ C; an electron would be pulled inward with a force of the same size. One field, any charge: that is what the field buys you."
+}

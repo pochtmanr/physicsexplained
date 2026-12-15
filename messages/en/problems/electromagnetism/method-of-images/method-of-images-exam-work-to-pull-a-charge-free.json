@@ -1,0 +1,47 @@
+{
+  "statement": "A +15 nC charge sits 2.0 cm above a large grounded metal plate. Find the size of the force pulling it toward the plate, in mN, and the work needed to pull it slowly straight away from the plate to a great distance, in µJ. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "How do you find the work to pull the charge away?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use the potential energy of the charge and its image as two real charges, k·q²/(2d), and that is the work.",
+          "why": "The image is not a real charge: it moves when the charge moves, and its field fills only the space above the plate. Treating it as real gives twice the right answer."
+        },
+        {
+          "id": "b",
+          "text": "Add up the force over the whole path. At height z the image is 2z away, so the force is k·q²/(4z²); integrating from d to infinity gives W = k·q²/(4d)."
+        },
+        {
+          "id": "c",
+          "text": "The plate is grounded, so its potential is zero and no work is needed.",
+          "why": "The potential of the plate is zero, but the charge is attracted to it. You must do work against that attraction."
+        },
+        {
+          "id": "d",
+          "text": "Multiply the force at height d by 2d, the distance between the charge and its image.",
+          "why": "The force weakens as the charge moves away, and the path runs to infinity, not over a distance 2d. You have to add up the changing force along the path."
+        }
+      ]
+    },
+    "F": {
+      "prompt": "Find the size of the force on the charge, in millinewtons.",
+      "hint": "F = k·q² / (2d)² with 2d = 0.040 m.",
+      "commonMistakes": [
+        "used d instead of 2d",
+        "left the distance in centimetres"
+      ]
+    },
+    "W": {
+      "prompt": "Find the work needed to pull the charge far away, in microjoules.",
+      "hint": "W = ∫ from d to ∞ of k·q²/(4z²) dz = k·q² / (4d).",
+      "commonMistakes": [
+        "used k·q²/(2d), the energy of two real charges",
+        "used k·q²/d"
+      ]
+    }
+  },
+  "finalAnswerProse": "The plate pulls the charge with about 1.26 mN, and pulling it far away takes about 25.3 µJ of work: half of the 50.6 µJ you would get by treating the image as a real charge.",
+  "walkthrough": "At height d the charge's image is −q at depth d, so the two are 2d apart and the force is F = k·q²/(2d)² = 8.99 × 10⁹ × (1.5 × 10⁻⁸)² / (0.040)² ≈ 1.26 × 10⁻³ N, or about 1.26 mN, toward the plate.\n\nAs you pull the charge up to height z, its image goes down to −z, so the force at every height is k·q²/(4z²). The work to pull against it all the way out is W = ∫ from d to ∞ of k·q²/(4z²) dz = k·q²/(4d) = 8.99 × 10⁹ × 2.25 × 10⁻¹⁶ / 0.080 ≈ 2.53 × 10⁻⁵ J, or about 25.3 µJ.\n\nIt is tempting to say the energy of a +q and a −q a distance 2d apart is k·q²/(2d), about 50.6 µJ, and stop there. That is twice too much. That formula counts the energy of the field of two real charges, filling all of space. Here the field exists only above the plate, half of that picture, and the image is not a charge you can hold still; it follows the real one. The image trick gives the right field and the right force, but energies must be worked out from the real situation, by adding up the force.\n\nThe same factor of a half turns up wherever images are used for energy, from ions near electrodes to the binding of molecules to metal surfaces."
+}

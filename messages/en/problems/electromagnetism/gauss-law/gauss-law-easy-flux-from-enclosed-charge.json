@@ -1,0 +1,47 @@
+{
+  "statement": "A closed cardboard box holds a +5.0 nC charge and a −2.0 nC charge. A +4.0 nC charge sits just outside the box. Find the total charge enclosed by the box and the net electric flux out through its walls. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "Which charges set the net flux out of the box?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "All three, since the field of the outside charge passes through the walls too.",
+          "why": "Its field lines do pass through the box, but each one that enters also leaves. Their in and out flux cancel, so an outside charge adds nothing to the net flux."
+        },
+        {
+          "id": "b",
+          "text": "Only the two charges inside, added with their signs: Φ = (q₁ + q₂) / ε₀."
+        },
+        {
+          "id": "c",
+          "text": "Only the +5.0 nC charge, since flux lines start on positive charges.",
+          "why": "Lines that end on the −2.0 nC charge inside count as flux going in. The negative charge reduces the net flux."
+        },
+        {
+          "id": "d",
+          "text": "It depends on the size and shape of the box.",
+          "why": "Gauss's law says the net flux depends only on the enclosed charge. Stretch or squash the box, and as long as no charge crosses its walls, the flux is unchanged."
+        }
+      ]
+    },
+    "Q_enc": {
+      "prompt": "Find the total charge inside the box, in nanocoulombs.",
+      "hint": "Add the charges inside with their signs. Leave out the one outside.",
+      "commonMistakes": [
+        "included the +4.0 nC charge outside",
+        "added the sizes, 5.0 + 2.0"
+      ]
+    },
+    "Phi": {
+      "prompt": "Find the net electric flux out of the box.",
+      "hint": "Φ = Q_enc / ε₀, with Q_enc in coulombs.",
+      "commonMistakes": [
+        "left the charge in nanocoulombs",
+        "multiplied by ε₀ instead of dividing"
+      ]
+    }
+  },
+  "finalAnswerProse": "The box encloses +3.0 nC, so the net flux out of it is about 339 N·m²/C, whatever its shape.",
+  "walkthrough": "Gauss's law counts field lines leaving a closed surface: the net flux out equals the enclosed charge divided by ε₀. Only charge inside counts.\n\nInside the box are +5.0 nC and −2.0 nC, so Q_enc = +3.0 nC. Lines from the +5.0 nC charge leave the box, but some of them end on the −2.0 nC charge instead of escaping, so the net count is set by the sum.\n\nThe +4.0 nC charge outside sends field lines through the box, but every line that comes in through one wall goes out through another. In and out cancel, so it contributes nothing to the net flux, even though it does change the field at every point of the walls.\n\nSo Φ = 3.0 × 10⁻⁹ C / 8.85 × 10⁻¹² F/m ≈ 339 N·m²/C. The box could be a cube, a shoebox or a crumpled bag: the answer is the same."
+}

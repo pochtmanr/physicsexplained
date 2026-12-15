@@ -1,303 +1,210 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useTranslations } from "next-intl";
 import {
-  parallelPlateCapacitance,
-  energyStored,
-} from "@/lib/physics/capacitance";
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { energyStored, parallelPlateCapacitance } from "@/lib/physics/capacitance";
+import { formatSi } from "@/lib/physics/format-si";
 
-const RATIO = 0.6;
-const MAX_HEIGHT = 360;
+/** Inline height cap; the drawing grows past it in full view. */
+const MAX_HEIGHT = 340;
+/** Air breaks down at about this field, V/m. */
+const BREAKDOWN = 3e6;
+/** Slider ranges: area in cm², gap in mm. */
+const A_MIN = 10;
+const A_MAX = 400;
+const D_MIN = 0.1;
+const D_MAX = 5;
+/** Charge marks drawn per picocoulomb, capped. */
+const MARKS_PER_PC = 0.025;
 
 /**
- * A horizontal pair of capacitor plates with sliders for area, separation,
- * dielectric constant κ, and voltage. Live readout of capacitance C and
- * stored energy U = ½CV². Charges are drawn at the plate edges (+ on top,
- * − on bottom) and uniform field arrows fill the gap.
+ * FIG.05a — a parallel-plate capacitor, side on, kept at a fixed voltage by a
+ * battery. Area, gap, dielectric constant and voltage set C = κε₀A/d, the
+ * charge Q = CV on the plates and the energy ½CV². The drawing's sizes are
+ * not to scale; the number of + and − marks follows the charge.
  */
 export function ParallelPlateCapacitorScene() {
+  const t = useTranslations("scenes.parallelPlateCapacitor");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [area, setArea] = useState(0.01); // m² — 100 cm² square plates
-  const [gap, setGap] = useState(0.001); // m — 1 mm
-  const [kappa, setKappa] = useState(1); // dimensionless
-  const [voltage, setVoltage] = useState(9); // volts
-  const [size, setSize] = useState({ width: 640, height: 360 });
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.56,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 220,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [areaCm2, setAreaCm2] = useState(100);
+  const [gapMm, setGapMm] = useState(1);
+  const [kappa, setKappa] = useState(1);
+  const [voltage, setVoltage] = useState(9);
+
+  const A = areaCm2 * 1e-4;
+  const d = gapMm * 1e-3;
+  const C = parallelPlateCapacitance(A, d, kappa);
+  const Q = C * voltage;
+  const U = energyStored(C, voltage);
+  const E = voltage / d;
+
+  // ---- Layout ----
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const cx = width / 2;
+  const cy = height / 2;
+  const side = (Math.sqrt(areaCm2) - Math.sqrt(A_MIN)) / (Math.sqrt(A_MAX) - Math.sqrt(A_MIN));
+  const plateW = width * (0.25 + 0.5 * side);
+  const gapPx = u(14) + ((gapMm - D_MIN) / (D_MAX - D_MIN)) * (height * 0.58 - u(14));
+  const plateT = u(6);
+  const left = cx - plateW / 2;
+  const topY = cy - gapPx / 2 - plateT; // top edge of the top plate
+  const botY = cy + gapPx / 2; // top edge of the bottom plate
+  const marks = Math.max(2, Math.min(60, Math.round(Q * 1e12 * MARKS_PER_PC)));
+
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const near = u(8);
+    const inX = px >= left - near && px <= left + plateW + near;
+    if (inX && Math.abs(py - (topY + plateT / 2)) <= plateT + near) return "plates";
+    if (inX && Math.abs(py - (botY + plateT / 2)) <= plateT + near) return "plates";
+    if (inX && py > topY + plateT && py < botY) return kappa > 1.01 ? "dielectric" : "field";
+    if (Math.abs(px - (left + plateW + u(18))) <= near * 1.5 && py > topY && py < botY + plateT) return "gap";
+    return null;
+  });
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const on = (k: string) => activeKey === k;
+
+    // Dielectric slab
+    if (kappa > 1.01) {
+      const share = Math.min(1, (kappa - 1) / 9);
+      ctx.fillStyle = hexToRgba(tokens.amber, (on("dielectric") || on("bound") ? 0.28 : 0.12) + 0.12 * share);
+      ctx.fillRect(left, topY + plateT, plateW, gapPx);
+      // Bound charges on its faces: − next to the + plate, + next to the − plate.
+      const bound = Math.max(1, Math.round(marks * (1 - 1 / kappa)));
+      ctx.font = tokens.fontLabel;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i < bound; i++) {
+        const x = left + ((i + 0.5) / bound) * plateW;
+        ctx.fillStyle = hexToRgba(tokens.blue, on("bound") ? 1 : 0.6);
+        ctx.fillText("−", x, topY + plateT + u(7));
+        ctx.fillStyle = hexToRgba(tokens.red, on("bound") ? 1 : 0.6);
+        ctx.fillText("+", x, botY - u(7));
       }
+    }
+
+    // Field lines from + to −, sparse, as arrows
+    const nField = Math.max(3, Math.round(plateW / u(34)));
+    const fieldColor = hexToRgba(tokens.cyan, on("field") || on("efield") ? 0.95 : 0.5);
+    for (let i = 0; i < nField; i++) {
+      const x = left + ((i + 0.5) / nField) * plateW;
+      if (gapPx > u(22)) {
+        drawArrow(ctx, x, topY + plateT + u(3), x, botY - u(3), fieldColor, on("field") ? u(1.8) : u(1.2), u(6));
+      }
+    }
+
+    // Plates
+    for (const [y, color] of [[topY, tokens.red], [botY, tokens.blue]] as const) {
+      ctx.fillStyle = hexToRgba(color, on("plates") ? 0.6 : 0.4);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = u(1.2);
+      ctx.fillRect(left, y, plateW, plateT);
+      ctx.strokeRect(left, y, plateW, plateT);
+    }
+    // Free charge on the inner faces
+    ctx.font = tokens.fontHudLarge;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const chargeLit = on("charges") || on("charge");
+    for (let i = 0; i < marks; i++) {
+      const x = left + ((i + 0.5) / marks) * plateW;
+      ctx.fillStyle = hexToRgba(tokens.red, chargeLit ? 1 : 0.85);
+      ctx.fillText("+", x, topY - u(8));
+      ctx.fillStyle = hexToRgba(tokens.blue, chargeLit ? 1 : 0.85);
+      ctx.fillText("−", x, botY + plateT + u(9));
+    }
+    ctx.textBaseline = "alphabetic";
+
+    // Gap bracket
+    const bx = left + plateW + u(18);
+    ctx.strokeStyle = on("gap") ? tokens.amber : tokens.textDim;
+    ctx.lineWidth = u(1.2);
+    ctx.beginPath();
+    ctx.moveTo(bx - u(4), topY + plateT);
+    ctx.lineTo(bx + u(4), topY + plateT);
+    ctx.moveTo(bx, topY + plateT);
+    ctx.lineTo(bx, botY);
+    ctx.moveTo(bx - u(4), botY);
+    ctx.lineTo(bx + u(4), botY);
+    ctx.stroke();
+    drawLabel(ctx, "d", bx + u(8), cy + u(4), {
+      bounds, color: on("gap") ? tokens.amber : tokens.textDim, font: tokens.fontLabel, align: "left", scale,
     });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      const C = parallelPlateCapacitance(area, gap, kappa);
-      const U = energyStored(C, voltage);
-
-      // Layout — leave room for HUD on top
-      const padX = 60;
-      const topPad = 60;
-      const bottomPad = 30;
-      const plotW = width - padX * 2;
-      const plotH = height - topPad - bottomPad;
-
-      // Plate visual width grows with sqrt(area), separation grows with d.
-      // We keep the visual gap visible even at small d by clamping.
-      const visualPlateW = Math.min(plotW, 80 + 600 * Math.sqrt(area));
-      const visualGap = Math.max(20, Math.min(plotH * 0.7, gap * 30000));
-
-      const cx = width / 2;
-      const cyMid = topPad + plotH / 2;
-      const yTop = cyMid - visualGap / 2;
-      const yBot = cyMid + visualGap / 2;
-      const plateLeft = cx - visualPlateW / 2;
-      const plateRight = cx + visualPlateW / 2;
-
-      // Dielectric tint between plates (more saturated as κ rises)
-      if (kappa > 1) {
-        const tintAlpha = Math.min(0.18, 0.05 * (kappa - 1));
-        ctx.fillStyle = `rgba(255, 106, 222, ${tintAlpha})`;
-        ctx.fillRect(plateLeft, yTop, visualPlateW, visualGap);
-      }
-
-      // Field arrows (uniform, downward when V > 0)
-      const fieldDir = voltage >= 0 ? 1 : -1;
-      const arrowCount = Math.max(3, Math.floor(visualPlateW / 40));
-      const arrowGap = visualPlateW / (arrowCount + 1);
-      const arrowAlpha = Math.min(0.85, 0.25 + Math.abs(voltage) / 30);
-      ctx.strokeStyle = `rgba(111, 184, 198, ${arrowAlpha.toFixed(3)})`;
-      ctx.fillStyle = `rgba(111, 184, 198, ${arrowAlpha.toFixed(3)})`;
-      ctx.lineWidth = 1.2;
-      for (let i = 1; i <= arrowCount; i++) {
-        const ax = plateLeft + i * arrowGap;
-        const yA = yTop + 6;
-        const yB = yBot - 6;
-        const yStart = fieldDir > 0 ? yA : yB;
-        const yEnd = fieldDir > 0 ? yB : yA;
-        ctx.beginPath();
-        ctx.moveTo(ax, yStart);
-        ctx.lineTo(ax, yEnd);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(ax, yEnd);
-        ctx.lineTo(ax - 4, yEnd - fieldDir * 6);
-        ctx.lineTo(ax + 4, yEnd - fieldDir * 6);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // Top plate (positive when V > 0) — magenta
-      drawPlate(ctx, plateLeft, plateRight, yTop, voltage >= 0 ? "+" : "−");
-      // Bottom plate — cyan
-      drawPlate(ctx, plateLeft, plateRight, yBot, voltage >= 0 ? "−" : "+");
-
-      // Gap caliper on the right
-      ctx.strokeStyle = colors.fg3;
-      ctx.lineWidth = 1;
-      ctx.setLineDash([4, 4]);
-      const calX = plateRight + 18;
-      ctx.beginPath();
-      ctx.moveTo(calX, yTop);
-      ctx.lineTo(calX, yBot);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.beginPath();
-      ctx.moveTo(calX - 4, yTop);
-      ctx.lineTo(calX + 4, yTop);
-      ctx.moveTo(calX - 4, yBot);
-      ctx.lineTo(calX + 4, yBot);
-      ctx.stroke();
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "11px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(`d = ${formatLength(gap)}`, calX + 8, cyMid + 4);
-
-      // HUD — top-left for inputs, top-right for derived
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(`A = ${formatArea(area)}`, padX - 40, 22);
-      ctx.fillText(`κ = ${kappa.toFixed(2)}`, padX - 40, 40);
-
-      ctx.textAlign = "right";
-      ctx.fillText(`C = ${formatCapacitance(C)}`, width - padX + 40, 22);
-      ctx.fillText(
-        `U = ${formatEnergy(U)}  @  V = ${voltage.toFixed(1)} V`,
-        width - padX + 40,
-        40,
-      );
-    },
+    drawLabel(ctx, "A", left - u(10), topY + plateT / 2 + u(4), {
+      bounds, color: tokens.textDim, font: tokens.fontLabel, align: "right", scale,
+    });
+    if (on("plates")) drawFocusRing(ctx, left, topY + plateT / 2, u(8), tokens.cyan, scale);
   });
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
-      <div className="mt-2 flex flex-col gap-2 px-2 font-mono text-xs">
-        <SliderRow
-          label="A"
-          value={area}
-          min={0.001}
-          max={0.05}
-          step={0.001}
-          formatter={formatArea}
-          onChange={setArea}
-        />
-        <SliderRow
-          label="d"
-          value={gap}
-          min={0.0002}
-          max={0.005}
-          step={0.0001}
-          formatter={formatLength}
-          onChange={setGap}
-        />
-        <SliderRow
-          label="κ"
-          value={kappa}
-          min={1}
-          max={10}
-          step={0.1}
-          formatter={(v) => v.toFixed(2)}
-          onChange={setKappa}
-        />
-        <SliderRow
-          label="V"
-          value={voltage}
-          min={-30}
-          max={30}
-          step={0.5}
-          formatter={(v) => `${v.toFixed(1)} V`}
-          onChange={setVoltage}
-        />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: "C", value: formatSi(C, "F"), color: "var(--color-amber)", guideKey: "capacitance" },
+              { label: "Q", value: formatSi(Q, "C"), color: "var(--color-red)", guideKey: "charge" },
+              { label: "U", value: formatSi(U, "J"), guideKey: "energy" },
+              {
+                label: "E",
+                value: `${formatSi(E, "V/m")} · ${((E / BREAKDOWN) * 100).toFixed(E / BREAKDOWN < 0.1 ? 2 : 0)}%`,
+                color: E > BREAKDOWN ? "var(--color-red)" : "var(--color-cyan)",
+                guideKey: "efield",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider label="A" ariaLabel={t("area")} guideKey="area" value={areaCm2} min={A_MIN} max={A_MAX} step={5}
+            onChange={setAreaCm2} display={`${areaCm2} cm²`} />
+          <SceneSlider label="d" ariaLabel={t("gap")} guideKey="gapSlider" value={gapMm} min={D_MIN} max={D_MAX} step={0.05}
+            onChange={setGapMm} display={`${gapMm.toFixed(2)} mm`} />
+          <SceneSlider label="κ" ariaLabel={t("kappa")} guideKey="kappa" value={kappa} min={1} max={10} step={0.1}
+            onChange={setKappa} display={kappa.toFixed(1)} />
+          <SceneSlider label="V" ariaLabel={t("voltage")} guideKey="voltage" value={voltage} min={1} max={100} step={1}
+            onChange={setVoltage} display={`${voltage} V`} />
+        </SceneControlGroup>
       </div>
-    </div>
-  );
-}
-
-function drawPlate(
-  ctx: CanvasRenderingContext2D,
-  xL: number,
-  xR: number,
-  y: number,
-  sign: "+" | "−",
-) {
-  const isPos = sign === "+";
-  const fill = isPos ? "#FF6ADE" : "#6FB8C6";
-  ctx.shadowColor = isPos
-    ? "rgba(255, 106, 222, 0.5)"
-    : "rgba(111, 184, 198, 0.5)";
-  ctx.shadowBlur = 12;
-  ctx.fillStyle = fill;
-  ctx.fillRect(xL, y - 3, xR - xL, 6);
-  ctx.shadowBlur = 0;
-
-  // Charge symbols evenly spaced along the plate
-  const w = xR - xL;
-  const n = Math.max(4, Math.floor(w / 30));
-  const step = w / (n + 1);
-  ctx.fillStyle = "#1A1D24";
-  ctx.font = "bold 11px monospace";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  for (let i = 1; i <= n; i++) {
-    ctx.fillText(sign, xL + i * step, y);
-  }
-  ctx.textBaseline = "alphabetic";
-}
-
-function formatArea(a: number): string {
-  if (a >= 1) return `${a.toFixed(2)} m²`;
-  if (a >= 1e-2) return `${(a * 1e4).toFixed(1)} cm²`;
-  return `${(a * 1e6).toFixed(0)} mm²`;
-}
-
-function formatLength(d: number): string {
-  if (d >= 1e-3) return `${(d * 1e3).toFixed(2)} mm`;
-  return `${(d * 1e6).toFixed(0)} µm`;
-}
-
-function formatCapacitance(C: number): string {
-  if (C >= 1) return `${C.toFixed(3)} F`;
-  if (C >= 1e-3) return `${(C * 1e3).toFixed(3)} mF`;
-  if (C >= 1e-6) return `${(C * 1e6).toFixed(3)} µF`;
-  if (C >= 1e-9) return `${(C * 1e9).toFixed(3)} nF`;
-  return `${(C * 1e12).toFixed(3)} pF`;
-}
-
-function formatEnergy(U: number): string {
-  if (U === 0) return "0 J";
-  if (U >= 1) return `${U.toFixed(3)} J`;
-  if (U >= 1e-3) return `${(U * 1e3).toFixed(3)} mJ`;
-  if (U >= 1e-6) return `${(U * 1e6).toFixed(3)} µJ`;
-  if (U >= 1e-9) return `${(U * 1e9).toFixed(3)} nJ`;
-  return `${U.toExponential(2)} J`;
-}
-
-function SliderRow({
-  label,
-  value,
-  min,
-  max,
-  step,
-  formatter,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  formatter: (v: number) => string;
-  onChange: (v: number) => void;
-}) {
-  return (
-    <div className="flex items-center gap-3">
-      <label className="w-8 text-[var(--color-fg-3)]">{label}</label>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="flex-1 accent-[#6FB8C6]"
-      />
-      <span className="w-24 text-right text-[var(--color-fg-1)]">
-        {formatter(value)}
-      </span>
     </div>
   );
 }

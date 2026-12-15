@@ -1,0 +1,55 @@
+{
+  "statement": "A +2.0 nC test charge placed at point P feels a force of 0.60 mN, pointing straight away from a small charged sphere 0.20 m away. Find the field at P, the size of the force a −5.0 nC charge would feel at P instead, and the charge on the sphere. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "How do you get from one measured force to the other two answers?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Use Coulomb's law with the −5.0 nC charge and the 2.0 nC test charge to find the force between them.",
+          "why": "The two small charges are never at P together. Each one feels the sphere's field, not the other small charge."
+        },
+        {
+          "id": "b",
+          "text": "Divide the force by the test charge to get E at P. Any other charge there feels F = q·E, and E = k·Q/r² then gives the sphere's charge Q."
+        },
+        {
+          "id": "c",
+          "text": "The −5.0 nC charge feels the same 0.60 mN, since the field at P has not changed.",
+          "why": "The field is the same, but the force is the field times the charge. A charge 2.5 times larger feels a force 2.5 times larger."
+        },
+        {
+          "id": "d",
+          "text": "The field at P is 0.60 mN, the force on the test charge.",
+          "why": "Force and field are different quantities. The field is force per coulomb, in N/C, so you must divide by the test charge."
+        }
+      ]
+    },
+    "E": {
+      "prompt": "Find the size of the electric field at P.",
+      "hint": "E = F / q = 0.60 × 10⁻³ N / 2.0 × 10⁻⁹ C.",
+      "commonMistakes": [
+        "left the force in millinewtons or the charge in nanocoulombs",
+        "multiplied by the charge instead of dividing"
+      ]
+    },
+    "F_2": {
+      "prompt": "Find the size of the force on a −5.0 nC charge at P, in millinewtons.",
+      "hint": "F = |q|·E. The sign of the charge only sets the direction: toward the sphere this time.",
+      "commonMistakes": [
+        "kept the force at 0.60 mN",
+        "gave a negative size; the minus sign belongs to the direction, not the size"
+      ]
+    },
+    "Q": {
+      "prompt": "Find the charge on the sphere, in microcoulombs.",
+      "hint": "Rearrange E = k·Q / r² to Q = E·r² / k, with r = 0.20 m.",
+      "commonMistakes": [
+        "used r instead of r²",
+        "reported the answer in coulombs while the step asks for microcoulombs"
+      ]
+    }
+  },
+  "finalAnswerProse": "The field at P is 3.0 × 10⁵ N/C, the −5.0 nC charge would feel a 1.5 mN pull toward the sphere, and the sphere carries about +1.33 µC.",
+  "walkthrough": "The test charge is a probe. Divide the force it feels by its charge and you have the field at P: E = 0.60 × 10⁻³ N / 2.0 × 10⁻⁹ C = 3.0 × 10⁵ N/C. The force pointed away from the sphere and the test charge is positive, so the field points away from the sphere too.\n\nThat field belongs to P, not to the probe. Any charge placed there feels F = q·E. A −5.0 nC charge feels 5.0 × 10⁻⁹ × 3.0 × 10⁵ = 1.5 × 10⁻³ N, or 1.5 mN, and because it is negative the force points against the field, toward the sphere.\n\nFinally, the field of the sphere at 0.20 m is k·Q/r², so Q = E·r²/k = 3.0 × 10⁵ × 0.040 / 8.99 × 10⁹ ≈ 1.33 × 10⁻⁶ C. The field points outward, so the charge is positive: about +1.33 µC.\n\nA probe works only if it is small enough not to push the sphere's charge around. That is why a test charge is always imagined to be tiny."
+}

@@ -77,3 +77,12 @@ export function sampleField(
   }
   return rows;
 }
+
+/**
+ * Size of the field of a single point charge `q` (C) at distance `r` (m),
+ * N/C: k·|q| / r². `k` defaults to 1/(4πε₀); problems pass the rounded value
+ * they quote.
+ */
+export function pointChargeField(q: number, r: number, k: number = K_COULOMB): number {
+  return (k * Math.abs(q)) / (r * r);
+}

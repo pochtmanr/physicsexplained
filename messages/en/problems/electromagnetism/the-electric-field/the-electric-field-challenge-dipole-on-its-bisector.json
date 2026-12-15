@@ -1,0 +1,49 @@
+{
+  "statement": "A dipole is made of a +3.0 nC and a −3.0 nC charge, 0.040 m apart. Find the size of the field at a point on the perpendicular bisector of the pair, 0.10 m from its centre. Then, as a formula in the distance y and the separation d, find how much the field shrinks when y doubles: the ratio E(2y) / E(y). Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "What happens to the two fields at a point on the bisector?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "They cancel completely, because the charges are equal and opposite.",
+          "why": "Equal sizes, yes, but they are not opposite in direction. One points away from the + charge, the other toward the − charge, and their parts along the axis add."
+        },
+        {
+          "id": "b",
+          "text": "They add up to twice the field of one charge, because the point is the same distance from both.",
+          "why": "Only their parts along the axis add. Their parts along the bisector point in opposite directions and cancel."
+        },
+        {
+          "id": "c",
+          "text": "The field is zero, because the potential is zero everywhere on the bisector.",
+          "why": "The potential is zero there, but the field is the slope of the potential, not its value. The potential changes as you move along the axis."
+        },
+        {
+          "id": "d",
+          "text": "They have equal sizes; the parts along the bisector cancel, and the parts parallel to the axis add, giving 2·(k·q/r²)·(d/2)/r."
+        }
+      ]
+    },
+    "E_P": {
+      "prompt": "Find the size of the field at the point 0.10 m from the centre.",
+      "hint": "Each charge is r = √(y² + (d/2)²) away. Each field's part along the axis is (k·q/r²)·(d/2)/r. Double it: E = k·q·d / (y² + d²/4)^(3/2).",
+      "commonMistakes": [
+        "added the full fields instead of their parts along the axis",
+        "used y instead of r for the distance to each charge",
+        "used d instead of d/2 in the geometry"
+      ]
+    },
+    "ratio": {
+      "prompt": "Write the ratio E(2y) / E(y) as a formula in y and d.",
+      "hint": "Substitute 2y for y in E = k·q·d / (y² + d²/4)^(3/2) and divide. k, q and d on top cancel, leaving ((y² + d²/4) / (4y² + d²/4))^(3/2).",
+      "commonMistakes": [
+        "used the far-away result 1/8, which ignores d",
+        "inverted the ratio",
+        "dropped the 3/2 power"
+      ]
+    }
+  },
+  "finalAnswerProse": "The field at 0.10 m is about 1.02 × 10³ N/C, parallel to the dipole's axis and pointing from the + side to the − side. Doubling the distance to 0.20 m multiplies it by about 0.131, already close to the 1/8 of a pure 1/y³ fall-off.",
+  "walkthrough": "On the bisector both charges are the same distance away: r = √(y² + (d/2)²) = √(0.010 + 0.0004) ≈ 0.102 m. So their fields have the same size, k·q/r². The + charge's field points away from it and the − charge's field points toward it. Draw them: the parts along the bisector point opposite ways and cancel, and the parts parallel to the axis both point from the + charge's side toward the − charge's side, and add.\n\nThe part along the axis is a fraction (d/2)/r of each field. So E = 2·(k·q/r²)·(d/2)/r = k·q·d / r³ = k·q·d / (y² + d²/4)^(3/2). With q = 3.0 × 10⁻⁹ C, d = 0.040 m and y = 0.10 m: E = 8.99 × 10⁹ × 3.0 × 10⁻⁹ × 0.040 / (0.0104)^(3/2) ≈ 1.02 × 10³ N/C.\n\nFor the ratio, everything but the bracket cancels: E(2y)/E(y) = ((y² + d²/4)/(4y² + d²/4))^(3/2) = (0.0104/0.0404)^(3/2) ≈ 0.131.\n\nWhen y is much larger than d, d²/4 drops out of both brackets and the ratio becomes (1/4)^(3/2) = 1/8. That is the 1/r³ fall-off of a dipole: from far away the two charges almost cancel, and what is left weakens faster than the field of either charge alone. Note the potential is zero all along the bisector, yet the field is not: zero potential and zero field are different things."
+}

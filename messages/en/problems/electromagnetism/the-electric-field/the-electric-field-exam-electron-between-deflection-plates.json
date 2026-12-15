@@ -1,0 +1,55 @@
+{
+  "statement": "In a cathode-ray tube, an electron enters the gap between two deflection plates moving at 2.0 × 10⁷ m/s, parallel to the plates. The plates are 4.0 cm long and the uniform field between them is 1.5 × 10⁴ N/C. Find the electron's sideways acceleration, the time it spends between the plates, and how far sideways it is deflected by the time it leaves them. Use e = 1.6 × 10⁻¹⁹ C and mₑ = 9.11 × 10⁻³¹ kg, and ignore gravity.",
+  "steps": {
+    "approach": {
+      "prompt": "How do you find the sideways deflection?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The force e·E is constant and sideways, so the electron accelerates sideways at a = e·E/m while its forward speed stays the same. Time in the plates is L/v₀, and the deflection is ½·a·t²."
+        },
+        {
+          "id": "b",
+          "text": "The electron moves along a field line, so it is deflected by the full length of the plates.",
+          "why": "A charge moving fast does not follow field lines. The field only changes its velocity; here it adds a sideways part to a large forward one."
+        },
+        {
+          "id": "c",
+          "text": "The force slows the electron down, so find how long it takes to stop.",
+          "why": "The field is perpendicular to the electron's motion, so it does not slow it. It bends the path, like gravity bending a horizontal throw."
+        },
+        {
+          "id": "d",
+          "text": "Use a = E/m, since the field already includes the charge.",
+          "why": "The field is force per coulomb. To get the force on the electron, multiply by its charge first."
+        }
+      ]
+    },
+    "a": {
+      "prompt": "Find the size of the electron's sideways acceleration.",
+      "hint": "F = e·E, then a = F / mₑ.",
+      "commonMistakes": [
+        "forgot the electron's charge",
+        "divided by the proton mass or by 1 kg"
+      ]
+    },
+    "t": {
+      "prompt": "Find how long the electron spends between the plates, in nanoseconds.",
+      "hint": "The forward speed does not change: t = L / v₀, with L = 0.040 m.",
+      "commonMistakes": [
+        "used 4.0 instead of 0.040 m",
+        "reported seconds where nanoseconds are asked for"
+      ]
+    },
+    "y": {
+      "prompt": "Find the sideways deflection when the electron leaves the plates, in millimetres.",
+      "hint": "It starts with no sideways speed, so y = ½·a·t².",
+      "commonMistakes": [
+        "left out the ½",
+        "used t in nanoseconds inside the formula without converting"
+      ]
+    }
+  },
+  "finalAnswerProse": "The electron accelerates sideways at about 2.63 × 10¹⁵ m/s², spends 2.0 ns between the plates, and leaves them deflected about 5.3 mm toward the positive plate.",
+  "walkthrough": "Inside the plates the field is uniform, so the force on the electron, F = e·E = 1.6 × 10⁻¹⁹ × 1.5 × 10⁴ = 2.4 × 10⁻¹⁵ N, is the same everywhere. It points against the field, toward the positive plate, because the electron is negative. The electron's tiny mass turns that small force into an enormous acceleration: a = F/m = 2.4 × 10⁻¹⁵ / 9.11 × 10⁻³¹ ≈ 2.63 × 10¹⁵ m/s².\n\nThe force is perpendicular to the electron's original motion, so the forward speed stays at 2.0 × 10⁷ m/s, and the electron crosses the 0.040 m plates in t = 0.040 / 2.0 × 10⁷ = 2.0 × 10⁻⁹ s.\n\nSideways it starts from rest, so it drifts y = ½·a·t² = 0.5 × 2.63 × 10¹⁵ × (2.0 × 10⁻⁹)² ≈ 5.3 × 10⁻³ m, about 5.3 mm. The path between the plates is a parabola, just like a ball thrown horizontally in gravity.\n\nThis is how an old television drew a picture: sweep the field up and down, and the beam sweeps across the screen. Gravity plays no part, since it would give the electron an acceleration about 10¹⁴ times smaller."
+}

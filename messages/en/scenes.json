@@ -6456,5 +6456,958 @@
       },
       "limits": "Two fixed point charges in a vacuum, seen in one plane through their axis; the real pattern is the same in every plane that contains the axis. The 1/r³ law is a far-field approximation: within a few separations of the dipole the two charges are still felt separately."
     }
+  },
+  "fieldLinesPoint": {
+    "aria": "Field lines spreading straight out from a point charge, with a dashed circle around it",
+    "fieldAtR": "E at r",
+    "crossings": "lines crossing the circle",
+    "sign": "Sign",
+    "charge": "Size of the charge |Q|",
+    "radius": "Radius of the circle r",
+    "guide": {
+      "items": {
+        "field": {
+          "label": "E at r",
+          "text": "The size of the field on the dashed circle: E = k·|Q|/r². It is the force each coulomb of a test charge would feel there."
+        },
+        "product": {
+          "label": "E·r²",
+          "text": "The field times the radius squared. It equals k·|Q| and does not change when you move only the circle: the field falls exactly as 1/r²."
+        },
+        "crossings": {
+          "label": "Lines crossing the circle",
+          "text": "Every line crosses the circle once, however big you make it. The count depends only on the charge inside. Gauss's law, the next topic, turns this into an equation."
+        },
+        "lines": {
+          "label": "Field lines",
+          "text": "Straight lines, evenly spaced in angle, along the field. The arrowheads show its direction: away from a positive charge, toward a negative one. The drawing uses 8 lines per nanocoulomb, so doubling the charge doubles the lines."
+        },
+        "sign": {
+          "label": "Sign",
+          "text": "Positive or negative charge. Only the direction of the field changes, never its size."
+        },
+        "charge": {
+          "label": "Size of the charge |Q|",
+          "text": "From 1 to 4 nC. The number of lines follows it, and so does the field at every point."
+        },
+        "radius": {
+          "label": "Radius r",
+          "text": "The dashed circle, from 0.40 m to 1.50 m. The lines thin out across larger circles exactly as the field weakens."
+        }
+      },
+      "formulas": {
+        "point": "The field of a point charge Q at distance r.",
+        "force": "What the field does: the force on any charge q placed in it."
+      },
+      "try": {
+        "1": "Move r from 1.00 m to 0.50 m. The field goes from 18.0 N/C to 71.9 N/C, four times as much, and E·r² stays at 18.0 N·m²/C.",
+        "2": "Double |Q| from 2 to 4 nC. The lines double from 16 to 32, and the field on the circle doubles with them.",
+        "3": "Switch the sign. Every arrowhead turns round; nothing else changes."
+      },
+      "limits": "A flat slice through a field that is really three-dimensional. In space the lines spread over spheres, and their number per square metre falls as 1/r², like the field. On a flat drawing the gap between neighbouring lines grows only as r, so read the field from the readout, not from the spacing on screen."
+    }
+  },
+  "fieldLinesDipole": {
+    "aria": "Field lines curving from a positive charge to a negative one, with a movable probe",
+    "field": "|E| at probe",
+    "distance": "r from centre",
+    "separation": "Separation d",
+    "hint": "Tap or drag on the drawing to move the probe.",
+    "guide": {
+      "items": {
+        "field": {
+          "label": "|E| at probe",
+          "text": "The size of the field where the probe sits, from both charges added as vectors. The amber arrow shows its direction, which is always along the field line through that point."
+        },
+        "distance": {
+          "label": "r from centre",
+          "text": "The probe's distance from the midpoint between the charges."
+        },
+        "cube": {
+          "label": "|E|·r³",
+          "text": "The field times the distance cubed. Far from the dipole the field falls off as 1/r³, so this product levels off as you move the probe outward along a straight line: to 2k·p along the axis, to k·p across the middle."
+        },
+        "moment": {
+          "label": "Dipole moment p",
+          "text": "The charge times the separation, q·d, which sets the strength of the far field. Here q = 1 nC, so p in nC·m equals d in metres."
+        },
+        "probe": {
+          "label": "Probe",
+          "text": "A point you place by tapping or dragging. Its readouts give the field there."
+        },
+        "lines": {
+          "label": "Field lines",
+          "text": "Traced from the positive charge along the field, step by step. Every one of them ends on the negative charge: a dipole's lines leave and come back. The arrowheads mark the direction halfway along each line."
+        },
+        "plus": {
+          "label": "Positive charge",
+          "text": "+1 nC. Sixteen lines leave it in evenly spaced directions."
+        },
+        "minus": {
+          "label": "Negative charge",
+          "text": "−1 nC. The same sixteen lines arrive here."
+        },
+        "separation": {
+          "label": "Separation d",
+          "text": "Distance between the charges, from 0.60 m to 2.40 m. The lines are traced again for each value."
+        }
+      },
+      "formulas": {
+        "moment": "The dipole moment points from the negative charge to the positive one.",
+        "far": "The far field, on the axis and across the middle: twice as strong on the axis, and falling as 1/r³ in both."
+      },
+      "try": {
+        "1": "Set d to 0.60 m and drag the probe far to the right, along the line through both charges. |E|·r³ approaches about 10.8 N·m³/C, the value of 2k·p.",
+        "2": "Now drag it straight up from the midpoint. The field there points parallel to the axis, toward the negative charge's side, and |E|·r³ approaches about half as much, 5.4 N·m³/C.",
+        "3": "Put the probe between the two charges and widen d. The field there weakens, because each charge is farther away, even though the dipole moment grows."
+      },
+      "limits": "Two point charges seen in one plane through their axis. In space the picture is the same in every plane that contains the axis. The lines are drawn from evenly spaced starting directions, so their spacing on screen only roughly follows the field's strength."
+    }
+  },
+  "fieldLinesParallelPlates": {
+    "aria": "Field lines running straight between two charged plates and bowing outward at their edges",
+    "centre": "E in the middle",
+    "ideal": "of the ideal σ/ε₀",
+    "outside": "E above the plates",
+    "gap": "Gap between the plates d",
+    "guide": {
+      "items": {
+        "centre": {
+          "label": "E in the middle",
+          "text": "The field at the centre of the gap, computed exactly for these two plates. It points from the positive plate to the negative one."
+        },
+        "ideal": {
+          "label": "Share of the ideal",
+          "text": "The field in the middle as a share of σ/ε₀ = 1000 N/C, the field between infinitely wide plates. It gets closer to 100% as the gap gets small compared with the 4 m width of the plates."
+        },
+        "outside": {
+          "label": "E above the plates",
+          "text": "The field 0.60 m above the middle of the positive plate. For infinite plates it would be zero; finite plates leak a little, more as the gap widens."
+        },
+        "plates": {
+          "label": "Plates",
+          "text": "Two plates 4 m wide, running far into the page, with equal and opposite surface charge σ: red positive on top, blue negative below. σ is chosen so the ideal field between them is 1000 N/C."
+        },
+        "lines": {
+          "label": "Field lines",
+          "text": "Traced along the exact field from the inner face of the positive plate. In the middle they run straight and evenly spaced: a uniform field."
+        },
+        "fringe": {
+          "label": "Fringing",
+          "text": "Near the edges the lines bow outward, and a few lines from the outer face of the positive plate curl round to the outer face of the negative one. This fringing is what real capacitors do."
+        },
+        "gap": {
+          "label": "Gap d",
+          "text": "Distance between the plates, from 0.40 m to 2.00 m. The plates' width stays 4 m."
+        }
+      },
+      "formulas": {
+        "ideal": "Between two infinite plates with surface charges +σ and −σ.",
+        "sheet": "One infinite sheet on its own: half as much, on each side. Between the plates the two halves add; outside they cancel."
+      },
+      "try": {
+        "1": "Start at d = 1.00 m: the middle field is 84% of the ideal, and 122 N/C leaks out above the plates.",
+        "2": "Close the gap to 0.40 m. The middle reaches 94% of the ideal, the leak falls to about 55 N/C, and the lines inside look ruler-straight.",
+        "3": "Open the gap to 2.00 m. Only 70% is left in the middle, about 199 N/C leaks out, and the lines bow far out at the edges."
+      },
+      "limits": "The plates are infinitely long into the page and have no thickness; their charge is spread evenly. Real metal plates are finite both ways, and their charge crowds toward the edges, which makes the fringe somewhat stronger than drawn here."
+    }
+  },
+  "fluxThroughSurface": {
+    "aria": "A flat surface seen edge-on in a uniform field, with its normal arrow at an angle to the field",
+    "threading": "lines through",
+    "angle": "Angle between the normal and the field θ",
+    "hint": "Drag on the drawing to turn the normal.",
+    "guide": {
+      "items": {
+        "cos": {
+          "label": "cos θ",
+          "text": "The cosine of the angle between the normal and the field: 1 face-on, 0 edge-on, −1 facing backwards. It is the share of the field that goes through the surface."
+        },
+        "flux": {
+          "label": "Flux Φ",
+          "text": "E·A·cos θ for a field of 200 N/C and a surface of 0.50 m². At most 100 N·m²/C. It turns negative when the normal points against the field: the field then goes through the back face."
+        },
+        "threading": {
+          "label": "Lines through",
+          "text": "How many of the 15 drawn field lines cross the surface. The count follows cos θ roughly — a picture of flux as \"the number of lines through\"."
+        },
+        "field": {
+          "label": "Field E",
+          "text": "Uniform, 200 N/C, pointing to the right. Every line is the same; only the surface changes."
+        },
+        "surface": {
+          "label": "Surface",
+          "text": "A flat patch of area A = 0.50 m², seen from the side, so it looks like a line. Its area never changes."
+        },
+        "normal": {
+          "label": "Normal n̂",
+          "text": "An arrow at right angles to the surface. It says which way the surface faces, and so which crossing counts as positive."
+        },
+        "angle": {
+          "label": "Angle θ",
+          "text": "Between the normal and the field, from 0° to 180°. Set it with the slider or drag the normal on the drawing."
+        }
+      },
+      "formulas": {
+        "flat": "A flat surface in a uniform field.",
+        "general": "Any surface in any field: add up E·dA over small patches, each with its own normal."
+      },
+      "try": {
+        "1": "Start at θ = 0°: the surface faces the field, every line inside its reach crosses it, and Φ = 100 N·m²/C.",
+        "2": "Turn to θ = 60°. The surface is just as big, but cos θ = 0.50 and the flux halves to 50 N·m²/C. Fewer lines get through.",
+        "3": "Go to 90°: edge-on, no line crosses and Φ = 0. Carry on to 120°: the lines come back, but now through the back face, and Φ = −50 N·m²/C."
+      },
+      "limits": "A flat surface in a perfectly uniform field, the only case where flux is a single product. For a curved surface or a field that changes from place to place, the same rule is applied to each small patch and the pieces are added up, which is the integral in the second formula."
+    }
+  },
+  "gaussSymmetry": {
+    "aria": "Three panels: a point charge in a sphere, a line charge in a cylinder, and a charged sheet in a pillbox, with field arrows around each",
+    "distance": "Size of the Gaussian surfaces",
+    "panel": {
+      "sphere": "point · sphere",
+      "line": "line · cylinder",
+      "plane": "sheet · pillbox"
+    },
+    "readout": {
+      "sphere": "E, point",
+      "line": "E, line",
+      "plane": "E, sheet"
+    },
+    "guide": {
+      "items": {
+        "sphere": {
+          "label": "Point charge, spherical surface",
+          "text": "A 1 nC point charge, wrapped in a sphere of radius r. The field is the same all over the sphere and points straight out, so Gauss's law gives it in one line: it falls as 1/r²."
+        },
+        "line": {
+          "label": "Line charge, cylindrical surface",
+          "text": "A long line carrying 1 nC per metre, in a cylinder of radius s. Only the curved side catches flux, so the field falls as 1/s — more slowly, because the line goes on contributing along its length."
+        },
+        "plane": {
+          "label": "Charged sheet, pillbox",
+          "text": "A wide sheet carrying 1 nC per square metre, with a flat box straddling it. Only the two faces catch flux, and their area does not grow with distance, so the field does not fall at all: 56.5 N/C everywhere."
+        },
+        "distance": {
+          "label": "Size of the surfaces",
+          "text": "Sets r for the sphere, s for the cylinder and the half-width of the pillbox, from 0.20 m to 1.00 m. The readouts give the field on each surface."
+        }
+      },
+      "formulas": {
+        "sphere": "Sphere of area 4πr² around a point charge q.",
+        "line": "Cylinder side of area 2πsL around a line with λ per metre.",
+        "plane": "Pillbox faces of area 2A around a sheet with σ per square metre."
+      },
+      "try": {
+        "1": "At 0.50 m the point and the line give the same field, 36.0 N/C. Now go to 1.00 m: the point drops to 9.0 N/C, a quarter; the line to 18.0 N/C, a half.",
+        "2": "Watch the sheet's readout as you move the slider. It stays at 56.5 N/C — the pillbox can be any size.",
+        "3": "Compare the arrows within each panel: shrinking fast around the point, more slowly beside the line, all the same length beside the sheet."
+      },
+      "limits": "Arrow lengths are scaled separately in each panel, so compare arrows within a panel, not across panels; use the readouts for that. The line and the sheet are infinite in the calculation. A real line or sheet of finite size behaves like this only close to it and away from its ends."
+    }
+  },
+  "gaussianSurfaces": {
+    "aria": "A charge in cross-section with a closed outline around it, coloured by how much field crosses each part of the outline",
+    "flux": "flux out",
+    "charge": "charge",
+    "inside": "inside",
+    "outside": "outside",
+    "shape": "Surface",
+    "shapes": {
+      "circle": "Circle",
+      "square": "Square",
+      "tall": "Tall box",
+      "star": "Star"
+    },
+    "hint": "Tap or drag on the drawing to move the charge.",
+    "guide": {
+      "items": {
+        "flux": {
+          "label": "Flux out",
+          "text": "The field crossing the outline, added up all the way round: outward counts as positive, inward as negative. It is worked out numerically, piece by piece, for whatever shape and charge position you choose."
+        },
+        "predicted": {
+          "label": "λ_enc/ε₀",
+          "text": "What Gauss's law predicts: the enclosed charge per metre over ε₀, 112.9 N·m/C while the charge is inside, and zero when it is outside. The flux readout matches it every time."
+        },
+        "charge": {
+          "label": "Charge",
+          "text": "A long straight line of charge, 1 nC per metre, running into the page; the red dot is where it crosses the page. Drag it anywhere, inside the outline or out."
+        },
+        "outward": {
+          "label": "Field going out",
+          "text": "Amber parts of the outline, where the field leaves. The thicker and brighter, the more field crosses there."
+        },
+        "inward": {
+          "label": "Field coming in",
+          "text": "Blue parts, where the field enters. They appear when the charge is near the edge or outside, and they cancel an equal amount of outgoing flux."
+        },
+        "shape": {
+          "label": "Surface",
+          "text": "The closed surface, a long tube running into the page with this cross-section: circle, square, tall box or star. Its shape changes where the flux crosses, but not the total."
+        }
+      },
+      "formulas": {
+        "gauss": "Gauss's law: the net flux out of any closed surface.",
+        "slice": "The same law for a slice one metre deep, as the figure shows it: the flux per metre of the tube."
+      },
+      "try": {
+        "1": "With the charge at the centre, try each shape. The colouring changes a lot — the corners of the square are dim, the points of the star bright — but the flux stays at 112.9 N·m/C.",
+        "2": "Drag the charge close to one edge of the star. That edge glows, the far side fades, and the total does not change.",
+        "3": "Drag the charge outside. Blue appears on the near side, amber on the far side, and they cancel exactly: the flux is 0."
+      },
+      "limits": "A slice through a surface that runs a long way into the page, with a line of charge along it, so that the whole picture is the same in every slice and nothing escapes through the ends. The total is computed from 1440 small pieces of the outline, so it can be off in the last digit when the charge is right against the outline."
+    }
+  },
+  "potentialSurface": {
+    "aria": "The potential of two charges as a coloured map with contour lines, and as a landscape of hills and wells",
+    "height": "height = V",
+    "potential": "V at probe",
+    "first": "from the left charge",
+    "second": "from the right charge",
+    "pair": "Charges",
+    "pairs": {
+      "opposite": "+ and −",
+      "alike": "+ and +"
+    },
+    "turnShort": "turn",
+    "turn": "Turn the landscape",
+    "hint": "Tap or drag on the map to move the probe.",
+    "guide": {
+      "items": {
+        "potential": {
+          "label": "V at probe",
+          "text": "The potential where the probe sits, in volts: the energy per coulomb a charge would have there, counted from zero far away. It is the plain sum of the two terms beside it."
+        },
+        "first": {
+          "label": "From the left charge",
+          "text": "k·q/r for the +5 nC charge on the left, with r its distance to the probe. Always positive."
+        },
+        "second": {
+          "label": "From the right charge",
+          "text": "The same for the right charge: negative when it is −5 nC, positive when it is +5 nC. No directions, no components — just a signed number to add."
+        },
+        "hill": {
+          "label": "Hill",
+          "text": "A positive charge raises the potential around it. Close to the charge V grows without limit; the drawing stops at 300 V, which is why the tops look flat."
+        },
+        "well": {
+          "label": "Well",
+          "text": "A negative charge digs a well of negative potential, the mirror image of the hill."
+        },
+        "zero": {
+          "label": "V = 0",
+          "text": "Between equal and opposite charges, every point on the dashed line is equally far from both, so the two terms cancel. The field there is not zero: it points straight across the line, from + to −."
+        },
+        "contours": {
+          "label": "Contour lines",
+          "text": "Lines of equal potential, at ±25, ±50, ±100 and ±200 V. They are the contours of the landscape, seen from above."
+        },
+        "probe": {
+          "label": "Probe",
+          "text": "The amber dot. Drag it over the map; the same point rides up and down the landscape on its stem."
+        },
+        "landscape": {
+          "label": "Landscape",
+          "text": "The same potential drawn as height above a flat sheet. A positive charge set free here rolls downhill, from hill toward well, as a ball would."
+        },
+        "pair": {
+          "label": "Charges",
+          "text": "+5 nC and −5 nC, a dipole; or two +5 nC charges. Half a metre each side of the centre."
+        },
+        "turn": {
+          "label": "Turn",
+          "text": "Turns the landscape by up to 40° either way, to see it from another side."
+        }
+      },
+      "formulas": {
+        "point": "The potential of one point charge, with zero far away.",
+        "sum": "Many charges: add their potentials as numbers."
+      },
+      "try": {
+        "1": "Put the probe in the middle, between the + and − charges. The two terms are +89.9 V and −89.9 V, and V is 0.",
+        "2": "Switch to + and +. The middle becomes a saddle at +179.8 V: a pass between two hills, low along the line joining the charges and high across it.",
+        "3": "Back to + and −, drag the probe along the dashed line. V stays at 0 all the way, the flat path across the landscape between hill and well."
+      },
+      "limits": "The charges are points and the drawing is a flat slice through their plane; the real potential fills space. Colours and heights saturate at ±300 V, so the hills are cut off near the charges, where V really grows without limit."
+    }
+  },
+  "equipotentialLines": {
+    "aria": "Field lines and equipotential lines of a dipole, crossing at right angles, with a movable probe",
+    "gap": "to next line",
+    "layers": "Show",
+    "showLines": "Field lines",
+    "showEquis": "Equipotentials",
+    "hint": "Tap or drag on the drawing to move the probe.",
+    "guide": {
+      "items": {
+        "potential": {
+          "label": "V",
+          "text": "The potential at the probe, from both charges."
+        },
+        "field": {
+          "label": "|E|",
+          "text": "The size of the field at the probe. The amber arrow shows its direction, down the steepest slope of V."
+        },
+        "gap": {
+          "label": "To the next line",
+          "text": "How far you would go along the field before V drops by another 25 V: 25 V divided by |E|. Small where the field is strong, large where it is weak. It is the spacing of the equipotentials, read as a number."
+        },
+        "probe": {
+          "label": "Probe",
+          "text": "Drag it anywhere. It carries the field arrow and a short white piece of the equipotential through it."
+        },
+        "right": {
+          "label": "Right angle",
+          "text": "The white tick is the equipotential through the probe; the amber arrow is the field. Wherever you put the probe, they meet at 90°."
+        },
+        "equipotentials": {
+          "label": "Equipotentials",
+          "text": "Lines of equal V, every 25 V from −250 V to +250 V: red around the positive charge, blue around the negative one. Equal steps in V, so their spacing shows the field's strength."
+        },
+        "zero": {
+          "label": "V = 0",
+          "text": "The dashed line halfway between the charges."
+        },
+        "lines": {
+          "label": "Field lines",
+          "text": "Sixteen lines traced from the positive charge to the negative one. They cross every equipotential at right angles."
+        },
+        "plus": {
+          "label": "Positive charge",
+          "text": "+5 nC, 0.45 m left of centre."
+        },
+        "minus": {
+          "label": "Negative charge",
+          "text": "−5 nC, 0.45 m right of centre."
+        },
+        "layers": {
+          "label": "Show",
+          "text": "Turn the field lines and the equipotentials on and off, to see each picture on its own."
+        }
+      },
+      "formulas": {
+        "gradient": "The field is the downhill slope of V: it points the way V falls fastest.",
+        "spacing": "The field's size: the step in V divided by the distance it takes along the field."
+      },
+      "try": {
+        "1": "Start with the probe above the centre, at (0, 0.5 m): V = 0, |E| = 133 V/m, and the next line is 0.19 m away.",
+        "2": "Move it down to the centre. The equipotentials crowd together, |E| rises to 444 V/m and the gap shrinks to 0.06 m.",
+        "3": "Now drag it anywhere and watch the white tick and the arrow: always a right angle."
+      },
+      "limits": "Two point charges in a flat slice. Lines beyond ±250 V are not drawn, so the space right next to each charge is left empty, though the equipotentials really go on crowding in."
+    }
+  },
+  "voltageRamp": {
+    "aria": "A test charge carried from A to B near a positive charge by one of three routes, with a graph of its potential energy below",
+    "along": "fraction of the route",
+    "travelled": "distance travelled",
+    "route": "Route",
+    "routes": {
+      "straight": "Straight",
+      "zigzag": "Zigzag",
+      "around": "Around"
+    },
+    "guide": {
+      "items": {
+        "travelled": {
+          "label": "Distance travelled",
+          "text": "How far the test charge has gone along the chosen route. The three routes are 1.25 m, 2.44 m and 3.55 m long."
+        },
+        "energy": {
+          "label": "ΔU",
+          "text": "The test charge's potential energy now, compared with its value at A: q·(V − V_A). Someone carrying the charge has had to do that much work against the field; if it is negative, the field has done work on them."
+        },
+        "final": {
+          "label": "q·(V_B − V_A)",
+          "text": "The energy difference between B and A, 699 nJ. It depends only on the two points: every route ends here."
+        },
+        "graph": {
+          "label": "Energy graph",
+          "text": "ΔU along the route, against the fraction of the route covered. The chosen route in amber, the others in grey. They wander differently and finish on the same dashed line."
+        },
+        "path": {
+          "label": "Route",
+          "text": "The path the test charge follows. Amber for the chosen route, grey for the others."
+        },
+        "source": {
+          "label": "Source charge",
+          "text": "+50 nC. Its potential is 449 V at one metre and rises as 1/r closer in."
+        },
+        "a": {
+          "label": "A",
+          "text": "The start, 0.93 m from the source, where V_A = 481 V."
+        },
+        "b": {
+          "label": "B",
+          "text": "The end, 0.38 m from the source, where V_B = 1180 V."
+        },
+        "rings": {
+          "label": "Equipotential rings",
+          "text": "Circles of equal potential around the source, at 300, 450, 600, 900 and 1200 V. Crossing a ring inward costs the same energy wherever you cross it."
+        },
+        "route": {
+          "label": "Route",
+          "text": "Three ways from A to B: a straight line, a zigzag above the source, and a long way round below it."
+        }
+      },
+      "formulas": {
+        "energy": "The change in potential energy of a charge q moved from A to B.",
+        "line": "The potential difference as the work per coulomb done against the field, along any path."
+      },
+      "try": {
+        "1": "Watch the straight route. It passes 0.18 m from the source, so ΔU climbs to 2.05 µJ on the way and then falls back to 699 nJ at B.",
+        "2": "Switch to the zigzag. It is twice as long, and its energy rises and falls with every zig and zag; it ends at 699 nJ.",
+        "3": "Take the long way round, 3.55 m. It never climbs above its final value, and it ends at 699 nJ too."
+      },
+      "limits": "The charge is carried slowly, so it gains no kinetic energy, and the source stays put. Path independence holds for any static arrangement of charges; it fails once magnetic fields change in time, a later part of the course."
+    }
+  },
+  "parallelPlateCapacitor": {
+    "aria": "Two parallel plates seen side on, with plus and minus charges on them and field arrows between",
+    "area": "Plate area A",
+    "gap": "Gap d",
+    "kappa": "Dielectric constant κ",
+    "voltage": "Battery voltage V",
+    "guide": {
+      "items": {
+        "capacitance": {
+          "label": "C",
+          "text": "The capacitance, κε₀A/d: how much charge the plates hold per volt. It depends only on the plates and what is between them, not on the voltage."
+        },
+        "charge": {
+          "label": "Q",
+          "text": "The charge on each plate, C·V: +Q on top, −Q below. The number of + and − marks follows it."
+        },
+        "energy": {
+          "label": "U",
+          "text": "The energy stored, ½CV²."
+        },
+        "efield": {
+          "label": "E",
+          "text": "The field in the gap, V/d, and what share it is of 3 MV/m, where air breaks down and sparks across. With the battery attached, E does not depend on the area or on κ."
+        },
+        "plates": {
+          "label": "Plates",
+          "text": "Two metal plates, red positive above, blue negative below, held at a voltage V by a battery."
+        },
+        "gap": {
+          "label": "Gap d",
+          "text": "The distance between the plates."
+        },
+        "field": {
+          "label": "Field",
+          "text": "Uniform between the plates, pointing from + to −."
+        },
+        "dielectric": {
+          "label": "Dielectric",
+          "text": "An insulator filling the gap, shaded amber when κ is above 1. Its molecules polarise in the field."
+        },
+        "bound": {
+          "label": "Bound charge",
+          "text": "The faint marks on the dielectric's faces: − against the + plate, + against the − plate. They cancel part of the plates' field, so the battery has to push more charge onto the plates to keep the same voltage. Their share is 1 − 1/κ."
+        },
+        "area": {
+          "label": "Area A",
+          "text": "From 10 to 400 cm². The drawn width follows the plate's side, √A."
+        },
+        "gapSlider": {
+          "label": "Gap d",
+          "text": "From 0.10 mm to 5 mm. The drawn gap is not to scale."
+        },
+        "kappa": {
+          "label": "κ",
+          "text": "From 1, empty space, to 10. Paper is about 3, glass 5 to 10."
+        },
+        "voltage": {
+          "label": "V",
+          "text": "The battery's voltage, from 1 to 100 V."
+        }
+      },
+      "formulas": {
+        "capacitance": "Parallel plates of area A, gap d, filled with a dielectric of constant κ.",
+        "charge": "The definition of capacitance, turned round.",
+        "energy": "The energy stored in a charged capacitor."
+      },
+      "try": {
+        "1": "Start at 100 cm², 1 mm, κ = 1, 9 V: C = 88.5 pF, Q = 797 pC, U = 3.59 nJ.",
+        "2": "Raise κ to 5. C, Q and U all grow five times; E stays at 9.00 kV/m, and bound charge appears on the dielectric's faces.",
+        "3": "Set κ back to 1, the gap to 0.10 mm and the voltage to 100 V. E reaches 1 MV/m, a third of the way to a spark in air."
+      },
+      "limits": "The plates are taken as wide compared with the gap, so the field inside is uniform and the fringing at the edges is ignored. Sizes in the drawing are not to scale. The breakdown share uses air's 3 MV/m whatever κ is; real dielectrics have their own, usually higher, limits."
+    }
+  },
+  "capacitorCharging": {
+    "aria": "Bars for the battery's work, the energy stored and the heat in the resistor, beside graphs of charge and current against time",
+    "bars": {
+      "work": "battery",
+      "stored": "stored",
+      "heat": "heat"
+    },
+    "stored": "stored",
+    "heat": "heat",
+    "resistance": "Resistance R",
+    "guide": {
+      "items": {
+        "charge": {
+          "label": "q",
+          "text": "The charge on the capacitor so far. It approaches CV₀ = 900 µC and never quite gets there."
+        },
+        "current": {
+          "label": "i",
+          "text": "The current through the resistor: (V₀ − q/C)/R. Largest at the start, when the capacitor pushes back with no voltage at all, and falling as it fills."
+        },
+        "stored": {
+          "label": "Stored",
+          "text": "The energy in the capacitor, q²/2C. It heads for ½CV₀² = 4.05 mJ."
+        },
+        "heat": {
+          "label": "Heat",
+          "text": "The energy turned to heat in the resistor so far: the sum of i²R over time. It heads for 4.05 mJ as well."
+        },
+        "work": {
+          "label": "Battery",
+          "text": "The work the battery has done, V₀ times the charge it has moved: on its way to QV₀ = 8.10 mJ. The dashed marks show the end values: twice as much as either of the other bars."
+        },
+        "qcurve": {
+          "label": "q(t)",
+          "text": "Charge as a share of CV₀. It rises fast at first and levels off."
+        },
+        "icurve": {
+          "label": "i(t)",
+          "text": "Current as a share of V₀/R. It falls by the same factor in every interval of τ."
+        },
+        "tau": {
+          "label": "τ",
+          "text": "The time constant RC. After one τ the capacitor is 63% charged and the current is down to 37%; after five, both are within 1% of the end."
+        },
+        "resistance": {
+          "label": "R",
+          "text": "From 2 to 40 kΩ, with C = 100 µF, so τ runs from 0.2 to 4 s. Change it during a run: the curves bend from where they are."
+        }
+      },
+      "formulas": {
+        "charge": "Charge on a capacitor charged from V₀ through R, starting empty.",
+        "current": "The current, dying away with the same time constant.",
+        "split": "The battery's work splits evenly: half stored, half turned to heat."
+      },
+      "try": {
+        "1": "Play with R = 10 kΩ, τ = 1.0 s. At the τ line the charge has reached 63%, and the current has fallen to 37%.",
+        "2": "Let the run finish and compare the bars: stored and heat both reach about 4.05 mJ, half the battery's 8.10 mJ each.",
+        "3": "Replay with R = 2 kΩ. Everything happens five times faster and the current starts five times higher — and the heat still ends at half."
+      },
+      "limits": "An ideal battery, an ideal capacitor and a resistor that holds all the circuit's resistance. However small R is, the loss stays at half; with almost no resistance the energy leaves as radiation instead of heat. The run stops at 8 s, so for large R the capacitor is not yet full."
+    }
+  },
+  "energyDensity": {
+    "aria": "The gap between two capacitor plates, shaded by the energy density of the field in it",
+    "cut": "disconnected",
+    "mode": "Battery",
+    "modes": {
+      "battery": "connected",
+      "isolated": "disconnected"
+    },
+    "voltage": "Voltage V",
+    "gap": "Gap d",
+    "guide": {
+      "items": {
+        "voltageOut": {
+          "label": "V",
+          "text": "The voltage across the plates. Set by the battery while it is connected; once it is cut off, the charge is fixed and V = Q/C changes with the gap."
+        },
+        "field": {
+          "label": "E",
+          "text": "The field in the gap, V/d."
+        },
+        "density": {
+          "label": "u",
+          "text": "The energy per cubic metre of field, ½ε₀E². The amber shading follows it."
+        },
+        "energy": {
+          "label": "u·A·d",
+          "text": "The energy density times the volume of the gap, 100 cm² times d: all the energy in the field."
+        },
+        "check": {
+          "label": "½CV²",
+          "text": "The energy worked out from the circuit side. It always equals u·A·d: two ways of counting the same energy."
+        },
+        "shading": {
+          "label": "Field region",
+          "text": "The space between the plates, where the energy lives. The brighter, the more joules per cubic metre."
+        },
+        "plates": {
+          "label": "Plates",
+          "text": "Two plates of 100 cm², positive above and negative below."
+        },
+        "mode": {
+          "label": "Battery",
+          "text": "Connected: the battery holds V fixed. Disconnected: the charge on the plates is fixed at what it was when you cut it off."
+        },
+        "voltage": {
+          "label": "V",
+          "text": "From 0 to 20 V, while the battery is connected."
+        },
+        "gap": {
+          "label": "d",
+          "text": "From 0.5 to 3 mm. The drawn gap is not to scale."
+        }
+      },
+      "formulas": {
+        "density": "The energy density of an electric field in empty space.",
+        "total": "Uniform field: the density times the volume equals the circuit's ½CV²."
+      },
+      "try": {
+        "1": "Connected, 10 V, 1 mm: E = 10 kV/m, u = 443 µJ/m³, and both energies read 4.43 nJ.",
+        "2": "Still connected, widen the gap to 2 mm. The field halves, u drops to a quarter and the energy halves to 2.21 nJ.",
+        "3": "Go back to 1 mm, disconnect, then widen to 2 mm. Now V doubles to 20 V, E and u stay put, and the energy doubles to 8.85 nJ: you did 4.43 nJ of work pulling against the plates' attraction."
+      },
+      "limits": "Ideal plates with no fringing, so the whole field is uniform and inside the gap. In empty space; a dielectric adds a factor κ. The drawing's gap is not to scale."
+    }
+  },
+  "lightningShelter": {
+    "aria": "A car struck by lightning, with the current running over its body to the ground",
+    "slow": "slowed about a million times",
+    "current": "current",
+    "path": "path",
+    "field": "field in the cabin",
+    "large": "large",
+    "unshielded": "not shielded",
+    "paths": {
+      "shell": "over the shell",
+      "cabin": "through the cabin"
+    },
+    "body": "Body",
+    "bodies": {
+      "metal": "Metal",
+      "convertible": "Convertible",
+      "fibreglass": "Fibreglass"
+    },
+    "guide": {
+      "items": {
+        "current": {
+          "label": "Current",
+          "text": "The stroke's current: about 30 kA at its peak, a typical value, dying away after it. A real stroke is over in tens of microseconds; the figure is slowed about a million times."
+        },
+        "path": {
+          "label": "Path",
+          "text": "Where the current goes on its way to the ground. A closed metal body carries it over the outside; without one, the shortest way down runs through the cabin."
+        },
+        "field": {
+          "label": "Field in the cabin",
+          "text": "Zero inside a closed metal shell, whatever happens outside. In the other two cases there is nothing to shield the cabin."
+        },
+        "bolt": {
+          "label": "Lightning",
+          "text": "The stroke, pushing tens of thousands of amperes into whatever it hits first."
+        },
+        "shell": {
+          "label": "Body",
+          "text": "Metal: a conductor all round, with windows small compared with the metal. Convertible: no roof. Fibreglass: an insulator, drawn dashed, which carries no current at all."
+        },
+        "cabin": {
+          "label": "Cabin",
+          "text": "Where the people sit. Inside a metal shell the charges on the outside arrange themselves so that the field in here cancels."
+        },
+        "ground": {
+          "label": "Ground",
+          "text": "The current leaves the body near the bottom and sparks across to the ground. The rubber tyres do not stop it: a gap of a few centimetres is nothing to a stroke that has just crossed a kilometre of air."
+        },
+        "body": {
+          "label": "Body",
+          "text": "Choose the car: closed metal, a convertible with the top down, or a fibreglass body."
+        }
+      },
+      "formulas": {
+        "inside": "Inside a conductor, and inside a closed cavity in one, the static field is zero.",
+        "surface": "Just outside the metal the field is normal to it, set by the local surface charge σ."
+      },
+      "try": {
+        "1": "Play with the metal body. The current splits over the roof and down both sides, sparks to the ground, and the cabin reads E = 0 throughout.",
+        "2": "Switch to the convertible. The bolt now meets the car at the level of the doors, and the current's way down runs through the cabin.",
+        "3": "Try fibreglass. The body carries nothing; the current goes straight through the cabin to the ground."
+      },
+      "limits": "A cartoon, not a calculation: the paths are drawn, not computed, and the current is a typical value. Lightning is not static, so the shielding here is the near-static, low-frequency kind; a metal car shields the cabin because nearly all of the current runs along the outside of the metal."
+    }
+  },
+  "imageChargePlane": {
+    "aria": "A point charge above a grounded metal plane, with field lines; in the second view the plane is replaced by a mirror charge",
+    "separation": "q to image",
+    "induced": "induced charge",
+    "view": "View",
+    "views": {
+      "real": "Real world",
+      "image": "Image world"
+    },
+    "height": "Height above the plane d",
+    "guide": {
+      "items": {
+        "force": {
+          "label": "|F|",
+          "text": "The pull of the plane on the charge, k·q²/(2d)²: the Coulomb force from the image, 2d away. The amber arrow points straight down at the plane."
+        },
+        "separation": {
+          "label": "q to image",
+          "text": "The distance from the real charge to its image, 2d. This, not d, is the distance in Coulomb's law."
+        },
+        "induced": {
+          "label": "Induced charge",
+          "text": "The total charge drawn onto the plane's surface: exactly −q, the image's charge."
+        },
+        "real": {
+          "label": "Real charge",
+          "text": "+1 nC, at height d above the plane."
+        },
+        "image": {
+          "label": "Image charge",
+          "text": "−1 nC at the mirror point, d below where the plane was. It does not exist; it stands in for all the induced charge at once."
+        },
+        "plane": {
+          "label": "Plane",
+          "text": "A grounded metal sheet, held at V = 0. The blue dots on it show the induced charge, densest right under the real charge."
+        },
+        "metal": {
+          "label": "Metal",
+          "text": "Inside the metal the field is zero, so no lines are drawn there."
+        },
+        "mirror": {
+          "label": "Where the plane was",
+          "text": "In the image world this line is just the set of points equally far from +q and −q, where V = 0 — the same as on the grounded plane."
+        },
+        "lines": {
+          "label": "Field lines",
+          "text": "Traced from the real charge. In the real world they end on the plane, at right angles; in the image world they carry on to the image. Above the plane the curves are identical."
+        },
+        "view": {
+          "label": "View",
+          "text": "Real world: the charge and the metal. Image world: the charge and its image, no metal."
+        },
+        "height": {
+          "label": "Height d",
+          "text": "From 0.25 to 1.20 m."
+        }
+      },
+      "formulas": {
+        "image": "For a grounded plane: an equal and opposite charge at the mirror point.",
+        "force": "The pull toward the plane, as the Coulomb force between charge and image."
+      },
+      "try": {
+        "1": "At d = 0.50 m the pull is 8.99 nN. Halve the height to 0.25 m: 2d halves too, and the force quadruples to 36.0 nN.",
+        "2": "Switch between the two views and compare the lines above the plane. They do not move.",
+        "3": "In the real view, follow a line to the plane: it arrives square on, as a field at a conductor's surface must."
+      },
+      "limits": "The plane is infinite, perfectly conducting and grounded. The drawing is a slice through the charge; the real picture is the same in every vertical plane through it. Below the plane the image world is a fiction: there the true field is zero."
+    }
+  },
+  "inducedCharge": {
+    "aria": "A charge above a plane, with the induced charge shaded on the plane and graphed below",
+    "peak": "σ under the charge",
+    "total": "in the disc",
+    "share": "of −q",
+    "height": "Height of the charge d",
+    "window": "Radius of the disc w",
+    "guide": {
+      "items": {
+        "peak": {
+          "label": "σ under the charge",
+          "text": "The induced charge per square metre right below the charge: −q/(2πd²). Halve the height and it is four times as dense."
+        },
+        "total": {
+          "label": "In the disc",
+          "text": "The induced charge inside a disc of radius w centred under the charge, added up exactly."
+        },
+        "share": {
+          "label": "Of −q",
+          "text": "That total as a share of −q. It climbs toward 100% as the disc grows, but slowly: σ falls off only as 1/x³ far out."
+        },
+        "charge": {
+          "label": "Charge",
+          "text": "+1 nC, at height d above a grounded plane."
+        },
+        "plane": {
+          "label": "Plane",
+          "text": "Shaded by the induced charge: darkest blue right under the charge."
+        },
+        "disc": {
+          "label": "Disc",
+          "text": "The amber bar marks the disc of radius w, seen edge on; the shading under the graph is the part of σ it contains."
+        },
+        "curve": {
+          "label": "σ(x)",
+          "text": "The induced charge density along a line through the foot of the charge. Negative everywhere, so drawn downward."
+        },
+        "height": {
+          "label": "Height d",
+          "text": "From 0.25 to 1.50 m. Higher charges spread their induced charge wider and thinner."
+        },
+        "window": {
+          "label": "Radius w",
+          "text": "From 0.10 to 3 m."
+        }
+      },
+      "formulas": {
+        "sigma": "The induced surface charge from the image picture: the field at the plane, times ε₀.",
+        "disc": "The induced charge within a disc of radius w. As w grows it tends to −q."
+      },
+      "try": {
+        "1": "At d = 0.50 m the charge under the point is −637 pC/m², and a 1 m disc holds 55% of −q.",
+        "2": "Set w equal to d. Whatever d is, that disc holds 29.3% of the total: the shape of σ just scales with the height.",
+        "3": "Open the disc to 3 m: 84% at d = 0.50 m. The rest is spread thinly far away, out to infinity."
+      },
+      "limits": "An infinite grounded plane. The graph is a cut through the middle; σ is the same all round any circle centred under the charge."
+    }
+  },
+  "imageChargeSphere": {
+    "aria": "A point charge outside a grounded metal sphere, with its smaller image charge inside the sphere and field lines meeting the sphere",
+    "distance": "Distance from the centre a",
+    "guide": {
+      "items": {
+        "imageQ": {
+          "label": "q′",
+          "text": "The image charge, −q·R/a, as a multiple of q. Nearly −q when the real charge is close to the sphere, small when it is far."
+        },
+        "depth": {
+          "label": "R²/a",
+          "text": "Where the image sits: R²/a from the centre, the inverse point of the real charge. It moves toward the surface as the charge comes close, toward the centre as it goes away."
+        },
+        "force": {
+          "label": "|F|",
+          "text": "The pull of the sphere on the real charge: the Coulomb force from the image."
+        },
+        "real": {
+          "label": "Real charge",
+          "text": "+1 nC, at distance a from the centre."
+        },
+        "image": {
+          "label": "Image charge",
+          "text": "Inside the sphere, smaller than the real charge. It stands in for the charge induced on the sphere."
+        },
+        "sphere": {
+          "label": "Sphere",
+          "text": "A grounded metal sphere of radius 0.50 m, held at V = 0."
+        },
+        "inside": {
+          "label": "Inside",
+          "text": "Inside the real sphere the field is zero; the image lives only in the calculation."
+        },
+        "lines": {
+          "label": "Field lines",
+          "text": "Traced from the real charge along the combined field. Some end on the sphere, square on; the rest leave for good, since a grounded sphere takes up only part of the charge's lines."
+        },
+        "distance": {
+          "label": "Distance a",
+          "text": "From 0.60 m, just outside the sphere, to 2.20 m."
+        }
+      },
+      "formulas": {
+        "image": "Kelvin's image for a grounded sphere of radius R and a charge q at distance a.",
+        "force": "The pull on the real charge, from the image at distance a − b."
+      },
+      "try": {
+        "1": "At a = 1.20 m the image is −0.42 q at 0.208 m from the centre, and the pull is 3.81 nN.",
+        "2": "Bring the charge in to 0.60 m. The image grows to −0.83 q and slides out to 0.417 m, nearly to the surface; the pull rises to 223 nN.",
+        "3": "Push it out to 2.20 m. The image shrinks to −0.23 q near the centre, and most field lines now miss the sphere."
+      },
+      "limits": "A perfectly conducting, grounded sphere. The total induced charge equals the image charge, −q·R/a, less than q: unlike the infinite plane, a sphere catches only part of the lines. An isolated sphere would need a second image at the centre."
+    }
   }
 }

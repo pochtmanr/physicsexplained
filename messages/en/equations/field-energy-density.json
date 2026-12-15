@@ -1,0 +1,7 @@
+{
+  "name": "Energy Density of an Electric Field",
+  "whatItSolves": "Gives the energy stored per cubic metre of space where the electric field is E. The energy is in the field itself.",
+  "whenToUse": "Finding the energy in a region of field, such as the gap of a capacitor (u times the gap's volume gives ½·C·V²), and comparing how much energy different fields hold.",
+  "whenNotTo": "Inside a dielectric, where it becomes ½·κ·ε₀·E². Fields that vary across the region, unless you integrate u over the volume.",
+  "commonMistakes": "Forgetting to square E. Multiplying by the plate area alone instead of the volume A·d. Leaving out the ½."
+}

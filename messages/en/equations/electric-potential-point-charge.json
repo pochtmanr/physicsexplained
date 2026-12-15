@@ -1,0 +1,7 @@
+{
+  "name": "Potential of a Point Charge",
+  "whatItSolves": "Gives the electric potential at distance r from a point charge q, taking zero far away. It is a signed number, positive near a positive charge and negative near a negative one.",
+  "whenToUse": "Finding the voltage at a point near charges, the work to move a charge between two points, or the potential energy of a pair. With several charges, add their potentials as plain numbers.",
+  "whenNotTo": "Inside a charged conductor or ball, where the potential no longer follows 1/r. When the zero of potential is not at infinity, as in some circuit problems.",
+  "commonMistakes": "Squaring r, as in the field formula. Dropping the sign of a negative charge. Adding potentials as vectors. Assuming the field is zero wherever the potential is zero."
+}

@@ -1,0 +1,55 @@
+{
+  "statement": "A solid plastic ball of radius 0.10 m carries +0.80 µC spread evenly through its volume. Find the charge inside a Gaussian sphere of radius 0.050 m centred on the ball, the field at that radius, and the field 0.30 m from the centre. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "How does Gauss's law give the field inside the ball?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Inside the ball the field is zero, as it is inside any charged object.",
+          "why": "That is true inside a conductor in equilibrium, or a hollow shell. Here the charge fills the plastic, and some of it is always inside your Gaussian sphere."
+        },
+        {
+          "id": "b",
+          "text": "Use the whole charge Q, since the whole ball is charged: E = Q / (4π·ε₀·r²).",
+          "why": "Charge outside your Gaussian sphere adds nothing to the field at its surface. Only the part inside radius r counts."
+        },
+        {
+          "id": "c",
+          "text": "Use the charge on the ball's surface, since the field starts there.",
+          "why": "The charge is spread through the volume, not sitting on the surface. Gauss's law needs the charge enclosed by the Gaussian sphere."
+        },
+        {
+          "id": "d",
+          "text": "Draw a Gaussian sphere through the point. Only the charge inside it counts, which is Q·(r/R)³ because charge goes as volume. Then E = Q_enc / (4π·ε₀·r²)."
+        }
+      ]
+    },
+    "Q_enc": {
+      "prompt": "Find the charge inside the Gaussian sphere of radius 0.050 m, in microcoulombs.",
+      "hint": "The charge is spread evenly, so Q_enc / Q = (volume inside r) / (volume of ball) = (r/R)³.",
+      "commonMistakes": [
+        "used (r/R)² or r/R instead of the cube",
+        "used the whole 0.80 µC"
+      ]
+    },
+    "E_in": {
+      "prompt": "Find the size of the field 0.050 m from the centre.",
+      "hint": "E = Q_enc / (4π·ε₀·r²) with r = 0.050 m.",
+      "commonMistakes": [
+        "used the whole charge Q",
+        "used R instead of r in the denominator"
+      ]
+    },
+    "E_out": {
+      "prompt": "Find the size of the field 0.30 m from the centre.",
+      "hint": "Outside the ball, all of it is enclosed, so it acts like a point charge Q at the centre.",
+      "commonMistakes": [
+        "measured 0.30 m from the surface instead of the centre",
+        "used Q_enc instead of Q"
+      ]
+    }
+  },
+  "finalAnswerProse": "A sphere of radius 0.050 m encloses 0.10 µC; the field there is about 3.60 × 10⁵ N/C, and 0.30 m from the centre it is about 7.99 × 10⁴ N/C, pointing outward in both places.",
+  "walkthrough": "The charge is spread evenly through the ball, so the field is spherically symmetric: it points straight out from the centre and has the same size everywhere on any sphere centred there. That makes a sphere the right Gaussian surface, inside or outside.\n\nInside, at r = 0.050 m, the Gaussian sphere holds only part of the charge. Charge goes as volume, and volume as radius cubed, so Q_enc = 0.80 µC × (0.050/0.10)³ = 0.80 × 1/8 = 0.10 µC. Gauss's law, E·4π·r² = Q_enc/ε₀, gives E = 0.10 × 10⁻⁶ / (4π × 8.85 × 10⁻¹² × 0.0025) ≈ 3.60 × 10⁵ N/C. The charge farther out, between 0.050 m and 0.10 m, contributes nothing here.\n\nOutside, at r = 0.30 m, all 0.80 µC is enclosed and E = 0.80 × 10⁻⁶ / (4π × 8.85 × 10⁻¹² × 0.090) ≈ 7.99 × 10⁴ N/C. From outside, the ball acts exactly like a point charge at its centre.\n\nInside, Q_enc grows as r³ while the area grows as r², so the field grows in proportion to r, from zero at the centre to its largest value at the surface, and then falls off as 1/r² outside."
+}

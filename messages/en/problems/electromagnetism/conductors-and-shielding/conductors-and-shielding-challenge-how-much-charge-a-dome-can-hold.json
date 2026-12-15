@@ -1,0 +1,55 @@
+{
+  "statement": "The metal dome of a Van de Graaff generator is a sphere of radius R = 0.15 m. Air breaks down and sparks when the field at the surface reaches E_max = 3.0 × 10⁶ V/m. Find the largest surface charge density the dome can hold, in µC/m², the largest total charge, in µC, and, as a formula in E_max and R, the highest potential it can reach. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "What sets the highest potential the dome can reach?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The size of the motor driving the belt: a stronger motor pushes the voltage higher.",
+          "why": "The motor sets how fast charge is delivered. Past the breakdown field the dome loses charge into the air as fast as the belt brings it."
+        },
+        {
+          "id": "b",
+          "text": "The thickness of the metal: a thicker dome holds more charge.",
+          "why": "The charge sits on the outer surface only. The thickness of the metal makes no difference."
+        },
+        {
+          "id": "c",
+          "text": "Nothing: a conductor can be charged to any potential.",
+          "why": "The field at the surface grows with the charge, and the air around it can stand only about 3 × 10⁶ V/m before it conducts."
+        },
+        {
+          "id": "d",
+          "text": "The field at the surface, σ/ε₀ = k·Q/R², must stay below E_max. For a sphere V = k·Q/R, so V_max = E_max·R."
+        }
+      ]
+    },
+    "sigma": {
+      "prompt": "Find the largest surface charge density the dome can hold, in µC/m².",
+      "hint": "At the limit, σ/ε₀ = E_max, so σ = ε₀·E_max.",
+      "commonMistakes": [
+        "used 2ε₀·E_max",
+        "gave the answer in C/m²"
+      ]
+    },
+    "Q": {
+      "prompt": "Find the largest total charge on the dome, in µC.",
+      "hint": "Q = σ·4π·R².",
+      "commonMistakes": [
+        "used the cross-section π·R² instead of the surface 4π·R²",
+        "used the diameter for R"
+      ]
+    },
+    "V": {
+      "prompt": "Write the highest potential of the dome as a formula in E_max and R.",
+      "hint": "V = k·Q/R and E = k·Q/R² at the surface, so V = E·R.",
+      "commonMistakes": [
+        "wrote E_max/R",
+        "wrote E_max·R²"
+      ]
+    }
+  },
+  "finalAnswerProse": "The dome can hold at most about 26.6 µC/m², or 7.5 µC in all, and its potential can reach at most V_max = E_max·R = 4.5 × 10⁵ V, about 450 kV.",
+  "walkthrough": "The charge on a metal sphere sits evenly on its surface, and the field just outside is σ/ε₀. That field cannot exceed what air can stand, so the largest σ is ε₀·E_max = 8.85 × 10⁻¹² × 3.0 × 10⁶ ≈ 2.66 × 10⁻⁵ C/m², or 26.6 µC/m².\n\nThe total is that density times the surface area: Q = σ·4π·R² = 2.66 × 10⁻⁵ × 4π × 0.0225 ≈ 7.5 × 10⁻⁶ C, or 7.5 µC.\n\nFor a sphere, outside it acts like a point charge at its centre. At the surface, E = k·Q/R² and V = k·Q/R. Divide one by the other and the charge drops out: V = E·R. So V_max = E_max·R = 3.0 × 10⁶ × 0.15 = 4.5 × 10⁵ V.\n\nThat simple formula explains the shape of every high-voltage machine. The highest potential grows with the radius, so domes are big. And a small radius, such as a sharp point or edge, reaches the breakdown field at a low potential, which is why high-voltage parts are rounded and why lightning rods are pointed: a point lets charge leak away gently into the air."
+}

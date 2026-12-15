@@ -1,526 +1,358 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  potentialAtPoint,
-  type Charge,
-} from "@/lib/physics/electric-potential";
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawChargeGlyph,
+  drawContour,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  mixHex,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { K_COULOMB } from "@/lib/physics/constants";
+import { potentialAtPoint, type Charge, type Vec2 } from "@/lib/physics/electric-potential";
 
-const RATIO = 0.62;
-const MAX_HEIGHT = 420;
+/** Inline height cap; the drawing grows past it in full view. */
+const MAX_HEIGHT = 400;
+/** Half the side of the square region shown, m. */
+const HALF = 1;
+/** Size of each charge, C, and their positions on the x axis, m. */
+const Q = 5e-9;
+const X = 0.5;
+/** Potential at which the colours and the landscape saturate, V. */
+const V_CLIP = 300;
+/** Contour levels, V. */
+const LEVELS = [-200, -100, -50, -25, 0, 25, 50, 100, 200];
+/** Grid of the 3D landscape. */
+const GRID = 36;
 
-/**
- * Voltage map of a dipole, drawn two ways:
- *   - left: 2D heatmap with hot/cold color shading + contour overlay,
- *   - right: isometric "hills and valleys" projection of the same surface.
- * The two views are linked so the reader sees that the contour pattern is
- * literally the topo map of the 3D surface.
- *
- * Pure educational diagram — no controls, slow camera oscillation.
- */
-export function PotentialSurfaceScene() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [size, setSize] = useState({ width: 680, height: 420 });
+type Pair = "opposite" | "alike";
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
-      }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (t) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Two side-by-side panels. On narrow screens, stack vertically.
-      const stacked = width < 520;
-      const panelW = stacked ? width : width / 2;
-      const panelH = stacked ? height / 2 : height;
-
-      // Domain in metres
-      const half = 1.0;
-      const sources: Charge[] = [
-        { q: +5e-9, x: -0.5, y: 0 },
-        { q: -5e-9, x: +0.5, y: 0 },
-      ];
-
-      // ---- LEFT / TOP: 2D heatmap ----
-      drawHeatmap(ctx, 0, 0, panelW, panelH, half, sources, colors);
-
-      // ---- RIGHT / BOTTOM: isometric surface ----
-      const isoX = stacked ? 0 : panelW;
-      const isoY = stacked ? panelH : 0;
-      // Slow camera oscillation
-      const camYaw = (Math.sin(t / 4000) * Math.PI) / 12; // ±15°
-      drawIsoSurface(
-        ctx,
-        isoX,
-        isoY,
-        panelW,
-        panelH,
-        half,
-        sources,
-        colors,
-        camYaw,
-      );
-
-      // HUD
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "11px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText("voltage map", 12, 16);
-      ctx.textAlign = "right";
-      ctx.fillText(
-        stacked ? "hills and valleys" : "hills and valleys (3D)",
-        width - 12,
-        16,
-      );
-    },
-  });
-
+function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
-      <div className="mt-2 px-2 font-mono text-xs text-[var(--color-fg-3)]">
-        magenta = high V (near +)&nbsp;·&nbsp;cyan = low V (near −)&nbsp;·&nbsp;contour
-        rings are equipotentials
-      </div>
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
     </div>
   );
 }
 
-function drawHeatmap(
-  ctx: CanvasRenderingContext2D,
-  x0: number,
-  y0: number,
-  w: number,
-  h: number,
-  half: number,
-  sources: Charge[],
-  colors: { fg2: string; fg3: string },
-) {
-  const cellPx = 4;
-  const cols = Math.floor(w / cellPx);
-  const rows = Math.floor(h / cellPx);
+const fmtV = (v: number) => `${Math.abs(v) < 0.5 ? "0" : v.toFixed(0).replace("-", "−")} V`;
 
-  // First pass: sample V on the grid, find min/max for normalization
-  const samples: number[] = new Array(cols * rows);
-  let vMin = Infinity;
-  let vMax = -Infinity;
-  for (let j = 0; j < rows; j++) {
-    for (let i = 0; i < cols; i++) {
-      const xM = ((i + 0.5) / cols - 0.5) * 2 * half;
-      const yM = (0.5 - (j + 0.5) / rows) * 2 * half;
-      const v = potentialAtPoint(sources, { x: xM, y: yM });
-      samples[j * cols + i] = v;
-      if (Number.isFinite(v)) {
-        if (v < vMin) vMin = v;
-        if (v > vMax) vMax = v;
-      }
-    }
-  }
-  // Symmetric clamp so dipole reads as ±
-  const vAbs = Math.max(Math.abs(vMin), Math.abs(vMax));
-  // Soft cap to avoid blowout near the singularities
-  const vClip = vAbs * 0.45;
+/**
+ * FIG.04a — the potential of two charges, drawn twice: as a coloured map with
+ * contour lines, and as a landscape whose height is V. A probe on the map
+ * reads V there, and the two terms k·q/r that add up to it.
+ */
+export function PotentialSurfaceScene() {
+  const t = useTranslations("scenes.potentialSurface");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.55,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 300,
+    initialWidth: 680,
+    fullView: "fill",
+  });
+  const [pair, setPair] = useState<Pair>("opposite");
+  const [turn, setTurn] = useState(15); // degrees the landscape is turned
+  const [probe, setProbe] = useState<Vec2>({ x: 0, y: 0.45 });
+  const dragging = useRef(false);
 
-  // Draw cells
-  for (let j = 0; j < rows; j++) {
-    for (let i = 0; i < cols; i++) {
-      let v = samples[j * cols + i]!;
-      if (!Number.isFinite(v)) v = v > 0 ? vClip : -vClip;
-      const norm = Math.max(-1, Math.min(1, v / vClip));
-      ctx.fillStyle = potentialColor(norm);
-      ctx.fillRect(x0 + i * cellPx, y0 + j * cellPx, cellPx + 0.5, cellPx + 0.5);
-    }
-  }
-
-  // Contour overlay — draw isopotentials at fixed fractions of vClip
-  const contourLevels = [-0.6, -0.3, -0.15, 0, 0.15, 0.3, 0.6].map(
-    (f) => f * vClip,
+  const sources = useMemo<Charge[]>(
+    () => [
+      { q: Q, x: -X, y: 0 },
+      { q: pair === "opposite" ? -Q : Q, x: X, y: 0 },
+    ],
+    [pair],
   );
-  ctx.lineWidth = 1;
-  for (const lvl of contourLevels) {
-    ctx.strokeStyle =
-      lvl === 0 ? "rgba(238, 242, 249, 0.55)" : "rgba(238, 242, 249, 0.2)";
-    drawContour(ctx, samples, cols, rows, lvl, (i, j) => ({
-      x: x0 + (i + 0.5) * cellPx,
-      y: y0 + (j + 0.5) * cellPx,
-    }));
-  }
 
-  // Charge markers (project source positions into the panel)
-  for (const s of sources) {
-    const px = x0 + ((s.x / (2 * half)) + 0.5) * w;
-    const py = y0 + (0.5 - s.y / (2 * half)) * h;
-    drawChargeDot(ctx, px, py, s.q);
-  }
+  // ---- Layout: map on the left (or top), landscape on the right (or below) ----
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const stacked = width < 520;
+  const panelW = stacked ? width : width / 2;
+  const panelH = stacked ? height / 2 : height;
+  const side = Math.min(panelW, panelH) - u(16);
+  const map = { x: (panelW - side) / 2, y: (panelH - side) / 2, size: side };
+  const land = { x: stacked ? 0 : panelW, y: stacked ? panelH : 0, w: panelW, h: panelH };
+  const mToMap = (p: Vec2) => ({
+    x: map.x + ((p.x + HALF) / (2 * HALF)) * map.size,
+    y: map.y + ((HALF - p.y) / (2 * HALF)) * map.size,
+  });
+  const chargeR = Math.max(u(8), map.size * 0.03);
 
-  // Frame
-  ctx.strokeStyle = colors.fg3;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(x0 + 0.5, y0 + 0.5, w - 1, h - 1);
-}
-
-function drawIsoSurface(
-  ctx: CanvasRenderingContext2D,
-  x0: number,
-  y0: number,
-  w: number,
-  h: number,
-  half: number,
-  sources: Charge[],
-  colors: { fg2: string; fg3: string },
-  yaw: number,
-) {
-  const N = 36; // grid resolution
-  const dxM = (2 * half) / N;
-  const dyM = (2 * half) / N;
-
-  // Sample V grid
-  const grid: number[][] = [];
-  let vMax = 0;
-  for (let j = 0; j <= N; j++) {
-    const row: number[] = [];
-    for (let i = 0; i <= N; i++) {
-      const xM = -half + i * dxM;
-      const yM = -half + j * dyM;
-      const v = potentialAtPoint(sources, { x: xM, y: yM });
-      row.push(Number.isFinite(v) ? v : 0);
-      if (Number.isFinite(v) && Math.abs(v) > vMax) vMax = Math.abs(v);
+  // Coloured map, rendered once per size and pair.
+  const mapImage = useMemo(() => {
+    if (typeof document === "undefined" || map.size <= 0) return null;
+    const cell = Math.max(2, Math.round(map.size / 160));
+    const n = Math.ceil(map.size / cell);
+    const off = document.createElement("canvas");
+    off.width = n;
+    off.height = n;
+    const c = off.getContext("2d");
+    if (!c) return null;
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < n; i++) {
+        const v = potentialAtPoint(sources, {
+          x: -HALF + ((i + 0.5) / n) * 2 * HALF,
+          y: HALF - ((j + 0.5) / n) * 2 * HALF,
+        });
+        const f = Math.max(-1, Math.min(1, v / V_CLIP));
+        c.fillStyle = mixHex(tokens.bg1, f >= 0 ? tokens.red : tokens.blue, Math.sqrt(Math.abs(f)) * 0.85);
+        c.fillRect(i, j, 1, 1);
+      }
     }
-    grid.push(row);
-  }
-  const vClip = vMax * 0.5;
+    // Finer samples for the contours
+    const m = 140;
+    const grid = new Float64Array(m * m);
+    for (let j = 0; j < m; j++) {
+      for (let i = 0; i < m; i++) {
+        const v = potentialAtPoint(sources, { x: -HALF + (i / (m - 1)) * 2 * HALF, y: HALF - (j / (m - 1)) * 2 * HALF });
+        grid[j * m + i] = Number.isFinite(v) ? v : Math.sign(v) * 1e6;
+      }
+    }
+    return { off, grid, m };
+  }, [sources, map.size, tokens.bg1, tokens.red, tokens.blue]);
 
-  // Isometric projection params
-  const cx = x0 + w / 2;
-  const cy = y0 + h * 0.6;
-  const scale = Math.min(w, h) * 0.42;
-  const heightScale = h * 0.35;
-  const cosY = Math.cos(yaw);
-  const sinY = Math.sin(yaw);
-  const tilt = 0.55; // foreshortening on y-axis
+  // Landscape samples
+  const landGrid = useMemo(() => {
+    const g: number[] = [];
+    for (let j = 0; j <= GRID; j++) {
+      for (let i = 0; i <= GRID; i++) {
+        const v = potentialAtPoint(sources, { x: -HALF + (2 * HALF * i) / GRID, y: -HALF + (2 * HALF * j) / GRID });
+        g.push(Math.max(-1, Math.min(1, (Number.isFinite(v) ? v : Math.sign(v) * V_CLIP) / V_CLIP)));
+      }
+    }
+    return g;
+  }, [sources]);
 
-  function project(xM: number, yM: number, vRaw: number) {
-    const vN = Math.max(-1, Math.min(1, vRaw / vClip));
-    const xR = xM * cosY - yM * sinY;
-    const yR = xM * sinY + yM * cosY;
-    const sx = cx + xR * scale;
-    const sy = cy - yR * scale * tilt - vN * heightScale;
-    return { sx, sy, vN };
-  }
+  const yaw = (turn * Math.PI) / 180;
+  const landScale = Math.min(land.w, land.h) * 0.36;
+  const project = (x: number, y: number, h: number) => {
+    const xr = x * Math.cos(yaw) - y * Math.sin(yaw);
+    const yr = x * Math.sin(yaw) + y * Math.cos(yaw);
+    return {
+      x: land.x + land.w / 2 + xr * landScale,
+      y: land.y + land.h * 0.58 - yr * landScale * 0.5 - h * land.h * 0.3,
+    };
+  };
 
-  // Draw a 0-plane reference grid (faint)
-  ctx.strokeStyle = "rgba(86, 104, 127, 0.18)";
-  ctx.lineWidth = 1;
-  for (let j = 0; j <= N; j += 6) {
+  const vAt = (p: Vec2) => potentialAtPoint(sources, p);
+  const v1 = (K_COULOMB * sources[0].q) / Math.hypot(probe.x - sources[0].x, probe.y - sources[0].y);
+  const v2 = (K_COULOMB * sources[1].q) / Math.hypot(probe.x - sources[1].x, probe.y - sources[1].y);
+  const probePx = mToMap(probe);
+
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const near = u(8);
+    const inLand = stacked ? py >= panelH : px >= panelW;
+    if (inLand) return "landscape";
+    if (Math.hypot(px - probePx.x, py - probePx.y) <= u(7) + near) return "probe";
+    const a = mToMap(sources[0]);
+    const b = mToMap(sources[1]);
+    if (Math.hypot(px - a.x, py - a.y) <= chargeR + near) return "hill";
+    if (Math.hypot(px - b.x, py - b.y) <= chargeR + near) return pair === "opposite" ? "well" : "hill";
+    if (pair === "opposite" && Math.abs(px - mToMap({ x: 0, y: 0 }).x) <= near) return "zero";
+    if (px >= map.x && px <= map.x + map.size && py >= map.y && py <= map.y + map.size) return "contours";
+    return null;
+  });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !mapImage) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const on = (k: string) => activeKey === k;
+
+    // ---- Map ----
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(mapImage.off, map.x, map.y, map.size, map.size);
+    const { grid, m } = mapImage;
+    const toPx = (i: number, j: number) => ({
+      x: map.x + (i / (m - 1)) * map.size,
+      y: map.y + (j / (m - 1)) * map.size,
+    });
+    for (const level of LEVELS) {
+      const zero = level === 0;
+      if (zero && pair === "alike") continue;
+      const lit = zero ? on("zero") : on("contours");
+      ctx.strokeStyle = hexToRgba(tokens.textBright, lit ? 0.9 : zero ? 0.55 : 0.28);
+      ctx.lineWidth = lit ? u(1.8) : u(1);
+      if (zero) ctx.setLineDash([u(4), u(4)]);
+      drawContour(ctx, grid, m, m, level, toPx);
+      ctx.setLineDash([]);
+    }
+    ctx.strokeStyle = tokens.grid;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(map.x + 0.5, map.y + 0.5, map.size - 1, map.size - 1);
+    for (const s of sources) {
+      const p = mToMap(s);
+      drawChargeGlyph(ctx, tokens, p.x, p.y, chargeR, s.q, u(1.5));
+      const lit = s.q > 0 ? on("hill") : on("well");
+      if (lit) drawFocusRing(ctx, p.x, p.y, chargeR + u(5), tokens.cyan, scale);
+    }
+    // Probe
+    ctx.fillStyle = tokens.amber;
     ctx.beginPath();
-    for (let i = 0; i <= N; i++) {
-      const p = project(-half + i * dxM, -half + j * dyM, 0);
-      if (i === 0) ctx.moveTo(p.sx, p.sy);
-      else ctx.lineTo(p.sx, p.sy);
-    }
-    ctx.stroke();
-  }
-  for (let i = 0; i <= N; i += 6) {
-    ctx.beginPath();
-    for (let j = 0; j <= N; j++) {
-      const p = project(-half + i * dxM, -half + j * dyM, 0);
-      if (j === 0) ctx.moveTo(p.sx, p.sy);
-      else ctx.lineTo(p.sx, p.sy);
-    }
-    ctx.stroke();
-  }
-
-  // Draw the surface as wireframe — back to front, so further rows
-  // are drawn first. After yaw, "back" is greater rotated-y.
-  // We sweep j (y in world coords) such that the back rows render first.
-  // Build an order list by computing each row's projected y.
-  const rowOrder: Array<{ j: number; depth: number }> = [];
-  for (let j = 0; j <= N; j++) {
-    const yM = -half + j * dyM;
-    rowOrder.push({ j, depth: yM * cosY });
-  }
-  rowOrder.sort((a, b) => b.depth - a.depth); // back (large depth) first
-
-  // Draw lines along x for each row
-  for (const { j } of rowOrder) {
-    ctx.beginPath();
-    for (let i = 0; i <= N; i++) {
-      const xM = -half + i * dxM;
-      const yM = -half + j * dyM;
-      const p = project(xM, yM, grid[j]![i]!);
-      // Color by height
-      if (i === 0) ctx.moveTo(p.sx, p.sy);
-      else ctx.lineTo(p.sx, p.sy);
-    }
-    // Average normalised height along the row for color
-    let acc = 0;
-    for (let i = 0; i <= N; i++) {
-      const v = grid[j]![i]!;
-      acc += Math.max(-1, Math.min(1, v / vClip));
-    }
-    const avg = acc / (N + 1);
-    ctx.strokeStyle = potentialColor(avg, 0.85);
-    ctx.lineWidth = 1.1;
-    ctx.stroke();
-  }
-  // Lines along y for each column
-  for (let i = 0; i <= N; i += 1) {
-    ctx.beginPath();
-    for (let j = 0; j <= N; j++) {
-      const xM = -half + i * dxM;
-      const yM = -half + j * dyM;
-      const p = project(xM, yM, grid[j]![i]!);
-      if (j === 0) ctx.moveTo(p.sx, p.sy);
-      else ctx.lineTo(p.sx, p.sy);
-    }
-    let acc = 0;
-    for (let j = 0; j <= N; j++) {
-      const v = grid[j]![i]!;
-      acc += Math.max(-1, Math.min(1, v / vClip));
-    }
-    const avg = acc / (N + 1);
-    ctx.strokeStyle = potentialColor(avg, 0.35);
-    ctx.lineWidth = 0.7;
-    ctx.stroke();
-  }
-
-  // Charge stems (vertical lines from baseplane to surface peak/trough)
-  for (const s of sources) {
-    const v = potentialAtPoint(sources, { x: s.x, y: s.y });
-    const sign = s.q > 0 ? 1 : -1;
-    // Use clipped peak
-    const tip = project(s.x, s.y, sign * vClip);
-    const base = project(s.x, s.y, 0);
-    ctx.strokeStyle = sign > 0 ? "#FF6ADE" : "#6FB8C6";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(base.sx, base.sy);
-    ctx.lineTo(tip.sx, tip.sy);
-    ctx.stroke();
-    ctx.fillStyle = sign > 0 ? "#FF6ADE" : "#6FB8C6";
-    ctx.beginPath();
-    ctx.arc(tip.sx, tip.sy, 5, 0, Math.PI * 2);
+    ctx.arc(probePx.x, probePx.y, u(5), 0, Math.PI * 2);
     ctx.fill();
-    void v;
-  }
-
-  // Axis hint
-  ctx.fillStyle = colors.fg3;
-  ctx.font = "10px monospace";
-  ctx.textAlign = "left";
-  ctx.fillText("V", x0 + 8, y0 + 14);
-}
-
-/**
- * Marching-squares contour at level `lvl` over the sample grid.
- * Each cell with corners (i,j)..(i+1,j+1) is classified by which corners
- * exceed `lvl`, and the appropriate edge segment(s) are drawn.
- */
-function drawContour(
-  ctx: CanvasRenderingContext2D,
-  samples: number[],
-  cols: number,
-  rows: number,
-  lvl: number,
-  cellToPx: (i: number, j: number) => { x: number; y: number },
-) {
-  ctx.beginPath();
-  for (let j = 0; j < rows - 1; j++) {
-    for (let i = 0; i < cols - 1; i++) {
-      const a = samples[j * cols + i]!;
-      const b = samples[j * cols + (i + 1)]!;
-      const c = samples[(j + 1) * cols + (i + 1)]!;
-      const d = samples[(j + 1) * cols + i]!;
-      if (
-        !Number.isFinite(a) ||
-        !Number.isFinite(b) ||
-        !Number.isFinite(c) ||
-        !Number.isFinite(d)
-      ) {
-        continue;
-      }
-      let mask = 0;
-      if (a > lvl) mask |= 1;
-      if (b > lvl) mask |= 2;
-      if (c > lvl) mask |= 4;
-      if (d > lvl) mask |= 8;
-      if (mask === 0 || mask === 15) continue;
-
-      const pA = cellToPx(i, j);
-      const pB = cellToPx(i + 1, j);
-      const pC = cellToPx(i + 1, j + 1);
-      const pD = cellToPx(i, j + 1);
-      const lerp = (
-        p1: { x: number; y: number },
-        v1: number,
-        p2: { x: number; y: number },
-        v2: number,
-      ) => {
-        const t = (lvl - v1) / (v2 - v1 || 1);
-        return { x: p1.x + (p2.x - p1.x) * t, y: p1.y + (p2.y - p1.y) * t };
-      };
-      const top = () => lerp(pA, a, pB, b);
-      const right = () => lerp(pB, b, pC, c);
-      const bottom = () => lerp(pD, d, pC, c);
-      const left = () => lerp(pA, a, pD, d);
-
-      switch (mask) {
-        case 1:
-        case 14: {
-          const p = left();
-          const q = top();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 2:
-        case 13: {
-          const p = top();
-          const q = right();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 4:
-        case 11: {
-          const p = right();
-          const q = bottom();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 8:
-        case 7: {
-          const p = left();
-          const q = bottom();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 3:
-        case 12: {
-          const p = left();
-          const q = right();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 6:
-        case 9: {
-          const p = top();
-          const q = bottom();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 5: {
-          // saddle — choose one diagonal pair
-          const p1 = left();
-          const q1 = top();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(q1.x, q1.y);
-          const p2 = right();
-          const q2 = bottom();
-          ctx.moveTo(p2.x, p2.y);
-          ctx.lineTo(q2.x, q2.y);
-          break;
-        }
-        case 10: {
-          const p1 = top();
-          const q1 = right();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(q1.x, q1.y);
-          const p2 = left();
-          const q2 = bottom();
-          ctx.moveTo(p2.x, p2.y);
-          ctx.lineTo(q2.x, q2.y);
-          break;
-        }
-      }
+    if (on("probe") || on("potential")) drawFocusRing(ctx, probePx.x, probePx.y, u(10), tokens.amber, scale);
+    if (on("first") || on("second")) {
+      const s = sources[on("first") ? 0 : 1];
+      const p = mToMap(s);
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = u(1.5);
+      ctx.setLineDash([u(4), u(3)]);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(probePx.x, probePx.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
     }
-  }
-  ctx.stroke();
-}
 
-/**
- * Map normalised potential ∈ [-1, 1] to a color string.
- *  +1 → magenta (high V, near +)
- *   0 → near-black mid
- *  −1 → cyan (low V, near −)
- */
-function potentialColor(norm: number, alpha = 1): string {
-  const n = Math.max(-1, Math.min(1, norm));
-  if (n >= 0) {
-    // mix bg → magenta
-    const r = Math.round(20 + n * (255 - 20));
-    const g = Math.round(28 + n * (106 - 28));
-    const b = Math.round(48 + n * (222 - 48));
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-  } else {
-    // mix bg → cyan
-    const t = -n;
-    const r = Math.round(20 + t * (111 - 20));
-    const g = Math.round(28 + t * (184 - 28));
-    const b = Math.round(48 + t * (198 - 48));
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-  }
-}
+    // ---- Landscape ----
+    if (!stacked) {
+      ctx.strokeStyle = tokens.grid;
+      ctx.beginPath();
+      ctx.moveTo(panelW, u(8));
+      ctx.lineTo(panelW, height - u(8));
+      ctx.stroke();
+    }
+    const landOn = on("landscape");
+    const g = (i: number, j: number) => landGrid[j * (GRID + 1) + i];
+    // Rows from the back (large rotated y) to the front, then columns.
+    const order = Array.from({ length: GRID + 1 }, (_, j) => j).sort(
+      (a, b) => (b - a) * Math.cos(yaw),
+    );
+    for (const j of order) {
+      ctx.beginPath();
+      let avg = 0;
+      for (let i = 0; i <= GRID; i++) {
+        const p = project(-HALF + (2 * HALF * i) / GRID, -HALF + (2 * HALF * j) / GRID, g(i, j));
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+        avg += g(i, j);
+      }
+      avg /= GRID + 1;
+      ctx.strokeStyle = mixHex(tokens.textDim, avg >= 0 ? tokens.red : tokens.blue, Math.min(1, Math.abs(avg) * 3), landOn ? 1 : 0.85);
+      ctx.lineWidth = u(1.1);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = hexToRgba(tokens.textDim, 0.25);
+    ctx.lineWidth = u(0.7);
+    for (let i = 0; i <= GRID; i++) {
+      ctx.beginPath();
+      for (let j = 0; j <= GRID; j++) {
+        const p = project(-HALF + (2 * HALF * i) / GRID, -HALF + (2 * HALF * j) / GRID, g(i, j));
+        if (j === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+    }
+    // Probe on the landscape, with a stem down to V = 0
+    const vp = Math.max(-1, Math.min(1, vAt(probe) / V_CLIP));
+    const top = project(probe.x, probe.y, vp);
+    const base = project(probe.x, probe.y, 0);
+    ctx.strokeStyle = tokens.amber;
+    ctx.lineWidth = u(1.5);
+    ctx.beginPath();
+    ctx.moveTo(base.x, base.y);
+    ctx.lineTo(top.x, top.y);
+    ctx.stroke();
+    ctx.fillStyle = tokens.amber;
+    ctx.beginPath();
+    ctx.arc(top.x, top.y, u(5), 0, Math.PI * 2);
+    ctx.fill();
+    drawLabel(ctx, t("height"), land.x + u(10), land.y + u(14), {
+      bounds, color: tokens.textDim, font: tokens.fontLabel, align: "left", scale,
+    });
+  });
 
-function drawChargeDot(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  q: number,
-) {
-  const isPos = q > 0;
-  const fill = isPos ? "#FF6ADE" : "#6FB8C6";
-  ctx.shadowColor = isPos
-    ? "rgba(255, 106, 222, 0.7)"
-    : "rgba(111, 184, 198, 0.7)";
-  ctx.shadowBlur = 12;
-  ctx.fillStyle = fill;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 8, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "#1A1D24";
-  ctx.font = "bold 11px monospace";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(isPos ? "+" : "−", cx, cy + 1);
-  ctx.textBaseline = "alphabetic";
+  const moveProbe = (ev: React.PointerEvent<HTMLCanvasElement>) => {
+    const rect = ev.currentTarget.getBoundingClientRect();
+    const px = ev.clientX - rect.left;
+    const py = ev.clientY - rect.top;
+    const x = ((px - map.x) / map.size) * 2 * HALF - HALF;
+    const y = HALF - ((py - map.y) / map.size) * 2 * HALF;
+    if (Math.abs(x) > HALF || Math.abs(y) > HALF) return;
+    // Keep the probe off the charges themselves
+    for (const s of sources) if (Math.hypot(x - s.x, y - s.y) < 0.04) return;
+    setProbe({ x, y });
+  };
+
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={`${SCENE_CANVAS_CLASS} cursor-crosshair`}
+            style={{ width, height, touchAction: "pan-y" }}
+            onPointerDown={(ev) => {
+              dragging.current = true;
+              ev.currentTarget.setPointerCapture(ev.pointerId);
+              moveProbe(ev);
+            }}
+            onPointerMove={(ev) => dragging.current && moveProbe(ev)}
+            onPointerUp={() => (dragging.current = false)}
+            onPointerCancel={() => (dragging.current = false)}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("potential"), value: fmtV(v1 + v2), color: "var(--color-amber)", guideKey: "potential" },
+              { label: t("first"), value: fmtV(v1), color: "var(--color-red)", guideKey: "first" },
+              {
+                label: t("second"),
+                value: fmtV(v2),
+                color: pair === "opposite" ? "var(--color-blue)" : "var(--color-red)",
+                guideKey: "second",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedRow guideKey="pair">
+            <span className="text-sm text-[var(--color-fg-2)]">{t("pair")}</span>
+            {(["opposite", "alike"] as const).map((p) => (
+              <Button key={p} active={pair === p} aria-pressed={pair === p} onClick={() => setPair(p)}>
+                {t(`pairs.${p}`)}
+              </Button>
+            ))}
+          </LinkedRow>
+          <SceneSlider
+            label={t("turnShort")}
+            ariaLabel={t("turn")}
+            guideKey="turn"
+            value={turn}
+            min={-40}
+            max={40}
+            step={1}
+            onChange={setTurn}
+            display={`${turn}°`}
+          />
+          <p className="m-0 text-[length:var(--figure-fs-11,11px)] text-[var(--color-fg-2)]">{t("hint")}</p>
+        </SceneControlGroup>
+      </div>
+    </div>
+  );
 }

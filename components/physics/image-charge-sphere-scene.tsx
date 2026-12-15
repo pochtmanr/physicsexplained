@@ -1,244 +1,198 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawChargeGlyph,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { K_COULOMB } from "@/lib/physics/constants";
+import { electricFieldAtPoint, type Charge } from "@/lib/physics/electric-field";
+import { alongPolyline, traceFieldLine } from "@/lib/physics/field-lines";
+import { formatSi } from "@/lib/physics/format-si";
 import { imageChargeForSphere } from "@/lib/physics/method-of-images";
 
-const RATIO = 0.6;
+/** Inline height cap; the drawing grows past it in full view. */
 const MAX_HEIGHT = 380;
+/** Sphere radius, m, and the real charge, C. */
+const R = 0.5;
+const Q = 1e-9;
+/** Metres the view shows across and up. */
+const VIEW_W = 3.4;
+const VIEW_H = 1.9;
+const N_LINES = 20;
 
 /**
- * Grounded conducting sphere of radius R at the origin. A real + charge sits
- * outside at distance a > R along the +x axis. The image charge appears at
- * R²/a from the centre, with magnitude −qR/a — Kelvin's 1848 result.
- *
- * Sliders for R and a. The image position and magnitude track the formula
- * live, with a HUD readout. The dashed segment from origin → real charge
- * → image charge marks the inverse-point construction.
+ * FIG.07c — Kelvin's image for a grounded sphere. A real +q at distance a
+ * from the centre; inside the sphere, an image −q·R/a at R²/a. Outside the
+ * sphere their combined field is the true field, and its lines meet the
+ * sphere square on.
  */
 export function ImageChargeSphereScene() {
+  const t = useTranslations("scenes.imageChargeSphere");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [R, setR] = useState(1.0);
-  const [a, setA] = useState(2.5);
-  const [size, setSize] = useState({ width: 640, height: 380 });
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.56,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 220,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [a, setA] = useState(1.2);
 
-  // Keep a > R always so the image stays inside.
-  const effA = Math.max(a, R + 0.05);
+  const image = imageChargeForSphere(Q, a, R);
+  // The sphere's centre sits left of the middle; the real charge to its right.
+  const centreX = -0.8;
+  const sources = useMemo<Charge[]>(
+    () => [
+      { q: Q, x: centreX + a, y: 0 },
+      { q: image.q, x: centreX + image.distance, y: 0 },
+    ],
+    [a, image.q, image.distance],
+  );
+  const lines = useMemo(() => {
+    const seed = 0.04;
+    return Array.from({ length: N_LINES }, (_, i) => {
+      const ang = ((i + 0.5) / N_LINES) * 2 * Math.PI;
+      return traceFieldLine(
+        (p) => electricFieldAtPoint(sources, p),
+        { x: sources[0].x + seed * Math.cos(ang), y: seed * Math.sin(ang) },
+        1,
+        { step: 0.01, maxSteps: 2500, stop: (p) => Math.hypot(p.x - centreX, p.y) < R || Math.abs(p.x) > 6 || Math.abs(p.y) > 6 },
+      );
+    });
+  }, [sources]);
+
+  // ---- Layout ----
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const pxPerM = Math.min(width / VIEW_W, height / VIEW_H);
+  const cx = width / 2;
+  const cy = height / 2;
+  const toPx = (x: number, y: number) => ({ x: cx + x * pxPerM, y: cy - y * pxPerM });
+  const centre = toPx(centreX, 0);
+  const realPx = toPx(sources[0].x, 0);
+  const imagePx = toPx(sources[1].x, 0);
+  const chargeR = Math.max(u(8), 0.045 * pxPerM);
+  const imageR = Math.max(u(5), chargeR * Math.sqrt(R / a));
+  const force = (K_COULOMB * Q * Math.abs(image.q)) / Math.pow(a - image.distance, 2);
+
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const near = u(8);
+    if (Math.hypot(px - realPx.x, py - realPx.y) <= chargeR + near) return "real";
+    if (Math.hypot(px - imagePx.x, py - imagePx.y) <= imageR + near) return "image";
+    const r = Math.hypot(px - centre.x, py - centre.y);
+    if (Math.abs(r - R * pxPerM) <= near) return "sphere";
+    if (r < R * pxPerM) return "inside";
+    return "lines";
+  });
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const on = (k: string) => activeKey === k;
+
+    // Sphere
+    ctx.fillStyle = hexToRgba(tokens.textDim, on("inside") ? 0.2 : 0.1);
+    ctx.strokeStyle = on("sphere") ? tokens.textBright : tokens.textDim;
+    ctx.lineWidth = u(2.2);
+    ctx.beginPath();
+    ctx.arc(centre.x, centre.y, R * pxPerM, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Field lines outside the sphere
+    const color = hexToRgba(tokens.cyan, on("lines") ? 0.95 : 0.6);
+    for (const line of lines) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = on("lines") ? u(1.8) : u(1.2);
+      ctx.beginPath();
+      line.forEach((p, i) => {
+        const q = toPx(p.x, p.y);
+        if (i === 0) ctx.moveTo(q.x, q.y);
+        else ctx.lineTo(q.x, q.y);
+      });
+      ctx.stroke();
+      const mid = alongPolyline(line, 0.4);
+      if (mid) {
+        const m = toPx(mid.at.x, mid.at.y);
+        const head = u(7);
+        drawArrow(ctx, m.x - (mid.dir.x * head) / 2, m.y + (mid.dir.y * head) / 2,
+          m.x + (mid.dir.x * head) / 2, m.y - (mid.dir.y * head) / 2, color, u(1.2), head);
       }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
+    }
 
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      // World layout: origin at (0,0). Show world x ∈ [-1.5, 4.5] for
-      // breathing room around the real charge at (a, 0).
-      const worldXMin = -1.5;
-      const worldXMax = 4.5;
-      const worldXSpan = worldXMax - worldXMin;
-
-      const pxPerUnit = Math.min(
-        (width - 60) / worldXSpan,
-        (height - 80) / 3, // worldY half-span ~ 1.5
-      );
-      const cx = 30 + (-worldXMin) * pxPerUnit; // canvas x of world origin
-      const cy = height / 2;
-
-      // X-axis (subtle)
-      ctx.strokeStyle = colors.fg3;
-      ctx.lineWidth = 1;
+    // Distances along the axis
+    const axisY = centre.y + R * pxPerM + u(18);
+    const bracket = (x0: number, x1: number, y: number, label: string, lit: boolean) => {
+      ctx.strokeStyle = lit ? tokens.amber : hexToRgba(tokens.textDim, 0.7);
+      ctx.lineWidth = u(1.2);
       ctx.beginPath();
-      ctx.moveTo(20, cy);
-      ctx.lineTo(width - 20, cy);
+      ctx.moveTo(x0, y - u(4));
+      ctx.lineTo(x0, y + u(4));
+      ctx.moveTo(x0, y);
+      ctx.lineTo(x1, y);
+      ctx.moveTo(x1, y - u(4));
+      ctx.lineTo(x1, y + u(4));
       ctx.stroke();
+      drawLabel(ctx, label, (x0 + x1) / 2, y + u(16), {
+        bounds, color: lit ? tokens.amber : tokens.textDim, font: tokens.fontLabel, align: "center", scale,
+      });
+    };
+    bracket(centre.x, realPx.x, axisY, "a", on("distance") || on("real"));
+    bracket(centre.x, imagePx.x, axisY + u(30), "R²/a", on("depth") || on("image"));
 
-      // The grounded sphere
-      const Rpx = R * pxPerUnit;
-      ctx.save();
-      ctx.fillStyle = "rgba(86, 104, 127, 0.18)";
-      ctx.strokeStyle = colors.fg2;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(cx, cy, Rpx, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-
-      // "GROUNDED" label and centre dot
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "11px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("V = 0", cx, cy + Rpx + 16);
-      ctx.beginPath();
-      ctx.arc(cx, cy, 2, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Real charge
-      const realX = cx + effA * pxPerUnit;
-      ctx.shadowColor = "rgba(255, 106, 222, 0.55)";
-      ctx.shadowBlur = 16;
-      ctx.fillStyle = "#FF6ADE";
-      ctx.beginPath();
-      ctx.arc(realX, cy, 13, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      ctx.fillStyle = "#1A1D24";
-      ctx.font = "bold 13px monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("+", realX, cy + 1);
-      ctx.textBaseline = "alphabetic";
-
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "10px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("real +q", realX, cy - 22);
-      ctx.fillText(`a = ${effA.toFixed(2)}`, realX, cy + 28);
-
-      // Image charge
-      const image = imageChargeForSphere(1, effA, R);
-      const imgX = cx + image.distance * pxPerUnit;
-      // Magnitude scales the disc radius (between 4 and 13 px)
-      const imgRadius = Math.max(4, 13 * Math.abs(image.q));
-
-      ctx.save();
-      ctx.setLineDash([3, 3]);
-      ctx.strokeStyle = "rgba(111, 184, 198, 0.8)";
-      ctx.lineWidth = 1.5;
-      ctx.fillStyle = "rgba(111, 184, 198, 0.22)";
-      ctx.beginPath();
-      ctx.arc(imgX, cy, imgRadius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.fillStyle = "rgba(230, 237, 247, 0.85)";
-      ctx.font = `bold ${Math.max(10, Math.round(imgRadius))}px monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("−", imgX, cy + 1);
-      ctx.textBaseline = "alphabetic";
-
-      // Dashed line origin → image → real charge (inverse-point construction)
-      ctx.save();
-      ctx.setLineDash([2, 4]);
-      ctx.strokeStyle = colors.fg3;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(realX, cy);
-      ctx.stroke();
-      ctx.restore();
-
-      // R label inside the sphere
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "11px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(`R = ${R.toFixed(2)}`, cx + 4, cy - 6);
-
-      // d' tick from sphere centre to image
-      ctx.save();
-      ctx.strokeStyle = "rgba(111, 184, 198, 0.6)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(imgX, cy + 14);
-      ctx.lineTo(imgX, cy + 24);
-      ctx.stroke();
-      ctx.restore();
-      ctx.fillStyle = colors.fg2;
-      ctx.textAlign = "center";
-      ctx.fillText(`d′ = ${image.distance.toFixed(2)}`, imgX, cy + 40);
-
-      // -----------------------
-      // HUD
-      // -----------------------
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(`q  = +1`, 14, 20);
-      ctx.fillText(`R  = ${R.toFixed(2)} m`, 14, 38);
-      ctx.fillText(`a  = ${effA.toFixed(2)} m`, 14, 56);
-      ctx.textAlign = "right";
-      ctx.fillText(`q′ = -qR/a = ${image.q.toFixed(3)}`, width - 14, 20);
-      ctx.fillText(
-        `d′ = R²/a = ${image.distance.toFixed(3)} m`,
-        width - 14,
-        38,
-      );
-      ctx.fillStyle = colors.fg2;
-      ctx.fillText("Kelvin, 1848", width - 14, 56);
-    },
+    ctx.globalAlpha = 0.9;
+    drawChargeGlyph(ctx, tokens, imagePx.x, imagePx.y, imageR, -1, u(1.3));
+    ctx.globalAlpha = 1;
+    drawChargeGlyph(ctx, tokens, realPx.x, realPx.y, chargeR, 1, u(1.5));
+    if (on("real") || on("force")) drawFocusRing(ctx, realPx.x, realPx.y, chargeR + u(5), tokens.cyan, scale);
+    if (on("image") || on("imageQ")) drawFocusRing(ctx, imagePx.x, imagePx.y, imageR + u(5), tokens.cyan, scale);
   });
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
-      <div className="mt-3 flex flex-col gap-3 px-2 font-mono text-xs">
-        <div className="flex items-center gap-3">
-          <label className="w-12 text-[var(--color-fg-3)]">R</label>
-          <input
-            type="range"
-            min={0.4}
-            max={1.6}
-            step={0.05}
-            value={R}
-            onChange={(e) => setR(parseFloat(e.target.value))}
-            className="flex-1 accent-[#6FB8C6]"
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
           />
-          <span className="w-20 text-right text-[var(--color-fg-1)]">
-            {R.toFixed(2)} m
-          </span>
-        </div>
-        <div className="flex items-center gap-3">
-          <label className="w-12 text-[var(--color-fg-3)]">a</label>
-          <input
-            type="range"
-            min={1.2}
-            max={4.0}
-            step={0.05}
-            value={a}
-            onChange={(e) => setA(parseFloat(e.target.value))}
-            className="flex-1 accent-[#6FB8C6]"
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: "q′", value: `${(image.q / Q).toFixed(2).replace("-", "−")} q`, color: "var(--color-blue)", guideKey: "imageQ" },
+              { label: "R²/a", value: `${image.distance.toFixed(3)} m`, guideKey: "depth" },
+              { label: "|F|", value: formatSi(force, "N"), color: "var(--color-amber)", guideKey: "force" },
+            ]}
           />
-          <span className="w-20 text-right text-[var(--color-fg-1)]">
-            {effA.toFixed(2)} m
-          </span>
-        </div>
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider label="a" ariaLabel={t("distance")} guideKey="distance" value={a} min={0.6} max={2.2} step={0.02}
+            onChange={setA} display={`${a.toFixed(2)} m`} />
+        </SceneControlGroup>
       </div>
     </div>
   );

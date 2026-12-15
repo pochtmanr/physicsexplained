@@ -1,0 +1,63 @@
+{
+  "statement": "A +40 nC point charge sits at the centre of a neutral metal shell with inner radius 0.10 m and outer radius 0.12 m. Find the surface charge density on the inner surface and on the outer surface, in µC/m² with signs, the field 0.050 m from the centre, and the field 0.30 m from the centre. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "How does the shell's charge arrange itself?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A Gaussian sphere inside the metal has zero field on it, so it encloses zero charge: the inner surface carries −40 nC. The shell is neutral, so the outer surface carries +40 nC."
+        },
+        {
+          "id": "b",
+          "text": "The shell is neutral, so it carries no charge on either surface.",
+          "why": "Neutral overall, yes, but its free charges separate. The point charge pulls negative charge to the inner surface and leaves positive charge on the outer one."
+        },
+        {
+          "id": "c",
+          "text": "The inner surface carries −40 nC and the outer surface carries nothing, so the shell hides the charge.",
+          "why": "That would leave the shell with a net −40 nC, but it started neutral and nothing charged it. The matching +40 nC must sit on the outer surface."
+        },
+        {
+          "id": "d",
+          "text": "The charge spreads evenly through the metal of the shell.",
+          "why": "Inside the metal the field must be zero in equilibrium, so there can be no charge there. It can only sit on the two surfaces."
+        }
+      ]
+    },
+    "sigma_in": {
+      "prompt": "Find the surface charge density on the inner surface, in µC/m², with its sign.",
+      "hint": "The inner surface carries −40 nC spread over 4π·R₁², with R₁ = 0.10 m.",
+      "commonMistakes": [
+        "dropped the minus sign",
+        "used the outer radius"
+      ]
+    },
+    "sigma_out": {
+      "prompt": "Find the surface charge density on the outer surface, in µC/m², with its sign.",
+      "hint": "The outer surface carries +40 nC spread over 4π·R₂², with R₂ = 0.12 m.",
+      "commonMistakes": [
+        "used the inner radius",
+        "gave it the same size as the inner density; the charge is the same, but the area is larger"
+      ]
+    },
+    "E_a": {
+      "prompt": "Find the size of the field 0.050 m from the centre, in the hollow.",
+      "hint": "A Gaussian sphere of radius 0.050 m encloses only the point charge.",
+      "commonMistakes": [
+        "answered zero, thinking the shell shields the hollow",
+        "included the shell's charge"
+      ]
+    },
+    "E_b": {
+      "prompt": "Find the size of the field 0.30 m from the centre, outside the shell.",
+      "hint": "A Gaussian sphere of radius 0.30 m encloses +40 − 40 + 40 = +40 nC.",
+      "commonMistakes": [
+        "answered zero, thinking the shell shields the outside",
+        "counted only the shell's outer surface charge, which gives the same number for a different reason"
+      ]
+    }
+  },
+  "finalAnswerProse": "The inner surface carries about −0.318 µC/m² and the outer surface about +0.221 µC/m². The field is about 1.44 × 10⁵ N/C at 0.050 m and about 4.00 × 10³ N/C at 0.30 m: the shell does not shield the outside from a charge inside it.",
+  "walkthrough": "Start inside the metal. In equilibrium the field there is zero, so a Gaussian sphere drawn within the metal has zero flux through it and must enclose zero charge. It already encloses the +40 nC at the centre, so the inner surface must carry −40 nC. The shell started neutral, so the +40 nC that left the inner surface ends up on the outer surface.\n\nSpread over each surface: σ_in = −40 × 10⁻⁹ / (4π × 0.10²) ≈ −3.18 × 10⁻⁷ C/m², or −0.318 µC/m², and σ_out = +40 × 10⁻⁹ / (4π × 0.12²) ≈ +2.21 × 10⁻⁷ C/m², or +0.221 µC/m². Same amount of charge, but the outer surface is larger, so it is spread more thinly.\n\nIn the hollow, at 0.050 m, a Gaussian sphere encloses only the point charge: E = 40 × 10⁻⁹ / (4π × 8.85 × 10⁻¹² × 0.0025) ≈ 1.44 × 10⁵ N/C. Outside, at 0.30 m, it encloses +40 − 40 + 40 = +40 nC: E ≈ 4.00 × 10³ N/C, just as if the shell were not there.\n\nA Faraday cage shields its inside from charges outside. It does not hide a charge inside it from the world outside: the outer surface simply passes the charge's field on. Ground the shell, and the outer +40 nC drains away; only then does the field outside vanish."
+}

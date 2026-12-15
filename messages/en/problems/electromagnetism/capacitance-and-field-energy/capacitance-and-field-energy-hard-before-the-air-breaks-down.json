@@ -1,0 +1,55 @@
+{
+  "statement": "An air-filled capacitor has plates of area 0.10 m², 0.50 mm apart. Air breaks down and sparks when the field reaches about 3.0 × 10⁶ V/m. Find the highest voltage the capacitor can take, its capacitance in nanofarads, and the most energy it can store, in millijoules. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "What limits the energy this capacitor can store?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nothing: raise the voltage as high as you like, and the energy ½·C·V² keeps growing.",
+          "why": "The field in the gap grows with the voltage. Past about 3 × 10⁶ V/m the air conducts, and the capacitor discharges in a spark."
+        },
+        {
+          "id": "b",
+          "text": "The field in the gap, V/d, must stay below the breakdown field. That caps the voltage at E_max·d, and the energy at ½·C·(E_max·d)²."
+        },
+        {
+          "id": "c",
+          "text": "The charge: the plates can hold only a fixed number of electrons.",
+          "why": "Metal plates have far more free electrons than any capacitor ever moves. The air breaks down long before that matters."
+        },
+        {
+          "id": "d",
+          "text": "The capacitance: a bigger C means a lower safe voltage.",
+          "why": "The safe voltage depends only on the gap and the breakdown field, not on the plate area. A larger area raises C without lowering the voltage limit."
+        }
+      ]
+    },
+    "V_max": {
+      "prompt": "Find the highest voltage before the air breaks down.",
+      "hint": "In a uniform field, V = E·d. Use d = 0.50 mm = 5.0 × 10⁻⁴ m.",
+      "commonMistakes": [
+        "used d = 0.50 m",
+        "divided by d instead of multiplying"
+      ]
+    },
+    "C": {
+      "prompt": "Find the capacitance, in nanofarads.",
+      "hint": "C = ε₀·A / d.",
+      "commonMistakes": [
+        "used the gap in millimetres",
+        "multiplied by d instead of dividing"
+      ]
+    },
+    "U": {
+      "prompt": "Find the most energy the capacitor can store, in millijoules.",
+      "hint": "U = ½·C·V_max², with C in farads.",
+      "commonMistakes": [
+        "forgot the ½",
+        "used C in nanofarads without converting"
+      ]
+    }
+  },
+  "finalAnswerProse": "The capacitor can take about 1500 V before the air sparks over. Its capacitance is about 1.77 nF, so it can store at most about 1.99 mJ.",
+  "walkthrough": "Between the plates the field is uniform, E = V/d. Raise the voltage and the field rises with it, until it reaches the point where air stops insulating: about 3.0 × 10⁶ V/m. So the voltage limit is V_max = E_max·d = 3.0 × 10⁶ × 5.0 × 10⁻⁴ = 1500 V.\n\nThe capacitance comes from the geometry: C = ε₀·A/d = 8.85 × 10⁻¹² × 0.10 / 5.0 × 10⁻⁴ ≈ 1.77 × 10⁻⁹ F, or 1.77 nF.\n\nThe most energy it can hold is U = ½·C·V_max² = 0.5 × 1.77 × 10⁻⁹ × 1500² ≈ 1.99 × 10⁻³ J, about 2 mJ.\n\nThere is a neater way to see the limit. Put V_max = E_max·d and C = ε₀·A/d together: U_max = ½·ε₀·E_max²·(A·d). The energy depends only on the breakdown field and the volume of the gap. To store more, you need more volume of field, or a material that can stand a stronger field than air. That is why practical capacitors are filled with thin films of plastic or ceramic instead of air."
+}

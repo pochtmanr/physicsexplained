@@ -1,203 +1,213 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
-import { electricFieldAtPoint } from "@/lib/physics/electric-field";
-import type { Charge, Vec2 } from "@/lib/physics/electric-field";
+import { useTranslations } from "next-intl";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawFocusRing,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { stripsField, type ChargedStrip } from "@/lib/physics/charged-strip";
+import { EPSILON_0 } from "@/lib/physics/constants";
+import { alongPolyline, traceFieldLine } from "@/lib/physics/field-lines";
+import type { Vec2 } from "@/lib/physics/coulomb";
+import { formatSi } from "@/lib/physics/format-si";
 
-const RATIO = 0.55;
+/** Inline height cap; the drawing grows past it in full view. */
 const MAX_HEIGHT = 360;
-const N_LINES = 22;
-const TRACE_STEPS = 280;
-const STEP_LEN = 0.05;
-const ARROW_DRIFT_SPEED = 0.22;
-
-interface Polyline {
-  points: Vec2[];
-}
+/** Metres the view always shows across and up. */
+const VIEW_W = 8;
+const VIEW_H = 4.4;
+/** Plate width, m. */
+const L = 4;
+/** Surface charge, chosen so an ideal (infinite) capacitor has E = 1000 N/C. */
+const SIGMA = 1000 * EPSILON_0;
+const IDEAL = SIGMA / EPSILON_0;
+/** Lines from the inner face of the positive plate. */
+const N_INNER = 18;
+/** Height above the top plate where the outside field is read, m. */
+const OUTSIDE = 0.6;
 
 /**
- * Approximate the two plates as a row of point charges along each plate.
- * That is enough to get a near-uniform field in the middle and visible
- * fringing at the edges.
+ * FIG.02c — a parallel-plate capacitor in cross-section, plates of width 4 m
+ * running far into the page. The field is computed exactly for two finite
+ * charged strips, so the fringing at the edges is real, not drawn by hand.
+ * Readouts compare the field in the middle with the ideal σ/ε₀ and show what
+ * leaks outside as the gap widens.
  */
-function buildPlates(): Charge[] {
-  const sources: Charge[] = [];
-  const plateLen = 4;
-  const nPerPlate = 21;
-  const yTop = 1;
-  const yBot = -1;
-  const qPer = 1e-9;
-  for (let i = 0; i < nPerPlate; i++) {
-    const x = -plateLen / 2 + (plateLen * i) / (nPerPlate - 1);
-    sources.push({ q: qPer, x, y: yTop });
-    sources.push({ q: -qPer, x, y: yBot });
-  }
-  return sources;
-}
-
-function traceLine(sources: readonly Charge[], start: Vec2): Polyline {
-  const pts: Vec2[] = [start];
-  let p = { ...start };
-  for (let i = 0; i < TRACE_STEPS; i++) {
-    const e = electricFieldAtPoint(sources, p);
-    const mag = Math.hypot(e.x, e.y);
-    if (mag === 0) break;
-    p = {
-      x: p.x + (e.x * STEP_LEN) / mag,
-      y: p.y + (e.y * STEP_LEN) / mag,
-    };
-    pts.push({ ...p });
-    // stop if we crossed the bottom plate
-    if (p.y < -1.02) break;
-    if (Math.abs(p.x) > 4) break;
-  }
-  return { points: pts };
-}
-
 export function FieldLinesParallelPlatesScene() {
+  const t = useTranslations("scenes.fieldLinesParallelPlates");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [size, setSize] = useState({ width: 480, height: 280 });
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.55,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 200,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [gap, setGap] = useState(1); // m
 
-  const sources = useMemo<Charge[]>(buildPlates, []);
-
-  const lines = useMemo<Polyline[]>(() => {
-    const all: Polyline[] = [];
-    // Spread starting points slightly past the plate edges to capture fringing
-    const startSpread = 2.6;
-    for (let i = 0; i < N_LINES; i++) {
-      const x =
-        -startSpread + (i / (N_LINES - 1)) * 2 * startSpread;
-      // start just below the top plate
-      const start = { x, y: 0.97 };
-      all.push(traceLine(sources, start));
+  const strips = useMemo<ChargedStrip[]>(
+    () => [
+      { x1: -L / 2, x2: L / 2, y0: gap / 2, sigma: SIGMA },
+      { x1: -L / 2, x2: L / 2, y0: -gap / 2, sigma: -SIGMA },
+    ],
+    [gap],
+  );
+  const lines = useMemo(() => {
+    const field = (p: Vec2) => stripsField(strips, p);
+    const lower = -gap / 2;
+    const stop = (p: Vec2) =>
+      (Math.abs(p.x) <= L / 2 && Math.abs(p.y - lower) < 0.02) || Math.abs(p.x) > 10 || Math.abs(p.y) > 10;
+    const opts = { step: 0.025, maxSteps: 2000, stop };
+    const seeds: Vec2[] = [];
+    for (let i = 0; i < N_INNER; i++) seeds.push({ x: -L / 2 + ((i + 0.5) * L) / N_INNER, y: gap / 2 - 0.03 });
+    // A few from the outer face near each end: the fringe that curls round.
+    for (const x of [L / 2 - 0.08, L / 2 - 0.35]) {
+      seeds.push({ x, y: gap / 2 + 0.03 }, { x: -x, y: gap / 2 + 0.03 });
     }
-    return all;
-  }, [sources]);
+    return seeds.map((s) => traceFieldLine(field, s, 1, opts));
+  }, [strips, gap]);
+
+  const centreField = Math.hypot(...Object.values(stripsField(strips, { x: 0, y: 0 })));
+  const outsideField = Math.hypot(...Object.values(stripsField(strips, { x: 0, y: gap / 2 + OUTSIDE })));
+
+  // ---- Layout ----
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const pxPerM = Math.min(width / VIEW_W, height / VIEW_H);
+  const cx = width / 2;
+  const cy = height / 2;
+  const toPx = (x: number, y: number) => ({ x: cx + x * pxPerM, y: cy - y * pxPerM });
+  const plateH = Math.max(u(4), 0.06 * pxPerM);
+  const top = toPx(-L / 2, gap / 2);
+  const bottom = toPx(-L / 2, -gap / 2);
+  const centre = toPx(0, 0);
+  const outside = toPx(0, gap / 2 + OUTSIDE);
+
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const near = u(9);
+    if (Math.hypot(px - centre.x, py - centre.y) <= u(6) + near) return "centre";
+    if (Math.hypot(px - outside.x, py - outside.y) <= u(6) + near) return "outside";
+    const onPlate = (y: number) => Math.abs(py - y) <= plateH / 2 + near && Math.abs(px - cx) <= (L / 2) * pxPerM + near;
+    if (onPlate(top.y) || onPlate(bottom.y)) return "plates";
+    if (Math.abs(Math.abs(px - cx) - (L / 2) * pxPerM) <= 0.45 * pxPerM) return "fringe";
+    return "lines";
+  });
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const on = (k: string) => activeKey === k;
+
+    lines.forEach((line, i) => {
+      const nearEnd = i >= N_INNER || Math.abs(line[0].x) > L / 2 - 0.5;
+      const bright = on("lines") || (on("fringe") && nearEnd);
+      const dim = on("fringe") && !nearEnd;
+      const color = hexToRgba(tokens.cyan, bright ? 0.95 : dim ? 0.25 : 0.6);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = bright ? u(1.8) : u(1.2);
+      ctx.beginPath();
+      line.forEach((p, k) => {
+        const q = toPx(p.x, p.y);
+        if (k === 0) ctx.moveTo(q.x, q.y);
+        else ctx.lineTo(q.x, q.y);
+      });
+      ctx.stroke();
+      const mid = alongPolyline(line, 0.5);
+      if (mid) {
+        const a = toPx(mid.at.x, mid.at.y);
+        const head = u(6);
+        drawArrow(ctx, a.x - (mid.dir.x * head) / 2, a.y + (mid.dir.y * head) / 2,
+          a.x + (mid.dir.x * head) / 2, a.y - (mid.dir.y * head) / 2, color, u(1.2), head);
       }
     });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
 
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (t) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      // World → screen — fits roughly [-3.6, 3.6] × [-1.6, 1.6]
-      const worldW = 7.2;
-      const worldH = 3.2;
-      const scale = Math.min(width / worldW, height / worldH);
-      const tx = (wx: number) => width / 2 + wx * scale;
-      const ty = (wy: number) => height / 2 - wy * scale;
-
-      // Plates: solid bars
-      const plateLen = 4;
-      const xL = tx(-plateLen / 2);
-      const xR = tx(plateLen / 2);
-      const yTop = ty(1);
-      const yBot = ty(-1);
-
-      // top (positive) — warm
-      ctx.fillStyle = "#F2C570";
-      ctx.fillRect(xL, yTop - 4, xR - xL, 4);
-      // bottom (negative) — cool
-      ctx.fillStyle = "#7AB6FF";
-      ctx.fillRect(xL, yBot, xR - xL, 4);
-
-      // Plate sign labels
-      ctx.fillStyle = "#F2C570";
-      ctx.font = "bold 14px monospace";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText("+", xR + 8, yTop - 2);
-      ctx.fillStyle = "#7AB6FF";
-      ctx.fillText("−", xR + 8, yBot + 4);
-
-      // Field lines
-      ctx.strokeStyle = "rgba(111, 184, 198, 0.6)";
-      ctx.lineWidth = 1;
-      for (const line of lines) {
-        if (line.points.length < 2) continue;
+    // Plates
+    const plateW = L * pxPerM;
+    for (const [y, color, positive] of [[top.y, tokens.red, true], [bottom.y, tokens.blue, false]] as const) {
+      ctx.fillStyle = hexToRgba(color, on("plates") ? 0.75 : 0.45);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = on("plates") ? u(2) : u(1.2);
+      ctx.fillRect(cx - plateW / 2, y - plateH / 2, plateW, plateH);
+      ctx.strokeRect(cx - plateW / 2, y - plateH / 2, plateW, plateH);
+      // Signs along the plate, outside it
+      ctx.strokeStyle = color;
+      ctx.lineWidth = u(1.5);
+      const arm = u(4);
+      const sy = positive ? y - plateH / 2 - u(9) : y + plateH / 2 + u(9);
+      for (let k = 0; k < 5; k++) {
+        const sx = cx - plateW / 2 + ((k + 0.5) * plateW) / 5;
         ctx.beginPath();
-        ctx.moveTo(tx(line.points[0]!.x), ty(line.points[0]!.y));
-        for (let i = 1; i < line.points.length; i++) {
-          ctx.lineTo(tx(line.points[i]!.x), ty(line.points[i]!.y));
+        ctx.moveTo(sx - arm, sy);
+        ctx.lineTo(sx + arm, sy);
+        if (positive) {
+          ctx.moveTo(sx, sy - arm);
+          ctx.lineTo(sx, sy + arm);
         }
         ctx.stroke();
       }
+    }
 
-      // Drifting arrows
-      ctx.fillStyle = "#6FB8C6";
-      for (let li = 0; li < lines.length; li++) {
-        const line = lines[li]!;
-        if (line.points.length < 4) continue;
-        const phase = (t * ARROW_DRIFT_SPEED + li * 0.05) % 1;
-        const idx = Math.floor(phase * (line.points.length - 2));
-        const a = line.points[idx]!;
-        const b = line.points[idx + 1]!;
-        const ax = tx(a.x);
-        const ay = ty(a.y);
-        const bx = tx(b.x);
-        const by = ty(b.y);
-        const dxs = bx - ax;
-        const dys = by - ay;
-        const len = Math.hypot(dxs, dys) || 1;
-        const ux = dxs / len;
-        const uy = dys / len;
-        const aSize = 4;
-        ctx.beginPath();
-        ctx.moveTo(bx + ux * aSize, by + uy * aSize);
-        ctx.lineTo(bx - ux * aSize - uy * aSize * 0.6, by - uy * aSize + ux * aSize * 0.6);
-        ctx.lineTo(bx - ux * aSize + uy * aSize * 0.6, by - uy * aSize - ux * aSize * 0.6);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // HUD
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "alphabetic";
-      ctx.fillText("uniform field inside, fringing at edges", 14, 20);
-      ctx.textAlign = "right";
-      ctx.fillText("E ≈ σ / ε₀ between the plates", width - 14, 20);
-    },
+    // Where the two readouts are taken
+    for (const [p, key] of [[centre, "centre"], [outside, "outside"]] as const) {
+      ctx.fillStyle = tokens.amber;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, u(4), 0, Math.PI * 2);
+      ctx.fill();
+      if (on(key)) drawFocusRing(ctx, p.x, p.y, u(10), tokens.cyan, scale);
+    }
   });
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("centre"), value: formatSi(centreField, "N/C"), color: "var(--color-amber)", guideKey: "centre" },
+              { label: t("ideal"), value: `${Math.round((100 * centreField) / IDEAL)}%`, guideKey: "ideal" },
+              { label: t("outside"), value: formatSi(outsideField, "N/C"), guideKey: "outside" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label="d"
+            ariaLabel={t("gap")}
+            guideKey="gap"
+            value={gap}
+            min={0.4}
+            max={2}
+            step={0.05}
+            onChange={setGap}
+            display={`${gap.toFixed(2)} m`}
+          />
+        </SceneControlGroup>
+      </div>
     </div>
   );
 }

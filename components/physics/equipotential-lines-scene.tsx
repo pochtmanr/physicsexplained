@@ -1,374 +1,275 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  potentialAtPoint,
-  type Charge,
-} from "@/lib/physics/electric-potential";
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneStage,
+  drawArrow,
+  drawChargeGlyph,
+  drawContour,
+  drawFocusRing,
+  hexToRgba,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
 import { electricFieldAtPoint } from "@/lib/physics/electric-field";
+import { potentialAtPoint, type Charge, type Vec2 } from "@/lib/physics/electric-potential";
+import { alongPolyline, traceFieldLine } from "@/lib/physics/field-lines";
+import { formatSi } from "@/lib/physics/format-si";
 
-const RATIO = 0.66;
-const MAX_HEIGHT = 440;
+/** Inline height cap; the drawing grows past it in full view. */
+const MAX_HEIGHT = 420;
+/** Metres the view always shows across and up. */
+const VIEW_W = 3;
+const VIEW_H = 2;
+/** The dipole: ±5 nC at x = ∓0.45 m. */
+const Q = 5e-9;
+const X = 0.45;
+/** Equipotentials every STEP volts, out to ±MAX. */
+const STEP = 25;
+const MAX = 250;
+const N_LINES = 16;
 
-/**
- * A dipole drawn with field lines AND equipotentials, with toggles.
- * The visual punchline: every equipotential crosses every field line at a
- * right angle. Toggle either layer off to see them in isolation.
- */
-export function EquipotentialLinesScene() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [size, setSize] = useState({ width: 640, height: 420 });
-  const [showField, setShowField] = useState(true);
-  const [showEquipotentials, setShowEquipotentials] = useState(true);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
-      }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      const half = 1.0;
-      const sources: Charge[] = [
-        { q: +5e-9, x: -0.45, y: 0 },
-        { q: -5e-9, x: +0.45, y: 0 },
-      ];
-
-      // Convert metres to pixels
-      const cx = width / 2;
-      const cy = height / 2;
-      const scale = Math.min(width, height) * 0.42;
-      const mToPx = (xM: number, yM: number) => ({
-        x: cx + xM * scale,
-        y: cy - yM * scale,
-      });
-
-      // ---- equipotentials (drawn first so field lines sit on top) ----
-      if (showEquipotentials) {
-        // Sample a finer grid for contouring
-        const N = 110;
-        const samples = new Array<number>(N * N);
-        let vAbs = 0;
-        for (let j = 0; j < N; j++) {
-          for (let i = 0; i < N; i++) {
-            const xM = ((i + 0.5) / N - 0.5) * 2 * half;
-            const yM = (0.5 - (j + 0.5) / N) * 2 * half;
-            const v = potentialAtPoint(sources, { x: xM, y: yM });
-            samples[j * N + i] = Number.isFinite(v) ? v : 0;
-            if (Number.isFinite(v) && Math.abs(v) > vAbs) vAbs = Math.abs(v);
-          }
-        }
-        const vClip = vAbs * 0.35;
-
-        const cellPxX = width / N;
-        const cellPxY = height / N;
-        const cellToPx = (i: number, j: number) => ({
-          x: (i + 0.5) * cellPxX,
-          y: (j + 0.5) * cellPxY,
-        });
-
-        const positiveLevels = [0.08, 0.15, 0.3, 0.55, 0.85].map(
-          (f) => f * vClip,
-        );
-        const negativeLevels = positiveLevels.map((l) => -l);
-
-        for (const lvl of positiveLevels) {
-          ctx.strokeStyle = "rgba(255, 106, 222, 0.55)";
-          ctx.lineWidth = 1;
-          drawContour(ctx, samples, N, N, lvl, cellToPx);
-        }
-        for (const lvl of negativeLevels) {
-          ctx.strokeStyle = "rgba(111, 184, 198, 0.55)";
-          ctx.lineWidth = 1;
-          drawContour(ctx, samples, N, N, lvl, cellToPx);
-        }
-        // V = 0 plane (the perpendicular bisector)
-        ctx.strokeStyle = "rgba(238, 242, 249, 0.45)";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 4]);
-        drawContour(ctx, samples, N, N, 0, cellToPx);
-        ctx.setLineDash([]);
-      }
-
-      // ---- field lines, traced from a ring of seed points around + ----
-      if (showField) {
-        const seeds = 16;
-        const seedR = 0.06; // metres around +
-        const plus = sources[0]!;
-        for (let k = 0; k < seeds; k++) {
-          const ang = (k / seeds) * Math.PI * 2;
-          const start = {
-            x: plus.x + seedR * Math.cos(ang),
-            y: plus.y + seedR * Math.sin(ang),
-          };
-          traceFieldLine(ctx, sources, start, mToPx, half, +1);
-        }
-      }
-
-      // ---- the two charges, on top ----
-      const pPlus = mToPx(sources[0]!.x, sources[0]!.y);
-      const pMinus = mToPx(sources[1]!.x, sources[1]!.y);
-      drawChargeDot(ctx, pPlus.x, pPlus.y, +1);
-      drawChargeDot(ctx, pMinus.x, pMinus.y, -1);
-
-      // HUD
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "11px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(
-        showEquipotentials && showField
-          ? "field lines (white) · equipotentials (color) · they always cross at 90°"
-          : showField
-            ? "field lines only — E points + → −"
-            : showEquipotentials
-              ? "equipotentials only — V is constant on each ring"
-              : "toggle a layer on",
-        12,
-        16,
-      );
-    },
-  });
-
+function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
-      <div className="mt-2 flex flex-wrap items-center gap-4 px-2 font-mono text-xs">
-        <label className="flex items-center gap-2 text-[var(--color-fg-1)]">
-          <input
-            type="checkbox"
-            checked={showField}
-            onChange={(e) => setShowField(e.target.checked)}
-            className="accent-[#EEF2F9]"
-          />
-          field lines
-        </label>
-        <label className="flex items-center gap-2 text-[var(--color-fg-1)]">
-          <input
-            type="checkbox"
-            checked={showEquipotentials}
-            onChange={(e) => setShowEquipotentials(e.target.checked)}
-            className="accent-[#FF6ADE]"
-          />
-          equipotentials
-        </label>
-      </div>
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
     </div>
   );
 }
 
-function traceFieldLine(
-  ctx: CanvasRenderingContext2D,
-  sources: Charge[],
-  start: { x: number; y: number },
-  mToPx: (x: number, y: number) => { x: number; y: number },
-  half: number,
-  sign: 1 | -1,
-) {
-  const stepM = 0.012;
-  const maxSteps = 600;
-  let { x, y } = start;
-  ctx.beginPath();
-  const p0 = mToPx(x, y);
-  ctx.moveTo(p0.x, p0.y);
-  for (let s = 0; s < maxSteps; s++) {
-    const E = electricFieldAtPoint(sources, { x, y });
-    const mag = Math.hypot(E.x, E.y);
-    if (mag === 0) break;
-    const ux = (sign * E.x) / mag;
-    const uy = (sign * E.y) / mag;
-    x += ux * stepM;
-    y += uy * stepM;
-    if (Math.abs(x) > half || Math.abs(y) > half) break;
-    // stop near opposite-sign source
-    let stop = false;
-    for (const src of sources) {
-      const r = Math.hypot(x - src.x, y - src.y);
-      if (r < 0.05 && Math.sign(src.q) !== sign) {
-        stop = true;
-        break;
+const SOURCES: Charge[] = [
+  { q: Q, x: -X, y: 0 },
+  { q: -Q, x: X, y: 0 },
+];
+
+/**
+ * FIG.04b — a dipole's equipotentials, evenly spaced in voltage, and its
+ * field lines. Where they meet they cross at right angles, and where the
+ * equipotentials crowd together the field is strong. A probe reads V and |E|,
+ * and the distance to the next equipotential along the field.
+ */
+export function EquipotentialLinesScene() {
+  const t = useTranslations("scenes.equipotentialLines");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.62,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 240,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [showLines, setShowLines] = useState(true);
+  const [showEquis, setShowEquis] = useState(true);
+  const [probe, setProbe] = useState<Vec2>({ x: 0, y: 0.5 });
+  const dragging = useRef(false);
+
+  const lines = useMemo(() => {
+    const seed = 0.06;
+    return Array.from({ length: N_LINES }, (_, i) => {
+      const a = ((i + 0.5) / N_LINES) * 2 * Math.PI;
+      return traceFieldLine(
+        (p) => electricFieldAtPoint(SOURCES, p),
+        { x: -X + seed * Math.cos(a), y: seed * Math.sin(a) },
+        1,
+        {
+          step: 0.015,
+          maxSteps: 3000,
+          stop: (p) => Math.hypot(p.x - X, p.y) < seed || Math.abs(p.x) > 6 || Math.abs(p.y) > 6,
+        },
+      );
+    });
+  }, []);
+
+  // ---- Layout ----
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const pxPerM = Math.min(width / VIEW_W, height / VIEW_H);
+  const cx = width / 2;
+  const cy = height / 2;
+  const toPx = (p: Vec2) => ({ x: cx + p.x * pxPerM, y: cy - p.y * pxPerM });
+  const chargeR = Math.max(u(9), 0.05 * pxPerM);
+
+  // Potential samples over the visible area, for the contours.
+  const contour = useMemo(() => {
+    const cols = Math.max(40, Math.round(width / 5));
+    const rows = Math.max(30, Math.round(height / 5));
+    const samples = new Float64Array(cols * rows);
+    for (let j = 0; j < rows; j++) {
+      for (let i = 0; i < cols; i++) {
+        const x = ((i / (cols - 1)) * width - cx) / pxPerM;
+        const y = (cy - (j / (rows - 1)) * height) / pxPerM;
+        const v = potentialAtPoint(SOURCES, { x, y });
+        samples[j * cols + i] = Number.isFinite(v) ? v : Math.sign(v) * 1e6;
       }
     }
-    const p = mToPx(x, y);
-    ctx.lineTo(p.x, p.y);
-    if (stop) break;
-  }
-  ctx.strokeStyle = "rgba(238, 242, 249, 0.55)";
-  ctx.lineWidth = 1;
-  ctx.stroke();
-}
+    return { samples, cols, rows };
+  }, [width, height, cx, cy, pxPerM]);
 
-function drawContour(
-  ctx: CanvasRenderingContext2D,
-  samples: number[],
-  cols: number,
-  rows: number,
-  lvl: number,
-  cellToPx: (i: number, j: number) => { x: number; y: number },
-) {
-  ctx.beginPath();
-  for (let j = 0; j < rows - 1; j++) {
-    for (let i = 0; i < cols - 1; i++) {
-      const a = samples[j * cols + i]!;
-      const b = samples[j * cols + (i + 1)]!;
-      const c = samples[(j + 1) * cols + (i + 1)]!;
-      const d = samples[(j + 1) * cols + i]!;
-      let mask = 0;
-      if (a > lvl) mask |= 1;
-      if (b > lvl) mask |= 2;
-      if (c > lvl) mask |= 4;
-      if (d > lvl) mask |= 8;
-      if (mask === 0 || mask === 15) continue;
+  const v = potentialAtPoint(SOURCES, probe);
+  const e = electricFieldAtPoint(SOURCES, probe);
+  const eMag = Math.hypot(e.x, e.y);
+  const gap = STEP / eMag; // metres to the next equipotential, along the field
+  const probePx = toPx(probe);
+  const plus = toPx(SOURCES[0]);
+  const minus = toPx(SOURCES[1]);
 
-      const pA = cellToPx(i, j);
-      const pB = cellToPx(i + 1, j);
-      const pC = cellToPx(i + 1, j + 1);
-      const pD = cellToPx(i, j + 1);
-      const lerp = (
-        p1: { x: number; y: number },
-        v1: number,
-        p2: { x: number; y: number },
-        v2: number,
-      ) => {
-        const t = (lvl - v1) / (v2 - v1 || 1);
-        return { x: p1.x + (p2.x - p1.x) * t, y: p1.y + (p2.y - p1.y) * t };
-      };
-      const top = () => lerp(pA, a, pB, b);
-      const right = () => lerp(pB, b, pC, c);
-      const bottom = () => lerp(pD, d, pC, c);
-      const left = () => lerp(pA, a, pD, d);
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const near = u(8);
+    if (Math.hypot(px - probePx.x, py - probePx.y) <= u(7) + near) return "probe";
+    if (Math.hypot(px - plus.x, py - plus.y) <= chargeR + near) return "plus";
+    if (Math.hypot(px - minus.x, py - minus.y) <= chargeR + near) return "minus";
+    if (showEquis && Math.abs(px - cx) <= near) return "zero";
+    return showEquis ? "equipotentials" : showLines ? "lines" : null;
+  });
 
-      switch (mask) {
-        case 1:
-        case 14: {
-          const p = left();
-          const q = top();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 2:
-        case 13: {
-          const p = top();
-          const q = right();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 4:
-        case 11: {
-          const p = right();
-          const q = bottom();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 8:
-        case 7: {
-          const p = left();
-          const q = bottom();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 3:
-        case 12: {
-          const p = left();
-          const q = right();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 6:
-        case 9: {
-          const p = top();
-          const q = bottom();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          break;
-        }
-        case 5: {
-          const p1 = left();
-          const q1 = top();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(q1.x, q1.y);
-          const p2 = right();
-          const q2 = bottom();
-          ctx.moveTo(p2.x, p2.y);
-          ctx.lineTo(q2.x, q2.y);
-          break;
-        }
-        case 10: {
-          const p1 = top();
-          const q1 = right();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(q1.x, q1.y);
-          const p2 = left();
-          const q2 = bottom();
-          ctx.moveTo(p2.x, p2.y);
-          ctx.lineTo(q2.x, q2.y);
-          break;
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const on = (k: string) => activeKey === k;
+
+    if (showEquis) {
+      const { samples, cols, rows } = contour;
+      const at = (i: number, j: number) => ({ x: (i / (cols - 1)) * width, y: (j / (rows - 1)) * height });
+      for (let level = -MAX; level <= MAX; level += STEP) {
+        const zero = level === 0;
+        const lit = zero ? on("zero") : on("equipotentials");
+        const color = zero ? tokens.textBright : level > 0 ? tokens.red : tokens.blue;
+        ctx.strokeStyle = hexToRgba(color, lit ? 0.95 : zero ? 0.5 : 0.55);
+        ctx.lineWidth = lit ? u(1.8) : u(1.1);
+        if (zero) ctx.setLineDash([u(4), u(4)]);
+        drawContour(ctx, samples, cols, rows, level, at);
+        ctx.setLineDash([]);
+      }
+    }
+
+    if (showLines) {
+      const color = hexToRgba(tokens.cyan, on("lines") ? 0.95 : 0.6);
+      for (const line of lines) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = on("lines") ? u(1.8) : u(1.1);
+        ctx.beginPath();
+        line.forEach((p, i) => {
+          const q = toPx(p);
+          if (i === 0) ctx.moveTo(q.x, q.y);
+          else ctx.lineTo(q.x, q.y);
+        });
+        ctx.stroke();
+        const mid = alongPolyline(line, 0.5);
+        if (mid) {
+          const a = toPx(mid.at);
+          const head = u(7);
+          drawArrow(ctx, a.x - (mid.dir.x * head) / 2, a.y + (mid.dir.y * head) / 2,
+            a.x + (mid.dir.x * head) / 2, a.y - (mid.dir.y * head) / 2, color, u(1.1), head);
         }
       }
     }
-  }
-  ctx.stroke();
-}
 
-function drawChargeDot(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  sign: number,
-) {
-  const isPos = sign > 0;
-  const fill = isPos ? "#FF6ADE" : "#6FB8C6";
-  ctx.shadowColor = isPos
-    ? "rgba(255, 106, 222, 0.7)"
-    : "rgba(111, 184, 198, 0.7)";
-  ctx.shadowBlur = 14;
-  ctx.fillStyle = fill;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 12, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "#1A1D24";
-  ctx.font = "bold 14px monospace";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(isPos ? "+" : "−", cx, cy + 1);
-  ctx.textBaseline = "alphabetic";
+    drawChargeGlyph(ctx, tokens, plus.x, plus.y, chargeR, 1, u(1.5));
+    drawChargeGlyph(ctx, tokens, minus.x, minus.y, chargeR, -1, u(1.5));
+    if (on("plus")) drawFocusRing(ctx, plus.x, plus.y, chargeR + u(5), tokens.cyan, scale);
+    if (on("minus")) drawFocusRing(ctx, minus.x, minus.y, chargeR + u(5), tokens.cyan, scale);
+
+    // Probe: E along the field, and the equipotential through it at right angles.
+    const ux = e.x / eMag;
+    const uy = e.y / eMag;
+    const len = u(34);
+    const tick = u(16);
+    ctx.strokeStyle = hexToRgba(tokens.textBright, on("right") ? 1 : 0.8);
+    ctx.lineWidth = on("right") ? u(2) : u(1.4);
+    ctx.beginPath();
+    ctx.moveTo(probePx.x - uy * tick, probePx.y - ux * tick);
+    ctx.lineTo(probePx.x + uy * tick, probePx.y + ux * tick);
+    ctx.stroke();
+    const gapPx = Math.min(gap * pxPerM, u(80));
+    if (on("gap")) {
+      ctx.strokeStyle = tokens.amber;
+      ctx.setLineDash([u(3), u(3)]);
+      ctx.beginPath();
+      ctx.moveTo(probePx.x, probePx.y);
+      ctx.lineTo(probePx.x + ux * gapPx, probePx.y - uy * gapPx);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    drawArrow(ctx, probePx.x, probePx.y, probePx.x + ux * len, probePx.y - uy * len, tokens.amber, u(2), u(9));
+    ctx.fillStyle = tokens.amber;
+    ctx.beginPath();
+    ctx.arc(probePx.x, probePx.y, u(4.5), 0, Math.PI * 2);
+    ctx.fill();
+    if (on("probe") || on("potential") || on("field")) {
+      drawFocusRing(ctx, probePx.x, probePx.y, u(10), tokens.amber, scale);
+    }
+  });
+
+  const moveProbe = (ev: React.PointerEvent<HTMLCanvasElement>) => {
+    const rect = ev.currentTarget.getBoundingClientRect();
+    const p = {
+      x: (Math.min(Math.max(ev.clientX - rect.left, u(6)), width - u(6)) - cx) / pxPerM,
+      y: (cy - Math.min(Math.max(ev.clientY - rect.top, u(6)), height - u(6))) / pxPerM,
+    };
+    for (const s of SOURCES) if (Math.hypot(p.x - s.x, p.y - s.y) < 0.07) return;
+    setProbe(p);
+  };
+
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={`${SCENE_CANVAS_CLASS} cursor-crosshair`}
+            style={{ width, height, touchAction: "pan-y" }}
+            onPointerDown={(ev) => {
+              dragging.current = true;
+              ev.currentTarget.setPointerCapture(ev.pointerId);
+              moveProbe(ev);
+            }}
+            onPointerMove={(ev) => dragging.current && moveProbe(ev)}
+            onPointerUp={() => (dragging.current = false)}
+            onPointerCancel={() => (dragging.current = false)}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              {
+                label: "V",
+                value: `${Math.abs(v) < 0.5 ? "0" : v.toFixed(0).replace("-", "−")} V`,
+                guideKey: "potential",
+              },
+              { label: "|E|", value: formatSi(eMag, "V/m"), color: "var(--color-amber)", guideKey: "field" },
+              { label: t("gap"), value: gap < 10 ? formatSi(gap, "m") : "—", guideKey: "gap" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedRow guideKey="layers">
+            <span className="text-sm text-[var(--color-fg-2)]">{t("layers")}</span>
+            <Button active={showLines} aria-pressed={showLines} onClick={() => setShowLines((s) => !s)}>
+              {t("showLines")}
+            </Button>
+            <Button active={showEquis} aria-pressed={showEquis} onClick={() => setShowEquis((s) => !s)}>
+              {t("showEquis")}
+            </Button>
+          </LinkedRow>
+          <p className="m-0 text-[length:var(--figure-fs-11,11px)] text-[var(--color-fg-2)]">{t("hint")}</p>
+        </SceneControlGroup>
+      </div>
+    </div>
+  );
 }

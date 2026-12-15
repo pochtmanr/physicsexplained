@@ -14,6 +14,8 @@ import { VoltageRampScene } from "@/components/physics/voltage-ramp-scene";
   { type: "term", label: "Volt", href: "/dictionary/volt" },
   { type: "term", label: "Equipotential", href: "/dictionary/equipotential" },
   { type: "term", label: "Line integral", href: "/dictionary/line-integral" },
+  { type: "term", label: "Gradient", href: "/dictionary/gradient" },
+  { type: "term", label: "Potential energy", href: "/dictionary/potential-energy" },
 ]}>
 
 
@@ -25,7 +27,7 @@ import { VoltageRampScene } from "@/components/physics/voltage-ramp-scene";
 
 <Section index={1} title="Energy, not force">
 
-The electric field is a vector. Three numbers per point, everywhere, forever. To find what happens to a test charge you add up the field from every source and push the charge along the resulting arrow. It works. It is also more bookkeeping than the human eye wants to do.
+The <Term slug="electric-field">electric field</Term> is a <Term slug="vector">vector</Term>. Three numbers per point, everywhere, forever. To find what happens to a test charge you add up the field from every source and push the charge along the resulting arrow. It works. It is also more bookkeeping than the human eye wants to do.
 
 There is an easier description. Instead of asking *which way the field pushes*, ask *how much energy a unit of charge has here*. That number is a scalar — one value per point, no direction. Call it the **<Term slug="electric-potential-term">electric potential</Term>** *V*. The field can be reconstructed from it; nothing physical is lost. The bookkeeping shrinks by a factor of three, and the arithmetic stops involving cosines.
 
@@ -35,7 +37,7 @@ This is why every voltmeter reads in volts and not in field units. Why a battery
 
 <Section index={2} title="From force to potential">
 
-How do you turn a vector field into a number? You walk a test charge from one place to another and add up how much work the field does at each step.
+How do you turn a vector field into a number? You walk a test charge from one place to another and add up how much <Term slug="work">work</Term> the field does at each step.
 
 Start at point B, end at point A. At each tiny segment d**l** of your path, the field exerts a force *q*·**E**, doing work **E**·d**l** times *q*. Sum those contributions along the whole path and divide out *q*. What you get is the change in potential — with one sign convention: *V* increases as you walk *against* the field, because that's where work has to be done.
 
@@ -45,9 +47,9 @@ That recipe is a **<Term slug="line-integral">line integral</Term>**: you walk f
   <span className="font-mono text-base">V(A) − V(B) = −∫<sub>B</sub><sup>A</sup> E · dl</span>
 </EquationBlock>
 
-A miracle hides in plain sight. The right-hand side is an integral along a path; the left-hand side depends only on two points. That can only work if the answer doesn't care which path you took. Such a field is called **conservative** — and the electrostatic field is. (The deep reason traces back to Noether's theorem and the time-symmetry of physics.)
+A miracle hides in plain sight. The right-hand side is an integral along a path; the left-hand side depends only on two points. That can only work if the answer doesn't care which path you took. Such a field is called **conservative** — and the electrostatic field is. (The reason is geometric. The field of one point charge points straight away from it and depends only on the distance, and walking around such a field you give back on the way out exactly what you paid on the way in. Superposition carries this over to any arrangement of charges at rest. Once magnetic fields start changing in time it fails — that is Faraday's law of induction, later in the course.)
 
-The same trick runs in reverse. If *V* is a scalar landscape, then *E* is its slope, pointing the way the landscape falls fastest: **E** = −∇*V*, where ∇*V* is the gradient — a vector built from the three partial derivatives ∂*V*/∂*x*, ∂*V*/∂*y*, ∂*V*/∂*z*. The minus sign makes the field flow from high *V* to low *V*. Force from energy.
+The same trick runs in reverse. If *V* is a scalar landscape, then *E* is its slope, pointing the way the landscape falls fastest: **E** = −∇*V*, where ∇*V* is the <Term slug="gradient">gradient</Term> — a vector built from the three partial derivatives ∂*V*/∂*x*, ∂*V*/∂*y*, ∂*V*/∂*z*. The minus sign makes the field flow from high *V* to low *V*. Force from energy.
 
 </Section>
 
@@ -59,7 +61,7 @@ For a single point charge *q* at the origin, doing the integral from infinity in
   <span className="font-mono text-base">V(r) = k · q / r</span>
 </EquationBlock>
 
-A *single* term, falling as 1/*r* — not 1/*r*². And because *V* is a scalar, many sources superpose by adding numbers, not vectors:
+A *single* term, falling as 1/*r* — not 1/*r*². And because *V* is a scalar, many sources <Term slug="superposition-principle">superpose</Term> by adding numbers, not vectors:
 
 <EquationBlock id="EQ.03">
   <span className="font-mono text-base">V(r) = k · Σ q<sub>i</sub> / |r − r<sub>i</sub>|</span>
@@ -67,11 +69,11 @@ A *single* term, falling as 1/*r* — not 1/*r*². And because *V* is a scalar, 
 
 That is the whole game. Pick a point, sum *kq*/*r* from every source, you have the voltage there.
 
-<SceneCard caption="FIG.04a — voltage of a dipole, as heatmap and as 3D landscape" className="w-full">
+<SceneCard caption="FIG.04a — the voltage of two charges, as a map and as a landscape" className="w-full">
   <PotentialSurfaceScene />
 </SceneCard>
 
-A positive charge is a hill; a negative charge is a well; a dipole is a hill next to a well, with a saddle ridge at *V* = 0 between them. Read it as a topo map: contour lines are heights, hot/cold colors are the same heights painted in. A positive test charge released anywhere would roll downhill toward the well; a negative one toward the hill. No arrows needed to predict the motion.
+A positive charge is a hill; a negative charge is a well; a dipole is a hill next to a well, with the level line *V* = 0 running between them. Read the map like a hiker's: contour lines are heights, and the reds and blues are the same heights painted in. Drag the probe and the readouts give the two contributions and their sum — plain numbers, added. A positive test charge released anywhere would roll downhill toward the well; a negative one toward the hill. No arrows needed to predict the motion. Switch to two positive charges and the middle becomes a mountain pass: a saddle, low along the line through the charges and high across it.
 
 </Section>
 
@@ -85,13 +87,13 @@ Two facts to memorise. The field is always perpendicular to equipotentials, beca
   <EquipotentialLinesScene />
 </SceneCard>
 
-Toggle either layer. Notice how every white field line crosses every colored ring at exactly ninety degrees. That is the geometry of conservatism, made visual.
+The equipotentials are drawn every 25 volts, so their spacing means something. Switch either layer off to see each picture alone, then bring both back: every field line crosses every equipotential at exactly ninety degrees. Drag the probe and it carries the field arrow and a white tick along the equipotential — always square to each other. The last readout turns density into a number: how far you must go along the field for *V* to drop another 25 volts. That is the geometry of a conservative field, made visible.
 
 </Section>
 
 <Section index={5} title="The volt">
 
-The unit of *V* is the **<Term slug="volt">volt</Term>**, named for Alessandro Volta, who in 1800 stacked zinc and silver discs separated by brine-soaked cardboard and discovered the pile delivered a steady electric current. Before him there were sparks. After him there was electricity on demand.
+The unit of *V* is the **<Term slug="volt">volt</Term>**, named for Alessandro Volta, who in 1800 stacked zinc and silver discs separated by brine-soaked cardboard and found that the pile delivered a steady electric current. Before him there were sparks. After him there was electricity on demand.
 
 One volt is one joule per coulomb:
 
@@ -99,7 +101,7 @@ One volt is one joule per coulomb:
   <span className="font-mono text-base">1 V = 1 J / C</span>
 </EquationBlock>
 
-A 9-volt battery does nine joules of work for every coulomb it shoves through a circuit. A coulomb is a lot — about 6 × 10¹⁸ electrons — so a typical AA at a milliamp for an hour transports only 3.6 coulombs and delivers only a few joules. *V* is energy *per* charge, and charge is hugely subdivided. That's also why a static spark can hit ten thousand volts without hurting you (tiny total charge) while a 12-volt car battery can weld a wrench to the chassis (enormous current).
+A 9-volt battery does nine joules of work for every <Term slug="coulomb-unit">coulomb</Term> it shoves through a circuit. A coulomb is a lot — about 6 × 10¹⁸ electrons — so a 1.5-volt AA cell running a milliamp for an hour moves only 3.6 coulombs and delivers about five joules. *V* is energy *per* charge, and charge is hugely subdivided. That's also why a static spark can hit ten thousand volts without hurting you (tiny total charge) while a 12-volt car battery can weld a wrench to the chassis (enormous current).
 
 </Section>
 
@@ -111,15 +113,15 @@ The whole machinery only works because *V* is a function of position alone. Move
   <VoltageRampScene />
 </SceneCard>
 
-Two routes between the same A and B: a straight line and a zigzag detour. The energy bar fills to the same final value either way. The route is irrelevant. Only the endpoint potentials matter. This is what *conservative* means in practice — the same property that lets gravity have a potential energy *m·g·h*.
+Three routes between the same A and B: a straight line, a zigzag, and a long way round. The graph below the map tracks the test charge's <Term slug="potential-energy">potential energy</Term> along each. The straight route, which passes close to the source, climbs to nearly three times its final value and comes back down; the zigzag rises and falls; the long way round creeps up. All three finish on the same dashed line, at q·(V_B − V_A). The route is irrelevant. Only the endpoint potentials matter. This is what *conservative* means in practice — the same property that lets gravity have a potential energy *m·g·h*, and the reason <Term slug="conservation-of-energy">energy is conserved</Term> for a charge moving freely in a static field.
 
 </Section>
 
 <Section index={7} title="Why it matters">
 
-Once you have *V*, every electrostatic question becomes accountable in a single number. A circuit is a graph of node voltages. A capacitor stores energy by holding two plates at a known voltage difference. Millikan's oil-drop experiment in 1909 pinned a droplet between two horizontal plates by tuning the voltage until gravity and the electric force balanced — and so first measured the elementary charge. The ionisation energy of an atom is quoted as a voltage (13.6 V for hydrogen). The electron-volt, *eV* — the energy one electron gains by falling through one volt — is the natural currency of atomic, nuclear, and particle physics.
+Once you have *V*, every electrostatic question becomes accountable in a single number. A circuit is a graph of node voltages. A capacitor stores energy by holding two plates at a known voltage difference. Millikan's oil-drop experiment, begun in 1909, held charged droplets between two horizontal plates by tuning the voltage until gravity and the electric force balanced — the first precise measurement of the elementary charge. The ionisation energy of an atom is quoted as a voltage (13.6 V for hydrogen). The electron-volt, *eV* — the energy one electron gains by falling through one volt — is the natural currency of atomic, nuclear, and particle physics.
 
-All of this rides on one quiet algebraic move: trade three numbers per point for one. The vector field is still there, recoverable at any moment from **E** = −∇*V*, but the daily language of electromagnetism is *V*-language. The next topic turns this scalar around and asks what happens when the charges live on a metal surface, free to rearrange until *V* is constant on the conductor — the geometry that gives us the Faraday cage.
+All of this rides on one quiet algebraic move: trade three numbers per point for one. The vector field is still there, recoverable at any moment from **E** = −∇*V*, but the daily language of electromagnetism is *V*-language. The next topic puts *V* to work on two metal plates, and asks how much charge they hold per volt — <Term slug="capacitance-term">capacitance</Term> — and where the energy goes. The one after asks what happens when charges live on a metal surface, free to rearrange until *V* is the same all over the conductor — the geometry that gives us the Faraday cage.
 
 </Section>
 

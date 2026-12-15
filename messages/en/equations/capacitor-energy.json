@@ -1,0 +1,7 @@
+{
+  "name": "Energy Stored in a Capacitor",
+  "whatItSolves": "Gives the energy stored in a capacitor C charged to voltage V. Equivalent forms are Q²/(2C) and ½·Q·V.",
+  "whenToUse": "Camera flashes, defibrillators, power-supply smoothing, and any question about the work needed to charge a capacitor or the energy it can release.",
+  "whenNotTo": "The battery's own energy output, which is Q·V: twice what ends up stored, the rest lost as heat while charging.",
+  "commonMistakes": "Forgetting the ½. Forgetting to square V. Using ½·C·V² with the old V after the capacitor has been disconnected and changed; with Q fixed, Q²/(2C) is safer."
+}

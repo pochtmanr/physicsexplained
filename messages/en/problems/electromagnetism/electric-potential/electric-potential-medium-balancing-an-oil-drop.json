@@ -1,0 +1,47 @@
+{
+  "statement": "In a Millikan oil-drop experiment, a drop of mass 2.0 × 10⁻¹⁵ kg carries three extra electrons. It floats motionless between two horizontal plates 1.0 cm apart. Find the size of the electric field that holds it up, and the voltage across the plates. Use e = 1.6 × 10⁻¹⁹ C and g = 9.81 m/s².",
+  "steps": {
+    "approach": {
+      "prompt": "What condition fixes the voltage?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The voltage must equal the drop's weight divided by its charge.",
+          "why": "Weight divided by charge gives the field, in V/m. To get the voltage you still need the plate spacing."
+        },
+        {
+          "id": "b",
+          "text": "The voltage must give the drop an energy q·V equal to its weight.",
+          "why": "Energy and force cannot be equal; they have different units. The balance is between two forces."
+        },
+        {
+          "id": "c",
+          "text": "No voltage is needed, since the charge is tiny and the drop floats on air.",
+          "why": "A drop this heavy would fall. Millikan saw drops sink with the plates off and hang still only at the right voltage."
+        },
+        {
+          "id": "d",
+          "text": "The electric force q·E balances the weight m·g, so E = m·g/q. Between parallel plates the field is uniform, so V = E·d."
+        }
+      ]
+    },
+    "E": {
+      "prompt": "Find the size of the field that holds the drop still.",
+      "hint": "q·E = m·g, with q = 3 × 1.6 × 10⁻¹⁹ C.",
+      "commonMistakes": [
+        "used one electron's charge instead of three",
+        "multiplied by the charge instead of dividing"
+      ]
+    },
+    "V": {
+      "prompt": "Find the voltage across the plates.",
+      "hint": "For a uniform field, V = E·d, with d = 1.0 cm = 0.010 m.",
+      "commonMistakes": [
+        "used d = 1.0 m",
+        "divided by d instead of multiplying"
+      ]
+    }
+  },
+  "finalAnswerProse": "The field must be about 4.09 × 10⁴ V/m, which takes about 409 V across the plates, with the upper plate positive.",
+  "walkthrough": "A drop hangs still when the forces on it cancel. Gravity pulls down with m·g = 2.0 × 10⁻¹⁵ × 9.81 ≈ 1.96 × 10⁻¹⁴ N. The electric force q·E must push up just as hard.\n\nThe drop's charge is three electrons: q = 3 × 1.6 × 10⁻¹⁹ = 4.8 × 10⁻¹⁹ C. So E = m·g/q = 1.96 × 10⁻¹⁴ / 4.8 × 10⁻¹⁹ ≈ 4.09 × 10⁴ N/C, which is the same as V/m.\n\nBetween parallel plates the field is uniform, and the voltage is the field times the distance across it: V = E·d = 4.09 × 10⁴ × 0.010 ≈ 409 V.\n\nThe drop is negative, so the force on it points against the field. For the force to point up, the field must point down: the upper plate is the positive one.\n\nMillikan turned this around. He measured the voltage that held each drop still, and worked out its charge. Every charge he found was a whole number times 1.6 × 10⁻¹⁹ C: the first measurement of the charge of a single electron."
+}

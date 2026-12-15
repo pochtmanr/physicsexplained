@@ -1,0 +1,55 @@
+{
+  "statement": "A +20 nC charge sits 2.0 cm above a large grounded metal plate. Find the size of the field at the plate's surface directly below the charge, the induced surface charge density at that point in µC/m², and the induced surface charge density 2.0 cm to the side of that point. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "How do you find the induced charge on the plate?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The plate is grounded, so it carries no charge anywhere.",
+          "why": "Grounded means held at zero potential, not uncharged. Charge flows up from the ground to hold the surface at V = 0."
+        },
+        {
+          "id": "b",
+          "text": "The induced charge is −q, spread evenly over the plate.",
+          "why": "The total is −q, but it is concentrated under the charge, where the field is strongest, and thins out to the sides."
+        },
+        {
+          "id": "c",
+          "text": "Use the field of the real charge alone at the surface, and σ = ε₀·E.",
+          "why": "The field at the surface comes from the real charge and the induced charge together. Using the real charge alone gives half the right answer directly below it."
+        },
+        {
+          "id": "d",
+          "text": "Find the field at the surface from the charge and its image, and use σ = ε₀·E for a conductor. This gives σ(x) = −q·d / (2π·(x² + d²)^(3/2))."
+        }
+      ]
+    },
+    "E_0": {
+      "prompt": "Find the size of the field at the plate directly below the charge.",
+      "hint": "The charge and its image are both d away. Both fields point down, toward the plate, so they add: 2·k·q/d².",
+      "commonMistakes": [
+        "used only the real charge's field",
+        "used 2d as the distance"
+      ]
+    },
+    "sigma_0": {
+      "prompt": "Find the induced surface charge density directly below the charge, in µC/m², with its sign.",
+      "hint": "σ(0) = −q / (2π·d²). Check: this is −ε₀ times the field you found.",
+      "commonMistakes": [
+        "dropped the minus sign",
+        "used 4π instead of 2π"
+      ]
+    },
+    "sigma_d": {
+      "prompt": "Find the induced surface charge density 2.0 cm to the side, in µC/m², with its sign.",
+      "hint": "At x = d, (x² + d²)^(3/2) = (2d²)^(3/2) = 2^(3/2)·d³, so σ(d) = σ(0) / 2^(3/2).",
+      "commonMistakes": [
+        "divided by 2 instead of 2^(3/2)",
+        "used x = 2.0 m"
+      ]
+    }
+  },
+  "finalAnswerProse": "The field at the plate directly below the charge is about 8.99 × 10⁵ N/C. The induced charge there is about −7.96 µC/m², falling to about −2.81 µC/m² 2.0 cm to the side.",
+  "walkthrough": "Above the plate, the field is that of the real charge plus its image, −q at 2.0 cm below the surface. Directly under the real charge, both are d = 0.020 m away. The real charge's field points down, away from it; the image's field points down too, toward it. So E = 2·k·q/d² = 2 × 8.99 × 10⁹ × 2.0 × 10⁻⁸ / 4.0 × 10⁻⁴ ≈ 8.99 × 10⁵ N/C, pointing into the plate.\n\nJust outside a conductor the field is σ/ε₀, so the surface carries σ = −ε₀·E. Writing ε₀ = 1/(4πk), this is σ(0) = −2·k·q/(4πk·d²) = −q/(2π·d²) = −2.0 × 10⁻⁸ / (2π × 4.0 × 10⁻⁴) ≈ −7.96 × 10⁻⁶ C/m², or −7.96 µC/m². It is negative because the field points into the surface.\n\nAway from that point the field tilts and weakens. The general result is σ(x) = −q·d/(2π·(x² + d²)^(3/2)). At x = d the bracket is 2^(3/2)·d³, so σ(d) = σ(0)/2^(3/2) ≈ −2.81 µC/m², about a third of the peak.\n\nAdd up σ over the whole plate and the total is exactly −q: every field line that leaves the real charge ends on the plate. The image charge is a fiction, but this induced charge is real, and it is what pulls on the charge."
+}

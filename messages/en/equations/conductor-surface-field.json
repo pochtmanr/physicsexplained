@@ -1,0 +1,7 @@
+{
+  "name": "Field at a Conductor's Surface",
+  "whatItSolves": "Gives the field just outside a conductor in equilibrium, where the surface carries charge σ per square metre. The field points straight out of the surface (into it for negative σ), and is zero inside the metal.",
+  "whenToUse": "Charged metal plates and spheres, induced charge on metal in an outside field, and the breakdown limit of a charged dome.",
+  "whenNotTo": "An isolated sheet of charge with field on both sides, which gives σ/(2ε₀). Points farther from the surface, where the field depends on the conductor's whole shape.",
+  "commonMistakes": "Using σ/(2ε₀), the result for a free-standing sheet. Using the total charge instead of the charge per area. Forgetting that the field is perpendicular to the surface."
+}

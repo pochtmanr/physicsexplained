@@ -1,364 +1,239 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
-import { electricFieldAtPoint } from "@/lib/physics/electric-field";
-import { imageChargeForPlane } from "@/lib/physics/method-of-images";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawChargeGlyph,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { electricFieldAtPoint, type Charge } from "@/lib/physics/electric-field";
+import { alongPolyline, traceFieldLine } from "@/lib/physics/field-lines";
+import { formatSi } from "@/lib/physics/format-si";
+import { forceOnRealCharge, imageChargeForPlane } from "@/lib/physics/method-of-images";
 
-const RATIO = 0.62;
-const MAX_HEIGHT = 380;
-const N_LINES = 14;
-const STEP = 4; // px integration step for each field-line trace
-const MAX_STEPS = 360;
+/** Inline height cap; the drawing grows past it in full view. */
+const MAX_HEIGHT = 400;
+/** Metres the view shows across, and above and below the plane. */
+const VIEW_W = 4;
+const VIEW_UP = 1.6;
+const VIEW_DOWN = 1.4;
+/** The real charge, C. */
+const Q = 1e-9;
+const N_LINES = 18;
 
-type Mode = "real" | "image";
+type View = "real" | "image";
 
-/**
- * A point + charge sitting at height d above a grounded conducting plane.
- *
- * "real-world" view: field lines from the + charge curve down and terminate
- *   normal to the conducting plane (the way a real conductor looks).
- * "image-world" view: the conductor is replaced with a phantom − charge at
- *   depth -d. Field lines pass through the plane straight to the phantom,
- *   exposing why the boundary condition is satisfied.
- */
-export function ImageChargePlaneScene() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [d, setD] = useState(1.2); // metres above the plane (slider 0.4 → 2.4)
-  const [mode, setMode] = useState<Mode>("real");
-  const [size, setSize] = useState({ width: 640, height: 380 });
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
-      }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      // World units: charge sits at world (0, d). Plane is at world y = 0.
-      // Show world y ∈ [-3, 3] mapped to canvas (top → bottom flipped).
-      const planeY = height * 0.55; // canvas y where world y = 0
-      const pxPerUnit = Math.min(
-        width / 6, // horizontal world ∈ [-3, 3]
-        Math.min(planeY, height - planeY) / 3,
-      );
-      const cx = width / 2;
-      const realY = planeY - d * pxPerUnit; // canvas y for real charge
-      const imageY = planeY + d * pxPerUnit; // canvas y for image charge
-
-      // -----------------------
-      // 1. The conducting plane
-      // -----------------------
-      ctx.strokeStyle = colors.fg2;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(20, planeY);
-      ctx.lineTo(width - 20, planeY);
-      ctx.stroke();
-
-      // Hatching below the plane (conductor body) — only in real-world view.
-      if (mode === "real") {
-        ctx.strokeStyle = colors.fg3;
-        ctx.lineWidth = 1;
-        const hatchSpacing = 9;
-        for (let x = 20; x < width - 10; x += hatchSpacing) {
-          ctx.beginPath();
-          ctx.moveTo(x, planeY);
-          ctx.lineTo(x - 8, planeY + 8);
-          ctx.stroke();
-        }
-      }
-
-      // "GROUNDED" label
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "11px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText("V = 0", 26, planeY + 22);
-
-      // -----------------------
-      // 2. Field lines
-      // -----------------------
-      // Sources for the math depend on mode. In both modes the field ABOVE the
-      // plane is identical — that's the whole point of the trick. Below the
-      // plane, in real mode, there's no field (so we don't draw lines there).
-      const realCharge = { q: 1, x: 0, y: d };
-      const image = imageChargeForPlane(1, d);
-      const imageCharge = { q: image.q, x: image.x, y: image.y };
-      const sources = [realCharge, imageCharge];
-
-      ctx.strokeStyle = "rgba(111, 184, 198, 0.65)";
-      ctx.lineWidth = 1;
-
-      for (let i = 0; i < N_LINES; i++) {
-        // Distribute starting angles evenly around the real charge.
-        const angle = (i / N_LINES) * Math.PI * 2;
-        traceLine(
-          ctx,
-          sources,
-          { x: 0, y: d },
-          { cx, cy: realY, pxPerUnit, planeY },
-          angle,
-          mode,
-          width,
-          height,
-        );
-      }
-
-      // -----------------------
-      // 3. The image charge (phantom) — only in image-world view
-      // -----------------------
-      if (mode === "image") {
-        // Dotted outline disc with semi-transparent fill
-        ctx.save();
-        ctx.setLineDash([3, 3]);
-        ctx.strokeStyle = "rgba(111, 184, 198, 0.7)";
-        ctx.lineWidth = 1.5;
-        ctx.fillStyle = "rgba(111, 184, 198, 0.18)";
-        ctx.beginPath();
-        ctx.arc(cx, imageY, 14, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-
-        ctx.fillStyle = "rgba(230, 237, 247, 0.85)";
-        ctx.font = "bold 14px monospace";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("−", cx, imageY + 1);
-        ctx.textBaseline = "alphabetic";
-
-        ctx.fillStyle = colors.fg2;
-        ctx.font = "10px monospace";
-        ctx.textAlign = "left";
-        ctx.fillText("image −q", cx + 22, imageY + 4);
-      }
-
-      // -----------------------
-      // 4. The real charge
-      // -----------------------
-      ctx.shadowColor = "rgba(255, 106, 222, 0.55)";
-      ctx.shadowBlur = 16;
-      ctx.fillStyle = "#FF6ADE";
-      ctx.beginPath();
-      ctx.arc(cx, realY, 14, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      ctx.fillStyle = "#1A1D24";
-      ctx.font = "bold 14px monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("+", cx, realY + 1);
-      ctx.textBaseline = "alphabetic";
-
-      // Distance indicator (dashed vertical from charge to plane)
-      ctx.save();
-      ctx.setLineDash([3, 4]);
-      ctx.strokeStyle = colors.fg3;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(cx + 24, realY);
-      ctx.lineTo(cx + 24, planeY);
-      ctx.stroke();
-      ctx.restore();
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "11px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(`d = ${d.toFixed(2)} m`, cx + 30, (realY + planeY) / 2 + 4);
-
-      // -----------------------
-      // 5. HUD
-      // -----------------------
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "alphabetic";
-      ctx.fillText(`d = ${d.toFixed(2)} m`, 14, 20);
-      ctx.fillText(
-        mode === "real" ? "real-world view" : "image-world view",
-        14,
-        38,
-      );
-      ctx.textAlign = "right";
-      ctx.fillText(
-        mode === "real"
-          ? "lines terminate ⊥ to the plane"
-          : "lines pass through to the phantom −q",
-        width - 14,
-        20,
-      );
-    },
-  });
-
+function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
-      <div className="mt-3 flex flex-col gap-3 px-2 font-mono text-xs">
-        <div className="flex items-center gap-3">
-          <span className="w-12 text-[var(--color-fg-3)]">VIEW</span>
-          <Button
-            active={mode === "real"}
-            onClick={() => setMode("real")}
-          >
-            real
-          </Button>
-          <Button
-            active={mode === "image"}
-            onClick={() => setMode("image")}
-          >
-            image
-          </Button>
-        </div>
-        <div className="flex items-center gap-3">
-          <label className="w-12 text-[var(--color-fg-3)]">d</label>
-          <input
-            type="range"
-            min={0.4}
-            max={2.4}
-            step={0.05}
-            value={d}
-            onChange={(e) => setD(parseFloat(e.target.value))}
-            className="flex-1 accent-[#6FB8C6]"
-          />
-          <span className="w-20 text-right text-[var(--color-fg-1)]">
-            {d.toFixed(2)} m
-          </span>
-        </div>
-      </div>
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
     </div>
   );
 }
 
-/** Trace one streamline of E from the real charge outward. */
-function traceLine(
-  ctx: CanvasRenderingContext2D,
-  sources: { q: number; x: number; y: number }[],
-  start: { x: number; y: number },
-  view: { cx: number; cy: number; pxPerUnit: number; planeY: number },
-  angle: number,
-  mode: Mode,
-  width: number,
-  height: number,
-) {
-  // Start a touch outside the charge so we don't seed inside the singularity.
-  const seedR = 0.08;
-  let x = start.x + seedR * Math.cos(angle);
-  let y = start.y + seedR * Math.sin(angle);
+/**
+ * FIG.07a — a point charge above a grounded metal plane. In the real view the
+ * field lines end on the plane, on the induced charge. In the image view the
+ * plane is gone and a charge −q sits at the mirror point; above the plane the
+ * lines are the same curves.
+ */
+export function ImageChargePlaneScene() {
+  const t = useTranslations("scenes.imageChargePlane");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.62,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 240,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [view, setView] = useState<View>("real");
+  const [d, setD] = useState(0.5);
 
-  const points: Array<[number, number]> = [worldToCanvas(x, y, view)];
-  const stepUnits = STEP / view.pxPerUnit;
+  const image = imageChargeForPlane(Q, d);
+  const sources = useMemo<Charge[]>(() => [{ q: Q, x: 0, y: d }, { q: image.q, x: image.x, y: image.y }], [d, image.q, image.x, image.y]);
 
-  for (let i = 0; i < MAX_STEPS; i++) {
-    const E = electricFieldAtPoint(sources, { x, y });
-    const mag = Math.hypot(E.x, E.y);
-    if (mag === 0 || !isFinite(mag)) break;
+  // Lines traced once, through to the image; the real view cuts them at the plane.
+  const lines = useMemo(() => {
+    const seed = 0.05;
+    return Array.from({ length: N_LINES }, (_, i) => {
+      const a = ((i + 0.5) / N_LINES) * 2 * Math.PI;
+      return traceFieldLine(
+        (p) => electricFieldAtPoint(sources, p),
+        { x: seed * Math.cos(a), y: d + seed * Math.sin(a) },
+        1,
+        { step: 0.01, maxSteps: 4000, stop: (p) => Math.hypot(p.x, p.y + d) < seed || Math.abs(p.x) > 8 || Math.abs(p.y) > 8 },
+      );
+    });
+  }, [sources, d]);
 
-    const dx = (E.x / mag) * stepUnits;
-    const dy = (E.y / mag) * stepUnits;
-    const nextX = x + dx;
-    const nextY = y + dy;
+  // ---- Layout ----
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const pxPerM = Math.min(width / VIEW_W, height / (VIEW_UP + VIEW_DOWN));
+  const cx = width / 2;
+  const planeY = height * (VIEW_UP / (VIEW_UP + VIEW_DOWN));
+  const toPx = (x: number, y: number) => ({ x: cx + x * pxPerM, y: planeY - y * pxPerM });
+  const realPx = toPx(0, d);
+  const imagePx = toPx(0, -d);
+  const chargeR = Math.max(u(9), 0.05 * pxPerM);
+  const F = forceOnRealCharge(Q, d);
 
-    // Stop conditions
-    if (mode === "real" && nextY <= 0) {
-      // Clip exactly to the plane to land cleanly on the conductor
-      const t = y / (y - nextY); // y > 0, nextY ≤ 0 → t ∈ (0, 1]
-      const xHit = x + t * dx;
-      points.push(worldToCanvas(xHit, 0, view));
-      break;
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const near = u(8);
+    if (Math.hypot(px - realPx.x, py - realPx.y) <= chargeR + near) return "real";
+    if (view === "image" && Math.hypot(px - imagePx.x, py - imagePx.y) <= chargeR + near) return "image";
+    if (Math.abs(py - planeY) <= near) return view === "real" ? "plane" : "mirror";
+    if (view === "real" && py > planeY) return "metal";
+    return "lines";
+  });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const on = (k: string) => activeKey === k;
+    const real = view === "real";
+
+    // The metal, or the empty mirror world
+    if (real) {
+      ctx.fillStyle = hexToRgba(tokens.textDim, on("metal") || on("plane") ? 0.22 : 0.12);
+      ctx.fillRect(0, planeY, width, height - planeY);
     }
-    if (mode === "image" && nextY < -3.5) break;
-    if (Math.abs(nextX) > 4) break;
-
-    // In image mode, when the line gets very close to the phantom −q, stop.
-    if (
-      mode === "image" &&
-      Math.hypot(nextX - sources[1]!.x, nextY - sources[1]!.y) < seedR
-    ) {
-      points.push(worldToCanvas(sources[1]!.x, sources[1]!.y, view));
-      break;
-    }
-
-    x = nextX;
-    y = nextY;
-    const p = worldToCanvas(x, y, view);
-    if (p[0] < 0 || p[0] > width || p[1] < 0 || p[1] > height) break;
-    points.push(p);
-  }
-
-  if (points.length < 2) return;
-
-  ctx.beginPath();
-  ctx.moveTo(points[0]![0], points[0]![1]);
-  for (let i = 1; i < points.length; i++) {
-    ctx.lineTo(points[i]![0], points[i]![1]);
-  }
-  ctx.stroke();
-
-  // Arrow head about 60% along the line
-  const ai = Math.min(points.length - 1, Math.floor(points.length * 0.55));
-  const aPrev = points[Math.max(0, ai - 1)]!;
-  const aHere = points[ai]!;
-  const dx = aHere[0] - aPrev[0];
-  const dy = aHere[1] - aPrev[1];
-  const dlen = Math.hypot(dx, dy);
-  if (dlen > 0.001) {
-    const ux = dx / dlen;
-    const uy = dy / dlen;
-    const aSize = 4.5;
-    ctx.fillStyle = "#6FB8C6";
+    ctx.strokeStyle = real ? (on("plane") ? tokens.textBright : tokens.textDim) : hexToRgba(tokens.textDim, on("mirror") ? 0.9 : 0.45);
+    ctx.lineWidth = real ? u(2.5) : u(1.2);
+    if (!real) ctx.setLineDash([u(5), u(5)]);
     ctx.beginPath();
-    ctx.moveTo(aHere[0] + ux * aSize, aHere[1] + uy * aSize);
-    ctx.lineTo(
-      aHere[0] - ux * aSize - uy * aSize * 0.6,
-      aHere[1] - uy * aSize + ux * aSize * 0.6,
-    );
-    ctx.lineTo(
-      aHere[0] - ux * aSize + uy * aSize * 0.6,
-      aHere[1] - uy * aSize - ux * aSize * 0.6,
-    );
-    ctx.closePath();
-    ctx.fill();
-  }
-}
+    ctx.moveTo(0, planeY);
+    ctx.lineTo(width, planeY);
+    ctx.stroke();
+    ctx.setLineDash([]);
 
-function worldToCanvas(
-  wx: number,
-  wy: number,
-  view: { cx: number; planeY: number; pxPerUnit: number },
-): [number, number] {
-  return [view.cx + wx * view.pxPerUnit, view.planeY - wy * view.pxPerUnit];
+    // Field lines
+    const color = hexToRgba(tokens.cyan, on("lines") ? 0.95 : 0.6);
+    for (const line of lines) {
+      const cut = real ? line.findIndex((p) => p.y < 0) : -1;
+      const shown = cut >= 0 ? line.slice(0, cut + 1) : line;
+      if (shown.length < 2) continue;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = on("lines") ? u(1.8) : u(1.2);
+      ctx.beginPath();
+      shown.forEach((p, i) => {
+        const q = toPx(p.x, Math.max(real ? 0 : -Infinity, p.y));
+        if (i === 0) ctx.moveTo(q.x, q.y);
+        else ctx.lineTo(q.x, q.y);
+      });
+      ctx.stroke();
+      const above = shown.filter((p) => p.y >= 0);
+      const mid = alongPolyline(above.length > 1 ? above : shown, 0.5);
+      if (mid) {
+        const a = toPx(mid.at.x, mid.at.y);
+        const head = u(7);
+        drawArrow(ctx, a.x - (mid.dir.x * head) / 2, a.y + (mid.dir.y * head) / 2,
+          a.x + (mid.dir.x * head) / 2, a.y - (mid.dir.y * head) / 2, color, u(1.2), head);
+      }
+    }
+
+    // Induced charge on the plane's surface, densest under the charge
+    if (real) {
+      const n = Math.round(width / u(14));
+      for (let i = 0; i < n; i++) {
+        const x = ((i + 0.5) / n) * width;
+        const xm = (x - cx) / pxPerM;
+        const share = Math.pow(d * d / (xm * xm + d * d), 1.5);
+        if (share < 0.04) continue;
+        ctx.fillStyle = hexToRgba(tokens.blue, (on("induced") || on("plane") ? 0.4 : 0.2) + 0.7 * share);
+        ctx.beginPath();
+        ctx.arc(x, planeY + u(5), u(1.5) + u(2.5) * share, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    drawChargeGlyph(ctx, tokens, realPx.x, realPx.y, chargeR, 1, u(1.5));
+    if (on("real") || on("force")) drawFocusRing(ctx, realPx.x, realPx.y, chargeR + u(5), tokens.cyan, scale);
+    if (!real) {
+      ctx.globalAlpha = 0.85;
+      ctx.setLineDash([u(3), u(3)]);
+      drawChargeGlyph(ctx, tokens, imagePx.x, imagePx.y, chargeR, -1, u(1.5));
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+      if (on("image")) drawFocusRing(ctx, imagePx.x, imagePx.y, chargeR + u(5), tokens.cyan, scale);
+      drawLabel(ctx, "−q", imagePx.x + chargeR + u(6), imagePx.y + u(4), {
+        bounds, color: tokens.blue, font: tokens.fontLabel, align: "left", scale,
+      });
+    }
+    drawLabel(ctx, "+q", realPx.x + chargeR + u(6), realPx.y + u(4), {
+      bounds, color: tokens.red, font: tokens.fontLabel, align: "left", scale,
+    });
+
+    // Height bracket
+    if (on("height") || on("separation")) {
+      const bx = realPx.x - chargeR - u(16);
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = u(1.5);
+      ctx.beginPath();
+      ctx.moveTo(bx, realPx.y);
+      ctx.lineTo(bx, on("separation") ? imagePx.y : planeY);
+      ctx.stroke();
+    }
+    // Force on the real charge, toward the plane
+    drawArrow(ctx, realPx.x, realPx.y + chargeR, realPx.x, realPx.y + chargeR + u(26), tokens.amber, u(2), u(8));
+  });
+
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: "|F|", value: formatSi(Math.abs(F), "N"), color: "var(--color-amber)", guideKey: "force" },
+              { label: t("separation"), value: `${(2 * d).toFixed(2)} m`, guideKey: "separation" },
+              { label: t("induced"), value: formatSi(image.q, "C"), color: "var(--color-blue)", guideKey: "induced" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedRow guideKey="view">
+            <span className="text-sm text-[var(--color-fg-2)]">{t("view")}</span>
+            {(["real", "image"] as const).map((v) => (
+              <Button key={v} active={view === v} aria-pressed={view === v} onClick={() => setView(v)}>
+                {t(`views.${v}`)}
+              </Button>
+            ))}
+          </LinkedRow>
+          <SceneSlider label="d" ariaLabel={t("height")} guideKey="height" value={d} min={0.25} max={1.2} step={0.05}
+            onChange={setD} display={`${d.toFixed(2)} m`} />
+        </SceneControlGroup>
+      </div>
+    </div>
+  );
 }

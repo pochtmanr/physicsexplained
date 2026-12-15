@@ -48,3 +48,12 @@ export function potentialDifference(
 ): number {
   return potentialAtPoint(sources, a) - potentialAtPoint(sources, b);
 }
+
+/**
+ * Potential of a single point charge `q` (C) at distance `r` (m), in volts,
+ * with zero at infinity: k·q / r, signed like q. `k` defaults to 1/(4πε₀);
+ * problems pass the rounded value they quote.
+ */
+export function pointChargePotential(q: number, r: number, k: number = K_COULOMB): number {
+  return (k * q) / r;
+}

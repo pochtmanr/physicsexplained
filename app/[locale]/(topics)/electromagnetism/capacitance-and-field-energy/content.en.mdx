@@ -14,6 +14,8 @@ import { EnergyDensityScene } from "@/components/physics/energy-density-scene";
   { type: "term", label: "Capacitance", href: "/dictionary/capacitance-term" },
   { type: "term", label: "Farad", href: "/dictionary/farad" },
   { type: "term", label: "Field energy density", href: "/dictionary/field-energy-density" },
+  { type: "term", label: "Dielectric constant", href: "/dictionary/dielectric-constant" },
+  { type: "term", label: "Capacitor charging", href: "/dictionary/capacitor-charging" },
 ]}>
 
 
@@ -25,7 +27,7 @@ import { EnergyDensityScene } from "@/components/physics/energy-density-scene";
 
 <Section index={1} title="Two plates, one insulator">
 
-Take two flat sheets of metal. Hold them close but not touching, a sliver of air or plastic between them, and wire each sheet to one terminal of a battery. Nothing dramatic happens. The wires don't glow. No current keeps flowing. And yet something has changed: electrons have piled up on one sheet and drained off the other. The two sheets now carry equal and opposite charges, separated by an insulator that refuses to let them recombine.
+Take two flat sheets of metal. Hold them close but not touching, a sliver of air or plastic between them, and wire each sheet to one terminal of a battery. Nothing dramatic happens. The wires don't glow. No current keeps flowing. And yet something has changed: electrons have piled up on one sheet and drained off the other. The two sheets now carry equal and opposite <Term slug="electric-charge">charges</Term>, separated by an insulator that refuses to let them recombine.
 
 That is a **capacitor**. Remove the battery and the charge stays put, held in place by its own attraction across the gap. Reconnect the plates through a wire and the charge rushes back, releasing — in a flash — whatever you put in.
 
@@ -43,7 +45,7 @@ How much charge piles up for a given voltage? That ratio is the device's **<Term
 
 Linear. Double the voltage and you double the charge. `C` is a property of the device — not the battery, not the wires, just the geometry and materials of the capacitor itself.
 
-The unit, the **<Term slug="farad">farad</Term>**, is named after <PhysicistLink slug="michael-faraday">Michael Faraday</PhysicistLink>. One farad is one coulomb per volt — and it is enormous. The capacitor on a typical circuit board is measured in microfarads (10⁻⁶ F) or picofarads (10⁻¹² F). A one-farad capacitor is the size of a soda can. Faraday died in 1867, sixty years before the first practical electrolytic capacitor was patented; the unit was named for him posthumously, honouring the man whose field-line picture made the whole subject thinkable.
+The unit, the **<Term slug="farad">farad</Term>**, is named after <PhysicistLink slug="michael-faraday">Michael Faraday</PhysicistLink>. One farad is one <Term slug="coulomb-unit">coulomb</Term> per <Term slug="volt">volt</Term> — and it is enormous. The capacitors on a typical circuit board are measured in microfarads (10⁻⁶ F) or picofarads (10⁻¹² F); an ordinary one-farad capacitor would be the size of a soda can. (Supercapacitors reach thousands of farads by cheating: their "plates" are porous carbon with an enormous surface, separated by a single layer of ions.) The name was proposed in 1861, while Faraday was still alive, and adopted internationally in 1881 — honouring the man whose field-line picture made the whole subject thinkable.
 
 </Section>
 
@@ -55,13 +57,13 @@ For the simplest geometry — two flat plates of area `A`, separated by a vacuum
   <span className="font-mono text-lg">C = ε₀ · A / d</span>
 </EquationBlock>
 
-Bigger plates store more charge at the same voltage. Closer plates store more too. The constant `ε₀` is the **vacuum permittivity** — the same number that scaled Coulomb's law, now reappearing as the natural unit of electrical real estate per unit area per unit gap.
+Bigger plates store more charge at the same voltage. Closer plates store more too. The constant `ε₀` is the **vacuum <Term slug="permittivity">permittivity</Term>** — the same number that scaled Coulomb's law, now reappearing as the natural unit of electrical real estate per unit area per unit gap.
 
 <SceneCard caption="FIG.05a — sliders for area, gap, dielectric, and voltage" className="w-full">
   <ParallelPlateCapacitorScene />
 </SceneCard>
 
-Push the gap slider toward zero and watch `C` blow up. The idealisation has no upper limit. In practice, the field eventually rips the air between the plates apart and the capacitor arcs over. Air breaks down at about three million volts per metre; every real capacitor lives one short distance away from a tiny lightning bolt.
+Push the gap slider down and watch `C` climb: halve the gap and the capacitance doubles. The idealisation has no upper limit. The last readout keeps the score: the field `V/d`, and how close it is to the breakdown of air. In practice, the field eventually rips the air between the plates apart and the capacitor arcs over. Air breaks down at about three million volts per metre; every real capacitor lives one short distance away from a tiny lightning bolt.
 
 </Section>
 
@@ -73,15 +75,15 @@ Slide a slab of glass, plastic, or an engineered ceramic into the gap. The capac
   <span className="font-mono text-lg">C = ε₀ · κ · A / d</span>
 </EquationBlock>
 
-The dimensionless number `κ` — the **dielectric constant** — is a property of the material. Air is about 1.0006. Paper is around 3. Common ceramics are 100. Specialised perovskites reach 10,000.
+The dimensionless number `κ` — the **<Term slug="dielectric-constant">dielectric constant</Term>** — is a property of the material. Air is about 1.0006. Paper is around 3. Common ceramics are 100. Specialised perovskites reach 10,000.
 
-Inside the dielectric, each molecule polarises in response to the field — its positive and negative charges shift apart slightly, and the resulting bound charges on the inner surfaces partially cancel the field of the plates. The plates respond by accumulating *more* free charge to hold the same voltage. We'll pick up the bound-charge story properly in §02. For now, a dielectric is a capacitance amplifier.
+Inside the dielectric, each molecule polarises in response to the field — its positive and negative charges shift apart slightly, and the resulting <Term slug="bound-charge">bound charges</Term> on the inner surfaces partially cancel the field of the plates. The plates respond by accumulating *more* free charge to hold the same voltage. Raise κ in the figure above and the faint bound charges appear on the slab's faces, while the marks on the plates multiply. The next module, on fields in matter, tells the bound-charge story properly. For now, a dielectric is a capacitance amplifier.
 
 </Section>
 
 <Section index={5} title="Energy stored">
 
-Charging a capacitor is work. The first electron crosses an empty gap easily; the second is harder, because the first is already there pushing back; the hundredth is harder still. The total work to assemble charge `Q` against the rising voltage of the partly-charged plates comes out to:
+Charging a capacitor is <Term slug="work">work</Term>. Moving the first bit of charge from one plate to the other is easy; the next is harder, because the charge already moved is pushing back; the hundredth is harder still. The total work to assemble charge `Q` against the rising voltage of the partly-charged plates comes out to:
 
 <EquationBlock id="EQ.04">
   <span className="font-mono text-lg">U = ½ · C · V²</span>
@@ -91,13 +93,13 @@ That factor of one half is the source of a physical surprise.
 
 Connect a battery of voltage `V` to an empty capacitor through a wire. The battery does work `Q · V` moving the charge `Q = CV` across the gap. But the energy that ends up *stored* is only half of that — `½CV²`. Where did the other half go?
 
-Heat. The wire and the battery's internal resistance dissipate exactly `½CV²` as warmth, no matter how thick the wire or how cold the battery. Use a superconductor; you still lose half. Charging a capacitor directly is fundamentally a 50% efficient operation, and the fact feels wrong every time.
+Heat. The wire and the battery's internal resistance dissipate exactly `½CV²` as warmth, no matter how thick the wire or how cold the battery. A smaller resistance only makes the current larger and briefer; the loss stays the same. Use a superconductor and the missing half leaves as radio waves instead. Charging a capacitor directly from a fixed voltage is fundamentally a 50% efficient operation, and the fact feels wrong every time.
 
-<SceneCard caption="FIG.05b — charge ramps along q(t) = Q∞(1 − e^(−t/RC))" className="w-full">
+<SceneCard caption="FIG.05b — charging through a resistor: where the battery's energy goes" className="w-full">
   <CapacitorChargingScene />
 </SceneCard>
 
-Real chargers — switching supplies, the brick on your laptop cable — swap inductors in and out of the circuit so the energy parks temporarily in magnetic fields instead of burning off as heat. That's a §06 Circuits story. The naïve RC circuit gives us the exponential approach to full charge above and the time constant `τ = RC` that governs how fast everything in electronics settles.
+Watch the bars on the left as the figure runs: the battery's work climbs towards `QV`, and the energy stored and the heat dissipated climb side by side, each towards half of it. Change the resistance and the race runs faster or slower, but it always ends in a tie. On the right, the charge approaches full along `q(t) = CV(1 − e^(−t/RC))` while the current dies away; the <Term slug="capacitor-charging">time constant</Term> `τ = RC` sets the pace, and it governs how fast everything in electronics settles. Real chargers — switching supplies, the brick on your laptop cable — dodge the tie by swapping inductors in and out of the circuit, so the energy parks for a moment in magnetic fields instead of burning off as heat. That is a story for the circuits module, later in the course.
 
 </Section>
 
@@ -117,15 +119,15 @@ To see that this is the same energy we just computed, slice the space between th
   <EnergyDensityScene />
 </SceneCard>
 
-This is not a bookkeeping trick. The field is *physical*. It carries energy in locatable amounts you can integrate over a region of space. Push the plates together while the capacitor is disconnected from a battery and you have to do work — you are compressing a region of energetic field. Slide the voltage slider above and watch the shading rescale quadratically: `u` goes as `E²`, which goes as `V²`, which is `½CV²` again, seen from the field's point of view.
+This is not a bookkeeping trick. The field is *physical*. It carries energy in locatable amounts you can integrate over a region of space. In the figure, the readout `u·A·d` — density times volume — always matches `½CV²`. Raise the voltage and the shading brightens as `V²`. Now disconnect the battery and pull the plates apart: the charge has nowhere to go, so the field between the plates stays exactly as strong, but there is more of it — and the stored energy grows with the volume. That extra energy is the work you did pulling the plates apart against their attraction. It went into making more field.
 
-This quiet observation will return, much later and much louder. Light is an electromagnetic field that has detached itself from any source and propagates through empty space, carrying its `½ε₀E²` along. The Sun warms your face because energy stored in fields eight light-minutes away arrives at your skin and is reabsorbed. Radio waves carry information the same way. All of it begins here: the field stores energy, and a parallel-plate capacitor is the cleanest place to see it.
+This quiet observation will return, much later and much louder. Light is an electromagnetic field that has detached itself from any source and propagates through empty space, carrying its `½ε₀E²` along. The Sun warms your face because energy that left it eight minutes ago, carried by the field, arrives at your skin and is absorbed. Radio waves carry information the same way. All of it begins here: the field stores energy, and a parallel-plate capacitor is the cleanest place to see it.
 
 </Section>
 
 <Section index={7} title="Where capacitors show up">
 
-Open any electronic device and you will find capacitors by the dozen. A camera's flash dumps a capacitor through a xenon tube in two milliseconds, after several seconds of trickle-charging from the battery. A defibrillator does the same trick at lethal voltages, sending a few hundred joules through a stopped heart. Every dynamic-RAM cell in your computer is a tiny capacitor — one bit of memory, charged or discharged, refreshed thousands of times per second.
+Open any electronic device and you will find capacitors by the dozen. A camera's flash dumps a capacitor through a xenon tube in two milliseconds, after several seconds of trickle-charging from the battery. A defibrillator does the same trick at lethal voltages, sending a few hundred joules through a heart in fibrillation to jolt it back into rhythm. Every dynamic-RAM cell in your computer is a tiny capacitor — one bit of memory, charged or discharged, which leaks and so has to be refreshed every few hundredths of a second.
 
 Less visibly: a capacitor across a noisy power rail smooths it; in series with a microphone it blocks DC and passes the audio; on the input of an op-amp it turns the amplifier into an integrator.
 

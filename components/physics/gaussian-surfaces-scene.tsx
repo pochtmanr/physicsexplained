@@ -1,274 +1,250 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
-import { fluxThroughSphere } from "@/lib/physics/gauss";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneStage,
+  drawChargeGlyph,
+  drawFocusRing,
+  hexToRgba,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { EPSILON_0, K_COULOMB } from "@/lib/physics/constants";
+import type { Vec2 } from "@/lib/physics/coulomb";
 
-/**
- * THE MONEY SHOT.
- *
- * A single point charge sits at the centre. Around it, a closed Gaussian
- * surface morphs continuously through four shapes —
- *   sphere → cylinder → cube → pillbox → back to sphere
- * — and the live HUD reports the total flux through it.
- *
- * The number does not change. That is the visual proof of Gauss's law:
- * the flux is a property of the enclosed charge, not of the surface.
- */
+/** Inline height cap; the drawing grows past it in full view. */
+const MAX_HEIGHT = 380;
+/** Metres the view always shows across and up. */
+const VIEW_W = 4.6;
+const VIEW_H = 3;
+/** Line charge running into the page, C/m. */
+const LAMBDA = 1e-9;
+/** Points on each outline. */
+const N = 1440;
 
-const Q_DEMO = 1; // 1 C — keeps the HUD readout a tidy number
-const MORPH_SECONDS_PER_SHAPE = 2.4; // seconds spent on each pure shape
-const MORPH_SECONDS_TRANSITION = 1.2; // seconds blending between shapes
-const CYCLE_SHAPES = 4;
-const CYCLE_PERIOD =
-  CYCLE_SHAPES * (MORPH_SECONDS_PER_SHAPE + MORPH_SECONDS_TRANSITION);
+const SHAPES = ["circle", "square", "tall", "star"] as const;
+type Shape = (typeof SHAPES)[number];
 
-type ShapeName = "sphere" | "cylinder" | "cube" | "pillbox";
-const SHAPES: ShapeName[] = ["sphere", "cylinder", "cube", "pillbox"];
-
-interface BlendState {
-  from: ShapeName;
-  to: ShapeName;
-  /** 0 = entirely `from`, 1 = entirely `to` */
-  t: number;
-  /** Active label to show in HUD (the dominant shape) */
-  active: ShapeName;
-}
-
-function smoothstep(x: number): number {
-  const c = Math.max(0, Math.min(1, x));
-  return c * c * (3 - 2 * c);
-}
-
-function getBlend(t: number): BlendState {
-  const tCycle = t % CYCLE_PERIOD;
-  const slot = MORPH_SECONDS_PER_SHAPE + MORPH_SECONDS_TRANSITION;
-  const idx = Math.floor(tCycle / slot);
-  const inSlot = tCycle - idx * slot;
-  const from = SHAPES[idx % CYCLE_SHAPES]!;
-  const to = SHAPES[(idx + 1) % CYCLE_SHAPES]!;
-  if (inSlot < MORPH_SECONDS_PER_SHAPE) {
-    return { from, to: from, t: 0, active: from };
-  }
-  const local = (inSlot - MORPH_SECONDS_PER_SHAPE) / MORPH_SECONDS_TRANSITION;
-  const blend = smoothstep(local);
-  return { from, to, t: blend, active: blend < 0.5 ? from : to };
-}
-
-/**
- * Returns a closed planar outline for one of the four shapes, sampled
- * at `n` points around the perimeter, centred at (cx, cy) with overall
- * scale `s`. Polygon arrays are arranged so corresponding indices
- * roughly track the same azimuthal angle — that lets us linearly
- * interpolate between any pair of shapes and get a continuous morph.
- */
-function shapeOutline(
-  shape: ShapeName,
-  cx: number,
-  cy: number,
-  s: number,
-  n: number,
-): { x: number; y: number }[] {
-  const pts: { x: number; y: number }[] = [];
-  for (let i = 0; i < n; i++) {
-    const theta = (i / n) * Math.PI * 2;
-    const cos = Math.cos(theta);
-    const sin = Math.sin(theta);
-    let r: number;
+/** A closed outline, counter-clockwise (y up), in metres around the origin. */
+function outline(shape: Shape): Vec2[] {
+  return Array.from({ length: N }, (_, i) => {
+    const a = (2 * Math.PI * i) / N;
+    const c = Math.cos(a);
+    const s = Math.sin(a);
     switch (shape) {
-      case "sphere": {
-        r = s;
-        break;
+      case "circle":
+        return { x: 0.9 * c, y: 0.9 * s };
+      case "square": {
+        const k = 0.85 / Math.max(Math.abs(c), Math.abs(s));
+        return { x: k * c, y: k * s };
       }
-      case "cube": {
-        // Square outline expressed in polar form: r = s / max(|cos|,|sin|)
-        const m = Math.max(Math.abs(cos), Math.abs(sin));
-        r = s / m;
-        break;
+      case "tall": {
+        const k = 1 / Math.max(Math.abs(c) / 0.45, Math.abs(s) / 1.2);
+        return { x: k * c, y: k * s };
       }
-      case "cylinder": {
-        // Tall narrow rectangle (cross-section of a cylinder seen edge-on)
-        // Horizontal half-width 0.55s, vertical half-height 1.15s
-        const hx = s * 0.55;
-        const hy = s * 1.15;
-        const rx = hx / Math.max(Math.abs(cos), 1e-6);
-        const ry = hy / Math.max(Math.abs(sin), 1e-6);
-        r = Math.min(rx, ry);
-        break;
-      }
-      case "pillbox": {
-        // Wide flat rectangle (cross-section of a pillbox / coin)
-        const hx = s * 1.25;
-        const hy = s * 0.45;
-        const rx = hx / Math.max(Math.abs(cos), 1e-6);
-        const ry = hy / Math.max(Math.abs(sin), 1e-6);
-        r = Math.min(rx, ry);
-        break;
+      case "star": {
+        const r = 0.82 + 0.32 * Math.cos(5 * a);
+        return { x: r * c, y: r * s };
       }
     }
-    pts.push({ x: cx + r * cos, y: cy + r * sin });
-  }
-  return pts;
+  });
 }
 
+/** Ray-casting test: is p inside the polygon? */
+function inside(poly: readonly Vec2[], p: Vec2): boolean {
+  let hit = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i];
+    const b = poly[j];
+    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) hit = !hit;
+  }
+  return hit;
+}
+
+function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
+  return (
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * FIG.03c — Gauss's law checked by adding up. In cross-section: a line of
+ * charge running into the page, and a closed surface (also running into the
+ * page) seen as an outline. The outline is coloured by how much field
+ * crosses it at each place, outward or inward; the readout adds it all up.
+ * Every shape gives λ/ε₀ while the charge is inside, and zero once it is out.
+ */
 export function GaussianSurfacesScene() {
+  const t = useTranslations("scenes.gaussianSurfaces");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const reducedMotion = useReducedMotion();
-  const [size, setSize] = useState({ width: 600, height: 400 });
-  const [shapeLabel, setShapeLabel] = useState<ShapeName>("sphere");
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.62,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 220,
+    initialWidth: 600,
+    fullView: "fill",
+  });
+  const [shape, setShape] = useState<Shape>("circle");
+  const [charge, setCharge] = useState<Vec2>({ x: 0, y: 0 });
+  const dragging = useRef(false);
 
-  useEffect(() => {
-    const c = containerRef.current;
-    if (!c) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * 0.6, 400) });
-        }
+  const poly = useMemo(() => outline(shape), [shape]);
+  // Field across each segment (E·n), and the total, per metre of depth.
+  const { crossing, flux, peak } = useMemo(() => {
+    const values: number[] = [];
+    let total = 0;
+    let max = 0;
+    for (let i = 0; i < N; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % N];
+      const mx = (a.x + b.x) / 2 - charge.x;
+      const my = (a.y + b.y) / 2 - charge.y;
+      const r2 = mx * mx + my * my;
+      // Outward normal of a counter-clockwise outline, times the segment length.
+      const nx = b.y - a.y;
+      const ny = -(b.x - a.x);
+      const len = Math.hypot(nx, ny);
+      const e = (2 * K_COULOMB * LAMBDA) / r2; // |E|/r, so E = e·(mx, my)
+      const en = (e * (mx * nx + my * ny)) / len;
+      values.push(en);
+      total += en * len;
+      max = Math.max(max, Math.abs(en));
+    }
+    return { crossing: values, flux: total, peak: max };
+  }, [poly, charge]);
+  const enclosed = inside(poly, charge);
+  const predicted = enclosed ? LAMBDA / EPSILON_0 : 0;
+
+  // ---- Layout ----
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const pxPerM = Math.min(width / VIEW_W, height / VIEW_H);
+  const cx = width / 2;
+  const cy = height / 2;
+  const toPx = (p: Vec2) => ({ x: cx + p.x * pxPerM, y: cy - p.y * pxPerM });
+  const chargePx = toPx(charge);
+  const chargeR = Math.max(u(9), 0.08 * pxPerM);
+
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    if (Math.hypot(px - chargePx.x, py - chargePx.y) <= chargeR + u(8)) return "charge";
+    const m = { x: (px - cx) / pxPerM, y: (cy - py) / pxPerM };
+    let best = Infinity;
+    let at = 0;
+    poly.forEach((p, i) => {
+      const d = Math.hypot(p.x - m.x, p.y - m.y);
+      if (d < best) {
+        best = d;
+        at = i;
       }
     });
-    ro.observe(c);
-    return () => ro.disconnect();
-  }, []);
-
-  const flux = fluxThroughSphere(Q_DEMO, 1); // r-independent
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (t) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-      ctx.clearRect(0, 0, width, height);
-
-      const cx = width / 2;
-      const cy = height / 2;
-      const baseScale = Math.min(width, height) * 0.28;
-
-      // --- Field lines emanating from the central charge (radial spokes) ---
-      const lineCount = 24;
-      const reach = Math.hypot(width, height);
-      ctx.strokeStyle = "rgba(111, 184, 198, 0.18)";
-      ctx.lineWidth = 1;
-      for (let i = 0; i < lineCount; i++) {
-        const a = (i / lineCount) * Math.PI * 2;
-        const dx = Math.cos(a);
-        const dy = Math.sin(a);
-        ctx.beginPath();
-        ctx.moveTo(cx + dx * 14, cy + dy * 14);
-        ctx.lineTo(cx + dx * reach, cy + dy * reach);
-        ctx.stroke();
-        // small arrowhead halfway out
-        const mx = cx + dx * baseScale * 1.7;
-        const my = cy + dy * baseScale * 1.7;
-        const head = 5;
-        const ang = Math.atan2(dy, dx);
-        ctx.fillStyle = "rgba(111, 184, 198, 0.35)";
-        ctx.beginPath();
-        ctx.moveTo(mx, my);
-        ctx.lineTo(
-          mx - head * Math.cos(ang - Math.PI / 6),
-          my - head * Math.sin(ang - Math.PI / 6),
-        );
-        ctx.lineTo(
-          mx - head * Math.cos(ang + Math.PI / 6),
-          my - head * Math.sin(ang + Math.PI / 6),
-        );
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // --- Compute morphing surface outline ---
-      const blend = reducedMotion ? getBlend(0) : getBlend(t);
-      const N = 192;
-      const fromPts = shapeOutline(blend.from, cx, cy, baseScale, N);
-      const toPts = shapeOutline(blend.to, cx, cy, baseScale, N);
-      const interp: { x: number; y: number }[] = new Array(N);
-      for (let i = 0; i < N; i++) {
-        const a = fromPts[i]!;
-        const b = toPts[i]!;
-        interp[i] = {
-          x: a.x + (b.x - a.x) * blend.t,
-          y: a.y + (b.y - a.y) * blend.t,
-        };
-      }
-
-      // Surface fill — faint cyan glow
-      ctx.beginPath();
-      ctx.moveTo(interp[0]!.x, interp[0]!.y);
-      for (let i = 1; i < N; i++) ctx.lineTo(interp[i]!.x, interp[i]!.y);
-      ctx.closePath();
-      ctx.fillStyle = "rgba(111, 184, 198, 0.08)";
-      ctx.fill();
-
-      // Surface outline — bright cyan
-      ctx.strokeStyle = "#6FB8C6";
-      ctx.lineWidth = 2;
-      ctx.shadowColor = "rgba(111, 184, 198, 0.5)";
-      ctx.shadowBlur = 8;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-
-      // --- Central point charge ---
-      ctx.shadowColor = "rgba(255, 79, 216, 0.85)";
-      ctx.shadowBlur = 22;
-      ctx.fillStyle = "#FF4FD8";
-      ctx.beginPath();
-      ctx.arc(cx, cy, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-
-      // "+q" label
-      ctx.fillStyle = colors.fg0;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText("+q", cx + 12, cy - 8);
-
-      // Push HUD shape name back to React state when it changes
-      if (blend.active !== shapeLabel) {
-        setShapeLabel(blend.active);
-      }
-
-      // --- HUD overlay (drawn on canvas to stay locked to the scene) ---
-      const pad = 12;
-      ctx.font = "11px monospace";
-      ctx.textAlign = "left";
-      ctx.fillStyle = colors.fg2;
-      ctx.fillText("SURFACE", pad, pad + 10);
-      ctx.fillStyle = colors.fg0;
-      ctx.fillText(blend.active.toUpperCase(), pad, pad + 26);
-
-      ctx.fillStyle = colors.fg2;
-      ctx.fillText("ΦE = ∮E·dA", pad, pad + 50);
-      ctx.fillStyle = "#6FB8C6";
-      ctx.fillText(`= ${flux.toExponential(2)} V·m`, pad, pad + 66);
-
-      ctx.fillStyle = colors.fg2;
-      ctx.fillText("= q / ε₀  (constant)", pad, pad + 82);
-    },
+    if (best * pxPerM <= u(10)) return crossing[at] >= 0 ? "outward" : "inward";
+    return null;
   });
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const on = (k: string) => activeKey === k;
+
+    // Faint radial field lines from the charge
+    ctx.strokeStyle = hexToRgba(tokens.cyan, 0.22);
+    ctx.lineWidth = 1;
+    const far = Math.hypot(width, height);
+    for (let k = 0; k < 24; k++) {
+      const a = (k * Math.PI) / 12;
+      ctx.beginPath();
+      ctx.moveTo(chargePx.x + Math.cos(a) * chargeR, chargePx.y + Math.sin(a) * chargeR);
+      ctx.lineTo(chargePx.x + Math.cos(a) * far, chargePx.y + Math.sin(a) * far);
+      ctx.stroke();
+    }
+
+    // Outline, coloured by the field crossing it
+    const focus = on("outward") || on("inward") || on("flux");
+    for (let i = 0; i < N; i++) {
+      const a = toPx(poly[i]);
+      const b = toPx(poly[(i + 1) % N]);
+      const v = crossing[i];
+      const share = Math.min(1, Math.sqrt(Math.abs(v) / peak));
+      const outward = v >= 0;
+      const lit = !focus || on("flux") || on(outward ? "outward" : "inward");
+      ctx.strokeStyle = hexToRgba(outward ? tokens.amber : tokens.blue, (0.25 + 0.75 * share) * (lit ? 1 : 0.3));
+      ctx.lineWidth = u(1.5) + u(4) * share;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+
+    drawChargeGlyph(ctx, tokens, chargePx.x, chargePx.y, chargeR, 1, u(1.5));
+    if (on("charge") || on("predicted")) drawFocusRing(ctx, chargePx.x, chargePx.y, chargeR + u(5), tokens.cyan, scale);
+  });
+
+  const moveCharge = (ev: React.PointerEvent<HTMLCanvasElement>) => {
+    const rect = ev.currentTarget.getBoundingClientRect();
+    const x = (Math.min(Math.max(ev.clientX - rect.left, chargeR), width - chargeR) - cx) / pxPerM;
+    const y = (cy - Math.min(Math.max(ev.clientY - rect.top, chargeR), height - chargeR)) / pxPerM;
+    setCharge({ x, y });
+  };
+
+  const fmt = (v: number) => `${(Math.abs(v) < 0.05 ? 0 : v).toFixed(1).replace("-", "−")} N·m/C`;
+
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={`${SCENE_CANVAS_CLASS} cursor-grab`}
+            style={{ width, height, touchAction: "pan-y" }}
+            onPointerDown={(ev) => {
+              dragging.current = true;
+              ev.currentTarget.setPointerCapture(ev.pointerId);
+              moveCharge(ev);
+            }}
+            onPointerMove={(ev) => dragging.current && moveCharge(ev)}
+            onPointerUp={() => (dragging.current = false)}
+            onPointerCancel={() => (dragging.current = false)}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("flux"), value: fmt(flux), color: "var(--color-amber)", guideKey: "flux" },
+              { label: "λ_enc/ε₀", value: fmt(predicted), guideKey: "predicted" },
+              { label: t("charge"), value: enclosed ? t("inside") : t("outside"), guideKey: "charge" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedRow guideKey="shape">
+            <span className="text-sm text-[var(--color-fg-2)]">{t("shape")}</span>
+            {SHAPES.map((s) => (
+              <Button key={s} active={shape === s} aria-pressed={shape === s} onClick={() => setShape(s)}>
+                {t(`shapes.${s}`)}
+              </Button>
+            ))}
+          </LinkedRow>
+          <p className="m-0 text-[length:var(--figure-fs-11,11px)] text-[var(--color-fg-2)]">{t("hint")}</p>
+        </SceneControlGroup>
+      </div>
     </div>
   );
 }

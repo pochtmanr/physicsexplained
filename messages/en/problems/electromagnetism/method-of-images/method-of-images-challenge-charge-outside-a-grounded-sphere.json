@@ -1,0 +1,55 @@
+{
+  "statement": "A +10 nC charge sits at a distance a = 0.20 m from the centre of a grounded metal sphere of radius R = 0.10 m. Find the image charge in nC, the distance b of the image from the centre as a formula in R and a, and the size of the force on the real charge in µN. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "What image charge replaces the grounded sphere?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A charge q′ = −q·R/a at distance b = R²/a from the centre, on the line toward the real charge. Together they hold the whole sphere at zero potential."
+        },
+        {
+          "id": "b",
+          "text": "A charge −q at the mirror point, as far inside the surface as the real charge is outside it.",
+          "why": "Mirroring works for a flat plane. On a sphere, an image of the same size would not keep the whole surface at zero potential."
+        },
+        {
+          "id": "c",
+          "text": "A charge −q at the centre of the sphere.",
+          "why": "That makes the sphere's surface an equipotential, but not at zero: the real charge is closer to one side than the other, so its potential is not the same all over the surface."
+        },
+        {
+          "id": "d",
+          "text": "A charge −q·a/R at distance a²/R from the centre.",
+          "why": "That is outside the sphere, and larger than q. The image must sit inside the conductor, and it is smaller than q because only part of the real charge's field lines land on the sphere."
+        }
+      ]
+    },
+    "q_img": {
+      "prompt": "Find the image charge, in nC, with its sign.",
+      "hint": "q′ = −q·R/a.",
+      "commonMistakes": [
+        "dropped the minus sign",
+        "used a/R instead of R/a"
+      ]
+    },
+    "b": {
+      "prompt": "Write the distance b of the image from the centre as a formula in R and a.",
+      "hint": "The image sits at the inverse point of the real charge: b·a = R².",
+      "commonMistakes": [
+        "measured from the surface instead of the centre",
+        "wrote a²/R"
+      ]
+    },
+    "F": {
+      "prompt": "Find the size of the force on the real charge, in µN.",
+      "hint": "The charge and its image are a − b apart: F = k·q·|q′| / (a − b)².",
+      "commonMistakes": [
+        "used a as the distance",
+        "used −q instead of q′ as the image charge"
+      ]
+    }
+  },
+  "finalAnswerProse": "The image is a −5.0 nC charge at b = R²/a = 0.050 m from the centre, and the sphere pulls the real charge toward itself with about 20.0 µN.",
+  "walkthrough": "For a flat plane the image is a mirror reflection. For a sphere, Kelvin showed in 1848 that the right image is smaller and sits at the inverse point: q′ = −q·R/a at b = R²/a from the centre, on the line toward the real charge. With these values the potentials of q and q′ cancel at every point of the sphere's surface, which is the condition a grounded sphere enforces.\n\nHere q′ = −10 nC × 0.10/0.20 = −5.0 nC, and b = 0.10²/0.20 = 0.050 m. The image is inside the sphere, where it describes nothing real; outside, where the real charge is, the two charges give the true field.\n\nThe real charge is attracted to its image, which is a − b = 0.15 m away: F = 8.99 × 10⁹ × 10 × 10⁻⁹ × 5.0 × 10⁻⁹ / 0.0225 ≈ 2.00 × 10⁻⁵ N, or 20.0 µN.\n\nThe image charge also tells you the real induced charge: the sphere carries a total of exactly q′ = −5.0 nC, drawn up from the ground. Only half of the real charge's field lines end on the sphere; the rest go off to infinity. Move the charge closer to the surface and R/a approaches 1, the image approaches −q, and the sphere starts to look like a flat plane."
+}

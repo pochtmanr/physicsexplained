@@ -1,240 +1,208 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent as ReactPointerEvent,
-} from "react";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+
+/** Inline height cap; the drawing grows past it in full view. */
+const MAX_HEIGHT = 340;
+/** Field strength, N/C, and area of the patch, m². */
+const E = 200;
+const AREA = 0.5;
+/** Field lines drawn across the view, top to bottom. */
+const ROWS = 15;
 
 /**
- * Educational scene: a uniform E-field grid pointing to the right,
- * and a flat surface the reader can rotate with a slider (or by
- * dragging the surface) to tilt it. The HUD reports
- *   Φ = E · A · cos θ
- * live, where θ is the angle between the surface normal and the field.
- *
- * Tilt to vertical (normal aligned with E) → flux is maximal.
- * Tilt the surface edge-on to the field (normal perpendicular to E) → flux is zero.
+ * FIG.03a — a flat patch in a uniform field, seen edge-on. Turning its
+ * normal away from the field lets fewer field lines through: the flux is
+ * E·A·cos θ, and goes negative once the normal points against the field.
+ * Turn it with the slider or by dragging the normal's arrow.
  */
-
-const E_MAGNITUDE = 1; // arbitrary units — we report Φ as a fraction of E·A
-const SURFACE_LENGTH = 1; // arbitrary units (one "unit area" in 2D cross-section)
-const CYAN = "#6FB8C6";
-const MAGENTA = "#FF4FD8";
-
 export function FluxThroughSurfaceScene() {
+  const t = useTranslations("scenes.fluxThroughSurface");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [size, setSize] = useState({ width: 600, height: 360 });
-  // angle of surface NORMAL relative to +x (E direction); 0 → flux maximal.
-  const [normalAngle, setNormalAngle] = useState(0);
-  const draggingRef = useRef(false);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.6,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 200,
+    initialWidth: 600,
+    fullView: "fill",
+  });
+  const [angle, setAngle] = useState(30); // degrees between the normal and the field
+  const dragging = useRef(false);
 
-  useEffect(() => {
-    const c = containerRef.current;
-    if (!c) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * 0.6, 360) });
-        }
-      }
-    });
-    ro.observe(c);
-    return () => ro.disconnect();
-  }, []);
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const cx = width / 2;
+  const cy = height / 2;
+  const half = Math.min(width, height) * 0.36; // half the patch's drawn length
+  const rad = (angle * Math.PI) / 180;
+  // The normal at θ from the field (+x), turned counter-clockwise; the patch is across it.
+  const nx = Math.cos(rad);
+  const ny = -Math.sin(rad); // canvas y runs down
+  const tx = -ny;
+  const ty = nx;
+  const normalLen = half * 0.8;
+  const rowGap = height / ROWS;
+  const rowY = (i: number) => (i + 0.5) * rowGap;
+  // A field line threads the patch if its height is inside the patch's vertical extent.
+  const reachY = Math.abs(ty) * half;
+  const threads = (y: number) => reachY > 1 && Math.abs(y - cy) <= reachY;
+  const threading = Array.from({ length: ROWS }, (_, i) => rowY(i)).filter(threads).length;
+  const cos = Math.cos(rad);
+  const flux = E * AREA * cos;
 
-  // Compute flux per unit length (2D analog of E·A·cosθ, with A = 1)
-  const cosTheta = Math.cos(normalAngle);
-  const flux = E_MAGNITUDE * SURFACE_LENGTH * cosTheta;
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const near = u(10);
+    const tipX = cx + nx * normalLen;
+    const tipY = cy + ny * normalLen;
+    if (Math.hypot(px - tipX, py - tipY) <= near * 1.5) return "normal";
+    // Distance to the patch segment
+    const along = (px - cx) * tx + (py - cy) * ty;
+    const across = (px - cx) * nx + (py - cy) * ny;
+    if (Math.abs(along) <= half && Math.abs(across) <= near) return "surface";
+    if (Math.hypot(px - cx, py - cy) <= u(36)) return "angle";
+    return "field";
+  });
 
-  // Render — pure draw, no animation needed.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
+    const on = (k: string) => activeKey === k;
+    const bounds = { width, height };
 
-    const { width, height } = size;
-    const dpr = window.devicePixelRatio || 1;
-    if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
-    }
-    ctx.clearRect(0, 0, width, height);
-
-    // --- Uniform E-field grid (arrows pointing +x) ---
-    const stepX = 40;
-    const stepY = 36;
-    const arrowLen = 20;
-    ctx.strokeStyle = "rgba(111, 184, 198, 0.45)";
-    ctx.fillStyle = "rgba(111, 184, 198, 0.6)";
-    ctx.lineWidth = 1;
-    for (let x = stepX / 2; x < width; x += stepX) {
-      for (let y = stepY / 2; y < height; y += stepY) {
-        ctx.beginPath();
-        ctx.moveTo(x - arrowLen / 2, y);
-        ctx.lineTo(x + arrowLen / 2, y);
-        ctx.stroke();
-        // arrowhead
-        ctx.beginPath();
-        ctx.moveTo(x + arrowLen / 2, y);
-        ctx.lineTo(x + arrowLen / 2 - 4, y - 3);
-        ctx.lineTo(x + arrowLen / 2 - 4, y + 3);
-        ctx.closePath();
-        ctx.fill();
+    // Uniform field, left to right; the lines that thread the patch are brighter.
+    for (let i = 0; i < ROWS; i++) {
+      const y = rowY(i);
+      const through = threads(y);
+      const bright = through && (on("threading") || on("flux"));
+      const color = hexToRgba(
+        tokens.cyan,
+        on("field") ? 0.9 : bright ? 1 : through ? 0.75 : 0.3,
+      );
+      ctx.strokeStyle = color;
+      ctx.lineWidth = bright ? u(2) : u(1.2);
+      ctx.beginPath();
+      ctx.moveTo(u(8), y);
+      ctx.lineTo(width - u(8), y);
+      ctx.stroke();
+      for (const x of [width * 0.16, width * 0.84]) {
+        drawArrow(ctx, x - u(4), y, x + u(4), y, color, u(1.2), u(7));
       }
     }
+    drawLabel(ctx, "E", width - u(14), rowY(0), {
+      bounds, color: tokens.cyan, font: tokens.fontLabel, align: "right", plate: tokens.bg1, scale,
+    });
 
-    // --- The surface, drawn as a thick line through the centre ---
-    const cx = width / 2;
-    const cy = height / 2;
-    const surfaceHalfLen = Math.min(width, height) * 0.22;
-    // Surface tangent direction is perpendicular to the normal
-    const tx = -Math.sin(normalAngle);
-    const ty = Math.cos(normalAngle);
-    const ax = cx + tx * surfaceHalfLen;
-    const ay = cy + ty * surfaceHalfLen;
-    const bx = cx - tx * surfaceHalfLen;
-    const by = cy - ty * surfaceHalfLen;
-
-    // Faint wedge that fills the "behind the surface" region (visual aid)
-    const nx = Math.cos(normalAngle);
-    const ny = Math.sin(normalAngle);
-    ctx.fillStyle = "rgba(111, 184, 198, 0.06)";
-    ctx.beginPath();
-    ctx.moveTo(ax, ay);
-    ctx.lineTo(bx, by);
-    ctx.lineTo(bx + nx * surfaceHalfLen * 0.4, by + ny * surfaceHalfLen * 0.4);
-    ctx.lineTo(ax + nx * surfaceHalfLen * 0.4, ay + ny * surfaceHalfLen * 0.4);
-    ctx.closePath();
-    ctx.fill();
-
-    // Surface line
-    ctx.strokeStyle = MAGENTA;
-    ctx.lineWidth = 3;
-    ctx.shadowColor = "rgba(255, 79, 216, 0.6)";
-    ctx.shadowBlur = 10;
-    ctx.beginPath();
-    ctx.moveTo(ax, ay);
-    ctx.lineTo(bx, by);
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-
-    // Surface normal arrow
-    const nLen = surfaceHalfLen * 0.75;
-    const tipX = cx + nx * nLen;
-    const tipY = cy + ny * nLen;
-    ctx.strokeStyle = CYAN;
-    ctx.lineWidth = 2;
+    // The angle between the normal and the field
+    const angleOn = on("angle") || on("cos");
+    ctx.strokeStyle = angleOn ? tokens.amber : hexToRgba(tokens.amber, 0.6);
+    ctx.lineWidth = angleOn ? u(2) : u(1.2);
+    ctx.setLineDash([u(3), u(3)]);
     ctx.beginPath();
     ctx.moveTo(cx, cy);
-    ctx.lineTo(tipX, tipY);
+    ctx.lineTo(cx + normalLen, cy);
     ctx.stroke();
-    // arrowhead
-    const head = 8;
-    ctx.fillStyle = CYAN;
+    ctx.setLineDash([]);
     ctx.beginPath();
-    ctx.moveTo(tipX, tipY);
-    ctx.lineTo(
-      tipX - head * Math.cos(normalAngle - Math.PI / 6),
-      tipY - head * Math.sin(normalAngle - Math.PI / 6),
-    );
-    ctx.lineTo(
-      tipX - head * Math.cos(normalAngle + Math.PI / 6),
-      tipY - head * Math.sin(normalAngle + Math.PI / 6),
-    );
-    ctx.closePath();
-    ctx.fill();
+    ctx.arc(cx, cy, u(26), Math.min(0, -rad), Math.max(0, -rad));
+    ctx.stroke();
+    drawLabel(ctx, "θ", cx + u(34) * Math.cos(-rad / 2), cy + u(34) * Math.sin(-rad / 2), {
+      bounds, color: tokens.amber, font: tokens.fontLabel, align: "center", plate: tokens.bg1, scale,
+    });
 
-    // n̂ label
-    ctx.fillStyle = CYAN;
-    ctx.font = "11px monospace";
-    ctx.textAlign = "left";
-    ctx.fillText("n̂", tipX + 6, tipY + 4);
+    // The patch, edge-on
+    ctx.strokeStyle = on("surface") ? tokens.textBright : tokens.magenta;
+    ctx.lineWidth = on("surface") ? u(5) : u(4);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - tx * half, cy - ty * half);
+    ctx.lineTo(cx + tx * half, cy + ty * half);
+    ctx.stroke();
+    ctx.lineCap = "butt";
 
-    // E label near a representative arrow at top-right
-    ctx.fillStyle = colors.fg2;
-    ctx.font = "10px monospace";
-    ctx.textAlign = "right";
-    ctx.fillText("E (uniform)", width - 8, 16);
+    // Its normal
+    drawArrow(ctx, cx, cy, cx + nx * normalLen, cy + ny * normalLen, tokens.magenta, on("normal") ? u(3) : u(2), u(10));
+    drawLabel(ctx, "n̂", cx + nx * (normalLen + u(14)), cy + ny * (normalLen + u(14)), {
+      bounds, color: tokens.magenta, font: tokens.fontHudLarge, align: "center", scale,
+    });
+  });
 
-    // HUD
-    const pad = 10;
-    ctx.font = "11px monospace";
-    ctx.textAlign = "left";
-    ctx.fillStyle = colors.fg2;
-    ctx.fillText("θ = angle(n̂, E)", pad, pad + 10);
-    ctx.fillStyle = colors.fg0;
-    ctx.fillText(
-      `θ = ${((normalAngle * 180) / Math.PI).toFixed(0)}°`,
-      pad,
-      pad + 26,
-    );
-    ctx.fillStyle = colors.fg2;
-    ctx.fillText("Φ = E · A · cos θ", pad, pad + 50);
-    ctx.fillStyle = CYAN;
-    ctx.fillText(`Φ = ${flux.toFixed(2)} (× E·A)`, pad, pad + 66);
-  }, [size, normalAngle, colors, flux]);
-
-  // Drag-to-rotate
-  function angleFromPointer(e: ReactPointerEvent<HTMLCanvasElement>) {
-    const canvas = canvasRef.current;
-    if (!canvas) return null;
-    const rect = canvas.getBoundingClientRect();
-    const cx = rect.width / 2;
-    const cy = rect.height / 2;
-    const dx = e.clientX - rect.left - cx;
-    const dy = e.clientY - rect.top - cy;
-    return Math.atan2(dy, dx);
-  }
+  const angleFromPointer = (ev: React.PointerEvent<HTMLCanvasElement>) => {
+    const rect = ev.currentTarget.getBoundingClientRect();
+    const dx = ev.clientX - rect.left - cx;
+    const dy = cy - (ev.clientY - rect.top);
+    const a = (Math.atan2(dy, dx) * 180) / Math.PI;
+    // The slider runs 0–180°: a normal below the axis mirrors to above it.
+    setAngle(Math.round(Math.abs(a)));
+  };
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{
-          width: size.width,
-          height: size.height,
-          touchAction: "none",
-          cursor: draggingRef.current ? "grabbing" : "grab",
-        }}
-        className="block"
-        onPointerDown={(e) => {
-          draggingRef.current = true;
-          (e.target as Element).setPointerCapture(e.pointerId);
-          const a = angleFromPointer(e);
-          if (a !== null) setNormalAngle(a);
-        }}
-        onPointerMove={(e) => {
-          if (!draggingRef.current) return;
-          const a = angleFromPointer(e);
-          if (a !== null) setNormalAngle(a);
-        }}
-        onPointerUp={(e) => {
-          draggingRef.current = false;
-          (e.target as Element).releasePointerCapture(e.pointerId);
-        }}
-      />
-      <div className="mt-2 flex items-center gap-3 px-2">
-        <label className="text-sm text-[var(--color-fg-3)]">Tilt n̂</label>
-        <input
-          type="range"
-          min={-Math.PI}
-          max={Math.PI}
-          step={0.01}
-          value={normalAngle}
-          onChange={(e) => setNormalAngle(parseFloat(e.target.value))}
-          className="flex-1 accent-[#6FB8C6]"
-        />
-        <span className="w-16 text-right font-mono text-sm text-[var(--color-fg-1)]">
-          {((normalAngle * 180) / Math.PI).toFixed(0)}°
-        </span>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={`${SCENE_CANVAS_CLASS} cursor-grab`}
+            style={{ width, height, touchAction: "pan-y" }}
+            onPointerDown={(ev) => {
+              dragging.current = true;
+              ev.currentTarget.setPointerCapture(ev.pointerId);
+              angleFromPointer(ev);
+            }}
+            onPointerMove={(ev) => dragging.current && angleFromPointer(ev)}
+            onPointerUp={() => (dragging.current = false)}
+            onPointerCancel={() => (dragging.current = false)}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: "cos θ", value: cos.toFixed(2).replace("-", "−"), guideKey: "cos" },
+              {
+                label: "Φ",
+                value: `${flux.toFixed(1).replace("-", "−")} N·m²/C`,
+                color: "var(--color-magenta)",
+                guideKey: "flux",
+              },
+              { label: t("threading"), value: `${threading} / ${ROWS}`, guideKey: "threading" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label="θ"
+            ariaLabel={t("angle")}
+            guideKey="angle"
+            value={angle}
+            min={0}
+            max={180}
+            step={1}
+            onChange={setAngle}
+            display={`${angle}°`}
+          />
+          <p className="m-0 text-[length:var(--figure-fs-11,11px)] text-[var(--color-fg-2)]">{t("hint")}</p>
+        </SceneControlGroup>
       </div>
     </div>
   );

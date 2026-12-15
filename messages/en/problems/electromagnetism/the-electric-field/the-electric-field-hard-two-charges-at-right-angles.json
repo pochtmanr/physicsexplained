@@ -1,0 +1,71 @@
+{
+  "statement": "A +8.0 nC charge sits at the origin and a −6.0 nC charge sits at x = 0.40 m on the x-axis. Find the electric field at P = (0, 0.30 m): the field from each charge, the x- and y-components of the total, and its size. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "How do you combine the two fields at P?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Add the two field sizes, since fields from two charges always add.",
+          "why": "That works only if both fields point the same way. Here one points straight up and the other points down and to the right."
+        },
+        {
+          "id": "b",
+          "text": "Subtract the smaller field from the larger, because the charges have opposite signs.",
+          "why": "Opposite signs change the directions of the fields, not the rule for adding them. The fields here are not parallel, so neither adding nor subtracting the sizes works."
+        },
+        {
+          "id": "c",
+          "text": "Find each field's size and direction, split them into x- and y-components, add the components, then combine them with Pythagoras."
+        },
+        {
+          "id": "d",
+          "text": "Add the charges and use the distance to the midpoint between them.",
+          "why": "A pair of charges does not act like one charge at their midpoint, especially at a point this close. Each charge has its own distance to P."
+        }
+      ]
+    },
+    "E_1": {
+      "prompt": "Find the size of the field from the +8.0 nC charge at P.",
+      "hint": "P is 0.30 m straight above it: E₁ = k·q₁ / (0.30 m)². It points straight up, away from the charge.",
+      "commonMistakes": [
+        "used the distance between the two charges",
+        "left the charge in nanocoulombs"
+      ]
+    },
+    "E_2": {
+      "prompt": "Find the size of the field from the −6.0 nC charge at P.",
+      "hint": "The distance is √(0.40² + 0.30²) = 0.50 m. Use the size of the charge; the sign only tells you the field points toward it.",
+      "commonMistakes": [
+        "used 0.40 m or 0.30 m instead of 0.50 m",
+        "kept the minus sign in a size"
+      ]
+    },
+    "E_x": {
+      "prompt": "Find the x-component of the total field at P.",
+      "hint": "Only E₂ has an x-part. It points from P toward (0.40, 0), so its x-part is E₂ × 0.40/0.50.",
+      "commonMistakes": [
+        "used the 0.30/0.50 factor, which belongs to the y-component",
+        "gave E₁ an x-component"
+      ]
+    },
+    "E_y": {
+      "prompt": "Find the y-component of the total field at P.",
+      "hint": "E₁ points up. E₂ points partly down, with a y-part of E₂ × 0.30/0.50. Take up as positive.",
+      "commonMistakes": [
+        "added E₂'s y-part instead of subtracting it",
+        "forgot E₂'s y-part altogether"
+      ]
+    },
+    "E_net": {
+      "prompt": "Find the size of the total field at P.",
+      "hint": "E = √(E_x² + E_y²).",
+      "commonMistakes": [
+        "added E_x and E_y directly",
+        "stopped at one of the components"
+      ]
+    }
+  },
+  "finalAnswerProse": "The total field at P is about 692 N/C. The +8.0 nC charge alone gives 799 N/C straight up and the −6.0 nC charge 216 N/C toward itself; together they make E_x ≈ 173 N/C and E_y ≈ 670 N/C, so the field points about 76° above the +x direction.",
+  "walkthrough": "Fields add as vectors, so each charge's field needs a size and a direction.\n\nThe +8.0 nC charge is 0.30 m directly below P. Its field there is E₁ = 8.99 × 10⁹ × 8.0 × 10⁻⁹ / 0.090 ≈ 799 N/C, pointing straight up, away from the positive charge.\n\nThe −6.0 nC charge is at (0.40, 0). The line from P to it has sides 0.40 m and 0.30 m, so it is 0.50 m long: a 3-4-5 triangle. Its field is E₂ = 8.99 × 10⁹ × 6.0 × 10⁻⁹ / 0.25 ≈ 216 N/C, and because the charge is negative, it points from P toward the charge: right and down. Its components are 0.80 × 216 ≈ 173 N/C to the right and 0.60 × 216 ≈ 129 N/C down.\n\nAdding components: E_x ≈ 173 N/C and E_y ≈ 799 − 129 ≈ 670 N/C. The size is √(173² + 670²) ≈ 692 N/C, at tan⁻¹(670/173) ≈ 76° above the +x axis.\n\nThe negative charge does two things at once: it adds a sideways push and it cancels part of the upward field. Adding the two sizes, 1015 N/C, would get both of those wrong."
+}

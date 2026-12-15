@@ -1,0 +1,47 @@
+{
+  "statement": "A +4.0 nC charge sits at x = 0 and a −1.0 nC charge at x = d = 0.50 m. Find, as a formula in q₁, q₂ (negative) and d, the point x between them where the electric potential is zero. Then find the size of the electric field at that point. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "What condition fixes the point where the potential is zero?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The point where the two fields are equal in size and opposite in direction.",
+          "why": "That is where the field vanishes, a different condition. Between opposite charges the two fields point the same way, so it never happens here."
+        },
+        {
+          "id": "b",
+          "text": "The point where k·q₁/x + k·q₂/(d − x) = 0: the positive and negative contributions to V cancel."
+        },
+        {
+          "id": "c",
+          "text": "The midpoint, since the potential is zero halfway between opposite charges.",
+          "why": "Only for charges of equal size. The +4.0 nC charge is four times stronger, so the zero must be farther from it."
+        },
+        {
+          "id": "d",
+          "text": "There is none: the potential is never zero between two charges.",
+          "why": "Between charges of opposite sign the potential runs from large positive near one to large negative near the other, so it must pass through zero."
+        }
+      ]
+    },
+    "x": {
+      "prompt": "Write the position x of the zero-potential point, measured from the +4.0 nC charge, as a formula in q₁, q₂ and d.",
+      "hint": "Set q₁/x = −q₂/(d − x) and solve for x: q₁·(d − x) = −q₂·x.",
+      "commonMistakes": [
+        "used √q₁ as in the zero-force problem; potentials go as 1/r, not 1/r²",
+        "wrote q₁ + q₂ in the denominator, forgetting that q₂ is negative"
+      ]
+    },
+    "E": {
+      "prompt": "Find the size of the field at that point.",
+      "hint": "Both fields point toward +x: away from the positive charge and toward the negative one. Add k·q₁/x² and k·|q₂|/(d − x)².",
+      "commonMistakes": [
+        "answered zero because the potential is zero",
+        "subtracted the two fields instead of adding them"
+      ]
+    }
+  },
+  "finalAnswerProse": "The potential is zero at x = d·q₁/(q₁ − q₂) = 0.40 m from the +4.0 nC charge. The field there is not zero: it is about 1.12 × 10³ N/C, pointing toward the −1.0 nC charge.",
+  "walkthrough": "Between the two charges the potential runs from very positive near the +4.0 nC charge to very negative near the −1.0 nC charge, so somewhere it is zero. There the two terms cancel: k·q₁/x + k·q₂/(d − x) = 0.\n\nCancel k and cross-multiply: q₁·(d − x) = −q₂·x, so x = d·q₁/(q₁ − q₂). With q₂ = −1.0 nC this is 0.50 × 4.0/5.0 = 0.40 m, so the point is 0.10 m from the smaller charge. As in the zero-force problem it sits nearer the weaker charge, but by a different rule: potentials go as 1/r, so the distances are in the ratio 4 : 1, not √4 : 1.\n\nNow the field. The +4.0 nC charge, 0.40 m away, gives 8.99 × 10⁹ × 4.0 × 10⁻⁹ / 0.16 ≈ 225 N/C, pointing away from it, toward +x. The −1.0 nC charge, 0.10 m away, gives 8.99 × 10⁹ × 1.0 × 10⁻⁹ / 0.010 ≈ 899 N/C, pointing toward it, also toward +x. They add: E ≈ 1.12 × 10³ N/C.\n\nSo zero potential does not mean zero field. The field is the slope of the potential, and at this point V is dropping steeply as it crosses zero. A charge placed here feels a strong push, even though it has no potential energy."
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Superposition of Fields",
+  "whatItSolves": "Gives the total electric field at a point from several charges: the vector sum of the field each charge would make on its own.",
+  "whenToUse": "Any arrangement of point charges: dipoles, charges on a line or at the corners of a shape. Split each field into components, add the components, then combine.",
+  "whenNotTo": "It is always true in vacuum, but for continuous charge the sum becomes an integral; with symmetry, Gauss's law is usually quicker.",
+  "commonMistakes": "Adding the sizes of the fields without regard to direction. Getting the direction of a negative charge's field wrong: it points toward the charge. Using the distance to the wrong charge in one of the terms."
+}

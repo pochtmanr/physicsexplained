@@ -1,0 +1,55 @@
+{
+  "statement": "A +6.0 nC charge sits at x = 0 and a −2.0 nC charge at x = 0.40 m. Point A is at x = 0.10 m and point B at x = 0.20 m. Find the potential at A, the potential at B, and the work the electric field does on a +3.0 nC charge moved from A to B, in microjoules. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "How do you find the work done by the field?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Find the potential at A and at B by adding k·q/r for each charge, with signs. The work done by the field is q·(V_A − V_B), whatever the path."
+        },
+        {
+          "id": "b",
+          "text": "Find the force at A and multiply by the distance from A to B.",
+          "why": "The force changes along the way, as the distances to both charges change. Using the force at one point gives the wrong work."
+        },
+        {
+          "id": "c",
+          "text": "Add the sizes of the two potentials at each point, since potential is energy and energy is positive.",
+          "why": "Potential has a sign. A negative charge makes negative potential, and leaving out that sign gives the wrong difference."
+        },
+        {
+          "id": "d",
+          "text": "The work depends on the path, so it cannot be found without knowing the route.",
+          "why": "The electrostatic field is conservative: the work depends only on the potentials at the start and the end."
+        }
+      ]
+    },
+    "V_A": {
+      "prompt": "Find the potential at A.",
+      "hint": "A is 0.10 m from the +6.0 nC charge and 0.30 m from the −2.0 nC charge. V_A = k·(q₁/0.10 + q₂/0.30), with q₂ negative.",
+      "commonMistakes": [
+        "used the size of q₂, losing its minus sign",
+        "used 0.40 m as the distance to the second charge"
+      ]
+    },
+    "V_B": {
+      "prompt": "Find the potential at B.",
+      "hint": "B is 0.20 m from each charge.",
+      "commonMistakes": [
+        "mixed up the distances from A",
+        "added the potentials as vectors"
+      ]
+    },
+    "W": {
+      "prompt": "Find the work done by the field on the +3.0 nC charge moved from A to B, in microjoules.",
+      "hint": "W = q·(V_A − V_B). It is positive when a positive charge moves to lower potential.",
+      "commonMistakes": [
+        "used V_B − V_A, which gives the work you must do, not the work the field does",
+        "left the charge in nanocoulombs"
+      ]
+    }
+  },
+  "finalAnswerProse": "The potential is about 479 V at A and about 180 V at B, so the field does about 0.899 µJ of work on the +3.0 nC charge as it moves from A to B.",
+  "walkthrough": "Potential is a scalar, so the potentials of the two charges simply add, each with its own sign.\n\nAt A, 0.10 m from the +6.0 nC charge and 0.30 m from the −2.0 nC charge: V_A = 8.99 × 10⁹ × (6.0 × 10⁻⁹ / 0.10 − 2.0 × 10⁻⁹ / 0.30) ≈ 539 − 60 ≈ 479 V.\n\nAt B, 0.20 m from each: V_B = 8.99 × 10⁹ × (6.0 − 2.0) × 10⁻⁹ / 0.20 ≈ 180 V.\n\nThe work done by the field on a charge q moving from A to B is q·(V_A − V_B), because the field does work by lowering the charge's potential energy q·V. Here W = 3.0 × 10⁻⁹ × (479 − 180) ≈ 8.99 × 10⁻⁷ J ≈ 0.899 µJ. It is positive: a positive charge moving toward lower potential is moving the way the field pushes it.\n\nThe route from A to B does not matter. The charge could go straight along the axis or swing far around in a loop; the work is the same, because it depends only on the two potentials. That is what makes potential so much easier than adding forces step by step."
+}

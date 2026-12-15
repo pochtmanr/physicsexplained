@@ -1,319 +1,284 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneStage,
+  drawArrow,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useScenePlayback,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
 
-const RATIO = 0.7;
-const MAX_HEIGHT = 420;
+/** Inline height cap; the drawing grows past it in full view. */
+const MAX_HEIGHT = 380;
+/** One strike: flash, then the current runs off, then a pause. Seconds of scene time. */
+const DURATION = 3.2;
+const FLASH = 0.25;
+const FLOW = 2.2;
+/** A typical peak current of a lightning stroke, A. */
+const PEAK = 30e3;
 
-// Period of the strike-and-flow loop, seconds.
-const STRIKE_PERIOD = 3.6;
-const STRIKE_FLASH = 0.18;
-const FLOW_DURATION = 2.0;
+type Body = "metal" | "convertible" | "fibreglass";
+const BODIES: readonly Body[] = ["metal", "convertible", "fibreglass"];
 
-/**
- * A boxy car silhouette gets struck by a lightning bolt from above.
- * Charge floods the exterior shell — bright arcs sweep down the roof, fork
- * around the windows, race along the doors, and dissipate into the ground.
- * Inside the cabin: zero. Field arrows in the cabin stay at length zero
- * for the entire animation. The point of the topic, in one image.
- */
-export function LightningShelterScene() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [size, setSize] = useState({ width: 640, height: 420 });
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
-      }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (t) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      const cycle = t % STRIKE_PERIOD;
-      const flashing = cycle < STRIKE_FLASH;
-      const flowing = cycle < STRIKE_FLASH + FLOW_DURATION;
-      // Progress of the flow phase, 0 → 1
-      const flowP = Math.min(
-        1,
-        Math.max(0, (cycle - STRIKE_FLASH) / FLOW_DURATION),
-      );
-
-      // ── Ground line ──
-      const groundY = height * 0.86;
-      ctx.strokeStyle = colors.fg2;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, groundY);
-      ctx.lineTo(width, groundY);
-      ctx.stroke();
-      // Ground hatch
-      ctx.strokeStyle = colors.fg3;
-      for (let x = 0; x < width; x += 14) {
-        ctx.beginPath();
-        ctx.moveTo(x, groundY);
-        ctx.lineTo(x - 8, groundY + 10);
-        ctx.stroke();
-      }
-
-      // ── Car geometry ──
-      const cx = width / 2;
-      const carBaseY = groundY;
-      const bodyW = Math.min(width * 0.42, 280);
-      const bodyH = 56;
-      const cabinW = bodyW * 0.62;
-      const cabinH = 46;
-      const bodyX = cx - bodyW / 2;
-      const bodyTopY = carBaseY - bodyH;
-      const cabinX = cx - cabinW / 2;
-      const cabinTopY = bodyTopY - cabinH;
-
-      // Cabin path (simplified hatchback): roof slopes a bit at the rear.
-      const roofFrontX = cabinX + cabinW * 0.18;
-      const roofRearX = cabinX + cabinW * 0.82;
-      const cabinPath = new Path2D();
-      cabinPath.moveTo(cabinX, bodyTopY);
-      cabinPath.lineTo(roofFrontX, cabinTopY);
-      cabinPath.lineTo(roofRearX, cabinTopY);
-      cabinPath.lineTo(cabinX + cabinW, bodyTopY);
-      cabinPath.closePath();
-
-      const bodyPath = new Path2D();
-      bodyPath.moveTo(bodyX, carBaseY);
-      bodyPath.lineTo(bodyX, bodyTopY + 8);
-      bodyPath.quadraticCurveTo(bodyX, bodyTopY, bodyX + 16, bodyTopY);
-      bodyPath.lineTo(bodyX + bodyW - 16, bodyTopY);
-      bodyPath.quadraticCurveTo(
-        bodyX + bodyW,
-        bodyTopY,
-        bodyX + bodyW,
-        bodyTopY + 8,
-      );
-      bodyPath.lineTo(bodyX + bodyW, carBaseY);
-      bodyPath.closePath();
-
-      // Body fill
-      ctx.fillStyle = colors.bg1;
-      ctx.fill(bodyPath);
-      ctx.fill(cabinPath);
-      ctx.strokeStyle = colors.fg1;
-      ctx.lineWidth = 2;
-      ctx.stroke(bodyPath);
-      ctx.stroke(cabinPath);
-
-      // Window divider (B-pillar) — purely decorative
-      ctx.strokeStyle = colors.fg2;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(cx, cabinTopY + 6);
-      ctx.lineTo(cx, bodyTopY);
-      ctx.stroke();
-
-      // Wheels
-      const wheelR = 14;
-      ctx.fillStyle = colors.fg2;
-      ctx.beginPath();
-      ctx.arc(bodyX + bodyW * 0.22, carBaseY, wheelR, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(bodyX + bodyW * 0.78, carBaseY, wheelR, 0, Math.PI * 2);
-      ctx.fill();
-
-      // ── Lightning bolt from cloud to roof ──
-      const cloudY = 18;
-      const roofPeakX = cx;
-      const roofPeakY = cabinTopY;
-      drawBolt(
-        ctx,
-        roofPeakX + (Math.sin(t * 13.1) * 8),
-        cloudY,
-        roofPeakX,
-        roofPeakY,
-        flashing ? 1 : 0.45 * Math.max(0, 1 - flowP),
-        flashing ? 3 : 1.8,
-      );
-
-      // ── Exterior current arcs sweeping along the body shell ──
-      // Build a parametric path along: roof front → roof back → down rear
-      // → along underside → up front → back to roof front. Animate a
-      // travelling bright pulse along it during the flow phase.
-      const shellPath: { x: number; y: number }[] = [
-        { x: roofFrontX, y: cabinTopY },
-        { x: roofRearX, y: cabinTopY },
-        { x: cabinX + cabinW, y: bodyTopY },
-        { x: bodyX + bodyW - 16, y: bodyTopY },
-        { x: bodyX + bodyW, y: bodyTopY + 8 },
-        { x: bodyX + bodyW, y: carBaseY },
-        { x: bodyX, y: carBaseY },
-        { x: bodyX, y: bodyTopY + 8 },
-        { x: bodyX + 16, y: bodyTopY },
-        { x: cabinX, y: bodyTopY },
-        { x: roofFrontX, y: cabinTopY },
-      ];
-
-      if (flowing) {
-        // Compute cumulative arc length
-        const segLens: number[] = [];
-        let total = 0;
-        for (let i = 0; i < shellPath.length - 1; i++) {
-          const a = shellPath[i]!;
-          const b = shellPath[i + 1]!;
-          const L = Math.hypot(b.x - a.x, b.y - a.y);
-          segLens.push(L);
-          total += L;
-        }
-
-        // Three travelling pulses staggered by 1/3
-        for (let pulse = 0; pulse < 3; pulse++) {
-          const phase = (flowP + pulse / 3) % 1;
-          const sTarget = phase * total;
-          const haloLen = total * 0.16; // pulse footprint along the path
-          let accum = 0;
-          for (let i = 0; i < shellPath.length - 1; i++) {
-            const a = shellPath[i]!;
-            const b = shellPath[i + 1]!;
-            const L = segLens[i]!;
-            const segStart = accum;
-            const segEnd = accum + L;
-            // Distance from this segment to the pulse centre
-            const overlap =
-              Math.max(0, Math.min(segEnd, sTarget + haloLen) -
-                Math.max(segStart, sTarget - haloLen));
-            if (overlap > 0) {
-              const ratio = overlap / L;
-              const alpha = 0.35 + 0.55 * ratio * (1 - flowP * 0.4);
-              ctx.strokeStyle = `rgba(120, 220, 255, ${alpha})`;
-              ctx.lineWidth = 3;
-              ctx.shadowColor = "rgba(120, 220, 255, 0.8)";
-              ctx.shadowBlur = 10;
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.stroke();
-              ctx.shadowBlur = 0;
-            }
-            accum += L;
-          }
-        }
-
-        // Ground discharge — small radial sparks at both wheels
-        const sparkAlpha = 0.4 + 0.5 * Math.max(0, 1 - flowP);
-        ctx.strokeStyle = `rgba(120, 220, 255, ${sparkAlpha})`;
-        ctx.lineWidth = 1.5;
-        for (const wx of [bodyX + bodyW * 0.22, bodyX + bodyW * 0.78]) {
-          for (let k = 0; k < 4; k++) {
-            const a = (k / 4) * Math.PI - Math.PI / 8;
-            ctx.beginPath();
-            ctx.moveTo(wx, carBaseY + wheelR - 2);
-            ctx.lineTo(
-              wx + Math.cos(a) * 14,
-              carBaseY + wheelR + 4 + Math.sin(a) * 6,
-            );
-            ctx.stroke();
-          }
-        }
-      }
-
-      // ── Interior: zero E ──
-      // A small "E = 0" badge inside the cabin, with stubby arrow stumps.
-      const cabinMidY = (cabinTopY + bodyTopY) / 2;
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "bold 13px monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("E = 0", cx, cabinMidY);
-      ctx.textBaseline = "alphabetic";
-      ctx.textAlign = "left";
-
-      // ── HUD ──
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.fillText("strike → exterior current → ground", 12, 18);
-      ctx.textAlign = "right";
-      ctx.fillText("inside the shell: |E| = 0", width - 12, 18);
-      ctx.fillText(
-        flashing ? "STRIKE" : flowing ? "FLOWING" : "SAFE",
-        width - 12,
-        36,
-      );
-      ctx.textAlign = "left";
-    },
-  });
-
+function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
     </div>
   );
 }
 
-function drawBolt(
-  ctx: CanvasRenderingContext2D,
-  x0: number,
-  y0: number,
-  x1: number,
-  y1: number,
-  alpha: number,
-  width: number,
-) {
-  if (alpha <= 0.01) return;
-  // Build a jagged polyline between the two points with a few zigzags.
-  const segments = 7;
-  const dx = x1 - x0;
-  const dy = y1 - y0;
-  const points: { x: number; y: number }[] = [{ x: x0, y: y0 }];
-  // Deterministic-ish zigzag — uses index, no randomness, so the bolt
-  // shape is stable while only the alpha pulses.
-  for (let i = 1; i < segments; i++) {
-    const f = i / segments;
-    const px = x0 + dx * f;
-    const py = y0 + dy * f;
-    const jitter = (i % 2 === 0 ? 1 : -1) * (12 - i);
-    points.push({ x: px + jitter, y: py });
-  }
-  points.push({ x: x1, y: y1 });
+interface Pt {
+  x: number;
+  y: number;
+}
 
-  ctx.strokeStyle = `rgba(180, 230, 255, ${alpha})`;
-  ctx.shadowColor = `rgba(180, 230, 255, ${alpha * 0.9})`;
-  ctx.shadowBlur = 14;
-  ctx.lineWidth = width;
-  ctx.beginPath();
-  ctx.moveTo(points[0]!.x, points[0]!.y);
-  for (let i = 1; i < points.length; i++) {
-    ctx.lineTo(points[i]!.x, points[i]!.y);
+/** Point a fraction f along a polyline. */
+function along(points: readonly Pt[], f: number): Pt {
+  const lengths = points.slice(1).map((p, i) => Math.hypot(p.x - points[i].x, p.y - points[i].y));
+  let target = Math.max(0, Math.min(1, f)) * lengths.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < lengths.length; i++) {
+    if (target <= lengths[i]) {
+      const t = lengths[i] ? target / lengths[i] : 0;
+      return { x: points[i].x + (points[i + 1].x - points[i].x) * t, y: points[i].y + (points[i + 1].y - points[i].y) * t };
+    }
+    target -= lengths[i];
   }
-  ctx.stroke();
-  ctx.shadowBlur = 0;
+  return points[points.length - 1];
+}
+
+/**
+ * FIG.06c — lightning strikes a car. With a closed metal body the current
+ * runs over the outside of the shell and jumps to the ground below it, and
+ * the cabin's field stays zero. Take the roof away, or make the body of
+ * fibreglass, and the current's shortest way to the ground runs through the
+ * cabin.
+ */
+export function LightningShelterScene() {
+  const t = useTranslations("scenes.lightningShelter");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.6,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 220,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [body, setBody] = useState<Body>("metal");
+
+  // ---- Layout ----
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const groundY = height * 0.84;
+  const carW = Math.min(width * 0.62, height * 1.5);
+  const cx = width / 2;
+  const left = cx - carW / 2;
+  const right = cx + carW / 2;
+  const sillY = groundY - carW * 0.07; // bottom of the body
+  const beltY = groundY - carW * 0.22; // window line
+  const roofY = groundY - carW * 0.36;
+  const roofL = left + carW * 0.27;
+  const roofR = left + carW * 0.7;
+  const strike: Pt = { x: cx - carW * 0.02, y: body === "convertible" ? beltY + carW * 0.02 : roofY };
+  const wheelR = carW * 0.07;
+  const wheels = [left + carW * 0.2, right - carW * 0.2];
+  const cabin = { x: roofL + carW * 0.02, y: roofY + carW * 0.03, w: roofR - roofL - carW * 0.04, h: sillY - roofY - carW * 0.06 };
+  const shielded = body === "metal";
+
+  // Current paths: over the shell on both sides, or straight through the cabin.
+  const paths: Pt[][] = shielded
+    ? [
+        [strike, { x: roofL, y: roofY }, { x: left + carW * 0.12, y: beltY }, { x: left, y: beltY + carW * 0.03 }, { x: left + carW * 0.02, y: sillY }, { x: wheels[0] - wheelR * 1.4, y: sillY }],
+        [strike, { x: roofR, y: roofY }, { x: right - carW * 0.1, y: beltY }, { x: right, y: beltY + carW * 0.03 }, { x: right - carW * 0.02, y: sillY }, { x: wheels[1] + wheelR * 1.4, y: sillY }],
+      ]
+    : [[strike, { x: strike.x, y: sillY }]];
+
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    if (py < roofY - u(6) && Math.abs(px - strike.x) < width * 0.12) return "bolt";
+    if (px > cabin.x && px < cabin.x + cabin.w && py > cabin.y && py < cabin.y + cabin.h) return "cabin";
+    if (py > groundY - u(2)) return "ground";
+    if (px > left - u(6) && px < right + u(6) && py > roofY - u(6) && py < groundY) return "shell";
+    return null;
+  });
+
+  const current = (time: number) => {
+    if (time < FLASH) return PEAK;
+    const s = (time - FLASH) / FLOW;
+    return s < 1 ? PEAK * Math.exp(-4 * s) : 0;
+  };
+
+  const playback = useScenePlayback({
+    elementRef: containerRef,
+    duration: DURATION,
+    loop: true,
+    draw: (time) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = syncCanvas(canvas, width, height);
+      if (!ctx) return;
+      const bounds = { width, height };
+      const on = (k: string) => activeKey === k;
+      const flash = time < FLASH;
+      const flowing = time >= FLASH && time < FLASH + FLOW;
+
+      // Ground
+      ctx.strokeStyle = on("ground") ? tokens.textBright : tokens.axes;
+      ctx.lineWidth = u(1.5);
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(width, groundY);
+      ctx.stroke();
+
+      // Cabin: field inside
+      const cabinColor = shielded ? tokens.cyan : tokens.red;
+      ctx.fillStyle = hexToRgba(cabinColor, on("cabin") || on("field") ? 0.18 : 0.08);
+      ctx.fillRect(cabin.x, cabin.y, cabin.w, cabin.h);
+      if (!shielded && (flash || flowing)) {
+        const strength = current(time) / PEAK;
+        for (let i = 0; i < 3; i++) {
+          const x = cabin.x + ((i + 0.5) / 3) * cabin.w;
+          drawArrow(ctx, x, cabin.y + cabin.h * 0.2, x, cabin.y + cabin.h * (0.2 + 0.6 * Math.max(0.15, strength)),
+            tokens.red, u(1.6), u(7));
+        }
+      }
+      drawLabel(ctx, shielded ? "E = 0" : t("unshielded"), cabin.x + cabin.w / 2, cabin.y + cabin.h / 2 + u(4), {
+        bounds, color: shielded ? tokens.cyan : tokens.red, font: tokens.fontHudLarge, align: "center", plate: tokens.bg1, scale,
+      });
+
+      // Body
+      const shellColor = body === "fibreglass" ? tokens.textDim : tokens.textBright;
+      ctx.strokeStyle = on("shell") ? tokens.amber : shellColor;
+      ctx.lineWidth = body === "fibreglass" ? u(1.5) : u(3);
+      if (body === "fibreglass") ctx.setLineDash([u(5), u(4)]);
+      ctx.beginPath();
+      ctx.moveTo(left + carW * 0.02, sillY);
+      ctx.lineTo(left, beltY + carW * 0.03);
+      ctx.lineTo(left + carW * 0.12, beltY);
+      if (body === "convertible") {
+        ctx.lineTo(right - carW * 0.1, beltY);
+      } else {
+        ctx.lineTo(roofL, roofY);
+        ctx.lineTo(roofR, roofY);
+        ctx.lineTo(right - carW * 0.1, beltY);
+      }
+      ctx.lineTo(right, beltY + carW * 0.03);
+      ctx.lineTo(right - carW * 0.02, sillY);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const wx of wheels) {
+        ctx.fillStyle = tokens.bg1;
+        ctx.strokeStyle = tokens.textDim;
+        ctx.lineWidth = u(2);
+        ctx.beginPath();
+        ctx.arc(wx, groundY - wheelR, wheelR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Bolt
+      if (flash || on("bolt")) {
+        const pts: Pt[] = [];
+        const n = 9;
+        for (let i = 0; i <= n; i++) {
+          const f = i / n;
+          const jitter = i === 0 || i === n ? 0 : Math.sin(i * 12.9898 + 4.1) * width * 0.04;
+          pts.push({ x: strike.x + jitter, y: f * strike.y });
+        }
+        ctx.strokeStyle = hexToRgba(tokens.amber, flash ? 1 : 0.5);
+        ctx.lineWidth = u(3);
+        ctx.beginPath();
+        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+        if (flash) {
+          ctx.fillStyle = hexToRgba(tokens.amber, 0.08);
+          ctx.fillRect(0, 0, width, height);
+        }
+      }
+
+      // Current: dots running along each path, then a spark to the ground.
+      if (flowing || on("current")) {
+        const phase = flowing ? (time - FLASH) / FLOW : 0.5;
+        for (const path of paths) {
+          for (let k = 0; k < 6; k++) {
+            const f = (phase * 3 + k / 6) % 1;
+            const p = along(path, f);
+            ctx.fillStyle = tokens.amber;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, u(3.2), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          const end = path[path.length - 1];
+          ctx.strokeStyle = hexToRgba(tokens.amber, 0.9);
+          ctx.lineWidth = u(2);
+          ctx.beginPath();
+          ctx.moveTo(end.x, end.y);
+          ctx.lineTo(end.x + u(3), (end.y + groundY) / 2);
+          ctx.lineTo(end.x - u(2), groundY);
+          ctx.stroke();
+        }
+      }
+      if (on("cabin")) drawFocusRing(ctx, cabin.x + cabin.w / 2, cabin.y + cabin.h / 2, u(14), tokens.cyan, scale);
+    },
+  });
+
+  const now = current(playback.time);
+
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} note={t("slow")} />
+          <SceneReadout
+            items={[
+              { label: t("current"), value: `${(now / 1e3).toFixed(0)} kA`, color: "var(--color-amber)", guideKey: "current" },
+              { label: t("path"), value: shielded ? t("paths.shell") : t("paths.cabin"), guideKey: "path" },
+              {
+                label: t("field"),
+                value: shielded ? "0" : t("large"),
+                color: shielded ? "var(--color-cyan)" : "var(--color-red)",
+                guideKey: "field",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedRow guideKey="body">
+            <span className="text-sm text-[var(--color-fg-2)]">{t("body")}</span>
+            {BODIES.map((b) => (
+              <Button key={b} active={body === b} aria-pressed={body === b} onClick={() => setBody(b)}>
+                {t(`bodies.${b}`)}
+              </Button>
+            ))}
+          </LinkedRow>
+        </SceneControlGroup>
+      </div>
+    </div>
+  );
 }

@@ -1,0 +1,7 @@
+{
+  "name": "Parallel-Plate Capacitance",
+  "whatItSolves": "Gives the capacitance of two flat plates of area A a distance d apart, with a material of dielectric constant κ in the gap (κ = 1 for vacuum, about 1 for air).",
+  "whenToUse": "Plates whose gap is small compared with their width, so the field is uniform and fringing at the edges can be ignored.",
+  "whenNotTo": "Plates far apart compared with their size, or shapes that are not flat plates, such as spheres and cylinders, which have their own formulas.",
+  "commonMistakes": "Leaving d in millimetres or A in cm². Dividing by κ instead of multiplying. Forgetting that C grows as the gap shrinks."
+}

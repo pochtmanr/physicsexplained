@@ -1,0 +1,7 @@
+{
+  "name": "Electric Potential Energy",
+  "whatItSolves": "Gives the potential energy of a charge q at a point where the potential is V; for two point charges a distance r apart it is k·q·Q/r. Differences in U give the work done by the field and the change in kinetic energy.",
+  "whenToUse": "Energy conservation with charges: closest approach, speed after moving through a voltage, work to bring charges together or move them apart.",
+  "whenNotTo": "When forces other than electric ones do work, such as friction, unless you include them. It gives energies, not directions; for those use the force.",
+  "commonMistakes": "Dropping the signs of the charges, which decide whether U is positive (repulsion) or negative (attraction). Using r² instead of r. Getting the sign of the work wrong: the field does work q·(V_start − V_end)."
+}

@@ -41,18 +41,21 @@ export function fluxThroughSphere(q: number, _r: number): number {
  *
  *   E(r) = qEnclosed / (4π · ε₀ · r²)
  *
- * Units: qEnclosed in C, r in m, return in N/C.
+ * Units: qEnclosed in C, r in m, return in N/C. `eps0` defaults to the
+ * CODATA value; problems pass the rounded value they quote, as do the line
+ * and plane functions below.
  */
 export function fieldFromSphericalSymmetry(
   qEnclosed: number,
   r: number,
+  eps0: number = EPSILON_0,
 ): number {
   if (r <= 0) {
     throw new Error(
       `fieldFromSphericalSymmetry: r must be positive (got ${r}).`,
     );
   }
-  return qEnclosed / (4 * Math.PI * EPSILON_0 * r * r);
+  return qEnclosed / (4 * Math.PI * eps0 * r * r);
 }
 
 /**
@@ -66,11 +69,11 @@ export function fieldFromSphericalSymmetry(
  * Note the 1/s falloff — slower than a point charge's 1/r², because the
  * line keeps contributing as you move along it.
  */
-export function fieldFromLineSymmetry(lambda: number, s: number): number {
+export function fieldFromLineSymmetry(lambda: number, s: number, eps0: number = EPSILON_0): number {
   if (s <= 0) {
     throw new Error(`fieldFromLineSymmetry: s must be positive (got ${s}).`);
   }
-  return lambda / (2 * Math.PI * EPSILON_0 * s);
+  return lambda / (2 * Math.PI * eps0 * s);
 }
 
 /**
@@ -84,6 +87,16 @@ export function fieldFromLineSymmetry(lambda: number, s: number): number {
  * (or toward, for negative σ) the sheet. This is the limiting case
  * that gives a parallel-plate capacitor its constant interior field.
  */
-export function fieldFromPlaneSymmetry(sigma: number): number {
-  return sigma / (2 * EPSILON_0);
+export function fieldFromPlaneSymmetry(sigma: number, eps0: number = EPSILON_0): number {
+  return sigma / (2 * eps0);
+}
+
+/**
+ * Net flux through any closed surface that encloses a total charge
+ * `qEnclosed` (C): Q_enc / ε₀, in N·m²/C. The shape of the surface does not
+ * enter. `eps0` defaults to the CODATA value; problems pass the rounded value
+ * they quote.
+ */
+export function enclosedFlux(qEnclosed: number, eps0: number = EPSILON_0): number {
+  return qEnclosed / eps0;
 }

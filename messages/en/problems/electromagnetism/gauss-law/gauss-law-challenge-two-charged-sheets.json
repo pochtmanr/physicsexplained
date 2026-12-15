@@ -1,0 +1,55 @@
+{
+  "statement": "Two large, parallel, flat sheets carry +4.0 µC/m² and −1.0 µC/m². Find the size of the field between them, the size of the field outside them, and, as a formula in σ₁ and σ₂ (with σ₂ negative), the ratio of the field between to the field outside. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "How do you find the field in each region?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Each sheet makes a field σ/(2ε₀) pointing away from it on both sides (toward it if negative). Add the two sheets' fields, with direction, in each region."
+        },
+        {
+          "id": "b",
+          "text": "The field is zero outside two sheets, as in a capacitor.",
+          "why": "That cancellation needs equal and opposite charges. Here the sheets carry different amounts, so a net field is left outside."
+        },
+        {
+          "id": "c",
+          "text": "Between the sheets E = σ/ε₀, using the larger sheet's charge.",
+          "why": "σ/ε₀ is the field at the surface of a conductor. These are free sheets, each giving σ/(2ε₀), and both sheets count."
+        },
+        {
+          "id": "d",
+          "text": "Use Gauss's law with a pillbox around both sheets to get the field between them.",
+          "why": "A pillbox around both sheets tells you about the field outside, where its faces are. For the field between, add the two sheets' fields."
+        }
+      ]
+    },
+    "E_between": {
+      "prompt": "Find the size of the field between the sheets.",
+      "hint": "Between them, the + sheet's field points away from it and the − sheet's field points toward it: the same way. So E = (σ₁ − σ₂)/(2ε₀) with σ₂ = −1.0 µC/m².",
+      "commonMistakes": [
+        "subtracted the sizes, giving 3.0 µC/m² over 2ε₀",
+        "used σ/ε₀ instead of σ/(2ε₀)"
+      ]
+    },
+    "E_outside": {
+      "prompt": "Find the size of the field outside the pair.",
+      "hint": "Outside, the two sheets' fields point opposite ways. E = |σ₁ + σ₂|/(2ε₀).",
+      "commonMistakes": [
+        "assumed zero as for a capacitor",
+        "added the sizes as between the sheets"
+      ]
+    },
+    "ratio": {
+      "prompt": "Write the ratio E_between / E_outside as a formula in σ₁ and σ₂.",
+      "hint": "Divide the two results. The 2ε₀ cancels.",
+      "commonMistakes": [
+        "treated σ₂ as +1.0 instead of −1.0, which swaps the top and the bottom",
+        "put σ₁ + σ₂ on top: that goes with the field outside, not the field between"
+      ]
+    }
+  },
+  "finalAnswerProse": "The field between the sheets is about 2.82 × 10⁵ N/C, pointing from the + sheet to the − sheet, and outside it is about 1.69 × 10⁵ N/C, pointing away from the pair on both sides. Their ratio is (σ₁ − σ₂)/(σ₁ + σ₂) = 5/3.",
+  "walkthrough": "A Gaussian pillbox across one large sheet shows that its field is σ/(2ε₀) on each side, pointing away from the sheet if it is positive and toward it if negative, and not depending on distance. With two sheets, add their fields region by region, minding direction.\n\nBetween the sheets, the +4.0 µC/m² sheet pushes away from itself, toward the other sheet, and the −1.0 µC/m² sheet pulls toward itself: the same direction. So E = (4.0 + 1.0) × 10⁻⁶ / (2 × 8.85 × 10⁻¹²) ≈ 2.82 × 10⁵ N/C. In signed form, with σ₂ = −1.0, this is (σ₁ − σ₂)/(2ε₀).\n\nOutside, on either side, the two fields point opposite ways: E = (4.0 − 1.0) × 10⁻⁶ / (2 × 8.85 × 10⁻¹²) ≈ 1.69 × 10⁵ N/C, or |σ₁ + σ₂|/(2ε₀). The pair has a net +3.0 µC/m², so far away it acts like one sheet with that charge, pointing outward on both sides.\n\nThe ratio is (σ₁ − σ₂)/(σ₁ + σ₂) = 5.0/3.0 ≈ 1.67. Set σ₂ = −σ₁ and the field outside vanishes while the field between becomes σ₁/ε₀: the parallel-plate capacitor."
+}

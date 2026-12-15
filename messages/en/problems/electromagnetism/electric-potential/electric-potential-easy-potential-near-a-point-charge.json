@@ -1,0 +1,39 @@
+{
+  "statement": "A small metal sphere carries +5.0 nC. Taking the potential far away to be zero, find the electric potential at a point 0.25 m from its centre. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "Which expression gives the potential at that point?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "V = k·q / r².",
+          "why": "That is the field, in N/C. The potential falls off more slowly, as 1/r."
+        },
+        {
+          "id": "b",
+          "text": "V = E·r, with E the field at that point.",
+          "why": "E·d works for a uniform field. The field of a point charge changes with distance, so the product does not give the potential."
+        },
+        {
+          "id": "c",
+          "text": "V = k·q / r: the work per coulomb to bring a charge in from far away."
+        },
+        {
+          "id": "d",
+          "text": "V = k·q² / r.",
+          "why": "That is the potential energy of two equal charges q. The potential is energy per coulomb of the charge you bring, so only the source charge appears."
+        }
+      ]
+    },
+    "V": {
+      "prompt": "Find the potential 0.25 m from the sphere.",
+      "hint": "V = k·q / r with q = 5.0 × 10⁻⁹ C. Do not square r.",
+      "commonMistakes": [
+        "squared r, giving the field instead",
+        "left the charge in nanocoulombs"
+      ]
+    }
+  },
+  "finalAnswerProse": "The potential is about 180 V (179.8 V).",
+  "walkthrough": "The potential at a point is the work per coulomb needed to bring a small positive charge there from very far away, where V is taken as zero. For a point charge that work comes out to V = k·q/r.\n\nWith q = 5.0 × 10⁻⁹ C and r = 0.25 m: V = 8.99 × 10⁹ × 5.0 × 10⁻⁹ / 0.25 ≈ 180 V.\n\nTwo things set it apart from the field. It is a plain number with no direction, positive here because the charge is positive. And it falls off as 1/r, not 1/r²: double the distance and the potential halves, while the field drops to a quarter.\n\nThe number also tells you about energy. Bringing a +1.0 nC charge in from far away to this point takes 1.0 × 10⁻⁹ C × 180 V ≈ 1.8 × 10⁻⁷ J of work."
+}

@@ -29,3 +29,5 @@ export { FigureLinkProvider, useFigureLink, useFigureLinkTarget } from "./figure
 export type { FigureLink, FigureLinkActive, FigureLinkSource } from "./figure-link";
 export { useSceneHover } from "./use-scene-hover";
 export type { SceneHover, ScenePointer } from "./use-scene-hover";
+export { drawChargeGlyph } from "./draw-charge";
+export { drawContour, mixHex } from "./draw-contour";

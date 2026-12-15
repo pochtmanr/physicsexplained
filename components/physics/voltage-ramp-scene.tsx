@@ -1,358 +1,315 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
-  potentialAtPoint,
-  potentialDifference,
-  type Charge,
-} from "@/lib/physics/electric-potential";
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneStage,
+  drawChargeGlyph,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useScenePlayback,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { potentialAtPoint, type Charge, type Vec2 } from "@/lib/physics/electric-potential";
+import { formatSi } from "@/lib/physics/format-si";
 
-const RATIO = 0.55;
-const MAX_HEIGHT = 380;
-const TEST_CHARGE = 1e-9; // 1 nC
+/** Inline height cap; the drawing grows past it in full view. */
+const MAX_HEIGHT = 420;
+/** Metres the map shows across and up. */
+const VIEW_W = 2.6;
+const VIEW_H = 1.4;
+/** Seconds for one trip, whatever the route. */
+const DURATION = 5;
+/** Source and test charges, C. */
+const SOURCE: Charge = { q: 50e-9, x: 0, y: 0 };
+const TEST_Q = 1e-9;
+/** Equipotential rings drawn on the map, V. */
+const RINGS = [300, 450, 600, 900, 1200];
+const K_Q = potentialAtPoint([SOURCE], { x: 1, y: 0 }); // k·q, in V·m
 
-/**
- * A test charge slides between two endpoints A and B in the field of a single
- * positive source. Two preset routes — straight line vs. zigzag detour. The
- * energy readout (q · ΔV from start) ramps as the charge moves, but lands on
- * the same final value regardless of the route. That is path independence.
- */
-export function VoltageRampScene() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [size, setSize] = useState({ width: 640, height: 360 });
-  const [route, setRoute] = useState<"straight" | "zigzag">("straight");
-  const startRef = useRef<number | null>(null);
+const A: Vec2 = { x: -0.9, y: 0.25 };
+const B: Vec2 = { x: 0.35, y: 0.15 };
+const ROUTES = {
+  straight: [A, B],
+  zigzag: [A, { x: -0.7, y: 0.62 }, { x: -0.45, y: 0.3 }, { x: -0.2, y: 0.62 }, { x: 0.05, y: 0.35 }, { x: 0.3, y: 0.62 }, B],
+  around: [A, { x: -0.6, y: -0.55 }, { x: 0.3, y: -0.6 }, { x: 0.85, y: -0.2 }, { x: 0.8, y: 0.4 }, B],
+} as const satisfies Record<string, readonly Vec2[]>;
+type Route = keyof typeof ROUTES;
+const ROUTE_NAMES = Object.keys(ROUTES) as Route[];
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
-      }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
+/** A route resampled finely: points, cumulative length, energy gained ΔU = q·(V − V_A). */
+function sampleRoute(points: readonly Vec2[]) {
+  const pts: Vec2[] = [];
+  for (let k = 0; k < points.length - 1; k++) {
+    const a = points[k];
+    const b = points[k + 1];
+    const n = Math.max(2, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 0.005));
+    for (let i = 0; i < n; i++) pts.push({ x: a.x + ((b.x - a.x) * i) / n, y: a.y + ((b.y - a.y) * i) / n });
+  }
+  pts.push(points[points.length - 1]);
+  const s = [0];
+  for (let i = 1; i < pts.length; i++) s.push(s[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+  const vA = potentialAtPoint([SOURCE], points[0]);
+  const du = pts.map((p) => TEST_Q * (potentialAtPoint([SOURCE], p) - vA));
+  return { pts, s, du, length: s[s.length - 1] };
+}
 
-  useEffect(() => {
-    startRef.current = null;
-  }, [route]);
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (t) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Top half: the field with the path; bottom: the energy readout strip
-      const fieldH = height * 0.7;
-      const stripY = fieldH + 18;
-      const stripH = height - stripY - 22;
-
-      // Domain in metres
-      const half = 1.0;
-      const sources: Charge[] = [{ q: +5e-8, x: 0, y: 0 }];
-
-      const cx = width / 2;
-      const cy = fieldH / 2;
-      const scale = Math.min(width, fieldH) * 0.42;
-      const mToPx = (xM: number, yM: number) => ({
-        x: cx + xM * scale,
-        y: cy - yM * scale,
-      });
-
-      // A and B endpoints (metres)
-      const A = { x: -0.7, y: 0.5 };
-      const B = { x: 0.7, y: -0.4 };
-
-      // Build the path as an array of waypoints in metres
-      const path: Array<{ x: number; y: number }> =
-        route === "straight"
-          ? [A, B]
-          : [
-              A,
-              { x: -0.7, y: -0.6 },
-              { x: 0.0, y: 0.7 },
-              { x: 0.6, y: -0.7 },
-              B,
-            ];
-
-      // Cumulative arc length along the path
-      const segLen: number[] = [0];
-      for (let i = 1; i < path.length; i++) {
-        const prev = path[i - 1]!;
-        const cur = path[i]!;
-        segLen.push(
-          segLen[i - 1]! + Math.hypot(cur.x - prev.x, cur.y - prev.y),
-        );
-      }
-      const totalLen = segLen[segLen.length - 1]!;
-
-      if (startRef.current === null) startRef.current = t;
-      const period = 4500; // ms one way
-      const tau = ((t - startRef.current) % period) / period; // 0..1
-
-      // Position along the path at fraction tau
-      const targetS = tau * totalLen;
-      let segIdx = 1;
-      while (segIdx < segLen.length && segLen[segIdx]! < targetS) segIdx++;
-      const sStart = segLen[segIdx - 1]!;
-      const sEnd = segLen[segIdx]!;
-      const segT = sEnd === sStart ? 0 : (targetS - sStart) / (sEnd - sStart);
-      const p0 = path[segIdx - 1]!;
-      const p1 = path[segIdx]!;
-      const pos = {
-        x: p0.x + (p1.x - p0.x) * segT,
-        y: p0.y + (p1.y - p0.y) * segT,
-      };
-
-      // ---- Draw source ----
-      const srcPx = mToPx(0, 0);
-      drawChargeDot(ctx, srcPx.x, srcPx.y, +1, 14);
-
-      // ---- Draw both endpoints ----
-      const aPx = mToPx(A.x, A.y);
-      const bPx = mToPx(B.x, B.y);
-      drawEndpoint(ctx, aPx.x, aPx.y, "A", colors.fg1);
-      drawEndpoint(ctx, bPx.x, bPx.y, "B", colors.fg1);
-
-      // ---- Draw the route ----
-      ctx.strokeStyle = "rgba(228, 194, 122, 0.8)";
-      ctx.lineWidth = 2;
-      ctx.setLineDash(route === "straight" ? [] : [5, 4]);
-      ctx.beginPath();
-      const pa = mToPx(path[0]!.x, path[0]!.y);
-      ctx.moveTo(pa.x, pa.y);
-      for (let i = 1; i < path.length; i++) {
-        const p = mToPx(path[i]!.x, path[i]!.y);
-        ctx.lineTo(p.x, p.y);
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // ---- Draw moving test charge ----
-      const movPx = mToPx(pos.x, pos.y);
-      ctx.shadowColor = "rgba(228, 194, 122, 0.7)";
-      ctx.shadowBlur = 12;
-      ctx.fillStyle = "#E4C27A";
-      ctx.beginPath();
-      ctx.arc(movPx.x, movPx.y, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = "#1A1D24";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      // ---- Energy readouts ----
-      const VA = potentialAtPoint(sources, A);
-      const VB = potentialAtPoint(sources, B);
-      const Vnow = potentialAtPoint(sources, pos);
-      const dV_total = potentialDifference(sources, B, A); // V(B) − V(A)
-      // Work done BY the field on the charge moving from A to current pos
-      // is W = q · (V(A) − V(pos)). The change in potential energy is
-      // ΔU = q · (V(pos) − V(A)) = −W.
-      const dU_now = TEST_CHARGE * (Vnow - VA);
-      const dU_total = TEST_CHARGE * (VB - VA);
-
-      // ---- Energy strip (the ramp) ----
-      const padX = 32;
-      const stripW = width - 2 * padX;
-
-      // Frame
-      ctx.strokeStyle = colors.fg3;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(padX, stripY, stripW, stripH);
-
-      // Zero baseline (ΔU = 0 line, somewhere inside)
-      // Map ΔU range [min, max] symmetrically around 0
-      const dUMag = Math.max(Math.abs(dU_total), Math.abs(dU_now), 1e-30);
-      const dUMax = dUMag * 1.15;
-      const zeroY = stripY + stripH / 2;
-      ctx.strokeStyle = "rgba(86, 104, 127, 0.6)";
-      ctx.setLineDash([3, 3]);
-      ctx.beginPath();
-      ctx.moveTo(padX, zeroY);
-      ctx.lineTo(padX + stripW, zeroY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Final ΔU line (target)
-      const yTarget = zeroY - (dU_total / dUMax) * (stripH / 2);
-      ctx.strokeStyle = "rgba(255, 106, 222, 0.6)";
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(padX, yTarget);
-      ctx.lineTo(padX + stripW, yTarget);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Current ΔU bar — fill from baseline to current value, swept in time
-      const xNow = padX + tau * stripW;
-      const yNow = zeroY - (dU_now / dUMax) * (stripH / 2);
-      ctx.fillStyle =
-        dU_now > 0 ? "rgba(255, 106, 222, 0.4)" : "rgba(111, 184, 198, 0.4)";
-      ctx.fillRect(
-        padX,
-        Math.min(zeroY, yNow),
-        xNow - padX,
-        Math.abs(yNow - zeroY),
-      );
-
-      // Trace point on the curve
-      ctx.fillStyle = "#E4C27A";
-      ctx.beginPath();
-      ctx.arc(xNow, yNow, 4, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Strip labels
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "10px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText("0", padX - 12, zeroY + 4);
-      ctx.textAlign = "right";
-      ctx.fillText(
-        `target ΔU = q·(V_B − V_A) = ${formatJoules(dU_total)}`,
-        padX + stripW - 4,
-        yTarget - 4,
-      );
-
-      // Current readout above the strip
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(
-        `ΔU_now = ${formatJoules(dU_now)}`,
-        padX,
-        stripY - 6,
-      );
-      ctx.textAlign = "right";
-      ctx.fillText(
-        route === "straight" ? "route: straight" : "route: zigzag",
-        padX + stripW,
-        stripY - 6,
-      );
-
-      // HUD on the field panel
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "11px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(
-        `V_A = ${formatVolts(VA)}    V_B = ${formatVolts(VB)}`,
-        12,
-        16,
-      );
-      ctx.textAlign = "right";
-      ctx.fillText("q = 1 nC test charge", width - 12, 16);
-    },
-  });
-
+function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
-      <div className="mt-2 flex flex-wrap items-center gap-3 px-2 font-mono text-xs">
-        <span className="text-[var(--color-fg-3)]">path:</span>
-        <Button
-          active={route === "straight"}
-          onClick={() => setRoute("straight")}
-        >
-          straight
-        </Button>
-        <Button
-          active={route === "zigzag"}
-          onClick={() => setRoute("zigzag")}
-        >
-          zigzag
-        </Button>
-        <span className="ml-2 text-[var(--color-fg-3)]">
-          same endpoints, same final ΔU
-        </span>
-      </div>
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
     </div>
   );
 }
 
-function drawChargeDot(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  sign: number,
-  radius: number,
-) {
-  const isPos = sign > 0;
-  const fill = isPos ? "#FF6ADE" : "#6FB8C6";
-  ctx.shadowColor = isPos
-    ? "rgba(255, 106, 222, 0.7)"
-    : "rgba(111, 184, 198, 0.7)";
-  ctx.shadowBlur = 14;
-  ctx.fillStyle = fill;
-  ctx.beginPath();
-  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "#1A1D24";
-  ctx.font = `bold ${Math.max(11, radius)}px monospace`;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(isPos ? "+" : "−", cx, cy + 1);
-  ctx.textBaseline = "alphabetic";
-}
+/**
+ * FIG.04c — a 1 nC test charge carried from A to B near a 50 nC source, by
+ * three different routes. Below the map, its potential energy along the way:
+ * the routes climb and dip differently, and all end at the same height,
+ * q·(V_B − V_A). The field is conservative.
+ */
+export function VoltageRampScene() {
+  const t = useTranslations("scenes.voltageRamp");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.62,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 280,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [route, setRoute] = useState<Route>("straight");
 
-function drawEndpoint(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  label: string,
-  fg1: string,
-) {
-  ctx.strokeStyle = "#E4C27A";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 7, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.fillStyle = fg1;
-  ctx.font = "bold 12px monospace";
-  ctx.textAlign = "center";
-  ctx.fillText(label, cx, cy - 12);
-}
+  const sampled = useMemo(
+    () => Object.fromEntries(ROUTE_NAMES.map((r) => [r, sampleRoute(ROUTES[r])])) as Record<Route, ReturnType<typeof sampleRoute>>,
+    [],
+  );
+  const duMax = Math.max(...ROUTE_NAMES.flatMap((r) => sampled[r].du));
+  const duMin = Math.min(0, ...ROUTE_NAMES.flatMap((r) => sampled[r].du));
+  const finalDu = sampled.straight.du[sampled.straight.du.length - 1];
 
-function formatVolts(v: number): string {
-  const a = Math.abs(v);
-  if (a === 0) return "0 V";
-  if (a >= 1) return `${v.toFixed(2)} V`;
-  if (a >= 1e-3) return `${(v * 1e3).toFixed(2)} mV`;
-  return `${v.toExponential(2)} V`;
-}
+  // ---- Layout: map above, energy graph below ----
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const mapH = height * 0.62;
+  const pxPerM = Math.min(width / VIEW_W, mapH / VIEW_H);
+  const cx = width / 2;
+  const cy = mapH / 2;
+  const toPx = (p: Vec2) => ({ x: cx + p.x * pxPerM, y: cy - p.y * pxPerM });
+  const graph = { x: u(44), y: mapH + u(14), w: width - u(56), h: height - mapH - u(30) };
+  const gx = (f: number) => graph.x + f * graph.w;
+  const gy = (du: number) => graph.y + graph.h - ((du - duMin) / (duMax - duMin)) * graph.h;
+  const srcPx = toPx(SOURCE);
+  const aPx = toPx(A);
+  const bPx = toPx(B);
+  const srcR = Math.max(u(10), 0.06 * pxPerM);
 
-function formatJoules(j: number): string {
-  const a = Math.abs(j);
-  if (a === 0) return "0 J";
-  if (a >= 1e-3) return `${(j * 1e3).toFixed(3)} mJ`;
-  if (a >= 1e-6) return `${(j * 1e6).toFixed(3)} µJ`;
-  if (a >= 1e-9) return `${(j * 1e9).toFixed(3)} nJ`;
-  return `${j.toExponential(2)} J`;
+  const at = (time: number) => {
+    const r = sampled[route];
+    const target = (Math.min(time, DURATION) / DURATION) * r.length;
+    let i = 0;
+    while (i < r.s.length - 1 && r.s[i + 1] <= target) i++;
+    return { index: i, p: r.pts[i], travelled: r.s[i], du: r.du[i], f: r.s[i] / r.length };
+  };
+
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const near = u(9);
+    if (py > mapH) return "graph";
+    if (Math.hypot(px - srcPx.x, py - srcPx.y) <= srcR + near) return "source";
+    if (Math.hypot(px - aPx.x, py - aPx.y) <= near * 1.5) return "a";
+    if (Math.hypot(px - bPx.x, py - bPx.y) <= near * 1.5) return "b";
+    const d = Math.hypot(px - srcPx.x, py - srcPx.y) / pxPerM;
+    if (RINGS.some((v) => Math.abs(d - K_Q / v) * pxPerM <= near / 2)) return "rings";
+    return "path";
+  });
+
+  const playback = useScenePlayback({
+    elementRef: containerRef,
+    duration: DURATION,
+    draw: (time) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = syncCanvas(canvas, width, height);
+      if (!ctx) return;
+      const bounds = { width, height };
+      const on = (k: string) => activeKey === k;
+      const now = at(time);
+
+      // Equipotential rings
+      for (const v of RINGS) {
+        ctx.strokeStyle = hexToRgba(tokens.red, on("rings") ? 0.8 : 0.3);
+        ctx.lineWidth = on("rings") ? u(1.5) : u(1);
+        ctx.setLineDash([u(3), u(4)]);
+        ctx.beginPath();
+        ctx.arc(srcPx.x, srcPx.y, (K_Q / v) * pxPerM, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (on("rings")) {
+          drawLabel(ctx, `${v} V`, srcPx.x, srcPx.y - (K_Q / v) * pxPerM, {
+            bounds, color: tokens.red, font: tokens.fontLabel, align: "center", plate: tokens.bg1, scale,
+          });
+        }
+      }
+
+      // Routes: the others faint, the chosen one bright up to the test charge.
+      for (const r of ROUTE_NAMES) {
+        const path = sampled[r].pts;
+        const chosen = r === route;
+        ctx.strokeStyle = chosen ? hexToRgba(tokens.amber, 0.35) : hexToRgba(tokens.textDim, on("path") ? 0.5 : 0.25);
+        ctx.lineWidth = chosen ? u(2) : u(1.2);
+        ctx.beginPath();
+        path.forEach((p, i) => {
+          const q = toPx(p);
+          if (i === 0) ctx.moveTo(q.x, q.y);
+          else ctx.lineTo(q.x, q.y);
+        });
+        ctx.stroke();
+      }
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = on("path") ? u(3) : u(2.4);
+      ctx.beginPath();
+      for (let i = 0; i <= now.index; i++) {
+        const q = toPx(sampled[route].pts[i]);
+        if (i === 0) ctx.moveTo(q.x, q.y);
+        else ctx.lineTo(q.x, q.y);
+      }
+      ctx.stroke();
+
+      drawChargeGlyph(ctx, tokens, srcPx.x, srcPx.y, srcR, 1, u(1.5));
+      if (on("source")) drawFocusRing(ctx, srcPx.x, srcPx.y, srcR + u(5), tokens.cyan, scale);
+      for (const [p, name, key] of [[aPx, "A", "a"], [bPx, "B", "b"]] as const) {
+        ctx.fillStyle = tokens.textBright;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, u(4), 0, Math.PI * 2);
+        ctx.fill();
+        drawLabel(ctx, name, p.x - u(12), p.y - u(12), {
+          bounds, color: tokens.textBright, font: tokens.fontHudLarge, align: "center", scale,
+        });
+        if (on(key)) drawFocusRing(ctx, p.x, p.y, u(10), tokens.cyan, scale);
+      }
+      const tp = toPx(now.p);
+      drawChargeGlyph(ctx, tokens, tp.x, tp.y, u(6), 1, u(1.2));
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = u(1.5);
+      ctx.beginPath();
+      ctx.arc(tp.x, tp.y, u(8), 0, Math.PI * 2);
+      ctx.stroke();
+
+      // ---- Energy graph ----
+      const gOn = on("graph") || on("energy") || on("final");
+      ctx.strokeStyle = tokens.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(graph.x, graph.y);
+      ctx.lineTo(graph.x, graph.y + graph.h);
+      ctx.lineTo(graph.x + graph.w, graph.y + graph.h);
+      ctx.stroke();
+      ctx.strokeStyle = hexToRgba(tokens.textDim, 0.4);
+      ctx.beginPath();
+      ctx.moveTo(graph.x, gy(0));
+      ctx.lineTo(graph.x + graph.w, gy(0));
+      ctx.stroke();
+      ctx.strokeStyle = hexToRgba(tokens.textBright, on("final") ? 0.95 : 0.5);
+      ctx.setLineDash([u(4), u(4)]);
+      ctx.beginPath();
+      ctx.moveTo(graph.x, gy(finalDu));
+      ctx.lineTo(graph.x + graph.w, gy(finalDu));
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const r of ROUTE_NAMES) {
+        if (r === route) continue;
+        const { du, s, length } = sampled[r];
+        ctx.strokeStyle = hexToRgba(tokens.textDim, gOn ? 0.6 : 0.35);
+        ctx.lineWidth = u(1.1);
+        ctx.beginPath();
+        du.forEach((d, i) => {
+          if (i === 0) ctx.moveTo(gx(s[i] / length), gy(d));
+          else ctx.lineTo(gx(s[i] / length), gy(d));
+        });
+        ctx.stroke();
+      }
+      const cur = sampled[route];
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = gOn ? u(2.6) : u(2);
+      ctx.beginPath();
+      for (let i = 0; i <= now.index; i++) {
+        if (i === 0) ctx.moveTo(gx(cur.s[i] / cur.length), gy(cur.du[i]));
+        else ctx.lineTo(gx(cur.s[i] / cur.length), gy(cur.du[i]));
+      }
+      ctx.stroke();
+      ctx.fillStyle = tokens.amber;
+      ctx.beginPath();
+      ctx.arc(gx(now.f), gy(now.du), u(4), 0, Math.PI * 2);
+      ctx.fill();
+      drawLabel(ctx, "ΔU", graph.x - u(8), graph.y + u(6), {
+        bounds, color: tokens.textDim, font: tokens.fontLabel, align: "right", scale,
+      });
+      drawLabel(ctx, t("along"), graph.x + graph.w, graph.y + graph.h + u(12), {
+        bounds, color: tokens.textDim, font: tokens.fontLabel, align: "right", scale,
+      });
+
+    },
+  });
+
+  const shown = at(playback.time);
+  const replayRef = useRef(playback.replay);
+  replayRef.current = playback.replay;
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    replayRef.current();
+  }, [route]);
+
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} />
+          <SceneReadout
+            items={[
+              { label: t("travelled"), value: `${shown.travelled.toFixed(2)} m`, guideKey: "travelled" },
+              { label: "ΔU", value: formatSi(shown.du, "J"), color: "var(--color-amber)", guideKey: "energy" },
+              { label: "q·(V_B − V_A)", value: formatSi(finalDu, "J"), guideKey: "final" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedRow guideKey="route">
+            <span className="text-sm text-[var(--color-fg-2)]">{t("route")}</span>
+            {ROUTE_NAMES.map((r) => (
+              <Button key={r} active={route === r} aria-pressed={route === r} onClick={() => setRoute(r)}>
+                {t(`routes.${r}`)}
+              </Button>
+            ))}
+          </LinkedRow>
+        </SceneControlGroup>
+      </div>
+    </div>
+  );
 }

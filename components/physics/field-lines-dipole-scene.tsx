@@ -1,207 +1,228 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
-import { electricFieldAtPoint } from "@/lib/physics/electric-field";
-import type { Charge, Vec2 } from "@/lib/physics/electric-field";
+import { useTranslations } from "next-intl";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawChargeGlyph,
+  drawFocusRing,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { electricFieldAtPoint, type Charge } from "@/lib/physics/electric-field";
+import { alongPolyline, traceFieldLine } from "@/lib/physics/field-lines";
+import { formatSi } from "@/lib/physics/format-si";
 
-const RATIO = 0.62;
+/** Inline height cap; the drawing grows past it in full view. */
 const MAX_HEIGHT = 380;
-const N_LINES = 14; // start points around the + charge
-const TRACE_STEPS = 600;
-const STEP_LEN = 0.035; // metres per step in world units
-const ARROW_DRIFT_SPEED = 0.22; // fraction of trace per second
-
-interface Polyline {
-  points: Vec2[];
-}
+/** Metres the view always shows across and up. */
+const VIEW_W = 6.4;
+const VIEW_H = 4;
+/** Each charge, C. */
+const Q = 1e-9;
+/** Lines leaving the positive charge. */
+const N_LINES = 16;
 
 /**
- * Trace one field line by integrating dx/ds = E/|E| from a start point.
- * `direction` = +1 follows E, -1 follows -E. Stops when the line wanders
- * outside [bounds] or runs into the opposite charge.
+ * FIG.02b — the field lines of a dipole: every line that leaves the positive
+ * charge lands on the negative one. A probe, moved by tap or drag, reads the
+ * field at one point; |E|·r³ settles far away, where the field falls as 1/r³.
  */
-function traceLine(
-  sources: readonly Charge[],
-  start: Vec2,
-  direction: 1 | -1,
-  bounds: { xMin: number; xMax: number; yMin: number; yMax: number },
-  stopRadius: number,
-  stopAt: Vec2,
-): Polyline {
-  const pts: Vec2[] = [start];
-  let p = { ...start };
-  for (let i = 0; i < TRACE_STEPS; i++) {
-    const e = electricFieldAtPoint(sources, p);
-    const mag = Math.hypot(e.x, e.y);
-    if (mag === 0) break;
-    p = {
-      x: p.x + (direction * e.x * STEP_LEN) / mag,
-      y: p.y + (direction * e.y * STEP_LEN) / mag,
-    };
-    pts.push({ ...p });
-    if (
-      p.x < bounds.xMin ||
-      p.x > bounds.xMax ||
-      p.y < bounds.yMin ||
-      p.y > bounds.yMax
-    )
-      break;
-    const dx = p.x - stopAt.x;
-    const dy = p.y - stopAt.y;
-    if (dx * dx + dy * dy < stopRadius * stopRadius) break;
-  }
-  return { points: pts };
-}
-
 export function FieldLinesDipoleScene() {
+  const t = useTranslations("scenes.fieldLinesDipole");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [size, setSize] = useState({ width: 480, height: 300 });
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.62,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 220,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [separation, setSeparation] = useState(2); // m
+  const [probe, setProbe] = useState({ x: 2.2, y: 1.3 });
+  const dragging = useRef(false);
 
-  // World coordinates: dipole spans roughly from -1 to +1 in x.
   const sources = useMemo<Charge[]>(
     () => [
-      { q: 1e-9, x: -1, y: 0 },
-      { q: -1e-9, x: 1, y: 0 },
+      { q: Q, x: -separation / 2, y: 0 },
+      { q: -Q, x: separation / 2, y: 0 },
     ],
-    [],
+    [separation],
   );
-
-  const lines = useMemo<Polyline[]>(() => {
-    const bounds = { xMin: -3.2, xMax: 3.2, yMin: -2, yMax: 2 };
-    const seedRadius = 0.12;
-    const all: Polyline[] = [];
-    for (let i = 0; i < N_LINES; i++) {
-      const angle = ((i + 0.5) / N_LINES) * Math.PI * 2;
-      const start = {
-        x: -1 + Math.cos(angle) * seedRadius,
-        y: Math.sin(angle) * seedRadius,
-      };
-      // Forward trace: follow +E from a point near + charge until it lands on −
-      all.push(traceLine(sources, start, 1, bounds, 0.13, { x: 1, y: 0 }));
-    }
-    return all;
+  const lines = useMemo(() => {
+    const seed = 0.1;
+    const minus = sources[1];
+    return Array.from({ length: N_LINES }, (_, i) => {
+      const a = ((i + 0.5) / N_LINES) * 2 * Math.PI;
+      return traceFieldLine(
+        (p) => electricFieldAtPoint(sources, p),
+        { x: sources[0].x + seed * Math.cos(a), y: seed * Math.sin(a) },
+        1,
+        {
+          step: 0.03,
+          maxSteps: 1500,
+          stop: (p) => Math.hypot(p.x - minus.x, p.y - minus.y) < seed || Math.abs(p.x) > 12 || Math.abs(p.y) > 12,
+        },
+      );
+    });
   }, [sources]);
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
-      }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
+  // ---- Layout ----
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const pxPerM = Math.min(width / VIEW_W, height / VIEW_H);
+  const objectScale = Math.min(2, Math.max(scale, height / MAX_HEIGHT));
+  const o = (n: number) => n * objectScale;
+  const cx = width / 2;
+  const cy = height / 2;
+  const toPx = (x: number, y: number) => ({ x: cx + x * pxPerM, y: cy - y * pxPerM });
+  const chargeR = o(12);
+  const plus = toPx(-separation / 2, 0);
+  const minus = toPx(separation / 2, 0);
+  const probePx = toPx(probe.x, probe.y);
 
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (t) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
+  const e = electricFieldAtPoint(sources, probe);
+  const eMag = Math.hypot(e.x, e.y);
+  const r = Math.hypot(probe.x, probe.y);
 
-      ctx.clearRect(0, 0, width, height);
-
-      // World → screen mapping (centred, fits roughly [-3.2, 3.2] × [-2, 2])
-      const worldW = 6.4;
-      const worldH = 4;
-      const scale = Math.min(width / worldW, height / worldH);
-      const tx = (wx: number) => width / 2 + wx * scale;
-      const ty = (wy: number) => height / 2 - wy * scale;
-
-      // Field lines
-      ctx.strokeStyle = "rgba(111, 184, 198, 0.55)";
-      ctx.lineWidth = 1;
-      for (const line of lines) {
-        if (line.points.length < 2) continue;
-        ctx.beginPath();
-        ctx.moveTo(tx(line.points[0]!.x), ty(line.points[0]!.y));
-        for (let i = 1; i < line.points.length; i++) {
-          ctx.lineTo(tx(line.points[i]!.x), ty(line.points[i]!.y));
-        }
-        ctx.stroke();
-      }
-
-      // Drifting arrows that walk along each line
-      ctx.fillStyle = "#6FB8C6";
-      for (let li = 0; li < lines.length; li++) {
-        const line = lines[li]!;
-        if (line.points.length < 4) continue;
-        const phase = (t * ARROW_DRIFT_SPEED + li * 0.07) % 1;
-        const idx = Math.floor(phase * (line.points.length - 2));
-        const a = line.points[idx]!;
-        const b = line.points[idx + 1]!;
-        const ax = tx(a.x);
-        const ay = ty(a.y);
-        const bx = tx(b.x);
-        const by = ty(b.y);
-        const dx = bx - ax;
-        const dy = by - ay;
-        const len = Math.hypot(dx, dy) || 1;
-        const ux = dx / len;
-        const uy = dy / len;
-        const aSize = 4;
-        ctx.beginPath();
-        ctx.moveTo(bx + ux * aSize, by + uy * aSize);
-        ctx.lineTo(bx - ux * aSize - uy * aSize * 0.6, by - uy * aSize + ux * aSize * 0.6);
-        ctx.lineTo(bx - ux * aSize + uy * aSize * 0.6, by - uy * aSize - ux * aSize * 0.6);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // Charges
-      for (const s of sources) {
-        const isPos = s.q > 0;
-        ctx.shadowColor = isPos
-          ? "rgba(255, 200, 100, 0.55)"
-          : "rgba(120, 180, 255, 0.55)";
-        ctx.shadowBlur = 16;
-        ctx.fillStyle = isPos ? "#F2C570" : "#7AB6FF";
-        ctx.beginPath();
-        ctx.arc(tx(s.x), ty(s.y), 11, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = "#0B1018";
-        ctx.font = "bold 14px monospace";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(isPos ? "+" : "−", tx(s.x), ty(s.y) + 1);
-      }
-
-      // HUD
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "alphabetic";
-      ctx.fillText("dipole — lines start on +, end on −", 14, 20);
-      ctx.textAlign = "right";
-      ctx.fillText("|E| ~ 1/r³ at distance", width - 14, 20);
-    },
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const near = u(9);
+    if (Math.hypot(px - probePx.x, py - probePx.y) <= u(8) + near) return "probe";
+    if (Math.hypot(px - plus.x, py - plus.y) <= chargeR + near) return "plus";
+    if (Math.hypot(px - minus.x, py - minus.y) <= chargeR + near) return "minus";
+    return "lines";
   });
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const on = (k: string) => activeKey === k;
+    const color = hexToRgba(tokens.cyan, on("lines") ? 0.95 : on("probe") || on("field") ? 0.4 : 0.6);
+
+    for (const line of lines) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = on("lines") ? u(1.8) : u(1.2);
+      ctx.beginPath();
+      line.forEach((p, i) => {
+        const q = toPx(p.x, p.y);
+        if (i === 0) ctx.moveTo(q.x, q.y);
+        else ctx.lineTo(q.x, q.y);
+      });
+      ctx.stroke();
+      const mid = alongPolyline(line, 0.5);
+      if (mid) {
+        const a = toPx(mid.at.x, mid.at.y);
+        const head = u(7);
+        drawArrow(ctx, a.x - (mid.dir.x * head) / 2, a.y + (mid.dir.y * head) / 2,
+          a.x + (mid.dir.x * head) / 2, a.y - (mid.dir.y * head) / 2, color, u(1.2), head);
+      }
+    }
+
+    // The separation d, when its slider or the moment is pointed at.
+    if (on("separation") || on("moment")) {
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = u(2);
+      ctx.setLineDash([u(4), u(4)]);
+      ctx.beginPath();
+      ctx.moveTo(plus.x, plus.y + chargeR + u(10));
+      ctx.lineTo(minus.x, minus.y + chargeR + u(10));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    drawChargeGlyph(ctx, tokens, plus.x, plus.y, chargeR, 1, u(1.5));
+    drawChargeGlyph(ctx, tokens, minus.x, minus.y, chargeR, -1, u(1.5));
+    if (on("plus") || on("moment")) drawFocusRing(ctx, plus.x, plus.y, chargeR + u(5), tokens.cyan, scale);
+    if (on("minus") || on("moment")) drawFocusRing(ctx, minus.x, minus.y, chargeR + u(5), tokens.cyan, scale);
+
+    // Probe: its distance from the centre and the field's direction.
+    ctx.strokeStyle = on("distance") ? tokens.amber : hexToRgba(tokens.amber, 0.45);
+    ctx.lineWidth = on("distance") ? u(2) : 1;
+    ctx.setLineDash([u(4), u(4)]);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(probePx.x, probePx.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (eMag > 0) {
+      const len = o(30);
+      drawArrow(ctx, probePx.x, probePx.y, probePx.x + (e.x / eMag) * len, probePx.y - (e.y / eMag) * len,
+        tokens.amber, on("field") ? u(3) : u(2), u(8));
+    }
+    ctx.fillStyle = tokens.amber;
+    ctx.beginPath();
+    ctx.arc(probePx.x, probePx.y, u(5), 0, Math.PI * 2);
+    ctx.fill();
+    if (on("probe") || on("field") || on("cube")) drawFocusRing(ctx, probePx.x, probePx.y, u(11), tokens.cyan, scale);
+  });
+
+  const moveProbe = (ev: React.PointerEvent<HTMLCanvasElement>) => {
+    const rect = ev.currentTarget.getBoundingClientRect();
+    const px = Math.min(Math.max(ev.clientX - rect.left, u(6)), width - u(6));
+    const py = Math.min(Math.max(ev.clientY - rect.top, u(6)), height - u(6));
+    const x = (px - cx) / pxPerM;
+    const y = (cy - py) / pxPerM;
+    if (sources.every((s) => Math.hypot(x - s.x, y - s.y) * pxPerM > chargeR)) setProbe({ x, y });
+  };
+
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={`${SCENE_CANVAS_CLASS} cursor-crosshair`}
+            style={{ width, height, touchAction: "pan-y" }}
+            onPointerDown={(ev) => {
+              dragging.current = true;
+              ev.currentTarget.setPointerCapture(ev.pointerId);
+              moveProbe(ev);
+            }}
+            onPointerMove={(ev) => dragging.current && moveProbe(ev)}
+            onPointerUp={() => (dragging.current = false)}
+            onPointerCancel={() => (dragging.current = false)}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("field"), value: formatSi(eMag, "N/C"), color: "var(--color-amber)", guideKey: "field" },
+              { label: t("distance"), value: `${r.toFixed(2)} m`, guideKey: "distance" },
+              { label: "|E|·r³", value: formatSi(eMag * r ** 3, "N·m³/C"), guideKey: "cube" },
+              { label: "p = q·d", value: formatSi(Q * separation, "C·m"), guideKey: "moment" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label="d"
+            ariaLabel={t("separation")}
+            guideKey="separation"
+            value={separation}
+            min={0.6}
+            max={2.4}
+            step={0.05}
+            onChange={setSeparation}
+            display={`${separation.toFixed(2)} m`}
+          />
+          <p className="m-0 text-[length:var(--figure-fs-11,11px)] text-[var(--color-fg-2)]">{t("hint")}</p>
+        </SceneControlGroup>
+      </div>
     </div>
   );
 }

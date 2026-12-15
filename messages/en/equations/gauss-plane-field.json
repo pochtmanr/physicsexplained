@@ -1,0 +1,7 @@
+{
+  "name": "Field of an Infinite Sheet",
+  "whatItSolves": "Gives the field next to a large flat sheet with charge σ per square metre. The field is the same at every distance and points away from the sheet on both sides (toward it for negative σ).",
+  "whenToUse": "Large charged plates and sheets, close to them compared with their size. With several parallel sheets, add each sheet's field with its direction, region by region.",
+  "whenNotTo": "A conductor's surface, where the field is σ/ε₀ on the outside and zero inside the metal. Small plates seen from far away.",
+  "commonMistakes": "Using σ/ε₀, the conductor result, for an isolated sheet. Forgetting that the field points opposite ways on the two sides of the sheet when adding sheets. Expecting the field to weaken with distance."
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Field of a Long Line of Charge",
+  "whatItSolves": "Gives the field at distance r from a long straight line carrying charge λ per metre. It points straight away from the line (toward it for negative λ) and falls off as 1/r.",
+  "whenToUse": "Charged wires, rods and coaxial cables, at distances much smaller than their length and far from their ends.",
+  "whenNotTo": "Near the end of a wire, or far enough away that the wire looks like a point; there the field falls as 1/r².",
+  "commonMistakes": "Using r² instead of r. Using 4π instead of 2π. Leaving λ in nC/m. Using the total charge of the wire instead of the charge per metre."
+}

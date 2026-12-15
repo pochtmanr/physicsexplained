@@ -1,0 +1,7 @@
+{
+  "name": "Capacitance",
+  "whatItSolves": "Defines the capacitance of a pair of conductors as the charge on either plate for each volt between them. It lets you find the charge from the voltage, or the voltage from the charge.",
+  "whenToUse": "Any capacitor in any circuit: the charge it holds at a given voltage, or the voltage once a known charge is on it.",
+  "whenNotTo": "It does not tell you what C is; that comes from the geometry, as in C = κ·ε₀·A/d for parallel plates.",
+  "commonMistakes": "Using the total charge of both plates, which is zero, instead of the charge on one. Mixing µF, nF and pF. Thinking C changes with the voltage; for an ordinary capacitor it is fixed by the geometry."
+}

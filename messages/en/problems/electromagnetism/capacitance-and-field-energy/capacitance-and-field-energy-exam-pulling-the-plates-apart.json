@@ -1,0 +1,62 @@
+{
+  "statement": "An air capacitor has plates of area 0.050 m², 2.0 mm apart. It is charged to 500 V and then disconnected from the battery. The plates are then slowly pulled apart until they are 4.0 mm apart. Find the starting capacitance in picofarads, the charge on each plate in nanocoulombs, the new voltage, and the work done pulling the plates apart, in microjoules. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "steps": {
+    "approach": {
+      "prompt": "What stays the same when the plates are pulled apart, and how do you find the work?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The voltage stays at 500 V, so the energy ½·C·V² halves as C halves, and the work is negative.",
+          "why": "With the battery disconnected, nothing holds the voltage fixed. Nothing can carry charge on or off the plates, so it is the charge that stays fixed."
+        },
+        {
+          "id": "b",
+          "text": "The energy stays the same, since nothing is connected, so no work is done.",
+          "why": "You have to pull, because the plates attract each other. That work goes into the capacitor as extra stored energy."
+        },
+        {
+          "id": "c",
+          "text": "The capacitance stays the same, since the plates have not changed.",
+          "why": "Capacitance depends on the gap. Doubling the gap halves it."
+        },
+        {
+          "id": "d",
+          "text": "The charge Q stays fixed. Doubling the gap halves C, so V = Q/C doubles. The work done equals the rise in stored energy, ½·Q·V₂ − ½·Q·V₀."
+        }
+      ]
+    },
+    "C_1": {
+      "prompt": "Find the starting capacitance, in picofarads.",
+      "hint": "C₁ = ε₀·A / d₁, with d₁ = 2.0 × 10⁻³ m.",
+      "commonMistakes": [
+        "used the gap in millimetres",
+        "gave the answer in farads where picofarads are asked for"
+      ]
+    },
+    "Q": {
+      "prompt": "Find the charge on each plate, in nanocoulombs.",
+      "hint": "Q = C₁·V₀. It does not change once the battery is gone.",
+      "commonMistakes": [
+        "used the capacitance in picofarads without converting"
+      ]
+    },
+    "V_2": {
+      "prompt": "Find the voltage between the plates after they are pulled apart.",
+      "hint": "Q is fixed and C is halved, so V₂ = Q / C₂ = V₀·d₂ / d₁.",
+      "commonMistakes": [
+        "kept the voltage at 500 V",
+        "halved the voltage instead of doubling it"
+      ]
+    },
+    "W": {
+      "prompt": "Find the work done pulling the plates apart, in microjoules.",
+      "hint": "W = U₂ − U₁, with U = ½·Q·V.",
+      "commonMistakes": [
+        "used ½·C·V² with the old voltage and the new capacitance",
+        "gave U₂ instead of the difference"
+      ]
+    }
+  },
+  "finalAnswerProse": "The capacitance starts at about 221 pF and the charge is about 111 nC. Pulling the plates to 4.0 mm doubles the voltage to 1000 V, and takes about 27.7 µJ of work, which doubles the stored energy.",
+  "walkthrough": "The key is what cannot change. Once the battery is disconnected, there is no path for charge to leave the plates, so Q stays fixed.\n\nAt the start, C₁ = ε₀·A/d₁ = 8.85 × 10⁻¹² × 0.050 / 2.0 × 10⁻³ ≈ 2.21 × 10⁻¹⁰ F, or 221 pF, and Q = C₁·V₀ = 2.21 × 10⁻¹⁰ × 500 ≈ 1.11 × 10⁻⁷ C, or 111 nC.\n\nDoubling the gap halves the capacitance. With the same charge, V = Q/C doubles: V₂ = 1000 V. The field in the gap, Q/(ε₀·A), is unchanged; there is simply twice as much gap for it to fill.\n\nThe stored energy goes from U₁ = ½·Q·V₀ ≈ 27.7 µJ to U₂ = ½·Q·V₂ ≈ 55.3 µJ. The plates attract each other, so pulling them apart takes work, and that work is the difference: W ≈ 27.7 µJ.\n\nA check from the field's point of view: the energy density stays the same, because the field does, but the volume of field doubles, so the energy doubles. And a check from the force: the attraction between the plates is Q²/(2ε₀·A) ≈ 0.0138 N, constant as the gap grows, and 0.0138 N × 0.0020 m ≈ 27.7 µJ. Three routes, one answer."
+}

@@ -1,0 +1,55 @@
+{
+  "statement": "A small puck of mass 0.50 g carries +20 nC and glides without friction across a level air table. It starts far away, moving at 0.80 m/s straight toward a fixed +40 nC charge. Find its starting kinetic energy in millijoules, the closest it gets to the fixed charge, and its speed when it is 0.10 m from the fixed charge on the way in. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "How do you find how close the puck gets?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It stops where the repulsive force equals its momentum divided by the time taken.",
+          "why": "There is no single time to divide by: the force grows as the puck approaches. Energy avoids tracking the force at all."
+        },
+        {
+          "id": "b",
+          "text": "Set the force k·q·Q/r² equal to its starting kinetic energy.",
+          "why": "A force and an energy cannot be equal; they have different units. The kinetic energy turns into potential energy, k·q·Q/r."
+        },
+        {
+          "id": "c",
+          "text": "Energy is conserved. Far away all of it is kinetic, ½·m·v₀². At the closest point the puck stops and all of it is potential energy, k·q·Q/r_min."
+        },
+        {
+          "id": "d",
+          "text": "It never stops: a moving charge always reaches the charge it is aimed at.",
+          "why": "Two positive charges repel. If the puck starts slowly enough, the repulsion stops it and sends it back."
+        }
+      ]
+    },
+    "K_0": {
+      "prompt": "Find the puck's starting kinetic energy, in millijoules.",
+      "hint": "K = ½·m·v₀² with m = 0.50 × 10⁻³ kg.",
+      "commonMistakes": [
+        "used the mass in grams",
+        "forgot the ½"
+      ]
+    },
+    "r_min": {
+      "prompt": "Find the distance of closest approach.",
+      "hint": "At the closest point the speed is zero: k·q·Q / r_min = K₀, so r_min = k·q·Q / K₀.",
+      "commonMistakes": [
+        "used r² as in the force law",
+        "used K₀ in millijoules without converting to joules"
+      ]
+    },
+    "v": {
+      "prompt": "Find the puck's speed when it is 0.10 m from the fixed charge.",
+      "hint": "K = K₀ − k·q·Q/r, then v = √(2K/m).",
+      "commonMistakes": [
+        "added the potential energy instead of subtracting it",
+        "forgot the square root"
+      ]
+    }
+  },
+  "finalAnswerProse": "The puck starts with 0.16 mJ of kinetic energy, comes within about 0.045 m (4.5 cm) of the fixed charge, and is moving at about 0.59 m/s when it is 0.10 m away.",
+  "walkthrough": "The repulsion grows as the puck closes in, so following the force would mean solving the motion step by step. Energy conservation skips all of that: kinetic plus electric potential energy stays fixed.\n\nFar away the potential energy is zero and the kinetic energy is K₀ = ½ × 0.50 × 10⁻³ × 0.80² = 1.6 × 10⁻⁴ J, or 0.16 mJ.\n\nThe potential energy of the two charges at distance r is U = k·q·Q/r = 8.99 × 10⁹ × 20 × 10⁻⁹ × 40 × 10⁻⁹ / r = 7.19 × 10⁻⁶ J·m / r. It grows as the puck approaches. At the closest point the puck stops for an instant, so all of K₀ has turned into U: r_min = 7.19 × 10⁻⁶ / 1.6 × 10⁻⁴ ≈ 0.045 m.\n\nAt r = 0.10 m on the way in, U = 7.19 × 10⁻⁵ J, so K = 1.6 × 10⁻⁴ − 7.19 × 10⁻⁵ ≈ 8.81 × 10⁻⁵ J and v = √(2 × 8.81 × 10⁻⁵ / 0.50 × 10⁻³) ≈ 0.59 m/s.\n\nAfter its closest approach the puck is pushed back out and, far away again, regains its 0.80 m/s. Rutherford used the same reasoning in 1911: alpha particles bouncing straight back from gold foil told him how close they had come to a tiny, heavy, positive nucleus."
+}
