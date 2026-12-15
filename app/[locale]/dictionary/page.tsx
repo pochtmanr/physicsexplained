@@ -8,6 +8,8 @@ import clsx from "clsx";
 import { PAGE_SHELL } from "@/lib/layout";
 import { buttonVariants } from "@/components/ui/button";
 import { PageHero } from "@/components/layout/page-hero";
+import { DictionarySearch } from "@/components/dictionary/dictionary-search";
+import { fold } from "@/lib/search/match";
 import { ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
 import surface from "@/components/sections/surface.module.css";
 import dict from "@/components/dictionary/dictionary.module.css";
@@ -76,9 +78,15 @@ function parsePage(raw: string | string[] | undefined): number {
   return Number.isFinite(n) && n >= 1 ? n : 1;
 }
 
-function buildHref(filter: CategoryFilter, page: number): string {
+function parseQuery(raw: string | string[] | undefined): string {
+  const v = Array.isArray(raw) ? raw[0] : raw;
+  return (v ?? "").trim().slice(0, 80);
+}
+
+function buildHref(filter: CategoryFilter, page: number, q = ""): string {
   const params = new URLSearchParams();
   if (filter !== "all") params.set("category", filter);
+  if (q) params.set("q", q);
   if (page > 1) params.set("page", String(page));
   const qs = params.toString();
   return `/dictionary${qs ? `?${qs}` : ""}`;
@@ -89,7 +97,7 @@ export default async function DictionaryIndexPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ category?: string | string[]; page?: string | string[] }>;
+  searchParams: Promise<{ category?: string | string[]; page?: string | string[]; q?: string | string[] }>;
 }) {
   const { locale } = await params;
   const sp = await searchParams;
@@ -97,9 +105,12 @@ export default async function DictionaryIndexPage({
 
   const selected: CategoryFilter = parseFilter(sp.category);
   const requestedPage = parsePage(sp.page);
+  const query = parseQuery(sp.q);
+  const words = fold(query).split(/\s+/).filter(Boolean);
 
-  const [t, all] = await Promise.all([
+  const [t, tSearch, all] = await Promise.all([
     getTranslations("common.pages.dictionary"),
+    getTranslations("common.search"),
     getContentEntriesByKind("glossary", locale),
   ]);
 
@@ -113,15 +124,23 @@ export default async function DictionaryIndexPage({
     instrument: 0,
     unit: 0,
   };
-  for (const e of sorted) {
+  // The search narrows every category; the chip counts follow it.
+  const searched =
+    words.length === 0
+      ? sorted
+      : sorted.filter((e) => {
+          const text = fold(`${e.title} ${e.subtitle ?? ""} ${e.slug.replace(/-/g, " ")}`);
+          return words.every((w) => text.includes(w));
+        });
+  for (const e of searched) {
     const cat = readCategory(e.meta.category);
     if (cat) counts[cat]++;
   }
 
   const filtered =
     selected === "all"
-      ? sorted
-      : sorted.filter((e) => readCategory(e.meta.category) === selected);
+      ? searched
+      : searched.filter((e) => readCategory(e.meta.category) === selected);
 
   const total = sorted.length;
   const filteredTotal = filtered.length;
@@ -131,7 +150,7 @@ export default async function DictionaryIndexPage({
   const pageEntries = filtered.slice(start, start + PER_PAGE);
 
   const tabs: { value: CategoryFilter; label: string; count: number }[] = [
-    { value: "all", label: t("filterAll"), count: total },
+    { value: "all", label: t("filterAll"), count: searched.length },
     ...CATEGORIES.map((c) => ({
       value: c as CategoryFilter,
       label: t(`categoryLabels.${c}`),
@@ -159,7 +178,15 @@ export default async function DictionaryIndexPage({
           page: currentPage,
           pages: totalPages,
         })}
-      />
+      >
+        <DictionarySearch
+          initialQuery={query}
+          category={selected === "all" ? null : selected}
+          label={t("searchLabel")}
+          placeholder={t("searchPlaceholder")}
+          clearLabel={tSearch("clearLabel")}
+        />
+      </PageHero>
 
       <ChipBar label="Filter by category">
         {tabs.map((tab) => {
@@ -167,7 +194,7 @@ export default async function DictionaryIndexPage({
           return (
             <Link
               key={tab.value}
-              href={buildHref(tab.value, 1)}
+              href={buildHref(tab.value, 1, query)}
               aria-current={isActive ? "true" : undefined}
               className={chipClass(isActive)}
             >
@@ -183,7 +210,7 @@ export default async function DictionaryIndexPage({
           <div className={clsx(surface.tray, "p-2 md:p-3")}>
             {pageEntries.length === 0 ? (
               <p className="px-4 py-12 text-center text-[var(--color-fg-2)] md:py-16">
-                {t("emptyCategory")}
+                {query ? t("searchEmpty") : t("emptyCategory")}
               </p>
             ) : (
               <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3 lg:grid-cols-3">
@@ -232,7 +259,7 @@ export default async function DictionaryIndexPage({
               <div className="flex justify-start">
                 {currentPage > 1 ? (
                   <Link
-                    href={buildHref(selected, currentPage - 1)}
+                    href={buildHref(selected, currentPage - 1, query)}
                     className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
                   >
                     <span aria-hidden="true" className="rtl:-scale-x-100">
@@ -248,7 +275,7 @@ export default async function DictionaryIndexPage({
               <div className="flex justify-end">
                 {currentPage < totalPages ? (
                   <Link
-                    href={buildHref(selected, currentPage + 1)}
+                    href={buildHref(selected, currentPage + 1, query)}
                     className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
                   >
                     <span>{t("pageNext")}</span>

@@ -7,6 +7,7 @@ import type { ContentEntry } from "@/lib/content/fetch";
 import clsx from "clsx";
 import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
+import { ListSearch } from "@/components/ui/list-search";
 import { CenturyBar } from "@/components/layout/century-bar";
 import surface from "@/components/sections/surface.module.css";
 import dict from "@/components/dictionary/dictionary.module.css";
@@ -58,8 +59,9 @@ export default async function PhysicistsIndexPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, all, messages] = await Promise.all([
+  const [t, tSearch, all, messages] = await Promise.all([
     getTranslations("common.pages.physicists"),
+    getTranslations("common.search"),
     getContentEntriesByKind("physicist", locale),
     getMessages() as Promise<{
       common?: { pages?: { physicists?: { nationalities?: Record<string, string> } } };
@@ -107,15 +109,25 @@ export default async function PhysicistsIndexPage({
         title={t("title")}
         intro={t("subtitle")}
         meta={t("stats", { count: all.length, centuries: blocks.length })}
-      />
+      >
+        <ListSearch
+          targetId="physicists-list"
+          label={t("searchLabel")}
+          placeholder={t("searchPlaceholder")}
+          clearLabel={tSearch("clearLabel")}
+          emptyText={t("searchEmpty")}
+        />
+      </PageHero>
 
       {chipItems.length > 1 ? (
         <CenturyBar centuries={chipItems} label={t("centuriesNav")} />
       ) : null}
 
+      <div id="physicists-list">
       {blocks.map((block) => (
         <section
           key={block.century}
+          data-search-group
           id={`century-${block.slug}`}
           // Clears the nav, the sticky chip bar under it, and a little air.
           className={`${PAGE_SHELL} mt-2 scroll-mt-[calc(var(--nav-h)+4.5rem)] md:mt-4`}
@@ -140,7 +152,10 @@ export default async function PhysicistsIndexPage({
                     typeof e.meta.nationality === "string" ? e.meta.nationality : "";
                   const portrait = getPortrait(e.slug);
                   return (
-                    <li key={e.slug}>
+                    <li
+                      key={e.slug}
+                      data-search={[e.title, e.subtitle ?? "", block.label, born, died, nationality, nationalityMap[nationality] ?? ""].join(" ")}
+                    >
                       <Link
                         href={`/physicists/${e.slug}`}
                         className={clsx(surface.card, dict.term)}
@@ -192,6 +207,7 @@ export default async function PhysicistsIndexPage({
           </div>
         </section>
       ))}
+      </div>
     </main>
   );
 }

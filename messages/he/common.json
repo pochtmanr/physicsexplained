@@ -148,7 +148,10 @@
       "interactive": "אינטראקטיבי: {term}",
       "illustrationAlt": "איור של {term}",
       "backLink": "מילון →",
-      "backToDictionary": "חזרה למילון"
+      "backToDictionary": "חזרה למילון",
+      "searchLabel": "חיפוש במילון",
+      "searchPlaceholder": "חיפוש מונחים",
+      "searchEmpty": "אין מונחים שמתאימים לחיפוש."
     },
     "branches": {
       "title": "ענפים",
@@ -205,7 +208,10 @@
       "wikipedia": "ויקיפדיה (באנגלית)",
       "wikidata": "ויקינתונים",
       "sectionTerms": "רעיונות ומכשירים",
-      "termLink": "במילון: {term}"
+      "termLink": "במילון: {term}",
+      "searchLabel": "חיפוש פיזיקאים",
+      "searchPlaceholder": "חיפוש לפי שם, ארץ או מאה",
+      "searchEmpty": "אין פיזיקאים שמתאימים לחיפוש."
     }
   },
   "search": {

@@ -155,7 +155,10 @@
       "interactive": "Interactive: {term}",
       "illustrationAlt": "Illustration of {term}",
       "backLink": "← Dictionary",
-      "backToDictionary": "Back to dictionary"
+      "backToDictionary": "Back to dictionary",
+      "searchLabel": "Search the dictionary",
+      "searchPlaceholder": "Search terms",
+      "searchEmpty": "No terms match this search."
     },
     "equations": {
       "title": "Equations",
@@ -205,7 +208,10 @@
       "wikipedia": "Wikipedia (English)",
       "wikidata": "Wikidata",
       "sectionTerms": "Ideas and instruments",
-      "termLink": "In the dictionary: {term}"
+      "termLink": "In the dictionary: {term}",
+      "searchLabel": "Search physicists",
+      "searchPlaceholder": "Search by name, country or century",
+      "searchEmpty": "No physicists match this search."
     }
   },
   "search": {
