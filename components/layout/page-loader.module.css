@@ -1,5 +1,5 @@
-/* Page loader: a line-drawn atom in one colour. Pure CSS/SVG. It fades in
-   after a short delay so a fast navigation never flashes it. */
+/* Page loader: a thinking-orbs orb tinted cyan. It fades in after a short
+   delay so a fast navigation never flashes it. */
 
 .root {
   display: grid;
@@ -24,34 +24,21 @@
   gap: 1.25rem;
 }
 
-/* Everything in the drawing takes this one colour. */
-.atom {
-  width: 6rem;
-  height: 6rem;
-  color: var(--color-cyan);
+/* Holds the tint filter; takes no room. */
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
-.orbit {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  opacity: 0.35;
+/* The colour every dot of the orb is repainted in. */
+.flood {
+  flood-color: var(--color-cyan);
 }
 
-/* A round-capped dash of no length is a dot; moving the dash offset carries
-   it along the orbit. */
-.electron {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 13;
-  stroke-linecap: round;
-  stroke-dasharray: 0.001 99.999;
-  animation: orbit var(--dur) linear infinite;
-  animation-delay: var(--delay);
-}
-
-.nucleus {
-  fill: currentColor;
+.orb {
+  display: block;
 }
 
 .label {
@@ -66,16 +53,8 @@
   }
 }
 
-@keyframes orbit {
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-
-/* Reduced motion: a still atom with its electrons parked on their orbits. */
 @media (prefers-reduced-motion: reduce) {
-  .electron {
-    animation: none;
-    stroke-dashoffset: var(--rest);
+  .root {
+    animation-duration: 1ms;
   }
 }

@@ -1,17 +1,9 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useId } from "react";
 import clsx from "clsx";
+import { ThinkingOrb } from "thinking-orbs";
 import styles from "./page-loader.module.css";
-
-/** Ellipse used for every orbit, centred on the nucleus (viewBox -100..100). */
-const ORBIT_D = "M -84 0 A 84 30 0 1 1 84 0 A 84 30 0 1 1 -84 0";
-
-/** Three tilted orbits, one electron each. `phase` staggers the electrons;
- *  `rest` parks them (as a stroke-dashoffset) when motion is reduced. */
-const ORBITS = [
-  { tilt: -30, dur: 1.8, phase: 0, rest: -12 },
-  { tilt: 30, dur: 2.1, phase: -0.8, rest: -45 },
-  { tilt: 90, dur: 2.4, phase: -1.6, rest: -78 },
-] as const;
 
 export interface PageLoaderProps {
   /** Visible label, e.g. "Loading". */
@@ -24,39 +16,35 @@ export interface PageLoaderProps {
 }
 
 /**
- * Centred page loader: a line-drawn atom in one colour, over its label. Pure
- * CSS/SVG, safe to render from a server component. Fades in after 150ms.
+ * Centred page loader: the "working" state of thinking-orbs (MIT, Jakub
+ * Antalik), dots on tilted orbits, the same family as the Doppler loader.
+ *
+ * The package only draws black or white. It is pinned to white ink, and an SVG
+ * filter repaints every dot in --color-cyan, so it follows the theme. The
+ * package draws a still frame under reduced motion. The whole loader fades in
+ * after 150ms, so a fast navigation never flashes it.
  */
 export function PageLoader({ label, srLabel, fill, className }: PageLoaderProps) {
+  const filterId = `orb-tint-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className={clsx(styles.root, fill && styles.fill, className)}
-    >
+    <div role="status" aria-live="polite" className={clsx(styles.root, fill && styles.fill, className)}>
       <span className="sr-only">{srLabel ?? label}</span>
 
       <div className={styles.inner} aria-hidden="true">
-        <svg className={styles.atom} viewBox="-100 -100 200 200" focusable="false">
-          {ORBITS.map((o) => (
-            <g key={o.tilt} transform={`rotate(${o.tilt})`}>
-              <path className={styles.orbit} d={ORBIT_D} />
-              <path
-                d={ORBIT_D}
-                pathLength={100}
-                className={styles.electron}
-                style={
-                  {
-                    "--dur": `${o.dur}s`,
-                    "--delay": `${o.phase}s`,
-                    "--rest": o.rest,
-                  } as CSSProperties
-                }
-              />
-            </g>
-          ))}
-          <circle className={styles.nucleus} r={9} />
+        <svg width="0" height="0" className={styles.defs} focusable="false">
+          <filter id={filterId} colorInterpolationFilters="sRGB">
+            <feFlood className={styles.flood} />
+            <feComposite in2="SourceAlpha" operator="in" />
+          </filter>
         </svg>
+        <ThinkingOrb
+          state="working"
+          size={64}
+          theme="dark"
+          aria-hidden="true"
+          className={styles.orb}
+          style={{ filter: `url(#${filterId})` }}
+        />
         <span className={styles.label}>{label}</span>
       </div>
     </div>
