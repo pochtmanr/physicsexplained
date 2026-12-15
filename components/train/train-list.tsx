@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { clsx } from "clsx";
-import { ArrowRight, BookOpen, Check, Search, Shuffle, X } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { chipClass, chipCountClass } from "@/components/layout/chip-bar";
 import { DifficultyChip } from "@/components/problems/difficulty-chip";
 import { SaveButton } from "@/components/saved/save-button";
@@ -47,7 +47,6 @@ const METER_TRACK = "overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--co
 export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
   const t = useTranslations("dashboard.train");
   const tDifficulty = useTranslations("common.problems.difficulty");
-  const router = useRouter();
   const [filter, setFilter] = useState<Filter>("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [query, setQuery] = useState("");
@@ -109,15 +108,6 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
   const next = resume ?? all.find((p) => !solved.has(p.id));
   const nextGroup = next ? groups.find((g) => g.problems.includes(next)) : undefined;
 
-  /** A random unsolved problem among those shown; any shown one when all are solved. */
-  function goRandom() {
-    const shown = visible.flatMap((g) => g.problems);
-    const unsolved = shown.filter((p) => !solved.has(p.id));
-    const pool = unsolved.length > 0 ? unsolved : shown.length > 0 ? shown : all;
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    if (pick) router.push(pick.href);
-  }
-
   function clearFilters() {
     setFilter("all");
     setStatusFilter("all");
@@ -131,7 +121,6 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
         topicTitle={nextGroup?.topicTitle}
         progress={next ? local[next.id] : undefined}
         mode={!next ? "done" : resume ? "resume" : hasProgress ? "next" : "start"}
-        onRandom={goRandom}
       />
 
       <div className={clsx(surface.tray, "flex flex-col gap-2 p-2 md:p-3")}>
@@ -173,20 +162,21 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <div
-            role="group"
-            aria-label={t("filterLabel")}
-            className="-mx-1 flex min-w-0 max-w-full items-center gap-1 overflow-x-auto px-1 py-0.5 [scrollbar-width:none]"
-          >
+        {/* One row of chips that scrolls sideways on narrow screens, fading at both ends. */}
+        <div className="-mx-2 flex snap-x scroll-px-2 items-center gap-1 overflow-x-auto px-2 py-0.5 [mask-image:linear-gradient(to_right,transparent,#000_0.5rem,#000_calc(100%-1.5rem),transparent)] [scrollbar-width:none] md:-mx-3 md:scroll-px-3 md:px-3 [&::-webkit-scrollbar]:hidden">
+          <div role="group" aria-label={t("filterLabel")} className="flex shrink-0 items-center gap-1">
             {(["all", ...DIFFICULTY_ORDER] as Filter[]).map((d) => (
               <button
                 key={d}
                 type="button"
                 aria-pressed={filter === d}
                 onClick={() => setFilter(d)}
-                className={chipClass(filter === d)}
+                style={d === "all" ? undefined : chipVar(d)}
+                className={clsx(chipClass(filter === d), "snap-start gap-1.5 px-3")}
               >
+                {d === "all" ? null : (
+                  <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[var(--chip)]" />
+                )}
                 {d === "all" ? t("all") : tDifficulty(d)}
                 <span className={chipCountClass(filter === d)}>
                   {d === "all" ? total : all.filter((p) => p.difficulty === d).length}
@@ -195,27 +185,28 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
             ))}
           </div>
           {hasProgress ? (
-            <div
-              role="group"
-              aria-label={t("statusLabel")}
-              className="-mx-1 flex min-w-0 max-w-full items-center gap-1 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] md:border-s md:border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] md:ps-3"
-            >
-              {STATUS_FILTERS.filter((s) => s !== "all").map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  aria-pressed={statusFilter === s}
-                  onClick={() => setStatusFilter((v) => (v === s ? "all" : s))}
-                  className={chipClass(statusFilter === s)}
-                >
-                  {t(`status.${s}`)}
-                  <span className={chipCountClass(statusFilter === s)}>
-                    {all.filter((p) => statusOf(p) === s).length}
-                  </span>
-                </button>
-              ))}
-            </div>
+            <>
+              <span aria-hidden="true" className="mx-1.5 h-5 w-px shrink-0 bg-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)]" />
+              <div role="group" aria-label={t("statusLabel")} className="flex shrink-0 items-center gap-1">
+                {STATUS_FILTERS.filter((s) => s !== "all").map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    aria-pressed={statusFilter === s}
+                    onClick={() => setStatusFilter((v) => (v === s ? "all" : s))}
+                    className={clsx(chipClass(statusFilter === s), "snap-start px-3")}
+                  >
+                    {t(`status.${s}`)}
+                    <span className={chipCountClass(statusFilter === s)}>
+                      {all.filter((p) => statusOf(p) === s).length}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </>
           ) : null}
+          {/* Room at the end so the last chip clears the fade. */}
+          <span aria-hidden="true" className="w-4 shrink-0" />
         </div>
       </div>
 
@@ -239,11 +230,11 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
               aria-labelledby={`train-${group.topicSlug}`}
               className={clsx(surface.tray, "p-1.5 md:p-3")}
             >
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-2 pb-2 pt-1 md:pb-2.5">
-                <h3 id={`train-${group.topicSlug}`} className="m-0 text-base text-[var(--color-fg-0)] md:text-lg">
+              <div className="flex items-center justify-between gap-3 px-2 pb-2 pt-1 md:gap-4 md:pb-2.5">
+                <h3 id={`train-${group.topicSlug}`} className="m-0 min-w-0 flex-1 text-base text-[var(--color-fg-0)] md:text-lg">
                   {group.topicTitle}
                 </h3>
-                <div className="flex items-center gap-3">
+                <div className="flex shrink-0 items-center gap-3">
                   {hasProgress ? (
                     <span className="flex items-center gap-2">
                       <span aria-hidden="true" className={clsx(METER_TRACK, "h-1 w-14")}>
@@ -259,10 +250,15 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
                   ) : null}
                   <Link
                     href={`/${group.branchSlug}/${group.topicSlug}`}
-                    className="nav-link inline-flex min-h-8 items-center gap-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-2)] outline-none transition-colors hover:text-[var(--color-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+                    aria-label={`${t("readTopic")}: ${group.topicTitle}`}
+                    className={buttonVariants({
+                      variant: "secondary",
+                      size: "sm",
+                      className: "nav-link max-md:w-8 max-md:px-0",
+                    })}
                   >
-                    <BookOpen size={12} strokeWidth={1.8} aria-hidden="true" />
-                    {t("readTopic")}
+                    <BookOpen size={13} strokeWidth={1.8} aria-hidden="true" />
+                    <span className="max-md:hidden">{t("readTopic")}</span>
                   </Link>
                 </div>
               </div>
@@ -392,13 +388,11 @@ function NextUp({
   topicTitle,
   progress,
   mode,
-  onRandom,
 }: {
   problem?: TrainProblem;
   topicTitle?: string;
   progress?: LocalProgress;
   mode: "start" | "next" | "resume" | "done";
-  onRandom: () => void;
 }) {
   const t = useTranslations("dashboard.train");
   const tDifficulty = useTranslations("common.problems.difficulty");
@@ -451,26 +445,15 @@ function NextUp({
           </>
         )}
       </div>
-      <div className="relative grid grid-cols-2 gap-2 md:flex md:flex-col md:items-stretch">
-        {problem ? (
-          <Link
-            href={problem.href}
-            className={buttonVariants({ variant: "primary", size: "hero", className: "nav-link md:!w-full" })}
-          >
-            {mode === "resume" ? t("continue") : t("start")}
-            <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
-          </Link>
-        ) : null}
-        <Button
-          variant="ghost"
-          size="hero"
-          onClick={onRandom}
-          className={clsx("md:!w-full", !problem && "col-span-2")}
+      {problem ? (
+        <Link
+          href={problem.href}
+          className={buttonVariants({ variant: "primary", size: "hero", className: "nav-link relative" })}
         >
-          <Shuffle size={13} aria-hidden="true" />
-          {t("random")}
-        </Button>
-      </div>
+          {mode === "resume" ? t("continue") : t("start")}
+          <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
+        </Link>
+      ) : null}
     </section>
   );
 }

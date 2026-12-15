@@ -158,7 +158,6 @@
     "start": "Start",
     "continue": "Continue",
     "review": "Review",
-    "random": "Random problem",
     "readTopic": "Read the topic",
     "next": {
       "start": "Start here",
@@ -166,7 +165,7 @@
       "resume": "Pick up where you left off",
       "done": "All solved",
       "doneTitle": "Every problem solved",
-      "doneText": "Open any one to go over it again, or let chance pick one."
+      "doneText": "Open any one to go over it again."
     }
   },
   "trainPage": {
