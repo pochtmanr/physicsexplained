@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { GitBranch } from "@/components/ui/icons";
 import { BRANCHES } from "@/lib/content/branches";
 import { BranchCard } from "./branch-card";
 import { isBranchFigureKind } from "./branch-figures/points";
@@ -18,7 +19,16 @@ export async function BranchesSection() {
   return (
     <SectionShell
       id="branches"
-      title={t("title")}
+      title={
+        <>
+          <GitBranch
+            aria-hidden="true"
+            size="0.85em"
+            className="me-[0.3em] inline-block align-[-0.05em] text-[var(--color-cyan)] rtl:-scale-x-100"
+          />
+          {t("title")}
+        </>
+      }
       intro={t("sectionSubtitle")}
     >
       {/* Column counts keep each card wide enough to put its figure beside

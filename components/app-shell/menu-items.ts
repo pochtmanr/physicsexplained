@@ -1,7 +1,7 @@
 import {
   Bookmark,
   CreditCard,
-  Dumbbell,
+  Target,
   LayoutDashboard,
   MessageCircleQuestion,
   UserRound,
@@ -28,7 +28,7 @@ export interface MenuItem {
 export const MENU_ITEMS: readonly MenuItem[] = [
   { id: "home", href: "/dashboard", icon: LayoutDashboard, group: "main", exact: true },
   { id: "saved", href: "/dashboard/saved", icon: Bookmark, group: "main" },
-  { id: "train", href: "/dashboard/train", icon: Dumbbell, group: "main" },
+  { id: "train", href: "/dashboard/train", icon: Target, group: "main" },
   { id: "ask", href: "/ask", icon: MessageCircleQuestion, group: "main" },
   { id: "account", href: "/dashboard/account", icon: UserRound, group: "account" },
   { id: "billing", href: "/dashboard/billing", icon: CreditCard, group: "account" },

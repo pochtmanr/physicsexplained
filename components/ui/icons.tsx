@@ -19,7 +19,6 @@ import { ArrowRightIcon as PArrowRight } from "@phosphor-icons/react/dist/ssr/Ar
 import { ArrowUpRightIcon as PArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { ArrowsOutSimpleIcon as PArrowsOutSimple } from "@phosphor-icons/react/dist/ssr/ArrowsOutSimple";
 import { AtomIcon as PAtom } from "@phosphor-icons/react/dist/ssr/Atom";
-import { BarbellIcon as PBarbell } from "@phosphor-icons/react/dist/ssr/Barbell";
 import { BookOpenIcon as PBookOpen } from "@phosphor-icons/react/dist/ssr/BookOpen";
 import { BookOpenTextIcon as PBookOpenText } from "@phosphor-icons/react/dist/ssr/BookOpenText";
 import { BookmarkSimpleIcon as PBookmarkSimple } from "@phosphor-icons/react/dist/ssr/BookmarkSimple";
@@ -79,6 +78,7 @@ import { SparkleIcon as PSparkle } from "@phosphor-icons/react/dist/ssr/Sparkle"
 import { SquaresFourIcon as PSquaresFour } from "@phosphor-icons/react/dist/ssr/SquaresFour";
 import { StackIcon as PStack } from "@phosphor-icons/react/dist/ssr/Stack";
 import { StarIcon as PStar } from "@phosphor-icons/react/dist/ssr/Star";
+import { TargetIcon as PTarget } from "@phosphor-icons/react/dist/ssr/Target";
 import { SunIcon as PSun } from "@phosphor-icons/react/dist/ssr/Sun";
 import { TranslateIcon as PTranslate } from "@phosphor-icons/react/dist/ssr/Translate";
 import { TrashIcon as PTrash } from "@phosphor-icons/react/dist/ssr/Trash";
@@ -147,7 +147,6 @@ export const ChevronRight = /*#__PURE__*/ make(PCaretRight, "ChevronRight");
 export const Clock = /*#__PURE__*/ make(PClock, "Clock");
 export const Copy = /*#__PURE__*/ make(PCopy, "Copy");
 export const CreditCard = /*#__PURE__*/ make(PCreditCard, "CreditCard");
-export const Dumbbell = /*#__PURE__*/ make(PBarbell, "Dumbbell");
 export const Ellipsis = /*#__PURE__*/ make(PDotsThree, "Ellipsis");
 export const Eye = /*#__PURE__*/ make(PEye, "Eye");
 export const EyeOff = /*#__PURE__*/ make(PEyeSlash, "EyeOff");
@@ -156,6 +155,8 @@ export const Flame = /*#__PURE__*/ make(PFlame, "Flame");
 export const Gamepad2 = /*#__PURE__*/ make(PGameController, "Gamepad2");
 export const Gauge = /*#__PURE__*/ make(PGauge, "Gauge");
 export const GitBranch = /*#__PURE__*/ make(PGitBranch, "GitBranch");
+/** Practice problems (Train). */
+export const Target = /*#__PURE__*/ make(PTarget, "Target");
 export const Globe = /*#__PURE__*/ make(PGlobe, "Globe");
 export const GraduationCap = /*#__PURE__*/ make(PGraduationCap, "GraduationCap");
 export const Heart = /*#__PURE__*/ make(PHeart, "Heart");

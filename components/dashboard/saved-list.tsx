@@ -7,7 +7,7 @@ import {
   Bookmark,
   BookOpenText,
   ChartSpline,
-  Dumbbell,
+  Target,
   Search,
   Sigma,
   UserRound,
@@ -30,7 +30,7 @@ export const KIND_ICON: Record<SavedKind, AppIcon> = {
   figure: ChartSpline,
   equation: Sigma,
   physicist: UserRound,
-  problem: Dumbbell,
+  problem: Target,
 };
 
 /** One saved item: what it is, its title, a line of context, and the way to drop it. */

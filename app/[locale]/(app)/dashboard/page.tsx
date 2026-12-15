@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import clsx from "clsx";
-import { ArrowRight, Bookmark, Check, Dumbbell, MessageCircleQuestion, Plus } from "@/components/ui/icons";
+import { ArrowRight, Bookmark, Check, Target, MessageCircleQuestion, Plus } from "@/components/ui/icons";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { loadBillingSnapshot } from "@/app/actions/account";
 import { UsageMeter } from "@/components/account/usage-meter";
@@ -132,7 +132,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
           )}
           {stat(
             "/dashboard/train",
-            <Dumbbell size={14} aria-hidden="true" />,
+            <Target size={14} aria-hidden="true" />,
             t("stats.train"),
             <>
               {solvedCount}

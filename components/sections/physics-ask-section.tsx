@@ -1,4 +1,4 @@
-import { Sparkles, Gamepad2, ListChecks } from "@/components/ui/icons";
+import { Sparkles, Gamepad2, ListChecks, Target } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
 import { getTrainGroups } from "@/lib/train/catalogue";
@@ -30,7 +30,14 @@ export async function PhysicsAskSection() {
       id="physics-ask"
       layout="split-start"
       titleBeside
-      title={t("title")}
+      title={t.rich("title", {
+        train: (chunks) => (
+          <span className="inline-flex items-center gap-[0.25em] rounded-full border border-[color-mix(in_srgb,var(--color-amber)_50%,transparent)] bg-[color-mix(in_srgb,var(--color-amber)_12%,transparent)] px-[0.4em] py-[0.05em] align-[0.04em] text-[var(--color-amber)]">
+            <Target aria-hidden="true" size="0.8em" className="shrink-0" />
+            {chunks}
+          </span>
+        ),
+      })}
       intro={t("subtitle")}
     >
       <div className="grid grid-cols-1 gap-2 md:grid-cols-6 md:gap-3">

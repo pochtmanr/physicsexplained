@@ -5,7 +5,7 @@ import { clsx } from "clsx";
 import {
   ArrowRight,
   BookOpen,
-  Dumbbell,
+  Target,
   Gamepad2,
   GitBranch,
   LogIn,
@@ -237,7 +237,7 @@ export function MobileSheet({ open, onClose, recent, next, account }: Props) {
             {place("/branches", t("branches"), GitBranch)}
             {place("/physicists", t("physicists"), User)}
             {place("/dictionary", t("dictionary"), BookOpen)}
-            {place("/train", t("problems"), Dumbbell)}
+            {place("/train", t("problems"), Target)}
             {place("/play", t("play"), Gamepad2)}
 
             <div className={SECTION_LABEL}>{tTheme("initial")}</div>

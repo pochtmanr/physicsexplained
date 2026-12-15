@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import clsx from "clsx";
-import { Bookmark, Dumbbell, MessageCircleQuestion } from "@/components/ui/icons";
+import { Bookmark, Target, MessageCircleQuestion } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { HeroBackground } from "@/components/sections/hero-background";
@@ -33,7 +33,7 @@ export default async function SignInPage({
   const t = await getTranslations({ locale, namespace: "dashboard.signIn" });
   const perks = [
     { id: "save", Icon: Bookmark },
-    { id: "train", Icon: Dumbbell },
+    { id: "train", Icon: Target },
     { id: "ask", Icon: MessageCircleQuestion },
   ] as const;
 

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { clsx } from "clsx";
 import {
   BookOpen,
-  Dumbbell,
+  Target,
   ChevronDown,
   ChevronRight,
   Gamepad2,
@@ -269,7 +269,7 @@ export function NavShell() {
   const sections = [
     { href: "/physicists", label: t("physicists"), Icon: User },
     { href: "/dictionary", label: t("dictionary"), Icon: BookOpen },
-    { href: "/train", label: t("train"), Icon: Dumbbell },
+    { href: "/train", label: t("train"), Icon: Target },
     { href: "/play", label: t("play"), Icon: Gamepad2 },
   ] as const;
 
