@@ -111,6 +111,11 @@ export async function Footer() {
                     {t("about")}
                   </Link>
                 </li>
+                <li>
+                  <Link href="/teach" className={TEXT_LINK}>
+                    {t("teach")}
+                  </Link>
+                </li>
                 {SUPPORT_PRODUCTS.map((product) => (
                   <li key={product.key}>
                     <a href={product.links.web} target="_blank" rel="noopener" className={TEXT_LINK}>

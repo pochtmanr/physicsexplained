@@ -61,6 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths: StaticPath[] = [
     ["/", "weekly", 1.0, locales],
     ["/about", "monthly", 0.6, EN_ONLY],
+    ["/teach", "monthly", 0.6, locales],
     ["/physicists", "monthly", 0.7, locales],
     ["/dictionary", "monthly", 0.7, locales],
     ["/branches", "monthly", 0.8, locales],

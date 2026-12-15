@@ -62,4 +62,11 @@ describe("llms.txt builder", () => {
     expect(txt).toContain(`${SITE.baseUrl}/llms-full.txt`);
     expect(txt).toContain(`${SITE.baseUrl}/sitemap.xml`);
   });
+
+  it("tells assistants about class mode, translations and the MCP server", () => {
+    expect(txt).toContain(`${SITE.baseUrl}/api/mcp`);
+    expect(txt).toContain(`${SITE.baseUrl}/present/{page-path}`);
+    expect(txt).toContain(`${SITE.baseUrl}/{locale}/{page-path}.md`);
+    expect(txt).toContain(`[For teachers](${SITE.baseUrl}/teach)`);
+  });
 });

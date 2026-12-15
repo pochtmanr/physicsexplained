@@ -58,6 +58,7 @@
     "cookieSettings": "Cookie settings",
     "navLabel": "Footer navigation",
     "about": "About",
+    "teach": "For teachers",
     "legalLabel": "Legal",
     "emailLabel": "Email address",
     "newsletterSuccess": "You're in — welcome aboard.",
@@ -212,6 +213,34 @@
       "searchLabel": "Search physicists",
       "searchPlaceholder": "Search by name, country or century",
       "searchEmpty": "No physicists match this search."
+    },
+    "teach": {
+      "title": "For teachers",
+      "intro": "Take any article into the classroom: slides with live figures, a printable handout, or a lesson built by your own AI assistant. Free, with no account.",
+      "description": "Present any Physics.explained article as slides with live figures, print it as a handout, or connect your AI assistant to plan lessons from it. Free, no account.",
+      "present": {
+        "title": "Present to class",
+        "p1": "Open any topic article or dictionary term, press Present in its header, and choose Present to class. The article becomes slides, one idea on each, and its figures keep running, so you can change a slider in front of the class.",
+        "p2": "Move with the arrow keys, the space bar or a clicker. Press F for full screen. The slide number is in the address, so a link opens on the same slide.",
+        "try": "Try it: the simple pendulum"
+      },
+      "handout": {
+        "title": "Print a handout",
+        "p1": "Choose Print or save as PDF from the same menu. You get the article as a clean black-on-white sheet with its equations, tables and pictures. In your browser's print dialog, pick Save as PDF to keep a file.",
+        "p2": "A live figure cannot be printed. In its place the sheet shows the figure's caption and the address where students can open it.",
+        "try": "See a handout"
+      },
+      "ai": {
+        "title": "Build a lesson with AI",
+        "p1": "Copy for AI puts the whole article on your clipboard under a ready prompt that asks for a slide-by-slide lesson. Paste it into any assistant.",
+        "p2": "Open in Claude and Open in ChatGPT start a new chat with the same request. Download Markdown gives you the article as a plain text file with equations in LaTeX."
+      },
+      "mcp": {
+        "title": "Connect your assistant",
+        "p1": "If your assistant supports connectors (MCP servers), it can read this site directly. In Claude, ChatGPT or another assistant, open the connector settings, add a custom connector and paste this address:",
+        "p2": "The connector only reads. It needs no sign-in. Your assistant can search the site, read articles, dictionary terms and physicist biographies, and get a slide-by-slide outline of any article.",
+        "p3": "Then ask, for example: “Plan a 45-minute lesson on the simple pendulum from Physics.explained for 16-year-olds.”"
+      }
     }
   },
   "search": {
@@ -359,6 +388,41 @@
     "copied": "Link copied",
     "failed": "Could not share. Try again",
     "more": "More"
+  },
+  "export": {
+    "menu": "Present",
+    "menuLabel": "Present and export",
+    "present": "Present to class",
+    "handout": "Print or save as PDF",
+    "markdown": "Download Markdown",
+    "copyAi": "Copy for AI",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Try again",
+    "openClaude": "Open in Claude",
+    "openChatgpt": "Open in ChatGPT",
+    "deck": {
+      "label": "Slides: {title}",
+      "slide": "Slide {current} of {total}: {title}",
+      "next": "Next slide",
+      "previous": "Previous slide",
+      "counter": "{current} / {total}",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "close": "Back to the article",
+      "question": "Question",
+      "answer": "Answer",
+      "answerNext": "The answer is on the next slide",
+      "end": "Read the full article",
+      "translationPending": "Translation pending. Showing English."
+    },
+    "handoutPage": {
+      "print": "Print or save as PDF",
+      "back": "Back to the article",
+      "interactive": "Interactive figure. Open it at {url}",
+      "questions": "Common questions",
+      "source": "Source: {url}",
+      "translationPending": "Translation pending. Showing English."
+    }
   },
   "callout": {
     "intuition": "Intuition",

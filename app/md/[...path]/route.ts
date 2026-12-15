@@ -1,55 +1,29 @@
-import { getContentEntry, type ContentKind } from "@/lib/content/fetch";
-import { entryToMarkdown } from "@/lib/content/markdown";
-import { physicistMarkdown } from "@/lib/content/physicist-markdown";
-import { termArticleMarkdown } from "@/lib/content/term-article-markdown";
-import { getTermArticle } from "@/lib/content/term-articles";
-import { isPublished } from "@/lib/seo/published";
-import { SITE } from "@/lib/seo/config";
+import { defaultLocale, type Locale } from "@/i18n/config";
+import { isLocale } from "@/lib/present/locale";
+import { contentMarkdown } from "@/lib/present/markdown";
 
 export const revalidate = 86400;
 
 // Markdown mirrors of content pages, addressable as /{page-path}.md via the
-// rewrite in next.config.mjs (advertised in /llms.txt for AI crawlers).
+// rewrites in next.config.mjs (advertised in /llms.txt for AI crawlers).
 //   /md/{branch}/{topic}     → topic essay
 //   /md/dictionary/{slug}    → glossary term
 //   /md/physicists/{slug}    → physicist biography
-function resolve(path: string[]): { kind: ContentKind; slug: string; pagePath: string } | null {
-  if (path.length !== 2) return null;
-  const [head, tail] = path;
-  if (head === "dictionary") {
-    return { kind: "glossary", slug: tail, pagePath: `/dictionary/${tail}` };
-  }
-  if (head === "physicists") {
-    return { kind: "physicist", slug: tail, pagePath: `/physicists/${tail}` };
-  }
-  return { kind: "topic", slug: `${head}/${tail}`, pagePath: `/${head}/${tail}` };
-}
-
+// A translation is at /md/{locale}/…, i.e. /{locale}/{page-path}.md. English
+// has no prefix, like its pages.
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ path: string[] }> },
 ): Promise<Response> {
   const { path } = await params;
-  const target = resolve(path);
-  if (!target || !isPublished(target.kind, target.slug)) {
+  const translated = path.length === 3;
+  if (translated && (!isLocale(path[0]) || path[0] === defaultLocale)) {
     return new Response("Not found", { status: 404 });
   }
+  const locale: Locale = translated ? (path[0] as Locale) : defaultLocale;
 
-  const entry = await getContentEntry(target.kind, target.slug, "en");
-  if (!entry) return new Response("Not found", { status: 404 });
-
-  // A full article takes the place of the term's stored text, as on the page.
-  const article = target.kind === "glossary" ? getTermArticle(target.slug) : undefined;
-
-  const markdown = entryToMarkdown(article ? { ...entry, blocks: [] } : entry, {
-    baseUrl: SITE.baseUrl,
-    url: SITE.buildUrl(target.pagePath),
-    sections: article
-      ? termArticleMarkdown(article, { baseUrl: SITE.baseUrl })
-      : target.kind === "physicist"
-        ? physicistMarkdown(target.slug, entry.meta, SITE.baseUrl)
-        : [],
-  });
+  const markdown = await contentMarkdown(translated ? path.slice(1) : path, locale);
+  if (markdown === null) return new Response("Not found", { status: 404 });
 
   return new Response(markdown, {
     headers: { "Content-Type": "text/markdown; charset=utf-8" },

@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/config";
 import {
   cellText,
   getExhibits,
@@ -15,22 +16,31 @@ function row(cells: readonly string[]): string {
   return `| ${cells.map((cell) => cell.replace(/\|/g, "\\|")).join(" | ")} |`;
 }
 
-export function formulasMarkdown(title: string, formulas: readonly ExhibitFormula[]): string {
-  return `## ${title}\n\n${formulas.map((f) => `$$\n${f.tex}\n$$\n\n${f.text.en}`).join("\n\n")}`;
+export function formulasMarkdown(
+  title: string,
+  formulas: readonly ExhibitFormula[],
+  locale: Locale = "en",
+): string {
+  return `## ${title}\n\n${formulas.map((f) => `$$\n${f.tex}\n$$\n\n${f.text[locale]}`).join("\n\n")}`;
 }
 
-export function tableMarkdown(table: ExhibitTable): string {
+export function tableMarkdown(table: ExhibitTable, locale: Locale = "en"): string {
   const lines = [
-    row(table.header.map((cell) => cell.en)),
+    row(table.header.map((cell) => cell[locale])),
     row(table.header.map(() => "---")),
-    ...table.rows.map((cells) => row(cells.map((cell) => cellText(cell, "en")))),
+    ...table.rows.map((cells) => row(cells.map((cell) => cellText(cell, locale)))),
   ].join("\n");
-  return [`## ${table.title.en}`, table.intro?.en, lines].filter(Boolean).join("\n\n");
+  return [`## ${table.title[locale]}`, table.intro?.[locale], lines].filter(Boolean).join("\n\n");
 }
 
-export function linksMarkdown(links: readonly ExhibitLink[], more: readonly string[] = []): string {
-  return `## Read elsewhere\n\n${list([
-    ...links.map((l) => `[${l.label.en}](${l.url}), ${l.publisher}`),
+export function linksMarkdown(
+  links: readonly ExhibitLink[],
+  more: readonly string[] = [],
+  locale: Locale = "en",
+  title = "Read elsewhere",
+): string {
+  return `## ${title}\n\n${list([
+    ...links.map((l) => `[${l.label[locale]}](${l.url}), ${l.publisher}`),
     ...more,
   ])}`;
 }

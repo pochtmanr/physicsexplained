@@ -2,6 +2,7 @@ import clsx from "clsx";
 import type { ReactNode } from "react";
 import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
+import { ExportMenu } from "@/components/export/export-menu";
 import { SaveButton } from "@/components/saved/save-button";
 
 export interface TopicHeaderProps {
@@ -44,8 +45,14 @@ export function TopicHeader({
   wideMedia = false,
   className,
 }: TopicHeaderProps) {
-  // Shows only on pages that can be saved (it reads the path).
-  const save = <SaveButton variant="labelled" />;
+  // Each shows only on the pages it applies to (they read the path): Present
+  // on topics and dictionary terms, Save on every page that can be saved.
+  const save = (
+    <div className="flex shrink-0 items-center gap-2">
+      <ExportMenu />
+      <SaveButton variant="labelled" />
+    </div>
+  );
   const heading = (
     <div>
       <h1

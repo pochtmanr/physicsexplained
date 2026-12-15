@@ -4,6 +4,8 @@ import { TopicHeader } from "@/components/layout/topic-header";
 
 // The bookmark needs the router and messages; it has its own tests.
 vi.mock("@/components/saved/save-button", () => ({ SaveButton: () => null }));
+// So does the Present menu.
+vi.mock("@/components/export/export-menu", () => ({ ExportMenu: () => null }));
 
 afterEach(cleanup);
 

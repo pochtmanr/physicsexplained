@@ -1,0 +1,167 @@
+/* Class mode: one slide fills the window, the bar stays at the foot. */
+
+.deck {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-fg-0);
+}
+
+.stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  outline: none;
+  scrollbar-width: thin;
+}
+
+/* `margin: auto` centres a short slide and lets a long one scroll from its top. */
+.slide {
+  margin: auto;
+  width: 100%;
+  max-width: 82rem;
+  padding: clamp(1.25rem, 4vw, 4rem);
+}
+
+.centred {
+  text-align: center;
+}
+
+.eyebrow {
+  margin-bottom: 0.75em;
+  font-size: clamp(0.8rem, 0.5vw + 0.65rem, 1.1rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-cyan-dim);
+}
+
+.heading {
+  margin: 0 0 0.9em;
+  font-size: clamp(1.6rem, 1.6vw + 1rem, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.display {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.5vw + 1rem, 6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 1.2em auto 0;
+  max-width: 48ch;
+  font-size: clamp(1.1rem, 1.1vw + 0.8rem, 2rem);
+  font-style: italic;
+  color: var(--color-fg-1);
+}
+
+.hint {
+  margin-top: 2em;
+  font-size: clamp(0.9rem, 0.5vw + 0.75rem, 1.2rem);
+  color: var(--color-fg-3);
+}
+
+/* Running text at a size a back row can read. Figures keep their own. */
+.body {
+  font-size: clamp(1.125rem, 1.05vw + 0.8rem, 1.9rem);
+  line-height: 1.5;
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+.body > :last-child {
+  margin-bottom: 0;
+}
+
+.body p,
+.body li {
+  max-width: 62ch;
+}
+
+.body ul,
+.body ol {
+  padding-inline-start: 1.2em;
+}
+
+.body ul {
+  list-style: disc;
+}
+
+.body ol {
+  list-style: decimal;
+}
+
+.body li + li {
+  margin-top: 0.4em;
+}
+
+.body table {
+  font-size: 0.8em;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-fg-4);
+  background: var(--color-surface-1);
+}
+
+.counter {
+  min-width: 4.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  color: var(--color-fg-2);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  color: var(--color-fg-3);
+}
+
+.progress {
+  height: 3px;
+  background: var(--color-fg-4);
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  background: var(--color-cyan);
+  transition: width var(--duration-fast, 150ms) ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress > span {
+    transition: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .title {
+    display: none;
+  }
+
+  .bar {
+    justify-content: space-between;
+  }
+}

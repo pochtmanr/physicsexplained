@@ -1,7 +1,8 @@
 "use client";
 import { usePathname } from "next/navigation";
 
-const HIDDEN_SEGMENTS: string[] = [];
+// Class mode and the handout are a slide deck and a sheet of paper: no site chrome.
+const HIDDEN_SEGMENTS: string[] = ["present", "handout"];
 
 export function NavGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? "";
