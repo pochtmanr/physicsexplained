@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { SectionShell } from "./section-shell";
+import { IconTitle, SectionShell } from "./section-shell";
+import { Lightbulb } from "@/components/ui/icons";
 import { PhilosophyCards } from "./philosophy-cards";
 import { IosAppBand } from "./ios-app-band";
 
@@ -17,7 +18,7 @@ export async function PhilosophySection() {
   return (
     <SectionShell
       id="how-we-teach"
-      title={t("title")}
+      title={<IconTitle icon={Lightbulb}>{t("title")}</IconTitle>}
       intro={t("intro")}
     >
       <PhilosophyCards rules={rules} />

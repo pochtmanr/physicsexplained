@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import clsx from "clsx";
 import { PAGE_SHELL } from "@/lib/layout";
+import type { AppIcon } from "@/components/ui/icons";
 import styles from "./surface.module.css";
 
 /** Classes shared by every home section's eyebrow and heading. */
@@ -8,6 +9,23 @@ export const SECTION_TAG =
   "font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]";
 export const SECTION_TITLE =
   "text-[1.75rem] tracking-tight leading-[1.1] text-[var(--color-fg-0)] md:text-4xl xl:text-5xl";
+
+/** A section title with a cyan icon before it, sized to the text. */
+export function IconTitle({ icon: Icon, children, mirror = false }: { icon: AppIcon; children: ReactNode; mirror?: boolean }) {
+  return (
+    <>
+      <Icon
+        aria-hidden="true"
+        size="0.85em"
+        className={clsx(
+          "me-[0.3em] inline-block align-[-0.05em] text-[var(--color-cyan)]",
+          mirror && "rtl:-scale-x-100",
+        )}
+      />
+      {children}
+    </>
+  );
+}
 
 interface Props {
   id?: string;

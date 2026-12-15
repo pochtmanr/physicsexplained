@@ -3,7 +3,7 @@ import { GitBranch } from "@/components/ui/icons";
 import { BRANCHES } from "@/lib/content/branches";
 import { BranchCard } from "./branch-card";
 import { isBranchFigureKind } from "./branch-figures/points";
-import { SectionShell } from "./section-shell";
+import { IconTitle, SectionShell } from "./section-shell";
 import { SeeAllCard } from "./see-all-card";
 
 export async function BranchesSection() {
@@ -20,14 +20,9 @@ export async function BranchesSection() {
     <SectionShell
       id="branches"
       title={
-        <>
-          <GitBranch
-            aria-hidden="true"
-            size="0.85em"
-            className="me-[0.3em] inline-block align-[-0.05em] text-[var(--color-cyan)] rtl:-scale-x-100"
-          />
+        <IconTitle icon={GitBranch} mirror>
           {t("title")}
-        </>
+        </IconTitle>
       }
       intro={t("sectionSubtitle")}
     >

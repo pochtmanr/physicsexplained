@@ -1,7 +1,8 @@
 import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getContentEntriesByKind } from "@/lib/content/fetch";
-import { SectionShell } from "./section-shell";
+import { IconTitle, SectionShell } from "./section-shell";
+import { BookOpenText } from "@/components/ui/icons";
 import { SeeAllCard } from "./see-all-card";
 import surface from "./surface.module.css";
 
@@ -16,7 +17,7 @@ export async function DictionarySection() {
     <SectionShell
       id="dictionary"
       layout="split-start"
-      title={t("title")}
+      title={<IconTitle icon={BookOpenText}>{t("title")}</IconTitle>}
       intro={t("subtitle")}
     >
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:gap-3 lg:grid-cols-2 xl:grid-cols-4">
