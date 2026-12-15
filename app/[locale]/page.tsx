@@ -5,7 +5,6 @@ import { HeroSection } from "@/components/sections/hero-section";
 import { BranchesSection } from "@/components/sections/branches-section";
 import { PhysicsAskSection } from "@/components/sections/physics-ask-section";
 import { PhysicistsSection } from "@/components/sections/physicists-section";
-import { FeaturedTopicSection } from "@/components/sections/featured-topic-section";
 import { DictionarySection } from "@/components/sections/dictionary-section";
 import { PhilosophySection } from "@/components/sections/philosophy-section";
 import { SupportSection } from "@/components/sections/support-section";
@@ -60,7 +59,6 @@ export default async function HomePage({
       <PhysicsAskSection />
       <PopularTopicsSection />
       <PhysicistsSection />
-      <FeaturedTopicSection />
       <DictionarySection />
       <PhilosophySection />
       <FaqSection />

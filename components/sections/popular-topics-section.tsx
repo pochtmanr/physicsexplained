@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BRANCHES } from "@/lib/content/branches";
-import { SectionShell } from "./section-shell";
+import { IconTitle, SectionShell } from "./section-shell";
+import { Star } from "@/components/ui/icons";
 import surface from "./surface.module.css";
 import styles from "./popular-topics.module.css";
 
@@ -52,7 +53,7 @@ export async function PopularTopicsSection() {
   return (
     <SectionShell
       id="popular-topics"
-      title={t("title")}
+      title={<IconTitle icon={Star}>{t("title")}</IconTitle>}
       intro={t("intro")}
     >
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:gap-3 lg:grid-cols-3 xl:grid-cols-4">

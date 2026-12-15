@@ -4,7 +4,8 @@ import { JsonLd } from "@/components/seo/jsonld";
 import { buildFaqPageJsonLd } from "@/lib/seo/jsonld";
 import { SITE } from "@/lib/seo/config";
 import { GITHUB_HREF } from "./philosophy-cards";
-import { SectionShell } from "./section-shell";
+import { IconTitle, SectionShell } from "./section-shell";
+import { MessageCircleQuestion } from "@/components/ui/icons";
 import surface from "./surface.module.css";
 import styles from "./faq-section.module.css";
 
@@ -36,7 +37,7 @@ export async function FaqSection() {
   });
 
   return (
-    <SectionShell id="faq" layout="split-start" titleBeside title={t("title")}>
+    <SectionShell id="faq" layout="split-start" titleBeside title={<IconTitle icon={MessageCircleQuestion}>{t("title")}</IconTitle>}>
       <JsonLd
         data={buildFaqPageJsonLd(
           rows.map((r) => ({ question: r.q, answer: r.a })),

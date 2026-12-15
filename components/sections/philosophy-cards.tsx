@@ -1,4 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
+import Image from "next/image";
+import clsx from "clsx";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { GitHubMark } from "@/components/ui/github-mark";
@@ -22,24 +24,26 @@ export const GITHUB_HREF = "https://github.com/pochtmanr/physicsexplained";
 // Graded depth: the second card carries a stronger cyan undertone.
 const TINTS = [3, 8] as const;
 
-// Accuracy, then open source. (The site's intuition-first idea is said by the
-// section intro and the other home sections, so it has no card of its own.)
-const FIGURES = [AccuracyFigure, OpenFigure] as const;
+// Accuracy gets a small figure; open source gets the ASCII pendulum as a
+// full-card picture. (The site's intuition-first idea is said by the section
+// intro and the other home sections, so it has no card of its own.)
+const OPEN_PICTURE = "/images/landing/ascii-pendulum.avif";
 
 export function PhilosophyCards({ rules }: PhilosophyCardsProps) {
   return (
     <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3">
       {rules.map((rule, i) => {
-        const Figure = FIGURES[i] ?? AccuracyFigure;
-        const href = i === 1 ? GITHUB_HREF : undefined;
+        const open = i === 1;
+        const href = open ? GITHUB_HREF : undefined;
         return (
           <Reveal key={rule.label} index={i} className="h-full">
             <RuleCard
               rule={rule}
               href={href}
-              external={i === 1}
+              external={open}
               cyanPct={TINTS[i] ?? TINTS[TINTS.length - 1]}
-              figure={<Figure />}
+              figure={open ? undefined : <AccuracyFigure />}
+              picture={open ? OPEN_PICTURE : undefined}
             />
           </Reveal>
         );
@@ -53,19 +57,21 @@ interface RuleCardProps {
   href?: string;
   external: boolean;
   cyanPct: number;
-  figure: ReactNode;
+  /** A small figure in a well at the top. */
+  figure?: ReactNode;
+  /** Or a picture that fills the card, with the copy on a blurred panel over it. */
+  picture?: string;
 }
 
-function RuleCard({ rule, href, external, cyanPct, figure }: RuleCardProps) {
-  const style = {
-    background: `color-mix(in srgb, var(--color-cyan) ${cyanPct}%, var(--color-surface-3))`,
-  } as CSSProperties;
+function RuleCard({ rule, href, external, cyanPct, figure, picture }: RuleCardProps) {
+  const style = picture
+    ? undefined
+    : ({
+        background: `color-mix(in srgb, var(--color-cyan) ${cyanPct}%, var(--color-surface-3))`,
+      } as CSSProperties);
 
-  const body: ReactNode = (
+  const copy: ReactNode = (
     <>
-      <div className={`${surface.well} ${styles.figure}`} aria-hidden="true">
-        {figure}
-      </div>
       <div className="px-3 pb-3 pt-5 md:px-4 md:pb-4">
         <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
           {rule.label}
@@ -92,23 +98,41 @@ function RuleCard({ rule, href, external, cyanPct, figure }: RuleCardProps) {
     </>
   );
 
-  const className = `${styles.card} group`;
+  const body: ReactNode = picture ? (
+    <>
+      <div className={styles.picture} aria-hidden="true">
+        <Image src={picture} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className={styles.pictureImg} />
+      </div>
+      <div className={styles.panel}>{copy}</div>
+    </>
+  ) : (
+    <>
+      <div className={`${surface.well} ${styles.figure}`} aria-hidden="true">
+        {figure}
+      </div>
+      {copy}
+    </>
+  );
+
+  const className = clsx(styles.card, picture && styles.pictureCard, "group");
+  // The picture is dark, so its card keeps the dark theme's colours in both themes.
+  const theme = picture ? "dark" : undefined;
   if (href && external) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" className={className} style={style}>
+      <a href={href} target="_blank" rel="noreferrer" className={className} style={style} data-theme={theme}>
         {body}
       </a>
     );
   }
   if (href) {
     return (
-      <Link href={href} className={className} style={style}>
+      <Link href={href} className={className} style={style} data-theme={theme}>
         {body}
       </Link>
     );
   }
   return (
-    <div className={className} style={style}>
+    <div className={className} style={style} data-theme={theme}>
       {body}
     </div>
   );
@@ -139,23 +163,6 @@ function AccuracyFigure() {
       ))}
       <text x="260" y="112" textAnchor="end" className={styles.note}>
         θ(t) · error &lt; 10⁻³
-      </text>
-    </svg>
-  );
-}
-
-/** A branch-and-merge history: the code is public. */
-function OpenFigure() {
-  return (
-    <svg viewBox="0 0 280 120" className={styles.svg}>
-      <path d="M 20 70 H 260" className={styles.curve} />
-      <path d="M 80 70 C 100 70, 100 36, 124 36 H 172 C 196 36, 196 70, 216 70" className={styles.arc} />
-      {[20, 80, 140, 216, 260].map((x) => (
-        <circle key={x} cx={x} cy="70" r="5" className={styles.dot} />
-      ))}
-      <circle cx="148" cy="36" r="5" className={styles.dotAlt} />
-      <text x="260" y="112" textAnchor="end" className={styles.note}>
-        fork · improve · merge
       </text>
     </svg>
   );

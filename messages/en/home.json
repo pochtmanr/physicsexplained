@@ -301,13 +301,6 @@
     "seeAll": "See all",
     "seeAllMeta": "{count} physicists"
   },
-  "featured": {
-    "title": "Start here: the pendulum",
-    "body1": "A weight on a string. Galileo said every swing takes the same time, wide or narrow. Huygens built a clock on that idea, and for almost three centuries nothing kept time better.",
-    "body2": "Galileo was very nearly right. Find out why the mass makes no difference, why the length does, and how the same equation describes guitar strings, springs and atoms.",
-    "meta": "10 MIN READ · 6 LIVE FIGURES · 7 PROBLEMS · CLASSICAL MECHANICS",
-    "cta": "Read the pendulum"
-  },
   "dictionary": {
     "title": "Dictionary",
     "subtitle": "Instruments, concepts, phenomena, and units — the words that keep coming back across every chapter.",
