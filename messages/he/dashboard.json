@@ -142,9 +142,32 @@
     "filterLabel": "סינון לפי רמת קושי",
     "all": "הכול",
     "progress": "נפתרו {done} מתוך {total}",
-    "hideSolved": "הסתרת פתורים",
     "solved": "נפתר",
-    "noMatch": "אין תרגילים שמתאימים לסינון הזה."
+    "noMatch": "אין תרגילים שמתאימים לסינון הזה.",
+    "clearFilters": "ניקוי הסינון",
+    "searchLabel": "חיפוש תרגילים",
+    "searchPlaceholder": "חיפוש תרגילים או נושאים",
+    "statusLabel": "סינון לפי התקדמות",
+    "status": {
+      "todo": "לפתור",
+      "progress": "בתהליך",
+      "solved": "נפתרו"
+    },
+    "steps": "{count, plural, one {שלב אחד} two {שני שלבים} other {# שלבים}}",
+    "stepsDone": "{done} מתוך {total} שלבים",
+    "start": "להתחיל",
+    "continue": "להמשיך",
+    "review": "לחזור על התרגיל",
+    "random": "תרגיל אקראי",
+    "readTopic": "לקריאת הנושא",
+    "next": {
+      "start": "מתחילים כאן",
+      "next": "הבא בתור",
+      "resume": "ממשיכים מאיפה שעצרתם",
+      "done": "הכול נפתר",
+      "doneTitle": "פתרתם את כל התרגילים",
+      "doneText": "אפשר לפתוח כל תרגיל ולעבור עליו שוב, או לתת לגורל לבחור."
+    }
   },
   "trainPage": {
     "metaTitle": "תרגילים בפיזיקה",

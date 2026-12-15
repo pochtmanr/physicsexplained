@@ -115,11 +115,11 @@ export function StepRow({
       }
       className={clsx(
         surface.card,
-        "flex flex-col gap-4 p-3 transition-[border-color,background-color,opacity] duration-[var(--duration-fast)] motion-reduce:transition-none md:p-5",
+        "flex flex-col gap-3 p-3 transition-[border-color,background-color,opacity] duration-[var(--duration-fast)] motion-reduce:transition-none md:gap-4 md:p-5",
         status === "locked" && "opacity-60",
       )}
     >
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-1.5 md:gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
             {t("stepLabel", { n })}
@@ -141,7 +141,7 @@ export function StepRow({
       </div>
 
       {isResolved && state.answer && (
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-[var(--radius-tile)] bg-[var(--color-surface-2)] px-4 py-3">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-[var(--radius-tile)] bg-[var(--color-surface-2)] px-3 py-2 md:px-4 md:py-3">
           <span className={FIELD_LABEL}>{t("answerLabel")}</span>
           <span className="min-w-0 max-w-full overflow-x-auto text-base text-[var(--color-fg-0)]">
             <SettledValue step={step} answer={state.answer} choices={choices} />
@@ -199,7 +199,7 @@ export function StepRow({
             />
           )}
 
-          <div className="flex flex-col gap-2 md:flex-row md:items-center">
+          <div className="grid grid-cols-2 gap-2 md:flex md:items-center">
             <Button variant="primary" size="hero" onClick={onSubmit} disabled={busy || !state.value.trim()}>
               {status === "checking" ? t("checking") : t("check")}
             </Button>

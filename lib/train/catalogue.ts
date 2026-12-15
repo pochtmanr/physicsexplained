@@ -12,6 +12,12 @@ export interface TrainProblem {
   difficulty: ProblemDifficulty;
   /** Path without the locale. */
   href: string;
+  /** How many checked steps the problem has. */
+  steps: number;
+  /** The step whose correct answer counts the problem as solved. */
+  finalStepId: string;
+  /** Opening of the statement, where it exists in the page's language. */
+  excerpt?: string;
 }
 
 export interface TrainGroup {
@@ -33,6 +39,8 @@ export function getTrainGroups(): TrainGroup[] {
           title: deriveProblemTitle(p.id, p.primaryTopicSlug, p.difficulty),
           difficulty: p.difficulty,
           href: `/${branch.slug}/${topic.slug}/problems/${p.id}`,
+          steps: p.steps.length,
+          finalStepId: p.finalAnswerStepId,
         }));
       if (problems.length > 0) {
         groups.push({ branchSlug: branch.slug, topicSlug: topic.slug, topicTitle: topic.title, problems });

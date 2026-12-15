@@ -60,7 +60,7 @@ export function AnswerChoice({ name, options, value, rejected, disabled, describ
       aria-describedby={describedBy}
       aria-disabled={disabled || undefined}
       data-step-name={name}
-      className="grid grid-cols-1 gap-2 md:grid-cols-2"
+      className="grid grid-cols-1 gap-1.5 md:grid-cols-2 md:gap-2"
     >
       {options.map((option, i) => {
         const checked = option.id === value;
@@ -79,7 +79,7 @@ export function AnswerChoice({ name, options, value, rejected, disabled, describ
             onClick={() => onChange(option.id)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={clsx(
-              "flex min-h-12 w-full items-center gap-3 rounded-[var(--radius-tile)] border px-3 py-2.5 text-start text-sm leading-snug",
+              "flex min-h-11 w-full items-center gap-2.5 rounded-[var(--radius-tile)] border px-2.5 py-2 text-start text-sm leading-snug md:min-h-12 md:gap-3 md:px-3 md:py-2.5",
               "transition-[border-color,background-color] duration-[var(--duration-fast)] ease-out motion-reduce:transition-none",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-surface-3)]",
               "disabled:opacity-60",
@@ -93,7 +93,7 @@ export function AnswerChoice({ name, options, value, rejected, disabled, describ
             <span
               aria-hidden="true"
               className={clsx(
-                "inline-flex size-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs uppercase",
+                "inline-flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-xs uppercase md:size-7",
                 checked
                   ? "border-[var(--color-accent-fill)] bg-[var(--color-accent-fill)] text-[var(--color-on-accent)]"
                   : "border-[var(--color-fg-4)] text-[var(--color-fg-2)]",

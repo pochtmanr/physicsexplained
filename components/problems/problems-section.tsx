@@ -37,8 +37,9 @@ export async function ProblemsSection({ topicSlug, branchSlug, locale }: Props) 
           <ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" className="rtl:-scale-x-100" />
         </Link>
       </div>
-      <div className={clsx(surface.tray, "p-2 md:p-3")}>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+      <div className={clsx(surface.tray, "p-1.5 sm:p-2 md:p-3")}>
+        {/* On phones each problem is one compact row; from sm up, a card in a grid. */}
+        <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-2 lg:grid-cols-3 2xl:grid-cols-5">
           {problems.map((problem, i) => {
             const isCrossTopic = problem.primaryTopicSlug !== topicSlug;
             const name = deriveProblemTitle(
@@ -52,27 +53,29 @@ export async function ProblemsSection({ topicSlug, branchSlug, locale }: Props) 
                   href={`/${locale}/${branchSlug}/${problem.primaryTopicSlug}/problems/${problem.id}`}
                   className={clsx(
                     surface.card,
-                    "group relative flex h-full flex-col gap-3 p-3 outline-none md:min-h-28 md:p-4",
+                    "group relative grid h-full grid-cols-[6.25rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-3 py-2.5 outline-none",
+                    "sm:flex sm:flex-col sm:items-stretch sm:gap-3 sm:p-3 md:min-h-28 md:p-4",
                     "focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 active:translate-y-px motion-reduce:transition-none",
                   )}
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="contents sm:flex sm:items-center sm:justify-between sm:gap-2">
                     <DifficultyChip
                       difficulty={problem.difficulty}
                       label={t(`difficulty.${problem.difficulty}`)}
+                      className="col-start-1 row-start-1 self-center justify-self-start"
                     />
                     <span
                       aria-hidden="true"
-                      className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] text-[var(--color-fg-2)] transition-[transform,color,border-color] duration-[var(--duration-fast)] ease-[var(--ease-standard)] group-hover:-rotate-45 group-hover:border-[var(--color-cyan)] group-hover:text-[var(--color-cyan)] group-focus-visible:-rotate-45 group-focus-visible:border-[var(--color-cyan)] group-focus-visible:text-[var(--color-cyan)] motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:rotate-45 rtl:group-focus-visible:rotate-45"
+                      className="col-start-3 row-start-1 inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] text-[var(--color-fg-2)] transition-[transform,color,border-color] duration-[var(--duration-fast)] ease-[var(--ease-standard)] group-hover:-rotate-45 group-hover:border-[var(--color-cyan)] group-hover:text-[var(--color-cyan)] group-focus-visible:-rotate-45 group-focus-visible:border-[var(--color-cyan)] group-focus-visible:text-[var(--color-cyan)] motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:rotate-45 rtl:group-focus-visible:rotate-45 max-sm:size-6"
                     >
                       <ArrowRight size={14} strokeWidth={1.6} />
                     </span>
                   </div>
-                  <div className="text-sm leading-snug text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] md:text-base">
+                  <div className="col-start-2 row-start-1 min-w-0 text-sm leading-snug text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] md:text-base">
                     {name}
                   </div>
                   {isCrossTopic && (
-                    <div className="mt-auto font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-2)]">
+                    <div className="col-start-2 row-start-2 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-2)] sm:mt-auto">
                       {t("crossTopic")}
                     </div>
                   )}

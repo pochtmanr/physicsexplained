@@ -142,9 +142,32 @@
     "filterLabel": "Filter by difficulty",
     "all": "All",
     "progress": "{done} / {total} solved",
-    "hideSolved": "Hide solved",
     "solved": "Solved",
-    "noMatch": "No problems match this filter."
+    "noMatch": "No problems match these filters.",
+    "clearFilters": "Clear filters",
+    "searchLabel": "Search problems",
+    "searchPlaceholder": "Search problems or topics",
+    "statusLabel": "Filter by progress",
+    "status": {
+      "todo": "To do",
+      "progress": "In progress",
+      "solved": "Solved"
+    },
+    "steps": "{count, plural, one {# step} other {# steps}}",
+    "stepsDone": "{done} of {total} steps",
+    "start": "Start",
+    "continue": "Continue",
+    "review": "Review",
+    "random": "Random problem",
+    "readTopic": "Read the topic",
+    "next": {
+      "start": "Start here",
+      "next": "Next up",
+      "resume": "Pick up where you left off",
+      "done": "All solved",
+      "doneTitle": "Every problem solved",
+      "doneText": "Open any one to go over it again, or let chance pick one."
+    }
   },
   "trainPage": {
     "metaTitle": "Physics practice problems",
