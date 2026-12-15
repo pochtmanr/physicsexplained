@@ -234,5 +234,132 @@
     "photo": {
       "tiros-1": "Pictured: TIROS-7, a later satellite of the same series and design."
     }
+  },
+  "black-hole": {
+    "title": "Black Hole",
+    "subtitle": "Light and orbits around a black hole",
+    "indexCardDescription": "Fly around a black hole whose light is traced through curved spacetime. See its shadow, the photon ring and the bent disk, and throw particles into orbit or over the edge.",
+    "aiPrompt": "I'm looking at a simulation of a non-spinning black hole with a thin accretion disk, its light traced through curved spacetime. Explain what I'm seeing: why there is a dark shadow bigger than the horizon, where the thin ring at its edge comes from, why the far side of the disk shows up above and below the hole, and why one side of the disk is brighter. Then explain the orbits of test particles near it: the innermost stable orbit, the photon sphere, and why clocks there run slow.",
+    "canvasLabel": "A black hole with an accretion disk, its light bent by gravity. Drag or use the arrow keys to turn the view, scroll or press plus and minus to zoom, Home resets the view. Tap the disk or press Enter to drop a particle on a circular orbit.",
+    "clear": "Remove particles",
+    "dragTo": "Drag to",
+    "dragTurn": "Turn",
+    "dragThrow": "Throw",
+    "timeRate": "Time",
+    "rateReset": "Reset time rate to ×{rate}",
+    "lensing": "Lensing",
+    "doppler": "Doppler",
+    "redshift": "Redshift",
+    "guides": "Guides",
+    "skyGrid": "Sky grid",
+    "hintTurn": "Drag to turn",
+    "hintThrow": "Drag from the disk to throw",
+    "hintZoom": "Scroll to zoom",
+    "hintTap": "Tap the disk to drop a particle",
+    "pickPreset": "Black hole",
+    "earthView": "View at {angle}°, as from Earth",
+    "presets": {
+      "sgr-a": {
+        "name": "Sgr A*",
+        "kicker": "Centre of the Milky Way · imaged 2022",
+        "story": "The black hole at the heart of our galaxy. Astronomers found it by following stars that whip round an empty point every few years, work that won the 2020 Nobel Prize in Physics. In 2022 the Event Horizon Telescope, a network of radio dishes as wide as Earth, imaged the ring of light around its shadow.",
+        "scale": "Its horizon would fit well inside Mercury's orbit: r_s is about 12.7 million km, a twelfth of the distance from Earth to the Sun."
+      },
+      "m87": {
+        "name": "M87*",
+        "kicker": "Galaxy M87 · first image, 2019",
+        "story": "A giant in the galaxy Messier 87, 1,500 times heavier than Sgr A*. In April 2019 it became the first black hole ever photographed: a bright, lopsided ring around a dark centre, brighter on the side where the gas comes towards us. It also fires a jet of particles thousands of light-years long.",
+        "scale": "Its horizon is wider than Neptune's orbit: the whole Solar System, out past Pluto, would fit inside its shadow."
+      },
+      "cyg-x1": {
+        "name": "Cygnus X-1",
+        "kicker": "Constellation Cygnus · found 1964",
+        "story": "The first object widely accepted as a black hole. It pulls gas off a blue supergiant star, the two circling each other every 5.6 days, and the gas grows hot enough to shine in X-rays. In 1974 Stephen Hawking bet Kip Thorne that it was not a black hole; he conceded in 1990.",
+        "scale": "Its horizon is only about 125 km across, yet it holds 21 times the mass of the Sun."
+      }
+    },
+    "facts": {
+      "mass": "Mass",
+      "distance": "Distance",
+      "horizon": "Schwarzschild radius r_s",
+      "iscoPeriod": "Innermost orbit",
+      "sceneUnit": "1 r_s/c of scene time"
+    },
+    "units": {
+      "ly": "ly",
+      "km": "km",
+      "au": "AU",
+      "ms": "ms",
+      "s": "s",
+      "min": "min",
+      "h": "h",
+      "days": "days"
+    },
+    "live": {
+      "title": "Followed particle",
+      "radius": "Distance",
+      "speed": "Local speed",
+      "clock": "Its clock runs at",
+      "clockValue": "{percent}% of a far-away clock",
+      "empty": "Tap or click the disk to drop a particle on a circular orbit. Switch Drag to Throw to fling one: drag from where it starts, in the direction it should go."
+    },
+    "status": {
+      "bound": "Orbiting",
+      "plunge": "Falling in",
+      "escape": "Escaping",
+      "captured": "Crossed the horizon"
+    },
+    "diagram": {
+      "label": "Effective potential of the followed particle",
+      "energy": "E²",
+      "photonSphere": "1.5",
+      "isco": "3",
+      "radius": "r / r_s",
+      "hint": "The curve is the effective potential for this particle's angular momentum, and the dashed line is its energy. The particle can only be where the line is above the curve. Where the two meet it turns round; with no hill to stop it, it falls in."
+    },
+    "see": {
+      "title": "What you're seeing",
+      "shadow": {
+        "term": "Shadow.",
+        "text": "The dark disc. It is about 2.6 times wider than the horizon itself: light aimed anywhere inside it falls in."
+      },
+      "ring": {
+        "term": "Photon ring.",
+        "text": "The thin bright circle at the shadow's edge: light that went round the hole once or more before reaching you."
+      },
+      "arc": {
+        "term": "Arc over the top.",
+        "text": "The far side of the disk, behind the hole. Its light is bent up over the shadow, and a fainter image wraps round underneath."
+      },
+      "beaming": {
+        "term": "Bright side.",
+        "text": "Gas moving towards you looks brighter and bluer, gas moving away dimmer and redder (Doppler beaming). Turn Doppler off to compare."
+      },
+      "stars": {
+        "term": "Bent sky.",
+        "text": "Background stars and the sky grid are pushed away from the hole and squeezed into a ring around it. Turn lensing off to see the sky straight."
+      }
+    },
+    "guide": {
+      "horizon": {
+        "term": "Horizon (r_s).",
+        "text": "The point of no return: nothing that crosses it comes back out."
+      },
+      "photonSphere": {
+        "term": "Photon sphere (1.5 r_s).",
+        "text": "Here light itself can orbit, but the smallest nudge sends it in or out."
+      },
+      "isco": {
+        "term": "Innermost stable orbit (3 r_s).",
+        "text": "Closer in, no circular orbit is stable: the disk ends here and gas spirals in."
+      }
+    },
+    "readMore": "Read more",
+    "topics": {
+      "the-event-horizon": "The event horizon",
+      "the-schwarzschild-metric": "The Schwarzschild metric",
+      "light-deflection-and-lensing": "Light deflection and lensing"
+    },
+    "modelNote": "The disk is drawn as a thin ring of gas on circular orbits, starting at the innermost stable orbit. The gas around Sgr A* and M87* is in fact hotter and puffed up, so the real images look blurrier. Light is traced exactly for a non-spinning black hole; real black holes spin, which shifts and squashes the shadow slightly."
   }
 }

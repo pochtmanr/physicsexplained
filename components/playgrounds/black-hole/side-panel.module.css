@@ -1,0 +1,170 @@
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-cyan-dim);
+}
+
+.name {
+  font-size: 1.125rem;
+  line-height: 1.2;
+  color: var(--color-fg-0);
+}
+
+.story {
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-fg-1);
+}
+
+.caption {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-fg-2);
+}
+
+.hint {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-fg-2);
+}
+
+.earthButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 45%, var(--color-fg-4));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-cyan) 8%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--color-fg-0);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.earthButton:hover {
+  background: color-mix(in srgb, var(--color-cyan) 18%, transparent);
+}
+
+.earthButton:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.earthButton svg {
+  color: var(--color-cyan);
+}
+
+.liveHead {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.liveDot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--particle);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--particle) 25%, transparent);
+}
+
+.status {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--color-fg-0);
+}
+
+.diagram {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 65%, transparent);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-2);
+}
+
+.legend,
+.guides {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-fg-1);
+}
+
+.guides {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-fg-4) 55%, transparent);
+}
+
+.guides li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.swatch {
+  flex: none;
+  width: 0.875rem;
+  height: 0.1875rem;
+  border-radius: 999px;
+  background: var(--swatch);
+  transform: translateY(-0.2rem);
+}
+
+.legendTerm {
+  font-weight: 600;
+  color: var(--color-fg-0);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 65%, transparent);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-2);
+  font-size: 0.8125rem;
+  color: var(--color-fg-0);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.link:hover {
+  border-color: color-mix(in srgb, var(--color-cyan) 55%, var(--color-fg-4));
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.link svg {
+  flex: none;
+  color: var(--color-cyan);
+}

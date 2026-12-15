@@ -3,6 +3,7 @@ import type { z } from "zod";
 import type { UrlMode } from "./encode-state";
 import { orbitalSchema } from "@/components/playgrounds/orbital-mechanics/schema";
 import { spacecraftSchema } from "@/components/playgrounds/spacecraft-globe/schema";
+import { blackHoleSchema } from "@/components/playgrounds/black-hole/schema";
 
 export interface PlaygroundMeta<S extends z.ZodTypeAny = z.ZodTypeAny> {
   slug: string;
@@ -44,6 +45,19 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     loader: () =>
       import("@/components/playgrounds/spacecraft-globe").then((m) => ({
         default: m.SpacecraftGlobePlayground,
+      })),
+  },
+  "black-hole": {
+    slug: "black-hole",
+    titleKey: "play.black-hole.title",
+    aiPromptKey: "play.black-hole.aiPrompt",
+    sceneId: "BlackHolePlayground",
+    schema: blackHoleSchema,
+    urlMode: "blob",
+    beta: true,
+    loader: () =>
+      import("@/components/playgrounds/black-hole").then((m) => ({
+        default: m.BlackHolePlayground,
       })),
   },
 };
