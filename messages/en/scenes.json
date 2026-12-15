@@ -6308,5 +6308,153 @@
       },
       "limits": "The object moves straight up after the engine stops. Above the amber curve it would escape in any direction that misses the Earth. Air, the Moon and the Sun are left out. Beyond about 1.5 million km the Sun decides, so heights above 1 million km are not given."
     }
+  },
+  "twoChargeForce": {
+    "aria": "Two point charges on a line, with the equal and opposite forces they exert on each other",
+    "q1": "Charge q₁",
+    "q2": "Charge q₂",
+    "r": "Separation r",
+    "nature": "force",
+    "repulsive": "repulsive",
+    "attractive": "attractive",
+    "none": "none",
+    "guide": {
+      "items": {
+        "force": {
+          "label": "|F|",
+          "text": "The size of the force each charge feels, from Coulomb's law. The amber arrows show it: the one above the axis acts on q₁, the one below on q₂. They are always the same length, pointing in opposite directions. Arrow length grows with the logarithm of the force, because over the sliders' range the force spans five powers of ten; read the exact value here."
+        },
+        "nature": {
+          "label": "Force",
+          "text": "Repulsive when the charges have the same sign, attractive when they have opposite signs, none when either charge is zero. Only the product q₁·q₂ decides it."
+        },
+        "product": {
+          "label": "|F|·r²",
+          "text": "The force times the separation squared. It equals k·|q₁·q₂|, which does not depend on r, so it stays fixed while you move only the r slider. A number that does not change as the distance changes is what an inverse-square law means."
+        },
+        "q1": {
+          "label": "Charge q₁",
+          "text": "The left charge, from −3 to +3 µC. Red discs are positive, blue negative, grey zero. The disc grows a little with the size of the charge."
+        },
+        "q2": {
+          "label": "Charge q₂",
+          "text": "The right charge, with the same range and colours. Swapping the two charges changes nothing: the law is symmetric."
+        },
+        "r": {
+          "label": "Separation r",
+          "text": "Distance between the centres, from 0.10 m to 1.00 m, marked by the dashed bracket. Halving it quadruples the force."
+        }
+      },
+      "formulas": {
+        "coulomb": "Coulomb's law: the force between two point charges, along the line joining them.",
+        "constant": "Coulomb's constant, written with the permittivity of free space ε₀."
+      },
+      "try": {
+        "1": "Leave both charges at +1 µC and move r from 0.50 m to 0.25 m. The force goes from 36.0 mN to 144 mN, four times as much, while |F|·r² stays at 8.99 mN·m².",
+        "2": "Drag q₂ slowly through zero to −1 µC. The arrows shrink to nothing at zero, then come back pointing the other way: repulsion becomes attraction.",
+        "3": "Set both charges to 3 µC and r to 0.10 m. The force reaches 8.09 N, close to the weight of a litre of water."
+      },
+      "limits": "Both charges are points, fixed in place, in a vacuum. Real charged spheres act like points only when they are small compared with the distance between them, and in air the force is almost the same as in a vacuum (0.06% less). Fixed charges also mean the forces do not move anything here; released, the charges would accelerate."
+    }
+  },
+  "chargeSuperposition": {
+    "aria": "A test charge surrounded by source charges, with the force from each and their sum",
+    "sourceCount": "sources",
+    "total": "|F| on test charge",
+    "direction": "direction",
+    "next": "Next charge",
+    "clear": "Clear",
+    "hint": "Tap empty space to add a charge, drag a charge to move it, tap a charge to remove it.",
+    "guide": {
+      "items": {
+        "sources": {
+          "label": "Sources",
+          "text": "How many charges are placed. Each is 1 µC, red for positive and blue for negative, and stays where you put it."
+        },
+        "resultant": {
+          "label": "|F| on test charge",
+          "text": "The size of the total force on the 1 nC test charge in the middle, drawn as the amber arrow. It is the vector sum of the thin arrows."
+        },
+        "direction": {
+          "label": "Direction",
+          "text": "The angle of the amber arrow, measured counter-clockwise from pointing right, as in a maths diagram: 0° is right, 90° up, 180° left, −90° down."
+        },
+        "parts": {
+          "label": "Thin arrows",
+          "text": "The force from each source on its own, in the source's colour: a positive source pushes the test charge away, a negative one pulls it in. All arrows, thin and amber, are drawn to the same scale, chosen so the longest fits, so the amber arrow is exactly the thin ones laid head to tail."
+        },
+        "test": {
+          "label": "Test charge",
+          "text": "A small positive charge of 1 nC, held fixed at the centre. It is small enough that it would barely disturb the sources."
+        },
+        "sign": {
+          "label": "Next charge",
+          "text": "Whether the next charge you add is +1 µC or −1 µC. Clear removes every source."
+        }
+      },
+      "formulas": {
+        "superposition": "The total force is the vector sum of the forces from each source.",
+        "single": "The force from source i alone, by Coulomb's law, pointing along the line from the source to the test charge."
+      },
+      "try": {
+        "1": "Clear, then add one +1 µC charge about 0.5 m to the right of the centre. The test charge is pushed left, at about 180°, with about 36 µN.",
+        "2": "Add a second +1 µC charge on the opposite side, the same distance away. The two thin arrows point in opposite directions and the total falls close to zero.",
+        "3": "Drag one of the two charges around the test charge. Watch the amber arrow follow: it is always the diagonal of the parallelogram the thin arrows make."
+      },
+      "limits": "The sources are fixed point charges, and the test charge does not push back on them. All charges lie in one plane. Every source is the same size, so only position and sign change; Coulomb's law with any sizes adds in exactly the same way."
+    }
+  },
+  "dipoleField": {
+    "aria": "Arrows showing the force on a positive test charge around a pair of opposite charges, with a movable probe",
+    "force": "|F| on probe",
+    "distance": "r from centre",
+    "separation": "Separation d",
+    "hint": "Tap or drag on the drawing to move the probe.",
+    "guide": {
+      "items": {
+        "force": {
+          "label": "|F| on probe",
+          "text": "The size of the force on a 1 nC test charge at the probe, from both dipole charges together. The amber arrow on the probe shows its direction."
+        },
+        "distance": {
+          "label": "r from centre",
+          "text": "The probe's distance from the midpoint of the dipole, along the dashed line."
+        },
+        "cube": {
+          "label": "|F|·r³",
+          "text": "The force times the distance cubed. Far from the dipole the force falls off as 1/r³, so this product settles to a constant as you move the probe outward along a straight line. Along the axis it settles to 2k·Q·d·q, across the middle to half of that."
+        },
+        "probe": {
+          "label": "Probe",
+          "text": "A test charge you place by tapping or dragging. Its readouts give the exact force where it sits."
+        },
+        "field": {
+          "label": "Arrows",
+          "text": "The direction of the force a positive test charge would feel at each point of the grid. The length grows with the logarithm of the force, so arrows far away, where the force is thousands of times weaker, still show."
+        },
+        "plus": {
+          "label": "Positive charge",
+          "text": "+1 µC. Arrows point away from it: it pushes a positive test charge."
+        },
+        "minus": {
+          "label": "Negative charge",
+          "text": "−1 µC. Arrows point into it: it pulls a positive test charge."
+        },
+        "separation": {
+          "label": "Separation d",
+          "text": "Distance between the two charges, from 0.20 m to 0.80 m. The dipole moment is p = Q·d, so a wider dipole has a stronger far field."
+        }
+      },
+      "formulas": {
+        "falloff": "Far from a dipole the force falls off as the cube of the distance, one power faster than for a single charge.",
+        "axis": "On the axis, far away: the force on a test charge q, with p the dipole moment."
+      },
+      "try": {
+        "1": "Set d to 0.20 m and drag the probe to the right along the line through both charges. As it moves out, |F|·r³ approaches 3.6 µN·m³, the value of 2k·Q·d·q.",
+        "2": "Now drag it straight up from the midpoint. Along this line the arrows point from left to right, toward the negative charge's side and parallel to the axis, and |F|·r³ approaches half as much, 1.8 µN·m³.",
+        "3": "Widen d to 0.80 m and watch the arrows far away grow longer. A longer dipole cancels less well, so it reaches further."
+      },
+      "limits": "Two fixed point charges in a vacuum, seen in one plane through their axis; the real pattern is the same in every plane that contains the axis. The 1/r³ law is a far-field approximation: within a few separations of the dipole the two charges are still felt separately."
+    }
   }
 }

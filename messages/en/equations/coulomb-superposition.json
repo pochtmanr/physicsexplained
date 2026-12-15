@@ -1,0 +1,7 @@
+{
+  "name": "Superposition of Electric Forces",
+  "whatItSolves": "Gives the total force on a charge from many others: work out each force with Coulomb's law as if the rest were absent, then add them as vectors.",
+  "whenToUse": "Any arrangement of point charges: a charge on a line between two others, the corners of a triangle or square, a test charge near a dipole. It also underlies every field and potential calculation.",
+  "whenNotTo": "Adding the sizes of forces that point in different directions. Superposition is vector addition; use components or symmetry.",
+  "commonMistakes": "Subtracting a force because its source is negative, instead of working out its direction. Adding the charges into one total charge at some point. Forgetting that sideways components can cancel by symmetry while the others add."
+}

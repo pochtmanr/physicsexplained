@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { PROBLEMS } from "@/lib/content/problems";
+import { PROBLEMS, problemBranch } from "@/lib/content/problems";
 import type { ProblemStrings } from "@/lib/problems/strings";
 import { CHOICE_IDS, answerKind, formatAnswerValue, numericTolerance, sigFigsOf, toClientProblem } from "@/lib/problems/answer";
 import { canonicalTex, canonicalValueAt, verifyStep } from "@/lib/problems/verify";
@@ -12,7 +12,7 @@ import { canonicalTex, canonicalValueAt, verifyStep } from "@/lib/problems/verif
  * A step that exists in one and not another never reaches the page.
  */
 function stringsOf(p: (typeof PROBLEMS)[number]): ProblemStrings {
-  const file = path.join("messages/en/problems/classical-mechanics", p.primaryTopicSlug, `${p.id}.json`);
+  const file = path.join("messages/en/problems", problemBranch(p), p.primaryTopicSlug, `${p.id}.json`);
   return JSON.parse(readFileSync(file, "utf8"));
 }
 

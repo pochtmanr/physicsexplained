@@ -6,7 +6,7 @@ import { SITE } from "@/lib/seo/config";
 import { isPublished } from "@/lib/seo/published";
 import { EQUATIONS } from "@/lib/content/equations";
 import { PLAYGROUND_SLUGS } from "@/app/[locale]/play/_components/playground-meta";
-import { PROBLEMS } from "@/lib/content/problems";
+import { PROBLEMS, problemPath } from "@/lib/content/problems";
 import { buildAlternates } from "@/lib/seo/alternates";
 
 type ChangeFreq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
@@ -80,10 +80,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       0.5,
       locales,
     ]),
-    ...PROBLEMS.filter(
-      (p) => p.primaryTopicSlug && p.solverPath.includes("/classical-mechanics/"),
-    ).map((p): StaticPath => [
-      `/classical-mechanics/${p.primaryTopicSlug}/problems/${p.id}`,
+    ...PROBLEMS.filter((p) => p.primaryTopicSlug).map((p): StaticPath => [
+      problemPath(p),
       "monthly",
       0.4,
       EN_ONLY,

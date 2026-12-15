@@ -7,7 +7,7 @@ import type { Block } from "@/lib/content/blocks";
 import type { FigureGuide as Guide, FigureGuideItem } from "@/lib/content/figure-guides";
 import { getContentEntry } from "@/lib/content/fetch";
 import { getEquation } from "@/lib/content/equations";
-import { getProblem } from "@/lib/content/problems";
+import { getProblem, problemPath } from "@/lib/content/problems";
 import { deriveProblemTitle } from "@/lib/content/problem-title";
 import { getEquationStringsForLocale } from "@/lib/problems/equation-strings";
 import { getProblemStringsForLocale } from "@/lib/problems/strings";
@@ -318,7 +318,7 @@ export async function FigureGuide({ guide, prose }: FigureGuideProps) {
                 {problems.map((problem) => (
                   <RowLink
                     key={problem.id}
-                    href={`/${locale}/classical-mechanics/${problem.primaryTopicSlug}/problems/${problem.id}`}
+                    href={`/${locale}${problemPath(problem)}`}
                     lead={
                       <DifficultyChip
                         difficulty={problem.difficulty}

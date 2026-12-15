@@ -32,3 +32,18 @@ export function superpose(sources: readonly Charge[], test: Charge): Vec2 {
     { x: 0, y: 0 },
   );
 }
+
+/** Size of the Coulomb force between two point charges, N (charges in C, r in m). */
+export function coulombMagnitude(q1: number, q2: number, r: number, k = K_COULOMB): number {
+  return (k * Math.abs(q1 * q2)) / (r * r);
+}
+
+/**
+ * Where, on the segment between two like charges a distance `d` apart, a
+ * third charge feels no force: its distance from `q1`.
+ */
+export function equilibriumBetween(q1: number, q2: number, d: number): number {
+  const a = Math.sqrt(Math.abs(q1));
+  const b = Math.sqrt(Math.abs(q2));
+  return (d * a) / (a + b);
+}

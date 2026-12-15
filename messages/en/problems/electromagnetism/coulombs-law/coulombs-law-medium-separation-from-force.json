@@ -1,0 +1,49 @@
+{
+  "statement": "Two small spheres each carry +4.0 µC. They repel each other with a force of 3.6 N. How far apart are their centres? Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "How do you get r out of Coulomb's law?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "r = k·q² / F.",
+          "why": "That is r², not r. Coulomb's law has r² in the denominator, so you need a square root at the end."
+        },
+        {
+          "id": "b",
+          "text": "r = F / (k·q²).",
+          "why": "This turns the law upside down. The units come out as 1/m², not metres."
+        },
+        {
+          "id": "c",
+          "text": "r = √(F / (k·q²)).",
+          "why": "This is the reciprocal of the right answer. A larger force must mean the charges are closer, but here a larger F gives a larger r."
+        },
+        {
+          "id": "d",
+          "text": "r = √(k·q² / F): rearrange F = k·q²/r² for r², then take the square root."
+        }
+      ]
+    },
+    "kq2": {
+      "prompt": "Work out k·q², the top of Coulomb's law for two equal charges.",
+      "hint": "Convert q to coulombs first: 4.0 µC = 4.0 × 10⁻⁶ C. Then q² = 1.6 × 10⁻¹¹ C².",
+      "commonMistakes": [
+        "squared 4 to get 16 and forgot the 10⁻¹² from (10⁻⁶)²",
+        "used q instead of q², as if only one charge mattered",
+        "multiplied by 2 for the two charges instead of multiplying the charges together"
+      ]
+    },
+    "r": {
+      "prompt": "Find the distance between the centres of the spheres.",
+      "hint": "Divide k·q² by the force to get r², then take the square root.",
+      "commonMistakes": [
+        "stopped at r² ≈ 0.040 m² and reported it as the distance",
+        "divided the force by k·q² instead",
+        "gave the answer in centimetres without saying so"
+      ]
+    }
+  },
+  "finalAnswerProse": "The centres are about 0.20 m (20 cm) apart.",
+  "walkthrough": "Coulomb's law for two equal charges reads F = k·q² / r². We know F and q, and want r, so rearrange: r² = k·q² / F and r = √(k·q² / F).\n\nFirst the numerator. With q = 4.0 × 10⁻⁶ C, q² = 1.6 × 10⁻¹¹ C², and k·q² = 8.99 × 10⁹ × 1.6 × 10⁻¹¹ ≈ 0.1438 N·m².\n\nDivide by the force: r² = 0.1438 / 3.6 ≈ 0.0400 m². The square root gives r ≈ 0.200 m.\n\nA quick check: halving the distance should quadruple the force. At 0.10 m the same charges would push with 4 × 3.6 = 14.4 N, and k·q²/0.01 = 14.4 N. The inverse square holds, so the answer is consistent."
+}

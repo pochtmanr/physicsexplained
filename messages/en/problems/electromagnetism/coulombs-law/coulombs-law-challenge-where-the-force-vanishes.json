@@ -1,0 +1,47 @@
+{
+  "statement": "A +4.0 µC charge and a +1.0 µC charge are fixed 0.60 m apart. A third charge is placed on the line between them. At what distance from the +4.0 µC charge does it feel no net force?",
+  "steps": {
+    "approach": {
+      "prompt": "What condition fixes the point where the force vanishes?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The point halfway between the charges, at 0.30 m.",
+          "why": "Halfway works only for equal charges. The larger charge pushes harder at the same distance, so the balance point must be farther from it."
+        },
+        {
+          "id": "b",
+          "text": "A point outside the pair, beyond the smaller charge.",
+          "why": "Outside a pair of like charges both forces point the same way and cannot cancel. Between them they point in opposite directions."
+        },
+        {
+          "id": "c",
+          "text": "The point between them where k·q₁/x² = k·q₂/(d − x)²: the two forces are equal in size and opposite in direction."
+        },
+        {
+          "id": "d",
+          "text": "It depends on the size and sign of the third charge.",
+          "why": "The third charge multiplies both forces by the same factor, and flipping its sign flips both. It cancels out of the condition."
+        }
+      ]
+    },
+    "ratio": {
+      "prompt": "From the balance condition, find the ratio x / (d − x) of the distances to the two charges.",
+      "hint": "Rearrange k·q₁/x² = k·q₂/(d − x)² to (x / (d − x))² = q₁/q₂, then take the square root.",
+      "commonMistakes": [
+        "took the ratio q₁/q₂ = 4 without the square root",
+        "inverted the ratio, putting the balance point nearer the larger charge"
+      ]
+    },
+    "x": {
+      "prompt": "Write the distance x from the +4.0 µC charge as a formula in q₁, q₂ and d.",
+      "hint": "x = ratio × (d − x). Collect the x terms: x·(1 + ratio) = ratio·d, with ratio = √(q₁/q₂).",
+      "commonMistakes": [
+        "solved for d − x and reported it as x",
+        "used q₁/(q₁ + q₂) instead of √q₁/(√q₁ + √q₂)"
+      ]
+    }
+  },
+  "finalAnswerProse": "The force vanishes 0.40 m from the +4.0 µC charge, which is 0.20 m from the +1.0 µC charge.",
+  "walkthrough": "Between two like charges, a third charge is pushed in opposite directions by the two of them, so somewhere along the line the pushes balance. Call x the distance from the +4.0 µC charge; the other charge is then d − x away.\n\nThe forces are equal when k·q₁·q₃/x² = k·q₂·q₃/(d − x)². The constant k and the third charge q₃ cancel, which is why the answer does not depend on q₃. What remains is (x / (d − x))² = q₁/q₂ = 4, so x / (d − x) = 2.\n\nSolving: x = 2·(d − x), so 3x = 2d and x = 2d/3 = 0.40 m. In general x = d·√q₁ / (√q₁ + √q₂).\n\nThe balance point sits closer to the smaller charge, as it must: being four times weaker, the +1.0 µC charge has to be twice as close to match the larger one's push. Note that this point is not stable for every third charge: a positive one nudged sideways off the line is pushed farther away."
+}

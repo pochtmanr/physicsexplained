@@ -218,6 +218,17 @@ export const EQUATIONS: readonly Equation[] = [
     latex: "\\omega_d = \\sqrt{\\omega_0^2 - \\gamma^2/4}",
     relatedTopicSlugs: ["damped-and-driven-oscillations"],
   },
+  // ── Electrostatics ───────────────────────────────────────────────────────
+  {
+    slug: "coulombs-law",
+    latex: "F = k\\,\\frac{|q_1 q_2|}{r^2}",
+    relatedTopicSlugs: ["coulombs-law"],
+  },
+  {
+    slug: "coulomb-superposition",
+    latex: "\\vec F = \\sum_i \\vec F_i",
+    relatedTopicSlugs: ["coulombs-law"],
+  },
 ];
 
 export function getEquation(slug: string): Equation | undefined {

@@ -7,17 +7,18 @@ import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 import { DifficultyChip } from "@/components/problems/difficulty-chip";
 import { compareByDifficulty } from "@/lib/content/difficulty";
-import { getProblemsForTopic } from "@/lib/content/problems";
+import { getProblemsForTopic, problemPath } from "@/lib/content/problems";
 import { deriveProblemTitle } from "@/lib/content/problem-title";
 
 interface Props {
   topicSlug: string;
+  /** The page's branch. Each problem links under its own branch, which may differ. */
   branchSlug: string;
   locale: string;
 }
 
 /** Practice problems for a topic, easiest first: linked cards in a tray. */
-export async function ProblemsSection({ topicSlug, branchSlug, locale }: Props) {
+export async function ProblemsSection({ topicSlug, locale }: Props) {
   const problems = [...getProblemsForTopic(topicSlug)].sort(compareByDifficulty);
   if (problems.length === 0) return null;
   const t = await getTranslations({ locale, namespace: "common.problems" });
@@ -50,7 +51,7 @@ export async function ProblemsSection({ topicSlug, branchSlug, locale }: Props) 
             return (
               <Reveal key={problem.id} index={i} className="h-full">
                 <Link
-                  href={`/${locale}/${branchSlug}/${problem.primaryTopicSlug}/problems/${problem.id}`}
+                  href={`/${locale}${problemPath(problem)}`}
                   className={clsx(
                     surface.card,
                     "group relative grid h-full grid-cols-[6.25rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-3 py-2.5 outline-none",

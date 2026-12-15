@@ -1,0 +1,47 @@
+{
+  "statement": "Three +2.0 µC charges sit at the corners of an equilateral triangle with sides 0.20 m long. Find the size of the force from each neighbour, and of the net force on any one charge. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "How do the two forces on one charge combine?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "They add as numbers: the net force is twice the force from one neighbour.",
+          "why": "That holds only if the two forces point the same way. They are 60° apart, so their sum is shorter than twice either."
+        },
+        {
+          "id": "b",
+          "text": "They add as vectors, 60° apart: the sideways parts cancel and the parts along the line away from the opposite side add, 2·F·cos 30°."
+        },
+        {
+          "id": "c",
+          "text": "They cancel, because the triangle is symmetric.",
+          "why": "Symmetry cancels the sideways parts only. Both neighbours push the charge outward, away from the middle of the triangle, and those parts add."
+        },
+        {
+          "id": "d",
+          "text": "Only the nearer neighbour counts.",
+          "why": "Both neighbours are the same distance away, one side length, and superposition counts every source."
+        }
+      ]
+    },
+    "F_pair": {
+      "prompt": "Find the size of the force from one neighbour.",
+      "hint": "F = k·q² / a², with q = 2.0 × 10⁻⁶ C and a = 0.20 m.",
+      "commonMistakes": [
+        "forgot to convert microcoulombs to coulombs",
+        "used half the side length as the distance"
+      ]
+    },
+    "F_net": {
+      "prompt": "Find the size of the net force on one charge.",
+      "hint": "Each force makes a 30° angle with the line from the middle of the triangle through the charge. Add the parts along that line: 2·F·cos 30°.",
+      "commonMistakes": [
+        "doubled the pair force, ignoring the 60° between the forces",
+        "used sin 30° instead of cos 30°, which gives the cancelled sideways part"
+      ]
+    }
+  },
+  "finalAnswerProse": "Each neighbour pushes with about 0.899 N, and the net force on one charge is about 1.56 N, pointing away from the centre of the triangle.",
+  "walkthrough": "Each pair of charges is one side length apart, so every pair force has the same size: F = k·q²/a² = 8.99 × 10⁹ × (2.0 × 10⁻⁶)² / 0.040 ≈ 0.899 N.\n\nPick one corner. Its two neighbours both repel it, along the two sides that meet there. Those sides make a 60° angle, so the two forces are 60° apart. By symmetry the net force points along the line from the centre of the triangle through the corner, which bisects that 60° angle: each force makes 30° with it.\n\nThe parts across that line are F·sin 30° each, in opposite directions, and cancel. The parts along it are F·cos 30° each, and add: F_net = 2·F·cos 30° = √3·F ≈ 1.56 N.\n\nThe result, √3·k·q²/a², is a pure superposition answer: no new physics beyond Coulomb's law for each pair and vector addition."
+}

@@ -1,0 +1,40 @@
+{
+  "statement": "A +2.0 µC charge and a −3.0 µC charge sit 15 cm apart in air. Find the size of the electric force between them. Use k = 8.99 × 10⁹ N·m²/C².",
+  "steps": {
+    "approach": {
+      "prompt": "Before putting numbers into Coulomb's law, what has to happen to the charges and the distance?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nothing: use 2, −3 and 15 directly, since k already includes the units.",
+          "why": "k is in N·m²/C², so it expects coulombs and metres. Microcoulombs and centimetres give an answer off by many powers of ten."
+        },
+        {
+          "id": "b",
+          "text": "Convert to coulombs and metres: 2.0 × 10⁻⁶ C, 3.0 × 10⁻⁶ C and 0.15 m, and use the sizes of the charges."
+        },
+        {
+          "id": "c",
+          "text": "Convert the charges to coulombs but keep r in centimetres, because r is squared anyway.",
+          "why": "Squaring does not fix the unit: 15² cm² is 225 cm², which is 0.0225 m², not 225 m²."
+        },
+        {
+          "id": "d",
+          "text": "Add the two charges first, because the force depends on the total charge.",
+          "why": "Coulomb's law uses the product q₁·q₂, not the sum. Two charges that add to zero can still attract strongly."
+        }
+      ]
+    },
+    "F": {
+      "prompt": "Find the size of the force between the two charges.",
+      "hint": "F = k·|q₁·q₂| / r². The product of the charges is 6.0 × 10⁻¹² C² and r² is 0.0225 m².",
+      "commonMistakes": [
+        "left the distance in centimetres, which makes the force 10⁴ times too small",
+        "forgot to square r",
+        "reported a negative force: the sign only says the force is attractive; the size is positive"
+      ]
+    }
+  },
+  "finalAnswerProse": "The charges attract each other with a force of about 2.40 N.",
+  "walkthrough": "Coulomb's law gives the size of the force between two point charges: F = k·|q₁·q₂| / r². In SI units the charges must be in coulombs and the distance in metres, because k = 8.99 × 10⁹ N·m²/C² is written for those units.\n\nConvert first: q₁ = 2.0 µC = 2.0 × 10⁻⁶ C, q₂ = −3.0 µC = −3.0 × 10⁻⁶ C, and r = 15 cm = 0.15 m. The product of the sizes of the charges is 6.0 × 10⁻¹² C², and r² = 0.0225 m².\n\nThen F = 8.99 × 10⁹ × 6.0 × 10⁻¹² / 0.0225 ≈ 2.40 N. The charges have opposite signs, so the force is attractive: each charge is pulled toward the other, with forces equal in size and opposite in direction.\n\nTwo to three newtons from a few millionths of a coulomb is the point of the problem: k is enormous, so small charges give forces you can feel."
+}

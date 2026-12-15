@@ -1,297 +1,278 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useTranslations } from "next-intl";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+  type SceneTokens,
+} from "@/components/physics/_shared";
 import { coulombForce } from "@/lib/physics/coulomb";
+import { K_COULOMB } from "@/lib/physics/constants";
+import { formatSi } from "@/lib/physics/format-si";
 
-const RATIO = 0.55;
+/** Inline height cap; objects grow past it in full view. */
 const MAX_HEIGHT = 360;
+/** Largest separation on the slider, m. It spans this share of the plot. */
+const R_MAX = 1;
+const SPAN = 0.62;
+/** Force range the arrows cover, N: the weakest and strongest pair the sliders allow. */
+const F_MIN = 1e-4;
+const F_MAX = (K_COULOMB * 3e-6 * 3e-6) / 0.1 ** 2;
 
-/**
- * Two charges on a horizontal axis. Sliders for q1, q2, separation r.
- * Draws each charge as a colored disc with a force arrow on its outside,
- * plus a numeric magnitude readout in newtons. Like-sign charges repel
- * (arrows point outward); opposite signs attract (arrows point inward).
- */
-export function TwoChargeForceScene() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
-  const [q1, setQ1] = useState(1); // microcoulombs
-  const [q2, setQ2] = useState(1); // microcoulombs
-  const [r, setR] = useState(0.5); // meters (10 cm to 1 m range)
-  const [size, setSize] = useState({ width: 640, height: 340 });
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
-      }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Convert microcoulombs → coulombs for the physics call
-      const q1C = q1 * 1e-6;
-      const q2C = q2 * 1e-6;
-
-      // Force on charge 2 due to charge 1
-      const f2 = coulombForce(
-        { q: q1C, x: 0, y: 0 },
-        { q: q2C, x: r, y: 0 },
-      );
-      const fMag = Math.abs(f2.x); // forces are along x by construction
-      const sign = Math.sign(q1 * q2); // +1 repulsive, -1 attractive, 0 none
-
-      // Layout — charges centered on screen on the axis
-      const padX = 40;
-      const axisY = height / 2 + 10;
-      const plotLeft = padX;
-      const plotRight = width - padX;
-      const plotW = plotRight - plotLeft;
-
-      // Map separation r ∈ [0.1, 1.0] m to a visual fraction of the plot
-      const visualSep = (r / 1.0) * plotW * 0.6;
-      const cx1 = width / 2 - visualSep / 2;
-      const cx2 = width / 2 + visualSep / 2;
-
-      // Axis line
-      ctx.strokeStyle = colors.fg3;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(plotLeft, axisY);
-      ctx.lineTo(plotRight, axisY);
-      ctx.stroke();
-
-      // Separation indicator (dashed segment with caps)
-      ctx.strokeStyle = colors.fg3;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(cx1, axisY + 28);
-      ctx.lineTo(cx2, axisY + 28);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.beginPath();
-      ctx.moveTo(cx1, axisY + 22);
-      ctx.lineTo(cx1, axisY + 34);
-      ctx.moveTo(cx2, axisY + 22);
-      ctx.lineTo(cx2, axisY + 34);
-      ctx.stroke();
-      ctx.fillStyle = colors.fg2;
-      ctx.font = "11px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText(`r = ${r.toFixed(2)} m`, (cx1 + cx2) / 2, axisY + 50);
-
-      // Draw the two charges
-      drawCharge(ctx, cx1, axisY, q1);
-      drawCharge(ctx, cx2, axisY, q2);
-
-      // Force arrows. Convention: draw on the outside (repulsive) or inside (attractive)
-      // arrowLen scales log-ish with magnitude, capped
-      const arrowLen = Math.min(110, Math.max(0, Math.log10(1 + fMag) * 30));
-
-      if (sign !== 0 && arrowLen > 0) {
-        // Force on charge 1: opposite to force on charge 2 by Newton's 3rd law
-        // For repulsive (sign>0): arrows point outward (away from each other)
-        // For attractive (sign<0): arrows point inward (toward each other)
-        const dir1 = sign > 0 ? -1 : 1; // direction of arrow on charge 1
-        const dir2 = sign > 0 ? 1 : -1;
-
-        drawForceArrow(ctx, cx1, axisY - 36, arrowLen, dir1);
-        drawForceArrow(ctx, cx2, axisY - 36, arrowLen, dir2);
-      }
-
-      // HUD readouts (top corners)
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText(`q₁ = ${q1.toFixed(2)} µC`, plotLeft, 20);
-      ctx.fillText(`q₂ = ${q2.toFixed(2)} µC`, plotLeft, 38);
-      ctx.textAlign = "right";
-      ctx.fillText(
-        `|F| = ${formatForce(fMag)}`,
-        plotRight,
-        20,
-      );
-      ctx.fillText(
-        sign > 0
-          ? "repulsive"
-          : sign < 0
-            ? "attractive"
-            : "no force",
-        plotRight,
-        38,
-      );
-    },
-  });
-
-  return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
-      <div className="mt-2 flex flex-col gap-2 px-2">
-        <SliderRow
-          label="q₁"
-          value={q1}
-          min={-3}
-          max={3}
-          step={0.1}
-          unit="µC"
-          onChange={setQ1}
-        />
-        <SliderRow
-          label="q₂"
-          value={q2}
-          min={-3}
-          max={3}
-          step={0.1}
-          unit="µC"
-          onChange={setQ2}
-        />
-        <SliderRow
-          label="r"
-          value={r}
-          min={0.1}
-          max={1}
-          step={0.01}
-          unit="m"
-          onChange={setR}
-        />
-      </div>
-    </div>
-  );
+/** Arrow length as a share of its longest, on a logarithmic scale of force. */
+export function arrowShare(force: number): number {
+  if (force <= 0) return 0;
+  const share = Math.log10(force / F_MIN) / Math.log10(F_MAX / F_MIN);
+  return Math.min(1, Math.max(0.08, share));
 }
 
+function chargeColor(tokens: SceneTokens, q: number): string {
+  return q > 0 ? tokens.red : q < 0 ? tokens.blue : tokens.textMute;
+}
+
+/** A charge as a disc with its sign. */
 function drawCharge(
   ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
+  tokens: SceneTokens,
+  x: number,
+  y: number,
+  radius: number,
   q: number,
+  lineWidth: number,
 ) {
-  // radius indicates magnitude (a little)
-  const radius = 12 + Math.min(10, Math.abs(q) * 3);
-  const isPos = q > 0;
-  const isNeg = q < 0;
-  const fill = isPos
-    ? "#FF6ADE" // magenta for +
-    : isNeg
-      ? "#6FB8C6" // cyan for -
-      : "#56687F"; // muted for 0
-
-  ctx.shadowColor = isPos
-    ? "rgba(255, 106, 222, 0.55)"
-    : isNeg
-      ? "rgba(111, 184, 198, 0.55)"
-      : "transparent";
-  ctx.shadowBlur = 14;
-  ctx.fillStyle = fill;
+  const color = chargeColor(tokens, q);
+  ctx.fillStyle = hexToRgba(color, 0.22);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lineWidth;
   ctx.beginPath();
-  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
   ctx.fill();
-  ctx.shadowBlur = 0;
-
-  // Sign symbol in white
-  ctx.fillStyle = "#1A1D24";
-  ctx.font = "bold 14px monospace";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(isPos ? "+" : isNeg ? "−" : "0", cx, cy + 1);
-  ctx.textBaseline = "alphabetic";
-}
-
-function drawForceArrow(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  length: number,
-  dir: number,
-) {
-  const x0 = cx;
-  const x1 = cx + dir * length;
-  ctx.strokeStyle = "#E6EDF7";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(x0, cy);
-  ctx.lineTo(x1, cy);
   ctx.stroke();
+  const arm = radius * 0.45;
   ctx.beginPath();
-  ctx.moveTo(x1, cy);
-  ctx.lineTo(x1 - dir * 6, cy - 4);
-  ctx.lineTo(x1 - dir * 6, cy + 4);
-  ctx.closePath();
-  ctx.fillStyle = "#E6EDF7";
-  ctx.fill();
+  if (q !== 0) {
+    ctx.moveTo(x - arm, y);
+    ctx.lineTo(x + arm, y);
+  }
+  if (q > 0) {
+    ctx.moveTo(x, y - arm);
+    ctx.lineTo(x, y + arm);
+  }
+  ctx.stroke();
 }
 
-function formatForce(n: number): string {
-  if (n === 0) return "0 N";
-  const abs = Math.abs(n);
-  if (abs >= 1) return `${n.toFixed(2)} N`;
-  if (abs >= 1e-3) return `${(n * 1e3).toFixed(2)} mN`;
-  if (abs >= 1e-6) return `${(n * 1e6).toFixed(2)} µN`;
-  return `${n.toExponential(2)} N`;
-}
+/**
+ * FIG.01a — two point charges on an axis. The arrows are the forces each
+ * charge feels: equal in size, opposite in direction, outward for like signs
+ * and inward for unlike ones. Arrow length follows the force on a
+ * logarithmic scale, because the force spans five powers of ten over the
+ * sliders' range; the readouts give the exact value.
+ */
+export function TwoChargeForceScene() {
+  const t = useTranslations("scenes.twoChargeForce");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.55,
+    maxHeight: MAX_HEIGHT,
+    minHeight: 200,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [q1, setQ1] = useState(1); // µC
+  const [q2, setQ2] = useState(1); // µC
+  const [r, setR] = useState(0.5); // m
 
-function SliderRow({
-  label,
-  value,
-  min,
-  max,
-  step,
-  unit,
-  onChange,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  unit: string;
-  onChange: (v: number) => void;
-}) {
+  const f2 = coulombForce({ q: q1 * 1e-6, x: 0, y: 0 }, { q: q2 * 1e-6, x: r, y: 0 });
+  const force = Math.abs(f2.x);
+  const sign = Math.sign(q1 * q2); // +1 repel, −1 attract, 0 none
+
+  // ---- Layout (shared by the drawing and the hit test) ----
+  const scale = tokens.scale;
+  const u = (n: number) => n * scale;
+  const objectScale = Math.min(2.6, Math.max(scale, height / MAX_HEIGHT));
+  const o = (n: number) => n * objectScale;
+  const padX = u(40);
+  const plotW = width - 2 * padX;
+  const axisY = height * 0.5;
+  const radius = (q: number) => o(10 + Math.min(6, Math.abs(q) * 2));
+  const r1 = radius(q1);
+  const r2 = radius(q2);
+  const sepPx = Math.max((r / R_MAX) * plotW * SPAN, r1 + r2 + u(6));
+  const x1 = width / 2 - sepPx / 2;
+  const x2 = width / 2 + sepPx / 2;
+  const rMax = o(16);
+  // Force on q₁ above the axis, force on q₂ below: they never cross.
+  const arrowGap = u(14);
+  const arrow1Y = axisY - rMax - arrowGap;
+  const arrow2Y = axisY + rMax + arrowGap;
+  // Names above the bracket, whose ticks stand over the charges.
+  const bracketY = arrow1Y - u(24);
+  const maxArrow = Math.min(o(110), plotW * 0.2);
+  const arrowLen = sign === 0 ? 0 : o(10) + (maxArrow - o(10)) * arrowShare(force);
+  // Repulsion pushes q₁ left and q₂ right; attraction the other way.
+  const dir1 = sign > 0 ? -1 : 1;
+  const dir2 = -dir1;
+
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
+    const reach = u(9);
+    if (Math.hypot(px - x1, py - axisY) <= r1 + reach) return "q1";
+    if (Math.hypot(px - x2, py - axisY) <= r2 + reach) return "q2";
+    const onArrow = (x0: number, dir: number, y: number) =>
+      arrowLen > 0 &&
+      Math.abs(py - y) <= reach &&
+      px >= Math.min(x0, x0 + dir * arrowLen) - reach &&
+      px <= Math.max(x0, x0 + dir * arrowLen) + reach;
+    if (onArrow(x1, dir1, arrow1Y) || onArrow(x2, dir2, arrow2Y)) return "force";
+    if (Math.abs(py - bracketY) <= reach && px >= x1 - reach && px <= x2 + reach) return "r";
+    return null;
+  });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const on = (key: string) => activeKey === key;
+
+    // Axis
+    ctx.strokeStyle = tokens.axes;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padX, axisY);
+    ctx.lineTo(width - padX, axisY);
+    ctx.stroke();
+
+    // Separation bracket
+    const rColor = on("r") ? tokens.cyan : tokens.textLabel;
+    ctx.strokeStyle = rColor;
+    ctx.lineWidth = on("r") ? u(2) : 1;
+    ctx.setLineDash([u(4), u(4)]);
+    ctx.beginPath();
+    ctx.moveTo(x1, bracketY);
+    ctx.lineTo(x2, bracketY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(x1, bracketY - u(6));
+    ctx.lineTo(x1, bracketY + u(6));
+    ctx.moveTo(x2, bracketY - u(6));
+    ctx.lineTo(x2, bracketY + u(6));
+    ctx.stroke();
+    drawLabel(ctx, "r", (x1 + x2) / 2, bracketY, {
+      bounds,
+      color: rColor,
+      font: tokens.fontLabel,
+      align: "center",
+      plate: tokens.bg1,
+      scale,
+    });
+
+    // Charges
+    drawCharge(ctx, tokens, x1, axisY, r1, q1, u(1.5));
+    drawCharge(ctx, tokens, x2, axisY, r2, q2, u(1.5));
+    if (on("q1")) drawFocusRing(ctx, x1, axisY, r1 + u(5), tokens.cyan, scale);
+    if (on("q2")) drawFocusRing(ctx, x2, axisY, r2 + u(5), tokens.cyan, scale);
+    drawLabel(ctx, "q₁", x1, bracketY - u(18), {
+      bounds,
+      color: tokens.textDim,
+      font: tokens.fontHudLarge,
+      align: "center",
+      scale,
+    });
+    drawLabel(ctx, "q₂", x2, bracketY - u(18), {
+      bounds,
+      color: tokens.textDim,
+      font: tokens.fontHudLarge,
+      align: "center",
+      scale,
+    });
+
+    // The force pair
+    if (arrowLen > 0) {
+      const width2 = on("force") ? u(3) : u(2);
+      drawArrow(ctx, x1, arrow1Y, x1 + dir1 * arrowLen, arrow1Y, tokens.amber, width2, u(9));
+      drawArrow(ctx, x2, arrow2Y, x2 + dir2 * arrowLen, arrow2Y, tokens.amber, width2, u(9));
+    }
+  }, [
+    tokens, width, height, activeKey, q1, q2, r, scale, padX, axisY, x1, x2, r1, r2,
+    arrow1Y, arrow2Y, bracketY, arrowLen, dir1, dir2,
+  ]);
+
+  const nature = sign > 0 ? t("repulsive") : sign < 0 ? t("attractive") : t("none");
+
   return (
-    <div className="flex items-center gap-3">
-      <label className="w-10 text-sm text-[var(--color-fg-3)]">{label}</label>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="flex-1 accent-[#6FB8C6]"
-      />
-      <span className="w-20 text-right text-sm font-mono text-[var(--color-fg-1)]">
-        {value.toFixed(2)} {unit}
-      </span>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: "|F|", value: formatSi(force, "N"), color: "var(--color-amber)", guideKey: "force" },
+              { label: t("nature"), value: nature, guideKey: "nature" },
+              { label: "|F|·r²", value: formatSi(force * r * r, "N·m²"), guideKey: "product" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label="q₁"
+            ariaLabel={t("q1")}
+            guideKey="q1"
+            value={q1}
+            min={-3}
+            max={3}
+            step={0.1}
+            onChange={setQ1}
+            display={`${q1.toFixed(1).replace("-", "−")} µC`}
+          />
+          <SceneSlider
+            label="q₂"
+            ariaLabel={t("q2")}
+            guideKey="q2"
+            value={q2}
+            min={-3}
+            max={3}
+            step={0.1}
+            onChange={setQ2}
+            display={`${q2.toFixed(1).replace("-", "−")} µC`}
+          />
+          <SceneSlider
+            label="r"
+            ariaLabel={t("r")}
+            guideKey="r"
+            value={r}
+            min={0.1}
+            max={R_MAX}
+            step={0.01}
+            onChange={setR}
+            display={`${r.toFixed(2)} m`}
+          />
+        </SceneControlGroup>
+      </div>
     </div>
   );
 }

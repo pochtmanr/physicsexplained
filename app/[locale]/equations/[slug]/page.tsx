@@ -15,6 +15,13 @@ import { JsonLd } from "@/components/seo/jsonld";
 import { getTranslations } from "next-intl/server";
 import { isProblemDifficulty } from "@/lib/content/difficulty";
 import { DifficultyChip } from "@/components/problems/difficulty-chip";
+import { getProblem, problemPath } from "@/lib/content/problems";
+
+/** A problem row from the database, linked under its branch (classical mechanics if unknown). */
+function problemPathById(id: string, topicSlug: string): string {
+  const problem = getProblem(id);
+  return problem ? problemPath(problem) : `/classical-mechanics/${topicSlug}/problems/${id}`;
+}
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -116,7 +123,7 @@ export default async function EquationPage({ params }: PageProps) {
               const stmt = p.problem_strings[0]?.statement ?? p.id;
               return (
                 <li key={p.id}>
-                  <Link href={`/${locale}/classical-mechanics/${p.primary_topic_slug}/problems/${p.id}`}
+                  <Link href={`/${locale}${problemPathById(p.id, p.primary_topic_slug)}`}
                         className="text-[var(--color-cyan)] hover:underline">
                     {isProblemDifficulty(p.difficulty) ? (
                       <DifficultyChip

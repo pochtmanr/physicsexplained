@@ -1002,6 +1002,99 @@ export const PROBLEMS: readonly Problem[] = [
     finalAnswerStepId: "Q_factor_ratio",
     solverPath: "lib/problems/classical-mechanics/damped-and-driven-oscillations/damped-and-driven-oscillations-exam-driven-amplitude-vs-frequency.ts",
   },
+  // ── Electromagnetism ──────────────────────────────────────────────────────
+
+  // coulombs-law (5)
+  {
+    id: "coulombs-law-easy-force-between-two-charges",
+    primaryTopicSlug: "coulombs-law",
+    relatedTopicSlugs: [],
+    difficulty: "easy",
+    equationSlugs: ["coulombs-law"],
+    inputs: { q_1: { value: 2, units: "µC" }, q_2: { value: -3, units: "µC" }, r: { value: 0.15, units: "m" }, k: { value: 8.99e9, units: "N·m²/C²" } },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "b" } },
+      { id: "F", varName: "F", canonicalExpr: "k * abs(q_1 * 1e-6 * q_2 * 1e-6) / r^2", units: "N",
+        inputDomain: { q_1: [0.5, 5], q_2: [-5, -0.5], r: [0.05, 1], k: [8.9e9, 9e9] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "F",
+    solverPath: "lib/problems/electromagnetism/coulombs-law/coulombs-law-easy-force-between-two-charges.ts",
+  },
+  {
+    id: "coulombs-law-medium-separation-from-force",
+    primaryTopicSlug: "coulombs-law",
+    relatedTopicSlugs: [],
+    difficulty: "medium",
+    equationSlugs: ["coulombs-law"],
+    inputs: { q: { value: 4, units: "µC" }, F: { value: 3.6, units: "N" }, k: { value: 8.99e9, units: "N·m²/C²" } },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "d" } },
+      { id: "kq2", varName: "kq^2", canonicalExpr: "k * (q * 1e-6)^2", units: "N·m²",
+        inputDomain: { q: [0.5, 10], k: [8.9e9, 9e9] }, toleranceRel: 1e-6 },
+      { id: "r", varName: "r", canonicalExpr: "sqrt(k * (q * 1e-6)^2 / F)", units: "m",
+        inputDomain: { q: [0.5, 10], F: [0.1, 20], k: [8.9e9, 9e9] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "r",
+    solverPath: "lib/problems/electromagnetism/coulombs-law/coulombs-law-medium-separation-from-force.ts",
+  },
+  {
+    id: "coulombs-law-hard-net-force-on-a-line",
+    primaryTopicSlug: "coulombs-law",
+    relatedTopicSlugs: [],
+    difficulty: "hard",
+    equationSlugs: ["coulombs-law", "coulomb-superposition"],
+    inputs: { q_1: { value: 3, units: "µC" }, q_2: { value: -2, units: "µC" }, q_3: { value: 1, units: "µC" }, d: { value: 0.4, units: "m" }, k: { value: 8.99e9, units: "N·m²/C²" } },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "a" } },
+      { id: "F_1", varName: "F_1", canonicalExpr: "k * q_1 * 1e-6 * q_3 * 1e-6 / (d / 2)^2", units: "N",
+        inputDomain: { q_1: [0.5, 5], q_3: [0.5, 5], d: [0.1, 1], k: [8.9e9, 9e9] }, toleranceRel: 1e-6 },
+      { id: "F_2", varName: "F_2", canonicalExpr: "k * abs(q_2 * 1e-6) * q_3 * 1e-6 / (d / 2)^2", units: "N",
+        inputDomain: { q_2: [-5, -0.5], q_3: [0.5, 5], d: [0.1, 1], k: [8.9e9, 9e9] }, toleranceRel: 1e-6 },
+      { id: "F_net", varName: "F_net", canonicalExpr: "k * (q_1 + abs(q_2)) * 1e-6 * q_3 * 1e-6 / (d / 2)^2", units: "N",
+        inputDomain: { q_1: [0.5, 5], q_2: [-5, -0.5], q_3: [0.5, 5], d: [0.1, 1], k: [8.9e9, 9e9] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "F_net",
+    solverPath: "lib/problems/electromagnetism/coulombs-law/coulombs-law-hard-net-force-on-a-line.ts",
+  },
+  {
+    id: "coulombs-law-challenge-where-the-force-vanishes",
+    primaryTopicSlug: "coulombs-law",
+    relatedTopicSlugs: [],
+    difficulty: "challenge",
+    equationSlugs: ["coulombs-law", "coulomb-superposition"],
+    inputs: { q_1: { value: 4, units: "µC" }, q_2: { value: 1, units: "µC" }, d: { value: 0.6, units: "m" } },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "c" } },
+      { id: "ratio", varName: "x/(d-x)", canonicalExpr: "sqrt(q_1 / q_2)", units: "",
+        inputDomain: { q_1: [0.5, 10], q_2: [0.5, 10] }, toleranceRel: 1e-6 },
+      { id: "x", varName: "x", canonicalExpr: "d * sqrt(q_1) / (sqrt(q_1) + sqrt(q_2))", units: "m",
+        inputDomain: { q_1: [0.5, 10], q_2: [0.5, 10], d: [0.1, 2] }, toleranceRel: 1e-6, answer: { kind: "formula" } },
+    ],
+    finalAnswerStepId: "x",
+    solverPath: "lib/problems/electromagnetism/coulombs-law/coulombs-law-challenge-where-the-force-vanishes.ts",
+  },
+  {
+    id: "coulombs-law-exam-three-charges-on-a-triangle",
+    primaryTopicSlug: "coulombs-law",
+    relatedTopicSlugs: [],
+    difficulty: "exam",
+    equationSlugs: ["coulombs-law", "coulomb-superposition"],
+    inputs: { q: { value: 2, units: "µC" }, a: { value: 0.2, units: "m" }, k: { value: 8.99e9, units: "N·m²/C²" } },
+    steps: [
+      { id: "approach", varName: "approach", canonicalExpr: "0", units: "", inputDomain: {}, toleranceRel: 1e-6,
+        answer: { kind: "choice", correct: "b" } },
+      { id: "F_pair", varName: "F_pair", canonicalExpr: "k * (q * 1e-6)^2 / a^2", units: "N",
+        inputDomain: { q: [0.5, 10], a: [0.05, 1], k: [8.9e9, 9e9] }, toleranceRel: 1e-6 },
+      { id: "F_net", varName: "F_net", canonicalExpr: "2 * k * (q * 1e-6)^2 / a^2 * cos(PI / 6)", units: "N",
+        inputDomain: { q: [0.5, 10], a: [0.05, 1], k: [8.9e9, 9e9] }, toleranceRel: 1e-6 },
+    ],
+    finalAnswerStepId: "F_net",
+    solverPath: "lib/problems/electromagnetism/coulombs-law/coulombs-law-exam-three-charges-on-a-triangle.ts",
+  },
 ];
 
 export function getProblem(id: string): Problem | undefined {
@@ -1018,4 +1111,18 @@ export function getProblemsForTopic(topicSlug: string): readonly Problem[] {
 
 export function getProblemsByEquation(equationSlug: string): readonly Problem[] {
   return PROBLEMS.filter((p) => p.equationSlugs.includes(equationSlug));
+}
+
+/**
+ * The branch a problem belongs to, read from its solver's folder
+ * (`lib/problems/<branch>/<topic>/<id>.ts`). Problem pages sit under it:
+ * `/<branch>/<topic>/problems/<id>`.
+ */
+export function problemBranch(problem: Problem): string {
+  return problem.solverPath.split("/")[2];
+}
+
+/** Path of a problem's page, without the locale. */
+export function problemPath(problem: Problem): string {
+  return `/${problemBranch(problem)}/${problem.primaryTopicSlug}/problems/${problem.id}`;
 }

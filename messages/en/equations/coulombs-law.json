@@ -1,0 +1,7 @@
+{
+  "name": "Coulomb's Law",
+  "whatItSolves": "Gives the size of the electric force between two point charges from the charges and the distance between them. Like charges repel and unlike charges attract, along the line joining them.",
+  "whenToUse": "Two small charged objects, or charges far enough apart that their sizes do not matter: charged spheres, ions, an electron and a nucleus. With several charges, apply it to each pair and add the forces as vectors.",
+  "whenNotTo": "Extended charge distributions such as a charged plate or rod, unless you integrate over them, and charges moving fast enough that magnetic forces matter. Inside a material, the force is weakened by the material's permittivity.",
+  "commonMistakes": "Leaving charges in microcoulombs or distances in centimetres while k is in SI units. Forgetting to square r. Adding the charges instead of multiplying them. Treating the sign of the result as part of the size rather than as the direction: attractive or repulsive."
+}
