@@ -41,7 +41,8 @@ function LevelMeter({ level }: { level: 1 | 2 | 3 }) {
   );
 }
 
-function DifficultyIcon({ difficulty }: { difficulty: ProblemDifficulty }) {
+/** The level's icon in `currentColor`: a bar meter for the three steps, a mark for the other two. */
+export function DifficultyIcon({ difficulty }: { difficulty: ProblemDifficulty }) {
   const level = METER_LEVEL[difficulty];
   if (level) return <LevelMeter level={level} />;
   const Icon = difficulty === "exam" ? GraduationCap : Flame;

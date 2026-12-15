@@ -30,6 +30,8 @@ import { ChartLineIcon as PChartLine } from "@phosphor-icons/react/dist/ssr/Char
 import { ChatCircleDotsIcon as PChatCircleDots } from "@phosphor-icons/react/dist/ssr/ChatCircleDots";
 import { CheckIcon as PCheck } from "@phosphor-icons/react/dist/ssr/Check";
 import { CheckCircleIcon as PCheckCircle } from "@phosphor-icons/react/dist/ssr/CheckCircle";
+import { CircleIcon as PCircle } from "@phosphor-icons/react/dist/ssr/Circle";
+import { CircleHalfIcon as PCircleHalf } from "@phosphor-icons/react/dist/ssr/CircleHalf";
 import { ClockIcon as PClock } from "@phosphor-icons/react/dist/ssr/Clock";
 import { CopyIcon as PCopy } from "@phosphor-icons/react/dist/ssr/Copy";
 import { CreditCardIcon as PCreditCard } from "@phosphor-icons/react/dist/ssr/CreditCard";
@@ -137,6 +139,8 @@ export const Bookmark = /*#__PURE__*/ make(PBookmarkSimple, "Bookmark");
 export const CalendarDays = /*#__PURE__*/ make(PCalendarDots, "CalendarDays");
 export const ChartSpline = /*#__PURE__*/ make(PChartLine, "ChartSpline");
 export const Check = /*#__PURE__*/ make(PCheck, "Check");
+export const Circle = /*#__PURE__*/ make(PCircle, "Circle");
+export const CircleHalf = /*#__PURE__*/ make(PCircleHalf, "CircleHalf");
 export const CheckCircle2 = /*#__PURE__*/ make(PCheckCircle, "CheckCircle2");
 export const ChevronDown = /*#__PURE__*/ make(PCaretDown, "ChevronDown");
 export const ChevronRight = /*#__PURE__*/ make(PCaretRight, "ChevronRight");

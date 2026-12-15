@@ -2,14 +2,15 @@
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { clsx } from "clsx";
-import { ArrowRight, BookOpen, Check, Search, X } from "@/components/ui/icons";
+import { ArrowRight, BookOpen, Check, CheckCircle2, Circle, CircleHalf, LayoutDashboard, X, type AppIcon } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { chipClass, chipCountClass } from "@/components/layout/chip-bar";
-import { DifficultyChip } from "@/components/problems/difficulty-chip";
+import { chipClass, chipCountClass, chipIconClass } from "@/components/layout/chip-bar";
+import { DifficultyChip, DifficultyIcon } from "@/components/problems/difficulty-chip";
 import { SaveButton } from "@/components/saved/save-button";
 import surface from "@/components/sections/surface.module.css";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { SearchField } from "@/components/ui/search-field";
 import { hasSessionCookie } from "@/lib/auth/session-cookie";
 import { DIFFICULTY_COLOR, DIFFICULTY_ORDER } from "@/lib/content/difficulty";
 import type { ProblemDifficulty } from "@/lib/content/types";
@@ -33,6 +34,13 @@ type StatusFilter = "all" | Status;
 
 const STATUS_FILTERS: readonly StatusFilter[] = ["all", "todo", "progress", "solved"];
 
+/** Icon and colour of each progress chip. */
+const STATUS_LOOK: Record<Status, { icon: AppIcon; color: string }> = {
+  todo: { icon: Circle, color: "var(--color-fg-2)" },
+  progress: { icon: CircleHalf, color: "var(--color-cyan)" },
+  solved: { icon: CheckCircle2, color: "var(--color-mint)" },
+};
+
 /** The difficulty colour as `--chip`, for the chip, the card's edge and its dots. */
 const chipVar = (d: ProblemDifficulty) => ({ "--chip": `var(${DIFFICULTY_COLOR[d]})` }) as CSSProperties;
 
@@ -47,6 +55,7 @@ const METER_TRACK = "overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--co
 export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
   const t = useTranslations("dashboard.train");
   const tDifficulty = useTranslations("common.problems.difficulty");
+  const tSearch = useTranslations("common.search");
   const [filter, setFilter] = useState<Filter>("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [query, setQuery] = useState("");
@@ -125,21 +134,14 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
 
       <div className={clsx(surface.tray, "flex flex-col gap-2 p-2 md:p-3")}>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <label className="relative flex min-w-0 flex-1 basis-56 items-center">
-            <span className="sr-only">{t("searchLabel")}</span>
-            <Search
-              size={14}
-              aria-hidden="true"
-              className="pointer-events-none absolute start-3 text-[var(--color-fg-3)]"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("searchPlaceholder")}
-              className="h-9 w-full rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] ps-9 pe-3 text-sm text-[var(--color-fg-0)] outline-none transition-colors placeholder:text-[var(--color-fg-3)] focus-visible:border-[var(--color-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/40 [&::-webkit-search-cancel-button]:hidden"
-            />
-          </label>
+          <SearchField
+            label={t("searchLabel")}
+            clearLabel={tSearch("clearLabel")}
+            placeholder={t("searchPlaceholder")}
+            value={query}
+            onValueChange={setQuery}
+            className="flex-1 basis-56"
+          />
           {hasProgress ? (
             <div className="flex items-center gap-2 ps-1">
               <div
@@ -163,8 +165,8 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
         </div>
 
         {/* One row of chips that scrolls sideways on narrow screens, fading at both ends. */}
-        <div className="-mx-2 flex snap-x scroll-px-2 items-center gap-1 overflow-x-auto px-2 py-0.5 [mask-image:linear-gradient(to_right,transparent,#000_0.5rem,#000_calc(100%-1.5rem),transparent)] [scrollbar-width:none] md:-mx-3 md:scroll-px-3 md:px-3 [&::-webkit-scrollbar]:hidden">
-          <div role="group" aria-label={t("filterLabel")} className="flex shrink-0 items-center gap-1">
+        <div className="-mx-2 flex snap-x scroll-px-2 items-center gap-1 overflow-x-auto px-2 py-1 [mask-image:linear-gradient(to_right,transparent,#000_0.5rem,#000_calc(100%-1.5rem),transparent)] [scrollbar-width:none] md:-mx-3 md:scroll-px-3 md:px-3 [&::-webkit-scrollbar]:hidden">
+          <div role="group" aria-label={t("filterLabel")} className="flex shrink-0 items-center gap-1.5">
             {(["all", ...DIFFICULTY_ORDER] as Filter[]).map((d) => (
               <button
                 key={d}
@@ -172,13 +174,13 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
                 aria-pressed={filter === d}
                 onClick={() => setFilter(d)}
                 style={d === "all" ? undefined : chipVar(d)}
-                className={clsx(chipClass(filter === d), "snap-start gap-1.5 px-3")}
+                className={clsx(chipClass(filter === d, { solid: true }), "snap-start")}
               >
-                {d === "all" ? null : (
-                  <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[var(--chip)]" />
-                )}
+                <span aria-hidden="true" className={chipIconClass(filter === d)}>
+                  {d === "all" ? <LayoutDashboard size={13} /> : <DifficultyIcon difficulty={d} />}
+                </span>
                 {d === "all" ? t("all") : tDifficulty(d)}
-                <span className={chipCountClass(filter === d)}>
+                <span className={chipCountClass(filter === d, { solid: true })}>
                   {d === "all" ? total : all.filter((p) => p.difficulty === d).length}
                 </span>
               </button>
@@ -187,21 +189,27 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
           {hasProgress ? (
             <>
               <span aria-hidden="true" className="mx-1.5 h-5 w-px shrink-0 bg-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)]" />
-              <div role="group" aria-label={t("statusLabel")} className="flex shrink-0 items-center gap-1">
-                {STATUS_FILTERS.filter((s) => s !== "all").map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    aria-pressed={statusFilter === s}
-                    onClick={() => setStatusFilter((v) => (v === s ? "all" : s))}
-                    className={clsx(chipClass(statusFilter === s), "snap-start px-3")}
-                  >
-                    {t(`status.${s}`)}
-                    <span className={chipCountClass(statusFilter === s)}>
-                      {all.filter((p) => statusOf(p) === s).length}
-                    </span>
-                  </button>
-                ))}
+              <div role="group" aria-label={t("statusLabel")} className="flex shrink-0 items-center gap-1.5">
+                {(STATUS_FILTERS.filter((s) => s !== "all") as Status[]).map((s) => {
+                  const { icon: Icon, color } = STATUS_LOOK[s];
+                  const on = statusFilter === s;
+                  return (
+                    <button
+                      key={s}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setStatusFilter((v) => (v === s ? "all" : s))}
+                      style={{ "--chip": color } as CSSProperties}
+                      className={clsx(chipClass(on, { solid: true }), "snap-start")}
+                    >
+                      <Icon size={13} aria-hidden="true" className={chipIconClass(on)} />
+                      {t(`status.${s}`)}
+                      <span className={chipCountClass(on, { solid: true })}>
+                        {all.filter((p) => statusOf(p) === s).length}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </>
           ) : null}
@@ -230,11 +238,12 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
               aria-labelledby={`train-${group.topicSlug}`}
               className={clsx(surface.tray, "p-1.5 md:p-3")}
             >
-              <div className="flex items-center justify-between gap-3 px-2 pb-2 pt-1 md:gap-4 md:pb-2.5">
-                <h3 id={`train-${group.topicSlug}`} className="m-0 min-w-0 flex-1 text-base text-[var(--color-fg-0)] md:text-lg">
+              {/* Below sm the title takes its own row; progress and the read link share the next. */}
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-2 pb-2 pt-1 md:gap-x-4 md:pb-2.5">
+                <h3 id={`train-${group.topicSlug}`} className="m-0 min-w-0 basis-full text-base text-balance text-[var(--color-fg-0)] sm:basis-0 sm:flex-1 md:text-lg">
                   {group.topicTitle}
                 </h3>
-                <div className="flex shrink-0 items-center gap-3">
+                <div className="flex shrink-0 items-center gap-3 max-sm:w-full max-sm:justify-between">
                   {hasProgress ? (
                     <span className="flex items-center gap-2">
                       <span aria-hidden="true" className={clsx(METER_TRACK, "h-1 w-14")}>
@@ -254,7 +263,7 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
                     className={buttonVariants({
                       variant: "secondary",
                       size: "sm",
-                      className: "nav-link max-md:w-8 max-md:px-0",
+                      className: "nav-link ms-auto max-md:w-8 max-md:px-0",
                     })}
                   >
                     <BookOpen size={13} aria-hidden="true" />
