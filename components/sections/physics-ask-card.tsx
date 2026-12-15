@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import styles from "./physics-ask-card.module.css";
 
 type Variant = "default" | "inverted" | "accent";
-type Tone = "ask" | "play";
+type Tone = "ask" | "play" | "train";
 
 interface PhysicsAskCardProps {
   href: string;
@@ -19,6 +19,8 @@ interface PhysicsAskCardProps {
   background: ReactNode;
   /** When true, the body text gets a translucent backdrop so an underlying image can show through unfiltered. */
   imageBleed?: boolean;
+  /** A button-styled label under the copy. Not a link of its own: the whole card is the link. */
+  cta?: ReactNode;
   className?: string;
 }
 
@@ -32,6 +34,7 @@ export function PhysicsAskCard({
   tone = "ask",
   background,
   imageBleed = false,
+  cta,
   className,
 }: PhysicsAskCardProps) {
   const variantClass =
@@ -41,7 +44,8 @@ export function PhysicsAskCard({
         ? styles.accent
         : "";
 
-  const toneClass = tone === "play" ? styles.tonePlay : styles.toneAsk;
+  const toneClass =
+    tone === "play" ? styles.tonePlay : tone === "train" ? styles.toneTrain : styles.toneAsk;
 
   return (
     <Link
@@ -68,6 +72,7 @@ export function PhysicsAskCard({
         <div className={imageBleed ? styles.copyBlock : undefined}>
           <h3 className={styles.title}>{title}</h3>
           <p className={styles.copy}>{body}</p>
+          {cta ? <div className={styles.cta}>{cta}</div> : null}
         </div>
       </div>
     </Link>

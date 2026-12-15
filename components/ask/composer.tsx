@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Paperclip, X, FileText } from "lucide-react";
+import { Paperclip, X, FileText } from "@/components/ui/icons";
 import clsx from "clsx";
 import { Button } from "@/components/ui/button";
 
@@ -84,7 +84,7 @@ export function Composer({
               />
             ) : (
               <div className="flex h-12 w-12 items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)]">
-                <FileText size={20} strokeWidth={1.5} className="text-[var(--color-cyan-dim)]" aria-hidden="true" />
+                <FileText size={20} className="text-[var(--color-cyan-dim)]" aria-hidden="true" />
               </div>
             )}
             <Button
@@ -94,14 +94,14 @@ export function Composer({
               aria-label="Remove attachment"
               className="absolute -top-1.5 -end-1.5 !h-5 !w-5 bg-[var(--color-surface-1)]"
             >
-              <X size={10} strokeWidth={2.5} aria-hidden="true" />
+              <X size={10} aria-hidden="true" />
             </Button>
           </div>
           <div className="min-w-0 flex-1">
             <div className="truncate text-xs text-[var(--color-fg-1)]">
               {attachment.file.name}
             </div>
-            <div className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
+            <div className="mt-0.5 ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
               {attachment.kind === "pdf" ? "PDF · " : "Image · "}
               Preview only · backend wiring pending
             </div>
@@ -138,10 +138,10 @@ export function Composer({
           aria-label="Attach image or PDF"
           className="shrink-0"
         >
-          <Paperclip size={15} strokeWidth={1.75} aria-hidden="true" />
+          <Paperclip size={15} aria-hidden="true" />
         </Button>
 
-        <span className="hidden min-w-0 truncate font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)] md:inline-block [@media(max-height:480px)]:!hidden">
+        <span className="hidden min-w-0 truncate ui-eyebrow text-[10px] text-[var(--color-fg-3)] md:inline-block [@media(max-height:480px)]:!hidden">
           Enter to send · Shift+Enter newline
         </span>
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { clsx } from "clsx";
-import { Bookmark, Check, Ellipsis, Share } from "lucide-react";
+import { Bookmark, Check, Ellipsis, Share } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { useSaveToggle } from "@/components/saved/use-save-toggle";
 import { useShare } from "@/components/saved/use-share";
@@ -100,9 +100,9 @@ export function FigureMoreMenu({ saveKey, anchor, title, className }: FigureMore
         className={clsx(ICON_CHIP, ICON_CHIP_SIZE, open || copied ? ICON_CHIP_ON : ICON_CHIP_OFF)}
       >
         {copied ? (
-          <Check size={14} strokeWidth={1.8} aria-hidden="true" />
+          <Check size={14} aria-hidden="true" />
         ) : (
-          <Ellipsis size={14} strokeWidth={1.8} aria-hidden="true" />
+          <Ellipsis size={14} aria-hidden="true" />
         )}
         {save.saved ? (
           <span
@@ -119,20 +119,20 @@ export function FigureMoreMenu({ saveKey, anchor, title, className }: FigureMore
           role="menu"
           aria-label={tShare("more")}
           onKeyDown={onMenuKey}
-          className="popup-panel-enter absolute end-0 top-full z-20 mt-1.5 min-w-[12rem] rounded-[14px] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] p-1 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.55)]"
+          className="popup-panel-enter absolute end-0 top-full z-20 mt-1.5 min-w-[12rem] rounded-[14px] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] p-1 shadow-[var(--shadow-raised)]"
         >
           <button type="button" role="menuitem" onClick={() => choose(save.toggle)} className={ROW}>
             <Bookmark
               size={16}
-              strokeWidth={1.6}
               aria-hidden="true"
-              fill={save.saved ? "currentColor" : "none"}
+              filled={save.saved}
+              swap={!save.saved}
               className="shrink-0 text-[var(--color-cyan)]"
             />
             {save.saved ? tSave("remove") : tSave("save")}
           </button>
           <button type="button" role="menuitem" onClick={() => choose(share)} className={ROW}>
-            <Share size={16} strokeWidth={1.6} aria-hidden="true" className="shrink-0 text-[var(--color-cyan)]" />
+            <Share size={16} aria-hidden="true" className="shrink-0 text-[var(--color-cyan)]" />
             {tShare("share")}
           </button>
         </div>

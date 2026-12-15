@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { useInView } from "motion/react";
+import { useInViewport } from "@/lib/hooks/use-in-viewport";
 import styles from "./branch-figure.module.css";
 import {
   FIT_BOX,
@@ -30,7 +30,7 @@ export function BranchFigureMotion({ kind, className, children }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   /** Kept in a ref so scrolling away and back resumes instead of restarting. */
   const elapsed = useRef(1.6);
-  const visible = useInView(ref, { margin: "120px" });
+  const visible = useInViewport(ref, "120px");
 
   useEffect(() => {
     const host = ref.current;

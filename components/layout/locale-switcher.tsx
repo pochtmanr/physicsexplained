@@ -1,6 +1,6 @@
 "use client";
 
-import { Languages } from "lucide-react";
+import { Languages } from "@/components/ui/icons";
 import { useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { locales, type Locale } from "@/i18n/config";
@@ -68,7 +68,7 @@ export function LocaleSwitcher({
         <span>{label.code}</span>
       ) : (
         <>
-          <Languages aria-hidden="true" size={14} strokeWidth={1.5} />
+          <Languages aria-hidden="true" size={14} />
           <span>{label.name}</span>
         </>
       )}

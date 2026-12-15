@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import clsx from "clsx";
-import { ArrowRight, Check, Clock, AlertTriangle } from "lucide-react";
+import { ArrowRight, Check, Clock, AlertTriangle } from "@/components/ui/icons";
 import { useFormatter, useTranslations } from "next-intl";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
@@ -204,7 +204,7 @@ function Row({ label, value, mono, last }: { label: string; value: string; mono?
         !last && "border-b border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)]",
       )}
     >
-      <dt className="shrink-0 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">{label}</dt>
+      <dt className="shrink-0 ui-eyebrow text-xs text-[var(--color-fg-3)]">{label}</dt>
       <dd
         className={clsx(
           "min-w-0 truncate text-end",

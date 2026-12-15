@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { Receipt } from "lucide-react";
+import { Receipt } from "@/components/ui/icons";
 import { useFormatter, useTranslations } from "next-intl";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { EmptyState } from "@/components/dashboard/dash-page";
@@ -23,7 +23,7 @@ const STATE_TONE: Record<string, BadgeTone> = {
 };
 
 const COLUMNS = "grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 sm:grid-cols-[8rem_1fr_6rem_7rem]";
-const HEAD = "font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)]";
+const HEAD = "ui-eyebrow text-[11px] text-[var(--color-fg-3)]";
 
 /** The reader's payments, newest first: date, plan, amount, state. */
 export function OrderHistory({ orders }: { orders: Order[] }) {
@@ -33,7 +33,7 @@ export function OrderHistory({ orders }: { orders: Order[] }) {
   if (orders.length === 0) {
     return (
       <div className={surface.tray}>
-        <EmptyState icon={<Receipt size={18} strokeWidth={1.6} />} title={t("empty")} text={t("emptyText")} />
+        <EmptyState icon={<Receipt size={18} />} title={t("empty")} text={t("emptyText")} />
       </div>
     );
   }

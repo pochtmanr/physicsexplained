@@ -5,6 +5,8 @@ import type { Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import { resolveTopics } from "@/lib/content/branches";
 import type { ExhibitFormula } from "@/lib/content/physicist-exhibits";
+// Only pages that show maths load KaTeX's stylesheet.
+import "katex/dist/katex.min.css";
 
 /** A formula with its meaning in words and the topic that derives it. */
 export function FormulaCard({

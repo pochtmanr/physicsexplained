@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { locales } from "@/i18n/config";
+import { SceneMessages } from "@/components/i18n/scene-messages";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -22,7 +23,7 @@ export default async function PlayLayout({
       className="relative w-full bg-[var(--color-bg-0)]"
       style={{ height: "calc(100dvh - var(--nav-h))" }}
     >
-      {children}
+      <SceneMessages>{children}</SceneMessages>
     </div>
   );
 }

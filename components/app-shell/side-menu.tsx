@@ -2,7 +2,7 @@
 
 import { useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent } from "react";
 import { clsx } from "clsx";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import surface from "@/components/sections/surface.module.css";
@@ -114,7 +114,7 @@ export function SideMenu({
         >
           <span className={styles.inner}>
             <span className={styles.iconCell}>
-              <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
+              <Icon size={16} aria-hidden="true" swap />
             </span>
             <span className={styles.label}>{label}</span>
             {count ? <span className={styles.badge}>{count}</span> : null}
@@ -151,9 +151,9 @@ export function SideMenu({
             {...tipProps(toggleLabel)}
           >
             {open ? (
-              <PanelLeftClose size={18} strokeWidth={1.6} aria-hidden="true" />
+              <PanelLeftClose size={18} aria-hidden="true" />
             ) : (
-              <PanelLeftOpen size={18} strokeWidth={1.6} aria-hidden="true" />
+              <PanelLeftOpen size={18} aria-hidden="true" />
             )}
           </button>
         </div>

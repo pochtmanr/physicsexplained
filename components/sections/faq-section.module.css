@@ -1,0 +1,96 @@
+.item {
+  overflow: hidden;
+}
+
+.summary {
+  display: flex;
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover .question,
+.item[open] .question {
+  color: var(--color-cyan);
+}
+
+.question {
+  font-size: 1rem;
+  color: var(--color-fg-0);
+  transition: color 200ms ease-out;
+}
+
+@media (min-width: 768px) {
+  .question {
+    font-size: 1.125rem;
+  }
+}
+
+/* A plus that turns into a minus. */
+.icon {
+  position: relative;
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1.5px;
+  translate: 0 -50%;
+  background: var(--color-fg-2);
+  transition: transform 200ms ease-out;
+}
+
+.icon::after {
+  transform: rotate(90deg);
+}
+
+.item[open] .icon::after {
+  transform: rotate(0deg);
+}
+
+.answer {
+  padding: 0 1.25rem 1.25rem;
+  font-size: 0.875rem;
+  color: var(--color-fg-1);
+  max-width: 70ch;
+}
+
+@media (min-width: 768px) {
+  .answer {
+    font-size: 1rem;
+  }
+}
+
+.link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-cyan-dim);
+}
+
+.link:hover {
+  color: var(--color-cyan);
+}
+
+.arrow {
+  display: inline-block;
+}
+
+:global([dir="rtl"]) .arrow {
+  transform: scaleX(-1);
+}

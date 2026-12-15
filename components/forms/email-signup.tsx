@@ -36,7 +36,7 @@ export function EmailSignup({ branchSlug, className }: EmailSignupProps) {
 
   return (
     <div className={clsx("max-w-md", className)}>
-      <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+      <div className="ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
         {t("eyebrow")}
       </div>
       <p className="mt-3 text-sm text-[var(--color-fg-1)]">{t("body")}</p>
@@ -69,7 +69,7 @@ export function EmailSignup({ branchSlug, className }: EmailSignupProps) {
         <div
           role="status"
           className={clsx(
-            "mt-4 font-mono text-xs uppercase tracking-wider",
+            "mt-4 ui-eyebrow text-xs ",
             state.ok ? "text-[var(--color-mint)]" : "text-[var(--color-magenta)]",
           )}
         >

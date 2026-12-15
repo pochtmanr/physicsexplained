@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { BookOpen, ChartSpline, Globe, Search } from "@/components/ui/icons";
 
 export interface ProgressStep {
   id: string;
@@ -73,7 +74,7 @@ export function ThinkingChip({ startedAt, label = "Thinking" }: { startedAt: num
   useTick(true, 500);
   const elapsed = Date.now() - startedAt;
   return (
-    <div className="my-3 inline-flex h-8 items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-cyan)_35%,transparent)] bg-[color-mix(in_srgb,var(--color-cyan)_8%,transparent)] px-3.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+    <div className="my-3 inline-flex h-8 items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-cyan)_35%,transparent)] bg-[color-mix(in_srgb,var(--color-cyan)_8%,transparent)] px-3.5 ui-label text-[12px] text-[var(--color-cyan-dim)]">
       <span>{label}</span>
       <span className="inline-flex gap-0.5">
         <span className="w-1 h-1 rounded-full bg-[var(--color-cyan-dim)] animate-pulse [animation-delay:-0.3s]" />
@@ -142,13 +143,13 @@ function ProgressRow({ step }: { step: ProgressStep }) {
               key={i}
               className="flex items-center gap-2 text-[13px] leading-5 text-[var(--color-fg-2)]"
             >
-              <MagnifierIcon />
+              <Search size={12} className="shrink-0 text-[var(--color-fg-3)]" />
               <span className="truncate">{it}</span>
             </li>
           ))}
           {step.preview && !subItems.includes(step.preview) && (
             <li className="flex items-center gap-2 text-[13px] leading-5 text-[var(--color-fg-3)]">
-              <MagnifierIcon />
+              <Search size={12} className="shrink-0 text-[var(--color-fg-3)]" />
               <span className="truncate italic">{step.preview}</span>
             </li>
           )}
@@ -206,28 +207,28 @@ function StepIcon({ name, status }: { name: string; status: ProgressStep["status
   if (name === "webSearch" || name === "fetchUrl") {
     return (
       <span className={cls} aria-hidden>
-        <GlobeIcon />
+        <Globe size={16} />
       </span>
     );
   }
   if (name === "searchSiteContent" || name === "searchGlossary" || name === "searchScenes") {
     return (
       <span className={cls} aria-hidden>
-        <SearchIcon />
+        <Search size={14} />
       </span>
     );
   }
   if (name === "getContentEntry" || name === "listGlossaryByCategory") {
     return (
       <span className={cls} aria-hidden>
-        <BookIcon />
+        <BookOpen size={16} />
       </span>
     );
   }
   if (name === "showScene" || name === "plotFunction" || name === "plotParametric") {
     return (
       <span className={cls} aria-hidden>
-        <ChartIcon />
+        <ChartSpline size={16} />
       </span>
     );
   }
@@ -238,48 +239,6 @@ function StepIcon({ name, status }: { name: string; status: ProgressStep["status
   );
 }
 
-function GlobeIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18" />
-      <path d="M12 3a14 14 0 0 1 0 18" />
-      <path d="M12 3a14 14 0 0 0 0 18" />
-    </svg>
-  );
-}
-function SearchIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.5-3.5" />
-    </svg>
-  );
-}
-function MagnifierIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--color-fg-3)] shrink-0">
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.5-3.5" />
-    </svg>
-  );
-}
-function BookIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 19.5V4.5A1.5 1.5 0 0 1 5.5 3H20v18H5.5A1.5 1.5 0 0 1 4 19.5Z" />
-      <path d="M4 17.5h16" />
-    </svg>
-  );
-}
-function ChartIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 3v18h18" />
-      <path d="M7 14l4-4 3 3 5-7" />
-    </svg>
-  );
-}
 function DotIcon() {
   return (
     <svg width="10" height="10" viewBox="0 0 10 10">

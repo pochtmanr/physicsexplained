@@ -39,7 +39,7 @@ export function InlineScene({
           <div className="mt-2 text-end">
             <Link
               href={`/${locale}/${meta.topicSlug}`}
-              className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)] transition-colors duration-[var(--duration-fast)] hover:bg-[color-mix(in_srgb,var(--color-fg-4)_45%,transparent)] hover:text-[var(--color-fg-0)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 ui-label text-xs text-[var(--color-cyan-dim)] transition-colors duration-[var(--duration-fast)] hover:bg-[color-mix(in_srgb,var(--color-fg-4)_45%,transparent)] hover:text-[var(--color-fg-0)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
             >
               View in essay <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
             </Link>

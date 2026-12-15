@@ -74,7 +74,7 @@ export default async function PlayIndex({
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                            <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-magenta)]">
+                            <span className="ui-eyebrow text-xs text-[var(--color-magenta)]">
                               {slug}
                             </span>
                             {meta.beta ? (

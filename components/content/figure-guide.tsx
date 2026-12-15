@@ -2,7 +2,7 @@ import Link from "next/link";
 import katex from "katex";
 import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/icons";
 import type { Block } from "@/lib/content/blocks";
 import type { FigureGuide as Guide, FigureGuideItem } from "@/lib/content/figure-guides";
 import { getContentEntry } from "@/lib/content/fetch";
@@ -15,6 +15,8 @@ import { defaultLocale } from "@/i18n/config";
 import { ContentInline } from "@/components/content/content-inline";
 import { DifficultyChip } from "@/components/problems/difficulty-chip";
 import { FigureGuideItem as LinkedItem } from "@/components/content/figure-guide-item";
+// Only pages that show maths load KaTeX's stylesheet.
+import "katex/dist/katex.min.css";
 
 export interface FigureGuideProps {
   guide: Guide;
@@ -84,7 +86,6 @@ function RowLink({
       <ArrowUpRight
         aria-hidden="true"
         size={14}
-        strokeWidth={1.6}
         className="shrink-0 translate-y-0.5 text-[var(--color-fg-2)] transition-colors group-hover:text-[var(--color-cyan)] group-focus-visible:text-[var(--color-cyan)] rtl:-scale-x-100"
       />
     </Link>
@@ -343,7 +344,7 @@ export async function FigureGuide({ guide, prose }: FigureGuideProps) {
 function ReferenceGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h4 className="font-mono text-[length:var(--figure-fs-10,10px)] uppercase tracking-wider text-[var(--color-fg-2)]">
+      <h4 className="ui-eyebrow text-[length:var(--figure-fs-10,10px)] text-[var(--color-fg-2)]">
         {title}
       </h4>
       <div className="mt-1">{children}</div>

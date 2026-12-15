@@ -16,16 +16,24 @@
     "content:backfill-sameas": "tsx --conditions=react-server scripts/content/backfill-sameas.ts",
     "content:translate": "tsx --conditions=react-server scripts/content/translate.ts",
     "ask:sync-scenes": "tsx --conditions=react-server scripts/ask/generate-scene-catalog.ts",
+    "ask:eval": "tsx --conditions=react-server scripts/ask/eval/run.ts",
     "seo:codemod": "tsx scripts/seo/apply-codemod.ts",
     "seo:check": "tsx scripts/seo/check-uniqueness.ts",
     "seo:indexnow": "tsx scripts/seo/indexnow.ts"
   },
+  "browserslist": [
+    "chrome 111",
+    "edge 111",
+    "firefox 111",
+    "safari 16.4"
+  ],
   "dependencies": {
     "@anthropic-ai/sdk": "^0.90.0",
     "@chenglou/pretext": "0.0.5",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^15.5.15",
+    "@phosphor-icons/react": "2.1.10",
     "@react-three/fiber": "9.7.0",
     "@supabase/ssr": "^0.10.2",
     "@supabase/supabase-js": "^2.103.0",
@@ -34,7 +42,6 @@
     "clsx": "^2.1.1",
     "jsxgraph": "^1.12.2",
     "katex": "^0.16.45",
-    "lucide-react": "^1.8.0",
     "mathjs": "^15.2.0",
     "motion": "^12.38.0",
     "next": "^15.5.15",

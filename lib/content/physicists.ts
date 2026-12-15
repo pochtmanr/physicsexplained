@@ -1,5 +1,5 @@
 import type { Physicist } from "./types";
-import { storageUrl } from "../supabase";
+import { storageUrl } from "../storage-url";
 
 /**
  * Structural metadata for every physicist referenced across the site.

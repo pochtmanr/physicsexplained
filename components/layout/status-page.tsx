@@ -47,7 +47,7 @@ export function StatusPage({
             {code}
           </span>
           <div className="relative max-w-[44rem]">
-            <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-magenta)]">
+            <div className="ui-eyebrow text-xs text-[var(--color-magenta)]">
               {eyebrow}
             </div>
             <h1 className="mt-4 text-3xl leading-[1.08] tracking-tight text-[var(--color-fg-0)] break-words md:text-5xl xl:text-6xl">
@@ -64,7 +64,7 @@ export function StatusPage({
               </div>
             ) : null}
             {footnote ? (
-              <p className="mt-6 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
+              <p className="mt-6 ui-eyebrow text-xs text-[var(--color-fg-3)]">
                 {footnote}
               </p>
             ) : null}

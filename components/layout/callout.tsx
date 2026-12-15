@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { Info, Lightbulb, NotebookPen, Sigma, TriangleAlert, type LucideIcon } from "lucide-react";
+import { Info, Lightbulb, NotebookPen, Sigma, TriangleAlert, type AppIcon } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import surface from "@/components/sections/surface.module.css";
@@ -14,7 +14,7 @@ export interface CalloutProps {
 }
 
 /** Icon and its colour per variant. Only a warning colours its label too. */
-const VARIANTS: Record<CalloutVariant, { icon: LucideIcon; tone: string }> = {
+const VARIANTS: Record<CalloutVariant, { icon: AppIcon; tone: string }> = {
   intuition: { icon: Lightbulb, tone: "text-[var(--color-amber)]" },
   math: { icon: Sigma, tone: "text-[var(--color-cyan-dim)]" },
   warning: { icon: TriangleAlert, tone: "text-[var(--color-magenta)]" },
@@ -34,7 +34,7 @@ export function Callout({ variant, children, className }: CalloutProps) {
   return (
     <aside className={clsx(surface.card, "my-8 px-4 py-4 md:px-5", className)}>
       <div className="mb-2 flex items-center gap-2.5">
-        <Icon size={20} strokeWidth={1.5} aria-hidden="true" className={clsx("shrink-0", tone)} />
+        <Icon size={20} aria-hidden="true" className={clsx("shrink-0", tone)} />
         <span
           className={clsx(
             "text-base leading-snug font-semibold",

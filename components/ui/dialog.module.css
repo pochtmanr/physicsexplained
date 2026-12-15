@@ -27,7 +27,7 @@
   border: 1px solid color-mix(in srgb, var(--color-fg-4) 60%, transparent);
   border-radius: var(--radius-shell);
   background: var(--color-surface-1);
-  box-shadow: 0 40px 90px -40px rgb(0 0 0 / 0.6);
+  box-shadow: var(--shadow-modal);
   outline: none;
   animation: rise var(--duration-base) var(--ease-emphasized);
 }

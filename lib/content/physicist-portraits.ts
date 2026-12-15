@@ -1,4 +1,4 @@
-import { storageUrl } from "../supabase";
+import { storageUrl } from "../storage-url";
 import { ORIGINAL_PORTRAITS } from "./physicist-originals";
 import data from "./physicist-portraits.json";
 

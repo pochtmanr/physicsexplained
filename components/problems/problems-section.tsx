@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { Reveal } from "@/components/layout/reveal";
 import { SECTION_TAG } from "@/components/sections/section-shell";
@@ -31,10 +31,10 @@ export async function ProblemsSection({ topicSlug, branchSlug, locale }: Props) 
         </h2>
         <Link
           href={`/${locale}/train`}
-          className="nav-link inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-2)] outline-none transition-colors hover:text-[var(--color-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+          className="nav-link inline-flex items-center gap-1.5 ui-label text-[12px] text-[var(--color-fg-2)] outline-none transition-colors hover:text-[var(--color-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
         >
           {t("allTrainings")}
-          <ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" className="rtl:-scale-x-100" />
+          <ArrowRight size={12} aria-hidden="true" className="rtl:-scale-x-100" />
         </Link>
       </div>
       <div className={clsx(surface.tray, "p-1.5 sm:p-2 md:p-3")}>
@@ -68,14 +68,14 @@ export async function ProblemsSection({ topicSlug, branchSlug, locale }: Props) 
                       aria-hidden="true"
                       className="col-start-3 row-start-1 inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] text-[var(--color-fg-2)] transition-[transform,color,border-color] duration-[var(--duration-fast)] ease-[var(--ease-standard)] group-hover:-rotate-45 group-hover:border-[var(--color-cyan)] group-hover:text-[var(--color-cyan)] group-focus-visible:-rotate-45 group-focus-visible:border-[var(--color-cyan)] group-focus-visible:text-[var(--color-cyan)] motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:rotate-45 rtl:group-focus-visible:rotate-45 max-sm:size-6"
                     >
-                      <ArrowRight size={14} strokeWidth={1.6} />
+                      <ArrowRight size={14} />
                     </span>
                   </div>
                   <div className="col-start-2 row-start-1 min-w-0 text-sm leading-snug text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] md:text-base">
                     {name}
                   </div>
                   {isCrossTopic && (
-                    <div className="col-start-2 row-start-2 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-2)] sm:mt-auto">
+                    <div className="col-start-2 row-start-2 ui-eyebrow text-[10px] text-[var(--color-fg-2)] sm:mt-auto">
                       {t("crossTopic")}
                     </div>
                   )}

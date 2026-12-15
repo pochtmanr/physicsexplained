@@ -13,6 +13,7 @@ import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import type { Block } from "@/lib/content/blocks";
 import surface from "@/components/sections/surface.module.css";
 import { DialogDemo, PanelDemo } from "./kit-demos";
+import { PaletteDemo } from "./palette-demo";
 
 // Internal kit page: English only, kept out of the sitemap and disallowed in
 // robots.ts (PRIVATE_PAGES).
@@ -21,10 +22,10 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-const BADGE_TONES: BadgeTone[] = ["neutral", "cyan", "mint", "amber", "magenta", "red"];
+const BADGE_TONES: BadgeTone[] = ["neutral", "cyan", "info", "mint", "amber", "magenta", "red"];
 const CARD = clsx(surface.card, "p-5 md:p-6");
 const ARTICLE = clsx(CARD, "prose prose-invert max-w-none text-[var(--color-fg-0)]");
-const CARD_TAG = "mb-4 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]";
+const CARD_TAG = "mb-4 ui-eyebrow text-xs text-[var(--color-fg-3)]";
 
 const text = (value: string): Block => ({ type: "paragraph", inlines: [value] });
 
@@ -102,6 +103,10 @@ export default async function SandboxPage({
         intro="A showcase of every primitive in the design system."
       />
 
+      <SectionShell tag="§ 00" title="Palette, elevation and icons">
+        <PaletteDemo />
+      </SectionShell>
+
       <SectionShell tag="§ 01" title="Typography">
         <div className={CARD}>
           <div className="prose prose-invert max-w-[68ch] text-[var(--color-fg-0)]">
@@ -154,6 +159,7 @@ export default async function SandboxPage({
             <div className={CARD_TAG}>Button variants</div>
             <div className="flex flex-wrap gap-3">
               <Button variant="primary">Primary</Button>
+              <Button variant="ink">Ink</Button>
               <Button variant="secondary">Secondary</Button>
               <Button variant="ghost">Ghost</Button>
               <Button variant="danger">Danger</Button>

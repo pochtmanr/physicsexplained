@@ -198,7 +198,7 @@ export default async function DictionaryIndexPage({
                         className={clsx(surface.card, dict.term)}
                       >
                         <div className="flex items-start justify-between gap-3">
-                          <span className="pt-1 font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+                          <span className="pt-1 ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
                             {category ? t(`categorySingular.${category}`) : ""}
                           </span>
                           <span aria-hidden="true" className={dict.arrow}>
@@ -244,7 +244,7 @@ export default async function DictionaryIndexPage({
                   </Link>
                 ) : null}
               </div>
-              <div className="text-center font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
+              <div className="text-center ui-eyebrow text-xs text-[var(--color-fg-3)]">
                 {t("pageLabel", { page: currentPage, pages: totalPages })}
               </div>
               <div className="flex justify-end">

@@ -225,7 +225,7 @@ export default async function PhysicistPage({
                 className={clsx(surface.card, "group flex items-center justify-between gap-4 p-5 md:p-6")}
               >
                 <div>
-                  <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+                  <div className="ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
                     {branch.title}
                   </div>
                   <div className="mt-2 text-lg uppercase tracking-tight text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)]">

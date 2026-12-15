@@ -2,7 +2,7 @@
 
 import { Suspense, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/components/ui/icons";
 import clsx from "clsx";
 import { Link } from "@/i18n/navigation";
 import { AskAiLink, CopyLinkButton } from "@/app/[locale]/play/_components/share-buttons";

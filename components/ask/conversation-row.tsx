@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { MoreHorizontal, Pencil, Star, Trash2 } from "lucide-react";
+import { MoreHorizontal, Pencil, Star, Trash2 } from "@/components/ui/icons";
 import clsx from "clsx";
 import { useFormatter, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -153,9 +153,9 @@ export function ConversationRow({ conv, locale, active }: Props) {
           {conv.starred && (
             <Star
               size={12}
-              strokeWidth={1.5}
               aria-hidden="true"
-              className="shrink-0 fill-[var(--color-cyan)] text-[var(--color-cyan)]"
+              filled
+              className="shrink-0 text-[var(--color-cyan)]"
             />
           )}
           <span className="truncate">{title}</span>
@@ -176,7 +176,7 @@ export function ConversationRow({ conv, locale, active }: Props) {
               menuOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100",
             )}
           >
-            <MoreHorizontal size={15} strokeWidth={1.6} aria-hidden="true" />
+            <MoreHorizontal size={15} aria-hidden="true" />
           </Button>
         </span>
       )}
@@ -192,7 +192,7 @@ export function ConversationRow({ conv, locale, active }: Props) {
             onClick={() => { setMenuOpen(false); setRenaming(true); }}
             className={navStyles.row}
           >
-            <Pencil size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
+            <Pencil size={13} aria-hidden="true" className="shrink-0" />
             <span className={navStyles.rowTitle}>{t("rename")}</span>
           </button>
           <button
@@ -203,9 +203,10 @@ export function ConversationRow({ conv, locale, active }: Props) {
           >
             <Star
               size={13}
-              strokeWidth={1.5}
               aria-hidden="true"
-              className={clsx("shrink-0", conv.starred && "fill-[var(--color-cyan)] text-[var(--color-cyan)]")}
+              filled={conv.starred}
+              swap={!conv.starred}
+              className={clsx("shrink-0", conv.starred && "text-[var(--color-cyan)]")}
             />
             <span className={navStyles.rowTitle}>{conv.starred ? t("unstar") : t("star")}</span>
           </button>
@@ -218,7 +219,7 @@ export function ConversationRow({ conv, locale, active }: Props) {
               "!text-[var(--color-magenta)] hover:!border-[color-mix(in_srgb,var(--color-magenta)_40%,transparent)] hover:!bg-[color-mix(in_srgb,var(--color-magenta)_10%,transparent)]",
             )}
           >
-            <Trash2 size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
+            <Trash2 size={13} aria-hidden="true" className="shrink-0" />
             <span className={navStyles.rowTitle}>{t("delete")}</span>
           </button>
         </div>

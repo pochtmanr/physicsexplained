@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { useTranslations } from "next-intl";
-import { Maximize2 } from "lucide-react";
+import { Maximize2 } from "@/components/ui/icons";
 import surface from "@/components/sections/surface.module.css";
 import { splitCaption } from "@/lib/content/figure-caption";
 import { FigurePopup } from "@/components/layout/figure-popup";
@@ -166,7 +166,7 @@ export function SceneCard({
             } as CSSProperties
           }
           className={clsx(
-            "mb-1.5 flex min-h-8 items-center ps-2.5 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)] md:mb-2",
+            "mb-1.5 flex min-h-8 items-center ps-2.5 ui-eyebrow text-xs text-[var(--color-fg-3)] md:mb-2",
             chips > 0 &&
               "pe-[calc(var(--chips)*2.375rem+0.25rem)] sm:pe-[calc(var(--chips-sm)*2.375rem+0.25rem)]",
           )}
@@ -201,7 +201,7 @@ export function SceneCard({
               title={t("expand")}
               className={clsx(ICON_CHIP, ICON_CHIP_SIZE, ICON_CHIP_OFF)}
             >
-              <Maximize2 size={14} strokeWidth={1.6} aria-hidden="true" />
+              <Maximize2 size={14} aria-hidden="true" swap />
             </button>
           )}
         </div>

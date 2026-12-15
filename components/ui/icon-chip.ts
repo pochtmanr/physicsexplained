@@ -4,7 +4,7 @@
  * 32px drawn, 44px to the touch.
  */
 export const ICON_CHIP =
-  "relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border font-mono text-[11px] uppercase tracking-wider outline-none " +
+  "relative inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border ui-label text-[12px] outline-none " +
   "transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] motion-reduce:transition-none " +
   "focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 " +
   "pointer-coarse:before:absolute pointer-coarse:before:left-1/2 pointer-coarse:before:top-1/2 pointer-coarse:before:size-11 pointer-coarse:before:-translate-x-1/2 pointer-coarse:before:-translate-y-1/2 pointer-coarse:before:content-['']";

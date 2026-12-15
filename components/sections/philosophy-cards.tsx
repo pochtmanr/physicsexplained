@@ -1,8 +1,10 @@
-"use client";
-
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
-import { motion } from "motion/react";
+import { Link } from "@/i18n/navigation";
+import { buttonVariants } from "@/components/ui/button";
+import { GitHubMark } from "@/components/ui/github-mark";
+import { Reveal } from "@/components/layout/reveal";
+import surface from "./surface.module.css";
+import styles from "./philosophy-cards.module.css";
 
 interface Rule {
   label: string;
@@ -15,47 +17,31 @@ interface PhilosophyCardsProps {
   rules: readonly Rule[];
 }
 
-const NEWTON_HREF = "/classical-mechanics/newtons-three-laws";
-const GITHUB_HREF = "https://github.com/pochtmanr/physicsexplained";
+export const GITHUB_HREF = "https://github.com/pochtmanr/physicsexplained";
 
-// Graded depth — each card carries a stronger cyan undertone and a denser
-// grid wash than the one before it.
-const TINTS = [
-  { cyanPct: 2, gridOpacity: 0.5 },
-  { cyanPct: 5, gridOpacity: 0.75 },
-  { cyanPct: 9, gridOpacity: 1 },
-] as const;
+// Graded depth: the second card carries a stronger cyan undertone.
+const TINTS = [3, 8] as const;
+
+// Accuracy, then open source. (The site's intuition-first idea is said by the
+// section intro and the other home sections, so it has no card of its own.)
+const FIGURES = [AccuracyFigure, OpenFigure] as const;
 
 export function PhilosophyCards({ rules }: PhilosophyCardsProps) {
   return (
-    <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-3">
+    <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3">
       {rules.map((rule, i) => {
-        const tint = TINTS[i] ?? TINTS[TINTS.length - 1];
-        const number = String(i + 1).padStart(2, "0");
-        const href = i === 1 ? NEWTON_HREF : i === 2 ? GITHUB_HREF : undefined;
-        const external = i === 2;
-
+        const Figure = FIGURES[i] ?? AccuracyFigure;
+        const href = i === 1 ? GITHUB_HREF : undefined;
         return (
-          <motion.div
-            key={rule.label}
-            className="h-full"
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{
-              duration: 0.5,
-              delay: i * 0.09,
-              ease: [0.2, 0.8, 0.2, 1],
-            }}
-          >
+          <Reveal key={rule.label} index={i} className="h-full">
             <RuleCard
               rule={rule}
-              number={number}
               href={href}
-              external={external}
-              tint={tint}
+              external={i === 1}
+              cyanPct={TINTS[i] ?? TINTS[TINTS.length - 1]}
+              figure={<Figure />}
             />
-          </motion.div>
+          </Reveal>
         );
       })}
     </div>
@@ -64,108 +50,52 @@ export function PhilosophyCards({ rules }: PhilosophyCardsProps) {
 
 interface RuleCardProps {
   rule: Rule;
-  number: string;
   href?: string;
   external: boolean;
-  tint: (typeof TINTS)[number];
+  cyanPct: number;
+  figure: ReactNode;
 }
 
-function RuleCard({ rule, number, href, external, tint }: RuleCardProps) {
-  const background = `color-mix(in srgb, var(--color-cyan) ${tint.cyanPct}%, var(--color-surface-3))`;
-
+function RuleCard({ rule, href, external, cyanPct, figure }: RuleCardProps) {
   const style = {
-    background,
-    "--card-grid-opacity": String(tint.gridOpacity),
+    background: `color-mix(in srgb, var(--color-cyan) ${cyanPct}%, var(--color-surface-3))`,
   } as CSSProperties;
-
-  const className = [
-    "group relative flex h-full min-h-[280px] flex-col overflow-hidden",
-    "rounded-[var(--radius-tile)] border border-[var(--color-fg-4)]/70 p-6 md:p-8",
-    "transition-[border-color,box-shadow] duration-[280ms] ease-out",
-    "hover:border-[var(--color-cyan)]",
-    "hover:shadow-[0_18px_44px_-22px_color-mix(in_srgb,var(--color-cyan)_45%,transparent)]",
-    href ? "cursor-pointer" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
 
   const body: ReactNode = (
     <>
-      {/* Grid wash — density grows with card depth */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-          opacity: "var(--card-grid-opacity)",
-          maskImage:
-            "linear-gradient(180deg, rgba(0,0,0,0.6) 0%, transparent 70%)",
-          WebkitMaskImage:
-            "linear-gradient(180deg, rgba(0,0,0,0.6) 0%, transparent 70%)",
-        }}
-      />
-
-      {/* Giant watermark numeral */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-6 -end-2 select-none font-display text-[128px] md:text-[176px] leading-none font-semibold text-[var(--color-cyan)] opacity-[0.05] transition-all duration-[400ms] ease-out group-hover:opacity-[0.12] group-hover:-translate-y-1 rtl:-end-auto rtl:-start-2"
-      >
-        {number}
-      </span>
-
-      {/* Label */}
-      <div className="relative font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
-        {rule.label}
+      <div className={`${surface.well} ${styles.figure}`} aria-hidden="true">
+        {figure}
       </div>
-
-      {/* Title */}
-      <h3 className="relative mt-4 text-xl md:text-2xl text-[var(--color-fg-0)] transition-colors duration-[240ms] group-hover:text-[var(--color-cyan)]">
-        {rule.title}
-      </h3>
-
-      {/* Body */}
-      <p className="relative mt-3 text-sm md:text-base text-[var(--color-fg-1)]">{rule.body}</p>
-
-      {/* Action row — only on cards 2 & 3 */}
+      <div className="px-3 pb-3 pt-5 md:px-4 md:pb-4">
+        <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+          {rule.label}
+        </div>
+        <h3 className={`${styles.title} mt-3 text-xl text-[var(--color-fg-0)] md:text-2xl`}>
+          {rule.title}
+        </h3>
+        <p className="mt-3 text-sm text-[var(--color-fg-1)] md:text-base">{rule.body}</p>
+      </div>
       {rule.cta ? (
-        <div className="relative mt-auto flex items-center gap-2 pt-8 font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
-          {external ? (
-            <span
-              aria-hidden="true"
-              className="text-[var(--color-amber)] transition-transform duration-[320ms] ease-out group-hover:rotate-[20deg] group-hover:scale-110"
-            >
-              ★
-            </span>
-          ) : null}
-          <span>{rule.cta}</span>
-          <span
-            aria-hidden="true"
-            className="inline-block transition-transform duration-[240ms] ease-out group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
-          >
-            {external ? "↗" : "→"}
+        <div className="mt-auto px-3 pb-4 pt-4 md:px-4 md:pb-5">
+          <span className={buttonVariants({ variant: "primary", size: "cta-row", className: styles.github })}>
+            <GitHubMark className="size-4 shrink-0" />
+            {rule.cta}
           </span>
         </div>
       ) : (
-        <div className="relative mt-auto flex flex-wrap gap-2 pt-8 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)]">
-          <TechChip>odex</TechChip>
-          <TechChip>Newton-Raphson</TechChip>
-          <TechChip>analytic</TechChip>
+        <div className="mt-auto flex flex-wrap gap-2 px-3 pb-4 pt-4 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)] md:px-4 md:pb-5">
+          <span className={styles.chip}>odex</span>
+          <span className={styles.chip}>Newton-Raphson</span>
+          <span className={styles.chip}>analytic</span>
         </div>
       )}
     </>
   );
 
+  const className = `${styles.card} group`;
   if (href && external) {
     return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noreferrer"
-        className={className}
-        style={style}
-      >
+      <a href={href} target="_blank" rel="noreferrer" className={className} style={style}>
         {body}
       </a>
     );
@@ -184,10 +114,49 @@ function RuleCard({ rule, number, href, external, tint }: RuleCardProps) {
   );
 }
 
-function TechChip({ children }: { children: ReactNode }) {
+/* Small decorative figures, one per rule. Inline SVG, a few nodes each. */
+
+/** A solver's curve passing exactly through measured points. */
+function AccuracyFigure() {
+  const pts = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
+    const x = 20 + i * 30;
+    // A damped cosine, the pendulum's angle over time.
+    const y = 60 - 40 * Math.exp(-i * 0.18) * Math.cos(i * 0.9);
+    return [x, y] as const;
+  });
+  const d = Array.from({ length: 121 }, (_, k) => {
+    const s = k / 15;
+    const x = 20 + s * 30;
+    const y = 60 - 40 * Math.exp(-s * 0.18) * Math.cos(s * 0.9);
+    return `${k ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+  }).join(" ");
   return (
-    <span className="inline-block rounded-full border border-[var(--color-fg-4)] px-2.5 py-1 transition-colors duration-[200ms] group-hover:border-[var(--color-cyan)] group-hover:text-[var(--color-cyan)]">
-      {children}
-    </span>
+    <svg viewBox="0 0 280 120" className={styles.svg}>
+      <line x1="20" y1="60" x2="260" y2="60" className={styles.axis} />
+      <path d={d} className={styles.curve} />
+      {pts.map(([x, y]) => (
+        <circle key={x} cx={x} cy={y} r="3.5" className={styles.dot} />
+      ))}
+      <text x="260" y="112" textAnchor="end" className={styles.note}>
+        θ(t) · error &lt; 10⁻³
+      </text>
+    </svg>
+  );
+}
+
+/** A branch-and-merge history: the code is public. */
+function OpenFigure() {
+  return (
+    <svg viewBox="0 0 280 120" className={styles.svg}>
+      <path d="M 20 70 H 260" className={styles.curve} />
+      <path d="M 80 70 C 100 70, 100 36, 124 36 H 172 C 196 36, 196 70, 216 70" className={styles.arc} />
+      {[20, 80, 140, 216, 260].map((x) => (
+        <circle key={x} cx={x} cy="70" r="5" className={styles.dot} />
+      ))}
+      <circle cx="148" cy="36" r="5" className={styles.dotAlt} />
+      <text x="260" y="112" textAnchor="end" className={styles.note}>
+        fork · improve · merge
+      </text>
+    </svg>
   );
 }

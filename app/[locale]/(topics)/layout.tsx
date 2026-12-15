@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { SceneMessages } from "@/components/i18n/scene-messages";
 
 export default async function TopicsLayout({
   children,
@@ -10,5 +11,6 @@ export default async function TopicsLayout({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <>{children}</>;
+  // Topic pages render figures, which need the `scenes` messages.
+  return <SceneMessages>{children}</SceneMessages>;
 }

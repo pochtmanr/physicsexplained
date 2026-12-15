@@ -1,5 +1,6 @@
 @import "tailwindcss";
-@import "katex/dist/katex.min.css";
+/* KaTeX's stylesheet is imported by the components that render maths, so
+   pages without maths do not load it. */
 
 @theme {
   /* Accents (shared across themes) */
@@ -31,6 +32,65 @@
   --radius-tile: 14px;
 }
 
+/* Text of a control: buttons, chips, badges, nav links. Body font, medium
+   weight, sentence case. Each control sets its own size. */
+@utility ui-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Small heading over a group of things: body font, uppercase, spaced. */
+@utility ui-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Icons that fill in (components/ui/icons.tsx, `swap`): the outline and the
+   solid glyph are stacked, and the solid one fades in, in the accent colour,
+   while the control around them is hovered or marked as selected. */
+.icon-swap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.icon-swap > svg {
+  /* The wrapper sets the size, so a class on it can resize both glyphs. */
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+.icon-swap-fill {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  color: var(--color-cyan);
+}
+:is([aria-current="page"], [aria-pressed="true"], [aria-selected="true"], [aria-expanded="true"], [data-active="true"], [data-current="true"])
+  .icon-swap-fill {
+  opacity: 1;
+}
+:is([aria-current="page"], [aria-pressed="true"], [aria-selected="true"], [aria-expanded="true"], [data-active="true"], [data-current="true"])
+  .icon-swap-line {
+  opacity: 0;
+}
+@media (hover: hover) {
+  :is(a, button, summary, [role="menuitem"], [role="option"]):hover .icon-swap-fill {
+    opacity: 1;
+  }
+  :is(a, button, summary, [role="menuitem"], [role="option"]):hover .icon-swap-line {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-swap > svg {
+    transition: none;
+  }
+}
+
 /* Default (dark) theme — applies when no data-theme or data-theme="dark".
    Background is a single near-black — depth comes from borders + grid-wash
    opacity, not tonal layers. bg-1/bg-2 aliases kept for safety but resolve
@@ -52,14 +112,27 @@
   --color-cyan-dim: #6FB8C6; /* chrome — eyebrows, hover borders, pill outlines, icons */
   --color-magenta:  #FF6ADE;
   --color-mint:     #5BFFAE;
+  /* Repeated from @theme so a dark block inside a light page gets it back. */
+  --color-amber:    #F5C451;
 
   /* Rule: text on an accent fill is white, in both themes. The dark theme's
      own cyan is too light for that, so fills have their own, deeper shade.
      Danger fills keep the bright magenta with ink on it (7.5:1). */
   --color-accent-fill: #2F7A8C; /* 4.9:1 under white */
   --color-accent-fill-hover: #286A7A;
+  --color-accent-pressed: #225C6A;
   --color-on-accent: #FFFFFF;
   --color-on-danger: #0B1220;
+  /* Accent tints: a soft fill at rest and one step stronger on hover. */
+  --color-accent-soft: color-mix(in srgb, var(--color-cyan) 7%, transparent);
+  --color-accent-soft-hover: color-mix(in srgb, var(--color-cyan) 14%, transparent);
+  /* Ink: the second solid CTA. Near-black in light, near-white here, so it
+     is always the strongest neutral on the page. */
+  --color-ink-fill: #EEF2F9;
+  --color-ink-fill-hover: #FFFFFF;
+  --color-on-ink: #0B1220;
+  /* Blue for links and info states in the UI. Scenes use --color-blue. */
+  --color-info: #8AB4F0;
   /* What a filled control mixes toward on hover: lighter here, darker in light. */
   --accent-hover-mix: white;
   /* Tint of a pressed segmented toggle (cyan text must stay AA on it). */
@@ -107,6 +180,13 @@
     inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
     0 8px 32px -8px color-mix(in srgb, var(--color-magenta) 60%, transparent),
     0 0 48px color-mix(in srgb, var(--color-magenta) 25%, transparent);
+  --shadow-press: inset 0 2px 4px -1px rgb(0 0 0 / 0.35);
+
+  /* Elevation for things that float over the page: `raised` for bars and
+     small menus, `overlay` for panels and popovers, `modal` for dialogs. */
+  --shadow-raised: 0 18px 44px -20px rgb(0 0 0 / 0.7);
+  --shadow-overlay: 0 30px 70px -30px rgb(0 0 0 / 0.75);
+  --shadow-modal: 0 40px 90px -40px rgb(0 0 0 / 0.6);
 
   color-scheme: dark;
 
@@ -129,7 +209,7 @@
   --color-fg-1: #293244;
   --color-fg-2: #4A5569;
   --color-fg-3: #5F6B80; /* 5.2:1 */
-  --color-fg-4: #CAD2DF;
+  --color-fg-4: #DCE2EB;
 
   --color-cyan:     #3D6B78; /* 5.7:1 as text, 5.9:1 under white button text */
   --color-cyan-dim: #3D6B78;
@@ -139,8 +219,16 @@
 
   --color-accent-fill: #3D6B78;
   --color-accent-fill-hover: #335A65;
+  --color-accent-pressed: #2A4A53;
   --color-on-accent: #FFFFFF;
   --color-on-danger: #FFFFFF;
+  --color-ink-fill: #0B1220;
+  --color-ink-fill-hover: #1C2536;
+  --color-on-ink: #FFFFFF;
+  --color-info: #2F5E9E; /* 6.5:1 on white, 5.9:1 on surface-2 */
+  /* Restated so a light block inside a dark page mixes from its own accent. */
+  --color-accent-soft: color-mix(in srgb, var(--color-cyan) 7%, transparent);
+  --color-accent-soft-hover: color-mix(in srgb, var(--color-cyan) 14%, transparent);
   --accent-hover-mix: black;
   --toggle-active-tint: 14%;
 
@@ -184,11 +272,21 @@
     inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
     0 8px 32px -8px color-mix(in srgb, var(--color-magenta) 55%, transparent),
     0 0 40px color-mix(in srgb, var(--color-magenta) 22%, transparent);
+  --shadow-press: inset 0 2px 4px -1px rgba(15, 23, 42, 0.22);
+
+  /* Elevation — slate and much fainter than the dark theme's black. */
+  --shadow-raised:
+    0 1px 2px 0 rgba(15, 23, 42, 0.04),
+    0 12px 28px -16px rgba(15, 23, 42, 0.18);
+  --shadow-overlay:
+    0 2px 6px 0 rgba(15, 23, 42, 0.05),
+    0 24px 60px -28px rgba(15, 23, 42, 0.24);
+  --shadow-modal: 0 40px 90px -40px rgba(15, 23, 42, 0.3);
 
   color-scheme: light;
 
-  --color-surface-1: #F3F5F8;
-  --color-surface-2: #E9EDF3;
+  --color-surface-1: #F7F8FB;
+  --color-surface-2: #F0F3F7;
   --color-surface-3: #FFFFFF;
 }
 
@@ -292,13 +390,14 @@ html[dir="rtl"] .katex-display {
   margin-top: 0.5em;
 }
 
-/* KaTeX output should inherit our foreground color and scale on mobile */
-.katex {
+/* KaTeX output should inherit our foreground color and scale on mobile.
+   `html` lifts these above katex.min.css, which may load after this file. */
+html .katex {
   color: var(--color-fg-0);
 }
 
 @media (max-width: 480px) {
-  .katex {
+  html .katex {
     font-size: 0.9em;
   }
 }

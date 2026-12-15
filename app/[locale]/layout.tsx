@@ -27,7 +27,16 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!routing.locales.includes(locale as any)) notFound();
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const all = await getMessages();
+  // Only what client components across the site use. `scenes` (~350 KB) goes
+  // to the routes that render figures, through <SceneMessages>; `about` and
+  // `legal` are read on the server only.
+  const messages = {
+    common: all.common,
+    home: all.home,
+    dashboard: all.dashboard,
+    play: all.play,
+  };
 
   return (
     <HtmlShell locale={locale}>

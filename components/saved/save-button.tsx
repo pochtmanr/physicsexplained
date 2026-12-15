@@ -1,7 +1,7 @@
 "use client";
 
 import { clsx } from "clsx";
-import { Bookmark } from "lucide-react";
+import { Bookmark } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { ICON_CHIP, ICON_CHIP_OFF, ICON_CHIP_ON, ICON_CHIP_SIZE } from "@/components/ui/icon-chip";
 import { useSaveToggle } from "./use-save-toggle";
@@ -45,9 +45,9 @@ export function SaveButton({ itemKey, variant = "chip", className }: SaveButtonP
     >
       <Bookmark
         size={14}
-        strokeWidth={1.6}
         aria-hidden="true"
-        fill={saved ? "currentColor" : "none"}
+        filled={saved}
+        swap={!saved}
         className={clsx(justSaved && styles.pop)}
       />
       {variant === "labelled" ? <span>{saved ? t("saved") : t("save")}</span> : null}

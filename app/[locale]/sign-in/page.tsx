@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import clsx from "clsx";
-import { Bookmark, Dumbbell, MessageCircleQuestion } from "lucide-react";
+import { Bookmark, Dumbbell, MessageCircleQuestion } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { HeroBackground } from "@/components/sections/hero-background";
@@ -83,7 +83,7 @@ export default async function SignInPage({
                   aria-hidden="true"
                   className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-2)] text-[var(--color-cyan)]"
                 >
-                  <Icon size={17} strokeWidth={1.6} />
+                  <Icon size={17} />
                 </span>
                 <span>
                   <span className="block text-base text-[var(--color-fg-0)]">{t(`perks.${id}.title`)}</span>

@@ -1,0 +1,90 @@
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+
+/* Beside the copy from md; on phones the card is too narrow for both. */
+@media (min-width: 768px) {
+  .root {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline-end: 2rem;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 0.5rem;
+  width: min(24rem, 46%);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  direction: ltr;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr 1.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: calc(var(--radius-tile) - 6px);
+  background: var(--color-surface-2);
+  color: var(--color-fg-2);
+}
+
+.n {
+  color: var(--color-fg-3);
+}
+
+.expr {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mark {
+  text-align: center;
+}
+
+.ok .mark {
+  color: var(--color-cyan);
+}
+
+.no {
+  opacity: 0.6;
+}
+
+.no .expr {
+  text-decoration: line-through;
+}
+
+.no .mark {
+  color: var(--color-magenta);
+}
+
+.now {
+  border-color: color-mix(in srgb, var(--color-amber) 55%, transparent) !important;
+  color: var(--color-fg-0) !important;
+}
+
+.now .mark {
+  color: var(--color-amber);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now .mark {
+    animation: none;
+  }
+}

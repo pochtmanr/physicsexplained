@@ -25,7 +25,7 @@ export async function SourcesSection() {
 
   return (
     <section className={`${WIDE_CONTAINER} mt-20 md:mt-28`}>
-      <div className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)] text-center">
+      <div className="ui-eyebrow text-[11px] text-[var(--color-fg-3)] text-center">
         {t("heading")}
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 md:gap-x-14">
@@ -47,7 +47,7 @@ export async function SourcesSection() {
         {TEXT_SOURCES.map((name) => (
           <span
             key={name}
-            className="font-mono text-xs uppercase tracking-wider text-[var(--color-fg-0)] opacity-40 transition-opacity duration-[180ms] hover:opacity-75"
+            className="ui-label text-xs text-[var(--color-fg-0)] opacity-40 transition-opacity duration-[180ms] hover:opacity-75"
           >
             {name}
           </span>

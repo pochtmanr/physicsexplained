@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import clsx from "clsx";
-import { Maximize2 } from "lucide-react";
+import { Maximize2 } from "@/components/ui/icons";
 import { Dialog } from "@/components/ui/dialog";
 import { ImageCredit } from "./image-credit";
 import type { ImageCredit as Credit } from "@/lib/content/physicist-portraits";

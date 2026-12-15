@@ -9,6 +9,8 @@ import { Callout } from "@/components/layout/callout";
 import { FigureInner } from "@/components/content/figure-inner";
 import { FigureGuide } from "@/components/content/figure-guide";
 import { getFigureGuide, type FigureGuide as Guide } from "@/lib/content/figure-guides";
+// Only pages that show maths load KaTeX's stylesheet.
+import "katex/dist/katex.min.css";
 
 type Paragraph = Extract<Block, { type: "paragraph" }>;
 

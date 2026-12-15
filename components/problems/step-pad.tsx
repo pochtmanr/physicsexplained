@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import clsx from "clsx";
-import { ChevronDown, RotateCcw } from "lucide-react";
+import { ChevronDown, RotateCcw } from "@/components/ui/icons";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import surface from "@/components/sections/surface.module.css";
@@ -291,7 +291,7 @@ export function StepPad({ problem, strings }: Props) {
           onToggle={(e) => setWalkthroughOpen((e.target as HTMLDetailsElement).open)}
           className={clsx(surface.tray, "group/walk p-2 md:p-3")}
         >
-          <summary className="flex min-h-11 cursor-pointer select-none list-none items-center gap-2 rounded-[var(--radius-tile)] px-3 font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)] transition-colors hover:text-[var(--color-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer select-none list-none items-center gap-2 rounded-[var(--radius-tile)] px-3 ui-label text-xs text-[var(--color-cyan-dim)] transition-colors hover:text-[var(--color-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] motion-reduce:transition-none [&::-webkit-details-marker]:hidden">
             <ChevronDown
               size={14}
               aria-hidden="true"

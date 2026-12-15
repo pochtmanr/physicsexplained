@@ -2,7 +2,7 @@
 
 import { useId, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { Pause, Play, Repeat, RotateCcw } from "lucide-react";
+import { Pause, Play, Repeat, RotateCcw } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { useFigureLinkTarget } from "./figure-link";
 import { SceneRange } from "./scene-range";

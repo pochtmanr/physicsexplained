@@ -100,7 +100,7 @@ export default async function EquationPage({ params }: PageProps) {
           <ul className="space-y-1">
             {eq.relatedTopicSlugs.map((t) => (
               <li key={t}>
-                <Link href={`/${locale}/classical-mechanics/${t}`} className="text-cyan-400 hover:underline">
+                <Link href={`/${locale}/classical-mechanics/${t}`} className="text-[var(--color-cyan)] hover:underline">
                   {t.replace(/-/g, " ")}
                 </Link>
               </li>
@@ -117,7 +117,7 @@ export default async function EquationPage({ params }: PageProps) {
               return (
                 <li key={p.id}>
                   <Link href={`/${locale}/classical-mechanics/${p.primary_topic_slug}/problems/${p.id}`}
-                        className="text-cyan-400 hover:underline">
+                        className="text-[var(--color-cyan)] hover:underline">
                     {isProblemDifficulty(p.difficulty) ? (
                       <DifficultyChip
                         difficulty={p.difficulty}

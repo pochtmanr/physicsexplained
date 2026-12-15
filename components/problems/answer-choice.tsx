@@ -93,7 +93,7 @@ export function AnswerChoice({ name, options, value, rejected, disabled, describ
             <span
               aria-hidden="true"
               className={clsx(
-                "inline-flex size-6 shrink-0 items-center justify-center rounded-full border font-mono text-xs uppercase md:size-7",
+                "inline-flex size-6 shrink-0 items-center justify-center rounded-full border ui-eyebrow text-xs md:size-7",
                 checked
                   ? "border-[var(--color-accent-fill)] bg-[var(--color-accent-fill)] text-[var(--color-on-accent)]"
                   : "border-[var(--color-fg-4)] text-[var(--color-fg-2)]",

@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import Link from "next/link";
-import { User, Layers, BookOpen } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { User, Layers, BookOpen } from "@/components/ui/icons";
+import type { AppIcon } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import surface from "@/components/sections/surface.module.css";
 
@@ -14,7 +14,7 @@ export interface AsideLink {
   href: string;
 }
 
-const SECTION_ICONS: Record<AsideLinkType, LucideIcon> = {
+const SECTION_ICONS: Record<AsideLinkType, AppIcon> = {
   physicist: User,
   topic: Layers,
   term: BookOpen,
@@ -55,8 +55,8 @@ export async function AsideLinks({
         const Icon = SECTION_ICONS[group.type];
         return (
           <div key={group.type} className={clsx(surface.card, "p-1.5")}>
-            <h3 className="flex items-center gap-1.5 px-2.5 pt-2 pb-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
-              <Icon aria-hidden="true" size={12} strokeWidth={1.5} />
+            <h3 className="flex items-center gap-1.5 px-2.5 pt-2 pb-1.5 ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
+              <Icon aria-hidden="true" size={12} />
               {sectionTitles[group.type]}
             </h3>
             <ul>
@@ -71,7 +71,7 @@ export async function AsideLinks({
                         {link.label}
                       </span>
                       {link.sublabel && (
-                        <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
+                        <span className="mt-0.5 block ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
                           {link.sublabel}
                         </span>
                       )}

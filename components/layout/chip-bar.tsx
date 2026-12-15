@@ -23,7 +23,7 @@ export const ChipBar = forwardRef<
     >
       <div
         ref={ref}
-        className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[color-mix(in_srgb,var(--color-surface-1)_82%,transparent)] p-1.5 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.55)] backdrop-blur-[16px] backdrop-saturate-[1.4]"
+        className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[color-mix(in_srgb,var(--color-surface-1)_82%,transparent)] p-1.5 shadow-[var(--shadow-raised)] backdrop-blur-[16px] backdrop-saturate-[1.4]"
       >
         {children}
       </div>
@@ -34,7 +34,7 @@ export const ChipBar = forwardRef<
 /** Class string for one chip in a ChipBar. */
 export function chipClass(active: boolean): string {
   return clsx(
-    "nav-link group inline-flex h-8 shrink-0 items-center gap-2 rounded-full border px-3.5 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap",
+    "nav-link group inline-flex h-8 shrink-0 items-center gap-2 rounded-full border px-3.5 ui-label text-[12px] whitespace-nowrap",
     "transition-[border-color,background-color,color] duration-[var(--duration-fast)] ease-out",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]",
     active

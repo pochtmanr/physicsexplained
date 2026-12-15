@@ -85,7 +85,7 @@ export function ContactForm({ className }: { className?: string }) {
           <div
             role="status"
             className={clsx(
-              "font-mono text-xs uppercase tracking-wider",
+              "ui-eyebrow text-xs ",
               state.ok ? "text-[var(--color-mint)]" : "text-[var(--color-magenta)]",
             )}
           >

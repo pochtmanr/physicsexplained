@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Eye, EyeOff, Gauge, Mountain, type LucideIcon } from "lucide-react";
+import { Eye, EyeOff, Gauge, Mountain, type AppIcon } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
 import { useTheme } from "@/lib/theme";
 import { PanelSection } from "@/components/playgrounds/_panel";
@@ -46,7 +46,7 @@ function LiveMetric({
   unit,
   children,
 }: {
-  icon: LucideIcon;
+  icon: AppIcon;
   label: string;
   unit: string;
   children: ReactNode;

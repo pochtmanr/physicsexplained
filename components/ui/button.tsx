@@ -18,6 +18,7 @@ import { clsx } from "clsx";
 
 export type ButtonVariant =
   | "primary"
+  | "ink"
   | "secondary"
   | "ghost"
   | "icon"
@@ -27,7 +28,7 @@ export type ButtonSize = "sm" | "icon" | "icon-lg" | "cta" | "cta-row" | "hero";
 
 const BASE =
   "group relative inline-flex items-center justify-center gap-2 " +
-  "font-mono uppercase tracking-wider rounded-full " +
+  "ui-label rounded-full " +
   "transition-[box-shadow,background-color,border-color,color,transform] " +
   "duration-[var(--duration-fast)] ease-out " +
   "active:translate-y-px " +
@@ -43,7 +44,7 @@ const BASE =
   "pointer-coarse:before:-translate-x-1/2 pointer-coarse:before:-translate-y-1/2";
 
 // Inset shadow for the pressed key — replaces the raised bevel while held down.
-const PRESS = "active:shadow-[inset_0_2px_4px_-1px_rgb(0_0_0/0.35)]";
+const PRESS = "active:shadow-[var(--shadow-press)]";
 
 const VARIANTS: Record<ButtonVariant, string> = {
   // Filled accent with a resting phosphor glow — the primary CTA. Its text is
@@ -53,11 +54,17 @@ const VARIANTS: Record<ButtonVariant, string> = {
     "border border-transparent bg-[var(--color-accent-fill)] text-[var(--color-on-accent)] shadow-[var(--shadow-control-primary)] " +
     "hover:bg-[var(--color-accent-fill-hover)] " +
     "hover:shadow-[var(--shadow-control-primary-hover)]",
+  // Solid neutral — the second strong CTA, for where the accent is already
+  // taken. Near-black in light, near-white in dark (--color-ink-fill).
+  ink:
+    "border border-transparent bg-[var(--color-ink-fill)] text-[var(--color-on-ink)] shadow-[var(--shadow-control)] " +
+    "hover:bg-[var(--color-ink-fill-hover)] " +
+    "hover:shadow-[var(--shadow-control-hover)]",
   // Cyan outline over a faint cyan surface fill — secondary actions.
   secondary:
     "border border-[var(--color-cyan)] text-[var(--color-cyan)] " +
-    "bg-[color-mix(in_srgb,var(--color-cyan)_7%,transparent)] shadow-[var(--shadow-control)] " +
-    "hover:bg-[color-mix(in_srgb,var(--color-cyan)_14%,transparent)] " +
+    "bg-[var(--color-accent-soft)] shadow-[var(--shadow-control)] " +
+    "hover:bg-[var(--color-accent-soft-hover)] " +
     "hover:shadow-[var(--shadow-control-hover)]",
   // Hairline chrome over a faint neutral fill — nav controls.
   ghost:

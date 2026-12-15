@@ -1,7 +1,7 @@
 "use client";
 
 import { clsx } from "clsx";
-import { ArrowRight, BookOpenText } from "lucide-react";
+import { ArrowRight, BookOpenText } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
@@ -26,7 +26,7 @@ export function ContinueReading() {
   if (recent.length === 0) {
     return (
       <EmptyState
-        icon={<BookOpenText size={18} strokeWidth={1.6} />}
+        icon={<BookOpenText size={18} />}
         title={t("reading.emptyTitle")}
         text={t("reading.emptyText")}
         action={
@@ -51,7 +51,7 @@ export function ContinueReading() {
             )}
           >
             <span className="min-w-0">
-              <span className="block truncate font-mono text-[10px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+              <span className="block truncate ui-eyebrow text-[10px] text-[var(--color-cyan-dim)]">
                 {r.branchEntry!.title}
               </span>
               <span className="mt-1 block text-sm leading-snug text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] md:text-base">
@@ -60,7 +60,6 @@ export function ContinueReading() {
             </span>
             <ArrowRight
               size={14}
-              strokeWidth={1.6}
               aria-hidden="true"
               className="shrink-0 text-[var(--color-fg-3)] transition-[transform,color] group-hover:translate-x-0.5 group-hover:text-[var(--color-cyan)] motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
             />

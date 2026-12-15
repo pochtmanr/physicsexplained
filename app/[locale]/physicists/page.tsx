@@ -131,7 +131,7 @@ export default async function PhysicistsIndexPage({
                   {block.label}
                 </h2>
               </div>
-              <span className="shrink-0 pb-1 font-mono text-xs uppercase tracking-wider tabular-nums text-[var(--color-fg-3)]">
+              <span className="shrink-0 pb-1 ui-eyebrow text-xs tabular-nums text-[var(--color-fg-3)]">
                 {block.entries.length}
               </span>
             </header>
@@ -168,7 +168,7 @@ export default async function PhysicistsIndexPage({
                                 {initials(e.title)}
                               </span>
                             )}
-                            <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+                            <span className="ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
                               {born}–{died} · {nationalityMap[nationality] ?? nationality}
                             </span>
                           </div>

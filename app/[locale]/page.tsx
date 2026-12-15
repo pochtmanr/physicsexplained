@@ -9,6 +9,8 @@ import { FeaturedTopicSection } from "@/components/sections/featured-topic-secti
 import { DictionarySection } from "@/components/sections/dictionary-section";
 import { PhilosophySection } from "@/components/sections/philosophy-section";
 import { SupportSection } from "@/components/sections/support-section";
+import { PopularTopicsSection } from "@/components/sections/popular-topics-section";
+import { FaqSection } from "@/components/sections/faq-section";
 import { JsonLd } from "@/components/seo/jsonld";
 import {
   buildWebSiteJsonLd,
@@ -16,6 +18,10 @@ import {
   buildIosAppJsonLd,
 } from "@/lib/seo/jsonld";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
+
+// Built once and refreshed hourly: the physicist and dictionary previews come
+// from the database, and nothing here depends on the visitor.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -52,10 +58,12 @@ export default async function HomePage({
       <HeroSection />
       <BranchesSection />
       <PhysicsAskSection />
+      <PopularTopicsSection />
       <PhysicistsSection />
       <FeaturedTopicSection />
       <DictionarySection />
       <PhilosophySection />
+      <FaqSection />
       <SupportSection />
     </main>
   );

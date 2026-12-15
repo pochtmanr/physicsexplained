@@ -61,3 +61,6 @@ supabase/.branches/
 # Leading slash matters: a bare `ios/` would also swallow `scripts/ios/`, which
 # belongs to THIS repo (the scene-snapshot pipeline).
 /ios/
+
+# ask eval raw dumps
+scripts/ask/eval/results/*.json

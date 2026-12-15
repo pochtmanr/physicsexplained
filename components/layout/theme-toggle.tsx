@@ -1,6 +1,6 @@
 "use client";
 
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ export function ThemeToggle() {
       title={ariaLabel}
       className="!rounded-full"
     >
-      <IconComponent aria-hidden="true" size={14} strokeWidth={1.5} />
+      <IconComponent aria-hidden="true" size={14} swap />
     </Button>
   );
 }

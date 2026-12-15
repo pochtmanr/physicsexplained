@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
-import { Link2, Sparkles, Check } from "lucide-react";
+import { Link2, Sparkles, Check } from "@/components/ui/icons";
 import { Button, buttonVariants } from "@/components/ui/button";
 
 const ASK_LINK_CLASS = buttonVariants({

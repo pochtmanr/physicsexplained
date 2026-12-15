@@ -70,7 +70,7 @@ async function BranchCatalogue({ branch }: { branch: NavBranch }) {
           </div>
           <Link
             href={branch.href}
-            className="nav-link shrink-0 font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)] underline-offset-4 hover:text-[var(--color-cyan)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+            className="nav-link shrink-0 ui-label text-xs text-[var(--color-cyan-dim)] underline-offset-4 hover:text-[var(--color-cyan)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
           >
             {tNav("allOfBranch", { branch: branch.title })}{" "}
             <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
@@ -82,7 +82,7 @@ async function BranchCatalogue({ branch }: { branch: NavBranch }) {
         <div className="flex flex-col gap-2 md:gap-3">
           {branch.modules.map((mod) => (
             <div key={mod.slug} className={clsx(surface.tray, "p-2 md:p-3")}>
-              <h3 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-2 pt-2 pb-3 font-mono text-xs uppercase tracking-wider md:px-3">
+              <h3 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-2 pt-2 pb-3 ui-eyebrow text-xs md:px-3">
                 <span className="text-[var(--color-fg-3)] tabular-nums">
                   {String(mod.index).padStart(2, "0")}
                 </span>
@@ -104,7 +104,7 @@ async function BranchCatalogue({ branch }: { branch: NavBranch }) {
                 {mod.topics.map((topic) => {
                   const inner = (
                     <>
-                      <span className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider">
+                      <span className="flex items-center justify-between gap-3 ui-eyebrow text-[11px]">
                         <span className="text-[var(--color-cyan-dim)] tabular-nums">
                           {topic.fig === null ? "·" : String(topic.fig).padStart(2, "0")}
                         </span>

@@ -50,7 +50,7 @@ function ProseImage({
         />
       </div>
       {caption && (
-        <figcaption className={clsx(dict.figureCaption, "font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]")}>
+        <figcaption className={clsx(dict.figureCaption, "ui-eyebrow text-xs text-[var(--color-fg-3)]")}>
           {caption}
         </figcaption>
       )}
@@ -367,7 +367,7 @@ export default async function DictionaryTermPage({
                       />
                     </div>
                     {caption && (
-                      <figcaption className={clsx(dict.figureCaption, "font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]")}>
+                      <figcaption className={clsx(dict.figureCaption, "ui-eyebrow text-xs text-[var(--color-fg-3)]")}>
                         {caption}
                       </figcaption>
                     )}

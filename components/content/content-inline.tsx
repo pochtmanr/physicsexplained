@@ -3,6 +3,8 @@ import katex from "katex";
 import type { Inline } from "@/lib/content/blocks";
 import { PhysicistLink } from "@/components/content/physicist-link";
 import { Term } from "@/components/content/term";
+// Only pages that show maths load KaTeX's stylesheet.
+import "katex/dist/katex.min.css";
 
 function InlineFormula({ tex }: { tex: string }) {
   const html = katex.renderToString(tex, { throwOnError: true, displayMode: false });

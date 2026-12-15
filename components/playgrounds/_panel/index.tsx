@@ -32,7 +32,7 @@ import {
   type ReactNode,
 } from "react";
 import clsx from "clsx";
-import { Info, Pause, Play, RotateCcw, SlidersHorizontal, X } from "lucide-react";
+import { Info, Pause, Play, RotateCcw, SlidersHorizontal, X } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { SceneRange } from "@/components/physics/_shared/scene-range";
 import styles from "./panel.module.css";

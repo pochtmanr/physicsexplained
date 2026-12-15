@@ -2,7 +2,7 @@
 import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { ArrowRight, Check, Copy } from "@/components/ui/icons";
 import { useFormatter, useTranslations } from "next-intl";
 import { deleteAllChats, deleteAccount } from "@/app/actions/account";
 import { DashSection } from "@/components/dashboard/dash-page";
@@ -98,7 +98,7 @@ export function ProfileTab({ user, snapshot }: Props) {
               {copied ? (
                 <Check size={14} aria-hidden="true" className="text-[var(--color-mint)]" />
               ) : (
-                <Copy size={14} strokeWidth={1.6} aria-hidden="true" />
+                <Copy size={14} aria-hidden="true" />
               )}
             </Button>
           </SettingRow>

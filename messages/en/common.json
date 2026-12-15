@@ -93,9 +93,9 @@
     "physicists": "← All physicists"
   },
   "theme": {
-    "dark": "DARK",
-    "light": "LIGHT",
-    "initial": "THEME",
+    "dark": "Dark",
+    "light": "Light",
+    "initial": "Theme",
     "switchToLight": "Switch to light mode",
     "switchToDark": "Switch to dark mode"
   },
@@ -215,7 +215,7 @@
     }
   },
   "search": {
-    "triggerText": "SEARCH",
+    "triggerText": "Search",
     "triggerLabel": "Search (Cmd+K)",
     "dialogLabel": "Search",
     "placeholder": "Search topics, physicists, dictionary...",

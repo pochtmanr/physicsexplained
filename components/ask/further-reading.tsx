@@ -69,7 +69,7 @@ export function FurtherReading({
 
   return (
     <section className={clsx(surface.tray, "mt-6 p-2 md:p-3")}>
-      <h4 className="mb-3 px-1.5 pt-1 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+      <h4 className="mb-3 px-1.5 pt-1 ui-eyebrow text-[11px] text-[var(--color-cyan-dim)]">
         Sources
       </h4>
       {sources.topics.length > 0 && (
@@ -110,7 +110,7 @@ export function FurtherReading({
 function SourceGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="mb-4 last:mb-0">
-      <div className="mb-2 px-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
+      <div className="mb-2 px-1.5 ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
         {label}
       </div>
       <div className="grid gap-2 sm:grid-cols-2">{children}</div>
@@ -134,7 +134,7 @@ function TopicOrPhysicistCardView({
         <div className="font-semibold text-[14px] leading-snug text-[var(--color-fg-0)] group-hover:text-[var(--color-cyan)]">
           {card.title}
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)] pt-1 shrink-0">
+        <span className="ui-eyebrow text-[10px] text-[var(--color-fg-3)] pt-1 shrink-0">
           {kindLabel}
         </span>
       </div>
@@ -158,7 +158,7 @@ function GlossaryCardView({ card, locale }: { card: GlossaryCard; locale: string
         <div className="font-semibold text-[14px] leading-snug text-[var(--color-fg-0)] group-hover:text-[var(--color-cyan)]">
           {card.term}
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)] pt-1 shrink-0">
+        <span className="ui-eyebrow text-[10px] text-[var(--color-fg-3)] pt-1 shrink-0">
           {card.category}
         </span>
       </div>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { clsx } from "clsx";
-import { PanelLeft, Plus, X } from "lucide-react";
+import { PanelLeft, Plus, X } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -129,7 +129,7 @@ export function AskCard({ conversations, banner, children }: Props) {
                 title={t("hide")}
                 className={clsx(styles.closeList, "shrink-0")}
               >
-                <X size={14} strokeWidth={1.8} aria-hidden="true" />
+                <X size={14} aria-hidden="true" />
               </Button>
             }
           />
@@ -148,7 +148,7 @@ export function AskCard({ conversations, banner, children }: Props) {
               aria-controls="ask-chat-list"
               className="shrink-0"
             >
-              <PanelLeft size={15} strokeWidth={1.8} aria-hidden="true" className="rtl:-scale-x-100" />
+              <PanelLeft size={15} aria-hidden="true" className="rtl:-scale-x-100" />
             </Button>
             {/* The landing's greeting is that page's heading; this is one only in a chat. */}
             {active ? (
@@ -168,7 +168,7 @@ export function AskCard({ conversations, banner, children }: Props) {
                 className: clsx("nav-link shrink-0", styles.headNew),
               })}
             >
-              <Plus size={14} strokeWidth={2.2} aria-hidden="true" />
+              <Plus size={14} aria-hidden="true" />
               <span className={styles.newLabel}>{t("new")}</span>
             </Link>
           </header>

@@ -1,4 +1,6 @@
 import katex from "katex";
+// Only pages that show maths load KaTeX's stylesheet.
+import "katex/dist/katex.min.css";
 
 const GREEK = new Set([
   "alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "kappa", "lambda",

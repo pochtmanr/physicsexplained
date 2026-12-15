@@ -67,7 +67,7 @@ export function PageHero({
             {meta ? (
               <div
                 className={clsx(
-                  "mt-6 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)] md:mt-8",
+                  "mt-6 ui-eyebrow text-xs text-[var(--color-fg-3)] md:mt-8",
                   metaClassName,
                 )}
               >

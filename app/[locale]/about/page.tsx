@@ -27,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 const PROSE =
   "prose prose-invert max-w-none text-[var(--color-fg-0)] [&>p]:max-w-[68ch]";
-const CONTACT_LABEL = "font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]";
+const CONTACT_LABEL = "ui-eyebrow text-xs text-[var(--color-fg-3)]";
 const CONTACT_LINK =
   "mt-2 block font-mono text-sm text-[var(--color-fg-1)] transition-colors hover:text-[var(--color-cyan)]";
 

@@ -1,7 +1,7 @@
 "use client";
 import { useId } from "react";
 import clsx from "clsx";
-import { Check, ChevronDown, Eye, Lock } from "lucide-react";
+import { Check, ChevronDown, Eye, Lock } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -70,7 +70,7 @@ interface Props {
 }
 
 const TEXT_BUTTON =
-  "relative inline-flex min-h-8 items-center gap-1.5 rounded-full px-2 font-mono text-xs uppercase tracking-wider " +
+  "relative inline-flex min-h-8 items-center gap-1.5 rounded-full px-2 ui-label text-xs " +
   "text-[var(--color-cyan-dim)] transition-colors hover:text-[var(--color-cyan)] motion-reduce:transition-none " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] pointer-coarse:min-h-11";
 
@@ -121,7 +121,7 @@ export function StepRow({
     >
       <div className="flex flex-col gap-1.5 md:gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+          <span className="ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
             {t("stepLabel", { n })}
           </span>
           {status === "correct" && <Badge tone="mint"><Check size={12} aria-hidden="true" />{t("status.correct")}</Badge>}
@@ -244,7 +244,7 @@ function SettledValue({
     const option = choices?.find((c) => c.id === answer.choiceId);
     return (
       <>
-        <span className="me-2 font-mono text-sm uppercase text-[var(--color-fg-2)]">{answer.choiceId}</span>
+        <span className="me-2 ui-eyebrow text-sm text-[var(--color-fg-2)]">{answer.choiceId}</span>
         {option ? <MathText text={option.text} /> : null}
       </>
     );

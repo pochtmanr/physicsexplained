@@ -1,5 +1,5 @@
 import type { GlossaryCategory, GlossaryTerm } from "./types";
-import { storageUrl } from "../supabase";
+import { storageUrl } from "../storage-url";
 
 export const GLOSSARY: readonly GlossaryTerm[] = [
   {

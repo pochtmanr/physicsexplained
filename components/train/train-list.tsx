@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { clsx } from "clsx";
-import { ArrowRight, BookOpen, Check, Search, X } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Search, X } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { chipClass, chipCountClass } from "@/components/layout/chip-bar";
@@ -257,7 +257,7 @@ export function TrainList({ groups, solved: solvedProp }: TrainListProps) {
                       className: "nav-link max-md:w-8 max-md:px-0",
                     })}
                   >
-                    <BookOpen size={13} strokeWidth={1.8} aria-hidden="true" />
+                    <BookOpen size={13} aria-hidden="true" />
                     <span className="max-md:hidden">{t("readTopic")}</span>
                   </Link>
                 </div>
@@ -331,7 +331,7 @@ function ProblemCard({
       />
       <div className="flex min-h-8 items-center gap-2">
         <DifficultyChip difficulty={p.difficulty} label={difficultyLabel} />
-        <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
+        <span className="flex items-center gap-1.5 ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
           <StepDots total={p.steps} done={stepsDone} tone={tone} />
           <span className="tabular-nums">
             {status === "progress" ? t("stepsDone", { done: stepsDone, total: p.steps }) : t("steps", { count: p.steps })}
@@ -357,8 +357,8 @@ function ProblemCard({
 
       <div className="mt-auto flex items-center justify-between gap-2 pt-0.5">
         {status === "solved" ? (
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[var(--color-mint)]">
-            <Check size={13} strokeWidth={2.2} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 ui-eyebrow text-[10px] text-[var(--color-mint)]">
+            <Check size={13} aria-hidden="true" />
             {t("solved")}
           </span>
         ) : (
@@ -367,14 +367,13 @@ function ProblemCard({
         <span
           aria-hidden="true"
           className={clsx(
-            "inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider transition-colors group-hover:text-[var(--color-cyan)]",
+            "inline-flex items-center gap-1 ui-label text-[11px] transition-colors group-hover:text-[var(--color-cyan)]",
             status === "progress" ? "text-[var(--color-cyan)]" : "text-[var(--color-fg-3)]",
           )}
         >
           {action}
           <ArrowRight
             size={13}
-            strokeWidth={1.8}
             className="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
           />
         </span>
@@ -412,7 +411,7 @@ function NextUp({
         className="pointer-events-none absolute -start-24 -top-24 size-72 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--chip,var(--color-mint))_16%,transparent),transparent)]"
       />
       <div className="relative flex min-w-0 flex-col gap-2">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+        <span className="ui-eyebrow text-[11px] text-[var(--color-cyan-dim)]">
           {t(`next.${mode}`)}
         </span>
         {problem ? (
@@ -423,7 +422,7 @@ function NextUp({
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <DifficultyChip difficulty={problem.difficulty} label={tDifficulty(problem.difficulty)} />
               {topicTitle ? <span className="text-sm text-[var(--color-fg-2)]">{topicTitle}</span> : null}
-              <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
+              <span className="flex items-center gap-1.5 ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
                 <StepDots total={problem.steps} done={progress?.done ?? 0} tone="var(--color-cyan)" />
                 {progress?.done
                   ? t("stepsDone", { done: progress.done, total: problem.steps })

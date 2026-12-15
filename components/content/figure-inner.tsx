@@ -3,7 +3,7 @@ import type { FigureContent } from "@/lib/content/blocks";
 import { getSimulation } from "@/lib/content/simulation-registry";
 import { LazyMount } from "@/components/layout/lazy-mount";
 import { SceneSkeleton } from "@/components/layout/scene-skeleton";
-import { storageUrl } from "@/lib/supabase";
+import { storageUrl } from "@/lib/storage-url";
 
 export function FigureInner({ content }: { content: FigureContent }) {
   if (content.kind === "image") {

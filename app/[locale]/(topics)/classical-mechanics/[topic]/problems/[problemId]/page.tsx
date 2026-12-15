@@ -1,7 +1,7 @@
 // app/[locale]/(topics)/classical-mechanics/[topic]/problems/[problemId]/page.tsx
 import { notFound } from "next/navigation";
 import clsx from "clsx";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
 import {
   getProblem,

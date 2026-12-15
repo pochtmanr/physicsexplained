@@ -1,6 +1,6 @@
 "use client";
 import clsx from "clsx";
-import { Check } from "lucide-react";
+import { Check } from "@/components/ui/icons";
 import { useFormatter, useTranslations } from "next-intl";
 import { estimateQuestions, PLANS, type PlanId } from "@/lib/billing/plans";
 import { Button } from "@/components/ui/button";
@@ -56,7 +56,7 @@ export function PlanCards({ currentPlan, onSelect, busy, hideFree }: Props) {
             )}
           >
             <div className="flex min-h-6 items-center justify-between gap-2">
-              <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+              <span className="ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
                 {p.label}
               </span>
               {isCurrent ? (

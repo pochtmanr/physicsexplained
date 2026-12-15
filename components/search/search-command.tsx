@@ -13,8 +13,8 @@ import {
   Search,
   User,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type AppIcon,
+} from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { BRANCHES } from "@/lib/content/branches";
@@ -44,7 +44,7 @@ import styles from "./search-command.module.css";
 /*  Categories and filters                                             */
 /* ------------------------------------------------------------------ */
 
-const CATEGORY_ICONS: Record<SearchCategory, LucideIcon> = {
+const CATEGORY_ICONS: Record<SearchCategory, AppIcon> = {
   topic: Atom,
   branch: GitBranch,
   module: Layers,
@@ -441,7 +441,7 @@ function SearchDialog({ data, pathname, onClose }: DialogProps) {
         {/* Input row */}
         <div className={styles.head}>
           <div className={styles.field}>
-            <Search aria-hidden="true" size={18} strokeWidth={1.5} className={styles.fieldIcon} />
+            <Search aria-hidden="true" size={18} className={styles.fieldIcon} />
             <input
               ref={inputRef}
               type="text"
@@ -472,7 +472,7 @@ function SearchDialog({ data, pathname, onClose }: DialogProps) {
                   inputRef.current?.focus();
                 }}
               >
-                <X aria-hidden="true" size={16} strokeWidth={1.5} />
+                <X aria-hidden="true" size={16} />
               </button>
             ) : null}
           </div>
@@ -482,7 +482,7 @@ function SearchDialog({ data, pathname, onClose }: DialogProps) {
             aria-label={t("closeLabel")}
             onClick={onClose}
           >
-            <X aria-hidden="true" size={18} strokeWidth={1.5} />
+            <X aria-hidden="true" size={18} />
           </button>
         </div>
 
@@ -640,7 +640,7 @@ function ResultRow({ row, selected, minutesLabel, soonLabel, onPoint, onChoose }
   if (row.kind === "more") {
     return (
       <div {...shared} className={clsx(styles.row, styles.rowMore)}>
-        <Plus aria-hidden="true" size={16} strokeWidth={1.5} className={styles.rowIcon} />
+        <Plus aria-hidden="true" size={16} className={styles.rowIcon} />
         <div className={styles.rowBody}>
           <span className={styles.title}>{row.label}</span>
         </div>
@@ -654,7 +654,7 @@ function ResultRow({ row, selected, minutesLabel, soonLabel, onPoint, onChoose }
 
   return (
     <div {...shared} aria-disabled={disabled || undefined} className={styles.row}>
-      <Icon aria-hidden="true" size={16} strokeWidth={1.5} className={styles.rowIcon} />
+      <Icon aria-hidden="true" size={16} swap className={styles.rowIcon} />
       <div className={styles.rowBody}>
         <span className={styles.title}>
           {splitHighlight(entry.title, row.ranges).map((segment, i) =>
@@ -676,7 +676,6 @@ function ResultRow({ row, selected, minutesLabel, soonLabel, onPoint, onChoose }
                   <ChevronRight
                     aria-hidden="true"
                     size={11}
-                    strokeWidth={1.5}
                     className={clsx(styles.crumbSep, "rtl:-scale-x-100")}
                   />
                 ) : null}
@@ -698,7 +697,6 @@ function ResultRow({ row, selected, minutesLabel, soonLabel, onPoint, onChoose }
           <ArrowRight
             aria-hidden="true"
             size={14}
-            strokeWidth={1.5}
             className={clsx(styles.enter, "rtl:-scale-x-100")}
           />
         </>

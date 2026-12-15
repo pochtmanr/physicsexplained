@@ -203,3 +203,22 @@ export function buildWebSiteJsonLd() {
     },
   };
 }
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+/** Questions and answers shown on the page, as a FAQPage. */
+export function buildFaqPageJsonLd(items: readonly FaqItem[], inLanguage: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage,
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}

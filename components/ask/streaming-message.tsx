@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { RotateCcw, X } from "lucide-react";
+import { RotateCcw, X } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { MessageBubble } from "./message-bubble";
 import { ProgressTree, ThinkingChip, type ProgressStep } from "./progress-tree";
@@ -202,7 +202,7 @@ function ErrorCard({
       role="alert"
       className="my-4 max-w-2xl rounded-[var(--radius-tile)] border border-[color-mix(in_srgb,var(--color-red)_35%,var(--color-fg-4))] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-red)_9%,var(--color-surface-3))_0%,var(--color-surface-3)_60%)] px-5 py-4"
     >
-      <div className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--color-red)_45%,transparent)] bg-[color-mix(in_srgb,var(--color-red)_10%,transparent)] px-2.5 py-1 font-mono text-[10px] uppercase leading-none tracking-wider text-[var(--color-red)]">
+      <div className="inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--color-red)_45%,transparent)] bg-[color-mix(in_srgb,var(--color-red)_10%,transparent)] px-2.5 py-1 ui-label text-[11px] leading-none text-[var(--color-red)]">
         <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
         Something went wrong{label ? ` — ${label}` : ""}
       </div>
@@ -217,11 +217,11 @@ function ErrorCard({
       <div className="mt-4 flex flex-wrap gap-2">
         {onRetry && (
           <Button variant="secondary" size="sm" onClick={onRetry} className="gap-1.5">
-            <RotateCcw size={12} strokeWidth={1.75} aria-hidden="true" /> Retry
+            <RotateCcw size={12} aria-hidden="true" /> Retry
           </Button>
         )}
         <Button variant="ghost" size="sm" onClick={onDismiss} className="gap-1.5">
-          <X size={12} strokeWidth={1.75} aria-hidden="true" /> Dismiss
+          <X size={12} aria-hidden="true" /> Dismiss
         </Button>
       </div>
     </div>

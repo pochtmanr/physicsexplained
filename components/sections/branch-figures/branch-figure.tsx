@@ -1,3 +1,4 @@
+import { dotPaths } from "../dot-paths";
 import { BranchFigureMotion } from "./branch-figure-motion";
 import {
   FIT_BOX,
@@ -27,18 +28,9 @@ function StillFigure({ kind }: { kind: BranchFigureKind }) {
       fill="currentColor"
       aria-hidden="true"
     >
-      {posed.map((p, i) => {
-        const dot = dotOf(p);
-        return (
-          <circle
-            key={i}
-            cx={dot.cx.toFixed(1)}
-            cy={dot.cy.toFixed(1)}
-            r={dot.r.toFixed(2)}
-            opacity={dot.opacity.toFixed(2)}
-          />
-        );
-      })}
+      {dotPaths(posed.map(dotOf)).map((p) => (
+        <path key={p.opacity} d={p.d} opacity={p.opacity} />
+      ))}
     </svg>
   );
 }

@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/icons";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { SECTION_TAG } from "@/components/sections/section-shell";
@@ -33,7 +33,7 @@ export async function AskPromoCard({ className }: { className?: string }) {
         <AskTyping questions={t.raw("questions") as string[]} />
         <span className={styles.cta}>
           {t("cta")}
-          <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" className="rtl:-scale-x-100" />
+          <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
         </span>
       </span>
     </Link>

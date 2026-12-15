@@ -1,7 +1,7 @@
 "use client";
 
 import { clsx } from "clsx";
-import { Check, Share } from "lucide-react";
+import { Check, Share } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { ICON_CHIP, ICON_CHIP_OFF, ICON_CHIP_ON, ICON_CHIP_SIZE } from "@/components/ui/icon-chip";
 import { useShare } from "./use-share";
@@ -39,9 +39,9 @@ export function ShareButton({ anchor, title, className }: ShareButtonProps) {
         )}
       >
         {notice === "copied" ? (
-          <Check size={14} strokeWidth={1.8} aria-hidden="true" />
+          <Check size={14} aria-hidden="true" />
         ) : (
-          <Share size={14} strokeWidth={1.6} aria-hidden="true" />
+          <Share size={14} aria-hidden="true" swap />
         )}
       </button>
       <span role="status" className="sr-only">

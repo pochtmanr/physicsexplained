@@ -55,7 +55,7 @@ export function UsageMeter({ snapshot }: { snapshot: BillingSnapshot }) {
           }}
         />
       </div>
-      <div className="flex flex-wrap justify-between gap-x-3 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)]">
+      <div className="flex flex-wrap justify-between gap-x-3 ui-eyebrow text-[11px] text-[var(--color-fg-3)]">
         {free ? null : <span>{t("left", { count: snapshot.questionsRemaining })}</span>}
         <span>{resets}</span>
       </div>

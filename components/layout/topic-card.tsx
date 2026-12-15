@@ -48,11 +48,11 @@ export async function TopicCard({ branchSlug, topic }: TopicCardProps) {
       ) : null}
 
       <div className="relative flex items-start justify-between gap-3">
-        <div className="pt-1 font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+        <div className="pt-1 ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
           {eyebrow}
         </div>
         {soon ? (
-          <span className="shrink-0 rounded-full border border-[var(--color-fg-4)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-fg-3)]">
+          <span className="shrink-0 rounded-full border border-[var(--color-fg-4)] px-2.5 py-1 ui-label text-[11px] text-[var(--color-fg-3)]">
             {tBranches("comingSoon")}
           </span>
         ) : (
@@ -85,7 +85,7 @@ export async function TopicCard({ branchSlug, topic }: TopicCardProps) {
       </p>
 
       {topic.readingMinutes > 0 && (
-        <div className="relative mt-auto pt-6 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
+        <div className="relative mt-auto pt-6 ui-eyebrow text-xs text-[var(--color-fg-3)]">
           {tMeta("readingTime", { minutes: topic.readingMinutes })}
         </div>
       )}

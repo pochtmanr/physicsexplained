@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
-import { Scale } from "lucide-react";
+import { Scale } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArticleLayout } from "@/components/layout/article-layout";
@@ -51,8 +51,8 @@ export async function LegalPage({
           className={clsx(surface.tray, "sticky top-[calc(var(--nav-offset)+1rem)] p-2")}
         >
           <div className={clsx(surface.card, "p-1.5")}>
-            <h2 className="flex items-center gap-1.5 px-2.5 pt-2 pb-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
-              <Scale aria-hidden="true" size={12} strokeWidth={1.5} />
+            <h2 className="flex items-center gap-1.5 px-2.5 pt-2 pb-1.5 ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
+              <Scale aria-hidden="true" size={12} />
               {t("tag")}
             </h2>
             <ul>
@@ -85,7 +85,7 @@ export async function LegalPage({
         </Section>
       ))}
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] pt-6 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)] lg:hidden">
+      <div className="flex flex-wrap items-center gap-2 border-t border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] pt-6 ui-eyebrow text-xs text-[var(--color-fg-3)] lg:hidden">
         {others.map((d, i) => (
           <span key={d.doc} className="flex items-center gap-2">
             {i > 0 ? <span aria-hidden="true">·</span> : null}

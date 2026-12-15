@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { clsx } from "clsx";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { NavBranch, NavLocation } from "@/lib/nav/tree";
@@ -113,7 +113,7 @@ export function NavMenuBranches({
             <p className="max-w-[40ch] text-sm text-[var(--color-fg-1)]">
               {branch.subtitle}
             </p>
-            <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
+            <p className="ui-eyebrow text-xs text-[var(--color-fg-3)]">
               {t("branchInProgress")}
             </p>
           </div>
@@ -241,7 +241,7 @@ export function NavMenuBranches({
           onClick={onNavigate}
         >
           {t("allOfBranch", { branch: branch.title })}
-          <ArrowRight aria-hidden="true" size={14} strokeWidth={1.5} className="rtl:-scale-x-100" />
+          <ArrowRight aria-hidden="true" size={14} className="rtl:-scale-x-100" />
         </Link>
       </div>
     </>

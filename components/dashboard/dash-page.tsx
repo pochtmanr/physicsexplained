@@ -111,4 +111,4 @@ export function EmptyState({
 
 /** Small "see all" link for a section's title row. */
 export const SECTION_LINK =
-  "nav-link inline-flex items-center gap-1 rounded-full px-2 py-1 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-2)] outline-none transition-colors hover:text-[var(--color-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]";
+  "nav-link inline-flex items-center gap-1 rounded-full px-2 py-1 ui-label text-[12px] text-[var(--color-fg-2)] outline-none transition-colors hover:text-[var(--color-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]";

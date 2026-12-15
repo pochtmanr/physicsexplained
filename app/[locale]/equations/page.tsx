@@ -14,6 +14,8 @@ import { defaultLocale } from "@/i18n/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 import { buildCollectionPageJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/jsonld";
+// Only pages that show maths load KaTeX's stylesheet.
+import "katex/dist/katex.min.css";
 
 export const dynamic = "force-static";
 
@@ -77,7 +79,7 @@ export default async function EquationsIndex({ params }: PageProps) {
                     className={clsx(surface.card, dict.term)}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <span className="pt-1 font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+                      <span className="pt-1 ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
                         EQ.{String(i + 1).padStart(2, "0")}
                       </span>
                       <span aria-hidden="true" className={dict.arrow}>

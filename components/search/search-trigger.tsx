@@ -1,6 +1,6 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Search } from "@/components/ui/icons";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
@@ -36,7 +36,7 @@ export function SearchTrigger() {
       title={t("triggerLabel")}
       className="!rounded-full max-[1439px]:w-8 max-[1439px]:px-0"
     >
-      <Search aria-hidden="true" size={14} strokeWidth={1.5} />
+      <Search aria-hidden="true" size={14} swap />
       <kbd
         dir="ltr"
         className="hidden h-5 items-center px-1 leading-none min-[1440px]:inline-flex"

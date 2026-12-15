@@ -125,10 +125,9 @@
   border-radius: 9999px;
   background: var(--color-accent-fill);
   color: var(--color-on-accent);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 

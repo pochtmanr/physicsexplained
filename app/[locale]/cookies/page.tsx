@@ -25,7 +25,7 @@ export async function generateMetadata({
 }
 
 const TH =
-  "px-4 py-3 text-start font-mono text-xs font-normal uppercase tracking-wider text-[var(--color-fg-3)]";
+  "px-4 py-3 text-start ui-eyebrow text-xs font-normal text-[var(--color-fg-3)]";
 const TD = "px-4 py-3 align-top";
 const ROW_BORDER = "border-t border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)]";
 

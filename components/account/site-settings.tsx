@@ -1,7 +1,7 @@
 "use client";
 import { useSyncExternalStore, type ReactNode } from "react";
 import clsx from "clsx";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { openConsentSettings, readConsent, subscribeConsent } from "@/lib/consent";
@@ -19,11 +19,11 @@ export function SiteSettings() {
     <dl>
       <SettingRow label={t("theme")} hint={t("themeHint")}>
         <Button active={theme === "dark"} onClick={() => applyTheme("dark")}>
-          <Moon size={13} strokeWidth={1.6} aria-hidden="true" />
+          <Moon size={13} aria-hidden="true" />
           {t("dark")}
         </Button>
         <Button active={theme === "light"} onClick={() => applyTheme("light")}>
-          <Sun size={13} strokeWidth={1.6} aria-hidden="true" />
+          <Sun size={13} aria-hidden="true" />
           {t("light")}
         </Button>
       </SettingRow>

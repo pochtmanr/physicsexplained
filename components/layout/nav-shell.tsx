@@ -11,7 +11,7 @@ import {
   GitBranch,
   Menu,
   User,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { BRANCHES } from "@/lib/content/branches";
@@ -330,9 +330,9 @@ export function NavShell() {
                   onPointerEnter={hoverOpen}
                   onPointerLeave={hoverLeave}
                 >
-                  <GitBranch aria-hidden="true" size={14} strokeWidth={1.5} />
+                  <GitBranch aria-hidden="true" size={14} swap />
                   <span className="hidden lg:inline">{t("branches")}</span>
-                  <ChevronDown aria-hidden="true" strokeWidth={1.5} className={styles.caret} />
+                  <ChevronDown aria-hidden="true" className={styles.caret} />
                 </button>
 
                 {sections.map(({ href, label, Icon }) => (
@@ -344,7 +344,7 @@ export function NavShell() {
                     aria-current={isCurrent(href)}
                     className={clsx("nav-link", styles.link)}
                   >
-                    <Icon aria-hidden="true" size={14} strokeWidth={1.5} />
+                    <Icon aria-hidden="true" size={14} swap />
                     <span className="hidden lg:inline">{label}</span>
                   </Link>
                 ))}
@@ -368,11 +368,11 @@ export function NavShell() {
                     <span className="hidden shrink-0 min-[900px]:inline">
                       {location.branch.title}
                     </span>
-                    <ChevronRight aria-hidden="true" size={12} strokeWidth={1.5} className="hidden shrink-0 rtl:-scale-x-100 min-[900px]:block" />
+                    <ChevronRight aria-hidden="true" size={12} className="hidden shrink-0 rtl:-scale-x-100 min-[900px]:block" />
                     <span className="hidden shrink-0 lg:inline">{location.module.title}</span>
-                    <ChevronRight aria-hidden="true" size={12} strokeWidth={1.5} className="hidden shrink-0 rtl:-scale-x-100 lg:block" />
+                    <ChevronRight aria-hidden="true" size={12} className="hidden shrink-0 rtl:-scale-x-100 lg:block" />
                     <span className={styles.crumbHere}>{location.topic.title}</span>
-                    <ChevronDown aria-hidden="true" strokeWidth={1.5} className={clsx(styles.caret, "shrink-0")} />
+                    <ChevronDown aria-hidden="true" className={clsx(styles.caret, "shrink-0")} />
                   </button>
                 ) : null}
               </div>
@@ -403,7 +403,7 @@ export function NavShell() {
                 aria-expanded={sheetOpen}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--color-fg-1)] transition-colors duration-[var(--duration-fast)] ease-out hover:text-[var(--color-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] min-[900px]:hidden"
               >
-                <Menu aria-hidden="true" size={22} strokeWidth={1.5} />
+                <Menu aria-hidden="true" size={22} />
               </button>
             </div>
           </div>

@@ -12,6 +12,8 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  // Labels and eyebrows only: nothing in the first screen waits on it.
+  preload: false,
 });
 
 const archiveGrotesk = localFont({

@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import clsx from "clsx";
 
-export type BadgeTone = "neutral" | "cyan" | "mint" | "amber" | "magenta" | "red";
+export type BadgeTone = "neutral" | "cyan" | "info" | "mint" | "amber" | "magenta" | "red";
 
 const TONE: Record<BadgeTone, string> = {
   neutral: "[--badge:var(--color-fg-2)]",
   cyan: "[--badge:var(--color-cyan)]",
+  info: "[--badge:var(--color-info)]",
   mint: "[--badge:var(--color-mint)]",
   amber: "[--badge:var(--color-amber)]",
   magenta: "[--badge:var(--color-magenta)]",
@@ -29,7 +30,7 @@ export function Badge({
     <span
       className={clsx(
         TONE[tone],
-        "inline-flex h-6 items-center gap-1.5 rounded-full border px-2.5 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap",
+        "inline-flex h-6 items-center gap-1.5 rounded-full border px-2.5 ui-label text-[12px] whitespace-nowrap",
         "border-[color-mix(in_srgb,var(--badge)_45%,transparent)] bg-[color-mix(in_srgb,var(--badge)_12%,transparent)] text-[var(--badge)]",
         className,
       )}

@@ -30,13 +30,15 @@
 }
 
 .eyebrow {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans);
+  font-weight: 600;
   text-transform: uppercase;
   font-size: 0.75rem;
   letter-spacing: 0.06em;
 }
 
-/* The light theme's magenta in both themes: white text on it passes AA. */
+/* The light theme's magenta in both themes: white text on it passes AA.
+   Kept as a literal because --color-magenta is too bright in dark. */
 .chip {
   display: inline-block;
   border-radius: 999px;
@@ -75,7 +77,8 @@
 .footer {
   margin-top: auto;
   padding-top: 1rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;

@@ -141,7 +141,8 @@
 }
 
 .factLabel {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 11px;
   line-height: 1.2;
   letter-spacing: 0.05em;
@@ -316,7 +317,8 @@
 
 .legend {
   margin-bottom: 0.625rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;

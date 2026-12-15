@@ -7,6 +7,7 @@ import {
   buildWebSiteJsonLd,
   buildOrganizationJsonLd,
   buildCollectionPageJsonLd,
+  buildFaqPageJsonLd,
 } from "@/lib/seo/jsonld";
 
 describe("buildArticleJsonLd", () => {
@@ -145,5 +146,25 @@ describe("buildCollectionPageJsonLd", () => {
     const list = out.mainEntity as { numberOfItems: number; itemListElement?: unknown };
     expect(list.numberOfItems).toBe(479);
     expect(list.itemListElement).toBeUndefined();
+  });
+});
+
+describe("buildFaqPageJsonLd", () => {
+  it("emits a FAQPage with one Question per item", () => {
+    const out = buildFaqPageJsonLd(
+      [
+        { question: "Is it free?", answer: "Yes." },
+        { question: "Is it open source?", answer: "Yes, on GitHub." },
+      ],
+      "en",
+    );
+    expect(out["@type"]).toBe("FAQPage");
+    expect(out.inLanguage).toBe("en");
+    expect(out.mainEntity).toHaveLength(2);
+    expect(out.mainEntity[0]).toEqual({
+      "@type": "Question",
+      name: "Is it free?",
+      acceptedAnswer: { "@type": "Answer", text: "Yes." },
+    });
   });
 });

@@ -1,0 +1,46 @@
+.link {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.25rem 1.1rem;
+}
+
+.module {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-cyan-dim);
+}
+
+.title {
+  font-size: 1rem;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--color-fg-0);
+  transition: color 240ms ease-out;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--color-fg-2);
+}
+
+.link:hover .title,
+.link:focus-visible .title {
+  color: var(--color-cyan);
+}
+
+.all {
+  justify-content: center;
+  background: color-mix(in srgb, var(--color-cyan) 6%, var(--color-surface-3));
+}
+
+.arrow {
+  display: inline-block;
+}
+
+:global([dir="rtl"]) .arrow {
+  transform: scaleX(-1);
+}

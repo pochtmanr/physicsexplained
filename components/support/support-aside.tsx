@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import Image from "next/image";
-import { Heart } from "lucide-react";
+import { Heart } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { SUPPORT_PRODUCTS, storePlatforms } from "@/components/support/products";
 import { PrimaryProductLink } from "@/components/support/primary-product-link";
@@ -16,8 +16,8 @@ export async function SupportAside() {
 
   return (
     <div className={clsx(surface.card, "p-1.5")}>
-      <h3 className="flex px-2.5 pt-2 pb-1.5 items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
-        <Heart aria-hidden="true" size={12} strokeWidth={1.5} />
+      <h3 className="flex px-2.5 pt-2 pb-1.5 items-center gap-1.5 ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
+        <Heart aria-hidden="true" size={12} />
         {t("fromOurTeam")}
       </h3>
       <ul>
@@ -41,7 +41,7 @@ export async function SupportAside() {
                   links={product.links}
                   ctaLabels={{ web: label }}
                   className="group block"
-                  ctaClassName="block font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]"
+                  ctaClassName="block ui-eyebrow text-[10px] text-[var(--color-fg-3)]"
                 >
                   <span className="block text-sm leading-tight text-[var(--color-fg-1)] transition-colors group-hover:text-[var(--color-cyan)]">
                     {product.name}
@@ -56,7 +56,7 @@ export async function SupportAside() {
                         target="_blank"
                         rel="noopener"
                         aria-label={tStores(platform, { name: product.name })}
-                        className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)] underline decoration-[var(--color-fg-4)] underline-offset-2 transition-colors hover:text-[var(--color-cyan)]"
+                        className="ui-label text-[11px] text-[var(--color-fg-3)] underline decoration-[var(--color-fg-4)] underline-offset-2 transition-colors hover:text-[var(--color-cyan)]"
                       >
                         {tStores(`${platform}Short`)}
                       </a>

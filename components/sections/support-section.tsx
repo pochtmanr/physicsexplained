@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { SUPPORT_PRODUCTS, storePlatforms } from "@/components/support/products";
 import { PrimaryProductLink } from "@/components/support/primary-product-link";
@@ -44,7 +44,7 @@ export async function SupportSection() {
                         : undefined,
                     }}
                     className="group block"
-                    ctaClassName="mt-2 block font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)] transition-colors group-hover:text-[var(--color-cyan)]"
+                    ctaClassName="mt-2 block ui-label text-[12px] text-[var(--color-fg-3)] transition-colors group-hover:text-[var(--color-cyan)]"
                   >
                     <span className="flex items-center gap-1.5 text-[var(--color-fg-0)]">
                       <span className="text-sm font-medium transition-colors group-hover:text-[var(--color-cyan)]">
@@ -53,7 +53,6 @@ export async function SupportSection() {
                       <ArrowUpRight
                         aria-hidden="true"
                         size={14}
-                        strokeWidth={1.5}
                         className="shrink-0 text-[var(--color-fg-3)] transition-colors group-hover:text-[var(--color-cyan)]"
                       />
                     </span>

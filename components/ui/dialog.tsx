@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import clsx from "clsx";
-import { X } from "lucide-react";
+import { X } from "@/components/ui/icons";
 import { Button } from "./button";
 import styles from "./dialog.module.css";
 
@@ -116,7 +116,7 @@ export function Dialog({
         <header className={styles.header}>
           <div className="min-w-0">
             {eyebrow ? (
-              <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+              <p className="ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
                 {eyebrow}
               </p>
             ) : null}

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Physics, explained visually",
-    "description": "Visual-first physics explainers with live, accurate simulations — classical mechanics, electromagnetism, relativity and thermodynamics."
+    "title": "Interactive physics simulations and practice problems",
+    "description": "Learn physics with live, accurate simulations, step-by-step practice problems and an AI tutor. Classical mechanics, from Newton's laws to orbits and waves. Free, with an iPhone app."
   },
   "hero": {
     "titleLead": "If I have seen further, it is by standing on the",
@@ -23,7 +23,7 @@
     "menuLabel": "BRANCHES",
     "menuStats": "{total} total · {live} live",
     "topicsCount": "{count} TOPICS",
-    "comingSoon": "COMING SOON",
+    "comingSoon": "Coming soon",
     "seeAll": "See all",
     "seeAllMeta": "{count} branches · {topics} topics",
     "items": {
@@ -251,37 +251,53 @@
     }
   },
   "physicsAsk": {
-    "tag": "§ PLAY · ASK",
-    "title": "Play, ask, talk physics.",
-    "subtitle": "Two ways in. Ask physics anything in plain language, or drop into a playground and tune the parameters yourself — both grounded in the same hand-written physics on this site.",
-    "ctaAsk": "Physics.Ask",
-    "ctaPlay": "Playgrounds",
+    "tag": "§ ASK · PLAY · TRAIN",
+    "title": "Ask, play, train.",
+    "subtitle": "Three ways into physics. Ask any question in plain language, run a simulation and change it yourself, or solve practice problems step by step. All three are built on the same carefully checked physics as the rest of the site.",
     "cards": {
       "ask": {
         "eyebrow": "01 / ASK",
         "kicker": "PHYSICS.ASK",
         "title": "Talk to physics.",
-        "body": "From Newton's apple to Schrödinger's cat — plain language, live math, every answer cited from the topics on this site."
+        "body": "From Newton's apple to Schrödinger's cat. Ask in plain language and get clear answers with live math, each one citing the topics on this site.",
+        "cta": "Ask Physics.Ask"
       },
       "answers": {
         "eyebrow": "02 / ANSWERS",
         "kicker": "PHYSICS.ASK",
         "title": "Math, rendered. Sims, embedded.",
-        "body": "Equations come out live, not as screenshots. When words aren't enough, Physics.Ask drops a live simulation right into the answer."
+        "body": "Equations are typeset as real math, not screenshots. When words aren't enough, the answer includes a live simulation."
       },
-      "drop": {
-        "eyebrow": "03 / DROP",
+      "orbits": {
+        "eyebrow": "03 / GRAVITY",
         "kicker": "PLAYGROUNDS",
         "title": "Drop a body, set it loose.",
-        "body": "Click to add a mass, drag to give it velocity, then watch n-body gravity figure the rest out. Real symplectic Verlet — energy is conserved."
+        "body": "Click to add a mass, drag to give it a velocity, and n-body gravity does the rest. Try figure-8 orbits, a small solar system or three-body chaos, then share the exact state as a link.",
+        "cta": "Open the playground"
       },
-      "trace": {
-        "eyebrow": "04 / TRACE",
+      "spacecraft": {
+        "eyebrow": "04 / SATELLITES",
         "kicker": "PLAYGROUNDS",
-        "title": "Past, present, prediction.",
-        "body": "Faded trails behind, predicted ellipses ahead. Figure-8 choreographies, mini solar systems, Burrau's chaos — and every state lives in the URL."
+        "title": "Sputnik to the ISS.",
+        "body": "Landmark spacecraft on their real orbits around Earth. Speed up time, follow one craft, and switch to true scale to see how close low orbit is to the ground.",
+        "cta": "Open the playground"
+      },
+      "train": {
+        "eyebrow": "05 / TRAIN",
+        "kicker": "PRACTICE",
+        "title": "Solve it one step at a time.",
+        "body": "{count} physics practice problems, from easy to exam level. Each step is checked as you enter it. If a step is wrong, you get an explanation, not just a red mark.",
+        "cta": "Practice problems"
       }
     }
+  },
+  "popularTopics": {
+    "tag": "§ POPULAR TOPICS",
+    "titleLead": "Start with",
+    "titleHighlight": "the classics.",
+    "intro": "The topics readers open most: pendulums, Newton's laws, orbits, waves and fluids. Each one has live simulations, worked problems and the history behind it.",
+    "allTopics": "All topics",
+    "allTopicsMeta": "{count} topics"
   },
   "physicists": {
     "tag": "§ PHYSICISTS",
@@ -309,26 +325,76 @@
   },
   "philosophy": {
     "tag": "§ HOW WE TEACH",
-    "title": "Three rules for every topic.",
+    "titleLead": "Two rules for",
+    "titleHighlight": "every topic.",
+    "intro": "Every topic explains the physics with live, interactive simulations. You can see it move, change the numbers, and check the math underneath.",
     "rules": [
       {
         "label": "01 · ACCURACY",
         "title": "Real math, not cartoons.",
-        "body": "Every animation is driven by a unit-tested physics solver — odex for ODEs, Newton-Raphson for Kepler's equation, analytic solutions where they exist. If a number appears on screen, it's correct to at least three decimals."
+        "body": "Every simulation runs on a tested physics solver: odex for differential equations, Newton-Raphson for Kepler's equation, exact solutions where they exist. Any number on screen is correct to at least three decimal places."
       },
       {
-        "label": "02 · INTUITION",
-        "title": "Feel it before you prove it.",
-        "body": "We show you the idea first, with moving pictures, and the math second. No formulas without a picture. No picture without the math underneath.",
-        "cta": "Explore Newton's three laws"
-      },
-      {
-        "label": "03 · OPEN",
+        "label": "02 · OPEN",
         "title": "Free and open source.",
-        "body": "Every line of code, every equation, every solver — open source. Fork it, embed it, improve it. Society gets smarter when physics gets easier.",
-        "cta": "Star on GitHub — rate the project"
+        "body": "Every line of code, every equation and every solver is open source. Fork it, embed it, improve it. Everyone gets smarter when physics gets easier.",
+        "cta": "Star on GitHub"
       }
     ]
+  },
+  "iosApp": {
+    "eyebrow": "PHYSICS.EXPLAINED FOR IPHONE & IPAD",
+    "titleLead": "Physics in",
+    "titleHighlight": "your pocket.",
+    "body": "The same topics and simulations, built as a native app for iPhone and iPad. It's fast, made for touch, and remembers where you stopped.",
+    "features": [
+      "Every topic, written for a phone screen",
+      "Live simulations you control with your fingers",
+      "Physics.Ask and the playgrounds, inside the app"
+    ],
+    "cta": "Download on the App Store",
+    "ctaAria": "Download Physics.explained on the App Store",
+    "meta": "FREE · IPHONE & IPAD",
+    "screenAlt": "Physics.explained on iPhone, screen {n}"
+  },
+  "faq": {
+    "tag": "§ FAQ",
+    "title": "Questions, answered.",
+    "items": {
+      "free": {
+        "q": "Is Physics.explained free?",
+        "a": "Yes. Every topic, simulation, playground and practice problem is free, with no ads. Physics.Ask, the AI physics tutor, gives you three free questions a month, with paid plans if you need more."
+      },
+      "topics": {
+        "q": "What physics topics does it cover?",
+        "a": "Classical mechanics is complete: kinematics and Newton's laws, energy and momentum, rotation, oscillations, waves, orbits, fluids and Lagrangian mechanics. Electromagnetism, thermodynamics, relativity, quantum mechanics and modern physics are on the way.",
+        "link": "See all branches"
+      },
+      "accuracy": {
+        "q": "Are the simulations accurate?",
+        "a": "Yes. Every simulation is driven by a tested numerical solver or an exact solution, not by hand-made animation. Numbers shown on screen are correct to at least three decimal places."
+      },
+      "practice": {
+        "q": "Can I practice physics problems step by step?",
+        "a": "Yes. Practice problems range from easy to exam level. You solve each one step by step, and every step is checked as you enter it. If a step is wrong, you get an explanation of where the working went off.",
+        "link": "Open practice problems"
+      },
+      "ask": {
+        "q": "What is Physics.Ask?",
+        "a": "An AI physics tutor that answers in plain language with rendered equations, and adds a live simulation when one helps. Its answers cite the topics on this site.",
+        "link": "Ask a question"
+      },
+      "app": {
+        "q": "Is there an app for iPhone or iPad?",
+        "a": "Yes. Physics.explained is a free download on the App Store for iPhone and iPad, with the same topics and live simulations as the website.",
+        "link": "Get the app"
+      },
+      "open": {
+        "q": "Is the project open source?",
+        "a": "Yes. The site's code, equations and solvers are on GitHub. You can read them, fork them and send improvements.",
+        "link": "View on GitHub"
+      }
+    }
   },
   "sources": {
     "heading": "Sources & references"

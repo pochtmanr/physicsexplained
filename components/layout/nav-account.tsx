@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useTransition } from "react";
 import { clsx } from "clsx";
-import { LogIn } from "lucide-react";
+import { LogIn } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { signOut } from "@/app/actions/auth";
@@ -59,14 +59,14 @@ export function NavAccount({
     return <div aria-hidden="true" className="h-8 w-8 shrink-0" />;
   }
 
-  // Signed out, this is the navbar's one accent button (Ask is behind it).
+  // Signed out, this is the navbar's one accent button.
   if (account === null) {
     return (
       <Link
         href="/sign-in"
         className={buttonVariants({ variant: "primary", size: "sm", className: "nav-link !rounded-full" })}
       >
-        <LogIn aria-hidden="true" size={14} strokeWidth={1.5} className="rtl:-scale-x-100" />
+        <LogIn aria-hidden="true" size={14} className="rtl:-scale-x-100" />
         <span>{t("signIn")}</span>
       </Link>
     );
@@ -111,7 +111,7 @@ export function NavAccount({
                 onClick={() => setOpen(false)}
                 className={clsx("nav-link", styles.row)}
               >
-                <Icon aria-hidden="true" size={14} strokeWidth={1.5} />
+                <Icon aria-hidden="true" size={14} swap />
                 <span className={styles.rowTitle}>{t(navKey)}</span>
               </Link>
             );

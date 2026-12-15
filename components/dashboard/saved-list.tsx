@@ -11,8 +11,8 @@ import {
   Search,
   Sigma,
   UserRound,
-  type LucideIcon,
-} from "lucide-react";
+  type AppIcon,
+} from "@/components/ui/icons";
 import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { chipClass, chipCountClass } from "@/components/layout/chip-bar";
@@ -24,7 +24,7 @@ import { SAVED_KINDS, type SavedKind } from "@/lib/saved/keys";
 import type { SavedCard } from "@/lib/saved/resolve";
 import { EmptyState } from "./dash-page";
 
-export const KIND_ICON: Record<SavedKind, LucideIcon> = {
+export const KIND_ICON: Record<SavedKind, AppIcon> = {
   topic: BookOpenText,
   dictionary: Atom,
   figure: ChartSpline,
@@ -55,14 +55,14 @@ export function SavedTile({
       )}
     >
       <div className="flex min-h-8 items-center gap-2 pe-9">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
-          <Icon size={13} strokeWidth={1.6} aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 ui-eyebrow text-[10px] text-[var(--color-cyan-dim)]">
+          <Icon size={13} aria-hidden="true" />
           {t(`kind.${card.kind}`)}
         </span>
         {card.difficulty ? (
           <DifficultyChip difficulty={card.difficulty} label={tDifficulty(card.difficulty)} />
         ) : card.context ? (
-          <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
+          <span className="min-w-0 truncate ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
             {card.context}
           </span>
         ) : null}
@@ -96,7 +96,7 @@ export function SavedTile({
           ) : null}
         </div>
       </div>
-      <div className="mt-auto font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-3)]">
+      <div className="mt-auto ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
         {t("savedOn", { date: format.dateTime(new Date(card.createdAt), { dateStyle: "medium" }) })}
       </div>
       {onRemove ? (
@@ -107,7 +107,7 @@ export function SavedTile({
           title={t("removeShort")}
           className="absolute end-2.5 top-2.5 z-10 inline-flex size-8 items-center justify-center rounded-full border border-[var(--color-cyan)] bg-[color-mix(in_srgb,var(--color-cyan)_14%,var(--color-surface-2))] text-[var(--color-cyan)] outline-none transition-colors hover:border-[var(--color-magenta)] hover:bg-[color-mix(in_srgb,var(--color-magenta)_12%,var(--color-surface-2))] hover:text-[var(--color-magenta)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 md:end-3 md:top-3"
         >
-          <Bookmark size={14} strokeWidth={1.6} fill="currentColor" aria-hidden="true" />
+          <Bookmark size={14} filled aria-hidden="true" />
         </button>
       ) : null}
     </article>
@@ -173,7 +173,7 @@ export function SavedList({ cards }: { cards: readonly SavedCard[] }) {
   if (cards.length === 0) {
     return (
       <EmptyState
-        icon={<Bookmark size={18} strokeWidth={1.6} />}
+        icon={<Bookmark size={18} />}
         title={t("empty.title")}
         text={t("empty.text")}
         action={
@@ -217,7 +217,6 @@ export function SavedList({ cards }: { cards: readonly SavedCard[] }) {
           <span className="sr-only">{t("search")}</span>
           <Search
             size={14}
-            strokeWidth={1.6}
             aria-hidden="true"
             className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[var(--color-fg-3)]"
           />

@@ -47,7 +47,7 @@
   border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
   border-radius: var(--radius-tray);
   background: var(--color-surface-2);
-  box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.65);
+  box-shadow: var(--shadow-overlay);
   transform: translateX(calc(-100% - 1rem));
   visibility: hidden;
   transition:
@@ -117,7 +117,8 @@
 }
 
 .title[data-brand="true"] {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;

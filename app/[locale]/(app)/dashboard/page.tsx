@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import clsx from "clsx";
-import { ArrowRight, Bookmark, Check, Dumbbell, MessageCircleQuestion, Plus } from "lucide-react";
+import { ArrowRight, Bookmark, Check, Dumbbell, MessageCircleQuestion, Plus } from "@/components/ui/icons";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { loadBillingSnapshot } from "@/app/actions/account";
 import { UsageMeter } from "@/components/account/usage-meter";
@@ -77,14 +77,13 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
         "group flex flex-col gap-3 p-4 md:col-span-2 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 md:p-5",
       )}
     >
-      <span className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+      <span className="flex items-center justify-between gap-2 ui-eyebrow text-[11px] text-[var(--color-cyan-dim)]">
         <span className="inline-flex items-center gap-2">
           {icon}
           {label}
         </span>
         <ArrowRight
           size={14}
-          strokeWidth={1.6}
           aria-hidden="true"
           className={clsx(
             ARROW,
@@ -126,14 +125,14 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
           <AskPromoCard className="md:col-span-3 md:col-start-3 md:row-span-2 md:row-start-1" />
           {stat(
             "/dashboard/saved",
-            <Bookmark size={14} strokeWidth={1.6} aria-hidden="true" />,
+            <Bookmark size={14} aria-hidden="true" />,
             t("stats.saved"),
             saved.length,
             t("stats.savedNote", { count: saved.length }),
           )}
           {stat(
             "/dashboard/train",
-            <Dumbbell size={14} strokeWidth={1.6} aria-hidden="true" />,
+            <Dumbbell size={14} aria-hidden="true" />,
             t("stats.train"),
             <>
               {solvedCount}
@@ -155,7 +154,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
             saved.length > 0 ? (
               <Link href="/dashboard/saved" className={SECTION_LINK}>
                 {t("seeAll")}
-                <ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" className={ARROW} />
+                <ArrowRight size={12} aria-hidden="true" className={ARROW} />
               </Link>
             ) : null
           }
@@ -164,7 +163,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
             <SavedPreview cards={latest} />
           ) : (
             <EmptyState
-              icon={<Bookmark size={18} strokeWidth={1.6} />}
+              icon={<Bookmark size={18} />}
               title={t("saved.emptyTitle")}
               text={t("saved.emptyText")}
             />
@@ -176,7 +175,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
           action={
             <Link href="/dashboard/train" className={SECTION_LINK}>
               {t("seeAll")}
-              <ArrowRight size={12} strokeWidth={1.8} aria-hidden="true" className={ARROW} />
+              <ArrowRight size={12} aria-hidden="true" className={ARROW} />
             </Link>
           }
         >
@@ -202,7 +201,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
             </ul>
           ) : (
             <EmptyState
-              icon={<Check size={18} strokeWidth={2} />}
+              icon={<Check size={18} />}
               title={t("train.doneTitle")}
               text={t("train.doneText")}
             />
@@ -213,7 +212,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
           title={t("chats.title")}
           action={
             <Link href="/ask" className={SECTION_LINK}>
-              <Plus size={12} strokeWidth={2} aria-hidden="true" />
+              <Plus size={12} aria-hidden="true" />
               {t("chats.new")}
             </Link>
           }
@@ -240,7 +239,6 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
                     </span>
                     <ArrowRight
                       size={14}
-                      strokeWidth={1.6}
                       aria-hidden="true"
                       className={clsx(ARROW, "shrink-0 text-[var(--color-fg-3)] group-hover:text-[var(--color-cyan)]")}
                     />
@@ -250,7 +248,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
             </ul>
           ) : (
             <EmptyState
-              icon={<MessageCircleQuestion size={18} strokeWidth={1.6} />}
+              icon={<MessageCircleQuestion size={18} />}
               title={t("chats.emptyTitle")}
               text={t("chats.emptyText")}
             />

@@ -6,7 +6,7 @@ import {
   type TextareaHTMLAttributes,
 } from "react";
 import clsx from "clsx";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/ui/icons";
 
 /**
  * Form controls: rounded tiles on the sunken surface with a cyan focus ring.
@@ -14,13 +14,13 @@ import { ChevronDown } from "lucide-react";
  */
 export const CONTROL =
   "block w-full rounded-[var(--radius-tile)] border bg-[var(--color-surface-2)] px-4 py-3 text-base text-[var(--color-fg-0)] " +
-  "border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] placeholder:text-[var(--color-fg-3)] " +
+  "border-[var(--color-fg-4)] placeholder:text-[var(--color-fg-3)] " +
   "transition-[border-color,box-shadow] duration-[var(--duration-fast)] ease-out " +
   "hover:border-[var(--color-fg-3)] " +
   "focus:outline-none focus:border-[var(--color-cyan)] focus:ring-4 focus:ring-[color-mix(in_srgb,var(--color-cyan)_18%,transparent)] " +
   "disabled:opacity-60 aria-[invalid=true]:border-[var(--color-red)]";
 
-export const FIELD_LABEL = "font-mono text-xs uppercase tracking-wider text-[var(--color-fg-2)]";
+export const FIELD_LABEL = "ui-label text-xs text-[var(--color-fg-2)]";
 
 export function Field({
   label,

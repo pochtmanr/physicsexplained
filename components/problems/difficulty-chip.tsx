@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import type { CSSProperties } from "react";
-import { Flame, GraduationCap } from "lucide-react";
+import { Flame, GraduationCap } from "@/components/ui/icons";
 import { DIFFICULTY_COLOR } from "@/lib/content/difficulty";
 import type { ProblemDifficulty } from "@/lib/content/types";
 
@@ -45,7 +45,7 @@ function DifficultyIcon({ difficulty }: { difficulty: ProblemDifficulty }) {
   const level = METER_LEVEL[difficulty];
   if (level) return <LevelMeter level={level} />;
   const Icon = difficulty === "exam" ? GraduationCap : Flame;
-  return <Icon aria-hidden="true" size={12} strokeWidth={1.8} className="shrink-0" />;
+  return <Icon aria-hidden="true" size={12} className="shrink-0" />;
 }
 
 export interface DifficultyChipProps {
@@ -65,7 +65,7 @@ export function DifficultyChip({ difficulty, label, className }: DifficultyChipP
       style={{ "--chip": `var(${DIFFICULTY_COLOR[difficulty]})` } as CSSProperties}
       className={clsx(
         "inline-flex items-center gap-1 rounded-full border px-2 py-1",
-        "font-mono text-[10px] uppercase leading-none tracking-wider",
+        "ui-label text-[11px] leading-none",
         "border-[color-mix(in_srgb,var(--chip)_45%,transparent)]",
         "bg-[color-mix(in_srgb,var(--chip)_9%,transparent)] text-[var(--chip)]",
         className,

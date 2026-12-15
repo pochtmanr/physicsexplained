@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { Send } from "lucide-react";
+import { Send } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import {
   subscribeToNewsletter,
@@ -26,7 +26,7 @@ export function NewsletterForm() {
 
   return (
     <div className="w-full max-w-md">
-      <p className="mb-3 font-mono text-xs uppercase tracking-[0.15em] text-[var(--color-fg-3)]">
+      <p className="mb-3 ui-eyebrow text-xs text-[var(--color-fg-3)]">
         {t("newsletterHeading")}
       </p>
 

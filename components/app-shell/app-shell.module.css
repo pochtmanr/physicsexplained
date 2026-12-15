@@ -264,10 +264,7 @@
 }
 
 .userPlan {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 11px;
   color: var(--color-fg-3);
 }
 
@@ -281,8 +278,8 @@
   border-radius: 9999px;
   background: var(--color-surface-3);
   color: var(--color-fg-1);
-  font-family: var(--font-mono);
   font-size: 0.75rem;
+  font-weight: 500;
   object-fit: cover;
 }
 
@@ -340,7 +337,7 @@
   border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
   border-radius: 10px;
   background: var(--color-surface-3);
-  box-shadow: 0 14px 36px -18px rgb(0 0 0 / 0.6);
+  box-shadow: var(--shadow-raised);
   color: var(--color-fg-0);
   font-size: 0.75rem;
   line-height: 1.35;
@@ -364,8 +361,8 @@
 /* Also the headings of Ask's chat list (components/ask/chat-list.tsx). */
 .groupLabel {
   padding: 0.75rem 0.75rem 0.375rem;
-  font-family: var(--font-mono);
   font-size: 10px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-fg-3);

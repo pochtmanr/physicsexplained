@@ -11,7 +11,7 @@ export function SceneSkeleton() {
   return (
     <div className="relative h-[clamp(360px,62vw,520px)] w-full">
       <Skeleton className="absolute inset-0 border-0" />
-      <div className="absolute bottom-3 start-3 font-mono text-[10px] uppercase tracking-wider text-[var(--color-fg-2)]">
+      <div className="absolute bottom-3 start-3 ui-eyebrow text-[10px] text-[var(--color-fg-2)]">
         loading simulation
       </div>
     </div>

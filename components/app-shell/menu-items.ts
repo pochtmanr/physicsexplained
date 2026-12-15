@@ -5,8 +5,8 @@ import {
   LayoutDashboard,
   MessageCircleQuestion,
   UserRound,
-  type LucideIcon,
-} from "lucide-react";
+  type AppIcon,
+} from "@/components/ui/icons";
 
 /**
  * Every destination of the signed-in area, in menu order. The side menu and
@@ -18,7 +18,7 @@ export interface MenuItem {
   id: "home" | "saved" | "train" | "ask" | "account" | "billing";
   /** Path without the locale. */
   href: string;
-  icon: LucideIcon;
+  icon: AppIcon;
   /** `main`: the top of the side menu. `account`: its foot. */
   group: "main" | "account";
   /** Active only on exactly this path, not on the pages under it. */

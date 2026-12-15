@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { clsx } from "clsx";
-import { MessageCircleQuestion, Plus, Search } from "lucide-react";
+import { MessageCircleQuestion, Plus, Search } from "@/components/ui/icons";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ConversationRow } from "./conversation-row";
@@ -74,7 +74,7 @@ export function ChatList({
   return (
     <>
       <div className="flex h-8 shrink-0 items-center justify-between gap-2 ps-3">
-        <h2 className="flex items-baseline gap-2 font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
+        <h2 className="flex items-baseline gap-2 ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
           {t("title")}
           {conversations.length > 0 ? (
             <span className="text-[10px] tabular-nums text-[var(--color-fg-3)]">{conversations.length}</span>
@@ -91,7 +91,7 @@ export function ChatList({
           className: "nav-link mt-2 !h-9 w-full shrink-0",
         })}
       >
-        <Plus size={14} strokeWidth={2.2} aria-hidden="true" />
+        <Plus size={14} aria-hidden="true" />
         <span>{t("new")}</span>
       </Link>
 
@@ -100,7 +100,6 @@ export function ChatList({
           <span className="sr-only">{t("search")}</span>
           <Search
             size={14}
-            strokeWidth={1.6}
             aria-hidden="true"
             className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[var(--color-fg-3)]"
           />
@@ -120,7 +119,7 @@ export function ChatList({
       >
         {conversations.length === 0 ? (
           <EmptyState
-            icon={<MessageCircleQuestion size={18} strokeWidth={1.6} />}
+            icon={<MessageCircleQuestion size={18} />}
             title={t("emptyTitle")}
             text={t("emptyText")}
           />

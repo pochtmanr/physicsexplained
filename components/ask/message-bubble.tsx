@@ -3,6 +3,8 @@ import katex from "katex";
 import { lazy, Suspense, type JSX } from "react";
 import { parseFences, type FencePart } from "@/lib/ask/render";
 import { FurtherReading } from "./further-reading";
+// Only pages that show maths load KaTeX's stylesheet.
+import "katex/dist/katex.min.css";
 
 // Heavy renderers (jsxgraph, mathjs, full simulation registry) are split out of
 // the message bundle so the initial paint of a streamed answer doesn't wait on
@@ -48,7 +50,7 @@ export function MessageBubble({
   // while scenes/plots stretch to the whole chat column.
   return (
     <div className="my-4 me-auto w-full">
-      <div className="mb-2 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+      <div className="mb-2 inline-flex items-center gap-1.5 ui-eyebrow text-[11px] text-[var(--color-cyan-dim)]">
         <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
         Physics.AI
       </div>

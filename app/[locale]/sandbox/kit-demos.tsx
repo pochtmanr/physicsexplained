@@ -100,7 +100,7 @@ export function PanelDemo() {
     <div className={clsx(surface.well, "relative h-[34rem] overflow-hidden md:h-[30rem]")}>
       <div
         aria-hidden="true"
-        className="absolute inset-0 grid place-items-center font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]"
+        className="absolute inset-0 grid place-items-center ui-eyebrow text-xs text-[var(--color-fg-3)]"
       >
         {playing ? "Running" : "Paused"} · {speed}× · L = {length.toFixed(2)} m
       </div>

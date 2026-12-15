@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { Check } from "lucide-react";
+import { Check } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Notice } from "@/components/account/notice";
@@ -169,7 +169,7 @@ function Choice({
       <span className={styles.swatch}>
         {children}
         <span aria-hidden="true" className={styles.tick}>
-          <Check size={12} strokeWidth={2.5} />
+          <Check size={12} />
         </span>
       </span>
       <span className={styles.choiceLabel}>{label}</span>

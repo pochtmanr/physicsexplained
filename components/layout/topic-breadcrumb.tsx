@@ -45,7 +45,7 @@ export function TopicBreadcrumb() {
     <nav
       aria-label="Breadcrumb"
       data-article-slot="breadcrumb"
-      className="flex min-w-0 items-center gap-2 px-1 pb-2 font-mono text-[11px] uppercase tracking-wider md:pb-3"
+      className="flex min-w-0 items-center gap-2 px-1 pb-2 ui-eyebrow text-[11px] md:pb-3"
     >
       <Link
         href={`/${branchSlug}`}

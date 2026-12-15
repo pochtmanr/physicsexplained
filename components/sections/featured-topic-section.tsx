@@ -1,4 +1,4 @@
-import { BookOpen } from "lucide-react";
+import { BookOpen } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { PendulumScene } from "@/components/physics/pendulum-scene";
 import { buttonVariants } from "@/components/ui/button";
@@ -39,7 +39,7 @@ export async function FeaturedTopicSection() {
                 href={ARTICLE}
                 className={buttonVariants({ variant: "primary", size: "hero", className: "nav-link mt-6" })}
               >
-                <BookOpen aria-hidden="true" size={14} strokeWidth={1.6} />
+                <BookOpen aria-hidden="true" size={14} />
                 {t("cta")}
                 <span
                   aria-hidden="true"
@@ -55,7 +55,7 @@ export async function FeaturedTopicSection() {
             aria-label={t("cta")}
             className={`${surface.card} nav-link flex min-w-0 items-center justify-center p-4`}
           >
-            <PendulumScene theta0={0.35} length={1.2} />
+            <PendulumScene theta0={0.35} length={1.2} accent="magenta" />
           </Link>
         </div>
       </div>

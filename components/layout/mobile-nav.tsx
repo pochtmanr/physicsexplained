@@ -10,11 +10,10 @@ import {
   GitBranch,
   LogIn,
   Moon,
-  Sparkles,
   Sun,
   User,
   X,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ACCOUNT_LINKS, isActiveItem } from "@/components/app-shell/menu-items";
@@ -95,7 +94,7 @@ export function MobileSheet({ open, onClose, recent, next, account }: Props) {
 
   const linkRow = clsx("nav-link", styles.row, "min-h-12");
   const arrow = (
-    <ArrowRight aria-hidden="true" size={14} strokeWidth={1.5} className="shrink-0 rtl:-scale-x-100" />
+    <ArrowRight aria-hidden="true" size={14} className="shrink-0 rtl:-scale-x-100" />
   );
 
   /** A plain destination row: icon and label, marked when it is the page being read. */
@@ -109,7 +108,7 @@ export function MobileSheet({ open, onClose, recent, next, account }: Props) {
         data-current={here || undefined}
         aria-current={here ? "page" : undefined}
       >
-        <Icon aria-hidden="true" size={16} strokeWidth={1.5} />
+        <Icon aria-hidden="true" size={16} swap />
         <span className={styles.rowTitle}>{label}</span>
       </Link>
     );
@@ -151,29 +150,27 @@ export function MobileSheet({ open, onClose, recent, next, account }: Props) {
             </span>
           </Link>
           <button ref={closeRef} type="button" onClick={onClose} aria-label={t("closeMenu")} className={ROUND_BTN}>
-            <X aria-hidden="true" size={22} strokeWidth={1.5} />
+            <X aria-hidden="true" size={22} />
           </button>
         </div>
 
         <div ref={listRef} className={clsx(surface.tray, "mx-2 mb-2 min-h-0 flex-1 overflow-y-auto overscroll-contain p-2")}>
           <div className="flex flex-col gap-0.5">
-            {/* One accent button: "Sign in" when signed out, Ask once in. */}
-            <Link
-              href={account === null ? "/sign-in" : "/ask"}
-              onClick={onClose}
-              className={buttonVariants({
-                variant: "primary",
-                size: "cta-row",
-                className: "nav-link !rounded-full",
-              })}
-            >
-              {account === null ? (
-                <LogIn aria-hidden="true" size={16} strokeWidth={1.5} className="rtl:-scale-x-100" />
-              ) : (
-                <Sparkles aria-hidden="true" size={16} strokeWidth={1.5} />
-              )}
-              {account === null ? t("signIn") : t("ask")}
-            </Link>
+            {/* The one accent button, "Sign in", shows only when signed out. */}
+            {account === null && (
+              <Link
+                href="/sign-in"
+                onClick={onClose}
+                className={buttonVariants({
+                  variant: "primary",
+                  size: "cta-row",
+                  className: "nav-link !rounded-full",
+                })}
+              >
+                <LogIn aria-hidden="true" size={16} className="rtl:-scale-x-100" />
+                {t("signIn")}
+              </Link>
+            )}
 
             {/* The reader's own area. */}
             {account ? (
@@ -209,7 +206,7 @@ export function MobileSheet({ open, onClose, recent, next, account }: Props) {
                       data-current={here || undefined}
                       aria-current={here ? "page" : undefined}
                     >
-                      <Icon aria-hidden="true" size={16} strokeWidth={1.5} />
+                      <Icon aria-hidden="true" size={16} swap />
                       <span className={styles.rowTitle}>{t(navKey)}</span>
                     </Link>
                   );
@@ -258,7 +255,7 @@ export function MobileSheet({ open, onClose, recent, next, account }: Props) {
                   onClick={() => applyTheme(value)}
                   className={clsx(styles.chip, "min-h-11 justify-center")}
                 >
-                  <Icon aria-hidden="true" size={16} strokeWidth={1.5} />
+                  <Icon aria-hidden="true" size={16} swap />
                   {label}
                 </button>
               ))}

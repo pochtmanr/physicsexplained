@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { createPortal } from "react-dom";
 import { clsx } from "clsx";
 import { useTranslations } from "next-intl";
-import { X } from "lucide-react";
+import { X } from "@/components/ui/icons";
 import { splitCaption } from "@/lib/content/figure-caption";
 import { SaveButton } from "@/components/saved/save-button";
 import { ShareButton } from "@/components/saved/share-button";
@@ -208,7 +208,7 @@ export function FigurePopup({
         className={`figure-popup-panel popup-panel-enter relative flex h-dvh w-screen flex-col lg:h-[92dvh] lg:w-[96vw] lg:max-w-[1960px] border-[var(--color-fg-4)] bg-[var(--color-bg-1)] shadow-2xl lg:rounded-[var(--radius-shell)] lg:border`}
       >
         <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--color-fg-4)] px-4 py-3 lg:px-6">
-          <span className="min-w-0 flex-1 truncate font-mono text-xs uppercase tracking-wider text-[var(--color-fg-2)]">
+          <span className="min-w-0 flex-1 truncate ui-eyebrow text-xs text-[var(--color-fg-2)]">
             {tag || t("figure")}
           </span>
           <div className="-my-1.5 flex shrink-0 items-center gap-1.5">
@@ -222,7 +222,7 @@ export function FigurePopup({
               title={t("close")}
               className={clsx(ICON_CHIP, ICON_CHIP_SIZE, ICON_CHIP_OFF)}
             >
-              <X size={14} strokeWidth={1.6} aria-hidden="true" />
+              <X size={14} aria-hidden="true" />
             </button>
           </div>
         </div>

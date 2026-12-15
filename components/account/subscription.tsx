@@ -3,7 +3,7 @@ import { useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useFormatter, useTranslations } from "next-intl";
 import clsx from "clsx";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Dialog } from "@/components/ui/dialog";
@@ -162,7 +162,7 @@ export function Subscription({ snapshot, checkout, more }: Props) {
                 type="button"
                 onClick={() => { setCancelError(null); setConfirming(true); }}
                 aria-haspopup="dialog"
-                className="ms-auto rounded-full px-2 py-2 font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)] underline-offset-4 outline-none transition-colors hover:text-[var(--color-magenta)] hover:underline focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+                className="ms-auto rounded-full px-2 py-2 ui-label text-xs text-[var(--color-fg-3)] underline-offset-4 outline-none transition-colors hover:text-[var(--color-magenta)] hover:underline focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
               >
                 {t("cancel")}
               </button>

@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { loadBillingSnapshot } from "@/app/actions/account";
 import { AppShell } from "@/components/app-shell/app-shell";
+import { SceneMessages } from "@/components/i18n/scene-messages";
 import { MENU_COOKIE, parseMenuChoice } from "@/components/app-shell/menu-cookie";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { PROBLEMS } from "@/lib/content/problems";
@@ -59,7 +60,8 @@ export default async function AppLayout({
       problemTotal={PROBLEMS.length}
       initialCollapsed={parseMenuChoice(cookieStore.get(MENU_COOKIE)?.value)}
     >
-      {children}
+      {/* Ask answers and saved items render figures. */}
+      <SceneMessages>{children}</SceneMessages>
     </AppShell>
   );
 }

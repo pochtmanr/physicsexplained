@@ -34,7 +34,7 @@ export async function DictionarySection() {
               className={`${surface.card} group relative flex h-full min-h-[120px] flex-col p-4 md:min-h-[140px]`}
             >
               <div className="flex items-start justify-between">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-cyan-dim)]">
+                <span className="ui-eyebrow text-[11px] text-[var(--color-cyan-dim)]">
                   {tDict(`categorySingular.${category}`)}
                 </span>
                 <span
@@ -44,7 +44,7 @@ export async function DictionarySection() {
                   →
                 </span>
               </div>
-              <div className="mt-2 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] md:text-xs">
+              <div className="mt-2 ui-label text-[12px] text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] md:text-xs">
                 {displayTerm}
               </div>
               <p className="mt-1.5 text-xs leading-snug text-[var(--color-fg-3)] line-clamp-2">

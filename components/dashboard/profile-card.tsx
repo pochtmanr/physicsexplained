@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import clsx from "clsx";
-import { CalendarDays, KeyRound, Mail, Pencil, Settings, Sparkles } from "lucide-react";
+import { CalendarDays, KeyRound, Mail, Pencil, Settings, Sparkles } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
@@ -75,7 +75,7 @@ export function ProfileCard({
         >
           <ProfileAvatar url={avatarUrlFor(look.avatarId, ownAvatarUrl)} name={displayName} />
           <span aria-hidden="true" className={styles.avatarHint}>
-            <Pencil size={18} strokeWidth={1.6} />
+            <Pencil size={18} />
           </span>
         </button>
 
@@ -91,7 +91,7 @@ export function ProfileCard({
             aria-label={t("profile.edit")}
             className={OVER_PICTURE}
           >
-            <Pencil size={14} strokeWidth={1.6} aria-hidden="true" />
+            <Pencil size={14} aria-hidden="true" />
             <span data-label>{t("profile.edit")}</span>
           </Button>
           {action ?? (
@@ -100,7 +100,7 @@ export function ProfileCard({
               aria-label={t("profile.settings")}
               className={buttonVariants({ className: clsx("nav-link", OVER_PICTURE) })}
             >
-              <Settings size={14} strokeWidth={1.6} aria-hidden="true" />
+              <Settings size={14} aria-hidden="true" />
               <span data-label>{t("profile.settings")}</span>
             </Link>
           )}
@@ -109,10 +109,10 @@ export function ProfileCard({
 
       <dl className={styles.facts}>
         {memberSince ? (
-          <Fact icon={<CalendarDays size={16} strokeWidth={1.6} />} label={t("profile.joined")} value={memberSince} />
+          <Fact icon={<CalendarDays size={16} />} label={t("profile.joined")} value={memberSince} />
         ) : null}
         <Fact
-          icon={<Sparkles size={16} strokeWidth={1.6} />}
+          icon={<Sparkles size={16} />}
           label={t("profile.planLabel")}
           value={planLabel}
           note={planNote}
@@ -160,7 +160,7 @@ function Fact({ icon, label, value, note }: { icon: ReactNode; label: string; va
 
 /** Brand marks in one colour (Simple Icons, CC0); a key for anything else. */
 function ProviderIcon({ provider }: { provider: string }) {
-  if (provider === "email") return <Mail size={16} strokeWidth={1.6} />;
+  if (provider === "email") return <Mail size={16} />;
   if (provider === "google" || provider === "apple") {
     return (
       <svg viewBox="0 0 24 24" width={15} height={15} fill="currentColor" focusable="false">
@@ -168,7 +168,7 @@ function ProviderIcon({ provider }: { provider: string }) {
       </svg>
     );
   }
-  return <KeyRound size={16} strokeWidth={1.6} />;
+  return <KeyRound size={16} />;
 }
 
 const GOOGLE =

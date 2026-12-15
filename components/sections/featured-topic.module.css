@@ -44,7 +44,8 @@
 
 .meta {
   margin-top: 1.5rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;

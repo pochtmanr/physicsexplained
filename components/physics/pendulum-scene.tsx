@@ -19,6 +19,8 @@ export interface PendulumSceneProps {
   showTimer?: boolean;
   /** If true, integrates the full nonlinear ODE instead of small-angle. */
   exact?: boolean;
+  /** Colour of the bob, its trail and the turning-point marks. Default cyan. */
+  accent?: "cyan" | "magenta";
 }
 
 export function PendulumScene({
@@ -28,6 +30,7 @@ export function PendulumScene({
   onState,
   showTimer = false,
   exact = false,
+  accent = "cyan",
 }: PendulumSceneProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -140,8 +143,10 @@ export function PendulumScene({
       // Clear
       ctx.clearRect(0, 0, width, height);
 
-      // Draw ghost extremes (dim cyan dots at ±theta0)
-      ctx.fillStyle = "rgba(111, 184, 198, 0.25)";
+      // Draw ghost extremes (dim accent dots at ±theta0)
+      const accentColor = colors[accent];
+      ctx.fillStyle = accentColor;
+      ctx.globalAlpha = 0.25;
       for (const sign of [-1, 1]) {
         const gx = pivotX + pxPerMeter * length * Math.sin(sign * theta0);
         const gy = pivotY + pxPerMeter * length * Math.cos(sign * theta0);
@@ -152,12 +157,13 @@ export function PendulumScene({
 
       // Draw trail
       for (const p of trailRef.current) {
-        const alpha = Math.max(0, 1 - p.age / 1.2) * 0.6;
-        ctx.fillStyle = `rgba(111, 184, 198, ${alpha})`;
+        ctx.globalAlpha = Math.max(0, 1 - p.age / 1.2) * 0.6;
         ctx.beginPath();
         ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      ctx.globalAlpha = 1;
 
       // Draw rod
       ctx.strokeStyle = colors.fg0;
@@ -174,9 +180,9 @@ export function PendulumScene({
       ctx.fill();
 
       // Draw bob with glow
-      ctx.shadowColor = "rgba(111, 184, 198, 0.6)";
+      ctx.shadowColor = accentColor;
       ctx.shadowBlur = 16;
-      ctx.fillStyle = "#6FB8C6";
+      ctx.fillStyle = accentColor;
       ctx.beginPath();
       ctx.arc(bobX, bobY, bobRadius, 0, Math.PI * 2);
       ctx.fill();
