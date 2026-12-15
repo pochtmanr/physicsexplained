@@ -32,7 +32,8 @@
     "dashboard": "Dashboard",
     "saved": "Saved",
     "myTraining": "My training",
-    "yourSpace": "Your space"
+    "yourSpace": "Your space",
+    "problems": "Problems"
   },
   "loading": "Loading…",
   "loadingLabel": "Loading",
@@ -352,6 +353,12 @@
     "saved": "Saved",
     "remove": "Remove from saved",
     "error": "Could not save. Try again"
+  },
+  "share": {
+    "share": "Share",
+    "copied": "Link copied",
+    "failed": "Could not share. Try again",
+    "more": "More"
   },
   "callout": {
     "intuition": "Intuition",

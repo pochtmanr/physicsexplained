@@ -54,6 +54,7 @@ import { getProblem } from "@/lib/content/problems";
 import type { ReactElement } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import scenes from "@/messages/en/scenes.json";
+import common from "@/messages/en/common.json";
 import type { Block } from "@/lib/content/blocks";
 import { ContentBlocks } from "@/components/content/content-blocks";
 
@@ -124,7 +125,7 @@ afterEach(() => cleanup());
 // in the app every page is under the locale layout's provider.
 function render(ui: ReactElement) {
   return rtlRender(
-    <NextIntlClientProvider locale="en" messages={{ scenes }}>
+    <NextIntlClientProvider locale="en" messages={{ scenes, common }}>
       {ui}
     </NextIntlClientProvider>,
   );
@@ -285,14 +286,14 @@ describe("figure guides", () => {
     expect(figureProse([figure("TangentZoomScene")], 0, wide)).toEqual([]);
   });
 
-  it("shows the guide in full view for a scene that has one, and only then", () => {
+  it("always shows the guide in full view for a scene that has one", () => {
     render(
       <ContentBlocks
         blocks={[p("Slide the two points together."), figure("TangentZoomScene"), p("Shrink Δt.")]}
       />,
     );
     expect(screen.queryByTestId("figure-guide")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Open figure with guide" }));
+    fireEvent.click(screen.getByRole("button", { name: "Expand figure" }));
     const guide = screen.getByTestId("figure-guide");
     expect(guide).toHaveAttribute("data-scene", "tangentZoom");
     expect(guide).toHaveTextContent("Slide the two points together.");
@@ -300,10 +301,11 @@ describe("figure guides", () => {
     expect(screen.getByRole("dialog")).toContainElement(guide);
   });
 
-  it("offers no guide button for a scene without a guide", () => {
+  it("opens a scene without a guide in full view with the figure alone", () => {
     render(<ContentBlocks blocks={[figure("BeatsScene")]} />);
-    expect(screen.queryByRole("button", { name: "Open figure with guide" })).toBeNull();
-    expect(screen.getByRole("button", { name: "Expand figure" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Expand figure" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.queryByTestId("figure-guide")).toBeNull();
   });
 
   it("has every string, in every language, for every guide", () => {

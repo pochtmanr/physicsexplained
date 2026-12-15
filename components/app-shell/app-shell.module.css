@@ -1,38 +1,14 @@
-/* The signed-in area: a side menu beside the page from 768px up, a floating
-   tab bar under it on phones. Surfaces and radii are the site's own tokens. */
+/* The signed-in area: a side menu beside the page from 768px up. Phones get
+   the page alone; the site nav's menu reaches every section. Surfaces and
+   radii are the site's own tokens. */
 
 .frame {
-  /* Room the phone tab bar takes at the foot of the page; 0 where it is not shown. */
-  --app-tabs-h: calc(4.5rem + env(safe-area-inset-bottom));
   display: flex;
   gap: 1rem;
   width: 100%;
   max-width: 1920px;
   min-height: calc(100dvh - var(--nav-h));
   margin-inline: auto;
-  padding-bottom: var(--app-tabs-h);
-}
-
-/* The keyboard is up (lib/use-keyboard-inset): the tab bar would only sit
-   between it and what is being typed. */
-:global(:root[data-keyboard]) .frame {
-  --app-tabs-h: 0px;
-}
-
-:global(:root[data-keyboard]) .tabs {
-  display: none;
-}
-
-/* A phone on its side: Ask's card needs the height more than the bar does.
-   The site nav's menu still reaches every section. */
-@media (max-height: 480px) {
-  .frame[data-ask="true"] {
-    --app-tabs-h: 0px;
-  }
-
-  .tabs[data-ask="true"] {
-    display: none;
-  }
 }
 
 .main {
@@ -130,6 +106,7 @@
 }
 
 .highlight {
+  position: relative;
   height: 100%;
   transform: translateY(var(--at));
 }
@@ -141,6 +118,31 @@
   border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
   border-radius: var(--radius-tile);
   background: var(--color-surface-3);
+  /* Raised a little off the panel, with a hairline of light on its top edge. */
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-fg-0) 6%, transparent),
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 4px 12px -6px rgb(0 0 0 / 0.35);
+}
+
+:global([data-theme="light"]) .highlight::before {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 4px 12px -6px rgb(0 0 0 / 0.16);
+}
+
+/* The indicator: a short accent bar on the start edge of the selected row.
+   Drawn in the highlight, so it moves with it. */
+.highlight::after {
+  content: "";
+  position: absolute;
+  top: calc((var(--row) - 1rem) / 2);
+  inset-inline-start: 0.25rem;
+  width: 3px;
+  height: 1rem;
+  border-radius: 9999px;
+  background: var(--color-cyan);
 }
 
 .item,
@@ -284,10 +286,46 @@
   object-fit: cover;
 }
 
-/* Points the way the menu will move. */
-.chevron {
-  display: inline-flex;
-  transform: scaleX(var(--dir)) rotate(calc((1 - var(--open)) * 180deg));
+/* The panel's top bar: only the sidebar toggle, at the start, where the
+   strip's icon column is, so it never moves while the menu opens or closes. */
+.top {
+  display: flex;
+  flex-shrink: 0;
+  margin-bottom: 0.5rem;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--row);
+  height: var(--row);
+  border-radius: var(--radius-tile);
+  color: var(--color-fg-2);
+  outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The panel glyph has a side; mirror it in right-to-left. */
+.toggle svg {
+  transform: scaleX(var(--dir));
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    background: color-mix(in srgb, var(--color-fg-4) 35%, transparent);
+    color: var(--color-fg-0);
+  }
+}
+
+.toggle:active {
+  background: color-mix(in srgb, var(--color-fg-4) 60%, transparent);
+  color: var(--color-fg-0);
+}
+
+.toggle:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-cyan);
 }
 
 /* The strip's tooltip. It hangs off the rail, outside the scrolling list, so
@@ -336,7 +374,6 @@
 
 @media (min-width: 768px) {
   .frame {
-    --app-tabs-h: 0px;
     padding: 0.5rem 1rem 1rem;
   }
 
@@ -355,92 +392,6 @@
   }
 }
 
-/* ── Phone tab bar ─────────────────────────────────────────────────────── */
-
-.tabs {
-  --dir: 1;
-  --tab-gap: 0.125rem;
-  --tab-pad: 0.25rem;
-  position: fixed;
-  inset-inline: 0.5rem;
-  bottom: max(0.5rem, env(safe-area-inset-bottom));
-  z-index: 40;
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  gap: var(--tab-gap);
-  padding: var(--tab-pad);
-  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
-  border-radius: 9999px;
-  background: color-mix(in srgb, var(--color-surface-1) 84%, transparent);
-  box-shadow: 0 14px 36px -18px rgb(0 0 0 / 0.6);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-}
-
-:global([dir="rtl"]) .tabs {
-  --dir: -1;
-}
-
-/* One tab wide; `--i` is the active tab's place, `--n` how many there are. */
-.tabHighlight {
-  position: absolute;
-  inset-block: var(--tab-pad);
-  inset-inline-start: var(--tab-pad);
-  width: calc((100% - 2 * var(--tab-pad) - (var(--n) - 1) * var(--tab-gap)) / var(--n));
-  border-radius: 9999px;
-  background: var(--color-surface-3);
-  pointer-events: none;
-  transform: translateX(calc(var(--dir) * var(--i) * (100% + var(--tab-gap))));
-}
-
-.tab {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.1875rem;
-  min-width: 0;
-  height: 3rem;
-  border-radius: 9999px;
-  color: var(--color-fg-2);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  outline: none;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.tab span {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding-inline: 0.25rem;
-}
-
-.tab:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--color-cyan);
-}
-
-.tab[data-active="true"] {
-  color: var(--color-cyan);
-}
-
-.tab:not([data-active="true"]):active {
-  background: color-mix(in srgb, var(--color-fg-4) 45%, transparent);
-  color: var(--color-fg-0);
-}
-
-@media (min-width: 768px) {
-  .tabs {
-    display: none;
-  }
-}
-
 /* ── Motion ────────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -455,18 +406,13 @@
     transition: opacity var(--duration-fast) var(--ease-standard);
   }
 
-  .rail[data-animate="true"] .chevron {
-    transition: transform var(--duration-base) var(--ease-emphasized);
-  }
-
-  .highlight,
-  .tabHighlight {
+  .highlight {
     transition: transform var(--duration-base) var(--ease-emphasized);
   }
 
   .item,
   .user,
-  .tab {
+  .toggle {
     transition:
       background-color var(--duration-fast) var(--ease-standard),
       color var(--duration-fast) var(--ease-standard);
@@ -477,7 +423,7 @@
   }
 
   .iconCell > *,
-  .tab > * {
+  .toggle > * {
     transition: scale var(--duration-fast) var(--ease-standard);
   }
 
@@ -490,16 +436,16 @@
   /* A press shows at once and eases back on release. */
   .item:active,
   .user:active,
-  .tab:active,
+  .toggle:active,
   .item:active .iconCell > *,
   .user:active .iconCell > *,
-  .tab:active > * {
+  .toggle:active > * {
     transition-duration: 0s;
   }
 
   .item:active .iconCell > *,
   .user:active .iconCell > *,
-  .tab:active > * {
+  .toggle:active > * {
     scale: 0.92;
   }
 }

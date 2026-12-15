@@ -434,8 +434,6 @@ export function NavShell() {
         account={account}
         open={sheetOpen}
         onClose={closeSheet}
-        tree={tree}
-        location={location}
         recent={recent}
         next={next}
       />

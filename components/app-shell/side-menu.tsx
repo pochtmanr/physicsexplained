@@ -2,7 +2,7 @@
 
 import { useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent } from "react";
 import { clsx } from "clsx";
-import { ChevronsLeft } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import surface from "@/components/sections/surface.module.css";
@@ -44,9 +44,9 @@ function highlightAt(id: MenuItem["id"]): string {
 }
 
 /**
- * The signed-in area's side menu (768px and up): sections on top, account at
- * the foot. Either the full menu or a strip of icons: the reader's choice, or
- * by window width until there is one.
+ * The signed-in area's side menu (768px and up): the sidebar toggle on top,
+ * then the sections, account at the foot. Either the full menu or a strip of
+ * icons: the reader's choice, or by window width until there is one.
  */
 export function SideMenu({
   user,
@@ -138,6 +138,26 @@ export function SideMenu({
       }}
     >
       <div className={clsx(surface.shell, styles.panel)}>
+        <div className={styles.top}>
+          <button
+            type="button"
+            onClick={() => {
+              hideTip();
+              toggle();
+            }}
+            aria-label={toggleLabel}
+            aria-expanded={open}
+            className={styles.toggle}
+            {...tipProps(toggleLabel)}
+          >
+            {open ? (
+              <PanelLeftClose size={18} strokeWidth={1.6} aria-hidden="true" />
+            ) : (
+              <PanelLeftOpen size={18} strokeWidth={1.6} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
         <nav
           aria-label={t("label")}
           className={clsx("no-scrollbar", styles.list)}
@@ -157,28 +177,6 @@ export function SideMenu({
             <ul className={styles.group}>{ACCOUNT.map(row)}</ul>
           </div>
         </nav>
-
-        <button
-          type="button"
-          onClick={() => {
-            hideTip();
-            toggle();
-          }}
-          aria-label={toggleLabel}
-          aria-expanded={open}
-          className={clsx("mt-2", styles.item)}
-          {...tipProps(toggleLabel)}
-        >
-          <span className={styles.inner}>
-            <span className={styles.iconCell}>
-              <span aria-hidden="true" className={styles.chevron}>
-                <ChevronsLeft size={16} strokeWidth={1.6} />
-              </span>
-            </span>
-            {/* Only seen while the menu is open, so it never has to change. */}
-            <span className={styles.label}>{t("collapse")}</span>
-          </span>
-        </button>
 
         <Link
           href="/dashboard/account"

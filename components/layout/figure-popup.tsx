@@ -1,10 +1,13 @@
 "use client";
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { clsx } from "clsx";
 import { useTranslations } from "next-intl";
-import { BookOpenText, X } from "lucide-react";
+import { X } from "lucide-react";
 import { splitCaption } from "@/lib/content/figure-caption";
 import { SaveButton } from "@/components/saved/save-button";
+import { ShareButton } from "@/components/saved/share-button";
+import { ICON_CHIP, ICON_CHIP_OFF, ICON_CHIP_SIZE } from "@/components/ui/icon-chip";
 import { figureTextScale } from "@/components/physics/_shared/scene-tokens";
 
 export interface FigurePopupProps {
@@ -23,17 +26,11 @@ export interface FigurePopupProps {
   /** Reports the height in px available to the figure, and again on resize. */
   onAvailableHeight?: (height: number) => void;
   /**
-   * Explanation shown with the figure: beside it when the window is wide (or
-   * a phone is held sideways), under it otherwise. The reader can hide it.
+   * Explanation shown with the figure, always: beside it when the window is
+   * wide, under it in the same scroll otherwise, so on a phone the figure has
+   * the screen first.
    */
   guide?: ReactNode;
-  /**
-   * "open" when the reader asked for the guide itself. "auto" (default)
-   * opens it only on a wide window, and remembers the reader's last choice
-   * there; on smaller screens it starts closed, so the figure gets the
-   * whole screen first.
-   */
-  initialGuide?: "auto" | "open";
   /**
    * Size multiplier for the figure (see `figureScale`); the popup's own text
    * and the guide follow the damped `figureTextScale`. Default 1.
@@ -41,44 +38,16 @@ export interface FigurePopupProps {
   scale?: number;
   /** Saved-item key of this figure; adds a bookmark to the header bar. */
   saveKey?: string | null;
+  /** The figure's anchor on its page; adds Share to the header bar. */
+  anchor?: string | null;
 }
 
 /**
  * Where the guide sits beside the figure instead of under it. Must match the
- * media query on `.figure-popup-body` in globals.css.
+ * media query on `.figure-popup-body` in globals.css. A phone held sideways
+ * is not in it: its width goes to the figure, and the guide follows below.
  */
-export const GUIDE_BESIDE_QUERY =
-  "(min-width: 1024px), (min-width: 900px) and (max-height: 760px), (orientation: landscape) and (min-width: 560px) and (max-height: 560px)";
-
-/**
- * Where there is room to open the guide without being asked. In the short
- * side-by-side layouts (a phone held sideways) the figure needs the space
- * first, so the guide waits for the reader there, as it does when stacked.
- */
-const GUIDE_ROOMY_QUERY = "(min-width: 1024px)";
-
-const GUIDE_PREFERENCE_KEY = "figure-guide";
-
-function guideHasRoom(): boolean {
-  return typeof window.matchMedia === "function" && window.matchMedia(GUIDE_ROOMY_QUERY).matches;
-}
-
-function readGuidePreference(): boolean {
-  try {
-    return window.localStorage.getItem(GUIDE_PREFERENCE_KEY) !== "closed";
-  } catch {
-    // Storage can be blocked (private mode, embedded views): default to open.
-    return true;
-  }
-}
-
-function writeGuidePreference(open: boolean) {
-  try {
-    window.localStorage.setItem(GUIDE_PREFERENCE_KEY, open ? "open" : "closed");
-  } catch {
-    // Not being able to remember the choice is harmless.
-  }
-}
+export const GUIDE_BESIDE_QUERY = "(min-width: 1024px), (min-width: 900px) and (max-height: 760px)";
 
 /**
  * The most of the screen the text above a figure may take from it. Past this
@@ -102,15 +71,13 @@ export function FigurePopup({
   slotRef,
   onAvailableHeight,
   guide,
-  initialGuide = "auto",
   scale = 1,
   saveKey,
+  anchor,
 }: FigurePopupProps) {
   const t = useTranslations("scenes.card");
   const tGuide = useTranslations("scenes.guide");
-  const guideId = useId();
   const [mounted, setMounted] = useState(false);
-  const [guideOpen, setGuideOpen] = useState(false);
   // Beside the figure (its own column) or stacked (more cards under the
   // figure's, in the same scroll).
   const [guideBeside, setGuideBeside] = useState(true);
@@ -122,10 +89,6 @@ export function FigurePopup({
 
   useEffect(() => {
     setMounted(true);
-    if (!guide) return;
-    setGuideOpen(initialGuide === "open" || (guideHasRoom() && readGuidePreference()));
-    // Decided once, when the popup opens.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -136,14 +99,6 @@ export function FigurePopup({
     query.addEventListener?.("change", update);
     return () => query.removeEventListener?.("change", update);
   }, []);
-
-  const toggleGuide = () => {
-    const next = !guideOpen;
-    setGuideOpen(next);
-    // The preference is about the roomy layout only: closing the sheet on
-    // a phone must not hide the panel on a desktop later.
-    if (guideHasRoom()) writeGuidePreference(next);
-  };
 
   // Escape closes; Tab stays inside the dialog.
   useEffect(() => {
@@ -213,13 +168,11 @@ export function FigurePopup({
 
   if (!mounted) return null;
 
-  // Rendered only while open, so Tab never lands on hidden links. The figure
-  // re-fits by itself: it watches its own width, and the scroll area reports
-  // its height.
+  // The figure re-fits by itself when the guide moves between beside and
+  // under: it watches its own width, and the scroll area reports its height.
   const guidePanel =
-    guide && guideOpen ? (
+    guide ? (
       <aside
-        id={guideId}
         aria-label={tGuide("title")}
         // Focusable so the keyboard can scroll it.
         tabIndex={0}
@@ -258,38 +211,20 @@ export function FigurePopup({
           <span className="min-w-0 flex-1 truncate font-mono text-xs uppercase tracking-wider text-[var(--color-fg-2)]">
             {tag || t("figure")}
           </span>
-          {guide ? (
+          <div className="-my-1.5 flex shrink-0 items-center gap-1.5">
+            {anchor ? <ShareButton anchor={anchor} title={[tag, title].filter(Boolean).join(" — ")} /> : null}
+            {saveKey ? <SaveButton itemKey={saveKey} /> : null}
             <button
+              ref={closeRef}
               type="button"
-              onClick={toggleGuide}
-              aria-expanded={guideOpen}
-              aria-controls={guideOpen ? guideId : undefined}
-              aria-label={tGuide("title")}
-              title={guideOpen ? tGuide("hide") : tGuide("show")}
-              // Pressed: accent border and tint, text in the text colour
-              // (the accent alone is too faint for small text on white).
-              className={`-my-1.5 inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono text-[length:var(--figure-fs-11,11px)] uppercase tracking-wider outline-none transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 motion-reduce:transition-none ${
-                guideOpen
-                  ? "border-[var(--color-cyan)] bg-[color-mix(in_srgb,var(--color-cyan)_14%,transparent)] text-[var(--color-fg-0)]"
-                  : "border-[var(--color-fg-4)] text-[var(--color-fg-1)] hover:border-[var(--color-cyan-dim)] hover:text-[var(--color-fg-0)]"
-              }`}
+              onClick={onClose}
+              aria-label={t("close")}
+              title={t("close")}
+              className={clsx(ICON_CHIP, ICON_CHIP_SIZE, ICON_CHIP_OFF)}
             >
-              <BookOpenText size={14} strokeWidth={1.6} aria-hidden="true" />
-              {/* The word gives way to the caption on narrow phones. */}
-              <span className="hidden min-[480px]:inline">{tGuide("title")}</span>
+              <X size={14} strokeWidth={1.6} aria-hidden="true" />
             </button>
-          ) : null}
-          {saveKey ? <SaveButton itemKey={saveKey} className="-my-1.5" /> : null}
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label={t("close")}
-            title={t("close")}
-            className="-m-2 shrink-0 rounded-full p-2 text-[var(--color-fg-2)] outline-none transition-colors hover:text-[var(--color-fg-0)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-cyan)]/50"
-          >
-            <X size={18} strokeWidth={1.5} aria-hidden="true" />
-          </button>
+          </div>
         </div>
         <div className="figure-popup-body">
           <div

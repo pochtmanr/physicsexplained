@@ -920,9 +920,6 @@
   },
   "guide": {
     "title": "Guide",
-    "show": "Show guide",
-    "hide": "Hide guide",
-    "open": "Open figure with guide",
     "article": "From the article",
     "readouts": "What the numbers mean",
     "controls": "What you can change",

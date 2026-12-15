@@ -422,35 +422,6 @@ button.chip:hover {
   }
 }
 
-/* One level of the drill-down. It is re-keyed on every step, so the
-   animation replays; the direction comes from data-dir. */
-.level {
-  animation: nav-level-in var(--duration-base) var(--ease-emphasized) both;
-}
-
-.level[data-dir="back"] {
-  --nav-level-from: -18px;
-}
-
-:global([dir="rtl"]) .level {
-  --nav-level-from: -18px;
-}
-
-:global([dir="rtl"]) .level[data-dir="back"] {
-  --nav-level-from: 18px;
-}
-
-@keyframes nav-level-in {
-  from {
-    opacity: 0;
-    transform: translateX(var(--nav-level-from, 18px));
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .pill,
   .middle > *,
@@ -461,8 +432,7 @@ button.chip:hover {
   }
   .panel,
   .popover,
-  .sheet,
-  .level {
+  .sheet {
     animation: none;
   }
 }

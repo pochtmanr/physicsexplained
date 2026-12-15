@@ -11,10 +11,9 @@
 }
 
 .card {
-  /* What sits under the card: the phone tab bar, the keyboard, or the home
-     indicator, whichever is tallest. */
+  /* What sits under the card: the keyboard or the home indicator, whichever
+     is taller. */
   --ask-foot: max(
-    var(--app-tabs-h, 0px),
     calc(var(--kb-inset, 0px) + 0.5rem),
     calc(env(safe-area-inset-bottom) + 0.5rem)
   );

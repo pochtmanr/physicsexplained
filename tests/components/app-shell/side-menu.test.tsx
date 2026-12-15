@@ -37,7 +37,6 @@ vi.mock("@/i18n/navigation", () => ({
     </a>
   ),
 }));
-import { BottomTabs } from "@/components/app-shell/bottom-tabs";
 import { MENU_COOKIE, parseMenuChoice } from "@/components/app-shell/menu-cookie";
 import { isActiveItem, MENU_ITEMS } from "@/components/app-shell/menu-items";
 import { SideMenu, type SideMenuProps } from "@/components/app-shell/side-menu";
@@ -130,6 +129,13 @@ describe("SideMenu", () => {
     expect(link(/^Ask/).getAttribute("aria-current")).toBe("page");
   });
 
+  it("puts the sidebar toggle above the sections, as an icon with a name", () => {
+    renderMenu();
+    const nav = screen.getByRole("navigation");
+    expect(toggle().compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(toggle().textContent).toBe("");
+  });
+
   it("leaves the width to CSS until the reader chooses, and names the toggle to match", () => {
     renderMenu();
     expect(rail().getAttribute("data-menu")).toBe("auto");
@@ -220,7 +226,6 @@ describe("SideMenu", () => {
 describe("active highlight", () => {
   const surfaces = {
     "side menu": () => menu(),
-    "tab bar": () => <BottomTabs />,
   };
 
   for (const [name, ui] of Object.entries(surfaces)) {

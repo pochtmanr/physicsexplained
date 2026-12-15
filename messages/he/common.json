@@ -32,7 +32,8 @@
     "dashboard": "האזור האישי",
     "saved": "שמורים",
     "myTraining": "התרגול שלי",
-    "yourSpace": "האזור שלי"
+    "yourSpace": "האזור שלי",
+    "problems": "תרגילים"
   },
   "loading": "טוען…",
   "loadingLabel": "טוען",
@@ -352,6 +353,12 @@
     "saved": "נשמר",
     "remove": "הסרה מהשמורים",
     "error": "השמירה נכשלה. נסו שוב"
+  },
+  "share": {
+    "share": "שיתוף",
+    "copied": "הקישור הועתק",
+    "failed": "לא ניתן לשתף. נסו שוב",
+    "more": "עוד"
   },
   "callout": {
     "intuition": "אינטואיציה",
