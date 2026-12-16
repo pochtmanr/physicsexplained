@@ -48,4 +48,22 @@ Migrations are applied to the hosted Supabase project by hand and are not tracke
 
 ## The renewal job
 
-`supabase/functions/billing-renew` is meant to run daily: it charges web renewals, moves expired canceled plans to free, resets free-tier months and marks unrenewed plans past due. As of the December 2026 audit it was **not deployed** and no schedule existed. Deploying it needs `BILLING_RENEW_SECRET`, `REVOLUT_API_KEY` and `REVOLUT_ENV` set as function secrets and a scheduler that sends the secret in `x-cron-secret`.
+`supabase/functions/billing-renew` (two files: `index.ts` and `renew.ts`) is meant to run daily: it moves expired canceled and Business OS plans to free, resets free-tier months, marks unrenewed plans past due, and charges web renewals. As of 16 December 2026 it is **not deployed** and no schedule exists.
+
+**Do not schedule it before the Revolut charge is corrected.** The charge as written posts `payment_method: {type: "token"}` to `POST /api/orders`, which Revolut's API does not define; see finding P2 in [`audits/2026-12-16-security.md`](audits/2026-12-16-security.md) for what the call has to become.
+
+What a deploy needs, in this order:
+
+1. **The web app first.** The build on `core-apps` must include `adoptRenewalOrder` (`lib/billing/db-port.ts`): the function records a renewal under its `renew:<user>:<date>` reference, and the payment webhook finds it by that reference when the order id never arrived.
+2. **Function secrets** on the Supabase project (`supabase secrets set --project-ref <ref> NAME=value`):
+   - `BILLING_RENEW_SECRET`: a new long random value. Nothing else knows it yet.
+   - `REVOLUT_API_KEY`: the Merchant API secret key, the same one the web app uses.
+   - `REVOLUT_ENV`: `production`.
+   - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are provided by Supabase; do not set them.
+3. **Deploy:** `supabase functions deploy billing-renew --no-verify-jwt --project-ref <ref>`. JWT verification is off on purpose: the shared secret is the only gate.
+4. **A caller, once a day at 03:00 UTC**, that sends `POST <project url>/functions/v1/billing-renew` with the header `x-cron-secret: <BILLING_RENEW_SECRET>`. Two ways:
+   - a crontab line for `azureuser` on `core-apps`, with the secret in a file only that user can read (no database change); or
+   - `pg_cron` with `pg_net` in the Supabase project, with the secret in Vault (neither extension is installed today).
+5. **Check the first run:** the response is counts only (`processed`, `charged`, `skipped`, `failed`); details are in the function log. Confirm in `billing_orders` that each charged renewal has a real Revolut order id, not a `renew:` reference, once its webhook has arrived.
+
+Running the function twice on one day is safe: a row is claimed by its due date, and a period can be recorded only once.
