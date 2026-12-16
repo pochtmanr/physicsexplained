@@ -36,6 +36,7 @@ export async function BranchesSection() {
             <BranchCard
               key={branch.slug}
               href={`/${branch.slug}`}
+              slug={branch.slug}
               eyebrow={branch.eyebrow}
               chip={isLive ? undefined : t("comingSoon")}
               footer={isLive ? t("topicsCount", { count: branch.topics.length }) : undefined}

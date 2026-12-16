@@ -40,6 +40,7 @@ import { ExportIcon as PExport } from "@phosphor-icons/react/dist/ssr/Export";
 import { EyeIcon as PEye } from "@phosphor-icons/react/dist/ssr/Eye";
 import { EyeSlashIcon as PEyeSlash } from "@phosphor-icons/react/dist/ssr/EyeSlash";
 import { FileTextIcon as PFileText } from "@phosphor-icons/react/dist/ssr/FileText";
+import { FlaskIcon as PFlask } from "@phosphor-icons/react/dist/ssr/Flask";
 import { FlameIcon as PFlame } from "@phosphor-icons/react/dist/ssr/Flame";
 import { GameControllerIcon as PGameController } from "@phosphor-icons/react/dist/ssr/GameController";
 import { GaugeIcon as PGauge } from "@phosphor-icons/react/dist/ssr/Gauge";
@@ -152,6 +153,8 @@ export const Eye = /*#__PURE__*/ make(PEye, "Eye");
 export const EyeOff = /*#__PURE__*/ make(PEyeSlash, "EyeOff");
 export const FileText = /*#__PURE__*/ make(PFileText, "FileText");
 export const Flame = /*#__PURE__*/ make(PFlame, "Flame");
+/** Beta features (the Beta chip). */
+export const Flask = /*#__PURE__*/ make(PFlask, "Flask");
 export const Gamepad2 = /*#__PURE__*/ make(PGameController, "Gamepad2");
 export const Gauge = /*#__PURE__*/ make(PGauge, "Gauge");
 export const GitBranch = /*#__PURE__*/ make(PGitBranch, "GitBranch");

@@ -30,11 +30,24 @@
 }
 
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--font-sans);
   font-weight: 600;
   text-transform: uppercase;
   font-size: 0.75rem;
   letter-spacing: 0.06em;
+}
+
+/* The branch icon: cyan, magenta on a branch that is not live yet. It fills
+   in while the card is hovered (`swap`, see .icon-swap in globals.css). */
+.icon {
+  color: var(--color-cyan);
+}
+.tonePlay .icon,
+.tonePlay .icon :global(.icon-swap-fill) {
+  color: var(--color-magenta);
 }
 
 /* The light theme's magenta in both themes: white text on it passes AA.

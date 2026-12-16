@@ -6,6 +6,7 @@ import { ArrowRight } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { NavBranch, NavLocation } from "@/lib/nav/tree";
+import { branchIcon } from "@/components/ui/branch-icons";
 import surface from "@/components/sections/surface.module.css";
 import { useHoverActivate } from "./nav-panel";
 import styles from "./nav.module.css";
@@ -95,7 +96,12 @@ export function NavMenuBranches({
               onFocus={() => showBranch(b.slug)}
               onClick={onNavigate}
             >
-              <span className={styles.rowIndex}>{b.eyebrow}</span>
+              <span className={styles.rowIndex}>
+                {(() => {
+                  const Icon = branchIcon(b.slug);
+                  return Icon ? <Icon size={16} aria-hidden="true" swap /> : b.eyebrow;
+                })()}
+              </span>
               <span className={styles.rowTitle}>{b.title}</span>
               {b.live ? (
                 <span className={styles.rowMeta}>{b.liveCount}</span>

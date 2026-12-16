@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import clsx from "clsx";
+import type { AppIcon } from "@/components/ui/icons";
 
 export type BadgeTone = "neutral" | "cyan" | "info" | "mint" | "amber" | "magenta" | "red";
 
@@ -17,12 +18,15 @@ const TONE: Record<BadgeTone, string> = {
 export function Badge({
   tone = "neutral",
   dot = false,
+  icon: Icon,
   className,
   children,
 }: {
   tone?: BadgeTone;
   /** Leading dot, for live statuses. */
   dot?: boolean;
+  /** Leading icon, in the badge's colour. Takes the place of the dot. */
+  icon?: AppIcon;
   className?: string;
   children: ReactNode;
 }) {
@@ -35,7 +39,9 @@ export function Badge({
         className,
       )}
     >
-      {dot ? <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--badge)]" /> : null}
+      {Icon ? (
+        <Icon size={12} aria-hidden="true" className="shrink-0" />
+      ) : dot ? <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--badge)]" /> : null}
       {children}
     </span>
   );

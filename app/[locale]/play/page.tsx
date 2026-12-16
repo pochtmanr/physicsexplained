@@ -5,7 +5,7 @@ import { PLAYGROUND_SLUGS, getPlayground } from "./_components/playground-meta";
 import styles from "./_components/play-index.module.css";
 import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
-import { Gamepad2 } from "@/components/ui/icons";
+import { Flask, Gamepad2 } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
 import surface from "@/components/sections/surface.module.css";
 import dict from "@/components/dictionary/dictionary.module.css";
@@ -51,7 +51,7 @@ export default async function PlayIndex({
           intro={t("play.indexSubtitle")}
           meta={
             <span className="flex flex-wrap items-center gap-3">
-              <Badge tone="magenta" dot>
+              <Badge tone="magenta" icon={Flask}>
                 {t("play.betaBadge")}
               </Badge>
               <span>{t("play.indexBetaNotice")}</span>
@@ -77,7 +77,7 @@ export default async function PlayIndex({
                               {slug}
                             </span>
                             {meta.beta ? (
-                              <Badge tone="magenta">{t("play.betaBadge")}</Badge>
+                              <Badge tone="magenta" icon={Flask}>{t("play.betaBadge")}</Badge>
                             ) : null}
                           </div>
                           <span aria-hidden="true" className={styles.arrow}>

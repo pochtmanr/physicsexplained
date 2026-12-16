@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import type { Branch } from "@/lib/content/types";
 import { PageHero } from "@/components/layout/page-hero";
+import { branchIcon } from "@/components/ui/branch-icons";
 import { BranchFigure } from "@/components/sections/branch-figures/branch-figure";
 import { isBranchFigureKind } from "@/components/sections/branch-figures/points";
 
@@ -33,6 +34,7 @@ export async function BranchHero({ branch, children }: BranchHeroProps) {
 
   return (
     <PageHero
+      icon={branchIcon(branch.slug)}
       title={subtitle}
       intro={description}
       meta={
