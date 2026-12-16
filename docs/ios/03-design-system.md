@@ -8,7 +8,7 @@ Visual identity spec for the iOS/iPadOS app (iOS 26+, Liquid Glass). Implemented
 - `/Users/roman/Developer/physics/lib/hooks/use-theme-colors.ts` (scene palette contract)
 - `/Users/roman/Developer/physics/components/physics/_shared/scene-tokens.ts` (HUD fonts)
 
-Identity in one sentence: **dark-first near-black instrument panel; depth from hairline borders, corner accents on article furniture and one barely-there shadow on cards (never tonal layers); mono uppercase labels everywhere; one restrained accent family.**
+Identity in one sentence: **dark-first near-black instrument panel; depth from hairline borders, corner accents on article furniture and one barely-there shadow on cards (never tonal layers); uppercase Inter labels with tabular digits (JetBrains Mono is for code only); one restrained accent family.**
 
 ---
 
@@ -23,11 +23,12 @@ Dark is the brand. Light is its own considered palette (accents re-derived for A
 | `.bg` | `--color-bg` / `-0/-1/-2` | `#1A1D24` | `#FAFBFD` | THE background. Single surface — bg-0/1/2 are aliases of the same value; depth comes from borders, not layers |
 | `.fg0` | `--color-fg-0` | `#EEF2F9` | `#0B1220` | Primary text, headings |
 | `.fg1` | `--color-fg-1` | `#B6C4D8` | `#293244` | Body copy |
-| `.fg2` | `--color-fg-2` | `#7D8DA6` | `#4A5569` | Secondary body, card subtitles |
-| `.fg3` | `--color-fg-3` | `#56687F` | `#6E7A8F` | Meta, captions, muted, HUD labels |
-| `.fg4` | `--color-fg-4` | `#2A3448` | `#CAD2DF` | Borders, rules, hairlines |
-| `.accentCyan` | `--color-cyan` | `#6FB8C6` | `#5A8693` | Emphasis: links, primary buttons, math callout, EQ rail. NOTE: currently trialed equal to cyanDim (was `#5BE9FF`/`#0B7285`) |
-| `.accentCyanDim` | `--color-cyan-dim` | `#6FB8C6` | `#5A8693` | Chrome: eyebrows, hover borders, pill outlines, icons |
+| `.fg2` | `--color-fg-2` | `#9AA9BF` | `#4A5569` | Secondary body, card subtitles |
+| `.fg3` | `--color-fg-3` | `#7F8EA5` | `#5F6B80` | Meta, captions, muted, HUD labels |
+| `.fg4` | `--color-fg-4` | `#2A3448` | `#DCE2EB` | Borders, rules, hairlines |
+| `.accentCyan` | `--color-cyan` | `#6FB8C6` | `#3D6B78` | Emphasis: links, primary buttons, math callout, EQ rail. NOTE: currently trialed equal to cyanDim (was `#5BE9FF`/`#0B7285`) |
+| `.accentCyanDim` | `--color-cyan-dim` | `#6FB8C6` | `#3D6B78` | Chrome: eyebrows, hover borders, pill outlines, icons |
+| `.accentFill` | `--color-accent-fill` | `#2F7A8C` | `#3D6B78` | Fill of a solid accent button; text on it is `.onAccent` (white) in both themes |
 | `.accentMagenta` | `--color-magenta` | `#FF6ADE` | `#B6219E` | Caution, coming-soon, trails |
 | `.accentAmber` | `--color-amber` | `#F5C451` | `#9A6410` | Intuition callouts, figure numbers, citations |
 | `.accentMint` | `--color-mint` | `#5BFFAE` | `#037A4B` | Success, "correct" state in scenes |
@@ -47,11 +48,11 @@ public enum PXColors {
     public static let bg          = dynamic(dark: 0x1A1D24, light: 0xFAFBFD)
     public static let fg0         = dynamic(dark: 0xEEF2F9, light: 0x0B1220)
     public static let fg1         = dynamic(dark: 0xB6C4D8, light: 0x293244)
-    public static let fg2         = dynamic(dark: 0x7D8DA6, light: 0x4A5569)
-    public static let fg3         = dynamic(dark: 0x56687F, light: 0x6E7A8F)
-    public static let fg4         = dynamic(dark: 0x2A3448, light: 0xCAD2DF)
-    public static let accentCyan    = dynamic(dark: 0x6FB8C6, light: 0x5A8693)
-    public static let accentCyanDim = dynamic(dark: 0x6FB8C6, light: 0x5A8693)
+    public static let fg2         = dynamic(dark: 0x9AA9BF, light: 0x4A5569)
+    public static let fg3         = dynamic(dark: 0x7F8EA5, light: 0x5F6B80)
+    public static let fg4         = dynamic(dark: 0x2A3448, light: 0xDCE2EB)
+    public static let accentCyan    = dynamic(dark: 0x6FB8C6, light: 0x3D6B78)
+    public static let accentCyanDim = dynamic(dark: 0x6FB8C6, light: 0x3D6B78)
     public static let accentMagenta = dynamic(dark: 0xFF6ADE, light: 0xB6219E)
     public static let accentAmber   = dynamic(dark: 0xF5C451, light: 0x9A6410)
     public static let accentMint    = dynamic(dark: 0x5BFFAE, light: 0x037A4B)
@@ -96,14 +97,14 @@ When porting a web scene that references `colors.fg2`, it means muted label colo
 | Family | Files to bundle | Used for |
 |---|---|---|
 | **Inter** (variable) | `Inter-VariableFont_opsz,wght.ttf` | Body, headings, UI |
-| **JetBrains Mono** | weights 400/500/600 | Eyebrows, meta, HUD, captions, buttons, code, tables |
+| **JetBrains Mono** | weights 400/500/600 | Code only. Labels, eyebrows, meta, HUD, buttons and tables are Inter with tabular digits (web commit `6c39c4f`: `--font-mono` is the body font, `--font-code` the monospace one) |
 | **Archivo Narrow** | 500/600/700 + italics 600/700 | Display italic accent ONLY (single hero phrase) |
 
-Register via `UIAppFonts` in Info.plist. Do NOT substitute SF Pro / SF Mono — the mono-label identity depends on JetBrains Mono.
+Register via `UIAppFonts` in Info.plist. Do NOT substitute SF Pro for Inter.
 
 ### 2.2 Type scale
 
-Base body is **18px / 1.65 line-height** (`globals.css` html/body). House rule: **headings are UPPERCASE with tight (negative) tracking; all labels/eyebrows/meta are mono uppercase with wide positive tracking.** Production heading sizes are per-component Tailwind utilities; the canonical scale below is from the design-handoff type spec, with 1rem = 18pt². (² On iOS treat CSS px as pt 1:1.)
+Base body is **18px / 1.65 line-height** (`globals.css` html/body). House rule: **headings are UPPERCASE with tight (negative) tracking; all labels/eyebrows/meta are Inter uppercase with wide positive tracking and tabular digits.** Production heading sizes are per-component Tailwind utilities; the canonical scale below is from the design-handoff type spec, with 1rem = 18pt². (² On iOS treat CSS px as pt 1:1.)
 
 | Swift style | Font | Size (pt) | Line height | Tracking | Transform | Color |
 |---|---|---|---|---|---|---|
@@ -114,15 +115,15 @@ Base body is **18px / 1.65 line-height** (`globals.css` html/body). House rule: 
 | `.body` | Inter 400 | 18 | ×1.65 | 0 | none | fg1 |
 | `.bodyLarge` | Inter 400 | 22 | ×1.55 | 0 | none | fg1 |
 | `.bodySmall` | Inter 400 | 16 | ×1.6 | 0 | none | fg1/fg2 |
-| `.eyebrow` | JetBrains Mono 500 | 12 | ×1.0 | +0.2em | UPPERCASE | accentCyanDim |
-| `.meta` | JetBrains Mono 400 | 11 | ×1.0 | +0.12em | UPPERCASE | fg3 |
-| `.figCaption` | JetBrains Mono 400 | 12 | ×1.0 | +0.05em (`tracking-wider`) | UPPERCASE | fg3 |
-| `.hudSmall` | JetBrains Mono 400 | 11 | ×1.0 | 0 | none | fg3 (per scene) |
-| `.hudLarge` | JetBrains Mono 400 | 13 | ×1.0 | 0 | none | per scene |
+| `.eyebrow` | Inter 500, tabular digits | 12 | ×1.0 | +0.2em | UPPERCASE | accentCyanDim |
+| `.meta` | Inter 400, tabular digits | 11 | ×1.0 | +0.12em | UPPERCASE | fg3 |
+| `.figCaption` | Inter 400, tabular digits | 12 | ×1.0 | +0.05em (`tracking-wider`) | UPPERCASE | fg3 |
+| `.hudSmall` | Inter 400, tabular digits | 11 | ×1.0 | 0 | none | fg3 (per scene) |
+| `.hudLarge` | Inter 400, tabular digits | 13 | ×1.0 | 0 | none | per scene |
 | `.code` | JetBrains Mono 400 | 0.9× context | — | 0 | none | fg0 on fg4-40% bg, 1px fg4 border |
-| `.button` | JetBrains Mono 400 | 14 | ×1.0 | +0.08em | UPPERCASE | see §5 |
-| `.tableCell` | JetBrains Mono 400 | 14.4 (0.8rem) | — | 0 | none | fg1 |
-| `.tableHeader` | JetBrains Mono 400 | 11.7 (0.65rem) | — | +0.1em | UPPERCASE | fg3 |
+| `.button` | Inter 400, tabular digits | 14 | ×1.0 | +0.08em | UPPERCASE | see §5 |
+| `.tableCell` | Inter 400, tabular digits | 14.4 (0.8rem) | — | 0 | none | fg1 |
+| `.tableHeader` | Inter 400, tabular digits | 11.7 (0.65rem) | — | +0.1em | UPPERCASE | fg3 |
 | `.displayItalic` | Archivo Narrow 600 italic | context | — | 0 | none | accentCyan |
 
 API shape: `Text("§ BRANCHES").pxStyle(.eyebrow)` — a `ViewModifier` per style that sets font, tracking, case (apply `.uppercased()` to the string for transform styles), color default (overridable). Dynamic Type: support via `@ScaledMetric` relative to the 18pt base; clamp scene HUD text (it must fit canvas layouts).
@@ -214,7 +215,7 @@ Respect `accessibilityReduceMotion` (web honors `prefers-reduced-motion`): skip 
 ## 6. iPhone vs iPad
 
 - One codebase; differentiate by size class, never device idiom checks.
-- **iPhone (compact)**: `TabView` — Learn / Ask / Play / Settings(Account). Article is a single column; asides collapse (04 §aside).
+- **iPhone (compact)**: `TabView` — Home / Ask / Profile (since 2026-12-16, see `13-home-design.md`; Play is a card and a pushed index on Home, no longer a tab). Article is a single column; asides collapse (04 §aside).
 - **iPad (regular)**: `NavigationSplitView` — sidebar (branches → modules → topics), content column, article detail. Ask gets a conversations sidebar. Reading column keeps max width with generous margins; asides render as a right rail.
 - Fullscreen figure view targets 120Hz ProMotion (animated scenes drive via `TimelineView(.animation)`).
 
@@ -243,7 +244,7 @@ The removed handoff file `design_handoff_color_tokens/colors_and_type.css` (date
 |---|---|---|
 | Dark bg | `#07090E` | `#1A1D24` |
 | Dark cyan | `#5BE9FF` (emphasis) vs `#6FB8C6` (dim) | both `#6FB8C6` ("trial") |
-| Light cyan | `#0B7285` / `#5A8693` | both `#5A8693` |
+| Light cyan | `#0B7285` / `#5A8693` | both `#3D6B78` (contrast pass, 2026-12-16) |
 | Dark glow | `rgba(91,233,255,0.35)` | `rgba(111,184,198,0.35)` |
 | Scene extras red/blue/purple/orange/green | absent | present (§1.1) |
 | Keycap shadows, `--radius-control: 6px` | absent | present |

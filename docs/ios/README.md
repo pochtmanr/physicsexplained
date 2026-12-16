@@ -23,6 +23,7 @@ with `git show 2d55a4f:docs/ios/prompts/<file>`.
 | `09-go-live.md`, `10-revenuecat-setup.md`, `store/` | App Store release, billing, store copy |
 | `11-web-parity-audit.md` | State of the app vs the website (Dec 2026), gaps, ranked ideas |
 | `12-release-plan-1.1.md` | Plan for 1.1 (adaptive layout, iPhone Duo, iPad, dashboard, saved, multi-window), 1.2 (Train), 1.3 (guides) |
+| `13-home-design.md` | Home tab (Dec 2026): tabs become Home, Ask, Profile; living branch deck, resume, knowledge, Play and Ask cards; build steps H0–H6 |
 
 Older documents name `/Users/roman/Developer/physics`; the checkout is now
 `/Volumes/RomanSSD/physics`.

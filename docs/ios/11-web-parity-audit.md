@@ -153,6 +153,8 @@ Grouped by product area, newest work last within each group.
   orbital side panel, one control panel shared by both playgrounds.
 - **Spacecraft globe:** a globe with real spacecraft, craft photos, flags,
   dense teaching diagrams (radii sheet, tilt facts, period ledger).
+  *Ported* on `feat/spacecraft-playground` (iOS): Metal globe, SwiftUI panel,
+  Swift Charts period chart; maths in `PXMath/Orbits` with goldens from the TS.
 - **Black hole:** in progress in the working tree (`components/playgrounds/black-hole/`).
 - Shareable state in the URL (`encode-state.ts`), share buttons, an AI starter
   prompt per playground.
@@ -218,7 +220,7 @@ the data exists only in the web repo. **Native** = pure app work.
 | Scene playback standard (play once, replay, loop, reduced motion) | Yes | Per-scene tickers | Native | M |
 | Converted figures (kinematics, conservation, Coulomb, field) | Updated | Older ports or snapshots | Native re-ports; snapshots may be stale | L |
 | Orbital playground collision rules | New rules | Old rules | Native port + regenerate goldens | S |
-| Spacecraft globe playground | Yes | No | Native (photos, craft data in repo) | L |
+| Spacecraft globe playground | Yes | Ported (`feat/spacecraft-playground`) | Native Metal + SwiftUI; no URL sharing or Ask link | L |
 | Black hole playground | In progress | No | Wait for web to finish | — |
 | Dictionary articles | 38 full articles | Glossary entries | **Needs API** | M |
 | Physicist exhibits and portraits | Yes | Text entries | **Needs API** for exhibits; portraits are images | M |
@@ -299,7 +301,7 @@ Whatever is chosen, it changes the web repo and Supabase. Per the web repo's
 
 ### Could
 
-12. Spacecraft globe playground (heavy: photos, data, globe rendering).
+12. ~~Spacecraft globe playground~~: ported on `feat/spacecraft-playground`.
 13. Hebrew and RTL.
 14. Dictionary articles and physicist exhibits as native screens.
 15. Teacher features: share a topic as slides or handout (open the web page),
