@@ -86,6 +86,11 @@ import { TrashIcon as PTrash } from "@phosphor-icons/react/dist/ssr/Trash";
 import { UserIcon as PUser } from "@phosphor-icons/react/dist/ssr/User";
 import { WarningIcon as PWarning } from "@phosphor-icons/react/dist/ssr/Warning";
 import { XIcon as PX } from "@phosphor-icons/react/dist/ssr/X";
+import { CookieIcon as PCookie } from "@phosphor-icons/react/dist/ssr/Cookie";
+import { DatabaseIcon as PDatabase } from "@phosphor-icons/react/dist/ssr/Database";
+import { ProhibitIcon as PProhibit } from "@phosphor-icons/react/dist/ssr/Prohibit";
+import { ShieldCheckIcon as PShieldCheck } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
+import { UserMinusIcon as PUserMinus } from "@phosphor-icons/react/dist/ssr/UserMinus";
 
 export interface IconProps {
   size?: number | string;
@@ -208,3 +213,8 @@ export const TriangleAlert = /*#__PURE__*/ make(PWarning, "TriangleAlert");
 export const User = /*#__PURE__*/ make(PUser, "User");
 export const UserRound = /*#__PURE__*/ make(PUser, "UserRound");
 export const X = /*#__PURE__*/ make(PX, "X");
+export const Cookie = /*#__PURE__*/ make(PCookie, "Cookie");
+export const Database = /*#__PURE__*/ make(PDatabase, "Database");
+export const Prohibit = /*#__PURE__*/ make(PProhibit, "Prohibit");
+export const ShieldCheck = /*#__PURE__*/ make(PShieldCheck, "ShieldCheck");
+export const UserMinus = /*#__PURE__*/ make(PUserMinus, "UserMinus");

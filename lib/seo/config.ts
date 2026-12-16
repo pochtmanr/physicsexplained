@@ -19,7 +19,7 @@ export const SITE = {
   company: {
     name: "Simnetiq Ltd",
     url: "https://simnetiq.com",
-    email: "support@simnetiq.com",
+    email: "hello@simnetiq.com",
     sameAs: ["https://x.com/simnetiq"] as readonly string[],
   },
   // The native app, promoted in the hero and described in JSON-LD.

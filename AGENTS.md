@@ -13,3 +13,7 @@ This product reports to Business OS, the company's internal dashboard (code in `
 ## Deploy
 
 Manual, on the Azure VM `core-apps` (pm2 `physics-web`, port 3200): build the new commit in a `-next` directory, then swap. `NEXT_PUBLIC_*` values are read at build time.
+
+## Upgrading articles
+
+To bring a topic page or dictionary term up to the current standard (figures, guides, Hebrew, playground link), follow `docs/article-upgrade.md`. It is best effort: skip what is impossible and list it in the report.

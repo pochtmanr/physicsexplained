@@ -5,8 +5,13 @@ import { getServerSupabase } from "@/lib/supabase/server";
 import { enforceIpRateLimit, getClientIp, hashIp } from "@/lib/rate-limit";
 import { verifyTurnstile } from "@/lib/turnstile";
 
+/** What happened, for the form to show in the visitor's language. */
+export type ContactCode = "sent" | "name" | "email" | "length" | "captcha" | "rateLimited" | "error";
+
 export interface ContactResult {
   ok: boolean;
+  code: ContactCode;
+  /** English text of the same result, for logs and callers without translations. */
   message: string;
 }
 
@@ -23,7 +28,7 @@ export async function submitContactMessage(
   // Honeypot: a hidden field real users never see. Bots that fill every input
   // trip it. Return a fake success so the bot has no signal to adapt.
   if (String(formData.get("company") ?? "").trim() !== "") {
-    return { ok: true, message: "Thanks — message received. We'll get back to you." };
+    return { ok: true, code: "sent", message: "Thanks — message received. We'll get back to you." };
   }
 
   const name = String(formData.get("name") ?? "").trim();
@@ -31,13 +36,13 @@ export async function submitContactMessage(
   const message = String(formData.get("message") ?? "").trim();
 
   if (name.length < 2 || name.length > 200) {
-    return { ok: false, message: "Please enter your name." };
+    return { ok: false, code: "name", message: "Please enter your name." };
   }
   if (!EMAIL_RE.test(email) || email.length > 320) {
-    return { ok: false, message: "Please enter a valid email." };
+    return { ok: false, code: "email", message: "Please enter a valid email." };
   }
   if (message.length < 10 || message.length > 5000) {
-    return { ok: false, message: "Message must be between 10 and 5000 characters." };
+    return { ok: false, code: "length", message: "Message must be between 10 and 5000 characters." };
   }
 
   const h = await headers();
@@ -49,7 +54,7 @@ export async function submitContactMessage(
   // Turnstile is not configured, so the form keeps working pre-rollout.
   const captcha = await verifyTurnstile(String(formData.get("cf-turnstile-response") ?? ""), ip);
   if (!captcha.ok) {
-    return { ok: false, message: "Could not verify you're human. Please retry." };
+    return { ok: false, code: "captcha", message: "Could not verify you're human. Please retry." };
   }
 
   // Rate limit: count this IP's messages within the sliding window.
@@ -62,7 +67,7 @@ export async function submitContactMessage(
   if (!limit.ok) {
     return {
       ok: false,
-      message: "Too many messages from your network. Try again later.",
+      code: "rateLimited", message: "Too many messages from your network. Try again later.",
     };
   }
 
@@ -78,11 +83,11 @@ export async function submitContactMessage(
 
   if (error) {
     console.error("[contact] insert failed:", error);
-    return { ok: false, message: "Something went wrong. Please try again." };
+    return { ok: false, code: "error", message: "Something went wrong. Please try again." };
   }
 
   return {
     ok: true,
-    message: "Thanks — message received. We'll get back to you.",
+    code: "sent", message: "Thanks — message received. We'll get back to you.",
   };
 }

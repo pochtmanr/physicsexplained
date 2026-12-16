@@ -2,6 +2,7 @@ import clsx from "clsx";
 import { Link } from "@/i18n/navigation";
 import surface from "@/components/sections/surface.module.css";
 import styles from "@/components/layout/topic-nav.module.css";
+import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
 
 export interface ProblemNavLink {
   href: string;
@@ -17,7 +18,7 @@ export function ProblemNav({ label, prev, next }: { label: string; prev: Problem
   return (
     <nav aria-label={label} className="mt-12 grid grid-cols-1 gap-2 md:mt-16 md:grid-cols-2 md:gap-3">
       <Link href={prev.href} rel="prev" className={clsx(surface.card, styles.card, styles.prev, "nav-link")}>
-        <span aria-hidden="true" className={styles.arrow}>←</span>
+        <span aria-hidden="true" className={styles.arrow}><ArrowLeft size={16} /></span>
         <span className={styles.text}>
           <span className={styles.label}>{prev.label}</span>
           <span className={styles.title}>{prev.title}</span>
@@ -29,7 +30,7 @@ export function ProblemNav({ label, prev, next }: { label: string; prev: Problem
             <span className={styles.label}>{next.label}</span>
             <span className={styles.title}>{next.title}</span>
           </span>
-          <span aria-hidden="true" className={styles.arrow}>→</span>
+          <span aria-hidden="true" className={styles.arrow}><ArrowRight size={16} /></span>
         </Link>
       ) : null}
     </nav>

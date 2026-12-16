@@ -67,7 +67,7 @@ export async function AsideLinks({
                     className="group flex items-center justify-between gap-3 rounded-[calc(var(--radius-tile)-4px)] px-2.5 py-2 outline-none transition-colors duration-[var(--duration-fast)] ease-out hover:bg-[color-mix(in_srgb,var(--color-fg-4)_45%,transparent)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] motion-reduce:transition-none"
                   >
                     <span className="min-w-0">
-                      <span className="block text-sm leading-tight text-[var(--color-fg-1)] transition-colors group-hover:text-[var(--color-cyan)]">
+                      <span className="block text-sm leading-tight text-[var(--color-fg-1)]">
                         {link.label}
                       </span>
                       {link.sublabel && (

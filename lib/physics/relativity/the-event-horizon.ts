@@ -102,6 +102,36 @@ export function outgoingLightConeSlope(x: number): number {
 }
 
 /**
+ * Speed of a radially OUTGOING photon in ingoing Eddington–Finkelstein
+ * coordinates, dr / (c dt̃), with x = r/r_s and t̃ = v − r/c the time coordinate
+ * Finkelstein used in 1958:
+ *
+ *   dr / (c dt̃) = (x − 1) / (x + 1).
+ *
+ * Ingoing light always moves at dr/(c dt̃) = −1, so on a (c t̃, r) diagram the
+ * ingoing edge of every light cone stays at 45°. The outgoing edge is +1 far
+ * away, 0 at the horizon (the edge stands vertical), and negative inside:
+ * there both edges lean toward r = 0. Unlike Schwarzschild t, these
+ * coordinates are regular at the horizon, so the cone can be drawn through it.
+ */
+export function efOutgoingSpeed(x: number): number {
+  if (x < 0) return NaN;
+  return (x - 1) / (x + 1);
+}
+
+/**
+ * Rate dτ/dt of a clock falling radially from rest at infinity, against the
+ * distant clock: dτ/dt = 1 − 1/x. Slower than a clock hovering at the same
+ * radius (√(1 − 1/x)), because the falling clock is also moving. Zero at the
+ * horizon, where Schwarzschild t runs to infinity.
+ */
+export function freeFallClockRate(x: number): number {
+  const f = metricFactor(x);
+  if (!(f > 0)) return 0;
+  return f;
+}
+
+/**
  * Gullstrand–Painlevé "river" inflow speed of space at x = r/r_s, in units of
  * c: v_river/c = √(1/x) = √(r_s/r).
  *
@@ -161,3 +191,25 @@ export const SGR_A_STAR_MASS_KG = 4.3e6 * M_SUN_KG;
 
 /** M87* mass estimate ≈ 6.5 × 10⁹ M_sun (kg) — the 2019 EHT target. */
 export const M87_STAR_MASS_KG = 6.5e9 * M_SUN_KG;
+
+/**
+ * Mass over the volume of a ball of radius r_s, kg/m³: M / (4/3 π r_s³).
+ * Not a real density (the inside is not a ball of matter), but it shows how
+ * fast the threshold falls with mass: it goes as 1/M², so a hole of a few
+ * billion Suns has less mass per unit "volume" than air.
+ */
+export function horizonMeanDensity(M_kg: number): number {
+  const rs = schwarzschildRadiusMeters(M_kg);
+  return M_kg / ((4 / 3) * Math.PI * rs ** 3);
+}
+
+/** Standard gravity, m/s². */
+export const G0 = 9.80665;
+
+/**
+ * Head-to-foot stretch at the horizon, in g per metre of body: 2GM/r_s³ / g₀.
+ * Goes as 1/M².
+ */
+export function horizonTidalG(M_kg: number): number {
+  return tidalStretchPerLength(schwarzschildRadiusMeters(M_kg), M_kg) / G0;
+}

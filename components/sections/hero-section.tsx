@@ -1,4 +1,4 @@
-import { ArrowRight } from "@/components/ui/icons";
+import { GraduationCap } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { AppleMark } from "@/components/ui/apple-mark";
 import { buttonVariants } from "@/components/ui/button";
@@ -71,8 +71,8 @@ export async function HeroSection() {
               href="#branches"
               className={buttonVariants({ variant: "primary", size: "hero", className: "nav-link justify-center" })}
             >
+              <GraduationCap aria-hidden="true" size={16} className="shrink-0" />
               {t("ctaPrimary")}
-              <ArrowRight aria-hidden="true" size={14} className="rtl:-scale-x-100" />
             </a>
             <a
               href={SITE.iosApp.url}

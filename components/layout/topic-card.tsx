@@ -68,7 +68,7 @@ export async function TopicCard({ branchSlug, topic }: TopicCardProps) {
           "relative mt-4 text-lg uppercase leading-[1.15] tracking-tight md:text-xl",
           soon
             ? "text-[var(--color-fg-2)]"
-            : "text-[var(--color-fg-0)] transition-colors duration-[240ms] group-hover:text-[var(--color-cyan)] group-focus-visible:text-[var(--color-cyan)] motion-reduce:transition-none",
+            : "text-[var(--color-fg-0)] motion-reduce:transition-none",
         )}
       >
         {title}

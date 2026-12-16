@@ -26,7 +26,7 @@ export function TermCards({ terms }: { terms: readonly ContentEntry[] }) {
               className={clsx(surface.card, "group flex h-full gap-4 p-4 md:p-5")}
             >
               <span className="min-w-0 flex-1">
-                <span className="block text-lg leading-tight text-[var(--color-fg-0)] transition-colors first-letter:uppercase group-hover:text-[var(--color-cyan)] motion-reduce:transition-none">
+                <span className="block text-lg leading-tight text-[var(--color-fg-0)] first-letter:uppercase motion-reduce:transition-none">
                   {term.title}
                 </span>
                 {term.subtitle ? (

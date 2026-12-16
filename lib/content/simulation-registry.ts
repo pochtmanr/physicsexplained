@@ -1513,6 +1513,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   RiverModelScene: lazyScene(() =>
     import("@/components/physics/the-event-horizon/river-model-scene").then((m) => ({ default: m.RiverModelScene })),
   ),
+  HorizonScaleScene: lazyScene(() =>
+    import("@/components/physics/the-event-horizon/horizon-scale-scene").then((m) => ({ default: m.HorizonScaleScene })),
+  ),
   HorizonErgosphereCrossSectionScene: lazyScene(() =>
     import("@/components/physics/kerr-and-the-ergosphere/horizon-ergosphere-cross-section-scene").then((m) => ({ default: m.HorizonErgosphereCrossSectionScene })),
   ),

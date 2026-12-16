@@ -1,7 +1,6 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import clsx from "clsx";
-import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { GitHubMark } from "@/components/ui/github-mark";
 import { Reveal } from "@/components/layout/reveal";
@@ -21,11 +20,8 @@ interface PhilosophyCardsProps {
 
 export const GITHUB_HREF = "https://github.com/pochtmanr/physicsexplained";
 
-// Graded depth: the second card carries a stronger cyan undertone.
-const TINTS = [3, 8] as const;
-
 // Accuracy gets a small figure; open source gets the ASCII pendulum as a
-// full-card picture. (The site's intuition-first idea is said by the section
+// picture. (The site's intuition-first idea is said by the section
 // intro and the other home sections, so it has no card of its own.)
 const OPEN_PICTURE = "/images/landing/ascii-pendulum.avif";
 
@@ -34,14 +30,11 @@ export function PhilosophyCards({ rules }: PhilosophyCardsProps) {
     <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3">
       {rules.map((rule, i) => {
         const open = i === 1;
-        const href = open ? GITHUB_HREF : undefined;
         return (
           <Reveal key={rule.label} index={i} className="h-full">
             <RuleCard
               rule={rule}
-              href={href}
-              external={open}
-              cyanPct={TINTS[i] ?? TINTS[TINTS.length - 1]}
+              href={open ? GITHUB_HREF : undefined}
               figure={open ? undefined : <AccuracyFigure />}
               picture={open ? OPEN_PICTURE : undefined}
             />
@@ -54,88 +47,61 @@ export function PhilosophyCards({ rules }: PhilosophyCardsProps) {
 
 interface RuleCardProps {
   rule: Rule;
+  /** An outside link; the card is a plain block without one. */
   href?: string;
-  external: boolean;
-  cyanPct: number;
-  /** A small figure in a well at the top. */
+  /** A small figure in the well. */
   figure?: ReactNode;
-  /** Or a picture that fills the card, with the copy on a blurred panel over it. */
+  /** Or a picture that fills the well. */
   picture?: string;
 }
 
-function RuleCard({ rule, href, external, cyanPct, figure, picture }: RuleCardProps) {
-  const style = picture
-    ? undefined
-    : ({
-        background: `color-mix(in srgb, var(--color-cyan) ${cyanPct}%, var(--color-surface-3))`,
-      } as CSSProperties);
-
-  const copy: ReactNode = (
-    <>
-      <div className="px-3 pb-3 pt-5 md:px-4 md:pb-4">
+/**
+ * One rule, laid out as a branch card: the words at the start, the figure or
+ * picture in a well beside them (below them on a narrow card).
+ */
+function RuleCard({ rule, href, figure, picture }: RuleCardProps) {
+  const body: ReactNode = (
+    <div className={styles.inner}>
+      <div className={styles.text}>
         <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
           {rule.label}
         </div>
-        <h3 className={`${styles.title} mt-3 text-xl text-[var(--color-fg-0)] md:text-2xl`}>
-          {rule.title}
-        </h3>
-        <p className="mt-3 text-sm text-[var(--color-fg-1)] md:text-base">{rule.body}</p>
+        <h3 className={styles.title}>{rule.title}</h3>
+        <p className={styles.copy}>{rule.body}</p>
+        <div className={styles.footer}>
+          {rule.cta ? (
+            <span className={buttonVariants({ variant: "primary", size: "sm", className: styles.github })}>
+              <GitHubMark className="size-4 shrink-0" />
+              {rule.cta}
+            </span>
+          ) : (
+            <span className="flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)]">
+              <span className={styles.chip}>odex</span>
+              <span className={styles.chip}>Newton-Raphson</span>
+              <span className={styles.chip}>analytic</span>
+            </span>
+          )}
+        </div>
       </div>
-      {rule.cta ? (
-        <div className="mt-auto px-3 pb-4 pt-4 md:px-4 md:pb-5">
-          <span className={buttonVariants({ variant: "primary", size: "cta-row", className: styles.github })}>
-            <GitHubMark className="size-4 shrink-0" />
-            {rule.cta}
-          </span>
-        </div>
-      ) : (
-        <div className="mt-auto flex flex-wrap gap-2 px-3 pb-4 pt-4 font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-3)] md:px-4 md:pb-5">
-          <span className={styles.chip}>odex</span>
-          <span className={styles.chip}>Newton-Raphson</span>
-          <span className={styles.chip}>analytic</span>
-        </div>
-      )}
-    </>
+      <div className={clsx(styles.well, picture && styles.pictureWell)} aria-hidden="true">
+        {picture ? (
+          <Image src={picture} alt="" fill sizes="(min-width: 768px) 20vw, 100vw" className={styles.pictureImg} />
+        ) : (
+          <div className={styles.figure}>{figure}</div>
+        )}
+      </div>
+    </div>
   );
 
-  const body: ReactNode = picture ? (
-    <>
-      <div className={styles.picture} aria-hidden="true">
-        <Image src={picture} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className={styles.pictureImg} />
-      </div>
-      <div className={styles.panel}>{copy}</div>
-    </>
-  ) : (
-    <>
-      <div className={`${surface.well} ${styles.figure}`} aria-hidden="true">
-        {figure}
-      </div>
-      {copy}
-    </>
-  );
-
-  const className = clsx(styles.card, picture && styles.pictureCard, "group");
-  // The picture is dark, so its card keeps the dark theme's colours in both themes.
-  const theme = picture ? "dark" : undefined;
-  if (href && external) {
+  const className = clsx(surface.card, styles.card);
+  if (href) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" className={className} style={style} data-theme={theme}>
+      <a href={href} target="_blank" rel="noreferrer" className={className}>
         {body}
       </a>
     );
   }
-  if (href) {
-    return (
-      <Link href={href} className={className} style={style} data-theme={theme}>
-        {body}
-      </Link>
-    );
-  }
-  return (
-    <div className={className} style={style} data-theme={theme}>
-      {body}
-    </div>
-  );
+  return <div className={className}>{body}</div>;
 }
 
 /* Small decorative figures, one per rule. Inline SVG, a few nodes each. */

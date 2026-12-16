@@ -131,7 +131,7 @@ function TopicOrPhysicistCardView({
       className={SOURCE_CARD}
     >
       <div className="flex items-start justify-between gap-2 mb-1">
-        <div className="font-semibold text-[14px] leading-snug text-[var(--color-fg-0)] group-hover:text-[var(--color-cyan)]">
+        <div className="font-semibold text-[14px] leading-snug text-[var(--color-fg-0)]">
           {card.title}
         </div>
         <span className="ui-eyebrow text-[10px] text-[var(--color-fg-3)] pt-1 shrink-0">
@@ -155,7 +155,7 @@ function GlossaryCardView({ card, locale }: { card: GlossaryCard; locale: string
       className={SOURCE_CARD}
     >
       <div className="flex items-start justify-between gap-2 mb-1">
-        <div className="font-semibold text-[14px] leading-snug text-[var(--color-fg-0)] group-hover:text-[var(--color-cyan)]">
+        <div className="font-semibold text-[14px] leading-snug text-[var(--color-fg-0)]">
           {card.term}
         </div>
         <span className="ui-eyebrow text-[10px] text-[var(--color-fg-3)] pt-1 shrink-0">

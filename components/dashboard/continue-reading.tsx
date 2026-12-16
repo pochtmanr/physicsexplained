@@ -54,7 +54,7 @@ export function ContinueReading() {
               <span className="block truncate ui-eyebrow text-[10px] text-[var(--color-cyan-dim)]">
                 {r.branchEntry!.title}
               </span>
-              <span className="mt-1 block text-sm leading-snug text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] md:text-base">
+              <span className="mt-1 block text-sm leading-snug text-[var(--color-fg-0)] md:text-base">
                 {items[r.topic]?.title ?? r.entry!.title}
               </span>
             </span>

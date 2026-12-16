@@ -74,7 +74,7 @@ function RowLink({
     <Link href={href} className={ROW_LINK}>
       <span className="min-w-0">
         {lead ? <span className="me-2 inline-block align-middle">{lead}</span> : null}
-        <span className="text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] group-focus-visible:text-[var(--color-cyan)]">
+        <span className="text-[var(--color-fg-0)]">
           {title}
         </span>
         {detail ? (

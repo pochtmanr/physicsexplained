@@ -1,115 +1,204 @@
-import type { Metadata } from "next";
 import clsx from "clsx";
-import { setRequestLocale } from "next-intl/server";
-import { locales, defaultLocale } from "@/i18n/config";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { locales } from "@/i18n/config";
+import { Link } from "@/i18n/navigation";
 import { SITE } from "@/lib/seo/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 import { buildAboutPageJsonLd } from "@/lib/seo/jsonld";
+import { BRANCHES } from "@/lib/content/branches";
+import { getTrainGroups } from "@/lib/train/catalogue";
+import { PLAYGROUND_SLUGS } from "@/app/[locale]/play/_components/playground-meta";
 import { JsonLd } from "@/components/seo/jsonld";
 import { ContactForm } from "@/components/forms/contact-form";
 import { PageHero } from "@/components/layout/page-hero";
-import { Info } from "@/components/ui/icons";
 import { SectionShell } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
+import {
+  ArrowUpRight,
+  Atom,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  Gamepad2,
+  Info,
+  ListChecks,
+  Mail,
+  Sigma,
+  Sparkles,
+  type AppIcon,
+} from "@/components/ui/icons";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-// The About page is written in English only, so other locales canonicalise here.
-export const metadata: Metadata = buildPageMetadata({
-  path: "/about",
-  locale: defaultLocale,
-  title: "About",
-  description:
-    "Physics.explained is a visual-first reader's guide to physics with live, accurate simulations, made by Simnetiq Ltd, an independent software studio.",
-  realLocales: [defaultLocale],
-});
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "about.meta" });
+  return buildPageMetadata({
+    path: "/about",
+    locale,
+    title: t("title"),
+    description: t("description"),
+  });
+}
 
-const PROSE =
-  "prose prose-invert max-w-none text-[var(--color-fg-0)] [&>p]:max-w-[68ch]";
-const CONTACT_LABEL = "ui-eyebrow text-xs text-[var(--color-fg-3)]";
+const LABEL = "text-xs font-medium text-[var(--color-fg-3)]";
 const CONTACT_LINK =
-  "mt-2 block font-mono text-sm text-[var(--color-fg-1)] transition-colors hover:text-[var(--color-cyan)]";
+  "mt-1.5 inline-flex items-center gap-2 text-sm text-[var(--color-fg-0)] transition-colors hover:text-[var(--color-cyan)]";
 
-export default async function AboutPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+const PRINCIPLES: { key: string; icon: AppIcon; motif: string }[] = [
+  { key: "simulations", icon: Atom, motif: "θ″ = −(g/L) sin θ" },
+  { key: "equations", icon: Sigma, motif: "F = ma" },
+  { key: "checked", icon: CheckCircle2, motif: "✓ ✓ ✓" },
+];
+
+const FACTS = ["free", "ads", "analytics", "paid"] as const;
+
+export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations("about");
+
+  const topics = BRANCHES.filter((b) => b.status === "live").reduce((n, b) => n + b.topics.length, 0);
+  const problems = getTrainGroups().reduce((n, g) => n + g.problems.length, 0);
+  const playgrounds = PLAYGROUND_SLUGS.length;
+
+  const offer: { key: string; icon: AppIcon; count?: number; href: string; external?: boolean }[] = [
+    { key: "topics", icon: BookOpen, count: topics, href: "/branches" },
+    { key: "problems", icon: ListChecks, count: problems, href: "/train" },
+    { key: "playgrounds", icon: Gamepad2, count: playgrounds, href: "/play" },
+    { key: "app", icon: Sparkles, href: SITE.iosApp.url, external: true },
+  ];
 
   return (
     <main className="pb-6 md:pb-10">
-      <JsonLd data={buildAboutPageJsonLd(SITE.buildUrl("/about"))} />
-      <PageHero icon={Info}
-        title="About us"
-        intro="A small studio building a visual, honest reader's guide to physics."
-      />
+      <JsonLd data={buildAboutPageJsonLd(SITE.localizedUrl("/about", locale))} />
+      <PageHero icon={Info} title={t("hero.title")} intro={t("hero.intro")} />
 
-      <SectionShell title="The idea">
-        <div className={clsx(surface.card, "px-5 py-6 md:px-8 md:py-8")}>
-          <div className={PROSE}>
-            <p>
-              Most physics writing either drowns you in equations or waves its
-              hands until the math disappears. Neither works. We wanted a third
-              option — explanations where the pictures do the heavy lifting, the
-              equations show up only where they earn their keep, and every
-              animation is physically accurate.
-            </p>
-            <p>
-              Every scene on this site is a real simulation. Not a video, not a
-              loop — the pendulums actually swing under{" "}
-              <span className="font-mono">θ″ = −(g/L)·sin θ</span>, the orbits
-              actually obey Kepler's laws. If you can see it, you can trust it.
-            </p>
-          </div>
-        </div>
+      <SectionShell title={t("principles.title")} intro={t("principles.intro")}>
+        <ul className="grid gap-2 md:grid-cols-3 md:gap-3">
+          {PRINCIPLES.map(({ key, icon: Icon, motif }) => (
+            <li key={key} className={clsx(surface.card, "relative flex flex-col overflow-hidden p-5 md:p-6")}>
+              <span
+                aria-hidden="true"
+                dir="ltr"
+                className="pointer-events-none absolute -end-2 top-4 font-code text-sm whitespace-nowrap text-[color-mix(in_srgb,var(--color-cyan)_35%,transparent)]"
+              >
+                {motif}
+              </span>
+              <span className="inline-grid size-10 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-cyan)_12%,transparent)] text-[var(--color-cyan)]">
+                <Icon aria-hidden="true" size={20} />
+              </span>
+              <h3 className="mt-8 text-lg leading-snug font-semibold text-[var(--color-fg-0)] md:mt-10">
+                {t(`principles.items.${key}.title`)}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-fg-2)] md:text-[15px]">
+                {t(`principles.items.${key}.body`)}
+              </p>
+            </li>
+          ))}
+        </ul>
       </SectionShell>
 
-      <SectionShell title="The studio">
-        <div className={clsx(surface.card, "px-5 py-6 md:px-8 md:py-8")}>
-          <div className={PROSE}>
+      <SectionShell title={t("offer.title")}>
+        <ul className="grid gap-2 sm:grid-cols-2 md:gap-3 lg:grid-cols-4">
+          {offer.map(({ key, icon: Icon, count, href, external }) => {
+            const body = (
+              <>
+                <div className="flex items-center justify-between">
+                  <Icon aria-hidden="true" size={20} className="text-[var(--color-cyan)]" />
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    size={16}
+                    className="text-[var(--color-fg-3)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 motion-reduce:transition-none"
+                  />
+                </div>
+                <div className="mt-6">
+                  {count !== undefined ? (
+                    <div className="text-3xl font-semibold tracking-tight text-[var(--color-fg-0)] tabular-nums">
+                      {count.toLocaleString(locale)}
+                    </div>
+                  ) : null}
+                  <div className={clsx("text-base font-medium text-[var(--color-fg-0)]", count !== undefined && "mt-1")}>
+                    {t(`offer.${key}.label`)}
+                  </div>
+                  <p className="mt-1 text-sm leading-snug text-[var(--color-fg-2)]">
+                    {t(`offer.${key}.meta`, { count: count ?? 0 })}
+                  </p>
+                </div>
+              </>
+            );
+            const className = clsx(surface.card, "group flex h-full flex-col p-5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]");
+            return (
+              <li key={key}>
+                {external ? (
+                  <a href={href} target="_blank" rel="noopener" className={className}>
+                    {body}
+                  </a>
+                ) : (
+                  <Link href={href} className={className}>
+                    {body}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </SectionShell>
+
+      <SectionShell title={t("studio.title")}>
+        <div className={clsx(surface.card, "grid gap-6 p-5 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-10 md:p-8")}>
+          <div className="space-y-4 text-base leading-relaxed text-[var(--color-fg-1)] md:text-lg">
             <p>
-              Physics.explained is made by{" "}
-              <a href={`${SITE.company.url}/`} target="_blank" rel="noopener">
-                {SITE.company.name}
-              </a>
-              , a small independent studio working on tools and writing at the
-              edge of science, design, and code.
+              {t.rich("studio.p1", {
+                company: () => (
+                  <a
+                    href={`${SITE.company.url}/`}
+                    target="_blank"
+                    rel="noopener"
+                    className="text-[var(--color-fg-0)] underline decoration-[color-mix(in_srgb,var(--color-fg-0)_35%,transparent)] underline-offset-4 hover:decoration-current"
+                  >
+                    {SITE.company.name}
+                  </a>
+                ),
+              })}
             </p>
-            <p>
-              The project is open source under MIT. No tracking, no ads, no
-              paywall. If you want to fund more branches, corrections, or
-              translations — say hi below.
-            </p>
+            <p>{t("studio.p2")}</p>
           </div>
+          <ul className="grid content-start gap-2.5">
+            {FACTS.map((key) => (
+              <li key={key} className="flex items-start gap-2.5 text-sm text-[var(--color-fg-1)] md:text-[15px]">
+                <span className="mt-0.5 inline-grid size-5 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-cyan)_14%,transparent)] text-[var(--color-cyan)]">
+                  <Check aria-hidden="true" size={12} />
+                </span>
+                {t(`studio.facts.${key}`)}
+              </li>
+            ))}
+          </ul>
         </div>
       </SectionShell>
 
       <SectionShell
         id="contact"
-        title="Contact"
+        title={t("contact.title")}
         layout="split-start"
-        intro="Spotted an error? Have a branch you'd like to see next? Want to collaborate? Drop us a line."
+        intro={t("contact.intro")}
         actions={
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-            <div>
-              <div className={CONTACT_LABEL}>DIRECT</div>
+          <div className="grid w-full gap-2 sm:grid-cols-2 lg:grid-cols-1">
+            <div className={clsx(surface.card, "p-4")}>
+              <div className={LABEL}>{t("contact.directLabel")}</div>
               <a href={`mailto:${SITE.company.email}`} className={CONTACT_LINK}>
+                <Mail aria-hidden="true" size={14} />
                 {SITE.company.email}
               </a>
+              <p className="mt-2 text-xs text-[var(--color-fg-3)]">{t("contact.reply")}</p>
             </div>
-            <div>
-              <div className={CONTACT_LABEL}>ELSEWHERE</div>
-              <a
-                href="https://x.com/simnetiq"
-                target="_blank"
-                rel="noopener"
-                className={CONTACT_LINK}
-              >
-                @simnetiq on X
+            <div className={clsx(surface.card, "p-4")}>
+              <div className={LABEL}>{t("contact.elsewhereLabel")}</div>
+              <a href="https://x.com/simnetiq" target="_blank" rel="noopener" className={CONTACT_LINK}>
+                {t("contact.x")}
+                <ArrowUpRight aria-hidden="true" size={13} className="rtl:-scale-x-100" />
               </a>
             </div>
           </div>

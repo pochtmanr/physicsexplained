@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HandoutBlocks, HandoutInline } from "@/components/present/handout-blocks";
 import { PrintButton } from "@/components/present/print-button";
 import { buttonVariants } from "@/components/ui/button";
+import { ArrowLeft } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
 import { setFormulasApart } from "@/lib/content/display-equations";
 import { loadExportable } from "@/lib/present/load";
@@ -49,7 +50,7 @@ export default async function HandoutPage({ params }: { params: Params }) {
     <main className={styles.screen}>
       <div className={styles.toolbar}>
         <Link href={doc.pagePath} className={buttonVariants({ variant: "ghost", size: "sm" })}>
-          <span aria-hidden="true" className="rtl:-scale-x-100">←</span>
+          <ArrowLeft aria-hidden="true" size={14} className="shrink-0 rtl:-scale-x-100" />
           <span>{t("back")}</span>
         </Link>
         <PrintButton>{t("print")}</PrintButton>

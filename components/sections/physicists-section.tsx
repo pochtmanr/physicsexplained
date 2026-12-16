@@ -43,7 +43,7 @@ export async function PhysicistsSection() {
                   →
                 </span>
               </div>
-              <div className="mt-2 ui-label text-[12px] text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] md:text-xs">
+              <div className="mt-2 ui-label text-[12px] text-[var(--color-fg-0)] md:text-xs">
                 {shortName}
               </div>
               <p className="mt-1.5 text-xs leading-snug text-[var(--color-fg-3)] line-clamp-2">

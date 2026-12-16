@@ -7,6 +7,7 @@ import { usePathname } from "@/i18n/navigation";
 import { getAdjacentTopics } from "@/lib/content/branches";
 import surface from "@/components/sections/surface.module.css";
 import styles from "./topic-nav.module.css";
+import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
 
 type TopicItems = Record<string, { title?: string } | undefined>;
 
@@ -43,9 +44,7 @@ export function TopicNav() {
           rel="prev"
           className={clsx(surface.card, styles.card, styles.prev)}
         >
-          <span aria-hidden="true" className={styles.arrow}>
-            ←
-          </span>
+          <span aria-hidden="true" className={styles.arrow}><ArrowLeft size={16} /></span>
           <span className={styles.text}>
             <span className={styles.label}>{tMeta("previous")}</span>
             <span className={styles.title}>{titleOf(prev.topic.slug, prev.topic.title)}</span>
@@ -64,9 +63,7 @@ export function TopicNav() {
             <span className={styles.label}>{tMeta("next")}</span>
             <span className={styles.title}>{titleOf(next.topic.slug, next.topic.title)}</span>
           </span>
-          <span aria-hidden="true" className={styles.arrow}>
-            →
-          </span>
+          <span aria-hidden="true" className={styles.arrow}><ArrowRight size={16} /></span>
         </Link>
       ) : null}
     </nav>

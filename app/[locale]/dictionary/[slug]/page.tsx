@@ -23,6 +23,7 @@ import { RichText } from "@/components/content/rich-text";
 import { makeTopicMetadata } from "@/lib/seo/topic-metadata";
 import { TopicPageSeo } from "@/components/seo/topic-page-seo";
 import { buttonVariants } from "@/components/ui/button";
+import { ArrowLeft } from "@/components/ui/icons";
 import surface from "@/components/sections/surface.module.css";
 import dict from "@/components/dictionary/dictionary.module.css";
 import clsx from "clsx";
@@ -411,9 +412,7 @@ export default async function DictionaryTermPage({
           href="/dictionary"
           className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
         >
-          <span aria-hidden="true" className="rtl:-scale-x-100">
-            ←
-          </span>
+          <ArrowLeft aria-hidden="true" size={14} className="shrink-0 rtl:-scale-x-100" />
           <span>{t("backToDictionary")}</span>
         </Link>
       </div>

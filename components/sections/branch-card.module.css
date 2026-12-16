@@ -40,11 +40,12 @@
   color: var(--color-magenta);
 }
 
-/* The icon sits on the title's line, before the name. */
+/* The icon sits above the name. */
 .title {
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
   font-size: 1.25rem;
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -105,7 +106,6 @@
   border: 1px solid var(--color-fg-4);
   border-radius: 999px;
   background: var(--color-surface-3);
-  font-size: 0.95rem;
   line-height: 1;
   color: var(--color-fg-2);
   transition:

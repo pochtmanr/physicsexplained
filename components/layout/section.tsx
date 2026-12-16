@@ -10,6 +10,8 @@ export interface SectionProps {
   title: string;
   children: ReactNode;
   className?: string;
+  /** Anchor for in-page links (e.g. a contents list). */
+  id?: string;
 }
 
 /**
@@ -17,10 +19,13 @@ export interface SectionProps {
  * eyebrow style over the heading. Prose inside keeps a reading measure;
  * figures and tables use the full column (article.module.css).
  */
-export function Section({ index, title, children, className }: SectionProps) {
+export function Section({ index, title, children, className, id }: SectionProps) {
   const indexStr = String(index).padStart(2, "0");
   return (
-    <section className={clsx("mb-14 md:mb-20", className)}>
+    <section
+      id={id}
+      className={clsx("mb-14 md:mb-20", id && "scroll-mt-[calc(var(--nav-offset)+1.5rem)]", className)}
+    >
       <div className="mb-5 md:mb-6">
         <div className={clsx(SECTION_TAG, "flex items-center gap-3")}>
           <span className="tabular-nums">§&#8239;{indexStr}</span>

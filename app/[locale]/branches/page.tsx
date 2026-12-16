@@ -115,7 +115,7 @@ async function BranchCatalogue({ branch }: { branch: NavBranch }) {
                         className={clsx(
                           "mt-2 block text-sm leading-snug",
                           topic.live
-                            ? "text-[var(--color-fg-0)] transition-colors duration-[240ms] group-hover:text-[var(--color-cyan)] group-focus-visible:text-[var(--color-cyan)] motion-reduce:transition-none"
+                            ? "text-[var(--color-fg-0)] motion-reduce:transition-none"
                             : "text-[var(--color-fg-3)]",
                         )}
                       >

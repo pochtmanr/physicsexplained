@@ -1,30 +1,66 @@
 {
   "meta": {
-    "title": "About · physics",
-    "description": "About Physics.explained — a visual-first reader's guide to the classical and modern worlds."
+    "title": "אודות",
+    "description": "Physics.explained הוא מדריך חזותי לפיזיקה עם סימולציות חיות ומדויקות, תרגילים ומורה מבוסס בינה מלאכותית, מבית Simnetiq Ltd, סטודיו תוכנה עצמאי."
   },
-  "header": {
-    "tag": "§ 00 · ABOUT",
-    "title": "WHO WE ARE",
-    "subtitle": "A small studio building a visual, honest reader's guide to physics."
+  "hero": {
+    "title": "אודותינו",
+    "intro": "סטודיו קטן שבונה מדריך חזותי וכן לפיזיקה, שבו כל תמונה היא סימולציה שעובדת."
   },
-  "idea": {
-    "number": "§\u202F01",
-    "title": "The idea",
-    "p1": "Most physics writing either drowns you in equations or waves its hands until the math disappears. Neither works. We wanted a third option — explanations where the pictures do the heavy lifting, the equations show up only where they earn their keep, and every animation is physically accurate.",
-    "p2": "Every scene on this site is a real simulation. Not a video, not a loop — the pendulums actually swing under θ″ = −(g/L)·sin θ, the orbits actually obey Kepler's laws. If you can see it, you can trust it."
+  "principles": {
+    "title": "במה אנחנו מאמינים",
+    "intro": "רוב הכתיבה על פיזיקה או מטביעה אתכם במשוואות או מנפנפת בידיים עד שהמתמטיקה נעלמת. רצינו דרך שלישית.",
+    "items": {
+      "simulations": {
+        "title": "כל איור הוא סימולציה אמיתית",
+        "body": "לא סרטון ולא לולאה. המטוטלות מתנדנדות לפי המשוואה האמיתית והמסלולים מצייתים לחוקי קפלר. אם אתם רואים את זה, אפשר לסמוך על זה."
+      },
+      "equations": {
+        "title": "משוואות רק איפה שהן מרוויחות את מקומן",
+        "body": "התמונות עושות את העבודה הקשה. המתמטיקה מופיעה כשהיא מסבירה משהו שהתמונה לא יכולה."
+      },
+      "checked": {
+        "title": "פיזיקה בדוקה",
+        "body": "מאחורי כל סימולציה עומד קוד שנבדק, וכל תשובה של Physics.Ask מפנה למאמרים שעליהם היא נשענת."
+      }
+    }
+  },
+  "offer": {
+    "title": "מה יש כאן",
+    "topics": {
+      "label": "נושאים",
+      "meta": "{count} מאמרים בכל ענפי הפיזיקה"
+    },
+    "problems": {
+      "label": "תרגילים",
+      "meta": "{count} תרגילים שנבדקים צעד אחר צעד"
+    },
+    "playgrounds": {
+      "label": "מגרשי משחקים",
+      "meta": "{count} ארגזי חול לבנות ולשבור"
+    },
+    "app": {
+      "label": "אפליקציית iOS",
+      "meta": "אותה פיזיקה באייפון"
+    }
   },
   "studio": {
-    "number": "§\u202F02",
-    "title": "The studio",
-    "p1": "Physics.explained is made by Simnetiq Ltd, a small independent studio working on tools and writing at the edge of science, design, and code.",
-    "p2": "The project is open source under MIT. No tracking, no ads, no paywall. If you want to fund more branches, corrections, or translations — say hi below."
+    "title": "הסטודיו",
+    "p1": "Physics.explained נוצר בידי {company}, סטודיו עצמאי קטן שעובד על כלים וכתיבה בצומת שבין מדע, עיצוב וקוד.",
+    "p2": "אם תרצו לתמוך בענפים נוספים, בתיקונים או בתרגומים, או להשתמש באתר עם כיתה, כתבו לנו למטה.",
+    "facts": {
+      "free": "הקריאה חינמית, בלי חשבון",
+      "ads": "בלי פרסומות, ולעולם לא נמכור מידע",
+      "analytics": "אנליטיקה רק בהסכמתכם",
+      "paid": "מינויים בתשלום, לפי בחירה, ליותר Physics.Ask"
+    }
   },
   "contact": {
-    "number": "§\u202F03",
-    "title": "Contact",
-    "subtitle": "Spotted an error? Have a branch you'd like to see next? Want to collaborate? Drop us a line.",
-    "directLabel": "DIRECT",
-    "elsewhereLabel": "ELSEWHERE"
+    "title": "צרו קשר",
+    "intro": "מצאתם טעות? יש ענף שתרצו לראות בהמשך? רוצים לשתף פעולה? כתבו לנו.",
+    "directLabel": "אימייל",
+    "elsewhereLabel": "במקומות אחרים",
+    "x": "‎@simnetiq ב-X",
+    "reply": "בדרך כלל אנחנו עונים תוך כמה ימי עבודה."
   }
 }

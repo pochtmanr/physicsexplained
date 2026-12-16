@@ -8,6 +8,7 @@ import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import type { AsideLink } from "@/components/layout/aside-links";
 import { makeTopicMetadata } from "@/lib/seo/topic-metadata";
 import { TopicPageSeo } from "@/components/seo/topic-page-seo";
+import { PlaygroundLink } from "@/components/content/playground-link";
 
 const SLUG = "relativity/the-event-horizon";
 
@@ -48,6 +49,7 @@ export default async function Page({
         </p>
       ) : null}
       <ContentBlocks blocks={entry.blocks} />
+      <PlaygroundLink slug="black-hole" locale={locale} />
     </TopicPageLayout>
   );
 }

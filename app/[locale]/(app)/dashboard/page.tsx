@@ -191,7 +191,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
                       "group flex items-center justify-between gap-3 p-3 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 md:px-4",
                     )}
                   >
-                    <span className="min-w-0 text-sm text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] md:text-base">
+                    <span className="min-w-0 text-sm text-[var(--color-fg-0)] md:text-base">
                       {p.title}
                     </span>
                     <DifficultyChip difficulty={p.difficulty} label={tDifficulty(p.difficulty)} className="shrink-0" />
@@ -234,7 +234,7 @@ export default async function DashboardHome({ params }: { params: Promise<{ loca
                       "group flex items-center justify-between gap-3 p-3 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 md:px-4",
                     )}
                   >
-                    <span className="min-w-0 truncate text-sm text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)]">
+                    <span className="min-w-0 truncate text-sm text-[var(--color-fg-0)]">
                       {c.title ?? t("chats.untitled")}
                     </span>
                     <ArrowRight

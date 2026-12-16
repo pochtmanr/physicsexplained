@@ -155,7 +155,7 @@
       "sectionRelated": "Related terms",
       "interactive": "Interactive: {term}",
       "illustrationAlt": "Illustration of {term}",
-      "backLink": "← Dictionary",
+      "backLink": "Dictionary",
       "backToDictionary": "Back to dictionary",
       "searchLabel": "Search the dictionary",
       "searchPlaceholder": "Search terms",
@@ -183,7 +183,7 @@
       "sectionContributions": "Contributions",
       "sectionMajorWorks": "Major works",
       "sectionRelatedTopics": "Related topics",
-      "backLink": "← All physicists",
+      "backLink": "All physicists",
       "portraitAlt": "Portrait of {name}",
       "nationalities": {
         "British": "British",
@@ -371,11 +371,38 @@
     }
   },
   "cookieConsent": {
-    "label": "Analytics consent",
-    "body": "With your consent we use Google Analytics to see which pages are read, so we can improve them. Nothing is loaded until you choose.",
+    "label": "Privacy choices",
+    "title": "Your privacy choices",
+    "body": "We'd like to use Google Analytics to see which pages are read, so we can improve them. Nothing loads until you choose, and you can change your mind at any time.",
     "policy": "Cookie policy",
-    "accept": "Accept analytics",
-    "decline": "Decline"
+    "accept": "Accept all",
+    "reject": "Reject all",
+    "customize": "Customize",
+    "prefs": {
+      "eyebrow": "Cookie settings",
+      "title": "Choose what we store",
+      "description": "Turn analytics on or off. Strictly necessary items keep the site working and are always on.",
+      "close": "Close",
+      "save": "Save choices",
+      "alwaysOn": "Always on",
+      "itemsLabel": "What it stores",
+      "necessary": {
+        "title": "Strictly necessary",
+        "body": "Keep you signed in, remember your language, theme and side menu, and remember this choice. Never used to track you."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "body": "Google Analytics 4 counts visits and shows which pages are read, roughly where from and on what kind of device. Cookies last up to 2 years. Turning it off deletes them."
+      },
+      "note": "Your choice is stored in this browser only. Find this panel again under “Cookie settings” at the bottom of every page."
+    },
+    "status": {
+      "label": "Analytics",
+      "on": "On",
+      "off": "Off",
+      "unset": "Not chosen",
+      "manage": "Manage cookie settings"
+    }
   },
   "save": {
     "save": "Save",
@@ -430,5 +457,26 @@
     "warning": "Caution",
     "info": "Info",
     "note": "Note"
+  },
+  "playgroundLink": {
+    "eyebrow": "Try it in the playground"
+  },
+  "contactForm": {
+    "name": "Name",
+    "namePlaceholder": "Ada Lovelace",
+    "email": "Email",
+    "message": "Message",
+    "messagePlaceholder": "Tell us what's on your mind…",
+    "send": "Send message",
+    "sending": "Sending…",
+    "result": {
+      "sent": "Thanks — message received. We'll get back to you.",
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email.",
+      "length": "Your message should be between 10 and 5,000 characters.",
+      "captcha": "We couldn't verify you're human. Please try again.",
+      "rateLimited": "Too many messages from your network. Try again later.",
+      "error": "Something went wrong. Please try again."
+    }
   }
 }

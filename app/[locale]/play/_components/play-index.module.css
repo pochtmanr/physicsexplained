@@ -6,11 +6,6 @@
   transition: color 240ms ease-out;
 }
 
-.card:hover .title,
-.card:focus-visible .title {
-  color: var(--color-magenta);
-}
-
 /* The round bordered arrow: it turns −45° on hover. */
 .arrow {
   display: inline-flex;

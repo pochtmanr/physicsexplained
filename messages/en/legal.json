@@ -1,128 +1,401 @@
 {
   "tag": "Legal",
-  "lastUpdated": "Last updated: 14 December 2026",
+  "lastUpdated": "Last updated 16 December 2026",
+  "readingTime": "{minutes} min read",
+  "onThisPage": "On this page",
+  "atAGlance": "At a glance",
+  "otherPolicies": "Other policies",
+  "questions": {
+    "title": "Questions about this policy?",
+    "body": "Write to us and a person will answer, usually within a few working days.",
+    "contact": "Contact form"
+  },
   "privacy": {
     "title": "Privacy Policy",
+    "intro": "What we collect when you read, ask, practise or subscribe, why we need it, who helps us run the site, and how to get your data or delete it.",
     "meta": {
       "title": "Privacy Policy — physics.explained",
-      "description": "How physics.explained handles your data."
+      "description": "What physics.explained collects, why, who processes it, how long it is kept, and your rights under the UK and EU GDPR."
+    },
+    "highlights": {
+      "noSale": {
+        "title": "We never sell your data",
+        "body": "No ads, no data brokers, no cross-site tracking."
+      },
+      "consent": {
+        "title": "Analytics only with consent",
+        "body": "Google Analytics loads only after you accept it, and you can turn it off any time."
+      },
+      "delete": {
+        "title": "Delete your account in one step",
+        "body": "Your profile, chats, progress and saved items are erased straight away."
+      },
+      "rights": {
+        "title": "Your rights under the GDPR",
+        "body": "Ask for a copy of your data, correct it or have it erased."
+      }
     },
     "whoWeAre": {
       "title": "Who we are",
-      "body": "physics.explained is operated by Simnetiq Ltd, a company registered in the United Kingdom. This policy explains what data we collect, how we use it, and your rights under the UK GDPR and EU GDPR."
+      "body": "physics.explained (physics.it.com and the Physics.explained iOS app) is run by Simnetiq Ltd, a company registered in the United Kingdom. Simnetiq Ltd is the controller of the personal data described here. This policy explains what we collect, why, and your rights under the UK GDPR and the EU GDPR."
     },
-    "whatWeCollect": {
-      "title": "What we collect",
-      "themePreference": "Theme preference — stored in your browser's localStorage as physics-theme. Never sent to any server.",
-      "analytics": "Analytics — only if you accept analytics in the consent banner, we load Google Analytics 4, a Google service. It sets _ga cookies and records which pages you visit, roughly where from and on what kind of device, so we can see what is read and improve it. If you decline, nothing is loaded. You can change your choice at any time with “Cookie settings” at the bottom of every page; withdrawing consent deletes the _ga cookies. Our own web server also keeps standard access logs (such as IP address and requested page) for security and troubleshooting.",
-      "contactForm": "Contact form submissions — if you use the contact form, your name, email address, and message are stored in our Supabase database so we can respond to your inquiry.",
-      "newsletter": "Newsletter subscriptions — if you sign up for our newsletter, your email address is stored in our Supabase database to send you updates about new content."
+    "data": {
+      "title": "What we collect and why",
+      "intro": "You can read every article, simulation and dictionary entry without an account. We only collect more when you use a feature that needs it. Some things, such as your theme and recently opened topics, stay in your browser and never reach us (see the Cookie Policy).",
+      "headers": {
+        "what": "What",
+        "why": "Why",
+        "basis": "Legal basis",
+        "kept": "How long"
+      },
+      "rows": {
+        "account": {
+          "what": "Account: email address, name and profile picture from Google (on iOS also Apple or email sign-in), and the date you joined",
+          "why": "To sign you in and keep your work in one place",
+          "basis": "Contract",
+          "kept": "Until you delete your account"
+        },
+        "ask": {
+          "what": "Physics.Ask: your questions, the answers, starred chats and how much of your allowance you have used",
+          "why": "To answer you, show your past chats and apply your plan's limits",
+          "basis": "Contract",
+          "kept": "Until you delete the chat or your account"
+        },
+        "practice": {
+          "what": "Practice problems: your steps, answers and progress, and photos of problems you upload",
+          "why": "To check each step and track your progress. Photos are read to extract the problem text and are not stored",
+          "basis": "Contract",
+          "kept": "Progress until you delete your account; photos are not kept"
+        },
+        "saved": {
+          "what": "Saved articles and favourite topics",
+          "why": "To show them in your space",
+          "basis": "Contract",
+          "kept": "Until you remove them or delete your account"
+        },
+        "billing": {
+          "what": "Billing: your plan, order records and payment status. Card details go straight to Revolut or Apple and never reach us",
+          "why": "To charge for paid plans, send receipts and keep accounting records",
+          "basis": "Contract; legal obligation",
+          "kept": "Plan details until you delete your account; sales records as long as tax law requires (in the UK, 6 years)"
+        },
+        "contact": {
+          "what": "Contact form: your name, email address and message",
+          "why": "To reply to you",
+          "basis": "Legitimate interests",
+          "kept": "As long as needed to handle your message, or until you ask us to delete it"
+        },
+        "newsletter": {
+          "what": "Newsletter and branch launch alerts: your email address",
+          "why": "To send the updates you asked for",
+          "basis": "Consent",
+          "kept": "Until you unsubscribe"
+        },
+        "analytics": {
+          "what": "Analytics, only if you accept: pages viewed, rough location (country or city), device and browser type",
+          "why": "To see what is read and improve it",
+          "basis": "Consent",
+          "kept": "As set in Google Analytics, at most 14 months"
+        },
+        "logs": {
+          "what": "Server logs: IP address, time, requested page and browser",
+          "why": "To keep the site secure and fix errors",
+          "basis": "Legitimate interests",
+          "kept": "Short term, for security and troubleshooting"
+        }
+      }
     },
-    "whatWeDoNotCollect": {
-      "title": "What we do not collect",
-      "body": "We do not use advertising networks, third-party trackers, social media widgets, fingerprinting, or any form of cross-site tracking. We do not sell, rent, or share your data with third parties."
+    "notCollected": {
+      "title": "What we do not do",
+      "body": "We do not run advertising, sell or rent personal data, build profiles for marketing, use fingerprinting or track you across other sites. We do not make decisions about you by automated means that have legal or similarly significant effects."
     },
-    "dataStorage": {
-      "title": "Data storage",
-      "body": "Contact form submissions and newsletter email addresses are stored in Supabase (hosted in the EU). Data is retained until you request its deletion."
+    "processors": {
+      "title": "Who processes data for us",
+      "intro": "These providers run parts of the service for us. Each acts on our instructions under a data processing agreement and gets only the data its job needs.",
+      "headers": {
+        "name": "Provider",
+        "role": "What it does",
+        "data": "Data it receives"
+      },
+      "rows": {
+        "supabase": {
+          "name": "Supabase",
+          "role": "Database and sign-in (hosted in the EU)",
+          "data": "Account, chats, progress, saved items, billing records, contact messages"
+        },
+        "azure": {
+          "name": "Microsoft Azure",
+          "role": "Hosts the website",
+          "data": "Requests and server logs"
+        },
+        "anthropic": {
+          "name": "Anthropic",
+          "role": "AI model for Physics.Ask, step checking and reading problem photos",
+          "data": "The question, chat or photo being processed"
+        },
+        "openai": {
+          "name": "OpenAI",
+          "role": "Alternative AI model for Physics.Ask",
+          "data": "The question and chat being processed"
+        },
+        "google": {
+          "name": "Google",
+          "role": "Sign-in with Google; Google Analytics (only with consent)",
+          "data": "Sign-in details; analytics data described above"
+        },
+        "revolut": {
+          "name": "Revolut",
+          "role": "Card payments on the website",
+          "data": "Email address, order and card details"
+        },
+        "apple": {
+          "name": "Apple and RevenueCat",
+          "role": "In-app purchases on iOS",
+          "data": "Purchase records linked to your account"
+        },
+        "email": {
+          "name": "Our email service",
+          "role": "Sends receipts and replies",
+          "data": "Email address and message content"
+        }
+      },
+      "aiNote": "Under their business terms, Anthropic and OpenAI do not use data sent through their APIs to train their models."
     },
-    "yourRights": {
+    "transfers": {
+      "title": "International transfers",
+      "body": "Some providers, such as Anthropic, OpenAI, Google and Apple, process data in the United States. Where data leaves the UK or the European Economic Area, we rely on adequacy decisions (including the UK–US data bridge and the EU–US Data Privacy Framework) or on the Standard Contractual Clauses and the UK International Data Transfer Addendum."
+    },
+    "retention": {
+      "title": "Deleting your account",
+      "body": "You can delete your account at any time from your space (Account → Delete account). This cancels any web subscription and immediately erases your profile, chats, practice progress and saved items. Two things are kept: sales records, which tax law requires us to keep, and for up to one month a one-way hash of your email with the number of free questions used that month, so deleting and re-creating an account does not reset the free allowance. A subscription bought through Apple must be cancelled in your Apple account settings."
+    },
+    "rights": {
       "title": "Your rights",
-      "body": "Under the UK GDPR and EU GDPR, you have the right to access, correct, or delete any personal data we hold about you. You may also withdraw consent for newsletter emails at any time.",
-      "contact": "To exercise any of these rights, contact us via the About & Contact page."
+      "intro": "Under the UK GDPR and the EU GDPR you have the right to:",
+      "items": {
+        "access": "get a copy of the personal data we hold about you",
+        "correct": "have inaccurate data corrected",
+        "erase": "have your data erased",
+        "restrict": "restrict or object to how we use it",
+        "portability": "receive your data in a portable format",
+        "withdraw": "withdraw consent at any time, for analytics or emails, without affecting what was done before"
+      },
+      "contact": "Write to us at the address below and we will reply within one month. If you are unhappy with our answer, you can complain to the Information Commissioner's Office (ico.org.uk) or to the data protection authority where you live."
+    },
+    "children": {
+      "title": "Children",
+      "body": "Anyone can read the site. Accounts are meant for people aged 13 or over; younger students should use the site with a parent, guardian or teacher. If you believe a child under 13 has given us personal data, contact us and we will delete it."
+    },
+    "security": {
+      "title": "Security",
+      "body": "Traffic is encrypted with HTTPS. Database access is limited by row-level security, so each account can only read its own data, and administrative access is restricted to the people who need it."
     },
     "changes": {
       "title": "Changes to this policy",
-      "body": "We may update this policy from time to time. Changes will be posted on this page with an updated date."
+      "body": "If we change this policy, we will update the date at the top of this page. If the change is significant, we will tell signed-in users before it takes effect."
     }
   },
   "terms": {
     "title": "Terms of Service",
+    "intro": "The rules for using physics.explained, its free content, accounts, Physics.Ask and paid plans. Plain words where we can, precise where we must be.",
     "meta": {
       "title": "Terms of Service — physics.explained",
-      "description": "Terms of use for physics.explained."
+      "description": "Terms of use for physics.explained: content, accounts, Physics.Ask, paid plans, acceptable use and liability."
+    },
+    "highlights": {
+      "free": {
+        "title": "Free to read",
+        "body": "Articles, simulations and the dictionary need no account."
+      },
+      "cancel": {
+        "title": "Cancel any time",
+        "body": "Paid plans are monthly. You keep your plan until the period ends."
+      },
+      "ai": {
+        "title": "AI can be wrong",
+        "body": "Check important answers from Physics.Ask before you rely on them."
+      },
+      "law": {
+        "title": "English law",
+        "body": "Your statutory consumer rights are not affected."
+      }
     },
     "aboutTheSite": {
-      "title": "About the site",
-      "body": "physics.explained is an educational website operated by Simnetiq Ltd, a company registered in the United Kingdom. The site provides visual physics explainers, interactive simulations, and educational content."
+      "title": "About these terms",
+      "body": "These terms apply to physics.it.com and the Physics.explained iOS app, run by Simnetiq Ltd, a company registered in the United Kingdom. By using the site you agree to them. If you do not agree, please do not use the site."
     },
     "educationalPurpose": {
       "title": "Educational purpose",
-      "body": "All content on this site is provided for educational purposes only. The physics simulations, visualisations, and explanations are designed to help you understand concepts — they are approximations and teaching aids, not professional engineering or scientific tools. Do not rely on them for safety-critical calculations or professional work."
+      "body": "The content is for learning. Simulations and explanations are teaching aids and simplified where that helps understanding. They are not engineering or professional tools, so do not use them for safety-critical or professional work."
     },
-    "contentAccuracy": {
-      "title": "Content accuracy",
-      "body": "We strive for accuracy in all explanations and simulations. However, all content is provided \"as is\" without warranty of any kind, express or implied. Simnetiq Ltd is not liable for any errors, omissions, or inaccuracies in the content, nor for any decisions made based on the information presented."
+    "accounts": {
+      "title": "Your account",
+      "body": "Some features need an account. Keep your sign-in secure and tell us if you think someone else is using it. You are responsible for what happens under your account. You can delete it at any time from your space."
     },
-    "openSourceLicence": {
-      "title": "Open-source licence",
-      "body": "The source code of physics.explained is released under the MIT Licence. You are free to use, copy, modify, and distribute the code in accordance with the licence terms. The educational content (text, diagrams, and explanations) remains the intellectual property of Simnetiq Ltd unless otherwise stated."
+    "plans": {
+      "title": "Paid plans and billing",
+      "items": {
+        "price": "Starter and Pro are monthly subscriptions priced in US dollars. The price and monthly allowance are shown before you pay.",
+        "renewal": "A subscription renews each month until you cancel. You can cancel at any time in your space; you keep the plan until the end of the period you paid for and are not charged again.",
+        "apple": "Plans bought in the iOS app are billed by Apple and follow Apple's terms. Manage or cancel them in your Apple account settings.",
+        "changes": "If we change a price, we will tell you before your next renewal at the new price.",
+        "refunds": "If you think you were charged in error, write to us and we will look into it. Nothing here affects your statutory rights."
+      }
+    },
+    "ask": {
+      "title": "Physics.Ask and AI answers",
+      "body": "Physics.Ask and step checking use AI models. Answers cite the site's articles but can still be incomplete or wrong. Treat them as help with learning, not as a final authority, and check anything important. Do not submit other people's personal data, or anything you are not allowed to share."
+    },
+    "userContent": {
+      "title": "What you submit",
+      "body": "Your questions, answers, uploaded photos and messages remain yours. You give us permission to process them to provide the service, as described in the Privacy Policy. We do not publish them."
+    },
+    "intellectualProperty": {
+      "title": "Intellectual property",
+      "body": "The site's text, simulations, figures, code and design are owned by Simnetiq Ltd or its licensors. You may read, share links to, and use the site for personal study and classroom teaching, including handouts and presentations made with the site's own export tools. You may not copy the site or large parts of it, republish its content, or use it to train AI models, without written permission."
     },
     "acceptableUse": {
       "title": "Acceptable use",
-      "body": "You agree not to misuse the site or its services. This includes attempting to interfere with the site's operation, submitting abusive content through contact forms, or using automated systems to scrape content at scale."
+      "items": {
+        "interfere": "Do not try to break, overload or get around the site's security or usage limits.",
+        "scrape": "Do not scrape or download content at scale with automated tools, except through the site's published interfaces such as llms.txt and the MCP connector.",
+        "abuse": "Do not send abusive, unlawful or misleading content through the site's forms or Physics.Ask.",
+        "resell": "Do not resell or share access to a paid account."
+      }
+    },
+    "termination": {
+      "title": "Suspension and ending",
+      "body": "We may suspend or close an account that seriously or repeatedly breaks these terms. Where we can, we will warn you first. If we close a paid account without fault on your part, we will refund the unused part of the current period."
+    },
+    "contentAccuracy": {
+      "title": "Accuracy and availability",
+      "body": "We work hard to keep the physics right and the site running, but the content is provided as is and the site may sometimes be unavailable or change. If you find an error, please tell us."
     },
     "limitationOfLiability": {
       "title": "Limitation of liability",
-      "body": "To the fullest extent permitted by law, Simnetiq Ltd shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of this site."
+      "body": "We are not liable for indirect or consequential loss, or for losses arising from use of the content for purposes it was not meant for. Our total liability to you is limited to the amount you paid us in the 12 months before the claim. Nothing in these terms limits liability that cannot be limited by law, such as for death or personal injury caused by negligence, or for fraud."
     },
     "governingLaw": {
       "title": "Governing law",
-      "body": "These terms are governed by the laws of England and Wales. Any disputes shall be subject to the exclusive jurisdiction of the courts of England and Wales."
+      "body": "These terms are governed by the law of England and Wales, and disputes go to its courts. If you live elsewhere in the UK or in the EU, you also keep the protection of the mandatory consumer law where you live, and you may bring a claim in your local courts."
     },
     "changes": {
       "title": "Changes to these terms",
-      "body": "We may update these terms from time to time. Changes will be posted on this page with an updated date. Continued use of the site constitutes acceptance of the revised terms."
+      "body": "We may update these terms. We will change the date at the top of this page, and tell signed-in users about significant changes before they take effect. If you keep using the site after that, the new terms apply."
     }
   },
   "cookies": {
     "title": "Cookie Policy",
+    "intro": "Every cookie and browser storage item the site uses, what it is for and how long it lasts. Analytics stay off unless you turn them on.",
     "meta": {
       "title": "Cookie Policy — physics.explained",
-      "description": "How physics.explained uses cookies and localStorage."
+      "description": "The cookies and localStorage items physics.explained uses, what each is for, how long it lasts, and how to change your choice."
+    },
+    "highlights": {
+      "off": {
+        "title": "Off until you choose",
+        "body": "No analytics load before you accept them."
+      },
+      "noAds": {
+        "title": "No advertising cookies",
+        "body": "No ad networks, no social media trackers."
+      },
+      "change": {
+        "title": "Change your mind any time",
+        "body": "Use Cookie settings at the bottom of every page."
+      },
+      "few": {
+        "title": "Only what the site needs",
+        "body": "A handful of items keep you signed in and remember your settings."
+      }
     },
     "shortVersion": {
-      "title": "The short version",
-      "body": "physics.explained sets no tracking cookies unless you accept analytics; then Google Analytics sets _ga cookies. A few cookies of our own keep you signed in and remember your choices. We also use browser localStorage to remember your theme preference and your analytics choice."
+      "title": "How the site uses cookies",
+      "body": "Cookies and localStorage are small pieces of data a website keeps in your browser. We use strictly necessary ones to keep you signed in and remember your settings; they do not need consent. Google Analytics cookies are set only if you accept analytics."
     },
-    "ownCookies": {
-      "title": "Our own cookies",
-      "body": "These cookies are needed for what you ask the site to do. They are not used to track you. If you sign in, session cookies whose names start with sb- keep you signed in until you sign out. If you open or collapse the side menu in your space, app-menu remembers that for one year. If you switch language, NEXT_LOCALE remembers it."
-    },
-    "localStorageItems": {
-      "title": "localStorage items",
-      "tableHeaders": {
-        "key": "Key",
+    "inventory": {
+      "title": "Everything we store",
+      "headers": {
+        "name": "Name",
+        "type": "Type",
         "purpose": "Purpose",
-        "values": "Values"
+        "duration": "Duration",
+        "provider": "Set by"
       },
-      "physicsTheme": {
-        "key": "physics-theme",
-        "purpose": "Remembers your dark/light theme choice",
-        "values": "\"dark\" or \"light\""
+      "types": {
+        "cookie": "Cookie",
+        "localStorage": "localStorage",
+        "sessionStorage": "sessionStorage"
       },
-      "cookieConsent": {
-        "key": "physics-cookie-consent",
-        "purpose": "Remembers your analytics choice",
-        "values": "\"granted\" or \"denied\""
+      "groups": {
+        "necessary": "Strictly necessary",
+        "analytics": "Analytics — only with your consent"
       },
-      "note": "These values never leave your browser. They are not sent to any server or third party."
+      "rows": {
+        "supabase": {
+          "purpose": "Keeps you signed in",
+          "duration": "Until you sign out"
+        },
+        "locale": {
+          "purpose": "Remembers the language you chose",
+          "duration": "1 year"
+        },
+        "appMenu": {
+          "purpose": "Remembers whether the side menu in your space is open",
+          "duration": "1 year"
+        },
+        "theme": {
+          "purpose": "Remembers dark or light theme",
+          "duration": "Until you clear it"
+        },
+        "consent": {
+          "purpose": "Remembers your analytics choice",
+          "duration": "Until you clear it"
+        },
+        "recent": {
+          "purpose": "Your recently opened topics, for the Continue reading list",
+          "duration": "Until you clear it"
+        },
+        "problem": {
+          "purpose": "Your steps on a practice problem, so you can pick up where you left off",
+          "duration": "Until you clear it"
+        },
+        "panels": {
+          "purpose": "Whether side panels in your space and the playgrounds are open",
+          "duration": "Until you clear it"
+        },
+        "pendingSave": {
+          "purpose": "An item you asked to save before signing in, so it is saved afterwards",
+          "duration": "Until you close the tab"
+        },
+        "ga": {
+          "purpose": "Tells visits apart so they can be counted",
+          "duration": "2 years"
+        },
+        "gaSession": {
+          "purpose": "Keeps track of the current visit",
+          "duration": "2 years"
+        }
+      },
+      "us": "physics.it.com",
+      "google": "Google Analytics",
+      "note": "localStorage and sessionStorage items stay in your browser and are not sent to our servers."
     },
     "analytics": {
-      "title": "Analytics (Google Analytics 4)",
-      "body": "Only if you accept analytics in the consent banner, we load Google Analytics 4. It sets first-party cookies named _ga and _ga_XXXXXXXXXX (kept for up to 2 years) to count visits and see which pages are read. Google processes this data on our behalf. If you decline, or have not chosen yet, Google Analytics is not loaded and no analytics cookies are set. To withdraw consent, use “Cookie settings” at the bottom of any page and choose Decline: the _ga cookies are deleted and the page reloads without analytics. Our web server keeps standard access logs for security and troubleshooting; they are not used to track individuals."
+      "title": "Analytics",
+      "body": "If you accept analytics, we load Google Analytics 4. It sets the first-party cookies _ga and _ga_<id> to count visits and see which pages are read, roughly where from and on what kind of device. Google processes this data on our behalf. If you decline, or have not chosen yet, Google Analytics is not loaded and sets nothing. If you turn analytics off later, the _ga cookies are deleted and the page reloads without them."
     },
     "thirdPartyCookies": {
-      "title": "Third-party cookies",
-      "body": "None by default. We do not embed advertising or social media widgets. If you accept analytics, Google Analytics sets _ga cookies on this site (see Analytics above)."
+      "title": "Third parties",
+      "body": "We do not embed advertising or social media widgets. When you pay on the website, Revolut's checkout may set its own cookies, which are covered by Revolut's policies. Our own server also keeps short-lived access logs for security; see the Privacy Policy."
     },
     "howToClear": {
-      "title": "How to clear localStorage",
-      "intro": "You can remove these items at any time through your browser settings:",
-      "chrome": "Chrome: Settings → Privacy and Security → Site Settings → View permissions and data stored across sites → find this site → Clear data",
-      "firefox": "Firefox: Settings → Privacy & Security → Cookies and Site Data → Manage Data → find this site → Remove",
-      "safari": "Safari: Settings → Privacy → Manage Website Data → find this site → Remove",
-      "devConsole": "Developer console: Open DevTools (F12), go to the Console tab, and run localStorage.clear()"
+      "title": "Clearing what is stored",
+      "intro": "To change only the analytics choice, use Cookie settings. To remove everything this site keeps in your browser:",
+      "chrome": "Chrome: Settings → Privacy and security → Third-party cookies → See all site data and permissions → find physics.it.com → Delete",
+      "firefox": "Firefox: Settings → Privacy & Security → Cookies and Site Data → Manage Data → find physics.it.com → Remove",
+      "safari": "Safari: Settings → Privacy → Manage Website Data → find physics.it.com → Remove",
+      "edge": "Edge: Settings → Cookies and site permissions → Manage and delete cookies and site data → See all cookies and site data → find physics.it.com → Delete"
     }
   }
 }

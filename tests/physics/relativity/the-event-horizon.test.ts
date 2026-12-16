@@ -9,6 +9,10 @@ import {
   tidalStretchPerLength,
   schwarzschildRadiusMeters,
   M_SUN_KG,
+  efOutgoingSpeed,
+  freeFallClockRate,
+  horizonMeanDensity,
+  horizonTidalG,
 } from "@/lib/physics/relativity/the-event-horizon";
 
 describe("metricFactor", () => {
@@ -145,5 +149,56 @@ describe("schwarzschildRadiusMeters", () => {
   it("the Sun's horizon would sit at ≈ 2954 m", () => {
     expect(schwarzschildRadiusMeters(M_SUN_KG)).toBeGreaterThan(2900);
     expect(schwarzschildRadiusMeters(M_SUN_KG)).toBeLessThan(3000);
+  });
+});
+
+describe("efOutgoingSpeed", () => {
+  it("is +1 far away, 0 at the horizon and negative inside", () => {
+    expect(efOutgoingSpeed(1e6)).toBeCloseTo(1, 5);
+    expect(efOutgoingSpeed(1)).toBe(0);
+    expect(efOutgoingSpeed(0.5)).toBeLessThan(0);
+  });
+
+  it("never beats ingoing light inward: it stays above −1", () => {
+    for (const x of [0, 0.1, 0.5, 0.99]) {
+      expect(efOutgoingSpeed(x)).toBeGreaterThanOrEqual(-1);
+    }
+  });
+
+  it("matches dt̃/dr = (r + r_s)/(r − r_s) from the metric", () => {
+    const x = 3;
+    expect(1 / efOutgoingSpeed(x)).toBeCloseTo((x + 1) / (x - 1), 12);
+  });
+});
+
+describe("freeFallClockRate", () => {
+  it("is the square of the hovering rate, and slower than it", () => {
+    for (const x of [1.2, 2, 5]) {
+      expect(freeFallClockRate(x)).toBeCloseTo(staticTimeDilation(x) ** 2, 12);
+      expect(freeFallClockRate(x)).toBeLessThan(staticTimeDilation(x));
+    }
+  });
+
+  it("is 0 at and inside the horizon", () => {
+    expect(freeFallClockRate(1)).toBe(0);
+    expect(freeFallClockRate(0.5)).toBe(0);
+  });
+});
+
+describe("horizon density and tides", () => {
+  it("M87* is less dense than air over its horizon volume", () => {
+    expect(horizonMeanDensity(6.5e9 * M_SUN_KG)).toBeLessThan(1.2);
+  });
+
+  it("both fall as 1/M²", () => {
+    const r1 = horizonMeanDensity(M_SUN_KG) / horizonMeanDensity(100 * M_SUN_KG);
+    const r2 = horizonTidalG(M_SUN_KG) / horizonTidalG(100 * M_SUN_KG);
+    expect(r1).toBeCloseTo(1e4, 6);
+    expect(r2 / 1e4).toBeCloseTo(1, 9);
+  });
+
+  it("ten Suns stretch by millions of g per metre; Sgr A* by a tiny fraction of one g", () => {
+    expect(horizonTidalG(10 * M_SUN_KG)).toBeGreaterThan(1e6);
+    expect(horizonTidalG(4.3e6 * M_SUN_KG)).toBeLessThan(1e-3);
   });
 });

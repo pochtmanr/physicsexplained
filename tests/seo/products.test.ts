@@ -52,7 +52,7 @@ describe("promoted products", () => {
 describe("company identity", () => {
   it("uses the simnetiq.com domain everywhere", () => {
     expect(SITE.company.url).toBe("https://simnetiq.com");
-    expect(SITE.company.email).toBe("support@simnetiq.com");
+    expect(SITE.company.email).toBe("hello@simnetiq.com");
     const org = buildOrganizationJsonLd();
     expect(org.parentOrganization).toMatchObject({
       "@type": "Organization",

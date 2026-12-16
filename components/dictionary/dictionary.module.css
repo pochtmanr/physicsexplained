@@ -22,11 +22,6 @@
   transition: color 240ms ease-out;
 }
 
-.term:hover .title,
-.term:focus-visible .title {
-  color: var(--color-cyan);
-}
-
 /* The round bordered arrow, as on the branch cards: it turns −45° on hover. */
 .arrow {
   display: inline-flex;

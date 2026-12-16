@@ -27,11 +27,6 @@
   color: var(--color-fg-2);
 }
 
-.link:hover .title,
-.link:focus-visible .title {
-  color: var(--color-cyan);
-}
-
 .all {
   justify-content: center;
   background: color-mix(in srgb, var(--color-cyan) 6%, var(--color-surface-3));

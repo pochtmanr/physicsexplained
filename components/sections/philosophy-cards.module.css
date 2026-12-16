@@ -1,55 +1,70 @@
+/* Laid out as the branch cards (branch-card.module.css): words at the start,
+   a well beside them that runs the card's full height. The card is a size
+   container, so the layout follows its own width. */
 .card {
-  display: flex;
+  container-type: inline-size;
+  display: block;
   height: 100%;
-  flex-direction: column;
-  overflow: hidden;
-  padding: 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
-  border-radius: var(--radius-tile);
-  transition:
-    border-color 280ms ease-out,
-    box-shadow 280ms ease-out;
 }
 
-a.card:hover,
-a.card:focus-visible {
-  border-color: var(--color-cyan);
-  box-shadow: 0 18px 44px -22px color-mix(in srgb, var(--color-cyan) 45%, transparent);
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 150px;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.5rem;
+}
+
+.text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 0.75rem 0.75rem 0.5rem;
 }
 
 .title {
-  transition: color 240ms ease-out;
+  margin-top: 0.6rem;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-fg-0);
 }
 
-a.card:hover .title {
-  color: var(--color-cyan);
+.copy {
+  margin-top: 0.6rem;
+  max-width: 40ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-fg-1);
 }
 
-/* The figure sits in a sunken well at the top of the card. */
+/* Sits on the bottom edge, so it lines up across the two cards. */
+.footer {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.well {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: calc(var(--radius-tile) - 4px);
+  background: var(--color-surface-2);
+  color: var(--color-cyan-dim);
+}
+
 .figure {
+  position: absolute;
+  inset: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 7 / 3;
-  color: var(--color-cyan-dim);
-  border-radius: calc(var(--radius-tile) - 4px);
 }
 
-/* Open source: the ASCII pendulum fills the card; the copy stands on a
-   blurred panel at its foot, like the Ask and Play cards. */
-.pictureCard {
-  position: relative;
-  isolation: isolate;
-  justify-content: flex-end;
-  min-height: 26rem;
-  /* The picture's own darkest tone, seen while it loads. */
+/* The picture's own darkest tone, seen while it loads. */
+.pictureWell {
   background: #060b14;
-}
-
-.picture {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
 }
 
 .pictureImg {
@@ -58,12 +73,46 @@ a.card:hover .title {
   transition: transform 600ms var(--ease-emphasized, ease-out);
 }
 
-:global([dir="rtl"]) .picture {
+:global([dir="rtl"]) .pictureWell {
   transform: scaleX(-1);
 }
 
 a.card:hover .pictureImg {
-  transform: scale(1.03);
+  transform: scale(1.04);
+}
+
+@container (min-width: 440px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, 40%);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 230px;
+  }
+
+  .text {
+    padding: 1rem 1rem 0.75rem;
+  }
+
+  .title {
+    font-size: 1.4rem;
+  }
+}
+
+@container (min-width: 620px) {
+  .inner {
+    min-height: 260px;
+  }
+
+  .text {
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .copy {
+    font-size: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,15 +122,6 @@ a.card:hover .pictureImg {
   a.card:hover .pictureImg {
     transform: none;
   }
-}
-
-.panel {
-  display: flex;
-  flex-direction: column;
-  border-radius: calc(var(--radius-tile) - 4px);
-  background: color-mix(in srgb, var(--color-surface-3) 78%, transparent);
-  backdrop-filter: blur(10px) saturate(1.05);
-  -webkit-backdrop-filter: blur(10px) saturate(1.05);
 }
 
 .svg {

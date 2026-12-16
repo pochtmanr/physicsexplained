@@ -80,13 +80,19 @@ describe("sitemap", () => {
     const entries = await sitemap();
     const urls = entries.map((e) => e.url);
 
-    expect(urls).not.toContain("https://physics.it.com/he/about");
     expect(urls).not.toContain("https://physics.it.com/he/equations");
-    const about = entries.find((e) => e.url === "https://physics.it.com/about")!;
-    expect(about.alternates?.languages).toEqual({
-      en: "https://physics.it.com/about",
-      "x-default": "https://physics.it.com/about",
+    const equations = entries.find((e) => e.url === "https://physics.it.com/equations")!;
+    expect(equations.alternates?.languages).toEqual({
+      en: "https://physics.it.com/equations",
+      "x-default": "https://physics.it.com/equations",
     });
+  });
+
+  it("lists the About page in every locale", async () => {
+    rows.value = [];
+    const urls = (await sitemap()).map((e) => e.url);
+    expect(urls).toContain("https://physics.it.com/about");
+    expect(urls).toContain("https://physics.it.com/he/about");
   });
 
   it("includes problem pages", async () => {

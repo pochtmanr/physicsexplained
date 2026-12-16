@@ -45,7 +45,7 @@ export async function SupportSection() {
                     ctaClassName="mt-2 block ui-label text-[12px] text-[var(--color-fg-3)] transition-colors group-hover:text-[var(--color-cyan)]"
                   >
                     <span className="flex items-center gap-1.5 text-[var(--color-fg-0)]">
-                      <span className="text-sm font-medium transition-colors group-hover:text-[var(--color-cyan)]">
+                      <span className="text-sm font-medium">
                         {product.name}
                       </span>
                       <ArrowUpRight

@@ -21,6 +21,7 @@ import { SourceLinks } from "@/components/content/source-links";
 import { TermCards } from "@/components/physicists/term-cards";
 import { WorksTimeline } from "@/components/physicists/works-timeline";
 import { buttonVariants } from "@/components/ui/button";
+import { ArrowLeft } from "@/components/ui/icons";
 import surface from "@/components/sections/surface.module.css";
 import { AsideLinks } from "@/components/layout/aside-links";
 import type { AsideLink } from "@/components/layout/aside-links";
@@ -228,7 +229,7 @@ export default async function PhysicistPage({
                   <div className="ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
                     {branch.title}
                   </div>
-                  <div className="mt-2 text-lg uppercase tracking-tight text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)]">
+                  <div className="mt-2 text-lg uppercase tracking-tight text-[var(--color-fg-0)]">
                     {topic.title}
                   </div>
                 </div>
@@ -255,7 +256,8 @@ export default async function PhysicistPage({
           href="/physicists"
           className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
         >
-          {t("backLink")}
+          <ArrowLeft aria-hidden="true" size={14} className="shrink-0 rtl:-scale-x-100" />
+          <span>{t("backLink")}</span>
         </Link>
       </div>
     </ArticleLayout>

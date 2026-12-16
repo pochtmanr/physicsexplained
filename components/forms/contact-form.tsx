@@ -2,6 +2,7 @@
 
 import { useActionState, useId } from "react";
 import { useFormStatus } from "react-dom";
+import { useTranslations } from "next-intl";
 import clsx from "clsx";
 import {
   submitContactMessage,
@@ -10,17 +11,19 @@ import {
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { TurnstileWidget } from "@/components/forms/turnstile-widget";
+import { ArrowRight } from "@/components/ui/icons";
 
 function SubmitButton() {
+  const t = useTranslations("common.contactForm");
   const { pending } = useFormStatus();
   return (
     <Button variant="primary" size="cta-row" type="submit" disabled={pending}>
       {pending ? (
-        "Sending…"
+        t("sending")
       ) : (
         <>
-          <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
-          <span>Send message</span>
+          <span>{t("send")}</span>
+          <ArrowRight aria-hidden="true" size={15} className="rtl:-scale-x-100" />
         </>
       )}
     </Button>
@@ -33,6 +36,7 @@ export function ContactForm({ className }: { className?: string }) {
     null,
   );
   const id = useId();
+  const t = useTranslations("common.contactForm");
 
   return (
     <form action={formAction} className={clsx("flex flex-col gap-5", className)}>
@@ -46,7 +50,7 @@ export function ContactForm({ className }: { className?: string }) {
         className="absolute start-[-9999px] h-0 w-0 opacity-0"
       />
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Name" htmlFor={`${id}-name`}>
+        <Field label={t("name")} htmlFor={`${id}-name`}>
           <Input
             id={`${id}-name`}
             type="text"
@@ -54,28 +58,29 @@ export function ContactForm({ className }: { className?: string }) {
             required
             minLength={2}
             autoComplete="name"
-            placeholder="Ada Lovelace"
+            placeholder={t("namePlaceholder")}
           />
         </Field>
-        <Field label="Email" htmlFor={`${id}-email`}>
+        <Field label={t("email")} htmlFor={`${id}-email`}>
           <Input
             id={`${id}-email`}
             type="email"
             name="email"
             required
             autoComplete="email"
-            placeholder="you@domain.com"
+            placeholder="you@example.com"
+            dir="ltr"
           />
         </Field>
       </div>
-      <Field label="Message" htmlFor={`${id}-message`}>
+      <Field label={t("message")} htmlFor={`${id}-message`}>
         <Textarea
           id={`${id}-message`}
           name="message"
           required
           minLength={10}
           rows={6}
-          placeholder="Tell us what's on your mind…"
+          placeholder={t("messagePlaceholder")}
         />
       </Field>
       <TurnstileWidget />
@@ -85,11 +90,11 @@ export function ContactForm({ className }: { className?: string }) {
           <div
             role="status"
             className={clsx(
-              "ui-eyebrow text-xs ",
+              "text-sm",
               state.ok ? "text-[var(--color-mint)]" : "text-[var(--color-magenta)]",
             )}
           >
-            {state.message}
+            {t(`result.${state.code}`)}
           </div>
         )}
       </div>

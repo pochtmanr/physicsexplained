@@ -43,7 +43,7 @@ export async function SupportAside() {
                   className="group block"
                   ctaClassName="block ui-eyebrow text-[10px] text-[var(--color-fg-3)]"
                 >
-                  <span className="block text-sm leading-tight text-[var(--color-fg-1)] transition-colors group-hover:text-[var(--color-cyan)]">
+                  <span className="block text-sm leading-tight text-[var(--color-fg-1)]">
                     {product.name}
                   </span>
                 </PrimaryProductLink>

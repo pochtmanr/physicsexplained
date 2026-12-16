@@ -96,7 +96,8 @@ export async function PhysicsAskSection() {
           title={t("cards.train.title")}
           body={t("cards.train.body", { count: problems })}
           cta={<CardCta icon={<ListChecks aria-hidden="true" size={14} />} label={t("cards.train.cta")} />}
-          background={<TrainSteps />}
+          background={null}
+          bandAside={<TrainSteps />}
           tone="train"
           className="md:col-span-6"
         />

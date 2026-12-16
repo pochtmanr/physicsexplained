@@ -5,7 +5,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 240px;
+  min-height: 200px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
   border-radius: var(--radius-tile);
@@ -16,8 +16,8 @@
 
 @media (min-width: 768px) {
   .card {
-    min-height: 300px;
-    padding: 1.5rem;
+    min-height: 240px;
+    padding: 1.25rem 1.375rem;
   }
 }
 
@@ -113,7 +113,7 @@
 /* Title and body sit at the bottom of the card. */
 .topRow + div {
   margin-top: auto;
-  padding-top: 2.5rem;
+  padding-top: 1.25rem;
 }
 
 /* Top row */
@@ -153,35 +153,39 @@
   width: 1.5rem;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
   line-height: 1;
   color: var(--color-fg-3);
   transition: transform 240ms ease-out, color 240ms ease-out;
   margin-inline-start: auto;
 }
 
-.card:hover .arrow {
+.card:hover .arrow,
+.card:focus-visible .arrow {
   color: var(--color-cyan);
-  transform: rotate(-45deg);
+  transform: translate(2px, -2px);
 }
 
 .tonePlay.card:hover .arrow {
   color: var(--color-magenta);
 }
 
-:global([dir="rtl"]) .arrow {
-  transform: scaleX(-1);
+:global([dir="rtl"]) .card:hover .arrow,
+:global([dir="rtl"]) .card:focus-visible .arrow {
+  transform: translate(-2px, -2px);
 }
 
-:global([dir="rtl"]) .card:hover .arrow {
-  transform: scaleX(-1) rotate(-45deg);
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .arrow,
+  .card:focus-visible .arrow {
+    transform: none;
+  }
 }
 
 /* Title + body text */
 .title {
   position: relative;
-  margin-top: 1rem;
-  font-size: 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--color-fg-0);
@@ -190,28 +194,21 @@
 
 @media (min-width: 768px) {
   .title {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
   }
-}
-
-.card:hover .title {
-  color: var(--color-cyan);
-}
-
-.tonePlay.card:hover .title {
-  color: var(--color-magenta);
 }
 
 .copy {
   position: relative;
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   font-size: 0.875rem;
+  line-height: 1.55;
   color: var(--color-fg-1);
 }
 
 @media (min-width: 768px) {
   .copy {
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -234,7 +231,7 @@
 @media (min-width: 768px) {
   .copyBlock {
     max-width: 44ch;
-    padding: 1rem 1.25rem 1.1rem;
+    padding: 0.875rem 1.125rem 1rem;
   }
 }
 
@@ -251,7 +248,7 @@
 
 @media (min-width: 768px) {
   .imageBleed .topRow + .copyBlock {
-    padding-top: 1rem;
+    padding-top: 0.875rem;
   }
 }
 
@@ -266,21 +263,60 @@
   color: var(--color-amber);
 }
 
-.toneTrain.card:hover .arrow,
-.toneTrain.card:hover .title {
+.toneTrain.card:hover .arrow {
   color: var(--color-amber);
-}
-
-/* The train card runs the tray's width with its steps at the end: keep the
-   copy to the start half. */
-@media (min-width: 768px) {
-  .toneTrain .title,
-  .toneTrain .copy {
-    max-width: 48%;
-  }
 }
 
 .cta {
   position: relative;
-  margin-top: 1.25rem;
+  margin-top: 0.875rem;
+}
+
+/* Band: a full-width card whose height follows its content. The copy runs
+   down the start column; the extra (e.g. the practice steps) sits in the
+   end column, in the flow, not behind the copy. */
+.band {
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .band {
+    min-height: 0;
+  }
+}
+
+.band .body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem 2rem;
+}
+
+@media (min-width: 768px) {
+  .band .body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  }
+}
+
+.band .topRow + div {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.bandMain {
+  min-width: 0;
+}
+
+.bandAside {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .bandAside {
+    display: block;
+  }
+}
+
+.band .copy {
+  max-width: 62ch;
 }

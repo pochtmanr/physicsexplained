@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { Link } from "@/i18n/navigation";
 import { branchIcon } from "@/components/ui/branch-icons";
+import { ArrowRight } from "@/components/ui/icons";
 import { ComingSoonChip } from "@/components/ui/coming-soon-chip";
 import { BranchFigure } from "./branch-figures/branch-figure";
 import type { BranchFigureKind } from "./branch-figures/points";
@@ -9,7 +10,7 @@ import surface from "./surface.module.css";
 
 interface Props {
   href: string;
-  /** The branch's slug: picks its icon, shown before the title. */
+  /** The branch's slug: picks its icon, shown above the title. */
   slug?: string;
   /** Status chip at the bottom of the card, e.g. "Coming soon". Replaces `footer`. */
   chip?: string;
@@ -39,7 +40,7 @@ export function BranchCard({ href, slug, chip, title, body, footer, figure, tone
       <div className={styles.inner}>
         <div className={styles.text}>
           <h3 className={styles.title}>
-            {Icon ? <Icon size={24} aria-hidden="true" swap className={styles.icon} /> : null}
+            {Icon ? <Icon size={28} aria-hidden="true" swap className={styles.icon} /> : null}
             <span className="min-w-0">{title}</span>
           </h3>
           <p className={styles.copy}>{body}</p>
@@ -51,7 +52,7 @@ export function BranchCard({ href, slug, chip, title, body, footer, figure, tone
         </div>
         <div className={styles.well}>
           <span aria-hidden="true" className={styles.arrow}>
-            →
+            <ArrowRight size={14} />
           </span>
           {figure ? <BranchFigure kind={figure} className={styles.figure} /> : null}
         </div>

@@ -80,7 +80,7 @@ export function SavedTile({
           />
         ) : null}
         <div className="min-w-0">
-          <h3 className="text-base leading-snug text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)]">
+          <h3 className="text-base leading-snug text-[var(--color-fg-0)]">
             {/* The link covers the whole tile; the remove button sits above it. */}
             <Link
               href={card.href}

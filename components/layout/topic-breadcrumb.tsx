@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { getBranch, getTopic } from "@/lib/content/branches";
 import { toTitleCase } from "@/lib/seo/title";
+import { ArrowLeft } from "@/components/ui/icons";
 
 function uppercaseSlug(slug: string): string {
   return slug.replace(/-/g, " ").toUpperCase();
@@ -58,9 +59,7 @@ export function TopicBreadcrumb() {
         aria-label={`${tNav("back")}: ${backTo}`}
         className="nav-link inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] px-3.5 text-[13px] font-medium text-[var(--color-fg-1)] transition-[border-color,color] duration-[var(--duration-fast)] ease-out hover:border-[var(--color-cyan)] hover:text-[var(--color-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] motion-reduce:transition-none"
       >
-        <span aria-hidden="true" className="rtl:-scale-x-100">
-          ←
-        </span>
+        <ArrowLeft aria-hidden="true" size={14} className="shrink-0 rtl:-scale-x-100" />
         {tNav("back")}
       </Link>
 

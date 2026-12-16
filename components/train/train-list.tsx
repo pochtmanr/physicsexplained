@@ -349,7 +349,7 @@ function ProblemCard({
         <SaveButton itemKey={makeKey("problem", p.id)} className="relative z-10 ms-auto" />
       </div>
 
-      <h4 className="m-0 text-sm leading-snug text-[var(--color-fg-0)] transition-colors group-hover:text-[var(--color-cyan)] md:text-base">
+      <h4 className="m-0 text-sm leading-snug text-[var(--color-fg-0)] md:text-base">
         <Link
           href={p.href}
           className="nav-link outline-none after:absolute after:inset-0 after:rounded-[var(--radius-tile)] after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-[var(--color-cyan)]/50"

@@ -8,7 +8,7 @@ import clsx from "clsx";
 import { PAGE_SHELL } from "@/lib/layout";
 import { buttonVariants } from "@/components/ui/button";
 import { PageHero } from "@/components/layout/page-hero";
-import { BookOpen } from "@/components/ui/icons";
+import { ArrowLeft, ArrowRight, BookOpen } from "@/components/ui/icons";
 import { DictionarySearch } from "@/components/dictionary/dictionary-search";
 import { fold } from "@/lib/search/match";
 import { CHIP_TEXT, ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
@@ -264,9 +264,7 @@ export default async function DictionaryIndexPage({
                     href={buildHref(selected, currentPage - 1, query)}
                     className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
                   >
-                    <span aria-hidden="true" className="rtl:-scale-x-100">
-                      ←
-                    </span>
+                    <ArrowLeft aria-hidden="true" size={14} className="shrink-0 rtl:-scale-x-100" />
                     <span>{t("pagePrevious")}</span>
                   </Link>
                 ) : null}
@@ -281,9 +279,7 @@ export default async function DictionaryIndexPage({
                     className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
                   >
                     <span>{t("pageNext")}</span>
-                    <span aria-hidden="true" className="rtl:-scale-x-100">
-                      →
-                    </span>
+                    <ArrowRight aria-hidden="true" size={14} className="shrink-0 rtl:-scale-x-100" />
                   </Link>
                 ) : null}
               </div>

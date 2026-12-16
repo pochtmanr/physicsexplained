@@ -285,7 +285,7 @@
   },
   "physicsAsk": {
     "title": "Ask, play, <train>train</train>",
-    "subtitle": "Three ways into physics. Ask any question in plain language, run a simulation and change it yourself, or solve practice problems step by step. All three are built on the same carefully checked physics as the rest of the site.",
+    "subtitle": "Ask in plain words, play with a live simulation, or train on problems checked step by step.",
     "cards": {
       "ask": {
         "eyebrow": "01 / ASK",

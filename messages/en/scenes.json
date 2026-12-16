@@ -7409,5 +7409,204 @@
       },
       "limits": "A perfectly conducting, grounded sphere. The total induced charge equals the image charge, −q·R/a, less than q: unlike the infinite plane, a sphere catches only part of the lines. An isolated sphere would need a second image at the centre."
     }
+  },
+  "eventHorizonClocks": {
+    "aria": "A clock hovering above a black hole, shown twice: its own dial keeps an even pace at every height, while the same clock as a distant observer reckons it slows and dims as it nears the horizon.",
+    "horizon": "horizon",
+    "ownTitle": "Its own time",
+    "distantTitle": "Seen from far away",
+    "elapsed": "elapsed",
+    "radius": "Height of the clock, r / r_s",
+    "far": "Far out",
+    "atHorizon": "At the horizon",
+    "guide": {
+      "items": {
+        "radius": {
+          "label": "r / r_s",
+          "text": "Where the clock hovers, in Schwarzschild radii: the cyan dot on the strip. It is held up by a rope or a rocket; it is not falling. The shaded part of the strip is inside the horizon, where nothing can hover."
+        },
+        "rate": {
+          "label": "dτ/dt",
+          "text": "How many seconds the clock ticks for each second of the distant clock: √(1 − r_s/r). The second dial turns at this rate. It is 1 far away and falls to 0 at the horizon."
+        },
+        "redshift": {
+          "label": "1 + z",
+          "text": "How much longer the waves of the clock's light are when they reach the distant observer: 1/√(1 − r_s/r). The second dial dims as it grows. It runs to infinity at the horizon, so the last light from there is too faint and too red to see."
+        },
+        "own": {
+          "label": "Elapsed",
+          "text": "Seconds on the two dials since the start: first the clock's own, then the distant observer's count of it. The own dial turns once every four seconds at every height. Nothing about the clock itself changes."
+        },
+        "horizon": {
+          "label": "Horizon",
+          "text": "r = r_s, the amber mark. The slider stops just above it, at 1.001 r_s, because hovering there would take an unlimited thrust."
+        }
+      },
+      "formulas": {
+        "rate": "The rate of a clock hovering at radius r against a clock far away.",
+        "redshift": "The stretch of its light on the way out, the inverse of the rate."
+      },
+      "try": {
+        "1": "Let it run at 2.5 r_s for 20 seconds. The clock's own dial shows 20.0 s; the distant count shows about 15.5 s.",
+        "2": "Move the clock to 1.01 r_s. The distant dial now gains about one second for every ten on the clock's own, and its light arrives with waves ten times longer.",
+        "3": "Press At the horizon. The distant dial almost stops, at 0.032 of the own rate, while the own dial keeps its pace."
+      },
+      "limits": "A hovering clock, not a falling one, because for it both formulas are exact. A clock falling from rest far away runs slower still, at dτ/dt = 1 − r_s/r, and its light is redshifted more. The distant count is a calculation in Schwarzschild time, not what a telescope would show second by second: light from lower down also takes longer to climb out."
+    }
+  },
+  "lightConeTilt": {
+    "aria": "Light cones at several distances from a black hole on a spacetime diagram. Far out they open evenly; at the horizon the outward edge stands upright; inside, both edges lean toward the centre.",
+    "horizon": "horizon",
+    "singularity": "r = 0",
+    "probe": "Position of the cone, r / r_s",
+    "atHorizon": "At the horizon",
+    "outgoingLabel": "outward light",
+    "ingoingLabel": "inward light",
+    "verdictLabel": "light aimed out",
+    "escapes": "gets away",
+    "held": "stays on the horizon",
+    "fallsIn": "falls in",
+    "guide": {
+      "items": {
+        "probe": {
+          "label": "r / r_s",
+          "text": "Where the highlighted cone stands, in Schwarzschild radii. Its tip is an event; the cone holds every direction a signal sent from there can take. Grey cones outside and red cones inside are fixed, for comparison."
+        },
+        "outgoing": {
+          "label": "Outward light",
+          "text": "The speed of light aimed away from the hole, dr/(c dt̃) = (r − r_s)/(r + r_s): the amber edge. Nearly +1 far away, 0 at the horizon, negative inside."
+        },
+        "ingoing": {
+          "label": "Inward light",
+          "text": "Light aimed at the hole always moves at −1 in these coordinates: the left edge of every cone stays at 45°."
+        },
+        "verdict": {
+          "label": "Light aimed out",
+          "text": "What happens to light sent outward from the cone's tip: it gets away, stays on the horizon for ever, or falls in."
+        },
+        "horizon": {
+          "label": "Horizon",
+          "text": "r = r_s, the dashed amber line. A cone placed on it has its outward edge exactly upright."
+        },
+        "singularity": {
+          "label": "r = 0",
+          "text": "The singularity, the red line on the left. Inside the horizon every edge of every cone leads to it."
+        }
+      },
+      "formulas": {
+        "outgoing": "Outward light in Eddington–Finkelstein coordinates, with t̃ the time coordinate Finkelstein used in 1958.",
+        "ingoing": "Inward light: always at 45° on this diagram."
+      },
+      "try": {
+        "1": "At 2.2 r_s outward light gains 0.38 units of r for each unit of c t̃. Slide the cone out to 2.9: it rises to 0.49, on its way to 1 far away.",
+        "2": "Press At the horizon. The amber edge stands straight up: light aimed outward there stays at r = r_s for ever.",
+        "3": "Slide to 0.50 r_s. The amber edge leans left, at −0.33: even light aimed outward moves toward r = 0, only more slowly than light aimed inward."
+      },
+      "limits": "The diagram uses Finkelstein's time t̃, not Schwarzschild's t, because t runs to infinity at the horizon and cannot be drawn through it. In other coordinates the cones look different, but which events can send signals to which does not change: that is what the picture shows."
+    }
+  },
+  "riverModel": {
+    "aria": "Space drawn as a river flowing into a black hole, faster closer in. A photon swims outward at the speed of light: outside the horizon it gets away, at the horizon it stays put, inside it is carried in.",
+    "horizon": "horizon: river at c",
+    "launch": "Starting point of the photon, r / r_s",
+    "launchShort": "start",
+    "riverLabel": "river",
+    "groundLabel": "photon over the ground",
+    "verdictLabel": "photon",
+    "escapes": "gets away",
+    "held": "stays put",
+    "sweptIn": "carried in",
+    "guide": {
+      "items": {
+        "photon": {
+          "label": "r / r_s",
+          "text": "Where the photon is, in Schwarzschild radii: the dot with the amber arrow. The arrow shows which way it swims: outward, at the speed of light, relative to the water around it."
+        },
+        "river": {
+          "label": "River",
+          "text": "How fast space flows inward where the photon is: v/c = √(r_s/r). The arrows are the current, longer and faster closer in; blue outside the horizon, red inside, where the current is faster than light."
+        },
+        "ground": {
+          "label": "Photon over the ground",
+          "text": "The photon's own speed minus the current, c − v: how fast it actually gains or loses radius. Positive outside the horizon, zero on it, negative inside."
+        },
+        "launch": {
+          "label": "Start",
+          "text": "Where the photon sets off, marked by the dotted line. Letting go of the slider starts it again from there."
+        },
+        "horizon": {
+          "label": "Horizon",
+          "text": "r = r_s, where the river reaches exactly c."
+        }
+      },
+      "formulas": {
+        "river": "The inflow speed of space in the river model, the speed of an object falling from rest far away.",
+        "ground": "The speed over the ground of light aimed outward."
+      },
+      "try": {
+        "1": "Start at 1.60 r_s. The river there runs at 0.79 c, so at first the photon gains only 0.21 c, then speeds up as it climbs out.",
+        "2": "Start at 1.00 r_s. The river runs at exactly c and the photon, swimming as hard as it can, stays where it is.",
+        "3": "Start at 0.50 r_s. The river runs at 1.41 c; the photon loses 0.41 c over the ground and is carried to the centre."
+      },
+      "limits": "The river is a way of reading the Gullstrand–Painlevé form of the Schwarzschild geometry, in which space between radii is flat and only the time coordinate is unusual. It works for a non-spinning, uncharged hole. Speeds are measured against the time of an observer falling from rest far away."
+    }
+  },
+  "horizonScale": {
+    "aria": "The event horizon of a black hole drawn to scale beside a city, the Earth, the Sun or a planet's orbit, for a mass the reader chooses.",
+    "horizon": "horizon",
+    "mass": "Mass of the black hole, in Suns",
+    "comparisonLabel": "size",
+    "densityLabel": "mass ÷ volume",
+    "tidalLabel": "stretch at horizon",
+    "bigger": "≈ {ratio} × {name}",
+    "smaller": "{name} ≈ {ratio} × wider",
+    "refs": {
+      "city": "a large city",
+      "earth": "the Earth",
+      "sun": "the Sun",
+      "earthOrbit": "the Earth's orbit",
+      "neptuneOrbit": "Neptune's orbit"
+    },
+    "marks": {
+      "earth": "Earth's mass",
+      "sun": "Sun's mass",
+      "cygX1": "Cygnus X-1",
+      "sgrA": "Sgr A*",
+      "m87": "M87*"
+    },
+    "guide": {
+      "items": {
+        "mass": {
+          "label": "M",
+          "text": "The mass of the hole in Suns (M☉), on a scale of powers of ten: from the mass of the Earth to more than M87*. The buttons set real objects."
+        },
+        "radius": {
+          "label": "r_s",
+          "text": "The Schwarzschild radius, 2.95 km for every Sun of mass. It grows in step with the mass: ten times the mass, ten times the radius. The amber circle is the horizon."
+        },
+        "comparison": {
+          "label": "Size",
+          "text": "The horizon's diameter against the largest familiar thing it is wider than, drawn beside it to the same scale. An orbit is drawn as a dashed ring with the Sun at its centre, not to scale."
+        },
+        "density": {
+          "label": "Mass ÷ volume",
+          "text": "The mass divided by the volume of a ball of radius r_s. It is not the density of anything inside, but it shows how a horizon forms: it falls as 1/M², so a big enough hole needs no extreme squeezing at all."
+        },
+        "tidal": {
+          "label": "Stretch at horizon",
+          "text": "The difference in pull between your head and your feet at the horizon, in g per metre of body. It also falls as 1/M²: deadly long before the horizon for a small hole, unnoticeable for a giant one."
+        }
+      },
+      "formulas": {
+        "radius": "The Schwarzschild radius, in kilometres for a mass in Suns.",
+        "tidal": "The tidal stretch at the horizon, per metre: it falls as the square of the mass."
+      },
+      "try": {
+        "1": "At Sgr A*, 4.3 million Suns, the horizon is 18 times as wide as the Sun, and the stretch there is 6 × 10⁻⁵ g per metre, far too little to feel.",
+        "2": "Press Cygnus X-1. 21 Suns make a horizon 125 km across, 8 times as wide as a large city, with a stretch of about 2 million g per metre.",
+        "3": "Press M87*. The horizon is 4.3 times as wide as Neptune's orbit, and its mass over that volume is 0.44 kg/m³, a third of the density of air."
+      },
+      "limits": "For a non-spinning hole. A spinning hole of the same mass has a smaller horizon, down to half the size for the fastest spin. The stretch is the Newtonian tidal formula, which the full theory confirms for a body falling straight in."
+    }
   }
 }
