@@ -1,4 +1,5 @@
 // app/api/problems/ocr/route.ts
+import { locales, defaultLocale } from "@/i18n/config";
 import { NextResponse } from "next/server";
 import type { OcrResult } from "@/lib/problems/ocr";
 import { getOcrRouteDeps } from "./deps";
@@ -50,7 +51,10 @@ export async function POST(req: Request) {
   catch { return NextResponse.json({ error: "BAD_REQUEST" }, { status: 400 }); }
 
   const file = form.get("image");
-  const locale = String(form.get("locale") ?? "en");
+  // The locale is written into the vision prompt, so it must be one of ours,
+  // never free text from the form.
+  const rawLocale = String(form.get("locale") ?? defaultLocale);
+  const locale = (locales as readonly string[]).includes(rawLocale) ? rawLocale : defaultLocale;
   if (!(file instanceof File)) return NextResponse.json({ error: "MISSING_IMAGE" }, { status: 400 });
   if (file.size > MAX_BYTES) return NextResponse.json({ error: "IMAGE_TOO_LARGE" }, { status: 413 });
 
@@ -78,7 +82,8 @@ async function runOcr(file: File, locale: string, userId: string) {
   try {
     result = await deps.extractAndMatch({ imageBytes: bytes, mimeType: file.type, locale });
   } catch (e) {
-    return NextResponse.json({ error: "OCR_FAILED", message: (e as Error).message }, { status: 500 });
+    console.error("[problems/ocr] extraction failed:", e);
+    return NextResponse.json({ error: "OCR_FAILED" }, { status: 500 });
   }
 
   if (result.kind === "error") {

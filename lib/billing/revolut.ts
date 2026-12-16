@@ -38,7 +38,9 @@ async function postOrder(body: Record<string, unknown>): Promise<RevolutOrder> {
   });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    console.error("[revolut] POST /orders failed", { status: res.status, body: text, sentBody: body });
+    // Not the request body: it holds the customer's email and name and, for
+    // renewals, the saved payment-method id.
+    console.error("[revolut] POST /orders failed", { status: res.status, body: text });
     throw new Error(`Revolut API ${res.status}: ${text}`);
   }
   const json = (await res.json()) as { id: string; token: string; state: string };

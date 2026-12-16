@@ -216,7 +216,11 @@ export async function* runPipeline(deps: PipelineDeps, userMsg: string): AsyncIt
     // the client's ProgressTree stays in sync.
     const settled = await Promise.all(
       pendingToolCalls.map(async (call) => {
-        const fn = deps.toolset[call.name];
+        // Only tools offered for this route may run. The toolset also holds
+        // tools no route offers (fetchUrl, webSearch); a model that names one
+        // anyway must not reach it.
+        const offered = scopedTools.some((t) => t.name === call.name);
+        const fn = offered ? deps.toolset[call.name] : undefined;
         if (!fn) {
           return { call, outStr: JSON.stringify({ error: `Unknown tool ${call.name}` }), isErr: true, preview: undefined as string | undefined };
         }

@@ -1,3 +1,4 @@
+import { isForeignOrigin } from "@/lib/auth/same-origin";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { randomUUID } from "node:crypto";
@@ -24,6 +25,7 @@ function isLiveApplePlan(row: LiveCheck, now: Date): boolean {
 }
 
 export async function POST(req: Request) {
+  if (isForeignOrigin(req)) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   const ssr = await getSsrClient();
   const { data: { user } } = await ssr.auth.getUser();
   if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });

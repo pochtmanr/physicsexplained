@@ -12,6 +12,9 @@ export async function GET(req: Request) {
     .select("id,title,updated_at")
     .order("updated_at", { ascending: false })
     .limit(20);
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (error) {
+    console.error("[ask/conversations] list failed:", error.message);
+    return NextResponse.json({ error: "DB_ERR" }, { status: 500 });
+  }
   return NextResponse.json({ conversations: data });
 }

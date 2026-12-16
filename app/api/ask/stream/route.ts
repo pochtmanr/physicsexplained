@@ -72,7 +72,7 @@ export async function POST(req: Request) {
 
   let body: z.infer<typeof BodySchema>;
   try { body = BodySchema.parse(await req.json()); }
-  catch (e) { return NextResponse.json({ error: "BAD_REQUEST", message: (e as Error).message }, { status: 400 }); }
+  catch { return NextResponse.json({ error: "BAD_REQUEST" }, { status: 400 }); }
 
   const model = findModel(DEFAULT_MODEL_ID);
   const db = getServiceClient();
@@ -97,7 +97,8 @@ export async function POST(req: Request) {
   mark("gates-ok");
   const { data: billingRow, error: billingErr } = billingQuery;
   if (billingErr || !billingRow) {
-    return NextResponse.json({ error: "DB_ERR", message: billingErr?.message ?? "missing billing row" }, { status: 500 });
+    console.error("[ask/stream] billing row read failed:", billingErr?.message ?? "missing billing row");
+    return NextResponse.json({ error: "DB_ERR" }, { status: 500 });
   }
   // Free-plan monthly reset, done lazily: if the cycle lapsed, roll it before
   // the quota gate so free_questions_used starts a fresh month. The .lte guard
@@ -211,7 +212,8 @@ export async function POST(req: Request) {
         .select("id").single();
       if (error) {
         releaseSlot();
-        return NextResponse.json({ error: "DB_ERR", message: error.message }, { status: 500 });
+        console.error("[ask/stream] conversation insert failed:", error.message);
+        return NextResponse.json({ error: "DB_ERR" }, { status: 500 });
       }
       conversationId = data.id as string;
     }
@@ -414,7 +416,9 @@ export async function POST(req: Request) {
         }
       } catch (e) {
         if (!upstreamAbort.signal.aborted && !watchdogFired) {
-          controller.enqueue(encoder.encode(sseEncode("error", { message: (e as Error).message })));
+          // The provider's own error text stays in the server log.
+          console.error("[ask/stream] pipeline failed:", e);
+          controller.enqueue(encoder.encode(sseEncode("error", { message: "The answer could not be completed. Please try again." })));
         }
       } finally {
         clearInterval(heartbeat);

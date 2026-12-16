@@ -26,16 +26,54 @@ export async function braveSearch(
     .map((r) => ({ url: r.url, title: r.title, snippet: r.description }));
 }
 
-export async function fetchAllowlistedUrl(
-  url: string,
-): Promise<{ title: string; text_excerpt: string }> {
+const FETCH_TIMEOUT_MS = 8000;
+const MAX_REDIRECTS = 3;
+const MAX_BYTES = 64 * 1024;
+
+/** https on an allowlisted host; throws otherwise. Applied to every hop. */
+export function assertAllowlisted(url: string): URL {
   const parsed = new URL(url);
+  if (parsed.protocol !== "https:") throw new Error(`URL must be https: ${parsed.protocol}`);
   if (!ALLOWLIST.some((re) => re.test(parsed.hostname))) {
     throw new Error(`URL not in allowlist: ${parsed.hostname}`);
   }
-  const res = await fetch(url, { redirect: "follow" });
+  return parsed;
+}
+
+/** Read at most `limit` bytes of a response body as text. */
+async function readCapped(res: Response, limit: number): Promise<string> {
+  const reader = res.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (total < limit) {
+    const { done, value } = await reader.read();
+    if (done || !value) break;
+    chunks.push(value);
+    total += value.byteLength;
+  }
+  await reader.cancel().catch(() => {});
+  return Buffer.concat(chunks).subarray(0, limit).toString("utf8");
+}
+
+export async function fetchAllowlistedUrl(
+  url: string,
+): Promise<{ title: string; text_excerpt: string }> {
+  // Redirects are followed by hand so each hop is checked: an allowlisted
+  // page must not be able to bounce the server to an internal address.
+  let parsed = assertAllowlisted(url);
+  let res: Response | null = null;
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    res = await fetch(parsed, { redirect: "manual", signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    if (res.status < 300 || res.status >= 400) break;
+    const location = res.headers.get("location");
+    if (!location) throw new Error(`fetchUrl ${res.status}`);
+    parsed = assertAllowlisted(new URL(location, parsed).toString());
+    res = null;
+  }
+  if (!res) throw new Error("fetchUrl: too many redirects");
   if (!res.ok) throw new Error(`fetchUrl ${res.status}`);
-  const text = (await res.text()).slice(0, 8192);
+  const text = (await readCapped(res, MAX_BYTES)).slice(0, 8192);
   const title = /<title>(.*?)<\/title>/i.exec(text)?.[1]?.trim() ?? parsed.hostname;
   const excerpt = text
     .replace(/<script[\s\S]*?<\/script>/gi, " ")

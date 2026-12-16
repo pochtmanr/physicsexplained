@@ -1,10 +1,12 @@
+import { isForeignOrigin } from "@/lib/auth/same-origin";
 import { NextResponse } from "next/server";
 import { getSsrClient, getServiceClient } from "@/lib/supabase-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function POST() {
+export async function POST(req: Request) {
+  if (isForeignOrigin(req)) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   const ssr = await getSsrClient();
   const { data: { user } } = await ssr.auth.getUser();
   if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });

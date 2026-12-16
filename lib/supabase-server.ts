@@ -8,6 +8,7 @@ import "server-only";
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { isForeignOrigin } from "@/lib/auth/same-origin";
 
 let _service: SupabaseClient | null = null;
 
@@ -29,6 +30,8 @@ export async function getSsrClient() {
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) throw new Error("Missing Supabase env");
   return createServerClient(url, anon, {
+    // Session cookies only over HTTPS in production (localhost dev is http).
+    cookieOptions: { secure: process.env.NODE_ENV === "production" },
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (list) => {
@@ -81,6 +84,9 @@ export async function getRequestClient(
   }
 
   const db = await getSsrClient();
+  // Cookies are sent by the browser on its own, so a state-changing request
+  // from another site must not count as the user (see lib/auth/same-origin).
+  if (isForeignOrigin(req)) return { db, user: null };
   const { data } = await db.auth.getUser();
   return { db, user: data.user };
 }

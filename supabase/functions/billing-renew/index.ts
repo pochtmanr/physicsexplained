@@ -98,6 +98,15 @@ Deno.serve(async (req) => {
     free_questions_used: 0, cycle_start: nowIso, cycle_end: addOneMonthIso(nowIso),
   }).eq("plan", "free").lte("cycle_end", nowIso);
 
+  // A3: A paid row still "active" two days past cycle_end was never renewed
+  // (no saved card, a renewal order that never settled, a missed Apple expiry
+  // event). Mark it past_due so it stops reading as a paid plan. Both
+  // providers. The 48 h matches RENEWAL_GRACE_MS in lib/billing/quota.ts,
+  // which already blocks such a row in the tutor.
+  const graceIso = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
+  await db.from("user_billing").update({ status: "past_due" })
+    .eq("status", "active").neq("plan", "free").lte("cycle_end", graceIso);
+
   // H1: Load plan prices from the DB (single source of truth shared with
   // the Next.js app). lib/billing/plans.ts carries a comment that ties
   // priceCents values to this table's seed rows.

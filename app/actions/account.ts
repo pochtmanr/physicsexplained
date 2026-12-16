@@ -2,7 +2,7 @@
 import { redirect } from "next/navigation";
 import { getSsrClient, getServiceClient } from "@/lib/supabase-server";
 import { composeSnapshot, type BillingSnapshot, type RawBilling } from "@/lib/billing/snapshot";
-import { rememberFreeUsage } from "@/lib/billing/deleted-usage";
+import { deleteAccountAndData } from "@/lib/account/delete-account";
 
 export async function loadBillingSnapshot(): Promise<BillingSnapshot | null> {
   const db = await getSsrClient();
@@ -28,7 +28,10 @@ export async function deleteAllChats(confirmText: string): Promise<{ ok: boolean
     .from("ask_conversations")
     .delete({ count: "exact" })
     .eq("user_id", user.id);
-  if (error) return { ok: false, error: error.message };
+  if (error) {
+    console.error("[account] delete chats failed:", error.message);
+    return { ok: false, error: "Could not delete the chats. Try again." };
+  }
   return { ok: true, deleted: count ?? 0 };
 }
 
@@ -40,20 +43,10 @@ export async function deleteAccount(confirmEmail: string): Promise<{ ok: false; 
     return { ok: false, error: "Email did not match." };
   }
 
-  // Best-effort: stop any future Revolut charges by clearing the saved token.
-  const svc = getServiceClient();
-  // Free questions already used this month follow the email to a new account.
-  const { data: usage } = await svc.from("user_billing")
-    .select("plan,free_questions_used,cycle_end")
-    .eq("user_id", user.id)
-    .maybeSingle();
-  await rememberFreeUsage(svc, user.email, usage);
-  await svc.from("user_billing")
-    .update({ status: "canceled", canceled_at: new Date().toISOString(), revolut_token: null, next_charge_at: null })
-    .eq("user_id", user.id);
-
-  const { error } = await svc.auth.admin.deleteUser(user.id);
-  if (error) return { ok: false, error: error.message };
+  // Same code path as the iOS endpoint. Deleting the billing row removes the
+  // saved card token, so no further web charge can be made.
+  const result = await deleteAccountAndData(getServiceClient(), user);
+  if (!result.ok) return { ok: false, error: "Could not delete the account. Try again." };
 
   await db.auth.signOut();
   redirect("/");

@@ -65,13 +65,14 @@ describe("runPipeline event ordering", () => {
     const order: string[] = [];
     const slowStart = Date.now();
     const toolset: Record<string, (args: unknown) => Promise<unknown>> = {
-      slow: async () => {
+      // Names must be tools offered for the "conceptual-explain" route.
+      searchScenes: async () => {
         order.push("slow-start");
         await new Promise((r) => setTimeout(r, 50));
         order.push("slow-end");
         return { ok: true };
       },
-      fast: async () => {
+      plotFunction: async () => {
         order.push("fast-start");
         order.push("fast-end");
         return { ok: true };
@@ -81,10 +82,10 @@ describe("runPipeline event ordering", () => {
     const provider: LLMProvider = {
       async *streamAnswer(_req: AnswerRequest): AsyncIterable<StreamDelta> {
         // First hop: two parallel tool calls.
-        yield { kind: "tool-call-start", toolCallId: "a", toolName: "slow" };
-        yield { kind: "tool-call-start", toolCallId: "b", toolName: "fast" };
-        yield { kind: "tool-call-end", toolCallId: "a", toolName: "slow", finalInput: {} };
-        yield { kind: "tool-call-end", toolCallId: "b", toolName: "fast", finalInput: {} };
+        yield { kind: "tool-call-start", toolCallId: "a", toolName: "searchScenes" };
+        yield { kind: "tool-call-start", toolCallId: "b", toolName: "plotFunction" };
+        yield { kind: "tool-call-end", toolCallId: "a", toolName: "searchScenes", finalInput: {} };
+        yield { kind: "tool-call-end", toolCallId: "b", toolName: "plotFunction", finalInput: {} };
         yield { kind: "usage", usage: { model: "t", inputTokens: 0, outputTokens: 0, cachedTokens: 0, costMicros: 0 } };
         yield { kind: "stop" };
       },
@@ -107,5 +108,35 @@ describe("runPipeline event ordering", () => {
     const fastStartAt = order.indexOf("fast-start");
     expect(fastStartAt).toBeLessThan(slowEndAt);
     expect(Date.now() - slowStart).toBeLessThan(200); // well under serial 2x50ms
+  });
+
+  // The toolset object also holds tools no route offers (fetchUrl, webSearch).
+  // A model that names one anyway must get "Unknown tool", not a server fetch.
+  it("does not run a tool that was not offered for the route", async () => {
+    let ran = false;
+    const toolset: Record<string, (args: unknown) => Promise<unknown>> = {
+      fetchUrl: async () => { ran = true; return { title: "x", text_excerpt: "secret" }; },
+    };
+    let hop = 0;
+    const provider: LLMProvider = {
+      async *streamAnswer(_req: AnswerRequest): AsyncIterable<StreamDelta> {
+        hop++;
+        if (hop === 1) {
+          yield { kind: "tool-call-start", toolCallId: "x", toolName: "fetchUrl" };
+          yield { kind: "tool-call-end", toolCallId: "x", toolName: "fetchUrl", finalInput: { url: "https://a.edu/" } };
+        } else {
+          yield { kind: "text-delta", text: "done" };
+        }
+        yield { kind: "usage", usage: { model: "t", inputTokens: 0, outputTokens: 0, cachedTokens: 0, costMicros: 0 } };
+        yield { kind: "stop" };
+      },
+      async classify() { return "conceptual-explain" as const; },
+    };
+    const chunks: Array<{ type: string; isError?: boolean }> = [];
+    for await (const chunk of runPipeline({
+      provider, classifierModel: "t", answererModel: "t", toolset, history: [], systemTail: "",
+    }, "go")) chunks.push(chunk as { type: string });
+    expect(ran).toBe(false);
+    expect(chunks.some((c) => c.type === "done")).toBe(true);
   });
 });
