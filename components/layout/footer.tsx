@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PAGE_SHELL } from "@/lib/layout";
 import { SITE } from "@/lib/seo/config";
-import { ArrowUpRight } from "@/components/ui/icons";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Logo } from "./logo";
 import { SimnetiqLogo } from "./simnetiq-logo";
@@ -152,7 +151,6 @@ export async function Footer() {
               <SimnetiqLogo className={chip.mark} />
             </span>
             <span>&copy; {new Date().getFullYear()} {SITE.company.name}</span>
-            <ArrowUpRight aria-hidden="true" size={13} className={clsx(chip.arrow, "rtl:-scale-x-100")} />
           </a>
         </div>
       </div>

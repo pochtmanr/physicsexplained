@@ -27,9 +27,7 @@
   letter-spacing: 0.02em;
   white-space: nowrap;
   color: #fff;
-  transition:
-    box-shadow 240ms ease-out,
-    translate 240ms ease-out;
+  transition: box-shadow 240ms ease-out;
 }
 
 .chip:hover,
@@ -37,7 +35,6 @@
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, white 28%, transparent),
     0 12px 26px -10px var(--simnetiq);
-  translate: 0 -1px;
 }
 
 .chip:focus-visible {
@@ -75,13 +72,6 @@
   background: #e6e9ee;
   box-shadow: inset 0 0 0 1px rgb(11 18 32 / 0.08);
   color: #1c2330;
-  transition: rotate 500ms var(--ease-emphasized, ease-out);
-}
-
-/* The mark's five strokes line up with the diagonal; a quarter turn on hover. */
-.chip:hover .disc,
-.chip:focus-visible .disc {
-  rotate: 90deg;
 }
 
 .mark {
@@ -89,37 +79,9 @@
   height: auto;
 }
 
-.arrow {
-  flex-shrink: 0;
-  opacity: 0.75;
-  transition:
-    opacity 240ms ease-out,
-    translate 240ms ease-out;
-}
-
-.chip:hover .arrow,
-.chip:focus-visible .arrow {
-  opacity: 1;
-  translate: 1px -1px;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .chip,
-  .disc,
-  .arrow {
+  .chip {
     transition: none;
-  }
-
-  .chip:hover,
-  .chip:focus-visible,
-  .chip:hover .arrow,
-  .chip:focus-visible .arrow {
-    translate: none;
-  }
-
-  .chip:hover .disc,
-  .chip:focus-visible .disc {
-    rotate: none;
   }
 
   .chip::after {
