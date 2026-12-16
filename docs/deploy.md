@@ -1,0 +1,51 @@
+# Deploy
+
+The site runs on the Azure VM `core-apps` (resource group `doppler-core`): `next start` under pm2 as `physics-web` on port 3200, behind nginx. Deploys are manual. The database is a hosted Supabase project and is not part of a deploy.
+
+## When a deploy is needed
+
+- Any code change.
+- **Any content publish.** Pages are prerendered from the database, so `pnpm content:publish` changes nothing on the live site until it is rebuilt.
+- Any change to a `NEXT_PUBLIC_*` value: those are read at build time.
+
+## Steps
+
+Access is through `az vm run-command invoke -g doppler-core -n core-apps --command-id RunShellScript --scripts @file` (SSH is limited to one IP). It runs as root with `sh`, returns about 4 KB of output, and allows one run per VM at a time.
+
+1. Push the commit to GitHub `main`.
+2. On `core-apps`, as `azureuser`, download `codeload.github.com/pochtmanr/physicsexplained/tar.gz/<full sha>` to a file **named with the SHA** and unpack it into `/opt/src/physics-web-next`. The tarball can 404 for about 30 seconds after a push; retry.
+3. Check that a file from the new commit is really there before building.
+4. Copy the settings: `cp -p /opt/src/physics-web/.env.production /opt/src/physics-web-next/`.
+5. Install and build in the background (about 2.5 minutes): `npx -y pnpm@11.1.3 install --frozen-lockfile`, then `npm run build`. Logs go to `/opt/src/physics-install.log` and `/opt/src/physics-build.log`.
+6. If `/opt/src/physics-web-prev` exists, move it aside; the swap refuses otherwise.
+7. Swap: `su azureuser -c '/opt/src/swap/swap-physics.sh next'`. It must run as `azureuser`, because root's pm2 has no `physics-web`.
+8. Check: `physics-web` is online, port 3200 answers 200, and `/`, `/library`, `/he/library`, `/dictionary`, `/physicists` return 200.
+9. Clean up (below).
+
+Rollback: `su azureuser -c '/opt/src/swap/swap-physics.sh back'`.
+
+## Clean up after every deploy
+
+Keep only `/opt/src/physics-web` (live) and `/opt/src/physics-web-prev` (rollback). Delete `physics-web-old-*` and `physics-web-prev-*` folders, the downloaded tarball and one-off scripts. Keep `physics-env-backups`, `physics-install.log` and `physics-build.log`. Confirm first that pm2's `physics-web` runs from `/opt/src/physics-web`. Each build is about 2 GB, and old ones have filled the disk before.
+
+## Traps
+
+- **Do not pass `-H` to `next start`.** With an explicit host Next.js proxies its own next-intl rewrites and returns 500. The app is started as `npm run start -- -p 3200`.
+- **Stale archive.** `/tmp/physics.tgz` on the VM is an old file `azureuser` cannot overwrite; a build once silently used it. Always download to a name containing the SHA.
+- **Checking an AI key.** Listing models succeeds even with no credit. Send a one-token `/v1/messages` request. Compare keys by hash prefix; never print them.
+
+## Publishing content
+
+```bash
+DOTENV_CONFIG_PATH=.env.local pnpm content:publish --only <branch>/<topic>
+```
+
+The scripts load `.env` by default, which does not exist here, hence the prefix. Dictionary and physicist rows have no source file in the repo: edit the rows in the database. Then deploy.
+
+## Database changes
+
+Migrations are applied to the hosted Supabase project by hand and are not tracked there past `0010`. After applying a file, confirm the objects exist (table, policy, function) with a query. Never apply a migration as a side effect of another task.
+
+## The renewal job
+
+`supabase/functions/billing-renew` is meant to run daily: it charges web renewals, moves expired canceled plans to free, resets free-tier months and marks unrenewed plans past due. As of the December 2026 audit it was **not deployed** and no schedule existed. Deploying it needs `BILLING_RENEW_SECRET`, `REVOLUT_API_KEY` and `REVOLUT_ENV` set as function secrets and a scheduler that sends the secret in `x-cron-secret`.

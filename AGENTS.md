@@ -1,6 +1,38 @@
 # Physics.explained
 
-Next.js 15 App Router site (physics.it.com) with an iOS app in `ios/`. See `README.md` for the stack and scripts. Package manager is pnpm; tests run with `pnpm test`.
+Next.js 15 App Router site (physics.it.com) with an iOS app in `ios/`. `README.md` has the stack, setup and every script. Package manager is pnpm.
+
+## Check your work
+
+- `npx tsc --noEmit` and `pnpm test` must pass. Test files live under `tests/**`, mirroring `lib/` and `app/`.
+- There is no ESLint config; `pnpm lint` prompts interactively and does not run.
+- Do not run `pnpm build` in this folder while a `next dev` is running here; it corrupts `.next`. Typecheck and tests are the local gate.
+
+## Where things are
+
+| You want to change | Look in | Read first |
+|---|---|---|
+| A topic page | `app/[locale]/(topics)/<branch>/<topic>/` (`content.en.mdx`, `content.he.mdx`, `page.tsx`) | `docs/article-upgrade.md` |
+| A dictionary term article | `lib/content/term-articles/<slug>.ts` | `docs/dictionary-articles.md` |
+| A figure (scene) | `components/physics/`, maths in `lib/physics/`, guides in `lib/content/figure-guides.ts` | `docs/figure-full-view.md`, `components/physics/_shared/README.md` |
+| A playground | `components/playgrounds/<slug>/`, `app/[locale]/play/` | `docs/figure-full-view.md` |
+| Colours, type, cards, arrows | `app/globals.css`, `components/ui/` | `docs/brand-kit.md` |
+| UI strings | `messages/en/*.json`, `messages/he/*.json` | Translation rule below |
+| The AI tutor | `lib/ask/`, `app/api/ask/` | `docs/architecture.md` |
+| Problems and Train | `lib/problems/`, `lib/train/`, `app/api/problems/` | `docs/architecture.md` |
+| Sign-in, sessions | `lib/auth/`, `lib/supabase-server.ts`, `middleware.ts`, `app/auth/callback/` | `docs/security.md` |
+| Billing, plans, quota | `lib/billing/`, `app/api/billing/`, `supabase/functions/billing-renew/` | `docs/security.md`, `docs/ios/10-revenuecat-setup.md` |
+| Database schema | `supabase/migrations/` (next number in sequence, never edit an applied file) | `docs/architecture.md` |
+| The iOS app | `ios/` (own repository, own `AGENTS.md`) | `docs/ios/README.md` |
+
+## Rules
+
+- **Server-only code.** `getServiceClient()` bypasses row level security. Never import it into anything that reaches a client bundle, and always scope its queries to a user id taken from the verified session, never from the request.
+- **Callers in API routes** are resolved with `getRequestClient(req)` (bearer from iOS, cookies from the web). Return 401 on a null user.
+- **Error text.** Log database and provider errors on the server; return fixed codes (`DB_ERR`, `BAD_REQUEST`) to the client.
+- **Translation.** English and Hebrew are written by hand, directly in the files. No translation scripts, services or `pnpm content:translate`. Layout uses logical properties (`ms-`, `pe-`) so Hebrew mirrors correctly; formulas stay left-to-right.
+- **Shared working tree.** Other sessions may be editing this folder. Run `git status` before a commit, stage by path (no `git add -A`), and do not revert changes you did not make.
+- **Do not commit or push, deploy, or write to the production database unless asked.**
 
 ## Business picture
 
@@ -12,7 +44,7 @@ This product reports to Business OS, the company's internal dashboard (code in `
 
 ## Deploy
 
-Manual, on the Azure VM `core-apps` (pm2 `physics-web`, port 3200): build the new commit in a `-next` directory, then swap. `NEXT_PUBLIC_*` values are read at build time.
+Manual, on the Azure VM `core-apps` (pm2 `physics-web`, port 3200): build the new commit in a `-next` directory, then swap. `NEXT_PUBLIC_*` values are read at build time. Steps and traps: `docs/deploy.md`.
 
 ## Upgrading articles
 

@@ -1,67 +1,90 @@
-# Physics, explained visually
+# Physics.explained
 
-A visual-first physics education site with live, interactive simulations. Every equation gets a figure you can touch.
+A visual-first physics site, live at [physics.it.com](https://physics.it.com). Every topic is built around interactive figures, with a dictionary, physicist profiles, practice problems, playgrounds and an AI tutor that cites the site's own pages. An iOS and iPadOS app reads the same content.
 
-Classical mechanics is live. Quantum, relativity, thermodynamics, electromagnetism, and modern physics are on the way.
+## What is in it
 
-## What's inside
+| Area | What it is | Where |
+|---|---|---|
+| Topics | 183 pages in four branches: classical mechanics (35), electromagnetism (66), relativity (61), thermodynamics (21). Quantum and modern physics are planned | `app/[locale]/(topics)/` |
+| Dictionary | About 570 terms; 36 have full articles with figures, tables and sources | `app/[locale]/dictionary/`, `lib/content/term-articles/` |
+| Physicists | About 190 profiles | `app/[locale]/physicists/` |
+| Figures | About 500 interactive scenes | `components/physics/` |
+| Playgrounds | Orbital mechanics, black hole, spacecraft globe | `app/[locale]/play/`, `components/playgrounds/` |
+| Ask | AI tutor with streaming answers, plots and scene embeds | `app/[locale]/(app)/ask/`, `lib/ask/` |
+| Train | Step-by-step problems with answer checking and photo upload | `app/[locale]/train/`, `lib/problems/` |
+| Teaching exports | Handouts and presentation mode for teachers | `app/[locale]/teach/`, `handout/`, `present/` |
+| Accounts and billing | Google sign-in, free tier, Starter and Pro plans (Revolut on the web, Apple through RevenueCat in the app) | `lib/billing/`, `app/api/billing/` |
+| MCP endpoint | Read-only access to published content for AI clients | `app/api/mcp/`, `lib/mcp/` |
+| iOS app | Separate repository checked out at `ios/` and ignored here | `docs/ios/` |
 
-**7 interactive articles** across classical mechanics, each with embedded simulations:
-
-- The Simple Pendulum — isochronism, restoring force, SHM
-- Beyond Small Angles — nonlinear dynamics, phase portraits, separatrix
-- Oscillators Everywhere — damping, resonance, coupled oscillators
-- Kepler's Laws — elliptical orbits, equal areas, harmonic law
-- Universal Gravitation — inverse-square law, shell theorem, field lines
-- Energy in Orbit — vis-viva, Hohmann transfers, escape velocity
-- Tides and the Three-Body Problem — tidal forces, Lagrange points, Roche limit
-
-**36 glossary terms** — instruments, concepts, phenomena, units
-
-**17 physicist profiles** — from Archimedes to Feynman
-
-**20+ interactive visualizations** — pendulums, orbits, phase portraits, energy diagrams, wave chains, resonance curves, and more
+Languages: English and Hebrew (right-to-left). Hebrew covers part of the content; the rest falls back to English.
 
 ## Stack
 
-Next.js 15 &middot; React 19 &middot; TypeScript &middot; Tailwind v4 &middot; MDX &middot; KaTeX &middot; Motion &middot; JSXGraph &middot; Supabase
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind v4 · MDX · KaTeX · Motion · JSXGraph · three.js · next-intl · Supabase (Postgres, Auth, Storage) · Anthropic and OpenAI SDKs · Vitest
 
-**i18n**: English + Russian via `next-intl`
+## Getting started
 
-## Dev
+Requires Node (version in `.node-version`) and pnpm.
 
 ```bash
 pnpm install
-pnpm dev
+cp .env.example .env.local   # then fill in the values; each one is described in the file
+pnpm dev                     # http://localhost:3000
 ```
 
-Open http://localhost:3000.
+The site reads content from Supabase. To preview unpublished MDX without publishing, run `CONTENT_FROM_MDX=1 pnpm dev`.
 
-## Test
+## Commands
 
-```bash
-pnpm test          # single run
-pnpm test:watch    # watch mode
-```
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Development server |
+| `pnpm build`, `pnpm start` | Production build and server |
+| `pnpm test`, `pnpm test:watch` | Vitest (tests live under `tests/`) |
+| `npx tsc --noEmit` | Typecheck. There is no ESLint config, so `pnpm lint` does not run |
+| `pnpm content:publish` | Publish topic MDX to Supabase (`--only <branch>/<topic>` for one) |
+| `pnpm content:publish-problems` | Publish practice problems |
+| `pnpm content:publish-seeds` | Publish seed JSON from `content/seeds/` |
+| `pnpm content:publish-taxonomy` | Publish the branch, module and topic tree the iOS app reads |
+| `pnpm content:backfill-sameas` | Fill `sameAs` links for physicists |
+| `pnpm ask:sync-scenes` | Rebuild the scene catalog the tutor searches |
+| `pnpm ask:eval` | Run the tutor evaluation set |
+| `pnpm seo:check`, `pnpm seo:codemod`, `pnpm seo:indexnow` | Title uniqueness check, metadata codemod, IndexNow ping |
 
-## Deploy
-
-Self-hosted on Azure (`core-apps`): `next build` + `next start` under pm2 behind nginx. Deploys are manual: build the new commit in a `-next` directory on the server, then swap it in. Pages are built from the database, so a deploy is also needed after `pnpm content:publish`.
+The publish scripts read `.env`; with only `.env.local` present, prefix them with `DOTENV_CONFIG_PATH=.env.local`.
 
 ## Project structure
 
 ```
-app/[locale]/                  # i18n-aware pages
-  (topics)/classical-mechanics # article pages (MDX)
-  dictionary/                  # glossary index + entry pages
-  physicists/                  # physicist index + profile pages
-components/
-  physics/                     # interactive simulation components
-  sections/                    # landing page sections
-  layout/                      # nav, footer, theme toggle
-  math/                        # KaTeX equation rendering
-lib/
-  content/                     # data: glossary, physicists, branches
-  physics/                     # numerical solvers, physics utils
-messages/                      # i18n translation files (en, ru)
+app/
+  [locale]/            pages (topics, dictionary, physicists, play, train, ask, account, legal)
+  api/                 route handlers (ask, billing, problems, saved, account, mcp, business-os)
+  actions/             server actions (account, auth, contact, newsletter)
+  auth/callback/       OAuth code exchange
+components/            UI; physics/ holds the figures, playgrounds/ the playgrounds
+lib/                   server and shared logic (ask, billing, content, auth, physics, mcp, business-os)
+messages/              UI strings per locale
+content/seeds/         seed content published to Supabase
+scripts/               content, tutor, SEO and QA scripts
+supabase/migrations/   database schema, in order
+supabase/functions/    edge functions (billing-renew)
+tests/                 Vitest suites, mirroring lib/ and app/
+design/                original artwork (not served)
+docs/                  documentation, start at docs/README.md
+ios/                   the iOS app's own repository (ignored by this one)
 ```
+
+## Documentation
+
+Start at [`docs/README.md`](docs/README.md). The short list:
+
+- [`AGENTS.md`](AGENTS.md): rules and map for anyone, human or AI agent, changing the code
+- [`docs/architecture.md`](docs/architecture.md): how the pieces fit
+- [`docs/security.md`](docs/security.md): authentication, endpoints, secrets
+- [`docs/deploy.md`](docs/deploy.md): how a release reaches the server
+
+## Deploy
+
+Self-hosted on an Azure VM: `next build` and `next start` under pm2 behind nginx. Deploys are manual; see [`docs/deploy.md`](docs/deploy.md). Pages are built from the database, so publishing content also needs a rebuild.
