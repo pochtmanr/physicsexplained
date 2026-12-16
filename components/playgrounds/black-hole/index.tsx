@@ -370,11 +370,20 @@ export function BlackHolePlayground() {
       <SidePanel
         preset={state.preset}
         open={infoOpen}
-        guides={state.guides}
+        flags={{
+          lensing: state.lensing,
+          doppler: state.doppler,
+          redshift: state.redshift,
+          guides: state.guides,
+          skyGrid: state.skyGrid,
+        }}
+        dragMode={dragMode}
         followed={followed}
         live={live}
         onOpenChange={changeInfoOpen}
         onChangePreset={(next: PresetId) => update({ preset: next })}
+        onChangeFlags={update}
+        onChangeDragMode={setDragMode}
         onEarthView={() => {
           input.current.elevation = degToRad(90 - preset.inclinationDeg);
         }}
@@ -383,7 +392,6 @@ export function BlackHolePlayground() {
       <Controls
         state={state}
         isPlaying={isPlaying}
-        dragMode={dragMode}
         hasParticles={followed !== null}
         onTogglePlay={() => setIsPlaying((playing) => !playing)}
         onReset={() => {
@@ -393,7 +401,6 @@ export function BlackHolePlayground() {
           resetUrlState();
         }}
         onClear={clearParticles}
-        onChangeDragMode={setDragMode}
         onChange={update}
       />
     </div>

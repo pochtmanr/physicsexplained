@@ -168,3 +168,66 @@
   flex: none;
   color: var(--color-cyan);
 }
+
+/* Switches as full-width rows: label at the start, track at the end. */
+.switches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.switches > button {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.scaleLine {
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--color-fg-0);
+}
+
+.scaleLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-fg-1);
+}
+
+.scaleLegend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.scaleSwatch {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--swatch);
+}
+
+.scaleSwatch[data-kind="horizon"] {
+  background: transparent;
+  border: 1.5px solid var(--swatch);
+}
+
+.scaleSwatch[data-kind="orbit"] {
+  background: transparent;
+  border: 1.5px dashed var(--swatch);
+}
+
+.scaleName {
+  min-width: 0;
+  flex: 1;
+}
+
+.scaleValue {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-fg-2);
+}

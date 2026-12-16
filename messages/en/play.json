@@ -1,7 +1,7 @@
 {
   "betaBadge": "Beta",
   "indexTitle": "Playgrounds",
-  "indexSubtitle": "Drag, drop, share. Physics that fits in a tweet.",
+  "indexSubtitle": "Interactive simulations you can run, adjust and share.",
   "indexBetaNotice": "Playgrounds are in active development. Expect rough edges — feedback welcome.",
   "back": "Back",
   "share": {
@@ -258,6 +258,44 @@
     "hintTap": "Tap the disk to drop a particle",
     "pickPreset": "Black hole",
     "earthView": "View at {angle}°, as from Earth",
+    "dragHint": {
+      "turn": "Drag the scene to turn the view. Tap the disk to drop a particle on a circular orbit.",
+      "throw": "Drag from the disk to throw a particle. The dotted line shows the path it will take."
+    },
+    "effectsTitle": "Relativity effects",
+    "effectsHint": "Turn an effect off to see what it adds to the picture.",
+    "overlaysTitle": "Overlays",
+    "scale": {
+      "title": "Scale",
+      "horizon": "Event horizon",
+      "refs": {
+        "city": {
+          "name": "A large city",
+          "bigger": "Horizon diameter ≈ {ratio} × a large city",
+          "smaller": "A large city is ≈ {ratio} × wider than the horizon"
+        },
+        "earth": {
+          "name": "Earth",
+          "bigger": "Horizon diameter ≈ {ratio} × Earth",
+          "smaller": "Earth is ≈ {ratio} × wider than the horizon"
+        },
+        "sun": {
+          "name": "The Sun",
+          "bigger": "Horizon diameter ≈ {ratio} × the Sun",
+          "smaller": "The Sun is ≈ {ratio} × wider than the horizon"
+        },
+        "earthOrbit": {
+          "name": "Earth's orbit",
+          "bigger": "Horizon diameter ≈ {ratio} × Earth's orbit",
+          "smaller": "Earth's orbit is ≈ {ratio} × wider than the horizon"
+        },
+        "neptuneOrbit": {
+          "name": "Neptune's orbit",
+          "bigger": "Horizon diameter ≈ {ratio} × Neptune's orbit",
+          "smaller": "Neptune's orbit is ≈ {ratio} × wider than the horizon"
+        }
+      }
+    },
     "presets": {
       "sgr-a": {
         "name": "Sgr A*",

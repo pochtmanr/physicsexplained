@@ -4,19 +4,25 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowUpRight, Globe } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
 import { useTheme } from "@/lib/theme";
-import { PanelReadout, PanelSection, PanelSegmented } from "@/components/playgrounds/_panel";
+import { PanelReadout, PanelSection, PanelSegmented, PanelSwitch } from "@/components/playgrounds/_panel";
 import { PlaygroundSide } from "@/components/playgrounds/_panel/playground-side";
 import { HOLE_THEME, particleColor } from "./black-hole-scene";
+import type { DragMode } from "./controls";
 import { PotentialDiagram } from "./potential-diagram";
 import {
   AU_KM,
   PRESETS,
   PRESET_IDS,
+  compareHorizon,
+  horizonDiameterKm,
   iscoPeriodSeconds,
   schwarzschildRadiusKm,
   secondsPerUnit,
   type PresetId,
+  type ScaleRefId,
 } from "./presets";
+import { ScaleDiagram } from "./scale-diagram";
+import type { BlackHoleState } from "./schema";
 import styles from "./side-panel.module.css";
 
 /** The particle the panel follows: fixed when it is launched. */
@@ -35,14 +41,20 @@ export interface LiveRefs {
   marker: RefObject<SVGCircleElement | null>;
 }
 
+/** The switches the panel owns. */
+export type ViewFlags = Pick<BlackHoleState, "lensing" | "doppler" | "redshift" | "guides" | "skyGrid">;
+
 interface Props {
   preset: PresetId;
   open: boolean;
-  guides: boolean;
+  flags: ViewFlags;
+  dragMode: DragMode;
   followed: FollowedInfo | null;
   live: LiveRefs;
   onOpenChange: (open: boolean) => void;
   onChangePreset: (preset: PresetId) => void;
+  onChangeFlags: (next: Partial<ViewFlags>) => void;
+  onChangeDragMode: (mode: DragMode) => void;
   onEarthView: () => void;
 }
 
@@ -66,11 +78,14 @@ function useDuration() {
 export function SidePanel({
   preset: presetId,
   open,
-  guides,
+  flags,
+  dragMode,
   followed,
   live,
   onOpenChange,
   onChangePreset,
+  onChangeFlags,
+  onChangeDragMode,
   onEarthView,
 }: Props) {
   const t = useTranslations("play.black-hole");
@@ -82,12 +97,30 @@ export function SidePanel({
     [locale],
   );
   const nf = useMemo(() => new Intl.NumberFormat(locale, { maximumSignificantDigits: 3 }), [locale]);
+  const nf2 = useMemo(() => new Intl.NumberFormat(locale, { maximumSignificantDigits: 2 }), [locale]);
 
   const preset = PRESETS[presetId];
   const rsKm = schwarzschildRadiusKm(preset);
   const rsAu = rsKm / AU_KM;
   const palette = HOLE_THEME[theme];
   const followedColor = followed ? particleColor(followed.id, theme) : palette.grid;
+
+  const comparison = compareHorizon(horizonDiameterKm(preset));
+  const refColors: Record<ScaleRefId, string> = {
+    city: palette.red,
+    earth: palette.blue,
+    sun: palette.isco,
+    earthOrbit: palette.grid,
+    neptuneOrbit: palette.grid,
+  };
+  const refColor = refColors[comparison.ref.id];
+  const ratioText = nf2.format(comparison.ratio >= 1 ? comparison.ratio : 1 / comparison.ratio);
+  const scaleLine = t(
+    `scale.refs.${comparison.ref.id}.${comparison.ratio >= 1 ? "bigger" : "smaller"}`,
+    { ratio: ratioText },
+  );
+  const length = (km: number) =>
+    km >= AU_KM ? `${nf.format(km / AU_KM)} ${t("units.au")}` : `${compact.format(km)} ${t("units.km")}`;
 
   return (
     <PlaygroundSide
@@ -109,33 +142,55 @@ export function SidePanel({
         }))}
       />
 
-      <PanelSection>
-        <div className={styles.head}>
-          <p className={styles.kicker}>{t(`presets.${presetId}.kicker`)}</p>
-          <h3 className={styles.name}>{t(`presets.${presetId}.name`)}</h3>
-        </div>
-        <p className={styles.story}>{t(`presets.${presetId}.story`)}</p>
-        <PanelReadout
-          items={[
-            { label: t("facts.mass"), value: `${compact.format(preset.massSolar)} M☉` },
-            { label: t("facts.distance"), value: `${compact.format(preset.distanceLy)} ${t("units.ly")}` },
-            {
-              label: t("facts.horizon"),
-              value:
-                rsAu >= 0.01
-                  ? `${compact.format(rsKm)} ${t("units.km")} · ${nf.format(rsAu)} ${t("units.au")}`
-                  : `${nf.format(rsKm)} ${t("units.km")}`,
-              wide: true,
-            },
-            { label: t("facts.iscoPeriod"), value: duration(iscoPeriodSeconds(preset)) },
-            { label: t("facts.sceneUnit"), value: duration(secondsPerUnit(preset)) },
+      <PanelSection title={t("dragTo")}>
+        <PanelSegmented<DragMode>
+          label={t("dragTo")}
+          value={dragMode}
+          onChange={onChangeDragMode}
+          options={[
+            { value: "turn", label: t("dragTurn") },
+            { value: "throw", label: t("dragThrow") },
           ]}
         />
-        <p className={styles.caption}>{t(`presets.${presetId}.scale`)}</p>
-        <button type="button" className={styles.earthButton} onClick={onEarthView}>
-          <Globe size={14} aria-hidden="true" />
-          {t("earthView", { angle: nf.format(preset.inclinationDeg) })}
-        </button>
+        <p className={styles.caption}>{t(`dragHint.${dragMode}`)}</p>
+      </PanelSection>
+
+      <PanelSection title={t("effectsTitle")}>
+        <div className={styles.switches}>
+          <PanelSwitch label={t("lensing")} checked={flags.lensing} onChange={(lensing) => onChangeFlags({ lensing })} />
+          <PanelSwitch label={t("doppler")} checked={flags.doppler} onChange={(doppler) => onChangeFlags({ doppler })} />
+          <PanelSwitch
+            label={t("redshift")}
+            checked={flags.redshift}
+            onChange={(redshift) => onChangeFlags({ redshift })}
+          />
+        </div>
+        <p className={styles.caption}>{t("effectsHint")}</p>
+      </PanelSection>
+
+      <PanelSection title={t("overlaysTitle")}>
+        <div className={styles.switches}>
+          <PanelSwitch label={t("guides")} checked={flags.guides} onChange={(guides) => onChangeFlags({ guides })} />
+          <PanelSwitch label={t("skyGrid")} checked={flags.skyGrid} onChange={(skyGrid) => onChangeFlags({ skyGrid })} />
+        </div>
+        {flags.guides ? (
+          <ul className={styles.guides}>
+            {(
+              [
+                ["horizon", palette.horizon],
+                ["photonSphere", palette.photon],
+                ["isco", palette.isco],
+              ] as const
+            ).map(([key, color]) => (
+              <li key={key} style={{ "--swatch": color } as CSSProperties}>
+                <span className={styles.swatch} aria-hidden="true" />
+                <span>
+                  <span className={styles.legendTerm}>{t(`guide.${key}.term`)}</span> {t(`guide.${key}.text`)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </PanelSection>
 
       <PanelSection title={t("live.title")}>
@@ -175,6 +230,68 @@ export function SidePanel({
         )}
       </PanelSection>
 
+      <PanelSection>
+        <div className={styles.head}>
+          <p className={styles.kicker}>{t(`presets.${presetId}.kicker`)}</p>
+          <h3 className={styles.name}>{t(`presets.${presetId}.name`)}</h3>
+        </div>
+        <p className={styles.story}>{t(`presets.${presetId}.story`)}</p>
+        <PanelReadout
+          items={[
+            { label: t("facts.mass"), value: `${compact.format(preset.massSolar)} M☉` },
+            { label: t("facts.distance"), value: `${compact.format(preset.distanceLy)} ${t("units.ly")}` },
+            {
+              label: t("facts.horizon"),
+              value:
+                rsAu >= 0.01
+                  ? `${compact.format(rsKm)} ${t("units.km")} · ${nf.format(rsAu)} ${t("units.au")}`
+                  : `${nf.format(rsKm)} ${t("units.km")}`,
+              wide: true,
+            },
+            { label: t("facts.iscoPeriod"), value: duration(iscoPeriodSeconds(preset)) },
+            { label: t("facts.sceneUnit"), value: duration(secondsPerUnit(preset)) },
+          ]}
+        />
+        <button type="button" className={styles.earthButton} onClick={onEarthView}>
+          <Globe size={14} aria-hidden="true" />
+          {t("earthView", { angle: nf.format(preset.inclinationDeg) })}
+        </button>
+      </PanelSection>
+
+      <PanelSection title={t("scale.title")}>
+        <p className={styles.scaleLine}>{scaleLine}</p>
+        <div className={styles.diagram}>
+          <ScaleDiagram
+            comparison={comparison}
+            label={scaleLine}
+            colors={{
+              shadow: palette.shadow,
+              horizon: palette.horizon,
+              ref: refColor,
+              sun: palette.isco,
+              line: "var(--color-fg-3)",
+            }}
+          />
+        </div>
+        <ul className={styles.scaleLegend}>
+          <li style={{ "--swatch": palette.horizon } as CSSProperties}>
+            <span className={styles.scaleSwatch} data-kind="horizon" aria-hidden="true" />
+            <span className={styles.scaleName}>{t("scale.horizon")}</span>
+            <span className={styles.scaleValue} dir="ltr">
+              {length(comparison.horizonKm)}
+            </span>
+          </li>
+          <li style={{ "--swatch": refColor } as CSSProperties}>
+            <span className={styles.scaleSwatch} data-kind={comparison.ref.kind} aria-hidden="true" />
+            <span className={styles.scaleName}>{t(`scale.refs.${comparison.ref.id}.name`)}</span>
+            <span className={styles.scaleValue} dir="ltr">
+              {length(comparison.ref.diameterKm)}
+            </span>
+          </li>
+        </ul>
+        <p className={styles.caption}>{t(`presets.${presetId}.scale`)}</p>
+      </PanelSection>
+
       <PanelSection title={t("see.title")}>
         <ul className={styles.legend}>
           {(["shadow", "ring", "arc", "beaming", "stars"] as const).map((key) => (
@@ -183,24 +300,6 @@ export function SidePanel({
             </li>
           ))}
         </ul>
-        {guides ? (
-          <ul className={styles.guides}>
-            {(
-              [
-                ["horizon", palette.horizon],
-                ["photonSphere", palette.photon],
-                ["isco", palette.isco],
-              ] as const
-            ).map(([key, color]) => (
-              <li key={key} style={{ "--swatch": color } as CSSProperties}>
-                <span className={styles.swatch} aria-hidden="true" />
-                <span>
-                  <span className={styles.legendTerm}>{t(`guide.${key}.term`)}</span> {t(`guide.${key}.text`)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
       </PanelSection>
 
       <PanelSection title={t("readMore")}>
