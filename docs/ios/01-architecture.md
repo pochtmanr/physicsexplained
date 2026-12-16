@@ -1,6 +1,6 @@
 # Architecture — Physics.explained iOS
 
-The engineering constitution. Every prompt in `prompts/` assumes these rules; do not deviate without updating this document first. Siblings: `02-api-contracts.md` (wire contracts), `04-block-rendering-spec.md` (reader), `05-scene-porting-playbook.md` (scenes).
+The engineering constitution. Every iOS session assumes these rules; do not deviate without updating this document first. Siblings: `02-api-contracts.md` (wire contracts), `04-block-rendering-spec.md` (reader), `05-scene-porting-playbook.md` (scenes).
 
 ## 1. Repository layout
 

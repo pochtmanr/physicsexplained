@@ -5,8 +5,7 @@ current standard. It points to the detailed rules instead of repeating them:
 
 - figures: [`docs/figure-full-view.md`](figure-full-view.md) (checklist in §6)
   and `components/physics/_shared/README.md`
-- dictionary articles: [`docs/prompts/2026-12-14-dictionary-articles/PROMPT.md`](prompts/2026-12-14-dictionary-articles/PROMPT.md)
-  ("What each article contains", "Done when") and `tests/content/term-articles.test.ts`
+- dictionary articles: [`docs/dictionary-articles.md`](dictionary-articles.md) and `tests/content/term-articles.test.ts`
 
 Finished examples: `/electromagnetism/coulombs-law` (topic page),
 `/relativity/the-event-horizon` (topic page with a playground figure),

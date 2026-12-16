@@ -307,8 +307,8 @@ review.
    rejects a build number it has seen before, even from a deleted build.
 
 7. **Run the P8-3 / P8-4 / P8-5 prompts** if they haven't been executed — they own the AI
-   disclosure line, the report-a-message action, and the Settings tab. Check
-   `docs/ios/prompts/README.md` for what's done.
+   disclosure line, the report-a-message action, and the Settings tab. The prompt
+   files are in git history at commit `2d55a4f` (`docs/ios/prompts/`).
 
 8. **`PhysicsConfig.plist` is gitignored.** It exists on this Mac with correct production
    values. Any other machine (or CI) archives a non-launching app without it — `AppEnvironment.load()`

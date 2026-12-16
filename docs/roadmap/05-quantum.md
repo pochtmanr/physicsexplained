@@ -1430,7 +1430,7 @@ Hot-path priority for the first release: Module 1 complete, FIG.07 (double slit)
 - **Physics modules:** one pure-TS module per topic in `lib/physics/`. Examples: `lib/physics/blackbody.ts` (Planck formula + Rayleigh-Jeans + Wien), `lib/physics/schrodinger.ts` (Crank-Nicolson 1-D integrator), `lib/physics/hydrogen.ts` (radial/angular wavefunctions), `lib/physics/bell.ts` (CHSH evaluator). No React imports in these files; pure functions only.
 - **Wavefunction evolution:** use Crank-Nicolson scheme for time-dependent 1-D Schrödinger — unitarity preserved to machine precision. Pre-tested in `lib/physics/schrodinger.ts` and reusable across FIG.09, FIG.13, FIG.14.
 - **3-D orbital rendering:** marching-cubes isosurface of |ψ|² at a chosen probability density; or Monte Carlo point cloud. Reuse `components/physics/orbital-renderer.tsx` once built.
-- **Physicist adds:** manually edit `lib/content/physicists.ts` + `messages/en/physicists.json` (no MCP tool for this — documented gap in `docs/mcp-gaps.md`). All locales (en, he, ru) must stay in sync.
+- **Physicist adds:** manually edit `lib/content/physicists.ts` + `messages/en/physicists.json` (no MCP tool for this). All locales (en, he, ru) must stay in sync.
 - **Glossary adds:** direct edits to `lib/content/glossary.ts` + `messages/en/glossary.json` + `messages/he/glossary.json` + `messages/ru/glossary.json`. Four files; no MCP dependency.
 - **Topic status flip:** direct edit to `lib/content/branches.ts` — change `status: "live"` and `readingMinutes: N` on the relevant entry.
 - **Locale content:** copy English MDX, translate prose section-by-section, update `messages/<locale>/home.json` chrome, wire `<Locale>Content` into `page.tsx`. Target locale set: en, he, ru.

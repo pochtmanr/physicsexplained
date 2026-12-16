@@ -1,5 +1,6 @@
 // Block + Inline types for structured content.
-// See docs/superpowers/specs/2026-04-20-content-to-supabase-hybrid-design.md
+// Stored as JSON in content_entries (supabase/migrations/0002_content.sql);
+// the pipeline is described in docs/architecture.md.
 
 export type CalloutVariant = "intuition" | "math" | "warning" | "info" | "note";
 

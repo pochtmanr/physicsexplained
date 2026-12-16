@@ -14,7 +14,7 @@ in one `user_billing` row so a plan bought on either platform is honored on both
 > yourself.
 
 Related: `06-backend-changes.md` (Supabase/OAuth config), `08-risk-register.md`
-R7 (reframed by P10-4), `prompts/P10-1..P10-4`.
+R7 (reframed by P10-4). The P10 prompts are in git history at `2d55a4f`.
 
 ---
 

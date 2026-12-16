@@ -1,8 +1,7 @@
 # 12 — Release plan: 1.1 (adaptive), 1.2 (Train), 1.3 (guides)
 
 Written 2026-12-15 by the P11-0 planning session. Input:
-[`11-web-parity-audit.md`](11-web-parity-audit.md). Prompts:
-`prompts/P11-*.md`, `prompts/P12-B1-*.md`, `prompts/P13-B1-*.md`.
+[`11-web-parity-audit.md`](11-web-parity-audit.md). The session names below (P11-1, P11-B1, …) are kept as labels; the per-session prompt files were removed from the repo in December 2026; they are in git history at commit `2d55a4f` under `docs/ios/prompts/`.
 
 ---
 

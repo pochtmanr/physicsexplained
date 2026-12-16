@@ -6,8 +6,8 @@ the 60 web commits from 2026-07-22 to 2026-12-15.
 
 Purpose: give the agent that plans the next iOS release a single, accurate
 picture of where the app stands, what the website now does that the app does
-not, what blocks each gap, and a ranked list of ideas. Planning prompt:
-[`prompts/P11-0-planning.md`](prompts/P11-0-planning.md).
+not, what blocks each gap, and a ranked list of ideas. The plan that came out of it is
+[`12-release-plan-1.1.md`](12-release-plan-1.1.md).
 
 ---
 
@@ -41,8 +41,8 @@ not, what blocks each gap, and a ranked list of ideas. Planning prompt:
   and `CLAUDE.md`; refreshed the README docs table.
 - The local branch `feat/ios-p8-ipad` is merged into `main` but differs from
   `origin/feat/ios-p8-ipad`. Left in place; delete both once confirmed.
-- Old prompts in `docs/ios/prompts/` name `/Users/roman/Developer/physics`.
-  The checkout is now `/Volumes/RomanSSD/physics`.
+- Older documents name `/Users/roman/Developer/physics`. The checkout is now
+  `/Volumes/RomanSSD/physics`.
 
 ### 1.3 Known divergence already handled
 

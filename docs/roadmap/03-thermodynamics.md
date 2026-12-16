@@ -1231,7 +1231,7 @@ Priority for a working MVP: passes 1 + 2 ship 11 topics that already tell a comp
   - `lib/physics/distributions.ts` — PDFs for Gaussian, Maxwell-Boltzmann, Bose-Einstein, Fermi-Dirac. One file covers 6+ scenes.
   - `lib/physics/pv-plot.ts` — PV-diagram canvas helpers (axes, isotherms, adiabats, cycle areas). Reused by FIG.06, FIG.07, FIG.08, FIG.22.
   - `lib/physics/lattice.ts` — 2D lattice + neighbour-list helper for Ising and BEC scenes.
-- **Physicist adds:** manually edit `lib/content/physicists.ts` + `messages/en/physicists.json` (no MCP tool for this yet — documented gap in `docs/mcp-gaps.md`). Thermo adds ~30 new physicists across the branch; batch them in 3-5 commits rather than one per topic.
+- **Physicist adds:** manually edit `lib/content/physicists.ts` + `messages/en/physicists.json` (no MCP tool for this). Thermo adds ~30 new physicists across the branch; batch them in 3-5 commits rather than one per topic.
 - **Glossary adds:** direct edits to `lib/content/glossary.ts` + `messages/en/glossary.json` + `messages/he/glossary.json` + `messages/ru/glossary.json` (four files; no MCP dependency required). Cross-reference aggressively — entropy, temperature, and heat thread through nearly every topic.
 - **Topic status flip:** direct edit to `lib/content/branches.ts` — change `status` and `readingMinutes` on the relevant entry. Thermo entries live in the `thermodynamics` branch block; keep them in FIG order.
 - **Hebrew and Russian content:** copy the English MDX, translate prose section-by-section, update `messages/{he,ru}/home.json` chrome, wire `HeContent` / `RuContent` into `page.tsx`. Each locale is its own pass per topic.

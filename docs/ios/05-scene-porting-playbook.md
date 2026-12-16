@@ -799,8 +799,8 @@ public enum SceneRegistry {
 
 ### 9.3 Wave manifests
 
-Each wave prompt carries a manifest — one JSON array checked into
-`docs/ios/prompts/scene-waves/`:
+Each wave carries a manifest, one JSON array (the wave files themselves were
+removed from the repo; see git history at `2d55a4f`):
 
 ```json
 [

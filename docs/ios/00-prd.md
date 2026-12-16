@@ -1,6 +1,6 @@
 # PRD — Physics.explained for iOS & iPadOS (MVP)
 
-Status: approved 2026-07-02. Executor: Claude Code + Opus 4.8 (prompts P0-\*/P1-\* run by Fable). Sibling docs: `01-architecture.md` (how it's built), `02-api-contracts.md` (what it talks to), `03-design-system.md` (how it looks), `07-implementation-phases.md` (in what order).
+Status: approved 2026-07-02. Executor: Claude Code + Opus 4.8 (prompts P0-\*/P1-\* run by Fable). Sibling docs: `01-architecture.md` (how it's built), `02-api-contracts.md` (what it talks to), `03-design-system.md` (how it looks).
 
 ## 1. Vision
 

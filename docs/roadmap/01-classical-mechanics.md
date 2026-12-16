@@ -968,7 +968,7 @@ Each module ships one topic at a time. No branching drama.
 
 - **Scene skeleton:** copy from `damped-pendulum-scene.tsx` or `kinematics-graph-scene.tsx`. All use `useAnimationFrame`, `useThemeColors`, canvas + ResizeObserver, cyan (`#5BE9FF`) as the accent, JetBrains Mono for HUD.
 - **Physics functions:** pure modules in `lib/physics/*.ts`. One module per topic (`lib/physics/energy.ts`, `lib/physics/momentum.ts`, `lib/physics/angular.ts`, `lib/physics/symmetry.ts`, `lib/physics/rotation.ts`, `lib/physics/waves.ts`, `lib/physics/fluids.ts`, `lib/physics/lagrangian.ts`, etc.).
-- **Physicist adds:** manually edit `lib/content/physicists.ts` + `messages/<locale>/physicists.json`. No MCP tool for this (see `docs/mcp-gaps.md`).
+- **Physicist adds:** manually edit `lib/content/physicists.ts` + `messages/<locale>/physicists.json`. No MCP tool for this.
 - **Glossary adds:** direct edits to `lib/content/glossary.ts` + `messages/en/glossary.json` + `messages/he/glossary.json`.
 - **Topic status flip:** direct edit to `lib/content/branches.ts` — change `status: "live"` and set a real `readingMinutes`.
 - **Hebrew content:** copy the English MDX, translate prose section-by-section, update `messages/he/home.json` chrome, wire `HeContent` into `page.tsx`.

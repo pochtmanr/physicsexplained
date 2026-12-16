@@ -2,7 +2,7 @@
 
 Visual identity spec for the iOS/iPadOS app (iOS 26+, Liquid Glass). Implemented as the `PXDesign` SPM target. Every value below was transcribed from production source on 2026-07-02:
 
-- `/Users/roman/Developer/physics/app/globals.css` — **canonical token source** (the handoff file `design_handoff_color_tokens/colors_and_type.css` has drifted; where they disagree, `globals.css` wins — see "Known drift" at the end)
+- `/Users/roman/Developer/physics/app/globals.css` — **canonical token source** (the old handoff file `design_handoff_color_tokens/colors_and_type.css`, since removed from the repo, had drifted; where they disagree, `globals.css` wins — see "Known drift" at the end)
 - `/Users/roman/Developer/physics/components/layout/scene-card.tsx` + `corner-frame.module.css`
 - `/Users/roman/Developer/physics/components/layout/callout.tsx`, `components/math/equation-block.tsx`
 - `/Users/roman/Developer/physics/lib/hooks/use-theme-colors.ts` (scene palette contract)
@@ -237,7 +237,7 @@ A debug-only screen enumerating: full color swatch grid (both schemes side by si
 
 ## Known drift: handoff CSS vs production
 
-`design_handoff_color_tokens/colors_and_type.css` (dated mirror) disagrees with `app/globals.css` (production):
+The removed handoff file `design_handoff_color_tokens/colors_and_type.css` (dated mirror) disagreed with `app/globals.css` (production):
 
 | Token | Handoff | Production (use this) |
 |---|---|---|

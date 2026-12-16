@@ -1,6 +1,6 @@
 # 06 — Backend Changes (P0, web repo)
 
-Changes to the Next.js/Supabase backend that the iOS app depends on. All are ADDITIVE — no existing web behavior may change. Implemented in phase P0 (see `07-implementation-phases.md`); the client-side contracts they create are documented in `02-api-contracts.md` §4 (taxonomy) and §7 (bearer auth).
+Changes to the Next.js/Supabase backend that the iOS app depends on. All are ADDITIVE — no existing web behavior may change. Implemented in phase P0; the client-side contracts they create are documented in `02-api-contracts.md` §4 (taxonomy) and §7 (bearer auth).
 
 Repo root: `/Users/roman/Developer/physics`. Migration style follows the house conventions visible in `supabase/migrations/0010_problems_and_equations.sql` and `0012_scene_catalog_v2.sql` (`create table if not exists`, enable RLS, `drop policy if exists` + `create policy`, section banners).
 
