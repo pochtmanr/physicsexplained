@@ -26,33 +26,33 @@
     "items": {
       "classical-mechanics": {
         "title": "CLASSICAL MECHANICS",
-        "subtitle": "The physics of cannonballs, planets, and pendulums.",
-        "description": "Newton's legacy: forces, motion, and the machinery of the everyday world. Pendulums that keep perfect time, planets that sweep out equal areas, cannonballs that trace parabolas. The math is three hundred years old and still runs the world you live in."
+        "subtitle": "Classical mechanics is the study of how bodies move under forces, from projectiles and pendulums to planetary orbits, as described by Newton's laws.",
+        "description": "The branch starts with motion in a straight line and Newton's three laws, then covers conservation laws, rotation, oscillations, waves, orbits and fluids. It ends with the Lagrangian and Hamiltonian formulations, which restate mechanics in terms of energy and lead into modern physics."
       },
       "electromagnetism": {
         "title": "ELECTROMAGNETISM",
-        "subtitle": "Light, charge, and the field that holds the world together.",
-        "description": "Maxwell's four equations — the most important four lines in physics — unify electricity, magnetism, and light into a single field theory. Every radio, screen, wire, and star depends on them."
+        "subtitle": "Electromagnetism is the study of electric charges and currents and the electric and magnetic fields they produce, unified by Maxwell's equations, which also describe light.",
+        "description": "The branch begins with static charges and steady currents, then moves on to induction, circuits and Maxwell's equations. From there it covers electromagnetic waves, optics and radiation, and closes with the link between electromagnetism and special relativity."
       },
       "thermodynamics": {
         "title": "THERMODYNAMICS",
-        "subtitle": "Heat, entropy, and why time moves forward.",
-        "description": "Energy flows one way. Entropy only grows. Out of these two facts come steam engines, refrigerators, the arrow of time, and the heat death of the universe. Thermodynamics is the part of physics that feels most like philosophy."
+        "subtitle": "Thermodynamics is the study of heat, work, temperature and energy, and of the laws that govern how energy flows and why some processes run only one way.",
+        "description": "The branch covers temperature and heat, the first and second laws, and entropy. It then explains these laws from the motion of atoms and molecules through kinetic theory and statistical mechanics, and ends with phase transitions and applications such as engines, refrigerators and very low temperatures."
       },
       "relativity": {
         "title": "RELATIVITY",
-        "subtitle": "The weirdness that hides at the edges of speed.",
-        "description": "Space bends. Time stretches. Mass and energy are the same thing. Einstein's special and general relativity rewrote geometry itself — and predicted everything from GPS corrections to black holes."
+        "subtitle": "Relativity is Einstein's theory of space, time and gravity: special relativity describes motion near the speed of light, and general relativity describes gravity as the curvature of spacetime.",
+        "description": "The branch starts with special relativity: why the speed of light is the same for every observer, and what follows for time, length, mass and energy. It then builds general relativity step by step, through the equivalence principle and curved spacetime, and applies it to black holes, gravitational waves and cosmology."
       },
       "quantum": {
         "title": "QUANTUM MECHANICS",
-        "subtitle": "The rules the universe actually runs on.",
-        "description": "At small enough scales, the world stops behaving like a world. Particles are waves, measurements disturb reality, and probabilities replace certainties. Every transistor, laser, and MRI machine runs on quantum mechanics."
+        "subtitle": "Quantum mechanics is the theory of matter and light at the scale of atoms and below, where energy comes in discrete amounts and outcomes are given by probabilities.",
+        "description": "Quantum mechanics replaces definite trajectories with wave functions, whose evolution is set by the Schrödinger equation. It explains the structure of atoms, chemical bonds and the behaviour of electrons in solids. Technologies such as transistors, lasers and MRI scanners rely on it."
       },
       "modern-physics": {
         "title": "MODERN PHYSICS",
-        "subtitle": "From the nucleus to the Standard Model and beyond.",
-        "description": "Where quantum mechanics meets relativity, and where physics meets its open frontier. Particle physics, nuclear physics, cosmology, and the questions we still can't answer about what the universe is made of."
+        "subtitle": "Modern physics covers the fields developed since the early twentieth century, chiefly nuclear and particle physics, which build on quantum mechanics and relativity.",
+        "description": "The branch will cover the atomic nucleus, radioactivity, and the elementary particles and forces described by the Standard Model. It will also treat open questions, such as the nature of dark matter and how gravity can be reconciled with quantum theory."
       }
     },
     "title": "Branches of physics"
@@ -97,22 +97,22 @@
       "motion-in-a-straight-line": {
         "title": "MOTION IN A STRAIGHT LINE",
         "subtitle": "Position, velocity, acceleration — the three questions that gave physics its language.",
-        "eyebrow": "FIG.01 · KINEMATICS & NEWTON"
+        "eyebrow": "FIG.01 · MOTION AND NEWTON'S LAWS"
       },
       "vectors-and-projectile-motion": {
         "title": "VECTORS AND PROJECTILE MOTION",
         "subtitle": "How Galileo split one hard problem into two easy ones — and why a cannonball traces a parabola.",
-        "eyebrow": "FIG.02 · KINEMATICS & NEWTON"
+        "eyebrow": "FIG.02 · MOTION AND NEWTON'S LAWS"
       },
       "newtons-three-laws": {
         "title": "NEWTON'S THREE LAWS",
         "subtitle": "The three sentences that still run the world.",
-        "eyebrow": "FIG.03 · KINEMATICS & NEWTON"
+        "eyebrow": "FIG.03 · MOTION AND NEWTON'S LAWS"
       },
       "friction-and-drag": {
         "title": "FRICTION AND DRAG",
         "subtitle": "The forces that quietly take the energy away — and, in doing so, run half of everyday physics.",
-        "eyebrow": "FIG.04 · KINEMATICS & NEWTON"
+        "eyebrow": "FIG.04 · MOTION AND NEWTON'S LAWS"
       },
       "energy-and-work": {
         "title": "ENERGY AND WORK",
@@ -137,22 +137,22 @@
       "torque-and-rotational-dynamics": {
         "title": "TORQUE AND ROTATIONAL DYNAMICS",
         "subtitle": "Forces that turn instead of push.",
-        "eyebrow": "FIG.09 · ROTATION & RIGID BODIES"
+        "eyebrow": "FIG.09 · ROTATION AND RIGID BODIES"
       },
       "moment-of-inertia": {
         "title": "MOMENT OF INERTIA",
         "subtitle": "Why a hollow sphere rolls slower than a solid one.",
-        "eyebrow": "FIG.10 · ROTATION & RIGID BODIES"
+        "eyebrow": "FIG.10 · ROTATION AND RIGID BODIES"
       },
       "gyroscopes-and-precession": {
         "title": "GYROSCOPES AND PRECESSION",
         "subtitle": "Why a top doesn't fall.",
-        "eyebrow": "FIG.11 · ROTATION & RIGID BODIES"
+        "eyebrow": "FIG.11 · ROTATION AND RIGID BODIES"
       },
       "the-wobbling-earth": {
         "title": "THE WOBBLING EARTH",
         "subtitle": "Precession, nutation, and the long memory of the planet.",
-        "eyebrow": "FIG.12 · ROTATION & RIGID BODIES"
+        "eyebrow": "FIG.12 · ROTATION AND RIGID BODIES"
       },
       "the-wave-equation": {
         "title": "THE WAVE EQUATION",
@@ -197,22 +197,22 @@
       "the-principle-of-least-action": {
         "title": "THE PRINCIPLE OF LEAST ACTION",
         "subtitle": "Nature picks the laziest path.",
-        "eyebrow": "FIG.28 · LAGRANGIAN & HAMILTONIAN"
+        "eyebrow": "FIG.28 · LAGRANGIAN AND HAMILTONIAN MECHANICS"
       },
       "the-lagrangian": {
         "title": "THE LAGRANGIAN",
         "subtitle": "Mechanics rewritten as energy minus energy.",
-        "eyebrow": "FIG.29 · LAGRANGIAN & HAMILTONIAN"
+        "eyebrow": "FIG.29 · LAGRANGIAN AND HAMILTONIAN MECHANICS"
       },
       "the-hamiltonian": {
         "title": "THE HAMILTONIAN",
         "subtitle": "Position and momentum, two halves of the same thing.",
-        "eyebrow": "FIG.30 · LAGRANGIAN & HAMILTONIAN"
+        "eyebrow": "FIG.30 · LAGRANGIAN AND HAMILTONIAN MECHANICS"
       },
       "phase-space": {
         "title": "PHASE SPACE",
         "subtitle": "The space where every possible motion lives.",
-        "eyebrow": "FIG.31 · LAGRANGIAN & HAMILTONIAN"
+        "eyebrow": "FIG.31 · LAGRANGIAN AND HAMILTONIAN MECHANICS"
       }
     },
     "meta": {
@@ -224,14 +224,14 @@
       "moduleHeading": "MODULE {index} · {title}"
     },
     "modules": {
-      "kinematics-newton": "KINEMATICS & NEWTON",
+      "kinematics-newton": "MOTION AND NEWTON'S LAWS",
       "conservation-laws": "CONSERVATION LAWS",
-      "rotation-rigid-bodies": "ROTATION & RIGID BODIES",
+      "rotation-rigid-bodies": "ROTATION AND RIGID BODIES",
       "oscillations": "OSCILLATIONS",
       "waves": "WAVES",
       "orbital-mechanics": "ORBITAL MECHANICS",
       "fluids": "FLUIDS",
-      "lagrangian-hamiltonian": "LAGRANGIAN & HAMILTONIAN"
+      "lagrangian-hamiltonian": "LAGRANGIAN AND HAMILTONIAN MECHANICS"
     }
   },
   "emailSignup": {

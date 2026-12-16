@@ -3,14 +3,14 @@ import { PHYSICISTS } from "./physicists";
 import type { Branch, Module, Topic, TopicRef } from "./types";
 
 const CLASSICAL_MECHANICS_MODULES: readonly Module[] = [
-  { slug: "kinematics-newton", title: "Kinematics & Newton", index: 1 },
+  { slug: "kinematics-newton", title: "Motion and Newton's Laws", index: 1 },
   { slug: "conservation-laws", title: "Conservation Laws", index: 2 },
-  { slug: "rotation-rigid-bodies", title: "Rotation & Rigid Bodies", index: 3 },
+  { slug: "rotation-rigid-bodies", title: "Rotation and Rigid Bodies", index: 3 },
   { slug: "oscillations", title: "Oscillations", index: 4 },
   { slug: "waves", title: "Waves", index: 5 },
   { slug: "orbital-mechanics", title: "Orbital Mechanics", index: 6 },
   { slug: "fluids", title: "Fluids", index: 7 },
-  { slug: "lagrangian-hamiltonian", title: "Lagrangian & Hamiltonian", index: 8 },
+  { slug: "lagrangian-hamiltonian", title: "Lagrangian and Hamiltonian Mechanics", index: 8 },
 ];
 
 const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
@@ -83,7 +83,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "motion-in-a-straight-line",
           title: "MOTION IN A STRAIGHT LINE",
-          eyebrow: "FIG.01 · KINEMATICS & NEWTON",
+          eyebrow: "FIG.01 · MOTION AND NEWTON'S LAWS",
           subtitle: "Position, velocity, acceleration — the three questions that gave physics its language.",
           readingMinutes: 10,
           status: "live",
@@ -92,7 +92,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "vectors-and-projectile-motion",
           title: "VECTORS AND PROJECTILE MOTION",
-          eyebrow: "FIG.02 · KINEMATICS & NEWTON",
+          eyebrow: "FIG.02 · MOTION AND NEWTON'S LAWS",
           subtitle: "How Galileo split one hard problem into two easy ones — and why a cannonball traces a parabola.",
           readingMinutes: 10,
           status: "live",
@@ -101,7 +101,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "newtons-three-laws",
           title: "NEWTON'S THREE LAWS",
-          eyebrow: "FIG.03 · KINEMATICS & NEWTON",
+          eyebrow: "FIG.03 · MOTION AND NEWTON'S LAWS",
           subtitle: "The three sentences that still run the world.",
           readingMinutes: 11,
           status: "live",
@@ -110,7 +110,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "friction-and-drag",
           title: "FRICTION AND DRAG",
-          eyebrow: "FIG.05 · KINEMATICS & NEWTON",
+          eyebrow: "FIG.05 · MOTION AND NEWTON'S LAWS",
           subtitle: "The forces that quietly take the energy away — and, in doing so, run half of everyday physics.",
           readingMinutes: 12,
           status: "live",
@@ -155,7 +155,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "torque-and-rotational-dynamics",
           title: "TORQUE AND ROTATIONAL DYNAMICS",
-          eyebrow: "FIG.11 · ROTATION & RIGID BODIES",
+          eyebrow: "FIG.11 · ROTATION AND RIGID BODIES",
           subtitle: "Forces that turn instead of push — and the geometry that decides how much.",
           readingMinutes: 12,
           status: "live",
@@ -164,7 +164,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "moment-of-inertia",
           title: "MOMENT OF INERTIA",
-          eyebrow: "FIG.12 · ROTATION & RIGID BODIES",
+          eyebrow: "FIG.12 · ROTATION AND RIGID BODIES",
           subtitle: "What mass becomes when you spin it.",
           readingMinutes: 13,
           status: "live",
@@ -173,7 +173,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "gyroscopes-and-precession",
           title: "GYROSCOPES AND PRECESSION",
-          eyebrow: "FIG.14 · ROTATION & RIGID BODIES",
+          eyebrow: "FIG.14 · ROTATION AND RIGID BODIES",
           subtitle: "Why a spinning top refuses to fall.",
           readingMinutes: 14,
           status: "live",
@@ -182,7 +182,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "the-wobbling-earth",
           title: "THE WOBBLING EARTH",
-          eyebrow: "FIG.15 · ROTATION & RIGID BODIES",
+          eyebrow: "FIG.15 · ROTATION AND RIGID BODIES",
           subtitle: "Precession, nutation, and the long memory of the planet.",
           readingMinutes: 14,
           status: "live",
@@ -263,7 +263,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "the-principle-of-least-action",
           title: "THE PRINCIPLE OF LEAST ACTION",
-          eyebrow: "FIG.32 · LAGRANGIAN & HAMILTONIAN",
+          eyebrow: "FIG.32 · LAGRANGIAN AND HAMILTONIAN MECHANICS",
           subtitle: "Nature picks the laziest path.",
           readingMinutes: 11,
           status: "live",
@@ -272,7 +272,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "the-lagrangian",
           title: "THE LAGRANGIAN",
-          eyebrow: "FIG.33 · LAGRANGIAN & HAMILTONIAN",
+          eyebrow: "FIG.33 · LAGRANGIAN AND HAMILTONIAN MECHANICS",
           subtitle: "Mechanics rewritten as energy minus energy.",
           readingMinutes: 12,
           status: "live",
@@ -281,7 +281,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "the-hamiltonian",
           title: "THE HAMILTONIAN",
-          eyebrow: "FIG.34 · LAGRANGIAN & HAMILTONIAN",
+          eyebrow: "FIG.34 · LAGRANGIAN AND HAMILTONIAN MECHANICS",
           subtitle: "Position and momentum, two halves of the same thing.",
           readingMinutes: 12,
           status: "live",
@@ -290,7 +290,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
     {
           slug: "phase-space",
           title: "PHASE SPACE",
-          eyebrow: "FIG.35 · LAGRANGIAN & HAMILTONIAN",
+          eyebrow: "FIG.35 · LAGRANGIAN AND HAMILTONIAN MECHANICS",
           subtitle: "The space where every possible motion lives.",
           readingMinutes: 13,
           status: "live",
@@ -299,7 +299,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
   {
     slug: "circular-motion",
     title: "CIRCULAR MOTION",
-    eyebrow: "FIG.04 · KINEMATICS & NEWTON",
+    eyebrow: "FIG.04 · MOTION AND NEWTON'S LAWS",
     subtitle: "Why the string always pulls inward — and why the Moon never stops falling.",
     readingMinutes: 11,
     status: "live",
@@ -308,7 +308,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
   {
     slug: "non-inertial-frames",
     title: "NON-INERTIAL REFERENCE FRAMES",
-    eyebrow: "FIG.06 · KINEMATICS & NEWTON",
+    eyebrow: "FIG.06 · MOTION AND NEWTON'S LAWS",
     subtitle: "Why a carousel feels like a force — and why the wind turns right in the northern hemisphere.",
     readingMinutes: 13,
     status: "live",
@@ -317,7 +317,7 @@ const CLASSICAL_MECHANICS_TOPICS: readonly Topic[] = [
   {
     slug: "rolling-motion",
     title: "ROLLING MOTION",
-    eyebrow: "FIG.13 · ROTATION & RIGID BODIES",
+    eyebrow: "FIG.13 · ROTATION AND RIGID BODIES",
     subtitle: "What a wheel does that a puck can't — and why a hollow cylinder loses every race.",
     readingMinutes: 12,
     status: "live",
@@ -339,13 +339,13 @@ const ELECTROMAGNETISM_MODULES: readonly Module[] = [
   { slug: "fields-in-matter", title: "Electric Fields in Matter", index: 2 },
   { slug: "magnetostatics", title: "Magnetostatics", index: 3 },
   { slug: "magnetism-in-matter", title: "Magnetic Fields in Matter", index: 4 },
-  { slug: "induction", title: "Electrodynamics & Induction", index: 5 },
+  { slug: "induction", title: "Electrodynamics and Induction", index: 5 },
   { slug: "circuits", title: "Circuits", index: 6 },
   { slug: "maxwell", title: "Maxwell's Equations", index: 7 },
-  { slug: "em-waves-vacuum", title: "EM Waves in Vacuum", index: 8 },
-  { slug: "waves-in-matter-optics", title: "Waves in Matter & Optics", index: 9 },
+  { slug: "em-waves-vacuum", title: "Electromagnetic Waves in Vacuum", index: 8 },
+  { slug: "waves-in-matter-optics", title: "Waves in Matter and Optics", index: 9 },
   { slug: "radiation", title: "Radiation", index: 10 },
-  { slug: "em-relativity", title: "EM & Relativity", index: 11 },
+  { slug: "em-relativity", title: "Electromagnetism and Relativity", index: 11 },
   { slug: "foundations", title: "Foundations", index: 12 },
 ];
 
@@ -533,7 +533,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "faradays-law",
     title: "FARADAY'S LAW OF INDUCTION",
-    eyebrow: "FIG.21 · ELECTRODYNAMICS & INDUCTION",
+    eyebrow: "FIG.21 · ELECTRODYNAMICS AND INDUCTION",
     subtitle: "A changing magnetic field brings an electric field with it.",
     readingMinutes: 12,
     status: "live",
@@ -542,7 +542,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "lenz-law-and-motional-emf",
     title: "LENZ'S LAW AND MOTIONAL EMF",
-    eyebrow: "FIG.22 · ELECTRODYNAMICS & INDUCTION",
+    eyebrow: "FIG.22 · ELECTRODYNAMICS AND INDUCTION",
     subtitle: "Nature pushes back against the change that caused it.",
     readingMinutes: 11,
     status: "live",
@@ -551,7 +551,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "self-and-mutual-inductance",
     title: "SELF AND MUTUAL INDUCTANCE",
-    eyebrow: "FIG.23 · ELECTRODYNAMICS & INDUCTION",
+    eyebrow: "FIG.23 · ELECTRODYNAMICS AND INDUCTION",
     subtitle: "Why a coil resists its own changing current.",
     readingMinutes: 12,
     status: "live",
@@ -560,7 +560,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "energy-in-magnetic-fields",
     title: "ENERGY IN MAGNETIC FIELDS",
-    eyebrow: "FIG.24 · ELECTRODYNAMICS & INDUCTION",
+    eyebrow: "FIG.24 · ELECTRODYNAMICS AND INDUCTION",
     subtitle: "Where the energy goes when the current ramps up.",
     readingMinutes: 11,
     status: "live",
@@ -569,7 +569,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "eddy-currents",
     title: "EDDY CURRENTS AND MAGNETIC BRAKING",
-    eyebrow: "FIG.25 · ELECTRODYNAMICS & INDUCTION",
+    eyebrow: "FIG.25 · ELECTRODYNAMICS AND INDUCTION",
     subtitle: "The invisible circuits that stop a falling magnet.",
     readingMinutes: 11,
     status: "live",
@@ -686,7 +686,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "deriving-the-em-wave-equation",
     title: "DERIVING THE EM WAVE EQUATION",
-    eyebrow: "FIG.38 · EM WAVES IN VACUUM",
+    eyebrow: "FIG.38 · ELECTROMAGNETIC WAVES IN VACUUM",
     subtitle: "Four equations, two fields, and light falling out the other side.",
     readingMinutes: 11,
     status: "live",
@@ -695,7 +695,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "plane-waves-and-polarization",
     title: "PLANE WAVES AND POLARIZATION",
-    eyebrow: "FIG.39 · EM WAVES IN VACUUM",
+    eyebrow: "FIG.39 · ELECTROMAGNETIC WAVES IN VACUUM",
     subtitle: "The shape of a ray of light, written in two transverse fields.",
     readingMinutes: 12,
     status: "live",
@@ -704,7 +704,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "radiation-pressure",
     title: "ENERGY, MOMENTUM, AND RADIATION PRESSURE",
-    eyebrow: "FIG.40 · EM WAVES IN VACUUM",
+    eyebrow: "FIG.40 · ELECTROMAGNETIC WAVES IN VACUUM",
     subtitle: "Light pushes. Measurably.",
     readingMinutes: 11,
     status: "live",
@@ -713,7 +713,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "the-electromagnetic-spectrum",
     title: "THE ELECTROMAGNETIC SPECTRUM",
-    eyebrow: "FIG.41 · EM WAVES IN VACUUM",
+    eyebrow: "FIG.41 · ELECTROMAGNETIC WAVES IN VACUUM",
     subtitle: "One equation, every wavelength from radio to gamma.",
     readingMinutes: 10,
     status: "live",
@@ -722,7 +722,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "index-of-refraction",
     title: "INDEX OF REFRACTION",
-    eyebrow: "FIG.42 · WAVES IN MATTER & OPTICS",
+    eyebrow: "FIG.42 · WAVES IN MATTER AND OPTICS",
     subtitle: "What slows light down when it has somewhere to be.",
     readingMinutes: 11,
     status: "live",
@@ -731,7 +731,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "skin-depth-in-conductors",
     title: "SKIN DEPTH IN CONDUCTORS",
-    eyebrow: "FIG.43 · WAVES IN MATTER & OPTICS",
+    eyebrow: "FIG.43 · WAVES IN MATTER AND OPTICS",
     subtitle: "How deep a radio wave can actually get into a metal.",
     readingMinutes: 11,
     status: "live",
@@ -740,7 +740,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "fresnel-equations",
     title: "THE FRESNEL EQUATIONS",
-    eyebrow: "FIG.44 · WAVES IN MATTER & OPTICS",
+    eyebrow: "FIG.44 · WAVES IN MATTER AND OPTICS",
     subtitle: "What reflects, what goes through, and at what angle.",
     readingMinutes: 13,
     status: "live",
@@ -749,7 +749,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "total-internal-reflection",
     title: "TOTAL INTERNAL REFLECTION",
-    eyebrow: "FIG.45 · WAVES IN MATTER & OPTICS",
+    eyebrow: "FIG.45 · WAVES IN MATTER AND OPTICS",
     subtitle: "The mirror made of an angle.",
     readingMinutes: 11,
     status: "live",
@@ -758,7 +758,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "optical-dispersion",
     title: "OPTICAL DISPERSION",
-    eyebrow: "FIG.46 · WAVES IN MATTER & OPTICS",
+    eyebrow: "FIG.46 · WAVES IN MATTER AND OPTICS",
     subtitle: "Why a prism splits white light — and why a rainbow has an order.",
     readingMinutes: 11,
     status: "live",
@@ -767,7 +767,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "geometric-optics",
     title: "GEOMETRIC OPTICS",
-    eyebrow: "FIG.47 · WAVES IN MATTER & OPTICS",
+    eyebrow: "FIG.47 · WAVES IN MATTER AND OPTICS",
     subtitle: "When the wavelength is small enough to forget.",
     readingMinutes: 12,
     status: "live",
@@ -776,7 +776,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "interference",
     title: "INTERFERENCE",
-    eyebrow: "FIG.48 · WAVES IN MATTER & OPTICS",
+    eyebrow: "FIG.48 · WAVES IN MATTER AND OPTICS",
     subtitle: "Two waves that know how to add — and how to cancel.",
     readingMinutes: 12,
     status: "live",
@@ -785,7 +785,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "diffraction-and-the-double-slit",
     title: "DIFFRACTION AND THE DOUBLE SLIT",
-    eyebrow: "FIG.49 · WAVES IN MATTER & OPTICS",
+    eyebrow: "FIG.49 · WAVES IN MATTER AND OPTICS",
     subtitle: "What a wave does when a wall gets in the way.",
     readingMinutes: 13,
     status: "live",
@@ -794,7 +794,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "polarization-phenomena",
     title: "POLARIZATION, BREWSTER, AND BIREFRINGENCE",
-    eyebrow: "FIG.50 · WAVES IN MATTER & OPTICS",
+    eyebrow: "FIG.50 · WAVES IN MATTER AND OPTICS",
     subtitle: "When the direction the field points starts to matter.",
     readingMinutes: 12,
     status: "live",
@@ -803,7 +803,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "waveguides-and-fibers",
     title: "WAVEGUIDES AND OPTICAL FIBERS",
-    eyebrow: "FIG.51 · WAVES IN MATTER & OPTICS",
+    eyebrow: "FIG.51 · WAVES IN MATTER AND OPTICS",
     subtitle: "How to keep light inside a pipe for a thousand kilometers.",
     readingMinutes: 12,
     status: "live",
@@ -866,7 +866,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "charge-invariance",
     title: "CHARGE IS INVARIANT",
-    eyebrow: "FIG.58 · EM AND RELATIVITY",
+    eyebrow: "FIG.58 · ELECTROMAGNETISM AND RELATIVITY",
     subtitle: "The one quantity every observer must agree on.",
     readingMinutes: 10,
     status: "live",
@@ -875,7 +875,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "e-and-b-under-lorentz",
     title: "E AND B UNDER A LORENTZ BOOST",
-    eyebrow: "FIG.59 · EM AND RELATIVITY",
+    eyebrow: "FIG.59 · ELECTROMAGNETISM AND RELATIVITY",
     subtitle:
       "What looks like a magnet to you looks like an electric field to someone moving past.",
     readingMinutes: 13,
@@ -885,7 +885,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "the-electromagnetic-field-tensor",
     title: "THE ELECTROMAGNETIC FIELD TENSOR",
-    eyebrow: "FIG.60 · EM AND RELATIVITY",
+    eyebrow: "FIG.60 · ELECTROMAGNETISM AND RELATIVITY",
     subtitle: "Six numbers, one object, the full relativistic story.",
     readingMinutes: 13,
     status: "live",
@@ -894,7 +894,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "magnetism-as-relativistic-electrostatics",
     title: "MAGNETISM AS RELATIVISTIC ELECTROSTATICS",
-    eyebrow: "FIG.61 · EM AND RELATIVITY",
+    eyebrow: "FIG.61 · ELECTROMAGNETISM AND RELATIVITY",
     subtitle: "The reveal: there is no second force.",
     readingMinutes: 14,
     status: "live",
@@ -903,7 +903,7 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
   {
     slug: "four-potential-and-em-lagrangian",
     title: "THE FOUR-POTENTIAL AND EM LAGRANGIAN",
-    eyebrow: "FIG.62 · EM AND RELATIVITY",
+    eyebrow: "FIG.62 · ELECTROMAGNETISM AND RELATIVITY",
     subtitle: "Electromagnetism rewritten as a principle of least action.",
     readingMinutes: 13,
     status: "live",
@@ -948,15 +948,15 @@ const ELECTROMAGNETISM_TOPICS: readonly Topic[] = [
 ];
 
 const RELATIVITY_MODULES: readonly Module[] = [
-  { slug: "sr-foundations", title: "SR Foundations", index: 1 },
-  { slug: "sr-kinematics", title: "SR Kinematics", index: 2 },
+  { slug: "sr-foundations", title: "Special Relativity: Foundations", index: 1 },
+  { slug: "sr-kinematics", title: "Special Relativity: Time and Length", index: 2 },
   { slug: "spacetime-geometry", title: "Spacetime Geometry", index: 3 },
   { slug: "relativistic-dynamics", title: "Relativistic Dynamics", index: 4 },
-  { slug: "sr-applications", title: "SR Applications and Paradoxes", index: 5 },
+  { slug: "sr-applications", title: "Special Relativity: Applications and Paradoxes", index: 5 },
   { slug: "equivalence-principle", title: "The Equivalence Principle", index: 6 },
   { slug: "tensor-calculus", title: "Curved Spacetime and Tensor Calculus", index: 7 },
   { slug: "curvature-and-efe", title: "Riemann Curvature and Einstein's Equations", index: 8 },
-  { slug: "schwarzschild-and-tests", title: "Schwarzschild and the Classical Tests", index: 9 },
+  { slug: "schwarzschild-and-tests", title: "The Schwarzschild Solution and Tests of General Relativity", index: 9 },
   { slug: "black-holes", title: "Black Holes", index: 10 },
   { slug: "gravitational-waves", title: "Gravitational Waves", index: 11 },
   { slug: "cosmology", title: "Cosmology", index: 12 },
@@ -965,17 +965,17 @@ const RELATIVITY_MODULES: readonly Module[] = [
 
 const RELATIVITY_TOPICS: readonly Topic[] = [
   // §01 SR Foundations — FIG.01–05 (live)
-  { slug: "galilean-relativity", title: "GALILEAN RELATIVITY AND THE FRAME PROBLEM", eyebrow: "FIG.01 · SR FOUNDATIONS", subtitle: "Why Newton's universe needed an observer who never moved.", readingMinutes: 9, status: "live", module: "sr-foundations" },
-  { slug: "maxwell-and-the-speed-of-light", title: "MAXWELL AND THE SPEED OF LIGHT", eyebrow: "FIG.02 · SR FOUNDATIONS", subtitle: "The constant hiding in two SI numbers, and what it didn't depend on.", readingMinutes: 10, status: "live", module: "sr-foundations" },
-  { slug: "michelson-morley", title: "THE MICHELSON-MORLEY EXPERIMENT", eyebrow: "FIG.03 · SR FOUNDATIONS", subtitle: "An interferometer asks the wind which way it blows, and gets no answer.", readingMinutes: 11, status: "live", module: "sr-foundations" },
-  { slug: "einsteins-two-postulates", title: "EINSTEIN'S TWO POSTULATES", eyebrow: "FIG.04 · SR FOUNDATIONS", subtitle: "Drop one assumption, take one fact at face value, get a new universe.", readingMinutes: 10, status: "live", module: "sr-foundations" },
-  { slug: "relative-simultaneity", title: "THE RELATIVITY OF SIMULTANEITY", eyebrow: "FIG.05 · SR FOUNDATIONS", subtitle: "Two lightning bolts strike — and the train passenger disagrees with you about which came first.", readingMinutes: 11, status: "live", module: "sr-foundations" },
+  { slug: "galilean-relativity", title: "GALILEAN RELATIVITY AND THE FRAME PROBLEM", eyebrow: "FIG.01 · SPECIAL RELATIVITY: FOUNDATIONS", subtitle: "Why Newton's universe needed an observer who never moved.", readingMinutes: 9, status: "live", module: "sr-foundations" },
+  { slug: "maxwell-and-the-speed-of-light", title: "MAXWELL AND THE SPEED OF LIGHT", eyebrow: "FIG.02 · SPECIAL RELATIVITY: FOUNDATIONS", subtitle: "The constant hiding in two SI numbers, and what it didn't depend on.", readingMinutes: 10, status: "live", module: "sr-foundations" },
+  { slug: "michelson-morley", title: "THE MICHELSON-MORLEY EXPERIMENT", eyebrow: "FIG.03 · SPECIAL RELATIVITY: FOUNDATIONS", subtitle: "An interferometer asks the wind which way it blows, and gets no answer.", readingMinutes: 11, status: "live", module: "sr-foundations" },
+  { slug: "einsteins-two-postulates", title: "EINSTEIN'S TWO POSTULATES", eyebrow: "FIG.04 · SPECIAL RELATIVITY: FOUNDATIONS", subtitle: "Drop one assumption, take one fact at face value, get a new universe.", readingMinutes: 10, status: "live", module: "sr-foundations" },
+  { slug: "relative-simultaneity", title: "THE RELATIVITY OF SIMULTANEITY", eyebrow: "FIG.05 · SPECIAL RELATIVITY: FOUNDATIONS", subtitle: "Two lightning bolts strike — and the train passenger disagrees with you about which came first.", readingMinutes: 11, status: "live", module: "sr-foundations" },
   // §02 SR Kinematics — FIG.06–10 (live)
-  { slug: "time-dilation", title: "TIME DILATION", eyebrow: "FIG.06 · SR KINEMATICS", subtitle: "Why a moving clock ticks slower — and why this is not an illusion.", readingMinutes: 12, status: "live", module: "sr-kinematics" },
-  { slug: "length-contraction", title: "LENGTH CONTRACTION", eyebrow: "FIG.07 · SR KINEMATICS", subtitle: "Why a moving rod is shorter — and why no one moving with it can tell.", readingMinutes: 11, status: "live", module: "sr-kinematics" },
-  { slug: "the-lorentz-transformation", title: "THE LORENTZ TRANSFORMATION", eyebrow: "FIG.08 · SR KINEMATICS", subtitle: "The four lines of algebra that replaced Galileo.", readingMinutes: 13, status: "live", module: "sr-kinematics" },
-  { slug: "velocity-addition", title: "RELATIVISTIC VELOCITY ADDITION", eyebrow: "FIG.09 · SR KINEMATICS", subtitle: "Why nothing made of matter ever crosses 299,792,458 m/s.", readingMinutes: 11, status: "live", module: "sr-kinematics" },
-  { slug: "relativistic-doppler", title: "THE RELATIVISTIC DOPPLER EFFECT", eyebrow: "FIG.10 · SR KINEMATICS", subtitle: "What the source's color tells you about its motion through spacetime.", readingMinutes: 11, status: "live", module: "sr-kinematics" },
+  { slug: "time-dilation", title: "TIME DILATION", eyebrow: "FIG.06 · SPECIAL RELATIVITY: TIME AND LENGTH", subtitle: "Why a moving clock ticks slower — and why this is not an illusion.", readingMinutes: 12, status: "live", module: "sr-kinematics" },
+  { slug: "length-contraction", title: "LENGTH CONTRACTION", eyebrow: "FIG.07 · SPECIAL RELATIVITY: TIME AND LENGTH", subtitle: "Why a moving rod is shorter — and why no one moving with it can tell.", readingMinutes: 11, status: "live", module: "sr-kinematics" },
+  { slug: "the-lorentz-transformation", title: "THE LORENTZ TRANSFORMATION", eyebrow: "FIG.08 · SPECIAL RELATIVITY: TIME AND LENGTH", subtitle: "The four lines of algebra that replaced Galileo.", readingMinutes: 13, status: "live", module: "sr-kinematics" },
+  { slug: "velocity-addition", title: "RELATIVISTIC VELOCITY ADDITION", eyebrow: "FIG.09 · SPECIAL RELATIVITY: TIME AND LENGTH", subtitle: "Why nothing made of matter ever crosses 299,792,458 m/s.", readingMinutes: 11, status: "live", module: "sr-kinematics" },
+  { slug: "relativistic-doppler", title: "THE RELATIVISTIC DOPPLER EFFECT", eyebrow: "FIG.10 · SPECIAL RELATIVITY: TIME AND LENGTH", subtitle: "What the source's color tells you about its motion through spacetime.", readingMinutes: 11, status: "live", module: "sr-kinematics" },
   // §03 Spacetime geometry — FIG.11–15 (coming-soon)
   { slug: "spacetime-diagrams", title: "SPACETIME DIAGRAMS AND WORLDLINES", eyebrow: "FIG.11 · SPACETIME GEOMETRY", subtitle: "Draw a clock's life as a single line on a piece of paper.", readingMinutes: 11, status: "live", module: "spacetime-geometry" },
   { slug: "the-invariant-interval", title: "THE INVARIANT INTERVAL", eyebrow: "FIG.12 · SPACETIME GEOMETRY", subtitle: "The one quantity every observer must agree on.", readingMinutes: 12, status: "live", module: "spacetime-geometry" },
@@ -989,10 +989,10 @@ const RELATIVITY_TOPICS: readonly Topic[] = [
   { slug: "compton-scattering", title: "COMPTON SCATTERING", eyebrow: "FIG.19 · RELATIVISTIC DYNAMICS", subtitle: "The 1923 experiment that finally made photons mechanical.", readingMinutes: 11, status: "live", module: "relativistic-dynamics" },
   { slug: "threshold-energy-and-pair-production", title: "THRESHOLD ENERGY AND PAIR PRODUCTION", eyebrow: "FIG.20 · RELATIVISTIC DYNAMICS", subtitle: "Why a 1.022 MeV gamma ray can become two electrons but a 511 keV one cannot.", readingMinutes: 12, status: "live", module: "relativistic-dynamics" },
   // §05 SR applications — FIG.21–24
-  { slug: "the-barn-pole-paradox", title: "THE BARN-POLE PARADOX", eyebrow: "FIG.21 · SR APPLICATIONS", subtitle: "Two observers, two answers, no contradiction.", readingMinutes: 11, status: "live", module: "sr-applications" },
-  { slug: "bells-spaceship-paradox", title: "BELL'S SPACESHIP PARADOX", eyebrow: "FIG.22 · SR APPLICATIONS", subtitle: "A string between two synchronized rockets, and the geometry that snaps it.", readingMinutes: 11, status: "live", module: "sr-applications" },
-  { slug: "gps-as-relativity", title: "GPS AS A WORKING RELATIVITY EXPERIMENT", eyebrow: "FIG.23 · SR APPLICATIONS", subtitle: "Without two corrections, your position drifts ten kilometers a day.", readingMinutes: 12, status: "live", module: "sr-applications" },
-  { slug: "precision-tests-of-sr", title: "PRECISION TESTS OF LORENTZ INVARIANCE", eyebrow: "FIG.24 · SR APPLICATIONS", subtitle: "What happens when a theory survives a hundred years of being checked.", readingMinutes: 11, status: "live", module: "sr-applications" },
+  { slug: "the-barn-pole-paradox", title: "THE BARN-POLE PARADOX", eyebrow: "FIG.21 · SPECIAL RELATIVITY: APPLICATIONS", subtitle: "Two observers, two answers, no contradiction.", readingMinutes: 11, status: "live", module: "sr-applications" },
+  { slug: "bells-spaceship-paradox", title: "BELL'S SPACESHIP PARADOX", eyebrow: "FIG.22 · SPECIAL RELATIVITY: APPLICATIONS", subtitle: "A string between two synchronized rockets, and the geometry that snaps it.", readingMinutes: 11, status: "live", module: "sr-applications" },
+  { slug: "gps-as-relativity", title: "GPS AS A WORKING RELATIVITY EXPERIMENT", eyebrow: "FIG.23 · SPECIAL RELATIVITY: APPLICATIONS", subtitle: "Without two corrections, your position drifts ten kilometers a day.", readingMinutes: 12, status: "live", module: "sr-applications" },
+  { slug: "precision-tests-of-sr", title: "PRECISION TESTS OF LORENTZ INVARIANCE", eyebrow: "FIG.24 · SPECIAL RELATIVITY: APPLICATIONS", subtitle: "What happens when a theory survives a hundred years of being checked.", readingMinutes: 11, status: "live", module: "sr-applications" },
   // §06 Equivalence principle — FIG.25–28
   { slug: "inertial-vs-gravitational-mass", title: "INERTIAL VS GRAVITATIONAL MASS", eyebrow: "FIG.25 · EQUIVALENCE PRINCIPLE", subtitle: "Why two completely different definitions give the same number to thirteen decimal places.", readingMinutes: 12, status: "live", module: "equivalence-principle" },
   { slug: "einsteins-elevator", title: "EINSTEIN'S ELEVATOR", eyebrow: "FIG.26 · EQUIVALENCE PRINCIPLE", subtitle: "A free-falling lab is a frame where gravity has been canceled.", readingMinutes: 11, status: "live", module: "equivalence-principle" },
@@ -1005,17 +1005,17 @@ const RELATIVITY_TOPICS: readonly Topic[] = [
   { slug: "christoffels-and-parallel-transport", title: "CHRISTOFFELS AND PARALLEL TRANSPORT", eyebrow: "FIG.32 · TENSOR CALCULUS", subtitle: "The connection that says what \"stays parallel\" means on a curved surface.", readingMinutes: 13, status: "live", module: "tensor-calculus" },
   { slug: "geodesics", title: "GEODESICS", eyebrow: "FIG.33 · TENSOR CALCULUS", subtitle: "The straightest possible lines, and why falling apples follow them.", readingMinutes: 13, status: "live", module: "tensor-calculus" },
   // §08 Curvature & EFE — FIG.34–38
-  { slug: "the-riemann-tensor", title: "THE RIEMANN CURVATURE TENSOR", eyebrow: "FIG.34 · CURVATURE & EFE", subtitle: "Twenty independent numbers per point that say exactly how a space is bent.", readingMinutes: 13, status: "live", module: "curvature-and-efe" },
-  { slug: "ricci-and-the-einstein-tensor", title: "RICCI, SCALAR CURVATURE, AND THE EINSTEIN TENSOR", eyebrow: "FIG.35 · CURVATURE & EFE", subtitle: "The contractions that make a divergence-free curvature object.", readingMinutes: 12, status: "live", module: "curvature-and-efe" },
-  { slug: "the-stress-energy-tensor", title: "THE STRESS-ENERGY TENSOR", eyebrow: "FIG.36 · CURVATURE & EFE", subtitle: "Energy, momentum, pressure, and stress, all in one object.", readingMinutes: 12, status: "live", module: "curvature-and-efe" },
-  { slug: "einsteins-field-equations", title: "EINSTEIN'S FIELD EQUATIONS", eyebrow: "FIG.37 · CURVATURE & EFE", subtitle: "Spacetime tells matter how to move; matter tells spacetime how to curve.", readingMinutes: 14, status: "live", module: "curvature-and-efe" },
-  { slug: "the-newtonian-limit", title: "THE NEWTONIAN LIMIT", eyebrow: "FIG.38 · CURVATURE & EFE", subtitle: "Where GR gives back Newton, and where it refuses.", readingMinutes: 11, status: "live", module: "curvature-and-efe" },
+  { slug: "the-riemann-tensor", title: "THE RIEMANN CURVATURE TENSOR", eyebrow: "FIG.34 · CURVATURE AND EINSTEIN'S EQUATIONS", subtitle: "Twenty independent numbers per point that say exactly how a space is bent.", readingMinutes: 13, status: "live", module: "curvature-and-efe" },
+  { slug: "ricci-and-the-einstein-tensor", title: "RICCI, SCALAR CURVATURE, AND THE EINSTEIN TENSOR", eyebrow: "FIG.35 · CURVATURE AND EINSTEIN'S EQUATIONS", subtitle: "The contractions that make a divergence-free curvature object.", readingMinutes: 12, status: "live", module: "curvature-and-efe" },
+  { slug: "the-stress-energy-tensor", title: "THE STRESS-ENERGY TENSOR", eyebrow: "FIG.36 · CURVATURE AND EINSTEIN'S EQUATIONS", subtitle: "Energy, momentum, pressure, and stress, all in one object.", readingMinutes: 12, status: "live", module: "curvature-and-efe" },
+  { slug: "einsteins-field-equations", title: "EINSTEIN'S FIELD EQUATIONS", eyebrow: "FIG.37 · CURVATURE AND EINSTEIN'S EQUATIONS", subtitle: "Spacetime tells matter how to move; matter tells spacetime how to curve.", readingMinutes: 14, status: "live", module: "curvature-and-efe" },
+  { slug: "the-newtonian-limit", title: "THE NEWTONIAN LIMIT", eyebrow: "FIG.38 · CURVATURE AND EINSTEIN'S EQUATIONS", subtitle: "Where general relativity gives back Newton, and where it refuses.", readingMinutes: 11, status: "live", module: "curvature-and-efe" },
   // §09 Schwarzschild + tests — FIG.39–43 (coming-soon)
-  { slug: "the-schwarzschild-metric", title: "THE SCHWARZSCHILD METRIC", eyebrow: "FIG.39 · SCHWARZSCHILD + TESTS", subtitle: "The first exact solution to Einstein's equations, solved in a trench in 1915.", readingMinutes: 13, status: "live", module: "schwarzschild-and-tests" },
-  { slug: "mercurys-perihelion", title: "MERCURY'S PERIHELION", eyebrow: "FIG.40 · SCHWARZSCHILD + TESTS", subtitle: "A 43-arcsecond-per-century mismatch that closed seventy years of guesswork.", readingMinutes: 12, status: "live", module: "schwarzschild-and-tests" },
-  { slug: "light-deflection-and-lensing", title: "LIGHT DEFLECTION AND GRAVITATIONAL LENSING", eyebrow: "FIG.41 · SCHWARZSCHILD + TESTS", subtitle: "A May 1919 eclipse photograph, Einstein on the front page of every newspaper.", readingMinutes: 12, status: "live", module: "schwarzschild-and-tests" },
-  { slug: "shapiro-delay", title: "THE SHAPIRO TIME DELAY", eyebrow: "FIG.42 · SCHWARZSCHILD + TESTS", subtitle: "Light slowed not by mass but by the geometry the mass produces.", readingMinutes: 11, status: "live", module: "schwarzschild-and-tests" },
-  { slug: "the-classical-tests-summary", title: "THE CLASSICAL TESTS — A WHOLE THEORY ON TRIAL", eyebrow: "FIG.43 · SCHWARZSCHILD + TESTS", subtitle: "Four independent predictions, four confirmed observations, one theory standing.", readingMinutes: 10, status: "live", module: "schwarzschild-and-tests" },
+  { slug: "the-schwarzschild-metric", title: "THE SCHWARZSCHILD METRIC", eyebrow: "FIG.39 · SCHWARZSCHILD SOLUTION AND TESTS", subtitle: "The first exact solution to Einstein's equations, solved in a trench in 1915.", readingMinutes: 13, status: "live", module: "schwarzschild-and-tests" },
+  { slug: "mercurys-perihelion", title: "MERCURY'S PERIHELION", eyebrow: "FIG.40 · SCHWARZSCHILD SOLUTION AND TESTS", subtitle: "A 43-arcsecond-per-century mismatch that closed seventy years of guesswork.", readingMinutes: 12, status: "live", module: "schwarzschild-and-tests" },
+  { slug: "light-deflection-and-lensing", title: "LIGHT DEFLECTION AND GRAVITATIONAL LENSING", eyebrow: "FIG.41 · SCHWARZSCHILD SOLUTION AND TESTS", subtitle: "A May 1919 eclipse photograph, Einstein on the front page of every newspaper.", readingMinutes: 12, status: "live", module: "schwarzschild-and-tests" },
+  { slug: "shapiro-delay", title: "THE SHAPIRO TIME DELAY", eyebrow: "FIG.42 · SCHWARZSCHILD SOLUTION AND TESTS", subtitle: "Light slowed not by mass but by the geometry the mass produces.", readingMinutes: 11, status: "live", module: "schwarzschild-and-tests" },
+  { slug: "the-classical-tests-summary", title: "THE CLASSICAL TESTS — A WHOLE THEORY ON TRIAL", eyebrow: "FIG.43 · SCHWARZSCHILD SOLUTION AND TESTS", subtitle: "Four independent predictions, four confirmed observations, one theory standing.", readingMinutes: 10, status: "live", module: "schwarzschild-and-tests" },
   // §10 Black holes — FIG.44–49 (coming-soon)
   { slug: "the-event-horizon", title: "THE EVENT HORIZON", eyebrow: "FIG.44 · BLACK HOLES", subtitle: "The one-way membrane, what it looks like to the infaller, and what it doesn't.", readingMinutes: 13, status: "live", module: "black-holes" },
   { slug: "kerr-and-the-ergosphere", title: "KERR BLACK HOLES AND THE ERGOSPHERE", eyebrow: "FIG.45 · BLACK HOLES", subtitle: "Spinning spacetime drags everything inside it along for the ride.", readingMinutes: 12, status: "live", module: "black-holes" },
@@ -1035,28 +1035,28 @@ const RELATIVITY_TOPICS: readonly Topic[] = [
   { slug: "the-cmb-and-nucleosynthesis", title: "THE CMB AND BIG BANG NUCLEOSYNTHESIS", eyebrow: "FIG.57 · COSMOLOGY", subtitle: "The leftover heat and the first three minutes' worth of helium.", readingMinutes: 13, status: "live", module: "cosmology" },
   { slug: "dark-matter-and-dark-energy", title: "DARK MATTER AND DARK ENERGY", eyebrow: "FIG.58 · COSMOLOGY", subtitle: "What 95% of the universe's mass-energy budget is — and what we still don't know about it.", readingMinutes: 13, status: "live", module: "cosmology" },
   // §13 Frontiers — FIG.59–61 (coming-soon)
-  { slug: "singularity-theorems", title: "THE PENROSE-HAWKING SINGULARITY THEOREMS", eyebrow: "FIG.59 · FRONTIERS", subtitle: "When does GR predict its own breakdown?", readingMinutes: 12, status: "live", module: "frontiers" },
+  { slug: "singularity-theorems", title: "THE PENROSE-HAWKING SINGULARITY THEOREMS", eyebrow: "FIG.59 · FRONTIERS", subtitle: "When does general relativity predict its own breakdown?", readingMinutes: 12, status: "live", module: "frontiers" },
   { slug: "the-information-paradox", title: "THE INFORMATION PARADOX", eyebrow: "FIG.60 · FRONTIERS", subtitle: "Hawking radiation says yes, unitarity says no, and the answer is still being argued.", readingMinutes: 13, status: "live", module: "frontiers" },
   { slug: "what-relativity-doesnt-say", title: "WHAT RELATIVITY DOESN'T SAY", eyebrow: "FIG.61 · FRONTIERS", subtitle: "A century of winning streak, and the wall it has not yet broken through.", readingMinutes: 11, status: "live", module: "frontiers" },
 ];
 
 const THERMODYNAMICS_MODULES: readonly Module[] = [
-  { slug: "temperature-and-heat", title: "Temperature & Heat", index: 1 },
+  { slug: "temperature-and-heat", title: "Temperature and Heat", index: 1 },
   { slug: "first-law", title: "The First Law", index: 2 },
   { slug: "second-law", title: "The Second Law", index: 3 },
-  { slug: "entropy-and-time", title: "Entropy & the Arrow of Time", index: 4 },
+  { slug: "entropy-and-time", title: "Entropy and the Arrow of Time", index: 4 },
   { slug: "kinetic-theory", title: "Kinetic Theory of Gases", index: 5 },
   { slug: "statistical-mechanics", title: "Statistical Mechanics", index: 6 },
   { slug: "phase-transitions", title: "Phase Transitions", index: 7 },
-  { slug: "applications-and-the-third-law", title: "Applications & the Third Law", index: 8 },
+  { slug: "applications-and-the-third-law", title: "Applications and the Third Law", index: 8 },
 ];
 
 const THERMODYNAMICS_TOPICS: readonly Topic[] = [
   // Module 1 Temperature & Heat — FIG.01–04 (coming-soon)
-  { slug: "what-is-temperature", title: "WHAT IS TEMPERATURE?", eyebrow: "FIG.01 · TEMPERATURE & HEAT", subtitle: "Before thermometers, science couldn't even state the question.", readingMinutes: 9, status: "live", module: "temperature-and-heat" },
-  { slug: "heat-and-the-caloric-theory", title: "HEAT AND THE CALORIC THEORY", eyebrow: "FIG.02 · TEMPERATURE & HEAT", subtitle: "How a cannon-boring contract proved heat is motion, not fluid.", readingMinutes: 11, status: "live", module: "temperature-and-heat" },
-  { slug: "heat-capacity-and-calorimetry", title: "HEAT CAPACITY AND CALORIMETRY", eyebrow: "FIG.03 · TEMPERATURE & HEAT", subtitle: "Why a pound of water and a pound of mercury refuse to warm alike.", readingMinutes: 10, status: "live", module: "temperature-and-heat" },
-  { slug: "phase-changes-and-latent-heat", title: "PHASE CHANGES AND LATENT HEAT", eyebrow: "FIG.04 · TEMPERATURE & HEAT", subtitle: "Where the energy hides while the thermometer stands still.", readingMinutes: 11, status: "live", module: "temperature-and-heat" },
+  { slug: "what-is-temperature", title: "WHAT IS TEMPERATURE?", eyebrow: "FIG.01 · TEMPERATURE AND HEAT", subtitle: "Before thermometers, science couldn't even state the question.", readingMinutes: 9, status: "live", module: "temperature-and-heat" },
+  { slug: "heat-and-the-caloric-theory", title: "HEAT AND THE CALORIC THEORY", eyebrow: "FIG.02 · TEMPERATURE AND HEAT", subtitle: "How a cannon-boring contract proved heat is motion, not fluid.", readingMinutes: 11, status: "live", module: "temperature-and-heat" },
+  { slug: "heat-capacity-and-calorimetry", title: "HEAT CAPACITY AND CALORIMETRY", eyebrow: "FIG.03 · TEMPERATURE AND HEAT", subtitle: "Why a pound of water and a pound of mercury refuse to warm alike.", readingMinutes: 10, status: "live", module: "temperature-and-heat" },
+  { slug: "phase-changes-and-latent-heat", title: "PHASE CHANGES AND LATENT HEAT", eyebrow: "FIG.04 · TEMPERATURE AND HEAT", subtitle: "Where the energy hides while the thermometer stands still.", readingMinutes: 11, status: "live", module: "temperature-and-heat" },
   // Module 2 The First Law — FIG.05–07 (coming-soon)
   { slug: "internal-energy-and-the-first-law", title: "INTERNAL ENERGY AND THE FIRST LAW", eyebrow: "FIG.05 · THE FIRST LAW", subtitle: "Energy is conserved; heat and work are two ways to spend it.", readingMinutes: 10, status: "live", module: "first-law" },
   { slug: "work-and-pv-diagrams", title: "WORK, PV DIAGRAMS, AND REVERSIBILITY", eyebrow: "FIG.06 · THE FIRST LAW", subtitle: "When Clapeyron drew Carnot's prose, engineers could read thermodynamics.", readingMinutes: 11, status: "live", module: "first-law" },
@@ -1066,9 +1066,9 @@ const THERMODYNAMICS_TOPICS: readonly Topic[] = [
   { slug: "the-second-law", title: "THE SECOND LAW", eyebrow: "FIG.09 · THE SECOND LAW", subtitle: "The energy of the universe is constant; its entropy tends to a maximum.", readingMinutes: 12, status: "live", module: "second-law" },
   { slug: "entropy-and-the-clausius-inequality", title: "ENTROPY AS HEAT OVER TEMPERATURE", eyebrow: "FIG.10 · THE SECOND LAW", subtitle: "The quantity that holds steady on reversible trips and grows on every other one.", readingMinutes: 12, status: "live", module: "second-law" },
   // Module 4 Entropy & the Arrow of Time — FIG.11–13 (coming-soon)
-  { slug: "microstates-and-macrostates", title: "MICROSTATES AND MACROSTATES", eyebrow: "FIG.11 · ENTROPY & TIME", subtitle: "You never see ten heads — there's only one way to do it and a hundred others not to.", readingMinutes: 10, status: "live", module: "entropy-and-time" },
-  { slug: "boltzmanns-entropy-formula", title: "BOLTZMANN'S FORMULA: S = k log W", eyebrow: "FIG.12 · ENTROPY & TIME", subtitle: "The equation they carved on his tombstone.", readingMinutes: 12, status: "live", module: "entropy-and-time" },
-  { slug: "the-arrow-of-time", title: "THE ARROW OF TIME", eyebrow: "FIG.13 · ENTROPY & TIME", subtitle: "Why a smashing glass never reassembles, though no law of motion forbids it.", readingMinutes: 14, status: "live", module: "entropy-and-time" },
+  { slug: "microstates-and-macrostates", title: "MICROSTATES AND MACROSTATES", eyebrow: "FIG.11 · ENTROPY AND THE ARROW OF TIME", subtitle: "You never see ten heads — there's only one way to do it and a hundred others not to.", readingMinutes: 10, status: "live", module: "entropy-and-time" },
+  { slug: "boltzmanns-entropy-formula", title: "BOLTZMANN'S FORMULA: S = k log W", eyebrow: "FIG.12 · ENTROPY AND THE ARROW OF TIME", subtitle: "The equation they carved on his tombstone.", readingMinutes: 12, status: "live", module: "entropy-and-time" },
+  { slug: "the-arrow-of-time", title: "THE ARROW OF TIME", eyebrow: "FIG.13 · ENTROPY AND THE ARROW OF TIME", subtitle: "Why a smashing glass never reassembles, though no law of motion forbids it.", readingMinutes: 14, status: "live", module: "entropy-and-time" },
   // Module 5 Kinetic Theory of Gases — FIG.14–18 (coming-soon)
   { slug: "the-ideal-gas-law", title: "THE IDEAL GAS LAW", eyebrow: "FIG.14 · KINETIC THEORY", subtitle: "Three centuries of laboratory arithmetic, collapsed into one line.", readingMinutes: 11, status: "live", module: "kinetic-theory" },
   { slug: "pressure-from-molecular-collisions", title: "PRESSURE FROM MOLECULAR COLLISIONS", eyebrow: "FIG.15 · KINETIC THEORY", subtitle: "Temperature, it turns out, is just kinetic energy per molecule.", readingMinutes: 11, status: "live", module: "kinetic-theory" },
@@ -1076,20 +1076,20 @@ const THERMODYNAMICS_TOPICS: readonly Topic[] = [
   { slug: "equipartition-and-degrees-of-freedom", title: "EQUIPARTITION AND DEGREES OF FREEDOM", eyebrow: "FIG.17 · KINETIC THEORY", subtitle: "One theorem for every heat capacity — and three cracks that let the quantum in.", readingMinutes: 12, status: "live", module: "kinetic-theory" },
   { slug: "brownian-motion", title: "BROWNIAN MOTION", eyebrow: "FIG.18 · KINETIC THEORY", subtitle: "The jitter of pollen grains that finally made atoms undeniable.", readingMinutes: 11, status: "live", module: "kinetic-theory" },
   // Module 6 Statistical Mechanics — FIG.19–21 (coming-soon)
-  { slug: "the-partition-function", title: "THE PARTITION FUNCTION", eyebrow: "FIG.19 · STAT MECHANICS", subtitle: "One sum from which all of thermodynamics falls out by differentiation.", readingMinutes: 13, status: "live", module: "statistical-mechanics" },
-  { slug: "free-energies-and-maxwells-demon", title: "FREE ENERGIES AND MAXWELL'S DEMON", eyebrow: "FIG.20 · STAT MECHANICS", subtitle: "The demon was never free: erasing a memory costs entropy.", readingMinutes: 12, status: "live", module: "statistical-mechanics" },
-  { slug: "fluctuations-and-dissipation", title: "FLUCTUATIONS AND DISSIPATION", eyebrow: "FIG.21 · STAT MECHANICS", subtitle: "The hiss in every amplifier is the second law made audible.", readingMinutes: 11, status: "live", module: "statistical-mechanics" },
+  { slug: "the-partition-function", title: "THE PARTITION FUNCTION", eyebrow: "FIG.19 · STATISTICAL MECHANICS", subtitle: "One sum from which all of thermodynamics falls out by differentiation.", readingMinutes: 13, status: "live", module: "statistical-mechanics" },
+  { slug: "free-energies-and-maxwells-demon", title: "FREE ENERGIES AND MAXWELL'S DEMON", eyebrow: "FIG.20 · STATISTICAL MECHANICS", subtitle: "The demon was never free: erasing a memory costs entropy.", readingMinutes: 12, status: "live", module: "statistical-mechanics" },
+  { slug: "fluctuations-and-dissipation", title: "FLUCTUATIONS AND DISSIPATION", eyebrow: "FIG.21 · STATISTICAL MECHANICS", subtitle: "The hiss in every amplifier is the second law made audible.", readingMinutes: 11, status: "live", module: "statistical-mechanics" },
   // Module 7 Phase Transitions — FIG.22–24 (coming-soon)
   { slug: "the-clausius-clapeyron-relation", title: "THE CLAUSIUS-CLAPEYRON RELATION", eyebrow: "FIG.22 · PHASE TRANSITIONS", subtitle: "Why an ice-skater glides on a film of water she makes herself.", readingMinutes: 10, status: "coming-soon", module: "phase-transitions" },
   { slug: "critical-phenomena-and-universality", title: "CRITICAL PHENOMENA AND UNIVERSALITY", eyebrow: "FIG.23 · PHASE TRANSITIONS", subtitle: "Why magnets, fluids, and alloys all obey the same handful of numbers.", readingMinutes: 14, status: "coming-soon", module: "phase-transitions" },
   { slug: "the-ising-model", title: "THE ISING MODEL", eyebrow: "FIG.24 · PHASE TRANSITIONS", subtitle: "The most-studied model in physics, dismissed by the man who solved it.", readingMinutes: 13, status: "coming-soon", module: "phase-transitions" },
   // Module 8 Applications & the Third Law — FIG.25–30 (coming-soon)
-  { slug: "refrigerators-and-heat-pumps", title: "REFRIGERATORS AND HEAT PUMPS", eyebrow: "FIG.25 · APPLICATIONS", subtitle: "The second law doesn't forbid pumping heat uphill — it just sends a bill.", readingMinutes: 11, status: "coming-soon", module: "applications-and-the-third-law" },
-  { slug: "the-approach-to-absolute-zero", title: "THE APPROACH TO ABSOLUTE ZERO", eyebrow: "FIG.26 · APPLICATIONS", subtitle: "For decades, the coldest place in the universe sat on a Dutch workbench.", readingMinutes: 12, status: "coming-soon", module: "applications-and-the-third-law" },
-  { slug: "the-third-law", title: "THE THIRD LAW", eyebrow: "FIG.27 · APPLICATIONS", subtitle: "The universe has a floor, and you can never quite touch it.", readingMinutes: 10, status: "coming-soon", module: "applications-and-the-third-law" },
-  { slug: "bose-einstein-condensation", title: "BOSE-EINSTEIN CONDENSATION", eyebrow: "FIG.28 · APPLICATIONS", subtitle: "Cool atoms far enough and they all collapse into a single quantum state.", readingMinutes: 13, status: "coming-soon", module: "applications-and-the-third-law" },
-  { slug: "thermodynamics-of-the-universe", title: "THERMODYNAMICS OF THE UNIVERSE", eyebrow: "FIG.29 · APPLICATIONS", subtitle: "Stars burn out, black holes evaporate, and entropy keeps the books.", readingMinutes: 13, status: "coming-soon", module: "applications-and-the-third-law" },
-  { slug: "thermodynamics-meets-life", title: "THERMODYNAMICS MEETS LIFE", eyebrow: "FIG.30 · APPLICATIONS", subtitle: "How a living thing drinks orderliness and pays it back as heat.", readingMinutes: 11, status: "coming-soon", module: "applications-and-the-third-law" },
+  { slug: "refrigerators-and-heat-pumps", title: "REFRIGERATORS AND HEAT PUMPS", eyebrow: "FIG.25 · APPLICATIONS AND THE THIRD LAW", subtitle: "The second law doesn't forbid pumping heat uphill — it just sends a bill.", readingMinutes: 11, status: "coming-soon", module: "applications-and-the-third-law" },
+  { slug: "the-approach-to-absolute-zero", title: "THE APPROACH TO ABSOLUTE ZERO", eyebrow: "FIG.26 · APPLICATIONS AND THE THIRD LAW", subtitle: "For decades, the coldest place in the universe sat on a Dutch workbench.", readingMinutes: 12, status: "coming-soon", module: "applications-and-the-third-law" },
+  { slug: "the-third-law", title: "THE THIRD LAW", eyebrow: "FIG.27 · APPLICATIONS AND THE THIRD LAW", subtitle: "The universe has a floor, and you can never quite touch it.", readingMinutes: 10, status: "coming-soon", module: "applications-and-the-third-law" },
+  { slug: "bose-einstein-condensation", title: "BOSE-EINSTEIN CONDENSATION", eyebrow: "FIG.28 · APPLICATIONS AND THE THIRD LAW", subtitle: "Cool atoms far enough and they all collapse into a single quantum state.", readingMinutes: 13, status: "coming-soon", module: "applications-and-the-third-law" },
+  { slug: "thermodynamics-of-the-universe", title: "THERMODYNAMICS OF THE UNIVERSE", eyebrow: "FIG.29 · APPLICATIONS AND THE THIRD LAW", subtitle: "Stars burn out, black holes evaporate, and entropy keeps the books.", readingMinutes: 13, status: "coming-soon", module: "applications-and-the-third-law" },
+  { slug: "thermodynamics-meets-life", title: "THERMODYNAMICS MEETS LIFE", eyebrow: "FIG.30 · APPLICATIONS AND THE THIRD LAW", subtitle: "How a living thing drinks orderliness and pays it back as heat.", readingMinutes: 11, status: "coming-soon", module: "applications-and-the-third-law" },
 ];
 
 export const BRANCHES: readonly Branch[] = [
@@ -1098,9 +1098,9 @@ export const BRANCHES: readonly Branch[] = [
     index: 1,
     title: "CLASSICAL MECHANICS",
     eyebrow: "§ 01",
-    subtitle: "The physics of cannonballs, planets, and pendulums.",
+    subtitle: "Classical mechanics is the study of how bodies move under forces, from projectiles and pendulums to planetary orbits, as described by Newton's laws.",
     description:
-      "Newton's legacy: forces, motion, and the machinery of the everyday world. Pendulums that keep perfect time, planets that sweep out equal areas, cannonballs that trace parabolas. The math is three hundred years old and still runs the world you live in.",
+      "The branch starts with motion in a straight line and Newton's three laws, then covers conservation laws, rotation, oscillations, waves, orbits and fluids. It ends with the Lagrangian and Hamiltonian formulations, which restate mechanics in terms of energy and lead into modern physics.",
     modules: CLASSICAL_MECHANICS_MODULES,
     topics: CLASSICAL_MECHANICS_TOPICS,
     status: "live",
@@ -1110,9 +1110,9 @@ export const BRANCHES: readonly Branch[] = [
     index: 2,
     title: "ELECTROMAGNETISM",
     eyebrow: "§ 02",
-    subtitle: "Light, charge, and the field that holds the world together.",
+    subtitle: "Electromagnetism is the study of electric charges and currents and the electric and magnetic fields they produce, unified by Maxwell's equations, which also describe light.",
     description:
-      "Maxwell's four equations — the most important four lines in physics — unify electricity, magnetism, and light into a single field theory. Every radio, screen, wire, and star depends on them. The branch ends on the quiet reveal that magnetism was never a second force at all: it is electricity, seen from a moving train.",
+      "The branch begins with static charges and steady currents, then moves on to induction, circuits and Maxwell's equations. From there it covers electromagnetic waves, optics and radiation, and closes with the link between electromagnetism and special relativity.",
     modules: ELECTROMAGNETISM_MODULES,
     topics: ELECTROMAGNETISM_TOPICS,
     status: "live",
@@ -1122,9 +1122,9 @@ export const BRANCHES: readonly Branch[] = [
     index: 3,
     title: "RELATIVITY",
     eyebrow: "§ 03",
-    subtitle: "The geometry of moving and falling.",
+    subtitle: "Relativity is Einstein's theory of space, time and gravity: special relativity describes motion near the speed of light, and general relativity describes gravity as the curvature of spacetime.",
     description:
-      "Special relativity erased the line between space and time and made E=mc² a fact about geometry. General relativity erased the line between gravity and curvature and made the universe expand. Together they give the rules light obeys, the rules clocks obey, and the rules black holes do not let escape — the longest-running winning streak in 20th-century physics.",
+      "The branch starts with special relativity: why the speed of light is the same for every observer, and what follows for time, length, mass and energy. It then builds general relativity step by step, through the equivalence principle and curved spacetime, and applies it to black holes, gravitational waves and cosmology.",
     modules: RELATIVITY_MODULES,
     topics: RELATIVITY_TOPICS,
     status: "live",
@@ -1134,9 +1134,9 @@ export const BRANCHES: readonly Branch[] = [
     index: 4,
     title: "THERMODYNAMICS",
     eyebrow: "§ 04",
-    subtitle: "Heat, entropy, and why time moves forward.",
+    subtitle: "Thermodynamics is the study of heat, work, temperature and energy, and of the laws that govern how energy flows and why some processes run only one way.",
     description:
-      "Energy flows one way. Entropy only grows. Out of these two facts come steam engines, refrigerators, the arrow of time, and the heat death of the universe. Thermodynamics is the part of physics that feels most like philosophy.",
+      "The branch covers temperature and heat, the first and second laws, and entropy. It then explains these laws from the motion of atoms and molecules through kinetic theory and statistical mechanics, and ends with phase transitions and applications such as engines, refrigerators and very low temperatures.",
     modules: THERMODYNAMICS_MODULES,
     topics: THERMODYNAMICS_TOPICS,
     status: "live",
@@ -1146,9 +1146,9 @@ export const BRANCHES: readonly Branch[] = [
     index: 5,
     title: "QUANTUM MECHANICS",
     eyebrow: "§ 05",
-    subtitle: "The rules the universe actually runs on.",
+    subtitle: "Quantum mechanics is the theory of matter and light at the scale of atoms and below, where energy comes in discrete amounts and outcomes are given by probabilities.",
     description:
-      "At small enough scales, the world stops behaving like a world. Particles are waves, measurements disturb reality, and probabilities replace certainties. Every transistor, laser, and MRI machine runs on quantum mechanics.",
+      "Quantum mechanics replaces definite trajectories with wave functions, whose evolution is set by the Schrödinger equation. It explains the structure of atoms, chemical bonds and the behaviour of electrons in solids. Technologies such as transistors, lasers and MRI scanners rely on it.",
     modules: [],
     topics: [],
     status: "coming-soon",
@@ -1158,9 +1158,9 @@ export const BRANCHES: readonly Branch[] = [
     index: 6,
     title: "MODERN PHYSICS",
     eyebrow: "§ 06",
-    subtitle: "From the nucleus to the Standard Model and beyond.",
+    subtitle: "Modern physics covers the fields developed since the early twentieth century, chiefly nuclear and particle physics, which build on quantum mechanics and relativity.",
     description:
-      "Where quantum mechanics meets relativity, and where physics meets its open frontier. Particle physics, nuclear physics, cosmology, and the questions we still can't answer about what the universe is made of.",
+      "The branch will cover the atomic nucleus, radioactivity, and the elementary particles and forces described by the Standard Model. It will also treat open questions, such as the nature of dark matter and how gravity can be reconciled with quantum theory.",
     modules: [],
     topics: [],
     status: "coming-soon",
