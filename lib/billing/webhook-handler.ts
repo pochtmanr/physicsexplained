@@ -22,10 +22,21 @@ export interface DbPort {
     revolutToken?: string;
   }): Promise<void>;
   markPastDue(userId: string): Promise<void>;
+  /**
+   * billing-renew records a renewal under its `renew:<user>:<date>` reference
+   * before Revolut has given the order an id. Give the row stored under `ref`
+   * the real `orderId` and return it; null when there is no such row.
+   */
+  adoptRenewalOrder(ref: string, orderId: string): Promise<{ user_id: string; plan: PlanId; state: string } | null>;
 }
 
 export async function applyWebhookEvent(event: WebhookEvent, db: DbPort): Promise<void> {
-  const order = await db.getOrder(event.orderId);
+  let order = await db.getOrder(event.orderId);
+  // A renewal whose order id never reached billing_orders (the write after
+  // the charge was lost) is still there under its reference.
+  if (!order && isRenewalRef(event.externalRef)) {
+    order = await db.adoptRenewalOrder(event.externalRef, event.orderId);
+  }
   if (!order) return;
 
   if (event.type === "ORDER_COMPLETED") {

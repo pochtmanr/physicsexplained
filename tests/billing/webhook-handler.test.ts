@@ -7,6 +7,7 @@ function makeDb(overrides: Partial<DbPort> = {}): DbPort {
     updateOrderState: vi.fn().mockResolvedValue(undefined),
     activatePlan: vi.fn().mockResolvedValue(undefined),
     markPastDue: vi.fn().mockResolvedValue(undefined),
+    adoptRenewalOrder: vi.fn().mockResolvedValue(null),
     ...overrides,
   };
 }
@@ -108,5 +109,61 @@ describe("applyWebhookEvent", () => {
     );
     expect(db.updateOrderState).not.toHaveBeenCalled();
     expect(db.markPastDue).not.toHaveBeenCalled();
+  });
+});
+
+// billing-renew records a renewal under its `renew:<user>:<date>` reference
+// before it asks Revolut for the order, and writes the real order id
+// afterwards. If that second write is lost, the event still has to find the
+// row, or a charged customer ends up past due (audit L1).
+describe("applyWebhookEvent: renewal recorded under its reference", () => {
+  const renewalCompleted: WebhookEvent = {
+    type: "ORDER_COMPLETED",
+    orderId: "ord_real",
+    externalRef: "renew:u1:2026-12-16",
+    payload: {},
+  };
+
+  it("adopts the order id and activates the plan", async () => {
+    const adopt = vi.fn().mockResolvedValue({ user_id: "u1", plan: "pro", state: "pending" });
+    const db = makeDb({ adoptRenewalOrder: adopt });
+    await applyWebhookEvent(renewalCompleted, db);
+    expect(adopt).toHaveBeenCalledWith("renew:u1:2026-12-16", "ord_real");
+    expect(db.activatePlan).toHaveBeenCalledWith(expect.objectContaining({ userId: "u1", plan: "pro" }));
+    expect(db.updateOrderState).toHaveBeenCalledWith("ord_real", "completed");
+  });
+
+  it("a payment that lands after the run gave up still activates the plan", async () => {
+    const db = makeDb({
+      adoptRenewalOrder: vi.fn().mockResolvedValue({ user_id: "u1", plan: "pro", state: "failed" }),
+    });
+    await applyWebhookEvent(renewalCompleted, db);
+    expect(db.activatePlan).toHaveBeenCalled();
+    expect(db.updateOrderState).toHaveBeenCalledWith("ord_real", "completed");
+  });
+
+  it("does not look up by reference when the order id is already known", async () => {
+    const adopt = vi.fn();
+    const db = makeDb({
+      getOrder: vi.fn().mockResolvedValue({ user_id: "u1", plan: "pro", state: "pending" }),
+      adoptRenewalOrder: adopt,
+    });
+    await applyWebhookEvent(renewalCompleted, db);
+    expect(adopt).not.toHaveBeenCalled();
+  });
+
+  it("never looks up a checkout order by reference", async () => {
+    const adopt = vi.fn();
+    const db = makeDb({ adoptRenewalOrder: adopt });
+    await applyWebhookEvent(completedEvent, db);
+    expect(adopt).not.toHaveBeenCalled();
+    expect(db.activatePlan).not.toHaveBeenCalled();
+  });
+
+  it("ignores a renewal event with no recorded row", async () => {
+    const db = makeDb({ adoptRenewalOrder: vi.fn().mockResolvedValue(null) });
+    await applyWebhookEvent(renewalCompleted, db);
+    expect(db.activatePlan).not.toHaveBeenCalled();
+    expect(db.updateOrderState).not.toHaveBeenCalled();
   });
 });

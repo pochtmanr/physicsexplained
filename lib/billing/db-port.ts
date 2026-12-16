@@ -38,6 +38,15 @@ export function makeDbPort(db: SupabaseClient): DbPort {
       }).eq("user_id", userId);
       if (error) throw new Error(`user_billing activate failed: ${error.message}`);
     },
+    async adoptRenewalOrder(ref, orderId) {
+      const { data, error } = await db.from("billing_orders")
+        .update({ revolut_order_id: orderId })
+        .eq("revolut_order_id", ref)
+        .select("user_id,plan,state")
+        .maybeSingle();
+      if (error) throw new Error(`billing_orders adopt failed: ${error.message}`);
+      return (data as { user_id: string; plan: PlanId; state: string } | null) ?? null;
+    },
     async markPastDue(userId) {
       // Only a paid, Revolut-managed row can be past due on a Revolut order.
       const { error } = await db.from("user_billing").update({ status: "past_due" })

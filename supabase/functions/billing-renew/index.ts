@@ -14,6 +14,7 @@
 //   REVOLUT_ENV, REVOLUT_API_KEY, BILLING_RENEW_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.103.0";
+import { renewOne, type DueRow, type RenewPorts, type RenewResult } from "./renew.ts";
 
 function mustEnv(name: string): string {
   const v = Deno.env.get(name);
@@ -139,75 +140,81 @@ Deno.serve(async (req) => {
     .eq("provider", "revolut")
     .lte("next_charge_at", nowIso);
 
-  const results: Array<{ userId: string; ok: boolean; error?: string }> = [];
-  for (const row of due ?? []) {
-    if (!row.revolut_token) {
-      results.push({ userId: row.user_id, ok: false, error: "missing_token" });
-      continue;
-    }
-    const amountCents = priceByPlan[row.plan as string];
-    if (typeof amountCents !== "number") {
-      results.push({ userId: row.user_id, ok: false, error: `unknown_plan:${row.plan}` });
-      continue;
-    }
-    // Claim the row BEFORE charging: move next_charge_at forward in a single
-    // conditional UPDATE. If two runs overlap, only one of them matches the
-    // old due date, so only one goes on to create a Revolut order.
-    const dueAt = row.next_charge_at as string;
-    const nextAtIso = addOneMonthIso(nowIso);
-    const { data: claimed, error: claimErr } = await db
-      .from("user_billing")
-      .update({ next_charge_at: nextAtIso })
-      .eq("user_id", row.user_id)
-      .eq("status", "active")
-      .eq("provider", "revolut")
-      .eq("next_charge_at", dueAt)
-      .select("user_id");
-    if (claimErr) {
-      results.push({ userId: row.user_id, ok: false, error: `claim_failed: ${claimErr.message}` });
-      continue;
-    }
-    if (!claimed || claimed.length === 0) {
-      results.push({ userId: row.user_id, ok: true, error: "already_claimed" });
-      continue;
-    }
-
-    // One reference per billing period, so a duplicate would be visible as
-    // such in the Revolut dashboard.
-    const externalRef = `renew:${row.user_id}:${dueAt.slice(0, 10)}`;
-    try {
-      const order = await createRenewalOrder(amountCents, externalRef, row.revolut_token);
-
-      const { error: insertErr } = await db.from("billing_orders").insert({
+  const ports: RenewPorts = {
+    // Claim the row BEFORE anything else: move next_charge_at forward in a
+    // single conditional UPDATE. If two runs overlap, only one of them matches
+    // the old due date.
+    async claim(row, nextAtIso) {
+      const { data, error } = await db
+        .from("user_billing")
+        .update({ next_charge_at: nextAtIso })
+        .eq("user_id", row.user_id)
+        .eq("status", "active")
+        .eq("provider", "revolut")
+        .eq("next_charge_at", row.next_charge_at)
+        .select("user_id");
+      if (error) throw new Error(`claim_failed: ${error.message}`);
+      return Boolean(data && data.length > 0);
+    },
+    // The reference stands in for the order id until Revolut returns one.
+    // revolut_order_id is unique, so a second insert for the same period fails
+    // with 23505 and nothing is charged twice.
+    async recordPending(ref, row, amountCents) {
+      const { error } = await db.from("billing_orders").insert({
         user_id: row.user_id,
-        revolut_order_id: order.id,
-        revolut_public_id: order.token,
+        revolut_order_id: ref,
         plan: row.plan,
         amount_cents: amountCents,
         currency: "USD",
         state: "pending",
       });
-      if (insertErr) throw new Error(`order_insert_failed: ${insertErr.message}`);
-
-      results.push({ userId: row.user_id, ok: true });
-    } catch (e) {
-      // Belt-and-suspenders: query B already filtered to provider='revolut', but
-      // keep the guard here so an Apple row can never be flipped to past_due by
-      // the Revolut cron.
-      // Put the due date back along with past_due, as before the claim.
+      if (!error) return "recorded";
+      if (error.code === "23505") return "exists";
+      throw new Error(error.message);
+    },
+    createOrder: createRenewalOrder,
+    async attachOrderId(ref, order) {
+      const { error } = await db.from("billing_orders")
+        .update({ revolut_order_id: order.id, revolut_public_id: order.token })
+        .eq("revolut_order_id", ref);
+      if (error) throw new Error(error.message);
+    },
+    async markOrderFailed(ref) {
+      await db.from("billing_orders").update({ state: "failed" })
+        .eq("revolut_order_id", ref).eq("state", "pending");
+    },
+    // provider='revolut' here too, so an Apple row can never be flipped to
+    // past_due by the Revolut cron.
+    async markPastDue(userId, dueAt) {
       await db.from("user_billing").update({ status: "past_due", next_charge_at: dueAt })
-        .eq("user_id", row.user_id).eq("provider", "revolut");
-      results.push({ userId: row.user_id, ok: false, error: (e as Error).message });
+        .eq("user_id", userId).eq("provider", "revolut").eq("status", "active");
+    },
+    async releaseClaim(userId, dueAt) {
+      await db.from("user_billing").update({ next_charge_at: dueAt })
+        .eq("user_id", userId).eq("provider", "revolut");
+    },
+  };
+
+  const nextAtIso = addOneMonthIso(nowIso);
+  const results: RenewResult[] = [];
+  for (const row of (due ?? []) as DueRow[]) {
+    try {
+      results.push(await renewOne(row, priceByPlan[row.plan], nextAtIso, ports));
+    } catch (e) {
+      results.push({ userId: row.user_id, outcome: "failed", note: (e as Error).message });
     }
   }
 
   // Details go to the function log; the response carries counts only.
-  const failed = results.filter((r) => !r.ok);
+  const failed = results.filter((r) => r.outcome === "failed");
   for (const f of failed) console.error("[billing-renew] renewal failed", f);
+  for (const r of results) {
+    if (r.outcome === "charged" && r.note) console.error("[billing-renew] renewal needs the webhook to reconcile", r);
+  }
   return json({
     processed: results.length,
-    charged: results.filter((r) => r.ok && !r.error).length,
-    skipped: results.filter((r) => r.ok && r.error).length,
+    charged: results.filter((r) => r.outcome === "charged").length,
+    skipped: results.filter((r) => r.outcome === "skipped").length,
     failed: failed.length,
   });
 });
