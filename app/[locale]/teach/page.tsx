@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { locales } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import { PageHero } from "@/components/layout/page-hero";
+import { GraduationCap } from "@/components/ui/icons";
 import { SectionShell } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 import { buttonVariants } from "@/components/ui/button";
@@ -43,7 +44,7 @@ export default async function TeachPage({ params }: { params: Promise<{ locale: 
 
   return (
     <main className="pb-6 md:pb-10">
-      <PageHero title={t("title")} intro={t("intro")} />
+      <PageHero icon={GraduationCap} title={t("title")} intro={t("intro")} />
 
       <SectionShell title={t("present.title")}>
         <div className={CARD}>

@@ -2,9 +2,15 @@ import type { ReactNode } from "react";
 import clsx from "clsx";
 import { PAGE_SHELL } from "@/lib/layout";
 import surface from "@/components/sections/surface.module.css";
+import { IconTitle } from "@/components/ui/icon-title";
+import type { AppIcon } from "@/components/ui/icons";
 
 interface Props {
   title: ReactNode;
+  /** A cyan icon before the title: the one the page has in the nav. */
+  icon?: AppIcon;
+  /** Flip the icon in right-to-left locales (arrows, branches). */
+  mirrorIcon?: boolean;
   /** Classes added to the h1, e.g. `uppercase`. */
   titleClassName?: string;
   intro?: ReactNode;
@@ -21,13 +27,15 @@ interface Props {
 }
 
 /**
- * A page's opening block in the rounded system: a plain title and intro, no label above.
- * a shell holding a raised card,
- * text at the start and an optional figure in a full-height well at the end.
+ * A page's opening block in the rounded system: an icon and title, the intro under
+ * it, no label above. A shell holding a raised card, text at the start and an
+ * optional figure in a full-height well at the end.
  * The same shape as the home hero and the branch cards.
  */
 export function PageHero({
   title,
+  icon,
+  mirrorIcon = false,
   titleClassName,
   intro,
   meta,
@@ -50,21 +58,27 @@ export function PageHero({
           <div className="flex min-w-0 flex-col px-4 py-5 md:p-8">
             <h1
               className={clsx(
-                "max-w-[22ch] text-[1.75rem] tracking-tight leading-[1.08] text-[var(--color-fg-0)] break-words md:text-5xl xl:text-6xl",
+                "max-w-[24ch] text-page tracking-tight text-[var(--color-fg-0)] break-words",
                 titleClassName,
               )}
             >
-              {title}
+              {icon ? (
+                <IconTitle icon={icon} mirror={mirrorIcon}>
+                  {title}
+                </IconTitle>
+              ) : (
+                title
+              )}
             </h1>
             {intro ? (
-              <p className="mt-5 max-w-[60ch] text-sm text-[var(--color-fg-1)] md:mt-6 md:text-lg">
+              <p className="mt-3 max-w-[58ch] text-lead text-[var(--color-fg-2)] md:mt-4">
                 {intro}
               </p>
             ) : null}
             {meta ? (
               <div
                 className={clsx(
-                  "mt-5 text-xs tabular-nums text-[var(--color-fg-2)] md:mt-6 md:text-sm",
+                  "mt-4 text-meta tabular-nums text-[var(--color-fg-3)] md:mt-5",
                   metaClassName,
                 )}
               >

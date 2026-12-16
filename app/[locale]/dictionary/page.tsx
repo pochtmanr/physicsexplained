@@ -8,6 +8,7 @@ import clsx from "clsx";
 import { PAGE_SHELL } from "@/lib/layout";
 import { buttonVariants } from "@/components/ui/button";
 import { PageHero } from "@/components/layout/page-hero";
+import { BookOpen } from "@/components/ui/icons";
 import { DictionarySearch } from "@/components/dictionary/dictionary-search";
 import { fold } from "@/lib/search/match";
 import { ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
@@ -169,7 +170,7 @@ export default async function DictionaryIndexPage({
           numberOfItems: GLOSSARY.length,
         })}
       />
-      <PageHero
+      <PageHero icon={BookOpen}
         title={t("title")}
         intro={t("subtitle")}
         meta={t("statsFiltered", {

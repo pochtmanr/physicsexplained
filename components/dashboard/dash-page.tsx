@@ -2,19 +2,22 @@ import type { ReactNode } from "react";
 import clsx from "clsx";
 import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
+import { IconTitle } from "@/components/ui/icon-title";
+import type { AppIcon } from "@/components/ui/icons";
 
 /** One page of the dashboard: a title card, then its sections. */
 export function DashPage({
-  tag,
+  icon,
   title,
   intro,
   actions,
   header,
   children,
 }: {
-  /** Replaces the title card; `tag`, `title`, `intro` and `actions` are then unused. */
+  /** Replaces the title card; `icon`, `title`, `intro` and `actions` are then unused. */
   header?: ReactNode;
-  tag?: ReactNode;
+  /** The page's icon in the side menu, shown before the title. */
+  icon?: AppIcon;
   title?: ReactNode;
   intro?: ReactNode;
   /** Buttons at the end of the title card. */
@@ -36,12 +39,11 @@ export function DashPage({
           />
           <div className="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
             <div className="min-w-0">
-              <div className={SECTION_TAG}>{tag}</div>
-              <h1 className="mt-3 text-3xl leading-[1.1] tracking-tight text-[var(--color-fg-0)] md:text-4xl">
-                {title}
+              <h1 className="text-dash tracking-tight text-[var(--color-fg-0)]">
+                {icon ? <IconTitle icon={icon}>{title}</IconTitle> : title}
               </h1>
               {intro ? (
-                <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[var(--color-fg-1)] md:text-base">
+                <p className="mt-2.5 max-w-[58ch] text-lead text-[var(--color-fg-2)]">
                   {intro}
                 </p>
               ) : null}

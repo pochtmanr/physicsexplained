@@ -8,6 +8,7 @@ import { buildAboutPageJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/jsonld";
 import { ContactForm } from "@/components/forms/contact-form";
 import { PageHero } from "@/components/layout/page-hero";
+import { Info } from "@/components/ui/icons";
 import { SectionShell } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 
@@ -42,7 +43,7 @@ export default async function AboutPage({
   return (
     <main className="pb-6 md:pb-10">
       <JsonLd data={buildAboutPageJsonLd(SITE.buildUrl("/about"))} />
-      <PageHero
+      <PageHero icon={Info}
         title="About us"
         intro="A small studio building a visual, honest reader's guide to physics."
       />

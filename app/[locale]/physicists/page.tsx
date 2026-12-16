@@ -7,6 +7,7 @@ import type { ContentEntry } from "@/lib/content/fetch";
 import clsx from "clsx";
 import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
+import { UserRound } from "@/components/ui/icons";
 import { ListSearch } from "@/components/ui/list-search";
 import { CenturyBar } from "@/components/layout/century-bar";
 import surface from "@/components/sections/surface.module.css";
@@ -105,7 +106,7 @@ export default async function PhysicistsIndexPage({
           numberOfItems: PHYSICISTS.length,
         })}
       />
-      <PageHero
+      <PageHero icon={UserRound}
         title={t("title")}
         intro={t("subtitle")}
         meta={t("stats", { count: all.length, centuries: blocks.length })}

@@ -5,6 +5,7 @@ import { PLAYGROUND_SLUGS, getPlayground } from "./_components/playground-meta";
 import styles from "./_components/play-index.module.css";
 import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
+import { Gamepad2 } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
 import surface from "@/components/sections/surface.module.css";
 import dict from "@/components/dictionary/dictionary.module.css";
@@ -45,7 +46,7 @@ export default async function PlayIndex({
   return (
     <div className="absolute inset-0 overflow-y-auto bg-[var(--color-bg-0)]">
       <main className="pb-6 md:pb-10">
-        <PageHero
+        <PageHero icon={Gamepad2}
           title={t("play.indexTitle")}
           intro={t("play.indexSubtitle")}
           meta={

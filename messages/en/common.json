@@ -103,22 +103,22 @@
   "pages": {
     "notFound": {
       "eyebrow": "Error · 404",
-      "title": "A pendulum without a pivot.",
-      "intro": "This page is missing its fixed point. Nothing to swing around. It may have moved, or the link may be mistyped.",
+      "title": "Page not found",
+      "intro": "This page may have moved, or the link may be mistyped.",
       "home": "Return to origin",
       "branches": "Browse the branches"
     },
     "error": {
       "eyebrow": "Error · 500",
-      "title": "The simulation diverged.",
-      "intro": "Something went wrong while loading this page. Try again, and if it keeps happening, let us know.",
+      "title": "Something went wrong",
+      "intro": "The page could not be loaded. Try again, and if it keeps happening, let us know.",
       "retry": "Try again",
       "home": "Return to origin",
       "digest": "Reference: {digest}"
     },
     "branches": {
       "title": "Branches",
-      "intro": "From falling apples to black holes. Open a branch to read it module by module, or jump straight to any topic below.",
+      "intro": "Open a branch to read it module by module, or go straight to a topic below.",
       "stats": "{live} live · {soon} on the way · {topics} topics",
       "moduleTopics": "{count, plural, one {# TOPIC} other {# TOPICS}}",
       "topicSoon": "SOON"
@@ -216,7 +216,7 @@
     },
     "teach": {
       "title": "For teachers",
-      "intro": "Take any article into the classroom: slides with live figures, a printable handout, or a lesson built by your own AI assistant. Free, with no account.",
+      "intro": "Slides with live figures, a printable handout or an AI-built lesson for any article. Free, no account needed.",
       "description": "Present any Physics.explained article as slides with live figures, print it as a handout, or connect your AI assistant to plan lessons from it. Free, no account.",
       "present": {
         "title": "Present to class",

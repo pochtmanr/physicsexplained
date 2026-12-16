@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import clsx from "clsx";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/layout/page-hero";
+import { Target } from "@/components/ui/icons";
 import { JsonLd } from "@/components/seo/jsonld";
 import surface from "@/components/sections/surface.module.css";
 import { TrainList } from "@/components/train/train-list";
@@ -50,7 +51,7 @@ export default async function TrainPage({ params }: PageProps) {
           ),
         })}
       />
-      <PageHero
+      <PageHero icon={Target}
         title={t("title")}
         intro={t("intro")}
         meta={t("stats", { count, topics: groups.length })}

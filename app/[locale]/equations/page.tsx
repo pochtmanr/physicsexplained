@@ -7,6 +7,7 @@ import { EQUATIONS } from "@/lib/content/equations";
 import { getEquationStringsForLocale } from "@/lib/problems/equation-strings";
 import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
+import { Sigma } from "@/components/ui/icons";
 import surface from "@/components/sections/surface.module.css";
 import dict from "@/components/dictionary/dictionary.module.css";
 import { SITE } from "@/lib/seo/config";
@@ -60,7 +61,7 @@ export default async function EquationsIndex({ params }: PageProps) {
           })),
         })}
       />
-      <PageHero
+      <PageHero icon={Sigma}
         title={t("title")}
         intro={t("subtitle")}
         meta={t("stats", { count: items.length })}

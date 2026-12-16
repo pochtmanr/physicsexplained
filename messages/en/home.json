@@ -16,7 +16,7 @@
     "fig2Label": "FIG.02 · SYMMETRY & CONSERVATION"
   },
   "branches": {
-    "sectionSubtitle": "Start with what exists. The rest is on the way.",
+    "sectionSubtitle": "Branches available now, and those in preparation.",
     "menuLabel": "BRANCHES",
     "menuStats": "{total} total · {live} live",
     "topicsCount": "{count} TOPICS",
@@ -296,14 +296,14 @@
   },
   "physicists": {
     "title": "Physicists",
-    "subtitle": "Galileo timed a chandelier against his pulse. Kepler ground eight years into the motion of Mars. The site's cast, in brief.",
+    "subtitle": "Short profiles of the physicists whose work appears on the site.",
     "viewAll": "See all {count} physicists",
     "seeAll": "See all",
     "seeAllMeta": "{count} physicists"
   },
   "dictionary": {
     "title": "Dictionary",
-    "subtitle": "Instruments, concepts, phenomena, and units — the words that keep coming back across every chapter.",
+    "subtitle": "Instruments, concepts, phenomena and units used across the site.",
     "viewAll": "See all {count} terms",
     "seeAll": "See all",
     "seeAllMeta": "{count} terms"

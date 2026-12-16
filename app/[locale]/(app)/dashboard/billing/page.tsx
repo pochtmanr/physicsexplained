@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { loadBillingSnapshot } from "@/app/actions/account";
 import { BillingTab } from "@/components/account/billing-tab";
+import { menuIcon } from "@/components/app-shell/menu-items";
 import { DashPage } from "@/components/dashboard/dash-page";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getServiceClient } from "@/lib/supabase-server";
@@ -25,7 +26,7 @@ export default async function BillingPage({ params }: { params: Promise<{ locale
   ]);
 
   return (
-    <DashPage tag={t("tag")} title={t("title")} intro={t("intro")}>
+    <DashPage icon={menuIcon("billing")} title={t("title")} intro={t("intro")}>
       <BillingTab snapshot={snapshot} orders={orders ?? []} />
     </DashPage>
   );

@@ -54,3 +54,8 @@ export const ACCOUNT_LINKS = (
     ["billing", "billing"],
   ] as const
 ).map(([id, navKey]) => ({ item: MENU_ITEMS.find((i) => i.id === id)!, navKey }));
+
+/** A section's side-menu icon, for its page header. */
+export function menuIcon(id: MenuItem["id"]): AppIcon {
+  return MENU_ITEMS.find((i) => i.id === id)!.icon;
+}

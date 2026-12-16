@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { menuIcon } from "@/components/app-shell/menu-items";
 import { DashPage } from "@/components/dashboard/dash-page";
 import surface from "@/components/sections/surface.module.css";
 import { TrainList } from "@/components/train/train-list";
@@ -27,7 +28,7 @@ export default async function DashboardTrainPage({
   ]);
 
   return (
-    <DashPage tag={t("tag")} title={t("title")} intro={t("intro")}>
+    <DashPage icon={menuIcon("train")} title={t("title")} intro={t("intro")}>
       <section className={`${surface.shell} p-2 md:p-3`}>
         <TrainList groups={groups} solved={solved} />
       </section>

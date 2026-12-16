@@ -99,7 +99,6 @@
     }
   },
   "saved": {
-    "tag": "Library",
     "title": "Saved",
     "intro": "Articles, terms, figures and problems you bookmarked. Topics you save in the iPhone app appear here too.",
     "kind": {
@@ -136,7 +135,6 @@
     }
   },
   "train": {
-    "tag": "Practice",
     "title": "Train",
     "intro": "Every practice problem on the site, by topic. Solved problems are ticked off as you go.",
     "filterLabel": "Filter by difficulty",
@@ -172,7 +170,7 @@
     "metaTitle": "Physics practice problems",
     "metaDescription": "Step-by-step physics practice problems, from easy to exam level, with every step checked as you go.",
     "title": "Practice problems",
-    "intro": "Work through a problem one step at a time. Each step is checked as you enter it, and a wrong step gets an explanation instead of just a red mark.",
+    "intro": "Step-by-step problems. Each step is checked as you enter it, and a wrong step comes with an explanation.",
     "stats": "{count} problems · {topics} topics"
   },
   "account": {
@@ -211,7 +209,6 @@
     "plans": "Plans and payments"
   },
   "billing": {
-    "tag": "Billing",
     "subscription": "Subscription",
     "title": "Plan and payments",
     "intro": "Your Physics.Ask plan, what you have used this month and your receipts.",

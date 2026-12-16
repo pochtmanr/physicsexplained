@@ -7,6 +7,7 @@ import { BRANCHES } from "@/lib/content/branches";
 import { buildNavTree, type NavBranch } from "@/lib/nav/tree";
 import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
+import { GitBranch } from "@/components/ui/icons";
 import { BranchCard } from "@/components/sections/branch-card";
 import { isBranchFigureKind } from "@/components/sections/branch-figures/points";
 import surface from "@/components/sections/surface.module.css";
@@ -184,7 +185,7 @@ export default async function BranchesPage({
   return (
     <main className="pb-6 md:pb-10">
       <JsonLd data={jsonLd} />
-      <PageHero
+      <PageHero icon={GitBranch} mirrorIcon
         title={tPage("title")}
         intro={tPage("intro")}
         meta={tPage("stats", {

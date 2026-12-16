@@ -30,6 +30,20 @@
   --radius-shell: 28px;
   --radius-tray: 20px;
   --radius-tile: 14px;
+
+  /* Type scale for page and section headers. Each role is one fluid size,
+     from a 360px phone to a 1440px desktop (the root is 18px, so 1rem = 18px).
+     Use them as `text-page`, `text-section`, … — each carries its line height. */
+  --text-page: clamp(1.5rem, 1.0833rem + 2.083vw, 2.75rem); /* 27 → 49.5px: a page's h1 */
+  --text-page--line-height: 1.1;
+  --text-section: clamp(1.375rem, 1.0833rem + 1.458vw, 2.25rem); /* 24.75 → 40.5px: a section's h2 */
+  --text-section--line-height: 1.15;
+  --text-dash: clamp(1.375rem, 1.1667rem + 1.042vw, 2rem); /* 24.75 → 36px: a dashboard page's h1 */
+  --text-dash--line-height: 1.15;
+  --text-lead: clamp(0.8333rem, 0.7778rem + 0.278vw, 1rem); /* 15 → 18px: the intro under a title */
+  --text-lead--line-height: 1.55;
+  --text-meta: clamp(0.75rem, 0.7222rem + 0.139vw, 0.8333rem); /* 13.5 → 15px: a stat line */
+  --text-meta--line-height: 1.5;
 }
 
 /* Text of a control: buttons, chips, badges, nav links. Body font, medium

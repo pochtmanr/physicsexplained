@@ -50,11 +50,11 @@ export function StatusPage({
             <div className="ui-eyebrow text-xs text-[var(--color-magenta)]">
               {eyebrow}
             </div>
-            <h1 className="mt-4 text-3xl leading-[1.08] tracking-tight text-[var(--color-fg-0)] break-words md:text-5xl xl:text-6xl">
+            <h1 className="mt-4 text-page tracking-tight text-[var(--color-fg-0)] break-words">
               {title}
             </h1>
             {intro ? (
-              <p className="mt-5 max-w-[56ch] text-base text-[var(--color-fg-1)] md:mt-6 md:text-lg">
+              <p className="mt-4 max-w-[56ch] text-lead text-[var(--color-fg-2)]">
                 {intro}
               </p>
             ) : null}
