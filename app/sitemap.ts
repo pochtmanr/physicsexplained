@@ -67,6 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/branches", "monthly", 0.8, locales],
     ["/equations", "monthly", 0.7, EN_ONLY],
     ["/train", "monthly", 0.7, locales],
+    ["/library", "monthly", 0.6, locales],
     ["/play", "monthly", 0.5, locales],
     ...EQUATIONS.map((e): StaticPath => [
       `/equations/${e.slug}`,

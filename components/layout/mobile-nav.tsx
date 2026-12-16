@@ -4,15 +4,13 @@ import { useEffect, useRef } from "react";
 import { clsx } from "clsx";
 import {
   ArrowRight,
-  BookOpen,
-  Target,
   Gamepad2,
   GitBranch,
   LogIn,
   Moon,
   Sun,
-  User,
   X,
+  type AppIcon,
 } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -24,6 +22,7 @@ import { applyTheme, useTheme } from "@/lib/theme";
 import { buttonVariants } from "@/components/ui/button";
 import surface from "@/components/sections/surface.module.css";
 import { Logo } from "./logo";
+import { KNOWLEDGE_LINKS } from "./nav-menu-knowledge";
 import styles from "./nav.module.css";
 
 const ROUND_BTN =
@@ -98,7 +97,7 @@ export function MobileSheet({ open, onClose, recent, next, account }: Props) {
   );
 
   /** A plain destination row: icon and label, marked when it is the page being read. */
-  const place = (href: string, label: string, Icon: typeof User) => {
+  const place = (href: string, label: string, Icon: AppIcon) => {
     const here = pathname === href || pathname.startsWith(`${href}/`);
     return (
       <Link
@@ -235,10 +234,14 @@ export function MobileSheet({ open, onClose, recent, next, account }: Props) {
 
             <div className={SECTION_LABEL}>{t("explore")}</div>
             {place("/branches", t("branches"), GitBranch)}
-            {place("/physicists", t("physicists"), User)}
-            {place("/dictionary", t("dictionary"), BookOpen)}
-            {place("/train", t("problems"), Target)}
             {place("/play", t("play"), Gamepad2)}
+
+            <div className={SECTION_LABEL}>{t("knowledge")}</div>
+            {KNOWLEDGE_LINKS.map(({ href, key, Icon }) => (
+              <span key={href} className="contents">
+                {place(href, t(key === "train" ? "problems" : key), Icon)}
+              </span>
+            ))}
 
             <div className={SECTION_LABEL}>{tTheme("initial")}</div>
             <div className="grid grid-cols-2 gap-2 px-1 pb-2">

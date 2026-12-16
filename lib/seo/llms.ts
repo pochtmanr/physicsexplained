@@ -6,6 +6,7 @@ import { getLiveBranches } from "@/lib/content/branches";
 import { GLOSSARY } from "@/lib/content/glossary";
 import { PHYSICISTS } from "@/lib/content/physicists";
 import { EQUATIONS } from "@/lib/content/equations";
+import { BOOKS } from "@/lib/content/books";
 import { SITE } from "@/lib/seo/config";
 import { toTitleCase } from "@/lib/seo/title";
 import {
@@ -56,6 +57,7 @@ export function buildLlmsTxt(): string {
     `- [Dictionary](${SITE.buildUrl("/dictionary")}): ${GLOSSARY.length} physics terms, each with a concise definition page at /dictionary/{term}`,
     `- [Physicists](${SITE.buildUrl("/physicists")}): ${PHYSICISTS.length} biographies with timelines and major works at /physicists/{name}`,
     `- [Equations](${SITE.buildUrl("/equations")}): ${EQUATIONS.length} canonical equations — what each solves, when to use it, common mistakes`,
+    `- [Library](${SITE.buildUrl("/library")}): ${BOOKS.length} recommended physics books in three reading levels, each with a line on why to read it`,
     `- [Playground](${SITE.buildUrl("/play")}): standalone interactive physics simulations`,
     "",
     "## For teachers and assistants",

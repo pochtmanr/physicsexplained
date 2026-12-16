@@ -91,6 +91,11 @@ import { DatabaseIcon as PDatabase } from "@phosphor-icons/react/dist/ssr/Databa
 import { ProhibitIcon as PProhibit } from "@phosphor-icons/react/dist/ssr/Prohibit";
 import { ShieldCheckIcon as PShieldCheck } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
 import { UserMinusIcon as PUserMinus } from "@phosphor-icons/react/dist/ssr/UserMinus";
+import { BooksIcon as PBooks } from "@phosphor-icons/react/dist/ssr/Books";
+import { BrainIcon as PBrain } from "@phosphor-icons/react/dist/ssr/Brain";
+import { LightningIcon as PLightning } from "@phosphor-icons/react/dist/ssr/Lightning";
+import { MicroscopeIcon as PMicroscope } from "@phosphor-icons/react/dist/ssr/Microscope";
+import { RulerIcon as PRuler } from "@phosphor-icons/react/dist/ssr/Ruler";
 
 export interface IconProps {
   size?: number | string;
@@ -218,3 +223,11 @@ export const Database = /*#__PURE__*/ make(PDatabase, "Database");
 export const Prohibit = /*#__PURE__*/ make(PProhibit, "Prohibit");
 export const ShieldCheck = /*#__PURE__*/ make(PShieldCheck, "ShieldCheck");
 export const UserMinus = /*#__PURE__*/ make(PUserMinus, "UserMinus");
+/** The Library page (the reading list). */
+export const Books = /*#__PURE__*/ make(PBooks, "Books");
+/** The Knowledge menu: dictionary, physicists, library, train. */
+export const Brain = /*#__PURE__*/ make(PBrain, "Brain");
+/** Dictionary categories: phenomenon, instrument, unit (concept is Lightbulb). */
+export const Lightning = /*#__PURE__*/ make(PLightning, "Lightning");
+export const Microscope = /*#__PURE__*/ make(PMicroscope, "Microscope");
+export const Ruler = /*#__PURE__*/ make(PRuler, "Ruler");

@@ -14,9 +14,11 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const play = (await import(`../messages/${locale}/play.json`)).default;
   const scenes = (await import(`../messages/${locale}/scenes.json`)).default;
   const dashboard = (await import(`../messages/${locale}/dashboard.json`)).default;
+  // Read on the server only (the Library page); not sent to the browser.
+  const library = (await import(`../messages/${locale}/library.json`)).default;
 
   return {
     locale,
-    messages: { common, home, about, legal, play, scenes, dashboard },
+    messages: { common, home, about, legal, play, scenes, dashboard, library },
   };
 });

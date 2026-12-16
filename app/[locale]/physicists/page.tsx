@@ -11,7 +11,7 @@ import { UserRound } from "@/components/ui/icons";
 import { ListSearch } from "@/components/ui/list-search";
 import { CenturyBar } from "@/components/layout/century-bar";
 import surface from "@/components/sections/surface.module.css";
-import dict from "@/components/dictionary/dictionary.module.css";
+import { EntryCard } from "@/components/layout/entry-card";
 import { PHYSICISTS } from "@/lib/content/physicists";
 import { getPortrait, initials } from "@/lib/content/physicist-portraits";
 import {
@@ -145,6 +145,7 @@ export default async function PhysicistsIndexPage({
               </span>
             </header>
             <div className={clsx(surface.tray, "p-2 md:p-3")}>
+              {/* Same columns and card size as the topics on a branch page. */}
               <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3 lg:grid-cols-3">
                 {block.entries.map((e) => {
                   const born = typeof e.meta.born === "string" ? e.meta.born : "";
@@ -157,49 +158,35 @@ export default async function PhysicistsIndexPage({
                       key={e.slug}
                       data-search={[e.title, e.subtitle ?? "", block.label, born, died, nationality, nationalityMap[nationality] ?? ""].join(" ")}
                     >
-                      <Link
+                      <EntryCard
                         href={`/physicists/${e.slug}`}
-                        className={clsx(surface.card, dict.term)}
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="flex min-w-0 items-center gap-3">
-                            {portrait ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
-                                src={portrait.src}
-                                alt=""
-                                loading="lazy"
-                                style={{ objectPosition: `${portrait.focusX}% ${portrait.focusY}%` }}
-                                className="size-11 shrink-0 rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] object-cover"
-                              />
-                            ) : (
-                              <span
-                                aria-hidden="true"
-                                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] font-mono text-xs tracking-wider text-[var(--color-fg-2)]"
-                              >
-                                {initials(e.title)}
-                              </span>
-                            )}
-                            <span className="ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
-                              {born}–{died} · {nationalityMap[nationality] ?? nationality}
+                        title={e.title}
+                        body={e.subtitle ?? undefined}
+                        label={
+                          <>
+                            {born}–{died} · {nationalityMap[nationality] ?? nationality}
+                          </>
+                        }
+                        lead={
+                          portrait ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={portrait.src}
+                              alt=""
+                              loading="lazy"
+                              style={{ objectPosition: `${portrait.focusX}% ${portrait.focusY}%` }}
+                              className="size-11 shrink-0 rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] object-cover"
+                            />
+                          ) : (
+                            <span
+                              aria-hidden="true"
+                              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] font-mono text-xs tracking-wider text-[var(--color-fg-2)]"
+                            >
+                              {initials(e.title)}
                             </span>
-                          </div>
-                          <span aria-hidden="true" className={dict.arrow}>
-                            →
-                          </span>
-                        </div>
-                        <h3
-                          className={clsx(
-                            dict.title,
-                            "mt-4 text-xl uppercase leading-[1.15] tracking-tight text-[var(--color-fg-0)] break-words md:text-2xl",
-                          )}
-                        >
-                          {e.title}
-                        </h3>
-                        {e.subtitle ? (
-                          <p className="mt-3 text-sm text-[var(--color-fg-1)]">{e.subtitle}</p>
-                        ) : null}
-                      </Link>
+                          )
+                        }
+                      />
                     </li>
                   );
                 })}

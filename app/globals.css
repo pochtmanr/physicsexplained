@@ -170,6 +170,15 @@
   --difficulty-challenge: var(--color-red);
   --difficulty-exam:      var(--color-purple);
 
+  /* Dictionary categories and Library reading levels: chips, card labels. */
+  --term-concept:    var(--color-purple);
+  --term-phenomenon: var(--color-orange);
+  --term-instrument: var(--color-green);
+  --term-unit:       var(--color-amber);
+  --level-popular:       var(--color-green);
+  --level-undergraduate: var(--color-amber);
+  --level-graduate:      var(--color-purple);
+
   --color-grid: rgba(111, 184, 198, 0.08);
   --color-paper-rule: rgba(111, 184, 198, 0.26);
   --color-glow: rgba(111, 184, 198, 0.35); /* trial — matches cyan-dim */
@@ -262,6 +271,12 @@
   --difficulty-easy:   #116B33;
   --difficulty-medium: #7A5E00;
   --difficulty-hard:   #B4470F;
+  /* The categories and levels take the same deeper shades. */
+  --term-phenomenon: #B4470F;
+  --term-instrument: #116B33;
+  --term-unit:       #7A5E00;
+  --level-popular:       #116B33;
+  --level-undergraduate: #7A5E00;
 
   --color-grid: rgba(61, 107, 120, 0.10);
   --color-paper-rule: rgba(61, 107, 120, 0.32);

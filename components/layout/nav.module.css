@@ -83,6 +83,7 @@
 }
 
 .link[aria-current="page"],
+.link[data-current="true"],
 .link[aria-expanded="true"] {
   background: var(--color-surface-3);
   color: var(--color-cyan);
@@ -386,6 +387,111 @@ button.chip:hover {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-fg-3);
+}
+
+/* ---- Knowledge menu: a row of tiles ---------------------------------------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  display: flex;
+  width: 100%;
+  min-height: 9.5rem;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-3);
+  text-align: start;
+  transition:
+    border-color var(--duration-fast) ease-out,
+    box-shadow var(--duration-fast) ease-out;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  border-color: var(--color-cyan);
+  box-shadow: 0 14px 32px -20px color-mix(in srgb, var(--color-cyan) 45%, transparent);
+}
+
+.tile[data-current="true"] {
+  border-color: color-mix(in srgb, var(--color-cyan) 55%, transparent);
+}
+
+.tileHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: auto;
+  padding-bottom: 0.75rem;
+}
+
+.tileIcon {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--radius-tile) - 4px);
+  background: var(--color-accent-soft-hover);
+  color: var(--color-cyan);
+}
+
+.tileArrow {
+  margin-top: 0.25rem;
+  color: var(--color-fg-3);
+  transition:
+    transform var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out;
+}
+
+.tile:hover .tileArrow,
+.tile:focus-visible .tileArrow {
+  color: var(--color-cyan);
+  transform: rotate(-45deg);
+}
+
+:global([dir="rtl"]) .tileArrow {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .tile:hover .tileArrow,
+:global([dir="rtl"]) .tile:focus-visible .tileArrow {
+  transform: scaleX(-1) rotate(-45deg);
+}
+
+.tileTitle {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-fg-0);
+}
+
+.tileHint {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-fg-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tileArrow {
+    transition: none;
+  }
 }
 
 /* ---- Account popover ----------------------------------------------------- */

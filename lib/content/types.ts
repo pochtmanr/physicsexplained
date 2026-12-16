@@ -132,3 +132,19 @@ export interface Equation {
   latex: string;
   relatedTopicSlugs: readonly string[];
 }
+
+// ────────────────────────────────────────────────────────────────────────────
+// Library (the reading list)
+// ────────────────────────────────────────────────────────────────────────────
+
+/** Who a book is for: anyone, a physics student, or a graduate (and the classics). */
+export type BookLevel = "popular" | "undergraduate" | "graduate";
+
+export interface Book {
+  slug: string;
+  /** Year of the first edition. */
+  year: number;
+  level: BookLevel;
+  /** Slug of the author's page on the site, when there is one. */
+  physicist?: string;
+}

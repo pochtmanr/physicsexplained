@@ -6,15 +6,28 @@ import { getContentEntriesByKind, type ContentEntry } from "@/lib/content/fetch"
 import type { GlossaryCategory } from "@/lib/content/types";
 import clsx from "clsx";
 import { PAGE_SHELL } from "@/lib/layout";
-import { buttonVariants } from "@/components/ui/button";
+import { Pagination } from "@/components/ui/pagination";
 import { PageHero } from "@/components/layout/page-hero";
-import { ArrowLeft, ArrowRight, BookOpen } from "@/components/ui/icons";
+import { BookOpen, LayoutDashboard } from "@/components/ui/icons";
+import type { CSSProperties } from "react";
 import { DictionarySearch } from "@/components/dictionary/dictionary-search";
 import { fold } from "@/lib/search/match";
-import { CHIP_TEXT, ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
+import {
+  CHIP_TEXT,
+  ChipBar,
+  chipClass,
+  chipCountClass,
+  chipIconClass,
+} from "@/components/layout/chip-bar";
 import surface from "@/components/sections/surface.module.css";
-import dict from "@/components/dictionary/dictionary.module.css";
+import { EntryCard } from "@/components/layout/entry-card";
+import { CATEGORY_ICON } from "@/components/dictionary/category-icon";
 import { GLOSSARY } from "@/lib/content/glossary";
+import {
+  GLOSSARY_CATEGORIES as CATEGORIES,
+  GLOSSARY_CATEGORY_COLOR,
+  isGlossaryCategory,
+} from "@/lib/content/glossary-categories";
 import { SITE } from "@/lib/seo/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 import { buildCollectionPageJsonLd } from "@/lib/seo/jsonld";
@@ -40,13 +53,6 @@ export async function generateMetadata({
 
 type CategoryFilter = GlossaryCategory | "all";
 
-const CATEGORIES: readonly GlossaryCategory[] = [
-  "concept",
-  "phenomenon",
-  "instrument",
-  "unit",
-] as const;
-
 const PER_PAGE = 30;
 
 export function generateStaticParams() {
@@ -54,15 +60,7 @@ export function generateStaticParams() {
 }
 
 function readCategory(value: unknown): GlossaryCategory | null {
-  if (
-    value === "instrument" ||
-    value === "concept" ||
-    value === "phenomenon" ||
-    value === "unit"
-  ) {
-    return value;
-  }
-  return null;
+  return isGlossaryCategory(value) ? value : null;
 }
 
 function parseFilter(raw: string | string[] | undefined): CategoryFilter {
@@ -189,19 +187,27 @@ export default async function DictionaryIndexPage({
         />
       </PageHero>
 
-      <ChipBar label="Filter by category">
+      <ChipBar label={t("filterLabel")}>
         {tabs.map((tab) => {
           const isActive = tab.value === selected;
+          const Icon = tab.value === "all" ? LayoutDashboard : CATEGORY_ICON[tab.value];
           return (
             <Link
               key={tab.value}
               href={buildHref(tab.value, 1, query)}
               aria-current={isActive ? "true" : undefined}
-              className={chipClass(isActive)}
+              // Each category has its own colour; "All" keeps the site's cyan.
+              style={
+                tab.value === "all"
+                  ? undefined
+                  : ({ "--chip": `var(${GLOSSARY_CATEGORY_COLOR[tab.value]})` } as CSSProperties)
+              }
+              className={chipClass(isActive, { solid: true })}
               title={tab.label}
             >
+              <Icon size={14} aria-hidden="true" className={chipIconClass(isActive)} />
               <span className={CHIP_TEXT}>{tab.label}</span>
-              <span className={chipCountClass(isActive)}>{tab.count}</span>
+              <span className={chipCountClass(isActive, { solid: true })}>{tab.count}</span>
             </Link>
           );
         })}
@@ -215,37 +221,21 @@ export default async function DictionaryIndexPage({
                 {query ? t("searchEmpty") : t("emptyCategory")}
               </p>
             ) : (
+              // Same columns and card size as the topics on a branch page.
               <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3 lg:grid-cols-3">
                 {pageEntries.map((entry) => {
                   const category = readCategory(entry.meta.category);
                   return (
                     <li key={entry.slug}>
-                      <Link
+                      <EntryCard
                         href={`/dictionary/${entry.slug}`}
-                        className={clsx(surface.card, dict.term)}
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="pt-1 ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
-                            {category ? t(`categorySingular.${category}`) : ""}
-                          </span>
-                          <span aria-hidden="true" className={dict.arrow}>
-                            →
-                          </span>
-                        </div>
-                        <h2
-                          className={clsx(
-                            dict.title,
-                            "mt-4 text-xl uppercase leading-[1.15] tracking-tight text-[var(--color-fg-0)] break-words md:text-2xl",
-                          )}
-                        >
-                          {entry.title}
-                        </h2>
-                        {entry.subtitle ? (
-                          <p className="mt-3 text-sm text-[var(--color-fg-1)]">
-                            {entry.subtitle}
-                          </p>
-                        ) : null}
-                      </Link>
+                        heading="h2"
+                        title={entry.title}
+                        body={entry.subtitle ?? undefined}
+                        icon={category ? CATEGORY_ICON[category] : BookOpen}
+                        label={category ? t(`categorySingular.${category}`) : undefined}
+                        accent={category ? `var(${GLOSSARY_CATEGORY_COLOR[category]})` : undefined}
+                      />
                     </li>
                   );
                 })}
@@ -253,38 +243,18 @@ export default async function DictionaryIndexPage({
             )}
           </div>
 
-          {totalPages > 1 ? (
-            <nav
-              aria-label="Pagination"
-              className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-1 pt-2 md:px-2 md:pt-4"
-            >
-              <div className="flex justify-start">
-                {currentPage > 1 ? (
-                  <Link
-                    href={buildHref(selected, currentPage - 1, query)}
-                    className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
-                  >
-                    <ArrowLeft aria-hidden="true" size={14} className="shrink-0 rtl:-scale-x-100" />
-                    <span>{t("pagePrevious")}</span>
-                  </Link>
-                ) : null}
-              </div>
-              <div className="text-center ui-eyebrow text-xs text-[var(--color-fg-3)]">
-                {t("pageLabel", { page: currentPage, pages: totalPages })}
-              </div>
-              <div className="flex justify-end">
-                {currentPage < totalPages ? (
-                  <Link
-                    href={buildHref(selected, currentPage + 1, query)}
-                    className={buttonVariants({ variant: "ghost", size: "sm", className: "nav-link" })}
-                  >
-                    <span>{t("pageNext")}</span>
-                    <ArrowRight aria-hidden="true" size={14} className="shrink-0 rtl:-scale-x-100" />
-                  </Link>
-                ) : null}
-              </div>
-            </nav>
-          ) : null}
+          <Pagination
+            page={currentPage}
+            pages={totalPages}
+            href={(n) => buildHref(selected, n, query)}
+            labels={{
+              nav: t("paginationLabel"),
+              previous: t("pagePrevious"),
+              next: t("pageNext"),
+              page: (n) => t("pageGoTo", { page: n }),
+              status: t("pageLabel", { page: currentPage, pages: totalPages }),
+            }}
+          />
         </div>
       </section>
     </main>

@@ -3,14 +3,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { clsx } from "clsx";
 import {
-  BookOpen,
-  Target,
+  Brain,
   ChevronDown,
   ChevronRight,
   Gamepad2,
   GitBranch,
   Menu,
-  User,
 } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -33,6 +31,7 @@ import { Logo } from "./logo";
 import { MobileSheet } from "./mobile-nav";
 import { NavAccount } from "./nav-account";
 import { NavMenuBranches } from "./nav-menu-branches";
+import { NavMenuKnowledge, inKnowledge } from "./nav-menu-knowledge";
 import { NavPanel } from "./nav-panel";
 import { ThemeToggle } from "./theme-toggle";
 import styles from "./nav.module.css";
@@ -40,7 +39,10 @@ import styles from "./nav.module.css";
 // Full-height app screens: the pill stays put there.
 const PINNED_ROUTES = /^\/(ask|play|dashboard)(\/|$)/;
 
-const PANEL_ID = "nav-panel-branches";
+/** The pill's two drop-down menus. Only one is open at a time. */
+type MenuId = "branches" | "knowledge";
+
+const panelId = (id: MenuId) => `nav-panel-${id}`;
 
 /**
  * The site nav: a floating pill with a drill-down menu of every topic.
@@ -50,8 +52,8 @@ const PANEL_ID = "nav-panel-branches";
  *   1024+     the same destinations with their labels
  *
  * What makes it more than a row of links:
- *   - The branches menu opens on hover (with a short delay) or on click,
- *     which pins it.
+ *   - The branches and knowledge menus open on hover (with a short delay) or
+ *     on click, which pins the menu.
  *   - On a topic page, once the reader is into the text, the links give way to
  *     branch › module › topic and a reading-progress line.
  *   - Elsewhere it slides away while scrolling down and returns on the way up.
@@ -97,14 +99,16 @@ export function NavShell() {
   /* ---- Menus ------------------------------------------------------------ */
 
   // null: closed. `pinned` is true once the reader clicked it open.
-  const [menu, setMenu] = useState<{ pinned: boolean } | null>(null);
+  const [menu, setMenu] = useState<{ id: MenuId; pinned: boolean } | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const { enter: hoverEnter, leave: hoverExit, cancel: hoverCancel } = useHoverIntent();
 
   const navRef = useRef<HTMLElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const branchesRef = useRef<HTMLButtonElement>(null);
+  const knowledgeRef = useRef<HTMLButtonElement>(null);
+  const triggerRefs = { branches: branchesRef, knowledge: knowledgeRef };
   const crumbsRef = useRef<HTMLButtonElement>(null);
   // Set when the menu is opened from the keyboard: focus goes into the panel.
   const focusPanel = useRef(false);
@@ -116,9 +120,10 @@ export function NavShell() {
   const closeSheet = useCallback(() => setSheetOpen(false), []);
 
   // Hover opens after a pause and never unpins a menu the reader clicked open.
-  const hoverOpen = (e: React.PointerEvent) => {
+  // Moving from one trigger to the other switches the menu, unless it is pinned.
+  const hoverOpen = (id: MenuId) => (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
-    hoverEnter(() => setMenu((m) => m ?? { pinned: false }));
+    hoverEnter(() => setMenu((m) => (m?.pinned || m?.id === id ? m : { id, pinned: false })));
   };
   const hoverLeave = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse") return;
@@ -126,17 +131,17 @@ export function NavShell() {
   };
   // Click: open and pin; a second click on a pinned menu closes it. A click
   // with no pointer (Enter or Space) also moves focus into the panel.
-  const toggle = (fromKeyboard = false) => {
+  const toggle = (id: MenuId, fromKeyboard = false) => {
     hoverCancel();
     focusPanel.current = fromKeyboard;
-    setMenu((m) => (m?.pinned ? null : { pinned: true }));
+    setMenu((m) => (m?.pinned && m.id === id ? null : { id, pinned: true }));
   };
-  const onTriggerKey = (e: React.KeyboardEvent) => {
+  const onTriggerKey = (id: MenuId) => (e: React.KeyboardEvent) => {
     if (e.key !== "ArrowDown") return;
     e.preventDefault();
     hoverCancel();
     focusPanel.current = true;
-    setMenu({ pinned: true });
+    setMenu({ id, pinned: true });
   };
 
   useEffect(() => {
@@ -145,7 +150,7 @@ export function NavShell() {
     setAccountOpen(false);
     if (!focusPanel.current) return;
     focusPanel.current = false;
-    const panel = document.getElementById(PANEL_ID);
+    const panel = document.getElementById(panelId(menu.id));
     (
       panel?.querySelector<HTMLElement>('[data-nav-row][data-active="true"]') ??
       panel?.querySelector<HTMLElement>("[data-nav-row]")
@@ -187,10 +192,11 @@ export function NavShell() {
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      // Whichever opener is on show: the crumbs replace the trigger on a
+      // Whichever opener is on show: the crumbs replace the triggers on a
       // topic page once the reader has scrolled.
-      const opener = crumbsRef.current?.closest("[inert]") ? triggerRef.current : crumbsRef.current;
-      (opener ?? triggerRef.current)?.focus();
+      const trigger = (menu.id === "branches" ? branchesRef : knowledgeRef).current;
+      const crumbsShown = crumbsRef.current && !crumbsRef.current.closest("[inert]");
+      (crumbsShown ? crumbsRef.current : trigger)?.focus();
       closeMenu();
     };
     document.addEventListener("pointerdown", onOutside);
@@ -260,18 +266,14 @@ export function NavShell() {
 
   // The crumbs open the branches menu, or the sheet where there is no menu.
   const openFromCrumbs = (e: React.MouseEvent) => {
-    if (window.matchMedia("(min-width: 900px)").matches) toggle(e.detail === 0);
+    if (window.matchMedia("(min-width: 900px)").matches) toggle("branches", e.detail === 0);
     else setSheetOpen(true);
   };
 
   const { account, recheck } = useNavSession();
 
-  const sections = [
-    { href: "/physicists", label: t("physicists"), Icon: User },
-    { href: "/dictionary", label: t("dictionary"), Icon: BookOpen },
-    { href: "/train", label: t("train"), Icon: Target },
-    { href: "/play", label: t("play"), Icon: Gamepad2 },
-  ] as const;
+  // Dictionary, physicists, library and train are in the Knowledge menu.
+  const sections = [{ href: "/play", label: t("play"), Icon: Gamepad2 }] as const;
 
   const isCurrent = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined;
@@ -317,23 +319,32 @@ export function NavShell() {
                 inert={context}
                 className="hidden items-center gap-0.5 min-[900px]:flex lg:gap-1"
               >
-                <button
-                  ref={triggerRef}
-                  type="button"
-                  className={styles.link}
-                  aria-expanded={menu !== null}
-                  aria-controls={PANEL_ID}
-                  aria-label={t("branches")}
-                  title={t("branches")}
-                  onClick={(e) => toggle(e.detail === 0)}
-                  onKeyDown={onTriggerKey}
-                  onPointerEnter={hoverOpen}
-                  onPointerLeave={hoverLeave}
-                >
-                  <GitBranch aria-hidden="true" size={14} swap />
-                  <span className="hidden lg:inline">{t("branches")}</span>
-                  <ChevronDown aria-hidden="true" className={styles.caret} />
-                </button>
+                {(
+                  [
+                    { id: "branches", Icon: GitBranch, current: false },
+                    { id: "knowledge", Icon: Brain, current: inKnowledge(pathname) },
+                  ] as const
+                ).map(({ id, Icon, current }) => (
+                  <button
+                    key={id}
+                    ref={triggerRefs[id]}
+                    type="button"
+                    className={styles.link}
+                    aria-expanded={menu?.id === id}
+                    aria-controls={panelId(id)}
+                    aria-label={t(id)}
+                    title={t(id)}
+                    data-current={current || undefined}
+                    onClick={(e) => toggle(id, e.detail === 0)}
+                    onKeyDown={onTriggerKey(id)}
+                    onPointerEnter={hoverOpen(id)}
+                    onPointerLeave={hoverLeave}
+                  >
+                    <Icon aria-hidden="true" size={14} swap />
+                    <span className="hidden lg:inline">{t(id)}</span>
+                    <ChevronDown aria-hidden="true" className={styles.caret} />
+                  </button>
+                ))}
 
                 {sections.map(({ href, label, Icon }) => (
                   <Link
@@ -411,19 +422,25 @@ export function NavShell() {
           {menu ? (
             <div className="hidden min-[900px]:block">
               <NavPanel
-                id={PANEL_ID}
-                label={t("branches")}
+                // A new panel for each menu, so switching replays the entrance.
+                key={menu.id}
+                id={panelId(menu.id)}
+                label={t(menu.id)}
                 onPointerEnter={(e) => e.pointerType === "mouse" && hoverCancel()}
                 onPointerLeave={hoverLeave}
               >
-                <NavMenuBranches
-                  tree={tree}
-                  location={location}
-                  currentBranch={currentBranch}
-                  recent={recent}
-                  next={next}
-                  onNavigate={closeMenu}
-                />
+                {menu.id === "branches" ? (
+                  <NavMenuBranches
+                    tree={tree}
+                    location={location}
+                    currentBranch={currentBranch}
+                    recent={recent}
+                    next={next}
+                    onNavigate={closeMenu}
+                  />
+                ) : (
+                  <NavMenuKnowledge onNavigate={closeMenu} />
+                )}
               </NavPanel>
             </div>
           ) : null}

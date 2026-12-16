@@ -1,0 +1,277 @@
+{
+  "title": "Library",
+  "subtitle": "Fifty physics books worth your time, from a first read with no mathematics to the texts that physicists keep on their desks.",
+  "metaDescription": "A reading list of fifty physics books in three levels: popular books, undergraduate textbooks, and graduate texts and classics. Each comes with a line on why to read it.",
+  "stats": "{count} books · {levels} levels",
+  "levelsNav": "Jump to a reading level",
+  "authorPage": "About {name}",
+  "levels": {
+    "popular": {
+      "label": "Popular",
+      "title": "For every reader",
+      "intro": "No mathematics needed. Start here if you want the ideas and the story of how they were found."
+    },
+    "undergraduate": {
+      "label": "Undergraduate",
+      "title": "Undergraduate textbooks",
+      "intro": "The books a physics degree is built on. They expect calculus and they reward working the problems."
+    },
+    "graduate": {
+      "label": "Graduate and classics",
+      "title": "Graduate texts and classics",
+      "intro": "Demanding books for readers who already know the subject, and the original works where it began."
+    }
+  },
+  "items": {
+    "six-easy-pieces": {
+      "title": "Six Easy Pieces",
+      "author": "Richard Feynman",
+      "why": "The six gentlest chapters of the Feynman Lectures: atoms, energy, gravity and quantum behaviour, explained without equations."
+    },
+    "the-character-of-physical-law": {
+      "title": "The Character of Physical Law",
+      "author": "Richard Feynman",
+      "why": "Seven lectures on what a law of nature is: symmetry, conservation, probability, and how new laws are guessed and then tested."
+    },
+    "qed": {
+      "title": "QED: The Strange Theory of Light and Matter",
+      "author": "Richard Feynman",
+      "why": "Quantum electrodynamics told honestly with little arrows instead of mathematics. Nothing is simplified into something false."
+    },
+    "relativity-the-special-and-the-general-theory": {
+      "title": "Relativity: The Special and the General Theory",
+      "author": "Albert Einstein",
+      "why": "Einstein explains his own theory for the general reader, with trains, clocks and rulers, and almost no formulas."
+    },
+    "the-evolution-of-physics": {
+      "title": "The Evolution of Physics",
+      "author": "Albert Einstein and Leopold Infeld",
+      "why": "How the idea of a field replaced the mechanical picture of the world and led to relativity and quanta, told as a detective story."
+    },
+    "thirty-years-that-shook-physics": {
+      "title": "Thirty Years That Shook Physics",
+      "author": "George Gamow",
+      "why": "The making of quantum theory from 1900 to 1930, by a physicist who knew Bohr, Pauli and Dirac and drew the cartoons himself."
+    },
+    "the-first-three-minutes": {
+      "title": "The First Three Minutes",
+      "author": "Steven Weinberg",
+      "why": "What happened in the early universe, minute by minute, and how we can know it. A model of careful popular writing."
+    },
+    "cosmos": {
+      "title": "Cosmos",
+      "author": "Carl Sagan",
+      "why": "The universe and the history of our attempts to understand it. Many working scientists say this book is why they started."
+    },
+    "a-brief-history-of-time": {
+      "title": "A Brief History of Time",
+      "author": "Stephen Hawking",
+      "why": "The Big Bang, black holes and the nature of time, by the physicist who showed that black holes radiate."
+    },
+    "the-making-of-the-atomic-bomb": {
+      "title": "The Making of the Atomic Bomb",
+      "author": "Richard Rhodes",
+      "why": "Nuclear physics from the discovery of the neutron to Hiroshima. The best account of how physics changed the world, and what it cost."
+    },
+    "black-holes-and-time-warps": {
+      "title": "Black Holes and Time Warps",
+      "author": "Kip Thorne",
+      "why": "The history of black holes and gravitational waves from someone who did the work, with clear pictures of curved spacetime."
+    },
+    "the-elegant-universe": {
+      "title": "The Elegant Universe",
+      "author": "Brian Greene",
+      "why": "Its first half is one of the clearest popular accounts of relativity and quantum mechanics; the second introduces string theory."
+    },
+    "seven-brief-lessons-on-physics": {
+      "title": "Seven Brief Lessons on Physics",
+      "author": "Carlo Rovelli",
+      "why": "Modern physics in under a hundred pages. Read it in an evening to see the whole landscape before going deeper."
+    },
+    "the-order-of-time": {
+      "title": "The Order of Time",
+      "author": "Carlo Rovelli",
+      "why": "What physics says about time: no single present, no universal clock, and a flow that comes from heat and entropy."
+    },
+    "the-theoretical-minimum": {
+      "title": "The Theoretical Minimum",
+      "author": "Leonard Susskind and George Hrabovsky",
+      "why": "For readers who want the real equations. It teaches classical mechanics from the start, with only the mathematics that is needed."
+    },
+    "the-road-to-reality": {
+      "title": "The Road to Reality",
+      "author": "Roger Penrose",
+      "why": "A thousand pages that try to explain all of physics and its mathematics to a determined reader. The hardest book in this group."
+    },
+    "the-feynman-lectures-on-physics": {
+      "title": "The Feynman Lectures on Physics",
+      "author": "Richard Feynman, Robert Leighton and Matthew Sands",
+      "why": "The whole of undergraduate physics as one connected story. Best read alongside a regular textbook, for the insight it adds."
+    },
+    "fundamentals-of-physics": {
+      "title": "Fundamentals of Physics",
+      "author": "David Halliday, Robert Resnick and Jearl Walker",
+      "why": "The standard first-year course: every topic, worked examples and thousands of problems. Good for building fluency."
+    },
+    "mathematical-methods-in-the-physical-sciences": {
+      "title": "Mathematical Methods in the Physical Sciences",
+      "author": "Mary Boas",
+      "why": "The mathematics a physics student needs in one readable volume: series, vectors, differential equations, Fourier methods."
+    },
+    "an-introduction-to-mechanics": {
+      "title": "An Introduction to Mechanics",
+      "author": "Daniel Kleppner and Robert Kolenkow",
+      "why": "First-year mechanics taken seriously. Its problems teach you to think like a physicist and not only to apply formulas."
+    },
+    "classical-mechanics-taylor": {
+      "title": "Classical Mechanics",
+      "author": "John R. Taylor",
+      "why": "The friendliest route from Newton's laws to Lagrangian and Hamiltonian mechanics, with chaos and relativity on the way."
+    },
+    "vibrations-and-waves": {
+      "title": "Vibrations and Waves",
+      "author": "A. P. French",
+      "why": "Oscillators, resonance, coupled systems and waves. A short book on the ideas that return in every other branch of physics."
+    },
+    "electricity-and-magnetism": {
+      "title": "Electricity and Magnetism",
+      "author": "Edward Purcell",
+      "why": "Shows that magnetism is electricity seen from a moving frame. A first course in electromagnetism with unusual physical depth."
+    },
+    "a-students-guide-to-maxwells-equations": {
+      "title": "A Student's Guide to Maxwell's Equations",
+      "author": "Daniel Fleisch",
+      "why": "Takes the four equations apart one symbol at a time. The quickest way to understand what each of them says."
+    },
+    "introduction-to-electrodynamics": {
+      "title": "Introduction to Electrodynamics",
+      "author": "David Griffiths",
+      "why": "The standard undergraduate text on electromagnetism, written in a clear and conversational voice that students trust."
+    },
+    "optics": {
+      "title": "Optics",
+      "author": "Eugene Hecht",
+      "why": "Light as rays, waves and photons: interference, diffraction, polarization and lasers, with excellent figures."
+    },
+    "an-introduction-to-thermal-physics": {
+      "title": "An Introduction to Thermal Physics",
+      "author": "Daniel Schroeder",
+      "why": "Thermodynamics and statistical mechanics taught together. Entropy becomes a matter of counting, and it stays clear."
+    },
+    "thermal-physics": {
+      "title": "Thermal Physics",
+      "author": "Charles Kittel and Herbert Kroemer",
+      "why": "Builds heat and temperature from quantum states from the first page. A compact second view after Schroeder."
+    },
+    "spacetime-physics": {
+      "title": "Spacetime Physics",
+      "author": "Edwin Taylor and John Archibald Wheeler",
+      "why": "Special relativity as the geometry of spacetime, with paradoxes worked out in full. The best first book on the subject."
+    },
+    "gravity-hartle": {
+      "title": "Gravity: An Introduction to Einstein's General Relativity",
+      "author": "James Hartle",
+      "why": "General relativity with the physics first: black holes, gravitational waves and cosmology before the heavy mathematics."
+    },
+    "introduction-to-quantum-mechanics": {
+      "title": "Introduction to Quantum Mechanics",
+      "author": "David Griffiths",
+      "why": "Where most physicists first learn to calculate with the Schrödinger equation. It starts solving problems on page one."
+    },
+    "principles-of-quantum-mechanics-shankar": {
+      "title": "Principles of Quantum Mechanics",
+      "author": "R. Shankar",
+      "why": "Sets out the mathematics first and then builds quantum mechanics from its postulates. Thorough and self-contained."
+    },
+    "introduction-to-solid-state-physics": {
+      "title": "Introduction to Solid State Physics",
+      "author": "Charles Kittel",
+      "why": "Crystals, electrons in metals, semiconductors and superconductors. The classic introduction to the physics of materials."
+    },
+    "introduction-to-elementary-particles": {
+      "title": "Introduction to Elementary Particles",
+      "author": "David Griffiths",
+      "why": "Quarks, leptons and the forces between them at undergraduate level, including how to read and use Feynman diagrams."
+    },
+    "mechanics-landau-lifshitz": {
+      "title": "Mechanics",
+      "author": "Lev Landau and Evgeny Lifshitz",
+      "why": "All of classical mechanics derived from the principle of least action in 170 pages. Nothing is repeated and nothing is wasted."
+    },
+    "classical-mechanics-goldstein": {
+      "title": "Classical Mechanics",
+      "author": "Herbert Goldstein",
+      "why": "The standard graduate text: Lagrangian and Hamiltonian methods, rigid bodies and canonical transformations in full detail."
+    },
+    "mathematical-methods-of-classical-mechanics": {
+      "title": "Mathematical Methods of Classical Mechanics",
+      "author": "Vladimir Arnold",
+      "why": "Mechanics as geometry. It shows the mathematical structure under Hamilton's equations, with many pictures."
+    },
+    "the-classical-theory-of-fields": {
+      "title": "The Classical Theory of Fields",
+      "author": "Lev Landau and Evgeny Lifshitz",
+      "why": "Electrodynamics and general relativity built from relativity and least action. Short, dense and admired by generations."
+    },
+    "classical-electrodynamics": {
+      "title": "Classical Electrodynamics",
+      "author": "John David Jackson",
+      "why": "The graduate text on electromagnetism, known for its hard problems. Working through it is a rite of passage."
+    },
+    "statistical-mechanics-huang": {
+      "title": "Statistical Mechanics",
+      "author": "Kerson Huang",
+      "why": "From thermodynamics and kinetic theory to quantum gases and phase transitions. A clear graduate course in one book."
+    },
+    "the-principles-of-quantum-mechanics": {
+      "title": "The Principles of Quantum Mechanics",
+      "author": "Paul Dirac",
+      "why": "Quantum mechanics set down by one of its creators. The notation and the way of thinking used today begin here."
+    },
+    "modern-quantum-mechanics": {
+      "title": "Modern Quantum Mechanics",
+      "author": "J. J. Sakurai",
+      "why": "Opens with spin and the Stern–Gerlach experiment and puts symmetry at the centre. The standard graduate text."
+    },
+    "quantum-field-theory-in-a-nutshell": {
+      "title": "Quantum Field Theory in a Nutshell",
+      "author": "Anthony Zee",
+      "why": "The ideas of quantum field theory before the long calculations. Lively, and the best first look at the subject."
+    },
+    "an-introduction-to-quantum-field-theory": {
+      "title": "An Introduction to Quantum Field Theory",
+      "author": "Michael Peskin and Daniel Schroeder",
+      "why": "The book from which particle physicists learn to calculate, from Feynman diagrams to the Standard Model."
+    },
+    "spacetime-and-geometry": {
+      "title": "Spacetime and Geometry",
+      "author": "Sean Carroll",
+      "why": "A modern and readable graduate course in general relativity, with the mathematics explained as it is needed."
+    },
+    "gravitation": {
+      "title": "Gravitation",
+      "author": "Charles Misner, Kip Thorne and John Archibald Wheeler",
+      "why": "The 1,200-page reference on general relativity. Geometric, full of pictures, and still on the desk of every relativist."
+    },
+    "general-relativity-wald": {
+      "title": "General Relativity",
+      "author": "Robert Wald",
+      "why": "The rigorous treatment: precise mathematics, singularity theorems and black hole thermodynamics. Read it after a first course."
+    },
+    "dialogue-concerning-the-two-chief-world-systems": {
+      "title": "Dialogue Concerning the Two Chief World Systems",
+      "author": "Galileo Galilei",
+      "why": "Three friends argue about whether the Earth moves. The principle of relativity appears here first, and the book still reads well."
+    },
+    "principia": {
+      "title": "Mathematical Principles of Natural Philosophy (Principia)",
+      "author": "Isaac Newton",
+      "why": "The laws of motion and universal gravitation, and the orbits of the planets derived from them. Physics as we know it starts here."
+    },
+    "a-treatise-on-electricity-and-magnetism": {
+      "title": "A Treatise on Electricity and Magnetism",
+      "author": "James Clerk Maxwell",
+      "why": "Where electricity, magnetism and light became one theory. Worth opening to see how Maxwell himself reasoned."
+    }
+  }
+}

@@ -24,18 +24,22 @@ export function DictionarySearch({ initialQuery, category, label, placeholder, c
   const pathname = usePathname();
   const [query, setQuery] = useState(initialQuery);
   const [, start] = useTransition();
-  const first = useRef(true);
+  // The search the URL already shows. The list is only reloaded when the
+  // typed text differs from it, so coming back to page 4 with the Back button
+  // (or a second effect run in development) never resets the page to 1.
+  const applied = useRef(initialQuery.trim());
 
   useEffect(() => {
-    // The first render already shows `initialQuery`.
-    if (first.current) {
-      first.current = false;
-      return;
-    }
+    applied.current = initialQuery.trim();
+  }, [initialQuery]);
+
+  useEffect(() => {
+    const q = query.trim();
+    if (q === applied.current) return;
     const id = window.setTimeout(() => {
+      applied.current = q;
       const params = new URLSearchParams();
       if (category) params.set("category", category);
-      const q = query.trim();
       if (q) params.set("q", q);
       const qs = params.toString();
       start(() => router.replace(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false }));

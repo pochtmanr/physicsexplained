@@ -3,11 +3,11 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PAGE_SHELL } from "@/lib/layout";
 import { SITE } from "@/lib/seo/config";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { SUPPORT_PRODUCTS } from "@/components/support/products";
+import { ArrowUpRight } from "@/components/ui/icons";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { Logo } from "./logo";
 import { SimnetiqLogo } from "./simnetiq-logo";
+import chip from "./simnetiq-chip.module.css";
 
 const FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] rounded-[var(--radius-control)]";
@@ -66,7 +66,7 @@ export async function Footer() {
       className={`${PAGE_SHELL} mt-10 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:mt-16 md:pb-[max(1rem,env(safe-area-inset-bottom))]`}
     >
       <div className="rounded-[var(--radius-shell)] border border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] bg-[var(--color-surface-2)] p-2 md:p-3">
-        {/* Raised card: brand on one side, the studio's links on the other. */}
+        {/* Raised card: brand on one side, the site's own links on the other. */}
         <div className="relative isolate overflow-hidden rounded-[var(--radius-tray)] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-1)] px-6 py-10 md:px-12 md:py-14 lg:min-h-[20rem] xl:px-16">
           {/* Only the top of the mark shows; the card's edge crops the rest. */}
           <Logo className="pointer-events-none absolute end-[-3rem] bottom-[-9rem] -z-10 h-[18rem] w-auto opacity-[0.08] md:end-[-2rem] md:bottom-[-14rem] md:h-[28rem] lg:end-8 lg:bottom-[-17rem] lg:h-[34rem]" />
@@ -116,20 +116,13 @@ export async function Footer() {
                     {t("teach")}
                   </Link>
                 </li>
-                {SUPPORT_PRODUCTS.map((product) => (
-                  <li key={product.key}>
-                    <a href={product.links.web} target="_blank" rel="noopener" className={TEXT_LINK}>
-                      {product.name} — {t(`products.${product.key}`)}
-                    </a>
-                  </li>
-                ))}
               </ul>
             </nav>
           </div>
         </div>
 
         {/* Legal row, on the sunken outer card. */}
-        <div className="flex flex-col gap-2 px-4 pt-3 pb-2 md:flex-row md:items-center md:justify-between md:gap-6 md:px-9 md:pt-4 md:pb-3 xl:px-13">
+        <div className="flex flex-col gap-3 px-4 pt-3 pb-3 md:flex-row md:items-center md:justify-between md:gap-6 md:px-9 md:pt-4 md:pb-3 xl:px-13">
           <nav className="flex flex-wrap gap-x-5" aria-label={t("legalLabel")}>
             {legal.map(({ href, label }) => (
               <Link key={href} href={href} className={TEXT_LINK}>
@@ -148,18 +141,19 @@ export async function Footer() {
             </a>
           </nav>
 
-          <div className="flex items-center justify-between gap-5 md:justify-end">
-            <a
-              href={`${SITE.company.url}/`}
-              target="_blank"
-              rel="noopener"
-              className={clsx(TEXT_LINK, "gap-2")}
-            >
-              <SimnetiqLogo className="h-4 w-auto text-[var(--color-fg-0)]" />
-              <span>&copy; {new Date().getFullYear()} {SITE.company.name}</span>
-            </a>
-            <ThemeToggle />
-          </div>
+          {/* The maker's mark: Simnetiq blue, the company mark on a grey disc. */}
+          <a
+            href={`${SITE.company.url}/`}
+            target="_blank"
+            rel="noopener"
+            className={clsx("nav-link self-start md:self-auto", chip.chip)}
+          >
+            <span className={chip.disc}>
+              <SimnetiqLogo className={chip.mark} />
+            </span>
+            <span>&copy; {new Date().getFullYear()} {SITE.company.name}</span>
+            <ArrowUpRight aria-hidden="true" size={13} className={clsx(chip.arrow, "rtl:-scale-x-100")} />
+          </a>
         </div>
       </div>
     </footer>

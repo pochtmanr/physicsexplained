@@ -1,0 +1,152 @@
+/* A reference card (dictionary term, physicist): the same tile as a topic
+   card on a branch page. `--card-accent` is the card's own colour; cyan when
+   it is not set. */
+.card {
+  --accent: var(--card-accent, var(--color-cyan));
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 11rem;
+  padding: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .card {
+    min-height: 12.5rem;
+    padding: 1.5rem;
+  }
+}
+
+a.card.card:hover,
+a.card.card:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 18px 44px -22px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.head {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Icon and label in the card's colour. */
+.eyebrow {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card-accent, var(--color-cyan-dim));
+}
+
+/* The round arrow, as on the topic cards: it turns −45° on hover. */
+.arrow {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  background: var(--color-surface-3);
+  color: var(--color-fg-2);
+  transition:
+    transform 240ms ease-out,
+    color 240ms ease-out,
+    border-color 240ms ease-out;
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: rotate(-45deg);
+}
+
+:global([dir="rtl"]) .arrow {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .card:hover .arrow,
+:global([dir="rtl"]) .card:focus-visible .arrow {
+  transform: scaleX(-1) rotate(-45deg);
+}
+
+/* The card's icon again, large and faint, at the far corner: where a topic
+   card has its figure number. */
+.mark {
+  position: absolute;
+  inset-block-end: -1.25rem;
+  inset-inline-end: -0.75rem;
+  color: var(--accent);
+  opacity: 0.06;
+  pointer-events: none;
+  transition:
+    opacity 400ms ease-out,
+    translate 400ms ease-out;
+}
+
+.card:hover .mark,
+.card:focus-visible .mark {
+  opacity: 0.14;
+  translate: 0 -0.25rem;
+}
+
+/* Long names and long definitions are cut, so every card in a row keeps the
+   same size: two lines of title, three of text. */
+.title {
+  position: relative;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+  font-size: 1.125rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-fg-0);
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 1.25rem;
+  }
+}
+
+.body {
+  position: relative;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin-top: 0.625rem;
+  font-size: 0.875rem;
+  color: var(--color-fg-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .mark {
+    transition: none;
+  }
+
+  .card:hover .mark,
+  .card:focus-visible .mark {
+    translate: none;
+  }
+}
