@@ -34,7 +34,8 @@ function sitePath(value: unknown): string | null {
   let p = raw.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
   const first = p.split("/")[1];
   if ((locales as readonly string[]).includes(first)) p = p.slice(first.length + 1) || "/";
-  return p.length <= 300 ? p : null;
+  // Only URL-safe path characters: no backslash (a browser reads "/\\host" as another site), spaces or markup.
+  return p.length <= 300 && /^\/([A-Za-z0-9_.%~-]+(\/[A-Za-z0-9_.%~-]+)*)?$/.test(p) ? p : null;
 }
 
 /** The path of a same-site referrer URL, else null. */
