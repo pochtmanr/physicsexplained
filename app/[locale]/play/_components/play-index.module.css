@@ -6,6 +6,40 @@
   transition: color 240ms ease-out;
 }
 
+/* The tray holds the picture and clips it; its bottom padding (page.tsx)
+   leaves room below the cards for the fade to show. */
+.tray {
+  position: relative;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 30%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 30%, #000 100%);
+}
+
+.backdropImage {
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.9;
+}
+
+/* The picture is dark art; on the light theme it is inverted so the page
+   stays white with pale blue lines (as dictionary illustrations are). */
+:global([data-theme="light"]) .backdropImage {
+  filter: invert(1) hue-rotate(180deg);
+  opacity: 0.55;
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+}
+
 /* The round bordered arrow: it turns −45° on hover. */
 .arrow {
   display: inline-flex;
@@ -17,8 +51,6 @@
   border: 1px solid var(--color-fg-4);
   border-radius: 999px;
   background: var(--color-surface-2);
-  font-size: 0.95rem;
-  line-height: 1;
   color: var(--color-fg-2);
   transition:
     transform 240ms ease-out,
@@ -43,8 +75,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arrow,
-  .title {
+  .arrow {
     transition: none;
   }
 }

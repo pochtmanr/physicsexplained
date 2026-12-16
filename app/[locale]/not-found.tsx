@@ -1,3 +1,4 @@
+import { ArrowRight } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
@@ -23,7 +24,7 @@ export default function LocaleNotFound() {
           </Link>
           <Link href="/branches" className={buttonVariants({ variant: "ghost", size: "hero", className: "nav-link" })}>
             <span>{t("branches")}</span>
-            <span aria-hidden="true" className="rtl:-scale-x-100">→</span>
+            <ArrowRight size={18} aria-hidden="true" className="rtl:-scale-x-100" />
           </Link>
         </>
       }

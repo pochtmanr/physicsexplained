@@ -1,4 +1,5 @@
 "use client";
+import { ArrowRight } from "@/components/ui/icons";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { SECTION_TITLE } from "@/components/sections/section-shell";
@@ -75,7 +76,7 @@ export function EmptyState({
               aria-hidden="true"
               className="shrink-0 text-[var(--color-fg-3)] transition-colors duration-[var(--duration-fast)] group-hover:text-[var(--color-cyan)] rtl:-scale-x-100"
             >
-              →
+              <ArrowRight size={14} />
             </span>
           </button>
         ))}

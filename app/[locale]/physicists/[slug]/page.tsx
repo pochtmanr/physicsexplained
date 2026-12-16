@@ -21,7 +21,7 @@ import { SourceLinks } from "@/components/content/source-links";
 import { TermCards } from "@/components/physicists/term-cards";
 import { WorksTimeline } from "@/components/physicists/works-timeline";
 import { buttonVariants } from "@/components/ui/button";
-import { ArrowLeft } from "@/components/ui/icons";
+import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
 import surface from "@/components/sections/surface.module.css";
 import { AsideLinks } from "@/components/layout/aside-links";
 import type { AsideLink } from "@/components/layout/aside-links";
@@ -237,7 +237,7 @@ export default async function PhysicistPage({
                   aria-hidden="true"
                   className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] text-base leading-none text-[var(--color-fg-2)] transition-[transform,color,border-color] duration-[240ms] ease-out group-hover:-rotate-45 group-hover:border-[var(--color-cyan)] group-hover:text-[var(--color-cyan)] motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:rotate-45"
                 >
-                  →
+                  <ArrowRight size={16} />
                 </span>
               </Link>
             ))}

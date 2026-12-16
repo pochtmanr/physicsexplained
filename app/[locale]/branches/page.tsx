@@ -7,7 +7,7 @@ import { BRANCHES } from "@/lib/content/branches";
 import { buildNavTree, type NavBranch } from "@/lib/nav/tree";
 import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
-import { GitBranch } from "@/components/ui/icons";
+import { GitBranch, ArrowRight } from "@/components/ui/icons";
 import { BranchCard } from "@/components/sections/branch-card";
 import { isBranchFigureKind } from "@/components/sections/branch-figures/points";
 import surface from "@/components/sections/surface.module.css";
@@ -70,9 +70,7 @@ async function BranchCatalogue({ branch }: { branch: NavBranch }) {
             className="nav-link shrink-0 ui-label text-xs text-[var(--color-cyan-dim)] underline-offset-4 hover:text-[var(--color-cyan)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
           >
             {tNav("allOfBranch", { branch: branch.title })}{" "}
-            <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
-              →
-            </span>
+            <ArrowRight size="1em" aria-hidden="true" className="inline-block align-[-0.125em] rtl:-scale-x-100" />
           </Link>
         </header>
 

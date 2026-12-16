@@ -1,3 +1,4 @@
+import { ArrowRight } from "@/components/ui/icons";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { HtmlShell } from "@/app/html-shell";
@@ -24,7 +25,7 @@ export default function NotFound() {
             </Link>
             <Link href="/branches" className={buttonVariants({ variant: "ghost", size: "hero", className: "nav-link" })}>
               <span>Browse the branches</span>
-              <span aria-hidden="true">→</span>
+              <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </>
         }

@@ -1,3 +1,4 @@
+import { ArrowRight } from "@/components/ui/icons";
 import clsx from "clsx";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -58,7 +59,7 @@ export async function TopicCard({ branchSlug, topic }: TopicCardProps) {
             aria-hidden="true"
             className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-3)] text-[0.95rem] leading-none text-[var(--color-fg-2)] transition-[rotate,color,border-color] duration-[240ms] ease-out group-hover:-rotate-45 group-hover:border-[var(--color-cyan)] group-hover:text-[var(--color-cyan)] group-focus-visible:-rotate-45 group-focus-visible:border-[var(--color-cyan)] group-focus-visible:text-[var(--color-cyan)] motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:rotate-45 rtl:group-focus-visible:rotate-45"
           >
-            →
+            <ArrowRight size={14} />
           </span>
         )}
       </div>

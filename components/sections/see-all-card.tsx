@@ -1,3 +1,4 @@
+import { ArrowRight } from "@/components/ui/icons";
 import clsx from "clsx";
 import { Link } from "@/i18n/navigation";
 import styles from "./see-all-card.module.css";
@@ -37,7 +38,7 @@ export function SeeAllCard({ href, label, meta, tone = "ask", className }: Props
         {meta ? <span className={styles.meta}>{meta}</span> : null}
       </span>
       <span aria-hidden="true" className={styles.arrow}>
-        →
+        <ArrowRight size={16} />
       </span>
     </Link>
   );

@@ -346,8 +346,9 @@ button.value:focus-visible {
 .readoutItem {
   min-width: 0;
   padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 55%, transparent);
   border-radius: var(--radius-tile);
-  background: var(--color-surface-2);
+  background: var(--color-surface-3);
 }
 
 .readoutItem dt {
@@ -515,4 +516,114 @@ button.value:focus-visible {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-cyan-dim);
+}
+
+/* ---- White cards (spacecraft picker style) ---- */
+
+.card {
+  padding: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 55%, transparent);
+  border-radius: calc(var(--radius-tile) - 2px);
+  background: var(--color-surface-3);
+}
+
+.card > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--card-cols, 1), minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.toggleCard {
+  --_accent: var(--accent, var(--color-cyan));
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 65%, transparent);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-3);
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.toggleCard:hover {
+  border-color: color-mix(in srgb, var(--_accent) 45%, var(--color-fg-4));
+}
+
+.toggleCard[aria-checked="true"] {
+  border-color: var(--_accent);
+  background: color-mix(in srgb, var(--_accent) 10%, var(--color-surface-3));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_accent) 30%, transparent);
+}
+
+.toggleCard:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.toggleIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: calc(var(--radius-tile) - 4px);
+  background: color-mix(in srgb, var(--_accent) 12%, var(--color-surface-2));
+  color: color-mix(in srgb, var(--_accent) 55%, var(--color-fg-3));
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.toggleCard[aria-checked="true"] .toggleIcon {
+  color: var(--_accent);
+}
+
+.toggleText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.toggleTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: var(--color-fg-0);
+}
+
+.toggleDesc {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--color-fg-2);
+}
+
+.toggleCard[aria-checked="true"] .track {
+  border-color: var(--_accent);
+  background: color-mix(in srgb, var(--_accent) 22%, transparent);
+}
+
+.toggleCard[aria-checked="true"] .track::after {
+  inset-inline-start: calc(100% - 0.875rem - 2px);
+  background: var(--_accent);
+}
+
+.toggleCard .track {
+  transform: scale(0.85);
+  transform-origin: center;
 }

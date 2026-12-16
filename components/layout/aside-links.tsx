@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import Link from "next/link";
-import { User, Layers, BookOpen } from "@/components/ui/icons";
+import { User, Layers, BookOpen, ArrowRight } from "@/components/ui/icons";
 import type { AppIcon } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import surface from "@/components/sections/surface.module.css";
@@ -80,7 +80,7 @@ export async function AsideLinks({
                       aria-hidden="true"
                       className="shrink-0 text-xs text-[var(--color-fg-3)] opacity-0 transition-[opacity,color] group-hover:text-[var(--color-cyan)] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none rtl:-scale-x-100"
                     >
-                      →
+                      <ArrowRight size={12} />
                     </span>
                   </Link>
                 </li>

@@ -1,8 +1,6 @@
 {
-  "betaBadge": "Beta",
   "indexTitle": "Playgrounds",
   "indexSubtitle": "Interactive simulations you can run, adjust and share.",
-  "indexBetaNotice": "Playgrounds are in active development. Expect rough edges — feedback welcome.",
   "back": "Back",
   "share": {
     "copyLink": "Copy link",
@@ -265,6 +263,13 @@
     "effectsTitle": "Relativity effects",
     "effectsHint": "Turn an effect off to see what it adds to the picture.",
     "overlaysTitle": "Overlays",
+    "effectCards": {
+      "lensing": "Gravity bends light, so the far side of the disk shows above and below the hole.",
+      "doppler": "Gas coming toward you looks brighter and bluer, gas going away dimmer.",
+      "redshift": "Light climbing out near the hole loses energy and turns redder.",
+      "guides": "Rings for the event horizon, the photon sphere and the innermost stable orbit.",
+      "skyGrid": "A grid on the sky, to show how far the light is bent."
+    },
     "scale": {
       "title": "Scale",
       "horizon": "Event horizon",

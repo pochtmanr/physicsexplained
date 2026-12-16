@@ -32,7 +32,7 @@ import {
   type ReactNode,
 } from "react";
 import clsx from "clsx";
-import { Info, Pause, Play, RotateCcw, SlidersHorizontal, X } from "@/components/ui/icons";
+import { Info, Pause, Play, RotateCcw, SlidersHorizontal, X, type AppIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { SceneRange } from "@/components/physics/_shared/scene-range";
 import styles from "./panel.module.css";
@@ -274,6 +274,65 @@ export function PanelSwitch({
       <span className={styles.track} aria-hidden="true" />
     </button>
   );
+}
+
+/* ----------------------------------------------------------- toggle card */
+
+/**
+ * A switch laid out as a white card: icon well, title, one line of text and
+ * the track at the end. Same tile as the spacecraft picker.
+ */
+export function PanelToggleCard({
+  icon: Icon,
+  title,
+  text,
+  checked,
+  onChange,
+  accent,
+}: {
+  icon?: AppIcon;
+  title: ReactNode;
+  text?: ReactNode;
+  checked: boolean;
+  onChange: (next: boolean) => void;
+  /** Tint of the icon and the on state; cyan by default. */
+  accent?: string;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      className={styles.toggleCard}
+      style={accent ? ({ "--accent": accent } as CSSProperties) : undefined}
+      onClick={() => onChange(!checked)}
+    >
+      {Icon ? (
+        <span className={styles.toggleIcon} aria-hidden="true">
+          <Icon size={16} />
+        </span>
+      ) : null}
+      <span className={styles.toggleText}>
+        <span className={styles.toggleTitle}>{title}</span>
+        {text ? <span className={styles.toggleDesc}>{text}</span> : null}
+      </span>
+      <span className={styles.track} aria-hidden="true" />
+    </button>
+  );
+}
+
+/** A grid of cards (toggle cards, tiles) inside a section. */
+export function PanelCardGrid({ columns = 1, children }: { columns?: 1 | 2; children: ReactNode }) {
+  return (
+    <div className={styles.cardGrid} style={{ "--card-cols": columns } as CSSProperties}>
+      {children}
+    </div>
+  );
+}
+
+/** A white card inside a section, for a diagram, a table or a legend. */
+export function PanelCard({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={clsx(styles.card, className)}>{children}</div>;
 }
 
 /* ------------------------------------------------------------- segmented */

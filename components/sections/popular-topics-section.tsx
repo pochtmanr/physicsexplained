@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BRANCHES } from "@/lib/content/branches";
 import { IconTitle, SectionShell } from "./section-shell";
-import { Star } from "@/components/ui/icons";
+import { Star, ArrowRight } from "@/components/ui/icons";
 import surface from "./surface.module.css";
 import styles from "./popular-topics.module.css";
 
@@ -69,7 +69,7 @@ export async function PopularTopicsSection() {
         <li>
           <Link href="/branches" className={`${surface.card} ${styles.link} ${styles.all}`}>
             <span className={styles.title}>
-              {t("allTopics")} <span aria-hidden="true" className={styles.arrow}>→</span>
+              {t("allTopics")} <span aria-hidden="true" className={styles.arrow}><ArrowRight size="1em" className="inline-block align-[-0.125em]" /></span>
             </span>
             <span className={styles.module}>{t("allTopicsMeta", { count: total })}</span>
           </Link>

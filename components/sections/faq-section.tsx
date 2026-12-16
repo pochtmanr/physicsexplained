@@ -5,7 +5,7 @@ import { buildFaqPageJsonLd } from "@/lib/seo/jsonld";
 import { SITE } from "@/lib/seo/config";
 import { GITHUB_HREF } from "./philosophy-cards";
 import { IconTitle, SectionShell } from "./section-shell";
-import { MessageCircleQuestion } from "@/components/ui/icons";
+import { MessageCircleQuestion, ArrowRight, ArrowUpRight } from "@/components/ui/icons";
 import surface from "./surface.module.css";
 import styles from "./faq-section.module.css";
 
@@ -56,11 +56,11 @@ export async function FaqSection() {
               {r.href && r.link ? (
                 r.external ? (
                   <a href={r.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                    {r.link} <span aria-hidden="true">↗</span>
+                    {r.link} <ArrowUpRight size="1em" aria-hidden="true" className="inline-block align-[-0.125em] rtl:-scale-x-100" />
                   </a>
                 ) : (
                   <Link href={r.href} className={styles.link}>
-                    {r.link} <span aria-hidden="true" className={styles.arrow}>→</span>
+                    {r.link} <span aria-hidden="true" className={styles.arrow}><ArrowRight size="1em" className="inline-block align-[-0.125em]" /></span>
                   </Link>
                 )
               ) : null}

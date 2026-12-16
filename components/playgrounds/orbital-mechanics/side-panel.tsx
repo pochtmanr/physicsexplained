@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, type CSSProperties, type RefObject } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { PanelReadout, PanelSection, PanelSegmented } from "@/components/playgrounds/_panel";
+import { PanelCard, PanelReadout, PanelSection, PanelSegmented } from "@/components/playgrounds/_panel";
 import { PlaygroundSide } from "@/components/playgrounds/_panel/playground-side";
 import { isPiece, rootId, type ImpactEvent } from "@/lib/physics/collisions";
 import { PRESET_IDS, type PresetId } from "./presets";
@@ -88,9 +88,12 @@ export function SidePanel({
       onOpenChange={onOpenChange}
     >
       <PanelSection>
-        <h3 className={styles.scenarioTitle}>
-          {isCustom ? tControls("custom") : t(`presets.${preset}`)}
-        </h3>
+        <div className={styles.head}>
+          <p className={styles.kicker}>{t("info.scenariosTitle")}</p>
+          <h3 className={styles.scenarioTitle}>
+            {isCustom ? tControls("custom") : t(`presets.${preset}`)}
+          </h3>
+        </div>
         <p className={styles.text}>{isCustom ? t("info.custom") : t(`presetsInfo.${preset}`)}</p>
       </PanelSection>
 
@@ -126,38 +129,40 @@ export function SidePanel({
 
       <PanelSection title={tControls("bodies")}>
         {roster.length > 0 ? (
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th scope="col">{t("live.name")}</th>
-                <th scope="col">{tControls("mass")}</th>
-                <th scope="col">{tControls("speed")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {roster.map((entry) => (
-                <tr key={entry.id}>
-                  <td>
-                    <span className={styles.body}>
-                      <Dot color={colorOf(entry.id)} />
-                      <span className="truncate">{nameOf(entry.id)}</span>
-                    </span>
-                  </td>
-                  <td dir="ltr">{nf.format(entry.mass)}</td>
-                  <td dir="ltr">
-                    <span
-                      ref={(el) => {
-                        if (el) live.current.speeds.set(entry.id, el);
-                        else live.current.speeds.delete(entry.id);
-                      }}
-                    >
-                      –
-                    </span>
-                  </td>
+          <PanelCard className={styles.tableCard}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th scope="col">{t("live.name")}</th>
+                  <th scope="col">{tControls("mass")}</th>
+                  <th scope="col">{tControls("speed")}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {roster.map((entry) => (
+                  <tr key={entry.id}>
+                    <td>
+                      <span className={styles.body}>
+                        <Dot color={colorOf(entry.id)} />
+                        <span className="truncate">{nameOf(entry.id)}</span>
+                      </span>
+                    </td>
+                    <td dir="ltr">{nf.format(entry.mass)}</td>
+                    <td dir="ltr">
+                      <span
+                        ref={(el) => {
+                          if (el) live.current.speeds.set(entry.id, el);
+                          else live.current.speeds.delete(entry.id);
+                        }}
+                      >
+                        –
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </PanelCard>
         ) : (
           <p className={styles.empty}>{t("live.noBodies")}</p>
         )}
@@ -193,11 +198,13 @@ export function SidePanel({
       </PanelSection>
 
       <PanelSection title={t("info.interactionsTitle")}>
-        <ul className={styles.tips}>
-          {interactions.map((line, i) => (
-            <li key={i}>{line}</li>
-          ))}
-        </ul>
+        <PanelCard>
+          <ul className={styles.tips}>
+            {interactions.map((line, i) => (
+              <li key={i}>{line}</li>
+            ))}
+          </ul>
+        </PanelCard>
       </PanelSection>
     </PlaygroundSide>
   );

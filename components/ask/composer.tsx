@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Paperclip, X, FileText } from "@/components/ui/icons";
+import { Paperclip, X, FileText, ArrowRight } from "@/components/ui/icons";
 import clsx from "clsx";
 import { Button } from "@/components/ui/button";
 
@@ -154,12 +154,11 @@ export function Composer({
           title={disabled ? "Sending…" : "Send"}
           className="ms-auto shrink-0"
         >
-          <span
+          <ArrowRight
+            size={16}
             aria-hidden="true"
-            className="inline-block text-base leading-none transition-transform duration-[180ms] ease-out group-hover:translate-x-0.5 group-disabled:translate-x-0 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-          >
-            →
-          </span>
+            className="transition-transform duration-[180ms] ease-out group-hover:translate-x-0.5 group-disabled:translate-x-0 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+          />
         </Button>
       </div>
     </div>

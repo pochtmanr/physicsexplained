@@ -1,4 +1,5 @@
 "use client";
+import { ArrowRight } from "@/components/ui/icons";
 import Link from "next/link";
 import { Component, type ReactNode } from "react";
 import { SIMULATION_REGISTRY } from "@/lib/content/simulation-registry";
@@ -41,7 +42,7 @@ export function InlineScene({
               href={`/${locale}/${meta.topicSlug}`}
               className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 ui-label text-xs text-[var(--color-cyan-dim)] transition-colors duration-[var(--duration-fast)] hover:bg-[color-mix(in_srgb,var(--color-fg-4)_45%,transparent)] hover:text-[var(--color-fg-0)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
             >
-              View in essay <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
+              View in essay <ArrowRight size={12} aria-hidden="true" className="shrink-0 rtl:-scale-x-100" />
             </Link>
           </div>
         )}

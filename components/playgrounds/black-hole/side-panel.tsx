@@ -1,10 +1,17 @@
 "use client";
 import { useMemo, type CSSProperties, type RefObject } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUpRight, Globe } from "@/components/ui/icons";
+import { ArrowUpRight, CircleHalf, Flame, Gauge, Globe, Layers, Target } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
 import { useTheme } from "@/lib/theme";
-import { PanelReadout, PanelSection, PanelSegmented, PanelSwitch } from "@/components/playgrounds/_panel";
+import {
+  PanelCard,
+  PanelCardGrid,
+  PanelReadout,
+  PanelSection,
+  PanelSegmented,
+  PanelToggleCard,
+} from "@/components/playgrounds/_panel";
 import { PlaygroundSide } from "@/components/playgrounds/_panel/playground-side";
 import { HOLE_THEME, particleColor } from "./black-hole-scene";
 import type { DragMode } from "./controls";
@@ -156,40 +163,71 @@ export function SidePanel({
       </PanelSection>
 
       <PanelSection title={t("effectsTitle")}>
-        <div className={styles.switches}>
-          <PanelSwitch label={t("lensing")} checked={flags.lensing} onChange={(lensing) => onChangeFlags({ lensing })} />
-          <PanelSwitch label={t("doppler")} checked={flags.doppler} onChange={(doppler) => onChangeFlags({ doppler })} />
-          <PanelSwitch
-            label={t("redshift")}
+        <PanelCardGrid>
+          <PanelToggleCard
+            icon={CircleHalf}
+            title={t("lensing")}
+            text={t("effectCards.lensing")}
+            checked={flags.lensing}
+            onChange={(lensing) => onChangeFlags({ lensing })}
+          />
+          <PanelToggleCard
+            icon={Gauge}
+            title={t("doppler")}
+            text={t("effectCards.doppler")}
+            accent={palette.blue}
+            checked={flags.doppler}
+            onChange={(doppler) => onChangeFlags({ doppler })}
+          />
+          <PanelToggleCard
+            icon={Flame}
+            title={t("redshift")}
+            text={t("effectCards.redshift")}
+            accent={palette.red}
             checked={flags.redshift}
             onChange={(redshift) => onChangeFlags({ redshift })}
           />
-        </div>
+        </PanelCardGrid>
         <p className={styles.caption}>{t("effectsHint")}</p>
       </PanelSection>
 
       <PanelSection title={t("overlaysTitle")}>
-        <div className={styles.switches}>
-          <PanelSwitch label={t("guides")} checked={flags.guides} onChange={(guides) => onChangeFlags({ guides })} />
-          <PanelSwitch label={t("skyGrid")} checked={flags.skyGrid} onChange={(skyGrid) => onChangeFlags({ skyGrid })} />
-        </div>
+        <PanelCardGrid>
+          <PanelToggleCard
+            icon={Target}
+            title={t("guides")}
+            text={t("effectCards.guides")}
+            accent={palette.photon}
+            checked={flags.guides}
+            onChange={(guides) => onChangeFlags({ guides })}
+          />
+          <PanelToggleCard
+            icon={Layers}
+            title={t("skyGrid")}
+            text={t("effectCards.skyGrid")}
+            checked={flags.skyGrid}
+            onChange={(skyGrid) => onChangeFlags({ skyGrid })}
+          />
+        </PanelCardGrid>
         {flags.guides ? (
-          <ul className={styles.guides}>
-            {(
-              [
-                ["horizon", palette.horizon],
-                ["photonSphere", palette.photon],
-                ["isco", palette.isco],
-              ] as const
-            ).map(([key, color]) => (
-              <li key={key} style={{ "--swatch": color } as CSSProperties}>
-                <span className={styles.swatch} aria-hidden="true" />
-                <span>
-                  <span className={styles.legendTerm}>{t(`guide.${key}.term`)}</span> {t(`guide.${key}.text`)}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <PanelCard className={styles.guidesCard}>
+            <ul className={styles.guides}>
+              {(
+                [
+                  ["horizon", palette.horizon],
+                  ["photonSphere", palette.photon],
+                  ["isco", palette.isco],
+                ] as const
+              ).map(([key, color]) => (
+                <li key={key} style={{ "--swatch": color } as CSSProperties}>
+                  <span className={styles.swatch} aria-hidden="true" />
+                  <span>
+                    <span className={styles.legendTerm}>{t(`guide.${key}.term`)}</span> {t(`guide.${key}.text`)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </PanelCard>
         ) : null}
       </PanelSection>
 
@@ -207,7 +245,7 @@ export function SidePanel({
                 { label: t("live.clock"), value: <span ref={live.clock}>–</span>, wide: true },
               ]}
             />
-            <div className={styles.diagram}>
+            <PanelCard className={styles.diagram}>
               <PotentialDiagram
                 key={followed.id}
                 L={followed.L}
@@ -222,7 +260,7 @@ export function SidePanel({
                   radius: t("diagram.radius"),
                 }}
               />
-            </div>
+            </PanelCard>
             <p className={styles.caption}>{t("diagram.hint")}</p>
           </>
         ) : (
@@ -260,7 +298,7 @@ export function SidePanel({
 
       <PanelSection title={t("scale.title")}>
         <p className={styles.scaleLine}>{scaleLine}</p>
-        <div className={styles.diagram}>
+        <PanelCard className={styles.diagram}>
           <ScaleDiagram
             comparison={comparison}
             label={scaleLine}
@@ -272,34 +310,36 @@ export function SidePanel({
               line: "var(--color-fg-3)",
             }}
           />
-        </div>
-        <ul className={styles.scaleLegend}>
-          <li style={{ "--swatch": palette.horizon } as CSSProperties}>
-            <span className={styles.scaleSwatch} data-kind="horizon" aria-hidden="true" />
-            <span className={styles.scaleName}>{t("scale.horizon")}</span>
-            <span className={styles.scaleValue} dir="ltr">
-              {length(comparison.horizonKm)}
-            </span>
-          </li>
-          <li style={{ "--swatch": refColor } as CSSProperties}>
-            <span className={styles.scaleSwatch} data-kind={comparison.ref.kind} aria-hidden="true" />
-            <span className={styles.scaleName}>{t(`scale.refs.${comparison.ref.id}.name`)}</span>
-            <span className={styles.scaleValue} dir="ltr">
-              {length(comparison.ref.diameterKm)}
-            </span>
-          </li>
-        </ul>
+          <ul className={styles.scaleLegend}>
+            <li style={{ "--swatch": palette.horizon } as CSSProperties}>
+              <span className={styles.scaleSwatch} data-kind="horizon" aria-hidden="true" />
+              <span className={styles.scaleName}>{t("scale.horizon")}</span>
+              <span className={styles.scaleValue} dir="ltr">
+                {length(comparison.horizonKm)}
+              </span>
+            </li>
+            <li style={{ "--swatch": refColor } as CSSProperties}>
+              <span className={styles.scaleSwatch} data-kind={comparison.ref.kind} aria-hidden="true" />
+              <span className={styles.scaleName}>{t(`scale.refs.${comparison.ref.id}.name`)}</span>
+              <span className={styles.scaleValue} dir="ltr">
+                {length(comparison.ref.diameterKm)}
+              </span>
+            </li>
+          </ul>
+        </PanelCard>
         <p className={styles.caption}>{t(`presets.${presetId}.scale`)}</p>
       </PanelSection>
 
       <PanelSection title={t("see.title")}>
-        <ul className={styles.legend}>
-          {(["shadow", "ring", "arc", "beaming", "stars"] as const).map((key) => (
-            <li key={key}>
-              <span className={styles.legendTerm}>{t(`see.${key}.term`)}</span> {t(`see.${key}.text`)}
-            </li>
-          ))}
-        </ul>
+        <PanelCard>
+          <ul className={styles.legend}>
+            {(["shadow", "ring", "arc", "beaming", "stars"] as const).map((key) => (
+              <li key={key}>
+                <span className={styles.legendTerm}>{t(`see.${key}.term`)}</span> {t(`see.${key}.text`)}
+              </li>
+            ))}
+          </ul>
+        </PanelCard>
       </PanelSection>
 
       <PanelSection title={t("readMore")}>

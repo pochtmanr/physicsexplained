@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "@/components/ui/icons";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { useTranslations } from "next-intl";
@@ -22,6 +23,7 @@ function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <Button variant="secondary" size="cta" type="submit" disabled={pending}>
+      {pending ? null : <ArrowRight size={16} aria-hidden="true" className="rtl:-scale-x-100" />}
       {pending ? t("submitting") : t("submit")}
     </Button>
   );

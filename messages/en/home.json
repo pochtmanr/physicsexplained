@@ -273,7 +273,7 @@
     "eyebrow": "GET NOTIFIED",
     "body": "Enter your email and we'll ping you once this branch is live. No spam, no tracking, unsubscribe in one click.",
     "placeholder": "your@email.com",
-    "submit": "→ Notify me",
+    "submit": "Notify me",
     "submitting": "Sending…",
     "status": {
       "missingBranch": "Missing branch reference.",

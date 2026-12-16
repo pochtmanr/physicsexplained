@@ -2,7 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getContentEntriesByKind } from "@/lib/content/fetch";
 import { IconTitle, SectionShell } from "./section-shell";
-import { BookOpenText } from "@/components/ui/icons";
+import { BookOpenText, ArrowRight } from "@/components/ui/icons";
 import { SeeAllCard } from "./see-all-card";
 import surface from "./surface.module.css";
 
@@ -40,7 +40,7 @@ export async function DictionarySection() {
                   aria-hidden="true"
                   className="inline-flex h-4 w-4 items-center justify-center text-xs leading-none text-[var(--color-fg-3)] transition-all duration-[240ms] ease-out group-hover:-rotate-45 group-hover:text-[var(--color-cyan)] rtl:-scale-x-100 rtl:group-hover:rotate-45"
                 >
-                  →
+                  <ArrowRight size={12} />
                 </span>
               </div>
               <div className="mt-2 ui-label text-[12px] text-[var(--color-fg-0)] md:text-xs">
