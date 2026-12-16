@@ -11,7 +11,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { BookOpen } from "@/components/ui/icons";
 import { DictionarySearch } from "@/components/dictionary/dictionary-search";
 import { fold } from "@/lib/search/match";
-import { ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
+import { CHIP_TEXT, ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
 import surface from "@/components/sections/surface.module.css";
 import dict from "@/components/dictionary/dictionary.module.css";
 import { GLOSSARY } from "@/lib/content/glossary";
@@ -198,8 +198,9 @@ export default async function DictionaryIndexPage({
               href={buildHref(tab.value, 1, query)}
               aria-current={isActive ? "true" : undefined}
               className={chipClass(isActive)}
+              title={tab.label}
             >
-              <span>{tab.label}</span>
+              <span className={CHIP_TEXT}>{tab.label}</span>
               <span className={chipCountClass(isActive)}>{tab.count}</span>
             </Link>
           );

@@ -13,10 +13,18 @@ interface BranchHeroProps {
 }
 
 /**
- * A branch page's opening block: a PageHero with the branch's eyebrow, its
- * subtitle as the h1, the description, a topic/reading-time line (or the
- * "in development" line) and the branch's dot figure in the well.
+ * A branch page's opening block: a PageHero with the branch's icon and name as
+ * the h1 (so the reader knows where they are), its one-line subtitle, a
+ * topic/reading-time line (or the "in development" line) and the branch's dot
+ * figure in the well.
  */
+/** "CLASSICAL MECHANICS" → "Classical mechanics"; text that is not all capitals is kept. */
+function sentenceCase(s: string): string {
+  if (s !== s.toUpperCase()) return s;
+  const lower = s.toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+}
+
 export async function BranchHero({ branch, children }: BranchHeroProps) {
   const tBranches = await getTranslations("home.branches");
   const tMeta = await getTranslations("home.topics.meta");
@@ -29,14 +37,13 @@ export async function BranchHero({ branch, children }: BranchHeroProps) {
   const item = items[branch.slug];
   const title = item?.title ?? branch.title;
   const subtitle = item?.subtitle ?? branch.subtitle;
-  const description = item?.description ?? branch.description;
   const live = branch.status === "live";
 
   return (
     <PageHero
       icon={branchIcon(branch.slug)}
-      title={subtitle}
-      intro={description}
+      title={sentenceCase(title)}
+      intro={subtitle}
       meta={
         live
           ? tMeta("topicsTotal", { count: branch.topics.length, minutes: totalMinutes })

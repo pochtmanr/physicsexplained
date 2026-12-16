@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useActiveSection } from "@/lib/hooks/use-active-section";
-import { ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
+import { CHIP_TEXT, ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
 
 interface CenturyBarProps {
   centuries: { slug: string; label: string; count: number }[];
@@ -86,7 +86,7 @@ export function CenturyBar({ centuries, label, scrollOffset }: CenturyBarProps) 
             aria-current={isActive ? "true" : undefined}
             className={chipClass(isActive)}
           >
-            <span>{c.label}</span>
+            <span className={CHIP_TEXT}>{c.label}</span>
             <span className={chipCountClass(isActive)}>{c.count}</span>
           </a>
         );

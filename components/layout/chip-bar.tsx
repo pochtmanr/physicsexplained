@@ -75,3 +75,10 @@ export function chipCountClass(active: boolean, { solid = false }: { solid?: boo
 export function chipIconClass(active: boolean): string {
   return clsx("shrink-0", !active && "text-[var(--chip,var(--color-cyan))]");
 }
+
+/**
+ * Class for a chip's label: cut with an ellipsis past a fixed width, so a long
+ * module name does not stretch its chip. Give the chip a `title` with the
+ * full text.
+ */
+export const CHIP_TEXT = "min-w-0 max-w-[11rem] truncate";

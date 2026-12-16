@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { useActiveSection } from "@/lib/hooks/use-active-section";
-import { ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
+import { CHIP_TEXT, ChipBar, chipClass, chipCountClass } from "@/components/layout/chip-bar";
 
 interface ModuleChipsProps {
   modules: { slug: string; index: number; title: string }[];
@@ -85,9 +85,10 @@ export function ModuleChips({ modules, scrollOffset }: ModuleChipsProps) {
             onClick={(e) => handleClick(e, m.slug)}
             aria-current={isActive ? "true" : undefined}
             className={chipClass(isActive)}
+            title={m.title}
           >
             <span className={chipCountClass(isActive)}>{String(m.index).padStart(2, "0")}</span>
-            <span>{m.title}</span>
+            <span className={CHIP_TEXT}>{m.title}</span>
           </a>
         );
       })}
