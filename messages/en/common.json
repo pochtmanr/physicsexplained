@@ -487,5 +487,23 @@
       "rateLimited": "Too many messages from your network. Try again later.",
       "error": "Something went wrong. Please try again."
     }
+  },
+  "requestTopic": {
+    "button": "Request this topic",
+    "eyebrow": "Request",
+    "title": "Want this one written?",
+    "body": "We write the most requested topics first. Leave an email if you would like a note when it is published. The email is optional.",
+    "email": "Email (optional)",
+    "placeholder": "you@example.com",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "close": "Close",
+    "result": {
+      "sent": "Thanks, your request is counted.",
+      "email": "Please enter a valid email, or leave the field empty.",
+      "captcha": "We couldn't verify you're human. Please try again.",
+      "rateLimited": "Too many requests from your network. Try again later.",
+      "error": "Something went wrong. Please try again."
+    }
   }
 }

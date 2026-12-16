@@ -102,3 +102,18 @@ export async function restoreFreeUsage(
     return null;
   }
 }
+
+/**
+ * Drop the carried-over usage for this email, so a free quota reset from
+ * Business OS is not undone by `restoreFreeUsage` on the next question.
+ */
+export async function forgetFreeUsage(svc: SupabaseClient, email: string | null | undefined): Promise<void> {
+  try {
+    const hash = identityHash(email);
+    if (!hash) return;
+    const { error } = await svc.from(TABLE).delete().eq("identity_hash", hash);
+    if (error) console.error("[deleted-usage] forget failed:", error.message);
+  } catch (e) {
+    console.error("[deleted-usage] forget failed:", e);
+  }
+}

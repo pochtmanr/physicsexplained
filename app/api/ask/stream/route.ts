@@ -89,7 +89,7 @@ export async function POST(req: Request) {
   // of the sum.
   const [billingQuery, rlRes] = await Promise.all([
     db.from("user_billing")
-      .select("plan,status,tokens_allowance,tokens_used,free_questions_used,cycle_end")
+      .select("plan,status,tokens_allowance,tokens_used,free_questions_used,cycle_end,provider")
       .eq("user_id", user.id)
       .maybeSingle(),
     checkRateLimit(makeRateLimitDepsForUser(db, user.id)),
@@ -109,7 +109,9 @@ export async function POST(req: Request) {
   // the billing-renew sweep does, so access does not outlive the paid period
   // when the sweep has not run. Web-billed rows only: Apple rows are moved by
   // the RevenueCat webhook.
-  if (row.plan !== "free" && row.status === "canceled" && new Date(row.cycle_end).getTime() <= Date.now()) {
+  // A plan granted from Business OS (provider 'manual') ends the same way.
+  const granted = billingRow.provider === "manual";
+  if (row.plan !== "free" && (row.status === "canceled" || granted) && new Date(row.cycle_end).getTime() <= Date.now()) {
     const cycleStart = new Date();
     const cycleEnd = new Date(cycleStart);
     cycleEnd.setMonth(cycleEnd.getMonth() + 1);
@@ -118,10 +120,11 @@ export async function POST(req: Request) {
         plan: "free", status: "active", tokens_allowance: 0, tokens_used: 0,
         free_questions_used: 0, revolut_token: null, next_charge_at: null,
         cycle_start: cycleStart.toISOString(), cycle_end: cycleEnd.toISOString(),
+        ...(granted ? { provider: "revolut" } : {}),
       })
       .eq("user_id", user.id)
-      .eq("status", "canceled")
-      .eq("provider", "revolut")
+      .eq("status", granted ? "active" : "canceled")
+      .eq("provider", granted ? "manual" : "revolut")
       .lte("cycle_end", cycleStart.toISOString())
       .select("user_id");
     if (moved && moved.length > 0) {

@@ -5,6 +5,7 @@ import { PHYSICISTS, getPhysicist } from "@/lib/content/physicists";
 import { GLOSSARY, getTerm } from "@/lib/content/glossary";
 import { getBranch, getTopic, getAllRoutes } from "@/lib/content/branches";
 import { validateContentRefs } from "@/lib/content/refs";
+import { computeContentGaps } from "@/lib/content/gaps";
 import type { GlossaryCategory } from "@/lib/content/types";
 
 const KEBAB_CASE = /^[a-z][a-z0-9-]*$/;
@@ -210,5 +211,51 @@ describe("routing", () => {
     for (const t of GLOSSARY) {
       expect(routes).toContain(`/dictionary/${t.slug}`);
     }
+  });
+});
+
+describe("content gaps", () => {
+  // Broken links already in the content. Fix one and remove it here; a new
+  // broken link fails this test. Business OS lists them under Requests.
+  const KNOWN_BROKEN = [
+    "/dictionary/bethe-heitler-formula",
+    "/dictionary/capacitance",
+    "/dictionary/christiaan-huygens",
+    "/dictionary/critical-exponent",
+    "/dictionary/electromagnetic-field",
+    "/dictionary/electromagnetic-wave",
+    "/dictionary/fresnel-equations",
+    "/dictionary/kramers-formula",
+    "/dictionary/rutherford-scattering",
+    "/dictionary/spacetime-interval",
+    "/dictionary/young-interference",
+    "/physicists/edouard-roche",
+    "/physicists/hendrik-lorentz",
+    "/physicists/walter-hohmann",
+  ];
+
+  it("lists exactly the known broken links", () => {
+    const broken = computeContentGaps()
+      .filter((g) => g.type === "broken_link")
+      .map((g) => g.target)
+      .sort();
+    expect(broken).toEqual(KNOWN_BROKEN);
+  });
+
+  it("gives every gap a source count that matches its sources", () => {
+    for (const g of computeContentGaps()) {
+      expect(g.refCount).toBe(g.referencedBy.length);
+    }
+  });
+
+  it("reads missing locales from stored pages when given", () => {
+    const gaps = computeContentGaps([
+      { kind: "glossary", slug: "ellipse", locale: "en" },
+      { kind: "glossary", slug: "ellipse", locale: "he" },
+      { kind: "physicist", slug: "isaac-newton", locale: "en" },
+    ]).filter((g) => g.type === "missing_locale");
+    expect(gaps).toEqual([
+      { type: "missing_locale", target: "/physicists/isaac-newton", locale: "he", referencedBy: [], refCount: 0 },
+    ]);
   });
 });

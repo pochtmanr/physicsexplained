@@ -43,6 +43,8 @@ export function Subscription({ snapshot, checkout, more }: Props) {
   // Apple/RevenueCat subscriptions are managed on-device — the web can only
   // display them read-only (no checkout, no cancel, no Revolut order history).
   const isApple = snapshot.provider === "apple";
+  // A plan granted by us (provider 'manual') has an end date and nothing to cancel.
+  const isGranted = snapshot.provider === "manual";
   const nextUp = NEXT_UP[plan.id];
   const canChange = !isApple && status === "active";
   const price =
@@ -75,7 +77,7 @@ export function Subscription({ snapshot, checkout, more }: Props) {
 
   const cycleLine = !paid
     ? t("freeResets", { date: date(snapshot.cycleEnd) })
-    : status === "canceled"
+    : status === "canceled" || isGranted
       ? t("accessUntil", { date: date(snapshot.cycleEnd) })
       : status === "active" && snapshot.nextChargeAt
         ? t("renews", { date: date(snapshot.nextChargeAt) })
@@ -157,7 +159,7 @@ export function Subscription({ snapshot, checkout, more }: Props) {
               <span className="text-sm text-[var(--color-fg-2)]">{t("topPlan")}</span>
             ) : null}
             {more}
-            {canChange && paid ? (
+            {canChange && paid && !isGranted ? (
               <button
                 type="button"
                 onClick={() => { setCancelError(null); setConfirming(true); }}

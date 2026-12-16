@@ -30,6 +30,7 @@ const DATA_ROWS = [
   "saved",
   "billing",
   "contact",
+  "demand",
   "newsletter",
   "analytics",
   "logs",

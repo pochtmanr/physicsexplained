@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Topic } from "@/lib/content/types";
 import surface from "@/components/sections/surface.module.css";
+import { RequestTopicButton } from "@/components/demand/request-topic-button";
 
 interface TopicCardProps {
   branchSlug: string;
@@ -17,7 +18,8 @@ function extractFigNumber(eyebrow: string): string {
 
 /**
  * A topic in a branch page's tray: a rounded tile with the figure eyebrow, a
- * round arrow, the title and the subtitle. Coming-soon topics render as a muted, non-linking tile.
+ * round arrow, the title and the subtitle. Coming-soon topics render as a muted, non-linking tile
+ * with a "Request this topic" button.
  */
 export async function TopicCard({ branchSlug, topic }: TopicCardProps) {
   const tTopics = await getTranslations("home.topics");
@@ -90,7 +92,12 @@ export async function TopicCard({ branchSlug, topic }: TopicCardProps) {
     "group relative flex h-full flex-col overflow-hidden p-5 md:p-6";
 
   if (soon) {
-    return <div className={clsx(surface.card, shape, "opacity-60")}>{body}</div>;
+    return (
+      <div className={clsx(surface.card, shape)}>
+        <div className="opacity-60">{body}</div>
+        <RequestTopicButton target={`/${branchSlug}/${topic.slug}`} className="relative mt-4" />
+      </div>
+    );
   }
 
   return (

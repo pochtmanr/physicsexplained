@@ -85,6 +85,12 @@
           "basis": "Legitimate interests",
           "kept": "As long as needed to handle your message, or until you ask us to delete it"
         },
+        "demand": {
+          "what": "Missing pages and topic requests: the address of a page that was not found or was shown in English in place of a translation, its language, the previous page on this site and a one-way hash of your IP address (never the address itself). If you request a topic, also your email address, only if you choose to give it",
+          "why": "To see which pages readers look for that are missing or not yet translated, decide what to write next and, if you left an email, tell you when the topic is out",
+          "basis": "Legitimate interests; consent for the optional email",
+          "kept": "12 months, then deleted"
+        },
         "newsletter": {
           "what": "Newsletter and branch launch alerts: your email address",
           "why": "To send the updates you asked for",
@@ -121,7 +127,7 @@
         "supabase": {
           "name": "Supabase",
           "role": "Database and sign-in (hosted in the EU)",
-          "data": "Account, chats, progress, saved items, billing records, contact messages"
+          "data": "Account, chats, progress, saved items, billing records, contact messages, missing-page records and topic requests"
         },
         "azure": {
           "name": "Microsoft Azure",
@@ -387,7 +393,7 @@
     },
     "thirdPartyCookies": {
       "title": "Third parties",
-      "body": "We do not embed advertising or social media widgets. When you pay on the website, Revolut's checkout may set its own cookies, which are covered by Revolut's policies. Our own server also keeps short-lived access logs for security; see the Privacy Policy."
+      "body": "We do not embed advertising or social media widgets. When you pay on the website, Revolut's checkout may set its own cookies, which are covered by Revolut's policies. Our own server also keeps short-lived access logs for security, and records pages that were not found or were shown in English in place of a translation, and topic requests. Those records use no cookie or browser storage and keep only a hashed IP address; see the Privacy Policy."
     },
     "howToClear": {
       "title": "Clearing what is stored",

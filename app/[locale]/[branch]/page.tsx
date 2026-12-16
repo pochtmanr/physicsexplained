@@ -9,6 +9,7 @@ import { BranchFigure } from "@/components/sections/branch-figures/branch-figure
 import { isBranchFigureKind } from "@/components/sections/branch-figures/points";
 import { ModuleChips } from "@/components/layout/module-chips";
 import { TopicCard } from "@/components/layout/topic-card";
+import { RequestTopicButton } from "@/components/demand/request-topic-button";
 import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 import { PAGE_SHELL } from "@/lib/layout";
@@ -84,6 +85,7 @@ export default async function BranchPage({
               <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-[var(--color-fg-2)]">
                 {tBranches("emptyText")}
               </p>
+              <RequestTopicButton target={`/${branch.slug}`} className="mt-6 self-center" />
             </div>
           </div>
         </section>

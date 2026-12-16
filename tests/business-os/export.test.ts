@@ -55,6 +55,7 @@ const FACTS: SubscriptionFacts = {
     { plan: "pro", provider: "apple", status: "active", accounts: 1 },
     { plan: "pro", provider: "revolut", status: "canceled", accounts: 1 },
     { plan: "starter", provider: "revolut", status: "past_due", accounts: 1 },
+    { plan: "pro", provider: "manual", status: "active", accounts: 2 },
   ],
   prices: { starter: { amount_cents: 600, currency: "USD" }, pro: { amount_cents: 2000, currency: "USD" } },
 };
@@ -198,8 +199,9 @@ describe("every route answers in the contract's shape", () => {
   it("counts subscriptions and prices only the web ones", async () => {
     const { body } = await get(`subscriptions/summary?${MONTH}`, deps(rows));
     expect(body.metrics.active_contracts.value).toBe(3);
-    // Active plus cancelled-but-still-paid; past due has no access.
-    expect(body.metrics.paid_access_accounts.value).toBe(4);
+    // Active plus cancelled-but-still-paid; past due has no access. A plan granted
+    // from Business OS (manual) gives access but is no contract and no MRR.
+    expect(body.metrics.paid_access_accounts.value).toBe(6);
     expect(body.metrics.mrr).toMatchObject({ amount: "12.00", currency: "USD", quality: "estimated" });
   });
 

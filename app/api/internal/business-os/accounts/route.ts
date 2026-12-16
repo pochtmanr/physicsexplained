@@ -1,5 +1,5 @@
-import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { rejectInternalRequest } from "@/lib/business-os/internal-auth";
 import { getServiceClient } from "@/lib/supabase-server";
 
 export const dynamic = "force-dynamic";
@@ -20,18 +20,9 @@ const REGISTRATION = {
 const PAGE_SIZE = 500;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const digest = (value: string) => new Uint8Array(createHash("sha256").update(value).digest());
-
-function authorized(req: Request, token: string): boolean {
-  const header = req.headers.get("authorization") ?? "";
-  if (!header.startsWith("Bearer ")) return false;
-  return timingSafeEqual(digest(header.slice("Bearer ".length)), digest(token));
-}
-
 export async function GET(req: Request) {
-  const token = process.env.BOS_ACCOUNTS_TOKEN?.trim();
-  if (!token) return NextResponse.json({ error: "UNCONFIGURED" }, { status: 503 });
-  if (!authorized(req, token)) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  const rejected = rejectInternalRequest(req);
+  if (rejected) return rejected;
 
   const params = new URL(req.url).searchParams;
   const db = getServiceClient();

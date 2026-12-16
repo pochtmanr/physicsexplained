@@ -91,6 +91,14 @@ Deno.serve(async (req) => {
     status: "active", revolut_token: null, next_charge_at: null,
   }).eq("status", "canceled").eq("provider", "revolut").lte("cycle_end", nowIso);
 
+  // A1: A plan granted from Business OS (provider='manual') ends at cycle_end,
+  // the grant's end date. Move it back to the free plan, as a fresh free
+  // cycle, before A3 could mark it past_due. Nothing is charged for it.
+  await db.from("user_billing").update({
+    plan: "free", status: "active", provider: "revolut", tokens_allowance: 0, tokens_used: 0,
+    free_questions_used: 0, next_charge_at: null, cycle_start: nowIso, cycle_end: addOneMonthIso(nowIso),
+  }).eq("provider", "manual").lte("cycle_end", nowIso);
+
   // A2: Roll lapsed free-plan cycles — the 3-question allowance renews monthly.
   // (The stream route also does this lazily on the next question; the sweep
   // keeps usage meters fresh for users who don't ask.)

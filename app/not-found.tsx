@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { HtmlShell } from "@/app/html-shell";
 import { StatusPage } from "@/components/layout/status-page";
 import { defaultLocale } from "@/i18n/config";
+import { DemandBeacon } from "@/components/demand/demand-beacon";
 
 /**
  * The fallback 404 for URLs no locale route matches. It renders outside the
@@ -13,6 +14,7 @@ import { defaultLocale } from "@/i18n/config";
 export default function NotFound() {
   return (
     <HtmlShell locale={defaultLocale}>
+      <DemandBeacon kind="404" />
       <StatusPage
         code="404"
         eyebrow="Error · 404"

@@ -13,6 +13,7 @@ import {
   buildDefinedTermJsonLd,
 } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/jsonld";
+import { DemandBeacon } from "@/components/demand/demand-beacon";
 
 interface Props {
   kind: ContentKind;
@@ -29,7 +30,8 @@ export async function TopicPageSeo({ kind, slug }: Props) {
   const locale = await getLocale();
   const entry = await getContentEntry(kind, slug, locale);
   if (!entry) return null;
-  if (entry.localeFallback) return null; // do not emit JSON-LD for noindex pages
+  // No JSON-LD for noindex pages; count the visit as demand for a translation.
+  if (entry.localeFallback) return <DemandBeacon kind="locale_fallback" locale={locale} />;
 
   const url = SITE.localizedUrl(pathFor(kind, slug), locale);
   // Dynamic [slug] OG routes (glossary, physicist) serve at the unhashed path.

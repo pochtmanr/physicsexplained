@@ -464,7 +464,8 @@ function countSubscriptions(facts: SubscriptionFacts): SubscriptionCounts {
   for (const group of facts.accounts) {
     // A cancelled plan keeps access until its period ends; a past-due one does not.
     if (group.status === "active" || group.status === "canceled") counts.paidAccess += group.accounts;
-    if (group.status !== "active") continue;
+    // A plan granted from Business OS (provider 'manual') gives access but is not a paid contract.
+    if (group.status !== "active" || group.provider === "manual") continue;
     counts.activeContracts += group.accounts;
     if (group.provider === "apple") counts.appleContracts += group.accounts;
   }
@@ -487,7 +488,7 @@ function mrr(facts: SubscriptionFacts, snapshot: Snapshot): Metric {
     snapshot_id: snapshot.id,
     filter: { project_id: PROJECT_ID, as_of: snapshot.dataAsOf },
   };
-  const web = facts.accounts.filter((group) => group.status === "active" && group.provider !== "apple");
+  const web = facts.accounts.filter((group) => group.status === "active" && group.provider !== "apple" && group.provider !== "manual");
   const unavailable = (reason: string): Metric => ({
     amount: null,
     currency: "USD",

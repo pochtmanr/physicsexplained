@@ -1,6 +1,6 @@
 import { PLANS, type PlanId, estimateQuestions } from "./plans";
 
-export type BillingProvider = "revolut" | "apple";
+export type BillingProvider = "revolut" | "apple" | "manual";
 
 export interface BillingSnapshot {
   plan: typeof PLANS[PlanId];
