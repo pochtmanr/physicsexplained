@@ -4,8 +4,8 @@ Specs and plans for the Physics.explained iOS/iPadOS app. The code is a
 separate repository (`pochtmanr/physicsios`) checked out at `ios/` and ignored
 by this repo. Agent rules for the app: `ios/AGENTS.md`.
 
-**Starting new iOS work? Read `11-web-parity-audit.md`, then run
-`prompts/P11-0-planning.md`.**
+**Starting new iOS work? Read `12-release-plan-1.1.md` and run the next
+`prompts/P11-*` session in its order (§6).**
 
 | Document | What it settles |
 |---|---|
@@ -21,6 +21,7 @@ by this repo. Agent rules for the app: `ios/AGENTS.md`.
 | `09-go-live.md`, `10-revenuecat-setup.md`, `store/` | App Store release, billing, store copy |
 | `P3-TEX-AUDIT.md`, `P4-COMPLETION.md`, `P8-2-PERF-GLASS.md` | Phase completion notes |
 | `11-web-parity-audit.md` | State of the app vs the website (Dec 2026), gaps, ranked ideas |
+| `12-release-plan-1.1.md` | Plan for 1.1 (adaptive layout, iPhone Duo, iPad, dashboard, saved, multi-window), 1.2 (Train), 1.3 (guides) |
 | `prompts/` | One prompt per execution session; `P11-0-planning.md` plans the next release |
 
 Prompts written before December 2026 name `/Users/roman/Developer/physics`;
