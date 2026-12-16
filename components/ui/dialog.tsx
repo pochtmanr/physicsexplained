@@ -18,6 +18,8 @@ export interface DialogProps {
   /** Small cyan mono line above the title. */
   eyebrow?: ReactNode;
   description?: ReactNode;
+  /** A picture across the top of the panel, above the title (decorative). */
+  media?: ReactNode;
   children?: ReactNode;
   /** Actions row under the body (buttons). */
   footer?: ReactNode;
@@ -42,6 +44,7 @@ export function Dialog({
   title,
   eyebrow,
   description,
+  media,
   children,
   footer,
   variant = "center",
@@ -113,6 +116,11 @@ export function Dialog({
         tabIndex={-1}
         className={clsx(styles.panel, styles[size], tone === "danger" && styles.danger, className)}
       >
+        {media ? (
+          <div className={styles.media} aria-hidden="true">
+            {media}
+          </div>
+        ) : null}
         <header className={styles.header}>
           <div className="min-w-0">
             {eyebrow ? (

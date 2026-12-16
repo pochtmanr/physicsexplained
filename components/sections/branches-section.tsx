@@ -37,7 +37,6 @@ export async function BranchesSection() {
               key={branch.slug}
               href={`/${branch.slug}`}
               slug={branch.slug}
-              eyebrow={branch.eyebrow}
               chip={isLive ? undefined : t("comingSoon")}
               footer={isLive ? t("topicsCount", { count: branch.topics.length }) : undefined}
               title={item?.title ?? branch.title}

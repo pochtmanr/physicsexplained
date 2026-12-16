@@ -16,12 +16,10 @@ function extractFigNumber(eyebrow: string): string {
 
 /**
  * A topic in a branch page's tray: a rounded tile with the figure eyebrow, a
- * round arrow, the title and subtitle, and the reading time pinned to the
- * bottom. Coming-soon topics render as a muted, non-linking tile.
+ * round arrow, the title and the subtitle. Coming-soon topics render as a muted, non-linking tile.
  */
 export async function TopicCard({ branchSlug, topic }: TopicCardProps) {
   const tTopics = await getTranslations("home.topics");
-  const tMeta = await getTranslations("home.topics.meta");
   const tBranches = await getTranslations("home.branches");
 
   const items = tTopics.raw("items") as Record<
@@ -84,16 +82,11 @@ export async function TopicCard({ branchSlug, topic }: TopicCardProps) {
         {subtitle}
       </p>
 
-      {topic.readingMinutes > 0 && (
-        <div className="relative mt-auto pt-6 ui-eyebrow text-xs text-[var(--color-fg-3)]">
-          {tMeta("readingTime", { minutes: topic.readingMinutes })}
-        </div>
-      )}
     </>
   );
 
   const shape =
-    "group relative flex h-full min-h-[200px] flex-col overflow-hidden p-5 md:min-h-[230px] md:p-6";
+    "group relative flex h-full flex-col overflow-hidden p-5 md:p-6";
 
   if (soon) {
     return <div className={clsx(surface.card, shape, "opacity-60")}>{body}</div>;

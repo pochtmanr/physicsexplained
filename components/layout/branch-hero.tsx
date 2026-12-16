@@ -5,6 +5,8 @@ import { PageHero } from "@/components/layout/page-hero";
 import { branchIcon } from "@/components/ui/branch-icons";
 import { BranchFigure } from "@/components/sections/branch-figures/branch-figure";
 import { isBranchFigureKind } from "@/components/sections/branch-figures/points";
+import { BranchIntroButton } from "@/components/layout/branch-intro-button";
+import { ComingSoonChip } from "@/components/ui/coming-soon-chip";
 
 interface BranchHeroProps {
   branch: Branch;
@@ -15,8 +17,9 @@ interface BranchHeroProps {
 /**
  * A branch page's opening block: a PageHero with the branch's icon and name as
  * the h1 (so the reader knows where they are), its one-line subtitle, a
- * topic/reading-time line (or the "in development" line) and the branch's dot
- * figure in the well.
+ * topic/reading-time line (or a "Coming soon" chip) and an "Introduction"
+ * button that opens the branch's short introduction in a dialog (when the
+ * locale has one). The branch's dot figure heads that dialog, not the hero.
  */
 /** "CLASSICAL MECHANICS" → "Classical mechanics"; text that is not all capitals is kept. */
 function sentenceCase(s: string): string {
@@ -32,12 +35,13 @@ export async function BranchHero({ branch, children }: BranchHeroProps) {
 
   const items = tBranches.raw("items") as Record<
     string,
-    { title: string; subtitle: string; description?: string } | undefined
+    { title: string; subtitle: string; description?: string; intro?: string[] } | undefined
   >;
   const item = items[branch.slug];
   const title = item?.title ?? branch.title;
   const subtitle = item?.subtitle ?? branch.subtitle;
   const live = branch.status === "live";
+  const intro = item?.intro ?? [];
 
   return (
     <PageHero
@@ -47,17 +51,27 @@ export async function BranchHero({ branch, children }: BranchHeroProps) {
       meta={
         live
           ? tMeta("topicsTotal", { count: branch.topics.length, minutes: totalMinutes })
-          : tMeta("statusInDevelopment")
+          : <ComingSoonChip label={tBranches("comingSoon")} />
       }
-      metaClassName={live ? undefined : "text-[var(--color-magenta)]"}
-      figure={
-        isBranchFigureKind(branch.slug) ? (
-          <BranchFigure
-            kind={branch.slug}
-            className={
-              live
-                ? "h-full w-full text-[var(--color-cyan-dim)]"
-                : "h-full w-full text-[var(--color-magenta)]"
+      actions={
+        intro.length > 0 ? (
+          <BranchIntroButton
+            label={tBranches("introButton")}
+            eyebrow={tBranches("introEyebrow")}
+            closeLabel={tBranches("introClose")}
+            title={sentenceCase(title)}
+            paragraphs={intro}
+            figure={
+              isBranchFigureKind(branch.slug) ? (
+                <BranchFigure
+                  kind={branch.slug}
+                  className={
+                    live
+                      ? "h-full w-full text-[var(--color-cyan-dim)]"
+                      : "h-full w-full text-[var(--color-magenta)]"
+                  }
+                />
+              ) : undefined
             }
           />
         ) : undefined

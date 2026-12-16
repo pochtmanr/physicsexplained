@@ -20,39 +20,74 @@
     "menuLabel": "BRANCHES",
     "menuStats": "{total} total · {live} live",
     "topicsCount": "{count} TOPICS",
+    "emptyTitle": "Topics in preparation",
+    "emptyText": "This branch is in development. Its modules and topics will appear here as they are published. The introduction describes what the branch will cover.",
     "comingSoon": "Coming soon",
     "seeAll": "See all",
     "seeAllMeta": "{count} branches · {topics} topics",
+    "introButton": "Introduction",
+    "introEyebrow": "Introduction to the branch",
+    "introClose": "Close",
     "items": {
       "classical-mechanics": {
         "title": "CLASSICAL MECHANICS",
         "subtitle": "Classical mechanics is the study of how bodies move under forces, from projectiles and pendulums to planetary orbits, as described by Newton's laws.",
-        "description": "The branch starts with motion in a straight line and Newton's three laws, then covers conservation laws, rotation, oscillations, waves, orbits and fluids. It ends with the Lagrangian and Hamiltonian formulations, which restate mechanics in terms of energy and lead into modern physics."
+        "description": "The branch starts with motion in a straight line and Newton's three laws, then covers conservation laws, rotation, oscillations, waves, orbits and fluids. It ends with the Lagrangian and Hamiltonian formulations, which restate mechanics in terms of energy and lead into modern physics.",
+        "intro": [
+          "Classical mechanics describes the motion of bodies, from particles to planets, and the forces that cause it. It holds whenever speeds are small compared with the speed of light and objects are much larger than atoms, which covers most of everyday experience, engineering and the astronomy of the Solar System.",
+          "In the early seventeenth century Galileo Galilei showed that bodies fall with the same acceleration and that motion continues unless something changes it. Johannes Kepler stated the three laws of planetary motion between 1609 and 1619. Isaac Newton combined these results in the Mathematical Principles of Natural Philosophy (1687), with three laws of motion and the law of universal gravitation. In the eighteenth century Leonhard Euler and Joseph-Louis Lagrange, and in the 1830s William Rowan Hamilton, restated mechanics in terms of energy and variational principles.",
+          "The modules follow the same order. Motion and Newton's laws comes first, because every later module uses its terms: position, velocity, acceleration and force. Conservation laws introduces energy, momentum and angular momentum, on which the modules on rotation, oscillations and waves rely. Orbital mechanics and fluids apply these tools to planets and to continuous matter. The last module, Lagrangian and Hamiltonian mechanics, restates the subject in the form used in quantum mechanics and relativity."
+        ]
       },
       "electromagnetism": {
         "title": "ELECTROMAGNETISM",
         "subtitle": "Electromagnetism is the study of electric charges and currents and the electric and magnetic fields they produce, unified by Maxwell's equations, which also describe light.",
-        "description": "The branch begins with static charges and steady currents, then moves on to induction, circuits and Maxwell's equations. From there it covers electromagnetic waves, optics and radiation, and closes with the link between electromagnetism and special relativity."
+        "description": "The branch begins with static charges and steady currents, then moves on to induction, circuits and Maxwell's equations. From there it covers electromagnetic waves, optics and radiation, and closes with the link between electromagnetism and special relativity.",
+        "intro": [
+          "Electromagnetism studies electric charges, electric currents and the electric and magnetic fields they produce and respond to. It accounts for the forces that hold atoms and materials together, for electric circuits and motors, and for light and all other electromagnetic radiation.",
+          "Charles-Augustin de Coulomb measured the force between charges in 1785. Hans Christian Ørsted showed in 1820 that an electric current deflects a compass needle, and Michael Faraday discovered electromagnetic induction in 1831. James Clerk Maxwell combined these laws into one set of equations in 1865 and showed that they predict waves travelling at the speed of light. Heinrich Hertz produced such waves in the laboratory in 1887.",
+          "The modules begin with electrostatics, the fields of charges at rest, and continue with electric fields in matter. Magnetostatics and magnetic fields in matter do the same for steady currents. The modules on electrodynamics and induction, circuits and Maxwell's equations bring the two fields together. The later modules apply Maxwell's equations to waves in vacuum, optics and radiation, and the module on electromagnetism and relativity shows that the electric and magnetic fields are parts of a single field seen from different frames of reference. Readers should start with electrostatics."
+        ]
       },
       "thermodynamics": {
         "title": "THERMODYNAMICS",
         "subtitle": "Thermodynamics is the study of heat, work, temperature and energy, and of the laws that govern how energy flows and why some processes run only one way.",
-        "description": "The branch covers temperature and heat, the first and second laws, and entropy. It then explains these laws from the motion of atoms and molecules through kinetic theory and statistical mechanics, and ends with phase transitions and applications such as engines, refrigerators and very low temperatures."
+        "description": "The branch covers temperature and heat, the first and second laws, and entropy. It then explains these laws from the motion of atoms and molecules through kinetic theory and statistical mechanics, and ends with phase transitions and applications such as engines, refrigerators and very low temperatures.",
+        "intro": [
+          "Thermodynamics studies heat, work, temperature and energy, and the laws that limit how energy can be converted from one form to another. Its laws hold for systems of any composition, from gases and liquids to stars, engines, refrigerators and living cells.",
+          "Sadi Carnot analysed the efficiency of heat engines in 1824. In the 1840s James Joule showed that heat and work are forms of the same energy, a result that became the first law. Rudolf Clausius and William Thomson (Lord Kelvin) formulated the second law around 1850, and Clausius defined entropy in 1865. Ludwig Boltzmann and Josiah Willard Gibbs later derived these laws from the statistics of atoms and molecules and founded statistical mechanics.",
+          "The modules begin with temperature and heat, then state the first and second laws and treat entropy and the arrow of time. Kinetic theory of gases and statistical mechanics then derive the same laws from the motion of molecules. Phase transitions and the last module, on applications and the third law, use both points of view. Readers should start with temperature and heat."
+        ]
       },
       "relativity": {
         "title": "RELATIVITY",
         "subtitle": "Relativity is Einstein's theory of space, time and gravity: special relativity describes motion near the speed of light, and general relativity describes gravity as the curvature of spacetime.",
-        "description": "The branch starts with special relativity: why the speed of light is the same for every observer, and what follows for time, length, mass and energy. It then builds general relativity step by step, through the equivalence principle and curved spacetime, and applies it to black holes, gravitational waves and cosmology."
+        "description": "The branch starts with special relativity: why the speed of light is the same for every observer, and what follows for time, length, mass and energy. It then builds general relativity step by step, through the equivalence principle and curved spacetime, and applies it to black holes, gravitational waves and cosmology.",
+        "intro": [
+          "Relativity is the theory of space, time and gravity. Special relativity applies to observers moving at constant velocity, and its effects become large at speeds approaching the speed of light. General relativity extends it to accelerated motion and gravitation, and is needed for strong gravitational fields, precise satellite navigation and the structure of the universe on the largest scales.",
+          "Albert Einstein published special relativity in 1905, building on work by Hendrik Lorentz and Henri Poincaré, and in the same year derived the equivalence of mass and energy. Hermann Minkowski described the theory in 1908 as the geometry of a four-dimensional spacetime. Einstein completed general relativity in 1915. Its predictions were confirmed by the deflection of starlight observed during the solar eclipse of 1919, by the discovery of the expansion of the universe in the 1920s and by the first direct detection of gravitational waves in 2015.",
+          "The modules start with the foundations of special relativity and its consequences for time and length, continue with spacetime geometry and relativistic dynamics, and close the special theory with applications and paradoxes. The equivalence principle opens general relativity. The modules on curved spacetime and tensor calculus, and on Riemann curvature and Einstein's equations, supply the mathematics for the later modules on the Schwarzschild solution, black holes, gravitational waves and cosmology. Readers should start with the foundations module, since the general theory assumes the special one."
+        ]
       },
       "quantum": {
         "title": "QUANTUM MECHANICS",
         "subtitle": "Quantum mechanics is the theory of matter and light at the scale of atoms and below, where energy comes in discrete amounts and outcomes are given by probabilities.",
-        "description": "Quantum mechanics replaces definite trajectories with wave functions, whose evolution is set by the Schrödinger equation. It explains the structure of atoms, chemical bonds and the behaviour of electrons in solids. Technologies such as transistors, lasers and MRI scanners rely on it."
+        "description": "Quantum mechanics replaces definite trajectories with wave functions, whose evolution is set by the Schrödinger equation. It explains the structure of atoms, chemical bonds and the behaviour of electrons in solids. Technologies such as transistors, lasers and MRI scanners rely on it.",
+        "intro": [
+          "Quantum mechanics is the theory of matter and radiation at the scale of atoms and below. It describes a system by a wave function that gives the probabilities of measurement outcomes, and it explains atomic spectra, chemical bonding, the properties of solids and the operation of transistors and lasers.",
+          "Max Planck introduced the quantum of energy in 1900 to explain black-body radiation, and Albert Einstein applied the idea to light in 1905. Niels Bohr proposed a quantum model of the hydrogen atom in 1913. Werner Heisenberg's matrix mechanics (1925) and Erwin Schrödinger's wave equation (1926) gave the theory its modern form, and Paul Dirac combined it with special relativity in 1928.",
+          "This branch is in development. It will begin with the experiments that led to quantum theory, then introduce the wave function and the Schrödinger equation through simple systems such as a particle in a box, the harmonic oscillator and the hydrogen atom. Later modules will cover angular momentum and spin and lead into the atomic, nuclear and particle physics of the modern physics branch. Classical mechanics, in particular oscillations and waves, is the recommended preparation."
+        ]
       },
       "modern-physics": {
         "title": "MODERN PHYSICS",
         "subtitle": "Modern physics covers the fields developed since the early twentieth century, chiefly nuclear and particle physics, which build on quantum mechanics and relativity.",
-        "description": "The branch will cover the atomic nucleus, radioactivity, and the elementary particles and forces described by the Standard Model. It will also treat open questions, such as the nature of dark matter and how gravity can be reconciled with quantum theory."
+        "description": "The branch will cover the atomic nucleus, radioactivity, and the elementary particles and forces described by the Standard Model. It will also treat open questions, such as the nature of dark matter and how gravity can be reconciled with quantum theory.",
+        "intro": [
+          "Modern physics, as the term is used here, covers the fields that grew out of quantum mechanics and relativity in the twentieth century: atomic and nuclear physics, and particle physics. It describes the structure of the nucleus, radioactive decay, and the elementary particles and the forces between them.",
+          "Henri Becquerel discovered radioactivity in 1896, and Ernest Rutherford identified the atomic nucleus in 1911. James Chadwick discovered the neutron in 1932, and nuclear fission was identified by Otto Hahn, Fritz Strassmann, Lise Meitner and Otto Frisch in 1938–1939. The Standard Model of particle physics reached its present form in the 1970s; the last particle it predicted, the Higgs boson, was observed in 2012 at the European Organization for Nuclear Research (CERN).",
+          "This branch is in development. It will begin with the atom and the nucleus, continue with radioactivity and nuclear reactions, and then introduce the elementary particles and the Standard Model. It will close with open questions, such as the nature of dark matter and the relation between gravity and quantum theory. Quantum mechanics and special relativity are the recommended preparation."
+        ]
       }
     },
     "title": "Branches of physics"

@@ -205,7 +205,6 @@ export default async function BranchesPage({
                   key={branch.slug}
                   href={`/${branch.slug}`}
                   slug={branch.slug}
-                  eyebrow={branch.eyebrow}
                   chip={isLive ? undefined : tBranches("comingSoon")}
               footer={isLive ? tBranches("topicsCount", { count: branch.topics.length }) : undefined}
                   title={item?.title ?? branch.title}

@@ -29,20 +29,10 @@
   padding: 0.75rem 0.75rem 0.5rem;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-}
-
 /* The branch icon: cyan, magenta on a branch that is not live yet. It fills
    in while the card is hovered (`swap`, see .icon-swap in globals.css). */
 .icon {
+  flex-shrink: 0;
   color: var(--color-cyan);
 }
 .tonePlay .icon,
@@ -50,35 +40,25 @@
   color: var(--color-magenta);
 }
 
-/* The light theme's magenta in both themes: white text on it passes AA.
-   Kept as a literal because --color-magenta is too bright in dark. */
-.chip {
-  display: inline-block;
-  border-radius: 999px;
-  background: #b6219e;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  line-height: 1.3;
-  color: #fff;
-}
-
+/* The icon sits on the title's line, before the name. */
 .title {
-  margin-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   font-size: 1.25rem;
   line-height: 1.15;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--color-fg-0);
-  transition: color 240ms ease-out;
 }
 
-.card:hover .title,
-.card:focus-visible .title {
-  color: currentColor;
-}
-
+/* The subtitle is a full definition; the card shows its first lines only. */
 .copy {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
   margin-top: 0.6rem;
   max-width: 34ch;
   font-size: 0.875rem;
@@ -187,8 +167,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arrow,
-  .title {
+  .arrow {
     transition: none;
   }
 }

@@ -5,9 +5,10 @@ import { locales } from "@/i18n/config";
 import { BRANCHES, getBranch } from "@/lib/content/branches";
 import { makeBranchMetadata } from "@/lib/seo/topic-metadata";
 import { BranchHero } from "@/components/layout/branch-hero";
+import { BranchFigure } from "@/components/sections/branch-figures/branch-figure";
+import { isBranchFigureKind } from "@/components/sections/branch-figures/points";
 import { ModuleChips } from "@/components/layout/module-chips";
 import { TopicCard } from "@/components/layout/topic-card";
-import { EmailSignup } from "@/components/forms/email-signup";
 import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 import { PAGE_SHELL } from "@/lib/layout";
@@ -56,13 +57,33 @@ export default async function BranchPage({
   if (!branch) notFound();
 
   if (branch.status !== "live") {
+    const tBranches = await getTranslations("home.branches");
     return (
       <main className="pb-6 md:pb-10">
         <BranchHero branch={branch} />
+        {/* Empty state: the branch's dot figure, moving, over a short line. */}
         <section className={`${PAGE_SHELL} mt-2 md:mt-4`}>
           <div className={clsx(surface.shell, "p-2 md:p-4")}>
-            <div className={clsx(surface.card, "px-4 py-8 md:px-8 md:py-12")}>
-              <EmailSignup branchSlug={branch.slug} />
+            <div className={clsx(surface.card, "flex flex-col items-center px-4 py-10 text-center md:py-14")}>
+              {isBranchFigureKind(branch.slug) ? (
+                <div
+                  aria-hidden="true"
+                  className={clsx(surface.well, "relative size-44 overflow-hidden md:size-56")}
+                >
+                  <div className="absolute inset-3">
+                    <BranchFigure
+                      kind={branch.slug}
+                      className="h-full w-full text-[var(--color-magenta)]"
+                    />
+                  </div>
+                </div>
+              ) : null}
+              <h2 className="mt-6 text-section tracking-tight text-[var(--color-fg-0)]">
+                {tBranches("emptyTitle")}
+              </h2>
+              <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-[var(--color-fg-2)]">
+                {tBranches("emptyText")}
+              </p>
             </div>
           </div>
         </section>

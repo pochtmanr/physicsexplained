@@ -40,6 +40,12 @@
   border-color: color-mix(in srgb, var(--color-red) 45%, transparent);
 }
 
+/* An optional picture above the header, inset like a well in a shell. */
+.media {
+  flex-shrink: 0;
+  padding: 0.5rem 0.5rem 0;
+}
+
 .header {
   display: flex;
   align-items: flex-start;
