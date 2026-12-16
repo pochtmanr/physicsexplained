@@ -5,6 +5,7 @@
 // allowlist of config fields (runtime, dynamic, etc.). Test code resets
 // these deps via _resetCheckRouteDeps.
 import { diagnoseStep } from "@/lib/problems/diagnoser";
+import { usedToday } from "@/lib/problems/daily-quota";
 import { getProblem } from "@/lib/content/problems";
 import { getSsrClient, getServiceClient } from "@/lib/supabase-server";
 import { getProblemStringsForLocale } from "@/lib/problems/strings";
@@ -51,11 +52,11 @@ export function makeDefaultDeps(): CheckRouteDeps {
     getQuota: async (userId) => {
       const db = getServiceClient();
       const { data } = await db.from("user_billing")
-        .select("plan, problem_diagnoses_used_today")
+        .select("plan, problem_diagnoses_used_today, problem_usage_day")
         .eq("user_id", userId).maybeSingle();
       return {
         plan: data?.plan ?? "free",
-        diagnosesUsedToday: data?.problem_diagnoses_used_today ?? 0,
+        diagnosesUsedToday: usedToday(data?.problem_diagnoses_used_today, data?.problem_usage_day),
       };
     },
     bumpDiagnosesQuota: async (userId) => {
