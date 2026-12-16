@@ -66,13 +66,13 @@ export default async function CookiesPage({
                       {rows.map((row) => (
                         <tr key={row} className={ROW_BORDER}>
                           <td className={TD}>
-                            <code className="font-mono text-sm whitespace-nowrap text-[var(--color-cyan)]">
+                            <code className="font-code text-sm whitespace-nowrap text-[var(--color-cyan)]">
                               {tItems(`${row}.key`)}
                             </code>
                           </td>
                           <td className={TD}>{tItems(`${row}.purpose`)}</td>
                           <td className={TD}>
-                            <code className="font-mono text-sm text-[var(--color-fg-0)]">
+                            <code className="font-code text-sm text-[var(--color-fg-0)]">
                               {tItems(`${row}.values`)}
                             </code>
                           </td>

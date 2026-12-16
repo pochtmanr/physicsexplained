@@ -8,7 +8,10 @@
 
   /* Fonts (wired to next/font variables from layout.tsx) */
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  /* `font-mono` is the body font: labels, eyebrows, stat lines and readouts
+     no longer use a monospace face. Real code uses `font-code`. */
+  --font-mono: var(--font-sans);
+  --font-code: var(--font-code);
   --font-display: var(--font-display);
 
   /* Motion tokens (exposed for JS consumers) */
@@ -821,3 +824,19 @@ table tbody tr:last-child td {
     opacity: 1;
   }
 }
+
+/* Readouts set in `font-mono` keep digits of equal width now that it is the
+   body font. Code keeps the monospace face. */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-code), ui-monospace, monospace;
+  }
+}
+

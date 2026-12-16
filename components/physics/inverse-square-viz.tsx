@@ -59,7 +59,7 @@ export function InverseSquareViz() {
         const r = Math.hypot(tp.X(), tp.Y());
         const F = r > 0.1 ? 1 / (r * r) : 99;
         return `r = ${r.toFixed(2)}\nF = ${F.toFixed(2)}`;
-      }], { fontSize: 11, strokeColor: "#FF4FD8", fixed: true, cssClass: "font-mono whitespace-pre" });
+      }], { fontSize: 11, strokeColor: "#FF4FD8", fixed: true, cssClass: "font-code whitespace-pre" });
 
       boardRef.current = board;
     })();

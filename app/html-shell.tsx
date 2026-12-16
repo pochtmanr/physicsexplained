@@ -8,11 +8,12 @@ const inter = Inter({
   display: "swap",
 });
 
+// Code only (`<code>`, `<pre>`, `font-code`). Labels, eyebrows and readouts
+// that use `font-mono` are set in Inter: see --font-mono in globals.css.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-code",
   display: "swap",
-  // Labels and eyebrows only: nothing in the first screen waits on it.
   preload: false,
 });
 
