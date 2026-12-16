@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
-import { composeSnapshot, type RawBilling } from "@/lib/billing/snapshot";
+import { composeSnapshot, keepsBillingAtApple, type RawBilling } from "@/lib/billing/snapshot";
 import en from "@/messages/en/dashboard.json";
 import he from "@/messages/he/dashboard.json";
 
@@ -77,5 +77,56 @@ describe("billing page", () => {
   it("keeps plans and receipts away from an Apple subscription", () => {
     show(<BillingTab snapshot={billing({ ...paid, provider: "apple" })} orders={[]} />);
     expect(screen.queryByRole("heading", { name: en.billing.changePlan })).toBeNull();
+  });
+});
+
+// Deleting the account cannot cancel an App Store subscription: only the
+// subscriber can, in iOS Settings. The dialog has to say so before the delete,
+// because the action ends in a redirect (audit L6).
+describe("delete account: App Store subscription warning", () => {
+  const openDialog = (snapshot: ReturnType<typeof billing> | null, locale: "en" | "he" = "en") => {
+    show(<ProfileTab user={user} snapshot={snapshot} />, locale);
+    const m = locale === "en" ? en : he;
+    fireEvent.click(screen.getByRole("button", { name: m.account.deleteAccount }));
+  };
+
+  it.each([["en", en], ["he", he]] as const)("warns when Apple still bills the plan, in %s", (locale, m) => {
+    openDialog(billing({ ...paid, provider: "apple" }), locale);
+    expect(screen.getByText(m.account.deleteAccountPoints.applePlan)).toBeTruthy();
+    // The usual promise would be false here.
+    expect(screen.queryByText(m.account.deleteAccountPoints.plan)).toBeNull();
+  });
+
+  it("keeps the usual text for a web plan and for the free plan", () => {
+    openDialog(billing(paid));
+    expect(screen.getByText(en.account.deleteAccountPoints.plan)).toBeTruthy();
+    expect(screen.queryByText(en.account.deleteAccountPoints.applePlan)).toBeNull();
+    cleanup();
+    openDialog(billing());
+    expect(screen.queryByText(en.account.deleteAccountPoints.applePlan)).toBeNull();
+    cleanup();
+    openDialog(null);
+    expect(screen.queryByText(en.account.deleteAccountPoints.applePlan)).toBeNull();
+  });
+
+  it("does not warn once the Apple plan is cancelled or has lapsed to free", () => {
+    openDialog(billing({ ...paid, provider: "apple", status: "canceled" }));
+    expect(screen.queryByText(en.account.deleteAccountPoints.applePlan)).toBeNull();
+    cleanup();
+    openDialog(billing({ provider: "apple" }));
+    expect(screen.queryByText(en.account.deleteAccountPoints.applePlan)).toBeNull();
+  });
+});
+
+describe("keepsBillingAtApple", () => {
+  it("is true only for a paid Apple plan that will renew", () => {
+    expect(keepsBillingAtApple(billing({ ...paid, provider: "apple" }))).toBe(true);
+    // Billing retry: Apple is still trying to charge.
+    expect(keepsBillingAtApple(billing({ ...paid, provider: "apple", status: "past_due" }))).toBe(true);
+    expect(keepsBillingAtApple(billing({ ...paid, provider: "apple", status: "canceled" }))).toBe(false);
+    expect(keepsBillingAtApple(billing({ provider: "apple" }))).toBe(false);
+    expect(keepsBillingAtApple(billing(paid))).toBe(false);
+    expect(keepsBillingAtApple(billing({ ...paid, provider: "manual" }))).toBe(false);
+    expect(keepsBillingAtApple(null)).toBe(false);
   });
 });

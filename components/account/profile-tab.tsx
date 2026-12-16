@@ -8,7 +8,7 @@ import { deleteAllChats, deleteAccount } from "@/app/actions/account";
 import { DashSection } from "@/components/dashboard/dash-page";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import type { BillingSnapshot } from "@/lib/billing/snapshot";
+import { keepsBillingAtApple, type BillingSnapshot } from "@/lib/billing/snapshot";
 import surface from "@/components/sections/surface.module.css";
 import { DeleteConfirm } from "./delete-confirm";
 import { Notice } from "./notice";
@@ -146,7 +146,13 @@ export function ProfileTab({ user, snapshot }: Props) {
         onClose={() => setModal("none")}
         title={t("deleteAccount")}
         description={t("deleteAccountText")}
-        points={[t("deleteAccountPoints.plan"), t("deleteAccountPoints.data"), t("deleteAccountPoints.signIn")]}
+        points={[
+          // An App Store subscription outlives the account: say so here, since
+          // the delete ends in a redirect and nothing can be shown after it.
+          t(keepsBillingAtApple(snapshot) ? "deleteAccountPoints.applePlan" : "deleteAccountPoints.plan"),
+          t("deleteAccountPoints.data"),
+          t("deleteAccountPoints.signIn"),
+        ]}
         expected={user.email ?? ""}
         confirmLabel={t("deleteAccount")}
         action={(text) => deleteAccount(text)}

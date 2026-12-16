@@ -70,3 +70,14 @@ export function composeSnapshot(raw: RawBilling, now: Date = new Date()): Billin
     appleExpiresAt,
   };
 }
+
+/**
+ * True when Apple will charge for this plan again: a paid plan bought in the
+ * iOS app with auto-renew still on ("active"), or one in Apple's billing retry
+ * ("past_due"). Only the subscriber can stop that, in iOS Settings; nothing on
+ * our side cancels an App Store subscription, deleting the account included.
+ */
+export function keepsBillingAtApple(snapshot: BillingSnapshot | null): boolean {
+  if (!snapshot) return false;
+  return snapshot.provider === "apple" && snapshot.plan.id !== "free" && snapshot.status !== "canceled";
+}

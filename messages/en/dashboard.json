@@ -203,6 +203,7 @@
     "deleteAccountText": "This removes your account for good. This cannot be undone.",
     "deleteAccountPoints": {
       "plan": "Your subscription is cancelled and you are not charged again",
+      "applePlan": "Your App Store subscription is not cancelled: Apple keeps charging you until you cancel it on your iPhone or iPad, in Settings, under your name, in Subscriptions",
       "data": "Your chats, saved items and training progress are deleted",
       "signIn": "Your sign-in to Physics.explained is removed"
     },
