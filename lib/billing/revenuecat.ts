@@ -24,13 +24,27 @@ export type RCEventType =
   | "REFUND"
   | "BILLING_ISSUE";
 
-const ACTIVE_PERIOD_EVENTS: ReadonlySet<RCEventType> = new Set<RCEventType>([
+/** A newly paid period: the only events that reset the usage meter. */
+const NEW_PERIOD_EVENTS: ReadonlySet<RCEventType> = new Set<RCEventType>([
   "INITIAL_PURCHASE",
   "RENEWAL",
+  "TRIAL_STARTED",
+]);
+
+/**
+ * The subscription is active but no new period was paid for. The subscriber
+ * can trigger these at will (auto-renew off and on, a scheduled plan change),
+ * so they must never reset tokens_used.
+ */
+const SAME_PERIOD_EVENTS: ReadonlySet<RCEventType> = new Set<RCEventType>([
   "UNCANCELLATION",
   "PRODUCT_CHANGE",
   "SUBSCRIPTION_EXTENDED",
-  "TRIAL_STARTED",
+]);
+
+const ACTIVE_PERIOD_EVENTS: ReadonlySet<RCEventType> = new Set<RCEventType>([
+  ...NEW_PERIOD_EVENTS,
+  ...SAME_PERIOD_EVENTS,
 ]);
 
 const HANDLED_EVENTS: ReadonlySet<string> = new Set<RCEventType>([
@@ -52,6 +66,11 @@ export interface RCEvent {
   /** App Store entitlement expiry (ms epoch); null when RevenueCat omits it. */
   expirationAtMs: number | null;
   environment: "SANDBOX" | "PRODUCTION";
+  /**
+   * `cancel_reason` on a CANCELLATION. RevenueCat reports an App Store refund
+   * as a CANCELLATION with reason CUSTOMER_SUPPORT, not as its own event type.
+   */
+  cancelReason?: string | null;
 }
 
 /** The subset of user_billing columns the reducer may mutate. */
@@ -125,6 +144,7 @@ export function parseRevenueCatEvent(raw: unknown): RCEvent | null {
     entitlementIds,
     expirationAtMs: expirationAtMs !== null && Number.isFinite(expirationAtMs) ? expirationAtMs : null,
     environment,
+    cancelReason: typeof e.cancel_reason === "string" ? e.cancel_reason : null,
   };
 }
 
@@ -145,7 +165,24 @@ export function reconcileFromEvent(
   // App Store expiry. tokens_used resets — a fresh billing period.
   if (ACTIVE_PERIOD_EVENTS.has(event.type)) {
     const plan = entitlementToPlan(event.entitlementIds);
+    // An "active" event that names no entitlement we sell says nothing usable;
+    // writing it would put a paying subscriber on the free plan.
+    if (plan === "free") return {};
     const expiresIso = event.expirationAtMs !== null ? new Date(event.expirationAtMs).toISOString() : null;
+
+    if (SAME_PERIOD_EVENTS.has(event.type)) {
+      return {
+        provider: "apple",
+        plan,
+        status: "active",
+        tokens_allowance: allowanceFor(plan),
+        ...(expiresIso ? { cycle_end: expiresIso } : {}),
+        apple_expires_at: expiresIso,
+        canceled_at: null,
+        next_charge_at: null,
+      };
+    }
+
     return {
       provider: "apple",
       plan,
@@ -163,14 +200,19 @@ export function reconcileFromEvent(
 
   // Auto-renew turned off but still entitled until expiry: keep the plan and
   // the expiry window (web shows "Access until …"); just flag canceled.
-  if (event.type === "CANCELLATION") {
+  // Everything below takes access away or flags it. It applies only to a row
+  // Apple owns: a late or stray Apple event must not cancel or downgrade a
+  // plan the user has since bought on the web.
+  if (current.provider !== "apple") return {};
+
+  if (event.type === "CANCELLATION" && event.cancelReason !== "CUSTOMER_SUPPORT") {
     return {
       status: "canceled",
       canceled_at: nowIso,
     };
   }
 
-  // EXPIRATION / REFUND / BILLING_ISSUE (after grace) → access lost. A live
+  // EXPIRATION / REFUND / refunded CANCELLATION / BILLING_ISSUE → access lost. A live
   // billing issue is past_due (a dunning state); the rest are canceled. Provider
   // stays 'apple' so the web UI keeps the read-only "Managed via Apple" branch.
   const status = event.type === "BILLING_ISSUE" ? "past_due" : "canceled";

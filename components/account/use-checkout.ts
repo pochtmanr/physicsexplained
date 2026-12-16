@@ -28,8 +28,8 @@ export function useCheckout() {
           body: JSON.stringify({ plan }),
         });
         if (!res.ok) {
-          const { message } = await res.json().catch(() => ({ message: null }));
-          setError(typeof message === "string" ? message : t("checkoutFailed"));
+          const { error: code } = await res.json().catch(() => ({ error: null }));
+          setError(code === "MANAGED_BY_APPLE" ? t("apple") : t("checkoutFailed"));
           setBusy(null);
           return;
         }

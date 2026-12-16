@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { checkQuota, type BillingRow } from "@/lib/billing/quota";
+import { checkQuota, RENEWAL_GRACE_MS, type BillingRow } from "@/lib/billing/quota";
 
 const base: BillingRow = {
   plan: "free", status: "active",
@@ -39,6 +39,25 @@ describe("checkQuota", () => {
     expect(checkQuota({ ...base, plan: "pro", status: "canceled",
       tokens_allowance: 4_000_000, tokens_used: 100, cycle_end: new Date(Date.now() + 1000).toISOString() }))
       .toEqual({ ok: true });
+  });
+  it("blocks a canceled plan once cycle_end has passed, even with tokens left", () => {
+    expect(checkQuota({ ...base, plan: "pro", status: "canceled",
+      tokens_allowance: 4_000_000, tokens_used: 100, cycle_end: new Date(Date.now() - 1000).toISOString() }))
+      .toEqual({ ok: false, reason: "tokens_exhausted" });
+  });
+  it("ends the renewal bypass after the grace period: a lapsed active row is not unlimited", () => {
+    const row = {
+      ...base, plan: "pro" as const, status: "active" as const,
+      tokens_allowance: 4_000_000, tokens_used: 9_999_999,
+    };
+    const now = new Date("2026-12-16T00:00:00.000Z");
+    const lapsedBy = (ms: number) => new Date(now.getTime() - ms).toISOString();
+    expect(checkQuota({ ...row, cycle_end: lapsedBy(RENEWAL_GRACE_MS - 1000) }, now)).toEqual({ ok: true });
+    expect(checkQuota({ ...row, cycle_end: lapsedBy(RENEWAL_GRACE_MS + 1000) }, now))
+      .toEqual({ ok: false, reason: "past_due" });
+    // also with tokens left: the period was not paid for
+    expect(checkQuota({ ...row, tokens_used: 0, cycle_end: lapsedBy(30 * 24 * 3600 * 1000) }, now))
+      .toEqual({ ok: false, reason: "past_due" });
   });
   it("bypasses exhausted tokens for paid+active when cycle_end has passed (renewal in flight)", () => {
     // Renewal window: cron + webhook hasn't landed yet; user paid for next cycle.

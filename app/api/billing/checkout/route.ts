@@ -14,6 +14,15 @@ const Body = z.object({ plan: z.enum(["starter", "pro"]) });
 // within this window, return it instead of hitting Revolut again.
 const DEDUPE_WINDOW_MS = 10 * 60 * 1000;
 
+interface LiveCheck { provider: string; plan: string; status: string; cycle_end: string }
+
+/** An Apple-billed paid plan that still gives access: active, or canceled but not yet expired. */
+function isLiveApplePlan(row: LiveCheck, now: Date): boolean {
+  if (row.provider !== "apple" || row.plan === "free") return false;
+  if (row.status === "active") return true;
+  return row.status === "canceled" && new Date(row.cycle_end).getTime() > now.getTime();
+}
+
 export async function POST(req: Request) {
   const ssr = await getSsrClient();
   const { data: { user } } = await ssr.auth.getUser();
@@ -25,6 +34,17 @@ export async function POST(req: Request) {
 
   const plan = getPlan(body.plan as PlanId);
   const svc = getServiceClient();
+
+  // A plan bought in the iOS app is billed by Apple. Selling a second one here
+  // would double-charge, and Apple's next expiry event would wipe it.
+  const { data: billing } = await svc
+    .from("user_billing")
+    .select("provider,plan,status,cycle_end")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (billing && isLiveApplePlan(billing as LiveCheck, new Date())) {
+    return NextResponse.json({ error: "MANAGED_BY_APPLE" }, { status: 409 });
+  }
 
   // M3: look for an existing pending order for this user + plan within
   // the dedupe window. Concurrent clicks / double-submits should land on
@@ -67,10 +87,7 @@ export async function POST(req: Request) {
     });
   } catch (e) {
     console.error("[billing/checkout] Revolut createOrder failed:", e);
-    return NextResponse.json(
-      { error: "REVOLUT_ERR", message: (e as Error).message },
-      { status: 502 },
-    );
+    return NextResponse.json({ error: "REVOLUT_ERR" }, { status: 502 });
   }
 
   const { error } = await svc.from("billing_orders").insert({

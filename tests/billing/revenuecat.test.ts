@@ -88,6 +88,63 @@ describe("reconcileFromEvent", () => {
     expect(mut.status).toBe("active");
   });
 
+  // The subscriber can fire these at will (auto-renew off and on, a scheduled
+  // plan change), so they must not hand out a fresh allowance.
+  it.each(["UNCANCELLATION", "PRODUCT_CHANGE", "SUBSCRIPTION_EXTENDED"] as const)(
+    "%s keeps tokens_used and the cycle start",
+    (type) => {
+      const mut = reconcileFromEvent(
+        currentRow({ plan: "pro", provider: "apple", status: "canceled", tokens_allowance: allowanceFor("pro"), tokens_used: 2_300_000 }),
+        event(type),
+        NOW,
+      );
+      expect(mut).not.toHaveProperty("tokens_used");
+      expect(mut).not.toHaveProperty("free_questions_used");
+      expect(mut).not.toHaveProperty("cycle_start");
+      expect(mut).toMatchObject({ provider: "apple", plan: "pro", status: "active", canceled_at: null });
+      expect(mut.cycle_end).toBe(new Date(EXPIRY_MS).toISOString());
+    },
+  );
+
+  it("PRODUCT_CHANGE to a bigger plan raises the allowance without resetting usage", () => {
+    const mut = reconcileFromEvent(
+      currentRow({ plan: "starter", provider: "apple", tokens_allowance: allowanceFor("starter"), tokens_used: 900_000 }),
+      event("PRODUCT_CHANGE", { entitlementIds: ["pro"] }),
+      NOW,
+    );
+    expect(mut.tokens_allowance).toBe(allowanceFor("pro"));
+    expect(mut).not.toHaveProperty("tokens_used");
+  });
+
+  it("an active event with no known entitlement changes nothing", () => {
+    const row = currentRow({ plan: "pro", provider: "apple", tokens_allowance: allowanceFor("pro") });
+    expect(reconcileFromEvent(row, event("RENEWAL", { entitlementIds: [] }), NOW)).toEqual({});
+    expect(reconcileFromEvent(row, event("UNCANCELLATION", { entitlementIds: ["unknown"] }), NOW)).toEqual({});
+  });
+
+  // A plan since bought on the web belongs to Revolut; stray Apple events
+  // (a late expiry of the old App Store subscription) must leave it alone.
+  it.each(["CANCELLATION", "EXPIRATION", "REFUND", "BILLING_ISSUE"] as const)(
+    "%s does not touch a web-billed row",
+    (type) => {
+      const mut = reconcileFromEvent(
+        currentRow({ plan: "pro", provider: "revolut", tokens_allowance: allowanceFor("pro") }),
+        event(type),
+        NOW,
+      );
+      expect(mut).toEqual({});
+    },
+  );
+
+  it("a refunded CANCELLATION (cancel_reason CUSTOMER_SUPPORT) removes access at once", () => {
+    const mut = reconcileFromEvent(
+      currentRow({ plan: "pro", provider: "apple", cycle_end: "2026-08-21T00:00:00.000Z" }),
+      event("CANCELLATION", { cancelReason: "CUSTOMER_SUPPORT" }),
+      NOW,
+    );
+    expect(mut).toMatchObject({ plan: "free", status: "canceled", tokens_allowance: 0 });
+  });
+
   it("CANCELLATION keeps the plan + expiry, sets canceled_at", () => {
     const mut = reconcileFromEvent(
       currentRow({ plan: "pro", provider: "apple", cycle_end: "2026-08-21T00:00:00.000Z" }),
@@ -154,6 +211,13 @@ describe("parseRevenueCatEvent", () => {
     expect(parsed?.environment).toBe("SANDBOX");
     expect(parsed?.entitlementIds).toEqual(["starter"]);
     expect(parsed?.expirationAtMs).toBe(EXPIRY_MS);
+  });
+
+  it("reads cancel_reason", () => {
+    const ev = parseRevenueCatEvent({
+      event: { id: "e9", type: "CANCELLATION", app_user_id: UID, cancel_reason: "CUSTOMER_SUPPORT" },
+    });
+    expect(ev?.cancelReason).toBe("CUSTOMER_SUPPORT");
   });
 
   it("returns null for unhandled event types", () => {

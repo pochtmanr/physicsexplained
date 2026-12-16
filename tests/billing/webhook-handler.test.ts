@@ -46,16 +46,42 @@ describe("applyWebhookEvent", () => {
     expect(db.activatePlan).not.toHaveBeenCalled();
   });
 
-  it("on ORDER_FAILED for a paid user, marks past_due", async () => {
+  it("on a failed renewal order, marks past_due", async () => {
     const db = makeDb({
       getOrder: vi.fn().mockResolvedValue({ user_id: "u1", plan: "pro", state: "pending" }),
     });
     await applyWebhookEvent(
-      { type: "ORDER_FAILED", orderId: "ord_1", externalRef: "u", payload: {} },
+      { type: "ORDER_FAILED", orderId: "ord_1", externalRef: "renew:u1:2026-12-16", payload: {} },
       db,
     );
     expect(db.updateOrderState).toHaveBeenCalledWith("ord_1", "failed");
     expect(db.markPastDue).toHaveBeenCalledWith("u1");
+  });
+
+  // An abandoned or declined checkout must not lock the account: a paying
+  // user keeps the plan they have, a free user keeps the free tier.
+  it.each(["ORDER_FAILED", "ORDER_CANCELLED"] as const)(
+    "on %s for a first checkout, fails the order but leaves the account alone",
+    async (type) => {
+      const db = makeDb({
+        getOrder: vi.fn().mockResolvedValue({ user_id: "u1", plan: "pro", state: "pending" }),
+      });
+      await applyWebhookEvent({ type, orderId: "ord_1", externalRef: "user:u1:xyz", payload: {} }, db);
+      await applyWebhookEvent({ type, orderId: "ord_1", externalRef: "", payload: {} }, db);
+      expect(db.updateOrderState).toHaveBeenCalledWith("ord_1", "failed");
+      expect(db.markPastDue).not.toHaveBeenCalled();
+    },
+  );
+
+  // A database error while activating must surface (5xx, provider retries)
+  // and must leave the order pending so the retry is not skipped as done.
+  it("does not mark the order completed when activating the plan fails", async () => {
+    const db = makeDb({
+      getOrder: vi.fn().mockResolvedValue({ user_id: "u1", plan: "pro", state: "pending" }),
+      activatePlan: vi.fn().mockRejectedValue(new Error("db down")),
+    });
+    await expect(applyWebhookEvent(completedEvent, db)).rejects.toThrow("db down");
+    expect(db.updateOrderState).not.toHaveBeenCalled();
   });
 
   // C2: a replayed/out-of-order FAILED or CANCELLED event that arrives AFTER

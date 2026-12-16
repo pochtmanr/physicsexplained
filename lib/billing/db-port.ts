@@ -12,15 +12,20 @@ export function makeDbPort(db: SupabaseClient): DbPort {
       return (data as { user_id: string; plan: PlanId; state: string } | null) ?? null;
     },
     async updateOrderState(orderId, state) {
-      await db.from("billing_orders").update({ state }).eq("revolut_order_id", orderId);
+      const { error } = await db.from("billing_orders").update({ state }).eq("revolut_order_id", orderId);
+      if (error) throw new Error(`billing_orders update failed: ${error.message}`);
     },
     async activatePlan({ userId, plan, revolutCustomerId, revolutToken }) {
       const now = new Date();
       const cycleEnd = new Date(now);
       cycleEnd.setMonth(cycleEnd.getMonth() + 1);
-      await db.from("user_billing").update({
+      const { error } = await db.from("user_billing").update({
         plan,
         status: "active",
+        // A web payment makes this a Revolut-managed row, whatever it was
+        // before; otherwise the renewal cron (provider = 'revolut') skips it.
+        provider: "revolut",
+        apple_expires_at: null,
         tokens_allowance: allowanceFor(plan),
         tokens_used: 0,
         free_questions_used: 0,
@@ -31,9 +36,13 @@ export function makeDbPort(db: SupabaseClient): DbPort {
         ...(revolutCustomerId ? { revolut_customer_id: revolutCustomerId } : {}),
         ...(revolutToken ? { revolut_token: revolutToken } : {}),
       }).eq("user_id", userId);
+      if (error) throw new Error(`user_billing activate failed: ${error.message}`);
     },
     async markPastDue(userId) {
-      await db.from("user_billing").update({ status: "past_due" }).eq("user_id", userId);
+      // Only a paid, Revolut-managed row can be past due on a Revolut order.
+      const { error } = await db.from("user_billing").update({ status: "past_due" })
+        .eq("user_id", userId).eq("provider", "revolut").neq("plan", "free");
+      if (error) throw new Error(`user_billing past_due failed: ${error.message}`);
     },
   };
 }
@@ -80,6 +89,9 @@ export async function applyRevenueCatEvent(
   if (!claimed || claimed.length === 0) return "duplicate";
 
   const mutations = reconcileFromEvent(row as RawBilling & { provider: string }, event, now);
+  // Nothing to write (an event that does not apply to this row): keep the
+  // claim so the redelivery is a no-op too.
+  if (Object.keys(mutations).length === 0) return "applied";
   const { error: updErr } = await db.from("user_billing").update(mutations).eq("user_id", appUserId);
   if (updErr) {
     // Release the idempotency claim so RevenueCat's retry re-processes.

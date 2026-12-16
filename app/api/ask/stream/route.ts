@@ -104,6 +104,34 @@ export async function POST(req: Request) {
   // makes concurrent requests idempotent (only the first one matches). The
   // billing-renew cron also sweeps lapsed free rows daily; this covers the gap.
   const row = billingRow as BillingRow;
+  // A canceled paid plan ends at cycle_end. Move it to the free plan here, as
+  // the billing-renew sweep does, so access does not outlive the paid period
+  // when the sweep has not run. Web-billed rows only: Apple rows are moved by
+  // the RevenueCat webhook.
+  if (row.plan !== "free" && row.status === "canceled" && new Date(row.cycle_end).getTime() <= Date.now()) {
+    const cycleStart = new Date();
+    const cycleEnd = new Date(cycleStart);
+    cycleEnd.setMonth(cycleEnd.getMonth() + 1);
+    const { data: moved } = await db.from("user_billing")
+      .update({
+        plan: "free", status: "active", tokens_allowance: 0, tokens_used: 0,
+        free_questions_used: 0, revolut_token: null, next_charge_at: null,
+        cycle_start: cycleStart.toISOString(), cycle_end: cycleEnd.toISOString(),
+      })
+      .eq("user_id", user.id)
+      .eq("status", "canceled")
+      .eq("provider", "revolut")
+      .lte("cycle_end", cycleStart.toISOString())
+      .select("user_id");
+    if (moved && moved.length > 0) {
+      row.plan = "free";
+      row.status = "active";
+      row.tokens_allowance = 0;
+      row.tokens_used = 0;
+      row.free_questions_used = 0;
+      row.cycle_end = cycleEnd.toISOString();
+    }
+  }
   if (row.plan === "free" && new Date(row.cycle_end).getTime() <= Date.now()) {
     const cycleStart = new Date();
     const cycleEnd = new Date(cycleStart);

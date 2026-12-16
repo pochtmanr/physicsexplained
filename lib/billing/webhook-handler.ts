@@ -30,13 +30,17 @@ export async function applyWebhookEvent(event: WebhookEvent, db: DbPort): Promis
 
   if (event.type === "ORDER_COMPLETED") {
     if (order.state === "completed") return;
-    await db.updateOrderState(event.orderId, "completed");
+    // Plan first, order second. Both calls throw on a database error, so the
+    // caller answers 5xx and the provider retries. In this order a retry after
+    // a half-finished run re-activates (harmless); the other way round the
+    // order would read "completed" and the customer would never get the plan.
     await db.activatePlan({
       userId: order.user_id,
       plan: order.plan,
       revolutCustomerId: event.payload.customer_id,
       revolutToken: event.payload.payment_method_token,
     });
+    await db.updateOrderState(event.orderId, "completed");
     return;
   }
 
@@ -47,8 +51,16 @@ export async function applyWebhookEvent(event: WebhookEvent, db: DbPort): Promis
     if (order.state === "completed") return;
     if (order.state === "failed") return;
     await db.updateOrderState(event.orderId, "failed");
-    await db.markPastDue(order.user_id);
+    // Only a failed renewal puts the account past due. A first checkout that
+    // fails or is abandoned changes nothing: the user keeps whatever plan
+    // they had, including the free one.
+    if (isRenewalRef(event.externalRef)) await db.markPastDue(order.user_id);
   }
+}
+
+/** Renewal orders are created by billing-renew with a `renew:<user>:<date>` reference. */
+export function isRenewalRef(externalRef: string): boolean {
+  return externalRef.startsWith("renew:");
 }
 
 export function parseRevolutEvent(raw: unknown): WebhookEvent | null {
