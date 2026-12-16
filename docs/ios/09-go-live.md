@@ -36,7 +36,8 @@ Facts verified in the repo, not assumptions:
 | `PrivacyInfo.xcprivacy` | ❌ missing — blocks a clean archive |
 | `docs/ios/store/` | ❌ does not exist (review notes, checklist, privacy labels all unwritten) |
 | App icon | ✅ `appicon-1024.png` present |
-| Fastlane / CI / ExportOptions | ❌ none |
+| Fastlane (listing text + screenshots only; `ios/fastlane`) | ✅ added 2026-12 |
+| CI / ExportOptions | ❌ none |
 
 So: **the code is largely there; the configuration and the store paperwork are not.**
 

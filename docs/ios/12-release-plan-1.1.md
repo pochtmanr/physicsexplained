@@ -118,6 +118,16 @@ branch.**
 
 ---
 
+## 0.4 Progress (2026-12-16, branch `feat/you-dashboard` in the iOS repo)
+
+Done, uncommitted, awaiting the user's visual checks:
+
+- **P11-1 (slice):** `PXDesign/PXLayoutClass.swift` (`PXWidthClass`, `PXLayoutContext`, `.pxAdaptiveRoot()`, `.pxReadableContent()`), threshold tests (`Tests/PXDesignTests`), the source scan in `Tests/PXArchitectureTests/AdaptiveLayoutRulesTests.swift` (no idiom checks; `horizontalSizeClass` only in an allowlist whose package entries are named debt), Gallery `layout` probe. Live measurements of the Duo and iPad are still to be recorded in §1.3.
+- **P11-2 (shell state, partial):** `App/Shell/WindowState.swift` owns the tab and the Browse, Ask and Profile navigation. Browse is a `NavigationSplitView` at every width. Ask is a plain stack at a compact width (list at the root, transcript pushed, so there is always a back button) and a split view at a regular width; the conversation lives on `AskViewModel`, so a fold or split resize keeps it and loses only the scroll position. Not done: `TopicScreen`'s own regular-width layout fork (§0.3 item 3), `SceneCardFrame` full view (item 5), the playground store (item 4), multi-window.
+- **Shell:** four tabs at every width: Browse, Ask, Play, Profile (a tab bar, or four sidebar rows). Sidebar header shows the profile and plan usage; iPad sidebar customization is persisted.
+- **P11-7 Profile (was the dashboard):** the web-style dashboard of cards was replaced by one native grouped list, `App/You/ProfileView.swift`: cover and avatar header (editor writes the same `user_metadata` as the web), Continue reading (per device), Saved, Plan and Ask usage, account facts, About, Legal, Delete account, Sign out. Saved and Plan (`PlanView.swift`, no orders list, R7 kept) push from it. Dropped on purpose: stat tiles, the Ask promo card, recent chats and training progress on this screen.
+- **P11-8 Saved list:** `App/You/SavedView.swift` over `/api/saved`, one list at every width, kind filter in a toolbar menu, search, swipe or menu to remove. Saving non-topic items from their screens is **not** done yet.
+
 ## 1. Adaptive layout foundation
 
 ### 1.1 The model
@@ -195,7 +205,7 @@ size class. We do not control it.
 | **Figure full view** (1.1: controls only; 1.3 adds the guide) | Figure on top, controls below, scroll | Figure on top, controls below | Figure leading ~60 %, controls (later guide) trailing panel | Same, panel ≥ 360 | Figure leading, controls trailing |
 | **Ask** | List as root, transcript pushed | Transcript column capped at 720; list as root (system) | List + transcript split | List + transcript; sources two-up; composer capped at 760 | Composer stays visible; progress tree collapsed |
 | **Play** | Full-bleed canvas, bottom glass cluster | Full-bleed, cluster bottom-trailing | Same + orbital info panel trailing | Same | Cluster moves to a trailing column |
-| **Account / Dashboard** | Scroll: profile card, 3 stat tiles in a row, continue reading, saved preview, Ask card, account and billing rows | Same, saved preview in 2 columns | Two columns: profile + stats + account (leading), continue reading + saved + Ask (trailing) | Same, max content 1100 | as width |
+| **Profile** | Grouped list: cover header, continue reading, saved, plan, account, about, legal, delete, sign out | Same | Same (system list margins) | Same | as width |
 | **Paywall** | Full sheet, plans stacked | Form sheet (`.presentationSizing(.form)`), content max 560 | Form sheet, plans side by side | same | Plans side by side, scroll |
 | **Onboarding** | Paged, full screen | Illustration larger, text max 560 | Illustration and text side by side | same | Illustration leading, text trailing |
 | **Sign-in** | Full sheet | Form sheet, max 480 | same | same | Scrolls; buttons never clipped |
@@ -451,7 +461,7 @@ Deep links that exist today: `physicsexplained://tab/<browse|ask|play|account>`,
 `…://browse/branch/<slug>`, `…://browse/topic/<branch>/<slug>`,
 `…://play/<slug>`, `…://gallery/scene/<id>`, `…://gallery/section/<name>`.
 New in 1.1: `…://gallery/section/layout` (P11-1),
-`…://tab/account` showing the dashboard (P11-7), `…://account/saved` (P11-8).
+`…://tab/profile` showing Profile (P11-7), `…://profile/saved` (P11-8).
 
 **The resize drill** (used by P11-2 onward). On each device: open
 `physicsexplained://browse/topic/classical-mechanics/energy-and-work`, scroll to

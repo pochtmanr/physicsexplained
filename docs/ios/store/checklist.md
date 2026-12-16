@@ -76,8 +76,8 @@ Run each phase's acceptance list once on the RC (P8-4 task 5). Record pass/waive
 
 - [ ] `[USER]` App Store Connect record created (unique name; bundle id `com.physicsexplained.app`).
 - [ ] `[USER]` App Privacy labels entered (§3).
-- [ ] `[USER]` Description (incl. AI-generated sentence), keywords, support URL, "What's New".
-- [ ] `[USER]` Screenshots — iPhone 6.9" **and** iPad 13" (required; `TARGETED_DEVICE_FAMILY "1,2"`), from a Release build.
+- [ ] `[USER]` Description (incl. AI-generated sentence), keywords, support URL, "What's New" — kept in `ios/fastlane/metadata/` (en-US, ru); upload with `fastlane ios upload_metadata` (`ios/README.md` → App Store listing).
+- [ ] `[USER]` Screenshots — iPhone 6.9" **and** iPad 13" (required; `TARGETED_DEVICE_FAMILY "1,2"`), from a Release build — composed in `ios/fastlane/screenshot-studio/`, uploaded with `fastlane ios upload_screenshots`.
 - [ ] `[USER]` Apple **Distribution** certificate created; `project.yml` signing pinned (go-live §5.4).
 - [ ] `[USER]` **Archive → Validate → Upload** (`MARKETING_VERSION 1.0.1`, build increments each upload).
 - [ ] `[USER]` Demo account (verified working) + `review-notes.md` pasted → **Submit**.

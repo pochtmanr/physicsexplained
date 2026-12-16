@@ -99,7 +99,7 @@ RLS: public SELECT. **[LIVE] fixture:**
 
 ### 2.4 `problems` / `problem_strings` / `problem_topic_links` — source: `0010`
 
-Public-read. NOT in iOS MVP scope; schema available in the migration if needed later. Per-user tables (`problem_attempts`, `ask_*`, `user_billing`) are RLS-scoped to `auth.uid()` — a signed-in supabase-swift client can read its own rows (e.g. `user_billing` for showing plan status; columns used by the web: `plan, status, tokens_allowance, tokens_used, free_questions_used, cycle_end`).
+Public-read. Since 1.1 the dashboard reads `problems` for titles and order, selecting **only** `id, primary_topic_slug, difficulty` (`TrainAPI.problemColumns`, guarded by a test): `steps_json` and `inputs_json` hold the canonical answers and must never reach the app for a screen that shows titles. Titles are derived from the id (`ProblemCatalog.title`, a port of `deriveProblemTitle`). Per-user tables (`problem_attempts`, `ask_*`, `user_billing`) are RLS-scoped to `auth.uid()` — a signed-in supabase-swift client can read its own rows (e.g. `user_billing` for showing plan status; the app reads `plan, status, provider, free_questions_used, tokens_used, tokens_allowance, cycle_end, next_charge_at, apple_expires_at`, the last two for the "Renews / Ends {date}" note, `planNoteOf` on the web).
 
 ---
 
@@ -411,3 +411,7 @@ Single resolver (PXAPI `ImageURLResolver`), rule order:
 | Conversation message history | Supabase `ask_messages` direct | user session (RLS) |
 | Sources cards | `POST <web>/api/ask/glossary-batch` | none (IP-throttled) |
 | Plan/quota display | Supabase `user_billing` direct (read-own) | user session (RLS) |
+| Saved items, every kind (1.1) | `GET/POST/DELETE <web>/api/saved`, body `{key}` with `kind:id` keys (`lib/saved/keys.ts`, ported as `SavedKey`) | Bearer |
+| Training progress (1.1) | `GET <web>/api/train/progress` → `{solved: string[]}` | Bearer |
+| Problem list for the dashboard (1.1) | Supabase `problems`, columns `id,primary_topic_slug,difficulty` only | anon |
+| Profile picture and card background (1.1) | Supabase Auth `updateUser` → `user_metadata.profile_avatar` / `profile_cover` (ids validated against `lib/profile/appearance.ts`); images from `<site>/images/profile/{avatars,covers}/…` | user session |
