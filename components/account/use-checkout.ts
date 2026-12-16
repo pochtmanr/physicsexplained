@@ -4,7 +4,8 @@ import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { openRevolutCheckout } from "@/lib/billing/revolut-client";
 
-export type PaidPlan = "starter" | "pro";
+/** A plan a checkout can be started for: see SELLABLE_PLANS. */
+export type PaidPlan = "starter";
 
 /**
  * Starts a checkout for a paid plan: creates the order, opens the payment

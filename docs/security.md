@@ -47,7 +47,7 @@ Check a claim against the live database before relying on it; migrations are app
 ## Abuse and cost controls
 
 - **Per-IP rate limits** (`lib/rate-limit.ts`, table and function from migrations `0011` and `0016`) on the tutor, problems, OCR, MCP and the public forms. IP addresses are stored only as peppered hashes (`IP_PEPPER`). The limiter **allows the request if the database call fails**, so a missing table means no limit.
-- **Tutor quota**: free accounts get 3 questions a month; paid plans get a token allowance per cycle (`lib/billing/quota.ts`). One stream per user at a time (`lib/ask/stream-lock.ts`; the lock is in-process, so pm2 must run a single instance).
+- **Tutor quota**: free accounts get 3 questions a month; paid plans get an allowance per cycle, metered by the real cost of each answer (`lib/billing/quota.ts`, `lib/ask/pricing.ts`). One stream per user at a time (`lib/ask/stream-lock.ts`; the lock is in-process, so pm2 must run a single instance).
 - **Turnstile** on the contact and sign-up forms (`lib/turnstile.ts`).
 
 ## Payments

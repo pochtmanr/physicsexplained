@@ -19,12 +19,11 @@ export function UsageMeter({ snapshot }: { snapshot: BillingSnapshot }) {
   const format = useFormatter();
   const percent = Math.max(0, Math.min(100, snapshot.percentUsed));
   const fill = tone(snapshot.percentUsed);
-  const tokens = (n: number) => format.number(n, { notation: "compact", maximumFractionDigits: 1 });
   const free = snapshot.plan.id === "free";
 
   const main = free
     ? t("questions", { used: snapshot.freeQuestionsUsed, total: snapshot.plan.freeQuestions })
-    : t("tokens", { used: tokens(snapshot.tokensUsed), total: tokens(snapshot.tokensAllowance) });
+    : t("allowance");
   const resets = t("resets", { days: daysUntil(snapshot.cycleEnd) });
 
   return (
@@ -55,8 +54,7 @@ export function UsageMeter({ snapshot }: { snapshot: BillingSnapshot }) {
           }}
         />
       </div>
-      <div className="flex flex-wrap justify-between gap-x-3 ui-eyebrow text-[11px] text-[var(--color-fg-3)]">
-        {free ? null : <span>{t("left", { count: snapshot.questionsRemaining })}</span>}
+      <div className="flex flex-wrap justify-end gap-x-3 ui-eyebrow text-[11px] text-[var(--color-fg-3)]">
         <span>{resets}</span>
       </div>
     </div>

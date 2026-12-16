@@ -1,22 +1,14 @@
-// Relative to Claude Sonnet 4.6 ($3 / $15 per million tokens) = 1.0.
-export const MODEL_MULTIPLIERS: Record<string, number> = {
-  "claude-opus-5-5": 1.3, // $4 / $20
-  "claude-sonnet-4-6": 1.0,
-  "claude-haiku-4-5": 0.3,
-  "claude-opus-4-7": 5.0,
-  "gpt-5": 1.2,
-  "gpt-5-mini": 0.3,
-};
+// What one answer takes from a paid plan's monthly allowance.
+//
+// `user_billing.tokens_allowance` and `tokens_used` are cost units now, not
+// tokens: 1 unit = 2 micro-dollars of real AI cost (see lib/ask/cost.ts). The
+// column names are kept. With this scale the allowances already stored need no
+// migration: starter's 750,000 units are $1.50 a month, and the legacy pro
+// plan's 2,300,000 units are $4.60.
+export const MICROS_PER_UNIT = 2;
 
-export function multiplierFor(modelId: string): number {
-  return MODEL_MULTIPLIERS[modelId] ?? 1.0;
-}
-
-export function weightedTokens(
-  modelId: string,
-  inputTokens: number,
-  outputTokens: number,
-): number {
-  const m = multiplierFor(modelId);
-  return Math.round((inputTokens + outputTokens) * m);
+/** Cost units to charge for a cost in micro-dollars, rounded up. */
+export function chargeUnits(costMicros: number): number {
+  if (!Number.isFinite(costMicros) || costMicros <= 0) return 0;
+  return Math.ceil(costMicros / MICROS_PER_UNIT);
 }

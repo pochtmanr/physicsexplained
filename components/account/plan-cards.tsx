@@ -2,12 +2,13 @@
 import clsx from "clsx";
 import { Check } from "@/components/ui/icons";
 import { useFormatter, useTranslations } from "next-intl";
-import { estimateQuestions, PLANS, type PlanId } from "@/lib/billing/plans";
+import { isSellable, PLANS, SELLABLE_PLANS, type PlanId } from "@/lib/billing/plans";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import surface from "@/components/sections/surface.module.css";
 import type { PaidPlan } from "./use-checkout";
 
+/** Smallest to largest, the plan that is no longer sold included. */
 const ORDER: readonly PlanId[] = ["free", "starter", "pro"];
 
 interface Props {
@@ -18,18 +19,28 @@ interface Props {
 }
 
 /**
- * The plans side by side. One card is the reader's own; the next one up is
- * recommended and carries the only filled button.
+ * The plans side by side: Free and the plans on sale. One card is the
+ * reader's own; the next one up, if it is on sale, is recommended and carries
+ * the only filled button. A plan that is no longer sold is shown only to the
+ * reader who has it.
  */
 export function PlanCards({ currentPlan, onSelect, busy, hideFree }: Props) {
   const t = useTranslations("dashboard.plans");
   const format = useFormatter();
   const rank = ORDER.indexOf(currentPlan);
-  const recommended = ORDER[rank + 1];
-  const entries = ORDER.filter((id) => !(hideFree && id === "free")).map((id) => PLANS[id]);
+  const recommended = SELLABLE_PLANS.find((id) => ORDER.indexOf(id) > rank);
+  const entries = ORDER.filter(
+    (id) => !(hideFree && id === "free") && (id === "free" || isSellable(id) || id === currentPlan),
+  ).map((id) => PLANS[id]);
 
   return (
-    <ul className={clsx("grid gap-2", entries.length === 2 ? "sm:grid-cols-2" : "md:grid-cols-3")}>
+    <ul
+      className={clsx(
+        "grid gap-2",
+        entries.length === 2 && "sm:grid-cols-2",
+        entries.length > 2 && "md:grid-cols-3",
+      )}
+    >
       {entries.map((p) => {
         const isCurrent = p.id === currentPlan;
         const isRecommended = p.id === recommended;
@@ -37,13 +48,9 @@ export function PlanCards({ currentPlan, onSelect, busy, hideFree }: Props) {
         const features =
           p.id === "free"
             ? [t("questions", { count: p.freeQuestions }), t("figures")]
-            : [
-                t("tokens", {
-                  tokens: format.number(p.tokensAllowance, { notation: "compact", maximumFractionDigits: 1 }),
-                }),
-                t("estimate", { count: estimateQuestions(p.tokensAllowance) }),
-                t("figures"),
-              ];
+            : isSellable(p.id)
+              ? [t("allowance"), t("figures")]
+              : [t("allowanceLarger"), t("figures"), t("notOffered")];
         return (
           <li
             key={p.id}
@@ -83,7 +90,10 @@ export function PlanCards({ currentPlan, onSelect, busy, hideFree }: Props) {
                 </li>
               ))}
             </ul>
-            {p.id !== "free" && !isCurrent ? (
+            {/* A subscriber on a plan that is no longer sold gets no one-click
+                switch: it would replace the larger plan at once and it could
+                not be bought back. */}
+            {p.id !== "free" && !isCurrent && (currentPlan === "free" || isSellable(currentPlan)) ? (
               <Button
                 variant={isRecommended ? "primary" : isUpgrade ? "secondary" : "ghost"}
                 size="hero"

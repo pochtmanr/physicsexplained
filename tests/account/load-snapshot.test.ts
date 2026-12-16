@@ -38,6 +38,7 @@ describe("composeSnapshot", () => {
     });
     expect(out.tokensRemaining).toBe(750_000);
     expect(out.percentUsed).toBe(50);
-    expect(out.questionsRemaining).toBe(Math.round(750_000 / 2000));
+    // No per-question estimate on a paid plan.
+    expect(out.questionsRemaining).toBeNull();
   });
 });

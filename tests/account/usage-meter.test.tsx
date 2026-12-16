@@ -26,16 +26,19 @@ describe("UsageMeter", () => {
     expect(screen.getByText(/2 \/ 3 questions used/i)).toBeInTheDocument();
   });
 
-  it("renders paid plan with tokens and the questions left", () => {
+  it("renders a paid plan as a share of the allowance, with no raw counts", () => {
     renderMeter({
       plan: { id: "pro", label: "Pro", priceCents: 3500, currency: "USD", tokensAllowance: 4_000_000, freeQuestions: 0, blurb: "" },
       status: "active", provider: "revolut",
       tokensUsed: 1_000_000, tokensAllowance: 4_000_000, tokensRemaining: 3_000_000,
-      freeQuestionsUsed: 0, questionsRemaining: 1500,
+      freeQuestionsUsed: 0, questionsRemaining: null,
       percentUsed: 25,
       cycleEnd: "2026-05-23T00:00:00Z", nextChargeAt: "2026-05-23T00:00:00Z", canceledAt: null, appleExpiresAt: null,
     });
-    expect(screen.getByText(/1M \/ 4M tokens/i)).toBeInTheDocument();
-    expect(screen.getByText(/About 1,500 questions left/i)).toBeInTheDocument();
+    expect(screen.getByText("Monthly allowance used")).toBeInTheDocument();
+    expect(screen.getByText("25%")).toBeInTheDocument();
+    expect(screen.queryByText(/token/i)).toBeNull();
+    expect(screen.queryByText(/questions left/i)).toBeNull();
+    expect(screen.queryByText(/1M|4M/)).toBeNull();
   });
 });

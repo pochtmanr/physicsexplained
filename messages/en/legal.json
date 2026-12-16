@@ -241,7 +241,7 @@
     "plans": {
       "title": "Paid plans and billing",
       "items": {
-        "price": "Starter and Pro are monthly subscriptions priced in US dollars. The price and monthly allowance are shown before you pay.",
+        "price": "Pro is a monthly subscription priced in US dollars; the price is shown before you pay. It includes a monthly allowance for Physics.Ask. Longer and harder answers use more of the allowance than short ones, and it starts again at each renewal. A larger plan sold earlier is no longer offered; people already subscribed to it keep it.",
         "renewal": "A subscription renews each month until you cancel. You can cancel at any time in your space; you keep the plan until the end of the period you paid for and are not charged again.",
         "apple": "Plans bought in the iOS app are billed by Apple and follow Apple's terms. Manage or cancel them in your Apple account settings.",
         "changes": "If we change a price, we will tell you before your next renewal at the new price.",

@@ -261,6 +261,7 @@ function mergeUsage(a: UsageRow, b: UsageRow): UsageRow {
     inputTokens: a.inputTokens + b.inputTokens,
     outputTokens: a.outputTokens + b.outputTokens,
     cachedTokens: a.cachedTokens + b.cachedTokens,
+    cacheWriteTokens: (a.cacheWriteTokens ?? 0) + (b.cacheWriteTokens ?? 0),
     costMicros: 0,
   };
 }

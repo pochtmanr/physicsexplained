@@ -229,17 +229,19 @@
     "accessUntil": "Access until {date}",
     "freeResets": "Your free questions reset on {date}",
     "upgradeTo": "Upgrade to {plan}",
-    "topPlan": "You are on the largest plan.",
+    "subscribeTo": "Subscribe to {plan}",
     "opening": "Opening checkout…",
     "pastDue": {
       "title": "Your last payment did not go through",
       "text": "Pay again to keep your {plan} plan. Until then, Ask is paused.",
+      "textLegacy": "The {plan} plan is no longer offered, so it cannot be paid for again. Subscribe to {next} to use Ask.",
       "action": "Pay now"
     },
     "canceled": {
       "title": "Your plan is cancelled",
       "done": "Subscription cancelled",
       "text": "You keep {plan} until {date}, and you are not charged again.",
+      "textLegacy": "You keep {plan} until {date}, and you are not charged again. That plan is no longer offered; you can subscribe to {next} instead.",
       "action": "Resubscribe"
     },
     "appleTitle": "Subscribed through Apple",
@@ -314,8 +316,7 @@
   },
   "usage": {
     "questions": "{used} / {total} questions used",
-    "tokens": "{used} / {total} tokens",
-    "left": "About {count, number} questions left",
+    "allowance": "Monthly allowance used",
     "resets": "{days, plural, =0 {Resets today} one {Resets in # day} other {Resets in # days}}"
   },
   "plans": {
@@ -323,8 +324,9 @@
     "recommended": "Recommended",
     "perMonth": "per month",
     "questions": "{count} questions a month",
-    "tokens": "{tokens} tokens a month",
-    "estimate": "About {count, number} medium questions",
+    "allowance": "A monthly allowance for long, worked answers",
+    "allowanceLarger": "A larger monthly allowance",
+    "notOffered": "No longer offered",
     "figures": "Answers with figures from the site",
     "upgradeTo": "Upgrade to {plan}",
     "switchTo": "Switch to {plan}",
@@ -353,11 +355,11 @@
   "upgrade": {
     "free_quota_exhausted": {
       "title": "You have used your {count} free questions this month",
-      "text": "Pick a plan to keep going."
+      "text": "Upgrade to {plan} to keep going."
     },
     "tokens_exhausted": {
       "title": "You have used your monthly allowance",
-      "text": "Pick a plan to keep going."
+      "text": "It starts again when your plan renews. The date is on the billing page."
     },
     "past_due": {
       "title": "Your last payment did not go through",

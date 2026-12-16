@@ -36,7 +36,7 @@ Outside the locale tree: `app/auth/callback` (OAuth code exchange), `app/md/[...
 
 | Route | Caller | Purpose |
 |---|---|---|
-| `ask/stream` | user | Tutor answer as a server-sent event stream; checks quota, meters tokens |
+| `ask/stream` | user | Tutor answer as a server-sent event stream; checks quota, meters cost |
 | `ask/conversations`, `ask/conversations/[id]` | user | List, rename, star, delete conversations |
 | `ask/glossary-batch` | public | Term cards for hover previews |
 | `problems/[id]/check` | user | Check a problem step and diagnose a wrong answer |

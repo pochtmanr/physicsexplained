@@ -1,23 +1,30 @@
 import { describe, it, expect } from "vitest";
-import { MODEL_MULTIPLIERS, weightedTokens } from "@/lib/ask/pricing";
+import { MICROS_PER_UNIT, chargeUnits } from "@/lib/ask/pricing";
+import { PLANS } from "@/lib/billing/plans";
 
-describe("pricing multipliers", () => {
-  it("assigns correct multiplier per model", () => {
-    expect(MODEL_MULTIPLIERS["claude-opus-5-5"]).toBe(1.3);
-    expect(MODEL_MULTIPLIERS["claude-sonnet-4-6"]).toBe(1.0);
-    expect(MODEL_MULTIPLIERS["claude-haiku-4-5"]).toBe(0.3);
-    expect(MODEL_MULTIPLIERS["claude-opus-4-7"]).toBe(5.0);
-    expect(MODEL_MULTIPLIERS["gpt-5"]).toBe(1.2);
-    expect(MODEL_MULTIPLIERS["gpt-5-mini"]).toBe(0.3);
+describe("chargeUnits", () => {
+  it("charges one unit per two micro-dollars", () => {
+    expect(MICROS_PER_UNIT).toBe(2);
+    expect(chargeUnits(2)).toBe(1);
+    expect(chargeUnits(1000)).toBe(500);
   });
 
-  it("computes weighted tokens with rounding", () => {
-    expect(weightedTokens("claude-sonnet-4-6", 1000, 500)).toBe(1500);
-    expect(weightedTokens("claude-opus-4-7", 1000, 500)).toBe(7500);
-    expect(weightedTokens("gpt-5", 1000, 500)).toBe(1800);
+  it("rounds up, so a cost is never charged as nothing", () => {
+    expect(chargeUnits(1)).toBe(1);
+    expect(chargeUnits(3)).toBe(2);
+    expect(chargeUnits(0.4)).toBe(1);
   });
 
-  it("falls back to 1.0 for unknown model", () => {
-    expect(weightedTokens("future-model-9" as never, 1000, 500)).toBe(1500);
+  it("charges nothing for zero, negative or non-finite cost", () => {
+    expect(chargeUnits(0)).toBe(0);
+    expect(chargeUnits(-5)).toBe(0);
+    expect(chargeUnits(Number.NaN)).toBe(0);
+    expect(chargeUnits(Number.POSITIVE_INFINITY)).toBe(0);
+  });
+
+  it("makes the stored allowances worth $1.50 and $4.60", () => {
+    expect(chargeUnits(1_500_000)).toBe(750_000);
+    expect(chargeUnits(1_500_000)).toBe(PLANS.starter.tokensAllowance);
+    expect(chargeUnits(4_600_000)).toBe(PLANS.pro.tokensAllowance);
   });
 });

@@ -1,4 +1,4 @@
-import { PLANS, type PlanId, estimateQuestions } from "./plans";
+import { PLANS, type PlanId } from "./plans";
 
 export type BillingProvider = "revolut" | "apple" | "manual";
 
@@ -6,11 +6,17 @@ export interface BillingSnapshot {
   plan: typeof PLANS[PlanId];
   status: "active" | "past_due" | "canceled";
   provider: BillingProvider;
+  // The three token* fields are cost units (lib/ask/pricing.ts), not tokens.
+  // Show them only as a share of the allowance, never as raw numbers.
   tokensUsed: number;
   tokensAllowance: number;
   tokensRemaining: number;
   freeQuestionsUsed: number;
-  questionsRemaining: number;
+  /**
+   * Free plan: questions left this month. Paid plans: null, because what a
+   * question costs has not been measured and no estimate may be shown.
+   */
+  questionsRemaining: number | null;
   percentUsed: number;
   cycleEnd: string;
   nextChargeAt: string | null;
@@ -62,7 +68,7 @@ export function composeSnapshot(raw: RawBilling, now: Date = new Date()): Billin
     tokensAllowance: raw.tokens_allowance,
     tokensRemaining: remaining,
     freeQuestionsUsed: 0,
-    questionsRemaining: estimateQuestions(remaining),
+    questionsRemaining: null,
     percentUsed: Math.round((raw.tokens_used / raw.tokens_allowance) * 100),
     cycleEnd: raw.cycle_end,
     nextChargeAt: raw.next_charge_at,

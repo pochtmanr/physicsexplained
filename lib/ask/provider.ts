@@ -137,7 +137,9 @@ class AnthropicProvider implements LLMProvider {
     if (final.stop_reason === "max_tokens") {
       yield { kind: "flag", reason: "anthropic-max-tokens-exhausted" };
     }
-    const u = final.usage as Anthropic.Messages.Usage & { cache_read_input_tokens?: number };
+    // input_tokens is uncached input only; cache reads and cache writes are
+    // reported beside it, not inside it, and each has its own price.
+    const u = final.usage;
     yield {
       kind: "usage",
       usage: {
@@ -145,6 +147,7 @@ class AnthropicProvider implements LLMProvider {
         inputTokens: u.input_tokens ?? 0,
         outputTokens: u.output_tokens ?? 0,
         cachedTokens: u.cache_read_input_tokens ?? 0,
+        cacheWriteTokens: u.cache_creation_input_tokens ?? 0,
         costMicros: 0,
       },
     };

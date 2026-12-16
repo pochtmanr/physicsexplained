@@ -9,7 +9,9 @@ import { createOrder } from "@/lib/billing/revolut";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const Body = z.object({ plan: z.enum(["starter", "pro"]) });
+// Only the plan on sale can be bought. The former `pro` plan keeps working for
+// those who have it, but no new order is opened for it.
+const Body = z.object({ plan: z.literal("starter") });
 
 // M3: dedupe window — if the same user already has a pending order created
 // within this window, return it instead of hitting Revolut again.
@@ -32,7 +34,7 @@ export async function POST(req: Request) {
 
   let body: z.infer<typeof Body>;
   try { body = Body.parse(await req.json()); }
-  catch (e) { return NextResponse.json({ error: "BAD_REQUEST", message: (e as Error).message }, { status: 400 }); }
+  catch { return NextResponse.json({ error: "BAD_REQUEST" }, { status: 400 }); }
 
   const plan = getPlan(body.plan as PlanId);
   const svc = getServiceClient();
@@ -101,7 +103,10 @@ export async function POST(req: Request) {
     currency: "USD",
     state: "pending",
   });
-  if (error) return NextResponse.json({ error: "DB_ERR", message: error.message }, { status: 500 });
+  if (error) {
+    console.error("[billing/checkout] order insert failed:", error.message);
+    return NextResponse.json({ error: "DB_ERR" }, { status: 500 });
+  }
 
   return NextResponse.json({
     publicId: order.publicId,

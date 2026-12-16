@@ -14,7 +14,7 @@ A visual-first physics site, live at [physics.it.com](https://physics.it.com). E
 | Ask | AI tutor with streaming answers, plots and scene embeds | `app/[locale]/(app)/ask/`, `lib/ask/` |
 | Train | Step-by-step problems with answer checking and photo upload | `app/[locale]/train/`, `lib/problems/` |
 | Teaching exports | Handouts and presentation mode for teachers | `app/[locale]/teach/`, `handout/`, `present/` |
-| Accounts and billing | Google sign-in, free tier, Starter and Pro plans (Revolut on the web, Apple through RevenueCat in the app) | `lib/billing/`, `app/api/billing/` |
+| Accounts and billing | Google sign-in, free tier, one paid plan shown as Pro (plan id `starter`; the former `pro` id is kept for existing subscribers) (Revolut on the web, Apple through RevenueCat in the app) | `lib/billing/`, `app/api/billing/` |
 | MCP endpoint | Read-only access to published content for AI clients | `app/api/mcp/`, `lib/mcp/` |
 | iOS app | Separate repository checked out at `ios/` and ignored here | `docs/ios/` |
 

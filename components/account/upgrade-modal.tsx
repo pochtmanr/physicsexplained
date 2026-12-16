@@ -22,14 +22,18 @@ export function UpgradeModal({ open, onClose, reason, currentPlan }: Props) {
   const t = useTranslations("dashboard.upgrade");
   const checkout = useCheckout();
   if (!open) return null;
+  // Only a free reader has a plan to move up to. A paid reader who has used
+  // the month's allowance waits for the renewal.
+  const canUpgrade = currentPlan === "free";
+  const toBilling = reason === "past_due" || !canUpgrade;
 
   return (
     <Dialog
       open={open}
       onClose={onClose}
       title={t(`${reason}.title`, { count: PLANS.free.freeQuestions })}
-      description={t(`${reason}.text`)}
-      size="lg"
+      description={t(`${reason}.text`, { plan: PLANS.starter.label })}
+      size={canUpgrade ? "lg" : "md"}
       tone={reason === "past_due" ? "danger" : "default"}
       footer={
         <>
@@ -37,7 +41,7 @@ export function UpgradeModal({ open, onClose, reason, currentPlan }: Props) {
             {t("notNow")}
           </Button>
           {/* A plan in arrears is paid for from the billing page, not swapped here. */}
-          {reason === "past_due" ? (
+          {toBilling ? (
             <Link
               href="/dashboard/billing"
               className={buttonVariants({ variant: "primary", size: "hero", className: "nav-link" })}
@@ -48,12 +52,14 @@ export function UpgradeModal({ open, onClose, reason, currentPlan }: Props) {
         </>
       }
     >
-      <div className="space-y-3">
-        <div className={clsx(surface.tray, "p-2 md:p-3")}>
-          <PlanCards currentPlan={currentPlan} onSelect={checkout.start} busy={checkout.busy} hideFree />
+      {canUpgrade ? (
+        <div className="space-y-3">
+          <div className={clsx(surface.tray, "p-2 md:p-3")}>
+            <PlanCards currentPlan={currentPlan} onSelect={checkout.start} busy={checkout.busy} hideFree />
+          </div>
+          {checkout.error ? <Notice tone="red">{checkout.error}</Notice> : null}
         </div>
-        {checkout.error ? <Notice tone="red">{checkout.error}</Notice> : null}
-      </div>
+      ) : null}
     </Dialog>
   );
 }

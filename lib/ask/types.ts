@@ -14,6 +14,11 @@ export interface UsageRow {
   inputTokens: number;
   outputTokens: number;
   cachedTokens: number;
+  /**
+   * Tokens written to the prompt cache (Anthropic
+   * `cache_creation_input_tokens`). Priced, but not stored in its own column.
+   */
+  cacheWriteTokens?: number;
   costMicros: number;
 }
 

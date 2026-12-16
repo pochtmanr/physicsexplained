@@ -13,7 +13,7 @@ import { Notice } from "./notice";
 import { UsageMeter } from "./usage-meter";
 import type { Checkout, PaidPlan } from "./use-checkout";
 import type { BillingSnapshot } from "@/lib/billing/snapshot";
-import { PLANS, type PlanId } from "@/lib/billing/plans";
+import { isSellable, PLANS, type PlanId } from "@/lib/billing/plans";
 
 interface Props {
   snapshot: BillingSnapshot;
@@ -22,7 +22,10 @@ interface Props {
   more?: ReactNode;
 }
 
-const NEXT_UP: Record<PlanId, PaidPlan | null> = { free: "starter", starter: "pro", pro: null };
+// One paid plan is on sale, so only a free reader has somewhere to go.
+const NEXT_UP: Record<PlanId, PaidPlan | null> = { free: "starter", starter: null, pro: null };
+/** What a lapsed reader pays for again: always the plan on sale. */
+const REBUY: PaidPlan = "starter";
 
 /**
  * The plan the reader is on: what needs attention, what they have used, and
@@ -46,6 +49,10 @@ export function Subscription({ snapshot, checkout, more }: Props) {
   // A plan granted by us (provider 'manual') has an end date and nothing to cancel.
   const isGranted = snapshot.provider === "manual";
   const nextUp = NEXT_UP[plan.id];
+  // A plan that is no longer sold cannot be paid for again; its reader is
+  // offered the plan on sale instead, and told so.
+  const legacy = paid && !isSellable(plan.id);
+  const rebuyLabel = PLANS[REBUY].label;
   const canChange = !isApple && status === "active";
   const price =
     plan.priceCents === 0
@@ -96,13 +103,19 @@ export function Subscription({ snapshot, checkout, more }: Props) {
               variant="primary"
               size="hero"
               disabled={checkout.busy != null}
-              onClick={() => checkout.start(plan.id as PaidPlan)}
+              onClick={() => checkout.start(REBUY)}
             >
-              {checkout.busy === plan.id ? t("opening") : t("pastDue.action")}
+              {checkout.busy === REBUY
+                ? t("opening")
+                : legacy
+                  ? t("subscribeTo", { plan: rebuyLabel })
+                  : t("pastDue.action")}
             </Button>
           }
         >
-          {t("pastDue.text", { plan: plan.label })}
+          {legacy
+            ? t("pastDue.textLegacy", { plan: plan.label, next: rebuyLabel })
+            : t("pastDue.text", { plan: plan.label })}
         </Notice>
       ) : null}
       {paid && !isApple && status === "canceled" ? (
@@ -114,13 +127,19 @@ export function Subscription({ snapshot, checkout, more }: Props) {
               variant="secondary"
               size="hero"
               disabled={checkout.busy != null}
-              onClick={() => checkout.start(plan.id as PaidPlan)}
+              onClick={() => checkout.start(REBUY)}
             >
-              {checkout.busy === plan.id ? t("opening") : t("canceled.action")}
+              {checkout.busy === REBUY
+                ? t("opening")
+                : legacy
+                  ? t("subscribeTo", { plan: rebuyLabel })
+                  : t("canceled.action")}
             </Button>
           }
         >
-          {t("canceled.text", { plan: plan.label, date: date(snapshot.cycleEnd) })}
+          {legacy
+            ? t("canceled.textLegacy", { plan: plan.label, date: date(snapshot.cycleEnd), next: rebuyLabel })
+            : t("canceled.text", { plan: plan.label, date: date(snapshot.cycleEnd) })}
         </Notice>
       ) : null}
 
@@ -154,9 +173,6 @@ export function Subscription({ snapshot, checkout, more }: Props) {
                 {checkout.busy === nextUp ? t("opening") : t("upgradeTo", { plan: PLANS[nextUp].label })}
                 <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
               </Button>
-            ) : null}
-            {canChange && !nextUp ? (
-              <span className="text-sm text-[var(--color-fg-2)]">{t("topPlan")}</span>
             ) : null}
             {more}
             {canChange && paid && !isGranted ? (

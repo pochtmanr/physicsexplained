@@ -14,7 +14,8 @@ import { sseEncode } from "@/lib/ask/sse";
 import { DEFAULT_MODEL_ID, findModel } from "@/lib/ask/types";
 import type { NeutralMessage } from "@/lib/ask/provider";
 import { checkQuota, type BillingRow } from "@/lib/billing/quota";
-import { weightedTokens } from "@/lib/ask/pricing";
+import { chargeUnits } from "@/lib/ask/pricing";
+import { computeCostMicros, webSearchCostMicros } from "@/lib/ask/cost";
 import { acquireStreamSlot } from "@/lib/ask/stream-lock";
 import { restoreFreeUsage } from "@/lib/billing/deleted-usage";
 import { usageForInterruptedStream } from "@/lib/ask/partial-usage";
@@ -276,9 +277,15 @@ export async function POST(req: Request) {
     });
   }
 
+  // Brave bills per query on our own key. No route offers webSearch to the
+  // model today; the count is here so the cost is charged if one ever does.
+  let webSearches = 0;
   const toolsetImpl = makeToolset({
     db, locale: body.locale,
-    webSearch: (q, limit) => braveSearch(q, limit),
+    webSearch: (q, limit) => {
+      if (process.env.BRAVE_SEARCH_API_KEY) webSearches += 1;
+      return braveSearch(q, limit);
+    },
     fetchUrl: (url) => fetchAllowlistedUrl(url),
   });
   const toolset: Record<string, (args: unknown) => Promise<unknown>> = Object.fromEntries(
@@ -338,6 +345,8 @@ export async function POST(req: Request) {
       // Running total reported by the provider; used to charge for a stream
       // that ends before the pipeline's final usage event.
       let reportedUsage: UsageRow | null = null;
+      // How much answer text had streamed when that total was last updated.
+      let reportedTextChars = 0;
 
       // Mirror of the client's ProgressTree state. We rebuild it from the same
       // pipeline events the client receives and stash the finished snapshot in
@@ -363,7 +372,7 @@ export async function POST(req: Request) {
             history: pipelineHistory,
             systemTail,
             signal: upstreamAbort.signal,
-            onUsage: (u) => { reportedUsage = u; },
+            onUsage: (u) => { reportedUsage = u; reportedTextChars = assistantText.length; },
           },
           body.message,
         )) {
@@ -436,10 +445,14 @@ export async function POST(req: Request) {
           const usage: UsageRow | null = finalUsage ?? usageForInterruptedStream({
             model: model.id,
             reported: reportedUsage,
+            reportedTextChars,
             assistantText,
             promptChars: body.message.length + kept.reduce((n, k) => n + k.text.length, 0),
           });
           if (usage) {
+            // The allowance is metered by cost, so everything paid for on this
+            // answer has to be in costMicros before it is stored or charged.
+            usage.costMicros += webSearchCostMicros(webSearches);
             if (!interrupted) {
               const toolsSnapshot = progressSteps.size
                 ? Array.from(progressSteps.values()).map((s) => ({
@@ -467,27 +480,38 @@ export async function POST(req: Request) {
                 meta: Object.keys(meta).length ? meta : null,
               });
             }
-            await db.rpc("ask_increment_usage", {
+            // The allowance is metered by cost: an answer on a model with no
+            // price row would be free. Make that loud.
+            if (usage.model !== "none" && usage.costMicros <= 0) {
+              console.error(`[ask/stream] zero cost for model ${usage.model}: missing price row?`);
+            }
+            const { error: usageErr } = await db.rpc("ask_increment_usage", {
               p_user_id: user.id,
               p_day: new Date().toISOString().slice(0, 10),
               p_messages: 1,
-              p_tokens_in: usage.inputTokens + usage.cachedTokens,
+              p_tokens_in: usage.inputTokens + usage.cachedTokens + (usage.cacheWriteTokens ?? 0),
               p_tokens_out: usage.outputTokens,
-              p_web_searches: 0,
+              p_web_searches: webSearches,
               p_fetches: 0,
               p_cost_micros: usage.costMicros,
             });
-            const weighted = weightedTokens(usage.model, usage.inputTokens, usage.outputTokens);
+            if (usageErr) console.error("[ask/stream] ask_increment_usage failed:", usageErr.message);
+            // Paid plans are charged by real cost, in cost units (see
+            // lib/ask/pricing.ts); the RPC parameter keeps its old name.
+            const units = chargeUnits(usage.costMicros);
             // A provider stall is not the user's doing: it must not use up one
-            // of a free user's questions. Paid plans are charged by tokens, and
-            // billing_increment rejects a non-positive amount.
-            const skipPlanCharge = isFree ? interrupted && watchdogFired : weighted <= 0;
+            // of a free user's questions. Free plans are charged per question,
+            // paid plans by cost, and billing_increment rejects a non-positive
+            // amount.
+            const skipPlanCharge = isFree ? interrupted && watchdogFired : units <= 0;
             if (!skipPlanCharge) {
-              await db.rpc("billing_increment", {
+              const { error: chargeErr } = await db.rpc("billing_increment", {
                 p_user_id: user.id,
-                p_weighted_tokens: weighted,
+                p_weighted_tokens: units,
                 p_is_free: isFree,
               });
+              // An answer that was given but not charged must leave a trace.
+              if (chargeErr) console.error(`[ask/stream] billing_increment failed (${units} units):`, chargeErr.message);
             }
             if (!interrupted) {
               await db.from("ask_conversations").update({ updated_at: new Date().toISOString() }).eq("id", conversationId);
@@ -497,12 +521,17 @@ export async function POST(req: Request) {
                 .from("ask_messages").select("id", { count: "exact", head: true })
                 .eq("conversation_id", conversationId);
               if (count === 2) {
-                void summarizeTitle(conversationId!, body.message, assistantText, model.classifier, model.provider).catch(() => {});
+                void summarizeTitle(conversationId!, body.message, assistantText, model.classifier, model.provider, {
+                  userId: user.id,
+                  isFree,
+                }).catch(() => {});
               }
             }
           }
-        } catch {
-          // swallow — stream should still close cleanly
+        } catch (e) {
+          // The stream should still close cleanly, but a failure here can mean
+          // an uncharged answer.
+          console.error("[ask/stream] usage accounting failed:", e);
         } finally {
           releaseSlot();
         }
@@ -546,9 +575,15 @@ async function summarizeTitle(
   a: string,
   classifierModel: string,
   providerId: "anthropic" | "openai",
+  payer: { userId: string; isFree: boolean },
 ) {
   const db = getServiceClient();
   let title = "";
+  // What the title call itself cost. It runs after the answer was charged, so
+  // it is charged on its own below.
+  let costMicros = 0;
+  let tokensIn = 0;
+  let tokensOut = 0;
   try {
     if (providerId === "anthropic") {
       const { default: Anthropic } = await import("@anthropic-ai/sdk");
@@ -559,6 +594,10 @@ async function summarizeTitle(
         messages: [{ role: "user", content: `Q: ${q}\nA: ${a.slice(0, 400)}` }],
       });
       title = res.content.map((c) => (c.type === "text" ? c.text : "")).join("").trim();
+      // No cache_control on this call, so input_tokens is the whole prompt.
+      tokensIn = res.usage?.input_tokens ?? 0;
+      tokensOut = res.usage?.output_tokens ?? 0;
+      costMicros = computeCostMicros(classifierModel, { inputTokens: tokensIn, outputTokens: tokensOut, cachedTokens: 0 });
     } else {
       const { default: OpenAI } = await import("openai");
       const c = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
@@ -570,8 +609,40 @@ async function summarizeTitle(
         ],
       });
       title = res.choices?.[0]?.message?.content?.trim() ?? "";
+      tokensIn = res.usage?.prompt_tokens ?? 0;
+      tokensOut = res.usage?.completion_tokens ?? 0;
+      const cached = Math.min(tokensIn, res.usage?.prompt_tokens_details?.cached_tokens ?? 0);
+      costMicros = computeCostMicros(classifierModel, {
+        inputTokens: tokensIn - cached, outputTokens: tokensOut, cachedTokens: cached,
+      });
     }
   } catch { return; }
+  if (costMicros > 0) {
+    try {
+      const { error: usageErr } = await db.rpc("ask_increment_usage", {
+        p_user_id: payer.userId,
+        p_day: new Date().toISOString().slice(0, 10),
+        p_messages: 0,
+        p_tokens_in: tokensIn,
+        p_tokens_out: tokensOut,
+        p_web_searches: 0,
+        p_fetches: 0,
+        p_cost_micros: costMicros,
+      });
+      if (usageErr) console.error("[ask/stream] title usage not recorded:", usageErr.message);
+      // Free plans are charged per question, and this is not a question.
+      if (!payer.isFree) {
+        const { error: chargeErr } = await db.rpc("billing_increment", {
+          p_user_id: payer.userId,
+          p_weighted_tokens: chargeUnits(costMicros),
+          p_is_free: false,
+        });
+        if (chargeErr) console.error("[ask/stream] title cost not charged:", chargeErr.message);
+      }
+    } catch (e) {
+      console.error("[ask/stream] title cost not recorded:", e);
+    }
+  }
   title = title.slice(0, 60);
   if (title) await db.from("ask_conversations").update({ title }).eq("id", conversationId);
 }
