@@ -40,6 +40,20 @@ Dark is the brand. Light is its own considered palette (accents re-derived for A
 | `.gridWash` | `--color-grid` | `rgba(111,184,198,0.08)` | `rgba(90,134,147,0.10)` | Background grid overlay in scenes/cards |
 | `.glow` | `--color-glow` | `rgba(111,184,198,0.35)` | `rgba(11,114,133,0.28)` | Link/button glow tints |
 
+### 1.1a Layered surfaces (Home, 2026-12-17)
+
+The website's home page nests three surfaces; the app has the same three, used on Home only so far (`13-home-design.md`). Every other screen still draws cards flat on `bg` with a hairline.
+
+| Token | CSS | Dark | Light | Use |
+|---|---|---|---|---|
+| `PXColors.surface1` | `--color-surface-1` | `#21252E` | `#F7F8FB` | a grouped container (the branch rows) |
+| `PXColors.surface2` | `--color-surface-2` | `#14171D` | `#F0F3F7` | a well: icon tile, preview, field |
+| `PXColors.surface3` | `--color-surface-3` | `#1E222A` | `#FFFFFF` | a card or widget |
+| `PXColors.surfaceBorder` | `--color-fg-4` at 70 % | | | the hairline round a surface |
+| `PXColors.accentSoft` / `accentSoftStrong` | `--color-accent-soft` / `-hover` | cyan 7 % / 14 % | | soft accent fills; the tinted button |
+
+Radii: `PXRadius.shell` 28, `tray` 20, `surfaceTile` 14 (`--radius-shell/tray/tile`). Sentence-case text styles for these surfaces: `groupTitle`, `cardTitle`, `cardDetail`, `cardLabel`. Branch icons: `PXBranchIcon`, transcribed from `components/ui/branch-icons.tsx`.
+
 ### 1.2 Swift API
 
 ```swift
@@ -101,6 +115,8 @@ When porting a web scene that references `colors.fg2`, it means muted label colo
 | **Archivo Narrow** | 500/600/700 + italics 600/700 | Display italic accent ONLY (single hero phrase) |
 
 Register via `UIAppFonts` in Info.plist. Do NOT substitute SF Pro for Inter.
+
+One exception, in the system serif (`.system(.largeTitle, design: .serif)`, New York): the greeting line of an empty Ask chat (`14-ask-design.md`). It is a greeting, not a heading; nothing else uses a serif.
 
 ### 2.2 Type scale
 
@@ -215,8 +231,8 @@ Respect `accessibilityReduceMotion` (web honors `prefers-reduced-motion`): skip 
 ## 6. iPhone vs iPad
 
 - One codebase; differentiate by size class, never device idiom checks.
-- **iPhone (compact)**: `TabView` — Home / Ask / Profile (since 2026-12-16, see `13-home-design.md`; Play is a card and a pushed index on Home, no longer a tab). Article is a single column; asides collapse (04 §aside).
-- **iPad (regular)**: `NavigationSplitView` — sidebar (branches → modules → topics), content column, article detail. Ask gets a conversations sidebar. Reading column keeps max width with generous margins; asides render as a right rail.
+- **iPhone (compact)**: `TabView` with a split bar — Home and Ask grouped at the leading end, Search (`Tab(role: .search)`) detached at the trailing end (since 2026-12-17, see `15-shell-design.md`; Profile is a sheet from the avatar on Home, Play is a card and a pushed index on Home). Tapping Ask does not turn the bar's page: the chat slides in over the whole shell, with no tab bar and a back button. Article is a single column; asides collapse (04 §aside). Ask is always a chat with its history in a slide-out drawer (`14-ask-design.md`).
+- **iPad (regular)**: `NavigationSplitView` — sidebar (branches → modules → topics), content column, article detail. Ask gets a history sidebar (`14-ask-design.md`). Reading column keeps max width with generous margins; asides render as a right rail.
 - Fullscreen figure view targets 120Hz ProMotion (animated scenes drive via `TimelineView(.animation)`).
 
 ---

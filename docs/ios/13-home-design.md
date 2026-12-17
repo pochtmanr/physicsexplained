@@ -10,7 +10,7 @@ Decisions made by the user (2026-12-16):
 
 | Question | Decision |
 |---|---|
-| Tabs | **Home, Ask, Profile.** Play leaves the tab bar. Home keeps the BrandMark icon. |
+| Tabs | **Home, Ask, Profile.** Play leaves the tab bar. Home keeps the BrandMark icon. *Changed 2026-12-17 (`15-shell-design.md`): Home and Ask, with Search detached; Profile is a sheet from the avatar in Home's top corner; Home's own search field moved to the Search tab.* |
 | Top of Home | **Living branch cards**: each branch runs its own live figure. |
 | Train and Equations | **Slots designed now, shown later** (when their native screens exist, release 1.2). |
 | Continue reading | **A card inside Home.** No WidgetKit extension in this round. |
@@ -36,96 +36,82 @@ Approaches considered for the hero: (a) living branch cards, chosen; (b) one pan
 | Account, plan, usage, legal, about | Stay in Profile only |
 | FAQ, philosophy, support, iOS band, Teach/MCP | Not in the app |
 
+## Redesign of 2026-12-17: compact, web palette, widgets first
+
+The first build (living branch deck, flip card, featured physicist, live playground stage, Ask card with drifting equations) was too tall and too busy. The user's decisions:
+
+| Question | Decision |
+|---|---|
+| Branches | **Icon-only rows**: the website's drawn branch icon, the name, one **Start / Continue** button at the trailing end. No live figure, no `0/35` counter, no ring. |
+| Top of Home | Two **1:1 widgets**: Continue reading and Term of the day. |
+| Below | Ask, Playground, Physicists, Saved, Popular topics, all compact. |
+| Palette | The website's layered surfaces (`--color-surface-1/2/3`), on Home only for now. One accent as on the web: cyan for live branches, magenta for coming soon. |
+| Wording | Sentence case, no uppercase eyebrows with glyphs, no greeting line. |
+
+The sections above this heading that describe the deck, the flip card and the equation drift are history. `KnowledgeSection` (flip card, featured physicist) and the full-width `ResumeCard` still exist because the Search tab's landing uses them.
+
 ## The screen
 
-### iPhone (compact, < 560 pt)
+### iPhone, folded Duo, iPad 1/3 split (compact, < 560 pt)
 
 ```
- Home                                   [search]
- GOOD EVENING, ROMAN
-┌──────────────────────────────┐┌────
-│ § 01                    ◔ 7/32││ § 02
-│        · ·  live dot   ·      ││
-│      ·  sculpture   ·  ·      ││   (next card
-│        ·  (drag to spin)      ││    peeks in)
-│ CLASSICAL MECHANICS           ││
-│ How bodies move under forces  ││
-│ [ Continue: Energy and work ▸]││
-└──────────────────────────────┘└────
-        ⚙  ⚡  ◎  🌡  ·  ·        (branch glyph pager)
-
-┌ CONTINUE READING ─────────────────┐
-│ [fig]  Energy and work            │
-│        ▓▓▓▓▓▓░░░░  6 min left   ▸ │
-└───────────────────────────────────┘
-┌ TERM OF THE DAY ─┐ ┌ PHYSICISTS ───┐
-│ ISOCHRONISM      │ │ (portrait)    │
-│ tap to flip      │ │ Emmy Noether  │
-└──────────────────┘ └── rail ▸ ─────┘
-┌ PLAY ─────────────────────────────┐
-│   live three-body simulation      │
-│ [Figure-8] [Binary] [Solar]   ▸   │
-└───────────────────────────────────┘
-┌ ASK ──────────────────────────────┐
-│ drifting typeset equations        │
-│ ( Why is the sky blue?|        ↑ )│
-│ [Explain energy and work] [Quiz me]│
-│ ↩ Continue: "Kepler's third law"  │
-└───────────────────────────────────┘
- SAVED                      See all ▸
- [card][card][card] ─▸
- POPULAR
- 1 The simple pendulum  2 Newton's laws …
+ Home                                  (avatar)
+┌──────────────┐ ┌──────────────┐
+│ Continue      │ │ Term of the  │
+│ reading       │ │ day          │
+│ Energy and    │ │ Isochronism  │
+│ work          │ │ Concept      │
+│ ▓▓▓▓░░ 6 min  │ │ A period …   │
+└──────────────┘ └──────────────┘
+ Branches                       See all ›
+┌────────────────────────────────────────┐
+│ [icon] Classical Mechanics   (Continue)│
+│ [icon] Electromagnetism        (Start) │
+│ [icon] Relativity              (Start) │
+│ [icon] Thermodynamics          (Start) │
+│ [icon] Quantum Mechanics         SOON  │
+│ [icon] Modern Physics            SOON  │
+└────────────────────────────────────────┘
+ ( ✦ Ask a physics question            ↑ )
+ Playgrounds                    See all ›
+ [well] Orbital Mechanics         (Open)
+ Physicists                     See all ›
+ (o) (o) (o) (o) (o) →
+ Saved   [tile][tile][tile] →
+ Popular topics  01 … 12
 ```
 
-### iPad and unfolded Duo
+Rows carry the branch name only: the one-line description does not fit beside the button on a phone without being cut. Tiles (wider classes) have it in full.
 
-One custom layout places the same section views by measured width (`\.pxLayout`), so sections keep their identity when a window is resized.
+### Wider windows
 
-| Width class | Hero | Below |
-|---|---|---|
-| medium (560–839) | Deck, about 1.6 cards visible | Two columns: Resume + Ask, Term + Physicists; Play full width |
-| regular (840–1179) | 2×2 mosaic of the four live branches at the leading 60 %; trailing column holds Resume and Ask | Three-column bento: Play spans two, Term, Physicists, Saved |
-| wide (≥ 1180) | 2×2 mosaic plus a 340 pt trailing rail (Resume, Ask, Saved); coming-soon branches as a slim strip under the mosaic | Play (large, live), Term, Physicists, Popular in a 12-column bento, content capped at `PXLayoutWidths.dashboard` |
-| short (height < 500) | Deck at reduced height, figure beside the text | as width |
+One `Layout` (`App/Home/HomeLayout.swift`) places the same section views by `\.pxLayout` width class.
 
-The library tree sidebar inside the tab stays, with new rows: Home, Playgrounds, Saved.
+| Width class | Arrangement |
+|---|---|
+| medium (unfolded Duo portrait, iPad mini, 1/2 split, iPad with the sidebar open) | Row 1: the two squares (each at most 200 pt) with Ask and Playground stacked beside them. Then branches as a 2-column grid of tiles, Physicists, Saved, Popular. |
+| regular (iPad portrait, unfolded Duo landscape) | Leading 3/5: branch tiles, 2 columns. Trailing 2/5: the squares, Ask, Playground. Below: Physicists and Saved side by side, Popular. |
+| wide (iPad landscape) | Leading: branch tiles in 3 columns, Physicists. Fixed 360 pt trailing rail: squares, Ask, Playground, Saved. Below: Popular. |
+
+At accessibility type sizes the two widgets stack and take the height they need.
 
 ## Sections in detail
 
-**1. Branch deck (hero).**
-- Figure: port the web's six dot sculptures (`components/sections/branch-figures/points.ts`, 403 lines of pure maths) the way the Magnetar was ported. Maths in `PXMath/BranchFigures/`, golden fixtures generated from the TypeScript original, drawn by a `Canvas` view in PXScenes at 30 fps.
-- Touch: dragging on a figure rotates it and it springs back; pressing speeds it up (the web's hover rate, 2.6×); device tilt adds a few degrees of parallax; on iPad the pointer does the same. Reduce Motion shows the still pose (t = 1.6) and keeps drag.
-- Card content: `§ NN`, title, two-line subtitle, a **segmented progress ring** (one arc per module, filled by topics read on this device), and one action pill: "Continue: <topic>" if the reader has history in the branch, else "Start: <first topic>".
-- Deck: horizontal paging (`scrollTargetBehavior(.viewAligned)`), neighbours scaled and dimmed with `scrollTransition`, figure moving slightly against the text, a selection haptic on snap, a pager made of the branch glyphs in their accents (`BranchAppearance`).
-- Coming-soon branches (Quantum, Modern Physics) sit at the end with their own figures, dimmed, magenta pill, not tappable.
-- Tap zooms the card into `BranchView` (`matchedTransitionSource` + `.navigationTransition(.zoom)`).
+1. **Continue reading** (`ResumeWidget`). Label, topic, branch, progress bar, "6 min left". Tap resumes at the saved place. Context menu removes the topic from history. With no history the widget reads "Start here" and offers the first popular topic.
+2. **Term of the day** (`TermWidget`). Label, term, category, definition cut to the room left. The whole widget opens the entry. `DailyPick` chooses the term.
+3. **Branches** (`BranchList`). Rows in one `surface1` container, or tiles on `surface3`. The row opens the branch; the button opens the next topic (`BranchNext`): "Continue" (solid accent) once the reader has started the branch, "Start" (soft accent) before, a mint checkmark when everything is read. VoiceOver names the topic the button leads to. Coming-soon branches are dimmed, magenta, not tappable.
+4. **Ask** (`AskCard`). One field, "Ask a physics question", opens a new chat with the keyboard up. Signed in with a chat: one line under it to continue the latest.
+5. **Playground** (`PlayCard`). One row card: the real simulation in a 72 pt well, title, blurb, "Open".
+6. **Physicists** (`PhysicistStrip`). A row of portraits that starts on a different person each day.
+7. **Saved** (`SavedShelf`) and **Popular topics** (`PopularList`). Unchanged in content.
+8. **Slots.** `train` and `equations` exist as section cases that `HomeFeed` never emits until a capability flag is on.
 
-**2. Resume card.** Last topic opened: figure thumbnail (server snapshot through `RemoteThumbnail`), branch and module eyebrow, title, progress bar, minutes left from `readingMinutes`. Tap resumes at the saved place with a zoom transition. Two earlier topics as compact rows under it; context menu removes one from history. With no history the slot shows **Start here**: three picks from the popular list.
+Order and presence are decided by `PXModel/HomeFeed.swift` (tested): resume, term, branches, ask, play, physicists, equations, train, saved, popular.
 
-**3. Knowledge.**
-- *Term of the day*: a card that flips in 3D from the term and category to its `shortDefinition`; swipe for another term; "Open" pushes the entry. Picked by a deterministic daily index.
-- *Physicists*: one featured portrait card per day (name, years, one line) leading a rail of portraits (`RemoteAvatar`), ending in "All N".
-- Each has a header link to its full index.
+Furniture shared by the sections lives at the bottom of `HomeLayout.swift`: `HomeHeader`, `HomeMore`, `HomeCard`, `HomeActionLabel`, `HomeEyebrow`. Tokens: `docs/ios/03-design-system.md` (layered surfaces).
 
-**4. Play card.** A real N-body simulation runs inside the card (existing `PXMath` N-body and `PlaygroundRenderer`, fixed step, 30 fps). Preset chips switch it live. Tapping opens the full playground with that preset through a zoom transition. With more playgrounds the card becomes a rail; "All playgrounds" pushes the existing index.
+## Build plan (first build, 2026-12-16; kept for history)
 
-**5. Ask card.** A composer-shaped field whose placeholder types and erases example questions; behind it, slowly drifting typeset equations (SwiftMath, low opacity). Tapping opens Ask with a new chat and the keyboard up. Chips seed the draft without sending (existing rule in `RootView.askAbout`), built from the last-read topic ("Explain …", "Quiz me on …") or from fixed examples. Signed in: a "Continue: <latest chat>" row, and a thin usage arc only once usage passes 70 %.
-
-**6. Saved shelf.** Signed in with saved items: the latest six as a rail of the existing `SavedCard`, "See all" pushes `SavedView` on the Home stack. Hidden otherwise.
-
-**7. Popular.** The web's twelve hand-picked topics, mirrored as a slug list (same pattern as `ComingSoonBranches.swift`), filtered against the live taxonomy, shown as a numbered two-column list.
-
-**8. Slots.** `train` (next-up problem, solved ring, amber) placed after Ask, and `equations` (formula of the day, typeset) placed in Knowledge. Both exist as section cases that the feed never emits until a capability flag is on.
-
-**Motion and performance rules.**
-- First appearance per launch: sections rise in with a 40 ms stagger; later visits do not replay it.
-- Progress rings animate from the value last shown to the current one when Home returns to the front.
-- Only on-screen canvases tick (`pxSceneIsOffscreen`); everything pauses when the tab is not selected, the app is inactive, Low Power Mode is on, or `systemPrefersReducedResourceUsage` is set (iOS 27, behind `#available`).
-- Figures read time from one shared clock, so a layout rebuild never makes them jump.
-- VoiceOver: each card is one element with a label and a custom action per control; the deck is adjustable. Dynamic Type up to `PXControlMetrics.maxTypeSize`; the deck height grows with type size.
-
-## Build plan
 
 All paths under `/Volumes/RomanSSD/physics/ios` unless noted. The iOS tree has uncommitted work from other sessions on `feat/you-dashboard`: build on it, revert nothing, commit only when asked.
 

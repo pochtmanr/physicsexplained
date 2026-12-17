@@ -1,0 +1,65 @@
+# 15 — App shell: split tab bar, Search, full-screen Ask (2026-12-17)
+
+## What changed
+
+The three equal tabs (Home, Ask, Profile) became the split bar Apple's own iOS 26 apps use.
+
+| Part | Now |
+|---|---|
+| Leading group | **Home** and **Ask** |
+| Trailing, detached | **Search** (`Tab(value: .search, role: .search)`), a shortcut rather than a place: one tap turns the bar into the search field with the keyboard up (`.tabViewSearchActivation(.searchTabSelection)`). ⌘F does the same |
+| Ask on a phone | A full-screen chat: the tab bar hidden, Back at the top leading corner, the history drawer button at the top trailing corner |
+| Profile | Not a tab. The avatar in Home's top corner opens it as a sheet |
+| Home | Lost its search field; search is the Search tab |
+
+Decisions by the user: Home + Ask on the left, Search on the right; Profile as a sheet.
+
+The default Liquid Glass bar is kept (03 §4). Nothing here draws a custom bar.
+
+## Ask without the bar
+
+The `TabView` is bound straight to `WindowState.selectedTab` and every tab is a real page. Do not give it a derived selection or draw a tab's content as an overlay: the first version did both (the bar never reported Ask, and the chat slid in over it), and each tap made the system switch to Ask's page and be forced back, so Home was visibly re-shown under the moving chat.
+
+- **Compact.** Ask's page is `askFullScreen` (`AskDrawerContainer` with the chat's `NavigationStack`) with `.toolbarVisibility(.hidden, for: .tabBar)`. Back (`WindowState.leaveAsk()`) selects `lastContentTab`, the tab the reader was on before. The transition is the system's tab switch.
+- **Regular.** Ask is a sidebar row: `askSplit`, the history beside the chat, as in `14-ask-design.md`.
+
+## Search
+
+Files: `App/Search/` (screens), `PXModel/SearchIndex.swift` (ranking and recent searches, tested in `PXModelTests/SearchIndexTests.swift`).
+
+**Nothing typed** (`SearchLanding`): recent queries as chips, recently opened results and Continue reading, or one line saying what the field finds. Nothing else: the ways into the library are on Home.
+
+**A query** (`SearchResultsView`): scope chips with counts, a Top hit card, an **Ask "…"** card, then results grouped by kind. With no results, the Ask card is the next step. The Ask card seeds the composer and never sends: an answer costs a question from the reader's plan.
+
+**Ranking** (`SearchIndex`), over topics, dictionary terms, physicists and playgrounds together:
+
+1. Every word of the query must match somewhere in the candidate.
+2. Where it matches: the title or an alias, then the detail line, then the context (branch, module, category).
+3. How it matches: the whole title, the start of the title, the start of a word, inside a word.
+4. A word of five or more letters may be one slip (insert, delete, substitute, swap) from a title word. Fuzzy matches rank under exact ones and are never the Top hit.
+5. Ties keep library order. Each kind is capped at 24.
+
+Search is local: the taxonomy and both indexes are cached, so it works offline. It matches names and summaries, not essay text; there is no server search endpoint.
+
+Results push onto the Search tab's own stack (`WindowState.searchPath`) through `BrowseDestination`, the same destination switch Home's stack uses. A playground opens over Home (`WindowState.open`), where the cover lives.
+
+## Profile
+
+`ProfileTab` (the name is from when it was a tab) is presented by `RootView` as a `.page` sheet from `WindowState.isProfilePresented`. `showProfile(_:)` opens it at its root or on Saved, Account or Plan. At a regular width the sidebar's header chip opens the same sheet. Opening a saved item closes the sheet and goes to Home.
+
+## Deep links
+
+| Link | Lands on |
+|---|---|
+| `tab/home`, `tab/ask`, `tab/search` | The tab (Ask: the chat, drawer closed) |
+| `search?q=<text>` | Search with the field filled |
+| `tab/profile`, `profile/<saved\|account\|plan>`, older `tab/you`, `you/...` | The Profile sheet |
+| `ask/new`, `ask/history` | As before |
+
+## To check on a device
+
+- Bar: Home + Ask grouped, Search detached; tapping between Home and Ask shows no flicker and no Home sliding in underneath.
+- Ask: no bar; Back (top leading) returns to Home, and to Search when opened from there; history by the top trailing button and by a swipe from the trailing edge.
+- Search button: the bar becomes the field with the keyboard up at once.
+- Search: `search?q=entr`, `noether`, `pendlum` (a typo), a miss; the Ask card.
+- iPad and unfolded Duo: sidebar rows Home, Ask, Search; resize across compact and regular while in Ask.

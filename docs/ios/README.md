@@ -24,6 +24,8 @@ with `git show 2d55a4f:docs/ios/prompts/<file>`.
 | `11-web-parity-audit.md` | State of the app vs the website (Dec 2026), gaps, ranked ideas |
 | `12-release-plan-1.1.md` | Plan for 1.1 (adaptive layout, iPhone Duo, iPad, dashboard, saved, multi-window), 1.2 (Train), 1.3 (guides) |
 | `13-home-design.md` | Home tab (Dec 2026): tabs become Home, Ask, Profile; living branch deck, resume, knowledge, Play and Ask cards; build steps H0–H6 |
+| `14-ask-design.md` | Ask tab (Dec 2026): always a chat; history drawer (phone), floating panel (medium), sidebar (iPad); glass composer with dictation; message actions; deep links |
+| `15-shell-design.md` | App shell (Dec 2026): split tab bar (Home + Ask, Search detached), full-screen Ask on a phone, Search tab and its ranking, Profile as a sheet |
 
 Older documents name `/Users/roman/Developer/physics`; the checkout is now
 `/Volumes/RomanSSD/physics`.
