@@ -682,20 +682,134 @@ deriving from `t` whenever the web code does.
 
 ## 7. Interactive controls
 
-Web scenes put `<input type="range">`, buttons, and readouts in a flex row below
-the canvas. iOS standard (implement `SceneControlRow` once in PXScenes):
+Rewritten 2026-12-18. The article card is a **preview** (drawing only); the transport bar,
+the numbers and the parameters are in the full-view sheet, each as a card
+(`03-design-system.md` §3 items 4–6, web `docs/figure-full-view.md` §2). A scene gets all of
+that from the kit in `PXScenes/Kit/` and `SceneControlRow.swift`, and adds no card styling
+of its own:
 
 ```swift
-/// Standard control row: mono 12pt, textMute, horizontal, 12pt gaps, full width.
-public struct SceneControlRow<Content: View>: View { … }
+SceneStack {                                  // the scene root
+    SceneStage {                              // one drawing: the canvas only
+        ScenePlaybackStage(playback) { time in
+            Canvas { ctx, size in draw(ctx, size: size, time: time) }
+        }
+        .sceneAspectFilling(ratio: 0.75, maxHeight: 360, minHeight: 240)
+    }
+    ScenePanel {                              // playback and numbers
+        ScenePlaybackBar(playback)
+        SceneReadout([SceneReadoutItem("v", "1.50 m/s", guideKey: "speed")])
+        SceneNote("One line of remark.")
+    }
+    SceneControls {                           // parameters
+        SceneSlider("Period T", value: $period, in: 0.5...5, tint: tokens.cyan, guideKey: "period") {
+            Text(String(format: "%.2f s", period))
+        }
+    }
+}
 ```
 
-- `<input type="range" min max step value>` → `Slider(value:in:step:)`, `.tint(<the web accentColor token>)`.
-- Readout spans (`β = {beta.toFixed(2)}`) → `Text` with `String(format:)`, fixed
-  `.frame(width:)` when the web sets one (Tailwind `w-N` = N×4 pt).
-- Play/pause `<Button>` → `Button` + `PXButtonStyle()` from PXDesign.
+| Where the scene is shown | `SceneStage` | `ScenePanel` | `SceneControls` |
+|---|---|---|---|
+| Article card that can expand (`\.pxFigureIsPreview`) | plain block | not drawn | not drawn |
+| Full view (`\.pxFigureIsFullView`) | card | card | card |
+| Bare (Gallery scene browser), `expandable: false` card | plain block | plain block | plain block |
+
+Rules:
+
+- `<input type="range" min max step value>` → `SceneSlider` (label, slider and readout columns are
+  measured; `.tint(<the web accentColor token>)`). Never a raw `Slider` in a hand-built row.
+- Readout spans (`β = {beta.toFixed(2)}`) → `SceneReadoutItem` in a `SceneReadout`, with the
+  guide entry's key as `guideKey`. **No fixed `.frame(width:)` on a label or a value**
+  (`SceneControlWidthTests` fails the build of a `.frame(width: N, alignment:)` in PXScenes).
+- Numbers go in the `SceneReadout`, not on the canvas. Text drawn on the canvas is for names of
+  drawn things (axis labels, "Earth").
+- Play/pause, Replay, Loop → `ScenePlaybackBar(playback)`. No scene builds its own.
+- An open-ended animation passes its lap to the clock, `ScenePlayback(cycle: period)`, so the
+  preview can play once and hold. A scene on `SceneTicker` stops in the preview after
+  `previewSpan` seconds (6 by default); pass another span where 6 s cuts the motion badly.
+- Buttons → `Button` with `.pxScene` / `.pxScenePrimary` in a `SceneControlRow`.
 - `<select>` → segmented `Picker`. Checkboxes → `Toggle` (`.toggleStyle(.button)` when web renders a chip).
-- Controls always OUTSIDE the `Canvas`, never drawn (web HUD text drawn on canvas stays on canvas).
+- Controls always OUTSIDE the `Canvas`, never drawn.
+- **One `Canvas` per panel.** A figure whose web original draws several cells on one canvas
+  (FIG.04b) is ported as one `Canvas` per cell on one shared `ScenePlayback`, each in a
+  `SceneStage`, all in a `SceneStageRow(count:)`. In full view each is a stage card; the row puts
+  them side by side or stacks them by measured width, and shows the rotate line where it helps.
+  In the preview the scene puts only one cell in the row: the first, or the one it names
+  (`CentripetalForceScene.previewCase`).
+- Layout reads `\.pxLayout` and measured sizes only, never the device: the same scene must be
+  right on an iPhone, a folded and an open iPhone Duo, an iPad and any split of one.
+
+Reference scenes: `Scenes/classical-mechanics/NewtonsCannonScene.swift` (one drawing, slider),
+`CentripetalForceScene.swift` (three drawings, button).
+
+### 7.1 Scenes still to convert
+
+Counted 2026-12-18 by grep over `PXScenes/Scenes` (112 scene files). Converted: `VelocityTriangleScene`,
+`AngularVelocityScene`, `CentripetalForceScene`, `NewtonsCannonScene`. A scene can be in more
+than one group below. Until a scene is converted its preview already hides whatever it has in
+`SceneControls`, and its full view is one card in the tray.
+
+**A. Uses `SceneControls` but not the kit (85).** Wrap in `SceneStack` / `SceneStage`, move
+numbers into a `ScenePanel` with a `SceneReadout`. 36 of these also build rows with a raw
+`Slider` and `Text` readouts: replace with `SceneSlider`.
+
+- classical-mechanics (15): ActionReaction, Beats, Collision, CoupledPendulum, DampedPendulum,
+  DragRegimes, EnergyBowl, FMa, FirstLaw, FreeFall, FrictionRamp, InclinedPlane, KinematicsGraph,
+  TangentZoom, TerminalVelocity
+- thermodynamics (49): BicyclePump, BoltzmannFactor, BoltzmannTombstone, BrownianWalk,
+  CalorimeterMixture, CarnotCycle, ClausiusVsKelvin, CloudFormation, CoinMultiplicity, CvCpPiston,
+  CycleWork, DegreesOfFreedom, EngineEfficiencyBars, EntropyMixing, EquipartitionFailure,
+  FirstLawAccounting, FluctuationScaling, FourFreeEnergies, GasLawsTriple, HeatingCurve,
+  IdealVsRealGas, IsothermalVsAdiabatic, JohnsonNyquist, JoulePaddle, LoschmidtReversal,
+  MaxwellBoltzmann, MaxwellsDemon, MolecularPressure, MultiplicityToEntropy, PartitionToThermo,
+  PerpetualMotion, PerrinCounting, PhaseDiagram, PvDiagram, ReversibleMovies,
+  ReversibleVsIrreversibleDs, ReversibleVsIrreversible, RmsSpeed, RumfordCannon, SpecificHeatBar,
+  SternExperiment, Supercooling, SzilardEngine, ThermalEquilibrium, Thermoscope, TsDiagramRedux,
+  TsDiagram, TwoBoxGas, TwoLevelSystem
+- electromagnetism (11): CapacitorCharging, ConductorChargeDistribution, EnergyDensity,
+  EquipotentialLines, FieldLinesPoint, FluxThroughSurface, ImageChargePlane, ImageChargeSphere,
+  InducedCharge, ParallelPlateCapacitor, VoltageRamp
+- relativity (10): BarnFrame, GreatCircleGeodesic, KinkedWorldline, MetricEllipses, PoleFrame,
+  ProperTimeIntegral, RicciScalarHeatmap, RiemannVsFlat, SphereManifold,
+  SphericalTriangleHolonomy
+
+**B. No `SceneControls` at all (23).** The drawing is the whole scene, or the scene has its own
+rows. Wrap the canvas in `SceneStack` / `SceneStage`; move any numbers drawn on the canvas into a
+`SceneReadout`.
+
+- classical-mechanics (3): CenterOfMass, Power, Work
+- thermodynamics (1): ThreeDiscoveriesTimeline
+- electromagnetism (7): FaradayCage, FieldLinesDipole, FieldLinesParallelPlates, GaussSymmetry,
+  GaussianSurfaces, LightningShelter, PotentialSurface
+- relativity (12): BellTwoRockets, BoostedFrame, BornRigidComparison, CausalityTilt, Interval,
+  InvariantInterval, LightCone, MinkowskiAxes, SpacetimeClock, SpacetimeDiagram, TangentSpace,
+  WorldlineConstruction
+
+**C. On `SceneTicker`, which loops without end (40, and the `ScenePlayhead` scenes in D).** Move to `ScenePlayback` with a `duration`
+or a `cycle` and a `ScenePlaybackBar`; until then the preview stops them after 6 s.
+
+- classical-mechanics (17): ActionReaction, Beats, CenterOfMass, Collision, CoupledPendulum,
+  DampedPendulum, EnergyBowl, FMa, FirstLaw, FreeFall, FrictionRamp, InclinedPlane,
+  KinematicsGraph, Power, TangentZoom, TerminalVelocity, Work
+- thermodynamics (5): CalorimeterMixture, CarnotCycle, CycleWork, ThermalEquilibrium, Thermoscope
+- electromagnetism (15): CapacitorCharging, ConductorChargeDistribution, EnergyDensity,
+  EquipotentialLines, FaradayCage, FieldLinesDipole, FieldLinesParallelPlates, FieldLinesPoint,
+  GaussSymmetry, GaussianSurfaces, ImageChargePlane, LightningShelter, ParallelPlateCapacitor,
+  PotentialSurface, VoltageRamp
+- relativity (3): GreatCircleGeodesic, MetricEllipses, SphereManifold
+
+**D. Relativity scenes on `ScenePlayhead` / `SceneLegend*` (15).** These have their own playhead
+and legend rows, which the preview does not hide. Port the playhead to `ScenePlaybackBar` and
+the legends to `SceneReadout` or canvas labels.
+
+- BarnFrame, BellTwoRockets, BoostedFrame, BornRigidComparison, GreatCircleGeodesic,
+  KinkedWorldline, MetricEllipses, MinkowskiAxes, PoleFrame, RiemannVsFlat, SpacetimeClock,
+  SphereManifold, SphericalTriangleHolonomy, TangentSpace; and CapacitorCharging
+  (electromagnetism) for its legend
+
+**E. Draws text on the canvas (59 scenes; 48 of them format numbers).** Found while converting
+A and B: every number that changes becomes a `SceneReadoutItem`; names of drawn things stay.
 
 ## 8. Shared canvases — port once, 22 scenes become wrappers
 

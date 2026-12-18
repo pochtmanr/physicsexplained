@@ -83,6 +83,8 @@ The sections above this heading that describe the deck, the flip card and the eq
 
 Rows carry the branch name only: the one-line description does not fit beside the button on a phone without being cut. Tiles (wider classes) have it in full.
 
+A **Soon** row or tile opens the branch's page (since 2026-12-18): the magenta dot figure, a "Coming soon" badge, a short note and the Introduction. A branch page (`App/Browse/BranchView.swift`, `BranchHero.swift`) opens with the branch's live dot figure in a well (hold to speed it up, hold and drag to turn it), then the name, the counts and an **Introduction** button; the button opens a sheet with the figure and the three-paragraph introduction (`BranchIntroSheet.swift`). The texts are bundled in `App/Browse/BranchIntro.swift`, copied by hand from `messages/en/home.json` (`branches.items.<slug>.intro`); keep the two in step.
+
 ### Wider windows
 
 One `Layout` (`App/Home/HomeLayout.swift`) places the same section views by `\.pxLayout` width class.

@@ -1,0 +1,520 @@
+# 17 — Figure status (iOS scenes against the Circular Motion standard)
+
+One row per scene file in `ios/PhysicsPackages/Sources/PXScenes/Scenes/` (112 rows), grouped by
+topic. Rules and the "done" checklist are in [`16-figure-standard-plan.md`](16-figure-standard-plan.md);
+the prompt that works through this table is [`18-figure-loop-prompt.md`](18-figure-loop-prompt.md).
+
+Filled 2026-12-18 from the code. 8 rows done, 104 to do: 33 with a current web scene, 71 with an
+outdated one.
+
+## How to read it
+
+| Column | Values |
+|---|---|
+| Fig | The number in the figure's caption on the web page. It is what the reader sees, and it does not always match the topic's number in `branches.ts` (see the line under each topic). |
+| Scene id | `static let id` in the Swift file, equal to the web component name. |
+| Web | `current`: the web scene uses `SceneStage`, `useSceneHover` and `useTranslations`, has a guide entry and no animation loop of its own. `outdated`: anything else. |
+| Status | `todo`, `in progress <tag>`, `done`, `blocked: <reason>`. |
+| Kit | `yes` when the Swift scene's root is `SceneStack`. |
+| Playback | For a current web scene, what the port must use: `duration` (web `duration`), `simulation` (web `simulation`), `cycle` (web playback with neither, open-ended), `static` (no playback). `after web step` until the web scene is current. A done row gives the value. |
+| Readouts | `yes` when every number that changes is a `SceneReadoutItem` and none is drawn on the canvas. |
+| Guide | `none`, `web` (entry in `lib/content/figure-guides.ts` with en and he strings), `published` (the owner has run `pnpm content:publish-guides` since). Guides were last published at web commit `67c25b2`; whether a `web` row is already live was not checked. |
+| Tests | For a done row, the test files that cover its maths. `to check` on a row not yet worked. `none needed` when the scene has no maths outside its own file. |
+| Owner | `no` until the owner has looked at it on the phone. Only the owner writes `yes`. |
+| Notes | Playbook §7.1 group (A no kit, B no `SceneControls`, C `SceneTicker`, D `ScenePlayhead` / `SceneLegend`, E numbers formatted in the file), what is to be replaced, and for an outdated web scene what it lacks. |
+
+## Taking rows (safe for two runs at once)
+
+1. Take the first topic below whose rows are all `todo`. Never take part of a topic, and never a
+   topic with a row `in progress` or `blocked`.
+2. Make a tag: the time and four random letters, for example `2026-12-18T14:05-qhzt`.
+3. For each row of the topic, replace `| todo |` with `| in progress <tag> |` by an exact-match
+   edit of that one line. If an edit does not match, another run has the row: put back any rows
+   you already marked and take the next topic.
+4. Read the topic's rows again. Go on only if every row carries your tag.
+5. At the end set each row to `done` or `blocked: <reason>` and fill its columns. A run that
+   stops early puts its unfinished rows back to `todo`.
+
+A row left `in progress` by a run that died is put back to `todo` by the owner, not by an agent.
+
+## Part 1. Web scene is current: port it
+
+
+### classical-mechanics/motion-in-a-straight-line
+
+FIG.01 in `branches.ts`, module `kinematics-newton`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 01a | `InclinedPlaneScene` | current | done | yes | duration (roll time) | yes | web | none needed | no | ball keeps its place on the ramp when θ changes |
+| 01b | `TangentZoomScene` | current | done | yes | static | yes | web | `SceneTicksTests` | no | no pointer guidelines (touch) |
+| 01c | `FreeFallScene` | current | done | yes | simulation, rate 0.5 | yes | web | `FreeFallDragTests` (golden) | no | bar note and slider `onCommit` added to the kit |
+| 01d | `KinematicsGraphScene` | current | done | yes | duration 5 s, scrub | yes | web | `SceneTicksTests`, `ScenePlaybackBarTests` | no | scrubber added to the kit; no pointer guidelines (touch) |
+
+### classical-mechanics/newtons-three-laws
+
+FIG.03 in `branches.ts`, module `kinematics-newton`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 03a | `FirstLawScene` | current | todo | no | simulation | no | web | to check | no | group A+C+E; `SceneTicker`; 1 formatted numbers |
+| 03b | `FMaScene` | current | todo | no | simulation | no | web | to check | no | group A+C+E; `SceneTicker`; 5 formatted numbers |
+| 03c | `ActionReactionScene` | current | todo | no | duration | no | web | to check | no | group A+C+E; `SceneTicker`; 4 formatted numbers |
+
+### classical-mechanics/circular-motion
+
+FIG.04 in `branches.ts`, module `kinematics-newton`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 04a | `VelocityTriangleScene` | current | done | yes | cycle 4 s | yes | web | `CircularMotionTests`, `CircularMotionGoldenTests` | no | |
+| 04b | `CentripetalForceScene` | current | done | yes | duration 3 laps | yes | web | `CircularMotionGoldenTests` (`BendGrip`) | no | |
+| 04c | `AngularVelocityScene` | current | done | yes | cycle 4 s, simulation | yes | web | `CircularMotionTests`, `CircularMotionGoldenTests` | no | |
+| 04d | `NewtonsCannonScene` | current | done | yes | cycle 6 s | yes | web | `CircularMotionTests`, `CircularMotionGoldenTests` | no | |
+
+### classical-mechanics/friction-and-drag
+
+FIG.05 in `branches.ts`, module `kinematics-newton`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 04a | `FrictionRampScene` | current | todo | no | simulation | no | web | to check | no | group A+C+E; `SceneTicker`; 4 formatted numbers |
+| 04b | `TerminalVelocityScene` | current | todo | no | duration | no | web | to check | no | group A+C+E; `SceneTicker`; 2 formatted numbers |
+| 04c | `DragRegimesScene` | current | todo | no | static | no | web | to check | no | group A+E; 1 formatted numbers |
+
+### classical-mechanics/energy-and-work
+
+FIG.07 in `branches.ts`, module `conservation-laws`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 05a | `WorkScene` | current | todo | no | duration | no | web | to check | no | group B+C; `SceneTicker` |
+| 05b | `EnergyBowlScene` | current | todo | no | simulation | no | web | to check | no | group A+C+E; `SceneTicker`; 3 formatted numbers |
+| 05c | `PowerScene` | current | todo | no | duration | no | web | to check | no | group B+C; `SceneTicker` |
+
+### classical-mechanics/momentum-and-collisions
+
+FIG.08 in `branches.ts`, module `conservation-laws`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 06a | `CenterOfMassScene` | current | todo | no | duration | no | web | to check | no | group B+C; `SceneTicker` |
+| 06b | `CollisionScene` | current | todo | no | duration | no | web | to check | no | group A+C+E; `SceneTicker`; 2 formatted numbers |
+
+### electromagnetism/the-electric-field
+
+FIG.02 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 02a | `FieldLinesPointScene` | current | todo | no | static | no | web | to check | no | group A+C; `SceneTicker` |
+| 02b | `FieldLinesDipoleScene` | current | todo | no | static | no | web | to check | no | group B+C; `SceneTicker` |
+| 02c | `FieldLinesParallelPlatesScene` | current | todo | no | static | no | web | to check | no | group B+C; `SceneTicker` |
+
+### electromagnetism/gauss-law
+
+FIG.03 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 03a | `FluxThroughSurfaceScene` | current | todo | no | static | no | web | to check | no | group A+E; 3 formatted numbers |
+| 03b | `GaussSymmetryScene` | current | todo | no | static | no | web | to check | no | group B+C; `SceneTicker` |
+| 03c | `GaussianSurfacesScene` | current | todo | no | static | no | web | to check | no | group B+C+E; `SceneTicker`; 1 formatted numbers |
+
+### electromagnetism/electric-potential
+
+FIG.04 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 04a | `PotentialSurfaceScene` | current | todo | no | static | no | web | to check | no | group B+C; `SceneTicker` |
+| 04b | `EquipotentialLinesScene` | current | todo | no | static | no | web | to check | no | group A+C; `SceneTicker` |
+| 04c | `VoltageRampScene` | current | todo | no | duration | no | web | to check | no | group A+C+E; `SceneTicker`; 7 formatted numbers |
+
+### electromagnetism/capacitance-and-field-energy
+
+FIG.05 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 05a | `ParallelPlateCapacitorScene` | current | todo | no | static | no | web | to check | no | group A+C+E; `SceneTicker`; 18 formatted numbers |
+| 05b | `CapacitorChargingScene` | current | todo | no | simulation | no | web | to check | no | group A+C+D+E; `SceneTicker`; `ScenePlayhead`; 3 formatted numbers |
+| 05c | `EnergyDensityScene` | current | todo | no | static | no | web | to check | no | group A+C+E; `SceneTicker`; 9 formatted numbers |
+
+### electromagnetism/conductors-and-shielding
+
+FIG.06 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 06a | `FaradayCageScene` | current | todo | no | duration | no | web | to check | no | group B+C+E; `SceneTicker`; 2 formatted numbers |
+| 06b | `ConductorChargeDistributionScene` | current | todo | no | static | no | web | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 1 formatted numbers |
+| 06c | `LightningShelterScene` | current | todo | no | duration | no | web | to check | no | group B+C; `SceneTicker` |
+
+### electromagnetism/method-of-images
+
+FIG.07 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 07a | `ImageChargePlaneScene` | current | todo | no | static | no | web | to check | no | group A+C+E; `SceneTicker`; 2 formatted numbers |
+| 07b | `InducedChargeScene` | current | todo | no | static | no | web | to check | no | group A+E; 6 formatted numbers |
+| 07c | `ImageChargeSphereScene` | current | todo | no | static | no | web | to check | no | group A+E; 8 formatted numbers |
+
+### thermodynamics/the-maxwell-boltzmann-distribution
+
+FIG.16 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 16a | `MaxwellBoltzmannScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 1 formatted numbers |
+| 16b | `BoltzmannFactorScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 5 formatted numbers |
+| 16c | `SternExperimentScene` | current | todo | no | simulation | no | web | to check | no | group A+E; raw `Slider`; 1 formatted numbers |
+
+## Part 2. Web scene is outdated: web first, then port
+
+
+### classical-mechanics/oscillators-everywhere
+
+FIG.18 in `branches.ts`, module `oscillations`. Hebrew article: yes. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 18b | `CoupledPendulumScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C; `SceneTicker`; web lacks: cards, hover link, strings, guide, own loop |
+
+### classical-mechanics/damped-and-driven-oscillations
+
+FIG.19 in `branches.ts`, module `oscillations`. Hebrew article: no. iOS has 1 of the page's 4 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 19d | `DampedPendulumScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### relativity/relative-simultaneity
+
+FIG.05 in `branches.ts`, module `sr-foundations`. Hebrew article: no. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 05b | `SpacetimeDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group B+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### relativity/time-dilation
+
+FIG.06 in `branches.ts`, module `sr-kinematics`. Hebrew article: no. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 06c | `SpacetimeClockScene` | outdated | todo | no | after web step | no | none | to check | no | group B+D; `SceneLegend`; web lacks: cards, hover link, strings, guide |
+
+### relativity/the-lorentz-transformation
+
+FIG.08 in `branches.ts`, module `sr-kinematics`. Hebrew article: no. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 08b | `InvariantIntervalScene` | outdated | todo | no | after web step | no | none | to check | no | group B+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### relativity/spacetime-diagrams
+
+FIG.11 in `branches.ts`, module `spacetime-geometry`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 11a | `MinkowskiAxesScene` | outdated | todo | no | after web step | no | none | to check | no | group B+D+E; `SceneLegend`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 11b | `WorldlineConstructionScene` | outdated | todo | no | after web step | no | none | to check | no | group B+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 11c | `BoostedFrameScene` | outdated | todo | no | after web step | no | none | to check | no | group B+D+E; `SceneLegend`; 2 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### relativity/the-invariant-interval
+
+FIG.12 in `branches.ts`, module `spacetime-geometry`. Hebrew article: no. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 12a | `IntervalScene` | outdated | todo | no | after web step | no | none | to check | no | group B; web lacks: cards, hover link, strings, guide |
+
+### relativity/light-cones-and-causality
+
+FIG.13 in `branches.ts`, module `spacetime-geometry`. Hebrew article: no. iOS has 2 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 13a | `LightConeScene` | outdated | todo | no | after web step | no | none | to check | no | group B; web lacks: cards, hover link, strings, guide |
+| 13b | `CausalityTiltScene` | outdated | todo | no | after web step | no | none | to check | no | group B+E; 2 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### relativity/four-vectors-and-proper-time
+
+FIG.14 in `branches.ts`, module `spacetime-geometry`. Hebrew article: no. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 14b | `ProperTimeIntegralScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### relativity/the-twin-paradox
+
+FIG.15 in `branches.ts`, module `spacetime-geometry`. Hebrew article: no. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 15a | `KinkedWorldlineScene` | outdated | todo | no | after web step | no | none | to check | no | group A+D+E; `ScenePlayhead`; `SceneLegend`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### relativity/the-barn-pole-paradox
+
+FIG.21 in `branches.ts`, module `sr-applications`. Hebrew article: no. iOS has 2 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 21a | `BarnFrameScene` | outdated | todo | no | after web step | no | none | to check | no | group A+D+E; `SceneLegend`; 3 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 21b | `PoleFrameScene` | outdated | todo | no | after web step | no | none | to check | no | group A+D+E; `SceneLegend`; 4 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### relativity/bells-spaceship-paradox
+
+FIG.22 in `branches.ts`, module `sr-applications`. Hebrew article: no. iOS has 2 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 22a | `BellTwoRocketsScene` | outdated | todo | no | after web step | no | none | to check | no | group B+D+E; `ScenePlayhead`; `SceneLegend`; 3 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 22c | `BornRigidComparisonScene` | outdated | todo | no | after web step | no | none | to check | no | group B+D+E; `ScenePlayhead`; `SceneLegend`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### relativity/manifolds-and-tangent-spaces
+
+FIG.29 in `branches.ts`, module `tensor-calculus`. Hebrew article: no. iOS has 2 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 29b | `SphereManifoldScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+D; `SceneTicker`; `SceneLegend`; web lacks: cards, hover link, strings, guide, own loop |
+| 29c | `TangentSpaceScene` | outdated | todo | no | after web step | no | none | to check | no | group B+D; `SceneLegend`; web lacks: cards, hover link, strings, guide |
+
+### relativity/the-metric-tensor
+
+FIG.31 in `branches.ts`, module `tensor-calculus`. Hebrew article: no. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 31a | `MetricEllipsesScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+D+E; `SceneTicker`; `SceneLegend`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### relativity/christoffels-and-parallel-transport
+
+FIG.32 in `branches.ts`, module `tensor-calculus`. Hebrew article: no. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 32c | `SphericalTriangleHolonomyScene` | outdated | todo | no | after web step | no | none | to check | no | group A+D+E; `SceneLegend`; 2 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### relativity/geodesics
+
+FIG.33 in `branches.ts`, module `tensor-calculus`. Hebrew article: no. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 33a | `GreatCircleGeodesicScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+D+E; `SceneTicker`; `SceneLegend`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### relativity/the-riemann-tensor
+
+FIG.34 in `branches.ts`, module `curvature-and-efe`. Hebrew article: no. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 34c | `RiemannVsFlatScene` | outdated | todo | no | after web step | no | none | to check | no | group A+D+E; `SceneLegend`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### relativity/ricci-and-the-einstein-tensor
+
+FIG.35 in `branches.ts`, module `curvature-and-efe`. Hebrew article: no. iOS has 1 of the page's 3 figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 35b | `RicciScalarHeatmapScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/what-is-temperature
+
+FIG.01 in `branches.ts`, module `temperature-and-heat`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 01a | `ThermoscopeScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 01b | `ThermalEquilibriumScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/heat-and-the-caloric-theory
+
+FIG.02 in `branches.ts`, module `temperature-and-heat`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 02a | `RumfordCannonScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 3 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 02b | `JoulePaddleScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 8 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/heat-capacity-and-calorimetry
+
+FIG.03 in `branches.ts`, module `temperature-and-heat`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 03a | `SpecificHeatBarScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 03b | `CalorimeterMixtureScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 03c | `CvCpPistonScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 5 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/phase-changes-and-latent-heat
+
+FIG.04 in `branches.ts`, module `temperature-and-heat`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 04a | `HeatingCurveScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 04b | `PhaseDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 04c | `SupercoolingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/internal-energy-and-the-first-law
+
+FIG.05 in `branches.ts`, module `first-law`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 05a | `FirstLawAccountingScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
+| 05b | `ThreeDiscoveriesTimelineScene` | outdated | todo | no | after web step | no | none | to check | no | group B; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/work-and-pv-diagrams
+
+FIG.06 in `branches.ts`, module `first-law`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 06a | `PvDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 06b | `CycleWorkScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 06c | `ReversibleVsIrreversibleScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/isothermal-and-adiabatic-processes
+
+FIG.07 in `branches.ts`, module `first-law`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 07a | `IsothermalVsAdiabaticScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 7 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 07b | `BicyclePumpScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 07c | `CloudFormationScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/heat-engines-and-carnot
+
+FIG.08 in `branches.ts`, module `second-law`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 08a | `CarnotCycleScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 5 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 08b | `EngineEfficiencyBarsScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 2 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 08c | `TsDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/the-second-law
+
+FIG.09 in `branches.ts`, module `second-law`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 09a | `ClausiusVsKelvinScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 8 formatted numbers |
+| 09b | `PerpetualMotionScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/entropy-and-the-clausius-inequality
+
+FIG.10 in `branches.ts`, module `second-law`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 10a | `EntropyMixingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 10b | `ReversibleVsIrreversibleDsScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 10c | `TsDiagramReduxScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/microstates-and-macrostates
+
+FIG.11 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 11a | `CoinMultiplicityScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 11b | `TwoBoxGasScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/boltzmanns-entropy-formula
+
+FIG.12 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 12a | `BoltzmannTombstoneScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide, own loop |
+| 12b | `MultiplicityToEntropyScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/the-arrow-of-time
+
+FIG.13 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 13a | `ReversibleMoviesScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide, own loop |
+| 13b | `LoschmidtReversalScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 13c | `MaxwellsDemonScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/the-ideal-gas-law
+
+FIG.14 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 14a | `GasLawsTripleScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
+| 14b | `IdealVsRealGasScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/pressure-from-molecular-collisions
+
+FIG.15 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 15a | `MolecularPressureScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 5 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 15b | `RmsSpeedScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/equipartition-and-degrees-of-freedom
+
+FIG.17 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 17a | `DegreesOfFreedomScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 17b | `EquipartitionFailureScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/brownian-motion
+
+FIG.18 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 18a | `BrownianWalkScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 18b | `PerrinCountingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/the-partition-function
+
+FIG.19 in `branches.ts`, module `statistical-mechanics`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 19a | `TwoLevelSystemScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 19b | `PartitionToThermoScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/free-energies-and-maxwells-demon
+
+FIG.20 in `branches.ts`, module `statistical-mechanics`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 20a | `FourFreeEnergiesScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide |
+| 20b | `SzilardEngineScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/fluctuations-and-dissipation
+
+FIG.21 in `branches.ts`, module `statistical-mechanics`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 21a | `FluctuationScalingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 21b | `JohnsonNyquistScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 7 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### No topic page
+
+`BeatsScene` is in the Ask catalog (`lib/ask/scene-catalog.ts`) and on no topic page. Web file `components/physics/beats-scene.tsx`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| none | `BeatsScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |

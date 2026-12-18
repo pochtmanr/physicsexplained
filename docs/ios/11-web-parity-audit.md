@@ -18,7 +18,7 @@ not, what blocks each gap, and a ranked list of ideas. The plan that came out of
 | Area | What the app does today | Main code |
 |---|---|---|
 | Shell | One `TabView` with `.sidebarAdaptable`: Browse, Ask, Play, Account. On iPad the tabs become a sidebar. | `App/RootView.swift` |
-| Browse | Branches → modules → topics from the Supabase taxonomy, cache-then-network (GRDB), coming-soon branches, physicist and glossary indexes, topic favorites (`topic_favorites`). iPad: Browse split view with `BrowseSidebar`. | `App/Browse/`, `PXAPI` |
+| Browse | Branches → modules → topics from the Supabase taxonomy, cache-then-network (GRDB), coming-soon branches (each opens a page), the branch hero with the live dot figure and the Introduction sheet (2026-12-18), physicist and glossary indexes, topic favorites (`topic_favorites`). iPad: Browse split view with `BrowseSidebar`. | `App/Browse/`, `PXAPI` |
 | Reader | Native `Block[]` renderer, SwiftMath formulas, figures (native scene if ported, else server snapshot), term and physicist sheets, aside links, reader text size, reading measure on iPad. | `PXBlocks`, `App/Reader/` |
 | Scenes | About 110 native scene ports across classical mechanics, electromagnetism, relativity, thermodynamics. Fullscreen expand. Gallery scene browser. | `PXScenes/Scenes/*` |
 | Ask | Streaming chat over `/api/ask/stream` with bearer auth, progress tree, sources, inline scenes, native plots, conversation list (star, delete), usage wall. iPad: list + detail, ⌘N, ⌘↩, two-up sources. | `PXAsk` |

@@ -26,6 +26,9 @@ with `git show 2d55a4f:docs/ios/prompts/<file>`.
 | `13-home-design.md` | Home tab (Dec 2026): tabs become Home, Ask, Profile; living branch deck, resume, knowledge, Play and Ask cards; build steps H0–H6 |
 | `14-ask-design.md` | Ask tab (Dec 2026): always a chat; history drawer (phone), floating panel (medium), sidebar (iPad); glass composer with dictation; message actions; deep links |
 | `15-shell-design.md` | App shell (Dec 2026): split tab bar (Home + Ask, Search detached), full-screen Ask on a phone, Search tab and its ranking, Profile as a sheet |
+| `16-figure-standard-plan.md` | Every iOS figure at the Circular Motion standard (Dec 2026): web against iOS element by element, real web state per topic, rules for a run, the "done" checklist |
+| `17-figure-status.md` | Status table, one row per iOS scene (112): web state, kit, playback, readouts, guide, tests, owner checked; also the lock between parallel runs |
+| `18-figure-loop-prompt.md` | The one prompt re-run until the status table is done; one topic per run |
 
 Older documents name `/Users/roman/Developer/physics`; the checkout is now
 `/Volumes/RomanSSD/physics`.
