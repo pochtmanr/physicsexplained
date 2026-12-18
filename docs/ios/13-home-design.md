@@ -173,3 +173,24 @@ The user checks visually. Screens to open after each step:
 - `…://gallery/section/home` for the fixture states.
 - iPhone 17 Pro portrait and landscape, iPhone Duo folded and unfolded, iPad mini, iPad Pro 13" at 1/3, 1/2, 2/3 and full: the resize drill from release plan §7, starting on Home with a figure being dragged.
 - Reduce Motion on, Low Power Mode on, largest Dynamic Type, VoiceOver over the deck.
+
+## Changed 2026-12-17: Home follows the web dashboard
+
+Supersedes the section order and the branch rows above.
+
+- **Order:** Continue reading and Term of the day (the two square widgets, each with an accent glyph in its eyebrow), Saved, Library and Dictionary (two cards, `LibraryCards`), Playground (one card with a photograph behind its name, `PlayCard`), Physicists, Recent chats at the foot. `HomeFeed.sections` is the source of truth; `HomeLayout.rows(for:)` arranges it per width class.
+- **Gone from Home:** the branch rows, the Ask card (Ask is a tab) and the Popular list. `BranchList`, `AskCard` and `PopularList` are used by the Gallery only.
+- **Recent chats** (`RecentChats`): the three latest conversations and New chat, signed in with at least one chat.
+- **Top corner:** the reader (`ProfileToolbarItem`, trailing). With a picture, the picture fills the button with no glass behind it; without, the stock glass button with a person. On a phone it opens the navigation panel; beside the iPad sidebar it opens Profile. Avatars carry no ring anywhere. See `15-shell-design.md`.
+- **Cards:** the standard iOS card (`PXColors.card`, no hairline, no shadow). `surface1/2/3` are aliases of the card colours and `surfaceBorder` is clear. Accent is for buttons and icons, not card titles or borders.
+
+## Changed 2026-12-17 (later): play card, Physics.Ask, library screens
+
+- **Playground card** (`PlayCard`): features the Spacecraft playground, same photograph, with a frosted chip at the top ("8 spacecraft" and a drawn satellite; the count comes from `SpacecraftID`). The card itself is `App/Play/PlaygroundPictureCard.swift`, shared with the playground index, where beta playgrounds carry a "Beta" chip.
+- **Chats section** (`RecentChats`): titled "Physics.Ask", with New chat as a filled accent chip (white text, `HomeActionLabel(.filled, symbol: "plus")`). The card opens with a "Recent chats" label over the three rows.
+- **Library screens** wear Home's language: `HomeCard`, sentence-case `HomeHeader`s, `.cardTitle` / `.cardDetail` / `.cardLabel`, no grid wash, mono eyebrows or outlined badges. Each page starts with a large `LibraryTitle` that scrolls away (`App/Browse/LibraryFurniture.swift`); the bar is empty.
+  - **The Library** (`BranchListView`): `BranchList` rows (tiles from medium up) with "12 of 35 read" and the Start / Continue chip, then "More to explore": Dictionary, Physicists, Playgrounds.
+  - **A branch** (`BranchView`): icon, name, subtitle, "5 modules · 35 topics · 8 read"; each module is a card of topic rows with a checkmark when read and a thin bar when under way.
+  - **Physicists** (`PhysicistGrid`): portrait cards, 2 / 3 / 4 / 5 columns by width class. **Dictionary** (`TermList`): cards of rows grouped by first letter. Era and category chips and the search field are unchanged (`EntryIndexView`).
+  - **Playgrounds** (`PlaygroundListView`): picture cards, two columns from medium up.
+

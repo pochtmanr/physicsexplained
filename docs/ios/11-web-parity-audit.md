@@ -142,8 +142,23 @@ Grouped by product area, newest work last within each group.
 - Converted so far: motion in a straight line, the kinematics and Newton
   module, conservation laws, Maxwell–Boltzmann, Coulomb's law, the electric
   field (in progress).
-- **Content source:** guides are TypeScript plus locale JSON in the web repo.
-  Not in Supabase.
+- **Content source:** guides are TypeScript plus locale JSON in the web repo,
+  published to Supabase since 18 December 2026 (`figure_guides`,
+  `figure_guide_strings`; `pnpm content:publish-guides`; contract in
+  `02-api-contracts.md` §2.5).
+- **iOS status (18 December 2026, compiled, not yet checked on a device):**
+  the app loads every guide (`ContentRepository.figureGuides`, `FigureGuideStore`)
+  and shows it in the figure's full view (`PXBlocks/Figures/FigureGuidePanel.swift`):
+  below the figure under the regular width class, in a trailing panel from it up.
+  The playback standard (`PXScenes/Kit/ScenePlayback.swift`: plays once in view,
+  holds, Replay, Loop, nothing under Reduce Motion), text readouts
+  (`SceneReadout`) and guide-to-drawing highlighting (`SceneLink`, `FigureLink`)
+  exist for one topic so far, **circular motion** (`VelocityTriangleScene`,
+  `CentripetalForceScene`, `AngularVelocityScene`, `NewtonsCannonScene`); its
+  page also lists the topic's practice problems, which open the website.
+  Every other native scene still uses the old loop and has no highlighting.
+  Known gaps: opening full view recreates the scene (state is not kept), and
+  equation and problem links leave the app because it has no screen for them.
 
 ### 2.5 Playgrounds — two new, one changed
 

@@ -7,6 +7,7 @@ Next.js 15 App Router site (physics.it.com) with an iOS app in `ios/`. `README.m
 - `npx tsc --noEmit` and `pnpm test` must pass. Test files live under `tests/**`, mirroring `lib/` and `app/`.
 - There is no ESLint config; `pnpm lint` prompts interactively and does not run.
 - Do not run `pnpm build` in this folder while a `next dev` is running here; it corrupts `.next`. Typecheck and tests are the local gate.
+- **Keep it fast, and no simulators.** Do not boot an iOS simulator, launch the app in one or take screenshots, and do not run headless browser passes to check how something looks. The owner checks the website on localhost and the app on their own iPhone. Finish the code, run the checks above (for iOS, the ones in `ios/AGENTS.md`), and say what to look at and where.
 
 ## Where things are
 

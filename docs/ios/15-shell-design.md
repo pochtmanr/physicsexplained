@@ -63,3 +63,16 @@ Results push onto the Search tab's own stack (`WindowState.searchPath`) through 
 - Search button: the bar becomes the field with the keyboard up at once.
 - Search: `search?q=entr`, `noether`, `pendlum` (a typo), a miss; the Ask card.
 - iPad and unfolded Duo: sidebar rows Home, Ask, Search; resize across compact and regular while in Ask.
+
+## Changed 2026-12-17: navigation panel, Profile as a page
+
+Supersedes "Profile as a sheet" above for a phone.
+
+- **Home is a plain `NavigationStack`** (`BrowseTab`), not a `NavigationSplitView`: collapsed, the split view kept its sidebar ("Library") as a hidden screen under Home, which the Home tab popped to and Home's Back button led to.
+- **Navigation panel** (`HomeMenu` in `SidePanelContainer`, `WindowState.isMenuOpen`): opened by the reader's avatar at Home's top trailing corner or a swipe in from the trailing edge. Groups: Browse (Home, The Library, Dictionary, Physicists, Playgrounds) at the top; at the foot, Saved, Profile and Subscription above the reader's card, which shows the name and the plan, not usage. The panel is an overlay; the stack under it is not transformed. The tab bar hides while it is open, and it closes on any tab change, deep link or playground.
+- **Profile** is a page over Home on a phone, reached from the panel, with the same avatar in its corner. Tapping the Home tab again closes it. With both size classes regular the library sidebar sits beside Home and Profile is still a sheet from the sidebar's header.
+- **Ask opens by a tap only** (tab bar, Home card). The trailing-edge swipe is the panel on Home and the history drawer inside Ask; the leading edge is always the system back swipe.
+- **Ask is full screen** wherever either size class is compact, so a large phone on its side does not get the split view.
+- **Scroll edges:** every scroll view fades into the system soft blur at the top and bottom (`scrollEdgeEffectStyle(.soft)`, set once on the `TabView` in `RootView`). Home has no collapsing large title: "Home" is the first line of the page and scrolls away; the bar holds the avatar alone.
+- **One side panel** (later the same day): `SidePanelContainer` moved to `PXDesign/Components/PXSidePanel.swift` and Ask's history uses it too (`14-ask-design.md`). In Ask a swipe in from the leading edge is Back.
+- **The panel is a layer under the screen** (2026-12-18): `PXSidePanel` is drawn once, by `RootView`, around the whole `TabView`. Opening it slides the screen, tab bar included, to the leading side as a rounded card, with the panel on `PXColors.panelBg` underneath (`HomeMenu` on Home, the chat history in Ask). Home no longer hides the tab bar while the menu is open: the bar travels with the card. The opening strip at the trailing edge leaves the bottom 96 pt alone (the search button, the composer's send button). The numbers of the push are `PXSidePanelGeometry`. Beside the iPad sidebar and in Ask's split view the panel is off and nothing is transformed.

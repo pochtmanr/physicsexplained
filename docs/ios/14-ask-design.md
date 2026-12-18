@@ -32,3 +32,18 @@ The chat's top bar has Back at the leading end and the history button at the tra
 - `physicsexplained://ask/new` — a fresh chat with the keyboard up.
 - `physicsexplained://ask/history` — the drawer open (at a regular width the sidebar is always there).
 - `physicsexplained://gallery/section/chatStates` — chat states on fixtures.
+
+## Changed 2026-12-17: the drawer is an overlay, and the leading edge goes back
+
+Supersedes the push style in the table above.
+
+- `AskDrawerContainer` is now a thin wrapper over `PXDesign`'s `PXSidePanel`, the container Home's menu uses: the history slides over a dimmed chat from the trailing edge at every compact width (up to 380 pt). The chat is never framed, masked, scaled or offset.
+- Why: the push drawer cleared its drag outside the closing animation, so every closing swipe ended in a jump of the shrunk chat card; and its drag was plain state, so a gesture the system cancelled left the whole chat, Back button included, with hit testing off.
+- A swipe in from the leading 16 pt leaves Ask (`onBack`, `WindowState.leaveAsk()`), the same as the Back button. The chat is a tab's page, so the system back swipe has nothing to pop. The chat does not follow the finger; the transition is the tab switch.
+
+## Changed 2026-12-18: the history is a layer under the chat
+
+- The history is again a push, built on the fixed gesture code: `PXSidePanel` now lays the panel **under** the screen at the trailing edge. Opening it slides the chat to the leading side as a card (36 pt corners, a light dimmer, a hairline down its edge; no shadow), and the history shows on `PXColors.panelBg` in the space it leaves. The chat is only offset: never framed, masked or scaled (the round corners are caps in the panel colour drawn over it, because masking the whole tab view made the slide freeze).
+- One panel for the window: `RootView` wraps the whole `TabView` in it and shows the history in Ask and Home's menu on Home (`15-shell-design.md`). `AskDrawerContainer` is gone.
+- The drag is still a `GestureState` reset inside the snap's animation, and the drawn open state (`shown`) changes in the same animation, so a closing swipe does not jump and a cancelled drag resets itself.
+- Opening the panel dismisses the keyboard. With Reduce Motion nothing slides: the panel fades in over the dimmed chat.
