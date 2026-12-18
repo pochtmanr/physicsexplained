@@ -46,6 +46,7 @@ The site reads content from Supabase. To preview unpublished MDX without publish
 | `npx tsc --noEmit` | Typecheck. There is no ESLint config, so `pnpm lint` does not run |
 | `pnpm content:publish` | Publish topic MDX to Supabase (`--only <branch>/<topic>` for one) |
 | `pnpm content:publish-problems` | Publish practice problems |
+| `pnpm content:publish-guides` | Publish the figure guides the iOS app reads |
 | `pnpm content:publish-seeds` | Publish seed JSON from `content/seeds/` |
 | `pnpm content:publish-taxonomy` | Publish the branch, module and topic tree the iOS app reads |
 | `pnpm content:backfill-sameas` | Fill `sameAs` links for physicists |

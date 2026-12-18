@@ -77,7 +77,7 @@ Server actions in `app/actions/` cover sign-in, sign-out, contact form, email si
 3. Pages read `content_entries` at build time and render blocks with `components/content/content-blocks.tsx`. Because pages are prerendered, **published content appears only after a rebuild and deploy**.
 4. Figures are React components in `components/physics/`, referenced from blocks by name through `lib/content/simulation-registry.ts`.
 
-Not everything comes from MDX. Dictionary and physicist rows live only in the database; full term articles are TypeScript files in `lib/content/term-articles/`. Problems are defined in `lib/problems/<branch>/` and published with `pnpm content:publish-problems`. The iOS taxonomy is published with `pnpm content:publish-taxonomy`. `pnpm ask:sync-scenes` regenerates the scene catalogue the tutor searches.
+Not everything comes from MDX. Dictionary and physicist rows live only in the database; full term articles are TypeScript files in `lib/content/term-articles/`. Problems are defined in `lib/problems/<branch>/` and published with `pnpm content:publish-problems`. The iOS taxonomy is published with `pnpm content:publish-taxonomy`. Figure guides are published for the iOS app with `pnpm content:publish-guides`; the web reads them from its own bundle. `pnpm ask:sync-scenes` regenerates the scene catalogue the tutor searches.
 
 For local work on unpublished text, `CONTENT_FROM_MDX=1 pnpm dev` reads the MDX files directly.
 

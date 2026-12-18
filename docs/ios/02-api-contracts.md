@@ -103,6 +103,36 @@ Public-read. Since 1.1 the dashboard reads `problems` for titles and order, sele
 
 ---
 
+### 2.5 `figure_guides` / `figure_guide_strings` — source: `0027_figure_guides.sql`
+
+The guide the web shows beside a figure in full view. Public-read. Written by `pnpm content:publish-guides` from `lib/content/figure-guides.ts` (structure) and `messages/<locale>/scenes.json` under `<scene>.guide` (wording); the row shapes are built in `lib/content/figure-guide-rows.ts`.
+
+- `figure_guides`: `scene_id text PK` (the simulation component name, as in `figure.content.component` and `scene_catalog.id`), `structure jsonb`, `updated_at`.
+- `figure_guide_strings`: PK `(scene_id, locale)`; `strings jsonb`, `updated_at`. A scene with no row for a locale has no translation yet: fall back to `en`.
+
+```jsonc
+// figure_guides.structure
+{
+  "prose": { "before": 2, "after": 0 },   // article paragraphs directly before / after the figure, taken from the entry's blocks
+  "readouts": [{ "key": "acceleration", "color": "cyan" }, { "key": "rollTime", "color": null }],
+  "controls": [{ "key": "angle", "color": null }],
+  "formulas": [{ "key": "distance", "tex": "d = \\tfrac{1}{2}\\,a\\,t^2" }],
+  "terms": ["acceleration"],              // glossary slugs
+  "physicists": ["galileo-galilei"],
+  "equations": ["position-time-relation"],
+  "problems": ["motion-in-a-straight-line-medium-final-velocity-from-acceleration"]
+}
+// figure_guide_strings.strings
+{
+  "items": { "acceleration": { "label": "Acceleration a", "text": "How quickly…" }, "angle": { "label": "Angle θ", "text": "…" } },
+  "formulas": { "distance": "Distance from rest grows as the square of the time." },
+  "try": ["Set the angle to 5°, then to 45°…", "…"],   // in order
+  "limits": "The ball is treated as…"                    // or null
+}
+```
+
+`color` is a brand token name (`cyan`, `amber`, `magenta`, `mint`, `blue`, `red`, `purple`, `orange`) or null. `strings.items` holds every key named in `readouts` and `controls`, and `strings.formulas` every key in `formulas`; the publish script refuses to write a guide that breaks this. Decode unknown fields leniently: the web may add to both objects.
+
 ## 3. `Block[]` JSON schema — source: `/Users/roman/Developer/physics/lib/content/blocks.ts` (transcribed verbatim)
 
 ```ts
