@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getEquation, EQUATIONS } from "@/lib/content/equations";
-import { getEquationStringsForLocale, getProblemsForEquationFromDb } from "@/lib/problems/equation-strings";
+import { getEquationStringsOrEnglish, getProblemsForEquationFromDb } from "@/lib/problems/equation-strings";
+import { topicPathBySlug } from "@/lib/content/branches";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { TopicHeader } from "@/components/layout/topic-header";
 import { Section } from "@/components/layout/section";
@@ -17,10 +18,12 @@ import { isProblemDifficulty } from "@/lib/content/difficulty";
 import { DifficultyChip } from "@/components/problems/difficulty-chip";
 import { getProblem, problemPath } from "@/lib/content/problems";
 
-/** A problem row from the database, linked under its branch (classical mechanics if unknown). */
-function problemPathById(id: string, topicSlug: string): string {
+/** A problem row from the database, linked under its own branch; null if nothing places it. */
+function problemPathById(id: string, topicSlug: string): string | null {
   const problem = getProblem(id);
-  return problem ? problemPath(problem) : `/classical-mechanics/${topicSlug}/problems/${id}`;
+  if (problem) return problemPath(problem);
+  const topic = topicPathBySlug(topicSlug);
+  return topic ? `${topic}/problems/${id}` : null;
 }
 
 export const dynamic = "force-static";
@@ -38,7 +41,7 @@ export async function generateMetadata({ params }: PageProps) {
   const { locale, slug } = await params;
   const eq = getEquation(slug);
   if (!eq) return {};
-  const strings = await getEquationStringsForLocale(slug, locale);
+  const strings = (await getEquationStringsOrEnglish(slug, locale))?.strings;
   if (!strings) return {};
   // The equation reference is English-only, so other locales canonicalise here.
   return buildPageMetadata({
@@ -55,10 +58,12 @@ export default async function EquationPage({ params }: PageProps) {
   const { locale, slug } = await params;
   const eq = getEquation(slug);
   if (!eq) notFound();
-  const strings = await getEquationStringsForLocale(slug, locale);
-  if (!strings) notFound();
+  // An equation not yet written in the reader's language is shown in English.
+  const found = await getEquationStringsOrEnglish(slug, locale);
+  if (!found) notFound();
+  const { strings, inEnglish } = found;
 
-  const problems = await getProblemsForEquationFromDb(slug, locale);
+  const problems = await getProblemsForEquationFromDb(slug, inEnglish ? defaultLocale : locale);
   const tProblems = await getTranslations({ locale, namespace: "common.problems" });
 
   const url = SITE.localizedUrl(`/equations/${slug}`, locale);
@@ -82,6 +87,9 @@ export default async function EquationPage({ params }: PageProps) {
         ])}
       />
       <TopicHeader eyebrow="EQUATION" title={strings.name} subtitle={strings.whatItSolves.split(".")[0]} />
+      {inEnglish ? (
+        <p className="mt-2 font-mono text-xs opacity-60">{tProblems("translationPending")}</p>
+      ) : null}
 
       <Section index={1} title="The equation">
         <EquationBlock>
@@ -105,13 +113,20 @@ export default async function EquationPage({ params }: PageProps) {
       {eq.relatedTopicSlugs.length > 0 && (
         <Section index={6} title="Topics that use this equation">
           <ul className="space-y-1">
-            {eq.relatedTopicSlugs.map((t) => (
-              <li key={t}>
-                <Link href={`/${locale}/classical-mechanics/${t}`} className="text-[var(--color-cyan)] hover:underline">
-                  {t.replace(/-/g, " ")}
-                </Link>
-              </li>
-            ))}
+            {eq.relatedTopicSlugs.map((t) => {
+              const topicPath = topicPathBySlug(t);
+              return (
+                <li key={t}>
+                  {topicPath ? (
+                    <Link href={`/${locale}${topicPath}`} className="text-[var(--color-cyan)] hover:underline">
+                      {t.replace(/-/g, " ")}
+                    </Link>
+                  ) : (
+                    t.replace(/-/g, " ")
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </Section>
       )}
@@ -121,9 +136,11 @@ export default async function EquationPage({ params }: PageProps) {
           <ul className="space-y-2">
             {problems.map((p) => {
               const stmt = p.problem_strings[0]?.statement ?? p.id;
+              const href = problemPathById(p.id, p.primary_topic_slug);
+              if (!href) return null;
               return (
                 <li key={p.id}>
-                  <Link href={`/${locale}${problemPathById(p.id, p.primary_topic_slug)}`}
+                  <Link href={`/${locale}${href}`}
                         className="text-[var(--color-cyan)] hover:underline">
                     {isProblemDifficulty(p.difficulty) ? (
                       <DifficultyChip

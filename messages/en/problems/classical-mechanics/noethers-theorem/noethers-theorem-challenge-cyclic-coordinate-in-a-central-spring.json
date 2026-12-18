@@ -1,0 +1,63 @@
+{
+  "statement": "A 0.50 kg puck moves on a frictionless table, tied to the origin by a spring of stiffness 8.0 N/m and zero natural length. In polar coordinates its Lagrangian is L = ½·m·(ṙ² + r²·θ̇²) − ½·k·r². At its farthest point, r₁ = 0.60 m, the puck has no radial velocity and θ̇ = 2.0 rad/s. Find the conserved momentum that belongs to θ, the value of θ̇ when the puck is at r₂ = 0.40 m, the energy, and the puck's radial speed at r₂.",
+  "steps": {
+    "approach": {
+      "prompt": "Look at the Lagrangian. Which of r, θ and t are missing from it, and what follows?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "r is missing, so the radial momentum m·ṙ is conserved.",
+          "why": "r appears twice, in r²·θ̇² and in ½·k·r². The radial momentum changes all the time."
+        },
+        {
+          "id": "b",
+          "text": "θ and t are missing, so p_θ = m·r²·θ̇ and the energy are both conserved."
+        },
+        {
+          "id": "c",
+          "text": "θ is missing, so θ̇ is conserved.",
+          "why": "The conserved quantity is the momentum ∂L/∂θ̇ = m·r²·θ̇, not θ̇ itself. When r shrinks, θ̇ has to grow."
+        },
+        {
+          "id": "d",
+          "text": "Nothing is missing, because L contains θ̇.",
+          "why": "A symmetry is about the coordinate θ itself, not its rate of change. L contains θ̇ but not θ, and that is exactly the case in which p_θ is conserved."
+        }
+      ]
+    },
+    "p_a": {
+      "prompt": "Find the conserved momentum that belongs to θ.",
+      "hint": "p_θ = ∂L/∂θ̇ = m·r²·θ̇, evaluated at r₁.",
+      "commonMistakes": [
+        "used m·r·θ̇, with the radius not squared",
+        "used m·θ̇ alone"
+      ]
+    },
+    "omega_2": {
+      "prompt": "Give a formula for θ̇ at r_2, in terms of ω_1, r_1 and r_2.",
+      "hint": "m·r₁²·ω₁ = m·r₂²·ω₂.",
+      "commonMistakes": [
+        "used the ratio of radii without squaring it",
+        "inverted the ratio"
+      ]
+    },
+    "E": {
+      "prompt": "Find the puck's energy.",
+      "hint": "At r₁ the radial speed is zero: E = ½·m·r₁²·ω₁² + ½·k·r₁².",
+      "commonMistakes": [
+        "left out the spring's energy",
+        "forgot that the speed around the origin is r·θ̇, not θ̇"
+      ]
+    },
+    "v_r": {
+      "prompt": "Find the puck's radial speed at r_2.",
+      "hint": "E = ½·m·ṙ² + ½·m·r₂²·ω₂² + ½·k·r₂². Solve for ṙ.",
+      "commonMistakes": [
+        "used the old θ̇ at the new radius",
+        "left the rotational part of the kinetic energy out"
+      ]
+    }
+  },
+  "finalAnswerProse": "The conserved momentum is p_θ = 0.36 kg·m²/s and the energy is 1.80 J. At r₂ = 0.40 m the puck turns at θ̇ = ω₁·r₁²/r₂² = 4.5 rad/s and moves radially at about 1.18 m/s.",
+  "walkthrough": "The Lagrangian is L = ½·m·(ṙ² + r²·θ̇²) − ½·k·r². It contains θ̇ but not θ: turning the whole system about the origin changes nothing. A coordinate that is missing in this way is called cyclic, and its momentum is conserved.\n\nThat momentum is p_θ = ∂L/∂θ̇ = m·r²·θ̇. It is the angular momentum about the origin. At r₁: p_θ = 0.50 × 0.60² × 2.0 = 0.36 kg·m²/s.\n\nAt r₂ the same p_θ gives θ̇ = p_θ/(m·r₂²) = 0.36 / (0.50 × 0.16) = 4.5 rad/s. In symbols, ω₂ = ω₁·r₁²/r₂².\n\nThe time is missing from L as well, so the energy is conserved. At r₁ there is no radial motion: E = ½ × 0.50 × (0.60 × 2.0)² + ½ × 8.0 × 0.60² = 0.36 + 1.44 = 1.80 J.\n\nAt r₂ the rotational part of the kinetic energy is ½ × 0.50 × (0.40 × 4.5)² = 0.81 J and the spring holds ½ × 8.0 × 0.40² = 0.64 J. That leaves 1.80 − 0.81 − 0.64 = 0.35 J for radial motion: ½·m·ṙ² = 0.35 J, so ṙ ≈ 1.18 m/s.\n\nTwo symmetries reduced a problem with two coordinates to arithmetic. The coordinate r is not cyclic, and its momentum is the one quantity here that keeps changing."
+}

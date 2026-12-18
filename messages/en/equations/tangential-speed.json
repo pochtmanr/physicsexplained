@@ -1,0 +1,7 @@
+{
+  "name": "Speed on a Circle",
+  "whatItSolves": "Gives the speed of a point at distance r from the axis of something turning at angular speed ω.",
+  "whenToUse": "Points on a rigid rotating body, where every point shares the same ω and the speed grows in proportion to the distance from the axis. Also meshed gears and belts, which share a rim speed, so ω₁·r₁ = ω₂·r₂.",
+  "whenNotTo": "ω must be in radians per second. The relation gives the speed relative to the axis; for a rolling wheel the ground speed of a point also includes the motion of the axle.",
+  "commonMistakes": "Using degrees per second or revolutions per minute for ω. Measuring r from the wrong point and not from the axis. Assuming every point on a wheel has the same speed: they share the same ω, not the same v."
+}

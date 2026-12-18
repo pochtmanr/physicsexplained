@@ -1,0 +1,48 @@
+{
+  "statement": "A 4.0 kg sled starts at rest on frictionless ice. You push it with a steady horizontal force of 12 N over a distance of 6.0 m. Find the work you do and the sled's speed at the end of the push.",
+  "steps": {
+    "approach": {
+      "prompt": "Which idea gives the final speed without finding the time?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The work-energy theorem: the work done equals the gain in kinetic energy, F·d = ½·m·v²."
+        },
+        {
+          "id": "b",
+          "text": "Momentum conservation between you and the sled.",
+          "why": "That would need your own mass and velocity. The push is an external force on the sled, and its work gives the speed directly."
+        },
+        {
+          "id": "c",
+          "text": "v = F·d/m.",
+          "why": "F·d/m has the units of a speed squared. The kinetic energy is ½·m·v², so a square root and a factor 2 are missing."
+        },
+        {
+          "id": "d",
+          "text": "Power: P = F·v.",
+          "why": "Power needs the speed you are looking for, and changes during the push."
+        }
+      ]
+    },
+    "W": {
+      "prompt": "Find the work done on the sled.",
+      "hint": "The force is along the motion, so W = F·d.",
+      "commonMistakes": [
+        "divided the force by the distance",
+        "multiplied by the mass as well"
+      ]
+    },
+    "v": {
+      "prompt": "Find the sled's speed after the push.",
+      "hint": "Set ½·m·v² = W and solve for v.",
+      "commonMistakes": [
+        "forgot the square root and gave v² = 36",
+        "left out the factor 2",
+        "used the mass in place of the work under the root"
+      ]
+    }
+  },
+  "finalAnswerProse": "You do 72 J of work, and the sled leaves at 6.0 m/s.",
+  "walkthrough": "The force points along the motion, so the work is W = F·d = 12 × 6.0 = 72 J.\n\nThere is no friction, so all of that work becomes kinetic energy. The sled starts at rest: ½·m·v² = 72 J, so v² = 2 × 72 / 4.0 = 36 m²/s² and v = 6.0 m/s.\n\nThe same answer comes the long way: a = F/m = 3.0 m/s², and v² = 2·a·d = 36. The energy route skips the acceleration and the time. It also shows the scaling: to double the final speed you need four times the work, so four times the distance."
+}

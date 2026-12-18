@@ -34,7 +34,7 @@ In his last book, *Two New Sciences* (1638), <PhysicistLink slug="galileo-galile
 
 The horizontal motion does not slow the vertical motion, and the vertical motion does not slow the horizontal. The two directions ignore each other. A ball falling while also moving sideways is simply a ball falling, plus a ball moving sideways, with the two answers stacked on top of each other.
 
-That is the whole trick. One hard two-dimensional problem becomes two easy one-dimensional problems. Vertical: free fall, which we already solved in FIG.01. Horizontal: constant velocity, because (in vacuum) no force acts sideways. Solve each separately, then glue them back together, and you have the complete motion.
+That is the whole trick. One hard two-dimensional problem becomes two easy one-dimensional problems. Vertical: free fall, which we already solved in [motion in a straight line](/classical-mechanics/motion-in-a-straight-line). Horizontal: constant velocity, because (in vacuum) no force acts sideways. Solve each separately, then glue them back together, and you have the complete motion.
 
 Galileo pushed the reasoning to its conclusion: the combined path is an exact parabola. It is the first trajectory in the history of physics that was written down as an equation rather than sketched from guesswork.
 
@@ -54,7 +54,7 @@ The second is **projection onto axes** — breaking a single vector into compone
   <VectorAdditionScene />
 </SceneCard>
 
-That is most of the notation we need. Velocity is a vector, acceleration is a vector, position is a vector. The kinematic equations from FIG.01 survive the move to two dimensions almost unchanged, so long as each equation is read component by component.
+That is most of the notation we need. Velocity is a vector, acceleration is a vector, position is a vector. The kinematic equations from the previous topic survive the move to two dimensions almost unchanged, so long as each equation is read component by component.
 
 </Section>
 
@@ -75,7 +75,7 @@ Two equations, one for each axis. Eliminate t from the first (t = x / (v·cosθ)
 <div className="font-mono text-lg">y(x) = x·tanθ − (g / (2·v²·cos²θ)) · x²</div>
 </EquationBlock>
 
-That is quadratic in x. The shape of the trajectory is a parabola — the same conic section Apollonius of Perga had studied in the third century BCE for purely geometric reasons, now turning up as the flight path of a cannonball. The coefficient of x² is negative, so the parabola opens downward.
+That is quadratic in x. The shape of the trajectory is a <Term slug="parabola">parabola</Term> — the same conic section Apollonius of Perga had studied in the third century BCE for purely geometric reasons, now turning up as the flight path of a cannonball. The coefficient of x² is negative, so the parabola opens downward.
 
 <SceneCard caption="FIG.02b — angle, speed, and the arc" className="w-full">
   <ProjectileScene />
@@ -113,7 +113,7 @@ The trigonometric identity 2·sinθ·cosθ = sin(2θ) folds the answer into a si
 Two angles give the same range (as long as they are not 45° themselves): θ and 90° − θ. A ball fired at 30° lands at exactly the same spot as one fired at 60° with the same speed. The low shot arrives quickly and flat; the high shot hangs in the air and drops nearly straight down. Artillery manuals from the seventeenth century onward exploited this pair explicitly — choose the flat trajectory to hit a fortification wall, or the high one to drop a shell behind it.
 </Callout>
 
-<PhysicistLink slug="evangelista-torricelli">Evangelista Torricelli</PhysicistLink>, Galileo's last student and assistant, compiled the first serious tables of projectile ranges in his *Opera Geometrica* (1644). He also noticed something geometrically beautiful: if you fire at every angle with the same speed, the family of parabolas is bounded by another parabola — the *envelope*, or *safety parabola*. Anything outside it cannot be reached; anything inside it can be reached by two different angles; anything exactly on it can be reached only by firing at 45° relative to the line to the target. It was the first enveloping curve anyone had written down.
+<PhysicistLink slug="evangelista-torricelli">Evangelista Torricelli</PhysicistLink>, Galileo's last student and assistant, compiled the first serious tables of <Term slug="projectile-motion">projectile</Term> ranges in his *Opera Geometrica* (1644). He also noticed something geometrically beautiful: if you fire at every angle with the same speed, the family of parabolas is bounded by another parabola — the *envelope*, or *safety parabola*. Anything outside it cannot be reached; anything inside it can be reached by two different angles; anything exactly on it can be reached only by firing at 45° relative to the line to the target. It was the first enveloping curve anyone had written down.
 
 </Section>
 
@@ -149,7 +149,7 @@ The optimal launch angle also shifts. In a vacuum the best angle is 45°; for a 
 
 <PhysicistLink slug="isaac-newton">Newton</PhysicistLink>, writing in Book II of the *Principia* (1687), made the first serious attempt at resisted motion. He tabulated the trajectories of projectiles moving through media of various densities and derived an early form of the quadratic drag law. The results were qualitatively right and numerically crude; a real theory of aerodynamic drag would not appear until the nineteenth century with Stokes, Reynolds, and the invention of fluid mechanics as a quantitative science.
 
-We will revisit all of this in FIG.04. For the rest of this topic, the air is switched off.
+We will revisit all of this in [friction and drag](/classical-mechanics/friction-and-drag). For the rest of this topic, the air is switched off.
 
 </Section>
 
@@ -159,7 +159,7 @@ We have extended the kinematic language from one axis to two. Position is a vect
 
 Notice what we have *not* done. We have not explained why objects accelerate at all. We have described motion — kinematics — without asking about causes. What is it, physically, that makes a ball curve downward instead of shooting off in a straight line? What makes any object's velocity change from one instant to the next?
 
-The answer is **force**, and the rules it obeys are the most reused laws in all of science. A twenty-three-year-old Cambridge student, sent home during a plague year in 1666, worked them out in a farmhouse in Lincolnshire. That is FIG.03.
+The answer is **force**, and the rules it obeys are the most reused laws in all of science. A twenty-three-year-old Cambridge student, sent home during a plague year in 1666, worked them out in a farmhouse in Lincolnshire. That is the next topic, [Newton's three laws](/classical-mechanics/newtons-three-laws).
 
 </Section>
 

@@ -319,6 +319,151 @@ export const EQUATIONS: readonly Equation[] = [
     latex: "\\sigma(x) = -\\frac{q\\,d}{2\\pi\\,(x^2 + d^2)^{3/2}}",
     relatedTopicSlugs: ["method-of-images"],
   },
+  {
+    slug: "centripetal-acceleration",
+    latex: "a_c = \\frac{v^2}{r} = \\omega^2 r",
+    relatedTopicSlugs: ["circular-motion"],
+  },
+  {
+    slug: "centripetal-force",
+    latex: "F_c = \\frac{m v^2}{r}",
+    relatedTopicSlugs: ["circular-motion"],
+  },
+  {
+    slug: "angular-speed-from-period",
+    latex: "\\omega = \\frac{2\\pi}{T}",
+    relatedTopicSlugs: ["circular-motion"],
+  },
+  {
+    slug: "tangential-speed",
+    latex: "v = \\omega r",
+    relatedTopicSlugs: ["circular-motion"],
+  },
+  {
+    slug: "fictitious-force-linear",
+    latex: "\\vec F_{\\text{fict}} = -m\\,\\vec a_{\\text{frame}}",
+    relatedTopicSlugs: ["non-inertial-frames"],
+  },
+  {
+    slug: "centrifugal-force",
+    latex: "F_{\\text{cf}} = m\\,\\omega^2 r",
+    relatedTopicSlugs: ["non-inertial-frames"],
+  },
+  {
+    slug: "coriolis-force",
+    latex: "\\vec F_{\\text{C}} = -2m\\,\\vec\\Omega \\times \\vec v_{\\text{rot}}",
+    relatedTopicSlugs: ["non-inertial-frames"],
+  },
+  {
+    slug: "foucault-period",
+    latex: "T_F = \\frac{T_{\\text{day}}}{\\sin\\lambda}",
+    relatedTopicSlugs: ["non-inertial-frames"],
+  },
+  {
+    slug: "work-constant-force",
+    latex: "W = F\\,d\\cos\\theta",
+    relatedTopicSlugs: ["energy-and-work"],
+  },
+  {
+    slug: "kinetic-energy",
+    latex: "KE = \\tfrac{1}{2} m v^2",
+    relatedTopicSlugs: ["energy-and-work"],
+  },
+  {
+    slug: "work-energy-theorem",
+    latex: "W_{\\text{net}} = \\tfrac{1}{2} m v^2 - \\tfrac{1}{2} m v_0^2",
+    relatedTopicSlugs: ["energy-and-work"],
+  },
+  {
+    slug: "gravitational-potential-energy",
+    latex: "PE = m g h",
+    relatedTopicSlugs: ["energy-and-work"],
+  },
+  {
+    slug: "spring-potential-energy",
+    latex: "PE = \\tfrac{1}{2} k x^2",
+    relatedTopicSlugs: ["energy-and-work"],
+  },
+  {
+    slug: "mechanical-power",
+    latex: "P = \\frac{W}{t} = F v",
+    relatedTopicSlugs: ["energy-and-work"],
+  },
+  {
+    slug: "linear-momentum",
+    latex: "\\vec p = m\\,\\vec v",
+    relatedTopicSlugs: ["momentum-and-collisions"],
+  },
+  {
+    slug: "impulse-momentum",
+    latex: "J = F\\,\\Delta t = \\Delta p",
+    relatedTopicSlugs: ["momentum-and-collisions"],
+  },
+  {
+    slug: "momentum-conservation",
+    latex: "m_1 \\vec v_1 + m_2 \\vec v_2 = m_1 \\vec v_1' + m_2 \\vec v_2'",
+    relatedTopicSlugs: ["momentum-and-collisions"],
+  },
+  {
+    slug: "perfectly-inelastic-collision",
+    latex: "v' = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}",
+    relatedTopicSlugs: ["momentum-and-collisions"],
+  },
+  {
+    slug: "elastic-collision-1d",
+    latex: "v_1' = \\frac{m_1 - m_2}{m_1 + m_2}\\,v_1,\\qquad v_2' = \\frac{2 m_1}{m_1 + m_2}\\,v_1",
+    relatedTopicSlugs: ["momentum-and-collisions"],
+  },
+  {
+    slug: "center-of-mass",
+    latex: "x_{\\text{cm}} = \\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}",
+    relatedTopicSlugs: ["momentum-and-collisions"],
+  },
+  {
+    slug: "angular-momentum-point",
+    latex: "L = m v r \\sin\\theta",
+    relatedTopicSlugs: ["angular-momentum"],
+  },
+  {
+    slug: "angular-momentum-rigid",
+    latex: "L = I\\,\\omega",
+    relatedTopicSlugs: ["angular-momentum"],
+  },
+  {
+    slug: "angular-momentum-conservation",
+    latex: "I_1 \\omega_1 = I_2 \\omega_2",
+    relatedTopicSlugs: ["angular-momentum"],
+  },
+  {
+    slug: "torque-angular-momentum",
+    latex: "\\tau = \\frac{dL}{dt}",
+    relatedTopicSlugs: ["angular-momentum"],
+  },
+  {
+    slug: "rotational-kinetic-energy",
+    latex: "KE = \\tfrac{1}{2} I \\omega^2 = \\frac{L^2}{2I}",
+    relatedTopicSlugs: ["angular-momentum"],
+  },
+  {
+    slug: "areal-velocity",
+    latex: "\\frac{dA}{dt} = \\frac{L}{2m}",
+    relatedTopicSlugs: ["angular-momentum"],
+  },
+  {
+    slug: "conjugate-momentum",
+    latex: "p_q = \\frac{\\partial L}{\\partial \\dot q}",
+    relatedTopicSlugs: ["noethers-theorem"],
+  },
+  {
+    slug: "noether-charge",
+    latex: "Q = \\sum_i \\frac{\\partial L}{\\partial \\dot q_i}\\,\\delta q_i",
+    relatedTopicSlugs: ["noethers-theorem"],
+  },
+  {
+    slug: "energy-function",
+    latex: "E = \\sum_i \\dot q_i\\,\\frac{\\partial L}{\\partial \\dot q_i} - L",
+    relatedTopicSlugs: ["noethers-theorem"],
+  },
 ];
 
 export function getEquation(slug: string): Equation | undefined {

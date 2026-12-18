@@ -1,0 +1,7 @@
+{
+  "name": "Coriolis Force",
+  "whatItSolves": "Gives the sideways fictitious force on a mass m that moves with velocity v_rot inside a frame rotating with angular velocity Ω. When the velocity is perpendicular to the axis its size is 2·m·Ω·v.",
+  "whenToUse": "Anything that moves across a rotating frame: a puck on a turntable, winds and ocean currents, long-range shells, a ball thrown inside a spinning station. On the Earth's surface the horizontal effect uses the vertical part of the rotation, Ω·sin(latitude).",
+  "whenNotTo": "An object at rest in the rotating frame feels none. It does not exist in an inertial frame. It is too weak to steer anything small and brief, such as water draining from a sink.",
+  "commonMistakes": "Leaving out the factor 2. Pointing it along the velocity: it is always perpendicular to it and does no work. Using the full Ω for horizontal motion on the Earth without the sine of the latitude. Using the velocity measured in the inertial frame."
+}

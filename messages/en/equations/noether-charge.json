@@ -1,0 +1,7 @@
+{
+  "name": "Noether's Conserved Quantity",
+  "whatItSolves": "Gives the quantity that stays constant when a Lagrangian is unchanged by a continuous transformation that shifts each coordinate q_i by a small amount proportional to δq_i.",
+  "whenToUse": "Turning a symmetry into its conservation law: shifting every position gives total momentum, rotating about an axis gives angular momentum about it, and shifting time gives energy.",
+  "whenNotTo": "The symmetry must be continuous. A mirror reflection or a rotation by a fixed 90° has no Noether quantity. The system must also be described by a Lagrangian, which excludes friction.",
+  "commonMistakes": "Applying it to discrete symmetries. Forgetting that a symmetry of part of the system is not enough: the whole Lagrangian must be unchanged. Confusing the symmetry with the quantity it conserves."
+}

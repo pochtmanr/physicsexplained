@@ -1,0 +1,7 @@
+{
+  "name": "Foucault Pendulum Period",
+  "whatItSolves": "Gives the time a Foucault pendulum's plane of swing takes to turn through a full circle, as seen from the ground at latitude λ.",
+  "whenToUse": "A long, freely hung pendulum anywhere on Earth. Also a quick way to get the local vertical part of the Earth's rotation, Ω·sin λ, which sets the Coriolis effect on horizontal motion at that latitude.",
+  "whenNotTo": "At the equator sin λ = 0 and the plane does not turn. A short pendulum, or one with a stiff or uneven support, is disturbed by other effects that hide the turning.",
+  "commonMistakes": "Multiplying the day by sin λ instead of dividing. Using the cosine of the latitude. Confusing this period with the pendulum's own swing period 2π·√(L/g). Taking the sine of an angle in degrees with a calculator set to radians."
+}

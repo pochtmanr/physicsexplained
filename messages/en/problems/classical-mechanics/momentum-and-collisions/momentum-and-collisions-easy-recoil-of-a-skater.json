@@ -1,0 +1,47 @@
+{
+  "statement": "A 60 kg skater stands at rest on frictionless ice, holding a 2.0 kg ball. She throws the ball straight ahead at 9.0 m/s. Find the momentum of the ball and the speed at which the skater moves backward.",
+  "steps": {
+    "approach": {
+      "prompt": "What stays the same during the throw?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The skater's velocity, because nothing pushes her.",
+          "why": "The ball pushes back on her as she pushes it forward. Her velocity changes."
+        },
+        {
+          "id": "b",
+          "text": "The kinetic energy, which is zero before and after.",
+          "why": "Her muscles add kinetic energy. Both she and the ball are moving afterwards."
+        },
+        {
+          "id": "c",
+          "text": "The total momentum of skater plus ball, which is zero before and so zero after."
+        },
+        {
+          "id": "d",
+          "text": "The speed: both end up at 9.0 m/s in opposite directions.",
+          "why": "Equal and opposite momenta, not speeds. The skater is thirty times heavier, so she moves thirty times slower."
+        }
+      ]
+    },
+    "p_b": {
+      "prompt": "Find the momentum of the ball after the throw.",
+      "hint": "p = m·v, with m = 2.0 kg and v = 9.0 m/s.",
+      "commonMistakes": [
+        "used the skater's mass",
+        "squared the speed, which gives twice the kinetic energy"
+      ]
+    },
+    "v_s": {
+      "prompt": "Find the speed of the skater after the throw.",
+      "hint": "Her momentum is equal in size to the ball's: m_s·v_s = m_b·v_b.",
+      "commonMistakes": [
+        "divided by the ball's mass",
+        "divided by the total mass 62 kg: she is no longer holding the ball"
+      ]
+    }
+  },
+  "finalAnswerProse": "The ball carries 18 kg·m/s forward, so the skater slides backward at 0.30 m/s.",
+  "walkthrough": "On frictionless ice no horizontal force acts on the skater and ball together, so their total momentum stays what it was: zero.\n\nThe ball leaves with p = m·v = 2.0 × 9.0 = 18 kg·m/s forward. For the total to stay zero the skater must carry 18 kg·m/s backward.\n\nHer speed is v = p/m = 18 / 60 = 0.30 m/s.\n\nEqual momenta, very unequal speeds. The kinetic energies are unequal too: the ball has 81 J and the skater 2.7 J. Almost all the energy of the throw goes to the lighter body, which is the reason a rifle does not hurt the shooter the way the bullet hurts the target."
+}

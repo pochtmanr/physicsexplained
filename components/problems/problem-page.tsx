@@ -12,7 +12,7 @@ import {
   problemBranch,
   problemPath,
 } from "@/lib/content/problems";
-import { getProblemStringsForLocale } from "@/lib/problems/strings";
+import { getProblemStringsOrEnglish } from "@/lib/problems/strings";
 import {
   deriveProblemTitle,
   deriveTopicTitle,
@@ -51,7 +51,7 @@ async function problemMetadata(branch: string, { params }: PageProps) {
   const { locale, topic, problemId } = await params;
   const problem = getProblem(problemId);
   if (!problem || problemBranch(problem) !== branch) return {};
-  const strings = await getProblemStringsForLocale(problemId, locale);
+  const strings = (await getProblemStringsOrEnglish(problemId, locale))?.strings;
   const title = deriveProblemTitle(problemId, topic, problem.difficulty);
   const topicTitle = deriveTopicTitle(topic);
   // Problem sets are English-only, so other locales canonicalise here.
@@ -70,8 +70,10 @@ async function ProblemPage(branch: string, { params }: PageProps) {
   const problem = getProblem(problemId);
   if (!problem || problem.primaryTopicSlug !== topic || problemBranch(problem) !== branch) notFound();
 
-  const strings = await getProblemStringsForLocale(problemId, locale);
-  if (!strings) notFound();
+  // A problem not yet written in the reader's language is shown in English.
+  const found = await getProblemStringsOrEnglish(problemId, locale);
+  if (!found) notFound();
+  const { strings, inEnglish } = found;
 
   const title = deriveProblemTitle(problemId, topic, problem.difficulty);
   const topicTitle = deriveTopicTitle(topic);
@@ -110,6 +112,9 @@ async function ProblemPage(branch: string, { params }: PageProps) {
   return (
     <TopicPageLayout aside={[]} nav={<ProblemNav label={t("nav.label")} prev={prev} next={next} />}>
       <TopicHeader eyebrow={eyebrow} title={title} subtitle="" />
+      {inEnglish ? (
+        <p className="mt-2 font-mono text-xs opacity-60">{t("translationPending")}</p>
+      ) : null}
 
       {/* The statement leads the page as a card, with the given values set out under it. */}
       <div className={clsx(surface.card, "mt-2 p-4 md:mt-3 md:p-6")}>

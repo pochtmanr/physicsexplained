@@ -1,0 +1,55 @@
+{
+  "statement": "On an air track, a 2.0 kg glider moving at 6.0 m/s collides elastically, head-on, with a 4.0 kg glider at rest. Find the speed at which the lighter glider rebounds, the speed of the heavier glider after the collision, and the fraction of the kinetic energy that is passed to the heavier glider.",
+  "steps": {
+    "approach": {
+      "prompt": "An elastic collision has two unknown final velocities. Which two conditions fix them?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Momentum conservation alone.",
+          "why": "One equation cannot fix two unknowns. It would allow anything from sticking together to a perfect bounce."
+        },
+        {
+          "id": "b",
+          "text": "Energy conservation alone.",
+          "why": "Energy alone also leaves one unknown free, and it ignores the directions."
+        },
+        {
+          "id": "c",
+          "text": "Both gliders leave with the same speed.",
+          "why": "That is the opposite case, a perfectly inelastic collision. In an elastic one the gliders separate as fast as they approached."
+        },
+        {
+          "id": "d",
+          "text": "Momentum conservation and kinetic energy conservation together."
+        }
+      ]
+    },
+    "u_1": {
+      "prompt": "Find the speed at which the lighter glider rebounds.",
+      "hint": "Its velocity after is (m₁ − m₂)/(m₁ + m₂)·v₁, which is negative here. Give the size.",
+      "commonMistakes": [
+        "gave zero, which is the result for equal masses",
+        "used m_1 + m_2 on top"
+      ]
+    },
+    "u_2": {
+      "prompt": "Find the speed of the heavier glider after the collision.",
+      "hint": "v₂′ = 2·m₁/(m₁ + m₂)·v₁.",
+      "commonMistakes": [
+        "used 2·m_2 on top in place of 2·m_1",
+        "gave the incoming speed 6.0 m/s"
+      ]
+    },
+    "f": {
+      "prompt": "Find the fraction of the kinetic energy passed to the heavier glider.",
+      "hint": "Divide ½·m₂·v₂′² by ½·m₁·v₁². In symbols it is 4·m₁·m₂/(m₁ + m₂)².",
+      "commonMistakes": [
+        "compared the speeds and not the energies",
+        "gave the fraction the lighter glider keeps, 1/9"
+      ]
+    }
+  },
+  "finalAnswerProse": "The lighter glider bounces back at 2.0 m/s and the heavier one moves off at 4.0 m/s, carrying 8/9 of the kinetic energy.",
+  "walkthrough": "An elastic collision conserves momentum and kinetic energy. For a target at rest the two conditions give v₁′ = (m₁ − m₂)/(m₁ + m₂)·v₁ and v₂′ = 2·m₁/(m₁ + m₂)·v₁.\n\nHere m₁ − m₂ = −2.0 kg and m₁ + m₂ = 6.0 kg, so v₁′ = (−2/6) × 6.0 = −2.0 m/s. The minus sign says the lighter glider comes back, at 2.0 m/s. And v₂′ = (4/6) × 6.0 = 4.0 m/s.\n\nCheck momentum: before, 2.0 × 6.0 = 12 kg·m/s. After, 2.0 × (−2.0) + 4.0 × 4.0 = 12 kg·m/s. Check energy: before, ½ × 2.0 × 36 = 36 J. After, 4 J + 32 J = 36 J.\n\nThe heavier glider has 32 J of the 36 J, a fraction 8/9 ≈ 0.889. The gliders also separate at 4.0 − (−2.0) = 6.0 m/s, exactly the speed at which they approached, which is a quick test for any elastic collision.\n\nThe transfer is complete only for equal masses. That is why neutrons in a reactor are slowed by light nuclei such as hydrogen and carbon."
+}

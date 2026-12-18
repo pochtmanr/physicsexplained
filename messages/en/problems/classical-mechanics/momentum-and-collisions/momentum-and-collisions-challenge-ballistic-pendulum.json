@@ -1,0 +1,56 @@
+{
+  "statement": "A 10 g bullet is fired horizontally into a 2.0 kg wooden block hanging on long strings. The bullet lodges in the block, and the block swings up until it is 5.0 cm higher than where it hung. Find the speed of the block just after the impact, the speed of the bullet before it, and the fraction of the bullet's kinetic energy that was lost in the impact.",
+  "steps": {
+    "approach": {
+      "prompt": "The problem has two stages, the impact and the swing. Which conservation law applies to each?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Energy for both: the bullet's kinetic energy becomes the block's height.",
+          "why": "Almost all of the bullet's kinetic energy becomes heat as it ploughs into the wood. Energy conservation across the impact would give a speed far too low."
+        },
+        {
+          "id": "b",
+          "text": "Momentum for the impact, since the bullet lodges and energy is lost. Mechanical energy for the swing, since only gravity does work."
+        },
+        {
+          "id": "c",
+          "text": "Momentum for both.",
+          "why": "During the swing the strings and gravity act for a long time and change the block's momentum. It ends at rest."
+        },
+        {
+          "id": "d",
+          "text": "Energy for the impact and momentum for the swing.",
+          "why": "It is the other way round. The impact is inelastic, and the swing is not free of external forces."
+        }
+      ]
+    },
+    "V": {
+      "prompt": "Find the speed of the block, with the bullet in it, just after the impact.",
+      "hint": "Work back from the swing: ½·V² = g·h, with h = 0.050 m.",
+      "commonMistakes": [
+        "left the height in centimetres",
+        "forgot the factor 2 under the root"
+      ]
+    },
+    "v_b": {
+      "prompt": "Give a formula for the bullet's speed before the impact, in terms of m_b, M, g and h.",
+      "hint": "Momentum in the impact: m_b·v_b = (m_b + M)·V, with V = √(2·g·h).",
+      "commonMistakes": [
+        "used M alone in place of m_b + M",
+        "set the bullet's kinetic energy equal to (m_b + M)·g·h",
+        "inverted the mass ratio"
+      ]
+    },
+    "f": {
+      "prompt": "Find the fraction of the bullet's kinetic energy that was lost in the impact.",
+      "hint": "The fraction kept is m_b/(m_b + M), so the fraction lost is M/(m_b + M).",
+      "commonMistakes": [
+        "gave the fraction kept, about 0.005",
+        "compared momenta, which are equal, and not energies"
+      ]
+    }
+  },
+  "finalAnswerProse": "The block moves off at about 0.990 m/s, so the bullet arrived at v_b = (m_b + M)·√(2·g·h)/m_b ≈ 199 m/s. About 99.5% of its kinetic energy was lost in the impact.",
+  "walkthrough": "Work backward, one stage at a time.\n\nThe swing. After the bullet has lodged, only gravity does work on the block (the strings pull perpendicular to the motion). So mechanical energy is conserved: ½·(m_b + M)·V² = (m_b + M)·g·h, giving V = √(2·g·h) = √(2 × 9.81 × 0.050) ≈ 0.990 m/s.\n\nThe impact. It is over in a millisecond, before the block has moved, so no outside horizontal force matters and momentum is conserved: m_b·v_b = (m_b + M)·V. So v_b = (2.01 / 0.010) × 0.990 ≈ 199 m/s.\n\nThe energy. The bullet arrived with ½ × 0.010 × 199² ≈ 198 J. The block and bullet left with ½ × 2.01 × 0.990² ≈ 0.99 J. The fraction lost is 1 − m_b/(m_b + M) = M/(m_b + M) = 2.0 / 2.01 ≈ 0.995.\n\nIf you had used energy conservation across the impact you would have found a bullet speed of about 14 m/s, wrong by a factor of fourteen. The device works because momentum survives a collision that destroys nearly all the kinetic energy."
+}

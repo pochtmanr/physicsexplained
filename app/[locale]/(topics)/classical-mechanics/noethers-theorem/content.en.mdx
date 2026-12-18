@@ -60,7 +60,7 @@ Flip through the three panels. The two instances of each setup are identical sys
 
 <Section index={3} title="The theorem, stated plainly">
 
-Noether's theorem is stated most cleanly in **<Term slug="lagrangian">Lagrangian</Term>** mechanics. (We'll treat Lagrangians properly in FIG.29. For now, take it that for every mechanical system you can write a single function *L* of positions and velocities whose behaviour over time encodes all the equations of motion. *L* is usually defined as kinetic energy minus potential energy.)
+Noether's theorem is stated most cleanly in **<Term slug="lagrangian">Lagrangian</Term>** mechanics. (We'll treat Lagrangians properly in [the Lagrangian](/classical-mechanics/the-lagrangian). For now, take it that for every mechanical system you can write a single function *L* of positions and velocities whose behaviour over time encodes all the equations of motion. *L* is usually defined as kinetic energy minus potential energy.)
 
 Here is the theorem, in the spirit of Noether's 1918 paper:
 
@@ -112,7 +112,7 @@ Feed this into Noether and the conserved quantity is momentum — one component 
   <span className="font-mono text-base">spatial-translation symmetry    ⟹    momentum conserved</span>
 </EquationBlock>
 
-The Noether charge is literally the same vector p you used in FIG.06 to solve collisions. Its three components are tied to the three directions in which space is translation-invariant. If gravity broke translational symmetry along *z* — say, by being stronger in Dortmund than in Berlin by some mysterious amount — then p_z would stop being conserved. In practice, gravity is nearly uniform on collision scales, all three components of p are conserved, and billiard balls obey the law you learned.
+The Noether charge is literally the same vector p you used in [momentum and collisions](/classical-mechanics/momentum-and-collisions) to solve collisions. Its three components are tied to the three directions in which space is translation-invariant. If gravity broke translational symmetry along *z* — say, by being stronger in Dortmund than in Berlin by some mysterious amount — then p_z would stop being conserved. In practice, gravity is nearly uniform on collision scales, all three components of p are conserved, and billiard balls obey the law you learned.
 
 The clean way to hold it in your head: **x-invariance gives p_x, y-invariance gives p_y, z-invariance gives p_z**. Each translation direction is a separate continuous symmetry and pays a separate conserved component. Three symmetries, three components, one conservation law for the combined vector.
 
@@ -126,7 +126,7 @@ Last symmetry: *the laws of physics don't depend on which way you orient the exp
   <span className="font-mono text-base">rotational symmetry    ⟹    angular momentum conserved</span>
 </EquationBlock>
 
-The Noether charge is **L = r × p**, the angular momentum we met in FIG.07. Rotation about each axis is its own continuous symmetry, and each pays its own conserved component of L. A skater pulling in her arms is not doing magic. She is exploiting the fact that her isolated system has rotational symmetry about the vertical, so L_z is conserved; contract the moment of inertia and ω has to rise to keep the product unchanged.
+The Noether charge is **L = r × p**, the angular momentum we met in [the previous topic](/classical-mechanics/angular-momentum). Rotation about each axis is its own continuous symmetry, and each pays its own conserved component of L. A skater pulling in her arms is not doing magic. She is exploiting the fact that her isolated system has rotational symmetry about the vertical, so L_z is conserved; contract the moment of inertia and ω has to rise to keep the product unchanged.
 
 A planet tracing an ellipse is the same story. The Sun's gravitational field has rotational symmetry about the Sun's centre, so the planet's angular momentum about that point is conserved, and the orbit — as <PhysicistLink slug="johannes-kepler">Kepler</PhysicistLink> discovered empirically — sweeps out equal areas in equal times.
 
@@ -150,7 +150,7 @@ In general relativity the picture gets subtler: the theory's *local* gauge symme
 **A note on Emmy Noether.** She was, by consensus of people who would know, the most important woman in the history of mathematics. She lectured for years under Hilbert's name because the Göttingen faculty refused to confirm her as a *Privatdozent* on account of her sex. Hilbert's famous rejoinder to the Senate: *"I do not see that the sex of the candidate is an argument against her admission. After all, the Senate is not a bathhouse."* She was eventually confirmed in 1919, promoted to a tenured chair in 1922, and expelled from Germany along with every other Jewish academic in 1933. She died at 53, in exile at Bryn Mawr, having in her spare time founded modern abstract algebra. Einstein's eulogy called her the most significant creative mathematical genius thus far produced since the higher education of women began.
 </Callout>
 
-The Lagrangian we invoked in §3 is the other loose end. In FIG.28 we will build it from scratch, derive the equations of motion from it, and see Noether's theorem drop out as an almost geometric inevitability. By the end of the classical-mechanics branch you will have met the theorem three times: as a pattern to notice, as a statement to believe, and as a consequence of the deepest formulation of mechanics we know. That sequence — phenomenon, law, structure — is how physics keeps going.
+The Lagrangian we invoked in §3 is the other loose end. In [the principle of least action](/classical-mechanics/the-principle-of-least-action) we will build it from scratch, derive the equations of motion from it, and see Noether's theorem drop out as an almost geometric inevitability. By the end of the classical-mechanics branch you will have met the theorem three times: as a pattern to notice, as a statement to believe, and as a consequence of the deepest formulation of mechanics we know. That sequence — phenomenon, law, structure — is how physics keeps going.
 
 But first, rotation. We have been treating spinning objects as point masses dressed up in rotational language. Module 3 stops pretending. Things have shape, and shape has consequences. It turns out that gyroscopes don't fall over, the Earth wobbles on a 433-day cycle, and the rotational analogue of *F = ma* has a few surprises that point-particle mechanics never warned us about.
 

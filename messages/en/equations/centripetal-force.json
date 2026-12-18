@@ -1,0 +1,7 @@
+{
+  "name": "Centripetal Force",
+  "whatItSolves": "Gives the net inward force needed to keep a mass m on a circle of radius r at speed v. It is a requirement, not a new kind of force: tension, gravity, friction or a normal force has to supply it.",
+  "whenToUse": "Finding the tension in a string, the friction a bend demands, the speed of an orbit or the limit at which something leaves its circle. Add up the real forces along the line to the centre and set the total equal to m·v²/r.",
+  "whenNotTo": "Do not add it to a free-body diagram as an extra force next to the real ones. In a rotating frame the same term appears with the opposite sign as the centrifugal force; do not use both at once.",
+  "commonMistakes": "Drawing the centripetal force as a separate arrow in addition to the tension or friction that supplies it. Forgetting the weight on a vertical circle. Giving the force an outward direction. Using the speed without squaring it."
+}

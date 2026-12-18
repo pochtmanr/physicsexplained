@@ -1,0 +1,56 @@
+{
+  "statement": "A toy launcher fires a 50 g ball straight up. Its spring has stiffness 800 N/m and is compressed by 10 cm before release. Ignore air resistance and the small change in height while the spring unloads. Find the energy stored in the spring, the speed of the ball as it leaves, and the height it reaches.",
+  "steps": {
+    "approach": {
+      "prompt": "How does the energy move through this problem?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Spring energy k·x becomes kinetic energy m·v.",
+          "why": "Those are a force and a momentum, not energies. The spring stores ½·k·x² and the moving ball has ½·m·v²."
+        },
+        {
+          "id": "b",
+          "text": "The spring force k·x acts over the distance x, so the work is k·x².",
+          "why": "The force falls from k·x to zero as the spring unloads. Its average is half of k·x, so the work is ½·k·x²."
+        },
+        {
+          "id": "c",
+          "text": "Kinetic energy is conserved from the launch to the top.",
+          "why": "At the top the ball is at rest for an instant. Its kinetic energy has become gravitational potential energy."
+        },
+        {
+          "id": "d",
+          "text": "Spring energy ½·k·x² becomes kinetic energy ½·m·v², which becomes gravitational energy m·g·h."
+        }
+      ]
+    },
+    "PE_s": {
+      "prompt": "Find the energy stored in the compressed spring.",
+      "hint": "PE = ½·k·x², with x = 0.10 m.",
+      "commonMistakes": [
+        "left the compression in centimetres",
+        "left out the factor ½",
+        "forgot to square x"
+      ]
+    },
+    "v": {
+      "prompt": "Find the speed of the ball as it leaves the spring.",
+      "hint": "½·m·v² = ½·k·x², so v = x·√(k/m). Use m = 0.050 kg.",
+      "commonMistakes": [
+        "left the mass in grams",
+        "forgot the square root"
+      ]
+    },
+    "h": {
+      "prompt": "Find the height the ball reaches above the launch point.",
+      "hint": "m·g·h = ½·k·x², so h = k·x² / (2·m·g).",
+      "commonMistakes": [
+        "left out the factor 2",
+        "used v²/g in place of v²/(2·g)"
+      ]
+    }
+  },
+  "finalAnswerProse": "The spring stores 4.0 J. The ball leaves at about 12.6 m/s and rises about 8.16 m.",
+  "walkthrough": "Follow the energy through three forms.\n\nStored in the spring: PE = ½·k·x² = ½ × 800 × 0.10² = 4.0 J. Convert first: 10 cm is 0.10 m.\n\nAs the spring unloads this becomes kinetic energy of the ball: ½·m·v² = 4.0 J with m = 0.050 kg, so v² = 160 m²/s² and v ≈ 12.6 m/s. In symbols, v = x·√(k/m).\n\nAs the ball rises the kinetic energy becomes gravitational: m·g·h = 4.0 J, so h = 4.0 / (0.050 × 9.81) ≈ 8.16 m. You can skip the speed entirely and write ½·k·x² = m·g·h.\n\nCompress the spring twice as far and the stored energy is four times larger, so the ball goes four times as high, with twice the launch speed."
+}

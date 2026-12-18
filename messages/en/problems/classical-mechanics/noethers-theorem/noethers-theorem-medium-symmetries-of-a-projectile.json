@@ -1,0 +1,47 @@
+{
+  "statement": "A ball is thrown at 20 m/s at 0.6435 rad (about 36.9°) above the horizontal. Ignore air resistance. Its Lagrangian, L = ½·m·(ẋ² + ẏ²) − m·g·y, contains the height y but neither the horizontal position x nor the time t. Find the ball's speed at the top of its flight, and its speed when it is 5.0 m above the launch point.",
+  "steps": {
+    "approach": {
+      "prompt": "The Lagrangian does not contain x or t, but it does contain y. Which quantities are conserved?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Horizontal and vertical momentum, and energy.",
+          "why": "The Lagrangian depends on y, so there is no symmetry under vertical shifts. Vertical momentum changes at the rate −m·g."
+        },
+        {
+          "id": "b",
+          "text": "Vertical momentum and energy.",
+          "why": "It is the horizontal coordinate that is missing from the Lagrangian, so it is the horizontal momentum that is conserved."
+        },
+        {
+          "id": "c",
+          "text": "Horizontal momentum, from the symmetry in x, and energy, from the symmetry in t."
+        },
+        {
+          "id": "d",
+          "text": "Only energy.",
+          "why": "Energy is conserved, but so is horizontal momentum: nothing in the Lagrangian changes when x is shifted."
+        }
+      ]
+    },
+    "v_top": {
+      "prompt": "Find the ball's speed at the top of its flight.",
+      "hint": "At the top the vertical velocity is zero, and the horizontal velocity is still v₀·cosθ.",
+      "commonMistakes": [
+        "gave zero: only the vertical part of the velocity vanishes at the top",
+        "used sinθ, the vertical part at launch"
+      ]
+    },
+    "v_h": {
+      "prompt": "Find the ball's speed when it is 5.0 m above the launch point.",
+      "hint": "Energy: ½·v² + g·h = ½·v₀², so v = √(v₀² − 2·g·h).",
+      "commonMistakes": [
+        "added 2·g·h, as for a ball that has dropped 5.0 m",
+        "subtracted g·h without the factor 2"
+      ]
+    }
+  },
+  "finalAnswerProse": "At the top the ball moves at 16 m/s, all of it horizontal. At 5.0 m above the launch point its speed is about 17.4 m/s, on the way up and on the way down alike.",
+  "walkthrough": "Read the conservation laws off the Lagrangian, L = ½·m·(ẋ² + ẏ²) − m·g·y.\n\nThe coordinate x does not appear, so shifting the whole flight sideways changes nothing. By Noether's theorem the momentum that belongs to x, p_x = ∂L/∂ẋ = m·ẋ, is conserved. The horizontal velocity is therefore v₀·cosθ = 20 × 0.80 = 16 m/s for the whole flight. At the top the vertical velocity is zero, so the speed there is 16 m/s.\n\nThe time t does not appear either, so the energy E = ½·m·v² + m·g·y is conserved. At height h: ½·v² + g·h = ½·v₀², so v = √(400 − 2 × 9.81 × 5.0) = √301.9 ≈ 17.4 m/s. The direction does not enter, so the speed is the same going up and coming down.\n\nThe coordinate y does appear, in the term m·g·y. There is no symmetry under vertical shifts, and p_y is not conserved: it falls at the steady rate m·g. One broken symmetry, one quantity that changes."
+}

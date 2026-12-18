@@ -1,0 +1,7 @@
+{
+  "name": "Spring Potential Energy",
+  "whatItSolves": "Gives the energy stored in a spring of stiffness k stretched or compressed by x from its natural length.",
+  "whenToUse": "Springs and anything else that obeys Hooke's law. Use it with kinetic energy to find launch speeds and the largest compression.",
+  "whenNotTo": "Past the elastic limit the spring no longer follows F = k·x and some of the energy is lost to permanent deformation.",
+  "commonMistakes": "Leaving out the factor ½. Forgetting to square x. Measuring x from the wrong point and not from the natural length. Writing the work as F·x with the final force: the force grows from zero, so the average is half of that."
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Elastic Collision with a Target at Rest",
+  "whatItSolves": "Gives the two velocities after a head-on elastic collision in which body 1 moves at v₁ and body 2 starts at rest. Momentum and kinetic energy are both conserved.",
+  "whenToUse": "Billiard balls, steel spheres, air-track gliders with spring bumpers, collisions between atoms and nuclei. Equal masses swap velocities; a light body bounces back from a heavy one.",
+  "whenNotTo": "The target must start at rest, or you must first move to the frame in which it does. A collision that makes heat, sound or dents is not elastic.",
+  "commonMistakes": "Swapping m₁ and m₂. Forgetting that v₁′ is negative when the moving body is the lighter one. Using these for a collision in which the bodies stick together."
+}

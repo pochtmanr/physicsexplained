@@ -1,0 +1,7 @@
+{
+  "name": "Conservation of Momentum",
+  "whatItSolves": "Says that the total momentum of a system does not change when no net external force acts on it, whatever its parts do to each other.",
+  "whenToUse": "Collisions, explosions, recoil, someone jumping off a boat. It holds whether or not kinetic energy is conserved, and separately along each direction in which there is no external force.",
+  "whenNotTo": "An outside force such as friction or gravity acting for a long enough time changes the total. During a brief collision such forces can usually be ignored.",
+  "commonMistakes": "Dropping signs for objects moving in opposite directions. Applying it to one object alone. Assuming kinetic energy is conserved as well. Leaving one of the bodies out of the system."
+}

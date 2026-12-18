@@ -1,0 +1,48 @@
+{
+  "statement": "A 1200 kg car takes a flat, unbanked bend of radius 60 m. The coefficient of static friction between tyres and road is 0.70. Find the largest friction force the road can supply and the highest speed at which the car can take the bend without sliding.",
+  "steps": {
+    "approach": {
+      "prompt": "Which force keeps the car on the circle, and what limits the speed?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The normal force points inward and grows with speed, so there is no limit.",
+          "why": "On a flat road the normal force is vertical. It has no part toward the centre of the bend."
+        },
+        {
+          "id": "b",
+          "text": "Static friction points toward the centre. It can be at most μ_s·m·g, and the car needs m·v²/r."
+        },
+        {
+          "id": "c",
+          "text": "Kinetic friction, because the car is moving.",
+          "why": "The tyre's contact patch does not slide over the road while the car grips, so the friction is static. Kinetic friction takes over only once it skids."
+        },
+        {
+          "id": "d",
+          "text": "A centrifugal force pushes outward and friction must beat the car's weight.",
+          "why": "Seen from the road there is no outward force. Friction is compared with the needed centripetal force m·v²/r, not with the weight."
+        }
+      ]
+    },
+    "F_max": {
+      "prompt": "Find the largest static friction force the road can supply.",
+      "hint": "F_max = μ_s·N, and on a flat road N = m·g.",
+      "commonMistakes": [
+        "used the mass in place of the weight",
+        "left out μ_s and gave the whole weight"
+      ]
+    },
+    "v_max": {
+      "prompt": "Give a formula for the highest speed, in terms of μ_s, g and r.",
+      "hint": "Set m·v²/r = μ_s·m·g and solve for v. The mass cancels.",
+      "commonMistakes": [
+        "kept the mass in the formula: it cancels",
+        "forgot the square root",
+        "divided by r instead of multiplying"
+      ]
+    }
+  },
+  "finalAnswerProse": "The road can supply up to about 8240 N, so the fastest safe speed is v = √(μ_s·g·r) ≈ 20.3 m/s, about 73 km/h, whatever the mass of the car.",
+  "walkthrough": "On a flat bend the only horizontal force on the car is static friction, so friction has to play the role of the centripetal force.\n\nThe most the road can give is F_max = μ_s·N = μ_s·m·g = 0.70 × 1200 × 9.81 ≈ 8240 N.\n\nThe car needs m·v²/r. At the limit the two are equal: m·v²/r = μ_s·m·g. The mass cancels, leaving v = √(μ_s·g·r) = √(0.70 × 9.81 × 60) ≈ 20.3 m/s.\n\nThe mass dropping out is the point worth noticing: a lorry and a small car have the same limit on the same tyres. On a wet road with μ_s = 0.35 the limit falls by a factor √2, to about 14 m/s."
+}

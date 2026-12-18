@@ -1,0 +1,47 @@
+{
+  "statement": "You drag a crate 8.0 m across a level floor with a rope. The rope pulls with 50 N at 30° (0.5236 rad) above the horizontal. Find the part of the pull that lies along the motion and the work the rope does on the crate.",
+  "steps": {
+    "approach": {
+      "prompt": "The rope pulls at an angle to the motion. How much of the pull does work?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "All of it: W = F·d.",
+          "why": "That holds only when the force points along the motion. The upward part of this pull moves the crate nowhere."
+        },
+        {
+          "id": "b",
+          "text": "Only the part along the motion: W = F·d·cosθ."
+        },
+        {
+          "id": "c",
+          "text": "Only the upward part: W = F·d·sinθ.",
+          "why": "The crate does not move upward, so the vertical part of the pull does no work."
+        },
+        {
+          "id": "d",
+          "text": "None, because the crate moves at a steady speed.",
+          "why": "Steady speed means the net work is zero: friction takes out what the rope puts in. The rope itself still does work."
+        }
+      ]
+    },
+    "F_par": {
+      "prompt": "Find the part of the pull that lies along the floor.",
+      "hint": "F·cosθ, with θ = 30° measured from the horizontal.",
+      "commonMistakes": [
+        "used sinθ, which gives the upward part",
+        "took the cosine of 30 with a calculator set to radians"
+      ]
+    },
+    "W": {
+      "prompt": "Find the work the rope does on the crate.",
+      "hint": "W = F·d·cosθ: the part of the force along the motion times the distance.",
+      "commonMistakes": [
+        "left out cosθ and gave F·d = 400 J",
+        "used sinθ in place of cosθ"
+      ]
+    }
+  },
+  "finalAnswerProse": "About 43.3 N of the pull acts along the floor, so the rope does about 346 J of work on the crate.",
+  "walkthrough": "Work counts only the part of a force that points along the motion. Split the 50 N pull: along the floor it is F·cosθ = 50 × cos 30° ≈ 43.3 N, and upward it is F·sinθ = 25 N.\n\nThe crate moves 8.0 m along the floor, so W = 43.3 × 8.0 ≈ 346 J. In one line: W = F·d·cosθ.\n\nThe upward 25 N does no work, because nothing moves upward. It still matters: it lightens the crate's press on the floor, which lowers the friction. That is why pulling upward at an angle can be easier than pulling flat, even though less of the pull does work."
+}

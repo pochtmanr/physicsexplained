@@ -1,0 +1,7 @@
+{
+  "name": "Centrifugal Force",
+  "whatItSolves": "Gives the outward fictitious force on a mass m at distance r from the axis, as described in a frame rotating at angular speed ω.",
+  "whenToUse": "Objects at rest in a rotating frame: a rider on a carousel, a sample in a centrifuge, a person on the rim of a spinning station, the slight outward bulge of the Earth's equator.",
+  "whenNotTo": "In an inertial frame it does not exist; the same motion is described there by a real inward force supplying m·ω²·r. For an object that moves within the rotating frame, the Coriolis force must be added too.",
+  "commonMistakes": "Using it together with the centripetal force in one equation, which counts the rotation twice. Forgetting to square ω. Treating it as a real push from some object. Measuring r from the wrong point and not from the axis."
+}

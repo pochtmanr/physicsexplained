@@ -1,0 +1,47 @@
+{
+  "statement": "Halley's comet passes closest to the Sun at 8.8 × 10¹⁰ m, moving at 5.45 × 10⁴ m/s. At its farthest it is 5.25 × 10¹² m from the Sun. Find its speed at the farthest point and the rate at which the line from the Sun to the comet sweeps out area.",
+  "steps": {
+    "approach": {
+      "prompt": "The Sun's pull on the comet changes hugely along the orbit. What stays the same, and why?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The comet's angular momentum about the Sun, because gravity pulls along the line to the Sun and exerts no torque about it."
+        },
+        {
+          "id": "b",
+          "text": "The comet's speed, because no friction acts in space.",
+          "why": "Gravity does work on the comet as it falls inward and climbs out. Its speed changes by a factor of sixty."
+        },
+        {
+          "id": "c",
+          "text": "The comet's linear momentum, because space is empty.",
+          "why": "The Sun's gravity is a force on the comet, so its momentum changes all the time, in size and direction."
+        },
+        {
+          "id": "d",
+          "text": "The comet's kinetic energy, because gravity is conservative.",
+          "why": "The total of kinetic and potential energy is conserved. The kinetic part alone is not."
+        }
+      ]
+    },
+    "v_a": {
+      "prompt": "Give a formula for the comet's speed at its farthest point, in terms of v_p, r_p and r_a.",
+      "hint": "At the nearest and farthest points the velocity is perpendicular to the radius, so m·v·r is the same: v_p·r_p = v_a·r_a.",
+      "commonMistakes": [
+        "inverted the ratio of distances, making the comet faster when far away",
+        "used the square of the distance ratio, as for the force"
+      ]
+    },
+    "A_rate": {
+      "prompt": "Find the rate at which the Sun-comet line sweeps out area.",
+      "hint": "dA/dt = L/(2·m) = ½·r·v at a point where the velocity is perpendicular to the radius.",
+      "commonMistakes": [
+        "left out the factor ½",
+        "used r_a with v_p, mixing the two ends of the orbit"
+      ]
+    }
+  },
+  "finalAnswerProse": "At its farthest the comet moves at v_a = v_p·r_p/r_a ≈ 914 m/s, sixty times slower than at its closest. All along the orbit the Sun-comet line sweeps about 2.40 × 10¹⁵ m² every second.",
+  "walkthrough": "Gravity points from the comet straight at the Sun. A force along the line to a point has no lever arm about that point, so it exerts no torque, and the comet's angular momentum about the Sun never changes.\n\nAt the closest and farthest points the comet is moving neither inward nor outward, so its velocity is perpendicular to the radius and L = m·v·r exactly. Setting the two equal, m·v_p·r_p = m·v_a·r_a, so v_a = v_p·r_p/r_a = 5.45 × 10⁴ × 8.8 × 10¹⁰ / 5.25 × 10¹² ≈ 914 m/s.\n\nIn a short time dt the line from the Sun sweeps a thin triangle of area ½·r·v·dt, so dA/dt = ½·r·v = L/(2m). At the closest point that is ½ × 8.8 × 10¹⁰ × 5.45 × 10⁴ ≈ 2.40 × 10¹⁵ m²/s. Because L is constant, so is this rate.\n\nThat is Kepler's second law, equal areas in equal times, and it turns out to be conservation of angular momentum under another name. The comet spends most of its 76 years crawling through the outer part of its orbit."
+}

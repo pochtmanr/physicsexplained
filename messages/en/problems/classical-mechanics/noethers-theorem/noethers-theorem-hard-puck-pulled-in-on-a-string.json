@@ -1,0 +1,55 @@
+{
+  "statement": "A 0.30 kg puck circles on a frictionless table at the end of a string that passes down through a small hole at the centre. It moves at 1.5 m/s on a circle of radius 0.80 m. The string is pulled slowly down through the hole until the radius is 0.20 m. Find the puck's angular momentum about the hole, its speed on the smaller circle, and the work done by the hand pulling the string.",
+  "steps": {
+    "approach": {
+      "prompt": "The string always pulls the puck straight toward the hole. Which symmetry does the system have, and what does it conserve?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Symmetry under rotation about the hole, so angular momentum about the hole is conserved."
+        },
+        {
+          "id": "b",
+          "text": "Symmetry under shifts along the table, so linear momentum is conserved.",
+          "why": "The hole marks a special point, so shifting the puck changes the situation. Its momentum changes direction all the time."
+        },
+        {
+          "id": "c",
+          "text": "Symmetry in time, so the puck's kinetic energy is conserved.",
+          "why": "The hand pulling the string does work on the puck, and the length of the string changes with time. The kinetic energy rises."
+        },
+        {
+          "id": "d",
+          "text": "No symmetry, because the radius changes.",
+          "why": "The radius changes, but the pull still has no preferred direction around the hole. Rotating the whole table changes nothing."
+        }
+      ]
+    },
+    "L": {
+      "prompt": "Find the puck's angular momentum about the hole.",
+      "hint": "On the circle, L = m·v·r.",
+      "commonMistakes": [
+        "left out the radius",
+        "used the smaller radius with the first speed"
+      ]
+    },
+    "v_2": {
+      "prompt": "Give a formula for the puck's speed on the smaller circle, in terms of v_1, r_1 and r_2.",
+      "hint": "m·v₁·r₁ = m·v₂·r₂.",
+      "commonMistakes": [
+        "inverted the ratio, slowing the puck down",
+        "took the square root of the ratio of radii"
+      ]
+    },
+    "W": {
+      "prompt": "Find the work done by the hand pulling the string.",
+      "hint": "It equals the gain in kinetic energy: ½·m·v₂² − ½·m·v₁².",
+      "commonMistakes": [
+        "gave zero, assuming the tension does no work",
+        "gave the final kinetic energy and not the gain"
+      ]
+    }
+  },
+  "finalAnswerProse": "The puck's angular momentum is 0.36 kg·m²/s. On the smaller circle it moves at v₂ = v₁·r₁/r₂ = 6.0 m/s, and the hand does about 5.06 J of work.",
+  "walkthrough": "The string pulls the puck toward the hole, whatever its length. That force has no direction around the hole built into it: turn the whole table through any angle and the situation is the same. By Noether's theorem, symmetry under rotation about the hole means the angular momentum about the hole is conserved.\n\nL = m·v₁·r₁ = 0.30 × 1.5 × 0.80 = 0.36 kg·m²/s.\n\nOn the smaller circle the same L gives v₂ = L/(m·r₂) = 0.36 / (0.30 × 0.20) = 6.0 m/s. The radius fell by a factor 4 and the speed rose by a factor 4.\n\nKinetic energy before: ½ × 0.30 × 1.5² ≈ 0.34 J. After: ½ × 0.30 × 6.0² = 5.40 J. The difference, about 5.06 J, is the work done by the hand.\n\nWhy is energy not conserved? While the puck spirals inward, its velocity has a small inward part, so the tension is no longer perpendicular to the motion and does work. In Noether's terms, the string's length depends on time, so the system is not the same from one moment to the next, and there is no time symmetry to protect the puck's energy."
+}

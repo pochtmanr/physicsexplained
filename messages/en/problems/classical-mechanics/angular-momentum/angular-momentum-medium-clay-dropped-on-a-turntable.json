@@ -1,0 +1,47 @@
+{
+  "statement": "A turntable with moment of inertia 0.50 kg·m² spins freely at 6.0 rad/s. A 0.40 kg lump of clay is dropped straight down onto it and sticks 0.50 m from the axis. Find the moment of inertia of the turntable with the clay on it and the new angular speed.",
+  "steps": {
+    "approach": {
+      "prompt": "The clay falls straight down and sticks. What is conserved about the axis?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rotational kinetic energy, since nothing pushes the turntable.",
+          "why": "The clay slides briefly on the surface before it sticks, and friction turns kinetic energy into heat. This is a rotational version of an inelastic collision."
+        },
+        {
+          "id": "b",
+          "text": "The angular speed, since the clay has no spin of its own.",
+          "why": "The clay has to be brought up to speed, and the torque that does it slows the turntable."
+        },
+        {
+          "id": "c",
+          "text": "Angular momentum about the axis: the clay arrives with none, and no outside torque acts."
+        },
+        {
+          "id": "d",
+          "text": "Linear momentum of the clay.",
+          "why": "The turntable's bearing and surface exert forces on the clay. Its linear momentum changes completely."
+        }
+      ]
+    },
+    "I_2": {
+      "prompt": "Find the moment of inertia of the turntable with the clay on it.",
+      "hint": "The clay adds m·r², as a point mass at distance r.",
+      "commonMistakes": [
+        "added m·r without squaring",
+        "added the mass alone"
+      ]
+    },
+    "omega_2": {
+      "prompt": "Find the new angular speed.",
+      "hint": "I_d·ω₁ = (I_d + m·r²)·ω₂.",
+      "commonMistakes": [
+        "multiplied by the ratio of moments of inertia the wrong way up, giving a faster spin",
+        "kept the old moment of inertia"
+      ]
+    }
+  },
+  "finalAnswerProse": "With the clay on board the moment of inertia is 0.60 kg·m², and the turntable slows to 5.0 rad/s.",
+  "walkthrough": "Clay falling straight down has no angular momentum about the vertical axis, and a free bearing exerts no torque about it. So the angular momentum about the axis is the same before and after: L = I_d·ω₁ = 0.50 × 6.0 = 3.0 kg·m²/s.\n\nThe clay sticks at r = 0.50 m and adds m·r² = 0.40 × 0.25 = 0.10 kg·m². The new moment of inertia is 0.60 kg·m².\n\nSo ω₂ = L / I₂ = 3.0 / 0.60 = 5.0 rad/s.\n\nThe kinetic energy does change: ½ × 0.50 × 6.0² = 9.0 J before and ½ × 0.60 × 5.0² = 7.5 J after. Friction between clay and turntable took 1.5 J while dragging the clay up to speed, the same way two wagons lose energy when they couple."
+}

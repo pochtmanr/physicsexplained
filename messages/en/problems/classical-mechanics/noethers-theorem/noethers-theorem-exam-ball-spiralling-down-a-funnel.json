@@ -1,0 +1,55 @@
+{
+  "statement": "A small ball slides without friction on the inside of a funnel whose axis is vertical. It is launched horizontally, around the funnel, at 1.0 m/s where the funnel's radius is 0.40 m. Later it has dropped 0.30 m, to where the radius is 0.20 m. At that point find the part of the ball's velocity that goes around the axis, its total speed, and the part of its velocity that runs down the funnel's surface.",
+  "steps": {
+    "approach": {
+      "prompt": "The funnel looks the same after a turn about its axis, and nothing changes with time. Which two quantities does that conserve?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Linear momentum and energy.",
+          "why": "The funnel wall pushes on the ball all the time, and nothing about the funnel is the same after a sideways shift."
+        },
+        {
+          "id": "b",
+          "text": "Angular momentum about every axis.",
+          "why": "Only rotations about the funnel's own axis leave it unchanged. Gravity and the tilted wall exert torques about any other axis."
+        },
+        {
+          "id": "c",
+          "text": "Angular momentum about the axis only. Energy changes because the ball falls.",
+          "why": "Falling converts potential energy into kinetic energy. The total is conserved, because nothing in the setup depends on time."
+        },
+        {
+          "id": "d",
+          "text": "Angular momentum about the funnel's axis, from the rotation symmetry, and energy, from the symmetry in time."
+        }
+      ]
+    },
+    "v_c": {
+      "prompt": "Find the part of the ball's velocity that goes around the axis at the lower point.",
+      "hint": "Angular momentum about the axis: v₁·r₁ = v_c·r₂.",
+      "commonMistakes": [
+        "inverted the ratio of radii",
+        "used the total speed in place of the part around the axis"
+      ]
+    },
+    "v_2": {
+      "prompt": "Find the ball's total speed at the lower point.",
+      "hint": "Energy: ½·v₂² = ½·v₁² + g·h.",
+      "commonMistakes": [
+        "left out the launch speed",
+        "forgot the factor 2 in front of g·h"
+      ]
+    },
+    "v_s": {
+      "prompt": "Find the part of the ball's velocity that runs down the funnel's surface.",
+      "hint": "The two parts are perpendicular: v_s² = v₂² − v_c².",
+      "commonMistakes": [
+        "subtracted the speeds directly and not their squares",
+        "added the squares"
+      ]
+    }
+  },
+  "finalAnswerProse": "At the lower point the ball goes around the axis at 2.0 m/s, its total speed is about 2.62 m/s, and it is moving down the surface at about 1.70 m/s.",
+  "walkthrough": "Two symmetries, two conservation laws.\n\nThe funnel is unchanged by a turn about its vertical axis, and gravity points along that axis. So the angular momentum about the axis is conserved. Only the part of the velocity that goes around the axis counts: m·v₁·r₁ = m·v_c·r₂, so v_c = 1.0 × 0.40 / 0.20 = 2.0 m/s.\n\nNothing in the setup depends on time and there is no friction, so the energy is conserved: ½·v₂² = ½·v₁² + g·h. So v₂ = √(1.0 + 2 × 9.81 × 0.30) = √6.88 ≈ 2.62 m/s.\n\nThe velocity has two perpendicular parts: around the axis, and along the surface. So v_s = √(v₂² − v_c²) = √(6.88 − 4.0) ≈ 1.70 m/s.\n\nNeither law alone gives the answer. Energy fixes the total speed, and angular momentum says how much of it must go around the axis. The deeper the ball goes, the more of its speed the rotation claims, and that is what stops a coin in a charity funnel from dropping straight to the hole."
+}

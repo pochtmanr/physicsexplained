@@ -1,0 +1,40 @@
+{
+  "statement": "A car drives around a flat circular bend of radius 50 m at a steady 20 m/s. Find its acceleration.",
+  "steps": {
+    "approach": {
+      "prompt": "The car's speed is constant. Does it accelerate, and in which direction?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "No. Constant speed means zero acceleration.",
+          "why": "Acceleration is a change of velocity, and velocity includes direction. The direction changes all the way round the bend."
+        },
+        {
+          "id": "b",
+          "text": "Yes, forward along the road, because that is the way the car moves.",
+          "why": "A forward acceleration would raise the speed. The speed is steady, so the acceleration has no part along the road."
+        },
+        {
+          "id": "c",
+          "text": "Yes, toward the centre of the bend, with size v²/r."
+        },
+        {
+          "id": "d",
+          "text": "Yes, away from the centre of the bend, because the car is flung outward.",
+          "why": "Nothing pushes the car outward. Without an inward force it would leave along the tangent, in a straight line."
+        }
+      ]
+    },
+    "a_c": {
+      "prompt": "Find the size of the car's centripetal acceleration.",
+      "hint": "a = v²/r, with v = 20 m/s and r = 50 m.",
+      "commonMistakes": [
+        "divided v by r without squaring the speed",
+        "multiplied v² by r instead of dividing",
+        "used the diameter of the bend in place of the radius"
+      ]
+    }
+  },
+  "finalAnswerProse": "The car accelerates toward the centre of the bend at 8.0 m/s², a little under one g.",
+  "walkthrough": "The speed is steady, but the direction of the velocity turns all the way round the bend, so the car accelerates. For motion in a circle the acceleration points toward the centre and has size a = v²/r.\n\nWith v = 20 m/s and r = 50 m: a = 20² / 50 = 400 / 50 = 8.0 m/s².\n\nThat is about 0.8 g. The tyres have to supply it through friction with the road, which is why the same bend taken at 30 m/s (a = 18 m/s²) is beyond what dry tyres can do."
+}

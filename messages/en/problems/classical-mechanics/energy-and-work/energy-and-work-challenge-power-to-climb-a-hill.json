@@ -1,0 +1,56 @@
+{
+  "statement": "A 1200 kg car climbs a straight hill at a steady 15 m/s. The road rises at 0.10 rad (about 5.7°) to the horizontal, and air drag and rolling resistance together hold the car back with 400 N. Find the part of the car's weight that acts along the road, the driving force the engine must supply, and the power it delivers to the wheels.",
+  "steps": {
+    "approach": {
+      "prompt": "The speed is steady. What does that tell you about the driving force, and how do you get the power?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The forces along the road balance: driving force = m·g·sinθ + resistance. Then P = F·v."
+        },
+        {
+          "id": "b",
+          "text": "No force is needed at steady speed, so the power is zero.",
+          "why": "No net force is needed. The engine still has to cancel gravity along the road and the resistance, and it does work at every metre."
+        },
+        {
+          "id": "c",
+          "text": "The driving force equals the whole weight m·g, because the car is being lifted.",
+          "why": "Only the part of the weight along the road, m·g·sinθ, opposes the motion. The road carries the rest."
+        },
+        {
+          "id": "d",
+          "text": "P = ½·m·v²/t, the kinetic energy per second.",
+          "why": "The kinetic energy is not changing at steady speed. The power goes into height gained and into heat from the resistance."
+        }
+      ]
+    },
+    "F_g": {
+      "prompt": "Find the part of the car's weight that acts along the road.",
+      "hint": "m·g·sinθ, with θ = 0.10 rad measured from the horizontal.",
+      "commonMistakes": [
+        "used cosθ, which gives the part pressing into the road",
+        "took the sine of 0.10 as if it were in degrees"
+      ]
+    },
+    "F_e": {
+      "prompt": "Find the driving force the engine must supply at steady speed.",
+      "hint": "It balances both forces that point down the road: m·g·sinθ + F_d.",
+      "commonMistakes": [
+        "left out the resistance",
+        "subtracted the resistance from the weight's part"
+      ]
+    },
+    "P": {
+      "prompt": "Give a formula for the power delivered to the wheels, in terms of m, g, θ, F_d and v.",
+      "hint": "P = F·v, with F the driving force.",
+      "commonMistakes": [
+        "left the resistance out of the force",
+        "divided the force by the speed",
+        "used the whole weight m·g"
+      ]
+    }
+  },
+  "finalAnswerProse": "About 1175 N of the weight acts along the road, so the engine must push with about 1575 N. At 15 m/s that is P = (m·g·sinθ + F_d)·v ≈ 23.6 kW.",
+  "walkthrough": "Steady speed means zero net force. Along the road three forces act: the driving force up the slope, and down the slope the part of the weight along it and the resistance.\n\nThe weight's part along the road is m·g·sinθ = 1200 × 9.81 × sin(0.10) ≈ 1175 N. The resistance is 400 N. So the driving force is F = 1175 + 400 ≈ 1575 N.\n\nPower is the rate of doing work. For a force along the velocity, P = F·v = 1575 × 15 ≈ 23 600 W, or 23.6 kW (about 32 horsepower).\n\nWhere does it go? Each second the car climbs 15 × sin(0.10) ≈ 1.5 m, gaining 1200 × 9.81 × 1.5 ≈ 17.6 kJ of potential energy, and the resistance turns 400 × 15 = 6.0 kJ into heat. The two add to 23.6 kJ per second. On level ground at the same speed the car would need only the 6.0 kW."
+}

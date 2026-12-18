@@ -1,0 +1,7 @@
+{
+  "name": "Angular Speed from Period",
+  "whatItSolves": "Turns the time for one revolution, T, into the angular speed ω in radians per second.",
+  "whenToUse": "Anything that turns steadily: a wheel, a carousel, a planet, a rotating frame. Pair it with v = ω·r to get speeds and with ω²·r to get accelerations.",
+  "whenNotTo": "Rotation that speeds up or slows down has no single period. Use the instantaneous rate dθ/dt there.",
+  "commonMistakes": "Writing ω = 1/T, which is revolutions per second. Writing T/2π. Using 360 in place of 2π and then treating the result as radians per second. Leaving the period in minutes or hours."
+}

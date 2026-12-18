@@ -1,0 +1,7 @@
+{
+  "name": "Conservation of Angular Momentum",
+  "whatItSolves": "Says that with no external torque the angular momentum of a system stays the same, so a change in its moment of inertia is matched by an opposite change in its rotation rate.",
+  "whenToUse": "A skater pulling in the arms, a diver tucking, a collapsing star, a mass dropped onto a turntable, a puck pulled inward on a string.",
+  "whenNotTo": "An external torque about the axis, from friction or an off-axis push, changes L. Check that there is none before using it.",
+  "commonMistakes": "Assuming kinetic energy is conserved too: the skater does work pulling in the arms and the energy rises. Leaving part of the system out of I. Mixing angular momenta taken about different axes."
+}

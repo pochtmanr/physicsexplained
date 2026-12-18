@@ -1,0 +1,47 @@
+{
+  "statement": "A 70 kg person stands on a scale in a lift that accelerates upward at 2.0 m/s². Work in the frame of the lift. Find the fictitious force on the person and the force the scale reads.",
+  "steps": {
+    "approach": {
+      "prompt": "In the frame of the lift the person is at rest. Which forces must balance there?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Only the weight and the scale's push, so the scale reads m·g.",
+          "why": "That is the balance in a lift moving at constant velocity. An accelerating frame needs an extra, fictitious force."
+        },
+        {
+          "id": "b",
+          "text": "The scale's push upward against the weight plus a fictitious force m·a, both downward."
+        },
+        {
+          "id": "c",
+          "text": "The scale's push plus a fictitious force m·a upward, against the weight.",
+          "why": "The fictitious force points opposite to the frame's acceleration. The lift accelerates upward, so the force points down."
+        },
+        {
+          "id": "d",
+          "text": "No forces at all, because the person is at rest.",
+          "why": "At rest means the forces balance, not that there are none. The weight and the scale's push are both real."
+        }
+      ]
+    },
+    "F_fict": {
+      "prompt": "Find the size of the fictitious force on the person in the lift's frame.",
+      "hint": "F = m·a_frame, directed opposite to the lift's acceleration.",
+      "commonMistakes": [
+        "used g in place of the lift's acceleration",
+        "gave the acceleration without multiplying by the mass"
+      ]
+    },
+    "F_N": {
+      "prompt": "Find the force the scale reads.",
+      "hint": "N = m·g + m·a = m·(g + a).",
+      "commonMistakes": [
+        "subtracted m·a, which is the reading in a lift accelerating downward",
+        "gave only the true weight m·g"
+      ]
+    }
+  },
+  "finalAnswerProse": "The fictitious force is 140 N downward, and the scale reads about 826 N, as if the person's mass were about 84 kg.",
+  "walkthrough": "The lift's frame accelerates upward at a = 2.0 m/s², so it is not inertial. To use Newton's laws in it, add a fictitious force of size m·a pointing opposite to the frame's acceleration, here downward: F = 70 × 2.0 = 140 N.\n\nIn that frame the person is at rest, so the forces balance. Upward: the scale's push N. Downward: the weight m·g ≈ 686 N and the fictitious force 140 N. So N = 686 + 140 ≈ 826 N.\n\nAn observer on the ground gets the same reading with no fictitious force: N − m·g = m·a, because the person really accelerates upward. The two descriptions differ only in which side of the equation m·a is written on."
+}

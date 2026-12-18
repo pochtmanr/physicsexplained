@@ -1,0 +1,47 @@
+{
+  "statement": "An 8000 kg railway wagon rolls at 3.0 m/s into a 12 000 kg wagon standing at rest on a level track. They couple and roll on together. Find their shared speed after coupling and the kinetic energy lost in the collision.",
+  "steps": {
+    "approach": {
+      "prompt": "The wagons stick together. Which quantities are conserved in the collision?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Momentum is conserved. Kinetic energy is not: some becomes heat, sound and deformation."
+        },
+        {
+          "id": "b",
+          "text": "Both momentum and kinetic energy.",
+          "why": "That describes an elastic collision. Bodies that lock together have had the most kinetic energy possible removed."
+        },
+        {
+          "id": "c",
+          "text": "Kinetic energy only.",
+          "why": "Momentum is the one that always survives a collision. The coupling forces are internal to the pair of wagons."
+        },
+        {
+          "id": "d",
+          "text": "Neither, because the collision is inelastic.",
+          "why": "Inelastic means kinetic energy is lost. Momentum is still conserved, since no outside horizontal force acts during the collision."
+        }
+      ]
+    },
+    "v_f": {
+      "prompt": "Give a formula for the shared speed after coupling, in terms of m_1, v_1 and m_2.",
+      "hint": "m₁·v₁ = (m₁ + m₂)·v_f.",
+      "commonMistakes": [
+        "divided by m_2 alone and not the total mass",
+        "used energy conservation, which gives too high a speed"
+      ]
+    },
+    "KE_lost": {
+      "prompt": "Find the kinetic energy lost in the collision.",
+      "hint": "Kinetic energy before, ½·m₁·v₁², minus after, ½·(m₁ + m₂)·v_f².",
+      "commonMistakes": [
+        "gave the kinetic energy that remains, 14 400 J",
+        "used only m_1 in the kinetic energy after coupling"
+      ]
+    }
+  },
+  "finalAnswerProse": "The wagons roll on at v_f = m₁·v₁/(m₁ + m₂) = 1.2 m/s, and 21 600 J of kinetic energy, 60% of what there was, is lost.",
+  "walkthrough": "During the collision the only horizontal forces are the ones the wagons exert on each other, so their total momentum is conserved.\n\nBefore: p = m₁·v₁ = 8000 × 3.0 = 24 000 kg·m/s. After: the same momentum is shared by 20 000 kg, so v_f = 24 000 / 20 000 = 1.2 m/s.\n\nKinetic energy before: ½ × 8000 × 3.0² = 36 000 J. After: ½ × 20 000 × 1.2² = 14 400 J. The collision removed 36 000 − 14 400 = 21 600 J.\n\nThat is 60% of the energy, exactly the fraction m₂/(m₁ + m₂) = 12 000 / 20 000. It went into the coupling springs, into heat and into sound. The heavier the wagon at rest, the larger the share that is lost."
+}

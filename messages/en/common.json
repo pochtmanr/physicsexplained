@@ -296,6 +296,7 @@
       "exam": "Exam"
     },
     "allTrainings": "All practice problems",
+    "translationPending": "Translation pending. Showing English.",
     "stepLabel": "Step {n}",
     "progress": "{done} of {total} steps done",
     "progressShort": "{done} / {total}",

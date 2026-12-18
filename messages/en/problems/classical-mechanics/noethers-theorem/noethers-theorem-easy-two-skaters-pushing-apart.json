@@ -1,0 +1,47 @@
+{
+  "statement": "Two skaters stand at rest, facing each other, on a wide sheet of frictionless ice. They push off against each other. The 50 kg skater moves away at 3.0 m/s. Find her momentum and the speed of the other skater, whose mass is 75 kg.",
+  "steps": {
+    "approach": {
+      "prompt": "The ice is the same everywhere, so moving the whole experiment sideways changes nothing. What does Noether's theorem say follows from that symmetry?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Energy is conserved.",
+          "why": "Energy conservation comes from symmetry in time: the laws being the same at every moment. And here the kinetic energy clearly rises."
+        },
+        {
+          "id": "b",
+          "text": "The total momentum of the two skaters is conserved, along the ice."
+        },
+        {
+          "id": "c",
+          "text": "Angular momentum is conserved.",
+          "why": "That follows from symmetry under rotation. It is true here as well, but it does not give the second skater's speed."
+        },
+        {
+          "id": "d",
+          "text": "Each skater's own momentum is conserved.",
+          "why": "The symmetry belongs to the pair. Each skater alone is pushed by the other, and her momentum changes."
+        }
+      ]
+    },
+    "p_1": {
+      "prompt": "Find the momentum of the 50 kg skater.",
+      "hint": "p = m·v.",
+      "commonMistakes": [
+        "used the other skater's mass",
+        "squared the speed"
+      ]
+    },
+    "v_2": {
+      "prompt": "Find the speed of the 75 kg skater.",
+      "hint": "The total stays zero: m₁·v₁ = m₂·v₂.",
+      "commonMistakes": [
+        "gave 3.0 m/s, equal speeds in place of equal momenta",
+        "divided by the total mass 125 kg"
+      ]
+    }
+  },
+  "finalAnswerProse": "The lighter skater carries 150 kg·m/s one way, so the 75 kg skater moves the other way at 2.0 m/s.",
+  "walkthrough": "Noether's theorem pairs each continuous symmetry with a conserved quantity. This system looks the same if you slide both skaters any distance along the ice, because the only thing in its description that depends on position is the distance between them. Symmetry under shifts in space gives conservation of total momentum.\n\nThe total momentum starts at zero, so it stays zero. The lighter skater has p = 50 × 3.0 = 150 kg·m/s. The other must carry 150 kg·m/s the opposite way: v = 150 / 75 = 2.0 m/s.\n\nNotice what the symmetry did not need: no detail of the push, how hard or how long. Notice also what breaks it. With friction, or on a tilted rink, position along the ice would matter, the symmetry would be gone, and the skaters' momentum would no longer be conserved.\n\nVertically there is no such symmetry, since height matters to gravity. That is why vertical momentum is not conserved for a falling body."
+}

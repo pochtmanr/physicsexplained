@@ -1,0 +1,56 @@
+{
+  "statement": "A ring-shaped space station of radius 100 m spins so that people standing on the inside of the rim feel their normal Earth weight. Find the angular speed it needs, its rotation period and the speed of the rim.",
+  "steps": {
+    "approach": {
+      "prompt": "In the station's rotating frame, what replaces gravity for someone standing on the rim?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The centrifugal force m·ω²·r, pointing outward into the floor. Set ω²·r = g."
+        },
+        {
+          "id": "b",
+          "text": "The Coriolis force, because the station rotates.",
+          "why": "The Coriolis force acts only on things that move in the rotating frame. Someone standing still on the rim feels none."
+        },
+        {
+          "id": "c",
+          "text": "The station's own gravity, which the spin makes stronger.",
+          "why": "A station's gravity is far too weak to notice, and spinning does not change it. The effect comes from rotation alone."
+        },
+        {
+          "id": "d",
+          "text": "The centrifugal force m·ω·r, so ω = g/r.",
+          "why": "The centrifugal acceleration is ω²·r, with the angular speed squared."
+        }
+      ]
+    },
+    "omega": {
+      "prompt": "Give a formula for the angular speed, in terms of g and r.",
+      "hint": "Set ω²·r = g and solve for ω.",
+      "commonMistakes": [
+        "forgot the square root",
+        "inverted the ratio to r/g",
+        "included the mass: it cancels"
+      ]
+    },
+    "T": {
+      "prompt": "Find the rotation period.",
+      "hint": "T = 2π/ω = 2π·√(r/g).",
+      "commonMistakes": [
+        "gave 1/ω, leaving out the factor 2π",
+        "used √(g/r) in place of √(r/g)"
+      ]
+    },
+    "v": {
+      "prompt": "Find the speed of the rim.",
+      "hint": "v = ω·r = √(g·r).",
+      "commonMistakes": [
+        "divided ω by r",
+        "used the diameter in place of the radius"
+      ]
+    }
+  },
+  "finalAnswerProse": "The station must turn at ω = √(g/r) ≈ 0.313 rad/s, once every 20 s or so, and its rim moves at about 31.3 m/s.",
+  "walkthrough": "In the rotating frame of the station, a person standing on the rim is at rest. The floor pushes them toward the axis, and the fictitious centrifugal force m·ω²·r pushes them outward into the floor. For the floor to push as hard as the ground does on Earth, ω²·r = g.\n\nSo ω = √(g/r) = √(9.81 / 100) ≈ 0.313 rad/s.\n\nThe period is T = 2π/ω = 2π·√(r/g) ≈ 20.1 s: three turns a minute. The rim moves at v = ω·r = √(g·r) ≈ 31.3 m/s.\n\nSeen from outside, in an inertial frame, there is no centrifugal force. The floor's push is simply the centripetal force that keeps the person on a circle, m·ω²·r. Both frames give the same number.\n\nA smaller station would need a faster spin, and then the Coriolis force on anything that moves becomes hard to live with. That is the reason designs favour large radii."
+}

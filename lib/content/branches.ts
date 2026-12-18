@@ -1180,6 +1180,12 @@ export function getTopic(
   return branch.topics.find((t) => t.slug === topicSlug);
 }
 
+/** Site path of a topic known only by its slug, or null if no branch has it. */
+export function topicPathBySlug(topicSlug: string): string | null {
+  const branch = BRANCHES.find((b) => b.topics.some((t) => t.slug === topicSlug));
+  return branch ? `/${branch.slug}/${topicSlug}` : null;
+}
+
 export function getLiveBranches(): readonly Branch[] {
   return BRANCHES.filter((b) => b.status === "live");
 }

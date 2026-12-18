@@ -2,7 +2,6 @@ import { TopicHeader } from "@/components/layout/topic-header";
 import { Section } from "@/components/layout/section";
 import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
-import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { TwoChargeForceScene } from "@/components/physics/two-charge-force-scene";
 import { DipoleFieldScene } from "@/components/physics/dipole-field-scene";
@@ -97,7 +96,7 @@ The dipole is interesting because, from far away, it looks neutral. Add up the t
   <DipoleFieldScene />
 </SceneCard>
 
-The arrows show the direction of the force a small positive test charge would feel at each grid point. They stream out of the positive charge and arc round into the negative one. That pattern is the *dipole field*, and we will meet it again in the next topic, when we trade "force on a test charge" for the cleaner concept of an <Term slug="electric-field">electric field</Term>. Drag the amber probe outward along any straight line from the centre: once it is a few separations away, the readout `|F|·r³` settles to a constant. That is the 1/r³ law.
+The arrows show the direction of the force a small positive test charge would feel at each grid point. They stream out of the positive charge and arc round into the negative one. That pattern is the *dipole field*, and we will meet it again in [the next topic](/electromagnetism/the-electric-field), when we trade "force on a test charge" for the cleaner concept of an <Term slug="electric-field">electric field</Term>. Drag the amber probe outward along any straight line from the centre: once it is a few separations away, the readout `|F|·r³` settles to a constant. That is the 1/r³ law.
 
 Dipoles matter because matter is mostly made of them. A water molecule has its oxygen end slightly negative and its hydrogen ends slightly positive. That tiny separation is why water dissolves salt, why ice floats, and why your microwave heats your coffee. Coulomb's law, applied to a dipole, is half of chemistry.
 
@@ -119,13 +118,13 @@ That huge number is why a microcoulomb feels like anything at all. Since 2019 th
   <span className="font-mono text-lg">k = 1 / (4π ε₀)</span>
 </EquationBlock>
 
-where `ε₀ ≈ 8.854 × 10⁻¹² F/m` is the <Term slug="permittivity">permittivity</Term> of free space. The 4π looks ugly until you meet <PhysicistLink slug="carl-friedrich-gauss">Gauss</PhysicistLink>'s law, two topics from now, where the 4π *cancels* a 4π that comes from integrating over the surface of a sphere. SI was set up to make Gauss's law clean at the cost of making Coulomb's law slightly cluttered. It was the right trade.
+where `ε₀ ≈ 8.854 × 10⁻¹² F/m` is the <Term slug="permittivity">permittivity</Term> of free space. The 4π looks ugly until you meet <PhysicistLink slug="carl-friedrich-gauss">Gauss</PhysicistLink>'s law, [two topics from now](/electromagnetism/gauss-law), where the 4π *cancels* a 4π that comes from integrating over the surface of a sphere. SI was set up to make Gauss's law clean at the cost of making Coulomb's law slightly cluttered. It was the right trade.
 
 </Section>
 
 <Section index={6} title="Where it shows up">
 
-Coulomb's law is the engine room of every static electrical phenomenon you've met. Static cling on a sweater out of the dryer: charges separated by friction. Lightning: a slow build-up between cloud and ground, released when the air can no longer insulate the difference. The toner in a laser printer: charged particles steered onto a charged drum, fixed to paper by heat. A capacitor: two metal plates holding equal and opposite charge, storing energy in the field between them — a topic later in this module.
+Coulomb's law is the engine room of every static electrical phenomenon you've met. Static cling on a sweater out of the dryer: charges separated by friction. Lightning: a slow build-up between cloud and ground, released when the air can no longer insulate the difference. The toner in a laser printer: charged particles steered onto a charged drum, fixed to paper by heat. A capacitor: two metal plates holding equal and opposite charge, storing energy in the field between them — [a topic later in this module](/electromagnetism/capacitance-and-field-energy).
 
 Everything that follows in electromagnetism — fields, potentials, currents, magnetism, light itself — is built on the floor Coulomb laid in 1785 with a piece of silver wire.
 

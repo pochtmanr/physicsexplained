@@ -1,0 +1,7 @@
+{
+  "name": "Torque and Angular Momentum",
+  "whatItSolves": "Says that the net external torque on a system equals the rate at which its angular momentum changes. It is the rotational form of F = dp/dt.",
+  "whenToUse": "Spinning something up or slowing it down, and gyroscopes, where a torque perpendicular to L turns its direction without changing its size.",
+  "whenNotTo": "The torque and the angular momentum must be taken about the same point, which should be fixed or be the centre of mass.",
+  "commonMistakes": "Taking the torque about one point and L about another. Including internal torques, which cancel in pairs. Expecting a torque always to change the spin rate: it can change only the direction of L."
+}

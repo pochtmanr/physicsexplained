@@ -1,0 +1,7 @@
+{
+  "name": "Energy from Time Symmetry",
+  "whatItSolves": "Gives the quantity that is conserved when the Lagrangian does not depend explicitly on time. For an ordinary system with L = T − V it equals T + V.",
+  "whenToUse": "Showing that energy is conserved because the laws are the same at every moment, and finding the conserved energy of a system written in unusual coordinates.",
+  "whenNotTo": "If L contains the time explicitly, as with a driven system or a moving constraint, this quantity is not conserved. With friction the system has no simple Lagrangian at all.",
+  "commonMistakes": "Getting the sign backward and writing L − Σ q̇·p. Assuming it always equals T + V: with moving constraints it can differ. Treating a system with a time-dependent potential as conserving energy."
+}

@@ -1,0 +1,56 @@
+{
+  "statement": "A road bend of radius 120 m is banked at 15° (0.2618 rad) so that a car can take it with no help from friction, for example on ice. For a 1000 kg car, find the centripetal acceleration the banking supplies, the one speed at which the car holds the bend without friction, and the normal force from the road at that speed.",
+  "steps": {
+    "approach": {
+      "prompt": "With no friction, only the weight and the normal force act on the car. How should you split them?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Into vertical and horizontal parts: N·cosθ balances the weight, and N·sinθ is the centripetal force."
+        },
+        {
+          "id": "b",
+          "text": "Along and across the slope, as for a block on a ramp: N = m·g·cosθ.",
+          "why": "That holds when the acceleration is along the slope. Here the acceleration is horizontal, toward the centre of the bend, so the normal force is larger than m·g·cosθ."
+        },
+        {
+          "id": "c",
+          "text": "The weight's part along the slope, m·g·sinθ, is the centripetal force.",
+          "why": "The centripetal force must be horizontal. The part of the weight along the slope is tilted, and it leaves the vertical forces unbalanced."
+        },
+        {
+          "id": "d",
+          "text": "N = m·g, as on a flat road, and the banking only changes the radius.",
+          "why": "On a banked road the normal force is tilted. Its vertical part alone must equal the weight, so N is larger than m·g."
+        }
+      ]
+    },
+    "a_c": {
+      "prompt": "Find the centripetal acceleration that the banking supplies.",
+      "hint": "Divide N·sinθ = m·a by N·cosθ = m·g to get a = g·tanθ.",
+      "commonMistakes": [
+        "used sinθ in place of tanθ",
+        "used the angle in degrees in a calculator set to radians"
+      ]
+    },
+    "v": {
+      "prompt": "Give a formula for the frictionless speed, in terms of g, r and θ.",
+      "hint": "Set v²/r = g·tanθ.",
+      "commonMistakes": [
+        "forgot the square root",
+        "included the mass: it cancels",
+        "used cosθ in place of tanθ"
+      ]
+    },
+    "F_N": {
+      "prompt": "Find the normal force on the car at that speed.",
+      "hint": "From the vertical balance, N = m·g / cosθ.",
+      "commonMistakes": [
+        "multiplied by cosθ, as on a ramp",
+        "gave m·g, as on a flat road"
+      ]
+    }
+  },
+  "finalAnswerProse": "The banking supplies about 2.63 m/s² toward the centre. The car holds the bend without friction at v = √(g·r·tanθ) ≈ 17.8 m/s, about 64 km/h, and the road pushes on it with about 10 150 N.",
+  "walkthrough": "The car moves on a horizontal circle, so its acceleration is horizontal, toward the centre of the bend. Split the forces vertically and horizontally, not along the slope.\n\nVertical: N·cosθ = m·g, because the car does not rise or sink. Horizontal: N·sinθ = m·v²/r, because the horizontal part of the normal force is the only inward force.\n\nDivide the second by the first: tanθ = v²/(g·r). So the acceleration is a = g·tanθ = 9.81 × tan 15° ≈ 2.63 m/s², and the speed is v = √(g·r·tanθ) = √(9.81 × 120 × 0.268) ≈ 17.8 m/s.\n\nThe normal force is N = m·g / cosθ = 9807 / 0.966 ≈ 10 150 N, a little more than the weight.\n\nThe mass has cancelled again: every vehicle has the same frictionless speed on this bend. A slower car tends to slide down the bank and a faster one up it, and friction covers the difference."
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Work-Energy Theorem",
+  "whatItSolves": "Says that the total work done on an object by all forces equals the change in its kinetic energy.",
+  "whenToUse": "Finding a speed after a known force acts over a known distance, or a stopping distance from a speed, without solving for the time. It works for any forces, friction included.",
+  "whenNotTo": "It gives speeds, not directions or times. For those go back to Newton's second law or kinematics.",
+  "commonMistakes": "Using the work of one force when several act. Forgetting the sign of the work done by friction or by gravity on the way up. Subtracting the speeds before squaring: it is v² − v₀², not (v − v₀)²."
+}

@@ -296,6 +296,7 @@
       "exam": "מבחן"
     },
     "allTrainings": "כל התרגילים",
+    "translationPending": "התרגום בהכנה. מוצג באנגלית.",
     "stepLabel": "שלב {n}",
     "progress": "הושלמו {done} מתוך {total} שלבים",
     "progressShort": "{done} / {total}",

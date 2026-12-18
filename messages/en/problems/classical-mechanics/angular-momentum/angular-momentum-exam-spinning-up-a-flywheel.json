@@ -1,0 +1,55 @@
+{
+  "statement": "A motor applies a steady torque N = 10 N·m to a flywheel that starts at rest. The flywheel's moment of inertia is 2.5 kg·m². After 6.0 s, find the flywheel's angular momentum, its angular speed and its kinetic energy.",
+  "steps": {
+    "approach": {
+      "prompt": "Which relation links the torque to what the flywheel gains each second?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Torque equals angular momentum: L = N.",
+          "why": "Torque is the rate of change of angular momentum, not the angular momentum itself. The units differ by a second."
+        },
+        {
+          "id": "b",
+          "text": "Torque times angle gives angular momentum.",
+          "why": "Torque times angle is work, in joules. Torque times time gives angular momentum."
+        },
+        {
+          "id": "c",
+          "text": "Torque equals I·ω.",
+          "why": "I·ω is the angular momentum. The torque equals I times the angular acceleration."
+        },
+        {
+          "id": "d",
+          "text": "Torque is the rate of change of angular momentum, so a steady torque for a time t adds L = N·t."
+        }
+      ]
+    },
+    "L": {
+      "prompt": "Find the flywheel's angular momentum after 6.0 s.",
+      "hint": "L = N·t, starting from zero.",
+      "commonMistakes": [
+        "divided the torque by the time",
+        "multiplied by the moment of inertia as well"
+      ]
+    },
+    "omega": {
+      "prompt": "Find its angular speed.",
+      "hint": "L = I·ω, so ω = N·t/I.",
+      "commonMistakes": [
+        "multiplied L by I",
+        "left out the time and gave the angular acceleration N/I"
+      ]
+    },
+    "KE": {
+      "prompt": "Find its kinetic energy.",
+      "hint": "KE = ½·I·ω² = L²/(2·I).",
+      "commonMistakes": [
+        "forgot to square",
+        "left out the factor ½"
+      ]
+    }
+  },
+  "finalAnswerProse": "After 6.0 s the flywheel has 60 kg·m²/s of angular momentum, turns at 24 rad/s and stores 720 J.",
+  "walkthrough": "Torque is to angular momentum what force is to momentum: N = dL/dt. A steady torque of 10 N·m adds 10 kg·m²/s every second, so after 6.0 s the flywheel has L = N·t = 60 kg·m²/s.\n\nFor a rigid body on a fixed axis L = I·ω, so ω = 60 / 2.5 = 24 rad/s, nearly four turns a second.\n\nIts kinetic energy is ½·I·ω² = ½ × 2.5 × 24² = 720 J, or L²/2I = 3600 / 5.0.\n\nCheck with work. The angular acceleration is N/I = 4.0 rad/s², so in 6.0 s the wheel turns through ½ × 4.0 × 36 = 72 rad. Work is torque times angle: 10 × 72 = 720 J. The two routes agree."
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Momentum",
+  "whatItSolves": "Gives the momentum of a mass m moving with velocity v. It is a vector that points the way the object moves.",
+  "whenToUse": "Every collision, explosion, recoil and rocket problem. Add the momenta of all the parts of a system as vectors to get its total.",
+  "whenNotTo": "Near the speed of light use γ·m·v. Light carries momentum with no mass at all, p = E/c.",
+  "commonMistakes": "Dropping the sign or direction: two equal objects moving in opposite directions have zero total momentum. Confusing it with kinetic energy. Adding speeds in place of velocities."
+}

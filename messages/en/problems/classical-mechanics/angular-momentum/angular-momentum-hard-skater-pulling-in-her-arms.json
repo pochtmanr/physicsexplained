@@ -1,0 +1,55 @@
+{
+  "statement": "A skater spins at 4.0 rad/s with her arms out, when her moment of inertia is 3.0 kg·m². She pulls her arms in, which lowers it to 1.2 kg·m². Ignore friction with the ice. Find her new angular speed, her kinetic energy before, and the work she does in pulling her arms in.",
+  "steps": {
+    "approach": {
+      "prompt": "Her arms move inward with no outside torque. Which of L and the kinetic energy stays fixed?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Both stay fixed.",
+          "why": "They cannot both stay fixed when I changes: L = I·ω and KE = L²/2I. With L constant, a smaller I means more energy."
+        },
+        {
+          "id": "b",
+          "text": "L stays fixed. The kinetic energy rises, because she does work pulling her arms inward."
+        },
+        {
+          "id": "c",
+          "text": "The kinetic energy stays fixed and L rises.",
+          "why": "Raising L needs an outside torque, and the ice supplies none. Her muscles are internal to the system."
+        },
+        {
+          "id": "d",
+          "text": "Neither: both fall as she gets smaller.",
+          "why": "No torque acts, so L cannot change. And she spins faster, with more energy, not less."
+        }
+      ]
+    },
+    "omega_2": {
+      "prompt": "Give a formula for her new angular speed, in terms of I_1, ω_1 and I_2.",
+      "hint": "I₁·ω₁ = I₂·ω₂.",
+      "commonMistakes": [
+        "inverted the ratio, which slows her down",
+        "took the square root of the ratio, which is what energy conservation would give"
+      ]
+    },
+    "KE_1": {
+      "prompt": "Find her rotational kinetic energy before she pulls her arms in.",
+      "hint": "KE = ½·I·ω².",
+      "commonMistakes": [
+        "forgot to square ω",
+        "left out the factor ½"
+      ]
+    },
+    "W": {
+      "prompt": "Find the work she does in pulling her arms in.",
+      "hint": "It is the gain in kinetic energy: L²/(2·I₂) − ½·I₁·ω₁², with L = I₁·ω₁.",
+      "commonMistakes": [
+        "gave zero, assuming the energy is conserved",
+        "gave the final energy, 60 J, and not the gain"
+      ]
+    }
+  },
+  "finalAnswerProse": "She speeds up to ω₂ = I₁·ω₁/I₂ = 10 rad/s. Her kinetic energy rises from 24 J to 60 J, so she does 36 J of work.",
+  "walkthrough": "The ice exerts no torque about her axis, so her angular momentum is fixed: L = I₁·ω₁ = 3.0 × 4.0 = 12 kg·m²/s.\n\nWith arms in, ω₂ = L/I₂ = 12 / 1.2 = 10 rad/s. Her moment of inertia fell by a factor 2.5 and her spin rose by the same factor.\n\nKinetic energy before: ½·I₁·ω₁² = ½ × 3.0 × 16 = 24 J. After: ½·I₂·ω₂² = ½ × 1.2 × 100 = 60 J. Written with L it is L²/2I, which makes the rise obvious: same L, smaller I.\n\nThe extra 36 J is work done by her muscles. In her own rotating frame her arms are pulled outward by a centrifugal force, and she drags them inward against it. Angular momentum is conserved because there is no outside torque; energy is not, because there is an inside source of work."
+}

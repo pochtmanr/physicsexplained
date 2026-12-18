@@ -1,0 +1,48 @@
+{
+  "statement": "A 0.20 kg ball hangs on a string from the roof of a car. The car accelerates forward at a steady 3.0 m/s², and the string settles at a fixed angle to the vertical. Find that angle, in radians, and the tension in the string.",
+  "steps": {
+    "approach": {
+      "prompt": "In the car's frame the ball hangs at rest, tilted backward. Which three forces balance?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tension, weight and the engine's force on the ball.",
+          "why": "The engine acts on the car. Nothing but the string and gravity touches the ball."
+        },
+        {
+          "id": "b",
+          "text": "Tension and weight only, so the string must be vertical.",
+          "why": "In an accelerating frame two forces are not the whole account. A fictitious force m·a acts backward on the ball."
+        },
+        {
+          "id": "c",
+          "text": "Tension along the string, weight downward, and a fictitious force m·a pointing backward."
+        },
+        {
+          "id": "d",
+          "text": "Tension, weight and a fictitious force m·a pointing forward.",
+          "why": "The fictitious force points opposite to the car's acceleration, so it points backward. That is why the ball swings back."
+        }
+      ]
+    },
+    "theta": {
+      "prompt": "Find the angle between the string and the vertical, in radians.",
+      "hint": "Horizontal: T·sinθ = m·a. Vertical: T·cosθ = m·g. Divide to get tanθ = a/g.",
+      "commonMistakes": [
+        "used sinθ = a/g",
+        "inverted the ratio to g/a",
+        "gave the angle in degrees"
+      ]
+    },
+    "F_T": {
+      "prompt": "Find the tension in the string.",
+      "hint": "The tension balances two perpendicular forces, m·g and m·a: T = m·√(g² + a²).",
+      "commonMistakes": [
+        "added m·g and m·a directly instead of as perpendicular vectors",
+        "gave m·g, the tension in a car at rest"
+      ]
+    }
+  },
+  "finalAnswerProse": "The string hangs about 0.297 rad (17°) back from the vertical, with a tension of about 2.05 N.",
+  "walkthrough": "In the frame of the car the ball is at rest, so three forces balance: the tension along the string, the weight m·g downward and the fictitious force m·a backward, opposite to the car's acceleration.\n\nSplit the tension. Its horizontal part balances the fictitious force: T·sinθ = m·a. Its vertical part balances the weight: T·cosθ = m·g. Dividing, tanθ = a/g = 3.0 / 9.81 = 0.306, so θ ≈ 0.297 rad, about 17°.\n\nThe weight and the fictitious force are perpendicular, so the tension is T = m·√(g² + a²) = 0.20 × √(9.81² + 3.0²) ≈ 2.05 N, slightly more than the 1.96 N of a ball hanging at rest.\n\nThe mass cancels from the angle: any pendulum in the car tilts by the same amount. A hanging mass is an accelerometer, and tanθ reads a/g directly."
+}

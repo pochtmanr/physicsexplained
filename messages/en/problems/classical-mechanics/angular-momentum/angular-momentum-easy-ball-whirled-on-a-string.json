@@ -1,0 +1,47 @@
+{
+  "statement": "A 0.20 kg ball is whirled in a horizontal circle of radius 0.50 m at 3.0 m/s. Find its angular speed and its angular momentum about the centre of the circle.",
+  "steps": {
+    "approach": {
+      "prompt": "On a circle the velocity is perpendicular to the radius. What is the angular momentum about the centre?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "L = m·v·r, the momentum times its perpendicular distance from the centre."
+        },
+        {
+          "id": "b",
+          "text": "L = m·v, the same as the linear momentum.",
+          "why": "Linear momentum has no distance in it. Angular momentum is the momentum times its lever arm about the chosen point."
+        },
+        {
+          "id": "c",
+          "text": "L = m·v²/r.",
+          "why": "That is the centripetal force. It grows when the circle shrinks, while angular momentum falls."
+        },
+        {
+          "id": "d",
+          "text": "L = m·v/r.",
+          "why": "The radius multiplies. A larger circle at the same speed has more angular momentum, not less."
+        }
+      ]
+    },
+    "omega": {
+      "prompt": "Find the ball's angular speed.",
+      "hint": "ω = v/r.",
+      "commonMistakes": [
+        "multiplied v by r",
+        "gave the answer in revolutions per second"
+      ]
+    },
+    "L": {
+      "prompt": "Find the ball's angular momentum about the centre of the circle.",
+      "hint": "L = m·v·r. The same number comes from I·ω with I = m·r².",
+      "commonMistakes": [
+        "left out the radius",
+        "squared the radius while using v and not ω"
+      ]
+    }
+  },
+  "finalAnswerProse": "The ball turns at 6.0 rad/s and has an angular momentum of 0.30 kg·m²/s about the centre.",
+  "walkthrough": "The angular speed is ω = v/r = 3.0 / 0.50 = 6.0 rad/s, a little under one turn per second.\n\nAngular momentum about a point is r × p. On a circle the velocity is always perpendicular to the radius, so its size is simply L = m·v·r = 0.20 × 3.0 × 0.50 = 0.30 kg·m²/s.\n\nThe rigid-body form gives the same result. A point mass at distance r has moment of inertia I = m·r² = 0.20 × 0.25 = 0.050 kg·m², and L = I·ω = 0.050 × 6.0 = 0.30 kg·m²/s.\n\nThe direction of L is along the axis of the circle, given by the right-hand rule: curl the fingers the way the ball goes and the thumb points along L."
+}

@@ -8,7 +8,7 @@ import { diagnoseStep } from "@/lib/problems/diagnoser";
 import { usedToday } from "@/lib/problems/daily-quota";
 import { getProblem } from "@/lib/content/problems";
 import { getSsrClient, getServiceClient } from "@/lib/supabase-server";
-import { getProblemStringsForLocale } from "@/lib/problems/strings";
+import { getProblemStringsOrEnglish } from "@/lib/problems/strings";
 import type { Problem, StepAnswerKind } from "@/lib/content/types";
 import type { ProblemStrings } from "@/lib/problems/strings";
 
@@ -43,7 +43,8 @@ export interface CheckRouteDeps {
 export function makeDefaultDeps(): CheckRouteDeps {
   return {
     getProblem,
-    getProblemStrings: getProblemStringsForLocale,
+    // The problem page shows English where a problem is not translated, so the check does too.
+    getProblemStrings: async (id, locale) => (await getProblemStringsOrEnglish(id, locale))?.strings ?? null,
     getUser: async () => {
       const ssr = await getSsrClient();
       const { data } = await ssr.auth.getUser();

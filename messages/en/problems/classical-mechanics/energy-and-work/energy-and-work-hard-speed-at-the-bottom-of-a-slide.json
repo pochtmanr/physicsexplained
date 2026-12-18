@@ -1,0 +1,56 @@
+{
+  "statement": "A 30 kg child starts from rest at the top of a slide 5.0 m high. Find the child's potential energy at the top, measured from the bottom, and the speed at the bottom if the slide were frictionless. The child actually arrives at 8.0 m/s. Find how much mechanical energy friction turned into heat.",
+  "steps": {
+    "approach": {
+      "prompt": "The slide is curved and its length is not given. What lets you find the speed anyway?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nothing: the speed depends on the shape of the slide.",
+          "why": "The time taken depends on the shape. Without friction the final speed depends only on the drop in height."
+        },
+        {
+          "id": "b",
+          "text": "Kinematics with a = g along the slide.",
+          "why": "The acceleration along a curved slide changes all the way down, and it equals g only in free fall."
+        },
+        {
+          "id": "c",
+          "text": "Energy conservation: the potential energy m·g·h at the top becomes kinetic energy ½·m·v² at the bottom."
+        },
+        {
+          "id": "d",
+          "text": "Momentum conservation between the top and the bottom.",
+          "why": "Gravity and the slide both push on the child, so the child's momentum is not conserved."
+        }
+      ]
+    },
+    "PE": {
+      "prompt": "Find the child's potential energy at the top, taking the bottom as zero.",
+      "hint": "PE = m·g·h with h = 5.0 m, measured vertically.",
+      "commonMistakes": [
+        "left out g and gave m·h",
+        "used the length of the slide in place of its height"
+      ]
+    },
+    "v": {
+      "prompt": "Give a formula for the speed at the bottom of a frictionless slide, in terms of g and h.",
+      "hint": "m·g·h = ½·m·v². The mass cancels.",
+      "commonMistakes": [
+        "kept the mass in the formula",
+        "forgot the factor 2",
+        "forgot the square root"
+      ]
+    },
+    "E_lost": {
+      "prompt": "The child arrives at 8.0 m/s. Find the mechanical energy lost to friction.",
+      "hint": "Energy lost = m·g·h − ½·m·v_a², the starting potential energy minus the kinetic energy that is actually there.",
+      "commonMistakes": [
+        "subtracted the speeds before squaring",
+        "gave the remaining kinetic energy, 960 J, in place of the loss"
+      ]
+    }
+  },
+  "finalAnswerProse": "The child starts with about 1470 J. Without friction the speed at the bottom would be v = √(2·g·h) ≈ 9.90 m/s. Arriving at 8.0 m/s means friction turned about 511 J into heat.",
+  "walkthrough": "Take the bottom of the slide as the zero of height. At the top the child has PE = m·g·h = 30 × 9.81 × 5.0 ≈ 1470 J and no kinetic energy.\n\nOn a frictionless slide the normal force is always perpendicular to the motion and does no work, so only gravity changes the energy. All 1470 J becomes kinetic: m·g·h = ½·m·v², and v = √(2·g·h) = √(2 × 9.81 × 5.0) ≈ 9.90 m/s. Neither the mass nor the shape of the slide appears.\n\nThe measured speed is 8.0 m/s, which is a kinetic energy of ½ × 30 × 8.0² = 960 J. The difference, 1470 − 960 ≈ 511 J, is the work friction did. It has gone into warming the slide and the child's clothes.\n\nAbout a third of the energy was lost, yet the speed fell by only a fifth. Speed goes as the square root of energy."
+}

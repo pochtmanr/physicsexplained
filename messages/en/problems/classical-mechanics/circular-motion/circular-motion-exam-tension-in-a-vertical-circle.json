@@ -1,0 +1,55 @@
+{
+  "statement": "A 0.50 kg ball on a 0.80 m string is swung in a vertical circle. At the lowest point it moves at 4.0 m/s. Find the net inward force the ball needs there, the tension in the string at that point, and the lowest speed the ball can have at the top of the circle with the string still taut.",
+  "steps": {
+    "approach": {
+      "prompt": "At the bottom of the circle, how are the tension and the weight related to the centripetal force?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "T = m·v²/r: the tension is the centripetal force.",
+          "why": "That would be true on a horizontal circle. Here the weight also acts along the string's line, pointing away from the centre."
+        },
+        {
+          "id": "b",
+          "text": "T = m·g: the string just holds the ball up.",
+          "why": "That is the tension for a ball hanging at rest. A ball moving on a circle needs a net inward force as well."
+        },
+        {
+          "id": "c",
+          "text": "T = m·v²/r − m·g: gravity helps the string.",
+          "why": "Gravity helps at the top, where it points toward the centre. At the bottom it points away from it."
+        },
+        {
+          "id": "d",
+          "text": "T − m·g = m·v²/r: tension points to the centre, weight points away, and their difference is the centripetal force."
+        }
+      ]
+    },
+    "F_c": {
+      "prompt": "Find the net inward force the ball needs at the bottom.",
+      "hint": "F = m·v²/r with m = 0.50 kg, v = 4.0 m/s, r = 0.80 m.",
+      "commonMistakes": [
+        "forgot to square the speed",
+        "used the diameter 1.6 m in place of the radius"
+      ]
+    },
+    "T_bottom": {
+      "prompt": "Find the tension in the string at the lowest point.",
+      "hint": "T = m·g + m·v²/r. The string carries the weight and supplies the centripetal force.",
+      "commonMistakes": [
+        "subtracted the weight instead of adding it",
+        "gave only m·v²/r and left the weight out"
+      ]
+    },
+    "v_min": {
+      "prompt": "Find the lowest speed at the top for which the string stays taut.",
+      "hint": "At the top, T + m·g = m·v²/r. The limit is T = 0, so v² = g·r.",
+      "commonMistakes": [
+        "used the speed at the bottom",
+        "set the speed at the top to zero: the string would go slack long before that"
+      ]
+    }
+  },
+  "finalAnswerProse": "The ball needs 10 N toward the centre, so the string pulls with about 14.9 N at the bottom. At the top the ball must move at 2.80 m/s or faster.",
+  "walkthrough": "At the lowest point two forces act along the string: the tension T, upward and toward the centre, and the weight m·g, downward and away from it. Their difference is the centripetal force: T − m·g = m·v²/r.\n\nThe centripetal force is m·v²/r = 0.50 × 4.0² / 0.80 = 10 N. The weight is 0.50 × 9.81 ≈ 4.9 N. So T = 4.9 + 10 ≈ 14.9 N, three times the ball's weight.\n\nAt the top both forces point toward the centre: T + m·g = m·v²/r. A string can pull but not push, so the smallest possible tension is zero. Then gravity alone is the centripetal force and v² = g·r, giving v = √(9.81 × 0.80) ≈ 2.80 m/s.\n\nBelow that speed the ball leaves the circle and falls inside it as a projectile."
+}

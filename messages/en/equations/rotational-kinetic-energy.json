@@ -1,0 +1,7 @@
+{
+  "name": "Rotational Kinetic Energy",
+  "whatItSolves": "Gives the kinetic energy of a body with moment of inertia I turning at angular speed ω. Written with the angular momentum, it is L²/2I.",
+  "whenToUse": "Flywheels, spinning skaters, rolling bodies (added to ½·m·v²). The form L²/2I shows at once that with L fixed, a smaller I means more energy.",
+  "whenNotTo": "It covers rotation about the given axis only. A body that also moves as a whole has ½·m·v² for its centre of mass in addition.",
+  "commonMistakes": "Forgetting to square ω. Assuming the energy stays fixed whenever the angular momentum does. Using revolutions per minute for ω."
+}

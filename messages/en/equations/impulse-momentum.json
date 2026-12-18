@@ -1,0 +1,7 @@
+{
+  "name": "Impulse-Momentum Theorem",
+  "whatItSolves": "Says that a force F acting for a time Δt changes an object's momentum by F·Δt. For a force that varies, F is its average over the time.",
+  "whenToUse": "Finding the force in a hit, a catch or a crash from the change of momentum and the contact time. It explains airbags and bent knees: the same change of momentum over a longer time needs a smaller force.",
+  "whenNotTo": "It gives the average force, not the peak, which can be much higher. It does not tell you where the energy went.",
+  "commonMistakes": "Forgetting that a bounce reverses the velocity, so the change is m·(v + v′) and not m·(v − v′). Using the contact time in milliseconds without converting. Mixing up impulse, in N·s, with force, in N."
+}

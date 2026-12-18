@@ -1,0 +1,7 @@
+{
+  "name": "Conjugate Momentum",
+  "whatItSolves": "Gives the momentum that belongs to a coordinate q of a system with Lagrangian L. If L does not depend on q itself, this momentum is conserved.",
+  "whenToUse": "Reading conservation laws off a Lagrangian. A coordinate that is absent from L is called cyclic: x absent gives linear momentum, an angle absent gives angular momentum.",
+  "whenNotTo": "If L depends on q, the momentum changes at the rate ∂L/∂q. The conjugate momentum is not always mass times velocity; for an angle it is m·r²·θ̇.",
+  "commonMistakes": "Differentiating with respect to q in place of q̇. Declaring a momentum conserved when the coordinate does appear in the potential. Assuming it always has the units of kg·m/s."
+}

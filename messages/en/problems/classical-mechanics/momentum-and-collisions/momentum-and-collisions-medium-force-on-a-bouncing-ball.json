@@ -1,0 +1,47 @@
+{
+  "statement": "A 0.15 kg ball hits a wall head-on at 20 m/s and bounces straight back at 15 m/s. It is in contact with the wall for 5.0 ms. Find the impulse the wall gives the ball and the average force on the ball during the contact.",
+  "steps": {
+    "approach": {
+      "prompt": "The ball reverses direction. What is the size of its change in momentum?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "m·(v₁ − v₂), the difference of the two speeds.",
+          "why": "That would be right if the ball kept going the same way, only slower. It turned round, so the velocities have opposite signs."
+        },
+        {
+          "id": "b",
+          "text": "m·(v₁ + v₂): the velocity goes from −v₁ to +v₂, a change of v₁ + v₂."
+        },
+        {
+          "id": "c",
+          "text": "Zero, because momentum is conserved.",
+          "why": "The total momentum of ball plus wall plus Earth is conserved. The ball's own momentum changes a great deal."
+        },
+        {
+          "id": "d",
+          "text": "m·v₁ only, the momentum the ball came in with.",
+          "why": "Stopping the ball takes m·v₁. Sending it back out takes another m·v₂ on top."
+        }
+      ]
+    },
+    "J": {
+      "prompt": "Find the size of the impulse the wall gives the ball.",
+      "hint": "J = Δp = m·(v₁ + v₂), because the velocity reverses.",
+      "commonMistakes": [
+        "subtracted the speeds and gave 0.75 N·s",
+        "left out the mass"
+      ]
+    },
+    "F": {
+      "prompt": "Find the average force on the ball during the contact.",
+      "hint": "F = J/Δt, with Δt = 0.0050 s.",
+      "commonMistakes": [
+        "left the contact time in milliseconds",
+        "multiplied the impulse by the time"
+      ]
+    }
+  },
+  "finalAnswerProse": "The wall gives the ball an impulse of 5.25 N·s, an average force of 1050 N over the 5 ms of contact.",
+  "walkthrough": "Choose the direction away from the wall as positive. The ball arrives with velocity −20 m/s and leaves with +15 m/s.\n\nIts momentum changes by Δp = m·(v_after − v_before) = 0.15 × (15 − (−20)) = 0.15 × 35 = 5.25 kg·m/s. The impulse from the wall equals this change: J = 5.25 N·s.\n\nThe average force is F = J/Δt = 5.25 / 0.0050 = 1050 N. That is about 700 times the ball's weight, which is why gravity can be ignored during the bounce.\n\nA ball that stuck to the wall would have Δp = 0.15 × 20 = 3.0 kg·m/s. Bouncing takes a larger impulse than stopping. By Newton's third law the ball pushes on the wall with the same 1050 N."
+}

@@ -84,7 +84,32 @@ export const getContentEntry = cache(
 
     if (locale !== "en") {
       const fallback = await fetchOne(kind, slug, "en");
-      if (fallback) return { ...fallback, localeFallback: true };
+      if (fallback) {
+        // Local preview of a translation that is written but not published:
+        // there is no row for it yet, so take the English row's fields and the
+        // translated MDX from the working tree. Same conditions as in fetchOne.
+        if (
+          process.env.NODE_ENV === "development" &&
+          process.env.NEXT_RUNTIME !== "edge" &&
+          process.env.CONTENT_FROM_MDX === "1" &&
+          kind === "topic"
+        ) {
+          const { loadTopicPreview } = await import("./mdx-preview");
+          const parsed = await loadTopicPreview(slug, locale);
+          if (parsed) {
+            return {
+              ...fallback,
+              locale,
+              title: parsed.title,
+              subtitle: parsed.subtitle || null,
+              blocks: parsed.blocks,
+              meta: { ...fallback.meta, eyebrow: parsed.eyebrow, aside: parsed.aside },
+              localeFallback: false,
+            };
+          }
+        }
+        return { ...fallback, localeFallback: true };
+      }
     }
     return null;
   },

@@ -1,0 +1,55 @@
+{
+  "statement": "A child sits 4.0 m from the centre of a carousel that turns once every 8.0 s. Find the angular speed of the carousel, the child's speed and the child's centripetal acceleration.",
+  "steps": {
+    "approach": {
+      "prompt": "The period T is given. Which chain of relations gets you to the acceleration?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ω = 2π/T, then v = ωr, then a = v²/r (or ω²r)."
+        },
+        {
+          "id": "b",
+          "text": "v = r/T, then a = v/T.",
+          "why": "In one period the child covers the whole circumference 2πr, not one radius. And v/T is not the acceleration of circular motion."
+        },
+        {
+          "id": "c",
+          "text": "ω = T/2π, then a = ωr.",
+          "why": "ω is angle per time, so it is 2π divided by T. Also ωr is the speed; the acceleration is ω²r."
+        },
+        {
+          "id": "d",
+          "text": "a = g, because the carousel is level.",
+          "why": "Gravity is vertical and is balanced by the seat. The horizontal circle needs its own inward acceleration v²/r."
+        }
+      ]
+    },
+    "omega": {
+      "prompt": "Find the angular speed of the carousel.",
+      "hint": "One full turn is 2π radians, done in T = 8.0 s.",
+      "commonMistakes": [
+        "gave 1/T, which is turns per second, not radians per second",
+        "used 360 in place of 2π and called the result rad/s"
+      ]
+    },
+    "v": {
+      "prompt": "Find the child's speed.",
+      "hint": "v = ωr, or the circumference 2πr divided by the period.",
+      "commonMistakes": [
+        "divided the radius, not the circumference, by the period",
+        "used the diameter with 2π, doubling the speed"
+      ]
+    },
+    "a_c": {
+      "prompt": "Find the child's centripetal acceleration.",
+      "hint": "a = v²/r = ω²r. With ω ≈ 0.785 rad/s and r = 4.0 m.",
+      "commonMistakes": [
+        "forgot to square ω",
+        "divided ω² by r instead of multiplying"
+      ]
+    }
+  },
+  "finalAnswerProse": "The carousel turns at about 0.785 rad/s. The child moves at about 3.14 m/s and accelerates toward the centre at about 2.47 m/s².",
+  "walkthrough": "Start from the period. One turn is 2π radians, so ω = 2π/T = 2π / 8.0 ≈ 0.785 rad/s.\n\nThe child's speed is v = ωr = 0.785 × 4.0 ≈ 3.14 m/s. The same number comes from the circumference: 2π × 4.0 m ≈ 25.1 m, covered in 8.0 s.\n\nThe centripetal acceleration is a = ω²r = 0.785² × 4.0 ≈ 2.47 m/s², or v²/r = 3.14² / 4.0, which is the same thing.\n\nThat is a quarter of g, enough to feel clearly. A child sitting at 2.0 m shares the same ω, and has half the speed and half the acceleration."
+}
