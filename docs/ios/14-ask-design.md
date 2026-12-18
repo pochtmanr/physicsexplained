@@ -47,3 +47,4 @@ Supersedes the push style in the table above.
 - One panel for the window: `RootView` wraps the whole `TabView` in it and shows the history in Ask and Home's menu on Home (`15-shell-design.md`). `AskDrawerContainer` is gone.
 - The drag is still a `GestureState` reset inside the snap's animation, and the drawn open state (`shown`) changes in the same animation, so a closing swipe does not jump and a cancelled drag resets itself.
 - Opening the panel dismisses the keyboard. With Reduce Motion nothing slides: the panel fades in over the dimmed chat.
+- Later the same day the chat card got a shadow in place of the bare hairline, and the hitch on open and close was removed. Details in `15-shell-design.md` (the last entry under the navigation panel).
