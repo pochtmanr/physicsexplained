@@ -79,3 +79,4 @@ translation scripts or services, `pnpm content:translate` included.
 
 - `npx tsc --noEmit -p .` is clean and `pnpm test` passes.
 - The page returns 200 in English and Hebrew with every section in the HTML, the right title and no missing strings. So does its `.md` version.
+- The iOS app reads articles from the `term_articles` table, not from these files. After a new or changed article is live, run `pnpm content:publish-term-articles --only <slug>` (it writes to the production database, so only when asked).

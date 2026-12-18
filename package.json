@@ -12,6 +12,7 @@
     "content:publish": "tsx --conditions=react-server scripts/content/publish.ts",
     "content:publish-problems": "tsx --conditions=react-server scripts/content/publish-problems.ts",
     "content:publish-guides": "tsx --conditions=react-server scripts/content/publish-guides.ts",
+    "content:publish-term-articles": "tsx --conditions=react-server scripts/content/publish-term-articles.ts",
     "content:publish-seeds": "tsx --conditions=react-server scripts/content/publish-seeds.ts",
     "content:publish-taxonomy": "tsx --conditions=react-server scripts/content/publish-taxonomy.ts",
     "content:backfill-sameas": "tsx --conditions=react-server scripts/content/backfill-sameas.ts",

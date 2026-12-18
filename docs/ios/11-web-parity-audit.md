@@ -176,10 +176,13 @@ Grouped by product area, newest work last within each group.
 
 ### 2.6 Dictionary, physicists, equations
 
-- **Dictionary:** 38 full term articles in English and Hebrew with equation
+- **Dictionary:** 36 full term articles in English and Hebrew with equation
   and callout cards and title cards (`lib/content/term-articles/`), in-page
-  search with `?q=`. iOS shows glossary entries from `content_entries`, not
-  these articles.
+  search with `?q=`. Since 2026-12-18 iOS shows them as the website does
+  (`EntryScreen`): pictures, sections, figures, formulas, table, timeline,
+  questions, related terms, physicists and topics, and sources. They are read
+  from `term_articles` (contracts §2.9), which `pnpm content:publish-term-articles`
+  fills. The in-page search is not ported.
 - **Physicists:** exhibits, portraits, works, client-side search. Portraits
   and exhibits are repo data (`lib/content/physicist-*.ts|json`).
 - **Equations:** `/equations` and `/equations/[slug]` pages, linked from
@@ -237,7 +240,7 @@ the data exists only in the web repo. **Native** = pure app work.
 | Orbital playground collision rules | New rules | Old rules | Native port + regenerate goldens | S |
 | Spacecraft globe playground | Yes | Ported (`feat/spacecraft-playground`) | Native Metal + SwiftUI; no URL sharing or Ask link | L |
 | Black hole playground | In progress | No | Wait for web to finish | — |
-| Dictionary articles | 38 full articles | Glossary entries | **Needs API** | M |
+| Dictionary articles | 36 full articles | Full articles from `term_articles` (2026-12-18) | Published by `pnpm content:publish-term-articles`; rerun after an article changes | Done |
 | Physicist exhibits and portraits | Yes | Text entries | **Needs API** for exhibits; portraits are images | M |
 | Equations pages | Yes | No | **Needs API** | M |
 | Search (global) | Search dialog | Browse lists only | Supabase full-text exists for Ask | M |

@@ -133,6 +133,31 @@ The guide the web shows beside a figure in full view. Public-read. Written by `p
 
 `color` is a brand token name (`cyan`, `amber`, `magenta`, `mint`, `blue`, `red`, `purple`, `orange`) or null. `strings.items` holds every key named in `readouts` and `controls`, and `strings.formulas` every key in `formulas`; the publish script refuses to write a guide that breaks this. Decode unknown fields leniently: the web may add to both objects.
 
+### 2.9 `term_articles` — source: `0028_term_articles.sql`
+
+A full dictionary article in one language. Public-read. Written by `pnpm content:publish-term-articles` from `lib/content/term-articles/<slug>.ts`, with section names from `messages/<locale>/common.json`; the body is built in `lib/content/term-article-rows.ts` with the page's own `termBody`, so figure numbers, captions and inline links are the website's. The website still reads the TypeScript files; this table is a copy, refreshed by running the script after an article changes. PK `(slug, locale)`; `body jsonb`, `updated_at`. A term with no row has no article (show its `content_entries` text); a locale with no row falls back to `en`.
+
+```jsonc
+// term_articles.body
+{
+  "labels": { "definition": "Definition", "formulas": "In formulas", "timeline": "Timeline", "questions": "Common questions",
+              "related": "Related terms", "sources": "Read elsewhere", "pictureWorks": "See it work in {figure}", "topicLink": "More in {topic}" },
+  "definition": [ /* Part */ ],
+  "sections": [{ "title": "How it works", "parts": [ /* Part */ ] }],
+  // Part: { "kind": "blocks", "blocks": Block[] }   (§3; paragraph, heading, figure)
+  //     | { "kind": "picture", "index": 0, "caption": "…", "title": "…", "text": "…", "size": [1357, 1536], "focus": "50% 15%", "works": "FIG.1" }
+  //   `index` counts the term's pictures: `meta.illustration` first (a drawing), then `meta.images[].src` (photos).
+  "formulas": [{ "tex": "\\theta = 1.22\\,\\lambda/D", "text": "…", "topic": { "branchSlug": "…", "topicSlug": "…", "title": "…" } }],  // topic may be null
+  "table": { "title": "…", "intro": "…", "block": { "type": "table", "header": Inline[][], "rows": Inline[][][] } },
+  "timeline": [{ "year": "1608", "title": Inline[], "text": Inline[] }],
+  "questions": [{ "question": "…", "answer": Inline[] }],
+  "related": ["focus", "lens"],          // glossary slugs, closest first
+  "links": [{ "url": "https://…", "label": "…", "publisher": "…" }]
+}
+```
+
+The app decodes it as `PXModel.TermArticle`, tolerant of missing fields and unknown part kinds. A term's related physicists and topics are not in the body; they stay in `content_entries.meta` (`relatedPhysicists`, `relatedTopics`).
+
 ## 3. `Block[]` JSON schema — source: `/Users/roman/Developer/physics/lib/content/blocks.ts` (transcribed verbatim)
 
 ```ts
