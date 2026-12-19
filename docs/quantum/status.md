@@ -71,6 +71,6 @@ Then rebuild and swap on `core-apps` (`docs/deploy.md`).
 
 ## Still open
 
-- iOS: the 16 scene ports and the Light Lab are committed (`ios` 31b224e); the term-article figures, menus and figure titles of 2026-12-19 are not yet committed; phone checks pending.
+- iOS: the 16 scene ports and the Light Lab are committed (`ios` 31b224e); the term-article figures, menus and figure titles are in `ios` 31e6085; phone checks pending.
 - Migration 0029 is applied; run `content:publish-taxonomy` if the app does not yet show the coming-soon rows.
 - `ask:sync-scenes` not yet run for the new scenes.
