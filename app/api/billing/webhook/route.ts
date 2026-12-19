@@ -23,10 +23,7 @@ export async function POST(req: Request) {
       hasSignature: Boolean(sig),
       hasTimestamp: Boolean(ts),
     });
-    return NextResponse.json(
-      { error: "INVALID_SIGNATURE", code: verify.error ?? "BAD_SIGNATURE" },
-      { status: 401 },
-    );
+    return NextResponse.json({ error: "INVALID_SIGNATURE" }, { status: 401 });
   }
 
   let parsed: unknown;

@@ -8,6 +8,8 @@
 //               Attempt logged for analytics.
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { defaultLocale, locales } from "@/i18n/config";
+import { isForeignOrigin } from "@/lib/auth/same-origin";
 import { canonicalTex, canonicalValueAt, verifyStep, type VerifyResult } from "@/lib/problems/verify";
 import { answerKind, formatAnswerValue, numericTolerance, sigFigsOf } from "@/lib/problems/answer";
 import { getCheckRouteDeps } from "./deps";
@@ -36,6 +38,9 @@ const BodySchema = z.union([
 const FREE_DIAGNOSES_PER_DAY = 5;
 
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
+  // The signed-in path reads the session cookie and writes attempts and spends
+  // the diagnosis quota, so another site must not be able to post here.
+  if (isForeignOrigin(req)) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   const { id: problemId } = await ctx.params;
   const deps = getCheckRouteDeps();
 
@@ -58,6 +63,9 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   let body: z.infer<typeof BodySchema>;
   try { body = BodySchema.parse(await req.json()); }
   catch (e) { return NextResponse.json({ error: "BAD_REQUEST", message: (e as Error).message }, { status: 400 }); }
+  // The locale goes into the diagnosis prompt and, in the local preview, into a
+  // file path, so it must be one of ours, never free text from the body.
+  if (!(locales as readonly string[]).includes(body.locale)) body = { ...body, locale: defaultLocale };
 
   const problem = deps.getProblem(problemId);
   if (!problem) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });

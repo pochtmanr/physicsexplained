@@ -74,6 +74,26 @@ describe("POST /api/problems/[id]/check", () => {
     } as Parameters<typeof _resetCheckRouteDeps>[0]);
   });
 
+  it("refuses a request whose Origin is another site", async () => {
+    const req = new Request("http://localhost/api/problems/p1/check", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://evil.example", host: "localhost" },
+      body: JSON.stringify({ stepId: "vx", studentExpr: "v_0 * sin(theta)", locale: "en" }),
+    });
+    const res = await POST(req, { params: Promise.resolve({ id: "p1" }) });
+    expect(res.status).toBe(403);
+    expect(mockInsertAttempt).not.toHaveBeenCalled();
+    expect(mockDiagnose).not.toHaveBeenCalled();
+  });
+
+  // The locale is written into the diagnosis prompt (and, in the local
+  // preview, a file path): only a known one may reach it.
+  it("passes only a known locale on to strings and diagnosis", async () => {
+    await POST(makeReq({ stepId: "vx", studentExpr: "v_0 * sin(theta)", locale: "../.." }), { params: Promise.resolve({ id: "p1" }) });
+    expect(mockGetStrings).toHaveBeenCalledWith("p1", "en");
+    expect(mockDiagnose.mock.calls[0][0].locale).toBe("en");
+  });
+
   it("anonymous correct: returns verify.ok=true, no attempt logged", async () => {
     mockGetUser.mockResolvedValue(null);
     const res = await POST(makeReq({ stepId: "vx", studentExpr: "v_0 * cos(theta)", locale: "en" }), { params: Promise.resolve({ id: "p1" }) });

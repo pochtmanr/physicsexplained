@@ -1,6 +1,7 @@
 // app/api/problems/ocr/route.ts
 import { locales, defaultLocale } from "@/i18n/config";
 import { NextResponse } from "next/server";
+import { isForeignOrigin } from "@/lib/auth/same-origin";
 import type { OcrResult } from "@/lib/problems/ocr";
 import { getOcrRouteDeps } from "./deps";
 import { enforceIpRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -20,6 +21,8 @@ function quotaLimitFor(plan: string): number | null {
 }
 
 export async function POST(req: Request) {
+  // Cookie-authenticated and spends the caller's photo quota: refuse other sites.
+  if (isForeignOrigin(req)) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   const deps = getOcrRouteDeps();
   const user = await deps.getUser();
   if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });

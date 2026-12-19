@@ -36,6 +36,20 @@ describe("POST /api/problems/ocr", () => {
     } as Parameters<typeof _resetOcrRouteDeps>[0]);
   });
 
+  it("refuses a request whose Origin is another site", async () => {
+    const body = new FormData();
+    body.set("locale", "en");
+    body.set("image", new File([Buffer.from("x")], "p.png", { type: "image/png" }));
+    const r = await POST(new Request("http://localhost/api/problems/ocr", {
+      method: "POST",
+      headers: { origin: "https://evil.example", host: "localhost" },
+      body,
+    }));
+    expect(r.status).toBe(403);
+    expect(mockExtract).not.toHaveBeenCalled();
+    expect(mockBumpQuota).not.toHaveBeenCalled();
+  });
+
   it("rejects unauthenticated", async () => {
     mockGetUser.mockResolvedValue(null);
     const r = await POST(makeFormReq({ name: "p.png", type: "image/png", bytes: Buffer.from("x") }, "en"));
