@@ -1092,6 +1092,85 @@ const THERMODYNAMICS_TOPICS: readonly Topic[] = [
   { slug: "thermodynamics-meets-life", title: "THERMODYNAMICS MEETS LIFE", eyebrow: "FIG.30 · APPLICATIONS AND THE THIRD LAW", subtitle: "How a living thing drinks orderliness and pays it back as heat.", readingMinutes: 11, status: "coming-soon", module: "applications-and-the-third-law" },
 ];
 
+const QUANTUM_MODULES: readonly Module[] = [
+  { slug: "birth-of-quantum", title: "The Birth of Quantum", index: 1 },
+  { slug: "wave-particle-duality", title: "Wave–Particle Duality", index: 2 },
+  { slug: "the-wavefunction", title: "The Wavefunction", index: 3 },
+  { slug: "bound-states-in-one-dimension", title: "Bound States in One Dimension", index: 4 },
+  { slug: "the-formalism", title: "The Formalism", index: 5 },
+  { slug: "angular-momentum-and-hydrogen", title: "Angular Momentum and Hydrogen", index: 6 },
+  { slug: "spin", title: "Spin", index: 7 },
+  { slug: "identical-particles-and-atoms", title: "Identical Particles and Atoms", index: 8 },
+  { slug: "approximation-methods", title: "Approximation Methods", index: 9 },
+  { slug: "entanglement-and-bell", title: "Entanglement and Bell", index: 10 },
+  { slug: "the-measurement-problem", title: "The Measurement Problem", index: 11 },
+  { slug: "quantum-information", title: "Quantum Information", index: 12 },
+];
+
+// Curriculum v2 — docs/roadmap/05-quantum.md. Status per topic in docs/quantum/status.md.
+const QUANTUM_TOPICS: readonly Topic[] = [
+  // Module 1 The Birth of Quantum — FIG.01–05
+  { slug: "black-body-radiation", title: "BLACK-BODY RADIATION", eyebrow: "FIG.01 · THE BIRTH OF QUANTUM", subtitle: "A glowing oven, an infinite prediction, and Planck's act of desperation.", readingMinutes: 12, status: "live", module: "birth-of-quantum" },
+  { slug: "the-photoelectric-effect", title: "THE PHOTOELECTRIC EFFECT", eyebrow: "FIG.02 · THE BIRTH OF QUANTUM", subtitle: "Brighter light frees more electrons, never faster ones. Einstein's Nobel paper.", readingMinutes: 11, status: "live", module: "birth-of-quantum" },
+  { slug: "the-momentum-of-light", title: "THE MOMENTUM OF LIGHT", eyebrow: "FIG.03 · THE BIRTH OF QUANTUM", subtitle: "X-rays bounce off electrons like billiard balls, and the photon becomes real.", readingMinutes: 10, status: "live", module: "birth-of-quantum" },
+  { slug: "the-bohr-atom", title: "THE BOHR ATOM", eyebrow: "FIG.04 · THE BIRTH OF QUANTUM", subtitle: "An atom that should collapse in a trillionth of a second, and the rule that saves it.", readingMinutes: 13, status: "live", module: "birth-of-quantum" },
+  { slug: "the-franck-hertz-experiment", title: "THE FRANCK–HERTZ EXPERIMENT", eyebrow: "FIG.05 · THE BIRTH OF QUANTUM", subtitle: "Electrons in mercury vapour lose energy in one fixed lump: 4.9 electronvolts.", readingMinutes: 10, status: "live", module: "birth-of-quantum" },
+  // Module 2 Wave–Particle Duality — FIG.06–09
+  { slug: "de-broglie-matter-waves", title: "DE BROGLIE MATTER WAVES", eyebrow: "FIG.06 · WAVE–PARTICLE DUALITY", subtitle: "A prince's doctoral thesis gives every particle a wavelength.", readingMinutes: 10, status: "coming-soon", module: "wave-particle-duality" },
+  { slug: "electron-diffraction", title: "ELECTRON DIFFRACTION", eyebrow: "FIG.07 · WAVE–PARTICLE DUALITY", subtitle: "A cracked vacuum tube, a nickel crystal, and electrons that interfere.", readingMinutes: 10, status: "coming-soon", module: "wave-particle-duality" },
+  { slug: "the-double-slit-one-at-a-time", title: "THE DOUBLE SLIT, ONE AT A TIME", eyebrow: "FIG.08 · WAVE–PARTICLE DUALITY", subtitle: "Send electrons one by one and the interference pattern still builds up.", readingMinutes: 11, status: "coming-soon", module: "wave-particle-duality" },
+  { slug: "wave-packets-and-group-velocity", title: "WAVE PACKETS AND GROUP VELOCITY", eyebrow: "FIG.09 · WAVE–PARTICLE DUALITY", subtitle: "How a spread of waves becomes a particle that moves, and spreads.", readingMinutes: 11, status: "coming-soon", module: "wave-particle-duality" },
+  // Module 3 The Wavefunction — FIG.10–13
+  { slug: "the-wavefunction-and-the-born-rule", title: "THE WAVEFUNCTION AND THE BORN RULE", eyebrow: "FIG.10 · THE WAVEFUNCTION", subtitle: "A complex number at every point, and its square is a probability.", readingMinutes: 11, status: "coming-soon", module: "the-wavefunction" },
+  { slug: "the-schrodinger-equation", title: "THE SCHRÖDINGER EQUATION", eyebrow: "FIG.11 · THE WAVEFUNCTION", subtitle: "Written over a Christmas holiday in the Alps, it runs all of chemistry.", readingMinutes: 12, status: "coming-soon", module: "the-wavefunction" },
+  { slug: "stationary-states-and-superposition", title: "STATIONARY STATES AND SUPERPOSITION", eyebrow: "FIG.12 · THE WAVEFUNCTION", subtitle: "States that only spin their phase, and the motion that appears when you add two.", readingMinutes: 11, status: "coming-soon", module: "the-wavefunction" },
+  { slug: "expectation-values-and-ehrenfest", title: "EXPECTATION VALUES AND EHRENFEST'S THEOREM", eyebrow: "FIG.13 · THE WAVEFUNCTION", subtitle: "On average, quantum particles obey Newton. The averages are where it hides.", readingMinutes: 10, status: "coming-soon", module: "the-wavefunction" },
+  // Module 4 Bound States in One Dimension — FIG.14–18
+  { slug: "infinite-square-well", title: "THE INFINITE SQUARE WELL", eyebrow: "FIG.14 · BOUND STATES IN ONE DIMENSION", subtitle: "Confine a particle and its energy can take only certain values.", readingMinutes: 10, status: "coming-soon", module: "bound-states-in-one-dimension" },
+  { slug: "finite-square-well", title: "THE FINITE SQUARE WELL", eyebrow: "FIG.15 · BOUND STATES IN ONE DIMENSION", subtitle: "Walls you could climb over, and a wavefunction that leaks into them.", readingMinutes: 11, status: "coming-soon", module: "bound-states-in-one-dimension" },
+  { slug: "quantum-tunnelling", title: "QUANTUM TUNNELLING", eyebrow: "FIG.16 · BOUND STATES IN ONE DIMENSION", subtitle: "Alpha decay, the Sun's fusion and the scanning tunnelling microscope.", readingMinutes: 12, status: "coming-soon", module: "bound-states-in-one-dimension" },
+  { slug: "the-quantum-harmonic-oscillator", title: "THE QUANTUM HARMONIC OSCILLATOR", eyebrow: "FIG.17 · BOUND STATES IN ONE DIMENSION", subtitle: "Evenly spaced levels, and a ground state that never stops moving.", readingMinutes: 12, status: "coming-soon", module: "bound-states-in-one-dimension" },
+  { slug: "ladder-operators-and-coherent-states", title: "LADDER OPERATORS AND COHERENT STATES", eyebrow: "FIG.18 · BOUND STATES IN ONE DIMENSION", subtitle: "Two operators that climb the spectrum, and the most classical quantum state.", readingMinutes: 11, status: "coming-soon", module: "bound-states-in-one-dimension" },
+  // Module 5 The Formalism — FIG.19–23
+  { slug: "hilbert-space-and-dirac-notation", title: "HILBERT SPACE AND DIRAC NOTATION", eyebrow: "FIG.19 · THE FORMALISM", subtitle: "States as vectors, and the bracket notation that made the algebra readable.", readingMinutes: 11, status: "coming-soon", module: "the-formalism" },
+  { slug: "hermitian-operators-and-observables", title: "HERMITIAN OPERATORS AND OBSERVABLES", eyebrow: "FIG.20 · THE FORMALISM", subtitle: "Every measurable quantity is an operator with real eigenvalues.", readingMinutes: 10, status: "coming-soon", module: "the-formalism" },
+  { slug: "commutators", title: "COMMUTATORS", eyebrow: "FIG.21 · THE FORMALISM", subtitle: "When the order of two measurements changes the answer.", readingMinutes: 10, status: "coming-soon", module: "the-formalism" },
+  { slug: "the-uncertainty-principle", title: "THE UNCERTAINTY PRINCIPLE", eyebrow: "FIG.22 · THE FORMALISM", subtitle: "Not clumsy instruments: a limit built into what a state is.", readingMinutes: 12, status: "coming-soon", module: "the-formalism" },
+  { slug: "measurement-and-collapse", title: "MEASUREMENT AND COLLAPSE", eyebrow: "FIG.23 · THE FORMALISM", subtitle: "The postulate that turns amplitudes into outcomes.", readingMinutes: 11, status: "coming-soon", module: "the-formalism" },
+  // Module 6 Angular Momentum and Hydrogen — FIG.24–26
+  { slug: "orbital-angular-momentum", title: "ORBITAL ANGULAR MOMENTUM", eyebrow: "FIG.24 · ANGULAR MOMENTUM AND HYDROGEN", subtitle: "Quantised rotation and the spherical harmonics that describe it.", readingMinutes: 11, status: "coming-soon", module: "angular-momentum-and-hydrogen" },
+  { slug: "the-hydrogen-atom", title: "THE HYDROGEN ATOM", eyebrow: "FIG.25 · ANGULAR MOMENTUM AND HYDROGEN", subtitle: "Schrödinger's equation solved exactly for the simplest atom, Bohr's levels recovered.", readingMinutes: 13, status: "coming-soon", module: "angular-momentum-and-hydrogen" },
+  { slug: "hydrogen-orbitals", title: "HYDROGEN ORBITALS", eyebrow: "FIG.26 · ANGULAR MOMENTUM AND HYDROGEN", subtitle: "The shapes behind every chemistry textbook: s, p, d and f.", readingMinutes: 10, status: "coming-soon", module: "angular-momentum-and-hydrogen" },
+  // Module 7 Spin — FIG.27–30
+  { slug: "the-stern-gerlach-experiment", title: "THE STERN–GERLACH EXPERIMENT", eyebrow: "FIG.27 · SPIN", subtitle: "A beam of silver atoms splits in two, and nobody yet knows why.", readingMinutes: 11, status: "coming-soon", module: "spin" },
+  { slug: "spin-one-half-and-pauli-matrices", title: "SPIN ONE-HALF AND THE PAULI MATRICES", eyebrow: "FIG.28 · SPIN", subtitle: "An angular momentum with no classical picture, and three 2×2 matrices.", readingMinutes: 11, status: "coming-soon", module: "spin" },
+  { slug: "addition-of-angular-momentum", title: "ADDITION OF ANGULAR MOMENTUM", eyebrow: "FIG.29 · SPIN", subtitle: "How two spins combine into singlets and triplets.", readingMinutes: 11, status: "coming-soon", module: "spin" },
+  { slug: "magnetic-resonance", title: "MAGNETIC RESONANCE", eyebrow: "FIG.30 · SPIN", subtitle: "Precessing spins, Rabi flips and the physics inside every MRI scanner.", readingMinutes: 12, status: "coming-soon", module: "spin" },
+  // Module 8 Identical Particles and Atoms — FIG.31–34
+  { slug: "identical-particles-and-exchange", title: "IDENTICAL PARTICLES AND EXCHANGE", eyebrow: "FIG.31 · IDENTICAL PARTICLES AND ATOMS", subtitle: "Two electrons cannot be told apart, and that changes everything.", readingMinutes: 11, status: "coming-soon", module: "identical-particles-and-atoms" },
+  { slug: "pauli-exclusion-and-the-periodic-table", title: "PAULI EXCLUSION AND THE PERIODIC TABLE", eyebrow: "FIG.32 · IDENTICAL PARTICLES AND ATOMS", subtitle: "One rule about fermions builds Mendeleev's table.", readingMinutes: 12, status: "coming-soon", module: "identical-particles-and-atoms" },
+  { slug: "multi-electron-atoms", title: "MULTI-ELECTRON ATOMS", eyebrow: "FIG.33 · IDENTICAL PARTICLES AND ATOMS", subtitle: "Helium has no exact solution. Screening and Hund's rules do the work.", readingMinutes: 11, status: "coming-soon", module: "identical-particles-and-atoms" },
+  { slug: "quantum-statistics", title: "QUANTUM STATISTICS", eyebrow: "FIG.34 · IDENTICAL PARTICLES AND ATOMS", subtitle: "Fermi–Dirac and Bose–Einstein: how crowds of identical particles fill states.", readingMinutes: 12, status: "coming-soon", module: "identical-particles-and-atoms" },
+  // Module 9 Approximation Methods — FIG.35–38
+  { slug: "perturbation-theory", title: "PERTURBATION THEORY", eyebrow: "FIG.35 · APPROXIMATION METHODS", subtitle: "Solve the easy problem exactly, then correct it step by step.", readingMinutes: 12, status: "coming-soon", module: "approximation-methods" },
+  { slug: "the-variational-method", title: "THE VARIATIONAL METHOD", eyebrow: "FIG.36 · APPROXIMATION METHODS", subtitle: "Any guess gives an upper bound on the ground-state energy.", readingMinutes: 10, status: "coming-soon", module: "approximation-methods" },
+  { slug: "the-wkb-approximation", title: "THE WKB APPROXIMATION", eyebrow: "FIG.37 · APPROXIMATION METHODS", subtitle: "When the potential changes slowly, the wave follows the classical path.", readingMinutes: 11, status: "coming-soon", module: "approximation-methods" },
+  { slug: "transitions-and-fermis-golden-rule", title: "TRANSITIONS AND FERMI'S GOLDEN RULE", eyebrow: "FIG.38 · APPROXIMATION METHODS", subtitle: "Why atoms emit light, and the rule that sets how fast.", readingMinutes: 12, status: "coming-soon", module: "approximation-methods" },
+  // Module 10 Entanglement and Bell — FIG.39–42
+  { slug: "the-epr-argument", title: "THE EPR ARGUMENT", eyebrow: "FIG.39 · ENTANGLEMENT AND BELL", subtitle: "Einstein, Podolsky and Rosen ask whether the quantum description is complete.", readingMinutes: 11, status: "coming-soon", module: "entanglement-and-bell" },
+  { slug: "bells-inequality", title: "BELL'S INEQUALITY", eyebrow: "FIG.40 · ENTANGLEMENT AND BELL", subtitle: "A philosophical dispute turned into a number you can measure.", readingMinutes: 12, status: "coming-soon", module: "entanglement-and-bell" },
+  { slug: "the-bell-experiments", title: "THE BELL EXPERIMENTS", eyebrow: "FIG.41 · ENTANGLEMENT AND BELL", subtitle: "From Clauser's photons to the loophole-free tests of 2015.", readingMinutes: 11, status: "coming-soon", module: "entanglement-and-bell" },
+  { slug: "teleportation-and-no-cloning", title: "TELEPORTATION AND NO-CLONING", eyebrow: "FIG.42 · ENTANGLEMENT AND BELL", subtitle: "You cannot copy an unknown state, but you can move it.", readingMinutes: 11, status: "coming-soon", module: "entanglement-and-bell" },
+  // Module 11 The Measurement Problem — FIG.43–45
+  { slug: "schrodingers-cat", title: "SCHRÖDINGER'S CAT", eyebrow: "FIG.43 · THE MEASUREMENT PROBLEM", subtitle: "A thought experiment meant to show the theory was absurd.", readingMinutes: 10, status: "coming-soon", module: "the-measurement-problem" },
+  { slug: "decoherence", title: "DECOHERENCE", eyebrow: "FIG.44 · THE MEASUREMENT PROBLEM", subtitle: "Why the everyday world looks classical: the environment is always watching.", readingMinutes: 12, status: "coming-soon", module: "the-measurement-problem" },
+  { slug: "interpretations-of-quantum-mechanics", title: "INTERPRETATIONS OF QUANTUM MECHANICS", eyebrow: "FIG.45 · THE MEASUREMENT PROBLEM", subtitle: "Copenhagen, pilot waves, many worlds, QBism: same predictions, different worlds.", readingMinutes: 13, status: "coming-soon", module: "the-measurement-problem" },
+  // Module 12 Quantum Information — FIG.46–48
+  { slug: "qubits-and-the-bloch-sphere", title: "QUBITS AND THE BLOCH SPHERE", eyebrow: "FIG.46 · QUANTUM INFORMATION", subtitle: "Every state of a two-level system is a point on a sphere.", readingMinutes: 10, status: "coming-soon", module: "quantum-information" },
+  { slug: "quantum-gates-and-circuits", title: "QUANTUM GATES AND CIRCUITS", eyebrow: "FIG.47 · QUANTUM INFORMATION", subtitle: "Rotations on the sphere, entangling gates and the circuit model.", readingMinutes: 11, status: "coming-soon", module: "quantum-information" },
+  { slug: "quantum-algorithms", title: "QUANTUM ALGORITHMS", eyebrow: "FIG.48 · QUANTUM INFORMATION", subtitle: "Interference as a computing resource: Deutsch, Grover and Shor.", readingMinutes: 12, status: "coming-soon", module: "quantum-information" },
+];
+
 export const BRANCHES: readonly Branch[] = [
   {
     slug: "classical-mechanics",
@@ -1149,9 +1228,9 @@ export const BRANCHES: readonly Branch[] = [
     subtitle: "Quantum mechanics is the theory of matter and light at the scale of atoms and below, where energy comes in discrete amounts and outcomes are given by probabilities.",
     description:
       "Quantum mechanics replaces definite trajectories with wave functions, whose evolution is set by the Schrödinger equation. It explains the structure of atoms, chemical bonds and the behaviour of electrons in solids. Technologies such as transistors, lasers and MRI scanners rely on it.",
-    modules: [],
-    topics: [],
-    status: "coming-soon",
+    modules: QUANTUM_MODULES,
+    topics: QUANTUM_TOPICS,
+    status: "live",
   },
   {
     slug: "modern-physics",

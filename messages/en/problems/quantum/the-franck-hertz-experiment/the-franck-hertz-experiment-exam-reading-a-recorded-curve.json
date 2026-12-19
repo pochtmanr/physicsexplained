@@ -1,0 +1,55 @@
+{
+  "statement": "A student records a Franck–Hertz curve for mercury and finds five current dips: the first at 7.0 V and the fifth at 26.6 V. Find the excitation energy of mercury from these data, the contact potential of the tube, and the wavelength of the ultraviolet light the excited atoms emit. Use hc = 1239.84 eV·nm.",
+  "steps": {
+    "approach": {
+      "prompt": "Which reading of the data gives the excitation energy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The voltage of the first dip, 7.0 V: the first collision happens there.",
+          "why": "The first dip also contains the contact potential between cathode and grid, a property of the metals, not of mercury. Only differences between dips are free of it."
+        },
+        {
+          "id": "b",
+          "text": "The fifth dip divided by five, 26.6/5 = 5.32 V.",
+          "why": "That spreads the contact potential over the five dips instead of removing it. It gives an excitation energy that is too large."
+        },
+        {
+          "id": "c",
+          "text": "The spacing between dips: (26.6 − 7.0)/4, since the four gaps between five dips each cost one excitation."
+        },
+        {
+          "id": "d",
+          "text": "The voltage at which the current first starts to flow.",
+          "why": "The current starts once the electrons can beat the retarding voltage. That onset depends on the retarding and contact voltages, not on mercury's levels."
+        }
+      ]
+    },
+    "E_a": {
+      "prompt": "Find the excitation energy, in eV.",
+      "hint": "Four spacings lie between the first and fifth dips: E_a = e·(U_5 − U_1)/4.",
+      "commonMistakes": [
+        "divided by 5 instead of 4",
+        "used one spacing only, losing the averaging"
+      ]
+    },
+    "U_c": {
+      "prompt": "Find the contact potential of the tube.",
+      "hint": "The first dip sits at U_1 = U_c + E_a/e.",
+      "commonMistakes": [
+        "gave a negative value by subtracting the wrong way round",
+        "used 4.886 V from the tables instead of the energy measured here"
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the wavelength of the light emitted by the excited atoms.",
+      "hint": "λ = hc / E_a, with E_a from the first step.",
+      "commonMistakes": [
+        "used the first dip voltage, 7.0 V, as the photon energy",
+        "multiplied instead of dividing"
+      ]
+    }
+  },
+  "finalAnswerProse": "The excitation energy is 4.90 eV, the contact potential 2.10 V, and the emitted light has a wavelength of about 253 nm, in the ultraviolet.",
+  "walkthrough": "Each dip marks one more inelastic collision. Between the first and fifth dips there are four spacings, each worth one excitation, so E_a = (26.6 − 7.0)/4 = 4.90 eV. Taking the difference removes the contact potential, which shifts every dip by the same amount.\n\nThe first dip needs one excitation plus the contact potential: U_1 = U_c + E_a/e, so U_c = 7.0 − 4.90 = 2.10 V. A couple of volts is typical: cathode and grid are different metals with different work functions.\n\nThe excited atoms give the energy back as single photons of λ = hc/E_a = 1239.84/4.90 ≈ 253 nm. Franck and Hertz looked for exactly this in 1914 and found the mercury line at 253.7 nm, from the level at 4.886 eV.\n\nTwo cautions for a real analysis. The spacing grows slightly with order, so the average over many dips is a little larger than the true level energy; and mercury has three levels close together, at 4.67, 4.89 and 5.46 eV. The emission line, not the dips alone, identifies the 4.89 eV level as the one that radiates."
+}

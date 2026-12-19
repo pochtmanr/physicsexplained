@@ -1,0 +1,39 @@
+{
+  "statement": "In the Franck–Hertz experiment, electrons lose 4.9 eV to a mercury atom, and the excited atom then gives the energy back as light. Find the wavelength of that light. Use hc = 1239.84 eV·nm.",
+  "steps": {
+    "approach": {
+      "prompt": "How is the 4.9 eV turned into light?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The atom glows at every wavelength, like a hot filament, with its peak set by 4.9 eV.",
+          "why": "That is black-body radiation from a hot, dense body. A single excited atom has only fixed levels to fall between, so it emits a sharp line."
+        },
+        {
+          "id": "b",
+          "text": "The energy is shared among many photons, each carrying a small part of 4.9 eV.",
+          "why": "An atom falling from one level to the next emits one photon. Mercury's 6³P₁ level has only the ground state below it, so the whole 4.9 eV leaves at once."
+        },
+        {
+          "id": "c",
+          "text": "The atom falls back to its ground state and emits one photon carrying the whole 4.9 eV, so λ = hc/E."
+        },
+        {
+          "id": "d",
+          "text": "The electron itself emits the light as it slows down, so the wavelength depends on the accelerating voltage.",
+          "why": "Light from a decelerating electron (bremsstrahlung) has a continuous spectrum. The line seen here comes from the atom, and it stays at the same wavelength whatever the voltage."
+        }
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the wavelength of the emitted photon, in nanometres.",
+      "hint": "λ = hc / E with hc = 1239.84 eV·nm and E = 4.9 eV: the units of eV cancel and leave nm.",
+      "commonMistakes": [
+        "used h = 6.63 × 10⁻³⁴ J·s with the energy still in eV",
+        "multiplied hc by E instead of dividing"
+      ]
+    }
+  },
+  "finalAnswerProse": "The light has a wavelength of about 253 nm, in the ultraviolet. Mercury's measured resonance line is at 253.65 nm in air, from a level at 4.886 eV.",
+  "walkthrough": "An atom excited by a collision returns to its ground state by emitting a photon whose energy equals the drop between the two levels. Here the drop is 4.9 eV, the energy the electrons lose.\n\nPhoton energy and wavelength are linked by E = hc/λ, so λ = hc/E = 1239.84 eV·nm / 4.9 eV ≈ 253 nm.\n\nThat is ultraviolet, invisible to the eye and absorbed by ordinary glass, which is why Franck and Hertz needed a quartz window to see it in 1914. With the precise level energy, 4.8865 eV, the same formula gives 253.73 nm in vacuum, which is 253.65 nm in air, exactly the strong mercury line in the tables."
+}

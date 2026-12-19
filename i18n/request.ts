@@ -11,7 +11,14 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const home = (await import(`../messages/${locale}/home.json`)).default;
   const about = (await import(`../messages/${locale}/about.json`)).default;
   const legal = (await import(`../messages/${locale}/legal.json`)).default;
-  const play = (await import(`../messages/${locale}/play.json`)).default;
+  // A playground whose Hebrew is still being written shows English, not keys.
+  const play =
+    locale === routing.defaultLocale
+      ? (await import(`../messages/${locale}/play.json`)).default
+      : fillMissing(
+          (await import(`../messages/${locale}/play.json`)).default,
+          (await import(`../messages/${routing.defaultLocale}/play.json`)).default,
+        );
   const scenes = (await import(`../messages/${locale}/scenes.json`)).default;
   const dashboard = (await import(`../messages/${locale}/dashboard.json`)).default;
   // Read on the server only (the Library page); not sent to the browser.
@@ -22,3 +29,16 @@ export default getRequestConfig(async ({ requestLocale }) => {
     messages: { common, home, about, legal, play, scenes, dashboard, library },
   };
 });
+
+/** Copies into `target` every key of `fallback` that `target` lacks, at any depth. */
+function fillMissing(target: unknown, fallback: unknown): unknown {
+  if (target === undefined) return fallback;
+  if (!isPlainObject(target) || !isPlainObject(fallback)) return target;
+  const out: Record<string, unknown> = { ...target };
+  for (const [key, value] of Object.entries(fallback)) out[key] = fillMissing(target[key], value);
+  return out;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}

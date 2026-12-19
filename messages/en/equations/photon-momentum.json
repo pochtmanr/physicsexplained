@@ -1,0 +1,7 @@
+{
+  "name": "Photon Momentum",
+  "whatItSolves": "Gives the momentum carried by a single photon from its wavelength, or from its energy: p = h/λ = E/c. A photon has no rest mass, yet it carries momentum and hands it over when it is absorbed, reflected or scattered.",
+  "whenToUse": "Any photon: X-rays scattering off electrons, the recoil of an atom that absorbs or emits light, laser cooling, and counting the momentum a beam delivers per second (power divided by c) for radiation pressure.",
+  "whenNotTo": "Particles with rest mass. For an electron, p = h/λ still links its momentum to its de Broglie wavelength, but p = E/c does not hold; use E² = (pc)² + (mc²)².",
+  "commonMistakes": "Leaving λ in nanometres or picometres while h is in J·s. Writing p = hc/λ, which is the energy. Using p = mv with some 'mass' of the photon. Forgetting that momentum is a vector: in a collision it is the vector sum that is conserved."
+}

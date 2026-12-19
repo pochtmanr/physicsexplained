@@ -104,20 +104,22 @@ Total target: ~193 topics at steady state. Live today: 11.
 
 **What it is.** At small enough scales, the world stops behaving like a world. Particles are waves, measurements disturb reality, and probabilities replace certainties. Every transistor, laser, and MRI machine runs on quantum mechanics.
 
-**Full doc:** [`05-quantum.md`](./05-quantum.md)
+**Full doc:** [`05-quantum.md`](./05-quantum.md) (curriculum v2: 12 modules, 48 topics)
 
 | # | Module | Topics |
 |---|---|---|
-| 1 | The Birth of Quantum | Black-body, photoelectric, Compton, Bohr atom |
-| 2 | Wave-Particle Duality | de Broglie, Davisson–Germer, double-slit, which-way |
-| 3 | The Schrödinger Equation | Wavefunction, probability amplitude, TDSE/TISE |
-| 4 | Canonical Problems | Infinite well, finite well, harmonic oscillator, tunneling |
-| 5 | Operators & Observables | Hermitian operators, commutators, the uncertainty principle |
-| 6 | The Hydrogen Atom | Spherical harmonics, quantum numbers, orbitals |
-| 7 | Spin & Angular Momentum | Stern–Gerlach, Pauli matrices, exclusion principle |
-| 8 | Multi-particle Quantum Systems | Bosons vs fermions, symmetrization, quantum statistics |
-| 9 | Entanglement & Bell | EPR, Bell inequalities, Aspect, quantum teleportation |
-| 10 | Interpretations & Decoherence | Copenhagen, many-worlds, pilot waves, QBism |
+| 1 | The Birth of Quantum | Black-body radiation, photoelectric effect, momentum of light, Bohr atom, Franck–Hertz |
+| 2 | Wave–Particle Duality | de Broglie, electron diffraction, double slit one at a time, wave packets |
+| 3 | The Wavefunction | Born rule, Schrödinger equation, stationary states, Ehrenfest |
+| 4 | Bound States in One Dimension | Infinite well, finite well, tunnelling, oscillator, ladder operators |
+| 5 | The Formalism | Hilbert space, observables, commutators, uncertainty, measurement |
+| 6 | Angular Momentum and Hydrogen | Orbital angular momentum, hydrogen atom, orbitals |
+| 7 | Spin | Stern–Gerlach, Pauli matrices, adding angular momentum, magnetic resonance |
+| 8 | Identical Particles and Atoms | Exchange, Pauli exclusion and the periodic table, multi-electron atoms, quantum statistics |
+| 9 | Approximation Methods | Perturbation theory, variational method, WKB, Fermi's golden rule |
+| 10 | Entanglement and Bell | EPR, Bell's inequality, the Bell experiments, teleportation |
+| 11 | The Measurement Problem | Schrödinger's cat, decoherence, interpretations |
+| 12 | Quantum Information | Qubits, gates and circuits, algorithms |
 
 ---
 

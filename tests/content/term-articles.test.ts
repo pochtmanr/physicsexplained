@@ -15,7 +15,7 @@ import { getFigureGuide } from "@/lib/content/figure-guides";
 import { SIMULATION_REGISTRY } from "@/lib/content/simulation-registry";
 import { termArticleMarkdown } from "@/lib/content/term-article-markdown";
 import { termBody } from "@/lib/content/term-article-blocks";
-import { getTermArticle, termArticleSlugs } from "@/lib/content/term-articles";
+import { termArticleSource, termArticleSlugs } from "@/lib/content/term-articles";
 import type { TermBlock } from "@/lib/content/term-articles/types";
 import { parseInlines } from "@/lib/content/term-markup";
 import { guidedScene } from "@/lib/content/visualization-scenes";
@@ -77,7 +77,7 @@ describe("visualization scenes", () => {
 });
 
 describe.each(termArticleSlugs())("article: %s", (slug) => {
-  const article = getTermArticle(slug)!;
+  const article = termArticleSource(slug)!;
   const term = GLOSSARY.find((t) => t.slug === slug);
   const blocks: TermBlock[] = [
     ...article.definition,

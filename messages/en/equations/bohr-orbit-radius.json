@@ -1,0 +1,7 @@
+{
+  "name": "Bohr Orbit Radius",
+  "whatItSolves": "Gives the radius of the n-th circular orbit in the Bohr model, r = n²a₀/Z. The Bohr radius a₀ = 0.0529 nm is the size of hydrogen's ground state and sets the scale of atoms.",
+  "whenToUse": "Order-of-magnitude atomic sizes, the scaling of orbits with n (radius as n², speed as 1/n, period as n³), and the length scale a₀ that reappears in the quantum-mechanical hydrogen atom, where it is the most probable distance of the ground-state electron from the nucleus.",
+  "whenNotTo": "As a literal picture of the atom. In quantum mechanics the electron has no orbit: its position is spread over a cloud, and states with the same n have different shapes. Not for atoms with several electrons.",
+  "commonMistakes": "Writing r = n·a₀ instead of n²a₀. Forgetting the 1/Z for ions. Treating the orbit as a real path the electron follows."
+}

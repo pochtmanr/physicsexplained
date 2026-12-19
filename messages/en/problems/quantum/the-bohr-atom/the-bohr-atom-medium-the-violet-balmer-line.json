@@ -1,0 +1,47 @@
+{
+  "statement": "The Balmer lines of hydrogen end on the level n = 2. Use the Rydberg formula with R_H = 1.0968 × 10⁷ m⁻¹ to find the wavelength of the line from n = 5 to n = 2 (called Hγ).",
+  "steps": {
+    "approach": {
+      "prompt": "Which form of the Rydberg formula gives this line?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1/λ = R_H (1/2² − 1/5²): the lower level goes in the first term, the upper level in the second."
+        },
+        {
+          "id": "b",
+          "text": "1/λ = R_H (1/5² − 1/2²).",
+          "why": "That gives a negative 1/λ. The first term must belong to the lower level, the one with the larger 1/n², so the bracket is positive."
+        },
+        {
+          "id": "c",
+          "text": "λ = R_H (1/2² − 1/5²).",
+          "why": "R_H is in m⁻¹, so R_H times a pure number is a wavenumber, 1/λ, not a wavelength. Check the units: this 'wavelength' would come out in m⁻¹."
+        },
+        {
+          "id": "d",
+          "text": "1/λ = R_H (1/2 − 1/5), since the levels are numbered 2 and 5.",
+          "why": "The quantum numbers enter squared, because the energies go as 1/n². Without the squares the line would land in the wrong place entirely."
+        }
+      ]
+    },
+    "inv_lambda": {
+      "prompt": "Compute the wavenumber 1/λ, in m⁻¹.",
+      "hint": "1/2² − 1/5² = 0.25 − 0.04 = 0.21. Multiply by R_H.",
+      "commonMistakes": [
+        "forgot to square the quantum numbers",
+        "used 1/2 − 1/25, squaring only one of them"
+      ]
+    },
+    "lambda": {
+      "prompt": "Convert to the wavelength λ, in nanometres.",
+      "hint": "λ = 1 / (1/λ) gives metres; multiply by 10⁹ for nanometres.",
+      "commonMistakes": [
+        "left the answer in metres (4.34 × 10⁻⁷ m is 434 nm)",
+        "reported 1/λ itself as the wavelength"
+      ]
+    }
+  },
+  "finalAnswerProse": "1/λ = 2.303 × 10⁶ m⁻¹, so λ ≈ 434.2 nm: the violet line Hγ.",
+  "walkthrough": "The Rydberg formula reads 1/λ = R_H (1/n_lower² − 1/n_upper²). For a Balmer line the lower level is n = 2; here the upper level is n = 5.\n\nThe bracket is 1/4 − 1/25 = 0.25 − 0.04 = 0.21. Multiplying by R_H = 1.0968 × 10⁷ m⁻¹ gives 1/λ = 2.303 × 10⁶ m⁻¹.\n\nInverting, λ = 4.342 × 10⁻⁷ m = 434.2 nm. That is a vacuum wavelength. Tables quote visible lines as measured in air, where light is about 0.03 % slower, so NIST lists Hγ at 434.05 nm. The small difference is real and measurable, and it is why the figure shows both numbers.\n\nR_H here already includes the proton's finite mass; with R∞ = 1.0974 × 10⁷ m⁻¹ instead, the answer moves by about 0.2 nm."
+}

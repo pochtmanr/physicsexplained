@@ -1,0 +1,7 @@
+{
+  "name": "Stefan–Boltzmann Law",
+  "whatItSolves": "Gives the total power radiated per square metre of a black surface at temperature T: σT⁴, summed over all wavelengths. Multiply by the area for the total power, and by the emissivity for a real surface.",
+  "whenToUse": "Luminosities of stars, the power radiated by a filament or a hot plate, the energy balance of a planet, and any problem where only the total matters, not how it is spread across the spectrum. The T⁴ makes it a sensitive thermometer: a 1% error in power is only a 0.25% error in temperature.",
+  "whenNotTo": "When you need the power in one band, such as the visible: then integrate Planck's law over that band. For net heat exchange, subtract what the body absorbs from its surroundings, σ(T⁴ − T_env⁴), rather than using σT⁴ alone.",
+  "commonMistakes": "Using Celsius instead of kelvin, which ruins the fourth power. Raising T to the second or third power. Dividing by the emissivity instead of multiplying. Using the disc πR² instead of the full surface 4πR² for a sphere's radiated power."
+}

@@ -1,0 +1,56 @@
+{
+  "statement": "A phototube is lit at 300 nm, and the stopping voltage is measured as 1.83 V. Lit at 400 nm, the stopping voltage is 0.80 V. From these two measurements find Planck's constant h (give it in units of 10⁻³⁴ J·s) and the work function of the cathode. Use c = 2.998 × 10⁸ m/s and e = 1.602 × 10⁻¹⁹ C.",
+  "steps": {
+    "approach": {
+      "prompt": "How do two (wavelength, stopping voltage) pairs give h?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Plot V_s against frequency ν: Einstein's equation makes it a straight line, V_s = (h/e)ν − φ/e, so the slope between the two points is h/e."
+        },
+        {
+          "id": "b",
+          "text": "Plot V_s against wavelength λ: the slope of that straight line is h/e.",
+          "why": "V_s is linear in frequency, not in wavelength. Against λ it is a curve, because ν = c/λ."
+        },
+        {
+          "id": "c",
+          "text": "Divide one stopping voltage by its frequency: h = e·V_s/ν.",
+          "why": "That ignores the work function. e·V_s = hν − φ, so a single point gives h only if φ is already known; two points eliminate it."
+        },
+        {
+          "id": "d",
+          "text": "Average the two photon energies and divide by the average frequency.",
+          "why": "Averaging does not remove the unknown work function. The difference between the two points does."
+        }
+      ]
+    },
+    "delta_nu": {
+      "prompt": "Find the difference between the two frequencies, ν₁ − ν₂.",
+      "hint": "ν = c/λ with λ in metres. ν₁ = c/(300 × 10⁻⁹ m), ν₂ = c/(400 × 10⁻⁹ m).",
+      "commonMistakes": [
+        "subtracted the wavelengths and converted 100 nm to a frequency",
+        "left λ in nanometres"
+      ]
+    },
+    "h": {
+      "prompt": "Find Planck's constant from the slope of the line, in units of 10⁻³⁴ J·s.",
+      "hint": "h/e = (V₁ − V₂)/(ν₁ − ν₂), so h = e·(V₁ − V₂)/(ν₁ − ν₂).",
+      "commonMistakes": [
+        "forgot to multiply by e and reported h/e",
+        "took the voltage difference the other way round and got a negative h",
+        "gave the full number 6.6 × 10⁻³⁴ instead of the value in units of 10⁻³⁴ J·s"
+      ]
+    },
+    "phi": {
+      "prompt": "Find the work function of the cathode, in electronvolts.",
+      "hint": "From either point: φ/e = hν₁/e − V₁. Here ν₁/(ν₁ − ν₂) happens to be exactly 4.",
+      "commonMistakes": [
+        "added V₁ instead of subtracting it",
+        "gave φ in joules"
+      ]
+    }
+  },
+  "finalAnswerProse": "h ≈ 6.60 × 10⁻³⁴ J·s, within half a percent of the exact 6.626 × 10⁻³⁴ J·s, and the work function is about 2.29 eV.",
+  "walkthrough": "Einstein's equation written for the stopping voltage is e·V_s = hν − φ. Plotted against frequency it is a straight line whose slope is h/e and whose intercept on the voltage axis is −φ/e. Two points fix the line; the unknown φ drops out of the slope.\n\nThe frequencies: ν₁ = 2.998 × 10⁸ / 300 × 10⁻⁹ ≈ 9.993 × 10¹⁴ Hz and ν₂ ≈ 7.495 × 10¹⁴ Hz, so ν₁ − ν₂ ≈ 2.498 × 10¹⁴ Hz.\n\nThe slope: (1.83 − 0.80) V / 2.498 × 10¹⁴ Hz ≈ 4.12 × 10⁻¹⁵ V·s. Multiply by e: h ≈ 1.602 × 10⁻¹⁹ × 4.12 × 10⁻¹⁵ ≈ 6.60 × 10⁻³⁴ J·s.\n\nThe work function: hν₁/e = 4.12 × 10⁻¹⁵ × 9.993 × 10¹⁴ ≈ 4.12 V, so φ ≈ 4.12 − 1.83 = 2.29 eV.\n\nThis is the method of Millikan's 1916 paper, done with many more points and with great care over the contact potentials between the metals in his tube. His h agreed with Planck's value from black-body radiation to better than one percent, which is what made the result so hard to dismiss."
+}

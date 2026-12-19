@@ -7608,5 +7608,975 @@
       },
       "limits": "For a non-spinning hole. A spinning hole of the same mass has a smaller horizon, down to half the size for the fastest spin. The stretch is the Newtonian tidal formula, which the full theory confirms for a body falling straight in."
     }
+  },
+  "comptonCollision": {
+    "aria": "An X-ray photon strikes an electron at rest; the scattered photon leaves at angle theta and the electron recoils on the other side of the beam, beside a to-scale triangle of the three momenta",
+    "collision": "collision",
+    "triangle": "momentum, to scale",
+    "kinetic": "electron K",
+    "wavelength": "incident wavelength λ",
+    "angle": "scattering angle θ",
+    "moKAlpha": "Mo Kα",
+    "note": "Compton's line: 71.1 pm.",
+    "guide": {
+      "items": {
+        "lambdaIn": {
+          "label": "λ (incident)",
+          "text": "Wavelength of the incoming X-ray photon. Its momentum is p = h/λ: the long arrow in the triangle."
+        },
+        "lambdaOut": {
+          "label": "λ′ (scattered)",
+          "text": "Wavelength of the photon after the collision. It is always longer than λ, because the photon has given energy to the electron. Its momentum h/λ′ is the arrow from the triangle's corner at angle θ."
+        },
+        "shift": {
+          "label": "Δλ",
+          "text": "The Compton shift λ′ − λ = λ_C(1 − cos θ). Change λ with θ held fixed: this number does not move."
+        },
+        "kinetic": {
+          "label": "Electron kinetic energy",
+          "text": "Energy the electron carries away: the energy the photon lost, hc/λ − hc/λ′. For Mo Kα, 575 eV at 90° and at most 1.1 keV at 180°, out of 17.4 keV."
+        },
+        "recoilAngle": {
+          "label": "Recoil angle φ",
+          "text": "Direction of the electron, measured from the incident beam on the side opposite the scattered photon. It is the direction of the third side of the triangle, which closes p = p′ + pₑ."
+        },
+        "wavelength": {
+          "label": "Incident wavelength",
+          "text": "From 5 pm (a 250 keV photon, gamma-ray energy) to 120 pm (a 10 keV X-ray). The shorter the wavelength, the bigger the fraction of the energy the electron can take."
+        },
+        "angle": {
+          "label": "Scattering angle θ",
+          "text": "Angle between the incoming and the scattered photon. You can change it while the particles are flying; the paths bend to the new angle without restarting."
+        }
+      },
+      "formulas": {
+        "momentum": "A photon's momentum, from its wavelength.",
+        "balance": "Momentum is conserved as vectors, energy as numbers. K is the electron's kinetic energy.",
+        "shift": "What the two conservation laws give together, with the electron treated relativistically.",
+        "recoil": "Where the electron goes. E is the incident photon's energy."
+      },
+      "try": {
+        "1": "Set θ to 0°. The triangle collapses to a line, Δλ is zero and the electron gets nothing.",
+        "2": "Set θ to 180°. The scattered photon comes straight back, the electron goes straight ahead (φ = 0°) and Δλ reaches 2λ_C = 4.85 pm.",
+        "3": "Hold θ at 90° and slide λ from 120 pm down to 5 pm. Δλ stays at 2.43 pm, but the scattered photon's arrow shrinks visibly and the electron's energy climbs from about 200 eV to over 80 keV."
+      },
+      "limits": "The photon wiggles are not to scale (X-ray wavelengths are picometres), but the two drawn wavelengths are in the true ratio λ′/λ. The electron is drawn moving far faster than it does, at a speed proportional to its momentum; its direction is exact. The electron is taken as free and at rest; in graphite most electrons nearly are, at X-ray energies."
+    }
+  },
+  "comptonShiftGraph": {
+    "aria": "Graph of the Compton shift against scattering angle, rising from zero at 0 degrees to twice the Compton wavelength at 180 degrees, with a nearly flat curve for a whole carbon atom",
+    "atomCurve": "whole carbon atom",
+    "atomShift": "carbon atom",
+    "angle": "scattering angle θ",
+    "wavelength": "incident wavelength λ",
+    "axisTheta": "against θ",
+    "axisCosine": "against 1 − cos θ",
+    "guide": {
+      "items": {
+        "shift": {
+          "label": "Δλ",
+          "text": "The shift for a free electron at the chosen angle: λ_C at 90°, 2λ_C = 4.85 pm at 180°."
+        },
+        "fractional": {
+          "label": "Δλ/λ",
+          "text": "The shift as a fraction of the incident wavelength. This is the only number that changes with λ: 3.4 % for Mo Kα at 90°, five parts in a million for visible light."
+        },
+        "atomShift": {
+          "label": "Carbon atom",
+          "text": "The shift if the photon bounces off a whole carbon atom instead of one electron: the same formula with the atom's mass, about 22 000 times smaller. On this scale the curve lies on the axis. This is Compton's unshifted line."
+        },
+        "angle": {
+          "label": "Scattering angle θ",
+          "text": "Moves the cursor along the curve."
+        },
+        "wavelength": {
+          "label": "Incident wavelength",
+          "text": "Changes the fractional shift only. The curve does not depend on it."
+        },
+        "axis": {
+          "label": "Horizontal axis",
+          "text": "Plot against θ, or against 1 − cos θ. Against 1 − cos θ the curve is a straight line through zero whose slope is λ_C."
+        }
+      },
+      "formulas": {
+        "shift": "The Compton shift. No incident wavelength appears.",
+        "lambdaC": "The Compton wavelength of the electron, built from h, its mass and c."
+      },
+      "try": {
+        "1": "Switch the axis to 1 − cos θ. The curve becomes a straight line; at 1 − cos θ = 1 (θ = 90°) it reads exactly 2.43 pm.",
+        "2": "Set θ to 90° and slide λ through its whole range. The cursor never moves; Δλ/λ goes from about 49 % at 5 pm to 2 % at 120 pm.",
+        "3": "Set θ to 180° and read the carbon-atom shift: about 2 × 10⁻⁴ pm, far below anything a spectrometer could resolve."
+      },
+      "limits": "Computed values for scattering off a free, stationary target; no measured points are plotted. The carbon atom's mass is 12 u."
+    }
+  },
+  "comptonSpectrum": {
+    "aria": "Spectrum of molybdenum K-alpha X-rays scattered by graphite at angle theta: an unshifted peak at 71.1 picometres and a shifted peak at a longer wavelength",
+    "intensity": "intensity (arb. units)",
+    "unshifted": "unshifted",
+    "shifted": "shifted",
+    "angle": "scattering angle θ",
+    "comptonAngles": "Compton's angles:",
+    "guide": {
+      "items": {
+        "unshifted": {
+          "label": "Unshifted line λ₀",
+          "text": "X-rays scattered by electrons held tightly to their atoms. The whole atom takes the recoil, and an atom is so heavy that the shift is about 10⁻⁴ pm. The line stays at 71.1 pm at every angle."
+        },
+        "shifted": {
+          "label": "Shifted line λ′",
+          "text": "X-rays scattered by loosely bound electrons, which recoil freely. The line sits at λ₀ + λ_C(1 − cos θ): the position is exact."
+        },
+        "separation": {
+          "label": "Δλ",
+          "text": "Distance between the two peaks: 0 at 0°, 0.71 pm at 45°, 2.43 pm at 90°, 4.14 pm at 135°."
+        },
+        "angle": {
+          "label": "Scattering angle θ",
+          "text": "Where the spectrometer is placed, measured from the incident beam. The buttons jump to the angles of Compton's 1923 spectra: the primary beam (0°) and the rays scattered at 45°, 90° and 135°."
+        }
+      },
+      "formulas": {
+        "shifted": "Position of the shifted peak.",
+        "unshifted": "With an atom's mass M in place of the electron's, the shift all but vanishes."
+      },
+      "try": {
+        "1": "Press 0°. The two peaks sit on top of each other: in the forward direction there is no shift.",
+        "2": "Step through 45°, 90° and 135°. The shifted peak moves away from the unshifted one, and grows at its expense.",
+        "3": "Point at the gap between the peaks at 90° and check it against λ_C = 2.426 pm."
+      },
+      "limits": "Peak positions are computed exactly. Peak widths and heights are schematic, chosen to resemble Compton's graphite spectra (Phys. Rev. 22, 409, 1923): the shifted peak is broader because the electrons were already moving inside the atoms, and it takes a larger share at large angles. Mo Kα is drawn as a single line at 71.1 pm; it is really two lines 0.43 pm apart."
+    }
+  },
+  "photoelectricBench": {
+    "aria": "A phototube: a lamp sends photons onto a metal cathode in a vacuum tube, electrons fly towards a collector, and a meter in the circuit shows the current",
+    "vacuum": "vacuum",
+    "cathode": "cathode",
+    "collector": "collector",
+    "lamp": "lamp",
+    "reach": "fastest turn back",
+    "noEmission": "below threshold: no electrons",
+    "photonEnergy": "photon hν",
+    "none": "none",
+    "current": "current",
+    "frequency": "frequency ν",
+    "intensity": "Intensity",
+    "voltage": "collector voltage V",
+    "metal": "Cathode",
+    "metals": {
+      "cs": "Caesium",
+      "na": "Sodium",
+      "zn": "Zinc",
+      "cu": "Copper"
+    },
+    "guide": {
+      "items": {
+        "photonEnergy": {
+          "label": "Photon energy hν",
+          "text": "The energy of one photon from the lamp, set by the frequency alone. It does not change with the intensity."
+        },
+        "workFunction": {
+          "label": "Work function φ",
+          "text": "The least energy needed to take an electron out of the chosen metal. The dashed mark on the frequency strip is the threshold ν₀ = φ/h: photons below it free nothing. Values are the CRC Handbook's for clean polycrystalline surfaces (Cs 2.14, Na 2.75, Zn 3.63, Cu 4.65 eV); a real surface can differ by tenths of an eV, and textbooks often quote about 2.3 eV for sodium."
+        },
+        "kMax": {
+          "label": "Largest kinetic energy K_max",
+          "text": "The energy of the fastest electrons as they leave the metal: hν − φ. Most electrons leave slower. Pointing here with a retarding voltage set marks how far the fastest electron gets before it turns back."
+        },
+        "stopping": {
+          "label": "Stopping voltage V_s",
+          "text": "The retarding voltage that just turns back the fastest electrons: e·V_s = K_max. Set V to −V_s and the current falls to zero."
+        },
+        "current": {
+          "label": "Current",
+          "text": "The photocurrent as a percentage of the saturation current at full intensity. It is proportional to the intensity. It counts the electrons drawn: every one arrives once V is zero or positive, and with energies spread evenly up to K_max the current falls linearly to zero at V = −V_s."
+        },
+        "frequency": {
+          "label": "Frequency ν",
+          "text": "The frequency of the lamp's light, from the infrared (1000 nm) to the ultraviolet (200 nm). The strip shows where it sits; ultraviolet and infrared are drawn as labelled bands because they have no colour."
+        },
+        "intensity": {
+          "label": "Intensity",
+          "text": "How many photons the lamp sends per second. More intensity means more electrons and more current, never faster electrons."
+        },
+        "voltage": {
+          "label": "Collector voltage V",
+          "text": "The collector's voltage relative to the cathode. Positive values pull electrons across; negative values push them back, so only electrons with kinetic energy above e·|V| arrive. The chevrons show which way the field pushes electrons."
+        },
+        "metal": {
+          "label": "Cathode metal",
+          "text": "Changes the work function, and with it the threshold. Caesium responds to most visible light; zinc and copper only to ultraviolet."
+        }
+      },
+      "formulas": {
+        "photon": "Each photon carries energy hν.",
+        "einstein": "One photon frees one electron, which spends at least φ to escape.",
+        "stopping": "A retarding voltage V_s stops the fastest electrons."
+      },
+      "try": {
+        "1": "Choose sodium and set ν to 5.5 × 10¹⁴ Hz (545 nm). Raise the intensity to 100 %: no electrons at all. Switch to caesium and they appear.",
+        "2": "With caesium at 7.5 × 10¹⁴ Hz, move the intensity between 20 % and 100 %. The current follows it; K_max does not move.",
+        "3": "Choose sodium at 7.5 × 10¹⁴ Hz and set V to −0.35 V. The current drops to zero: the fastest electrons turn back just short of the collector.",
+        "4": "Choose copper and find the lowest frequency that frees electrons. It is about 11.2 × 10¹⁴ Hz, well into the ultraviolet."
+      },
+      "limits": "Drawn for clarity: every photon that reaches the cathode frees one electron, whereas in a clean metal only a small fraction do. Electron energies are drawn spread evenly between 0 and K_max, a simplification of the real distribution. Photon wiggles, the lamp and the tube are not to scale, and the photon rate is a drawing rate, not a real flux."
+    }
+  },
+  "stoppingVoltage": {
+    "aria": "A graph of stopping voltage against light frequency: four parallel straight lines, one for each metal, each starting at its own threshold frequency",
+    "axisV": "V_s (V)",
+    "axisNu": "ν (10¹⁴ Hz)",
+    "computed": "computed",
+    "slope": "slope h/e",
+    "intercept": "intercept −φ/e",
+    "belowThreshold": "below threshold",
+    "frequency": "frequency ν",
+    "metal": "Metal",
+    "metals": {
+      "cs": "Caesium",
+      "na": "Sodium",
+      "zn": "Zinc",
+      "cu": "Copper"
+    },
+    "guide": {
+      "items": {
+        "slope": {
+          "label": "Slope h/e",
+          "text": "Every line rises by 4.136 × 10⁻¹⁵ V for each hertz, whatever the metal. The slope is Planck's constant divided by the electron charge, so measuring it measures h."
+        },
+        "threshold": {
+          "label": "Threshold ν₀",
+          "text": "Where the selected metal's line meets the frequency axis: ν₀ = φ/h. Below it no electrons are emitted, so the stopping voltage is not defined."
+        },
+        "intercept": {
+          "label": "Intercept −φ/e",
+          "text": "Extend the line back to zero frequency (dashed) and it meets the voltage axis at −φ/e. The work function can be read off there."
+        },
+        "stopping": {
+          "label": "Stopping voltage V_s",
+          "text": "The selected metal's stopping voltage at the cursor frequency: the height of its line there."
+        },
+        "frequency": {
+          "label": "Frequency cursor",
+          "text": "Moves the dashed vertical cursor. The strip under the axis shows which frequencies are visible light; infrared and ultraviolet are labelled bands."
+        },
+        "metal": {
+          "label": "Metal",
+          "text": "Selects which line is read out. The lines differ only in where they cross the axis, never in slope."
+        }
+      },
+      "formulas": {
+        "line": "Einstein's equation as a straight line in ν.",
+        "threshold": "Where the line crosses V_s = 0."
+      },
+      "try": {
+        "1": "Point at the slope readout. All four lines are parallel: the same h/e for every metal.",
+        "2": "Select zinc. Its line crosses the axis at 8.78 × 10¹⁴ Hz (342 nm, ultraviolet), and its dashed extension meets the voltage axis at −3.63 V.",
+        "3": "Set ν = 13 × 10¹⁴ Hz and compare caesium with copper. Their stopping voltages differ by 2.51 V, exactly the difference in their work functions."
+      },
+      "limits": "The lines are computed from Einstein's equation with CRC work functions, not measured data. Millikan's 1916 measurements on sodium and lithium (Phys. Rev. 7, 355) gave lines of this kind and h = 6.57 × 10⁻³⁴ J·s. In a real tube the contact potential between cathode and collector shifts every line by the same voltage: the slope is unchanged, the intercept is not φ until it is corrected."
+    }
+  },
+  "photocurrentCurves": {
+    "aria": "A graph of photocurrent against collector voltage for two light beams, each curve rising from a cutoff voltage to a flat saturation level",
+    "retarding": "retarding",
+    "accelerating": "accelerating",
+    "axisV": "V (V)",
+    "axisI": "I (relative)",
+    "noEmission": "no emission",
+    "cutoff1": "cutoff 1",
+    "cutoff2": "cutoff 2",
+    "saturation1": "saturation 1",
+    "saturation2": "saturation 2",
+    "modeIntensity": "Same ν, two powers",
+    "modeFrequency": "Same power, two ν",
+    "frequency": "frequency of beam 1",
+    "power": "power of beam 1",
+    "second": "beam 2",
+    "guide": {
+      "items": {
+        "cutoff1": {
+          "label": "Cutoff, beam 1",
+          "text": "The voltage −V_s at which curve 1 reaches zero. It depends on the frequency only: e·V_s = hν − φ. This point is exact."
+        },
+        "cutoff2": {
+          "label": "Cutoff, beam 2",
+          "text": "The same for the dashed curve 2. With equal frequencies the two cutoffs coincide; a higher frequency moves the cutoff to a more negative voltage."
+        },
+        "saturation1": {
+          "label": "Saturation, beam 1",
+          "text": "The flat level reached once every emitted electron is collected. It is proportional to photons per second, P/hν; 1.00 is beam 1 at full power."
+        },
+        "saturation2": {
+          "label": "Saturation, beam 2",
+          "text": "The same for beam 2, on the same scale. At equal power, the higher-frequency beam has fewer photons per second and so the lower plateau."
+        },
+        "mode": {
+          "label": "Comparison",
+          "text": "Compare two beams of the same frequency and different power, or of the same power and different frequency."
+        },
+        "frequency": {
+          "label": "Frequency ν₁",
+          "text": "The frequency of beam 1 (and of beam 2 in the same-frequency comparison). The cathode is sodium, threshold 6.65 × 10¹⁴ Hz."
+        },
+        "power": {
+          "label": "Power P₁",
+          "text": "The power of beam 1 (and of beam 2 in the same-power comparison)."
+        },
+        "second": {
+          "label": "Beam 2",
+          "text": "The power of beam 2 in the same-frequency comparison, or its frequency in the same-power comparison."
+        }
+      },
+      "formulas": {
+        "saturation": "Saturation current: a fraction η of the photons each give one collected electron.",
+        "cutoff": "No current once the retarding voltage exceeds the stopping voltage."
+      },
+      "try": {
+        "1": "In the same-frequency comparison, move P₂. The plateau of curve 2 rises and falls; its cutoff stays where curve 1's is.",
+        "2": "Switch to the same-power comparison and raise ν₂. The cutoff of curve 2 moves to more negative voltages while its plateau sinks: faster electrons, but fewer of them per watt.",
+        "3": "Set ν₁ below 6.65 × 10¹⁴ Hz. Curve 1 lies flat at zero at any power: below threshold, intensity buys nothing."
+      },
+      "limits": "Only the cutoff and the plateau height are physics here. The shape of the rise between them is a smooth schematic; in a real tube it depends on the electrode geometry and the spread of electron energies. The quantum efficiency η is held fixed, whereas in a real cathode it changes with frequency."
+    }
+  },
+  "rutherfordScattering": {
+    "aria": "Alpha particles fly past a gold nucleus on hyperbolic paths; the closer a particle aims at the nucleus, the more sharply it is turned, and a head-on particle comes straight back",
+    "nucleus": "gold nucleus",
+    "slowMotion": "slowed ~10²⁰×",
+    "closest": "r_min",
+    "fired": "fired",
+    "wide": "deflected > 30°",
+    "back": "deflected > 90°",
+    "single": "One alpha",
+    "beam": "Beam",
+    "energy": "Alpha energy",
+    "impact": "Impact parameter",
+    "guide": {
+      "items": {
+        "deflection": {
+          "label": "Deflection θ",
+          "text": "The angle between the line the alpha arrives on and the line it leaves on. It is drawn where the two straight-line asymptotes of the hyperbola cross. 0° means it flew straight on, 180° that it came straight back."
+        },
+        "impact": {
+          "label": "Impact parameter b",
+          "text": "How far the alpha's incoming line of flight misses the centre of the nucleus, measured at right angles to it. Small b, large deflection: b = (d/2)·cot(θ/2)."
+        },
+        "headOn": {
+          "label": "Head-on closest approach d",
+          "text": "Where a head-on alpha stops and turns back: all its kinetic energy has become Coulomb potential energy, K = k(2e)(79e)/d. The dashed circle has this radius; no alpha of this energy gets inside it. For 7.7 MeV, d ≈ 29.5 fm, about four times the radius of the gold nucleus."
+        },
+        "closest": {
+          "label": "Closest approach r_min",
+          "text": "The nearest this alpha comes to the nucleus, at the vertex of its hyperbola. It equals d for a head-on shot and grows with b."
+        },
+        "fired": {
+          "label": "Fired",
+          "text": "How many alphas of the beam have been launched. Their impact parameters are spread evenly across ±130 fm, as in a uniform beam."
+        },
+        "wide": {
+          "label": "Deflected more than 30°",
+          "text": "Alphas turned through more than 30°: those aimed within about 55 fm of the nucleus at 7.7 MeV. In this narrow window that is a large share; a real gold atom is some 700 times wider, so almost every alpha misses every nucleus by far more and goes on nearly straight."
+        },
+        "back": {
+          "label": "Deflected more than 90°",
+          "text": "Alphas that came back towards the source: those aimed within d/2 of the nucleus. Geiger and Marsden found about one in 8000 doing this from a thin platinum foil in 1909; no model with spread-out charge could explain even that."
+        },
+        "slowMotion": {
+          "label": "Slowed down",
+          "text": "A 7.7 MeV alpha crosses this 400 fm window in about 2 × 10⁻²⁰ s. The animation is slowed by roughly 10²⁰, and plays at the same pace for every energy."
+        },
+        "mode": {
+          "label": "One alpha or a beam",
+          "text": "One alpha at the impact parameter you choose, with b, θ and r_min drawn, or a beam of 48 alphas spread across the window."
+        },
+        "energy": {
+          "label": "Alpha energy",
+          "text": "The kinetic energy far from the nucleus, 4 to 9 MeV. Natural alpha emitters give energies in this range. Geiger and Marsden's sources, radon and its decay products, gave alphas from about 5.5 to 7.7 MeV; the 7.7 MeV alphas of radium C′ (polonium-214) are the usual textbook figure. More energy, smaller d, and every path bends less."
+        }
+      },
+      "formulas": {
+        "headOn": "Head-on, the alpha stops where its kinetic energy K equals the Coulomb energy of the two charges.",
+        "impact": "The exact link between the impact parameter and the deflection on a Coulomb hyperbola.",
+        "closest": "The vertex of the hyperbola: the nearest approach for any impact parameter."
+      },
+      "try": {
+        "1": "Set b to 0. The alpha stops at the dashed circle, a distance d from the nucleus, and comes straight back: θ = 180°.",
+        "2": "At 7.7 MeV set b to 15 fm, about d/2. The deflection is close to 90°, as b = (d/2)·cot 45° = d/2 says.",
+        "3": "Keep b fixed and raise the energy. The circle shrinks and the same b now gives a smaller angle.",
+        "4": "Switch to Beam and play. Count how many of the 48 alphas turn back (about one in ten here), then remember that a real gold atom is about 700 times wider than this window."
+      },
+      "limits": "Distances are true femtometres and the gold nucleus is drawn to scale (radius ≈ 7 fm); the alpha's dot is not to scale, and the beam's spacing is chosen for clarity. The nucleus is held fixed (its recoil changes angles by about 2 %), the atom's electrons are ignored, and the alphas never reach the nucleus, so only the Coulomb force acts."
+    }
+  },
+  "bohrTransitions": {
+    "aria": "A hydrogen atom drawn as Bohr's six innermost orbits; the electron drops from an upper orbit to a lower one and a photon of the matching wavelength leaves the atom",
+    "slowMotion": "slowed ~10¹⁶×",
+    "vacuum": "λ (vacuum)",
+    "air": "λ (air)",
+    "vacuumOnly": "vacuum only (UV)",
+    "seriesLabel": "series",
+    "upper": "Upper level",
+    "lower": "Lower level",
+    "clickHint": "Click an orbit to excite the electron there; it falls back to the lower level.",
+    "series": {
+      "lyman": "Lyman",
+      "balmer": "Balmer",
+      "paschen": "Paschen",
+      "brackett": "Brackett",
+      "pfund": "Pfund",
+      "humphreys": "Humphreys"
+    },
+    "guide": {
+      "items": {
+        "upperEnergy": {
+          "label": "Upper level energy",
+          "text": "The energy of the level the electron starts on, Eₙ = −13.598 eV/n². Negative because the electron is bound: zero is a free electron at rest."
+        },
+        "lowerEnergy": {
+          "label": "Lower level energy",
+          "text": "The energy of the level it lands on. The levels crowd together as n grows; n = 1, at −13.598 eV, is the ground state."
+        },
+        "photonEnergy": {
+          "label": "Photon energy",
+          "text": "Bohr's frequency condition: the photon carries exactly the energy the atom loses, hν = E_upper − E_lower. One jump, one photon."
+        },
+        "wavelength": {
+          "label": "Wavelength in vacuum",
+          "text": "λ = hc/ΔE. This is what the energy difference gives directly. The photon's colour on the canvas comes from this wavelength; ultraviolet and infrared photons are drawn as a dashed neutral mark with a label."
+        },
+        "airWavelength": {
+          "label": "Wavelength in air",
+          "text": "Light is about 0.03 % slower in air, so its wavelength there is 0.03 % shorter. Visible and infrared lines are tabulated this way: Hα is 656.47 nm in vacuum and 656.29 nm in air here, against 656.28 nm in the NIST tables; the last 0.01 nm is fine structure, which the Bohr model leaves out. Below 200 nm only vacuum values are used. The label on the photon gives the air value where there is one, the vacuum value below 200 nm."
+        },
+        "series": {
+          "label": "Series",
+          "text": "Lines are grouped by the level they end on: Lyman (n = 1, ultraviolet), Balmer (n = 2, visible), Paschen (n = 3, infrared), then Brackett, Pfund and Humphreys further into the infrared."
+        },
+        "slowMotion": {
+          "label": "Slowed down",
+          "text": "On n = 1 the Bohr electron goes round in 1.5 × 10⁻¹⁶ s. The animation is slowed by about 10¹⁶ but keeps the model's ratios: the period grows as n³."
+        },
+        "upper": {
+          "label": "Upper level",
+          "text": "The level the electron is excited to, n = 2 to 6. Clicking an orbit sets it too."
+        },
+        "lower": {
+          "label": "Lower level",
+          "text": "The level it falls to, n = 1 to 5. It decides the series."
+        }
+      },
+      "formulas": {
+        "levels": "The Bohr levels of hydrogen; with the proton's finite mass the constant is 13.598 eV.",
+        "frequency": "Bohr's frequency condition: the photon carries the difference.",
+        "radius": "Orbit radii grow as n²; a₀ = 0.0529 nm."
+      },
+      "try": {
+        "1": "Set the levels to 3 and 2 and replay. The photon is Hα, 656.29 nm in air, the strongest visible line of a hydrogen lamp.",
+        "2": "Keep the lower level at 2 and raise the upper level from 3 to 6. Each step adds less energy: the Balmer lines crowd towards the series limit near 365 nm.",
+        "3": "Set the lower level to 1. Every line is now ultraviolet (Lyman); set it to 3 and every line is infrared (Paschen).",
+        "4": "Click the outermost orbit. The electron jumps to n = 6 and falls back; notice how slowly it went round up there, 27 times slower than on n = 2."
+      },
+      "limits": "Orbit radii are in the true ratio n², but the nucleus, the electron and the photon's wave train are not to scale: a visible photon's wavelength is about ten thousand times the size of the n = 1 orbit. The orbits themselves are Bohr's 1913 picture, not what quantum mechanics says hydrogen does; the energies are right to a few parts in 10⁵."
+    }
+  },
+  "hydrogenSeries": {
+    "aria": "Energy-level diagram of hydrogen with downward arrows for the Lyman, Balmer and Paschen lines, above a logarithmic wavelength strip showing where each line falls",
+    "series": {
+      "lyman": "Lyman",
+      "balmer": "Balmer",
+      "paschen": "Paschen"
+    },
+    "uv": "ultraviolet",
+    "visible": "visible",
+    "ir": "infrared",
+    "lambdaAxis": "λ (nm, log)",
+    "transition": "line",
+    "vacuum": "λ (vacuum)",
+    "air": "λ (air)",
+    "vacuumOnly": "vacuum only (UV)",
+    "upper": "Upper level",
+    "guide": {
+      "items": {
+        "transition": {
+          "label": "Selected line",
+          "text": "The line's spectroscopic name and its two levels. Within a series the lines are lettered α, β, γ… from the longest wavelength: Hα is 3 → 2, Lyβ is 3 → 1."
+        },
+        "vacuum": {
+          "label": "Wavelength in vacuum",
+          "text": "From the Rydberg formula with hydrogen's own constant R_H. The strip places every line at this wavelength."
+        },
+        "air": {
+          "label": "Wavelength in air",
+          "text": "The vacuum wavelength divided by the refractive index of standard air (Edlén's formula). This is how NIST lists visible and infrared lines: Hα 656.28, Hβ 486.13, Hγ 434.05, Hδ 410.17 nm."
+        },
+        "energy": {
+          "label": "Photon energy",
+          "text": "The length of the arrow on the energy axis: the difference between the two levels."
+        },
+        "lyman": {
+          "label": "Lyman series",
+          "text": "Lines ending on n = 1, all in the ultraviolet between the limit at 91.2 nm and Lyman-α at 121.6 nm. Theodore Lyman at Harvard recorded them from 1906 and had identified the series by 1914; air absorbs them, so they are measured in vacuum."
+        },
+        "balmer": {
+          "label": "Balmer series",
+          "text": "Lines ending on n = 2, from Hα at 656 nm down to the limit at 365 nm (the readout gives the range in vacuum). The four longest, Hα to Hδ, are the ones Ångström measured and Balmer fitted with his 1885 formula."
+        },
+        "paschen": {
+          "label": "Paschen series",
+          "text": "Lines ending on n = 3, in the infrared from the limit at 820.6 nm to Paschen-α at 1875.6 nm, both in vacuum (Paschen-α is 1875.1 nm in air). Friedrich Paschen measured the first two in 1908."
+        },
+        "series": {
+          "label": "Series",
+          "text": "Which series the selected line belongs to. Choosing one picks its first line."
+        },
+        "upper": {
+          "label": "Upper level",
+          "text": "The level the selected line starts from: six per series here. Clicking an arrow or a line selects it too."
+        }
+      },
+      "formulas": {
+        "rydberg": "Every line from two whole numbers.",
+        "reduced": "The proton's finite mass lowers the constant by 0.05 %; without it Hα would be off by 0.36 nm.",
+        "air": "Tabulated visible and infrared lines are in air."
+      },
+      "try": {
+        "1": "Point at the Balmer arrows. Their lines fall in or near the visible band; the four longest are the ones Ångström measured.",
+        "2": "Select Hα and compare the two wavelengths: 656.47 nm in vacuum, 656.29 nm in air. NIST lists 656.28 nm, in air; the model is within 0.01 nm.",
+        "3": "Choose Lyman and step the upper level from 2 to 7. The lines crowd towards the series limit at 91.2 nm, where the electron is no longer bound.",
+        "4": "Compare the three series on the strip. Lyman, Balmer and Paschen do not overlap: every Lyman arrow is longer than every Balmer arrow. From Brackett on, series do overlap."
+      },
+      "limits": "Levels follow Bohr's E_n = −13.598 eV/n², which ignores fine structure (splittings of a few parts in 10⁵) and the Lamb shift; at this scale both are invisible. The wavelength axis is logarithmic, so equal distances are equal ratios. Line brightness is not modelled: real intensities need quantum mechanics."
+    }
+  },
+  "franckHertzTube": {
+    "aria": "A Franck–Hertz tube: electrons stream from the cathode through mercury vapour to a grid and a collector, flashing where they excite atoms, with a graph of their energy along the tube",
+    "cathode": "cathode",
+    "grid": "grid",
+    "collector": "collector",
+    "uvFlash": "○ UV flash: atom emits 254 nm",
+    "energyAxis": "electron energy (eV)",
+    "notToScale": "not to scale",
+    "voltage": "accelerating voltage",
+    "collisions": "inelastic collisions",
+    "current": "reach collector",
+    "photon": "emitted line",
+    "accelerate": "accelerating voltage U",
+    "retard": "retarding voltage U_r",
+    "guide": {
+      "items": {
+        "voltage": {
+          "label": "Accelerating voltage",
+          "text": "The voltage between cathode and grid. An electron crossing the whole gap gains this many electronvolts, less whatever it gives away in collisions. The contact potential is left out here; FIG.05b adds it."
+        },
+        "collisions": {
+          "label": "Inelastic collisions",
+          "text": "How many times a typical electron reaches 4.89 eV and gives it to a mercury atom before the grid. The shaded bands are where those collisions happen: one band per lump of 4.89 eV the field can supply."
+        },
+        "current": {
+          "label": "Reach collector",
+          "text": "The share of electrons that arrive at the grid with more energy than the retarding voltage takes away, and so reach the collector. This is the collector current, as a percentage of the electrons that leave the cathode."
+        },
+        "photon": {
+          "label": "Emitted line",
+          "text": "An atom excited to 6³P₁ returns to the ground state within about 0.1 µs and emits one photon of 4.89 eV, at 253.65 nm in air. That is ultraviolet and invisible, so each emission is drawn as a ring in the quantum accent, not in a colour. Sizes and times in the tube are not to scale: a real electron crosses the gap in a few nanoseconds."
+        },
+        "accelerate": {
+          "label": "Accelerating voltage U",
+          "text": "Raise it and the electrons reach 4.89 eV sooner, so the collision bands move towards the cathode and new bands appear near the grid, one more just above each multiple of 4.89 V. You can change it while the stream runs."
+        },
+        "retard": {
+          "label": "Retarding voltage U_r",
+          "text": "A small opposing voltage between grid and collector. It turns back electrons that have just collided and have almost no energy left, which is what makes the current drop sharply."
+        }
+      },
+      "formulas": {
+        "gain": "Between collisions the field gives an electron energy in proportion to the distance it has run.",
+        "zones": "The n-th collision band starts where the electron has gained its n-th lump of E_a, a little later once mean free paths are counted.",
+        "collector": "Only electrons with more kinetic energy at the grid than the retarding field removes reach the collector."
+      },
+      "try": {
+        "1": "Set U to 4.0 V: there is no collision band and every electron reaches the collector. Raise U slowly past 5.1 V: a band appears just before the grid, flashes start, and the share reaching the collector collapses.",
+        "2": "Raise U to 11 V and then to 17 V. A second and then a third band appear, and all the bands slide towards the cathode as U grows.",
+        "3": "Set U to 5.5 V and move U_r between 0 and 3 V. With no retarding voltage even electrons that have just collided reach the collector; by 1.5 V nearly all of them are turned back at the grid.",
+        "4": "Watch the energy graph under the tube: the electron's energy climbs to 4.89 eV, drops to almost nothing at a collision and climbs again. The number of teeth is the collision readout."
+      },
+      "limits": "A schematic model, following Rapior, Sengstock and Baev (Am. J. Phys. 74, 423, 2006): the field between cathode and grid is uniform; elastic collisions cost nothing (an electron loses about 2m/M ≈ 5 × 10⁻⁶ of its energy in each); once an electron has 4.89 eV it runs on an exponentially distributed free path, here a mean of 4 % of the gap, about ten times a real tube's, so the bands are visible, and then loses nearly all its energy. Only the 6³P₁ level is used; the metastable levels and ionisation are left out. Atoms, sizes and speeds are not to scale."
+    }
+  },
+  "franckHertzCurve": {
+    "aria": "Collector current against accelerating voltage for a mercury Franck–Hertz tube: a rising curve with regular dips, the gaps between dips marked in volts",
+    "xAxis": "accelerating voltage U (V)",
+    "yAxis": "collector current (arb. units)",
+    "firstDip": "first dip",
+    "spacing": "mean spacing",
+    "growth": "spacing growth",
+    "current": "current at U",
+    "level": "Excited level",
+    "mfp": "mean free path over gap λ/L",
+    "contact": "contact potential U_c",
+    "cursor": "accelerating voltage U",
+    "guide": {
+      "items": {
+        "firstDip": {
+          "label": "First dip",
+          "text": "The voltage of the lowest current minimum. It is the excitation energy plus the contact potential, plus a little from the retarding voltage, which keeps the current low until the electrons that collided near the grid have some energy back. That is why no real tube shows its first dip at 4.9 V."
+        },
+        "spacing": {
+          "label": "Mean spacing",
+          "text": "The distance from the first dip to the last, divided by the number of gaps, read off the computed curve as one would read a recorder trace. The marks above the curve give each gap separately. Close to the energy of the chosen level, in volts."
+        },
+        "growth": {
+          "label": "Spacing growth",
+          "text": "Last gap minus first gap. In the model of Rapior et al. each gap is larger than the one before by 2(λ/L)·E_a, because electrons run on for a mean free path past the threshold and lose that extra energy too. Values below about 0.1 V are within the 0.05 V sampling of the curve."
+        },
+        "current": {
+          "label": "Current at U",
+          "text": "The collector current at the cursor, as a percentage of the largest current on the plot. The curve is computed from 1500 model electrons; the general rise with voltage is a schematic U^(3/2) envelope standing in for space-charge-limited emission."
+        },
+        "level": {
+          "label": "Excited level",
+          "text": "Which level the electrons are taken to excite. 6³P₁ at 4.89 eV is the level that radiates the 253.65 nm line, and the usual reading. 6³P₀ at 4.67 eV is the lowest excited level; Rapior et al. found it fits the growing spacings best. Real tubes excite both, and 6³P₂ at 5.46 eV as well."
+        },
+        "mfp": {
+          "label": "Mean free path λ/L",
+          "text": "How far, as a fraction of the gap, an electron with enough energy travels before an inelastic collision. A hotter tube holds denser vapour and a shorter path. About 0.003 matches the spacings measured at 170 °C; larger values make the dips shallower and the spacings grow faster."
+        },
+        "contact": {
+          "label": "Contact potential U_c",
+          "text": "The built-in voltage between cathode and grid, which are different metals. The applied voltage must first make it up, so every dip moves by the same amount and the spacings do not change. Shaded on the plot."
+        },
+        "cursor": {
+          "label": "Accelerating voltage U",
+          "text": "A cursor on the voltage axis, the same quantity as the main control of FIG.05a. Put it in a dip and in FIG.05a the same voltage shows electrons colliding just before the grid."
+        }
+      },
+      "formulas": {
+        "dips": "Ideal dip positions: the contact potential, then one excitation energy per dip.",
+        "spacing": "Rapior, Sengstock and Baev (2006): the spacing grows with the order n of the dip, in proportion to the mean free path λ over the gap L."
+      },
+      "try": {
+        "1": "With the default settings read the mean spacing: about 5.0 V, close to the 4.89 eV of the 6³P₁ level.",
+        "2": "Set U_c to 0. Every dip moves down by the same 2 V; the gaps marked above the curve stay the same.",
+        "3": "Drag λ/L to 0.03. The dips become shallower and the later gaps grow: the spacing growth climbs from about 0.15 V to about 0.5 V.",
+        "4": "Switch the level to 6³P₀. The mean spacing falls by about 0.2 V. The curve alone cannot say which level the electrons excite; the 253.7 nm line that Franck and Hertz saw in 1914 says 6³P₁ radiates."
+      },
+      "limits": "A computed curve, not measured data. Each model electron starts from the cathode with a small random energy (spread 0.25 eV), crosses a uniform field and, once it has the excitation energy, collides after an exponentially distributed free path, losing nearly all its energy (the assumption of Rapior et al.). Elastic collisions, space charge, ionisation and the other mercury levels are left out, and the rising envelope is schematic. Real dips are shallower than these and do not fall so close to zero."
+    }
+  },
+  "mercuryLevels": {
+    "aria": "Energy-level diagram of mercury from the ground state to the ionisation limit, with the 253.65 nm and 184.95 nm transitions and an electron-energy marker, and optionally hydrogen's levels on the same scale",
+    "mercury": "mercury",
+    "hydrogen": "hydrogen",
+    "ionisation": "ionisation",
+    "uv": "UV",
+    "dashedMetastable": "dashed: metastable",
+    "electronEnergy": "electron energy",
+    "reach": "levels within reach",
+    "resonance": "resonance line (air)",
+    "energyShort": "E",
+    "energy": "electron kinetic energy",
+    "compareHydrogen": "Compare hydrogen",
+    "guide": {
+      "items": {
+        "electronEnergy": {
+          "label": "Electron energy",
+          "text": "The kinetic energy of an electron arriving at a mercury atom, drawn as an arrow from the ground state. It can excite any level below the arrow's tip, by giving up exactly that level's energy."
+        },
+        "reach": {
+          "label": "Levels within reach",
+          "text": "How many of the four excited levels shown lie at or below the electron's energy. Below 4.67 eV there are none, and every collision is elastic."
+        },
+        "resonance": {
+          "label": "6³P₁ and its line",
+          "text": "The level at 4.886 eV (39 412.237 cm⁻¹ in the NIST tables) and the photon it emits returning to the ground state: 253.65 nm in air, 253.73 nm in vacuum. Strictly the decay changes the spin and should be forbidden, but in a heavy atom like mercury the rule is weak and this line is the strongest in its spectrum."
+        },
+        "metastable": {
+          "label": "Metastable 6³P₀ and 6³P₂",
+          "text": "The levels at 4.667 and 5.461 eV, drawn dashed. One photon cannot carry them to the ground state, so an atom stays excited until a collision takes the energy away. Electrons excite them too, which is one reason the dips are broad."
+        },
+        "singlet": {
+          "label": "6¹P₁ and its line",
+          "text": "The level at 6.704 eV and its strong line at 184.95 nm, in the vacuum ultraviolet, where air itself absorbs. In some tubes it shows up as extra dips at higher voltage."
+        },
+        "ionisation": {
+          "label": "Ionisation",
+          "text": "At 10.44 eV the electron can be knocked out of the atom altogether. Above this energy the levels merge into a continuum, shaded. Franck and Hertz first took 4.9 eV to be this energy."
+        },
+        "energy": {
+          "label": "Electron energy",
+          "text": "Move the electron's energy up and down to see which levels it can reach. The levels within reach are drawn at full strength."
+        },
+        "hydrogen": {
+          "label": "Compare hydrogen",
+          "text": "Hydrogen's levels from the Bohr atom, on the same scale, measured up from its ground state: the first excitation needs 10.20 eV and ionisation 13.60 eV. Mercury's outer electron is far more loosely held."
+        }
+      },
+      "formulas": {
+        "photon": "One photon carries the whole drop between two levels.",
+        "resonance": "The 6³P₁ level gives the 253.7 nm line. In air the wavelength is shorter by the refractive index, 253.65 nm."
+      },
+      "try": {
+        "1": "Raise the electron energy from 0. Nothing can be excited until 4.67 eV, the metastable 6³P₀; at 4.89 eV the radiating 6³P₁ comes within reach.",
+        "2": "Push the energy past 10.44 eV. Now the electron can ionise the atom, the reading Franck and Hertz first gave to their 4.9 eV.",
+        "3": "Turn on hydrogen. Its first excited level is more than twice as high as mercury's, so a hydrogen tube would need more than twice the voltage for its first dip."
+      },
+      "limits": "Only the lowest levels of neutral mercury are shown (NIST Atomic Spectra Database); many more lie between 6.7 eV and the ionisation limit. Energies are drawn to scale; the photon wiggles are only marks. Ultraviolet has no colour, so the lines are drawn in the quantum accent."
+    }
+  },
+  "glowColor": {
+    "aria": "A glowing ball whose colour follows a temperature slider, beside the visible slice of its black-body spectrum, above a bar of black-body colours from 500 K to 12 000 K with a candle, a light bulb, the Sun and a hot star marked",
+    "temperature": "Temperature T",
+    "invisible": "no visible glow",
+    "uv": "UV",
+    "visible": "visible",
+    "infrared": "infrared",
+    "specTitle": "spectrum (peak-scaled)",
+    "candle": "Candle",
+    "bulb": "Bulb",
+    "sun": "Sun",
+    "blueStar": "Hot star",
+    "barAxis": "T (K, log scale)",
+    "visibleShare": "in 380–750 nm",
+    "guide": {
+      "items": {
+        "peak": {
+          "label": "λ_max",
+          "text": "The wavelength where the spectrum per unit wavelength is brightest, from Wien's displacement law λ_max = b/T. It is marked on the spectrum by the dashed line. Below about 970 K the peak is beyond 3 µm, off the end of the inset, and an arrow gives its value."
+        },
+        "chromaticity": {
+          "label": "(x, y)",
+          "text": "The CIE 1931 chromaticity of the glow: the colour with brightness taken out, as two numbers. As T rises the point runs along a curve called the Planckian locus. At 2856 K the CIE standard incandescent illuminant A sits at (0.448, 0.407); the fitted colour-matching functions used here land within 0.002 of it."
+        },
+        "visibleShare": {
+          "label": "In 380–750 nm",
+          "text": "The share of all the radiated power that falls inside the visible band, from Planck's law integrated over the band. About 44% for the Sun, 8% for a 2800 K filament, six parts in a million at 1000 K."
+        },
+        "body": {
+          "label": "Glowing body",
+          "text": "Filled with the colour a black body at this temperature would show on a calibrated screen. It is drawn at the same brightness at every temperature, so only the hue and saturation change; a real body gets enormously brighter as it heats. Below the Draper point, 798 K, the visible glow is too faint to see in the dark, and the ball is drawn unlit."
+        },
+        "spectrum": {
+          "label": "Spectrum",
+          "text": "Planck's law from 200 nm to 3000 nm, scaled so its highest point in this range has the same height at every temperature. Inside the visible band the area under the curve takes the colour of each wavelength; the eye adds those up into the single colour of the ball."
+        },
+        "visible": {
+          "label": "Visible band",
+          "text": "380 nm to 750 nm, the wavelengths the eye responds to. Ultraviolet and infrared are drawn as neutral bands because they have no colour. What decides the glow is the slope of the spectrum across this narrow band, not where the peak is."
+        },
+        "locus": {
+          "label": "Temperature bar",
+          "text": "The colour of a black body at every temperature from 500 K to 12 000 K, at equal brightness, on a logarithmic scale. Below the dashed tick at 798 K the bar is blank: nothing is visible there. The framed tick is the current temperature."
+        },
+        "references": {
+          "label": "Reference sources",
+          "text": "A candle flame's glowing soot, about 1900 K; an incandescent bulb filament, about 2800 K; the Sun's surface, 5772 K (IAU nominal value); a hot star such as Vega or Sirius, about 10 000 K. A flame and a filament are not perfect black bodies, but their colour is close."
+        },
+        "temperature": {
+          "label": "Temperature T",
+          "text": "From 500 K to 12 000 K, on a logarithmic slider so that every factor of two takes the same travel."
+        },
+        "presets": {
+          "label": "Presets",
+          "text": "Jump to one of the four reference temperatures."
+        }
+      },
+      "formulas": {
+        "tristimulus": "The eye's three responses to a spectrum: Planck's law weighted by the CIE 1931 colour-matching functions and summed over wavelength.",
+        "chromaticity": "Chromaticity: the shares of the three responses, which fix the colour regardless of brightness.",
+        "wien": "Wien's displacement law: the peak moves to shorter wavelengths in proportion to 1/T."
+      },
+      "try": {
+        "1": "Press Bulb. The peak is at 1035 nm, in the infrared, and only 8.2% of the power is visible: most of an incandescent bulb's output is heat.",
+        "2": "Press Sun. The peak moves to 502 nm, the middle of the visible band, and the visible share rises to about 44%. The glow is nearly neutral, with a slight warm cast: the spectrum is almost flat across the band.",
+        "3": "Slide the temperature down below 800 K. The ball goes dark although it still radiates: the spectrum's peak is beyond 3.6 µm, and less than a millionth of the power is visible. This is why a hot stove plate can burn you without glowing."
+      },
+      "limits": "The colour is computed for a perfect black body and shown at fixed brightness, using a fitted approximation to the CIE colour-matching functions (Wyman, Sloan and Shirley, 2013); screens cannot show the most saturated deep reds, which are clipped. Real hot objects have emissivities below one that vary with wavelength, so their colour differs a little. The fade-in of the ball between 798 K and 1000 K is a drawing choice, not a measurement: the real visible brightness rises by many powers of ten over that range."
+    }
+  },
+  "planckSpectrum": {
+    "aria": "Spectral radiance of a black body against wavelength on a logarithmic axis, showing Planck's law, the Rayleigh–Jeans law rising without limit at short wavelengths, Wien's approximation falling too low at long wavelengths, and the peak wavelength, with a temperature slider",
+    "temperature": "Temperature T",
+    "uv": "UV",
+    "infrared": "infrared",
+    "planck": "Planck",
+    "rayleighJeans": "Rayleigh–Jeans",
+    "wien": "Wien",
+    "xAxis": "wavelength λ (µm, log scale)",
+    "ratio": "RJ ÷ Planck",
+    "visibleShare": "in 380–750 nm",
+    "guide": {
+      "items": {
+        "peak": {
+          "label": "λ_max",
+          "text": "Where Planck's curve is highest, b/T with b = 2.898 × 10⁻³ m·K. It is marked by the dot and the dashed drop line. Ten times hotter means a peak ten times shorter."
+        },
+        "power": {
+          "label": "σT⁴",
+          "text": "The total power leaving each square metre of a black surface, all wavelengths together: π times the area under Planck's curve. It grows as the fourth power of temperature, so the vertical axis rescales to keep the curve in view; its power of ten is written in the axis title."
+        },
+        "visibleShare": {
+          "label": "In 380–750 nm",
+          "text": "The fraction of σT⁴ that falls inside the visible band. It is largest, about 47%, near 7000 K, a little hotter than the Sun, and falls on both sides."
+        },
+        "planck": {
+          "label": "Planck's law",
+          "text": "The measured spectrum, which Planck's 1900 formula fits at every wavelength and temperature. It rises steeply on the short side of the peak, because there the photon energy hc/λ is many times kT, and falls slowly on the long side."
+        },
+        "rayleighJeans": {
+          "label": "Rayleigh–Jeans",
+          "text": "The classical prediction, 2ckT/λ⁴: every cavity mode holds kT. It lies on Planck's curve at long wavelengths and climbs without limit at short ones, leaving the top of the graph. Point at a wavelength to read how many times too high it is there."
+        },
+        "wien": {
+          "label": "Wien (1896)",
+          "text": "Wien's formula, the dashed curve. It sits on Planck's curve from the ultraviolet to just past the peak and then falls below it in the infrared. In 1900 the Berlin measurements at long wavelengths showed exactly this gap."
+        },
+        "visible": {
+          "label": "Visible band",
+          "text": "380–750 nm, shaded in the plot and coloured in the strip under the axis. Ultraviolet and infrared are marked as plain bands. On this logarithmic axis the visible band is narrow: the spectrum of anything warm spreads over many factors of ten in wavelength."
+        },
+        "temperature": {
+          "label": "Temperature T",
+          "text": "From 300 K, about room temperature, to 10 000 K, a hot star, on a logarithmic slider."
+        }
+      },
+      "formulas": {
+        "planck": "Planck's law per unit wavelength, per steradian.",
+        "rayleighJeans": "The Rayleigh–Jeans law: Planck's law when hc/λ ≪ kT.",
+        "wien": "Wien's 1896 law: Planck's law when hc/λ ≫ kT.",
+        "stefan": "The Stefan–Boltzmann law: the power leaving a black surface, from the area under the curve."
+      },
+      "try": {
+        "1": "Start at 5780 K, the Sun. The peak is at 501 nm and σT⁴ is 63.3 MW per square metre. About 44% of it is visible.",
+        "2": "Point at 500 nm. Rayleigh–Jeans is about 29 times too high there; at 10 µm it is only 1.1 times too high.",
+        "3": "Move to 2890 K, half the Sun's temperature. The peak moves out to 1.00 µm, twice as long, and σT⁴ drops to 3.96 MW/m², sixteen times less.",
+        "4": "Go down to 300 K. The peak is at 9.66 µm, the wavelength at which you, a cup of tea or a warm road radiate, and the visible share is zero to every digit shown. Now Wien's curve visibly falls short of Planck's beyond about 30 µm."
+      },
+      "limits": "A perfect black body; real surfaces radiate less, by their emissivity. The curves are computed from the formulas, not measured data. The vertical axis rescales with temperature, so the height of the curve does not compare between temperatures; read σT⁴ instead. The wavelength axis is logarithmic, which keeps the peak where Wien's law puts it but changes how the area under the curve looks."
+    }
+  },
+  "modeEnergy": {
+    "aria": "Two graphs against frequency: the average energy of one cavity mode, flat at kT classically and falling to zero in Planck's theory, and the energy density, a parabola rising without limit classically and a peaked curve in Planck's, with a movable cutoff frequency and a ladder of allowed energies",
+    "temperature": "Temperature T",
+    "cutoff": "Cutoff frequency ν_cut",
+    "topTitle": "average energy per mode ⟨E⟩ (meV)",
+    "equipartition": "classical: kT for every mode",
+    "planck": "Planck: hν/(e^(hν/kT) − 1)",
+    "bottomTitle": "energy density u_ν",
+    "rayleighJeans": "classical",
+    "xAxis": "frequency ν (THz)",
+    "classicalTotal": "classical, ν < ν_cut",
+    "planckTotal": "Planck, ν < ν_cut",
+    "guide": {
+      "items": {
+        "kT": {
+          "label": "kT",
+          "text": "The thermal energy scale, Boltzmann's constant times temperature: 25.9 meV at 300 K, 498 meV at 5780 K. Classical equipartition gives every mode of the cavity exactly this much energy on average."
+        },
+        "classicalTotal": {
+          "label": "Classical, ν < ν_cut",
+          "text": "The classical energy per cubic metre in all modes below the cutoff, the shaded area under the parabola: 8πkTν_cut³/(3c³). Double the cutoff and it grows eightfold. With no cutoff it is infinite: the ultraviolet catastrophe."
+        },
+        "planckTotal": {
+          "label": "Planck, ν < ν_cut",
+          "text": "The same sum with Planck's mean energy, the inner shaded area. As the cutoff moves up it stops growing and approaches aT⁴."
+        },
+        "planckAll": {
+          "label": "aT⁴",
+          "text": "Planck's total over all frequencies, finite: a = 4σ/c = 7.57 × 10⁻¹⁶ J·m⁻³·K⁻⁴. It is the radiation energy stored in each cubic metre of a cavity at temperature T."
+        },
+        "classical": {
+          "label": "Classical curves",
+          "text": "Above, the mean energy per mode, flat at kT. Below, the number of modes per unit frequency, which grows as ν², times kT. Because higher frequencies have ever more modes and each keeps the same energy, the curve keeps rising and leaves the graph."
+        },
+        "planck": {
+          "label": "Planck's curves",
+          "text": "Above, Planck's mean energy hν/(e^(hν/kT) − 1): equal to kT at low frequency, falling exponentially once hν exceeds kT. Below, the same number of modes times this energy. The falling energy wins over the rising number of modes, and the curve peaks at hν = 2.82 kT."
+        },
+        "crossover": {
+          "label": "hν = kT",
+          "text": "The frequency at which one energy element hν equals the thermal energy kT. Well below it the two theories agree; above it Planck's modes are starved of energy. It moves in proportion to the temperature."
+        },
+        "ladder": {
+          "label": "Allowed energies",
+          "text": "Planck's assumption, drawn at the cutoff frequency: an oscillator of frequency ν can hold only 0, hν, 2hν, … When the first rung hν is far above kT, the oscillator almost never gets enough thermal energy to climb it and sits at zero; that is why high-frequency modes hold so little. Planck applied this to the material oscillators in the cavity walls, not to the light itself."
+        },
+        "temperature": {
+          "label": "Temperature T",
+          "text": "From 300 K to 10 000 K. The frequency axis always runs to 10 kT/h, so the shapes stay the same and the numbers on the axes change: the curves are universal functions of hν/kT."
+        },
+        "cutoff": {
+          "label": "Cutoff ν_cut",
+          "text": "An upper limit on the frequencies summed in the two totals, set in multiples of kT/h, with its value in terahertz marked on the graph. Classical physics offers no such limit; the slider shows what happens as you push it up."
+        }
+      },
+      "formulas": {
+        "modes": "The number of standing-wave modes per unit volume between ν and ν + dν, counting both polarisations (Rayleigh 1900, Jeans 1905).",
+        "mean": "Planck's mean energy of an oscillator whose energy comes in steps of hν, and its classical limit.",
+        "total": "The total energy density: finite with Planck's mean energy, infinite with kT."
+      },
+      "try": {
+        "1": "At 5780 K, set the cutoff to 1.0 kT/h. The two totals are 43.3 mJ/m³ and 29.2 mJ/m³: up to hν = kT the theories differ by only a third.",
+        "2": "Move the cutoff to 6.0 kT/h. The classical total is 9.36 J/m³, Planck's 0.726 J/m³, already 86% of aT⁴ = 0.844 J/m³. At 10 kT/h the classical total is 43.3 J/m³ and still rising; Planck's has reached 99% of its limit.",
+        "3": "Point at the rungs while you move the cutoff. At 0.5 kT/h they are half of kT apart, fine steps compared with the thermal energy, and the mode behaves classically. At 10 kT/h even the first rung is off the top of the graph."
+      },
+      "limits": "An ideal cavity in thermal equilibrium, with modes counted for a large box; the result does not depend on its shape or material. The totals are energy per cubic metre inside the cavity, not power leaving a surface (that is c/4 times as much). The ladder is drawn at the cutoff frequency only, to show the spacing; every mode has its own ladder."
+    }
+  },
+  "bohrCorrespondence": {
+    "aria": "Graph of the photon frequency of a Bohr jump divided by the classical orbital frequency, against the quantum number n on a logarithmic axis; the curves for jumps of one, two and three levels fall towards the classical value 1 as n grows",
+    "nAxis": "upper level n (log)",
+    "classical": "classical orbit",
+    "jump": "jump",
+    "orbit": "orbital frequency",
+    "photon": "photon frequency",
+    "ratio": "ν / (Δn · f_orb)",
+    "size": "orbit diameter",
+    "upper": "Upper level n",
+    "step": "Levels jumped",
+    "guide": {
+      "items": {
+        "jump": {
+          "label": "The jump",
+          "text": "The electron falls from level n to level n − Δn and one photon leaves. The large dot marks this jump on the graph."
+        },
+        "orbit": {
+          "label": "Orbital frequency f_orb",
+          "text": "How many times a second the Bohr electron goes round orbit n: 6.58 × 10¹⁵ Hz on n = 1, falling as 1/n³. A classical charge on this orbit would radiate at this frequency and at its whole multiples, the harmonics. The dashed line at 1 is that classical answer."
+        },
+        "photon": {
+          "label": "Photon frequency ν",
+          "text": "The frequency Bohr's rule gives for the jump, ν = (E_upper − E_lower)/h. For Δn = 1 it always lies between the orbital frequencies of the two orbits involved."
+        },
+        "ratio": {
+          "label": "Quantum over classical",
+          "text": "The photon frequency divided by the matching classical harmonic, Δn · f_orb. It is 3 for the jump 2 → 1, 1.17 at n = 10 and 1.0015 at n = 1000: for Δn = 1 the gap shrinks as 3/(2n). The same number holds for every hydrogen-like atom and nuclear mass."
+        },
+        "size": {
+          "label": "Orbit diameter",
+          "text": "Twice the Bohr radius of level n, 2n²a₀. At n = 100 the orbit is about a micrometre across, the size of a bacterium; atoms in such states, Rydberg atoms, are made in laboratories and seen in interstellar gas."
+        },
+        "n": {
+          "label": "Upper level n",
+          "text": "The level the electron starts from, 2 to 1000. The slider moves on a logarithmic scale, like the axis."
+        },
+        "dn": {
+          "label": "Levels jumped Δn",
+          "text": "Jumps of one, two or three levels. Classically they match the first, second and third harmonics of the orbit. All three curves fall to 1; the chosen one is drawn at full strength."
+        }
+      },
+      "formulas": {
+        "orbit": "The Bohr electron's orbital frequency on level n, from v_n = αc/n and r_n = n²a₀.",
+        "photon": "Bohr's frequency condition for the jump n → n − Δn, written with the Rydberg constant.",
+        "limit": "For large n each jump reproduces one classical harmonic: Bohr's correspondence."
+      },
+      "try": {
+        "1": "Set n to 2 with Δn = 1. The photon frequency is three times the orbital frequency: near the nucleus Bohr's atom is nothing like a classical antenna.",
+        "2": "Raise n to 100. The ratio is 1.015: the jump 100 → 99 gives almost exactly the frequency of the orbit it leaves.",
+        "3": "Set n to 110. The photon of the jump 110 → 109 has 5.01 GHz; with the proton's mass included this is the radio line H109α that astronomers observe at 5008.9 MHz.",
+        "4": "Choose Δn = 2 and 3. Their curves also fall to 1: a jump of two levels matches the second harmonic, of three levels the third."
+      },
+      "limits": "Frequencies use R∞ (an infinitely heavy nucleus); the ratio does not depend on that choice. Real atoms have no orbits, and in quantum mechanics the matching at large n comes from wave packets built of many neighbouring levels. The curves are drawn through all n for clarity, but only whole numbers are levels; dots mark them up to n = 30."
+    }
   }
 }

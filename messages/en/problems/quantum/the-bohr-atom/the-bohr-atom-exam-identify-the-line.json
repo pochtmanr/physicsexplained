@@ -1,0 +1,55 @@
+{
+  "statement": "A hydrogen discharge lamp shows a blue-green line at a vacuum wavelength of 486.3 nm. Identify the transition that emits it, then find the radius and speed of the electron's Bohr orbit before the jump. Use R_H = 1.0968 × 10⁷ m⁻¹, a₀ = 0.0529 nm and v₁ = 2.19 × 10⁶ m/s (the speed on the n = 1 orbit).",
+  "steps": {
+    "approach": {
+      "prompt": "Which level does the electron land on?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "n = 1: every hydrogen line ends on the ground state.",
+          "why": "Lines ending on n = 1 form the Lyman series, all in the ultraviolet below 122 nm. A line you can see must end on a higher level."
+        },
+        {
+          "id": "b",
+          "text": "n = 3, because blue-green lies in the middle of the spectrum.",
+          "why": "Lines ending on n = 3 are the Paschen series, all in the infrared beyond 820 nm. The position in the visible band does not count levels."
+        },
+        {
+          "id": "c",
+          "text": "n = 2: the visible hydrogen lines all belong to the Balmer series."
+        },
+        {
+          "id": "d",
+          "text": "It cannot be told from one wavelength; the lower level must be measured separately.",
+          "why": "Each series occupies its own band of wavelengths, and the bands for n = 1, 2 and 3 do not overlap. One wavelength is enough to name the series."
+        }
+      ]
+    },
+    "n_u": {
+      "prompt": "Find the upper level n from 1/λ = R_H (1/2² − 1/n²). Give the value the formula returns.",
+      "hint": "Rearrange: 1/n² = 1/4 − 1/(R_H λ), with λ in metres. The result should be very close to a whole number.",
+      "commonMistakes": [
+        "left λ in nanometres inside R_H λ",
+        "solved for 1/n² and stopped there"
+      ]
+    },
+    "r": {
+      "prompt": "Find the radius of that orbit, in nanometres.",
+      "hint": "Round n to the nearest whole number, then r = n² a₀.",
+      "commonMistakes": [
+        "used r = n a₀ instead of n² a₀",
+        "used the lower level n = 2"
+      ]
+    },
+    "v": {
+      "prompt": "Find the electron's speed on that orbit, in m/s.",
+      "hint": "In the Bohr model vₙ = v₁ / n.",
+      "commonMistakes": [
+        "used v₁/n², which is how the energy scales, not the speed",
+        "multiplied by n: outer orbits are slower, not faster"
+      ]
+    }
+  },
+  "finalAnswerProse": "The line is Hβ, from n = 4 to n = 2. Before the jump the orbit radius is 16a₀ ≈ 0.846 nm and the speed v₁/4 ≈ 5.48 × 10⁵ m/s.",
+  "walkthrough": "Hydrogen's lines come in series labelled by the level they end on: Lyman (n = 1) in the ultraviolet, Balmer (n = 2) in the visible and near ultraviolet, Paschen (n = 3) in the infrared. A visible line is a Balmer line.\n\nWith n_lower = 2, the Rydberg formula gives 1/n² = 1/4 − 1/(R_H λ). Here R_H λ = 1.0968 × 10⁷ × 486.3 × 10⁻⁹ = 5.334, so 1/n² = 0.25 − 0.1875 = 0.0625 and n = 4.00. The line is n = 4 → 2, Hβ.\n\nIn the Bohr model the orbit radius grows as n²: r₄ = 16 × 0.0529 nm ≈ 0.846 nm. The speed falls as 1/n: v₄ = 2.19 × 10⁶ / 4 ≈ 5.48 × 10⁵ m/s, under 0.2 % of the speed of light.\n\nThe radius and speed are the model's, not hydrogen's: in quantum mechanics the electron has no orbit. What survives is the energy, and with it the wavelength, which is why the identification in the first two steps is exactly right."
+}

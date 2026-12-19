@@ -1,0 +1,68 @@
+{
+  "statement": "An X-ray photon of energy 50.0 keV scatters off a free electron at rest and leaves at 120° to its original direction. Find the incident wavelength, the Compton shift, the energy of the scattered photon, the kinetic energy of the electron, and the angle at which the electron recoils, measured from the incident direction. Use hc = 1239.84 eV·nm, λ_C = 2.426 pm and m_e c² = 511.0 keV.",
+  "steps": {
+    "approach": {
+      "prompt": "What is the most direct route from the given energy to the scattered photon's energy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Shift the energy by a fixed amount, E′ = E − hc/λ_C·(1 − cos θ).",
+          "why": "It is the wavelength that shifts by a fixed amount, not the energy. hc/λ_C is 511 keV, which would give a negative energy here."
+        },
+        {
+          "id": "b",
+          "text": "Convert E to a wavelength, add the Compton shift, and convert back: E′ = hc/(λ + Δλ)."
+        },
+        {
+          "id": "c",
+          "text": "Scale the energy by cos θ, because only the part of the momentum along the beam survives.",
+          "why": "Momentum is shared between the photon and the electron as vectors; the photon does not simply lose its sideways part. Energy and momentum conservation together give the Compton formula."
+        },
+        {
+          "id": "d",
+          "text": "The photon keeps its energy; only its direction changes.",
+          "why": "That is the classical Thomson result, which Compton's measurement disproved. The electron recoils and carries energy away."
+        }
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the incident wavelength λ, in pm.",
+      "hint": "λ = hc/E. With hc in eV·nm and E in keV, eV·nm/keV = pm.",
+      "commonMistakes": [
+        "left E in keV but treated the result as nm"
+      ]
+    },
+    "dlambda": {
+      "prompt": "Find the Compton shift Δλ, in pm.",
+      "hint": "cos 120° = −0.5, so 1 − cos θ = 1.5.",
+      "commonMistakes": [
+        "took cos 120° as +0.5",
+        "used sin instead of cos"
+      ]
+    },
+    "E_prime": {
+      "prompt": "Find the energy E′ of the scattered photon, in keV.",
+      "hint": "E′ = hc/λ′ with λ′ = λ + Δλ.",
+      "commonMistakes": [
+        "used λ instead of λ′"
+      ]
+    },
+    "K": {
+      "prompt": "Find the kinetic energy K of the recoil electron, in keV.",
+      "hint": "K = E − E′.",
+      "commonMistakes": [
+        "rounded E′ to two figures before subtracting"
+      ]
+    },
+    "phi": {
+      "prompt": "Find the electron's recoil angle φ, in degrees from the incident direction, on the far side of the beam from the photon.",
+      "hint": "cot φ = (1 + E/m_e c²)·tan(θ/2). With θ = 120°, tan 60° = √3.",
+      "commonMistakes": [
+        "used tan θ instead of tan(θ/2)",
+        "gave the angle between the electron and the scattered photon"
+      ]
+    }
+  },
+  "finalAnswerProse": "The 24.8 pm photon is shifted by 3.64 pm and leaves with 43.6 keV; the electron recoils with about 6.40 keV at 27.7° from the incident direction.",
+  "walkthrough": "Incident wavelength: λ = hc/E = 1239.84 eV·nm / 50.0 keV = 24.80 pm.\n\nShift: Δλ = λ_C(1 − cos 120°) = 2.426 × 1.5 = 3.639 pm, so λ′ = 28.44 pm.\n\nScattered photon: E′ = hc/λ′ = 1239.84 / 28.436 ≈ 43.60 keV.\n\nElectron: by energy conservation, K = 50.0 − 43.60 ≈ 6.40 keV.\n\nRecoil angle: momentum conservation along and across the beam gives cot φ = (1 + E/m_e c²) tan(θ/2) = (1 + 50.0/511.0) × tan 60° = 1.0978 × 1.732 ≈ 1.902, so φ ≈ 27.7°.\n\nCheck the limits: a photon barely deflected (θ → 0) sends the electron off almost at right angles (φ → 90°); a photon sent straight back (θ = 180°) sends it straight ahead (φ = 0)."
+}

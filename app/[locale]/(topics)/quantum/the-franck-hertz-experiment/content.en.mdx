@@ -1,0 +1,134 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { FranckHertzTubeScene } from "@/components/physics/the-franck-hertz-experiment/franck-hertz-tube-scene";
+import { FranckHertzCurveScene } from "@/components/physics/the-franck-hertz-experiment/franck-hertz-curve-scene";
+import { MercuryLevelsScene } from "@/components/physics/the-franck-hertz-experiment/mercury-levels-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "James Franck", href: "/physicists/james-franck" },
+  { type: "physicist", label: "Gustav Hertz", href: "/physicists/gustav-hertz" },
+  { type: "physicist", label: "Niels Bohr", href: "/physicists/niels-bohr" },
+  { type: "physicist", label: "Heinrich Hertz", href: "/physicists/heinrich-hertz" },
+  { type: "term", label: "Energy level", href: "/dictionary/energy-level" },
+  { type: "term", label: "Stationary state", href: "/dictionary/stationary-state" },
+  { type: "term", label: "Excited state", href: "/dictionary/excited-state" },
+  { type: "term", label: "Inelastic collision", href: "/dictionary/inelastic-collision" },
+  { type: "term", label: "Ionization energy", href: "/dictionary/ionization-energy" },
+  { type: "term", label: "Mean free path", href: "/dictionary/mean-free-path" },
+  { type: "term", label: "Electronvolt", href: "/dictionary/electron-volt" },
+]}>
+
+
+<TopicHeader
+  eyebrow="FIG.05 · THE BIRTH OF QUANTUM"
+  title="THE FRANCK–HERTZ EXPERIMENT"
+  subtitle="Electrons in mercury vapour lose energy in one fixed lump: 4.9 electronvolts."
+/>
+
+<Section index={1} title="Berlin, April 1914">
+
+On 24 April 1914, at a session of the German Physical Society in Berlin, two young physicists from the university presented a paper with a long, careful title: "On collisions between electrons and the molecules of mercury vapour, and its ionisation voltage" (*Verh. Dtsch. Phys. Ges.* 16, 457). <PhysicistLink slug="james-franck">James Franck</PhysicistLink> was 31; <PhysicistLink slug="gustav-hertz">Gustav Hertz</PhysicistLink>, a nephew of <PhysicistLink slug="heinrich-hertz">Heinrich Hertz</PhysicistLink>, was 26. Since 1911 they had been firing slow electrons into gases to learn how much energy it takes to tear an electron off an atom.
+
+Their result was strange. An electron moving through mercury vapour bounced off the atoms without losing any energy worth measuring, until it had 4.9 <Term slug="electron-volt">electronvolts</Term>. Then it lost almost exactly 4.9 eV in a single collision, and kept losing it in lumps of 4.9 eV, never less. A mercury atom, it seemed, could take energy from an electron only in one fixed amount.
+
+The year before, <PhysicistLink slug="niels-bohr">Niels Bohr</PhysicistLink> had published a model of the atom in which electrons may occupy only certain <Term slug="stationary-state">stationary states</Term>, each with its own energy. His evidence was the hydrogen spectrum: the wavelengths an atom emits. Franck and Hertz had found something else, with no light involved at all. It would take them several years to accept that it was the same thing.
+
+</Section>
+
+<Section index={2} title="The apparatus">
+
+The idea is simple enough to build on a bench. A glass tube holds a drop of mercury, warmed until the tube is filled with its vapour. A heated wire, the cathode, boils off electrons. A voltage U between the cathode and a wire mesh, the grid, accelerates them across the vapour. Beyond the grid a collecting electrode sits at a slightly lower potential than the grid, held there by a small retarding voltage U_r of a volt or two. A sensitive meter measures the current of electrons that reach it.
+
+An electron that reaches the grid with more kinetic energy than e·U_r gets over that last small hill and counts. One that arrives with less is turned back to the grid and does not. The experiment is a sweep: raise U from zero and record the collector current at every step.
+
+<SceneCard caption="FIG.05a — electrons crossing mercury vapour in a Franck–Hertz tube. Electrons from the cathode gain energy in the field until they have 4.89 eV, then give it to an atom in one collision and start again; the bands are where this happens." className="w-full">
+  <FranckHertzTubeScene />
+</SceneCard>
+
+Between collisions an electron's energy grows in proportion to the distance it has run, so it first has 4.89 eV some way into the gap. Below that energy every collision is <Term slug="elastic-collision">elastic</Term>: a mercury atom is about 370 000 times heavier than an electron, and each bounce takes only a few millionths of the electron's energy. Once it has the energy, its next collision is <Term slug="inelastic-collision">inelastic</Term>, and it starts again from almost nothing. Raise the voltage and the collision bands slide towards the cathode; at twice 4.9 V a second band appears, at three times a third.
+
+</Section>
+
+<Section index={3} title="A drop every 4.9 volts">
+
+As U rises from zero the current first grows, as it would in any vacuum tube. Then, once the electrons can reach 4.9 eV just before the grid, it falls sharply: the electrons now collide just before the grid and arrive with too little energy to beat the retarding voltage. Raise U further and the collision moves back towards the cathode, the electrons have room to gain energy again after it, and the current recovers, until they can afford a second collision. The curve is a row of peaks and dips, one dip for every extra 4.9 V.
+
+<EquationBlock id="EQ.01">$$U_n = U_c + \frac{n\,E_a}{e}, \qquad \Delta U = \frac{E_a}{e}$$</EquationBlock>
+
+The n-th dip comes when the electrons can just pay for n collisions of energy E_a each. U_c is the contact potential between cathode and grid: the two are different metals, and the applied voltage must first make up the difference between their work functions before the electrons gain anything. It moves every dip by the same amount and cancels in the spacing, which is why the spacing, not the position, measures the atom.
+
+<SceneCard caption="FIG.05b — collector current against accelerating voltage. A computed Franck–Hertz curve for mercury; the marks above it measure the gaps between dips, which sit close to the 4.89 eV of mercury's 6³P₁ level." className="w-full">
+  <FranckHertzCurveScene />
+</SceneCard>
+
+Read the gaps: about 5 V each, close to the 4.89 eV of mercury's first radiating level. Set the contact potential to zero and every dip slides down by the same amount, with the gaps unchanged. Franck and Hertz's own curve, measured point by point, gave a spacing of 4.9 V.
+
+</Section>
+
+<Section index={4} title="The line at 253.7 nanometres">
+
+If a mercury atom really takes 4.9 eV from an electron, it must do something with it. In a second paper, presented in May 1914 (*Verh. Dtsch. Phys. Ges.* 16, 512), Franck and Hertz looked at the light from their tube. With electrons below 4.9 eV the vapour gave out nothing. Above it, a single <Term slug="spectral-line">spectral line</Term> appeared, mercury's strong ultraviolet line near 253.7 nm, and no other line of the mercury spectrum.
+
+That is exactly what <PhysicistLink slug="albert-einstein">Einstein</PhysicistLink>'s light quanta predict. An atom that has absorbed 4.9 eV can give the energy back as one <Term slug="photon">photon</Term>, whose wavelength follows from E = hc/λ.
+
+<EquationBlock id="EQ.02">$$\lambda = \frac{hc}{E} = \frac{1239.84\ \text{eV nm}}{4.8865\ \text{eV}} = 253.73\ \text{nm}$$</EquationBlock>
+
+With the modern level energy the formula gives 253.73 nm in vacuum, 253.65 nm in air, which is the measured line. Franck and Hertz ran the argument the other way: from their 4.9 V and the known wavelength they computed Planck's constant, and found a value close to Planck's own. The line is ultraviolet, invisible to the eye and stopped by ordinary glass; they needed quartz optics to see it.
+
+</Section>
+
+<Section index={5} title="Ionisation, or a stationary state?">
+
+The 1914 title says what Franck and Hertz thought they had measured: the ionisation voltage of mercury, the energy needed to remove an electron completely. In their reading 4.9 eV was the price of ionisation, and the ultraviolet line a by-product of it. They did not connect their result with Bohr's model, which many physicists in Germany then regarded as an ingenious but arbitrary construction.
+
+Bohr read the data differently. In a paper of 1915 (*Phil. Mag.* 30, 394) he suggested that 4.9 eV was not enough to free the electron, and estimated the true ionisation voltage at about 10.5 V. The 4.9 eV lifted the atom from its <Term slug="ground-state">ground state</Term> to its first <Term slug="excited-state">excited state</Term>, and the 253.7 nm line was the atom falling back. In 1917 Bergen Davis and Frederick Goucher, in New York, settled it experimentally (*Phys. Rev.* 10, 101): they separated the current of ions from the light the atoms emitted, and found that 4.9 V produced light but no ions; true ionisation began only at about twice that voltage. The modern value of mercury's <Term slug="ionization-energy">ionisation energy</Term> is 10.44 eV.
+
+<SceneCard caption="FIG.05c — the lowest energy levels of mercury. Drawn to scale from the NIST tables, with the two ultraviolet lines to the ground state; an electron can excite any level below its own energy." className="w-full">
+  <MercuryLevelsScene />
+</SceneCard>
+
+The diagram shows what Franck and Hertz were probing. Mercury has three <Term slug="energy-level">energy levels</Term> close together just below 5 eV, called 6³P₀, 6³P₁ and 6³P₂. Only the middle one, at 4.886 eV, can fall back to the ground state by emitting a photon, and its line is one of the strongest in mercury's spectrum. The other two are metastable: one photon cannot carry them down, so an atom stays excited until it collides. Ionisation, at 10.44 eV, is more than twice as high. Switch on hydrogen to compare: its first excitation needs 10.20 eV.
+
+Within a few years Franck and Hertz had accepted Bohr's reading. The Nobel Prize in Physics for 1925, awarded in 1926, went to both of them "for their discovery of the laws governing the impact of an electron upon an atom".
+
+</Section>
+
+<Section index={6} title="The fine print">
+
+The textbook story says the dips are 4.9 V apart. A real curve is more interesting, and each of its oddities is physics, not error.
+
+The first dip sits above 4.9 V, often near 7 V, because of the contact potential, and a little more because the retarding voltage keeps the current low until electrons that collided close to the grid have regained some energy. Neither shifts the spacing.
+
+The spacing is not quite constant. An electron that reaches the excitation energy does not collide at once: it travels on for about one <Term slug="mean-free-path">mean free path</Term> λ first, gaining extra energy from the field. In 2006 Gerald Rapior, Klaus Sengstock and Valery Baev measured many dips with care and showed that the spacings grow in a straight line with the order of the dip (*Am. J. Phys.* 74, 423).
+
+<EquationBlock id="EQ.03">$$\Delta U(n) = \left[1 + \frac{\lambda}{L}\,(2n-1)\right]\frac{E_a}{e}$$</EquationBlock>
+
+Here L is the gap between cathode and grid and n numbers the later of two dips. In their tube at 170 °C the spacing grew from 4.78 V between the 4th and 5th dips to 5.03 V between the 11th and 12th, which fits λ/L ≈ 0.003 to 0.004, a mean free path of a few tens of micrometres in their 7 mm gap. Extrapolated back to n = ½, their spacings at nine tube temperatures gave 4.65 ± 0.03 eV: the metastable 6³P₀ level at 4.67 eV, not 6³P₁. So there are two readings. The textbook one ties the 4.9 V spacing to 6³P₁, the level whose 253.7 nm line the tube emits; Rapior and colleagues tie the threshold to 6³P₀ and the extra volts to the mean free path. The electrons excite all three nearby levels, and the dips alone cannot settle how much each contributes. The ultraviolet line proves only that 6³P₁ is among them.
+
+<Callout variant="note">
+The same experiment works with neon at about 19 V per dip, and it can be watched with the naked eye. Neon atoms excited near 18.7 eV fall first to levels near 16.7 eV, giving off visible orange-red light, and then to the ground state by ultraviolet. Glowing layers form between cathode and grid, one more for each extra 19 V, and they move towards the cathode as the voltage rises, exactly like the collision bands in FIG.05a.
+</Callout>
+
+</Section>
+
+<Section index={7} title="What it proved">
+
+Bohr's evidence for stationary states was the spectrum of hydrogen: light coming out of atoms. Franck and Hertz showed the same discreteness from the other direction, with matter going in. An atom takes energy from a colliding electron only in the amounts its levels allow, so the levels are a property of the atom itself, not of light and not of the way it is measured. Absorption by collision, not only by photons, obeys the same ladder of energies.
+
+That was why the experiment mattered more than its numbers. Spectroscopy needs a theory to turn wavelengths into energies; a voltmeter reads energy directly, in electronvolts. Two independent methods gave 4.9 eV for the same mercury level, one with light and one with electrons, and the agreement tied Bohr's energy levels to something any laboratory could measure. The experiment is still a standard in teaching laboratories, for that reason.
+
+Franck's later life was shaped by conscience as much as by physics. In April 1933, as a professor in Göttingen and a decorated veteran of the First World War, he was exempt from the new laws against Jewish civil servants; he resigned in public protest anyway, and left Germany. In June 1945, at the University of Chicago's Metallurgical Laboratory, he chaired the committee whose Franck Report urged the US government not to use the atomic bomb on Japanese cities without first demonstrating it and giving warning. The advice was not taken.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+By the end of the 1910s physics had a set of rules that worked and no reason for them. Light comes in photons of energy hν and momentum h/λ; atoms hold their electrons only in certain states, with energies that electrons and photons alike can measure. Why those states, and why does an electron in one of them not radiate? In 1924 a French doctoral student proposed an answer that turned the photon's story inside out: if waves can behave like particles, particles might behave like waves. Next, opening the second module: [de Broglie's matter waves](/quantum/de-broglie-matter-waves).
+
+</Section>
+
+</TopicPageLayout>

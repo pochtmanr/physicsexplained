@@ -88,6 +88,7 @@ Two themes, same semantic tokens. Never hardcode hex in product code — always 
 - **Cyan is the voice** — reserve for what matters: links, active states, line work in scenes, orbital paths.
 - **White on accent** — text and icons on an accent-filled button or chip are always white, in both themes. Fill with `--color-accent-fill` (not `--color-cyan`, which is too light in the dark theme) and set text to `--color-on-accent`; `buttonVariants({ variant: "primary" })` does both.
 - **Magenta is rare** — only for quantum, relativity, or high-energy moments. Never a default accent.
+- **Quantum branch (§ 05)** — in web figures, magenta marks what is quantised: photons, discrete energy levels, the jumps between them. Data curves keep the scene tokens. Wavefunction phase uses the full hue wheel (hue = arg ψ), documented in each figure's guide. On iOS the branch tile is indigo/violet, not magenta, because magenta there means caution or coming-soon. Rules: `docs/quantum/charter.md`.
 - **Amber is singular** — used sparingly, typically once per screen, e.g. a single underline or star.
 - **60 / 30 / 10** — 60% background, 30% foreground ivory, 10% cyan (with magenta/amber as trace accents).
 - **Accessibility** — body text on bg-0 must hit **AA (4.5:1)**. Never use fg-2 for paragraph text.

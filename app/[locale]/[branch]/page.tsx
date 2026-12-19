@@ -112,7 +112,7 @@ export default async function BranchPage({
     .map((mod) => ({
       mod,
       topics: branch.topics.filter(
-        (t) => t.module === mod.slug && t.status !== "coming-soon",
+        (t) => t.module === mod.slug,
       ),
     }))
     .filter(({ topics }) => topics.length > 0);

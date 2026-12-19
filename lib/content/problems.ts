@@ -1,4 +1,5 @@
 import type { Problem } from "./types";
+import { QUANTUM_PROBLEMS } from "./quantum";
 
 /**
  * Structural metadata for every problem on the site.
@@ -2255,6 +2256,7 @@ export const PROBLEMS: readonly Problem[] = [
     finalAnswerStepId: "v_r",
     solverPath: "lib/problems/classical-mechanics/noethers-theorem/noethers-theorem-challenge-cyclic-coordinate-in-a-central-spring.ts",
   },
+  ...QUANTUM_PROBLEMS,
 ];
 
 export function getProblem(id: string): Problem | undefined {

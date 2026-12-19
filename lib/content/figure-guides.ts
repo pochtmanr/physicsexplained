@@ -11,6 +11,8 @@
  * `guide.items`, `guide.formulas` and `guide.try` strings in every locale.
  */
 
+import { QUANTUM_GUIDES } from "./quantum";
+
 export interface FigureGuideItem {
   /** Key of the `label` / `text` pair under `<scene>.guide.items`. */
   key: string;
@@ -3119,6 +3121,7 @@ const FIGURE_GUIDES: Readonly<Record<string, FigureGuide>> = {
     equations: [],
     problems: [],
   },
+  ...QUANTUM_GUIDES,
 };
 
 /** The guide for a scene, by its component name; undefined if it has none. */

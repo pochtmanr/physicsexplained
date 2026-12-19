@@ -1,0 +1,7 @@
+{
+  "name": "Planck's Radiation Law",
+  "whatItSolves": "Gives the spectrum of thermal radiation from a black body: how much power it radiates at each wavelength, per unit area, per steradian, for a given temperature. Every other black-body law (Wien's displacement law, the Stefan–Boltzmann law, the Rayleigh–Jeans and Wien limits) follows from it.",
+  "whenToUse": "Anything in thermal equilibrium with its own radiation: the inside of a furnace, a lamp filament, the surface of a star, the cosmic microwave background. Use it whenever you need the spectrum itself, or the share of the power in a band, rather than just the peak or the total.",
+  "whenNotTo": "Light that is not thermal: lasers, fluorescent tubes, LEDs, spectral lines from a gas. Real surfaces radiate less than a black body by their emissivity, which can depend on wavelength. Thin or transparent bodies, such as a flame, are not black bodies at all.",
+  "commonMistakes": "Mixing the per-wavelength form B_λ with the per-frequency form B_ν: they peak at different places, and B_λ ≠ B_ν. Leaving λ in nanometres inside the exponent. Forgetting the −1 in the denominator, which turns Planck's law into Wien's approximation. Forgetting the factor π when converting radiance into the power leaving a surface."
+}

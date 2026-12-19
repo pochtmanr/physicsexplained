@@ -1,0 +1,47 @@
+{
+  "statement": "Mo Kα X-rays of wavelength 71.1 pm scatter off graphite and are observed at 60° from the incident direction. Find the Compton shift and the wavelength of the shifted line. Use λ_C = 2.426 pm.",
+  "steps": {
+    "approach": {
+      "prompt": "What decides the size of the shift?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The incident wavelength: the shift is a fixed fraction of λ.",
+          "why": "The formula Δλ = λ_C(1 − cos θ) contains no λ. The shift is the same in picometres for any incident wavelength; only the fraction Δλ/λ changes."
+        },
+        {
+          "id": "b",
+          "text": "The intensity of the beam: a brighter beam pushes the electrons harder.",
+          "why": "That is the classical radiation-pressure picture, which predicts a smeared shift that grows with intensity. The measured line sits at a fixed place, whatever the intensity."
+        },
+        {
+          "id": "c",
+          "text": "The angle, through sin θ, so the shift is largest at 90°.",
+          "why": "The factor is 1 − cos θ, which keeps growing past 90° and is largest, 2, at 180°, when the photon comes straight back."
+        },
+        {
+          "id": "d",
+          "text": "Only the scattering angle: Δλ = λ_C(1 − cos θ)."
+        }
+      ]
+    },
+    "dlambda": {
+      "prompt": "Find the shift Δλ, in pm.",
+      "hint": "cos 60° = 0.5, so 1 − cos θ = 0.5.",
+      "commonMistakes": [
+        "used 1 + cos θ",
+        "had the calculator in radians when taking cos 60"
+      ]
+    },
+    "lambda_prime": {
+      "prompt": "Find the wavelength λ′ of the shifted line, in pm.",
+      "hint": "The scattered photon has lost energy, so its wavelength is longer: λ′ = λ + Δλ.",
+      "commonMistakes": [
+        "subtracted the shift, giving a shorter wavelength",
+        "multiplied λ by the shift instead of adding"
+      ]
+    }
+  },
+  "finalAnswerProse": "The shift at 60° is 1.21 pm, so the shifted line sits at about 72.3 pm.",
+  "walkthrough": "The Compton formula is Δλ = λ_C(1 − cos θ). At θ = 60°, cos θ = 0.5, so Δλ = 2.426 × 0.5 ≈ 1.213 pm.\n\nThe shifted line is at λ′ = λ + Δλ = 71.1 + 1.213 ≈ 72.31 pm.\n\nThe shift is 1.7 % of the wavelength. The same 1.213 pm on visible light at 500 nm would be about two parts in a million, which is why the effect was discovered with X-rays."
+}

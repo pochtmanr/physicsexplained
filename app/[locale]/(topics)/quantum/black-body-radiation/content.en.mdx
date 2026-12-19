@@ -1,0 +1,162 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { GlowColorScene } from "@/components/physics/black-body-radiation/glow-color-scene";
+import { PlanckSpectrumScene } from "@/components/physics/black-body-radiation/planck-spectrum-scene";
+import { ModeEnergyScene } from "@/components/physics/black-body-radiation/mode-energy-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Max Planck", href: "/physicists/max-planck" },
+  { type: "physicist", label: "Gustav Kirchhoff", href: "/physicists/gustav-kirchhoff" },
+  { type: "physicist", label: "Wilhelm Wien", href: "/physicists/wilhelm-wien" },
+  { type: "physicist", label: "Otto Lummer", href: "/physicists/otto-lummer" },
+  { type: "physicist", label: "Lord Rayleigh", href: "/physicists/john-william-strutt-rayleigh" },
+  { type: "physicist", label: "James Jeans", href: "/physicists/james-jeans" },
+  { type: "term", label: "Black body", href: "/dictionary/black-body" },
+  { type: "term", label: "Planck's radiation law", href: "/dictionary/planck-radiation-law" },
+  { type: "term", label: "Planck constant", href: "/dictionary/planck-constant" },
+  { type: "term", label: "Wien's displacement law", href: "/dictionary/wien-displacement-law" },
+  { type: "term", label: "Rayleigh–Jeans law", href: "/dictionary/rayleigh-jeans-law" },
+  { type: "term", label: "Ultraviolet catastrophe", href: "/dictionary/ultraviolet-catastrophe" },
+]}>
+
+<TopicHeader
+  eyebrow="FIG.01 · THE BIRTH OF QUANTUM"
+  title="BLACK-BODY RADIATION"
+  subtitle="A glowing oven, an infinite prediction, and Planck's act of desperation."
+/>
+
+<Section index={1} title="A glow that depends only on temperature">
+
+On Sunday 7 October 1900, the experimental physicist Heinrich Rubens and his wife called on <PhysicistLink slug="max-planck">Max Planck</PhysicistLink> at his home in Berlin. Rubens brought news. With Ferdinand Kurlbaum he had measured the heat radiation of a hot cavity at wavelengths around 51 micrometres, far out in the infrared, and the numbers did not follow the formula everyone used. At long wavelengths the radiation simply grew in proportion to the temperature. That evening Planck guessed a new formula, wrote it on a postcard and sent it to Rubens. Within weeks it had become the first equation of quantum physics, and its author, a careful thermodynamicist of forty-two, spent the next decade trying to take the strange part back.
+
+The problem Rubens and Planck were working on was forty years old. Every potter knew that the inside of a kiln glows the same colour whatever is in it: Thomas Wedgwood, son of the potter Josiah Wedgwood, reported in 1792 that all bodies he heated began to glow red at the same temperature, and in 1847 John William Draper put that threshold near 525 °C, about 800 K. Clay, iron and porcelain at one temperature give off one light.
+
+<PhysicistLink slug="gustav-kirchhoff">Gustav Kirchhoff</PhysicistLink> turned the observation into a law. Working in Heidelberg in 1859, just after he and Robert Bunsen had discovered that every element has its own spectral lines, he proved from thermodynamics alone that a body's power to emit light at a given wavelength, divided by its power to absorb it, is the same for every body at the same temperature. The ratio is a single universal function of wavelength and temperature. A body that absorbs everything that falls on it, which Kirchhoff in 1860 called *perfectly black*, emits that universal function directly. This is a <Term slug="black-body">black body</Term>, and its spectrum depends on nothing but its temperature. Kirchhoff could prove the function existed. He had no idea what it was, and he set finding it as a central task for physics.
+
+<SceneCard caption="FIG.01a — the colour of a glowing body at one temperature. The ball shows the colour a black body has at the chosen temperature, at fixed brightness, computed from its spectrum and the eye's colour response. The inset shows the visible slice of that spectrum, and the bar below shows every temperature at once." className="w-full">
+  <GlowColorScene />
+</SceneCard>
+
+Slide the temperature up from 500 K. Nothing shows until about 800 K, the Draper point, although the body is radiating all along: almost all of its light is infrared. A candle's glowing soot at 1900 K and a filament at 2800 K look warm; the Sun's surface at 5772 K is close to neutral; stars hotter than about 8000 K look bluish. The peak moves through the visible band while the colour hardly changes, because what the eye sees is the slope of the spectrum across a narrow band, not where the maximum lies.
+
+</Section>
+
+<Section index={2} title="A hole in an oven">
+
+A perfect absorber sounds like an idealisation, and no surface is one. Soot absorbs about 95% of visible light; polished silver absorbs a few per cent. In 1895 <PhysicistLink slug="wilhelm-wien">Wilhelm Wien</PhysicistLink> and <PhysicistLink slug="otto-lummer">Otto Lummer</PhysicistLink> pointed out how to make one anyway: drill a small hole in the wall of a closed oven. Light that enters the hole bounces around inside, losing a little at every reflection, and essentially never comes back out. The hole is black. Heat the oven, and the light that leaks out of the hole is the radiation in equilibrium with the walls: Kirchhoff's universal spectrum, whatever the walls are made of. Physicists still call black-body radiation *cavity radiation*.
+
+The place to measure it was the Physikalisch-Technische Reichsanstalt in Charlottenburg, the imperial standards laboratory founded in 1887. Its motives were practical. The German electrical industry needed to rate lamps and to read the temperature of furnaces from their glow, and both needed the true spectrum of a hot body. Lummer and Ernst Pringsheim built electrically heated cavities that held their temperature to a degree, and measured them with bolometers, thin blackened strips whose electrical resistance changes as radiation warms them. By early 1900 they had followed the spectrum out to 18 micrometres, for cavities from well below room temperature to well over 1000 K.
+
+One fact about the total was already known. In 1879 Josef Stefan had noticed in old measurements that the power radiated by a hot body grows as the fourth power of its absolute temperature, and in 1884 <PhysicistLink slug="ludwig-boltzmann">Ludwig Boltzmann</PhysicistLink> derived the same law from thermodynamics and the pressure of light. Every square metre of a black surface radiates
+
+<EquationBlock id="EQ.01">
+  <span className="font-mono text-lg">M = σ T⁴,   σ = 5.670 × 10⁻⁸ W·m⁻²·K⁻⁴</span>
+</EquationBlock>
+
+Double the absolute temperature and the radiated power rises sixteenfold. A square metre of the Sun's surface radiates about 63 megawatts; a square metre of your skin, about half a kilowatt, most of which you get back from the walls around you.
+
+</Section>
+
+<Section index={3} title="Wien's law, and where it broke">
+
+Thermodynamics gave one more rule. In 1893 Wien showed that if you know the spectrum at one temperature, you know it at all of them: heating the cavity shifts every feature to shorter wavelengths in proportion to 1/T. In particular, the wavelength where the spectrum is brightest obeys <Term slug="wien-displacement-law">Wien's displacement law</Term>,
+
+<EquationBlock id="EQ.02">
+  <span className="font-mono text-lg">λ_max · T = b = 2.898 × 10⁻³ m·K</span>
+</EquationBlock>
+
+which puts the peak near 10 micrometres for anything at room temperature, at 1 micrometre for a lamp filament and at 500 nanometres for the Sun. What thermodynamics could not give was the shape of the curve. In 1896 Wien proposed one, B_λ ∝ λ⁻⁵ e^(−const/λT), modelled on Maxwell's distribution of molecular speeds. It fitted the early data well, and in 1899 Planck believed he had derived it from first principles, from the entropy of the electrical oscillators he imagined in the cavity walls.
+
+Then the measurements moved into the infrared, and the formula began to fail. In 1899 and 1900 Lummer and Pringsheim found the measured radiation persistently above Wien's prediction at their longest wavelengths. Rubens and Kurlbaum went further, to 51 micrometres, using crystals that reflect only a narrow band of the far infrared, and found the gap growing: there the radiation was simply proportional to T, where Wien's formula flattens out. That was the news Rubens brought to Planck's house.
+
+<SceneCard caption="FIG.01b — the spectrum against two classical formulas. Planck's law, the Rayleigh–Jeans law and Wien's 1896 law for one temperature, on a logarithmic wavelength axis. The dot marks the peak, and the coloured strip marks the visible band." className="w-full">
+  <PlanckSpectrumScene />
+</SceneCard>
+
+Start at the Sun's temperature and compare the three curves. Wien's law hugs Planck's from the ultraviolet up to just past the peak, then falls short in the infrared: that is the gap the Berlin experimenters measured. The Rayleigh–Jeans law, which the next section derives, does the opposite. It lies on Planck's curve at long wavelengths and climbs off the top of the graph at short ones; point at 500 nanometres to see that it is already 29 times too high there.
+
+Lower the temperature and the peak moves out by exactly the ratio Wien's displacement law says, while σT⁴ falls with the fourth power. At 300 K the peak is at 9.7 micrometres, the wavelength at which people, roads and teacups radiate, and the share of the power in the visible band is zero to every digit shown.
+
+</Section>
+
+<Section index={4} title="Counting the modes">
+
+In June 1900 <PhysicistLink slug="john-william-strutt-rayleigh">Lord Rayleigh</PhysicistLink> in England approached the problem from the classical side. Treat the radiation in a cavity as a collection of <Term slug="standing-wave">standing waves</Term>, like the vibrations of a drumskin but in three dimensions. Count how many independent patterns, or modes, fit in the box with frequencies between ν and ν + dν: the number grows as ν², because short waves can be arranged in many more ways than long ones. Then give each mode its fair share of energy. The <Term slug="equipartition-theorem">equipartition theorem</Term> of classical statistical mechanics says that in thermal equilibrium every mode of vibration holds, on average, the same energy kT, where k is <Term slug="boltzmann-constant">Boltzmann's constant</Term>.
+
+Multiply the two, and the spectrum follows. Rayleigh's counting had an error of a factor of eight, which <PhysicistLink slug="james-jeans">James Jeans</PhysicistLink> corrected in 1905, and the result is the <Term slug="rayleigh-jeans-law">Rayleigh–Jeans law</Term>:
+
+<EquationBlock id="EQ.03">
+  <span className="font-mono text-lg">B_λ = 2ckT / λ⁴</span>
+</EquationBlock>
+
+At long wavelengths it is exactly right; it is the law Rubens and Kurlbaum found at 51 micrometres. At short wavelengths it is a disaster. As λ shrinks, the number of modes grows without limit, every one of them holds kT, and the total energy in the cavity, the integral over all wavelengths, is infinite. Any cavity at any temperature should pour out unlimited ultraviolet light, and any warm body should lose all its energy into ever shorter waves. Rayleigh saw the problem and patched it in 1900 by multiplying by an exponential factor that had no classical justification.
+
+<Callout variant="note">
+The failure has a famous name, the <Term slug="ultraviolet-catastrophe">ultraviolet catastrophe</Term>, but the name came later. Paul Ehrenfest coined it in 1911, eleven years after Planck's formula, when he showed that any theory with equipartition must fail this way. Planck in 1900 did not use equipartition and was not trying to escape a catastrophe; he was trying to fit the Berlin data with an argument about entropy. The catastrophe is the clearest way to see why the classical picture must break, and it is how the story is usually taught, but it is a reconstruction, not the historical route.
+</Callout>
+
+</Section>
+
+<Section index={5} title="Planck's formula">
+
+Planck's own route ran through entropy. He had derived Wien's law by choosing a particular expression for the entropy of an oscillator. Once Rubens told him that the radiation grows as T at long wavelengths, he could see that a different expression gave that limit, and on the evening of 7 October he combined the two in the simplest way that joined them. He presented the result to the German Physical Society on 19 October 1900, as "an improvement of Wien's spectral equation". Rubens compared it with his data that night: it fitted everywhere.
+
+A formula that fits is not a theory, and Planck spent eight weeks of what he later called the most strenuous work of his life looking for a reason. He found it in <PhysicistLink slug="ludwig-boltzmann">Boltzmann</PhysicistLink>'s statistical picture of entropy, S = k log W, which he had long resisted, where W counts the ways a given total energy can be shared out. To count the ways, Planck divided the energy of the oscillators in the cavity walls into a finite number of equal elements ε. The count only reproduced his formula if the elements were not allowed to shrink to zero at the end, and if their size was proportional to the oscillator's frequency:
+
+<Callout variant="math">
+ε = hν, with h a new constant of nature. Planck presented the derivation to the German Physical Society on 14 December 1900. The result is <Term slug="planck-radiation-law">Planck's radiation law</Term>.
+</Callout>
+
+<EquationBlock id="EQ.04">
+  <span className="font-mono text-lg">B_λ = (2hc² / λ⁵) · 1 / (e^(hc/λkT) − 1)</span>
+</EquationBlock>
+
+In modern language the argument is short. If an oscillator of frequency ν can hold only the energies 0, hν, 2hν, 3hν, …, and the chance of each is weighted by the Boltzmann factor e^(−E/kT), its average energy is not kT but hν/(e^(hν/kT) − 1). When hν is much smaller than kT the steps are fine compared with the thermal energy, and the average is kT, as equipartition says. When hν is much larger than kT, even the first step is too high to climb: the oscillator sits at zero almost all the time, and its average energy falls exponentially. High-frequency modes are frozen out. The number of modes still grows as ν², but the energy each one holds falls faster, and the total is finite.
+
+<SceneCard caption="FIG.01c — why the ultraviolet is cut off. Above: the average energy of one cavity mode, classical and Planck's. Below: modes per frequency times that energy, summed up to a movable cutoff. The rungs show an oscillator's allowed energies." className="w-full">
+  <ModeEnergyScene />
+</SceneCard>
+
+Push the cutoff up and watch the two totals. Up to hν = kT they differ by only a third. Beyond it the classical total keeps growing as the cube of the cutoff frequency, while Planck's settles at a fixed value, aT⁴, the energy that a cubic metre of cavity actually holds. The rungs beside the cutoff line show the reason: at high frequency the first allowed step is many times kT.
+
+<Callout variant="warning">
+Planck quantised the oscillators in the walls of the cavity, not the light inside it. In his picture radiation was still a continuous Maxwell wave; only the exchange of energy with matter came in steps. The idea that light itself comes in quanta of energy hν is <PhysicistLink slug="albert-einstein">Einstein</PhysicistLink>'s, from 1905, and Planck rejected it for years.
+</Callout>
+
+</Section>
+
+<Section index={6} title="Two constants from one curve">
+
+Planck's law contains two constants that no one had measured: h, and the k of Boltzmann's entropy formula. Boltzmann had never written k down as a separate constant; Planck did, and it now carries Boltzmann's name. Two measured numbers fixed both. Lummer and Pringsheim's Wien constant gives the ratio h/k, because the peak sits where hc/(λkT) = 4.965. Kurlbaum's measurement of the Stefan–Boltzmann constant gives another combination, σ = 2π⁵k⁴/(15c²h³). Solving the pair, Planck found
+
+<Callout variant="math">
+h = 6.55 × 10⁻³⁴ J·s and k = 1.346 × 10⁻²³ J/K (he wrote them in erg: 6.55 × 10⁻²⁷ erg·s and 1.346 × 10⁻¹⁶ erg/K). The modern values are h = 6.62607015 × 10⁻³⁴ J·s and k = 1.380649 × 10⁻²³ J/K: Planck was within about 3%.
+</Callout>
+
+The constant k opened a door Planck had not expected. Dividing the gas constant by k gives the number of molecules in a mole, and Planck got 6.175 × 10²³, close to today's 6.022 × 10²³, at a time when estimates of molecular sizes disagreed by factors of two. From Faraday's constant he then got the charge of the electron, 4.69 × 10⁻¹⁰ in the electrostatic units of the day, or 1.56 × 10⁻¹⁹ C, against the modern 1.602 × 10⁻¹⁹ C. A theory of glowing ovens had produced the best measurement yet of the size of atoms and the charge of the electron. It was a strong reason to take the strange formula seriously.
+
+The <Term slug="planck-constant">Planck constant</Term> turned out to be the scale of the whole quantum world. It sets the energy of a photon, the size of an atom and the spacing of every energy level in later topics. Since 20 May 2019, h and k are no longer measured at all: the SI fixes them at the exact values above, and the kilogram and the kelvin are defined from them. Combined with c and G, h also fixes the <Term slug="planck-scale">Planck scale</Term>, the natural units that Planck himself proposed in 1899, before he knew what his constant meant.
+
+</Section>
+
+<Section index={7} title="An act of desperation">
+
+Planck did not think he had started a revolution. In a letter of 7 October 1931 he described the step to the American physicist Robert W. Wood as "an act of desperation": he had been ready, he wrote, to sacrifice any of his previous convictions about physics to find a theoretical reason for a result he knew was right. For more than a decade afterwards he tried to make the quantum as small an intrusion as possible. In 1911 he proposed a second theory in which oscillators absorb energy continuously and only emit it in quanta; it gave the same spectrum and an extra half-quantum of energy, hν/2, at absolute zero. Historians still argue over how literally Planck meant the energy elements in December 1900. Thomas Kuhn argued in 1978 that he did not see them as a real discontinuity at all until others forced the point.
+
+Others did. In 1905 Einstein proposed that light itself consists of quanta of energy hν, and in 1906 he showed that Planck's derivation, done consistently, requires the oscillators' energy to be truly restricted to whole multiples of hν. In 1924 Satyendra Nath Bose derived Planck's law by treating the radiation as a gas of indistinguishable light quanta, the counting now called Bose–Einstein statistics. That is the modern view: cavity radiation is a gas of <Term slug="photon">photons</Term> in thermal equilibrium with the walls, and Planck's law describes how many photons occupy each mode.
+
+The most perfect black-body spectrum ever measured is not in any laboratory. It fills the universe. The <Term slug="cosmic-microwave-background">cosmic microwave background</Term>, the light left over from the hot early universe (see [the CMB and Big Bang nucleosynthesis](/relativity/the-cmb-and-nucleosynthesis)), was measured by the FIRAS instrument on NASA's COBE satellite. Its first spectrum, shown in January 1990, lay on Planck's curve so exactly that the audience applauded. Later analysis found the deviations from a pure black body to be smaller than 50 parts per million of the peak. Its temperature is 2.72548 ± 0.00057 K; it peaks at 1.06 millimetres, or at 160 gigahertz when plotted per unit frequency; and every cubic centimetre of space holds about 411 of its photons.
+
+</Section>
+
+<Section index={8} title="What comes next">
+
+Planck put the quantum in the walls and left light alone. Einstein moved it into the light. If light of frequency ν comes in packets of energy hν, then a beam of light knocking electrons out of a metal should behave in ways no wave could: below a certain frequency, no electron should come out however bright the light, and above it the electrons' energy should depend on the frequency of the light, not on its brightness. Philipp Lenard had already found in 1902 that brighter light frees more electrons but not faster ones. The next topic is [the photoelectric effect](/quantum/the-photoelectric-effect), the experiment that made the light quantum hard to deny.
+
+</Section>
+
+</TopicPageLayout>

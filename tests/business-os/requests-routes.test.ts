@@ -51,7 +51,7 @@ describe("GET /content-gaps", () => {
   it("joins the scan with demand and stored locales", async () => {
     const demand = [
       { target: "/dictionary/capacitance", kind: "404", events: 4, visitors: 3, with_email: 0, locales: ["en"], last_at: "2026-12-01T00:00:00Z" },
-      { target: "/quantum", kind: "request", events: 2, visitors: 2, with_email: 1, locales: ["he"], last_at: "2026-12-02T00:00:00Z" },
+      { target: "/modern-physics", kind: "request", events: 2, visitors: 2, with_email: 1, locales: ["he"], last_at: "2026-12-02T00:00:00Z" },
     ];
     const pages = [{ kind: "glossary", slug: "ellipse", locale: "en" }];
     const rpc = fakeDb({ bos_content_demand: { data: demand, error: null }, bos_content_pages: { data: pages, error: null } });
@@ -64,7 +64,7 @@ describe("GET /content-gaps", () => {
 
     const find = (target: string) => body.gaps.find((g: { target: string }) => g.target === target);
     expect(find("/dictionary/capacitance")).toMatchObject({ type: "broken_link", demand: { "404": 4 } });
-    expect(find("/quantum")).toMatchObject({ type: "planned_topic", demand: { request: 2 } });
+    expect(find("/modern-physics")).toMatchObject({ type: "planned_topic", demand: { request: 2 } });
     expect(find("/dictionary/ellipse")).toMatchObject({ type: "missing_locale", locale: "he", demand: {} });
   });
 

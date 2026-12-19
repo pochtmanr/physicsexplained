@@ -1,0 +1,49 @@
+{
+  "statement": "Ultraviolet light of wavelength 250 nm falls on a clean zinc plate. The work function of zinc is 3.63 eV. Find the energy of one photon and the largest kinetic energy of the electrons it frees. Use hc = 1239.84 eV·nm.",
+  "steps": {
+    "approach": {
+      "prompt": "What decides the largest kinetic energy an electron can leave the zinc with?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The brightness of the lamp: more light delivers more energy to each electron.",
+          "why": "Brightness sets how many photons arrive each second, not how much energy each one carries. Lenard found in 1902 that the fastest electrons are no faster in brighter light."
+        },
+        {
+          "id": "b",
+          "text": "The energy of one photon, minus the work function: a single photon gives all its energy to a single electron, which spends at least φ getting out."
+        },
+        {
+          "id": "c",
+          "text": "The photon energy alone; the work function only matters for whether emission happens at all.",
+          "why": "Every escaping electron pays at least φ to leave the metal, so the work function is subtracted from the photon energy, not just used as a yes-or-no test."
+        },
+        {
+          "id": "d",
+          "text": "The photon energy plus the work function, because the metal also gives the electron energy.",
+          "why": "The work function is energy the electron must pay to escape, not energy it receives. It is subtracted."
+        }
+      ]
+    },
+    "E_ph": {
+      "prompt": "Find the energy of one 250 nm photon, in electronvolts.",
+      "hint": "E = hc/λ. With hc in eV·nm and λ in nm, the answer comes out in eV directly.",
+      "commonMistakes": [
+        "multiplied by λ instead of dividing",
+        "used hc in J·m with λ in nm and lost a factor of 10⁹",
+        "gave the answer in joules when eV was asked for"
+      ]
+    },
+    "K_max": {
+      "prompt": "Find the largest kinetic energy of an electron freed from the zinc, in electronvolts.",
+      "hint": "Einstein's equation: K_max = hν − φ = E_ph − 3.63 eV.",
+      "commonMistakes": [
+        "added the work function instead of subtracting it",
+        "reported the photon energy as the kinetic energy",
+        "treated K_max as the energy of every electron rather than the fastest"
+      ]
+    }
+  },
+  "finalAnswerProse": "Each photon carries about 4.96 eV, and the fastest electrons leave the zinc with about 1.33 eV of kinetic energy.",
+  "walkthrough": "Einstein's picture is a one-to-one exchange: one photon is absorbed by one electron and gives it all of its energy hν. To leave the metal the electron must pay at least the work function φ. Whatever is left is kinetic energy, and the electrons that pay only the minimum come out fastest.\n\nThe photon energy first. With hc = 1239.84 eV·nm, E = hc/λ = 1239.84 / 250 ≈ 4.96 eV.\n\nThen the largest kinetic energy: K_max = 4.96 − 3.63 ≈ 1.33 eV. Most electrons come out slower, because they lose some energy on the way to the surface; 1.33 eV is the ceiling.\n\nNote what did not appear: the brightness of the lamp. A brighter 250 nm lamp frees more electrons each second, but the fastest of them still have 1.33 eV. That independence is what classical wave theory could not explain."
+}

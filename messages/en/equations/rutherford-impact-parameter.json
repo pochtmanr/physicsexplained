@@ -1,0 +1,7 @@
+{
+  "name": "Rutherford Impact Parameter",
+  "whatItSolves": "Links how far a charged projectile's line of flight misses a nucleus (the impact parameter b) to the angle θ it is deflected through by Coulomb repulsion. The length d is the head-on distance of closest approach, where all the kinetic energy has become potential energy.",
+  "whenToUse": "Alpha particles or protons scattering off a heavy nucleus at energies too low to touch it: the Geiger–Marsden experiment, the angle a given b produces, or the b needed for a given angle. It is the starting point of the Rutherford cross-section, which goes as 1/sin⁴(θ/2).",
+  "whenNotTo": "When the projectile reaches the nucleus and the strong force acts, as for high-energy alphas on light nuclei. When the target recoils noticeably (light targets), unless you work in the centre-of-mass frame. When electrons screen the nucleus, at very large b.",
+  "commonMistakes": "Using cot θ instead of cot(θ/2). Forgetting the projectile's own charge (2e for an alpha). Mixing MeV and joules in d. Expecting b to grow with θ: larger deflections need smaller impact parameters."
+}

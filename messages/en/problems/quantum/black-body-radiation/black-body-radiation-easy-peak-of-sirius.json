@@ -1,0 +1,40 @@
+{
+  "statement": "Sirius A, the brightest star in the night sky, has a surface temperature of about 9940 K. Treating it as a black body, at what wavelength does its spectrum peak? Use Wien's constant b = 2.898 × 10⁻³ m·K and give the answer in nanometres.",
+  "steps": {
+    "approach": {
+      "prompt": "Which relation gives the peak wavelength from the temperature alone?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "λ_max = b·T: hotter bodies peak at longer wavelengths.",
+          "why": "This runs the wrong way. Heated iron goes from dull red to white as it gets hotter: the peak moves to shorter wavelengths, so λ_max falls as T rises."
+        },
+        {
+          "id": "b",
+          "text": "λ_max = c/ν with ν = kT/h.",
+          "why": "hν = kT is not where the spectrum peaks, and the peak of the frequency spectrum is not at c/λ_max anyway. Per unit wavelength the peak sits at hc/(λkT) ≈ 4.965, which is what b encodes."
+        },
+        {
+          "id": "c",
+          "text": "Wien's displacement law: λ_max = b/T."
+        },
+        {
+          "id": "d",
+          "text": "λ_max = σT⁴/b.",
+          "why": "σT⁴ is the total power per square metre, a different question. It has units of W/m², and dividing by b does not give a length."
+        }
+      ]
+    },
+    "lambda_max": {
+      "prompt": "Find the peak wavelength of Sirius A, in nanometres.",
+      "hint": "Divide b by T to get metres, then multiply by 10⁹ to get nanometres.",
+      "commonMistakes": [
+        "multiplied b by T instead of dividing",
+        "gave the answer in metres (2.9 × 10⁻⁷) and called it nanometres",
+        "used b = 2.898 × 10⁻³ as if it were in m·K but wrote the temperature in degrees Celsius"
+      ]
+    }
+  },
+  "finalAnswerProse": "The spectrum peaks at about 292 nm, in the near ultraviolet. Sirius still looks white with a bluish tint, because the visible part of its spectrum slopes down from violet towards red.",
+  "walkthrough": "Wien's displacement law says the product of the peak wavelength and the temperature is a constant: λ_max·T = b = 2.898 × 10⁻³ m·K.\n\nSo λ_max = b/T = 2.898 × 10⁻³ / 9940 = 2.915 × 10⁻⁷ m = 291.5 nm.\n\nThat is shorter than the violet edge of vision at about 380 nm, so most of Sirius's energy leaves in the ultraviolet. Compare the Sun at 5772 K, which peaks at 502 nm, in the middle of the visible. Hotter stars peak further into the ultraviolet; cool red giants peak in the infrared."
+}

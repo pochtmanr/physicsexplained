@@ -1,0 +1,58 @@
+{
+  "statement": "In 1901 Planck had no value of h or of Boltzmann's k. He got both from two numbers measured in Berlin. Converted to SI, the values he worked from were b = λ_max·T = 2.94 × 10⁻³ m·K (Lummer and Pringsheim) and σ = 5.30 × 10⁻⁸ W/(m²·K⁴) (from Kurlbaum's measurement). His law predicts b = hc/(x_p k), where x_p = 4.965 is the root of x = 5(1 − e⁻ˣ), and σ = 2π⁵k⁴/(15c²h³). Find h. Use c = 3.00 × 10⁸ m/s, as Planck did.",
+  "steps": {
+    "approach": {
+      "prompt": "Two unknowns, two equations. What is the cleanest order?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Get h/k from b, substitute h = (h/k)·k into the σ formula, solve for k, then multiply back for h."
+        },
+        {
+          "id": "b",
+          "text": "Get h from b alone, since b contains h.",
+          "why": "b contains h and k only as the ratio h/k. One measurement of b fixes that ratio and nothing else; you need σ to separate them."
+        },
+        {
+          "id": "c",
+          "text": "Use h = σ·b, since both constants come from the same spectrum.",
+          "why": "The units do not work: σ·b is in W/(m·K³), not J·s. The two constants enter the law in different powers, so they must be untangled algebraically."
+        },
+        {
+          "id": "d",
+          "text": "Take k from the gas constant first, then get h from b.",
+          "why": "That is the modern route, but in 1900 Avogadro's number was known only to a factor of about two, so k could not be had from R. Planck went the other way: he got k from radiation, and Avogadro's number from k."
+        }
+      ]
+    },
+    "h_over_k": {
+      "prompt": "From b = hc/(x_p k), find the ratio h/k. Give it in units of 10⁻¹¹ K·s.",
+      "hint": "Rearrange: h/k = x_p·b/c.",
+      "commonMistakes": [
+        "forgot x_p and wrote h/k = b/c",
+        "divided by x_p instead of multiplying",
+        "used x_p = 2.821, the peak of the frequency spectrum, instead of 4.965"
+      ]
+    },
+    "k": {
+      "prompt": "Substitute h = (h/k)·k into σ = 2π⁵k⁴/(15c²h³) and solve for k. Give it in units of 10⁻²³ J/K.",
+      "hint": "The k⁴ over k³ leaves a single k: σ = 2π⁵k c/(15 b³ x_p³), so k = 15σb³x_p³/(2π⁵c).",
+      "commonMistakes": [
+        "left a stray power of c: the c² in σ and the c³ from (h/k)³ leave c to the first power",
+        "used π⁴ instead of π⁵",
+        "cubed b but forgot to cube x_p"
+      ]
+    },
+    "h": {
+      "prompt": "Now find h, in units of 10⁻³⁴ J·s.",
+      "hint": "Multiply your h/k by your k.",
+      "commonMistakes": [
+        "divided instead of multiplying",
+        "reported h/k as h",
+        "lost the powers of ten: h should come out near 10⁻³⁴ J·s"
+      ]
+    }
+  },
+  "finalAnswerProse": "h ≈ 6.55 × 10⁻³⁴ J·s and k ≈ 1.347 × 10⁻²³ J/K, Planck's own 1901 values (he gave 6.55 × 10⁻²⁷ erg·s and 1.346 × 10⁻¹⁶ erg/K). The modern exact values are 6.62607015 × 10⁻³⁴ J·s and 1.380649 × 10⁻²³ J/K: the 1900 measurements were good to about 1% for h and 2.5% for k.",
+  "walkthrough": "The Wien constant only fixes the ratio h/k. From b = hc/(x_p k): h/k = x_p b/c = 4.965 × 2.94 × 10⁻³ / 3.00 × 10⁸ = 4.866 × 10⁻¹¹ K·s (Planck: 4.866 × 10⁻¹¹).\n\nWrite h = (h/k)·k = (x_p b/c)·k and substitute into σ = 2π⁵k⁴/(15c²h³). The cube of h brings (x_p b/c)³ k³, and k⁴/k³ = k:\n\nσ = 2π⁵ k c/(15 x_p³ b³), so k = 15σ x_p³ b³/(2π⁵c).\n\nNumbers: x_p³ = 122.4, b³ = 2.541 × 10⁻⁸ m³K³, 2π⁵ = 612.0. So k = 15 × 5.30 × 10⁻⁸ × 122.4 × 2.541 × 10⁻⁸ / (612.0 × 3.00 × 10⁸) = 1.347 × 10⁻²³ J/K.\n\nThen h = 4.866 × 10⁻¹¹ × 1.347 × 10⁻²³ = 6.55 × 10⁻³⁴ J·s.\n\nPlanck went one step further. With k in hand he divided the gas constant by it and got Avogadro's number, 6.175 × 10²³ per mole, and from Faraday's constant the charge of the electron, 4.69 × 10⁻¹⁰ esu (1.56 × 10⁻¹⁹ C). Both were far better than anything available in 1901. The quantum entered physics carrying the first good measurement of the size of atoms."
+}

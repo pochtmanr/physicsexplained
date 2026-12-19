@@ -1,0 +1,58 @@
+{
+  "statement": "Satellites above the atmosphere measure the solar constant, the sunlight power arriving on each square metre facing the Sun at the Earth's distance: S = 1361 W/m². The Earth–Sun distance is d = 1.496 × 10¹¹ m and the Sun's radius is R = 6.957 × 10⁸ m. (a) Find the Sun's luminosity. (b) Treating the Sun as a black body, find its surface temperature. (c) Check with Wien's law: where should its spectrum peak? Use σ = 5.67 × 10⁻⁸ W/(m²·K⁴) and b = 2.898 × 10⁻³ m·K.",
+  "steps": {
+    "approach": {
+      "prompt": "What balance connects the solar constant to the surface temperature?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "S = σT⁴: the flux at Earth equals the flux at the surface.",
+          "why": "Flux falls off as the inverse square of distance. The same power that leaves the Sun's surface is spread over a sphere of radius d, about 46 000 times the Sun's surface area."
+        },
+        {
+          "id": "b",
+          "text": "S·πR² = σT⁴·4πd².",
+          "why": "The areas are swapped and the cross-section is the wrong one. The whole sphere of radius d collects the luminosity, and the whole surface of the Sun (4πR²) emits it."
+        },
+        {
+          "id": "c",
+          "text": "The luminosity is conserved: S·4πd² = σT⁴·4πR²."
+        },
+        {
+          "id": "d",
+          "text": "S = σT⁴·(R/d), falling off linearly with distance.",
+          "why": "Power spreads over an area, which grows as the square of the distance. The factor is (R/d)², not R/d."
+        }
+      ]
+    },
+    "L": {
+      "prompt": "(a) Find the Sun's luminosity L, the total power it radiates.",
+      "hint": "Every square metre of a sphere of radius d around the Sun receives S. Multiply by the sphere's area 4πd².",
+      "commonMistakes": [
+        "used πd² (a disc) instead of 4πd² (a sphere)",
+        "forgot to square the distance",
+        "used the Sun's radius instead of the Earth–Sun distance"
+      ]
+    },
+    "T": {
+      "prompt": "(b) Find the Sun's surface temperature, assuming it radiates as a black body.",
+      "hint": "Set L = 4πR²σT⁴ and solve: T⁴ = S d²/(R²σ). Then take the fourth root.",
+      "commonMistakes": [
+        "took the square root instead of the fourth root",
+        "used d/R instead of (d/R)²",
+        "left the answer as T⁴ ≈ 1.1 × 10¹⁵ K⁴"
+      ]
+    },
+    "lambda_max": {
+      "prompt": "(c) At what wavelength does a black body at this temperature peak? Give it in nanometres.",
+      "hint": "λ_max = b/T, then convert metres to nanometres.",
+      "commonMistakes": [
+        "multiplied b by T",
+        "converted with 10⁶ instead of 10⁹",
+        "used the frequency peak (hν = 2.82 kT), which gives a different, longer, wavelength of about 880 nm"
+      ]
+    }
+  },
+  "finalAnswerProse": "L ≈ 3.83 × 10²⁶ W, T ≈ 5770 K and λ_max ≈ 502 nm, in the middle of the visible band. The IAU's nominal solar values are 3.828 × 10²⁶ W and 5772 K.",
+  "walkthrough": "(a) The Sun's power spreads evenly over a sphere of radius d. Each square metre receives S, so L = 4πd²S = 4π × (1.496 × 10¹¹)² × 1361 = 3.83 × 10²⁶ W.\n\n(b) A black body of radius R at temperature T radiates L = 4πR²σT⁴. Setting the two expressions for L equal, the 4π cancels: T⁴ = S d²/(R²σ). Here (d/R)² = (215.0)² = 4.624 × 10⁴, so T⁴ = 1361 × 4.624 × 10⁴ / 5.67 × 10⁻⁸ = 1.110 × 10¹⁵ K⁴, and T = 5772 K.\n\n(c) Wien's law gives λ_max = b/T = 2.898 × 10⁻³ / 5772 = 5.02 × 10⁻⁷ m = 502 nm.\n\nThe check works twice over. The measured solar spectrum does peak near 500 nm (per unit wavelength), and a black-body fit to its shape gives a similar temperature. The Sun is not a perfect black body: absorption lines and the changing temperature with depth in its atmosphere bend the spectrum. But the black-body picture gets its temperature right to a fraction of a per cent from two simple measurements."
+}

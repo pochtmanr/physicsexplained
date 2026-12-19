@@ -1,0 +1,57 @@
+{
+  "statement": "A 5.0 mW laser of wavelength 405 nm shines on a photocathode whose quantum efficiency is 20 %: one electron is collected for every five photons. All emitted electrons reach the collector. Find the number of photons arriving per second, write the saturation photocurrent as a formula, and evaluate it. Use h = 6.626 × 10⁻³⁴ J·s, c = 2.998 × 10⁸ m/s and e = 1.602 × 10⁻¹⁹ C.",
+  "steps": {
+    "approach": {
+      "prompt": "Which chain of reasoning gives the current?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Current = power divided by the stopping voltage, I = P/V_s.",
+          "why": "P/V would be the current through a load that dissipates the beam's power, which a phototube is not. The current counts electrons, and each needs one photon."
+        },
+        {
+          "id": "b",
+          "text": "Current = power divided by the work function, because each electron uses φ to escape.",
+          "why": "Each absorbed photon brings its whole energy hν, not just φ, so the number of photons is P/(hν). The work function only decides whether emission is possible."
+        },
+        {
+          "id": "c",
+          "text": "Photons per second N = P/(hν); electrons per second = ηN; current I = e·η·N."
+        },
+        {
+          "id": "d",
+          "text": "Current = e times the number of photons per second; the quantum efficiency only affects the electrons' speed.",
+          "why": "The quantum efficiency is the fraction of photons that yield a collected electron. It scales the number of electrons, and so the current, not their speed."
+        }
+      ]
+    },
+    "N": {
+      "prompt": "Find the number of photons arriving per second.",
+      "hint": "Each photon carries hc/λ. N = P/(hc/λ) = Pλ/(hc), with λ in metres.",
+      "commonMistakes": [
+        "left λ in nanometres",
+        "used 5.0 W instead of 5.0 mW",
+        "divided by hν with ν in units of 10¹⁴ Hz"
+      ]
+    },
+    "I_formula": {
+      "prompt": "Write the saturation photocurrent I as a formula in P, lambda (in nm), eta, h, c and q_e.",
+      "hint": "I = η·e·N with N = P·λ/(hc). Remember the factor 1e-9 that turns λ in nm into metres.",
+      "commonMistakes": [
+        "left out the quantum efficiency",
+        "wrote hν with ν instead of c/λ and mixed variables",
+        "forgot the 1e-9 for nanometres"
+      ]
+    },
+    "I": {
+      "prompt": "Evaluate the saturation photocurrent for the stated values.",
+      "hint": "I = 0.20 × 1.602 × 10⁻¹⁹ C × N.",
+      "commonMistakes": [
+        "forgot the 20 % quantum efficiency",
+        "reported the current in milliamps without saying so"
+      ]
+    }
+  },
+  "finalAnswerProse": "About 1.02 × 10¹⁶ photons arrive each second, and the saturation photocurrent is about 3.3 × 10⁻⁴ A, a third of a milliamp.",
+  "walkthrough": "The current counts electrons, and in the photoelectric effect each electron is freed by one photon. So the question is how many photons arrive per second, and what fraction of them produce a collected electron.\n\nOne 405 nm photon carries hc/λ = 6.626 × 10⁻³⁴ × 2.998 × 10⁸ / 405 × 10⁻⁹ ≈ 4.905 × 10⁻¹⁹ J (3.06 eV). A beam of 5.0 × 10⁻³ W therefore delivers N = 5.0 × 10⁻³ / 4.905 × 10⁻¹⁹ ≈ 1.02 × 10¹⁶ photons per second.\n\nWith quantum efficiency η = 0.20, the electron rate is ηN ≈ 2.04 × 10¹⁵ per second, and the current is I = e·η·N = η·e·P·λ/(hc) ≈ 1.602 × 10⁻¹⁹ × 2.04 × 10¹⁵ ≈ 3.27 × 10⁻⁴ A.\n\nTwo things follow from the formula. The current is proportional to the power: double the laser power and the current doubles, which is the saturation level rising in the I–V curves. And at fixed power, a shorter wavelength gives fewer photons, so less current, even though each electron comes out faster. Real quantum efficiencies also change with wavelength; the formula holds wavelength by wavelength."
+}

@@ -1,0 +1,49 @@
+{
+  "statement": "The tungsten filament of an old-style light bulb runs at 2800 K. Its glowing surface has an area of 5.0 × 10⁻⁵ m² (half a square centimetre), and at that temperature tungsten has an emissivity of about 0.35: it radiates 35% of what a perfect black body would. How much power does the filament radiate? Use σ = 5.67 × 10⁻⁸ W/(m²·K⁴).",
+  "steps": {
+    "approach": {
+      "prompt": "Which expression gives the power radiated by the filament?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "P = εσAT, linear in temperature.",
+          "why": "Radiated power goes as the fourth power of the absolute temperature, not the first. Doubling T multiplies the power by sixteen."
+        },
+        {
+          "id": "b",
+          "text": "P = εσAT⁴: the Stefan–Boltzmann law for a black body, scaled by the emissivity."
+        },
+        {
+          "id": "c",
+          "text": "P = σAT⁴/ε.",
+          "why": "Dividing by ε would make a poor emitter radiate more than a black body. No surface at a given temperature can outshine a black body, so ε multiplies, and ε ≤ 1."
+        },
+        {
+          "id": "d",
+          "text": "P = εσT⁴, with no area.",
+          "why": "σT⁴ is power per square metre. Without the area the answer has units of W/m², not watts."
+        }
+      ]
+    },
+    "P_black": {
+      "prompt": "First find the power a perfect black body of the same size and temperature would radiate, σAT⁴.",
+      "hint": "2800⁴ ≈ 6.15 × 10¹³ K⁴.",
+      "commonMistakes": [
+        "squared the temperature instead of raising it to the fourth power",
+        "used the temperature in degrees Celsius (2527 °C) instead of kelvin",
+        "took the area as 5.0 × 10⁻⁴ m², misreading half a square centimetre"
+      ]
+    },
+    "P": {
+      "prompt": "Now include the emissivity. How much power does the real filament radiate?",
+      "hint": "Multiply the black-body power by ε = 0.35.",
+      "commonMistakes": [
+        "divided by the emissivity instead of multiplying",
+        "used 35 instead of 0.35",
+        "forgot the emissivity and reported the black-body value"
+      ]
+    }
+  },
+  "finalAnswerProse": "The filament radiates about 61 W, close to the rating of a 60 W bulb. Almost all of that electrical power leaves as radiation, but only a few per cent of it is visible light.",
+  "walkthrough": "The Stefan–Boltzmann law gives the power per square metre radiated by a black body: σT⁴. A real surface radiates a fraction ε of that, so P = εσAT⁴.\n\nFor a perfect black body of the same size: σAT⁴ = 5.67 × 10⁻⁸ × 5.0 × 10⁻⁵ × (2800)⁴. With 2800⁴ = 6.147 × 10¹³ K⁴, this is 174 W.\n\nThe filament's emissivity is 0.35, so P = 0.35 × 174 W ≈ 61 W.\n\nThat matches a 60 W bulb, which is a good sign: in steady state the filament must get rid of all the electrical power it takes in, and at 2800 K radiation is the main way out. At this temperature the spectrum peaks near 1 µm, in the infrared, and less than a tenth of the power falls in the visible band. That is why incandescent bulbs were phased out."
+}

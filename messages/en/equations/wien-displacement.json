@@ -1,0 +1,7 @@
+{
+  "name": "Wien's Displacement Law",
+  "whatItSolves": "Gives the wavelength at which a black body's spectrum per unit wavelength is brightest: λ_max = b/T. Hotter bodies peak at shorter wavelengths, which is why heated metal goes from red to white.",
+  "whenToUse": "Estimating a star's or a filament's temperature from its colour, or where a body of known temperature radiates most: about 10 µm for anything at room temperature, about 500 nm for the Sun, about 1 mm for the cosmic microwave background.",
+  "whenNotTo": "When the spectrum is plotted per unit frequency: its peak is at hν ≈ 2.82 kT, which corresponds to a wavelength 1.76 times longer than b/T. For non-thermal sources, or bodies whose emissivity changes strongly with wavelength, the peak can sit elsewhere.",
+  "commonMistakes": "Using degrees Celsius instead of kelvin. Multiplying b by T instead of dividing. Converting λ_max to a frequency with ν = c/λ_max and calling it the frequency peak. Quoting b in m·K and the answer in nm without the factor 10⁹."
+}

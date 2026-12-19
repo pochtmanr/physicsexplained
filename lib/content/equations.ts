@@ -1,4 +1,5 @@
 import type { Equation } from "./types";
+import { QUANTUM_EQUATIONS } from "./quantum";
 
 /**
  * Structural metadata for every equation index page on the site.
@@ -464,6 +465,7 @@ export const EQUATIONS: readonly Equation[] = [
     latex: "E = \\sum_i \\dot q_i\\,\\frac{\\partial L}{\\partial \\dot q_i} - L",
     relatedTopicSlugs: ["noethers-theorem"],
   },
+  ...QUANTUM_EQUATIONS,
 ];
 
 export function getEquation(slug: string): Equation | undefined {

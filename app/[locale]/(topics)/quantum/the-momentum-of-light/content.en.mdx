@@ -1,0 +1,135 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { ComptonSpectrumScene } from "@/components/physics/the-momentum-of-light/compton-spectrum-scene";
+import { ComptonCollisionScene } from "@/components/physics/the-momentum-of-light/compton-collision-scene";
+import { ComptonShiftGraphScene } from "@/components/physics/the-momentum-of-light/compton-shift-graph-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Arthur Compton", href: "/physicists/arthur-compton" },
+  { type: "physicist", label: "Albert Einstein", href: "/physicists/albert-einstein" },
+  { type: "physicist", label: "Peter Debye", href: "/physicists/peter-debye" },
+  { type: "physicist", label: "Niels Bohr", href: "/physicists/niels-bohr" },
+  { type: "term", label: "Photon", href: "/dictionary/photon" },
+  { type: "term", label: "Photon momentum", href: "/dictionary/photon-momentum" },
+  { type: "term", label: "Compton shift", href: "/dictionary/compton-shift" },
+  { type: "term", label: "Compton wavelength", href: "/dictionary/compton-wavelength" },
+  { type: "term", label: "Electronvolt", href: "/dictionary/electron-volt" },
+  { type: "term", label: "Radiation pressure", href: "/dictionary/radiation-pressure-term" },
+]}>
+
+
+<TopicHeader
+  eyebrow="FIG.03 · THE BIRTH OF QUANTUM"
+  title="THE MOMENTUM OF LIGHT"
+  subtitle="X-rays bounce off electrons like billiard balls, and the photon becomes real."
+/>
+
+<Section index={1} title="A quantum with a direction">
+
+In December 1922 <PhysicistLink slug="arthur-compton">Arthur Compton</PhysicistLink>, head of physics at Washington University in St. Louis, sent *Physical Review* a paper with a modest title: "A Quantum Theory of the Scattering of X-rays by Light Elements". It appeared in May 1923 (*Phys. Rev.* 21, 483). Within five years it had won him a Nobel Prize, and it had done something eighteen years of argument had not: it made physicists believe in the <Term slug="photon">photon</Term>.
+
+The idea itself was old. In 1905 <PhysicistLink slug="albert-einstein">Einstein</PhysicistLink> had proposed that light of frequency ν is absorbed and emitted in lumps of energy hν, and the [photoelectric effect](/quantum/the-photoelectric-effect) bore him out. A lump of energy that moves at the speed of light should also carry momentum, and in "Zur Quantentheorie der Strahlung" (1916; reprinted in *Physikalische Zeitschrift* 18, 121, 1917) Einstein showed that it must. Molecules bathed in Planck's radiation only settle into the right thermal equilibrium if every emission and every absorption hands over a momentum hν/c, in one definite direction. A light quantum was not a spreading wavelet. It was a needle.
+
+Almost nobody accepted it. In 1913, nominating Einstein to the Prussian Academy, <PhysicistLink slug="max-planck">Planck</PhysicistLink> and three colleagues asked that his light-quantum hypothesis not be held too heavily against him. <PhysicistLink slug="robert-millikan">Millikan</PhysicistLink> confirmed Einstein's photoelectric equation in 1916 and in the same paper called the physical theory behind it untenable. Interference and diffraction were facts, and they were facts about waves. Theory had the photon's momentum by 1917. What it lacked was an experiment in which that momentum could not be explained away.
+
+</Section>
+
+<Section index={2} title="St. Louis, 1922: X-rays off graphite">
+
+Compton was not looking for photons. He had spent years on a puzzle about hard X-rays and gamma rays: when they scatter off matter, the scattered rays are *softer*, more easily absorbed, than the beam that went in. He suspected a change of wavelength, and in 1922 he set out to measure it directly.
+
+The source was an X-ray tube with a molybdenum target, whose strongest line, molybdenum K-alpha, has a wavelength of 71.1 pm (two close components at 70.93 and 71.36 pm). The beam hit a block of graphite, a light element whose electrons are mostly loosely held. Rays scattered through a chosen angle θ were sent into a Bragg crystal spectrometer, which turns wavelength into a reflection angle, and their intensity was read with an ionisation chamber. Point by point, Compton traced the spectrum of the scattered radiation at each angle.
+
+<SceneCard caption="FIG.03a — the scattered spectrum at angle θ. Mo Kα off graphite, as a crystal spectrometer records it. One line at λ₀ is unshifted; a second sits at λ₀ + λ_C(1 − cos θ). Peak positions are exact; peak widths and heights are schematic." className="w-full">
+  <ComptonSpectrumScene />
+</SceneCard>
+
+What he found, published as the spectrum of the primary beam beside the rays scattered at 45°, 90° and 135° (*Phys. Rev.* 22, 409, 1923), is what the figure shows. At each angle the scattered radiation contains two lines. One sits at the original 71.1 pm. The other sits at a longer wavelength, and the gap grows with the angle: none at 0°, about 0.7 pm at 45°, 2.4 pm at 90°, 4.1 pm at 135°. Step through Compton's angles with the buttons (0° stands for the primary beam) and watch the second peak walk away from the first. The size of the gap is the whole story, and it does not depend on what the target is made of.
+
+</Section>
+
+<Section index={3} title="What a wave would do">
+
+Classical electromagnetism makes a clean prediction for X-rays striking an electron, worked out by J. J. Thomson around 1906. The wave's oscillating electric field shakes the electron at the wave's own frequency. A charge shaken at frequency ν radiates at frequency ν. So the scattered radiation, in every direction, has exactly the incident wavelength. This is *Thomson scattering*. For low-energy light and free electrons it is correct: much of the corona seen in a total solar eclipse is sunlight Thomson-scattered by the corona's free electrons.
+
+A wave picture can be stretched to give some shift. If the wave's pressure pushes the electron forward, the electron moves away from the source, and the light it re-radiates is Doppler shifted. Compton tried versions of this himself in 1921 and 1922. But the push builds up gradually, so electrons would be moving at all sorts of speeds, and the shifted radiation should be a smear whose position depends on how strong the beam is. The measurement showed a definite line, at a definite place, that depended on the angle and on nothing else.
+
+<Callout variant="intuition">
+The unshifted line is not a leftover of the wave picture. It comes from X-rays scattering off electrons held tightly to a carbon atom, so that the whole atom takes the recoil. The next sections show why an atom's recoil shifts the line by an amount far too small to see.
+</Callout>
+
+</Section>
+
+<Section index={4} title="A billiard-ball collision">
+
+Compton's step was to stop treating the X-ray as a wave arriving at an electron and to treat it as a particle colliding with one. A photon of wavelength λ has energy E = hc/λ and, following Einstein, momentum
+
+<EquationBlock id="EQ.01">
+$$p = \frac{h}{\lambda} = \frac{E}{c}$$
+</EquationBlock>
+
+This is the <Term slug="photon-momentum">photon's momentum</Term>. For a Mo Kα photon it is h/(71.1 pm) ≈ 9.3 × 10⁻²⁴ kg·m/s, tiny by everyday standards but comparable to the momentum of an electron moving at a few percent of the speed of light. Let that photon strike an electron at rest. Afterwards the photon leaves at angle θ with wavelength λ′, and the electron recoils at angle φ on the other side of the beam. Energy is conserved, and momentum is conserved in both directions. Because the recoiling electron can be fast, its energy and momentum must be the relativistic ones; the algebra is done, with four-vectors, on the [Compton scattering page of the relativity branch](/relativity/compton-scattering). The answer is
+
+<EquationBlock id="EQ.02">
+$$\Delta\lambda = \lambda' - \lambda = \frac{h}{m_e c}\,(1 - \cos\theta)$$
+</EquationBlock>
+
+<SceneCard caption="FIG.03b — one photon, one electron. An X-ray photon hits an electron at rest. The scattered photon leaves at θ, the electron recoils at φ, and the triangle shows the momenta to scale: p = p′ + pₑ." className="w-full">
+  <ComptonCollisionScene />
+</SceneCard>
+
+Every collision obeys the triangle: the incoming photon's momentum is shared between the scattered photon and the electron, as vectors. Swing θ and watch the electron's direction follow. A photon that is barely deflected hands over a small sideways kick, and the electron creeps out almost at right angles to the beam. A photon that bounces straight back hands over the most, and the electron shoots forward. The energy the electron carries away, from a few hundred electronvolts up to about 1.1 keV for Mo Kα, is exactly what the photon loses, so λ′ is always longer than λ. Compton's measured shifts sat on this formula at every angle he tried, within his accuracy.
+
+</Section>
+
+<Section index={5} title="A fixed shift, and why it took X-rays">
+
+The constant in front of the shift is a length built from h, the electron's mass and c:
+
+<EquationBlock id="EQ.03">
+$$\lambda_C = \frac{h}{m_e c} = 2.426\ \text{pm}$$
+</EquationBlock>
+
+This is the <Term slug="compton-wavelength">Compton wavelength</Term> of the electron. At θ = 90° the shift is exactly λ_C; at 180°, where the photon comes straight back, it reaches its largest value, 2λ_C = 4.85 pm. And the incident wavelength does not appear in the formula at all.
+
+<SceneCard caption="FIG.03c — the Compton shift against scattering angle. Δλ = λ_C(1 − cos θ) for a free electron, and the far smaller shift for a whole carbon atom. Computed values." className="w-full">
+  <ComptonShiftGraphScene />
+</SceneCard>
+
+That last fact explains why the effect was found with X-rays. The <Term slug="compton-shift">Compton shift</Term> is the same 2.4 pm at 90° whatever comes in. For Mo Kα that is 3.4 percent of the wavelength, easily resolved by a crystal spectrometer. For visible light at 500 nm it is five parts in a million; and at a few electronvolts per photon the electrons in matter are not free anyway, so the simple collision picture does not apply. Slide λ in the figure: the curve never moves, only the fractional shift changes. The same formula with the mass of a carbon atom in place of the electron's gives a shift about 22 000 times smaller, around 10⁻⁴ pm. That is the unshifted line: when the electron is held tightly, the photon effectively bounces off the whole atom, and the atom is too heavy to take any energy worth measuring.
+
+</Section>
+
+<Section index={6} title="One event at a time">
+
+Compton was not alone. In Zürich <PhysicistLink slug="peter-debye">Peter Debye</PhysicistLink> derived the same formula from the same picture and published it in *Physikalische Zeitschrift* 24, 161 (1923), submitted in March 1923, while Compton's paper was in press. Debye had no measurements; Compton had both, and the effect carries his name.
+
+There was still a way out, and <PhysicistLink slug="niels-bohr">Niels Bohr</PhysicistLink> took it. In 1924 Bohr, Hendrik Kramers and John Slater proposed that radiation stays a wave and that energy and momentum are conserved only on average, over many atoms, not in each individual event (*Phil. Mag.* 47, 785, 1924). Compton's spectra, which add up enormous numbers of scatterings, could not tell the difference.
+
+Walther Bothe and Hans Geiger in Berlin could. They put one counter where scattered X-rays would go and another where recoil electrons would go, and looked for clicks that came together, within about a millisecond. If each scattering is one photon hitting one electron, the scattered photon and its recoil electron appear together. If energy is only conserved on average, the two counters click independently. In April 1925 they reported that the clicks came together (*Z. Phys.* 32, 639, 1925). The same year Compton and Alfred Simon photographed single events in a cloud chamber and found the recoil electron's direction and the scattered photon's direction related by the collision geometry (*Phys. Rev.* 26, 289, 1925). Energy and momentum are conserved in every single scattering. Bohr withdrew the proposal. Compton shared the 1927 Nobel Prize in Physics with C. T. R. Wilson, the inventor of the cloud chamber.
+
+<Callout variant="note">
+Bothe's coincidence method, born in this experiment, became one of the basic tools of nuclear and particle physics. It brought him a share of the 1954 Nobel Prize.
+</Callout>
+
+</Section>
+
+<Section index={7} title="Light that pushes">
+
+That light carries momentum was not new in 1923; what was new was that it comes in units of h/λ, delivered one photon at a time. Maxwell's theory had already predicted, in 1873, that a beam of light presses on what it strikes with a force equal to its power divided by c. Pyotr Lebedev and, independently, Ernest Nichols and Gordon Hull measured this pressure around 1900. The two pictures agree: a beam of power P carries P/hν photons per second, each with momentum hν/c, and the momentum delivered per second is P/c. The classical [radiation pressure](/electromagnetism/radiation-pressure) is the average of a great many Compton-sized kicks.
+
+Modern technology uses both faces. A solar sail, such as Japan's IKAROS (launched 2010), is pushed by sunlight, a force of a few micronewtons per square metre near the Earth. Optical tweezers, developed by Arthur Ashkin from 1986 and honoured with a share of the 2018 Nobel Prize, hold living cells and single molecules in the momentum flow of a focused laser beam. In laser cooling (Nobel Prize 1997) an atom moving towards a laser absorbs photons from the beam, each one taking away a recoil of h/λ, and is slowed from hundreds of metres per second to well under a metre per second. Each of those photon kicks is a small version of Compton's collision, and each has its momentum h/λ.
+
+</Section>
+
+<Section index={8} title="What's next — the atom itself">
+
+By 1923 light had an energy hν and a momentum h/λ, and both were conserved in single collisions. But the X-rays Compton used came from atoms: from a molybdenum atom whose inner electron drops into a vacancy and emits one line, at one sharp wavelength. Why should atoms emit only certain wavelengths, and why does an orbiting electron not spiral into the nucleus in a fraction of a nanosecond? Ten years before Compton, a young Dane had answered both questions with a rule no one could justify. Next: [the Bohr atom](/quantum/the-bohr-atom).
+
+</Section>
+
+</TopicPageLayout>

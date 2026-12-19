@@ -1,0 +1,49 @@
+{
+  "statement": "For a black body at 5800 K, roughly the Sun's surface, compare Planck's law with the classical Rayleigh–Jeans law at λ = 500 nm, in the middle of the visible band. What is the ratio B_Planck / B_RJ? Use h = 6.626 × 10⁻³⁴ J·s, c = 2.998 × 10⁸ m/s and k = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "approach": {
+      "prompt": "Write B_Planck/B_RJ in terms of x = hc/(λkT). What do you get?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "e⁻ˣ, the Boltzmann factor.",
+          "why": "That is the ratio of Wien's formula to the prefactor 2hc²/λ⁵, not Planck to Rayleigh–Jeans. Dividing Planck by 2ckT/λ⁴ leaves x/(eˣ − 1)."
+        },
+        {
+          "id": "b",
+          "text": "(eˣ − 1)/x, so Planck is larger.",
+          "why": "This is the reciprocal. Rayleigh–Jeans gives every mode kT; Planck gives each mode less than kT, so the Planck value is the smaller one."
+        },
+        {
+          "id": "c",
+          "text": "1, because both laws describe the same cavity.",
+          "why": "They agree only when x ≪ 1, at long wavelengths. At 500 nm and 5800 K, x is about 5, far from that limit."
+        },
+        {
+          "id": "d",
+          "text": "x/(eˣ − 1): the prefactors cancel and leave Planck's mean energy divided by kT."
+        }
+      ]
+    },
+    "x": {
+      "prompt": "Compute x = hc/(λkT), the energy hc/λ of a 500 nm photon in units of kT.",
+      "hint": "hc ≈ 1.986 × 10⁻²⁵ J·m and kT ≈ 8.01 × 10⁻²⁰ J. Remember λ = 500 × 10⁻⁹ m.",
+      "commonMistakes": [
+        "left λ in nanometres, giving x a billion times too small",
+        "used ħ instead of h",
+        "inverted the fraction and computed λkT/(hc)"
+      ]
+    },
+    "ratio": {
+      "prompt": "Find the ratio B_Planck/B_RJ = x/(eˣ − 1).",
+      "hint": "e^4.96 ≈ 142.6.",
+      "commonMistakes": [
+        "wrote x/eˣ and dropped the −1 (close here, but not the formula)",
+        "computed (eˣ − 1)/x and reported about 28.5",
+        "rounded x to 5 too early and lost the third figure"
+      ]
+    }
+  },
+  "finalAnswerProse": "B_Planck/B_RJ ≈ 0.035. At the middle of the visible, Rayleigh–Jeans overestimates the Sun's brightness by a factor of about 29, and the error keeps growing towards the ultraviolet.",
+  "walkthrough": "Divide the two laws. Planck's is (2hc²/λ⁵)/(eˣ − 1) and Rayleigh–Jeans is 2ckT/λ⁴. The ratio is (hc/λkT)/(eˣ − 1) = x/(eˣ − 1). This is Planck's mean energy per mode, hν/(e^(hν/kT) − 1), divided by the classical kT: the density of modes is the same in both, and only the energy each mode holds differs.\n\nNow the numbers. hc = 6.626 × 10⁻³⁴ × 2.998 × 10⁸ = 1.986 × 10⁻²⁵ J·m. λkT = 500 × 10⁻⁹ × 1.381 × 10⁻²³ × 5800 = 4.005 × 10⁻²⁶ J·m. So x = 4.960.\n\nThen eˣ − 1 = 141.6, and the ratio is 4.960/141.6 = 0.0350.\n\nRayleigh–Jeans is 1/0.035 ≈ 29 times too high here. At 1 µm (x ≈ 2.5) the factor is about 4.4; at 10 µm (x ≈ 0.25) it is 1.13. The classical law is a good long-wavelength approximation and fails exactly where hc/λ becomes comparable to kT."
+}

@@ -1,0 +1,39 @@
+{
+  "statement": "Compton's X-rays were the molybdenum K-alpha line, wavelength 71.1 pm. Find the momentum of one of these photons. Use h = 6.626 × 10⁻³⁴ J·s.",
+  "steps": {
+    "approach": {
+      "prompt": "Which relation gives the momentum of a single photon?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "p = m·v, with the photon's mass and the speed of light.",
+          "why": "A photon has no rest mass, so m·v gives zero. Its momentum comes from its energy: p = E/c."
+        },
+        {
+          "id": "b",
+          "text": "p = h/λ, which is the photon energy hc/λ divided by c."
+        },
+        {
+          "id": "c",
+          "text": "p = h·λ: a longer wavelength carries more momentum.",
+          "why": "Momentum falls as the wavelength grows. Long radio waves carry almost none per photon; X-rays carry a lot."
+        },
+        {
+          "id": "d",
+          "text": "p = hc/λ, the photon's energy.",
+          "why": "That is the energy, in joules. Momentum is energy divided by c, so the units come out as kg·m/s."
+        }
+      ]
+    },
+    "p": {
+      "prompt": "Find the momentum of one photon, in units of 10⁻²⁴ kg·m/s.",
+      "hint": "p = h/λ with λ = 71.1 × 10⁻¹² m. Then divide by 10⁻²⁴ to give the answer in the requested unit.",
+      "commonMistakes": [
+        "left the wavelength in picometres instead of metres",
+        "multiplied by c, which gives the energy hc/λ instead of the momentum"
+      ]
+    }
+  },
+  "finalAnswerProse": "One Mo Kα photon carries a momentum of about 9.32 × 10⁻²⁴ kg·m/s.",
+  "walkthrough": "A photon has energy E = hc/λ and, because it moves at c and has no rest mass, momentum p = E/c = h/λ.\n\nWith λ = 71.1 pm = 7.11 × 10⁻¹¹ m: p = 6.626 × 10⁻³⁴ / 7.11 × 10⁻¹¹ ≈ 9.32 × 10⁻²⁴ kg·m/s.\n\nThat looks tiny, but an electron moving at 3 % of the speed of light has about the same momentum, 8 × 10⁻²⁴ kg·m/s. A collision between the two can therefore move the electron noticeably, which is why Compton could see the photon lose energy."
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Einstein's Photoelectric Equation",
+  "whatItSolves": "Gives the largest kinetic energy of an electron freed from a metal by light of frequency ν: the photon's energy hν minus the work function φ, the least energy needed to take an electron out of that surface.",
+  "whenToUse": "Light falling on a clean metal or photocathode, in a phototube, a photomultiplier or a photoemission experiment. It also gives the threshold: no electrons at all if hν < φ, however bright the light.",
+  "whenNotTo": "It gives the fastest electrons only; most leave with less, having lost energy inside the metal. Very intense laser light can free electrons by absorbing two or more photons at once, which this one-photon equation does not describe. For semiconductors, the relevant energy is measured from the top of the valence band.",
+  "commonMistakes": "Adding φ instead of subtracting it. Treating K_max as the energy of every electron. Using a single textbook φ as exact: measured work functions change by tenths of an eV with the crystal face and the cleanliness of the surface."
+}

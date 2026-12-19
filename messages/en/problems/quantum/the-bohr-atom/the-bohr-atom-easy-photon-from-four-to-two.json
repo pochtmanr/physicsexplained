@@ -1,0 +1,55 @@
+{
+  "statement": "In the Bohr model the energy levels of hydrogen are Eₙ = −13.6 eV / n². An electron drops from the level n = 4 to the level n = 2. Find the energy of each level and the energy of the photon the atom emits.",
+  "steps": {
+    "approach": {
+      "prompt": "Which quantity fixes the energy of the emitted photon?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The energy of the upper level alone, 13.6/16 eV.",
+          "why": "The electron does not leave the atom; it only moves from one bound level to another. The photon carries the difference between the two levels, not the depth of either one."
+        },
+        {
+          "id": "b",
+          "text": "13.6 eV × (4 − 2) / 4², because the energy changes in equal steps.",
+          "why": "Bohr's levels are not evenly spaced. They crowd together as n grows, because they go as 1/n², so the step between levels depends on which two levels they are."
+        },
+        {
+          "id": "c",
+          "text": "The difference E₄ − E₂ between the two levels: hν = E_upper − E_lower."
+        },
+        {
+          "id": "d",
+          "text": "The electron's kinetic energy on the n = 4 orbit, which it throws off as light.",
+          "why": "Moving down an orbit, the electron actually speeds up, and its kinetic energy grows. The energy that leaves as light is the drop in total energy, kinetic plus potential, between the two levels."
+        }
+      ]
+    },
+    "E_u": {
+      "prompt": "Find the energy of the level n = 4, in eV.",
+      "hint": "E₄ = −13.6 eV / 4² = −13.6 eV / 16.",
+      "commonMistakes": [
+        "dropped the minus sign: bound levels lie below zero, the energy of a free electron at rest",
+        "divided by 4 instead of 4²"
+      ]
+    },
+    "E_l": {
+      "prompt": "Find the energy of the level n = 2, in eV.",
+      "hint": "E₂ = −13.6 eV / 2² = −13.6 eV / 4.",
+      "commonMistakes": [
+        "divided by 2 instead of 2²",
+        "used +13.6 eV, which puts the level above the ionisation limit"
+      ]
+    },
+    "dE": {
+      "prompt": "Find the energy of the emitted photon, in eV.",
+      "hint": "Subtract the lower level from the upper one: E₄ − E₂ = (−0.85 eV) − (−3.40 eV).",
+      "commonMistakes": [
+        "subtracted the other way round and reported a negative photon energy",
+        "added the magnitudes, 0.85 + 3.40, instead of taking the difference"
+      ]
+    }
+  },
+  "finalAnswerProse": "E₄ = −0.85 eV and E₂ = −3.40 eV, so the photon carries 2.55 eV.",
+  "walkthrough": "Bohr's rule for light is that an atom emits a photon only when the electron jumps from one stationary state to a lower one, and the photon carries away exactly the energy difference: hν = E_upper − E_lower.\n\nThe levels are Eₙ = −13.6 eV / n². For n = 4 that is −13.6 / 16 = −0.85 eV; for n = 2 it is −13.6 / 4 = −3.40 eV. Both are negative because the electron is bound: it would take energy to pull it free.\n\nThe photon energy is E₄ − E₂ = −0.85 − (−3.40) = 2.55 eV. With hc = 1240 eV·nm that is a wavelength of 1240 / 2.55 ≈ 486 nm: the blue-green Balmer line Hβ, one of the four lines Ångström measured in the hydrogen spectrum."
+}

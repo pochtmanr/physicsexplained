@@ -1,0 +1,157 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { PhotoelectricBenchScene } from "@/components/physics/the-photoelectric-effect/photoelectric-bench-scene";
+import { StoppingVoltageScene } from "@/components/physics/the-photoelectric-effect/stopping-voltage-scene";
+import { PhotocurrentCurvesScene } from "@/components/physics/the-photoelectric-effect/photocurrent-curves-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Albert Einstein", href: "/physicists/albert-einstein" },
+  { type: "physicist", label: "Heinrich Hertz", href: "/physicists/heinrich-hertz" },
+  { type: "physicist", label: "Philipp Lenard", href: "/physicists/philipp-lenard" },
+  { type: "physicist", label: "Robert Millikan", href: "/physicists/robert-millikan" },
+  { type: "physicist", label: "Max Planck", href: "/physicists/max-planck" },
+  { type: "term", label: "Photoelectric effect", href: "/dictionary/photoelectric-effect" },
+  { type: "term", label: "Photon", href: "/dictionary/photon" },
+  { type: "term", label: "Work function", href: "/dictionary/work-function" },
+  { type: "term", label: "Threshold frequency", href: "/dictionary/threshold-frequency" },
+  { type: "term", label: "Stopping voltage", href: "/dictionary/stopping-voltage" },
+  { type: "term", label: "Planck constant", href: "/dictionary/planck-constant" },
+  { type: "term", label: "Electron volt", href: "/dictionary/electron-volt" },
+]}>
+
+
+<TopicHeader
+  eyebrow="FIG.02 · THE BIRTH OF QUANTUM"
+  title="THE PHOTOELECTRIC EFFECT"
+  subtitle="Brighter light frees more electrons, never faster ones. Einstein's Nobel paper."
+/>
+
+<Section index={1} title="A spark that jumped too easily">
+
+In 1887, in a darkened room at the technical college in Karlsruhe, <PhysicistLink slug="heinrich-hertz">Heinrich Hertz</PhysicistLink> was doing the experiment that would make his name: making electromagnetic waves with one spark gap and detecting them with another. The sparks in his detector were faint, so he shut the receiver in a dark case to see them better. The sparks got shorter.
+
+He chased the effect for months. It was not the case itself but what the case blocked: light from the transmitter's spark. Glass in the way stopped the effect; quartz, which lets ultraviolet through, did not. Ultraviolet light falling on the metal of a spark gap made the spark jump more easily. Hertz reported it in the *Annalen der Physik* that year, described it carefully, and said he could not explain it. He went back to his waves.
+
+A year later Wilhelm Hallwachs made it cleaner. A zinc plate charged negatively and lit with ultraviolet lost its charge; a plate charged positively kept it. Light was carrying negative charge out of the metal. In 1899 J. J. Thomson measured the charge-to-mass ratio of what came out and found the same particles as in cathode rays: electrons. Light knocks electrons out of metals. That is the <Term slug="photoelectric-effect">photoelectric effect</Term>.
+
+None of this was yet a crisis. Light was an electromagnetic wave — Hertz himself had just proved it — and a wave carries energy that can shake an electron loose. The trouble came with the details.
+
+</Section>
+
+<Section index={2} title="Lenard's measurements">
+
+<PhysicistLink slug="philipp-lenard">Philipp Lenard</PhysicistLink>, who had been Hertz's assistant in Bonn, put the effect into a vacuum tube in 1902. Light fell on a metal plate, the cathode; electrons flew across to a second plate, the collector, and the current between them was measured. By holding the collector at a negative voltage relative to the cathode he could make the electrons climb a hill. Only electrons with enough kinetic energy got over it, so the voltage at which the current stopped measured the energy of the fastest electrons.
+
+He found two things. Brighter light gave more current: more electrons per second. But the energy of the fastest electrons did not change with brightness at all. Lenard varied the intensity of his carbon-arc lamp over a wide range and the stopping voltage stayed put. It changed only when he changed the kind of light.
+
+<SceneCard caption="FIG.02a — the phototube. Photons land on a metal cathode; electrons leave only if each photon carries more than the work function, and reach the collector only if they can climb the voltage set between the plates." className="w-full">
+  <PhotoelectricBenchScene />
+</SceneCard>
+
+Try the two controls Lenard had. Turn the intensity up and the stream of electrons thickens, but the readout of the largest kinetic energy does not move. Change the frequency and it does. Then set the collector voltage negative: the current falls, and at one particular voltage, the <Term slug="stopping-voltage">stopping voltage</Term>, it stops. Choose sodium and a red frequency and nothing comes out at all, at any intensity.
+
+Lenard won the Nobel Prize in 1905 for his work on cathode rays. He later became the leading figure of the "Deutsche Physik" movement, which denounced relativity as "Jewish physics" and served the Nazi regime. His measurements stand; they are the evidence that sank the wave picture of the effect.
+
+</Section>
+
+<Section index={3} title="Three things a wave cannot do">
+
+Put Lenard's results next to what classical electromagnetism predicts, and three of them fail.
+
+**The threshold.** For each metal there is a lowest frequency, the <Term slug="threshold-frequency">threshold frequency</Term>, below which no electrons come out, however bright the light. A wave of any frequency carries energy in proportion to its intensity; turn it up enough and it should shake an electron free. It does not.
+
+**The energy.** The energy of the fastest electrons depends on the frequency of the light and not on its intensity. In a wave picture the electric field that pushes the electron grows with intensity, so brighter light should throw electrons out faster. It does not.
+
+**The timing.** A wave spreads its energy evenly over the illuminated surface. In dim light, an electron confined to an atom-sized patch should need to soak up energy for a long time before it has enough to escape — classical estimates for faint light ran to minutes or longer. In fact the current starts at once: later measurements put the delay below a few billionths of a second.
+
+<Callout variant="intuition">
+Rain and a swimming pool are a fair picture. A wave delivers energy like a rising tide, evenly everywhere; enough tide lifts anything. The photoelectric effect behaves as if energy arrived in drops of fixed size, and an electron could be knocked out only by a single drop big enough to do it alone.
+</Callout>
+
+</Section>
+
+<Section index={4} title="Einstein's light quanta">
+
+In March 1905 the *Annalen der Physik* received a paper from a patent clerk in Bern, <PhysicistLink slug="albert-einstein">Albert Einstein</PhysicistLink>, with a cautious title: "On a heuristic point of view concerning the production and transformation of light" (*Ann. Phys.* 17, 132). Most of it is about thermodynamics. Einstein showed that the entropy of dilute black-body radiation, in the regime described by Wien's law, has the same mathematical form as the entropy of a gas of independent particles, each with energy proportional to its frequency. He took the analogy seriously: light, he proposed, behaves *as if* it consisted of independent quanta of energy.
+
+<PhysicistLink slug="max-planck">Planck</PhysicistLink> had introduced the constant h five years earlier, in [the black-body problem](/quantum/black-body-radiation), as a property of how matter exchanges energy with radiation. Einstein went further: the energy is in lumps in the light itself. In modern notation each quantum carries
+
+<EquationBlock id="EQ.01">
+  <span className="font-mono text-lg">E = hν = hc / λ</span>
+</EquationBlock>
+
+where ν is the frequency, λ the wavelength and h = 6.626 × 10⁻³⁴ J·s the <Term slug="planck-constant">Planck constant</Term>. A violet photon at 400 nm carries 3.10 <Term slug="electron-volt">electronvolts</Term>; a red one at 700 nm, 1.77 eV.
+
+Near the end of the paper Einstein applied the idea to Lenard's experiment. A quantum is absorbed by one electron and gives it all its energy. To leave the metal the electron must pay at least a fixed amount, which we now call the <Term slug="work-function">work function</Term> φ. What remains is kinetic energy:
+
+<EquationBlock id="EQ.02">
+  <span className="font-mono text-lg">K_max = hν − φ</span>
+</EquationBlock>
+
+Einstein wrote the light quantum's energy as (R/N)βν, using the constants of his own entropy argument; (R/N)β is Planck's h. The content is the same. The three failures dissolve at once. Below ν₀ = φ/h a single quantum cannot pay the exit fee, and quanta do not pool their energy, so nothing comes out: a threshold. The fastest electrons get hν − φ, which depends on frequency only: intensity sets the number of quanta, not their size. And an electron that absorbs a quantum leaves at once: no delay.
+
+The equation also made a prediction nobody had tested. Since the stopping voltage satisfies e·V_s = K_max,
+
+<EquationBlock id="EQ.03">
+  <span className="font-mono text-lg">e·V_s = hν − φ</span>
+</EquationBlock>
+
+a plot of stopping voltage against frequency must be a straight line, and its slope must be h/e — the same for every metal, and fixed by a constant taken from black-body radiation.
+
+</Section>
+
+<Section index={5} title="Millikan sets out to refute it">
+
+Almost nobody believed the light quanta. Interference and diffraction had settled that light was a wave; Maxwell's theory described it perfectly. When Planck and three colleagues recommended Einstein for the Prussian Academy in 1913, they asked that his light-quantum hypothesis not be held too much against him.
+
+<PhysicistLink slug="robert-millikan">Robert Millikan</PhysicistLink> at the University of Chicago, fresh from measuring the charge of the electron, spent about ten years testing Einstein's equation, expecting it to fail. The hard part was the surface. Alkali metals oxidise in moments, and an oxide layer changes the work function. Millikan built what he called a "machine shop in vacuo": inside an evacuated vessel, an electromagnetically driven knife shaved fresh surfaces off cylinders of sodium, lithium and potassium just before each measurement.
+
+<SceneCard caption="FIG.02b — stopping voltage against frequency. One straight line per metal, all with the slope h/e; each crosses the frequency axis at its own threshold." className="w-full">
+  <StoppingVoltageScene />
+</SceneCard>
+
+The lines here are computed from Einstein's equation, not taken from Millikan's tables, but they are what he found. Pick any metal: the line starts at that metal's threshold and climbs with slope 4.14 × 10⁻¹⁵ volts per hertz. Extend it back and it meets the voltage axis at −φ/e. Every metal gives a parallel line; only the work function changes. In his 1916 paper, "A direct photoelectric determination of Planck's h" (*Phys. Rev.* 7, 355), Millikan reported h = 6.57 × 10⁻³⁴ J·s from the slope, within one percent of the value from black-body radiation.
+
+He confirmed the equation and still rejected its explanation. In the same paper he wrote that "the semi-corpuscular theory by which Einstein arrived at his equation seems at present to be wholly untenable." An equation can be right for reasons its author's contemporaries refuse, and here the experimentalist who proved it was among them.
+
+</Section>
+
+<Section index={6} title="Current, voltage, and the two kinds of more">
+
+The full current–voltage curve of a phototube carries both halves of the story. At large accelerating voltage every emitted electron is collected and the current levels off: the saturation current, set by how many electrons are freed per second. At retarding voltages the slow electrons are turned back first, and the current falls until, at −V_s, even the fastest are stopped.
+
+<SceneCard caption="FIG.02c — photocurrent against collector voltage. Power moves the plateau; frequency moves the cutoff." className="w-full">
+  <PhotocurrentCurvesScene />
+</SceneCard>
+
+Compare two beams of the same frequency and different power: the plateaus differ, the cutoff is shared. Compare two beams of the same power and different frequency: the higher-frequency curve cuts off at a more negative voltage, and its plateau is *lower*, because at the same power fewer, larger quanta arrive each second. The cutoff is exact; the shape of the rise between cutoff and plateau is drawn schematically, since in a real tube it depends on the electrodes.
+
+<Callout variant="math">
+A beam of power P at frequency ν delivers N = P/(hν) photons per second. If a fraction η of them, the quantum efficiency, each yield a collected electron, the saturation current is I = η·e·P/(hν). For 1 mW of violet light at 400 nm, N ≈ 2.0 × 10¹⁵ per second; with η = 10 %, I ≈ 32 µA.
+</Callout>
+
+</Section>
+
+<Section index={7} title="What it proved, and what it did not">
+
+The Nobel committee gave Einstein the 1921 prize, awarded in 1922, "for his services to Theoretical Physics, and especially for his discovery of the law of the photoelectric effect." The citation names the equation, not relativity and not the light quantum. Millikan's prize in 1923 cited his work on the elementary charge and on the photoelectric effect. The word for the quantum came later still: <Term slug="photon">photon</Term> was coined by the chemist Gilbert N. Lewis in 1926 for a hypothetical particle quite different from Einstein's, and the name outlived his idea.
+
+Here the modern view parts from the textbook story. The photoelectric effect does not, on its own, prove that light is made of photons. In 1969 Willis Lamb and Marlan Scully showed that a classical electromagnetic wave falling on electrons described by quantum mechanics — with discrete bound states and a continuum above the work function — reproduces every feature of this topic: the threshold, K_max = hν − φ, a current proportional to intensity, and emission that starts without delay. What is quantised in that account is the matter, not the field. What the effect does prove is that energy is exchanged between light and electrons in amounts hν, and that h is the same constant Planck found in black-body radiation.
+
+The evidence that the light itself comes in quanta came from other experiments. In 1923 Arthur Compton scattered X-rays from electrons and found the collision kinematics of particles carrying momentum h/λ, the subject of [the next topic](/quantum/the-momentum-of-light). The decisive test came in 1977, when Kimble, Dagenais and Mandel observed photon antibunching in the fluorescence of sodium atoms: a detector that has just clicked does not click again at once, which no classical wave can reproduce. Einstein's heuristic was right, but the photoelectric effect alone was not the proof of it.
+
+The effect itself is everywhere. Photomultiplier tubes use photocathodes of caesium and antimony compounds, whose low work functions respond to visible light, and multiply each freed electron into millions; the Super-Kamiokande neutrino detector in Japan is lined with about eleven thousand of them. The pixels of a phone camera rely on a close cousin, the internal photoelectric effect: a photon lifts an electron across the band gap of silicon instead of out of the material, which is why silicon sensors stop responding beyond about 1100 nm. Solar cells use the same process to drive a current. Photoelectron spectroscopy turns Einstein's equation around: shine light of known hν, measure the electrons' energies, and read off how tightly each was bound.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+The photoelectric effect gave light quanta energy hν. If they are particles, they should also carry momentum, and a collision between a quantum and an electron should obey the same conservation laws as billiard balls. Compton found exactly that in 1923, with X-rays whose wavelength grew when they scattered: [the momentum of light](/quantum/the-momentum-of-light).
+
+</Section>
+
+</TopicPageLayout>

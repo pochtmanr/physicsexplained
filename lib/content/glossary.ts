@@ -2945,6 +2945,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedTopics: [
       { branchSlug: "relativity", topicSlug: "compton-scattering" },
       { branchSlug: "relativity", topicSlug: "four-momentum" },
+      { branchSlug: "quantum", topicSlug: "the-momentum-of-light" },
     ],
   },
   // RT §05 — SR Applications
@@ -4558,6 +4559,223 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
       { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+    ],
+  },
+  // QM §05 Module 1 — The Birth of Quantum (prose in content/seeds/quantum-module-1.json)
+  {
+    slug: "black-body",
+    category: "concept",
+    relatedPhysicists: ["max-planck", "gustav-kirchhoff"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+    ],
+  },
+  {
+    slug: "ultraviolet-catastrophe",
+    category: "phenomenon",
+    relatedPhysicists: ["john-william-strutt-rayleigh", "james-jeans"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+    ],
+  },
+  {
+    slug: "planck-constant",
+    category: "concept",
+    relatedPhysicists: ["max-planck", "robert-millikan"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+    ],
+  },
+  {
+    slug: "planck-radiation-law",
+    category: "concept",
+    relatedPhysicists: ["max-planck"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+    ],
+  },
+  {
+    slug: "rayleigh-jeans-law",
+    category: "concept",
+    relatedPhysicists: ["john-william-strutt-rayleigh", "james-jeans"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+    ],
+  },
+  {
+    slug: "wien-displacement-law",
+    category: "concept",
+    relatedPhysicists: ["wilhelm-wien"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+    ],
+  },
+  {
+    slug: "photon",
+    category: "concept",
+    relatedPhysicists: ["albert-einstein", "arthur-compton"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+      { branchSlug: "quantum", topicSlug: "the-momentum-of-light" },
+    ],
+  },
+  {
+    slug: "photoelectric-effect",
+    category: "phenomenon",
+    relatedPhysicists: ["albert-einstein", "philipp-lenard", "heinrich-hertz"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+    ],
+  },
+  {
+    slug: "work-function",
+    category: "concept",
+    relatedPhysicists: ["albert-einstein"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+    ],
+  },
+  {
+    slug: "stopping-voltage",
+    category: "concept",
+    relatedPhysicists: ["robert-millikan", "philipp-lenard"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+    ],
+  },
+  {
+    slug: "threshold-frequency",
+    category: "concept",
+    relatedPhysicists: ["albert-einstein"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+    ],
+  },
+  {
+    slug: "electron-volt",
+    category: "unit",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+      { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
+    ],
+  },
+  {
+    slug: "photon-momentum",
+    category: "concept",
+    relatedPhysicists: ["arthur-compton", "albert-einstein"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-momentum-of-light" },
+    ],
+  },
+  {
+    slug: "compton-wavelength",
+    category: "concept",
+    relatedPhysicists: ["arthur-compton"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-momentum-of-light" },
+    ],
+  },
+  {
+    slug: "nuclear-atom",
+    category: "concept",
+    relatedPhysicists: ["ernest-rutherford"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+    ],
+  },
+  {
+    slug: "stationary-state",
+    category: "concept",
+    relatedPhysicists: ["niels-bohr"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+      { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
+    ],
+  },
+  {
+    slug: "bohr-model",
+    category: "concept",
+    relatedPhysicists: ["niels-bohr"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+    ],
+  },
+  {
+    slug: "energy-level",
+    category: "concept",
+    relatedPhysicists: ["niels-bohr", "james-franck", "gustav-hertz"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+      { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
+    ],
+  },
+  {
+    slug: "quantum-number",
+    category: "concept",
+    relatedPhysicists: ["niels-bohr"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+    ],
+  },
+  {
+    slug: "ground-state",
+    category: "concept",
+    relatedPhysicists: ["niels-bohr"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+      { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
+    ],
+  },
+  {
+    slug: "excited-state",
+    category: "concept",
+    relatedPhysicists: ["niels-bohr", "james-franck"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+      { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
+    ],
+  },
+  {
+    slug: "ionization-energy",
+    category: "concept",
+    relatedPhysicists: ["niels-bohr"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+      { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
+    ],
+  },
+  {
+    slug: "rydberg-formula",
+    category: "concept",
+    relatedPhysicists: ["johannes-rydberg"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+    ],
+  },
+  {
+    slug: "spectral-line",
+    category: "phenomenon",
+    relatedPhysicists: ["johann-balmer", "gustav-kirchhoff"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+      { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
+    ],
+  },
+  {
+    slug: "balmer-series",
+    category: "phenomenon",
+    relatedPhysicists: ["johann-balmer", "johannes-rydberg"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+    ],
+  },
+  {
+    slug: "correspondence-principle",
+    category: "concept",
+    relatedPhysicists: ["niels-bohr"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
     ],
   },
 ];

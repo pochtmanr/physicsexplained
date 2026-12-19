@@ -1,0 +1,7 @@
+{
+  "name": "Franck–Hertz Dip Positions",
+  "whatItSolves": "Gives the accelerating voltages at which the collector current of a Franck–Hertz tube drops: one more dip each time the electrons can afford one more inelastic collision of energy E_a. The spacing between dips measures the excitation energy of the atoms directly, in volts.",
+  "whenToUse": "Reading or predicting a Franck–Hertz curve: finding an atom's first excitation energy from the spacing of the dips, the contact potential from the position of the first dip, or how many dips fit in a voltage sweep.",
+  "whenNotTo": "When the spacing between successive dips matters at the level of a few per cent: at real vapour pressures the spacing grows slowly with the order of the dip, because electrons run on for a mean free path before colliding. Use the corrected spacing formula then. It also ignores dips from higher levels, which appear at higher voltages in some tubes.",
+  "commonMistakes": "Reading the excitation energy off the first dip, which also contains the contact potential. Dividing the last dip voltage by the number of dips instead of taking differences. Expecting the current to fall to zero at a dip: it only falls to a minimum."
+}

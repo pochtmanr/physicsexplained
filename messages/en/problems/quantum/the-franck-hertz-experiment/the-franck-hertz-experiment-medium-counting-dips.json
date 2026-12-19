@@ -1,0 +1,47 @@
+{
+  "statement": "A mercury Franck–Hertz tube has an excitation energy of 4.89 eV and a contact potential of 2.1 V between cathode and grid. The accelerating voltage is swept from 0 to 30 V. Ignoring the slow growth of the spacing with order, at what voltage is the first current dip, and how many dips does the sweep record?",
+  "steps": {
+    "approach": {
+      "prompt": "Where does the n-th dip sit?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "At U_n = U_c + n·E_a/e: the applied voltage first makes up the contact potential, then each dip needs one more 4.89 eV."
+        },
+        {
+          "id": "b",
+          "text": "At U_n = n·E_a/e: the contact potential does not matter.",
+          "why": "The contact potential adds to or takes from every voltage the electrons feel. It moves all the dips by the same amount, which is why the first dip is not at 4.89 V."
+        },
+        {
+          "id": "c",
+          "text": "At U_n = n·(E_a/e + U_c): the contact potential is paid again for every collision.",
+          "why": "The contact potential is a fixed offset between two electrodes. An electron crosses it once; it does not grow with the number of collisions."
+        },
+        {
+          "id": "d",
+          "text": "At U_n = U_c − n·E_a/e: each collision lowers the voltage needed.",
+          "why": "Each collision takes 4.89 eV away from the electron, so more voltage, not less, is needed for every further collision."
+        }
+      ]
+    },
+    "U_1": {
+      "prompt": "Find the accelerating voltage of the first dip.",
+      "hint": "U_1 = U_c + E_a/e = 2.1 V + 4.89 V.",
+      "commonMistakes": [
+        "subtracted the contact potential instead of adding it",
+        "gave 4.89 V, the spacing, as the position"
+      ]
+    },
+    "N": {
+      "prompt": "How many dips are there between 0 and 30 V?",
+      "hint": "Find the largest whole n with 2.1 + 4.89·n ≤ 30, that is n ≤ (30 − 2.1)/4.89.",
+      "commonMistakes": [
+        "divided 30 V by 4.89 V without removing the contact potential, which gives 6",
+        "rounded 5.7 up to 6 instead of down"
+      ]
+    }
+  },
+  "finalAnswerProse": "The first dip is at about 6.99 V and the sweep records 5 dips, at roughly 7.0, 11.9, 16.8, 21.7 and 26.6 V.",
+  "walkthrough": "An electron gains energy only from the voltage it actually feels. Because the cathode and the grid are made of different metals, a contact potential U_c sits between them, and the applied voltage must first make that up. After that, each dip appears when the electrons can just afford one more inelastic collision: U_n = U_c + n·E_a/e.\n\nThe first dip: U_1 = 2.1 + 4.89 = 6.99 V. That is why a real tube never shows its first dip at 4.9 V.\n\nThe count: n ≤ (30 − 2.1)/4.89 = 5.71, so n = 5. The dips are at 6.99, 11.88, 16.77, 21.66 and 26.55 V; the sixth would be at 31.44 V, beyond the sweep.\n\nIn a real tube the spacing grows slowly with order, because electrons run on for about a mean free path after reaching 4.89 eV before they collide. Over five dips at normal vapour pressure that adds only a few tenths of a volt, too little to change the count here."
+}

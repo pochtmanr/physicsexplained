@@ -1,0 +1,54 @@
+{
+  "statement": "A 71.1 pm X-ray photon scatters through 90° off a free electron at rest. Find the scattered wavelength, the energy of the incoming photon, and the kinetic energy of the recoil electron. Use λ_C = 2.426 pm and hc = 1239.84 eV·nm.",
+  "steps": {
+    "approach": {
+      "prompt": "Where does the electron's kinetic energy come from?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "From the photon: K = hc/λ − hc/λ′, the energy the photon loses."
+        },
+        {
+          "id": "b",
+          "text": "From the photon's momentum: K = p²/2m with p = h/λ.",
+          "why": "The electron's momentum is not the photon's original momentum. Only part of it is handed over, as the momentum triangle shows; energy conservation is the direct route."
+        },
+        {
+          "id": "c",
+          "text": "From the whole photon energy hc/λ, because the photon is absorbed.",
+          "why": "In Compton scattering the photon is not absorbed. It leaves with a slightly longer wavelength and keeps almost all of its energy."
+        },
+        {
+          "id": "d",
+          "text": "From the binding energy of the electron, released by the collision.",
+          "why": "The electron is taken as free and at rest. Its kinetic energy comes entirely from the photon."
+        }
+      ]
+    },
+    "lambda_prime": {
+      "prompt": "Find the scattered wavelength λ′, in pm.",
+      "hint": "At 90°, 1 − cos θ = 1, so the shift is exactly λ_C.",
+      "commonMistakes": [
+        "took cos 90° as 1, giving no shift",
+        "subtracted the shift"
+      ]
+    },
+    "E_in": {
+      "prompt": "Find the energy of the incoming photon, in keV.",
+      "hint": "E = hc/λ. With hc in eV·nm and λ in pm, eV·nm/pm = 1000 eV, so hc/λ comes out in keV.",
+      "commonMistakes": [
+        "mixed nm and pm, giving an answer a thousand times too large or too small"
+      ]
+    },
+    "K": {
+      "prompt": "Find the kinetic energy of the recoil electron, in eV.",
+      "hint": "K = hc/λ − hc/λ′. Keep plenty of digits: it is the small difference of two nearly equal numbers.",
+      "commonMistakes": [
+        "rounded the two photon energies before subtracting",
+        "used hc/Δλ, which is the energy of a photon of wavelength Δλ, not the energy lost"
+      ]
+    }
+  },
+  "finalAnswerProse": "The scattered photon has λ′ = 73.53 pm; the incoming photon had 17.44 keV, and the electron recoils with about 575 eV.",
+  "walkthrough": "At 90° the Compton shift is λ_C(1 − cos 90°) = λ_C = 2.426 pm, so λ′ = 71.1 + 2.426 = 73.526 pm.\n\nThe incoming photon's energy is E = hc/λ = 1239.84 eV·nm / 0.0711 nm ≈ 17 438 eV = 17.44 keV. The scattered photon has E′ = 1239.84 / 0.073526 ≈ 16 863 eV.\n\nEnergy is conserved, so the electron takes the difference: K = E − E′ ≈ 575 eV, about 3.3 % of the photon's energy.\n\nA 575 eV electron moves at about 4.7 % of the speed of light, slow enough that K ≈ p²/2m would be a fair approximation here, but the energy route needs no assumption about its speed."
+}

@@ -1,0 +1,47 @@
+{
+  "statement": "An alpha particle (charge +2e) with kinetic energy 7.7 MeV, like the fastest alphas in Geiger and Marsden's sources, approaches a gold nucleus (Z = 79). Treat the nucleus as fixed and use k e² = 1.44 MeV·fm. Find the distance of closest approach d for a head-on collision, then the impact parameter b that deflects the alpha by 60°.",
+  "steps": {
+    "approach": {
+      "prompt": "What sets the head-on distance of closest approach?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The radius of the gold nucleus, where the alpha hits its surface.",
+          "why": "Rutherford's whole point was that at these energies the alpha never touches the nucleus: it is turned back by the Coulomb repulsion well outside it. For gold d is about four times the nuclear radius."
+        },
+        {
+          "id": "b",
+          "text": "The point where all the kinetic energy has become Coulomb potential energy: K = k(2e)(79e)/d."
+        },
+        {
+          "id": "c",
+          "text": "The point where the Coulomb force equals the alpha's weight.",
+          "why": "At closest approach the Coulomb push is about 10³⁰ times the alpha's weight. The alpha stops when its kinetic energy is used up climbing the Coulomb hill, so it is energy, not force balance, that decides."
+        },
+        {
+          "id": "d",
+          "text": "The impact parameter b, because a head-on alpha comes in along b.",
+          "why": "Head-on means b = 0. The impact parameter measures how far the line of flight misses the nucleus; d is a property of the energy and the charges alone."
+        }
+      ]
+    },
+    "d": {
+      "prompt": "Find the head-on distance of closest approach d, in femtometres.",
+      "hint": "d = (k e²) · z · Z / K = 1.44 MeV·fm × 2 × 79 / 7.7 MeV.",
+      "commonMistakes": [
+        "forgot the alpha's charge of 2e",
+        "divided by the energy in joules while k e² is in MeV·fm"
+      ]
+    },
+    "b": {
+      "prompt": "Find the impact parameter that gives a 60° deflection, in femtometres.",
+      "hint": "b = (d/2) · cot(θ/2), with θ/2 = 30° and cot 30° = √3.",
+      "commonMistakes": [
+        "used cot θ instead of cot(θ/2)",
+        "used tan(θ/2): larger deflections need smaller b, so b must shrink as θ grows"
+      ]
+    }
+  },
+  "finalAnswerProse": "d ≈ 29.5 fm, and a 60° deflection needs b ≈ 25.6 fm.",
+  "walkthrough": "Head-on, the alpha slows as it climbs the Coulomb hill and stops when all its kinetic energy has become potential energy: K = k(2e)(Ze)/d. With k e² = 1.44 MeV·fm, d = 1.44 × 2 × 79 / 7.7 ≈ 29.5 fm, about four times the radius of the gold nucleus (≈ 7 fm). The alpha never reaches it.\n\nOff-centre, the alpha follows a hyperbola with the nucleus at its outer focus. Conservation of energy and angular momentum give the classic relation between the impact parameter and the deflection: b = (d/2) · cot(θ/2).\n\nFor θ = 60°, b = 14.8 fm × cot 30° = 14.8 × 1.732 ≈ 25.6 fm.\n\nThe numbers show why large deflections are rare. A gold atom is about 3 × 10⁵ fm (0.3 nm) across; only alphas aimed within some tens of femtometres of a nucleus turn through more than 60°. That tiny target, struck now and then, is Rutherford's nucleus."
+}

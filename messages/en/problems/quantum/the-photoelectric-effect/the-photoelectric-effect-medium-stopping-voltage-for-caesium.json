@@ -1,0 +1,48 @@
+{
+  "statement": "A 405 nm violet laser shines on the caesium cathode of a phototube. The work function of caesium is 2.14 eV. Find the stopping voltage, and the longest wavelength of light that can free electrons from caesium at all. Use hc = 1239.84 eV·nm.",
+  "steps": {
+    "approach": {
+      "prompt": "What does the stopping voltage measure?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The voltage needed to pull every electron out of the metal.",
+          "why": "The electrons are already out of the metal when the voltage acts on them; the voltage sits between the cathode and the collector, outside the metal."
+        },
+        {
+          "id": "b",
+          "text": "The voltage at which the photocurrent reaches its largest value.",
+          "why": "That is the saturation region, at accelerating voltages. The stopping voltage is a retarding voltage at the opposite end of the curve, where the current falls to zero."
+        },
+        {
+          "id": "c",
+          "text": "The average kinetic energy of the emitted electrons, in volts.",
+          "why": "The current stops only when the fastest electrons are turned back, so the stopping voltage measures the largest kinetic energy, not the average."
+        },
+        {
+          "id": "d",
+          "text": "The retarding voltage that just turns back the fastest electrons, so e·V_s equals their kinetic energy K_max."
+        }
+      ]
+    },
+    "V_s": {
+      "prompt": "Find the stopping voltage for 405 nm light on caesium.",
+      "hint": "e·V_s = K_max = hc/λ − φ. With energies in eV, V_s in volts is the same number.",
+      "commonMistakes": [
+        "divided the eV value by 1.6 × 10⁻¹⁹ a second time",
+        "forgot to subtract the work function",
+        "used the photon energy as the stopping voltage"
+      ]
+    },
+    "lambda_0": {
+      "prompt": "Find the threshold wavelength of caesium: the longest wavelength that frees electrons.",
+      "hint": "At threshold the photon has exactly the work function: hc/λ₀ = φ, so λ₀ = hc/φ.",
+      "commonMistakes": [
+        "computed a shortest wavelength instead of a longest one",
+        "used the photon energy of the laser instead of φ"
+      ]
+    }
+  },
+  "finalAnswerProse": "The stopping voltage is about 0.92 V. Caesium responds to light up to about 579 nm, which is yellow, so it reacts to most of the visible spectrum.",
+  "walkthrough": "The stopping voltage is the retarding voltage between cathode and collector at which the photocurrent falls to zero. At that point even the fastest electrons, with kinetic energy K_max, are turned back just before the collector, so e·V_s = K_max.\n\nA 405 nm photon has hc/λ = 1239.84 / 405 ≈ 3.06 eV. Subtract the work function: K_max = 3.06 − 2.14 ≈ 0.92 eV. An electron with 0.92 eV is stopped by 0.92 V, so V_s ≈ 0.92 V. Working in electronvolts saves a conversion: an energy in eV and the voltage that stops it are the same number.\n\nThe threshold is where the photon energy just equals the work function: λ₀ = hc/φ = 1239.84 / 2.14 ≈ 579 nm. Any longer wavelength, however bright, frees nothing. That low threshold is why caesium and its compounds coat the cathodes of photomultiplier tubes."
+}

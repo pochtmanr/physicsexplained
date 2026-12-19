@@ -1,0 +1,47 @@
+{
+  "statement": "An electron in a mercury Franck–Hertz tube has just gained 4.89 eV, enough to excite an atom. How fast is it moving? The tube has 12.0 V across the cathode–grid gap (take the contact potential as zero), and every time an electron reaches 4.89 eV it collides inelastically and loses exactly that much. What kinetic energy does it have when it reaches the grid? Use e = 1.602 × 10⁻¹⁹ C and m_e = 9.109 × 10⁻³¹ kg.",
+  "steps": {
+    "approach": {
+      "prompt": "How many inelastic collisions can an electron make on its way to the grid?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "None: an electron loses energy continuously to the gas and never collects 4.89 eV.",
+          "why": "Below 4.89 eV the collisions are elastic, and a mercury atom is about 370 000 times heavier than an electron, so each one takes almost nothing. The electron keeps gaining energy from the field."
+        },
+        {
+          "id": "b",
+          "text": "One: after the first collision the atom is excited and the electron stops.",
+          "why": "After the collision the electron is still in the field. It starts again from almost nothing and gains another 4.89 eV before the grid, since 12 V is more than twice 4.89 V."
+        },
+        {
+          "id": "c",
+          "text": "Twelve divided by 4.89, which is 2.45 collisions, so the answer is not a whole number.",
+          "why": "Collisions come one at a time. The electron makes two, and the leftover 0.45 of a lump is energy it keeps."
+        },
+        {
+          "id": "d",
+          "text": "Two: 12 V gives 12 eV, enough for two lumps of 4.89 eV but not three."
+        }
+      ]
+    },
+    "v": {
+      "prompt": "Find the speed of an electron with kinetic energy 4.89 eV.",
+      "hint": "Convert to joules (multiply by e), then use K = ½m_e v², so v = √(2K/m_e).",
+      "commonMistakes": [
+        "left the energy in eV inside the square root",
+        "forgot the factor 2 from ½m_e v²"
+      ]
+    },
+    "K": {
+      "prompt": "Find the kinetic energy, in eV, of the electron when it reaches the grid.",
+      "hint": "It gains 12.0 eV in all and gives away 4.89 eV twice.",
+      "commonMistakes": [
+        "subtracted only one collision",
+        "subtracted the retarding voltage, which acts only after the grid"
+      ]
+    }
+  },
+  "finalAnswerProse": "At the threshold the electron moves at about 1.31 × 10⁶ m/s, under half a percent of the speed of light. After two collisions it reaches the grid with about 2.22 eV.",
+  "walkthrough": "Speed first. K = 4.89 eV = 4.89 × 1.602 × 10⁻¹⁹ J = 7.83 × 10⁻¹⁹ J. From K = ½m_e v², v = √(2K/m_e) = √(2 × 7.83 × 10⁻¹⁹ / 9.109 × 10⁻³¹) ≈ 1.31 × 10⁶ m/s. That is about 0.4 % of the speed of light, so the non-relativistic formula is fine.\n\nNow the energy budget. Crossing the whole gap gives the electron 12.0 eV. It reaches 4.89 eV about 40 % of the way across and gives that energy to an atom; it then starts again from rest, reaches 4.89 eV a second time about 80 % of the way across, and collides again. The third lump would need 14.67 eV in all, more than the field supplies.\n\nSo K = 12.0 − 2 × 4.89 = 2.22 eV at the grid. With the usual retarding voltage of about 1.5 V this electron still reaches the collector, so 12 V sits on a rising part of the curve, between the second and third dips."
+}

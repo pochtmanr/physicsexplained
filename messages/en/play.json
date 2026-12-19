@@ -404,5 +404,310 @@
       "light-deflection-and-lensing": "Light deflection and lensing"
     },
     "modelNote": "The disk is drawn as a thin ring of gas on circular orbits, starting at the innermost stable orbit. The gas around Sgr A* and M87* is in fact hotter and puffed up, so the real images look blurrier. Light is traced exactly for a non-spinning black hole; real black holes spin, which shifts and squashes the shadow slightly."
+  },
+  "quantum-light-lab": {
+    "title": "Quantum Light Lab",
+    "subtitle": "Black bodies, photocells and spectra on one bench",
+    "indexCardDescription": "One bench, three experiments that forced the quantum: heat a black body and watch its spectrum shift, shine light on a metal and stop the electrons it frees, and read the bright lines of hydrogen, helium, mercury and sodium lamps.",
+    "aiPrompt": "I'm using a lab bench simulation with three modes: a black body whose temperature I can set (Planck spectrum, Wien peak, Rayleigh–Jeans comparison), a photocell where I choose the wavelength, intensity, cathode metal and retarding voltage, and a spectrometer that shows the emission lines of hydrogen, helium, mercury and sodium lamps with hydrogen's energy levels. Explain what I'm seeing in the mode I'm in, why classical physics could not explain it, and how the idea of light quanta (E = hν) and quantised atomic energy levels does.",
+    "modeLabel": "Experiment",
+    "modes": {
+      "blackbody": "Black body",
+      "photocell": "Photocell",
+      "spectrometer": "Spectra"
+    },
+    "reducedMotion": "Motion is reduced; press play to animate",
+    "controls": {
+      "temperature": "Temperature",
+      "rayleighJeans": "Rayleigh–Jeans",
+      "wavelength": "Wavelength",
+      "intensity": "Intensity",
+      "voltage": "Voltage",
+      "voltageLong": "Collector voltage relative to the cathode; negative values hold the electrons back",
+      "lamp": "Lamp",
+      "wide": "UV & IR"
+    },
+    "lamps": {
+      "h": "Hydrogen",
+      "he": "Helium",
+      "hg": "Mercury",
+      "na": "Sodium"
+    },
+    "metals": {
+      "cs": "Caesium",
+      "k": "Potassium",
+      "na": "Sodium",
+      "zn": "Zinc",
+      "cu": "Copper"
+    },
+    "modeIntro": {
+      "blackbody": {
+        "title": "A body that only glows",
+        "text": "A black body absorbs all light that falls on it, so the light it gives off depends only on its temperature. Classical physics predicted infinite power at short wavelengths; Planck's 1900 law, built on energy in steps of hν, matches the measured curve."
+      },
+      "photocell": {
+        "title": "Light knocks out electrons",
+        "text": "Light falls on a metal plate in a vacuum tube and frees electrons, which a voltage can speed up or hold back. Whether any electrons come out depends on the colour of the light, not its brightness: each photon of energy hν frees at most one electron."
+      },
+      "spectrometer": {
+        "title": "Atoms give light in sharp lines",
+        "text": "A hot gas does not glow with a smooth spectrum: it emits a few exact wavelengths, the same every time for the same element. Each line is a jump between two energy levels of the atom; for hydrogen, Bohr's 1913 model predicts where every line falls."
+      }
+    },
+    "presetsTitle": "Start from",
+    "presets": {
+      "human": {
+        "name": "A person",
+        "meta": "310 K",
+        "story": "You glow too, but at about 9.3 µm, far in the infrared. Thermal cameras see it; eyes cannot."
+      },
+      "candle": {
+        "name": "A candle",
+        "meta": "≈ 1900 K",
+        "story": "The glowing soot in a candle flame is close to a black body at about 1900 K. Most of its power is infrared; the visible part gives the warm colour."
+      },
+      "tungsten": {
+        "name": "A light bulb",
+        "meta": "2856 K",
+        "story": "A tungsten filament at 2856 K is the international standard for incandescent light (CIE illuminant A). Only about one tenth of its power falls in the visible band."
+      },
+      "sun": {
+        "name": "The Sun",
+        "meta": "5772 K",
+        "story": "The Sun's effective temperature is 5772 K (IAU 2015). Its spectrum peaks near 502 nm, inside the band our eyes evolved to see."
+      },
+      "sirius": {
+        "name": "Sirius",
+        "meta": "≈ 9940 K",
+        "story": "Sirius A, the brightest star in the night sky, is about 9940 K. Its peak lies in the ultraviolet, so it looks bluish white."
+      },
+      "redSodium": {
+        "name": "Red light on sodium",
+        "meta": "650 nm · Na",
+        "story": "Red photons carry 1.91 eV, less than sodium's work function of 2.75 eV. Turn the intensity up as far as you like: no electron leaves. This is what classical waves could not explain."
+      },
+      "violetSodium": {
+        "name": "Violet on sodium",
+        "meta": "405 nm · Na",
+        "story": "A 405 nm photon carries 3.06 eV, 0.31 eV more than sodium needs. The electrons come out slowly, and a retarding voltage of 0.31 V stops even the fastest."
+      },
+      "hallwachs": {
+        "name": "Ultraviolet on zinc",
+        "meta": "254 nm · Zn",
+        "story": "In 1888 Wilhelm Hallwachs found that ultraviolet light discharges a negatively charged zinc plate. The 253.65 nm mercury line has enough energy for zinc's 3.63 eV."
+      },
+      "millikan": {
+        "name": "Millikan's test",
+        "meta": "365 nm · Na",
+        "story": "Millikan expected Einstein's equation to fail. Measuring stopping voltages for mercury lines on sodium, he found the straight line it predicts, with slope h/e (1916)."
+      },
+      "balmer": {
+        "name": "Hydrogen Balmer",
+        "meta": "H · Hα",
+        "story": "Balmer found a formula for these four visible lines in 1885 without knowing why it worked. Bohr's model explains it: every line ends on level n = 2."
+      },
+      "sodiumD": {
+        "name": "Sodium D lines",
+        "meta": "Na · 589 nm",
+        "story": "The yellow of sodium street lamps is two lines 0.6 nm apart, the D doublet. The split comes from the electron's spin, which Bohr's model does not have."
+      },
+      "mercury": {
+        "name": "Mercury lamp",
+        "meta": "Hg · 253.65 nm",
+        "story": "Most of a mercury lamp's light is the ultraviolet line at 253.65 nm, from the same level the electrons excite in the Franck–Hertz experiment (4.89 eV)."
+      },
+      "heliumD3": {
+        "name": "Helium D₃",
+        "meta": "He · 587.56 nm",
+        "story": "In 1868 astronomers saw a line near 587.6 nm in the Sun that matched no known element. It was named helium, from the Greek for Sun, and found on Earth in 1895."
+      }
+    },
+    "readings": "Readings",
+    "seeTitle": "What you see",
+    "readMore": "Read more",
+    "topics": {
+      "black-body-radiation": "Black-body radiation",
+      "the-photoelectric-effect": "The photoelectric effect",
+      "the-momentum-of-light": "The momentum of light",
+      "the-bohr-atom": "The Bohr atom",
+      "the-franck-hertz-experiment": "The Franck–Hertz experiment"
+    },
+    "modelTitle": "About the model",
+    "modelNote": {
+      "blackbody": "The curve is Planck's law, computed, not measured data. The wavelength axis is logarithmic and the vertical axis rescales so the peak always fits; the power of ten on the axis shows how fast the radiance grows. The glow colour is the hue of the spectrum seen by a standard observer (CIE 1931), with brightness set aside; below about 798 K (the Draper point) a body's visible glow is too faint to see.",
+      "photocell": "The beam carries up to 10 µW, and the current assumes one electron for every thousand photons; real cathodes range from a few per cent (alkali metals) to about one in ten thousand (copper), so the current is illustrative while its proportions are not. The drawing frees an electron for every photon that arrives, with kinetic energy spread evenly from zero to K_max. The shape of the I–V curve between cutoff and saturation is schematic; the cutoff at −V_s and the plateau are exact.",
+      "spectrometer": "Line positions are measured air wavelengths. Brightness on the strip follows the logarithm of each line's relative intensity. The hydrogen level diagram uses Bohr's energies with the proton's finite mass; its axis is broken between n = 1 and n = 2 so the upper levels have room."
+    },
+    "sources": {
+      "blackbody": "Constants: CODATA 2018. Colour-matching functions: Wyman, Sloan & Shirley, JCGT 2(2) (2013).",
+      "photocell": "Work functions: CRC Handbook of Chemistry and Physics, polycrystalline surfaces (Michaelson, J. Appl. Phys. 48, 4729 (1977)). Measured values depend on the surface by tenths of an eV.",
+      "spectrometer": "Lines: NIST Atomic Spectra Database (Kramida, Ralchenko, Reader and NIST ASD Team), observed air wavelengths and relative intensities."
+    },
+    "bb": {
+      "temperature": "Temperature",
+      "peak": "Peak λ_max",
+      "exitance": "Power σT⁴",
+      "peakPhoton": "Photon at peak",
+      "visibleShare": "Visible share",
+      "glow": "Glow",
+      "glowSeen": "visible",
+      "glowNone": "too faint to see"
+    },
+    "bbSee": {
+      "curve": {
+        "term": "Planck curve.",
+        "text": "Power the body radiates at each wavelength, per unit area and solid angle."
+      },
+      "peak": {
+        "term": "Wien peak.",
+        "text": "The curve's highest point, at λ_max = b/T: double the temperature and it moves to half the wavelength."
+      },
+      "rj": {
+        "term": "Rayleigh–Jeans.",
+        "text": "The classical prediction, kT for every wave mode. It fits at long wavelengths and runs off to infinity at short ones."
+      },
+      "bands": {
+        "term": "Hatched bands.",
+        "text": "Ultraviolet and infrared, light the eye cannot see; the visible band carries its true colours."
+      },
+      "glow": {
+        "term": "The glowing body.",
+        "text": "The colour a body at this temperature appears, computed from the whole spectrum."
+      }
+    },
+    "pc": {
+      "metal": "Cathode",
+      "metalHint": "φ is the work function: the least energy that frees an electron from the surface.",
+      "status": {
+        "dark": "The lamp is off.",
+        "flowing": "Electrons reach the collector: current flows.",
+        "stopped": "Electrons leave the cathode but none reaches the collector.",
+        "below": "Below threshold: each photon has too little energy, so no electron leaves, however bright the light."
+      },
+      "photonEnergy": "Photon hν",
+      "frequency": "Frequency ν",
+      "threshold": "Threshold λ₀",
+      "kMax": "K_max",
+      "stopping": "Stopping V_s",
+      "photonRate": "Photons",
+      "current": "Current",
+      "equation": "K_max = hν − φ = {hv} eV − {phi} eV → {k} eV"
+    },
+    "pcSee": {
+      "photons": {
+        "term": "Photons.",
+        "text": "Each packet is one quantum of light. Brighter light means more photons, not bigger ones."
+      },
+      "electrons": {
+        "term": "Electrons.",
+        "text": "Freed from the cathode, they cross the gap or turn back, depending on the voltage."
+      },
+      "reach": {
+        "term": "Dashed bracket.",
+        "text": "How far the fastest electrons get against a retarding voltage."
+      },
+      "iv": {
+        "term": "I–V curve.",
+        "text": "Current against collector voltage for this light; it levels off when every freed electron is collected."
+      },
+      "point": {
+        "term": "Round marker.",
+        "text": "Where the bench is now."
+      },
+      "stopping": {
+        "term": "−V_s.",
+        "text": "The retarding voltage that stops even the fastest electrons. It depends on the frequency only."
+      }
+    },
+    "spec": {
+      "uv": "ultraviolet",
+      "ir": "infrared",
+      "visible": "visible",
+      "selected": "Selected line",
+      "airWavelength": "λ (air)",
+      "photonEnergy": "Photon energy",
+      "intensity": "Rel. intensity",
+      "bohr": "Bohr predicts",
+      "bohrHint": "Bohr's model, with the proton's mass: the jump from n = {upper} to n = {lower}. The tiny difference from the measured line is fine structure, which needs the electron's spin and relativity.",
+      "offStrip": "This line is outside the strip's range; turn on UV & IR to see it.",
+      "listTitle": "Lines of {spectrum}",
+      "intensityNote": "Relative intensities are approximate: they depend on the lamp and are comparable only within one spectrum."
+    },
+    "specSee": {
+      "strip": {
+        "term": "The strip.",
+        "text": "What a spectroscope shows: each line drawn at its wavelength, in its true colour, brighter for stronger lines."
+      },
+      "bands": {
+        "term": "Hatched bands.",
+        "text": "Ultraviolet and infrared, shown with UV & IR on; lines there are drawn in a neutral tone."
+      },
+      "marker": {
+        "term": "Triangle.",
+        "text": "The selected line. Tap a line, use the list, or press the arrow keys on the spectrum."
+      },
+      "levels": {
+        "term": "Energy levels.",
+        "text": "Hydrogen's levels E_n = −13.6 eV/n². Each arrow is a jump that gives one line; the selected jump is highlighted."
+      },
+      "sticks": {
+        "term": "Stick spectrum.",
+        "text": "Each line's relative intensity on a logarithmic scale."
+      }
+    },
+    "canvas": {
+      "uv": "UV",
+      "visible": "visible",
+      "ir": "IR",
+      "bb": {
+        "axisX": "wavelength (µm, log scale)",
+        "axisY": "B_λ (W·sr⁻¹·m⁻²·µm⁻¹)",
+        "planck": "Planck",
+        "rayleighJeans": "Rayleigh–Jeans",
+        "catastrophe": "classical: → ∞",
+        "peak": "λ_max",
+        "glow": "glow",
+        "noGlow": "no visible glow"
+      },
+      "pc": {
+        "cathode": "cathode",
+        "collector": "collector",
+        "lamp": "light",
+        "belowThreshold": "hν < φ: no electrons",
+        "reach": "fastest electrons",
+        "axisV": "collector voltage (V)",
+        "axisI": "current (nA)",
+        "stopping": "−V_s",
+        "now": "now"
+      },
+      "spec": {
+        "axis": "wavelength in air (nm)",
+        "intensityAxis": "relative intensity (log, approximate)",
+        "levels": "hydrogen energy levels (eV)",
+        "broken": "axis broken",
+        "ionised": "ionised"
+      }
+    },
+    "canvasLabel": {
+      "blackbody": "Planck spectrum of a black body at {T} kelvin on a logarithmic wavelength axis, peaking at {peak} nanometres, with the visible band and its glow colour.",
+      "photocell": "Photocell: light of {lambda} nanometres falls on a {metal} cathode, collector voltage {voltage} volts; {state} Below, the current against voltage curve with the present point.",
+      "above": "photons free electrons.",
+      "below": "the photons have too little energy to free electrons.",
+      "spectrometer": "Emission spectrum of a {lamp} lamp; selected line at {line} nanometres. Arrow keys move between lines, or tap a line to select it."
+    },
+    "hint": {
+      "blackbody": {
+        "a": "Slide the temperature",
+        "b": "Turn on Rayleigh–Jeans to see the catastrophe"
+      },
+      "photocell": {
+        "a": "Change the colour, not just the brightness",
+        "b": "Make the voltage negative to stop the electrons"
+      },
+      "spectrometer": {
+        "a": "Tap a line to select it",
+        "b": "Arrow keys step through the lines"
+      }
+    }
   }
 }

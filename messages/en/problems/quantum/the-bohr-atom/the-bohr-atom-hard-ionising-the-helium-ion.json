@@ -1,0 +1,47 @@
+{
+  "statement": "The helium ion He⁺ has a nucleus of charge Z = 2 and a single electron, so the Bohr model applies with Eₙ = −Z² · 13.6 eV / n². Find the energy needed to remove the electron when it is in the level n = 2, and the longest wavelength of light that can do it. Use hc = 1239.84 eV·nm.",
+  "steps": {
+    "approach": {
+      "prompt": "How does the nuclear charge Z change the Bohr energy levels?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Not at all: every one-electron atom has the same levels as hydrogen.",
+          "why": "The Coulomb pull doubles when the nuclear charge doubles, so the electron is held more tightly. He⁺ lines are not hydrogen lines, which is exactly how Bohr identified them in 1913."
+        },
+        {
+          "id": "b",
+          "text": "They scale as Z: twice as deep for helium.",
+          "why": "Z enters twice: once in the force, which makes the orbit smaller by a factor Z, and once more in the energy at that smaller radius. The levels scale as Z²."
+        },
+        {
+          "id": "c",
+          "text": "They scale as 1/Z², because a stronger nucleus pulls the orbit in.",
+          "why": "A smaller orbit means a more tightly bound electron, so the levels get deeper, not shallower. The radius goes as 1/Z; the energy as Z²."
+        },
+        {
+          "id": "d",
+          "text": "They scale as Z², so He⁺ levels are four times deeper than hydrogen's for the same n."
+        }
+      ]
+    },
+    "E_ion": {
+      "prompt": "Find the ionisation energy of He⁺ from n = 2, in eV.",
+      "hint": "Ionisation takes the electron from Eₙ up to E = 0, so E_ion = Z² · 13.6 eV / n².",
+      "commonMistakes": [
+        "used Z instead of Z², getting 6.8 eV",
+        "used the ground state n = 1, getting 54.4 eV"
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the longest wavelength that can ionise the ion from n = 2, in nm.",
+      "hint": "The photon must carry at least E_ion, so λ_max = hc / E_ion.",
+      "commonMistakes": [
+        "took this as the shortest wavelength: shorter wavelengths carry more energy and also ionise",
+        "used hc in J·m with an energy in eV"
+      ]
+    }
+  },
+  "finalAnswerProse": "E_ion = 13.6 eV, so light of wavelength shorter than about 91.2 nm (far ultraviolet) ionises He⁺ from n = 2.",
+  "walkthrough": "For a one-electron ion, Bohr's derivation goes through unchanged with the nuclear charge Ze in place of e. The orbit radius becomes n²a₀/Z and the energy Eₙ = −Z² · 13.6 eV / n².\n\nFor He⁺ (Z = 2) in n = 2: E₂ = −4 × 13.6 / 4 = −13.6 eV. Ionising means lifting the electron to E = 0, so E_ion = 13.6 eV: the level n = 2 of He⁺ is exactly as deep as the ground state of hydrogen.\n\nThe photon must carry at least that much energy: λ_max = hc / E_ion = 1239.84 / 13.6 ≈ 91.2 nm. Any shorter wavelength also works, the excess going into the electron's kinetic energy.\n\nThis Z² scaling is what let Bohr claim the Pickering lines seen in the star ζ Puppis for ionised helium rather than hydrogen. A He⁺ level n = 2k has the same Bohr energy as hydrogen's level k, so every second Pickering line falls almost on a Balmer line, and the ones in between fall at 'half-integer' positions no hydrogen line can reach."
+}

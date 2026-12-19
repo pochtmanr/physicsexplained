@@ -1,0 +1,47 @@
+{
+  "statement": "Caesium-137 emits gamma rays of 661.7 keV. In a detector, each Compton scattering gives an electron some kinetic energy, and there is a sharp upper limit: the Compton edge. Find the energy of a photon scattered straight back, and the largest kinetic energy one scattering can give a free electron. Use m_e c² = 511.0 keV.",
+  "steps": {
+    "approach": {
+      "prompt": "Which scattering gives the electron the most energy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Scattering through 90°, where the shift equals λ_C.",
+          "why": "The shift keeps growing past 90°. 1 − cos θ is 1 at 90° but 2 at 180°."
+        },
+        {
+          "id": "b",
+          "text": "A grazing scatter near 0°, where the electron is hit most directly.",
+          "why": "At small θ the photon is barely deflected and keeps almost all its energy; the electron gets almost nothing."
+        },
+        {
+          "id": "c",
+          "text": "Back-scattering, θ = 180°: the photon comes straight back and the electron goes straight ahead."
+        },
+        {
+          "id": "d",
+          "text": "Any angle: the photon always gives up all its energy.",
+          "why": "That is photoelectric absorption, which makes a separate full-energy peak. A Compton scattering always leaves the photon with some energy."
+        }
+      ]
+    },
+    "E_back": {
+      "prompt": "Find the energy E′ of a photon scattered through 180°, in keV.",
+      "hint": "In energy terms the Compton formula reads E′ = E / (1 + (E/m_e c²)(1 − cos θ)). At 180°, 1 − cos θ = 2.",
+      "commonMistakes": [
+        "used 1 − cos θ = 1",
+        "used the wavelength formula with λ_C but forgot to convert the energy to a wavelength"
+      ]
+    },
+    "K_max": {
+      "prompt": "Find the largest kinetic energy K_max a single scattering can give the electron, in keV.",
+      "hint": "Energy is conserved: K_max = E − E′.",
+      "commonMistakes": [
+        "reported the back-scattered photon energy instead of the electron's",
+        "assumed the electron can take the full 661.7 keV"
+      ]
+    }
+  },
+  "finalAnswerProse": "A back-scattered photon keeps about 184 keV, so the Compton edge sits at about 477 keV.",
+  "walkthrough": "The photon energy is larger than the electron's rest energy (661.7 vs 511.0 keV), so the kinematics are fully relativistic. Rewritten in energies, the Compton formula is E′ = E / (1 + (E/m_e c²)(1 − cos θ)).\n\nThe photon gives up the most when it comes straight back, θ = 180°, where 1 − cos θ = 2: E′ = 661.7 / (1 + 2 × 661.7/511.0) = 661.7 / 3.590 ≈ 184.3 keV.\n\nThe electron takes the rest: K_max = 661.7 − 184.3 ≈ 477.4 keV.\n\nIn a gamma-ray spectrum of ¹³⁷Cs this shows as a continuum of Compton electrons that stops at about 477 keV, well below the full-energy peak at 661.7 keV, and a back-scatter bump near 184 keV from photons that scattered off material around the detector."
+}

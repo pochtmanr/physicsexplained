@@ -2026,6 +2026,60 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   EscapeHeightScene: lazyScene(() =>
     import("@/components/physics/escape-height-scene").then((m) => ({ default: m.EscapeHeightScene })),
   ),
+  // Quantum § 05 · black-body-radiation
+  GlowColorScene: lazyScene(() =>
+    import("@/components/physics/black-body-radiation/glow-color-scene").then((m) => ({ default: m.GlowColorScene })),
+  ),
+  PlanckSpectrumScene: lazyScene(() =>
+    import("@/components/physics/black-body-radiation/planck-spectrum-scene").then((m) => ({ default: m.PlanckSpectrumScene })),
+  ),
+  ModeEnergyScene: lazyScene(() =>
+    import("@/components/physics/black-body-radiation/mode-energy-scene").then((m) => ({ default: m.ModeEnergyScene })),
+  ),
+  // Quantum § 05 · the-photoelectric-effect
+  PhotoelectricBenchScene: lazyScene(() =>
+    import("@/components/physics/the-photoelectric-effect/photoelectric-bench-scene").then((m) => ({ default: m.PhotoelectricBenchScene })),
+  ),
+  StoppingVoltageScene: lazyScene(() =>
+    import("@/components/physics/the-photoelectric-effect/stopping-voltage-scene").then((m) => ({ default: m.StoppingVoltageScene })),
+  ),
+  PhotocurrentCurvesScene: lazyScene(() =>
+    import("@/components/physics/the-photoelectric-effect/photocurrent-curves-scene").then((m) => ({ default: m.PhotocurrentCurvesScene })),
+  ),
+  // Quantum § 05 · the-momentum-of-light
+  ComptonCollisionScene: lazyScene(() =>
+    import("@/components/physics/the-momentum-of-light/compton-collision-scene").then((m) => ({ default: m.ComptonCollisionScene })),
+  ),
+  ComptonShiftGraphScene: lazyScene(() =>
+    import("@/components/physics/the-momentum-of-light/compton-shift-graph-scene").then((m) => ({ default: m.ComptonShiftGraphScene })),
+  ),
+  ComptonSpectrumScene: lazyScene(() =>
+    import("@/components/physics/the-momentum-of-light/compton-spectrum-scene").then((m) => ({ default: m.ComptonSpectrumScene })),
+  ),
+  // Quantum § 05 · the-bohr-atom
+  RutherfordScatteringScene: lazyScene(() =>
+    import("@/components/physics/the-bohr-atom/rutherford-scattering-scene").then((m) => ({ default: m.RutherfordScatteringScene })),
+  ),
+  BohrTransitionsScene: lazyScene(() =>
+    import("@/components/physics/the-bohr-atom/bohr-transitions-scene").then((m) => ({ default: m.BohrTransitionsScene })),
+  ),
+  HydrogenSeriesScene: lazyScene(() =>
+    import("@/components/physics/the-bohr-atom/hydrogen-series-scene").then((m) => ({ default: m.HydrogenSeriesScene })),
+  ),
+  // Quantum § 05 · the-franck-hertz-experiment
+  FranckHertzTubeScene: lazyScene(() =>
+    import("@/components/physics/the-franck-hertz-experiment/franck-hertz-tube-scene").then((m) => ({ default: m.FranckHertzTubeScene })),
+  ),
+  FranckHertzCurveScene: lazyScene(() =>
+    import("@/components/physics/the-franck-hertz-experiment/franck-hertz-curve-scene").then((m) => ({ default: m.FranckHertzCurveScene })),
+  ),
+  MercuryLevelsScene: lazyScene(() =>
+    import("@/components/physics/the-franck-hertz-experiment/mercury-levels-scene").then((m) => ({ default: m.MercuryLevelsScene })),
+  ),
+  // Quantum § 05 · dictionary: correspondence-principle
+  BohrCorrespondenceScene: lazyScene(() =>
+    import("@/components/physics/the-bohr-atom/bohr-correspondence-scene").then((m) => ({ default: m.BohrCorrespondenceScene })),
+  ),
 };
 
 export type SimulationName = keyof typeof SIMULATION_REGISTRY;

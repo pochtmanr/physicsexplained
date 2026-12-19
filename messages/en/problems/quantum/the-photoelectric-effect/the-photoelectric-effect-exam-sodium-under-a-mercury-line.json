@@ -1,0 +1,64 @@
+{
+  "statement": "The 253.7 nm ultraviolet line of a mercury lamp falls on the sodium cathode of a phototube. The work function of sodium is 2.75 eV. The collector is held 1.50 V below the cathode, so the electrons must climb against it. (a) Check that the light frees electrons. (b) Find the largest kinetic energy of the emitted electrons. (c) Find the speed of the fastest electrons as they leave the sodium. (d) Find their speed when they reach the collector. Use hc = 1239.84 eV·nm, e = 1.602 × 10⁻¹⁹ C and m_e = 9.109 × 10⁻³¹ kg.",
+  "steps": {
+    "approach": {
+      "prompt": "Can the non-relativistic formula K = ½mv² be used for these electrons?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "No: anything freed by ultraviolet light moves close to the speed of light.",
+          "why": "A few electronvolts is tiny next to the electron's rest energy of 511 keV. Such electrons move at under 1 % of the speed of light."
+        },
+        {
+          "id": "b",
+          "text": "Yes: their kinetic energy is a few eV, far below the electron's rest energy m_e c² ≈ 511 keV, so relativistic corrections are negligible."
+        },
+        {
+          "id": "c",
+          "text": "Only after the retarding voltage has slowed them; at emission they are relativistic.",
+          "why": "The emission energy is at most a few eV, still negligible next to 511 keV. Emission and arrival are equally non-relativistic."
+        },
+        {
+          "id": "d",
+          "text": "It does not matter, because the speed follows from the stopping voltage alone.",
+          "why": "The speed comes from the kinetic energy through K = ½mv² (or its relativistic form), so the choice of formula does matter in principle; here the simple one is accurate."
+        }
+      ]
+    },
+    "lambda_0": {
+      "prompt": "Find the threshold wavelength of sodium.",
+      "hint": "λ₀ = hc/φ. Emission happens if 253.7 nm is shorter than λ₀.",
+      "commonMistakes": [
+        "concluded no emission because 253.7 nm is not visible",
+        "compared frequencies the wrong way round"
+      ]
+    },
+    "K_max": {
+      "prompt": "Find the largest kinetic energy of the emitted electrons, in eV.",
+      "hint": "K_max = hc/λ − φ = 1239.84/253.7 − 2.75.",
+      "commonMistakes": [
+        "subtracted the 1.50 V already at this step",
+        "forgot to subtract the work function"
+      ]
+    },
+    "v_max": {
+      "prompt": "Find the speed of the fastest electrons as they leave the sodium.",
+      "hint": "Convert K_max to joules by multiplying by e, then v = √(2K/m_e).",
+      "commonMistakes": [
+        "used K in eV directly in ½mv²",
+        "forgot the square root",
+        "used the proton mass"
+      ]
+    },
+    "v_col": {
+      "prompt": "Find the speed of the fastest electrons when they reach the collector.",
+      "hint": "Climbing 1.50 V costs 1.50 eV. The kinetic energy left is K_max − 1.50 eV; then v = √(2K/m_e) again.",
+      "commonMistakes": [
+        "subtracted 1.50 from the speed instead of the energy",
+        "added the 1.50 eV, as if the voltage accelerated the electrons"
+      ]
+    }
+  },
+  "finalAnswerProse": "The threshold is 451 nm, so 253.7 nm light frees electrons. They leave with up to 2.14 eV, at 8.67 × 10⁵ m/s, and the fastest reach the collector at about 4.73 × 10⁵ m/s.",
+  "walkthrough": "The electrons here have energies of a few eV, against a rest energy of 511 keV, so ½mv² is accurate to far better than the data.\n\n(a) The threshold wavelength of sodium is λ₀ = hc/φ = 1239.84 / 2.75 ≈ 451 nm. The mercury line at 253.7 nm is much shorter, so each photon has more than enough energy: electrons are emitted.\n\n(b) One photon carries 1239.84 / 253.7 ≈ 4.887 eV. Subtract the work function: K_max ≈ 4.887 − 2.75 ≈ 2.14 eV.\n\n(c) In joules, K_max ≈ 2.137 × 1.602 × 10⁻¹⁹ ≈ 3.42 × 10⁻¹⁹ J. Then v_max = √(2K/m_e) = √(2 × 3.42 × 10⁻¹⁹ / 9.109 × 10⁻³¹) ≈ 8.67 × 10⁵ m/s, about 0.3 % of the speed of light.\n\n(d) Climbing 1.50 V takes 1.50 eV from every electron. The fastest arrive with 2.137 − 1.50 ≈ 0.64 eV, and √(2 × 0.637 × 1.602 × 10⁻¹⁹ / 9.109 × 10⁻³¹) ≈ 4.73 × 10⁵ m/s. The stopping voltage of this tube is 2.14 V; at 1.50 V the fastest electrons still get through, the slower ones do not, and the current is reduced but not zero."
+}

@@ -1,0 +1,182 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { RutherfordScatteringScene } from "@/components/physics/the-bohr-atom/rutherford-scattering-scene";
+import { BohrTransitionsScene } from "@/components/physics/the-bohr-atom/bohr-transitions-scene";
+import { HydrogenSeriesScene } from "@/components/physics/the-bohr-atom/hydrogen-series-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Niels Bohr", href: "/physicists/niels-bohr" },
+  { type: "physicist", label: "Ernest Rutherford", href: "/physicists/ernest-rutherford" },
+  { type: "physicist", label: "Johann Balmer", href: "/physicists/johann-balmer" },
+  { type: "physicist", label: "Johannes Rydberg", href: "/physicists/johannes-rydberg" },
+  { type: "physicist", label: "Joseph Larmor", href: "/physicists/joseph-larmor" },
+  { type: "term", label: "Bohr model", href: "/dictionary/bohr-model" },
+  { type: "term", label: "Nuclear atom", href: "/dictionary/nuclear-atom" },
+  { type: "term", label: "Stationary state", href: "/dictionary/stationary-state" },
+  { type: "term", label: "Energy level", href: "/dictionary/energy-level" },
+  { type: "term", label: "Rydberg formula", href: "/dictionary/rydberg-formula" },
+  { type: "term", label: "Balmer series", href: "/dictionary/balmer-series" },
+  { type: "term", label: "Spectral line", href: "/dictionary/spectral-line" },
+  { type: "term", label: "Correspondence principle", href: "/dictionary/correspondence-principle" },
+]}>
+
+
+<TopicHeader
+  eyebrow="FIG.04 · THE BIRTH OF QUANTUM"
+  title="THE BOHR ATOM"
+  subtitle="An atom that should collapse in a hundred-billionth of a second, and the rule that saves it."
+/>
+
+<Section index={1} title="Four lines in the light of hydrogen">
+
+On 20 March 1913 <PhysicistLink slug="ernest-rutherford">Ernest Rutherford</PhysicistLink> wrote from Manchester to a 27-year-old Dane who had spent the previous spring in his laboratory. <PhysicistLink slug="niels-bohr">Niels Bohr</PhysicistLink> had sent him the first part of a paper on the constitution of atoms, and Rutherford, who liked it, put his finger on the weak point at once: "There appears to me one grave difficulty in your hypothesis, which I have no doubt you fully realise, namely, how does an electron decide what frequency it is going to vibrate at when it passes from one stationary state to the other? It seems to me that you would have to assume that the electron knows beforehand where it is going to stop." (Bohr quoted the letter in his Rutherford Memorial Lecture of 1958, *Proc. Phys. Soc.* 78, 1083, 1961.) He was right, and it took more than a decade, and Dirac's quantum theory of radiation in 1927, to answer it. But the paper went to the *Philosophical Magazine* anyway, and it explained something that had been waiting for an explanation for half a century.
+
+The something was a short list of numbers. In 1859 <PhysicistLink slug="gustav-kirchhoff">Gustav Kirchhoff</PhysicistLink> and Robert Bunsen in Heidelberg showed that every element, heated to a glow as a gas, gives out light only at its own sharp wavelengths: a fingerprint of <Term slug="spectral-line">spectral lines</Term>. Hydrogen's visible fingerprint is four lines. Anders Ångström in Uppsala, who began recording the lines of glowing gases in 1853, measured their wavelengths for his 1868 atlas of the solar spectrum, in units of 10⁻¹⁰ m that now carry his name. In today's units, measured in air as such lines are still tabulated, they are 656.3, 486.1, 434.0 and 410.2 nm.
+
+In 1885 <PhysicistLink slug="johann-balmer">Johann Balmer</PhysicistLink>, a mathematics teacher at a girls' school in Basel, then about sixty, found the pattern. All four wavelengths fit one rule, $\lambda = B\,m^2/(m^2 - 4)$ with $m = 3, 4, 5, 6$ and $B = 364.56$ nm, to a few parts in 100 000. Balmer had no theory; he had a good eye for numbers and Ångström's careful measurements. Lines further into the violet, seen in the spectra of hot stars, fitted the same rule.
+
+<PhysicistLink slug="johannes-rydberg">Johannes Rydberg</PhysicistLink> in Lund, working from 1888 and publishing in 1890, saw that the rule is simpler written for $1/\lambda$, the number of waves per metre. Balmer's formula becomes a difference of two terms, and the obvious generalisation replaces the 2 by any whole number:
+
+<EquationBlock id="EQ.01">$$\frac{1}{\lambda} = R\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right), \qquad n_2 > n_1$$</EquationBlock>
+
+This is the <Term slug="rydberg-formula">Rydberg formula</Term>. The visible lines are the $n_1 = 2$ family, the <Term slug="balmer-series">Balmer series</Term>. The constant $R$, about 1.097 × 10⁷ m⁻¹, was a measured number, and nobody could say where it came from or why whole numbers should appear in the light of an atom at all.
+
+</Section>
+
+<Section index={2} title="Thomson's pudding and Rutherford's nucleus">
+
+The atom had parts by then. J. J. Thomson had found the electron in 1897, a particle about two thousand times lighter than a hydrogen atom and negatively charged. Atoms are neutral, so something positive must balance the electrons. Thomson's 1904 model spread the positive charge through the whole atom like a uniform jelly, with the electrons sitting in it in rings. The name *plum pudding* came later and was never his.
+
+At Manchester, Rutherford's assistant Hans Geiger and a 20-year-old student, Ernest Marsden, fired alpha particles from a radioactive source at thin metal foils. Alpha particles are heavy, fast and doubly charged: helium nuclei, though in 1909 that was still being proved. In Thomson's atom no strong electric field exists anywhere, so the alphas should pass through with deflections of a degree or so. Most did. But Geiger and Marsden reported in 1909 that about one alpha in 8000 bounced back from a platinum foil, deflected by more than 90°.
+
+In the winter of 1910–11 Rutherford worked out what it meant. His paper in the *Philosophical Magazine* of May 1911 put all the positive charge, and almost all the mass, in a tiny central <Term slug="nuclear-atom">nucleus</Term>. An alpha that passes close to it feels an enormous Coulomb repulsion and follows a hyperbola, turned through an angle θ set by how far its line of flight misses the centre, the <Term slug="impact-parameter">impact parameter</Term> b:
+
+<EquationBlock id="EQ.02">$$b = \frac{d}{2}\cot\frac{\theta}{2}, \qquad d = \frac{1}{4\pi\varepsilon_0}\,\frac{(2e)(Ze)}{K}$$</EquationBlock>
+
+Here $K$ is the alpha's kinetic energy and $d$ is the distance at which a head-on alpha stops, all its energy turned into Coulomb potential energy. For a 7.7 MeV alpha and gold ($Z = 79$), $d \approx 30$ fm. A gold atom is about 3 × 10⁵ fm across. Only an alpha aimed almost dead at the nucleus can be turned back, and the rarity of the bounce measures how small the target is.
+
+<SceneCard caption="FIG.04a — Alpha particles on Coulomb hyperbolas around a gold nucleus. Choose the impact parameter and the energy, or fire a beam: the closer the aim, the sharper the turn, and only near-misses inside d/2 come back.">
+  <RutherfordScatteringScene />
+</SceneCard>
+
+Set the impact parameter to zero and the alpha climbs the Coulomb hill, stops at distance d and comes straight back. Set it to about d/2 and it turns through a right angle. Switch to the beam: alphas that pass far out barely bend, nearer ones swing wide, and about one in ten comes back. But the window is only 400 fm across, and a gold atom is some 700 times wider. In a real foil almost every alpha misses every nucleus by far more than this, which is why the true fraction was one in thousands.
+
+Rutherford's formula predicted exactly how the number of scattered alphas should fall with angle, as $1/\sin^4(\theta/2)$, and how it should grow with the nuclear charge and fall with the alpha's energy. Geiger and Marsden spent two years checking it and confirmed every dependence in 1913.
+
+<Callout variant="note">
+The famous line, that it was "almost as incredible as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you", is Rutherford's own, but from a lecture he gave in Cambridge in 1936, twenty-five years later, printed in *Background to Modern Science* (1938). It is his recollection of the surprise, not a record made at the time.
+</Callout>
+
+</Section>
+
+<Section index={3} title="An atom that should not exist">
+
+Rutherford's atom solved the scattering and created a worse problem. If the electrons are not embedded in a jelly, they must move around the nucleus, as planets around the Sun, or they would fall into it. But an electron on a circular orbit is accelerating, and classical electrodynamics is unambiguous about accelerating charges: they radiate. <PhysicistLink slug="joseph-larmor">Joseph Larmor</PhysicistLink> had given the power in 1897,
+
+<EquationBlock id="EQ.03">$$P = \frac{e^2 a^2}{6\pi\varepsilon_0 c^3}$$</EquationBlock>
+
+the <Term slug="larmor-formula">Larmor formula</Term>, derived in [the radiation module of electromagnetism](/electromagnetism/larmor-formula). An orbiting electron loses energy, sinks to a smaller orbit, goes round faster, radiates harder, and spirals in. Integrating Larmor's power from an orbit the size of a hydrogen atom down to the nucleus gives a lifetime of
+
+<EquationBlock id="EQ.04">$$t = \frac{a_0^3}{4\,r_e^2\,c} \approx 1.6\times10^{-11}\ \mathrm{s}$$</EquationBlock>
+
+where $a_0 = 0.0529$ nm is the size of the atom and $r_e = 2.8$ fm the so-called classical electron radius. Sixteen trillionths of a second. Every atom in the universe should collapse in less time than light takes to travel half a centimetre.
+
+Even a slower collapse would fail the spectrum. A spiralling electron's orbital frequency rises continuously as it falls, so the light it gives out would sweep smoothly through all frequencies, a smear, not lines. Rutherford's nucleus was right; classical physics, applied to it, predicted neither stable atoms nor sharp spectra. Rutherford knew it, and in 1911 set the question aside.
+
+</Section>
+
+<Section index={4} title="Bohr's two postulates">
+
+Bohr came to Manchester in March 1912, after a disappointing autumn in Cambridge with Thomson, and spent four months thinking about Rutherford's atom. Back in Copenhagen, early in 1913, a colleague pointed him to Balmer's formula; as he recalled decades later, once he saw it the whole thing became clear. The three papers he published that year, in July, September and November, are known as the trilogy.
+
+He did not explain away the collapse. He forbade it. His model rests on two postulates.
+
+First, an atom has a set of <Term slug="stationary-state">stationary states</Term>, orbits of definite energy in which the electron, against everything Larmor's formula says, does not radiate. Second, the atom emits or absorbs light only when the electron jumps between two stationary states, and the light carries away the energy difference as a single quantum of frequency ν:
+
+<EquationBlock id="EQ.05">$$h\nu = E_{\text{upper}} - E_{\text{lower}}$$</EquationBlock>
+
+The second postulate is the bridge to Planck and Einstein. The frequency of the light has nothing to do with how fast the electron goes round, either before or after; it is set only by the energy drop. That is what puzzled Rutherford: the electron seems to need to know its destination before it leaves.
+
+To fix the energies, Bohr needed one more rule. In his first paper he argued from the classical limit: for very large orbits the emitted frequency should agree with the orbital frequency, as Maxwell's theory demands. That argument led him to energies and orbits that can be described in a single statement, which he also gave in the paper and which every textbook has used since as its starting point: the angular momentum of the electron is a whole multiple of $h/2\pi$, written ℏ,
+
+<EquationBlock id="EQ.06">$$L = m_e v r = n\hbar, \qquad n = 1, 2, 3, \dots$$</EquationBlock>
+
+The whole number $n$ is a <Term slug="quantum-number">quantum number</Term>. In history it came second, a consequence of the correspondence argument; in teaching it comes first, because it is the shortest route to the answer.
+
+</Section>
+
+<Section index={5} title="The levels, from three constants">
+
+The rest is Newton and Coulomb. For a circular orbit, the Coulomb pull of the nucleus supplies the centripetal force: $m_e v^2/r = e^2/(4\pi\varepsilon_0 r^2)$. Combine that with $L = n\hbar$ and solve for the radius and the energy (kinetic plus potential):
+
+<EquationBlock id="EQ.07">$$r_n = n^2 a_0, \qquad a_0 = \frac{\varepsilon_0 h^2}{\pi m_e e^2} = 0.0529\ \mathrm{nm}$$</EquationBlock>
+
+<EquationBlock id="EQ.08">$$E_n = -\frac{m_e e^4}{8\varepsilon_0^2 h^2}\,\frac{1}{n^2} = -\frac{13.6\ \mathrm{eV}}{n^2}$$</EquationBlock>
+
+These are hydrogen's <Term slug="energy-level">energy levels</Term>. They are negative because the electron is bound; zero is a free electron at rest. The lowest, $n = 1$, is the <Term slug="ground-state">ground state</Term>, and the 13.6 eV it takes to free the electron from there is hydrogen's <Term slug="ionization-energy">ionisation energy</Term>, now derived from three constants. The levels above it are <Term slug="excited-state">excited states</Term>; they crowd together towards zero, and the orbits swell as $n^2$.
+
+<SceneCard caption="FIG.04b — A Bohr jump. The electron falls between orbits; a photon leaves with the difference. Pick the levels or click an orbit, and read the photon's energy, wavelength and series.">
+  <BohrTransitionsScene />
+</SceneCard>
+
+Set the levels to 3 and 2: the photon carries 1.89 eV, the Balmer line Hα at 656.3 nm in air. Move the lower level to 1 and the photon jumps into the ultraviolet; move it to 3 and it drops into the infrared. The radii are drawn in their true ratio, 1 : 4 : 9 : 16 : 25 : 36. Notice how slowly the electron goes round on the outer orbits: in the model its period grows as $n^3$.
+
+Put the frequency condition together with the levels and Rydberg's empirical formula falls out, with its constant now a combination of the charge and mass of the electron, Planck's constant and the speed of light:
+
+<EquationBlock id="EQ.09">$$\frac{1}{\lambda} = \frac{E_{n_2} - E_{n_1}}{hc} = R_\infty\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right), \qquad R_\infty = \frac{m_e e^4}{8\varepsilon_0^2 h^3 c}$$</EquationBlock>
+
+Bohr's value of $R$, $3.1 \times 10^{15}$ Hz against the measured $3.29 \times 10^{15}$ Hz, came out about 6 percent low, which was as close as the values of $e$, $m_e$ and $h$ then known allowed. A constant measured from starlight and discharge tubes had been calculated from the properties of the electron. That, more than any single prediction, is what made physicists take the postulates seriously.
+
+</Section>
+
+<Section index={6} title="Every series, and helium in a star">
+
+If the visible lines end on $n = 2$, other families must end on $n = 1$, 3, 4, and so on. They do. Theodore Lyman at Harvard began photographing hydrogen's far-ultraviolet lines in 1906 and by 1914 had identified the series ending on the ground state; Friedrich Paschen found the first lines ending on $n = 3$ in the infrared in 1908. Each series piles up at a limit, the wavelength at which the electron is freed altogether.
+
+<SceneCard caption="FIG.04c — Hydrogen's levels and its Lyman, Balmer and Paschen lines. Point at an arrow or a line to pair them on the energy diagram and the wavelength strip, and compare vacuum and air wavelengths.">
+  <HydrogenSeriesScene />
+</SceneCard>
+
+Each arrow is a jump; its length is the photon's energy, and the strip below places the same line by wavelength on a logarithmic scale. The three series do not overlap: every Lyman arrow is longer than every Balmer arrow. Select Hα and compare its two wavelengths, 656.47 nm in vacuum and 656.29 nm in air. Tables give visible lines as measured in air, where light is 0.03 % slower, and the figure shows both.
+
+The decisive test came from a star. In 1896 Edward Pickering at Harvard had found a series of lines in the spectrum of the hot star ζ Puppis that sat between the Balmer lines, as if Balmer's $m$ could take half-integer values. Everyone took them for hydrogen, and in 1912 Alfred Fowler produced them in the laboratory, in a tube of hydrogen and helium. Bohr's theory said they could not be hydrogen. A nucleus of charge $Ze$ multiplies every level by $Z^2$, so ionised helium, He⁺, with one electron and $Z = 2$, has levels four times deeper. Its jumps down to $n = 4$ obey $1/\lambda = 4R\,(1/4^2 - 1/n^2) = R\,(1/2^2 - 1/(n/2)^2)$: Balmer's formula with half-integers. Bohr assigned the lines to helium, and spectroscopists soon found them in tubes of pure helium with no hydrogen in them.
+
+Fowler objected that the helium lines were not quite at 4 times hydrogen's frequencies; they were off by 4 parts in 10 000. Bohr answered in *Nature* in 1913 that the nucleus is not infinitely heavy. Electron and nucleus both circle their common centre of mass, which replaces $m_e$ by the reduced mass $m_e/(1 + m_e/M)$. For hydrogen that lowers $R$ by 0.054 %, for helium by 0.014 %, and the ratio of the two comes out 1.00041: Fowler's discrepancy, explained to the last digit he had. The figures on this page include this correction, which is why they give hydrogen's ground state as −13.598 eV instead of −13.606 eV.
+
+<Callout variant="math">
+With reduced mass and the air correction, the Bohr model puts Hα at 656.29 nm. NIST lists 656.28 nm. The remaining difference, about one part in 10⁵, comes mostly from the fine structure, effects of relativity and electron spin that the model knows nothing about.
+</Callout>
+
+</Section>
+
+<Section index={7} title="Correspondence, and what breaks">
+
+Bohr's guiding idea was the <Term slug="correspondence-principle">correspondence principle</Term>: for large quantum numbers, the new theory must reproduce the old. In his model, the jump from $n$ to $n - 1$ for large $n$ gives light of frequency $2R_\infty c/n^3$, and that is exactly the frequency at which the electron goes round the orbit, the frequency Maxwell's theory says it should radiate at. Quantum jumps between neighbouring large orbits look like a classical charge circling. Bohr used this matching to fix the energies in 1913, and for the next decade it was the main tool for guessing quantum rules where nobody knew them.
+
+The <Term slug="bohr-model">Bohr model</Term> did one atom extraordinarily well. Beyond it, it ran out:
+
+**Helium.** Neutral helium has two electrons, and no arrangement of Bohr orbits gave its spectrum or its ionisation energy. Nor did any heavier atom work in detail.
+
+**Brightness.** The model gives the wavelength of each line but not how strong it is, or why some jumps never seem to happen.
+
+**Fine structure.** <PhysicistLink slug="albert-michelson">Albert Michelson</PhysicistLink> saw in 1887 that Hα is two close lines. Arnold Sommerfeld's elliptical, relativistic orbits of 1916 fitted the splitting, but its deeper cause, electron spin, was not found until 1925.
+
+**Magnetic fields.** In a magnetic field most lines split into patterns, the anomalous Zeeman effect, that no orbit model could reproduce.
+
+**The orbits themselves.** In the quantum mechanics of 1925–26 the electron has no orbit at all. Hydrogen's ground state has zero angular momentum, not ℏ, and the electron's position is spread over a cloud about $a_0$ in size.
+
+What survived is the core: stationary states, discrete energy levels, $h\nu = E_{\text{upper}} - E_{\text{lower}}$, and the energies $-13.6\ \mathrm{eV}/n^2$ themselves, which Schrödinger's equation reproduces exactly in [the hydrogen atom](/quantum/the-hydrogen-atom). Bohr won the 1922 Nobel Prize for the structure of atoms and the radiation from them. His orbits are now history, and his energy levels are not.
+
+</Section>
+
+<Section index={8} title="What comes next">
+
+Bohr's levels were inferred from light. Could they be seen another way, by hitting atoms with something other than photons? In 1914 James Franck and Gustav Hertz in Berlin fired electrons through mercury vapour and found that the electrons lose energy only in one fixed amount. It was the first direct, electrical evidence that atoms have discrete energy levels, and it is the subject of [the next topic](/quantum/the-franck-hertz-experiment).
+
+</Section>
+
+</TopicPageLayout>

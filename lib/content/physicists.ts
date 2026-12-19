@@ -393,6 +393,8 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "relativity", topicSlug: "the-stress-energy-tensor" },
       { branchSlug: "relativity", topicSlug: "einsteins-field-equations" },
       { branchSlug: "relativity", topicSlug: "the-newtonian-limit" },
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+      { branchSlug: "quantum", topicSlug: "the-momentum-of-light" },
     ],
   },
   {
@@ -493,6 +495,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "dispersion-and-group-velocity" },
       { branchSlug: "classical-mechanics", topicSlug: "standing-waves-and-modes" },
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
     ],
   },
   {
@@ -932,6 +935,8 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "electromagnetism", topicSlug: "dc-circuits-and-kirchhoff" },
       { branchSlug: "electromagnetism", topicSlug: "rc-circuits" },
       { branchSlug: "electromagnetism", topicSlug: "rlc-circuits-and-resonance" },
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
     ],
   },
   {
@@ -1062,6 +1067,7 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "electromagnetism", topicSlug: "antennas-and-radio" },
       { branchSlug: "electromagnetism", topicSlug: "deriving-the-em-wave-equation" },
       { branchSlug: "electromagnetism", topicSlug: "the-electromagnetic-spectrum" },
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
     ],
   },
   {
@@ -1176,6 +1182,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "relativity", topicSlug: "compton-scattering" },
       { branchSlug: "relativity", topicSlug: "four-momentum" },
+      { branchSlug: "quantum", topicSlug: "the-momentum-of-light" },
     ],
   },
   {
@@ -1637,6 +1644,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "equipartition-and-degrees-of-freedom" },
       { branchSlug: "thermodynamics", topicSlug: "heat-capacity-and-calorimetry" },
+      { branchSlug: "quantum", topicSlug: "the-momentum-of-light" },
     ],
   },
   {
@@ -1705,6 +1713,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "German",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-second-law" },
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
     ],
   },
   {
@@ -1819,6 +1828,107 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
       { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+    ],
+  },
+  // QM §05 Module 1 (prose in content/seeds/quantum-module-1.json)
+  {
+    slug: "wilhelm-wien",
+    born: "1864",
+    died: "1928",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+    ],
+  },
+  {
+    slug: "james-jeans",
+    born: "1877",
+    died: "1946",
+    nationality: "British",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+    ],
+  },
+  {
+    slug: "otto-lummer",
+    born: "1860",
+    died: "1925",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+    ],
+  },
+  {
+    slug: "philipp-lenard",
+    born: "1862",
+    died: "1947",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+    ],
+  },
+  {
+    slug: "robert-millikan",
+    born: "1868",
+    died: "1953",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+    ],
+  },
+  {
+    slug: "ernest-rutherford",
+    born: "1871",
+    died: "1937",
+    nationality: "New Zealander",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+    ],
+  },
+  {
+    slug: "niels-bohr",
+    born: "1885",
+    died: "1962",
+    nationality: "Danish",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+      { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
+    ],
+  },
+  {
+    slug: "johannes-rydberg",
+    born: "1854",
+    died: "1919",
+    nationality: "Swedish",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+    ],
+  },
+  {
+    slug: "johann-balmer",
+    born: "1825",
+    died: "1898",
+    nationality: "Swiss",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+    ],
+  },
+  {
+    slug: "james-franck",
+    born: "1882",
+    died: "1964",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
+    ],
+  },
+  {
+    slug: "gustav-hertz",
+    born: "1887",
+    died: "1975",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
     ],
   },
 ];

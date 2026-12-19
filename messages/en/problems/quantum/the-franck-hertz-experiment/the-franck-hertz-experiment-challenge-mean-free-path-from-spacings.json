@@ -1,0 +1,47 @@
+{
+  "statement": "In 2006 Rapior, Sengstock and Baev measured a mercury Franck–Hertz curve in a tube with a 7.0 mm gap and found 5.03 V between the 11th and 12th dips. Their model gives the spacing between dip n − 1 and dip n as ΔU(n) = [1 + (λ/L)(2n − 1)]·E_a/e, where λ is the electrons' mean free path and L the gap. Taking E_a = 4.67 eV, find λ/L and λ.",
+  "steps": {
+    "approach": {
+      "prompt": "Why does the spacing grow with the order of the dip?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The atoms heat up as the voltage rises, so each excitation costs more energy.",
+          "why": "An atom's level energies do not depend on how hot the vapour is. The extra voltage goes to the electrons, not into the atoms."
+        },
+        {
+          "id": "b",
+          "text": "After reaching E_a an electron runs on about one mean free path before colliding, gaining extra energy that is lost; the stronger the field, the more it gains, and the field grows with the order of the dip."
+        },
+        {
+          "id": "c",
+          "text": "The contact potential grows by a fixed amount for every dip.",
+          "why": "The contact potential is a fixed offset between cathode and grid. It moves every dip by the same amount and cancels in a difference of two dips."
+        },
+        {
+          "id": "d",
+          "text": "Higher dips excite higher levels in turn: the 12th dip excites a level 5.03 eV up.",
+          "why": "Mercury has no level at 5.03 eV, and the spacing grows smoothly, in step with the dip number. That is the signature of energy gained over a path, not of new levels."
+        }
+      ]
+    },
+    "ratio": {
+      "prompt": "Find λ/L from the spacing between dips 11 and 12 (n = 12).",
+      "hint": "Rearrange: λ/L = (e·ΔU/E_a − 1)/(2n − 1). Here 2n − 1 = 23.",
+      "commonMistakes": [
+        "used 2n − 1 = 21 or 11 instead of 23",
+        "forgot to subtract 1 from ΔU/E_a"
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the mean free path λ, in micrometres.",
+      "hint": "Multiply λ/L by L = 7.0 mm, and convert millimetres to micrometres.",
+      "commonMistakes": [
+        "reported the answer in millimetres",
+        "divided by L instead of multiplying"
+      ]
+    }
+  },
+  "finalAnswerProse": "λ/L ≈ 0.0034, so the mean free path is about 23 µm, some 300 times shorter than the gap.",
+  "walkthrough": "After an electron reaches the excitation energy, it does not collide at once: it travels on average one mean free path λ further first. Over that distance the field gives it an extra δ = (λ/L)·eU. Rapior and colleagues argue that this excess is lost in the collision too, going into higher levels, so each dip costs a little more than E_a, and more at higher voltage. That gives ΔU(n) = [1 + (λ/L)(2n − 1)]·E_a/e.\n\nWith n = 12: 5.03/4.67 = 1.0771, so (λ/L)·23 = 0.0771 and λ/L = 0.00335.\n\nThen λ = 0.00335 × 7.0 mm = 0.0235 mm ≈ 23 µm.\n\nThe result also shows why the effect is easy to miss: the correction to one spacing is λ/L·(2n − 1), well under 10 % even at the 12th dip. Only careful fits over many dips reveal it. Using the same model on all the spacings, the authors extrapolated to n = ½ and found an excitation energy of 4.65 ± 0.03 eV, matching the metastable 6³P₀ level at 4.67 eV rather than the 4.89 eV usually read off the curve."
+}

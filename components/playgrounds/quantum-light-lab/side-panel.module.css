@@ -1,0 +1,204 @@
+.caption {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-fg-2);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.625rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-fg-0);
+}
+
+.statusDot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--dot, var(--color-cyan));
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-fg-1);
+}
+
+.legend li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.legendSwatch {
+  flex: none;
+  width: 0.75rem;
+  height: 0.25rem;
+  border-radius: 2px;
+  background: var(--swatch);
+  transform: translateY(-0.15rem);
+}
+
+.legendTerm {
+  font-weight: 600;
+  color: var(--color-fg-0);
+}
+
+.glow {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-inline-end: 0.375rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: 999px;
+  vertical-align: -0.15rem;
+}
+
+.lineHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.lineName {
+  margin: 0;
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-fg-0);
+}
+
+.lineLevels {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-fg-1);
+}
+
+.lineList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lineButton {
+  display: grid;
+  grid-template-columns: 0.625rem 5.25rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-tile);
+  background: transparent;
+  font-size: 0.75rem;
+  color: var(--color-fg-1);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.lineButton:hover {
+  background: color-mix(in srgb, var(--color-fg-4) 30%, transparent);
+}
+
+.lineButton:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 1px;
+}
+
+.lineButton[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--color-magenta) 60%, transparent);
+  background: color-mix(in srgb, var(--color-magenta) 10%, transparent);
+  color: var(--color-fg-0);
+}
+
+.lineButton[data-hidden="true"] {
+  opacity: 0.55;
+}
+
+.lineSwatch {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--swatch);
+}
+
+.lineSwatch[data-band="true"] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-fg-3) 0 2px,
+    transparent 2px 4px
+  );
+  border: 1px solid var(--color-fg-4);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.dim {
+  color: var(--color-fg-2);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 65%, transparent);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-3);
+  font-size: 0.8125rem;
+  color: var(--color-fg-0);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.link:hover {
+  border-color: color-mix(in srgb, var(--color-magenta) 55%, var(--color-fg-4));
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.link svg {
+  flex: none;
+  color: var(--color-magenta);
+}
+
+.note {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--color-fg-2);
+}
+
+.note + .note {
+  margin-top: 0.5rem;
+}

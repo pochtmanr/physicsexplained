@@ -4,6 +4,7 @@ import type { UrlMode } from "./encode-state";
 import { orbitalSchema } from "@/components/playgrounds/orbital-mechanics/schema";
 import { spacecraftSchema } from "@/components/playgrounds/spacecraft-globe/schema";
 import { blackHoleSchema } from "@/components/playgrounds/black-hole/schema";
+import { quantumLightLabSchema } from "@/components/playgrounds/quantum-light-lab/schema";
 
 export interface PlaygroundMeta<S extends z.ZodTypeAny = z.ZodTypeAny> {
   slug: string;
@@ -54,6 +55,18 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     loader: () =>
       import("@/components/playgrounds/black-hole").then((m) => ({
         default: m.BlackHolePlayground,
+      })),
+  },
+  "quantum-light-lab": {
+    slug: "quantum-light-lab",
+    titleKey: "play.quantum-light-lab.title",
+    aiPromptKey: "play.quantum-light-lab.aiPrompt",
+    sceneId: "QuantumLightLabPlayground",
+    schema: quantumLightLabSchema,
+    urlMode: "blob",
+    loader: () =>
+      import("@/components/playgrounds/quantum-light-lab").then((m) => ({
+        default: m.QuantumLightLabPlayground,
       })),
   },
 };

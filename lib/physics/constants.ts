@@ -47,3 +47,38 @@ export const H_BAR = PLANCK_CONSTANT / (2 * Math.PI);
 
 /** Electron rest mass, kg (CODATA 2018) */
 export const ELECTRON_MASS = 9.1093837015e-31;
+
+// ── Quantum § 05 (docs/quantum/charter.md §3; CODATA 2018) ─────────────────
+
+/** Boltzmann constant, J/K (exact, SI 2019 redefinition) */
+export const BOLTZMANN_CONSTANT = 1.380649e-23;
+
+/** One electronvolt in joules (exact: equals the elementary charge in coulombs) */
+export const ELECTRON_VOLT = ELEMENTARY_CHARGE;
+
+/** hc in eV·nm, the working value for photon energy ↔ wavelength (≈ 1239.84) */
+export const HC_EV_NM = (PLANCK_CONSTANT * SPEED_OF_LIGHT) / ELEMENTARY_CHARGE * 1e9;
+
+/** Rydberg constant R∞, m⁻¹ (CODATA 2018) */
+export const RYDBERG_CONSTANT = 10973731.56816;
+
+/** Rydberg energy R∞hc in eV (≈ 13.6057) */
+export const RYDBERG_ENERGY_EV = (RYDBERG_CONSTANT * PLANCK_CONSTANT * SPEED_OF_LIGHT) / ELEMENTARY_CHARGE;
+
+/** Bohr radius a₀, m (CODATA 2018) */
+export const BOHR_RADIUS = 5.29177210903e-11;
+
+/** Electron Compton wavelength λ_C = h/(m_e c), m (≈ 2.42631 × 10⁻¹² m) */
+export const COMPTON_WAVELENGTH = PLANCK_CONSTANT / (ELECTRON_MASS * SPEED_OF_LIGHT);
+
+/** Wien displacement constant b, m·K (CODATA 2018) */
+export const WIEN_DISPLACEMENT = 2.897771955e-3;
+
+/** Stefan–Boltzmann constant σ, W m⁻² K⁻⁴ (exact from h, c, k_B) */
+export const STEFAN_BOLTZMANN = 5.670374419e-8;
+
+/** Proton rest mass, kg (CODATA 2018) — reduced-mass corrections in hydrogen */
+export const PROTON_MASS = 1.67262192369e-27;
+
+/** Atomic mass unit u (unified, = m(¹²C)/12), kg (CODATA 2018) */
+export const ATOMIC_MASS_UNIT = 1.66053906660e-27;
