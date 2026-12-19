@@ -170,6 +170,8 @@ Grouped by product area, newest work last within each group.
   dense teaching diagrams (radii sheet, tilt facts, period ledger).
   *Ported* on `feat/spacecraft-playground` (iOS): Metal globe, SwiftUI panel,
   Swift Charts period chart; maths in `PXMath/Orbits` with goldens from the TS.
+  Since 2026-12-18 the app goes past the web: photo Earth, real star sky, clouds and
+  city lights, true scale by default, one tabbed panel (`19-spacecraft-playground.md`).
 - **Black hole:** in progress in the working tree (`components/playgrounds/black-hole/`).
 - Shareable state in the URL (`encode-state.ts`), share buttons, an AI starter
   prompt per playground.
@@ -238,7 +240,7 @@ the data exists only in the web repo. **Native** = pure app work.
 | Scene playback standard (play once, replay, loop, reduced motion) | Yes | Per-scene tickers | Native | M |
 | Converted figures (kinematics, conservation, Coulomb, field) | Updated | Older ports or snapshots | Native re-ports; snapshots may be stale | L |
 | Orbital playground collision rules | New rules | Old rules | Native port + regenerate goldens | S |
-| Spacecraft globe playground | Yes | Ported (`feat/spacecraft-playground`) | Native Metal + SwiftUI; no URL sharing or Ask link | L |
+| Spacecraft globe playground | Yes | Ported (`feat/spacecraft-playground`), native upgrades (doc 19) | Native Metal + SwiftUI; real Earth and sky layers; no URL sharing or Ask link | L |
 | Black hole playground | In progress | No | Wait for web to finish | — |
 | Dictionary articles | 36 full articles | Full articles from `term_articles` (2026-12-18) | Published by `pnpm content:publish-term-articles`; rerun after an article changes | Done |
 | Physicist exhibits and portraits | Yes | Text entries | **Needs API** for exhibits; portraits are images | M |

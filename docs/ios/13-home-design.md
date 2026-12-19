@@ -83,7 +83,7 @@ The sections above this heading that describe the deck, the flip card and the eq
 
 Rows carry the branch name only: the one-line description does not fit beside the button on a phone without being cut. Tiles (wider classes) have it in full.
 
-A **Soon** row or tile opens the branch's page (since 2026-12-18): the magenta dot figure, a "Coming soon" badge, a short note and the Introduction. A branch page (`App/Browse/BranchView.swift`, `BranchHero.swift`) opens with the branch's live dot figure in a well (hold to speed it up, hold and drag to turn it), then the name, the counts and an **Introduction** button; the button opens a sheet with the figure and the three-paragraph introduction (`BranchIntroSheet.swift`). The texts are bundled in `App/Browse/BranchIntro.swift`, copied by hand from `messages/en/home.json` (`branches.items.<slug>.intro`); keep the two in step.
+A **Soon** row or tile opens the branch's page (since 2026-12-18): the magenta dot figure, a "Coming soon" badge, a short note and the Introduction. A branch page (`App/Browse/BranchView.swift`, `BranchHero.swift`) opens with the branch's live dot figure as the page's header (`BranchFigureBand`: a band from edge to edge that runs up under the navigation bar to the top of the screen, no card and no fill: the page colour with the website's grid wash behind the drawing, fading out before the edges; the Introduction sheet heads with the same band; hold to speed it up, hold and drag to turn it), then the name, the counts and an **Introduction** button; the button opens a sheet with the figure and the three-paragraph introduction (`BranchIntroSheet.swift`). The texts are bundled in `App/Browse/BranchIntro.swift`, copied by hand from `messages/en/home.json` (`branches.items.<slug>.intro`); keep the two in step.
 
 ### Wider windows
 
@@ -196,3 +196,15 @@ Supersedes the section order and the branch rows above.
   - **Physicists** (`PhysicistGrid`): portrait cards, 2 / 3 / 4 / 5 columns by width class. **Dictionary** (`TermList`): cards of rows grouped by first letter. Era and category chips and the search field are unchanged (`EntryIndexView`).
   - **Playgrounds** (`PlaygroundListView`): picture cards, two columns from medium up.
 
+## Changed 2026-12-19: the branches card, a steady top row
+
+- **Order:** the branches card, Continue reading and Term of the day (the two squares), Saved, Dictionary and Physicists (two cards), Playground, Physicists, Recent chats. `HomeFeed.sections` is still the source of truth.
+- **Branches card** (`App/Home/BranchesCard.swift`, section `.branches`): full width at every width class, first on the page, about 120 pt tall. The one card on the accent fill (`PXColors.accentFill`) with white type (`onAccent`, all at full strength: anything dimmer fails 4.5:1 on the dark theme's fill). "Branches of physics", one line, the live counts ("4 branches · 120 topics"; "Every branch and topic" until the taxonomy loads, same height) and an arrow. Behind the trailing side, drawn once in a `Canvas` with no timeline: italic serif formulas and line figures (an orbit, a wave, a pendulum, field lines) in white at 11–18 %, masked away from the text and left out at accessibility type sizes. The whole card opens the Library, which zooms out of it.
+- **The Library card is gone** from the pair: the pair is Dictionary and Physicists (`LibraryCards`).
+- **The squares arrive together.** `HomeFeedInput.widgetsReady` holds both until the taxonomy and the dictionary have each left `.loading` (loaded, empty or failed). Before this, Continue reading appeared alone at the pair's width and was squeezed when the term turned up. Nothing is drawn in the gap. With no dictionary at all, Continue reading stands alone at the pair's width, once.
+- **Loading:** Home's four loads start together; `BrowseModel.consume` publishes a cached value as soon as it arrives, without waiting for the refresh behind it; pull to refresh retries an index that never arrived.
+- **Layout:** in `wide`, the 360 pt rail keeps its width and its trailing place while the leading column is still empty. At the narrow end of `medium` (content under 700 pt) the squares and the card pair each take their own row. The squares stack from `xxLarge` type.
+- **Small fixes from the QA pass:** secondary labels on cards use `fg2`; layout animations stop under Reduce Motion; the widgets and cards are one VoiceOver button each; a saved tile with nowhere to go is dimmed and says so; the stale banner lines up with the page and no longer says "Offline" for every failed refresh.
+- **Not done:** VoiceOver's order across columns on an iPad (to check on a device first); room held for Saved and Chats before sign-in resolves.
+
+The pager at the foot of an article changed the same day: `03-design-system.md` §6.
