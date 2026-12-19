@@ -16,9 +16,10 @@ Rules: [`charter.md`](charter.md). Curriculum: [`docs/roadmap/05-quantum.md`](..
 | Glossary + physicist prose seed (EN) | ✅ | `content/seeds/quantum-module-1.json` |
 | Glossary + physicist prose seed (HE) | ✅ | `content/seeds/quantum-module-1.he.json` |
 | Branch intro, module titles, 48 topic tiles HE | ✅ | `messages/he/home.json` |
-| iOS: branch live, coming-soon rows, indigo style | ✅ (rows need migration 0029 applied) | `ios/App/Browse/*`, `supabase/migrations/0029_taxonomy_announced_topics.sql` |
+| iOS: branch live, coming-soon rows, indigo style | ✅ (migration 0029 applied) | `ios/App/Browse/*`, `supabase/migrations/0029_taxonomy_announced_topics.sql` |
 | Quantum Light Lab (web, EN + HE) | ✅ | `components/playgrounds/quantum-light-lab/` |
-| Quantum Light Lab (iOS; card picture is a stand-in, uncommitted in `ios/`) | 🔶 | `ios/…/PXScenes/Playground/QuantumLightLab/` |
+| Quantum Light Lab (iOS; card picture is a stand-in) | 🔶 |
+| iOS: every figure of the 27 term articles native (`DoubleSlitBuildupScene`, `RedshiftSpectrumScene` added), coverage test, choices as menus, short figure titles with the caption's rest in full view | 🔶 phone check pending | `ios/…/PXScenes/Scenes/dictionary/`, `Tests/PXScenesTests/QuantumTermFigureCoverageTests.swift` | `ios/…/PXScenes/Playground/QuantumLightLab/` |
 
 ## Module 1 · The Birth of Quantum
 
@@ -70,6 +71,6 @@ Then rebuild and swap on `core-apps` (`docs/deploy.md`).
 
 ## Still open
 
-- iOS: 15 scene ports, BohrCorrespondence and the Light Lab are built and pass `swift test`, but are not committed in `ios/`; phone checks pending.
-- Apply migration 0029 and run `content:publish-taxonomy` before the iOS app shows the quantum branch with coming-soon rows.
+- iOS: the 16 scene ports and the Light Lab are committed (`ios` 31b224e); the term-article figures, menus and figure titles of 2026-12-19 are not yet committed; phone checks pending.
+- Migration 0029 is applied; run `content:publish-taxonomy` if the app does not yet show the coming-soon rows.
 - `ask:sync-scenes` not yet run for the new scenes.

@@ -205,6 +205,14 @@ Other facts a run depends on:
     and anything the web draws from `hover.pointer` (measurement guidelines under the cursor) is
     left out, because a touch screen has no hovering pointer. A missing kit feature is not a
     divergence: see rule 17.
+    A fourth is standing too: **a choice is a menu on iOS.** Where the web has a row of buttons
+    that picks one of several options (presets, metals, modes, levels, angles), the Swift scene
+    uses `SceneChoiceMenu` (`PXScenes/SceneChoiceMenu.swift`): the label in the controls' label
+    column, a menu button naming the current option, the options in the web's order with the
+    web's words. A row of chips cannot hold its words on a phone. Action buttons (Play, Reset,
+    Fire, "Compare hydrogen") stay buttons. A value set off the options by a slider shows the
+    menu's `custom` word. Quantum Module 1 follows this rule; older branches' chip rows move to
+    it when their scenes are next touched.
 13. Maths lives in `PXMath`, mirroring `lib/physics/*`, not in the scene. When a run adds or
     changes a `PXMath` function, it adds a test, and a golden fixture generated from the
     TypeScript original (`Tests/PXMathTests/Fixtures/gen-*.ts`) when the function is more than a
@@ -346,12 +354,16 @@ Topics where iOS has only some of the page's figures are marked under their head
 
 ## 7. A dictionary term at parity (iOS)
 
-Model page: `astrolabe` (2026-12-19). For each later term:
+Model pages: `astrolabe` (2026-12-19) and the 27 terms of Quantum Module 1, e.g. `photon`
+(2026-12-19). For each later term:
 
 - [ ] every scene the article names is ported to the standard above, with a row in
       `17-figure-status.md` Part 3, maths ported with goldens from the TypeScript;
 - [ ] the scenes are registered in `SceneRegistry+Dictionary.swift` and the shipping-coverage
       count in `SceneWave01RegistrationTests` is raised;
+- [ ] a module's terms are listed with their scenes in a coverage test like
+      `Tests/PXScenesTests/QuantumTermFigureCoverageTests.swift`, so no term ships with a
+      "figure pending";
 - [ ] the guides for those scenes are in `lib/content/figure-guides.ts` (and published);
 - [ ] the formula cards render in light and dark (the shared `FormulaView`; nothing per term);
 - [ ] Previous/Next (`App/Browse/TermPager.swift`) and the list's chips and row icon need

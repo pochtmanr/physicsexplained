@@ -534,9 +534,30 @@ A term is at parity when every row it names is `done` and the checklist in
 | definition | `AstrolabeScene` | current | done | yes | simulation, rate 1 (1 s = 1 h, one day) | yes | web | `AstrolabeGoldenTests` (golden) | no | star `<select>` is a menu; drag turns the rete, tap picks a star |
 | section 2 | `StereographicScene` | current | done | yes | static | yes | web | `AstrolabeGoldenTests` (golden) | no | stacked below 560 pt wide, as on the web |
 
-Guides: whether `AstrolabeScene` and `StereographicScene` are in `figure_guides` in production
-was not checked (no database access in that session). If the full view shows no guide, run
-`pnpm content:publish-guides`.
+Guides: `AstrolabeScene` and the quantum scenes are in `figure_guides` and
+`figure_guide_strings` in production (checked 2026-12-19 through the public API). Since
+2026-12-19 the app refreshes guides and the scene catalog on every launch (`maxAge: 0` in
+`App/Reader/SceneCatalogStore.swift`), so a newly published guide shows on the next launch.
+
+### Quantum Module 1 terms
+
+The 27 terms of `birth-of-quantum` name 23 scenes. 21 are the module's topic figures (rows under
+§ 05 below) plus `BoltzmannFactorScene` (thermodynamics, already ported). The two that belong to
+no quantum topic are here. Every one is checked by
+`Tests/PXScenesTests/QuantumTermFigureCoverageTests.swift`; the live articles are pinned as
+fixtures in `Tests/PXModelTests/Fixtures/term-article-{photon,black-body,spectral-line,bohr-model}.json`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| photon §4 | `DoubleSlitBuildupScene` | current | done | yes | duration 16 s, scrub (particle view) | yes | web | `QuantumDictionaryGoldenTests` (golden: intensities, photon count, the same 10,000 photons, bin shares) | no | new port 2026-12-19; drawing helpers in `Scenes/dictionary/SlitFigure.swift` (web `slit-figure.ts`), ready for `SingleSlitScene` and `DoubleSlitEnvelopeScene`; view and path rows are menus; pointer probe left out |
+| spectral-line | `RedshiftSpectrumScene` | current | done | yes | static | yes | web | `QuantumDictionaryGoldenTests` (golden: model flux, shift, size then) | no | new port 2026-12-19; maths `PXMath/Quantum/RedshiftSpectrum.swift` (spectrum part of `lib/physics/redshift.ts`); pointer measurement left out |
+
+### Older terms: scenes not yet ported
+
+On 2026-12-19, 78 scenes named by term articles outside Quantum Module 1 have no port (e.g.
+`projectile-motion`, `doppler-effect`, `momentum`, `telescope`); those figures read "figure
+pending" on the phone. To list them, compare the `scene:` fields of
+`lib/content/term-articles/*.ts` with the `static let id` values under `PXScenes/`.
 
 ## § 05 Quantum — Module 1
 
@@ -548,9 +569,9 @@ FIG.02 in `branches.ts`. Registered in `SceneRegistry+QuantumPhotoelectric.swift
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 02a | `PhotoelectricBenchScene` | current | done | yes | simulation, run 40 s; slider `onCommit` reruns an ended run (seek 0 under Reduce Motion) | yes | web | `QuantumPhotoelectricGoldenTests` (golden) | no | new port 2026-12-19; current readout and meter from `collectedFractionUniform`; metal buttons a `SceneControlRow` linked to `metal`; lamp glow a shadow of half the web blur |
-| 02b | `StoppingVoltageScene` | current | done | yes | static | yes | web | `QuantumPhotoelectricGoldenTests` (golden) | no | new port 2026-12-19; pointer guidelines left out; metal row linked to `metal` |
-| 02c | `PhotocurrentCurvesScene` | current | done | yes | static | yes | web | `QuantumPhotoelectricGoldenTests` (golden) | no | new port 2026-12-19; mode buttons a `SceneControlRow` linked to `mode`; pointer guidelines left out |
+| 02a | `PhotoelectricBenchScene` | current | done | yes | simulation, run 40 s; slider `onCommit` reruns an ended run (seek 0 under Reduce Motion) | yes | web | `QuantumPhotoelectricGoldenTests` (golden) | no | new port 2026-12-19; current readout and meter from `collectedFractionUniform`; metal choice a menu (`SceneChoiceMenu`) linked to `metal`; lamp glow a shadow of half the web blur |
+| 02b | `StoppingVoltageScene` | current | done | yes | static | yes | web | `QuantumPhotoelectricGoldenTests` (golden) | no | new port 2026-12-19; pointer guidelines left out; metal choice a menu linked to `metal` |
+| 02c | `PhotocurrentCurvesScene` | current | done | yes | static | yes | web | `QuantumPhotoelectricGoldenTests` (golden) | no | new port 2026-12-19; mode choice a menu (`SceneChoiceMenu`) linked to `mode`; pointer guidelines left out |
 
 ### quantum/the-momentum-of-light
 
@@ -558,9 +579,9 @@ FIG.03 in `branches.ts` (status `draft`). Registered in `SceneRegistry+QuantumTh
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 03a | `ComptonSpectrumScene` | current | done | yes | static | yes | web | `QuantumComptonGoldenTests` (golden) | no | pointer guideline left out; Compton's angles row linked to `angle` |
+| 03a | `ComptonSpectrumScene` | current | done | yes | static | yes | web | `QuantumComptonGoldenTests` (golden) | no | pointer guideline left out; Compton's angles a menu linked to `angle` |
 | 03b | `ComptonCollisionScene` | current | done | yes | duration 4.5 s | yes | web | `QuantumComptonGoldenTests` (golden) | no | collision and triangle side by side from 560 pt, stacked below |
-| 03c | `ComptonShiftGraphScene` | current | done | yes | static | yes | web | `QuantumComptonGoldenTests` (golden) | no | pointer guideline left out; axis toggle linked to `axis` |
+| 03c | `ComptonShiftGraphScene` | current | done | yes | static | yes | web | `QuantumComptonGoldenTests` (golden) | no | pointer guideline left out; axis choice a menu linked to `axis` |
 
 ### quantum/black-body-radiation
 
@@ -570,7 +591,7 @@ FIG.01 in `branches.ts`, module 1. Swift in `PXScenes/Scenes/quantum/`, register
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 01a | `GlowColorScene` | current | done | yes | static | yes | web | `BlackbodyGoldenTests` (golden) | no | new port 2026-12-19; preset buttons are a `SceneControlRow` linked to `presets`; bar colours from a 400-entry table |
+| 01a | `GlowColorScene` | current | done | yes | static | yes | web | `BlackbodyGoldenTests` (golden) | no | new port 2026-12-19; preset choice a menu (`SceneChoiceMenu`) linked to `presets`; bar colours from a 400-entry table |
 | 01b | `PlanckSpectrumScene` | current | done | yes | static | yes | web | `BlackbodyGoldenTests` (golden) | no | new port 2026-12-19; pointer guideline (value, RJ ÷ Planck) left out on touch |
 | 01c | `ModeEnergyScene` | current | done | yes | static | yes | web | `BlackbodyGoldenTests` (golden) | no | new port 2026-12-19; pointer guideline left out on touch |
 
@@ -580,7 +601,7 @@ FIG.04 in `branches.ts`. Registered in `SceneRegistry+QuantumBohrAtom.swift` (wi
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 04a | `RutherfordScatteringScene` | current | done | yes | duration 4 s (one alpha) or 11.52 s (beam), note | yes | web | `QuantumBohrGoldenTests` (golden) | no | new port 2026-12-19; mode buttons a `SceneControlRow` linked to `mode`; b slider only for one alpha |
+| 04a | `RutherfordScatteringScene` | current | done | yes | duration 4 s (one alpha) or 11.52 s (beam), note | yes | web | `QuantumBohrGoldenTests` (golden) | no | new port 2026-12-19; mode choice a menu (`SceneChoiceMenu`) linked to `mode`; b slider only for one alpha |
 | 04b | `BohrTransitionsScene` | current | done | yes | duration 4 s, note | yes | web | `QuantumBohrGoldenTests` (golden) | no | new port 2026-12-19; tap an orbit to excite (web click); line colour from `Bohr.wavelengthToRGB` |
 | 04c | `HydrogenSeriesScene` | current | done | yes | static | yes | web | `QuantumBohrGoldenTests` (golden) | no | new port 2026-12-19; tap selects a line; pointer-only emphasis left out |
 | dictionary (`correspondence-principle`) | `BohrCorrespondenceScene` | current | done | yes | static | yes | web | `QuantumBohrGoldenTests` (golden) | no | new port 2026-12-19; guide in `lib/content/quantum/dictionary-bohr.ts`; pointer guidelines left out, guideline always at the chosen n |
@@ -592,5 +613,5 @@ FIG.05 in `branches.ts`, module `birth-of-quantum`. Registered in `SceneRegistry
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 05a | `FranckHertzTubeScene` | current | done | yes | cycle 8 s (web open-ended simulation whose clock only adds dt), note "not to scale" | yes | web | `QuantumFranckHertzGoldenTests` (golden) | no | new port 2026-12-19; stream and atoms from the web seeds 1925/1914 |
-| 05b | `FranckHertzCurveScene` | current | done | yes | static | yes | web | `QuantumFranckHertzGoldenTests` (golden, full 601-point curves and dips) | no | new port 2026-12-19; level buttons a `SceneControlRow` linked to `level`; pointer guidelines left out; curve cached per parameter set |
+| 05b | `FranckHertzCurveScene` | current | done | yes | static | yes | web | `QuantumFranckHertzGoldenTests` (golden, full 601-point curves and dips) | no | new port 2026-12-19; level choice a menu (`SceneChoiceMenu`) linked to `level`; pointer guidelines left out; curve cached per parameter set |
 | 05c | `MercuryLevelsScene` | current | done | yes | static | yes | web | `QuantumFranckHertzGoldenTests` (golden) | no | new port 2026-12-19; `metastable`/`singlet` reached from drawn levels only, as on the web |
