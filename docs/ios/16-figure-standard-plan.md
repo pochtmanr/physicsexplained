@@ -343,3 +343,18 @@ snapshots in the app): `vectors-and-projectile-motion` (3), `non-inertial-frames
 `the-event-horizon` (4). Porting these is new work under the playbook, not a row here.
 
 Topics where iOS has only some of the page's figures are marked under their heading in the table.
+
+## 7. A dictionary term at parity (iOS)
+
+Model page: `astrolabe` (2026-12-19). For each later term:
+
+- [ ] every scene the article names is ported to the standard above, with a row in
+      `17-figure-status.md` Part 3, maths ported with goldens from the TypeScript;
+- [ ] the scenes are registered in `SceneRegistry+Dictionary.swift` and the shipping-coverage
+      count in `SceneWave01RegistrationTests` is raised;
+- [ ] the guides for those scenes are in `lib/content/figure-guides.ts` (and published);
+- [ ] the formula cards render in light and dark (the shared `FormulaView`; nothing per term);
+- [ ] Previous/Next (`App/Browse/TermPager.swift`) and the list's chips and row icon need
+      nothing per term: they read the term's `meta.category`, which must be one of
+      concept, phenomenon, instrument, unit;
+- [ ] the owner checks the page on the phone.

@@ -18,7 +18,7 @@ not, what blocks each gap, and a ranked list of ideas. The plan that came out of
 | Area | What the app does today | Main code |
 |---|---|---|
 | Shell | One `TabView` with `.sidebarAdaptable`: Browse, Ask, Play, Account. On iPad the tabs become a sidebar. | `App/RootView.swift` |
-| Browse | Branches → modules → topics from the Supabase taxonomy, cache-then-network (GRDB), coming-soon branches (each opens a page), the branch hero with the live dot figure and the Introduction sheet (2026-12-18), physicist and glossary indexes, topic favorites (`topic_favorites`). iPad: Browse split view with `BrowseSidebar`. | `App/Browse/`, `PXAPI` |
+| Browse | Branches → modules → topics from the Supabase taxonomy, cache-then-network (GRDB), coming-soon branches (each opens a page), the branch hero with the live dot figure and the Introduction sheet (2026-12-18), physicist and glossary indexes, topic favorites (`topic_favorites`). Announced map (2026-12-19): coming-soon topics show on the branch page as muted, non-tappable rows and all-coming-soon modules still appear, as the web full-map decision for § 05 asks; Quantum Mechanics is a live branch (indigo `accentIndigo` on Browse surfaces, not magenta). Needs the `taxonomy_topics` RLS policy widened to `live` + `coming-soon`; until then such topics arrive absent and their modules read "Topics in preparation". iPad: Browse split view with `BrowseSidebar`. | `App/Browse/`, `PXAPI` |
 | Reader | Native `Block[]` renderer, SwiftMath formulas, figures (native scene if ported, else server snapshot), term and physicist sheets, aside links, reader text size, reading measure on iPad. | `PXBlocks`, `App/Reader/` |
 | Scenes | About 110 native scene ports across classical mechanics, electromagnetism, relativity, thermodynamics. Fullscreen expand. Gallery scene browser. | `PXScenes/Scenes/*` |
 | Ask | Streaming chat over `/api/ask/stream` with bearer auth, progress tree, sources, inline scenes, native plots, conversation list (star, delete), usage wall. iPad: list + detail, ⌘N, ⌘↩, two-up sources. | `PXAsk` |
@@ -184,7 +184,11 @@ Grouped by product area, newest work last within each group.
   (`EntryScreen`): pictures, sections, figures, formulas, table, timeline,
   questions, related terms, physicists and topics, and sources. They are read
   from `term_articles` (contracts §2.9), which `pnpm content:publish-term-articles`
-  fills. The in-page search is not ported.
+  fills. The in-page search is not ported. Since 2026-12-19 the list matches
+  the web's chips (category colours and icons, counts that follow the search),
+  shows 50 terms and loads 50 more at the bottom, and a term page has
+  Previous/Next A–Z. Term figures are ported term by term:
+  `17-figure-status.md` Part 3 (astrolabe done).
 - **Physicists:** exhibits, portraits, works, client-side search. Portraits
   and exhibits are repo data (`lib/content/physicist-*.ts|json`).
 - **Equations:** `/equations` and `/equations/[slug]` pages, linked from
@@ -242,6 +246,7 @@ the data exists only in the web repo. **Native** = pure app work.
 | Orbital playground collision rules | New rules | Old rules | Native port + regenerate goldens | S |
 | Spacecraft globe playground | Yes | Ported (`feat/spacecraft-playground`), native upgrades (doc 19) | Native Metal + SwiftUI; real Earth and sky layers; no URL sharing or Ask link | L |
 | Black hole playground | In progress | No | Wait for web to finish | — |
+| Quantum Light Lab playground | Yes | Ported (`PXScenes/Playground/QuantumLightLab/`, `play/quantum-light-lab`) | Black body, Photocell, Spectra on Canvas; NIST lines verbatim; maths from `PXMath/Quantum`; no URL sharing or Ask link | M |
 | Dictionary articles | 36 full articles | Full articles from `term_articles` (2026-12-18) | Published by `pnpm content:publish-term-articles`; rerun after an article changes | Done |
 | Physicist exhibits and portraits | Yes | Text entries | **Needs API** for exhibits; portraits are images | M |
 | Equations pages | Yes | No | **Needs API** | M |
