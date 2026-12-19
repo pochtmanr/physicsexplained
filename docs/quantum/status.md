@@ -17,18 +17,18 @@ Rules: [`charter.md`](charter.md). Curriculum: [`docs/roadmap/05-quantum.md`](..
 | Glossary + physicist prose seed (HE) | ✅ | `content/seeds/quantum-module-1.he.json` |
 | Branch intro, module titles, 48 topic tiles HE | ✅ | `messages/he/home.json` |
 | iOS: branch live, coming-soon rows, indigo style | ✅ (rows need migration 0029 applied) | `ios/App/Browse/*`, `supabase/migrations/0029_taxonomy_announced_topics.sql` |
-| Quantum Light Lab (web) | — | `components/playgrounds/quantum-light-lab/` |
-| Quantum Light Lab (iOS) | — | `ios/…/PXScenes/Playground/QuantumLightLab/` |
+| Quantum Light Lab (web, EN + HE) | ✅ | `components/playgrounds/quantum-light-lab/` |
+| Quantum Light Lab (iOS; card picture is a stand-in, uncommitted in `ios/`) | 🔶 | `ios/…/PXScenes/Playground/QuantumLightLab/` |
 
 ## Module 1 · The Birth of Quantum
 
 | FIG | Topic | Maths+tests | Figures (3) | Guides | EN essay | Problems (5) | Review | HE essay | HE strings | iOS ports | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01 | black-body-radiation | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 | — | — | — | draft |
-| 02 | the-photoelectric-effect | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 | — | — | — | draft |
-| 03 | the-momentum-of-light | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 | — | — | — | draft |
-| 04 | the-bohr-atom | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 | — | — | — | draft |
-| 05 | the-franck-hertz-experiment | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 | — | — | — | draft |
+| 01 | black-body-radiation | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 built, not committed | live |
+| 02 | the-photoelectric-effect | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 built, not committed | live |
+| 03 | the-momentum-of-light | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 built, not committed | live |
+| 04 | the-bohr-atom | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 built, not committed | live |
+| 05 | the-franck-hertz-experiment | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 built, not committed | live |
 
 ### Figures
 
@@ -48,7 +48,7 @@ work-function · stopping-voltage · threshold-frequency · electron-volt ·
 photon-momentum · compton-wavelength · compton-shift · nuclear-atom ·
 stationary-state · bohr-model · energy-level · quantum-number · ground-state ·
 excited-state · ionization-energy · rydberg-formula · spectral-line ·
-balmer-series · correspondence-principle — all —
+balmer-series · correspondence-principle — all ✅, published EN + HE
 
 ## Publishing (owner only, in this order)
 
@@ -62,3 +62,14 @@ DOTENV_CONFIG_PATH=.env.local pnpm content:publish-term-articles
 DOTENV_CONFIG_PATH=.env.local pnpm ask:sync-scenes
 ```
 Then rebuild and swap on `core-apps` (`docs/deploy.md`).
+
+## Shipped
+
+- 2026-12-19 · `aa53ad0`: Module 1 live on the web (topics, problems, guides, seeds, EN term articles published).
+- 2026-12-19 · `6422ab3`: Hebrew for all 27 term articles and the Quantum Light Lab; term articles published EN + HE.
+
+## Still open
+
+- iOS: 15 scene ports, BohrCorrespondence and the Light Lab are built and pass `swift test`, but are not committed in `ios/`; phone checks pending.
+- Apply migration 0029 and run `content:publish-taxonomy` before the iOS app shows the quantum branch with coming-soon rows.
+- `ask:sync-scenes` not yet run for the new scenes.
