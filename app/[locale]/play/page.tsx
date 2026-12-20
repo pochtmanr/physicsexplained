@@ -84,6 +84,17 @@ export default async function PlayIndex({
                         <p className="mt-3 text-sm text-[var(--color-fg-1)]">
                           {t(`play.${slug}.indexCardDescription`)}
                         </p>
+                        {meta.cardImage ? (
+                          <div aria-hidden="true" className={styles.cardImage}>
+                            <Image
+                              src={meta.cardImage.src}
+                              alt=""
+                              width={meta.cardImage.width}
+                              height={meta.cardImage.height}
+                              sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                            />
+                          </div>
+                        ) : null}
                       </Link>
                     </li>
                   );

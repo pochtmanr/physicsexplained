@@ -40,6 +40,23 @@
   z-index: 1;
 }
 
+/* A playground's own picture, at the foot of its card. Dark art on both
+   themes: it is not inverted like the backdrop. */
+.cardImage {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.cardImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: calc(var(--radius-tile) - 6px);
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+}
+
 /* The round bordered arrow: it turns −45° on hover. */
 .arrow {
   display: inline-flex;

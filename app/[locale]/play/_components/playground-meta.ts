@@ -16,6 +16,8 @@ export interface PlaygroundMeta<S extends z.ZodTypeAny = z.ZodTypeAny> {
   sceneId: string;
   schema: S;
   urlMode: UrlMode;
+  /** Picture on the playground's card in /play, under public/. Optional. */
+  cardImage?: { src: string; width: number; height: number };
   /** The actual playground component, lazily loaded */
   loader: () => Promise<{ default: ComponentType }>;
 }
@@ -64,6 +66,7 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     sceneId: "QuantumLightLabPlayground",
     schema: quantumLightLabSchema,
     urlMode: "blob",
+    cardImage: { src: "/images/play/quantum-light-lab.avif", width: 960, height: 538 },
     loader: () =>
       import("@/components/playgrounds/quantum-light-lab").then((m) => ({
         default: m.QuantumLightLabPlayground,

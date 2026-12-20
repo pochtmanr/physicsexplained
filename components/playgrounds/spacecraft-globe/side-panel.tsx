@@ -11,7 +11,6 @@ import {
   OrbitEllipseDiagram,
   PeriodAltitudeChart,
 } from "./diagrams";
-import { CraftFlags } from "./craft-flags";
 import { CraftPhoto } from "./craft-photo";
 import {
   EARTH_RADIUS_KM,
@@ -193,7 +192,6 @@ export function SidePanel({
               >
                 <span className={styles.pickerPhoto}>
                   <CraftPhoto craftId={id} alt="" color={craftColor(item, theme)} thumb />
-                  <CraftFlags id={id} />
                 </span>
                 <span className={styles.pickerText}>
                   <span className={styles.pickerName}>{t(`crafts.${id}.name`)}</span>
