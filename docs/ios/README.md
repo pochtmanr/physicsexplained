@@ -29,7 +29,8 @@ with `git show 2d55a4f:docs/ios/prompts/<file>`.
 | `16-figure-standard-plan.md` | Every iOS figure at the Circular Motion standard (Dec 2026): web against iOS element by element, real web state per topic, rules for a run, the "done" checklist |
 | `17-figure-status.md` | Status table, one row per iOS scene (112): web state, kit, playback, readouts, guide, tests, owner checked; also the lock between parallel runs |
 | `18-figure-loop-prompt.md` | The one prompt re-run until the status table is done; one topic per run |
-| `19-spacecraft-playground.md` | The Spacecraft playground's native form (Dec 2026): real Earth and sky layers, the one tabbed panel (sheet or docked card), performance, loading, bundled assets and their licences |
+| `../dictionary-status.md`, `../dictionary-loop-prompt.md` | Dictionary terms, web article and iOS figures per row (letter A first), and the prompt that works through them; one term per run |
+| `19-spacecraft-playground.md` | The Spacecraft playground's native form (Dec 2026): real Earth and sky layers, the one tabbed panel (bottom panel or docked card), performance, loading, bundled assets and their licences |
 
 Older documents name `/Users/roman/Developer/physics`; the checkout is now
 `/Volumes/RomanSSD/physics`.

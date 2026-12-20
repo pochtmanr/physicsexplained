@@ -46,9 +46,13 @@ About 4.9 MB in the bundle; on the GPU about 55 MB with mipmaps. Credits are in 
 
 One panel, hosted one way at a time (`SpacecraftPlaygroundView`, by measured layout, never device):
 
-- **Compact and medium width:** a system bottom sheet that cannot be dismissed, with three detents: the
-  header alone (measured, so it follows Dynamic Type), medium and large. The globe stays usable above it
-  up to medium. Liquid Glass is the system sheet's own background.
+- **Compact and medium width:** a glass panel at the foot of the screen, inside the playground's own view
+  (not a system sheet: a sheet presented from the cover could not be closed, outlived the cover over Home,
+  and in the light theme took pale glass under forced-dark text). Folded it is the header alone; open, a
+  little over half the height (at least 320 pt). A chevron folds it (`play.spacecraft.sheetFolded`, folded
+  by default). The globe stays usable above it.
+- **Glass over the real Earth:** the chrome is forced dark there, so both hosts tint their glass black at
+  45 %; the dot Earth follows the system theme untinted.
 - **Regular width, or short** (iPad, Stage Manager, a phone on its side): a docked glass card on the leading
   side, full height, 380 pt (360 pt short) at most, with a chevron that folds it to its header
   (`play.spacecraft.cardFolded`).

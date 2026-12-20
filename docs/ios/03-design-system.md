@@ -198,6 +198,25 @@ Glass is the **system chrome layer**; the brand surface stays the flat near-blac
 
 Legibility on glass: labels over glass use `.fg0`/system label colors, mono uppercase per §2; keep glass regions small and never overlay body text on scene content.
 
+### 4.1 The one sheet design (2026-12-20) → `PXDesign/Components/PXSheet.swift`
+
+Every bottom sheet is built from the same pieces, so they open, read and close alike:
+
+| Piece | Rule |
+|---|---|
+| `.pxSheetChrome(.adaptive \| .full)` | On the sheet's `NavigationStack`. `.adaptive` = `[.medium, .large]` (entries, highlights, chats); `.full` = `[.large]` (forms, figures, branch intro, paywall, sign-in). Grabber always visible. Background is the system sheet material (Liquid Glass at partial height); content does not paint `PXColors.bg`, lists hide theirs. Paywall and sign-in keep their photo backdrop. |
+| `PXSheetCloseButton` | The system round X (`Button(role: .close)`), top trailing, on every sheet. Forms with unsaved input keep Cancel / Save instead. Sheets without a bar (sign-in) use `PXSheetCloseControl`. |
+| `PXSheetHeader { art }` | Rounded inset picture (`RemoteHeroImage`, 200 pt, `PXRadius.card`, hairline) or `PXSheetArt.symbol(...)` tile when there is no picture; then eyebrow, title (`.h3`), subtitle. The bar's own title is hidden (`pxSheetBarTitleHidden`). The full-screen figure keeps its figure number in the bar (§3/§5). |
+| `PXSheetTabs` | Segmented control under the header, only tabs with content; none for a single section. |
+
+### 4.2 Formulas → `PXBlocks/Formula/PXFormulaCopy.swift`
+
+One renderer (`FormulaView`), four settings (`PXFormulaStyle`): `.article` (topic: raised "Equation · EQ.01" card, copy button), `.reference` (dictionary and sheets: flat card, caption, copy button), `.practice` (Train: compact chip on `cardWell`, long-press), `.chat` (Ask: no card, centred, small copy button). Every formula long-presses to **Copy TeX / Copy as Text / Copy as Image** (`pxFormulaCopyMenu`); the button copies TeX. "As text" is `TeXPlainText` (`\frac{1}{2}mv^2` → `1/2 mv²`), falling back to the TeX for unknown commands.
+
+### 4.3 Highlighter palette
+
+Five brand colours, light and dark: Amber, Mint, Sky, Rose, Violet (`PXColors.highlight*` ink, `highlight*Swatch` opaque). `PXHighlightColor` keeps its stored raw values (`yellow/green/blue/pink`, plus `purple`) so highlights saved before the change keep their colour. Highlights stay on the device (`highlights.json`); the side panel's Highlights screen lists them across all articles.
+
 **Motion tokens** (`globals.css`): fast 180ms, base 320ms, slow 600ms.
 
 ```swift
