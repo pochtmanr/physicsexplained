@@ -1,0 +1,336 @@
+# 20 — Design reference (what the app is built from, and how to build the next screen)
+
+**Read this before building any iOS screen, tab or card.** It is the catalogue of every token,
+card, chip, header, formula, figure and page part the app ships today (20 December 2026), with
+the settings each one takes, and the rules for putting them together. Every chapter has a live
+counterpart in the Gallery, so you can see a part before you use it.
+
+- **Values** (hex codes, exact type metrics, glass rules) live in `03-design-system.md`. This doc
+  says *which* token or component to pick and *where* it is used; it does not repeat hex.
+- **Code** is in the iOS repo (`ios/`). Tokens and shared components are in
+  `PhysicsPackages/Sources/PXDesign/`; reader blocks, formulas and figures in `PXBlocks/`; screens
+  in `App/`. Paths below are from `ios/`. Symbols are named, line numbers are not (they rot).
+- **Gallery:** Profile → swatch button (top leading), debug builds only (`#if GALLERY`). Or a deep
+  link: `physicsexplained://gallery/section/<name>`. "Start here" holds four sections:
+  `reference`, `cards`, `chips`, `reader`.
+- Playgrounds are out of scope here; each has its own doc (`19-spacecraft-playground.md`).
+- Shell, tab bar and side panel: `15-shell-design.md`. Home: `13-home-design.md`. Ask:
+  `14-ask-design.md`. Figures: `16-figure-standard-plan.md`, `05-scene-porting-playbook.md`.
+  Blocks: `04-block-rendering-spec.md`.
+
+| § | Chapter | Gallery |
+|---|---|---|
+| 1 | The standard in one paragraph | `section/reference` |
+| 2 | Tokens | `section/colors` |
+| 3 | Type | `section/typography`, `section/fonts` |
+| 4 | Cards | `section/cards`, `section/home` |
+| 5 | Chips and pills | `section/chips` |
+| 6 | Headers, rows, states | `section/reader`, `section/controls` |
+| 7 | Reader pages, part by part | `section/reference` |
+| 8 | Figures and graphs | `section/chrome`, `section/figures`, `section/plots` |
+| 9 | Formulas | `section/formulas`, `section/reader` |
+| 10 | Callouts | `section/callouts` |
+| 11 | Navigation furniture | `section/reader`, `section/glass` |
+| 12 | Links and their icons | — |
+| 13 | Building a new tab or screen | — |
+| 14 | Legacy, unused, known gaps | — |
+
+---
+
+## 1. The standard in one paragraph
+
+A near-black page (`PXColors.bg`) with grey cards (`PXColors.card`, radius 20, continuous) and
+no borders. Inside a card, a darker well (`cardWell`) holds a picture, a formula or an icon.
+Sentence-case Inter for anything on a card (`groupTitle`, `cardTitle`, `cardDetail`, `cardLabel`);
+uppercase only for article headings, eyebrows and meta. One accent, cyan, for links, numbers and
+the primary action; the other colours carry meaning (amber intuition, magenta caution, the
+difficulty and term colours). Liquid Glass is for system chrome and round controls only, never
+for content cards. The three pages at this standard are **black-body radiation** (topic),
+**astrolabe** (term) and **Galileo Galilei** (physicist). Open them from `section/reference`.
+
+## 2. Tokens
+
+All in `PXDesign`. Colours are dynamic (dark and light), from `PXColors.swift`.
+
+| Group | Tokens | Use |
+|---|---|---|
+| Page | `bg`, `panelBg` | `bg` is the one page colour. `panelBg` is under the side panel. |
+| Cards | `card`, `cardWell`; aliases `surface1`, `surface3` (= card), `surface2` (= cardWell); `surfaceBorder` (clear) | `card` for any card or grouped list; `cardWell` for a well inside a card. The surface* names come from the web and are aliases: write `card`/`cardWell` in new code. |
+| Text | `fg0`–`fg3`, `fg4` | fg0 titles, fg1 body, fg2 secondary, fg3 meta and chevrons, fg4 hairlines and rails. |
+| Accent | `accentCyan`, `accentCyanDim` (same value today), `accentFill`, `accentSoft` (7 %), `accentSoftStrong` (14 %), `onAccent` | Links, numbers, the current page dot. `accentFill` + `onAccent` for a solid button or the Branches card. Soft fills for tinted buttons and selected states. |
+| Train | `trainFill` (indigo), `onTrain`, `trainLine` | The Train card only. |
+| Other accents | `roseFill`, `accentMagenta`, `accentAmber`, `accentMint`, `accentIndigo` | Rose: Play. Magenta: caution, coming soon. Amber: intuition, years on Galileo's page. Mint: success. |
+| Scene | `sceneRed`, `sceneBlue`, `scenePurple`, `sceneOrange`, `sceneGreen` | Inside figures (`SceneColors.current`), never as UI chrome. |
+| Difficulty | `difficultyEasy`, `Medium`, `Hard`, `Challenge`, `Exam` | `DifficultyChip` only. |
+| Dictionary terms | `termConcept`, `termPhenomenon`, `termInstrument`, `termUnit`, `onInk` | The term category (via `GlossaryCategoryStyle`). |
+| Highlights | `highlightAmber/Mint/Sky/Rose/Violet` + `…Swatch` | Reader highlights only. |
+| Effects | `cardShadow`, `gridWash`, `glow` | `cardShadow` for elevated cards; `gridWash` behind figures. |
+
+| Enum | Values | Rule |
+|---|---|---|
+| `PXSpacing` | xxs 4, xs 8, sm 12, md 16, lg 24, xl 32, xxl 48, section 64 | Use the steps, not raw numbers. Card padding md; between cards on a page lg; between article sections xxl. |
+| `PXRadius` | control 6, tile 10, surfaceTile 14, card 20, tray 20, affordance 22, shell 28 | Cards 20 (always `.continuous`); wells and icon tiles 10; portraits 14. |
+| `PXStroke` | hairline 1, rail 2 | Dividers hairline in fg4; timeline and banner rails 2. |
+| `PXControlMetrics` | minTouch 44, rowSpacing 12, stackSpacing 8, maxTypeSize `.accessibility2` | Every tap target ≥ 44 pt. |
+| `PXMeasure` | readingWidth 680, asideRailWidth 280, figureMaxWidth 960, composerMaxWidth 720, controlClusterMaxWidth 640 | Text columns never wider than 680. |
+| `PXMotion` | fast 0.18, base 0.32, slow 0.60, press 0.12, release spring | Respect Reduce Motion (`PXCardButtonStyle` does). |
+| `PXWidthClass` | compact, medium (≥ 560), regular (≥ 840), wide (≥ 1180) | Read `\.pxLayout` (`PXLayoutContext`); never the device. `pxReadableContent(maxWidth:)` centres a column. |
+
+## 3. Type
+
+`PXTextStyle` in `PXTypography.swift`; apply with `.pxStyle(_:color:)`. Modifiers: `.strong`,
+`.monospaced`, `.accented`. Fonts are bundled (Inter, JetBrains Mono, Archivo Narrow); the
+Gallery's Build row turns red if any falls back to SF.
+
+| Family | Styles | Where |
+|---|---|---|
+| Article headings (UPPER except h1) | `h1` 34, `h2` 28, `h2Display` 44, `h3` 24, `h4` 20; `sectionTitle` / `sectionNumber` 26 | Topic title is `h1`; term and physicist names `h2`; "§ 01 Title" uses the section pair (number in cyan, tabular). |
+| Body | `body` 18, `bodyLarge` 22, `bodySmall` 16, `guideText` 14 | Article text `body`; subtitles and captions `bodySmall`; figure guides `guideText`. |
+| Cards and groups (sentence case) | `groupTitle` 20, `figureTitle` 22, `cardTitle` 16, `cardDetail` 14 (fg2), `cardLabel` 13 (fg3, tabular) | Everything on a card. A list's title is `groupTitle`; a row's title `cardTitle`, its line `cardDetail`, its kind or count `cardLabel`. |
+| Labels (UPPER) | `eyebrow` 12 (cyanDim), `meta` 11, `figCaption` 12 | Eyebrows over titles; meta lines; old figure captions. |
+| Scenes | `sceneControl`, `sceneReadout`, `hudSmall` 11, `hudLarge` 13 | Inside figures only; HUD sizes do not scale. |
+| Display (Archivo Narrow) | `displayTitle` 32, `displayBody` 19, `displayBodySmall` 17, `displayItalic` 22 | Onboarding, paywall, sign-in. |
+| Tables, code, buttons | `tableHeader` 11.7, `tableCell` 14.4, `code` 16.2, `button` 14 (UPPER), `authButton` 17 | Tables and the sign-in buttons. |
+
+## 4. Cards
+
+**Building block:** `PXCardSurface(borderColor:background:radius:elevated:content:)`. It defaults to
+`PXColors.card`, radius 20; it clips and sets the content shape; `elevated: true` adds the
+14 pt `cardShadow`. Home wraps it as `HomeCard` (internal, `App/Home/HomeLayout.swift`). A
+tappable card uses `.buttonStyle(.pxCard)` (scale 0.98, opacity 0.88; no scale under Reduce
+Motion). For a fill without clipping (Ask bubbles, panels) use `.pxCardBackground(radius:)`.
+
+**Inside a card:** `PXIconTile(_ symbol, accent:, fill:)` (36 pt, grows to 56 with Dynamic Type,
+radius 10, accent at 12 %), then `cardTitle` / `cardDetail` / `cardLabel`, then a trailing chevron
+or a `HomeActionLabel`.
+
+| Card | File | Shows | Settings | Scope |
+|---|---|---|---|---|
+| BranchesCard | `App/Home/BranchesCard.swift` | brand mark, "Branches", counts, white arrow disc; drawn formulas behind | `counts: Counts?` (nil = loading), `zoom`, `open` | Home band. On `accentFill`, text `onAccent`, min height 120. |
+| TrainCard | `App/Home/TrainCard.swift` | "Train", "12 of 55 solved", progress ring, graph paper | `progress: Progress?`, `zoom`, `open` | Home square, `trainFill`. |
+| PlayCard | `App/Home/PlayCard.swift` | spacecraft photo, gamepad tile, "Playgrounds", scene count | `zoom`, `tile: true`, `open` | Home square. Always `tile: true`. |
+| AskSquare | `App/Home/AskCard.swift` | sparkles tile, "Physics.Ask", animated network | `ask` | Home square; the model for a call-to-action card. |
+| LibraryCards | `App/Home/LibraryList.swift` | Dictionary square + AskSquare | `ask` | Home. Squares capped at 200 pt. |
+| ResumeWidget | `App/Home/ResumeWidget.swift` | "Continue reading" / "Start here", topic, progress, minutes left | `tree, reading, firstTopic, zoom, openTopic` | Home square. |
+| TermWidget | `App/Home/KnowledgeWidgets.swift` | "Term of the day", definition in a well | `terms` | Home square. |
+| PhysicistStrip | `App/Home/KnowledgeWidgets.swift` | header + row of 56 pt avatars | `physicists, bleed` | Home. |
+| SavedShelf | `App/Home/SavedShelf.swift` | header + 156 pt tiles: icon tile, title, kind, ↗ when it opens the web | `cards: [SavedCard], total, open` | Home. |
+| BranchFigureCard | `App/Browse/BranchFigureCard.swift` | branch mark, title, summary; live figure in a 140 pt well with grid wash | `item: BranchList.Item` | Library (branches list). |
+| ResumeCard | `App/Home/ResumeCard.swift` | branch thumbnail, breadcrumb, title, progress, segmented rings | `tree, reading, zoom, openTopic` | Search landing. |
+| RelatedCard | `App/Reader/RelatedCard.swift` | "Related" header, rows with 26 pt picture tile, label, kind, chevron; with 5 or more links, 3 rows (one of each kind first) then "Show N more" | `links, imageFor, onSelect` | Topic and entry foot (phone). |
+| PhysicistFigureCard | `App/Reader/PhysicistSections.swift` | image, title, caption, credit, cyan "In the dictionary" line | exhibit | Physicist page. |
+| TermPictureCard | `App/Reader/EntryScreen.swift` | picture aspect-fit on a well, title, text, cyan "works" line | picture | Term page. |
+
+**Home layout** (`HomeLayout`): brickwork; a square is half a column, at most 200 pt
+(`widgetCap`), gap 12 (`widgetGap`), sections 24 apart. Order: Branches band → Resume + Term →
+Library → Train + Play → Saved → Physicists (`HomeLayout.rows(for:)`, `PXModel/HomeFeed.swift`).
+
+**A new card:** `PXCardSurface` (or `HomeCard` on Home) → padding `PXSpacing.md` → `PXIconTile`
++ title/detail/label → one trailing affordance (chevron for a push, `HomeActionLabel` for one
+named action, white disc only on a coloured card). Wrap in a `Button` with `.pxCard`. Give it a
+loading state (nil input) and add it to `section/cards`.
+
+## 5. Chips and pills
+
+| Need | Use | Settings |
+|---|---|---|
+| Status or meta on a card or row (level, minutes, figure number, century, category) | `PXChip` (`PXChip.swift`) | `PXChip(_ text, systemImage:, meterLevel: 1–3, color:, size: .small / .regular)`. Small 26 pt, regular 32 pt. Fill is the colour at 14 % (fg0 at 6 % with no colour). Monospaced digits. |
+| A problem's level | `DifficultyChip(difficulty:)` (`App/Browse/TopicScreen.swift`) | PXChip small. Easy/medium/hard: 1–3 bar meter; challenge `flame.fill`; exam `graduationcap.fill`. Colour from `difficulty*`. The name is always written. |
+| A filter row over a list (one choice, optional counts) | `PXPillChipBar(items:selection:)` / `PXPillChip` | 34 pt; selected solid accent with `onInk`, else accent 10 %. nil id = "All". Dictionary index, Train. |
+| Compact filters in search results | `PXFilterChip` | uppercase meta; outline off, 10 % fill on. |
+| The one action inside a card | `HomeActionLabel` (`App/Home/HomeLayout.swift`) | `.filled` (accentFill/onAccent) or `.tinted` (accentSoftStrong/cyan); min 64×32, 44 tap area, optional symbol. Start, Continue, Introduction. |
+| A highlight colour | `HighlightColourChip` | swatch fill, count, check. |
+| Legacy uppercase tag | `PXBadge` | New surfaces use PXChip. |
+
+The ad-hoc capsules (recent search in `App/Search/SearchLanding.swift`, formula keys in
+`App/Train/ProblemStepCard.swift`, the Given pill in `ProblemScreen.swift`, the playground
+picture chip) predate PXChip; fold them in when you touch those screens.
+
+## 6. Headers, rows, states
+
+- **Section header on a card:** `PXSectionHeader(_ title, detail:, systemImage:, accent:, accessory:)`:
+  a 26 pt tinted tile and a `cardLabel` title in the accent. Used by callouts, equations,
+  Related, Exercises, guides. The title of the list under it is `groupTitle`.
+- **Article section:** `PXSectionHeading` ("§ 01 Title" as one text, number cyan): 48 pt below the
+  previous section.
+- **Page title in the library:** `LibraryTitle(title, detail:)` + `.libraryNavigationTitle(_)`
+  (`App/Browse/LibraryFurniture.swift`).
+- **Home group:** `HomeHeader` (groupTitle + trailing), `HomeMore` ("See all", 44 pt),
+  `HomeEyebrow`.
+- **Rows:** `HomeListRow` (glyph, title, chevron, min 48) and `HomeListDivider` (inset past the
+  glyph). Rows inside a card: padding sm horizontally, ≥ 44 tall, hairline fg4 dividers inset from
+  the leading edge, the group on `card` with radius 20 (see `TopicPracticeSection`).
+- **Progress:** `LibraryProgressBar(value:)` (3 pt capsule), `PXSegmentedRing`, the Train ring.
+- **States:** `BrowseStateViews.swift`: loading, failed with retry, `StaleBanner`.
+  `LocaleFallbackBanner` (amber 12 % + 2 pt rail) when a page falls back to English.
+- **Sheets:** `.pxSheetChrome(.adaptive / .full)`, `PXSheetCloseButton` (the round X),
+  `PXSheetHeader(eyebrow:title:subtitle:eyebrowColor:art:)` with `PXSheetArt` (200 pt),
+  `PXSheetTabs` for an entry sheet's tabs.
+
+## 7. Reader pages, part by part
+
+### Topic: black-body radiation (`App/Browse/TopicScreen.swift`)
+`physicsexplained://browse/topic/quantum/black-body-radiation`
+
+1. Toolbar: empty title; `TopicActionsMenu` (→ `ReaderActionsMenu`, §11).
+2. Banners if any: `StaleBanner`, `LocaleFallbackBanner`.
+3. Header: `TopicPathRow` (branch eyebrow › module in cyan, both open the branch), title `h1`,
+   subtitle `bodySmall` fg2, `PXChip("N min read", clock, cyan, .small)`.
+4. Practice on this topic: `TopicPracticeSection`: `PXSectionHeader("Exercises")`, `groupTitle`,
+   rows of `DifficultyChip` + title + chevron on a 20 pt card; opens `ProblemScreen`.
+5. Body: `BlockListView`: § sections, paragraphs (`ReaderTextView`, takes highlights), figures
+   (§8), equations (§9), callouts (§10), lists, tables.
+6. Foot (phone): `RelatedCard`, then `TopicPager` (§11). iPad: the same links in a 280 pt aside
+   rail (`AsideLinks.swift`).
+7. Sheets: `EntrySheet` for a tapped term or physicist, `HighlightsSheet`, `SignInSheet`.
+
+### Term: astrolabe (`App/Reader/EntryScreen.swift` → `TermArticleView`)
+`physicsexplained://browse/term/astrolabe`
+
+Eyebrow (`meta.eyebrow` or category) · name `h2` · subtitle. A hero picture only when the article
+places none of its own. Then numbered sections (`PXSectionHeading`, 48 pt apart):
+
+| § | Section | Drawn by |
+|---|---|---|
+| 01 | Definition + Fig 1 | `BlockListView`, `FigureView` |
+| 02 | How to tell the time with it + picture | `TermPictureCard` |
+| 03 | How a sphere becomes a disc + Fig 2 | as above |
+| 04 | Where it stops working | `BlockListView` |
+| 05 | In formulas | `TermFormulasSection`: `PXFormulaCard(.reference)` + "More in {topic}" |
+| 06 | The parts | `TermTableSection` → `TableBlockView` |
+| 07 | Timeline | `EntryTimeline`: cyan dot, 2 pt fg4 rail, year `figureTitle` cyan, title, text |
+| 08 | Common questions | `TermQuestionsSection`: question `h4`, answer blocks |
+| 09 | Related terms | rows with 44 pt thumbnail + chevron |
+| 10 | Read elsewhere | rows with publisher + **Safari** glyph (leaves the app) |
+
+Then `RelatedCard` and `TermPager` (A–Z, Previous/Next only). The sheet form (`EntrySheet`) has
+`PXSheetHeader`, tabs Definition / Formulas / Table / Timeline / Q&A and a "Read the full article"
+capsule.
+
+### Physicist: Galileo Galilei (`App/Reader/PhysicistSections.swift`)
+`physicsexplained://browse/physicist/galileo-galilei` (data: `GET /api/physicists/<slug>`)
+
+Portrait (`PhysicistPortraitView`, own ratio clamped 0.75–1.5, max 360 tall, radius 14) +
+`PhysicistCreditLine` · eyebrow · name `h2` · subtitle. Sections: 01 Biography + figures grid
+(`PhysicistFigureCard`, 1 column, 2 at regular width) · 02 The work in formulas
+(`PXFormulaCard(.reference)`) · 03 table · 04 Contributions (one card, `ContributionRow`, years in
+cyan) · 05 Ideas and instruments (term rows) · 06 Major works (`EntryTimeline`) · 07 Read
+elsewhere (Safari). Then `RelatedCard`. No pager. If the route fails, the stored blocks show under
+a `PhysicistPortraitFrame`. Sheet: About / Timeline / Related.
+
+## 8. Figures and graphs
+
+- **Resolution** (`PXBlocks/Figures/FigureView.swift`): native scene → snapshot image ("Static
+  figure" chip) → "FIGURE PENDING" placeholder.
+- **Card** (`SceneCardFrame`): grey tray (`card`, radius 20), page-coloured stage inset 6 pt
+  (`PXFigureTray.inset`), footer `PXChip("Fig 1a", .small)` + short title `cardTitle` (2 lines) +
+  32 pt expand circle on `cardWell`. Tap the stage or footer for full view. 24 pt above and below.
+- **Numbering** (`PXFigureName`, port of the web's `splitCaption`): `FIG.01a — text` → number "1a"
+  (zeros stripped, 1–2 letter suffix kept), title = first sentence up to 72 characters (else cut
+  at the first pause, 16–72), detail = the rest. Chip reads "Fig 1a". The block's own caption wins
+  over the scene catalog's `fig_label`. Term articles number FIG.1, FIG.2… in order.
+- **Full view:** a page sheet, bar title "Fig 1a", figure → `figureTitle` → detail `body` → guide.
+  Guide stacked below regular width, a 360–440 pt trailing panel at regular and up.
+- **Guides** (`FigureGuidePanel`): From the article · What the numbers mean · What you can change ·
+  The relation at work · Try this · What this model leaves out · Go deeper (Dictionary, Physicists,
+  Equations, Practice).
+- **Visibility:** 5 % visible keeps a scene animating; 35 % counts as seen and starts autoplay.
+- **Graphs inside scenes** (model: `PXScenes/Scenes/quantum/PlanckSpectrumScene.swift`):
+  `SceneStack` + `SceneSlider`; grid `tokens.grid` 1 pt; axes `gridHeavy` 1 pt; curves 2 pt
+  (3 pt when the guide points at that curve); the main curve cyan, a comparison orange, a limit
+  purple dashed 6/4; markers amber dashed with a dot; label plates on `bg1`.
+- **Plots in Ask** (`PXAsk/PlotView.swift`): aspect 0.56, 240–440 tall, insets 12/46/30/14; grid
+  and axes 1 pt; ticks `hudSmall` fg2; curves cycle cyan → magenta → amber, 2 pt, round caps;
+  caption "Plot — y = … · x ∈ [a, b]"; failure `PlotUnavailableView`. Always the dark scene tokens.
+
+## 9. Formulas
+
+- **Equation block** (`PXBlocks/Formula/EquationBlockView.swift`): `PXCardSurface`, 12 pt padding;
+  a `cardWell` (radius 10) holds the formula, centred if it fits, scrolling sideways if not;
+  `PXCopyFormulaButton` in the well; caption `bodySmall` leading, "EQ.01" `cardLabel` trailing.
+- **PXFormulaCard** (`PXFormulaCopy.swift`): `PXFormulaCard(tex:id:caption:style:footer:)`, style
+  `.article` (older raised frame), `.reference` (term and physicist pages), `.practice` (Train),
+  `.chat` (Ask).
+- **Typesetting** (`TeXRenderer`): SwiftMath, colour fg0, cached by tex/size/mode/colour; base
+  size = body 18, display math ×0.9 on compact width, scales with Dynamic Type; `BlockListView`
+  prefetches.
+- **Copy:** the button (30 pt circle, 44 pt target) copies TeX, flips to a check for 1.5 s with a
+  haptic; long press offers Copy TeX / Copy as Text / Copy as Image.
+
+## 10. Callouts
+
+`CalloutContainer(_ variant)`: elevated `PXCardSurface` with a `PXSectionHeader`.
+
+| Variant | Label | Icon | Colour |
+|---|---|---|---|
+| intuition | Intuition | lightbulb.fill | amber |
+| math | Math | function | cyan |
+| warning | Caution | exclamationmark.triangle.fill | magenta |
+| info | Info | info.circle.fill | cyanDim |
+| note | Note | note.text | fg3 |
+
+## 11. Navigation furniture
+
+- **TopicPager** (`App/Browse/TopicPager.swift`): "Next: title" caption (`cardLabel` fg2); Previous
+  glass circle, up to five numbered 36 pt circles for the module's topics (`PXPageSlots.window`;
+  current one cyan on `accentSoftStrong`), Next circle filled. Previous/Next walk the whole branch;
+  at a branch end the arrow turns `arrow.up.backward`. Slot 44 (40 tight), max width 420.
+  `TopicPagerStep(symbol:emphasis: .primary/.secondary/.off)` is the round button.
+- **TermPager:** the same steps, A–Z, no numbers.
+- **ReaderActionsMenu** (`App/Reader/ReaderActionsMenu.swift`, `ellipsis.circle`, filled when
+  saved): Share · Ask AI about this · Save · Highlights (N) · Text size (submenu). Topics reach it
+  through `TopicActionsMenu`, terms and physicists through `EntryScreen`. Ask seeds live in
+  `App/Reader/ReaderActions.swift`. Inside the text (`PXBlocks/Reader/ReaderTextView.swift`):
+  selection menu (Highlight, Ask AI), link long press (preview, Open, Copy, Ask about), inline
+  formula long press (Copy TeX, Ask about). Part 2 adds Ask ChatGPT / Claude / Google here
+  (`21-ask-elsewhere-prompt.md`).
+- **Side panel and tabs:** `PXSidePanel` and the split tab bar, see `15-shell-design.md`.
+- **Glass:** `pxGlassCapsule()`, `pxGlassCapsule(tint:interactive:)`, `pxGlassCircle()`,
+  `pxGlassPanel(cornerRadius:)` on controls and chrome only.
+
+## 12. Links and their icons
+
+| Glyph | Means | Example |
+|---|---|---|
+| `chevron.forward` (fg3, footnote semibold) | pushes a screen in the app | Related rows, practice rows, term rows |
+| `safari` | **leaves the app** for a browser | Read elsewhere, guide Equations rows (no native equation screen) |
+| `arrow.up.forward` | a saved item or guide link that opens physics.it.com or another app screen out of place | Saved tiles with a web destination |
+| none | the whole card is the button | Home cards (arrow disc on coloured cards) |
+
+Never put a Safari glyph on something that opens natively. Practice rows (topic page and figure
+guide) open the native player and use the chevron. Still on the web by design: ProblemScreen's
+"Open on the web" menu item, problems the app cannot play, equations, legal pages, plan
+management for web purchases.
+
+## 13. Building a new tab or screen
+
+1. **Place it in the shell** per `15-shell-design.md`: a tab, a pushed `BrowseRoute`, a sheet, or
+   a side-panel row. Home is a plain `NavigationStack`; never add a second sidebar.
+2. **Lay out by width,** never device: read `\.pxLayout`, cap text at `PXMeasure.readingWidth`,
+   use `pxReadableContent`, add an aside rail or second column from `.regular`.
+3. **Title:** `LibraryTitle` for a library-style page; for a reader-style page, eyebrow + `h1`/`h2`
+   + subtitle as in §7.
+4. **Content from parts already here:** groups as `HomeHeader` + card; rows as `HomeListRow` or the
+   in-card row pattern (§6); status as `PXChip`; one action as `HomeActionLabel`; filters as
+   `PXPillChipBar`; people as the avatar from `PhysicistStrip` and portrait rules from §7; formulas
+   as `PXFormulaCard`; anything new built on `PXCardSurface` + `PXIconTile`.
+5. **States:** loading (nil input), failed with retry, stale banner, empty state with one action.
+6. **Text:** sentence case on cards, uppercase only where §3 says; leading/trailing, never
+   left/right (Hebrew comes); every icon has a written label or an accessibility label; 44 pt
+   targets; Dynamic Type up to `accessibility2`.
+7. **Glass only on chrome and round controls.** Content sits on `card`.
+8. **Gallery:** add a section (a `GallerySection` case, title, subtitle citing this doc, a file in
+   `App/Gallery/`), on fixtures, covering every state. Add its deep link to this doc.
+9. **Update this doc** in the same change: a row in §4 or §5, and §7 if it is a new page type.
+
+## 14. Legacy, unused, known gaps
+
+- **Unused in the app** (Gallery-only or dead; remove when convenient): `HomeSeeAll`,
+  `BranchFigureWell`, `PXChipBar`, `pxGlassRect`, `BranchList` rows and plain-tile modes,
+  `PopularList`, `PlayCard(tile: false)`.
+- **Legacy:** `PXBadge` (use `PXChip`), `PXFormulaCard(.article)` raised frame, the surface*
+  colour names (aliases of `card`/`cardWell`).
+- **Gaps against the web:** the topic eyebrow (`FIG.01 · THE BIRTH OF QUANTUM`) is not shown on iOS
+  (the path row replaces it); the physicist eyebrow with lifespan and nationality
+  (`§ PHYSICIST · 1564–1642 · ITALIAN`) depends on `meta.eyebrow`; no native equation screen.
+- **Ad-hoc capsules** listed in §5.

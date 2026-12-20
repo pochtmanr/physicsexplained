@@ -54,7 +54,7 @@ The place to measure it was the Physikalisch-Technische Reichsanstalt in Charlot
 One fact about the total was already known. In 1879 Josef Stefan had noticed in old measurements that the power radiated by a hot body grows as the fourth power of its absolute temperature, and in 1884 <PhysicistLink slug="ludwig-boltzmann">Ludwig Boltzmann</PhysicistLink> derived the same law from thermodynamics and the pressure of light. Every square metre of a black surface radiates
 
 <EquationBlock id="EQ.01">
-  <span className="font-mono text-lg">M = σ T⁴,   σ = 5.670 × 10⁻⁸ W·m⁻²·K⁻⁴</span>
+$$M = \sigma T^4, \qquad \sigma = 5.670 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$$
 </EquationBlock>
 
 Double the absolute temperature and the radiated power rises sixteenfold. A square metre of the Sun's surface radiates about 63 megawatts; a square metre of your skin, about half a kilowatt, most of which you get back from the walls around you.
@@ -66,7 +66,7 @@ Double the absolute temperature and the radiated power rises sixteenfold. A squa
 Thermodynamics gave one more rule. In 1893 Wien showed that if you know the spectrum at one temperature, you know it at all of them: heating the cavity shifts every feature to shorter wavelengths in proportion to 1/T. In particular, the wavelength where the spectrum is brightest obeys <Term slug="wien-displacement-law">Wien's displacement law</Term>,
 
 <EquationBlock id="EQ.02">
-  <span className="font-mono text-lg">λ_max · T = b = 2.898 × 10⁻³ m·K</span>
+$$\lambda_{\max}\,T = b = 2.898 \times 10^{-3}\ \mathrm{m\,K}$$
 </EquationBlock>
 
 which puts the peak near 10 micrometres for anything at room temperature, at 1 micrometre for a lamp filament and at 500 nanometres for the Sun. What thermodynamics could not give was the shape of the curve. In 1896 Wien proposed one, B_λ ∝ λ⁻⁵ e^(−const/λT), modelled on Maxwell's distribution of molecular speeds. It fitted the early data well, and in 1899 Planck believed he had derived it from first principles, from the entropy of the electrical oscillators he imagined in the cavity walls.
@@ -90,7 +90,7 @@ In June 1900 <PhysicistLink slug="john-william-strutt-rayleigh">Lord Rayleigh</P
 Multiply the two, and the spectrum follows. Rayleigh's counting had an error of a factor of eight, which <PhysicistLink slug="james-jeans">James Jeans</PhysicistLink> corrected in 1905, and the result is the <Term slug="rayleigh-jeans-law">Rayleigh–Jeans law</Term>:
 
 <EquationBlock id="EQ.03">
-  <span className="font-mono text-lg">B_λ = 2ckT / λ⁴</span>
+$$B_\lambda = \frac{2ckT}{\lambda^4}$$
 </EquationBlock>
 
 At long wavelengths it is exactly right; it is the law Rubens and Kurlbaum found at 51 micrometres. At short wavelengths it is a disaster. As λ shrinks, the number of modes grows without limit, every one of them holds kT, and the total energy in the cavity, the integral over all wavelengths, is infinite. Any cavity at any temperature should pour out unlimited ultraviolet light, and any warm body should lose all its energy into ever shorter waves. Rayleigh saw the problem and patched it in 1900 by multiplying by an exponential factor that had no classical justification.
@@ -107,12 +107,14 @@ Planck's own route ran through entropy. He had derived Wien's law by choosing a 
 
 A formula that fits is not a theory, and Planck spent eight weeks of what he later called the most strenuous work of his life looking for a reason. He found it in <PhysicistLink slug="ludwig-boltzmann">Boltzmann</PhysicistLink>'s statistical picture of entropy, S = k log W, which he had long resisted, where W counts the ways a given total energy can be shared out. To count the ways, Planck divided the energy of the oscillators in the cavity walls into a finite number of equal elements ε. The count only reproduced his formula if the elements were not allowed to shrink to zero at the end, and if their size was proportional to the oscillator's frequency:
 
-<Callout variant="math">
-ε = hν, with h a new constant of nature. Planck presented the derivation to the German Physical Society on 14 December 1900. The result is <Term slug="planck-radiation-law">Planck's radiation law</Term>.
-</Callout>
+<EquationBlock>
+$$\varepsilon = h\nu$$
+</EquationBlock>
+
+with $h$ a new constant of nature. Planck presented the derivation to the German Physical Society on 14 December 1900. The result is <Term slug="planck-radiation-law">Planck's radiation law</Term>:
 
 <EquationBlock id="EQ.04">
-  <span className="font-mono text-lg">B_λ = (2hc² / λ⁵) · 1 / (e^(hc/λkT) − 1)</span>
+$$B_\lambda = \frac{2hc^2}{\lambda^5}\,\frac{1}{e^{hc/\lambda kT} - 1}$$
 </EquationBlock>
 
 In modern language the argument is short. If an oscillator of frequency ν can hold only the energies 0, hν, 2hν, 3hν, …, and the chance of each is weighted by the Boltzmann factor e^(−E/kT), its average energy is not kT but hν/(e^(hν/kT) − 1). When hν is much smaller than kT the steps are fine compared with the thermal energy, and the average is kT, as equipartition says. When hν is much larger than kT, even the first step is too high to climb: the oscillator sits at zero almost all the time, and its average energy falls exponentially. High-frequency modes are frozen out. The number of modes still grows as ν², but the energy each one holds falls faster, and the total is finite.
@@ -133,9 +135,17 @@ Planck quantised the oscillators in the walls of the cavity, not the light insid
 
 Planck's law contains two constants that no one had measured: h, and the k of Boltzmann's entropy formula. Boltzmann had never written k down as a separate constant; Planck did, and it now carries Boltzmann's name. Two measured numbers fixed both. Lummer and Pringsheim's Wien constant gives the ratio h/k, because the peak sits where hc/(λkT) = 4.965. Kurlbaum's measurement of the Stefan–Boltzmann constant gives another combination, σ = 2π⁵k⁴/(15c²h³). Solving the pair, Planck found
 
-<Callout variant="math">
-h = 6.55 × 10⁻³⁴ J·s and k = 1.346 × 10⁻²³ J/K (he wrote them in erg: 6.55 × 10⁻²⁷ erg·s and 1.346 × 10⁻¹⁶ erg/K). The modern values are h = 6.62607015 × 10⁻³⁴ J·s and k = 1.380649 × 10⁻²³ J/K: Planck was within about 3%.
-</Callout>
+<EquationBlock id="EQ.05">
+$$h = 6.55 \times 10^{-34}\ \mathrm{J\,s}, \qquad k = 1.346 \times 10^{-23}\ \mathrm{J/K}$$
+</EquationBlock>
+
+He wrote them in ergs, the unit of his day: $6.55 \times 10^{-27}$ erg·s and $1.346 \times 10^{-16}$ erg/K. Today the values are fixed exactly:
+
+<EquationBlock id="EQ.06">
+$$h = 6.62607015 \times 10^{-34}\ \mathrm{J\,s}, \qquad k = 1.380649 \times 10^{-23}\ \mathrm{J/K}$$
+</EquationBlock>
+
+Planck's $h$ was about 1% low and his $k$ about 2.5% low, both within 3%.
 
 The constant k opened a door Planck had not expected. Dividing the gas constant by k gives the number of molecules in a mole, and Planck got 6.175 × 10²³, close to today's 6.022 × 10²³, at a time when estimates of molecular sizes disagreed by factors of two. From Faraday's constant he then got the charge of the electron, 4.69 × 10⁻¹⁰ in the electrostatic units of the day, or 1.56 × 10⁻¹⁹ C, against the modern 1.602 × 10⁻¹⁹ C. A theory of glowing ovens had produced the best measurement yet of the size of atoms and the charge of the electron. It was a strong reason to take the strange formula seriously.
 

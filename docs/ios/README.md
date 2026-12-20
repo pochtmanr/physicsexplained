@@ -30,6 +30,8 @@ with `git show 2d55a4f:docs/ios/prompts/<file>`.
 | `17-figure-status.md` | Status table, one row per iOS scene (112): web state, kit, playback, readouts, guide, tests, owner checked; also the lock between parallel runs |
 | `18-figure-loop-prompt.md` | The one prompt re-run until the status table is done; one topic per run |
 | `../dictionary-status.md`, `../dictionary-loop-prompt.md` | Dictionary terms, web article and iOS figures per row (letter A first), and the prompt that works through them; one term per run |
+| `20-design-reference.md` | **Read before building any screen.** Every token, card, chip, header, formula, figure and reader-page part as shipped, with settings and Gallery deep links; rules for a new tab |
+| `21-ask-elsewhere-prompt.md` | Hand-off prompt: Ask ChatGPT / Claude / Google on iOS and the web |
 | `19-spacecraft-playground.md` | The Spacecraft playground's native form (Dec 2026): real Earth and sky layers, the one tabbed panel (bottom panel or docked card), performance, loading, bundled assets and their licences |
 
 Older documents name `/Users/roman/Developer/physics`; the checkout is now

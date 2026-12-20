@@ -232,3 +232,13 @@ The owner's decisions: Train leaves the tab bar (not a priority tab) and becomes
 - **Playground card:** the Play chip carries the web's game controller (`gamecontroller.fill`), and a white disc with a rose arrow sits at the trailing end of the name, as on the branches and Train cards.
 - **Term of the day:** the definition sits on a soft panel (the text colour at 5 %, rounded), apart from the name and category.
 
+
+## Changed 2026-12-20: Ask square, no chats band
+
+- **Recent chats removed.** The Physics.Ask band at the foot (`RecentChats`) is gone, with `HomeSection.chats` and `HomeFeedInput.chatCount`. Conversations live in Ask's history panel.
+- **Ask square replaces the Physicists square.** The row under the widgets is now Dictionary + `AskSquare` (`App/Home/AskCard.swift`), same size. Icon tile, title and a line, as on the Dictionary; no input field. Behind it, drawn like the Train card's squared paper (faint, clear under the title, full toward the trailing foot), a fully connected neural network of five layers (3-5-5-4-2). A forward pass glows through it layer by layer: about half the hidden neurons light softly, different ones each pass, and the weights between lit neurons brighten with them. The whole card opens a new chat with the keyboard up. Reduce Motion, a background scene or the card scrolled off screen stops it; with Reduce Motion the flow is at rest.
+- **Physicists** are only the portrait row (`PhysicistStrip`). Names are one fixed size (`cardLabel`, one line, cut with an ellipsis, no shrink-to-fit).
+- **Order** (`HomeFeed.sections`): branches, resume, term, library (Dictionary + Ask), train, play, saved, physicists, equations (slot).
+- **Train and Playground titles** follow the Dictionary and Ask squares: the icon in a white `PXIconTile` (new `fill:` parameter), the glyph in the card's blue or rose, the title (`cardTitle`) under it.
+- **Branches card** carries the brand mark (`BrandMark` asset) in place of the system atom.
+- **Playground card** says how many scenes there are ("12 scenes") on its own line above the arrow, as Train has its count, instead of naming two: names no longer fit once the title sat under its icon.

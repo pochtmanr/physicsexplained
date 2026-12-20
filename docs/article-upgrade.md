@@ -34,6 +34,14 @@ Finished examples: `/electromagnetism/coulombs-law` (topic page),
    scripts, no services, no agents.
 7. **Problems and equations.** Add them where the page has none and they fit
    (`lib/content/problems.ts`, `lib/content/equations.ts`).
+   **Write formulas as TeX, never as Unicode text.** An `<EquationBlock>`
+   holds `$$…$$`, not `<span className="font-mono">F = k · q₁ · q₂ / r²</span>`,
+   and a formula in a sentence is `$…$`. Only TeX becomes a formula card that
+   can be copied, on the site and in the app; a plain-text formula shows as
+   text. Do not put formulas in a `<Callout variant="math">` with words
+   around them: give each formula its own `<EquationBlock>` and put the words
+   in the paragraph before or after it. `quantum/black-body-radiation`
+   (EQ.01–EQ.06, 2026-12-20) is the example.
 8. **Best effort.** Do every item you can. If one is impossible or not worth
    it (no good figure, no source to check a fact against, a playground that
    has nothing to add), skip it, note it, and carry on. List what was skipped

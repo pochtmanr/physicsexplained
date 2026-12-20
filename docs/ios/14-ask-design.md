@@ -10,7 +10,7 @@ The Ask tab used to open on a conversation list and push the chat over it. Since
 |---|---|---|
 | compact (< 560, phone) | `AskDrawerContainer` at the trailing edge, push style: the chat card slides ~84 % to the leading side, scales to 0.94, rounds its corners and dims, with the history underneath | Full width, the tab bar hidden, a back button to the tab the reader came from (`15-shell-design.md`) |
 | medium (560–839 at a compact size class: Duo unfolded, narrow iPad split) | Same drawer, overlay style: a 340 pt floating glass panel over the dimmed chat | Reading width, centred; empty-state cards in a grid |
-| regular / wide (regular size class) | `NavigationSplitView` sidebar, `AskHistoryPanel(.sidebar)`, 260–380 pt | Detail column |
+| regular / wide (both size classes regular) | Trailing `.inspector`, `AskHistoryPanel(.sidebar)`, 260–380 pt, toggled by the Chats button (⌘\\); stays open when a chat is picked (since 2026-12-20, `15-shell-design.md`) | Fills the tab's area beside the app sidebar |
 
 The chat's top bar has Back at the leading end and the history button at the trailing end; there is no New chat button in it (New chat is in the history panel and the title menu). The drawer opens from that button (⌘\\), a swipe from the trailing 28 pt, or `physicsexplained://ask/history`: it comes in from the side its button is on, and the leading edge is left to Back. It closes on a drag back, a tap on the dimmed chat, Escape, or picking a chat. At a compact size class there is no tab bar under the chat at all. The x offsets assume left to right; check them again when Hebrew ships.
 
@@ -30,7 +30,7 @@ The chat's top bar has Back at the leading end and the history button at the tra
 
 - `physicsexplained://tab/ask` — the chat, drawer closed.
 - `physicsexplained://ask/new` — a fresh chat with the keyboard up.
-- `physicsexplained://ask/history` — the drawer open (at a regular width the sidebar is always there).
+- `physicsexplained://ask/history` — the drawer open (at a regular width, the inspector).
 - `physicsexplained://gallery/section/chatStates` — chat states on fixtures.
 
 ## Changed 2026-12-17: the drawer is an overlay, and the leading edge goes back
@@ -48,3 +48,7 @@ Supersedes the push style in the table above.
 - The drag is still a `GestureState` reset inside the snap's animation, and the drawn open state (`shown`) changes in the same animation, so a closing swipe does not jump and a cancelled drag resets itself.
 - Opening the panel dismisses the keyboard. With Reduce Motion nothing slides: the panel fades in over the dimmed chat.
 - Later the same day the chat card got a shadow in place of the bare hairline, and the hitch on open and close was removed. Details in `15-shell-design.md` (the last entry under the navigation panel).
+
+## Changed 2026-12-20: the panel's foot
+
+The history panel (drawer and inspector) has no New chat button at the top any more. Its foot is one row of round glass icon buttons, no text: a gear at the leading end opens Plan and usage inside Profile (`ProfileRoute.plan`), and New chat (⌘N) sits at the trailing end. Signed out, Sign in stays above the row and the gear is hidden. The usage meter is no longer in the panel; it is on the Plan screen. The Gallery's sheet keeps New chat in its toolbar.
