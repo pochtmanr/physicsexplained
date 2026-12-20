@@ -435,26 +435,70 @@
     {
       "slug": "lord-kelvin",
       "name": "William Thomson, Lord Kelvin",
-      "subtitle": "British physicist who introduced the absolute temperature scale and helped found thermodynamics.",
+      "subtitle": "Glasgow professor who gave temperature an absolute scale, stated the second law of thermodynamics and made the Atlantic telegraph cable work.",
       "born": "1824",
       "died": "1907",
       "nationality": "British",
       "bio": [
-        "William Thomson was born in Belfast in 1824 and raised in Glasgow, where his father was a mathematics professor. A prodigy, he entered Glasgow University at ten and went on to Cambridge, becoming professor of natural philosophy at Glasgow in 1846 at the age of twenty-two — a post he held for fifty-three years. He was raised to the peerage as Baron Kelvin in 1892, taking his title from the River Kelvin that runs past the university.",
-        "In 1848 Thomson proposed an absolute thermodynamic temperature scale whose zero lies at the point where no more heat can be extracted from a body, independent of any particular substance. The scale followed from Carnot's analysis of heat engines, whose efficiency depends only on temperature; the unit of absolute temperature, the kelvin, is named for him. He worked closely with James Joule, and the Joule–Thomson effect — the cooling of a gas on expansion — emerged from their collaboration.",
-        "Thomson was a principal architect of the first and second laws of thermodynamics, giving an early statement of the second law and the principle of energy dissipation. His range was vast, spanning electromagnetism, elasticity, hydrodynamics, and geophysics, where his estimate of the age of the Earth (too low, because he did not know of radioactive heating) famously clashed with geologists and biologists.",
-        "He was also a consummate engineer and entrepreneur. His theory of signal transmission and his sensitive galvanometers made the first successful transatlantic telegraph cable possible in 1866, for which he was knighted, and he patented dozens of instruments. He died in 1907 and is buried in Westminster Abbey, next to Newton."
+        "William Thomson was born in Belfast on 26 June 1824, one of the seven children of James Thomson, a mathematician, and Margaret Gardner, who died in 1830, when he was six. His father brought the children up, and when William was eight he was appointed to the chair of mathematics at the University of Glasgow. William matriculated there in 1834, aged ten, the youngest student the university has had. At fifteen he won a university gold medal for an Essay on the Figure of the Earth, at the end of the 1839–40 session he read Fourier's Analytical Theory of Heat, and at sixteen he published his first paper, a defence of Fourier's methods.",
+        "He went up to Cambridge in 1841, was coached by William Hopkins, and in the Mathematical Tripos of 1845 came out Second Wrangler and first Smith's Prizeman; Peterhouse elected him a fellow. He then spent some months in Paris in the laboratory of Henri Victor Regnault, who was measuring the properties of steam for the French government, and met Biot, Cauchy and Liouville. In 1846, at twenty-two, he was unanimously elected professor of natural philosophy at Glasgow. He held the chair for fifty-three years, until 1899, and built a laboratory where students did experiments, which the university describes as the first university physics laboratory.",
+        "At the British Association meeting in Oxford in 1847 he heard James Joule argue that heat and work are interchangeable. Thomson then knew Sadi Carnot's theory of heat engines only through Clapeyron's account of it. In a paper read to the Cambridge Philosophical Society on 5 June 1848 and printed in the Philosophical Magazine in October, he asked whether a temperature scale could be founded that did not depend on the properties of mercury, air or any other substance. His answer was to define the degree by Carnot's engine: a unit of heat falling through one degree should give the same mechanical effect anywhere on the scale. On that scale, he noted, infinite cold corresponds to about −273° of the air thermometer.",
+        "Joule's results meant that Carnot's assumption that heat is conserved had to go, and in his paper On the Dynamical Theory of Heat, read to the Royal Society of Edinburgh in March 1851, Thomson rebuilt the theory on two propositions. The second rested on an axiom: “It is impossible, by means of inanimate material agency, to derive mechanical effect from any portion of matter by cooling it below the temperature of the coldest of the surrounding objects.” He acknowledged that Rudolf Clausius had published the proposition the year before and wrote that the merit of first establishing it upon correct principles was entirely Clausius's. In April 1852 he drew the consequence that there is “a universal tendency to the dissipation of mechanical energy” in the material world. With Joule he measured from 1852 the slight cooling of gases forced through a porous plug, and in their paper of 1854 he redefined temperature as inversely proportional to Carnot's function, which made the absolute scale agree with the air thermometer and put the freezing point of water at about 273.7 degrees: the form of the scale used today.",
+        "In October 1854, prompted by a letter from George Stokes, he worked out how a signal travels along a submarine cable: the wire and the sea around its insulation form a long condenser, the voltage spreads along it like heat along a bar, and the time needed for a signal to build up grows as the square of the cable's length. He joined the Atlantic Telegraph Company's project to lay a cable from Ireland to Newfoundland. The 1858 cable was landed at Valentia in Ireland and at Trinity Bay in Newfoundland on 5 August; after the chief electrician, Wildman Whitehouse, had failed for a week to work it with high voltages, Thomson's mirror galvanometers, which detected currents too weak for any other instrument, were used, and messages passed from 16 August. The insulation had been damaged, and after 20 October no signals came through. In 1865 the Great Eastern lost her cable when it broke after nearly 1,200 miles had been paid out; in July 1866 she laid a new one to Trinity Bay, then grappled the lost cable on 2 September and completed it on 8 September. Thomson was knighted that year, and in 1867 he took out his first patent for the siphon recorder, which wrote the signals in ink on a moving paper strip.",
+        "The Treatise on Natural Philosophy, written with Peter Guthrie Tait, appeared in 1867; begun in the early 1860s, it was never completed as planned. In a paper read to the Royal Society of Edinburgh on 28 April 1862, On the Secular Cooling of the Earth, Thomson treated the Earth as “a warm chemically inert body cooling” and worked back from the rate at which temperature rises with depth, about 1 °F per 50 feet. He concluded that the crust solidified between 20 and 400 million years ago, and, taking 7,000 °F for the melting point of rock, about 98 million. This was far less time than the uniformitarian geologists assumed, and in 1869 Thomas Henry Huxley answered him from the chair of the Geological Society. In his address to the Victoria Institute in 1897 Thomson used new measurements of rock melting points and narrowed his estimate to more than 20 and less than 40 million years. Radioactivity, unknown in 1862, was not in his calculation; radiometric dating now gives the Earth an age of 4.54 billion years.",
+        "He was an inventor as well as a theorist, and took out some 75 patents. His mariner's compass, patented in 1876, replaced the single heavy needle with eight small ones hung from a light aluminium rim, so that the card of a ten-inch compass weighed only 178 grains and swung slowly and steadily; iron spheres and magnets beside it corrected for the iron of the ship. He wrote more than 600 papers. The Royal Society gave him its Copley Medal in 1883 and he was its President from 1890 to 1895. In 1892 he became the first scientist raised to the peerage, as Baron Kelvin of Largs, taking the name from the River Kelvin, which runs past the university, and in 1902 he received the Order of Merit.",
+        "He married twice, first Margaret Crum and then Frances Blandy, and had no children. After retiring in 1899 he enrolled at Glasgow as a research student, aged seventy-five, and he was still on its register when he died at his house, Netherhall, near Largs, on 17 December 1907. At the Royal Society's request he was buried in the nave of Westminster Abbey on 23 December, south of the grave of Isaac Newton. The unit of thermodynamic temperature, the kelvin, is named after him. In 1954 it was fixed by giving the triple point of water exactly 273.16 kelvins, and since the revision of the SI approved in November 2018 it has been defined through the Boltzmann constant."
       ],
       "contributions": [
-        "The absolute (Kelvin) thermodynamic temperature scale (1848)",
-        "Co-formulation of the first and second laws of thermodynamics",
-        "The Joule–Thomson effect, with James Joule",
-        "Theory and instruments enabling the transatlantic telegraph cable"
+        "Proposed a thermometric scale independent of any substance, founded on Carnot's theory (1848), and with Joule put it in its present form (1854)",
+        "Stated the second law of thermodynamics as an axiom: no mechanical effect can be got by cooling matter below the coldest of its surroundings (1851)",
+        "Announced a universal tendency in nature to the dissipation of mechanical energy (1852)",
+        "Measured with Joule the cooling of gases forced through a porous plug, the Joule–Thomson effect (1852–1862)",
+        "Worked out the theory of signalling through submarine cables (1854–55) and invented the mirror galvanometer (1858) and the siphon recorder (1867)",
+        "Patented a mariner's compass with a light card of eight small needles and correctors for the ship's iron (1876)",
+        "Estimated the age of the Earth from its rate of cooling (1862, 1897)"
       ],
       "majorWorks": [
-        "On an Absolute Thermometric Scale (1848)",
-        "On the Dynamical Theory of Heat (1851)",
-        "Treatise on Natural Philosophy, with P. G. Tait (1867)"
+        {
+          "title": "On an Absolute Thermometric Scale founded on Carnot's Theory of the Motive Power of Heat",
+          "year": "1848",
+          "description": "Proceedings of the Cambridge Philosophical Society, 5 June 1848; Philosophical Magazine, October 1848. A degree defined by the work a unit of heat gives in Carnot's engine."
+        },
+        {
+          "title": "On the Dynamical Theory of Heat",
+          "year": "1851",
+          "description": "Transactions of the Royal Society of Edinburgh, read March 1851. Carnot's theory rebuilt on Joule's equivalence of heat and work, with Thomson's axiom of the second law."
+        },
+        {
+          "title": "On a Universal Tendency in Nature to the Dissipation of Mechanical Energy",
+          "year": "1852",
+          "description": "Proceedings of the Royal Society of Edinburgh, 19 April 1852; Philosophical Magazine, October 1852."
+        },
+        {
+          "title": "On the Thermal Effects of Fluids in Motion, Part II (with J. P. Joule)",
+          "year": "1854",
+          "description": "Philosophical Transactions, vol. 144, pp. 321–364. Porous-plug experiments, and temperature redefined as the reciprocal of Carnot's function; freezing point at 273.7."
+        },
+        {
+          "title": "On the Theory of the Electric Telegraph",
+          "year": "1855",
+          "description": "Proceedings of the Royal Society, May 1855. The time a signal takes to build up grows as the square of the cable's length."
+        },
+        {
+          "title": "Mirror galvanometer",
+          "year": "1858",
+          "description": "A magnet on the back of a small mirror, hung inside a coil; a beam of light reflected onto a scale shows the faintest current. Used on the 1858 Atlantic cable."
+        },
+        {
+          "title": "On the Secular Cooling of the Earth",
+          "year": "1862",
+          "description": "Transactions of the Royal Society of Edinburgh, vol. 23, read 28 April 1862. Consolidation of the crust between 20 and 400 million years ago."
+        },
+        {
+          "title": "Treatise on Natural Philosophy (with P. G. Tait)",
+          "year": "1867",
+          "description": "Oxford: Clarendon Press. Begun in the early 1860s; never completed as planned."
+        }
       ],
       "relatedTopics": [
         { "branchSlug": "thermodynamics", "topicSlug": "what-is-temperature" },

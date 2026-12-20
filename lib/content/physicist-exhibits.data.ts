@@ -8,7 +8,62 @@ import { figure } from "./physicist-figures";
  */
 export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
   "galileo-galilei": {
-    figures: [],
+    figures: [
+      figure("galileo-galilei/telescopes.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Two of Galileo's telescopes", he: "שניים מהטלסקופים של גלילאו" },
+        caption: {
+          en: "The two telescopes by Galileo that survive, in the Museo Galileo in Florence. The upper one, of wood and paper, is 1,273 mm long and magnifies 14 times; the lower one, covered in leather, magnifies 21 times.",
+          he: "שני הטלסקופים של גלילאו ששרדו, במוזיאון גלילאו בפירנצה. העליון, מעץ ונייר, אורכו 1,273 מ״מ והוא מגדיל פי 14; התחתון, מצופה עור, מגדיל פי 21.",
+        },
+        alt: {
+          en: "Two long, thin wooden tubes mounted one above the other in a museum case.",
+          he: "שני צינורות עץ ארוכים ודקים, תלויים זה מעל זה בוויטרינה של מוזיאון.",
+        },
+        term: "telescope",
+      }),
+      figure("galileo-galilei/moon-drawings.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The Moon in Sidereus Nuncius", he: "הירח בספר ״שליח הכוכבים״" },
+        caption: {
+          en: "Engravings of the Moon from Sidereus Nuncius (Venice, 1610), made from his telescope observations of late 1609. From the rough edge between light and dark he argued that the Moon has mountains.",
+          he: "תחריטים של הירח מתוך ״שליח הכוכבים״ (ונציה, 1610), לפי התצפיות שערך בטלסקופ בסוף 1609. מהגבול המחוספס בין האור לחושך הסיק שיש על הירח הרים.",
+        },
+        alt: {
+          en: "Five engraved discs of the Moon at different phases, with craters along the boundary between light and shadow.",
+          he: "חמישה עיגולים חרוטים של הירח במופעים שונים, ועליהם מכתשים לאורך הגבול בין אור לצל.",
+        },
+      }),
+      figure("galileo-galilei/medicean-stars.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Night by night beside Jupiter", he: "לילה אחר לילה לצד צדק" },
+        caption: {
+          en: "A page of Sidereus Nuncius. The circle is Jupiter, the asterisks the small \"stars\" beside it, with East (Ori.) on the left and West (Occ.) on the right. Their changing places from night to night showed they circle the planet.",
+          he: "עמוד מתוך ״שליח הכוכבים״. העיגול הוא צדק, והכוכביות הן ה״כוכבים״ הקטנים שלצידו, המזרח (Ori.) משמאל והמערב (Occ.) מימין. מקומם, שהשתנה מלילה ללילה, הראה שהם מקיפים את כוכב הלכת.",
+        },
+        alt: {
+          en: "A printed Latin page with small diagrams: a circle flanked by asterisks in a row, labelled Ori. and Occ.",
+          he: "עמוד מודפס בלטינית עם תרשימים קטנים: עיגול ולצידו כוכביות בשורה, ומשני הצדדים הכיתובים Ori. ו־Occ.",
+        },
+      }),
+      figure("galileo-galilei/discorsi-title-page.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Two New Sciences, 1638", he: "״שני מדעים חדשים״, 1638" },
+        caption: {
+          en: "Title page of the Discorsi e dimostrazioni matematiche, printed by the Elzeviers in Leiden in 1638, after the Dialogue had been banned in Italy. Its two sciences are the strength of materials and motion, including free fall and projectiles.",
+          he: "שער הספר ״שיחות והוכחות מתמטיות על שני מדעים חדשים״, שהודפס בבית הדפוס של משפחת אלזביר בליידן ב־1638, אחרי שה״דיאלוג״ נאסר באיטליה. שני המדעים הם חוזק החומרים ותורת התנועה, ובה נפילה חופשית ותנועת קליעים.",
+        },
+        alt: {
+          en: "A 17th-century Italian title page with a woodcut of a man beside a tree and the imprint In Leida, Appresso gli Elsevirii, 1638.",
+          he: "שער ספר איטלקי מהמאה ה־17 ובו חיתוך עץ של אדם לצד עץ, והכיתוב In Leida, Appresso gli Elsevirii, 1638.",
+        },
+        term: "free-fall",
+      }),
+    ],
     formulas: [
       {
         tex: "s = \\tfrac{1}{2}\\,g\\,t^{2}",
@@ -26,6 +81,22 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
         },
         topic: { branchSlug: "classical-mechanics", topicSlug: "the-simple-pendulum" },
       },
+      {
+        tex: "y = x\\tan\\theta - \\frac{g\\,x^{2}}{2\\,v^{2}\\cos^{2}\\theta}",
+        text: {
+          en: "A thrown body keeps its sideways speed while it falls exactly as a dropped one does. The two motions add up to a parabola. Galileo found the parabolic path around 1607–08 and set out his account of projectiles in Two New Sciences.",
+          he: "גוף שנזרק שומר על מהירותו לרוחב, ובאותו זמן נופל בדיוק כמו גוף שהופל. שתי התנועות יחד יוצרות פרבולה. גלילאו מצא את המסלול הפרבולי בסביבות 1607–1608 והציג את תורת הקליעים שלו ב״שני מדעים חדשים״.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "vectors-and-projectile-motion" },
+      },
+      {
+        tex: "x' = x - v\\,t,\\qquad t' = t",
+        text: {
+          en: "In the Dialogue (1632) he argued that a stone dropped from the mast of a steadily moving ship lands at the foot of the mast, just as one dropped from a tower lands at its foot on a moving Earth. Motion shared by everything cannot be noticed from inside. In modern form: measure from a frame moving at speed v and positions shift by vt, while the laws of motion stay the same.",
+          he: "ב״דיאלוג״ (1632) טען שאבן שמופלת מראש התורן של ספינה שנעה במהירות קבועה נוחתת לרגלי התורן, בדיוק כמו שאבן שמופלת ממגדל נוחתת לרגליו על כדור ארץ נע. תנועה שכל הדברים שותפים לה אי אפשר להרגיש מבפנים. בניסוח מודרני: מי שמודד ממערכת שנעה במהירות v רואה את המקומות מוזזים ב־vt, וחוקי התנועה נשארים אותו דבר.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "galilean-relativity" },
+      },
     ],
     table: {
       title: { en: "The four moons he found", he: "ארבעת הירחים שגילה" },
@@ -42,16 +113,70 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
       rows: [
         [{ en: "Io", he: "איו" }, { en: "1.77 days", he: "1.77 ימים" }, { en: "421,800 km", he: "421,800 ק״מ" }, { en: "3,643 km", he: "3,643 ק״מ" }],
         [{ en: "Europa", he: "אירופה" }, { en: "3.55 days", he: "3.55 ימים" }, { en: "671,100 km", he: "671,100 ק״מ" }, { en: "3,122 km", he: "3,122 ק״מ" }],
-        [{ en: "Ganymede", he: "גנימד" }, { en: "7.15 days", he: "7.15 ימים" }, { en: "1,070,400 km", he: "1,070,400 ק״מ" }, { en: "5,268 km", he: "5,268 ק״מ" }],
+        [{ en: "Ganymede", he: "גנימד" }, { en: "7.15 days", he: "7.15 ימים" }, { en: "1,070,400 km", he: "1,070,400 ק״מ" }, { en: "5,262 km", he: "5,262 ק״מ" }],
         [{ en: "Callisto", he: "קליסטו" }, { en: "16.69 days", he: "16.69 ימים" }, { en: "1,882,700 km", he: "1,882,700 ק״מ" }, { en: "4,821 km", he: "4,821 ק״מ" }],
       ],
     },
-    links: [],
-    terms: ["telescope", "pendulum-clock", "isochronism", "free-fall", "inertia", "projectile-motion", "galilean-invariance", "thermometer"],
+    links: [
+      {
+        url: "https://catalogue.museogalileo.it/object/GalileosTelescope.html",
+        label: { en: "Galileo's telescope, about 1610 (inv. 2427)", he: "הטלסקופ של גלילאו, בסביבות 1610 (פריט 2427)" },
+        publisher: "Museo Galileo, Florence",
+      },
+      {
+        url: "https://catalogue.museogalileo.it/object/GalileosTelescope_n01.html",
+        label: { en: "Galileo's telescope, late 1609 to early 1610 (inv. 2428)", he: "הטלסקופ של גלילאו, סוף 1609 עד תחילת 1610 (פריט 2428)" },
+        publisher: "Museo Galileo, Florence",
+      },
+      {
+        url: "https://library.si.edu/digital-library/book/sidereusnuncius00gali",
+        label: { en: "Sidereus Nuncius (Venice, 1610), a scanned copy", he: "״שליח הכוכבים״ (ונציה, 1610), עותק סרוק" },
+        publisher: "Smithsonian Libraries and Archives",
+      },
+      {
+        url: "https://rmda.kulib.kyoto-u.ac.jp/en/item/RB00028885",
+        label: { en: "Discorsi e dimostrazioni matematiche (Leiden, 1638), a scanned copy", he: "״שיחות והוכחות מתמטיות על שני מדעים חדשים״ (ליידן, 1638), עותק סרוק" },
+        publisher: "Kyoto University Rare Materials Digital Archive",
+      },
+      {
+        url: "https://galileo.library.rice.edu/chron/galileo.html",
+        label: { en: "A detailed chronology of Galileo's life", he: "כרונולוגיה מפורטת של חייו של גלילאו" },
+        publisher: "The Galileo Project, Rice University",
+      },
+    ],
+    terms: ["telescope", "pendulum-clock", "isochronism", "free-fall", "inertia", "projectile-motion", "galilean-invariance", "parabola", "thermometer"],
   },
 
   "isaac-newton": {
-    figures: [],
+    figures: [
+      figure("isaac-newton/reflecting-telescope.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "His reflecting telescope", he: "הטלסקופ המחזיר אור שלו" },
+        caption: {
+          en: "The Science Museum's 1924 replica of the telescope Newton made in 1668. A concave mirror at the bottom of the tube gathers the light and a small flat mirror sends it out sideways to the eyepiece, so no lens splits it into false colours. The Royal Society keeps the original.",
+          he: "העתק שהכין מוזיאון המדע בלונדון ב־1924 לטלסקופ שבנה ניוטון ב־1668. מראה קעורה בתחתית הצינור אוספת את האור, ומראה שטוחה קטנה מטה אותו הצידה אל העינית, כך שאין עדשה שמפרקת אותו לצבעים מדומים. המקור שמור בחברה המלכותית.",
+        },
+        alt: {
+          en: "A short tilted tube resting on a wooden ball and turned stand, with a small eyepiece on its side near the open end.",
+          he: "צינור קצר ונטוי המונח על כדור עץ ומעמד מחורט, ועינית קטנה בצידו סמוך לקצה הפתוח.",
+        },
+        term: "telescope",
+      }),
+      figure("isaac-newton/principia-title-page.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The Principia, 1687", he: "ה־Principia, 1687" },
+        caption: {
+          en: "Title page of the first edition. It names Newton as Lucasian Professor at Trinity College, Cambridge, and carries the Royal Society's imprimatur signed by its president, Samuel Pepys. Halley paid for the printing.",
+          he: "שער המהדורה הראשונה. הוא מציג את ניוטון כפרופסור לוקסיאני בקולג' טריניטי בקיימברידג', ונושא את אישור ההדפסה של החברה המלכותית בחתימת נשיאה, סמואל פפיס. האלי מימן את ההדפסה.",
+        },
+        alt: {
+          en: "A printed Latin title page: Philosophiae Naturalis Principia Mathematica, Autore Is. Newton, with the imprimatur of S. Pepys and the date 1687.",
+          he: "שער מודפס בלטינית: Philosophiae Naturalis Principia Mathematica, מאת אייזק ניוטון, עם אישור ההדפסה של ס. פפיס והשנה 1687.",
+        },
+      }),
+    ],
     formulas: [
       {
         tex: "F = m\\,a",
@@ -69,12 +194,20 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
         },
         topic: { branchSlug: "classical-mechanics", topicSlug: "universal-gravitation" },
       },
+      {
+        tex: "T^{2} = \\frac{4\\pi^{2}}{G M}\\,a^{3}",
+        text: {
+          en: "Kepler's third law, which follows from the inverse-square pull: the square of a planet's year grows with the cube of its distance from the Sun. Newton's version adds the Sun's mass M, so a measured orbit tells you how heavy the central body is.",
+          he: "החוק השלישי של קפלר, שנובע מן המשיכה ההולכת וקטנה עם ריבוע המרחק: ריבוע שנת כוכב הלכת גדל עם חזקה שלישית של מרחקו מהשמש. בגרסה של ניוטון מופיעה גם מסת השמש M, כך שמסלול שנמדד מגלה כמה כבד הגוף המרכזי.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "kepler" },
+      },
     ],
     table: {
       title: { en: "An apple and the Moon", he: "תפוח והירח" },
       intro: {
-        en: "Newton checked his law by comparing a falling body on Earth with the Moon. The Moon is 60 times farther from the Earth's centre, so it should fall 60 × 60 = 3,600 times more slowly. It does.",
-        he: "ניוטון בדק את החוק שלו בהשוואה בין גוף שנופל על פני הארץ לבין הירח. הירח רחוק פי 60 ממרכז כדור הארץ, ולכן הוא אמור ליפול לאט יותר פי 60 × 60 = 3,600. וכך אכן קורה.",
+        en: "From 1666 Newton asked whether the Earth's gravity reaches the Moon. The Moon is about 60 times farther from the Earth's centre than an apple on the ground, so an inverse-square pull should make it fall 60 × 60 = 3,600 times more slowly. Modern values bear this out.",
+        he: "החל מ־1666 שאל ניוטון אם כוח הכובד של כדור הארץ מגיע עד הירח. הירח רחוק בערך פי 60 ממרכז כדור הארץ מאשר תפוח על הקרקע, ולכן משיכה שקטנה עם ריבוע המרחק אמורה לגרום לו ליפול לאט יותר פי 60 × 60 = 3,600. הערכים המודרניים מאשרים זאת.",
       },
       header: [
         { en: "", he: "" },
@@ -87,12 +220,88 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
         [{ en: "Fall in the first second", he: "נפילה בשנייה הראשונה" }, { en: "4.9 m", he: "4.9 מ׳" }, { en: "1.4 mm", he: "1.4 מ״מ" }],
       ],
     },
-    links: [],
-    terms: ["telescope", "newtons-laws-of-motion", "inverse-square-law", "gravitational-field", "shell-theorem", "optical-dispersion-term", "derivative", "tidal-force", "newtonian-fluid"],
+    links: [
+      {
+        url: "https://archive.org/details/philosophiaenat00newt",
+        label: { en: "Principia, first edition (1687), full scan", he: "ה־Principia, מהדורה ראשונה (1687), סריקה מלאה" },
+        publisher: "Internet Archive (Smithsonian Libraries)",
+      },
+      {
+        url: "https://archive.org/details/opticksortreatis00newt",
+        label: { en: "Opticks, first edition (1704), full scan", he: "Opticks, מהדורה ראשונה (1704), סריקה מלאה" },
+        publisher: "Internet Archive (University of California Libraries)",
+      },
+      {
+        url: "https://doi.org/10.1098/rstl.1671.0072",
+        label: { en: "His 1672 letter on light and colours, as printed", he: "מכתבו מ־1672 על האור והצבעים, כפי שנדפס" },
+        publisher: "Philosophical Transactions of the Royal Society",
+      },
+      {
+        url: "https://cudl.lib.cam.ac.uk/collections/newton/1",
+        label: { en: "Newton's papers and his annotated Principia", he: "כתבי ניוטון והעותק של ה־Principia עם הערותיו" },
+        publisher: "Cambridge University Library",
+      },
+      {
+        url: "https://www.newtonproject.ox.ac.uk/",
+        label: { en: "The Newton Project: all his writings, transcribed", he: "פרויקט ניוטון: כל כתביו, מתועתקים" },
+        publisher: "The Newton Project",
+      },
+      {
+        url: "https://collection.sciencemuseumgroup.org.uk/objects/co56834",
+        label: { en: "Replica of his reflecting telescope", he: "העתק של הטלסקופ המחזיר אור שלו" },
+        publisher: "Science Museum Group",
+      },
+      {
+        url: "https://www.westminster-abbey.org/abbey-commemorations/commemorations/sir-isaac-newton",
+        label: { en: "His grave and monument", he: "קברו והאנדרטה שלו" },
+        publisher: "Westminster Abbey",
+      },
+    ],
+    terms: ["newtons-laws-of-motion", "inverse-square-law", "telescope", "optical-dispersion-term", "shell-theorem", "tidal-force", "derivative", "gravitational-field", "newtonian-fluid"],
   },
 
   "johannes-kepler": {
-    figures: [],
+    figures: [
+      figure("johannes-kepler/mysterium-solids.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The five solids between the planets", he: "חמשת הגופים שבין כוכבי הלכת" },
+        caption: {
+          en: "Plate III of Mysterium cosmographicum (1596). Kepler nested the five regular solids between the spheres of the six planets then known, with the cube outermost. The spacing matched Copernicus's distances to within 10 per cent; the idea was wrong, but the book brought him to Tycho Brahe.",
+          he: "לוח III מתוך Mysterium cosmographicum ‏(1596). קפלר שיבץ את חמשת הגופים המשוכללים בין הספֵרות של ששת כוכבי הלכת שהיו ידועים אז, והקובייה החיצונית מכולם. המרווחים התאימו למרחקים של קופרניקוס בטעות של פחות מ־10 אחוזים. הרעיון היה שגוי, אבל הספר הוא שהביא אותו אל טיכו ברהה.",
+        },
+        alt: {
+          en: "An engraving of nested spheres and geometric solids, a cube enclosing a pyramid and smaller shapes, standing on an ornate base.",
+          he: "תחריט של ספֵרות וגופים גאומטריים זה בתוך זה: קובייה שבתוכה פירמידה וצורות קטנות יותר, על בסיס מעוטר.",
+        },
+      }),
+      figure("johannes-kepler/mars-loops.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Mars from 1580 to 1596", he: "מאדים בין 1580 ל־1596" },
+        caption: {
+          en: "Page 4 of Astronomia nova (1609): the path of Mars from 1580 to 1596 as Tycho Brahe saw it from the Earth, drawn with the Earth at the centre. The tangle of loops is what circle-based astronomy had to explain; Kepler went on to replace it with a single ellipse round the Sun.",
+          he: "עמוד 4 של Astronomia nova ‏(1609): מסלולו של מאדים בין 1580 ל־1596 כפי שטיכו ברהה ראה אותו מכדור הארץ, משורטט כשכדור הארץ במרכז. סבך הלולאות הזה הוא מה שאסטרונומיה של מעגלים נדרשה להסביר. קפלר החליף אותו באליפסה אחת סביב השמש.",
+        },
+        alt: {
+          en: "A printed book page with a large circular diagram of interlocking loops above two blocks of Latin text.",
+          he: "עמוד ספר מודפס ובו תרשים עגול וגדול של לולאות שלובות זו בזו, מעל שתי פסקאות טקסט בלטינית.",
+        },
+      }),
+      figure("johannes-kepler/rudolphine-tables.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "The Rudolphine Tables", he: "הלוחות הרודולפיניים" },
+        caption: {
+          en: "Two pages of the Tabulae Rudolphinae (Ulm, 1627): the opening of part three, on eclipses of the Sun and Moon, and a table of the Moon's latitude. Finishing the tables was Tycho's dying wish; they were far more accurate than any earlier planetary tables.",
+          he: "שני עמודים מתוך Tabulae Rudolphinae ‏(אולם, 1627): פתיחת החלק השלישי, על ליקויי חמה וליקויי לבנה, ולוח של רוחב הירח. השלמת הלוחות הייתה משאלתו האחרונה של טיכו, והם היו מדויקים בהרבה מכל לוחות כוכבי הלכת שקדמו להם.",
+        },
+        alt: {
+          en: "Two facing pages of an old printed book filled with columns of numbers under Latin headings.",
+          he: "שני עמודים סמוכים בספר מודפס ישן, מלאים טורי מספרים תחת כותרות בלטינית.",
+        },
+      }),
+    ],
     formulas: [
       {
         tex: "r = \\frac{a\\,(1 - e^{2})}{1 + e\\cos\\theta}",
@@ -108,20 +317,22 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
           en: "Second law: the line from the Sun to the planet sweeps equal areas in equal times, so a planet moves fastest when it is closest.",
           he: "החוק השני: הקו שמחבר את השמש לכוכב הלכת מכסה שטחים שווים בזמנים שווים, ולכן כוכב הלכת נע הכי מהר כשהוא הכי קרוב.",
         },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "kepler" },
       },
       {
         tex: "T^{2} \\propto a^{3}",
         text: {
-          en: "Third law: the farther a planet is from the Sun, the longer its year, always by the same rule.",
-          he: "החוק השלישי: ככל שכוכב הלכת רחוק יותר מהשמש, השנה שלו ארוכה יותר, תמיד לפי אותו כלל.",
+          en: "Third law, found on 15 May 1618: the square of a planet's year goes as the cube of its mean distance from the Sun. A planet four times as far out takes eight times as long to go round.",
+          he: "החוק השלישי, שנמצא ב־15 במאי 1618: ריבוע השנה של כוכב לכת גדל כמו החזקה השלישית של מרחקו הממוצע מהשמש. כוכב לכת רחוק פי ארבעה מקיף את השמש בזמן ארוך פי שמונה.",
         },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "kepler" },
       },
     ],
     table: {
       title: { en: "Testing the third law", he: "בדיקת החוק השלישי" },
       intro: {
-        en: "Measure distance in units of the Earth's distance from the Sun (AU) and time in years. Then a³/T² comes out as 1 for every planet Kepler knew.",
-        he: "מודדים מרחק ביחידות של מרחק כדור הארץ מהשמש (AU) וזמן בשנים. אז a³/T² יוצא 1 עבור כל כוכבי הלכת שקפלר הכיר.",
+        en: "Modern values (NASA and JPL) for the six planets Kepler knew. Measure distance in units of the Earth's distance from the Sun (AU) and time in years, and a³/T² comes out as 1 for every one of them.",
+        he: "ערכים מודרניים (נאס״א ו־JPL) לששת כוכבי הלכת שקפלר הכיר. מודדים מרחק ביחידות של מרחק כדור הארץ מהשמש (AU) וזמן בשנים, ואז a³/T² יוצא 1 עבור כל אחד מהם.",
       },
       header: [
         { en: "Planet", he: "כוכב לכת" },
@@ -135,57 +346,225 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
         [{ en: "Earth", he: "כדור הארץ" }, "1.0000", "1.0000", "1.000"],
         [{ en: "Mars", he: "מאדים" }, "1.5237", "1.8808", "1.000"],
         [{ en: "Jupiter", he: "צדק" }, "5.2029", "11.862", "1.001"],
-        [{ en: "Saturn", he: "שבתאי" }, "9.537", "29.457", "1.000"],
+        [{ en: "Saturn", he: "שבתאי" }, "9.537", "29.447", "1.000"],
       ],
     },
-    links: [],
-    terms: ["ellipse", "focus", "eccentricity", "semi-major-axis", "central-force", "quadrant"],
+    links: [
+      {
+        url: "https://archive.org/details/Astronomianovaa00Kepl",
+        label: { en: "Astronomia nova, first edition (1609), full scan", he: "Astronomia nova, מהדורה ראשונה (1609), סריקה מלאה" },
+        publisher: "Internet Archive (Smithsonian Libraries)",
+      },
+      {
+        url: "https://archive.org/details/ioanniskepplerih00kepl",
+        label: { en: "Harmonices mundi, first edition (Linz, 1619), full scan", he: "Harmonices mundi, מהדורה ראשונה (לינץ, 1619), סריקה מלאה" },
+        publisher: "Internet Archive (Smithsonian Libraries)",
+      },
+      {
+        url: "https://www.kepler-museum.de/",
+        label: { en: "The Kepler Museum in his birth house, Weil der Stadt", he: "מוזיאון קפלר בבית הולדתו, וייל דר שטאט" },
+        publisher: "Kepler-Gesellschaft, Weil der Stadt",
+      },
+      {
+        url: "https://www.lindahall.org/about/news/scientist-of-the-day/johannes-kepler-4/",
+        label: { en: "The war on Mars and the library's copy of Astronomia nova", he: "המלחמה במאדים והעותק של Astronomia nova בספרייה" },
+        publisher: "Linda Hall Library, Kansas City",
+      },
+      {
+        url: "https://catalogue.museogalileo.it/biography/JohannesKepler.html",
+        label: { en: "Biography and timeline", he: "ביוגרפיה וציר זמן" },
+        publisher: "Museo Galileo, Florence",
+      },
+      {
+        url: "https://galileo.library.rice.edu/sci/kepler.html",
+        label: { en: "Johannes Kepler, in the Galileo Project", he: "יוהנס קפלר, בפרויקט גלילאו" },
+        publisher: "Rice University",
+      },
+    ],
+    terms: ["ellipse", "focus", "eccentricity", "semi-major-axis", "angular-momentum", "central-force", "telescope"],
   },
 
   "christiaan-huygens": {
-    figures: [],
+    figures: [
+      figure("christiaan-huygens/saturn.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "Saturn's ring in Systema Saturnium, 1659", he: "הטבעת של שבתאי ב״Systema Saturnium״, 1659" },
+        caption: {
+          en: "Page 55 of Systema Saturnium (The Hague, 1659). Above, Saturn at points around its orbit, with the Earth's smaller orbit round the Sun in the middle: seen from here, the ring opens wide, narrows to a line and opens again. Below, the ring at its widest, its long and short axes, the text says, nearly as 5 to 2.",
+          he: "עמוד 55 מתוך ״Systema Saturnium״ (האג, 1659). למעלה, שבתאי בנקודות שונות לאורך מסלולו, ובמרכז מסלולו הקטן של כדור הארץ סביב השמש: במבט מכאן הטבעת נפתחת לרווחה, מצטמצמת לקו ונפתחת שוב. למטה, הטבעת במלוא פתיחתה; לפי הטקסט, היחס בין הציר הארוך לקצר שלה הוא בערך 5 ל־2.",
+        },
+        alt: {
+          en: "A printed Latin page: an oval orbit with small drawings of ringed Saturn at many points, and below it a large dark panel showing Saturn with its ring wide open.",
+          he: "עמוד מודפס בלטינית: מסלול סגלגל ועליו ציורים קטנים של שבתאי וטבעתו בנקודות רבות, ומתחתיו לוח כהה גדול ובו שבתאי עם טבעת פתוחה לרווחה.",
+        },
+      }),
+      figure("christiaan-huygens/clock.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "A pendulum clock and Horologium oscillatorium", he: "שעון מטוטלת ו״Horologium oscillatorium״" },
+        caption: {
+          en: "An early pendulum clock of Huygens's design beside a copy of Horologium oscillatorium (Paris, 1673), open at the plate of his clock, in Rijksmuseum Boerhaave, Leiden.",
+          he: "שעון מטוטלת מוקדם בתכנון של הויגנס, לצד עותק של ״Horologium oscillatorium״ (פריז, 1673) הפתוח בלוח האיורים של השעון, במוזיאון בורהאווה בליידן.",
+        },
+        alt: {
+          en: "A small square clock with a gilt dial in a black case, next to an open book showing engraved drawings of a clock movement and pendulum.",
+          he: "שעון מרובע קטן עם לוח מוזהב בתיבה שחורה, ולצידו ספר פתוח ובו תחריטים של מנגנון שעון ומטוטלת.",
+        },
+        term: "pendulum-clock",
+      }),
+      figure("christiaan-huygens/traite-title-page.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "Traité de la lumière, 1690", he: "״מסה על האור״ (Traité de la lumière), 1690" },
+        caption: {
+          en: "Title page of the Treatise on Light, printed in Leiden by Pierre van der Aa in 1690, the author given only as \"C. H. D. Z.\". It promises the causes of reflection, refraction and \"the strange refraction of Iceland crystal\", with a Discourse on the Cause of Gravity.",
+          he: "שער ״מסה על האור״, שהודפס בליידן אצל פייר ואן דר א ב־1690 ושם המחבר מופיע בו רק בראשי התיבות \"C. H. D. Z.\". הוא מבטיח להסביר את סיבות ההחזרה, השבירה ו״השבירה המוזרה של הגביש האיסלנדי״, ומצורף אליו מאמר על סיבת הכובד.",
+        },
+        alt: {
+          en: "A French title page in red and black type with a small round woodcut and the imprint A Leide, chez Pierre vander Aa, MDCXC.",
+          he: "שער ספר צרפתי באותיות אדומות ושחורות, עם חיתוך עץ עגול קטן והכיתוב A Leide, chez Pierre vander Aa, MDCXC.",
+        },
+        term: "huygens-principle",
+      }),
+    ],
     formulas: [
       {
         tex: "T = 2\\pi\\sqrt{\\frac{L}{g}}",
         text: {
-          en: "The time of one full swing, for small swings. With it, a clockmaker can work out how long a pendulum must be, and a traveller can measure gravity with a string.",
-          he: "הזמן של תנודה שלמה אחת, בתנודות קטנות. בעזרתה שען יכול לחשב מה צריך להיות אורך המטוטלת, ונוסע יכול למדוד את כוח הכבידה בעזרת חוט.",
+          en: "The time of one full swing, for small swings. Huygens published the relation in Horologium oscillatorium (1673); in 1659 he had used it to find how far a body falls in the first second.",
+          he: "הזמן של תנודה שלמה אחת, בתנודות קטנות. הויגנס פרסם את הקשר ב״Horologium oscillatorium״ (1673); כבר ב־1659 השתמש בו כדי למצוא כמה גוף נופל בשנייה הראשונה.",
         },
         topic: { branchSlug: "classical-mechanics", topicSlug: "the-simple-pendulum" },
       },
       {
         tex: "a = \\frac{v^{2}}{r}",
         text: {
-          en: "How hard a body on a circular path has to be pulled inwards. Huygens worked it out in 1659, years before Newton used the same result for the Moon.",
-          he: "באיזו עוצמה צריך למשוך פנימה גוף שנע במעגל. הויגנס מצא זאת בשנת 1659, שנים לפני שניוטון השתמש באותה תוצאה עבור הירח.",
+          en: "How hard a body moving in a circle pulls on its cord: in proportion to the square of its speed, and inversely to the radius. Huygens found it in 1659 and printed it, without proof, in 1673. He thought of it as the body's tendency to fly outwards, its centrifugal force.",
+          he: "באיזו עוצמה מושך גוף הנע במעגל את החוט שלו: ביחס ישר לריבוע מהירותו וביחס הפוך לרדיוס. הויגנס מצא זאת ב־1659 והדפיס זאת, בלי הוכחה, ב־1673. הוא חשב על כך כעל נטייתו של הגוף לברוח החוצה – הכוח הצנטריפוגלי.",
         },
         topic: { branchSlug: "classical-mechanics", topicSlug: "circular-motion" },
       },
+      {
+        tex: "\\frac{\\sin\\theta_1}{\\sin\\theta_2} = \\frac{v_1}{v_2}",
+        text: {
+          en: "The law of refraction from wavelets. When a wavefront enters a medium where light is slower, its wavelets grow less in the same time and the front turns. The ratio of the sines is the ratio of the speeds, so on Huygens's theory light must slow down in glass and water.",
+          he: "חוק השבירה מתוך הגלונים. כשחזית גל נכנסת לתווך שבו האור איטי יותר, הגלונים שלה גדלים פחות באותו זמן והחזית מסתובבת. היחס בין הסינוסים הוא היחס בין המהירויות, ולכן לפי תורת הויגנס האור חייב להאט בזכוכית ובמים.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "index-of-refraction" },
+      },
+      {
+        tex: "v_A - v_B = u_B - u_A",
+        text: {
+          en: "In an elastic collision two bodies separate as fast as they approached: v are the speeds before, u after. Huygens derived it in 1656 from the relativity of motion, against Descartes's rules, and showed that the sum of each mass times its speed squared is the same before and after.",
+          he: "בהתנגשות אלסטית שני גופים מתרחקים זה מזה באותה מהירות שבה התקרבו: v הן המהירויות לפני ההתנגשות, u אחריה. הויגנס גזר זאת ב־1656 מתוך יחסיות התנועה, כנגד החוקים של דקארט, והראה שסכום המכפלות של כל מסה בריבוע מהירותה זהה לפני ואחרי.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "momentum-and-collisions" },
+      },
     ],
     table: {
-      title: { en: "How long must a pendulum be?", he: "כמה ארוכה צריכה להיות מטוטלת?" },
+      title: { en: "Huygens's numbers and today's", he: "המספרים של הויגנס והמספרים של היום" },
       intro: {
-        en: "Because of the square root, a pendulum has to be four times longer to swing half as often.",
-        he: "בגלל השורש הריבועי, מטוטלת צריכה להיות ארוכה פי ארבעה כדי להתנדנד בחצי מהקצב.",
+        en: "Three of his measurements beside modern values. Converted at 0.3139 m to the Rhenish foot, his fall in the first second is within two millimetres of today's. His time for light comes from Rømer's observations of Jupiter's moons, quoted in the Traité de la lumière.",
+        he: "שלוש מן המדידות שלו לצד הערכים של היום. בהמרה של 0.3139 מ׳ לרגל ריינלנדית, הנפילה שמדד בשנייה הראשונה רחוקה פחות משני מילימטרים מהערך של היום. את זמן מעבר האור לקח מהתצפיות של רמר בירחי צדק, שהוא מביא ב״Traité de la lumière״.",
       },
       header: [
-        { en: "Length", he: "אורך" },
-        { en: "One full swing", he: "תנודה שלמה" },
-        { en: "Where you meet it", he: "היכן פוגשים אותה" },
+        { en: "Quantity", he: "גודל" },
+        { en: "Huygens", he: "הויגנס" },
+        { en: "Today", he: "היום" },
       ],
       rows: [
-        [{ en: "0.25 m", he: "0.25 מ׳" }, { en: "1.0 s", he: "1.0 שנ׳" }, { en: "Small wall clock", he: "שעון קיר קטן" }],
-        [{ en: "0.99 m", he: "0.99 מ׳" }, { en: "2.0 s", he: "2.0 שנ׳" }, { en: "Longcase clock, one tick a second", he: "שעון מטוטלת עומד, תקתוק אחד בשנייה" }],
-        [{ en: "4 m", he: "4 מ׳" }, { en: "4.0 s", he: "4.0 שנ׳" }, { en: "Large tower clock", he: "שעון מגדל גדול" }],
-        [{ en: "67 m", he: "67 מ׳" }, { en: "16.4 s", he: "16.4 שנ׳" }, { en: "Foucault's pendulum in the Panthéon", he: "המטוטלת של פוקו בפנתאון" }],
+        [
+          { en: "Titan's orbit around Saturn", he: "הקפת טיטאן סביב שבתאי" },
+          { en: "about 16 days (1655)", he: "כ־16 יום (1655)" },
+          { en: "15.95 days", he: "15.95 יום" },
+        ],
+        [
+          { en: "Fall from rest in the first second", he: "נפילה ממנוחה בשנייה הראשונה" },
+          { en: "15 Rhenish feet 7½ inches, 4.90 m (1659)", he: "15 רגל ריינלנדית ו־7½ אינץ׳, 4.90 מ׳ (1659)" },
+          { en: "4.90 m (½g, g = 9.80665 m/s²)", he: "4.90 מ׳ (½g, g = 9.80665 m/s²)" },
+        ],
+        [
+          { en: "Light crossing the Earth's orbit", he: "מעבר האור לרוחב מסלול כדור הארץ" },
+          { en: "about 22 minutes (1690)", he: "כ־22 דקות (1690)" },
+          { en: "16.6 minutes", he: "16.6 דקות" },
+        ],
       ],
     },
-    links: [],
-    terms: ["pendulum-clock", "huygens-principle", "isochronism", "tautochrone", "cycloid", "centrifugal-force"],
+    links: [
+      {
+        url: "https://rijksmuseumboerhaave.nl/english/World-famous-collection",
+        label: { en: "Huygens's first pendulum clock among the collection highlights", he: "שעון המטוטלת הראשון של הויגנס בין פריטי האוסף הבולטים" },
+        publisher: "Rijksmuseum Boerhaave, Leiden",
+      },
+      {
+        url: "https://collection.sciencemuseumgroup.org.uk/objects/co1031/early-pendulum-clock-by-salomon-coster-c-1657-spring-driven-pendulum-clocks-verge-escapements",
+        label: { en: "Early pendulum clock by Salomon Coster, The Hague, 1657–1659", he: "שעון מטוטלת מוקדם של סלומון קוסטר, האג, 1657–1659" },
+        publisher: "Science Museum Group, London",
+      },
+      {
+        url: "https://archive.org/details/CristianiHugeni00HuygA",
+        label: { en: "Systema Saturnium (The Hague, 1659), full scan", he: "״Systema Saturnium״ (האג, 1659), סריקה מלאה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/bub_gb_e_VXcl87u6AC",
+        label: { en: "Horologium oscillatorium (Paris, 1673), full scan", he: "״Horologium oscillatorium״ (פריז, 1673), סריקה מלאה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/bub_gb_X9PKaZlChggC",
+        label: { en: "Traité de la lumière (Leiden, 1690), full scan", he: "״Traité de la lumière״ (ליידן, 1690), סריקה מלאה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.gutenberg.org/ebooks/14725",
+        label: { en: "Treatise on Light, in Silvanus P. Thompson's English translation (1912)", he: "״מסה על האור״ בתרגום לאנגלית של סילבנוס תומפסון (1912)" },
+        publisher: "Project Gutenberg",
+      },
+    ],
+    terms: [
+      "pendulum-clock",
+      "huygens-principle",
+      "birefringence",
+      "tautochrone",
+      "cycloid",
+      "isochronism",
+      "centrifugal-force",
+      "elastic-collision",
+      "telescope",
+    ],
   },
 
   "nicolaus-copernicus": {
-    figures: [],
+    figures: [
+      figure("nicolaus-copernicus/manuscript-folio-9v.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The system in his own hand", he: "השיטה בכתב ידו" },
+        caption: {
+          en: "Folio 9v of his autograph manuscript of De revolutionibus, written over about two decades before 1541 and kept in the Jagiellonian Library, Kraków (BJ 10000). Sol sits in the middle; around it, numbered from the outside in, are the immobile sphere of the fixed stars, Saturn (30 years), Jupiter (12 years), Mars (two years), the Earth with the Moon, Venus (nine months) and Mercury (80 days).",
+          he: "דף 9 (צד ב) של כתב היד של ״על הקפות כיפות השמיים״ בכתב ידו, שנכתב במשך כעשרים שנה לפני 1541 ושמור בספרייה היגלונית בקרקוב (BJ 10000). Sol, השמש, באמצע; סביבה, ממוספרים מבחוץ פנימה: ספרת הכוכבים הקבועים שאינה נעה, שבתאי (30 שנה), צדק (12 שנה), מאדים (שנתיים), כדור הארץ עם הירח, נוגה (תשעה חודשים) וכוכב חמה (80 יום).",
+        },
+        alt: {
+          en: "A handwritten Latin page with a large drawing of concentric circles labelled with planet names, Sol at the centre.",
+          he: "עמוד בכתב יד לטיני ובו ציור גדול של מעגלים בעלי מרכז משותף, עם שמות כוכבי הלכת, ובמרכז המילה Sol.",
+        },
+      }),
+      figure("nicolaus-copernicus/heliocentric-diagram-1543.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "The same diagram in print, 1543", he: "אותו תרשים בדפוס, 1543" },
+        caption: {
+          en: "The woodcut in the first edition, printed by Johannes Petreius in Nuremberg in 1543: the Sun at the centre, the Earth (Terra) circling it with the Moon on its own small orbit, and the outermost ring marked Stellarum fixarum sphaera immobilis, the sphere of the fixed stars, which does not move. The circles show the order of the planets, not their true spacing.",
+          he: "חיתוך העץ במהדורה הראשונה, שהדפיס יוהאנס פטרייוס בנירנברג ב־1543: השמש במרכז, כדור הארץ (Terra) מקיף אותה והירח במסלול קטן משלו סביבו, והטבעת החיצונית מסומנת Stellarum fixarum sphaera immobilis, ספרת הכוכבים הקבועים, שאינה נעה. המעגלים מראים את סדר כוכבי הלכת ולא את המרווחים האמיתיים ביניהם.",
+        },
+        alt: {
+          en: "A printed woodcut of seven concentric circles with Latin labels, a small circle for the Moon around the Earth, and Sol at the centre.",
+          he: "חיתוך עץ מודפס של שבעה מעגלים בעלי מרכז משותף עם כיתובים בלטינית, מעגל קטן של הירח סביב כדור הארץ, והמילה Sol במרכז.",
+        },
+      }),
+    ],
     formulas: [
       {
         tex: "\\frac{1}{P} = \\frac{1}{E} - \\frac{1}{S}",
@@ -195,12 +574,19 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
         },
         topic: { branchSlug: "classical-mechanics", topicSlug: "kepler" },
       },
+      {
+        tex: "r = \\sin\\varepsilon_{\\max}",
+        text: {
+          en: "For Mercury and Venus, which never stray far from the Sun, the distance comes from the widest angle ε they reach from it. At that moment the line of sight just grazes the planet's orbit, so its radius, in units of the Earth's distance, is the sine of the angle. Venus reaches about 46°, and sin 46° is 0.72.",
+          he: "עבור כוכב חמה ונוגה, שאינם מתרחקים הרבה מהשמש, המרחק נובע מהזווית הגדולה ביותר ε שהם מגיעים אליה ממנה. ברגע הזה קו הראייה משיק למסלול כוכב הלכת, ולכן הרדיוס שלו, ביחידות של מרחק כדור הארץ, הוא הסינוס של הזווית. נוגה מגיע לכ־46°, וסינוס של 46° הוא 0.72.",
+        },
+      },
     ],
     table: {
       title: { en: "The size of the solar system", he: "גודלה של מערכת השמש" },
       intro: {
-        en: "Putting the Sun in the middle fixed the distances to the planets for the first time. Here are Copernicus's values next to today's, with the Earth's distance from the Sun as 1.",
-        he: "הצבת השמש במרכז קבעה לראשונה את המרחקים אל כוכבי הלכת. אלה הערכים של קופרניקוס לצד הערכים של היום, כשמרחק כדור הארץ מהשמש הוא 1.",
+        en: "Putting the Sun in the middle let him work out every planet's distance from it, in units of the Earth's distance. Here are his values next to modern ones. Nobody then knew how long that unit was in miles.",
+        he: "הצבת השמש במרכז אפשרה לו לחשב את מרחקו של כל כוכב לכת ממנה, ביחידות של מרחק כדור הארץ. אלה הערכים שלו לצד הערכים המודרניים. איש עוד לא ידע אז כמה אורכה של יחידה זו בקילומטרים.",
       },
       header: [
         { en: "Planet", he: "כוכב לכת" },
@@ -208,118 +594,427 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
         { en: "Today", he: "היום" },
       ],
       rows: [
-        [{ en: "Mercury", he: "כוכב חמה" }, "0.38", "0.39"],
-        [{ en: "Venus", he: "נוגה" }, "0.72", "0.72"],
+        [{ en: "Mercury", he: "כוכב חמה" }, "0.376", "0.387"],
+        [{ en: "Venus", he: "נוגה" }, "0.719", "0.723"],
         [{ en: "Earth", he: "כדור הארץ" }, "1.00", "1.00"],
         [{ en: "Mars", he: "מאדים" }, "1.52", "1.52"],
         [{ en: "Jupiter", he: "צדק" }, "5.22", "5.20"],
         [{ en: "Saturn", he: "שבתאי" }, "9.17", "9.54"],
       ],
     },
-    links: [],
-    terms: ["epicycle"],
+    links: [
+      {
+        url: "https://archive.org/details/nicolaicopernici00cope_1",
+        label: { en: "De revolutionibus, first edition (Nuremberg, 1543), full scan", he: "״על הקפות כיפות השמיים״, מהדורה ראשונה (נירנברג, 1543), סריקה מלאה" },
+        publisher: "Internet Archive (Boston Public Library)",
+      },
+      {
+        url: "https://copernicus.torun.pl/en/ressources/archives/de-revolutionibus/manuscript-de-revolutionibus",
+        label: { en: "His autograph manuscript of De revolutionibus: 213 leaves, written 1515–1540", he: "כתב היד של ״על הקפות כיפות השמיים״ בכתב ידו: 213 דפים, שנכתבו בשנים 1515–1540" },
+        publisher: "Nicolaus Copernicus Thorunensis, Toruń",
+      },
+      {
+        url: "https://www.mhs.ox.ac.uk/exhibits/the-renaissance-in-astronomy/objects/15-copernicus-de-revolutionibus-orbium-coelestium-1543/index.html",
+        label: { en: "The 1543 book and its most famous page", he: "הספר מ־1543 והעמוד המפורסם ביותר שלו" },
+        publisher: "History of Science Museum, Oxford",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/HistTopics/Copernicus_autograph/",
+        label: { en: "The story of the autograph manuscript", he: "סיפורו של כתב היד המקורי" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://www.vaticanobservatory.org/?p=174412",
+        label: { en: "The 1620 corrections to De revolutionibus, in full", he: "התיקונים מ־1620 ל״על הקפות כיפות השמיים״, בנוסחם המלא" },
+        publisher: "Vatican Observatory",
+      },
+    ],
+    terms: ["epicycle", "precession-of-equinoxes"],
   },
 
   "tycho-brahe": {
-    figures: [],
+    figures: [
+      figure("tycho-brahe/nova.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The new star in Cassiopeia, 1572", he: "הכוכב החדש בקסיופאה, 1572" },
+        caption: {
+          en: "From De nova stella (Copenhagen, 1573): the stars of Cassiopeia, with the new star at I. Below the chart Tycho reports that, with \"an exquisite instrument, able to show every minute\", he found its distance from Schedir, the star at B, to be 7 degrees 55 minutes.",
+          he: "מתוך De nova stella ‏(קופנהגן, 1573): כוכבי קסיופאה, והכוכב החדש מסומן באות I. מתחת למפה מדווח טיכו שבעזרת \"מכשיר מעולה, המסוגל להראות כל דקה\" מצא שמרחקו מהכוכב שדיר, המסומן B, הוא 7 מעלות ו־55 דקות.",
+        },
+        alt: {
+          en: "A printed page with a framed star chart: nine stars marked with letters, the largest at the top labelled I, a Latin key in the corner and Latin text below.",
+          he: "עמוד מודפס ובו מפת כוכבים במסגרת: תשעה כוכבים המסומנים באותיות, הגדול שבהם למעלה ומסומן I, מקרא בלטינית בפינה וטקסט בלטינית מתחת.",
+        },
+      }),
+      figure("tycho-brahe/uraniborg.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Uraniborg on Hven", he: "אורניבורג באי ון" },
+        caption: {
+          en: "Uraniborg and its grounds, a hand-coloured woodcut from Astronomiae instauratae mechanica (1598). The house, with its observing rooms, stands in the middle of a square walled garden, with a small building at each corner of the wall.",
+          he: "אורניבורג והשטח שסביבו, חיתוך עץ צבוע ביד מתוך Astronomiae instauratae mechanica ‏(1598). הבית, עם חדרי התצפית שלו, עומד במרכז גן מוקף חומה מרובעת, ובכל פינה של החומה מבנה קטן.",
+        },
+        alt: {
+          en: "A coloured woodcut seen from above: a square garden set like a diamond, crossed by paths, with a domed house in a circle at the centre, under a Latin title.",
+          he: "חיתוך עץ צבעוני במבט מלמעלה: גן מרובע המוצב כמעוין וחצוי בשבילים, ובמרכזו בית עם כיפה בתוך עיגול, מתחת לכותרת בלטינית.",
+        },
+      }),
+      figure("tycho-brahe/quadrant.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The great mural quadrant", he: "קוודרנט הקיר הגדול" },
+        caption: {
+          en: "The mural quadrant at Uraniborg, from Astronomiae instauratae mechanica (1598). The brass arc is fixed to a north–south wall; the observer at the right sights a star through an opening in the wall at the upper left as it crosses the meridian, one assistant reads the clocks and another writes the result down. The figure of Tycho painted on the wall, dated 1587, has the rooms of Uraniborg behind him.",
+          he: "קוודרנט הקיר באורניבורג, מתוך Astronomiae instauratae mechanica ‏(1598). קשת הפליז קבועה לקיר שפונה מצפון לדרום; הצופה מימין מכוון אל כוכב דרך פתח בקיר בפינה השמאלית העליונה ברגע שהוא חוצה את המרידיאן, עוזר אחד קורא את השעונים ועוזר אחר רושם את התוצאה. דמותו של טיכו המצוירת על הקיר, מתוארכת ל־1587, ומאחוריו חדרי אורניבורג.",
+        },
+        alt: {
+          en: "A coloured engraving: a large graduated arc on a wall, a painted scene of a bearded man pointing upwards in front of rooms with instruments, a man at a table writing and another standing by two clocks.",
+          he: "תחריט צבעוני: קשת גדולה ומשונתת על קיר, ציור של איש מזוקן המצביע למעלה לפני חדרים מלאי מכשירים, איש כותב ליד שולחן ואיש אחר עומד ליד שני שעונים.",
+        },
+        term: "quadrant",
+      }),
+    ],
     formulas: [
       {
         tex: "p \\approx \\frac{R_{\\oplus}}{d}",
         text: {
-          en: "Parallax: seen from two places on the Earth, a nearby object shifts against the stars. The Moon shifts by up to about a degree. The new star of 1572 did not shift at all, so it had to be much farther away than the Moon.",
-          he: "פרלקסה: כשמביטים בעצם קרוב משני מקומות על פני הארץ, הוא זז ביחס לכוכבים. הירח זז עד כמעלה אחת בקירוב. הכוכב החדש של 1572 לא זז כלל, ולכן הוא היה חייב להיות רחוק הרבה יותר מהירח.",
+          en: "Parallax: seen from two places a distance R apart, an object at distance d shifts against the stars by about R/d radians. For the Moon, with today's values of 6,371 km for the Earth's radius and 384,400 km for its distance, that is about one degree. Tycho found no shift for the new star of 1572 or the comet of 1577, so both had to be much farther away than the Moon.",
+          he: "פרלקסה: גוף במרחק d, שמביטים בו משני מקומות שהמרחק ביניהם R, זז ביחס לכוכבים בכ־R/d רדיאנים. עבור הירח, לפי הערכים של היום, 6,371 ק״מ לרדיוס כדור הארץ ו־384,400 ק״מ למרחק הירח, זו בערך מעלה אחת. טיכו לא מצא שום תזוזה לכוכב החדש של 1572 ולשביט של 1577, ולכן שניהם היו חייבים להיות רחוקים הרבה יותר מהירח.",
+        },
+      },
+      {
+        tex: "s = r\\,\\theta",
+        text: {
+          en: "Why his instruments were big: an angle θ in radians takes up an arc s = rθ of the scale. One minute of arc is 0.00029 radians, so on his mural quadrant, with a radius of about six feet (1.83 m), it is about half a millimetre of brass. On a hand quadrant of 30 cm radius it would be 0.09 mm, too fine to engrave or to read by eye.",
+          he: "למה המכשירים שלו היו גדולים: זווית θ ברדיאנים תופסת על הסקלה קשת שאורכה s = rθ. דקת קשת אחת היא 0.00029 רדיאן, ולכן בקוודרנט הקיר שלו, ברדיוס של כשש רגל (1.83 מ׳), היא תופסת כחצי מילימטר של פליז. בקוודרנט יד ברדיוס 30 ס״מ היא הייתה 0.09 מ״מ, דק מדי כדי לחרוט או לקרוא בעין.",
         },
       },
     ],
     table: {
       title: { en: "How finely the sky was measured", he: "באיזה דיוק נמדדו השמיים" },
       intro: {
-        en: "A full Moon is about 30 arcminutes wide, and one arcminute is 60 arcseconds. All figures are approximate.",
-        he: "רוחבו של ירח מלא הוא כ-30 דקות קשת, ודקת קשת אחת היא 60 שניות קשת. כל המספרים מקורבים.",
+        en: "Angles in minutes (′) and seconds (″) of arc: 60″ make 1′, 60′ make one degree, and the full Moon is about half a degree across. The figures are the estimates of the Galileo Project, Verbunt and van Gent (2010), the Dictionary of Scientific Biography and MacTutor.",
+        he: "זוויות בדקות קשת (′) ובשניות קשת (″): 60 שניות קשת הן דקה אחת, ו־60 דקות הן מעלה אחת; רוחבו של הירח המלא הוא כחצי מעלה. המספרים הם ההערכות של פרויקט גלילאו, של ורבונט וואן גנט (2010), של המילון לביוגרפיה מדעית ושל MacTutor.",
       },
       header: [
-        { en: "Who", he: "מי" },
+        { en: "What", he: "מה" },
         { en: "When", he: "מתי" },
-        { en: "Precision", he: "דיוק" },
+        { en: "Angle", he: "זווית" },
       ],
       rows: [
-        [{ en: "Ptolemy", he: "תלמי" }, "c. 150", { en: "10 arcminutes", he: "10 דקות קשת" }],
-        [{ en: "Tycho Brahe", he: "טיכו ברהה" }, "1576–1597", { en: "1 arcminute", he: "דקת קשת אחת" }],
-        [{ en: "Hipparcos satellite", he: "הלוויין היפרכוס" }, "1989–1993", { en: "0.001 arcseconds", he: "0.001 שניות קשת" }],
-        [{ en: "Gaia satellite, bright stars", he: "הלוויין גאיה, כוכבים בהירים" }, "2014–2025", { en: "0.00002 arcseconds", he: "0.00002 שניות קשת" }],
+        [{ en: "Typical accuracy before Tycho", he: "דיוק רגיל לפני טיכו" }, { en: "before 1570", he: "לפני 1570" }, { en: "about 15′", he: "כ־15′" }],
+        [{ en: "Tycho's routine observations", he: "התצפיות השגרתיות של טיכו" }, "1576–1597", { en: "about 2′", he: "כ־2′" }],
+        [{ en: "Tycho's best observations", he: "התצפיות הטובות ביותר של טיכו" }, "1576–1597", { en: "about 0.5′", he: "כ־0.5′" }],
+        [{ en: "Errors in his catalogue of 1,004 stars", he: "השגיאות בקטלוג של 1,004 הכוכבים שלו" }, "1598", { en: "about 2′", he: "כ־2′" }],
+        [{ en: "Kepler's best circle for Mars against Tycho's data", he: "המעגל הטוב ביותר של קפלר למאדים מול הנתונים של טיכו" }, "1609", "8′"],
+        [{ en: "Yearly shift of the star 61 Cygni, measured by Bessel", he: "התזוזה השנתית של הכוכב 61 ברבור, שמדד בסל" }, "1838", "0.3″"],
       ],
     },
-    links: [],
-    terms: ["quadrant"],
+    links: [
+      {
+        url: "https://archive.org/details/den-kbd-pil-130018098815-001",
+        label: { en: "De nova stella (Copenhagen, 1573), full scan", he: "De nova stella ‏(קופנהגן, 1573), סריקה מלאה" },
+        publisher: "Royal Danish Library, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/den-kbd-pil-130018165792-001",
+        label: { en: "Astronomiae instauratae mechanica (Wandsbek, 1598), full scan", he: "Astronomiae instauratae mechanica ‏(ונדסבק, 1598), סריקה מלאה" },
+        publisher: "Royal Danish Library, via Internet Archive",
+      },
+      {
+        url: "https://ilandskrona.se/besoka/ven/tycho-brahe-museet/",
+        label: { en: "The Tycho Brahe Museum on Ven, on the site of Uraniborg", he: "מוזיאון טיכו ברהה באי ון, במקום שבו עמד אורניבורג" },
+        publisher: "City of Landskrona",
+      },
+      {
+        url: "https://www.uni-rostock.de/en/university/history/anniversary-of-the-university-2019/information/tycho-brahe-exhibition/the-island-hven/",
+        label: { en: "The island of Hven, Uraniborg and Stjerneborg", he: "האי ון, אורניבורג וסטהרנבורג" },
+        publisher: "University of Rostock",
+      },
+      {
+        url: "https://arxiv.org/abs/1003.3836",
+        label: { en: "Three editions of the star catalogue of Tycho Brahe (Verbunt and van Gent)", he: "שלוש מהדורות של קטלוג הכוכבים של טיכו ברהה (ורבונט וואן גנט)" },
+        publisher: "arXiv",
+      },
+      {
+        url: "https://galileo.library.rice.edu/sci/brahe.html",
+        label: { en: "Tycho Brahe, in the Galileo Project", he: "טיכו ברהה, בפרויקט גלילאו" },
+        publisher: "Rice University",
+      },
+      {
+        url: "https://www.lindahall.org/about/news/scientist-of-the-day/tycho-brahe/",
+        label: { en: "Tycho Brahe, scientist of the day", he: "טיכו ברהה, מדען היום" },
+        publisher: "Linda Hall Library, Kansas City",
+      },
+    ],
+    terms: ["quadrant", "ellipse", "epicycle"],
   },
 
   "nikola-tesla": {
-    figures: [],
+    figures: [
+      figure("nikola-tesla/motor-patent.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "The rotating field in US patent 381,968, 1888", he: "השדה המסתובב בפטנט האמריקאי 381,968, 1888" },
+        caption: {
+          en: "Sheet 1 of Tesla's patent Electro-Magnetic Motor, granted on 1 May 1888. Figures 1 to 8 and 1a to 8a are, in the patent's words, \"diagrams illustrating the principle of the action of my invention\": a ring wound with two circuits and the armature inside it, drawn at successive moments as the alternating currents in the two circuits rise and fall in turn and the poles move round.",
+          he: "גיליון 1 של הפטנט ״מנוע אלקטרומגנטי״ של טסלה, שאושר ב־1 במאי 1888. איורים 1 עד 8 ו־1a עד 8a הם, בלשון הפטנט, ״תרשימים הממחישים את עקרון הפעולה של המצאתי״: טבעת שכרוכים עליה שני מעגלים, והעוגן בתוכה, מצוירים ברגעים עוקבים, בזמן שזרמי החילופין בשני המעגלים עולים ויורדים לסירוגין והקטבים נעים סביב.",
+        },
+        alt: {
+          en: "A patent drawing headed N. Tesla, Electro-Magnetic Motor, No. 381,968: two columns of eight small diagrams of a ring with an armature inside, with signatures at the bottom.",
+          he: "שרטוט פטנט שבראשו N. Tesla, Electro-Magnetic Motor, No. 381,968: שני טורים של שמונה תרשימים קטנים של טבעת ובתוכה עוגן, וחתימות בתחתית.",
+        },
+        term: "magnetic-field",
+      }),
+      figure("nikola-tesla/induction-motor.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "An induction motor of 1888", he: "מנוע השראה מ־1888" },
+        caption: {
+          en: "An induction motor in the Nikola Tesla Museum, Belgrade, which describes it as the motor of US patent 382,279 that Tesla showed the American Institute of Electrical Engineers in 1888. The rotor sits inside the upright ring; no commutator or brushes feed it.",
+          he: "מנוע השראה במוזיאון ניקולה טסלה בבלגרד, שמתאר אותו כמנוע של הפטנט האמריקאי 382,279 שטסלה הציג לפני המכון האמריקאי למהנדסי חשמל ב־1888. הרוטור יושב בתוך הטבעת הזקופה, ואין מחלף או מברשות שמזינים אותו.",
+        },
+        alt: {
+          en: "A small motor in a clear display case: a dark ring set upright on a wooden base, with a brass cross-frame, a metal pulley in front and brass terminals at the side.",
+          he: "מנוע קטן בתיבת תצוגה שקופה: טבעת כהה זקופה על בסיס עץ, עם מסגרת פליז מוצלבת, גלגלת מתכת מלפנים והדקי פליז בצד.",
+        },
+        term: "eddy-current",
+      }),
+      figure("nikola-tesla/lighting-patent.avif", {
+        beside: "formulas",
+        at: 3,
+        title: { en: "The Tesla coil circuit in US patent 454,622, 1891", he: "המעגל של סליל טסלה בפטנט האמריקאי 454,622, 1891" },
+        caption: {
+          en: "The drawing of Tesla's patent System of Electric Lighting, filed on 25 April 1891 and granted on 23 June. In Fig. 1 a condenser discharges through the primary of an induction coil, whose secondary of long, fine wire gives currents of high frequency and high voltage; Figs. 2 and 3 are lamps made to glow by them.",
+          he: "השרטוט של הפטנט ״שיטת תאורה חשמלית״ של טסלה, שהוגש ב־25 באפריל 1891 ואושר ב־23 ביוני. באיור 1 קבל נפרק דרך הליפוף הראשוני של סליל השראה, והליפוף המשני, מחוט ארוך ודק, מפיק זרמים בתדירות גבוהה ובמתח גבוה; באיורים 2 ו־3 נורות שהזרמים האלה מדליקים.",
+        },
+        alt: {
+          en: "A patent drawing headed N. Tesla, System of Electric Lighting, No. 454,622: a circuit diagram with two coils at the top, and below it two glass bulbs, one with a long cylinder above it.",
+          he: "שרטוט פטנט שבראשו N. Tesla, System of Electric Lighting, No. 454,622: תרשים מעגל ובו שני סלילים למעלה, ומתחתיו שתי נורות זכוכית, באחת מהן גליל ארוך מעליה.",
+        },
+        term: "mutual-inductance",
+      }),
+      figure("nikola-tesla/wardenclyffe.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "Wardenclyffe, about 1902", he: "ורדנקליף, בסביבות 1902" },
+        caption: {
+          en: "Tesla's station at Shoreham, Long Island, while it was being built: the brick laboratory, and behind it the wooden tower, 187 feet high, still without the dome that was to crown it. Morgan withdrew his support by 1905 and the station was never finished.",
+          he: "התחנה של טסלה בשורהאם שבלונג איילנד בזמן בנייתה: מעבדת הלבנים, ומאחוריה מגדל העץ בגובה 187 רגל (57 מטר), עדיין בלי הכיפה שהייתה אמורה להכתיר אותו. מורגן הפסיק את תמיכתו עד 1905, והתחנה לא הושלמה מעולם.",
+        },
+        alt: {
+          en: "A black-and-white photograph of a long one-storey brick building with arched windows, a tall lattice tower of timber rising behind it, and a railway wagon at the left.",
+          he: "תצלום בשחור־לבן של מבנה לבנים ארוך בן קומה אחת עם חלונות מקושתים, מגדל סריג גבוה מעץ המתנשא מאחוריו, וקרון רכבת משמאל.",
+        },
+      }),
+    ],
     formulas: [
       {
-        tex: "f_0 = \\frac{1}{2\\pi\\sqrt{LC}}",
+        tex: "\\vec{B}(t) = B_0\\,(\\cos\\omega t,\\ \\sin\\omega t)",
         text: {
-          en: "The natural frequency of a circuit with a coil L and a capacitor C. A Tesla coil tunes two such circuits to the same frequency, so energy builds up from one to the other.",
-          he: "התדירות הטבעית של מעגל עם סליל L וקבל C. סליל טסלה מכוון שני מעגלים כאלה לאותה תדירות, וכך האנרגיה עוברת מאחד לשני ומצטברת.",
+          en: "Two coils at right angles, fed with alternating currents a quarter of a cycle apart, make a field of constant strength that turns round at the frequency of the currents. A rotor inside is dragged along by the currents the field induces in it. This is Tesla's motor of 1888, with no commutator.",
+          he: "שני סלילים בזווית ישרה זה לזה, שמוזנים בזרמי חילופין המוזזים ברבע מחזור זה מזה, יוצרים שדה בעוצמה קבועה שמסתובב בתדירות הזרמים. רוטור שבתוכו נגרר אחריו בזכות הזרמים שהשדה משרה בו. זה המנוע של טסלה מ־1888, בלי מחלף.",
         },
-        topic: { branchSlug: "electromagnetism", topicSlug: "rlc-circuits-and-resonance" },
+        topic: { branchSlug: "electromagnetism", topicSlug: "ac-circuits-and-phasors" },
       },
       {
         tex: "\\frac{V_2}{V_1} = \\frac{N_2}{N_1}",
         text: {
-          en: "A transformer changes voltage in the ratio of its turns of wire. It needs a changing current, which is why alternating current won.",
-          he: "שנאי משנה את המתח לפי היחס בין מספרי הכריכות שלו. הוא זקוק לזרם משתנה, ולכן הזרם החילופי ניצח.",
+          en: "A transformer changes voltage in the ratio of its turns of wire. It works only with a changing current, which is why alternating current could be stepped up for the long line and down again for the lamp.",
+          he: "שנאי משנה את המתח לפי היחס בין מספרי הכריכות שלו. הוא פועל רק בזרם משתנה, ולכן את זרם החילופין אפשר היה להעלות למתח גבוה לאורך הקו ולהוריד שוב בשביל הנורה.",
         },
         topic: { branchSlug: "electromagnetism", topicSlug: "transformers" },
       },
+      {
+        tex: "P_{\\text{loss}} = I^{2}R = \\left(\\frac{P}{V}\\right)^{2} R",
+        text: {
+          en: "Why the voltage is raised. Sending 1 megawatt down a line of 10 ohms takes 200 amperes at 5 kV and wastes 400 kW, 40% of it, as heat; at 100 kV it takes 10 amperes and wastes 1 kW, 0.1%. Ten times the voltage means a hundred times less loss.",
+          he: "למה מעלים את המתח. כדי להעביר מגה־ואט אחד בקו של 10 אוהם צריך 200 אמפר במתח של 5 קילו־וולט, ו־400 קילו־ואט, 40% מההספק, הולכים לאיבוד כחום; ב־100 קילו־וולט צריך 10 אמפר ומאבדים קילו־ואט אחד, 0.1%. מתח גבוה פי עשרה פירושו הפסד קטן פי מאה.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "transformers" },
+      },
+      {
+        tex: "f_0 = \\frac{1}{2\\pi\\sqrt{LC}}",
+        text: {
+          en: "The natural frequency of a circuit with a coil L and a capacitor C. In a Tesla coil a condenser discharges through the primary, and the current swings at this frequency; with the secondary tuned to the same frequency, energy builds up in it and the voltage climbs.",
+          he: "התדירות הטבעית של מעגל עם סליל L וקבל C. בסליל טסלה קבל נפרק דרך הליפוף הראשוני והזרם מתנודד בתדירות הזאת; כשהליפוף המשני מכוון לאותה תדירות, האנרגיה מצטברת בו והמתח מטפס.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "rlc-circuits-and-resonance" },
+      },
     ],
     table: {
-      title: { en: "Why send power at high voltage?", he: "למה להעביר חשמל במתח גבוה?" },
+      title: { en: "Six of Tesla's US patents", he: "שישה מהפטנטים האמריקאיים של טסלה" },
       intro: {
-        en: "An example: 1 megawatt sent down a line with a resistance of 10 ohms. The loss in the wire is I²R, so ten times the voltage means a hundred times less waste.",
-        he: "דוגמה: מגה-ואט אחד שנשלח בקו שהתנגדותו 10 אוהם. ההפסד בחוט הוא I²R, ולכן מתח גבוה פי עשרה פירושו בזבוז קטן פי מאה.",
+        en: "Dates as printed on the patents. The Nikola Tesla Museum counts 112 US patents in all, from 1886 to 1928, and at least 311 in 27 countries, many of them the same inventions patented abroad.",
+        he: "התאריכים כפי שהם מודפסים על הפטנטים. מוזיאון ניקולה טסלה מונה 112 פטנטים אמריקאיים בסך הכול, מ־1886 עד 1928, ולפחות 311 ב־27 ארצות, רבים מהם אותן המצאות שנרשמו גם בחו״ל.",
       },
       header: [
-        { en: "Voltage", he: "מתח" },
-        { en: "Current", he: "זרם" },
-        { en: "Lost as heat", he: "אובד כחום" },
-        { en: "Share of the power", he: "חלק מההספק" },
+        { en: "No.", he: "מס׳" },
+        { en: "Title", he: "שם" },
+        { en: "Filed", he: "הוגש" },
+        { en: "Granted", he: "אושר" },
       ],
       rows: [
-        ["5 kV", "200 A", "400 kW", "40%"],
-        ["10 kV", "100 A", "100 kW", "10%"],
-        ["100 kV", "10 A", "1 kW", "0.1%"],
+        ["334,823", { en: "Commutator for dynamo-electric machines", he: "מחלף למכונות דינמו־חשמליות" }, { en: "6 May 1885", he: "6 במאי 1885" }, { en: "26 Jan 1886", he: "26 בינואר 1886" }],
+        ["381,968", { en: "Electro-magnetic motor", he: "מנוע אלקטרומגנטי" }, { en: "12 Oct 1887", he: "12 באוקטובר 1887" }, { en: "1 May 1888", he: "1 במאי 1888" }],
+        ["454,622", { en: "System of electric lighting", he: "שיטת תאורה חשמלית" }, { en: "25 Apr 1891", he: "25 באפריל 1891" }, { en: "23 Jun 1891", he: "23 ביוני 1891" }],
+        ["613,809", { en: "Controlling mechanism of moving vessels or vehicles", he: "שליטה במנגנון של כלי שיט או רכב בתנועה" }, { en: "1 Jul 1898", he: "1 ביולי 1898" }, { en: "8 Nov 1898", he: "8 בנובמבר 1898" }],
+        ["645,576", { en: "System of transmission of electrical energy", he: "שיטה להעברת אנרגיה חשמלית" }, { en: "2 Sep 1897", he: "2 בספטמבר 1897" }, { en: "20 Mar 1900", he: "20 במרץ 1900" }],
+        ["1,061,206", { en: "Turbine", he: "טורבינה" }, { en: "17 Jan 1911", he: "17 בינואר 1911" }, { en: "6 May 1913", he: "6 במאי 1913" }],
       ],
     },
-    links: [],
-    terms: ["transformer", "resonance", "mutual-inductance"],
+    links: [
+      {
+        url: "https://tesla-museum.org/en/legacy/archive/",
+        label: { en: "Tesla's personal archive: 163,911 call numbers in 548 boxes", he: "הארכיון האישי של טסלה: 163,911 מספרי קטלוג ב־548 קופסאות" },
+        publisher: "Nikola Tesla Museum, Belgrade",
+      },
+      {
+        url: "https://tesla-museum.org/en/nikola-tesla-2/patents/",
+        label: { en: "Tesla's patents in the US and 26 other countries", he: "הפטנטים של טסלה בארצות הברית וב־26 ארצות נוספות" },
+        publisher: "Nikola Tesla Museum, Belgrade",
+      },
+      {
+        url: "https://patents.google.com/patent/US381968A/en",
+        label: { en: "US patent 381,968, Electro-Magnetic Motor (1888), full text and drawings", he: "פטנט אמריקאי 381,968, ״מנוע אלקטרומגנטי״ (1888), טקסט מלא ושרטוטים" },
+        publisher: "Google Patents",
+      },
+      {
+        url: "https://patents.google.com/patent/US454622A/en",
+        label: { en: "US patent 454,622, System of Electric Lighting (1891), full text and drawings", he: "פטנט אמריקאי 454,622, ״שיטת תאורה חשמלית״ (1891), טקסט מלא ושרטוטים" },
+        publisher: "Google Patents",
+      },
+      {
+        url: "https://doi.org/10.1109/T-AIEE.1888.5570379",
+        label: { en: "A New System of Alternate Current Motors and Transformers, Transactions of the AIEE (1888)", he: "״שיטה חדשה של מנועים ושנאים לזרם חילופין״, כתב העת של המכון האמריקאי למהנדסי חשמל (1888)" },
+        publisher: "IEEE Xplore",
+      },
+      {
+        url: "https://archive.org/details/inventionsresear00martiala",
+        label: { en: "T. C. Martin, The Inventions, Researches and Writings of Nikola Tesla (New York, 1894), full scan", he: "תומס קומרפורד מרטין, ״ההמצאות, המחקרים והכתבים של ניקולה טסלה״ (ניו יורק, 1894), סריקה מלאה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://teslasciencecenter.org/history/",
+        label: { en: "The history of the Wardenclyffe laboratory and tower", he: "ההיסטוריה של המעבדה והמגדל בוורדנקליף" },
+        publisher: "Tesla Science Center at Wardenclyffe",
+      },
+    ],
+    terms: [
+      "transformer",
+      "tesla-unit",
+      "mutual-inductance",
+      "resonance",
+      "electromagnetic-induction",
+      "eddy-current",
+      "ac-frequency",
+      "phasor",
+      "magnetic-field",
+    ],
   },
 
   "albert-einstein": {
-    figures: [],
+    figures: [
+      figure("albert-einstein/elektrodynamik-1905.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "On the Electrodynamics of Moving Bodies, 1905", he: "״על האלקטרודינמיקה של גופים בתנועה״, 1905" },
+        caption: {
+          en: "The first page of the relativity paper, page 891 of volume 17 of Annalen der Physik. It opens with a puzzle: in Maxwell's theory a magnet moving past a wire and a wire moving past a magnet are explained differently, though only their relative motion can be observed. The journal received the paper on 30 June 1905.",
+          he: "העמוד הראשון של מאמר היחסות, עמוד 891 בכרך 17 של Annalen der Physik. הוא נפתח בחידה: בתורת מקסוול מגנט שנע לעבר מוליך ומוליך שנע לעבר מגנט מוסברים באופן שונה, אף שאפשר לצפות רק בתנועה היחסית ביניהם. כתב העת קיבל את המאמר ב־30 ביוני 1905.",
+        },
+        alt: {
+          en: "A printed German journal page headed 3. Zur Elektrodynamik bewegter Körper; von A. Einstein, with the page number 891.",
+          he: "עמוד מודפס בגרמנית מכתב עת, שבראשו הכותרת 3. Zur Elektrodynamik bewegter Körper; von A. Einstein, ומספר העמוד 891.",
+        },
+        term: "lorentz-transformation",
+      }),
+      figure("albert-einstein/eclipse-1919.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The eclipse of 29 May 1919", he: "ליקוי החמה של 29 במאי 1919" },
+        caption: {
+          en: "One of the plates taken with the 4-inch lens at Sobral in Brazil, printed in the expedition report of 1920. The stars around the darkened Sun were measured against plates of the same field taken when the Sun was elsewhere. The Sobral plates gave a shift of 1.98 seconds of arc at the Sun's edge, close to Einstein's 1.75 and far from the 0.87 of a Newtonian calculation.",
+          he: "אחד הלוחות שצולמו בעדשה של 4 אינץ׳ בסוברל שבברזיל, כפי שהודפס בדוח המשלחת ב־1920. את הכוכבים סביב השמש המוסתרת מדדו מול לוחות של אותו אזור בשמיים שצולמו כשהשמש הייתה במקום אחר. לוחות סוברל נתנו הסטה של 1.98 שניות קשת בשולי השמש, קרוב ל־1.75 של איינשטיין ורחוק מ־0.87 של חישוב ניוטוני.",
+        },
+        alt: {
+          en: "A black-and-white photograph of a total solar eclipse: a black disc surrounded by the bright, streaked corona, with two faint stars marked by small dashes.",
+          he: "צילום בשחור־לבן של ליקוי חמה מלא: עיגול שחור מוקף בעטרה בהירה ומפוספסת, ושני כוכבים חלשים מסומנים בקווים קטנים.",
+        },
+        term: "gravitational-lensing",
+      }),
+      figure("albert-einstein/grundlage-manuscript.avif", {
+        beside: "formulas",
+        at: 6,
+        title: { en: "The manuscript of the 1916 paper", he: "כתב היד של המאמר מ־1916" },
+        caption: {
+          en: "The first page of Einstein's manuscript of Die Grundlage der allgemeinen Relativitätstheorie (The Foundation of the General Theory of Relativity), printed in Annalen der Physik in 1916. In the introduction he thanks his friend the mathematician Marcel Grossmann, who spared him the study of the mathematical literature and helped him search for the field equations.",
+          he: "העמוד הראשון בכתב היד של איינשטיין למאמר ״יסודות תורת היחסות הכללית״ (Die Grundlage der allgemeinen Relativitätstheorie), שהודפס ב־Annalen der Physik ב־1916. בהקדמה הוא מודה לחברו המתמטיקאי מרסל גרוסמן, שחסך ממנו את לימוד הספרות המתמטית ועזר לו בחיפוש אחר משוואות השדה.",
+        },
+        alt: {
+          en: "A handwritten page in German on yellowed paper, headed Die Grundlage der allgemeinen Relativitätstheorie, with crossed-out headings and corrections between the lines.",
+          he: "עמוד בכתב יד בגרמנית על נייר מצהיב, שבראשו Die Grundlage der allgemeinen Relativitätstheorie, עם כותרות מחוקות ותיקונים בין השורות.",
+        },
+        term: "einstein-field-equations",
+      }),
+    ],
     formulas: [
+      {
+        tex: "E_{\\text{max}} = h\\nu - \\varphi",
+        text: {
+          en: "The photoelectric effect, in modern notation: light knocks electrons out of a metal one quantum at a time. Brighter light frees more electrons, but only light of higher frequency frees faster ones. The Nobel Prize named this law.",
+          he: "האפקט הפוטואלקטרי, בסימון מודרני: אור עוקר אלקטרונים ממתכת, קוונט אחד בכל פעם. אור חזק יותר משחרר יותר אלקטרונים, אבל רק אור בתדירות גבוהה יותר משחרר אלקטרונים מהירים יותר. את החוק הזה הזכיר פרס הנובל.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+      },
+      {
+        tex: "\\langle x^{2}\\rangle = 2Dt,\\qquad D = \\frac{RT}{N_A}\\,\\frac{1}{6\\pi\\eta a}",
+        text: {
+          en: "A grain suspended in a liquid wanders a distance that grows with the square root of the time. Einstein worked out that a grain a thousandth of a millimetre across, in water at 17 °C, should drift about 0.8 micron in a second and about 6 microns in a minute. Turned round, measuring the drift gives Avogadro's number N_A, and with it the size of molecules.",
+          he: "גרגר שמרחף בנוזל נודד מרחק שגדל עם השורש הריבועי של הזמן. איינשטיין חישב שגרגר בקוטר של אלפית המילימטר, במים בטמפרטורה של 17 מעלות, אמור לנדוד כ־0.8 מיקרון בשנייה וכ־6 מיקרון בדקה. בכיוון ההפוך, מדידת הנדידה נותנת את מספר אבוגדרו N_A, ואיתו את גודל המולקולות.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+      {
+        tex: "\\Delta t = \\frac{\\Delta t_0}{\\sqrt{1 - v^{2}/c^{2}}}",
+        text: {
+          en: "A moving clock runs slow. In the 1905 paper Einstein worked out that it falls behind by a fraction 1 − √(1 − v²/c²) of each second, and that a clock on the equator should run very slightly slower than one at a pole.",
+          he: "שעון בתנועה מפגר. במאמר מ־1905 חישב איינשטיין שהוא מאחר בחלק 1 − √(1 − v²/c²) מכל שנייה, ושעון על קו המשווה אמור לפגר מעט מאוד אחרי שעון בקוטב.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "time-dilation" },
+      },
       {
         tex: "E = m\\,c^{2}",
         text: {
-          en: "Mass is a form of energy. Because c² is so large, a gram of matter is worth about 90 trillion joules.",
-          he: "מסה היא צורה של אנרגיה. מכיוון ש-c² גדול כל כך, גרם אחד של חומר שווה כ-90 טריליון ג׳ול.",
+          en: "Mass is a form of energy. Einstein's September 1905 paper asked whether a body's inertia depends on its energy content, and answered that a body giving off energy E loses mass E/c². Because c² is so large, a gram of matter is worth about 90 trillion joules.",
+          he: "מסה היא צורה של אנרגיה. המאמר של איינשטיין מספטמבר 1905 שאל אם ההתמדה של גוף תלויה בתכולת האנרגיה שלו, וענה שגוף שפולט אנרגיה E מאבד מסה E/c². מכיוון ש־c² גדול כל כך, גרם אחד של חומר שווה כ־90 טריליון ג׳ול.",
         },
         topic: { branchSlug: "relativity", topicSlug: "mass-energy-equivalence" },
       },
       {
-        tex: "G_{\\mu\\nu} = \\frac{8\\pi G}{c^{4}}\\,T_{\\mu\\nu}",
+        tex: "\\varepsilon = 24\\pi^{3}\\,\\frac{a^{2}}{T^{2}c^{2}(1 - e^{2})}",
         text: {
-          en: "General relativity in one line. The left side is the curvature of spacetime; the right side is the matter and energy that bends it.",
-          he: "תורת היחסות הכללית בשורה אחת. בצד שמאל העקמומיות של המרחב-זמן, ובצד ימין החומר והאנרגיה שמעקמים אותו.",
+          en: "How far a planet's perihelion moves forward in each orbit, from Einstein's paper of 18 November 1915; a is the orbit's semi-major axis, e its eccentricity, T its period. For Mercury it gives 43 seconds of arc a century, against the 45 ± 5 that astronomers could not explain with Newton's theory.",
+          he: "כמה מתקדם הפריהליון של כוכב לכת בכל הקפה, מתוך המאמר של איינשטיין מ־18 בנובמבר 1915; a הוא חצי הציר הגדול של המסלול, e האקסצנטריות שלו ו־T זמן ההקפה. עבור כוכב חמה מתקבלות 43 שניות קשת למאה, מול 45 ± 5 שהאסטרונומים לא הצליחו להסביר בתורת ניוטון.",
         },
-        topic: { branchSlug: "relativity", topicSlug: "einsteins-field-equations" },
+        topic: { branchSlug: "relativity", topicSlug: "mercurys-perihelion" },
       },
       {
-        tex: "E_{\\text{max}} = h\\nu - \\varphi",
+        tex: "\\delta = \\frac{4GM}{c^{2}R}",
         text: {
-          en: "The photoelectric effect: light knocks electrons out of a metal one quantum at a time. Brighter light frees more electrons, but only bluer light frees faster ones. This is the work the Nobel Prize named.",
-          he: "האפקט הפוטואלקטרי: אור עוקר אלקטרונים ממתכת, קוונט אחד בכל פעם. אור חזק יותר משחרר יותר אלקטרונים, אבל רק אור כחול יותר משחרר אלקטרונים מהירים יותר. על העבודה הזאת ניתן פרס הנובל.",
+          en: "The bending of starlight passing the edge of the Sun, of mass M and radius R. In 1911, reasoning from the equivalence principle alone, Einstein had found half of this; in November 1915 the full theory doubled it to about 1.7 seconds of arc. The 1919 eclipse expeditions measured it.",
+          he: "הסטת אור של כוכב שעובר בשולי השמש, שמסתה M ורדיוסה R. ב־1911, כשהסתמך על עקרון השקילות בלבד, מצא איינשטיין חצי מהערך הזה; בנובמבר 1915 התאוריה המלאה הכפילה אותו לכ־1.7 שניות קשת. משלחות ליקוי החמה של 1919 מדדו אותו.",
         },
+        topic: { branchSlug: "relativity", topicSlug: "light-deflection-and-lensing" },
+      },
+      {
+        tex: "G_{\\mu\\nu} = \\frac{8\\pi G}{c^{4}}\\,T_{\\mu\\nu}",
+        text: {
+          en: "General relativity in one line, in modern form. The left side is the curvature of spacetime; the right side is the matter and energy that bends it. Einstein presented his field equations to the Prussian Academy on 25 November 1915.",
+          he: "תורת היחסות הכללית בשורה אחת, בניסוח מודרני. בצד שמאל העקמומיות של המרחב־זמן, ובצד ימין החומר והאנרגיה שמעקמים אותו. איינשטיין הציג את משוואות השדה שלו באקדמיה הפרוסית ב־25 בנובמבר 1915.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "einsteins-field-equations" },
       },
     ],
     table: {
@@ -335,46 +1030,148 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
       ],
       rows: [
         [{ en: "18 March", he: "18 במרץ" }, { en: "Light quanta", he: "קוונטים של אור" }, { en: "Light carries energy in packets", he: "האור נושא אנרגיה במנות" }],
-        [{ en: "11 May", he: "11 במאי" }, { en: "Brownian motion", he: "תנועה בראונית" }, { en: "Atoms are real and can be counted", he: "האטומים אמיתיים ואפשר לספור אותם" }],
+        [{ en: "11 May", he: "11 במאי" }, { en: "Brownian motion", he: "תנועה בראונית" }, { en: "The jitter of suspended grains gives the size of molecules", he: "הרטט של גרגרים מרחפים נותן את גודל המולקולות" }],
         [{ en: "30 June", he: "30 ביוני" }, { en: "Special relativity", he: "יחסות פרטית" }, { en: "Time and length depend on the observer", he: "זמן ואורך תלויים בצופה" }],
         [{ en: "27 September", he: "27 בספטמבר" }, { en: "Mass and energy", he: "מסה ואנרגיה" }, { en: "A body that gives off energy loses mass", he: "גוף שפולט אנרגיה מאבד מסה" }],
       ],
     },
-    links: [],
-    terms: ["mass-energy-equivalence", "time-dilation", "spacetime", "equivalence-principle", "einstein-field-equations", "gravitational-lensing", "gravitational-wave", "brownian-motion", "perihelion-precession"],
+    links: [
+      {
+        url: "https://www.einstein.caltech.edu/",
+        label: { en: "The Collected Papers of Albert Einstein, the edition of his writings and letters", he: "״הכתבים המקובצים של אלברט איינשטיין״, המהדורה של כתביו ומכתביו" },
+        publisher: "Einstein Papers Project, Caltech",
+      },
+      {
+        url: "https://albert-einstein.huji.ac.il/",
+        label: { en: "The Albert Einstein Archives and their catalogue", he: "ארכיון אלברט איינשטיין והקטלוג שלו" },
+        publisher: "The Hebrew University of Jerusalem",
+      },
+      {
+        url: "https://archive.org/details/annalenderphysi108unkngoog",
+        label: { en: "Annalen der Physik, volume 17 (1905), with the light-quantum, Brownian-motion and relativity papers, a scanned copy", he: "Annalen der Physik, כרך 17 (1905), ובו המאמרים על קוונטי האור, על התנועה הבראונית ועל היחסות, עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/sitzungsberichte1915deut",
+        label: { en: "Proceedings of the Prussian Academy, 1915, with the Mercury paper and the field equations, a scanned copy", he: "כתבי האקדמיה הפרוסית למדעים, 1915, ובהם המאמר על כוכב חמה ומשוואות השדה, עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/philtrans06337895",
+        label: { en: "Dyson, Eddington and Davidson, the report on the 1919 eclipse expeditions (1920)", he: "דייסון, אדינגטון ודייווידסון, הדוח על משלחות ליקוי החמה של 1919 (1920)" },
+        publisher: "Philosophical Transactions of the Royal Society A, via Internet Archive",
+      },
+      {
+        url: "https://www.nobelprize.org/prizes/physics/1921/einstein/facts/",
+        label: { en: "The Nobel Prize in Physics 1921: facts and prize motivation", he: "פרס נובל לפיזיקה 1921: עובדות ונימוק הפרס" },
+        publisher: "Nobel Prize Outreach",
+      },
+      {
+        url: "https://www.osti.gov/opennet/manhattan-project-history/Resources/einstein_letter_photograph.htm",
+        label: { en: "His letter to President Roosevelt of 2 August 1939, both pages", he: "מכתבו לנשיא רוזוולט מ־2 באוגוסט 1939, שני העמודים" },
+        publisher: "U.S. Department of Energy, OSTI",
+      },
+    ],
+    terms: ["mass-energy-equivalence", "photoelectric-effect", "photon", "brownian-motion", "time-dilation", "equivalence-principle", "einstein-field-equations", "perihelion-precession", "gravitational-lensing"],
   },
 
   "leonhard-euler": {
-    figures: [],
+    figures: [
+      figure("leonhard-euler/mechanica-1736.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "Mechanica, 1736", he: "״מכניקה״ (Mechanica), 1736" },
+        caption: {
+          en: "The title page of the first volume of Mechanica sive motus scientia analytice exposita (Mechanics, or the science of motion set out analytically), printed by the St Petersburg Academy in 1736. It treats the motion of a single point mass, in a vacuum and in a resisting medium, with the calculus rather than with the geometry of Newton's Principia.",
+          he: "שער הכרך הראשון של Mechanica sive motus scientia analytice exposita (״מכניקה, או מדע התנועה בהצגה אנליטית״), שהדפיסה האקדמיה של סנקט פטרבורג ב־1736. הספר עוסק בתנועה של נקודה חומרית אחת, בריק ובתווך שמתנגד לתנועה, בכלים של החשבון הדיפרנציאלי ולא בגאומטריה של ה־Principia של ניוטון.",
+        },
+        alt: {
+          en: "A printed Latin title page: MECHANICA SIVE MOTVS SCIENTIA ANALYTICE EXPOSITA, AVCTORE LEONHARDO EVLERO, TOMVS I, PETROPOLI, A. 1736.",
+          he: "שער מודפס בלטינית: MECHANICA SIVE MOTVS SCIENTIA ANALYTICE EXPOSITA, AVCTORE LEONHARDO EVLERO, TOMVS I, PETROPOLI, A. 1736.",
+        },
+      }),
+      figure("leonhard-euler/scientia-navalis-1749.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Scientia navalis, 1749", he: "״מדע הימאות״ (Scientia navalis), 1749" },
+        caption: {
+          en: "The title page of the first part of Scientia navalis (Naval science), on the floating and motion of bodies in water. Euler had essentially finished it in St Petersburg by 1738; the Academy printed it in 1749. In it he works out the stability of a floating body from the turning force that sets it upright after a small tilt.",
+          he: "שער החלק הראשון של Scientia navalis (״מדע הימאות״), על ציפה ותנועה של גופים במים. אוילר סיים את עיקר הספר בסנקט פטרבורג עד 1738, והאקדמיה הדפיסה אותו ב־1749. בספר הוא מחשב את היציבות של גוף צף מתוך מומנט הכוח שמחזיר אותו לזקיפות אחרי הטיה קטנה.",
+        },
+        alt: {
+          en: "A printed Latin title page in an open, leather-bound book: SCIENTIA NAVALIS SEU TRACTATUS DE CONSTRVENDIS AC DIRIGENDIS NAVIBVS, PARS PRIOR, AVCTORE LEONHARDO EVLERO, PETROPOLI.",
+          he: "שער מודפס בלטינית בספר פתוח בכריכת עור: SCIENTIA NAVALIS SEU TRACTATUS DE CONSTRVENDIS AC DIRIGENDIS NAVIBVS, PARS PRIOR, AVCTORE LEONHARDO EVLERO, PETROPOLI.",
+        },
+        term: "buoyancy",
+      }),
+      figure("leonhard-euler/theoria-motus-1765.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "Theoria motus corporum solidorum, 1765", he: "״תורת התנועה של גופים מוצקים״, 1765" },
+        caption: {
+          en: "The title page of Theoria motus corporum solidorum seu rigidorum (Theory of the motion of solid or rigid bodies), Rostock and Greifswald, 1765. Here Euler splits the motion of a solid body into a translation and a rotation, describes its orientation by three angles now named after him, and writes the equations of rotation about the body's principal axes.",
+          he: "שער הספר Theoria motus corporum solidorum seu rigidorum (״תורת התנועה של גופים מוצקים או קשיחים״), רוסטוק וגרייפסוולד, 1765. בספר מפרק אוילר את תנועתו של גוף מוצק להעתקה ולסיבוב, מתאר את הכיוון שלו בשלוש זוויות שנקראות היום על שמו, וכותב את משוואות הסיבוב סביב הצירים הראשיים של הגוף.",
+        },
+        alt: {
+          en: "A printed Latin title page: THEORIA MOTVS CORPORVM SOLIDORVM SEV RIGIDORVM, AVCTORE LEONH. EVLERO, ROSTOCHII ET GRYPHISWALDIAE, MDCCLXV, with a small printer's ornament.",
+          he: "שער מודפס בלטינית: THEORIA MOTVS CORPORVM SOLIDORVM SEV RIGIDORVM, AVCTORE LEONH. EVLERO, ROSTOCHII ET GRYPHISWALDIAE, MDCCLXV, ועיטור דפוס קטן.",
+        },
+        term: "euler-angles",
+      }),
+    ],
     formulas: [
       {
-        tex: "e^{i x} = \\cos x + i\\sin x",
+        tex: "M\\,\\frac{d^{2}x}{dt^{2}} = P,\\quad M\\,\\frac{d^{2}y}{dt^{2}} = Q,\\quad M\\,\\frac{d^{2}z}{dt^{2}} = R",
         text: {
-          en: "Euler's formula ties growth to rotation. Physicists use it every time they write a wave or an oscillation as a complex number.",
-          he: "נוסחת אוילר קושרת בין גדילה לסיבוב. פיזיקאים משתמשים בה בכל פעם שהם כותבים גל או תנודה כמספר מרוכב.",
+          en: "Newton's second law as three differential equations along fixed axes, for every particle of a body: mass times acceleration equals the force. Euler set it out this way in Découverte d'un nouveau principe de mécanique (Discovery of a new principle of mechanics), written in 1750 and printed in 1752. The Euler Archive, following the historian Clifford Truesdell, counts it as the first appearance of F = ma in a general form.",
+          he: "החוק השני של ניוטון כשלוש משוואות דיפרנציאליות לאורך צירים קבועים, לכל חלקיק בגוף: מסה כפול תאוצה שווה לכוח. אוילר ניסח אותו כך במאמר Découverte d'un nouveau principe de mécanique (״גילוי של עיקרון חדש במכניקה״), שנכתב ב־1750 והודפס ב־1752. ארכיון אוילר, בעקבות ההיסטוריון קליפורד טרוסדל, רואה בו את ההופעה הראשונה של F = ma בצורה כללית.",
         },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "newtons-three-laws" },
+      },
+      {
+        tex: "I_{1}\\,\\dot\\omega_{1} + (I_{3} - I_{2})\\,\\omega_{2}\\,\\omega_{3} = M_{1}",
+        text: {
+          en: "Euler's equations for a spinning rigid body, one of three, in modern notation. Along the body's principal axes, with moments of inertia I₁, I₂, I₃ and spin components ω₁, ω₂, ω₃, they say how a torque M changes the rotation; the other two follow by turning the indices round. The same 1752 paper reached them, and Theoria motus (1765) set them out in full. They govern tops, gyroscopes and the slow turning of the Earth's axis.",
+          he: "משוואות אוילר לגוף קשיח מסתובב, אחת משלוש, בסימון מודרני. לאורך הצירים הראשיים של הגוף, עם מומנטי ההתמד I₁, I₂, I₃ ורכיבי הסיבוב ω₁, ω₂, ω₃, הן אומרות איך מומנט כוח M משנה את הסיבוב; שתי האחרות מתקבלות בהחלפה מחזורית של האינדקסים. אותו מאמר מ־1752 הגיע אליהן, והספר Theoria motus (‏1765) הציג אותן במלואן. הן שולטות בסביבונים, בג׳ירוסקופים ובתנועה האיטית של ציר כדור הארץ.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "gyroscopes-and-precession" },
+      },
+      {
+        tex: "\\frac{\\partial \\mathbf{v}}{\\partial t} + (\\mathbf{v}\\cdot\\nabla)\\,\\mathbf{v} = -\\frac{1}{\\rho}\\,\\nabla p + \\mathbf{g}",
+        text: {
+          en: "Euler's equation for a fluid without viscosity, in modern vector form: each small parcel of fluid is pushed by the drop in pressure p around it and by gravity. In memoirs written between 1753 and 1755 and printed in 1757, Euler reduced the theory of fluids to this equation and the equation of continuity. Along a streamline in steady flow it gives Bernoulli's principle.",
+          he: "משוואת אוילר לזורם ללא צמיגות, בניסוח וקטורי מודרני: כל חלקיק קטן של הזורם נדחף על ידי ירידת הלחץ p סביבו ועל ידי הכבידה. בחיבורים שכתב בין 1753 ל־1755 ושהודפסו ב־1757, צמצם אוילר את תורת הזורמים למשוואה הזאת ולמשוואת הרציפות. לאורך קו זרם בזרימה יציבה מתקבל ממנה עקרון ברנולי.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "bernoullis-principle" },
       },
       {
         tex: "\\frac{d}{dt}\\frac{\\partial L}{\\partial \\dot q} - \\frac{\\partial L}{\\partial q} = 0",
         text: {
-          en: "The Euler–Lagrange equation: describe a system by one function L, and this gives its motion.",
-          he: "משוואת אוילר–לגראנז׳: מתארים מערכת בפונקציה אחת L, והמשוואה נותנת את תנועתה.",
+          en: "The Euler–Lagrange equation. In the Methodus inveniendi of 1744 Euler gave a general rule for finding the curve that makes an integral as large or as small as possible, and the condition he wrote down is this equation. Take L to be kinetic minus potential energy and it gives a system's equations of motion.",
+          he: "משוואת אוילר–לגראנז׳. בספר Methodus inveniendi משנת 1744 נתן אוילר כלל כללי למציאת העקומה שעושה אינטגרל גדול ככל האפשר או קטן ככל האפשר, והתנאי שרשם הוא המשוואה הזאת. אם L היא האנרגיה הקינטית פחות האנרגיה הפוטנציאלית, המשוואה נותנת את משוואות התנועה של המערכת.",
         },
         topic: { branchSlug: "classical-mechanics", topicSlug: "the-lagrangian" },
       },
       {
         tex: "F = \\frac{\\pi^{2} E I}{L^{2}}",
         text: {
-          en: "The load at which a slender column, hinged at both ends, suddenly bows sideways. Make it twice as long and it holds a quarter of the weight.",
-          he: "העומס שבו עמוד דק, המחובר בצירים בשני קצותיו, מתעקם פתאום הצידה. אם מאריכים אותו פי שניים הוא נושא רבע מהמשקל.",
+          en: "Euler's critical load, in modern form: the load at which a slender column of length L, hinged at both ends, suddenly bows sideways; E is the stiffness of the material and I measures the shape of the cross-section. He derived it in an appendix on elastic curves to the Methodus inveniendi (1744). Make the column twice as long and it holds a quarter of the weight.",
+          he: "העומס הקריטי של אוילר, בניסוח מודרני: העומס שבו עמוד דק באורך L, המחובר בצירים בשני קצותיו, מתעקם פתאום הצידה; E היא הקשיחות של החומר ו־I מתארת את צורת החתך. אוילר גזר אותו בנספח על עקומות אלסטיות לספר Methodus inveniendi ‏(1744). אם מאריכים את העמוד פי שניים הוא נושא רבע מהמשקל.",
+        },
+      },
+      {
+        tex: "e^{i x} = \\cos x + i\\sin x",
+        text: {
+          en: "Euler's formula, given in his Introductio in analysin infinitorum (1748), ties the exponential function to rotation. Physicists use it every time they write a wave or an oscillation as a complex number.",
+          he: "נוסחת אוילר, שהופיעה בספרו Introductio in analysin infinitorum ‏(1748), קושרת את פונקציית המעריך לסיבוב. פיזיקאים משתמשים בה בכל פעם שהם כותבים גל או תנודה כמספר מרוכב.",
         },
       },
     ],
     table: {
       title: { en: "The notation we still use", he: "הסימונים שמשמשים אותנו עד היום" },
       intro: {
-        en: "Some of these Euler invented; π he took up from William Jones, who used it in 1706, and made standard.",
-        he: "חלק מהסימונים אוילר המציא. את π הוא אימץ מוויליאם ג׳ונס, שהשתמש בו ב-1706, והפך אותו למקובל.",
+        en: "Not all of these were Euler's invention. William Jones used π in 1706; Euler adopted it in 1737, and his Introductio of 1748 made it standard. The letter e first appears in a manuscript of late 1727 or early 1728 on experiments with cannon fire, printed only in 1862.",
+        he: "לא כל הסימונים האלה הם המצאה של אוילר. ויליאם ג׳ונס השתמש ב־π כבר ב־1706; אוילר אימץ אותו ב־1737, וספרו Introductio משנת 1748 הפך אותו למקובל. האות e מופיעה לראשונה בכתב יד מסוף 1727 או מתחילת 1728 על ניסויי ירי בתותחים, שהודפס רק ב־1862.",
       },
       header: [
         { en: "Symbol", he: "סימון" },
@@ -384,117 +1181,419 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
       rows: [
         ["e", { en: "Base of natural logarithms", he: "בסיס הלוגריתם הטבעי" }, "1727"],
         ["f(x)", { en: "A function of x", he: "פונקציה של x" }, "1734"],
-        ["π", { en: "Circumference over diameter", he: "היקף המעגל חלקי קוטרו" }, "1736"],
+        ["π", { en: "Circumference over diameter", he: "היקף המעגל חלקי קוטרו" }, "1737"],
         ["Σ", { en: "A sum", he: "סכום" }, "1755"],
         ["i", { en: "Square root of −1", he: "השורש הריבועי של ‎−1" }, "1777"],
       ],
     },
-    links: [],
-    terms: ["euler-lagrange-equations", "principle-of-least-action", "euler-angles", "moment-of-inertia", "principal-axes", "wave-equation"],
+    links: [
+      {
+        url: "https://scholarlycommons.pacific.edu/euler/",
+        label: { en: "The Euler Archive: every one of his works by Eneström number, with scans of the original printings", he: "ארכיון אוילר: כל חיבוריו לפי מספרי אנסטרם, עם סריקות של ההדפסות המקוריות" },
+        publisher: "University of the Pacific",
+      },
+      {
+        url: "https://archive.org/details/mechanicasivemot01eule",
+        label: { en: "Mechanica, volume 1 (St Petersburg, 1736), a scanned copy", he: "Mechanica, כרך 1 (סנקט פטרבורג, 1736), עותק סרוק" },
+        publisher: "Brandeis University Libraries, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/scientianavaliss00eule",
+        label: { en: "Scientia navalis (St Petersburg, 1749), a scanned copy with the plates", he: "Scientia navalis (סנקט פטרבורג, 1749), עותק סרוק עם הלוחות" },
+        publisher: "John Carter Brown Library, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/methodusinvenie00eulegoog",
+        label: { en: "Methodus inveniendi lineas curvas (Lausanne and Geneva, 1744), with the appendix on elastic curves, a scanned copy", he: "Methodus inveniendi lineas curvas (לוזאן וז׳נבה, 1744), עם הנספח על עקומות אלסטיות, עותק סרוק" },
+        publisher: "Ghent University Library, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/theoriamotuscor00eulegoog",
+        label: { en: "Theoria motus corporum solidorum seu rigidorum (1765), a scanned copy", he: "Theoria motus corporum solidorum seu rigidorum ‏(1765), עותק סרוק" },
+        publisher: "Ghent University Library, via Internet Archive",
+      },
+      {
+        url: "https://scholarlycommons.pacific.edu/euler-works/177/",
+        label: { en: "Discovery of a new principle of mechanics (1752): the original and an English translation", he: "״גילוי של עיקרון חדש במכניקה״ (1752): המקור ותרגום לאנגלית" },
+        publisher: "Euler Archive, University of the Pacific",
+      },
+    ],
+    terms: ["euler-lagrange-equations", "principle-of-least-action", "euler-angles", "principal-axes", "moment-of-inertia", "bernoullis-principle", "precession-of-equinoxes", "nutation", "wave-equation"],
   },
 
   "james-prescott-joule": {
-    figures: [],
+    figures: [
+      figure("james-prescott-joule/tangent-galvanometer.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "Joule's tangent galvanometer, about 1842", he: "הגלוונומטר הטנגנטי של ג׳ול, בסביבות 1842" },
+        caption: {
+          en: "A tangent galvanometer that belonged to Joule, made by the Manchester instrument maker J. B. Dancer and now in the Hunterian Museum, University of Glasgow. A current in the brass ring turns the compass needle under the glass; the tangent of the angle measures the current. To find how the heat in a wire depends on the current, Joule first had to measure the current.",
+          he: "גלוונומטר טנגנטי שהיה שייך לג׳ול, מעשה ידיו של יצרן המכשירים ג׳. ב. דנסר ממנצ׳סטר, וכיום במוזיאון האנטריאן של אוניברסיטת גלזגו. זרם בטבעת הפליז מסיט את מחט המצפן שמתחת לזכוכית, והטנגנס של זווית ההסטה מודד את הזרם. כדי לגלות איך החום בתיל תלוי בזרם, ג׳ול היה צריך קודם כול למדוד את הזרם.",
+        },
+        alt: {
+          en: "A round wooden instrument on brass feet, with a brass ring standing upright over a glass-covered compass and a white maker's label reading J. B. Dancer, Optician, Manchester.",
+          he: "מכשיר עגול מעץ על רגלי פליז, ועליו טבעת פליז זקופה מעל מצפן מכוסה זכוכית ותווית לבנה של היצרן: J. B. Dancer, Optician, Manchester.",
+        },
+        term: "resistance",
+      }),
+      figure("james-prescott-joule/paddle-wheel.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The paddle wheel and its vessel", he: "גלגל הכפות והכלי שלו" },
+        caption: {
+          en: "Joule's paddle-wheel apparatus in the Science Museum, London. The brass paddles turn between fixed vanes inside the copper vessel, so the water is churned rather than swept round; string wound on the wooden drum at the top is pulled by the falling weights, and the handle winds it back. The museum's record says the temperature rise was in direct proportion to the work done by the weights.",
+          he: "מתקן גלגל הכפות של ג׳ול במוזיאון המדע בלונדון. כפות הפליז מסתובבות בין להבים קבועים בתוך כלי הנחושת, כך שהמים מעורבלים במקום להסתחרר; את החוט הכרוך על תוף העץ שלמעלה מושכות המשקולות הנופלות, ובידית מלפפים אותו בחזרה. לפי רשומת המוזיאון, עליית הטמפרטורה הייתה מתכונתית ישירות לעבודה שעשו המשקולות.",
+        },
+        alt: {
+          en: "A museum display: a brass paddle wheel of many flat vanes on a vertical shaft, topped by a wooden drum wound with string and a small crank handle, standing beside an open copper cylinder.",
+          he: "תצוגה במוזיאון: גלגל כפות מפליז עם להבים שטוחים רבים על ציר אנכי, ובראשו תוף עץ שכרוך עליו חוט וידית ארכובה קטנה, לצד גליל נחושת פתוח.",
+        },
+        term: "mechanical-equivalent-of-heat",
+      }),
+      figure("james-prescott-joule/paddle-wheel-diagram.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "How the experiment works", he: "איך הניסוי פועל" },
+        caption: {
+          en: "An engraving of 1869 in Harper's New Monthly Magazine. The weight on the right falls a measured height along the scale; its string, over a pulley, turns the spindle and the paddles inside the water-filled vessel, and the thermometer at the left reads the warming. Turning the handle winds the string up again for the next fall.",
+          he: "תחריט מ־1869 בירחון Harper's New Monthly Magazine. המשקולת מימין יורדת גובה מדוד לאורך הסרגל; החוט שלה, העובר על גלגלת, מסובב את הציר ואת הכפות בתוך הכלי המלא מים, והמדחום משמאל מראה את ההתחממות. סיבוב הידית מלפף את החוט מחדש לקראת הנפילה הבאה.",
+        },
+        alt: {
+          en: "A line engraving: a vessel cut away to show two paddles on a spindle and a thermometer, a crank on a frame above, and a string running right over a pulley to a hanging weight beside a vertical scale.",
+          he: "תחריט קווי: כלי בחתך שבו נראים שתי כפות על ציר ומדחום, ארכובה על מסגרת מעליו, וחוט הנמשך ימינה מעל גלגלת אל משקולת תלויה לצד סרגל אנכי.",
+        },
+        term: "calorimetry",
+      }),
+    ],
     formulas: [
       {
         tex: "m\\,g\\,h = m_{\\text{w}}\\,c\\,\\Delta T",
         text: {
-          en: "The paddle-wheel experiment in one line: the energy lost by the falling weight (left) equals the heat gained by the water (right).",
-          he: "ניסוי גלגל הכפות בשורה אחת: האנרגיה שמאבדת המשקולת הנופלת (שמאל) שווה לחום שהמים מקבלים (ימין).",
+          en: "The paddle-wheel experiment in one line: the energy given up by the falling weights (left) equals the heat taken up by the water (right). Joule fought the losses that spoil the balance: the heat soaked up by the vessel and paddles, the speed the weights still had at the floor, and the stretch of the string.",
+          he: "ניסוי גלגל הכפות בשורה אחת: האנרגיה שהמשקולות הנופלות מוסרות (משמאל) שווה לחום שהמים קולטים (מימין). ג׳ול נאבק בהפסדים שמקלקלים את המאזן: החום שהכלי והכפות סופגים, המהירות שעוד נותרה למשקולות כשהגיעו לרצפה, והמתיחה של החוט.",
         },
         topic: { branchSlug: "thermodynamics", topicSlug: "internal-energy-and-the-first-law" },
       },
       {
-        tex: "P = I^{2} R",
+        tex: "W = J\\,Q,\\qquad J \\approx 4.19\\ \\text{J/cal}",
         text: {
-          en: "Joule's law: the heat in a wire grows with the square of the current. It is how a toaster works, and why power lines use high voltage.",
-          he: "חוק ג׳ול: החום שנוצר בחוט גדל עם ריבוע הזרם. כך פועל מצנם, ולכן קווי חשמל פועלים במתח גבוה.",
+          en: "Work and heat are the same quantity in different units, and J, the mechanical equivalent of heat, is the exchange rate. Joule gave it as 772 foot-pounds for the heat that warms a pound of water by one degree Fahrenheit, about 4.16 joules per calorie; today the calorie is defined as exactly 4.1868 joules.",
+          he: "עבודה וחום הם אותו גודל ביחידות שונות, ו־J, השקול המכני של החום, הוא שער ההמרה ביניהן. ג׳ול קבע אותו על 772 רגל־ליברות לחום שמחמם ליברה של מים במעלת פרנהייט אחת, כ־4.16 ג׳ול לקלוריה; כיום הקלוריה מוגדרת כ־4.1868 ג׳ול בדיוק.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-and-the-caloric-theory" },
+      },
+      {
+        tex: "Q = I^{2} R\\, t",
+        text: {
+          en: "Joule's law of 1840–41: the heat a current produces in a conductor in a time t is proportional to its resistance and to the square of the current. Double the current and the heat is four times as great; it is why power is sent at high voltage and low current.",
+          he: "החוק של ג׳ול מ־1840–1841: החום שזרם מפיק במוליך בזמן t מתכונתי להתנגדות המוליך ולריבוע הזרם. זרם כפול נותן חום גדול פי ארבעה, ולכן מעבירים חשמל במתח גבוה ובזרם נמוך.",
         },
         topic: { branchSlug: "electromagnetism", topicSlug: "dc-circuits-and-kirchhoff" },
+      },
+      {
+        tex: "\\mu_{\\text{JT}} = \\left(\\frac{\\partial T}{\\partial p}\\right)_{H}",
+        text: {
+          en: "The Joule–Thomson coefficient: how much the temperature of a gas changes per unit drop in pressure as it seeps slowly through a porous plug, with no heat let in or out. For an ideal gas it would be zero. Measuring the small cooling of real gases took Joule's skill with thermometers: in the 1850 paper he could read a two-hundredth of a degree Fahrenheit.",
+          he: "מקדם ג׳ול־תומסון: בכמה משתנה הטמפרטורה של גז לכל ירידה של יחידת לחץ, כשהוא מחלחל לאט דרך פקק נקבובי בלי שחום נכנס או יוצא. בגז אידיאלי הוא היה אפס. מדידת ההתקררות הקטנה של גזים אמיתיים דרשה את מיומנותו של ג׳ול במדחומים: במאמר של 1850 יכול היה להבחין במאתית מעלת פרנהייט.",
+        },
       },
     ],
     table: {
       title: { en: "Closing in on one number", he: "מתקרבים למספר אחד" },
       intro: {
-        en: "Joule measured how much work makes a given amount of heat, again and again, by different methods. He worked in foot-pounds per British thermal unit; the last column is the same value in today's units.",
-        he: "ג׳ול מדד שוב ושוב, בשיטות שונות, כמה עבודה יוצרת כמות נתונה של חום. הוא עבד ביחידות של רגל-ליברה ליחידת חום בריטית; בעמודה האחרונה אותו ערך ביחידות של היום.",
+        en: "Joule's values for the work that makes the heat to warm a pound of water by one degree Fahrenheit, in foot-pounds, as printed in his papers. The last column converts them to joules per calorie as if his unit of heat were today's British thermal unit (1 ft·lbf = 1.355818 J, 1 Btu = 1055.056 J, 1 cal = 4.1868 J). The last row is the modern value.",
+        he: "הערכים של ג׳ול לעבודה שיוצרת את החום המחמם ליברה של מים במעלת פרנהייט אחת, ברגל־ליברות, כפי שנדפסו במאמריו. העמודה האחרונה ממירה אותם לג׳ול לקלוריה, כאילו יחידת החום שלו היא יחידת החום הבריטית של היום (רגל־ליברה = 1.355818 ג׳ול, Btu = ‏1055.056 ג׳ול, קלוריה = 4.1868 ג׳ול). השורה האחרונה היא הערך המודרני.",
       },
       header: [
         { en: "Year", he: "שנה" },
         { en: "Method", he: "שיטה" },
-        { en: "ft·lbf per Btu", he: "ft·lbf / Btu" },
-        { en: "Joules per calorie", he: "ג׳ול לקלוריה" },
+        { en: "ft·lbf", he: "רגל־ליברות" },
+        { en: "J/cal", he: "ג׳ול לקלוריה" },
       ],
       rows: [
-        ["1843", { en: "Electric current from a generator", he: "זרם חשמלי ממחולל" }, "838", "4.51"],
+        ["1843", { en: "Coil turned in a magnetic field, in water (Cork)", he: "סליל המסתובב בשדה מגנטי, בתוך מים (קורק)" }, "838", "4.51"],
         ["1845", { en: "Compressing air", he: "דחיסת אוויר" }, "798", "4.29"],
-        ["1847", { en: "Paddle wheel", he: "גלגל כפות" }, "782", "4.21"],
-        ["1850", { en: "Paddle wheel, refined", he: "גלגל כפות משופר" }, "772", "4.15"],
-        [{ en: "Today", he: "היום" }, { en: "Accepted value", he: "הערך המקובל" }, "778", "4.19"],
+        ["1845", { en: "First paddle wheel (Cambridge)", he: "גלגל הכפות הראשון (קיימברידג׳)" }, "890", "4.79"],
+        ["1847", { en: "Paddle wheel in water and sperm oil (Oxford)", he: "גלגל כפות במים ובשמן לווייתנים (אוקספורד)" }, "781.8", "4.21"],
+        ["1850", { en: "Friction of water, Philosophical Transactions", he: "חיכוך מים, Philosophical Transactions" }, "772.692", "4.157"],
+        ["1878", { en: "Paddle wheel, repeated 1875–78", he: "גלגל כפות, נמדד מחדש ב־1875–1878" }, "772.55", "4.157"],
+        [{ en: "Modern", he: "היום" }, { en: "1 cal = 4.1868 J by definition", he: "קלוריה = 4.1868 ג׳ול לפי הגדרה" }, "778.17", "4.1868"],
       ],
     },
-    links: [],
-    terms: ["mechanical-equivalent-of-heat", "joule", "conservation-of-energy", "first-law-of-thermodynamics", "free-expansion", "calorie"],
+    links: [
+      {
+        url: "https://collection.sciencemuseumgroup.org.uk/objects/co2526/mechanical-equivalent-of-heat-apparatus",
+        label: { en: "Joule's mechanical equivalent of heat apparatus (object 1876-492)", he: "המתקן של ג׳ול לשקול המכני של החום (פריט 1876-492)" },
+        publisher: "Science Museum Group",
+      },
+      {
+        url: "https://www.scienceandindustrymuseum.org.uk/objects-and-stories/james-joule",
+        label: { en: "James Joule: Manchester's brewer-scientist and the objects he left", he: "ג׳יימס ג׳ול: מבשל השיכר והמדען ממנצ׳סטר, והחפצים שהשאיר" },
+        publisher: "Science and Industry Museum, Manchester",
+      },
+      {
+        url: "https://doi.org/10.1098/rstl.1850.0004",
+        label: { en: "On the Mechanical Equivalent of Heat, Philosophical Transactions (1850)", he: "״על השקול המכני של החום״, Philosophical Transactions ‏(1850)" },
+        publisher: "Royal Society",
+      },
+      {
+        url: "https://doi.org/10.1080/14786444308644730",
+        label: { en: "On the Calorific Effects of Magneto-Electricity, and on the Mechanical Value of Heat, Philosophical Magazine (1843)", he: "״על השפעות החום של מגנטו־חשמל ועל הערך המכני של החום״, Philosophical Magazine ‏(1843)" },
+        publisher: "Taylor & Francis",
+      },
+      {
+        url: "https://doi.org/10.1098/rstl.1853.0014",
+        label: { en: "Joule and Thomson, On the Thermal Effects of Fluids in Motion, Philosophical Transactions (1853)", he: "ג׳ול ותומסון, ״על ההשפעות התרמיות של זורמים בתנועה״, Philosophical Transactions ‏(1853)" },
+        publisher: "Royal Society",
+      },
+      {
+        url: "https://archive.org/details/scientificpapers01joul",
+        label: { en: "The Scientific Papers of James Prescott Joule, vol. 1 (Physical Society of London, 1884), full scan", he: "״הכתבים המדעיים של ג׳יימס פרסקוט ג׳ול״, כרך 1 (החברה הפיזיקלית של לונדון, 1884), סריקה מלאה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://pictures.royalsociety.org/image-rs-2100",
+        label: { en: "Photograph of Joule by Lucy Roscoe, about 1876", he: "תצלום של ג׳ול מאת לוסי רוסקו, בסביבות 1876" },
+        publisher: "Royal Society Picture Library",
+      },
+    ],
+    terms: [
+      "mechanical-equivalent-of-heat",
+      "joule",
+      "first-law-of-thermodynamics",
+      "conservation-of-energy",
+      "caloric-theory",
+      "calorimetry",
+      "resistance",
+      "free-expansion",
+      "calorie",
+    ],
   },
 
   "james-watt": {
-    figures: [],
+    figures: [
+      figure("james-watt/patent-1769.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The separate condenser in patent no. 913, 1769", he: "המעבה הנפרד בפטנט מס' 913, 1769" },
+        caption: {
+          en: "The second page of Watt's specification, in the printed edition of 1855. His principles are numbered: first, the cylinder, which he calls the steam vessel, must be kept as hot as the steam that enters it; second, the steam is to be condensed in separate vessels, which he calls condensers, kept at least as cold as the air around them; third, air that does not condense is pumped out; fourth, the expansive force of steam can be used to press on the piston.",
+          he: "העמוד השני של המפרט של ואט, במהדורה המודפסת מ־1855. העקרונות שלו ממוספרים: ראשית, את הצילינדר, שהוא מכנה \"כלי הקיטור\", יש לשמור חם כמו הקיטור הנכנס אליו; שנית, את הקיטור יש לעבות בכלים נפרדים, שהוא מכנה \"מעבים\", שיישמרו קרים לפחות כמו האוויר שסביבם; שלישית, אוויר שאינו מתעבה נשאב החוצה; רביעית, אפשר לנצל את כוח ההתפשטות של הקיטור כדי ללחוץ על הבוכנה.",
+        },
+        alt: {
+          en: "A printed page headed \"A.D. 1769.—No 913\" and \"Watt's Method of Lessening the Consumption of Steam & Fuel in Fire Engines\", with numbered lines of text.",
+          he: "עמוד מודפס שבראשו \"A.D. 1769.—No 913\" ו־\"Watt's Method of Lessening the Consumption of Steam & Fuel in Fire Engines\", ובו שורות טקסט ממוספרות.",
+        },
+        term: "heat-engine",
+      }),
+      figure("james-watt/old-bess.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Old Bess, 1777", he: "אולד בס, 1777" },
+        caption: {
+          en: "The remains of Old Bess in the Science Museum, London: the timber beam on its pillar, with chains at each end, and the cylinder at the left. Boulton and Watt set it up at Soho in 1777 to pump water from the mill's tail race back to the head race. It embodied the separate condenser.",
+          he: "שרידי אולד בס במוזיאון המדע בלונדון: קורת העץ על העמוד שלה, עם שרשראות בשני קצותיה, והצילינדר משמאל. בולטון וואט הקימו אותו בסוהו ב־1777 כדי להחזיר מים מתעלת המוצא של הטחנה אל תעלת ההזנה. הוא שילב את המעבה הנפרד.",
+        },
+        alt: {
+          en: "A large dark wooden beam balanced on a thick wooden pillar in a museum hall, with arched chain segments at both ends, a black iron cylinder on the left and display panels below.",
+          he: "קורת עץ כהה וגדולה המאוזנת על עמוד עץ עבה באולם מוזיאון, עם קטעי שרשרת מקושתים בשני הקצוות, צילינדר ברזל שחור משמאל ולוחות הסבר למטה.",
+        },
+      }),
+      figure("james-watt/lap-engine.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "Sun and planet on the Lap engine, 1788", he: "\"שמש וכוכב לכת\" במנוע הליטוש, 1788" },
+        caption: {
+          en: "The Lap engine in the Science Museum, London. The connecting rod from the beam carries a small gear wheel, the planet, which travels round a gear fixed to the flywheel shaft, the sun, and so turns it; Watt used this in place of the crank that James Pickard had patented. The engine drove 43 metal-polishing machines at Soho for about seventy years and was the first fitted with a centrifugal governor.",
+          he: "מנוע הליטוש במוזיאון המדע בלונדון. מוט הטלטלה היורד מהקורה נושא גלגל שיניים קטן, \"כוכב הלכת\", הנע סביב גלגל שיניים הקבוע על ציר גלגל התנופה, \"השמש\", ומסובב אותו; ואט השתמש בו במקום הארכובה שעליה רשם ג'יימס פיקארד פטנט. המנוע הפעיל 43 מכונות ליטוש מתכת בסוהו במשך כשבעים שנה, והיה הראשון שצויד בווסת צנטריפוגלי.",
+        },
+        alt: {
+          en: "Close view of an old engine: a reddish wooden beam leaning across the frame, a dark iron rod coming down to two meshing gear wheels, and part of a large toothed wheel behind.",
+          he: "מבט מקרוב על מנוע ישן: קורת עץ אדמדמה נטויה לרוחב המסגרת, מוט ברזל כהה היורד אל שני גלגלי שיניים משולבים, וחלק מגלגל גדול ומשונן מאחור.",
+        },
+      }),
+      figure("james-watt/workshop.avif", {
+        beside: "biography",
+        at: 7,
+        title: { en: "Watt's workshop from Heathfield", he: "הסדנה של ואט מהית'פילד" },
+        caption: {
+          en: "The room Watt fitted out on the second floor of Heathfield, his house at Handsworth, as shown in the Science Museum, London. In the foreground is one of the sculpture-copying machines he worked on in retirement; the shelves hold jars of chemicals, plaster casts and moulds. The room was locked after his death, moved to the museum in 1924 with more than 8,400 objects, and redisplayed in 2011.",
+          he: "החדר שוואט התקין בקומה השנייה של הית'פילד, ביתו בהנדסוורת', כפי שהוא מוצג במוזיאון המדע בלונדון. בחזית אחת ממכונות העתקת הפסלים שבהן עסק בשנות פרישתו; על המדפים צנצנות של חומרים כימיים, יציקות גבס ותבניות. החדר ננעל אחרי מותו, הועבר למוזיאון ב־1924 עם יותר מ־8,400 פריטים, והוצג מחדש ב־2011.",
+        },
+        alt: {
+          en: "A cluttered attic workshop: a long iron machine with a rod and pointers on a wooden bench in front, shelves of white ceramic jars behind, a vice and a window on the left, and plaster busts and lumps of plaster on the right.",
+          he: "סדנת עליית גג עמוסה: מכונת ברזל ארוכה עם מוט ומחוגים על שולחן עץ בחזית, מדפים של צנצנות קרמיקה לבנות מאחור, מלחציים וחלון משמאל, ופסלוני גבס וגושי גבס מימין.",
+        },
+      }),
+    ],
     formulas: [
       {
         tex: "P = \\frac{W}{t}",
         text: {
-          en: "Power is work divided by time. Watt's horsepower, 33,000 foot-pounds a minute, comes to about 746 of the watts later named after him.",
-          he: "הספק הוא עבודה חלקי זמן. כוח הסוס של ואט, 33,000 רגל-ליברה בדקה, שווה לכ-746 מיחידות הוואט שנקראו מאוחר יותר על שמו.",
+          en: "Power is work divided by time. Boulton and Watt rated their engines in horsepower: 33,000 foot-pounds a minute, that is 550 foot-pounds a second, or about 746 of the watts that were later named after him.",
+          he: "הספק הוא עבודה חלקי זמן. בולטון וואט דירגו את המנועים שלהם בכוח סוס: 33,000 רגל־ליברה בדקה, כלומר 550 רגל־ליברה בשנייה, או כ־746 מיחידות הוואט שנקראו מאוחר יותר על שמו.",
         },
         topic: { branchSlug: "classical-mechanics", topicSlug: "energy-and-work" },
       },
       {
-        tex: "\\eta_{\\max} = 1 - \\frac{T_{\\text{cold}}}{T_{\\text{hot}}}",
+        tex: "Q = m\\,L",
         text: {
-          en: "The best any heat engine can do, found by Sadi Carnot in 1824, five years after Watt died. It explains why a cylinder that stays hot and a condenser that stays cold is the right design.",
-          he: "הנצילות המרבית של כל מנוע חום, שמצא סאדי קרנו ב-1824, חמש שנים אחרי מותו של ואט. היא מסבירה למה צילינדר שנשאר חם ומעבה שנשאר קר הם התכנון הנכון.",
+          en: "Steam that condenses gives up its latent heat L without getting colder; Black explained Watt's kettle experiments this way. Today's value for water at 100 °C is about 2.26 MJ per kilogram, roughly six times the 0.36 MJ it takes to warm a kilogram of water from 15 °C to the boil. Cooling the cylinder at every stroke threw that heat away, which is why Watt condensed the steam elsewhere.",
+          he: "קיטור שמתעבה מוסר את החום הכמוס שלו, L, בלי להתקרר; כך הסביר בלק את ניסויי הקומקום של ואט. הערך של היום למים ב־100°C הוא כ־2.26 מגה־ג'אול לקילוגרם, בערך פי שישה מה־0.36 מגה־ג'אול הדרושים כדי לחמם קילוגרם מים מ־15°C עד רתיחה. קירור הצילינדר בכל מהלך השליך את החום הזה, ולכן ואט עיבה את הקיטור במקום אחר.",
         },
-        topic: { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+        topic: { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
+      },
+      {
+        tex: "W = p_1 V_1 \\left(1 + \\ln\\frac{V_2}{V_1}\\right)",
+        text: {
+          en: "Expansive working: steam at pressure p₁ fills volume V₁, the valve shuts and the steam expands to V₂, its pressure falling as 1/V. In his letter of 28 May 1769 Watt let steam in for a quarter of the stroke and found the work \"greater than one-half\" of a full cylinder, \"though only one-fourth steam was used\". The formula gives 0.60.",
+          he: "עבודת התפשטות: קיטור בלחץ p₁ ממלא נפח V₁, השסתום נסגר והקיטור מתפשט עד V₂, ולחצו יורד כמו 1/V. במכתבו מ־28 במאי 1769 הכניס ואט קיטור לרבע מהמהלך ומצא שהעבודה \"גדולה ממחצית\" העבודה של צילינדר מלא, \"אף שנוצל רק רבע מהקיטור\". הנוסחה נותנת 0.60.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
+      },
+      {
+        tex: "W = \\oint p\\,dV",
+        text: {
+          en: "The work of one stroke is the area enclosed by the curve of pressure against volume. This is what the Boulton and Watt indicator of 1796 drew: a pencil moved by the pressure in the cylinder, on paper moved by the piston. Watt's 1782 patent already had such a diagram, but worked out by calculation, not measured.",
+          he: "העבודה של מהלך אחד היא השטח שבתוך העקומה של הלחץ מול הנפח. זה מה שצייר האינדיקטור של בולטון וואט מ־1796: עיפרון שהלחץ בצילינדר מזיז, על נייר שהבוכנה מזיזה. כבר בפטנט של ואט מ־1782 הופיעה דיאגרמה כזאת, אבל מחושבת, לא מדודה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
       },
     ],
     table: {
-      title: { en: "How much of the coal does work?", he: "כמה מהפחם הופך לעבודה?" },
+      title: { en: "Watt's 1769 sum: letting steam expand", he: "החשבון של ואט מ־1769: לתת לקיטור להתפשט" },
       intro: {
-        en: "The share of the fuel's energy that comes out as useful work. The early figures are estimates from how much water the engines pumped.",
-        he: "החלק מהאנרגיה של הדלק שיוצא כעבודה מועילה. המספרים המוקדמים הם הערכות לפי כמות המים שהמנועים שאבו.",
+        en: "Steam is let in for part of the stroke and then expands with its pressure falling as 1/V, the ideal case of Boyle's law, from W = p₁V₁(1 + ln V₂/V₁). Work is given as a share of a stroke filled with steam all the way. Real engines lose some of the gain to cooling and leaks.",
+        he: "הקיטור נכנס לחלק מהמהלך ואחר כך מתפשט ולחצו יורד כמו 1/V, המקרה האידאלי של חוק בויל, לפי W = p₁V₁(1 + ln V₂/V₁). העבודה נתונה כחלק ממהלך שמלא קיטור לכל אורכו. במנועים אמיתיים חלק מהרווח אובד לקירור ולדליפות.",
       },
       header: [
-        { en: "Engine", he: "מנוע" },
-        { en: "From about", he: "בערך משנת" },
-        { en: "Efficiency", he: "נצילות" },
+        { en: "Steam let in for", he: "קיטור נכנס ל־" },
+        { en: "Steam used", he: "קיטור שנוצל" },
+        { en: "Work", he: "עבודה" },
+        { en: "Work per unit of steam", he: "עבודה ליחידת קיטור" },
       ],
       rows: [
-        [{ en: "Newcomen", he: "ניוקומן" }, "1712", { en: "about 0.5%", he: "כ-0.5%" }],
-        [{ en: "Newcomen, improved by Smeaton", he: "ניוקומן, בשיפור של סמיטון" }, "1772", { en: "about 1%", he: "כ-1%" }],
-        [{ en: "Watt, separate condenser", he: "ואט, מעבה נפרד" }, "1776", { en: "about 3%", he: "כ-3%" }],
-        [{ en: "Modern steam power station", he: "תחנת כוח קיטורית מודרנית" }, "2000", { en: "about 45%", he: "כ-45%" }],
+        [{ en: "The whole stroke", he: "המהלך כולו" }, "1", "1.00", "1.00"],
+        [{ en: "Half the stroke", he: "חצי מהמהלך" }, "1/2", "0.85", "1.69"],
+        [{ en: "A quarter (Watt's example)", he: "רבע (הדוגמה של ואט)" }, "1/4", "0.60", "2.39"],
+        [{ en: "An eighth", he: "שמינית" }, "1/8", "0.38", "3.08"],
       ],
     },
-    links: [],
-    terms: ["power", "heat-engine", "efficiency"],
+    links: [
+      {
+        url: "https://collection.sciencemuseumgroup.org.uk/objects/co50947/remains-of-a-cornish-pumping-engine-old-bess-built-by-james-watt-1777-engines",
+        label: { en: "Old Bess, the Soho pumping engine of 1777", he: "אולד בס, מנוע השאיבה של סוהו מ־1777" },
+        publisher: "Science Museum Group",
+      },
+      {
+        url: "https://collection.sciencemuseumgroup.org.uk/objects/co50948/rotative-steam-engine-by-boulton-and-watt-1788",
+        label: { en: "The Lap engine, Boulton and Watt's rotative engine of 1788", he: "מנוע הליטוש, המנוע הסיבובי של בולטון וואט מ־1788" },
+        publisher: "Science Museum Group",
+      },
+      {
+        url: "https://collection.sciencemuseumgroup.org.uk/objects/co51439/watts-steam-engine-indicator",
+        label: { en: "Watt's steam engine indicator", he: "האינדיקטור של ואט למנוע קיטור" },
+        publisher: "Science Museum Group",
+      },
+      {
+        url: "https://journal.sciencemuseum.ac.uk/article/watts-workshop/",
+        label: { en: "Watt's workshop: craft and philosophy in the Science Museum (Ben Russell, 2014)", he: "הסדנה של ואט: מלאכה ופילוסופיה במוזיאון המדע (בן ראסל, 2014)" },
+        publisher: "Science Museum Group Journal",
+      },
+      {
+        url: "https://commons.wikimedia.org/wiki/File:James_Watt_Patent_1769_No_913.pdf",
+        label: { en: "Patent no. 913 (1769), the specification, full text", he: "פטנט מס' 913 (1769), המפרט בטקסט מלא" },
+        publisher: "Wikimedia Commons",
+      },
+      {
+        url: "https://www.gla.ac.uk/events/jameswatt/jwanduofg",
+        label: { en: "James Watt and the University of Glasgow", he: "ג'יימס ואט ואוניברסיטת גלזגו" },
+        publisher: "University of Glasgow",
+      },
+      {
+        url: "https://www.gutenberg.org/ebooks/52069",
+        label: { en: "Samuel Smiles, Lives of Boulton and Watt (1865), with Watt's letters", he: "סמואל סמיילס, Lives of Boulton and Watt ‏(1865), עם מכתביו של ואט" },
+        publisher: "Project Gutenberg",
+      },
+    ],
+    terms: ["heat-engine", "latent-heat-of-vaporisation", "power", "pv-diagram", "work-thermodynamic", "latent-heat", "efficiency"],
   },
 
   "leon-foucault": {
-    figures: [],
+    figures: [
+      figure("leon-foucault/pendulum-note-1851.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The pendulum note, 3 February 1851", he: "הדיווח על המטוטלת, 3 בפברואר 1851" },
+        caption: {
+          en: "The first page of Foucault's note in the Comptes rendus of the Academy of Sciences, volume 32, page 135. He writes that the plane of swing moves \"from east to west\" and gives \"a sensible sign of the diurnal motion of the globe\", then imagines a pendulum hung at the pole, where the floor would turn once round beneath it in a day. The commissioners named to examine it were Arago, Pouillet and Binet.",
+          he: "העמוד הראשון של הדיווח של פוקו ב־Comptes rendus של האקדמיה למדעים, כרך 32, עמוד 135. הוא כותב שמישור התנודה זז \"ממזרח למערב\" ונותן \"סימן מוחשי לתנועה היומית של כדור הארץ\", ואז מדמיין מטוטלת התלויה בקוטב, שבו הרצפה הייתה מסתובבת מתחתיה סיבוב שלם ביממה. הוועדה שמונתה לבחון את הדיווח הייתה אראגו, פויה ובינה.",
+        },
+        alt: {
+          en: "A printed page in French with the page number 135 at the top, a heading in italics about the rotation of the Earth shown by a pendulum, signed L. Foucault, followed by dense text.",
+          he: "עמוד מודפס בצרפתית ובראשו מספר העמוד 135, כותרת באותיות נטויות על סיבוב כדור הארץ שמודגם במטוטלת, בחתימת L. Foucault, ומתחתיה טקסט צפוף.",
+        },
+      }),
+      figure("leon-foucault/gyroscope.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Foucault's gyroscope", he: "הג'ירוסקופ של פוקו" },
+        caption: {
+          en: "The gyroscope built for Foucault by Gustave Froment, now in the Musée des Arts et Métiers in Paris (inv. 07688). The bronze rotor sits in two rings on knife edges. It was set spinning at 150 to 200 turns a second by a separate crank and gearing, then placed in its stand, and for about ten minutes a microscope could follow its axis keeping its direction in space while the Earth turned beneath it.",
+          he: "הג'ירוסקופ שבנה גוסטב פרומן עבור פוקו, היום במוזיאון לאומנויות ולמקצועות בפריז (מספר 07688). הרוטור מברונזה יושב בתוך שתי טבעות על להבי סכין. מסובבים אותו ל־150 עד 200 סיבובים בשנייה בעזרת ארכובה ותמסורת נפרדות, מניחים אותו במעמד, ובמשך כעשר דקות אפשר לעקוב במיקרוסקופ אחר הציר ששומר על כיוונו בחלל בזמן שכדור הארץ מסתובב מתחתיו.",
+        },
+        alt: {
+          en: "A brass instrument on a three-footed base: a curved arm holds a ring hanging from a thin thread, and inside two crossed rings a heavy wheel spins on a steel axle.",
+          he: "מכשיר פליז על בסיס בעל שלוש רגליים: זרוע מעוקלת מחזיקה טבעת התלויה על חוט דק, ובתוך שתי טבעות מוצלבות גלגל כבד על ציר פלדה.",
+        },
+        term: "gyroscope",
+      }),
+      figure("leon-foucault/rotating-mirror.avif", {
+        beside: "formulas",
+        at: 2,
+        title: { en: "The rotating-mirror method", he: "שיטת המראה המסתובבת" },
+        caption: {
+          en: "Foucault's arrangement as Michelson drew it in 1880. Light from the slit S passes the lens L, bounces off the turning mirror R to the fixed concave mirror M and comes back the same way. If R stood still the image would return exactly onto S; because R has turned a little while the light was away, the image comes back shifted. The coloured lines, added later, show two positions of R. The concave mirror, centred on R, was Foucault's addition: it keeps the returning image steady enough to measure.",
+          he: "המערך של פוקו כפי שצייר אותו מייקלסון ב־1880. האור מהסדק S עובר בעדשה L, מוחזר מהמראה המסתובבת R אל המראה הקעורה הקבועה M וחוזר באותה דרך. אילו R עמדה במקומה, הדמות הייתה חוזרת בדיוק אל S; מאחר ש־R הספיקה להסתובב מעט בזמן שהאור היה בדרך, הדמות חוזרת מוזזת. הקווים הצבעוניים, שנוספו מאוחר יותר, מראים שני מצבים של R. המראה הקעורה, שמרכזה ב־R, הייתה התוספת של פוקו: היא שומרת על הדמות החוזרת יציבה מספיק כדי למדוד אותה.",
+        },
+        alt: {
+          en: "Two line drawings, one above the other: rays run from a slit through a lens to a small tilted mirror on the left and on to a tall curved mirror on the right; in the lower drawing extra red and green rays show the small mirror at two angles.",
+          he: "שני שרטוטי קווים זה מעל זה: קרניים יוצאות מסדק דרך עדשה אל מראה קטנה ומוטה משמאל וממשיכות אל מראה גבוהה ומעוקלת מימין; בשרטוט התחתון קרניים אדומות וירוקות מראות את המראה הקטנה בשתי זוויות.",
+        },
+        term: "speed-of-light",
+      }),
+    ],
     formulas: [
       {
         tex: "\\omega = \\Omega\\,\\sin\\varphi",
         text: {
-          en: "How fast the pendulum's swing appears to turn. Ω is the Earth's rotation, 15 degrees an hour, and φ is your latitude.",
-          he: "באיזו מהירות נראה שמישור התנודה מסתובב. Ω הוא קצב הסיבוב של כדור הארץ, 15 מעלות בשעה, ו-φ הוא קו הרוחב שלכם.",
+          en: "How fast the pendulum's swing appears to turn. Ω is the Earth's rotation, one turn in a sidereal day of 23 h 56 min, or 15.04 degrees an hour, and φ is your latitude. Foucault stated this sine law in his note of February 1851 without a proof and left it to the mathematicians; Jacques Binet proved it at the Academy two weeks later. In Paris it gives about 11.3 degrees an hour, a full turn in about 32 hours.",
+          he: "באיזו מהירות נראה שמישור התנודה מסתובב. Ω הוא קצב הסיבוב של כדור הארץ, סיבוב אחד ביממה כוכבית של 23 שעות ו־56 דקות, כלומר 15.04 מעלות בשעה, ו־φ הוא קו הרוחב. פוקו ניסח את חוק הסינוס הזה בדיווח שלו מפברואר 1851 בלי הוכחה והשאיר אותה למתמטיקאים; ז'אק בינה הוכיח אותו באקדמיה שבועיים אחר כך. בפריז יוצא בערך 11.3 מעלות בשעה, סיבוב שלם בתוך כ־32 שעות.",
         },
         topic: { branchSlug: "classical-mechanics", topicSlug: "non-inertial-frames" },
       },
       {
+        tex: "T = 2\\pi\\sqrt{\\frac{L}{g}}",
+        text: {
+          en: "Why he wanted a long wire. The time of one swing grows with the square root of the length L. His first pendulum, 2 metres long, swung back and forth in under 3 seconds; the 11-metre one at the Observatoire took about 6.7 seconds; the 67-metre wire in the Panthéon about 16 seconds. A longer, slower swing carries the bob farther each time and lets the turning add up visibly between returns: about 2.3 millimetres per swing in the Panthéon.",
+          he: "למה הוא רצה חוט ארוך. זמן התנודה גדל עם השורש של האורך L. המטוטלת הראשונה שלו, באורך 2 מטרים, השלימה תנודה הלוך ושוב בפחות מ־3 שניות; זו של 11 מטרים במצפה הכוכבים בכ־6.7 שניות; החוט של 67 מטרים בפנתאון בכ־16 שניות. תנודה ארוכה ואיטית יותר נושאת את המשקולת רחוק יותר בכל פעם ומאפשרת לסיבוב להצטבר לשיעור הנראה לעין בין חזרה לחזרה: כ־2.3 מילימטרים בכל תנודה בפנתאון.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "the-simple-pendulum" },
+      },
+      {
+        tex: "c = \\frac{4 D \\omega}{\\alpha}",
+        text: {
+          en: "The rotating mirror in one line. Light goes from the turning mirror to a fixed mirror a distance D away and back, which takes 2D/c. In that time the mirror, turning at angular speed ω, moves through 2Dω/c, and the returning beam is turned through twice that, α = 4Dω/c. Measure the small shift α of the image and you have c. In 1862 Foucault folded the light path to 20 metres with several mirrors and found 298,000 km/s, against the 308,000 km/s then accepted; the modern value is 299,792.458 km/s.",
+          he: "המראה המסתובבת בשורה אחת. האור הולך מהמראה המסתובבת אל מראה קבועה במרחק D וחוזר, וזה לוקח 2D/c. בזמן הזה המראה, שמסתובבת במהירות זוויתית ω, נעה בזווית 2Dω/c, והקרן החוזרת מוסטת בכפליים, α = 4Dω/c. מודדים את ההסטה הקטנה α של הדמות ומקבלים את c. ב־1862 קיפל פוקו את מסלול האור ל־20 מטרים בעזרת כמה מראות ומצא 298,000 ק״מ בשנייה, לעומת 308,000 ק״מ בשנייה שהיו מקובלים אז; הערך של היום הוא 299,792.458 ק״מ בשנייה.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "maxwell-and-the-speed-of-light" },
+      },
+      {
         tex: "n = \\frac{c}{v}",
         text: {
-          en: "The refractive index compares the speed of light in empty space with its speed in a material. For water n is 1.33, so light is slower there, as Foucault showed in 1850. Newton's particle theory needed it to be faster.",
-          he: "מקדם השבירה משווה בין מהירות האור בריק לבין מהירותו בחומר. עבור מים n הוא 1.33, כלומר האור איטי יותר במים, כפי שהראה פוקו ב-1850. תורת החלקיקים של ניוטון חייבה שהוא יהיה מהיר יותר.",
+          en: "The refractive index compares the speed of light in empty space with its speed in a material. For water n is 1.33, so light is slower there. The particle theory of light needed it to be faster, the wave theory slower. On 6 May 1850 Foucault sent light through a tube of water 3 metres long and past his rotating mirror and saw the slower speed; Arago told the Academy the result was decisive between the two theories.",
+          he: "מקדם השבירה משווה בין מהירות האור בריק לבין מהירותו בחומר. עבור מים n הוא 1.33, כלומר האור איטי יותר במים. תורת החלקיקים של האור חייבה שיהיה מהיר יותר, ותורת הגלים שיהיה איטי יותר. ב־6 במאי 1850 שלח פוקו אור דרך צינור מים באורך 3 מטרים ודרך המראה המסתובבת שלו, וראה את המהירות האיטית יותר; אראגו אמר באקדמיה שהתוצאה מכריעה בין שתי התורות.",
         },
         topic: { branchSlug: "electromagnetism", topicSlug: "index-of-refraction" },
       },
@@ -502,8 +1601,8 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
     table: {
       title: { en: "The same pendulum around the world", he: "אותה מטוטלת ברחבי העולם" },
       intro: {
-        en: "At the pole the floor turns under the pendulum once a day. At the equator it does not turn at all.",
-        he: "בקוטב הרצפה מסתובבת מתחת למטוטלת פעם ביממה. בקו המשווה היא אינה מסתובבת כלל.",
+        en: "From the sine law ω = Ω sin φ, with the Earth turning once in a sidereal day of 23 h 56 min. At the pole the floor turns under the pendulum once in that time. At the equator it does not turn at all.",
+        he: "לפי חוק הסינוס ω = Ω sin φ, כשכדור הארץ מסתובב פעם אחת ביממה כוכבית של 23 שעות ו־56 דקות. בקוטב הרצפה מסתובבת מתחת למטוטלת פעם אחת בזמן הזה. בקו המשווה היא אינה מסתובבת כלל.",
       },
       header: [
         { en: "Place", he: "מקום" },
@@ -515,11 +1614,1776 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
         [{ en: "North Pole", he: "הקוטב הצפוני" }, "90°", "15.0°", { en: "23.9 hours", he: "23.9 שעות" }],
         [{ en: "Paris", he: "פריז" }, "48.9°", "11.3°", { en: "31.8 hours", he: "31.8 שעות" }],
         [{ en: "Jerusalem", he: "ירושלים" }, "31.8°", "7.9°", { en: "45.5 hours", he: "45.5 שעות" }],
-        [{ en: "Singapore", he: "סינגפור" }, "1.4°", "0.4°", { en: "42 days", he: "42 ימים" }],
+        [{ en: "Singapore", he: "סינגפור" }, "1.35°", "0.35°", { en: "42 days", he: "42 ימים" }],
         [{ en: "Equator", he: "קו המשווה" }, "0°", "0°", { en: "never", he: "אף פעם" }],
       ],
     },
-    links: [],
-    terms: ["gyroscope", "coriolis-force", "speed-of-light", "eddy-current", "refractive-index", "inertial-navigation"],
+    links: [
+      {
+        url: "https://archive.org/details/comptes-rendus-hebdomadaires-academie-des-sciences_1851-02-03_32_5",
+        label: { en: "The pendulum note, Comptes rendus, 3 February 1851, pp. 135–138", he: "הדיווח על המטוטלת, Comptes rendus‏, 3 בפברואר 1851, עמ' 135–138" },
+        publisher: "Académie des sciences, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/comptes-rendus-hebdomadaires-academie-des-sciences_1850-05-06_30_18",
+        label: { en: "Light in air and in water, Comptes rendus, 6 May 1850", he: "האור באוויר ובמים, Comptes rendus‏, 6 במאי 1850" },
+        publisher: "Académie des sciences, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/comptes-rendus-hebdomadaires-academie-des-sciences_1852-09-27_35_13",
+        label: { en: "The gyroscope notes, Comptes rendus, 27 September 1852", he: "הדיווחים על הג'ירוסקופ, Comptes rendus‏, 27 בספטמבר 1852" },
+        publisher: "Académie des sciences, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/comptes-rendus-hebdomadaires-academie-des-sciences_1862-09-22_55_12",
+        label: { en: "The speed of light and the Sun's parallax, Comptes rendus, 22 September 1862", he: "מהירות האור והפרלקסה של השמש, Comptes rendus‏, 22 בספטמבר 1862" },
+        publisher: "Académie des sciences, via Internet Archive",
+      },
+      {
+        url: "https://artsandculture.google.com/asset/microscope-crank-winder-and-gyroscope/ewGOQPoIXcYc5Q",
+        label: { en: "Foucault's gyroscope, with its crank and microscope", he: "הג'ירוסקופ של פוקו, עם הארכובה והמיקרוסקופ" },
+        publisher: "Musée des Arts et Métiers, Paris, on Google Arts & Culture",
+      },
+      {
+        url: "https://artsandculture.google.com/asset/appareil-pour-la-mesure-de-la-vitesse-de-la-lumi%C3%A8re/MQFI5A2gIBmZLQ",
+        label: { en: "The apparatus for measuring the speed of light, 1862", he: "המכשיר למדידת מהירות האור, 1862" },
+        publisher: "Musée des Arts et Métiers, Paris, on Google Arts & Culture",
+      },
+      {
+        url: "https://www.paris-pantheon.fr/decouvrir/le-pendule-de-foucault",
+        label: { en: "The Foucault pendulum in the Panthéon", he: "מטוטלת פוקו בפנתאון" },
+        publisher: "Centre des monuments nationaux",
+      },
+      {
+        url: "https://www.observatoiredeparis.psl.eu/IMG/article_PDF/L-on-Foucault-l-Observatoire_a350.pdf",
+        label: { en: "Léon Foucault at the Observatoire", he: "לאון פוקו במצפה הכוכבים של פריז" },
+        publisher: "Observatoire de Paris",
+      },
+      {
+        url: "https://doi.org/10.1016/j.crhy.2017.11.003",
+        label: { en: "Foucault and the rotation of the Earth (Joël Sommeria, 2017)", he: "פוקו וסיבוב כדור הארץ (ז'ואל סומריה, 2017)" },
+        publisher: "Comptes Rendus Physique",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Foucault/",
+        label: { en: "Léon Foucault, a biography", he: "לאון פוקו, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["gyroscope", "coriolis-force", "speed-of-light", "eddy-current", "refractive-index", "telescope", "inertial-frame", "angular-momentum", "inertial-navigation"],
+  },
+
+  "hermann-minkowski": {
+    figures: [
+      figure("hermann-minkowski/raum-und-zeit-opening.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The opening of Raum und Zeit, 1908", he: "פתיחת ההרצאה ״מרחב וזמן״, 1908" },
+        caption: {
+          en: "The first page of the Cologne lecture of 21 September 1908, as Teubner printed it in 1909. The opening paragraph ends: 'Henceforth space by itself and time by itself are doomed to fade away into mere shadows, and only a kind of union of the two will preserve an independent reality.' Minkowski died before the booklet appeared.",
+          he: "העמוד הראשון של ההרצאה בקלן מ־21 בספטמבר 1908, כפי שהדפיסה אותה הוצאת טויבנר ב־1909. הפסקה הפותחת מסתיימת במילים: ״מעתה נגזר על המרחב לעצמו ועל הזמן לעצמו לשקוע לגמרי ולהיות צללים בלבד, ורק מעין איחוד של השניים ישמור על קיום עצמאי.״ מינקובסקי מת לפני שהחוברת יצאה לאור.",
+        },
+        alt: {
+          en: "A printed German page beginning 'M. H.! Die Anschauungen über Raum und Zeit', followed by a section headed with the Roman numeral I.",
+          he: "עמוד מודפס בגרמנית שנפתח במילים ״M. H.! Die Anschauungen über Raum und Zeit״, ואחריו פרק שבראשו הספרה הרומית I.",
+        },
+        term: "spacetime",
+      }),
+      figure("hermann-minkowski/raum-und-zeit-fig1.avif", {
+        beside: "formulas",
+        at: 3,
+        title: { en: "Fig. 1 of Raum und Zeit", he: "איור 1 בהרצאה ״מרחב וזמן״" },
+        caption: {
+          en: "On the left, the hyperbola c²t² − x² = 1 with its asymptotes, the light rays. A second observer's time axis t′ runs along OA′ and space axis x′ along OC′, tilted towards the asymptote. On the right, the world strips of two bodies, one at rest and one moving. Cut along the moving body's own space axis, its strip has width Q′Q′; cut along the first observer's axis x, it has the smaller width QQ. 'This', Minkowski wrote, 'is the meaning of Lorentz's hypothesis of the contraction of electrons in motion.'",
+          he: "משמאל, ההיפרבולה c²t² − x² = 1 והאסימפטוטות שלה, קרני האור. ציר הזמן t′ של צופה שני עובר לאורך OA′ וציר המרחב x′ שלו לאורך OC′, שניהם נוטים לעבר האסימפטוטה. מימין, רצועות העולם של שני גופים, אחד במנוחה ואחד בתנועה. בחתך לאורך ציר המרחב של הגוף הנע עצמו רוחב הרצועה שלו הוא Q′Q′; בחתך לאורך הציר x של הצופה הראשון רוחבה QQ, קטן יותר. ״זו״, כתב מינקובסקי, ״משמעות ההשערה של לורנץ על התכווצות האלקטרונים בתנועה.״",
+        },
+        alt: {
+          en: "A line drawing: on the left an upward-opening hyperbola above the point O, with dashed tilted axes labelled t′ and x′; on the right two narrow bands, one vertical and one slanted, crossing a horizontal axis.",
+          he: "שרטוט קווי: משמאל היפרבולה הפתוחה כלפי מעלה מעל הנקודה O, עם צירים נטויים מקווקווים המסומנים t′ ו־x′; מימין שתי רצועות צרות, אחת אנכית ואחת נטויה, החוצות ציר אופקי.",
+        },
+        term: "length-contraction",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "x_1 = x,\\quad x_2 = y,\\quad x_3 = z,\\quad x_4 = it",
+        text: {
+          en: "The step that opens the 1907 paper on moving bodies: time becomes a fourth coordinate, written with i = √−1, so that x, y, z and t are treated alike as coordinates of one four-dimensional manifold. In these coordinates Minkowski studied the Lorentz transformations as transformations of the whole manifold.",
+          he: "הצעד שפותח את המאמר מ־1907 על גופים בתנועה: הזמן נעשה קואורדינטה רביעית, הנכתבת עם i = √−1, כך ש־x,‏ y,‏ z ו־t נחשבים כולם לקואורדינטות של יריעה ארבע־ממדית אחת. בקואורדינטות האלה חקר מינקובסקי את טרנספורמציות לורנץ כטרנספורמציות של היריעה כולה.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "the-lorentz-transformation" },
+      },
+      {
+        tex: "F^{\\mu\\nu} = \\partial^{\\mu}A^{\\nu} - \\partial^{\\nu}A^{\\mu}",
+        text: {
+          en: "In modern notation. Minkowski gathered the three components of the electric field and the three of the magnetic field into one 'space-time vector of the second kind', with six components. Under a change of observer they mix into one another, which is why one observer's electric field can be another's magnetic field.",
+          he: "בסימון מודרני. מינקובסקי אסף את שלושת הרכיבים של השדה החשמלי ואת שלושת הרכיבים של השדה המגנטי ל״וקטור מרחב־זמן מהסוג השני״ אחד, בעל שישה רכיבים. כשמחליפים צופה הם מתערבבים זה בזה, ולכן השדה החשמלי של צופה אחד יכול להיות השדה המגנטי של צופה אחר.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "the-electromagnetic-field-tensor" },
+      },
+      {
+        tex: "s^{2} = c^{2}t^{2} - x^{2} - y^{2} - z^{2}",
+        text: {
+          en: "The quantity all observers agree on. Distances in space and lapses of time each depend on who measures them, but this combination of the two does not. It plays the part in spacetime that distance plays in ordinary geometry.",
+          he: "הגודל שכל הצופים מסכימים עליו. מרחקים במרחב ופרקי זמן תלויים כל אחד במי שמודד אותם, אבל הצירוף הזה של השניים אינו תלוי. במרחב־זמן הוא ממלא את התפקיד שממלא המרחק בגאומטריה הרגילה.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "the-invariant-interval" },
+      },
+      {
+        tex: "c^{2}t^{2} - x^{2} = 1",
+        text: {
+          en: "The hyperbola of Fig. 1 in Raum und Zeit. Every observer moving uniformly through O crosses it after the same time on his own clock, so it marks equal units on the tilted axes of every moving observer. From it Minkowski read off the Lorentz contraction.",
+          he: "ההיפרבולה של איור 1 בהרצאה ״מרחב וזמן״. כל צופה שנע במהירות קבועה דרך O חוצה אותה אחרי אותו זמן בדיוק לפי השעון שלו, ולכן היא מסמנת יחידות שוות על הצירים הנטויים של כל צופה נע. ממנה קרא מינקובסקי את התכווצות לורנץ.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "spacetime-diagrams" },
+      },
+      {
+        tex: "c^{2}t^{2} - x^{2} - y^{2} - z^{2} = 0",
+        text: {
+          en: "The light cone of a world point O, Fig. 2 of the lecture. Its lower half, the 'fore-cone', holds the world points that send light to O; its upper half, the 'after-cone', those that receive light from O. Points outside the cone can neither affect O nor be affected by it.",
+          he: "חרוט האור של נקודת עולם O, איור 2 בהרצאה. חציו התחתון, ״החרוט הקודם״, מכיל את נקודות העולם ששולחות אור אל O; חציו העליון, ״החרוט הבא״, את אלה שמקבלות אור מ־O. נקודות מחוץ לחרוט אינן יכולות להשפיע על O ואינן מושפעות ממנה.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "light-cones-and-causality" },
+      },
+      {
+        tex: "d\\tau = \\frac{1}{c}\\sqrt{c^{2}dt^{2} - dx^{2} - dy^{2} - dz^{2}}",
+        text: {
+          en: "The proper time of a particle, as Minkowski defined it in 1908: the time a clock carried along its world line would show. Added up along two different world lines between the same two events, it gives two different totals, the root of the twin paradox.",
+          he: "הזמן העצמי של חלקיק, כפי שהגדיר אותו מינקובסקי ב־1908: הזמן ששעון הנישא לאורך קו העולם שלו היה מראה. כשסוכמים אותו לאורך שני קווי עולם שונים בין אותם שני אירועים, מתקבלים שני סכומים שונים, וזה שורש פרדוקס התאומים.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "four-vectors-and-proper-time" },
+      },
+    ],
+    table: {
+      title: { en: "Minkowski's relativity, 1907–1909", he: "תורת היחסות של מינקובסקי, 1907–1909" },
+      intro: {
+        en: "Three talks and papers in fourteen months, and where each was printed. The first appeared only in 1915, after his death.",
+        he: "שלוש הרצאות ומאמרים בתוך ארבעה־עשר חודשים, והיכן כל אחד נדפס. הראשון יצא לאור רק ב־1915, אחרי מותו.",
+      },
+      header: [
+        { en: "Date", he: "תאריך" },
+        { en: "Where", he: "היכן" },
+        { en: "Title", he: "כותרת" },
+        { en: "Printed", he: "נדפס" },
+      ],
+      rows: [
+        [{ en: "5 November 1907", he: "5 בנובמבר 1907" }, { en: "Göttingen Mathematical Society", he: "החברה המתמטית של גטינגן" }, "Das Relativitätsprinzip", { en: "Annalen der Physik, 1915, pp. 927–938", he: "Annalen der Physik‏, 1915, עמ' 927–938" }],
+        [{ en: "21 December 1907", he: "21 בדצמבר 1907" }, { en: "Göttingen Society of Sciences", he: "החברה המדעית של גטינגן" }, "Die Grundgleichungen für die elektromagnetischen Vorgänge in bewegten Körpern", { en: "Göttinger Nachrichten, 1908, pp. 53–111", he: "Göttinger Nachrichten‏, 1908, עמ' 53–111" }],
+        [{ en: "21 September 1908", he: "21 בספטמבר 1908" }, { en: "80th Assembly of German Natural Scientists and Physicians, Cologne", he: "הכינוס ה־80 של חוקרי הטבע והרופאים הגרמנים, קלן" }, "Raum und Zeit", { en: "Teubner, Leipzig and Berlin, 1909", he: "טויבנר, לייפציג וברלין, 1909" }],
+        [{ en: "12 January 1909", he: "12 בינואר 1909" }, { en: "Göttingen", he: "גטינגן" }, { en: "Minkowski dies, aged 44", he: "מינקובסקי מת, בן 44" }, "—"],
+      ],
+    },
+    links: [
+      {
+        url: "https://de.wikisource.org/wiki/Raum_und_Zeit_(Minkowski)",
+        label: { en: "Raum und Zeit (1909), the full text with the page scans and figures", he: "״מרחב וזמן״ (1909), הטקסט המלא עם סריקות העמודים והאיורים" },
+        publisher: "Wikisource, from the copy in Carnegie Mellon University's Posner Library",
+      },
+      {
+        url: "https://archive.org/details/nachrichten09klasgoog",
+        label: { en: "Göttinger Nachrichten 1908, with Die Grundgleichungen (pp. 53–111), a scanned copy", he: "Göttinger Nachrichten‏ 1908, ובו המאמר Die Grundgleichungen (עמ' 53–111), עותק סרוק" },
+        publisher: "University of Michigan, via Internet Archive",
+      },
+      {
+        url: "https://de.wikisource.org/wiki/Das_Relativit%C3%A4tsprinzip_(Minkowski)",
+        label: { en: "Das Relativitätsprinzip, the lecture of 5 November 1907, as printed in 1915", he: "Das Relativitätsprinzip, ההרצאה מ־5 בנובמבר 1907, כפי שנדפסה ב־1915" },
+        publisher: "Wikisource",
+      },
+      {
+        url: "https://archive.org/details/geometriederzahl00minkuoft",
+        label: { en: "Geometrie der Zahlen (1910), a scanned copy", he: "Geometrie der Zahlen (1910), עותק סרוק" },
+        publisher: "University of Toronto, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/diophantischeapp00minkuoft",
+        label: { en: "Diophantische Approximationen (1907), a scanned copy", he: "Diophantische Approximationen (1907), עותק סרוק" },
+        publisher: "University of Toronto, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/gesammelteabhand00minkuoft",
+        label: { en: "Gesammelte Abhandlungen, edited by David Hilbert (1911), a scanned copy", he: "Gesammelte Abhandlungen, בעריכת דויד הילברט (1911), עותק סרוק" },
+        publisher: "University of Toronto, via Internet Archive",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Minkowski/",
+        label: { en: "Hermann Minkowski, a biography", he: "הרמן מינקובסקי, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://hls-dhs-dss.ch/articles/043125",
+        label: { en: "Hermann Minkowski, in the Historical Dictionary of Switzerland", he: "הרמן מינקובסקי, בלקסיקון ההיסטורי של שווייץ" },
+        publisher: "Historisches Lexikon der Schweiz",
+      },
+    ],
+    terms: ["spacetime", "invariant-interval", "world-line", "light-cone", "proper-time", "four-vector", "electromagnetic-field-tensor", "lorentz-transformation", "length-contraction"],
+  },
+  "michael-faraday": {
+    figures: [
+      figure("michael-faraday/first-series-1832.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The first series, read 24 November 1831", he: "הסדרה הראשונה, הוקראה ב־24 בנובמבר 1831" },
+        caption: {
+          en: "The opening page of the first series of Faraday's Experimental Researches in Electricity, Philosophical Transactions for 1832, page 125. Its four sections announce the whole discovery: the induction of electric currents, the evolution of electricity from magnetism, a new electrical condition of matter, and Arago's magnetic phenomena. He numbered every paragraph, and kept the numbering running from series to series: the nineteenth, in 1845, begins at paragraph 2146.",
+          he: "העמוד הפותח של הסדרה הראשונה של ״מחקרים ניסויים בחשמל״ של פאראדיי, Philosophical Transactions לשנת 1832, עמוד 125. ארבעת הסעיפים שלו מכריזים על הגילוי כולו: השראה של זרמים חשמליים, הפקת חשמל ממגנטיות, מצב חשמלי חדש של החומר, והתופעות המגנטיות של אראגו. הוא מספר כל פסקה, והמספור נמשך מסדרה לסדרה: התשע־עשרה, מ־1845, מתחילה בפסקה 2146.",
+        },
+        alt: {
+          en: "A printed page headed 125, with the title Experimental Researches in Electricity by Michael Faraday, the line Read November 24, 1831, four italic section headings, and numbered paragraphs below.",
+          he: "עמוד מודפס שבראשו המספר 125, עם הכותרת Experimental Researches in Electricity מאת Michael Faraday, השורה Read November 24, 1831, ארבע כותרות סעיפים באותיות נטויות, ומתחתן פסקאות ממוספרות.",
+        },
+        term: "electromagnetic-induction",
+      }),
+      figure("michael-faraday/laboratory-moore.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "Faraday in his laboratory", he: "פאראדיי במעבדה שלו" },
+        caption: {
+          en: "One of the watercolours Harriet Jane Moore, a friend of Faraday's, painted of the Royal Institution's basement laboratories in the 1850s. The magnetic laboratory in the same basement, where he found the turning of polarized light and diamagnetism in 1845, is now the heart of the Faraday Museum, set out as her painting of it shows.",
+          he: "אחד מציורי צבעי המים שציירה הרייט ג׳יין מור, ידידה של פאראדיי, של מעבדות המרתף במכון המלכותי בשנות ה־50 של המאה ה־19. המעבדה המגנטית באותו מרתף, שבה גילה ב־1845 את סיבוב האור המקוטב ואת הדיאמגנטיות, היא היום לב מוזיאון פאראדיי, מסודרת כפי שהיא נראית בציור שלה.",
+        },
+        alt: {
+          en: "A watercolour of a long vaulted cellar lined with shelves of glass bottles; a man in an apron works at a brick bench on the left, with tables of apparatus and a doorway at the back.",
+          he: "ציור בצבעי מים של מרתף ארוך ומקומר שלאורך קירותיו מדפים של בקבוקי זכוכית; משמאל איש בסינר עובד ליד שולחן לבנים, ובחדר שולחנות עם מכשירים ופתח דלת בקצה.",
+        },
+      }),
+      figure("michael-faraday/induction-ring.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "The induction ring", he: "טבעת ההשראה" },
+        caption: {
+          en: "The ring with which Faraday found induction on 29 August 1831, photographed for the Institution of Electrical Engineers in 1922. It is welded soft iron, six inches across, with copper wire wound on opposite sides and insulated with cotton; the Royal Institution reckons the winding took about ten working days. A current switched on or off in one coil sent a brief current through the other: it is the first transformer. The ring is on show in the Faraday Museum.",
+          he: "הטבעת שבה גילה פאראדיי את ההשראה ב־29 באוגוסט 1831, בצילום שנעשה עבור מכון מהנדסי החשמל ב־1922. היא עשויה ברזל רך מרותך, בקוטר שישה אינץ׳, ועליה תיל נחושת מלופף בשני צדדים מנוגדים ומבודד בכותנה; לפי המכון המלכותי הליפוף ארך כעשרה ימי עבודה. זרם שהודלק או כובה בסליל אחד שלח זרם קצר בסליל השני: זהו השנאי הראשון. הטבעת מוצגת במוזיאון פאראדיי.",
+        },
+        alt: {
+          en: "An old black-and-white photograph of a thick ring wrapped all round in frayed cloth and wire, standing upright on a small wooden block.",
+          he: "צילום ישן בשחור־לבן של טבעת עבה העטופה כולה בבד ובתיל מרופטים, עומדת זקופה על בסיס עץ קטן.",
+        },
+        term: "transformer",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\mathcal{E} = -\\frac{d\\Phi_B}{dt}",
+        text: {
+          en: "The law of induction. The voltage driven round a circuit equals the rate at which the magnetic flux Φ through it changes; the minus sign says the induced current opposes the change. Faraday never wrote it as an equation. He stated it in words and pictures, as a current arising whenever a wire cuts lines of magnetic force, or the lines through a circuit change. In his ring the flux changed only when he made or broke the battery circuit, which is why the galvanometer needle jumped and then settled back.",
+          he: "חוק ההשראה. המתח המונע מסביב למעגל שווה לקצב שבו משתנה השטף המגנטי Φ דרכו; סימן המינוס אומר שהזרם המושרה מתנגד לשינוי. פאראדיי מעולם לא כתב אותו כמשוואה. הוא ניסח אותו במילים ובציורים: זרם נוצר בכל פעם שתיל חותך קווי כוח מגנטיים, או שהקווים העוברים דרך מעגל משתנים. בטבעת שלו השטף השתנה רק כשחיבר או ניתק את מעגל הסוללה, ולכן מחט הגלוונומטר קפצה ואז חזרה למקומה.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "faradays-law" },
+      },
+      {
+        tex: "\\mathcal{E} = \\tfrac{1}{2} B \\omega R^2",
+        text: {
+          en: "The copper disc. A disc of radius R turning at angular speed ω in a field B across it gives a steady voltage between axle and rim, because every radius cuts field lines all the time. Faraday's disc was twelve inches across, so R was about 0.15 m. With a field of 0.1 tesla and the disc turning twice a second (an illustrative figure, not his), the formula gives about 15 millivolts: tiny, but continuous, which no earlier induction experiment had given.",
+          he: "דסקת הנחושת. דסקה ברדיוס R שמסתובבת במהירות זוויתית ω בשדה B החוצה אותה נותנת מתח קבוע בין הציר לשפה, כי כל רדיוס חותך קווי שדה כל הזמן. הדסקה של פאראדיי הייתה בקוטר שנים־עשר אינץ׳, כלומר R של כ־0.15 מטר. בשדה של 0.1 טסלה ובשני סיבובים בשנייה (מספר להמחשה, לא שלו) הנוסחה נותנת כ־15 מיליוולט: מעט מאוד, אבל רציף, דבר שאף ניסוי השראה קודם לא נתן.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "faradays-law" },
+      },
+      {
+        tex: "m = \\frac{Q}{F}\\,\\frac{M}{z}",
+        text: {
+          en: "The laws of electrolysis in one line. The mass m set free at an electrode is proportional to the charge Q that has passed, and for different substances to their molar mass M divided by the charge number z of the ion, the quantity Faraday called the electro-chemical equivalent. F, the Faraday constant, is the charge of one mole of electrons, 96,485 coulombs (modern value). In 1834 he put the size of it in his own terms: decomposing a single grain of water took a current strong enough to keep a thin platinum wire red hot for three and three quarter minutes.",
+          he: "חוקי האלקטרוליזה בשורה אחת. המסה m המשתחררת באלקטרודה יחסית למטען Q שעבר, ובין חומרים שונים יחסית למסה המולרית M חלקי מספר המטען z של היון, הגודל שפאראדיי קרא לו השקול האלקטרו־כימי. F, קבוע פאראדיי, הוא המטען של מול אחד של אלקטרונים, 96,485 קולון (הערך של היום). ב־1834 תיאר את גודל העניין במונחים שלו: פירוק גרעין אחד (grain) של מים דרש זרם חזק מספיק כדי להחזיק תיל פלטינה דק לוהט באדום במשך שלוש דקות ושלושה רבעים.",
+        },
+      },
+      {
+        tex: "\\theta = \\mathcal{V}\\,B\\,d",
+        text: {
+          en: "The Faraday effect. Polarized light travelling a distance d through a transparent material along a magnetic field B has its plane of polarization turned through an angle θ proportional to both; 𝒱 is a constant of the material. Faraday saw it on 13 September 1845 in a block of his heavy lead borosilicate glass about half an inch thick, between the poles of an electromagnet. It was the first sign that light and magnetism are connected, two decades before Maxwell showed light to be an electromagnetic wave.",
+          he: "אפקט פאראדיי. אור מקוטב שעובר מרחק d בחומר שקוף לאורך שדה מגנטי B, מישור הקיטוב שלו מסתובב בזווית θ היחסית לשניהם; 𝒱 הוא קבוע של החומר. פאראדיי ראה זאת ב־13 בספטמבר 1845 בגוש מזכוכית העופרת והבורוסיליקט הכבדה שלו, בעובי של כחצי אינץ׳, בין קוטבי אלקטרומגנט. זה היה הסימן הראשון לקשר בין האור למגנטיות, שני עשורים לפני שמקסוול הראה שהאור הוא גל אלקטרומגנטי.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Faraday's electro-chemical equivalents, 1834", he: "השקולים האלקטרו־כימיים של פאראדיי, 1834" },
+      intro: {
+        en: "In the seventh series (paragraph 824) he listed the proportions in which six ions are set free by the same quantity of electricity, with hydrogen as 1, calling them ‘electro-chemical equivalents nearly’. The modern column is the molar mass divided by the ion's charge: the grams released by 96,485 coulombs.",
+        he: "בסדרה השביעית (פסקה 824) מנה את היחסים שבהם משתחררים שישה יונים באותה כמות חשמל, כשהמימן הוא 1, וכינה אותם ״בקירוב השקולים האלקטרו־כימיים״. העמודה של היום היא המסה המולרית חלקי מטען היון: הגרמים שמשתחררים ב־96,485 קולון.",
+      },
+      header: [
+        { en: "Substance", he: "חומר" },
+        { en: "Faraday, 1834", he: "פאראדיי, 1834" },
+        { en: "Modern value", he: "הערך של היום" },
+      ],
+      rows: [
+        [{ en: "Hydrogen", he: "מימן" }, "1", "1.008"],
+        [{ en: "Oxygen", he: "חמצן" }, "8", "8.00"],
+        [{ en: "Chlorine", he: "כלור" }, "36", "35.45"],
+        [{ en: "Iodine", he: "יוד" }, "125", "126.90"],
+        [{ en: "Lead", he: "עופרת" }, "104", "103.6"],
+        [{ en: "Tin", he: "בדיל" }, "58", "59.4"],
+      ],
+    },
+    links: [
+      {
+        url: "https://rigb.org/node/143",
+        label: { en: "Faraday's induction ring, August 1831", he: "טבעת ההשראה של פאראדיי, אוגוסט 1831" },
+        publisher: "Royal Institution collection",
+      },
+      {
+        url: "https://www.rigb.org/explore-science/explore/collection/michael-faradays-magnetic-laboratory",
+        label: { en: "Michael Faraday's magnetic laboratory", he: "המעבדה המגנטית של מייקל פאראדיי" },
+        publisher: "Royal Institution collection",
+      },
+      {
+        url: "https://archive.org/details/per_the-quarterly-journal-of-science_the-quarterly-journal-of-science_1821-10_12",
+        label: { en: "On some new electro-magnetical motions, Quarterly Journal of Science, October 1821", he: "על כמה תנועות אלקטרו־מגנטיות חדשות, Quarterly Journal of Science‏, אוקטובר 1821" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/jstor-107956",
+        label: { en: "Experimental Researches in Electricity, first series, Philosophical Transactions 1832", he: "מחקרים ניסויים בחשמל, הסדרה הראשונה, Philosophical Transactions‏ 1832" },
+        publisher: "Royal Society, via JSTOR Early Journal Content and Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/jstor-108055",
+        label: { en: "Seventh series: electrodes, ions and definite electrolytic action, 1834", he: "הסדרה השביעית: אלקטרודות, יונים ופעולה אלקטרוליטית מוגדרת, 1834" },
+        publisher: "Royal Society, via JSTOR Early Journal Content and Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/jstor-108185",
+        label: { en: "Eleventh series: induction and the twelve-foot cube, 1838", he: "הסדרה האחת־עשרה: השראה והקובייה בת שתים־עשרה הרגל, 1838" },
+        publisher: "Royal Society, via JSTOR Early Journal Content and Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/jstor-108303",
+        label: { en: "Nineteenth series: the magnetization of light, 1846", he: "הסדרה התשע־עשרה: מיגנוט האור, 1846" },
+        publisher: "Royal Society, via JSTOR Early Journal Content and Internet Archive",
+      },
+      {
+        url: "https://www.rigb.org/node/2696",
+        label: { en: "Michael Faraday (1791–1867): posts, discoveries and papers", he: "מייקל פאראדיי (1791–1867): תפקידים, תגליות וכתבים" },
+        publisher: "Royal Institution",
+      },
+      {
+        url: "https://www.theiet.org/membership/library-archives/the-iet-archives/biographies/michael-faraday/",
+        label: { en: "Michael Faraday, a biography", he: "מייקל פאראדיי, ביוגרפיה" },
+        publisher: "IET Archives",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Faraday/",
+        label: { en: "Michael Faraday, a biography", he: "מייקל פאראדיי, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["electromagnetic-induction", "faradays-law-term", "field-line", "transformer", "faraday-cage", "diamagnetism", "emf", "flux-linkage", "light-polarization"],
+  },
+
+  "stephen-hawking": {
+    figures: [
+      figure("stephen-hawking/memorial-stone.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "His memorial stone in Westminster Abbey", he: "אבן הזיכרון שלו במנזר וסטמינסטר" },
+        caption: {
+          en: "Hawking's ashes were interred in the nave of Westminster Abbey on 15 June 2018, near the graves of Isaac Newton and Charles Darwin. The stone of Caithness slate was designed and made by John Maine, with letters cut by Gillian Forbes. Its words, Here lies what was mortal of Stephen Hawking, put into English a Latin phrase on Newton's gravestone. Beside the rings around a dark ellipse is carved his formula for the temperature of a black hole.",
+          he: "האפר של הוקינג נטמן באולם המרכזי של מנזר וסטמינסטר ב־15 ביוני 2018, סמוך לקבריהם של אייזק ניוטון וצ׳ארלס דרווין. את האבן, מצפחה מקייתנס, עיצב ויצר ג׳ון מיין, ואת האותיות חרטה ג׳יליאן פורבס. הכתובת, ״כאן נח מה שהיה בן־תמותה בסטיבן הוקינג״, היא תרגום לאנגלית של משפט לטיני שעל מצבת ניוטון. לצד הטבעות שסביב אליפסה כהה חרוטה הנוסחה שלו לטמפרטורה של חור שחור.",
+        },
+        alt: {
+          en: "A square dark slate stone set in a pale stone floor, carved with concentric rings around a dark ellipse, the words Here lies what was mortal of Stephen Hawking 1942–2018, and a short formula on the left.",
+          he: "אבן צפחה כהה ומרובעת, משובצת ברצפת אבן בהירה, ועליה חרוטות טבעות סביב אליפסה כהה, המילים Here lies what was mortal of Stephen Hawking 1942–2018 ונוסחה קצרה בצד שמאל.",
+        },
+        term: "hawking-radiation",
+      }),
+      figure("stephen-hawking/no-boundary-diagram.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "A beginning with a point, and one without", he: "התחלה בנקודה, והתחלה בלעדיה" },
+        caption: {
+          en: "Left: run the expansion of the universe backwards in classical general relativity and it shrinks to a point, the singularity that Hawking and Penrose proved cannot be avoided. Right: the no-boundary proposal of Hartle and Hawking (1983), in which the point is rounded off. Near the beginning time behaves like a direction of space, so the universe is finite in the past but has no edge where the laws stop.",
+          he: "משמאל: אם מריצים לאחור את התפשטות היקום בתורת היחסות הכללית הקלאסית, הוא מתכווץ לנקודה, הסינגולריות שהוקינג ופנרוז הוכיחו שאי אפשר להימנע ממנה. מימין: הצעת ״ללא גבול״ של הארטל והוקינג (1983), שבה הנקודה מעוגלת. סמוך להתחלה הזמן מתנהג כמו כיוון במרחב, ולכן היקום סופי בעברו אבל אין לו קצה שבו החוקים מפסיקים לפעול.",
+        },
+        alt: {
+          en: "Two funnel diagrams of an expanding universe with galaxies on stacked discs: on the left the funnel ends in a sharp point labelled Big Bang Singularity, on the right it ends in a smooth rounded bowl labelled Hartle–Hawking State.",
+          he: "שני תרשימי משפך של יקום מתפשט, ובהם גלקסיות על דסקיות זו מעל זו: משמאל המשפך מסתיים בחוד חד שכתוב לידו Big Bang Singularity, ומימין בקערה מעוגלת וחלקה שכתוב לידה Hartle–Hawking State.",
+        },
+        term: "singularity",
+      }),
+      figure("stephen-hawking/speech-synthesiser.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "His computer and speech synthesiser case, 1999", he: "מארז המחשב ומסנתז הדיבור שלו, 1999" },
+        caption: {
+          en: "The case that held the computer and speech synthesiser on his wheelchair, with a California number plate reading STEPHEN, now in the Science Museum in London. After the tracheotomy of 1985 he could no longer speak, and from then on he talked through a synthesiser; its voice became known all over the world as his own.",
+          he: "המארז שהכיל את המחשב ואת מסנתז הדיבור שעל כיסא הגלגלים שלו, ועליו לוחית רישוי מקליפורניה שכתוב בה STEPHEN, כיום במוזיאון המדע בלונדון. אחרי ניתוח פתיחת קנה הנשימה ב־1985 הוא לא יכול היה עוד לדבר, ומאז דיבר דרך מסנתז; הקול שלו נעשה מוכר בכל העולם כקולו של הוקינג.",
+        },
+        alt: {
+          en: "An upright rectangular case with a red front and aluminium edges, a carrying handle on top, a round speaker grille at the side and a blue licence plate reading California STEPHEN.",
+          he: "מארז מלבני זקוף עם חזית אדומה ושוליים מאלומיניום, ידית נשיאה למעלה, רשת רמקול עגולה בצד ולוחית כחולה שכתוב בה California STEPHEN.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "T = \\frac{\\hbar c^{3}}{8\\pi G M k_B}",
+        text: {
+          en: "The temperature of a black hole of mass M, found in 1974 and carved on his memorial stone. The heavier the hole, the colder it is: one with the mass of the Sun is less than a ten-millionth of a degree above absolute zero. As it radiates it loses mass, grows hotter and radiates faster, so in the end it evaporates. The formula holds the constants of quantum theory (ħ), relativity (c), gravity (G) and heat (k_B) together.",
+          he: "הטמפרטורה של חור שחור שמסתו M, שהתגלתה ב־1974 וחרוטה על אבן הזיכרון שלו. ככל שהחור כבד יותר, הוא קר יותר: חור במסת השמש חם פחות מעשרה־מיליונית המעלה מעל האפס המוחלט. כשהוא קורן הוא מאבד מסה, מתחמם וקורן מהר יותר, ולכן בסוף הוא מתאדה. בנוסחה נפגשים הקבועים של תורת הקוונטים (ħ), של היחסות (c), של הכבידה (G) ושל החום (k_B).",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "hawking-radiation" },
+      },
+      {
+        tex: "S = \\frac{k_B c^{3} A}{4 G \\hbar}",
+        text: {
+          en: "The entropy of a black hole is a quarter of its horizon area A, in units of the Planck area. Jacob Bekenstein had proposed in 1972 that the entropy is proportional to the area; Hawking's radiation fixed the factor. Unlike the entropy of ordinary things, it grows with the area, not the volume. At his request this formula is on his second memorial stone, at Gonville and Caius College.",
+          he: "האנטרופיה של חור שחור היא רבע משטח האופק A שלו, ביחידות של שטח פלאנק. יעקב בקנשטיין הציע ב־1972 שהאנטרופיה פרופורציונלית לשטח; הקרינה של הוקינג קבעה את המקדם. בשונה מהאנטרופיה של דברים רגילים, היא גדלה עם השטח ולא עם הנפח. לבקשתו, הנוסחה הזאת מופיעה על אבן הזיכרון השנייה שלו, בקולג׳ גונוויל וקיז.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "black-hole-thermodynamics" },
+      },
+      {
+        tex: "A_3 \\ge A_1 + A_2",
+        text: {
+          en: "The area theorem of 1971: when two black holes with horizon areas A₁ and A₂ merge, the area of the new horizon is at least their sum, and in general the total area of horizons never decreases. It caps the energy a merger can radiate: for two equal holes of mass m, at most (2 − √2)mc², about 29 per cent of their mass. When LIGO announced in 2016 that it had detected two black holes merging, the observations agreed with the bound.",
+          he: "משפט השטח מ־1971: כששני חורים שחורים ששטחי האופק שלהם A₁ ו־A₂ מתמזגים, שטח האופק החדש גדול לפחות כמו סכומם, ובאופן כללי השטח הכולל של האופקים אף פעם לא קטן. המשפט מגביל את האנרגיה שמיזוג יכול לפלוט: עבור שני חורים שווים שמסת כל אחד m, לכל היותר ‎(2 − √2)mc²‎, כ־29 אחוז מהמסה שלהם. כש־LIGO הודיע ב־2016 שגילה שני חורים שחורים מתמזגים, התצפיות התיישבו עם החסם.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "black-hole-thermodynamics" },
+      },
+      {
+        tex: "dM = \\frac{\\kappa}{8\\pi}\\,dA + \\Omega\\,dJ + \\Phi\\,dQ",
+        text: {
+          en: "The first law of black-hole mechanics, from Bardeen, Carter and Hawking in 1973, in units where G = c = 1: a change in the mass M of a black hole is shared between its area A, its angular momentum J and its charge Q. The surface gravity κ plays the part of temperature and the area the part of entropy. In 1973 they took this as an analogy only; the radiation discovered a few months later made it the real first law of thermodynamics, with T = ħκ/2πck_B.",
+          he: "החוק הראשון של מכניקת החורים השחורים, של ברדין, קרטר והוקינג מ־1973, ביחידות שבהן G = c = 1: שינוי במסה M של חור שחור מתחלק בין השטח A שלו, התנע הזוויתי J והמטען Q. כבידת השטח κ ממלאת את תפקיד הטמפרטורה, והשטח את תפקיד האנטרופיה. ב־1973 הם ראו בזה אנלוגיה בלבד; הקרינה שהתגלתה כעבור חודשים אחדים הפכה אותו לחוק הראשון של התרמודינמיקה ממש, עם ‎T = ħκ/2πck_B‎.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "black-hole-thermodynamics" },
+      },
+    ],
+    table: {
+      title: { en: "How hot is a black hole?", he: "כמה חם חור שחור?" },
+      intro: {
+        en: "Temperatures from Hawking's formula with modern values of the constants, for black holes with the masses of familiar bodies. A hole of about 10¹² kg (10¹⁵ g) lives about as long as the universe has existed, so primordial holes of that mass would be finishing their evaporation now; one with the Sun's mass would last about 10⁶⁷ years.",
+        he: "טמפרטורות לפי הנוסחה של הוקינג, עם הערכים המודרניים של הקבועים, לחורים שחורים שמסתם כמסת גופים מוכרים. חור של כ־10¹² ק״ג (10¹⁵ גרם) חי בערך כמשך קיומו של היקום, ולכן חורים קדמוניים במסה כזאת אמורים לסיים להתאדות בימינו; חור במסת השמש יחזיק מעמד כ־10⁶⁷ שנה.",
+      },
+      header: [
+        { en: "A black hole with the mass of", he: "חור שחור במסה של" },
+        { en: "Mass (kg)", he: "מסה (ק״ג)" },
+        { en: "Temperature (K)", he: "טמפרטורה (K)" },
+      ],
+      rows: [
+        [{ en: "The Sun", he: "השמש" }, "2.0 × 10³⁰", "6 × 10⁻⁸"],
+        [{ en: "The Earth", he: "כדור הארץ" }, "6.0 × 10²⁴", "0.02"],
+        [{ en: "The Moon", he: "הירח" }, "7.3 × 10²²", "1.7"],
+        [{ en: "A primordial hole ending now", he: "חור קדמוני שמסיים להתאדות עכשיו" }, "≈ 10¹²", "≈ 10¹¹"],
+      ],
+    },
+    links: [
+      {
+        url: "https://arxiv.org/abs/2002.03185",
+        label: { en: "Stephen William Hawking, the biographical memoir of the Royal Society (2019), by eight of his colleagues", he: "סטיבן ויליאם הוקינג, הביוגרפיה של החברה המלכותית (2019), מאת שמונה מעמיתיו" },
+        publisher: "Biographical Memoirs of Fellows of the Royal Society, via arXiv",
+      },
+      {
+        url: "https://doi.org/10.1038/248030a0",
+        label: { en: "Black hole explosions?, the announcement of black-hole radiation, Nature 248 (1974)", he: "״התפוצצויות של חורים שחורים?״, ההודעה על קרינת החורים השחורים, Nature כרך 248 (1974)" },
+        publisher: "Nature",
+      },
+      {
+        url: "https://doi.org/10.1007/BF02345020",
+        label: { en: "Particle creation by black holes, the full calculation, Communications in Mathematical Physics 43 (1975)", he: "״יצירת חלקיקים על ידי חורים שחורים״, החישוב המלא, Communications in Mathematical Physics כרך 43 (1975)" },
+        publisher: "Springer",
+      },
+      {
+        url: "https://www.cam.ac.uk/stories/hawking-archive",
+        label: { en: "His archive of some 10,000 pages, kept at Cambridge University Library", he: "הארכיון שלו, כ־10,000 עמודים, השמור בספריית אוניברסיטת קיימברידג׳" },
+        publisher: "University of Cambridge",
+      },
+      {
+        url: "https://blog.sciencemuseumgroup.org.uk/hawkings-office-acquired-for-the-nation",
+        label: { en: "His office, wheelchairs, communication systems and bets, acquired for the Science Museum Group Collection", he: "המשרד שלו, כיסאות הגלגלים, מערכות התקשורת וההתערבויות, שנרכשו לאוסף קבוצת מוזיאון המדע" },
+        publisher: "Science Museum Group",
+      },
+      {
+        url: "https://www.westminster-abbey.org/abbey-commemorations/commemorations/stephen-hawking",
+        label: { en: "His memorial stone and the interment of 15 June 2018", he: "אבן הזיכרון שלו וטקס הטמנת האפר ב־15 ביוני 2018" },
+        publisher: "Westminster Abbey",
+      },
+    ],
+    terms: ["hawking-radiation", "bekenstein-hawking-entropy", "singularity", "trapped-surface", "event-horizon", "surface-gravity", "no-hair-theorem", "cosmic-censorship", "unitarity"],
+  },
+
+  "james-clerk-maxwell": {
+    figures: [
+      figure("james-clerk-maxwell/colour-box.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The colour box, 1860", he: "קופסת הצבעים, 1860" },
+        caption: {
+          en: "Maxwell's plate of his colour box from “On the Theory of Compound Colours” in the Philosophical Transactions for 1860. Fig. 1 is the plan of the long box, bent at a right angle; fig. 2 is the frame at its end with three movable slits X, Y and Z; fig. 3 shows prisms, a mirror and a lens. With it chosen parts of the spectrum were mixed in measured amounts and matched against white, which gave him equations between colours.",
+          he: "הלוח של מקסוול שמראה את קופסת הצבעים שלו, מתוך ״על התאוריה של צבעים מורכבים״ ב־Philosophical Transactions לשנת 1860. איור 1 הוא תוכנית הקופסה הארוכה, המכופפת בזווית ישרה; איור 2 הוא המסגרת שבקצה, ובה שלושה סדקים ניידים X,‏ Y ו־Z; איור 3 מראה מנסרות, מראה ועדשה. בעזרתה ערבב קטעים נבחרים של הספקטרום בשיעורים מדודים והשווה אותם ללבן, וכך קיבל משוואות בין צבעים.",
+        },
+        alt: {
+          en: "A line engraving: a long narrow box drawn in plan and bent at a right angle, a rectangular frame with three slits marked X, Y and Z, and a small sketch of two prisms, a mirror and a lens.",
+          he: "תחריט קווי: קופסה ארוכה וצרה בתוכנית, מכופפת בזווית ישרה, מסגרת מלבנית ובה שלושה סדקים המסומנים X,‏ Y ו־Z, ושרטוט קטן של שתי מנסרות, מראה ועדשה.",
+        },
+      }),
+      figure("james-clerk-maxwell/tartan-ribbon.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The tartan ribbon, 1861", he: "הסרט המשובץ, 1861" },
+        caption: {
+          en: "The image shown at Maxwell's Royal Institution lecture of 1861. Thomas Sutton photographed a tartan ribbon three times, through red, green and blue filters; the three positives, projected together through the same filters, combined into one picture in colour. In 1861 the picture existed only on the screen; the first print on paper was made from Sutton's positives in the 1930s by D. A. Spencer.",
+          he: "התמונה שהוצגה בהרצאה של מקסוול במכון המלכותי ב־1861. תומאס סאטון צילם סרט משובץ שלוש פעמים, דרך מסננים אדום, ירוק וכחול; שלוש השקופיות, שהוקרנו יחד דרך אותם מסננים, התחברו לתמונה צבעונית אחת. ב־1861 התמונה התקיימה רק על המסך; את ההדפס הראשון על נייר עשה ד. א. ספנסר מהשקופיות של סאטון בשנות השלושים של המאה העשרים.",
+        },
+        alt: {
+          en: "A soft colour photograph of a ribbon tied in a bow with two long tails, banded in purple, yellow and blue, on a dull green background.",
+          he: "תצלום צבעוני רך של סרט קשור בפפיון עם שני זנבות ארוכים, בפסים סגולים, צהובים וכחולים, על רקע ירוק עמום.",
+        },
+      }),
+      figure("james-clerk-maxwell/molecular-vortices.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "Vortices and idle wheels, 1861", he: "מערבולות וגלגלי ביניים, 1861" },
+        caption: {
+          en: "Plate V, fig. 2 of “On Physical Lines of Force”. The hexagons are vortices spinning about the magnetic lines of force, marked + or − by their sense of rotation; the small circles between them are particles that turn like idle wheels and stand for electricity. A current runs from A to B; as it starts, the row of vortices gh is set turning, and the particles between gh and kl roll the other way and form the induced current.",
+          he: "לוח V, איור 2 מתוך ״על קווי כוח פיזיקליים״. המשושים הם מערבולות המסתובבות סביב קווי הכוח המגנטיים, ומסומנות + או − לפי כיוון הסיבוב; העיגולים הקטנים ביניהן הם חלקיקים שמסתובבים כמו גלגלי ביניים ומייצגים את החשמל. זרם עובר מ־A ל־B; כשהוא מתחיל, שורת המערבולות gh מתחילה להסתובב, והחלקיקים שבין gh ל־kl מתגלגלים לכיוון ההפוך ויוצרים את הזרם המושרה.",
+        },
+        alt: {
+          en: "A line engraving of a honeycomb of hexagons marked plus or minus, with rows of small circles along their edges and an arrow from A to B across the middle.",
+          he: "תחריט קווי של חלת דבש של משושים המסומנים בפלוס או במינוס, עם שורות של עיגולים קטנים לאורך צלעותיהם וחץ מ־A ל־B לרוחב האמצע.",
+        },
+        term: "displacement-current",
+      }),
+      figure("james-clerk-maxwell/treatise-title-page.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "A Treatise on Electricity and Magnetism, 1873", he: "״חיבור על חשמל ומגנטיות״, 1873" },
+        caption: {
+          en: "The title page of the first volume, published in the Clarendon Press Series at Oxford in 1873. The two volumes set out the whole theory, much of it written at Glenlair after Maxwell left London; it was in this book that Oliver Heaviside learned the theory he later recast as four equations.",
+          he: "שער הכרך הראשון, שיצא בסדרת הוצאת קלרנדון באוקספורד ב־1873. שני הכרכים מציגים את התאוריה כולה, שרובה נכתבה בגלנלייר אחרי שמקסוול עזב את לונדון; מתוך הספר הזה למד אוליבר הביסייד את התאוריה שאותה ניסח אחר כך מחדש כארבע משוואות.",
+        },
+        alt: {
+          en: "A printed title page: Clarendon Press Series, A Treatise on Electricity and Magnetism, by James Clerk Maxwell, M.A., Vol. I, Oxford, at the Clarendon Press, 1873, with a handwritten shelf mark and a library stamp.",
+          he: "שער מודפס: Clarendon Press Series, A Treatise on Electricity and Magnetism, מאת James Clerk Maxwell, M.A., כרך I, אוקספורד, Clarendon Press, ‏1873, עם סימן מדף בכתב יד וחותמת של ספרייה.",
+        },
+        term: "maxwell-equations-term",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\nabla \\times \\mathbf{B} = \\mu_0 \\mathbf{J} + \\mu_0 \\varepsilon_0 \\frac{\\partial \\mathbf{E}}{\\partial t}",
+        text: {
+          en: "Ampère's law with Maxwell's addition, in modern vector notation. The last term, the displacement current, says that a changing electric field makes a magnetic field just as a current in a wire does. It keeps the equations consistent where charge piles up, as on the plates of a condenser, and it is what lets the field carry waves through empty space.",
+          he: "חוק אמפר עם התוספת של מקסוול, בכתיב וקטורי מודרני. האיבר האחרון, זרם ההעתקה, אומר ששדה חשמלי משתנה יוצר שדה מגנטי בדיוק כמו זרם בתיל. הוא שומר על עקביות המשוואות במקום שבו מטען מצטבר, כמו על לוחות של קבל, והוא מה שמאפשר לשדה לשאת גלים דרך מרחב ריק.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "displacement-current" },
+      },
+      {
+        tex: "c = \\frac{1}{\\sqrt{\\mu_0 \\varepsilon_0}}",
+        text: {
+          en: "Combining the field equations gives a wave equation whose speed depends only on two constants measured with coils and condensers, with no light involved. In Maxwell's units this speed was the ratio of the electromagnetic to the electrostatic unit of charge, which Weber and Kohlrausch had measured as 310,740,000 metres per second; it came out so near the speed of light that he concluded light is an electromagnetic wave.",
+          he: "צירוף משוואות השדה נותן משוואת גלים שמהירותה תלויה רק בשני קבועים הנמדדים בסלילים ובקבלים, בלי שום אור. ביחידות של מקסוול המהירות הזאת הייתה היחס בין היחידה האלקטרומגנטית ליחידה האלקטרוסטטית של מטען, שוובר וקולראוש מדדו כ־310,740,000 מטר בשנייה; היא יצאה קרובה כל כך למהירות האור, שמקסוול הסיק שהאור הוא גל אלקטרומגנטי.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "deriving-the-em-wave-equation" },
+      },
+      {
+        tex: "n^{2} = \\varepsilon_r\\,\\mu_r",
+        text: {
+          en: "A prediction in the abstract of the 1865 paper: in a transparent body the square of the refractive index should equal the product of the specific dielectric capacity and the specific magnetic capacity. It tied an optical number to two electrical ones, and was one of the first tests the new theory faced.",
+          he: "תחזית מתוך תקציר המאמר של 1865: בגוף שקוף ריבוע מקדם השבירה צריך להיות שווה למכפלת הקיבול הדיאלקטרי הסגולי והקיבול המגנטי הסגולי. היא קשרה מספר אופטי לשני מספרים חשמליים, והייתה אחד המבחנים הראשונים שהתאוריה החדשה עמדה בפניהם.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "index-of-refraction" },
+      },
+      {
+        tex: "f(v) = 4\\pi v^{2} \\left(\\frac{m}{2\\pi k_B T}\\right)^{3/2} e^{-m v^{2}/2 k_B T}",
+        text: {
+          en: "The distribution of molecular speeds in a gas at temperature T, written in modern form. Maxwell reached it in his 1860 “Illustrations of the Dynamical Theory of Gases” by treating the molecules as colliding elastic spheres; few molecules are very slow or very fast, and the peak moves to higher speeds as the gas warms.",
+          he: "התפלגות המהירויות של המולקולות בגז בטמפרטורה T, בכתיב מודרני. מקסוול הגיע אליה ב״המחשות לתאוריה הדינמית של הגזים״ מ־1860, כשהתייחס למולקולות ככדורים אלסטיים מתנגשים; מעט מולקולות איטיות מאוד או מהירות מאוד, והשיא זז למהירויות גבוהות יותר כשהגז מתחמם.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
+      },
+    ],
+    table: {
+      title: { en: "Electricity against light, 1865", he: "חשמל מול אור, 1865" },
+      intro: {
+        en: "The speeds Maxwell set side by side in section 96 of “A Dynamical Theory of the Electromagnetic Field”, in metres per second. The first comes from electrical measurements alone; the others are measurements of light. The last row is the modern value, exact by definition.",
+        he: "המהירויות שמקסוול העמיד זו לצד זו בסעיף 96 של ״תאוריה דינמית של השדה האלקטרומגנטי״, במטרים לשנייה. הראשונה באה ממדידות חשמליות בלבד; האחרות הן מדידות של אור. השורה האחרונה היא הערך המודרני, מדויק לפי הגדרה.",
+      },
+      header: [
+        { en: "Measured by", he: "נמדד בידי" },
+        { en: "Method", he: "שיטה" },
+        { en: "m/s", he: "מ׳/ש׳" },
+      ],
+      rows: [
+        [{ en: "Weber and Kohlrausch", he: "ובר וקולראוש" }, { en: "Ratio of electromagnetic to electrostatic unit of charge: a condenser charged, then discharged through a galvanometer", he: "היחס בין היחידה האלקטרומגנטית לאלקטרוסטטית של מטען: קבל שנטען ונפרק דרך גלוונומטר" }, "310,740,000"],
+        [{ en: "Fizeau", he: "פיזו" }, { en: "Light in air", he: "אור באוויר" }, "314,858,000"],
+        [{ en: "Foucault", he: "פוקו" }, { en: "Light in air, rotating mirror", he: "אור באוויר, מראה מסתובבת" }, "298,000,000"],
+        [{ en: "Astronomers", he: "אסטרונומים" }, { en: "Aberration of starlight and the radius of the Earth's orbit", he: "סטיית האור של הכוכבים ורדיוס מסלול כדור הארץ" }, "308,000,000"],
+        [{ en: "Modern", he: "היום" }, { en: "Speed of light in vacuum, fixed by definition", he: "מהירות האור בריק, קבועה לפי הגדרה" }, "299,792,458"],
+      ],
+    },
+    links: [
+      {
+        url: "https://doi.org/10.1098/rstl.1865.0008",
+        label: { en: "A Dynamical Theory of the Electromagnetic Field, Philosophical Transactions (1865)", he: "״תאוריה דינמית של השדה האלקטרומגנטי״, Philosophical Transactions ‏(1865)" },
+        publisher: "Royal Society",
+      },
+      {
+        url: "https://doi.org/10.1098/rstl.1860.0005",
+        label: { en: "On the Theory of Compound Colours, Philosophical Transactions (1860)", he: "״על התאוריה של צבעים מורכבים״, Philosophical Transactions ‏(1860)" },
+        publisher: "Royal Society",
+      },
+      {
+        url: "https://archive.org/details/electricandmagne01maxwrich",
+        label: { en: "A Treatise on Electricity and Magnetism, vol. 1 (1873), full scan", he: "״חיבור על חשמל ומגנטיות״, כרך 1 (1873), סריקה מלאה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/scientificpapers01maxwuoft",
+        label: { en: "The Scientific Papers of James Clerk Maxwell, vol. 1 (Cambridge, 1890), full scan", he: "״הכתבים המדעיים של ג׳יימס קלרק מקסוול״, כרך 1 (קיימברידג׳, 1890), סריקה מלאה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://collections.vam.ac.uk/item/O1507612/tartan-ribbon-photograph-dr-da-spencer",
+        label: { en: "Tartan Ribbon, D. A. Spencer's print from the 1861 positives", he: "הסרט המשובץ, ההדפס של ד. א. ספנסר מהשקופיות של 1861" },
+        publisher: "Victoria and Albert Museum (Royal Photographic Society Collection)",
+      },
+      {
+        url: "https://www.clerkmaxwellfoundation.org/html/about_maxwell.html",
+        label: { en: "Who was James Clerk Maxwell? Life, key dates and his birthplace at 14 India Street", he: "מי היה ג׳יימס קלרק מקסוול? חייו, תאריכים חשובים ובית הולדתו ברחוב אינדיה 14" },
+        publisher: "James Clerk Maxwell Foundation",
+      },
+      {
+        url: "https://cavmag.phy.cam.ac.uk/issue-32/150-years-of-the-cavendish/the-birth-of-the-cavendish-laboratory/",
+        label: { en: "The birth of the Cavendish Laboratory", he: "הולדתה של מעבדת קוונדיש" },
+        publisher: "Cavendish Laboratory, University of Cambridge",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Maxwell/",
+        label: { en: "James Clerk Maxwell, a biography", he: "ג׳יימס קלרק מקסוול, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: [
+      "maxwell-equations-term",
+      "displacement-current",
+      "em-wave-equation-term",
+      "speed-of-light",
+      "transverse-wave-em",
+      "maxwell-boltzmann-distribution",
+      "kinetic-theory",
+      "maxwells-demon",
+      "maxwell-stress-tensor",
+    ],
+  },
+
+  "roger-penrose": {
+    figures: [
+      figure("roger-penrose/collapse-diagram.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "A star collapsing into a black hole, as a Penrose diagram", he: "כוכב שקורס לחור שחור, בדיאגרמת פנרוז" },
+        caption: {
+          en: "Time runs upwards and light rays travel at 45 degrees, however far away they are: Penrose's conformal method squeezes the whole of an infinite spacetime into a finite drawing. The orange region is the collapsing star, whose surface curves in towards the centre. EH is the event horizon; the grey region inside it is the black hole, where every sphere is a trapped surface, and the wavy line at the top, r = 0, is the singularity where spacetime ends. The edges ℐ⁺ and ℐ⁻ are where light rays come from and go to at infinity.",
+          he: "הזמן זורם כלפי מעלה וקרני אור נעות בזווית של 45 מעלות, רחוקות ככל שיהיו: השיטה הקונפורמית של פנרוז דוחסת מרחב־זמן אינסופי שלם לציור סופי. האזור הכתום הוא הכוכב הקורס, ששפתו מתעקלת פנימה אל המרכז. EH הוא אופק האירועים; האזור האפור שבתוכו הוא החור השחור, שבו כל ספירה היא משטח לכוד, והקו הגלי למעלה, r = 0, הוא הסינגולריות שבה המרחב־זמן נגמר. השוליים ℐ⁺ ו־ℐ⁻ הם המקום שממנו קרני האור באות ואליו הן הולכות באינסוף.",
+        },
+        alt: {
+          en: "A diagram shaped like a right triangle: a vertical line r = 0 on the left, an orange hatched band along it for the star, a straight 45-degree line marked EH, a grey triangle at the top below a wavy line labelled r = 0, and a pale blue region to the right bounded by diagonal edges marked ℐ⁺ and ℐ⁻.",
+          he: "תרשים בצורת משולש ישר זווית: קו אנכי r = 0 משמאל, רצועה כתומה מקווקוות לאורכו המייצגת את הכוכב, קו ישר בזווית 45 מעלות המסומן EH, משולש אפור למעלה מתחת לקו גלי המסומן r = 0, ואזור תכלת מימין התחום בצלעות אלכסוניות המסומנות ℐ⁺ ו־ℐ⁻.",
+        },
+        term: "penrose-diagram",
+      }),
+      figure("roger-penrose/oxford-paving.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "Penrose tiling outside the Mathematical Institute, Oxford", he: "ריצוף פנרוז מחוץ למכון המתמטי באוקספורד" },
+        caption: {
+          en: "The paving at the entrance to the Andrew Wiles Building, home of Oxford's Mathematical Institute, laid with two rhombus-shaped tiles. Rules for matching their corners force the pattern never to repeat. Penrose added the curved metal bands, which join from tile to tile into a larger pattern while every tile of each shape carries the same design.",
+          he: "הריצוף בכניסה לבניין אנדרו ויילס, משכנו של המכון המתמטי של אוקספורד, עשוי משני אריחים בצורת מעוין. כללים להתאמת הפינות שלהם מכריחים את הדוגמה לעולם לא לחזור על עצמה. פנרוז הוסיף את רצועות המתכת המעוקלות, שמתחברות מאריח לאריח לדוגמה גדולה יותר, בעוד שכל אריח מאותה צורה נושא אותו עיטור.",
+        },
+        alt: {
+          en: "Grey stone paving made of rhombus-shaped tiles of two kinds, crossed by light and dark curved bands that link into overlapping circles across the floor.",
+          he: "ריצוף אבן אפור מאריחים בצורת מעוין משני סוגים, שחוצות אותו רצועות מעוקלות בהירות וכהות המתחברות למעגלים חופפים לאורך הרצפה.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\theta_{+} < 0 \\quad\\text{and}\\quad \\theta_{-} < 0",
+        text: {
+          en: "A closed trapped surface, the idea that came to Penrose in the autumn of 1964. Send flashes of light at right angles out of a closed surface, one set outwards and one inwards. Around an ordinary sphere the outgoing flash spreads and its area grows, so its expansion θ₊ is positive. On a trapped surface both expansions are negative: even the light heading outwards converges. Every sphere inside a black hole's horizon is like this, and the property survives any small change to the shape of the collapse.",
+          he: "משטח לכוד סגור, הרעיון שעלה בדעתו של פנרוז בסתיו 1964. שולחים הבזקי אור בניצב למשטח סגור, קבוצה אחת החוצה ואחת פנימה. סביב ספירה רגילה ההבזק היוצא מתפשט והשטח שלו גדל, ולכן ההתפשטות θ₊ שלו חיובית. על משטח לכוד שתי ההתפשטויות שליליות: גם האור שפונה החוצה מתכנס. כל ספירה בתוך אופק של חור שחור היא כזאת, והתכונה הזאת שורדת כל שינוי קטן בצורת הקריסה.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "singularity-theorems" },
+      },
+      {
+        tex: "R_{\\mu\\nu}\\,k^{\\mu}k^{\\nu} \\ge 0",
+        text: {
+          en: "The one condition Penrose's 1965 theorem asks of matter, for every light-like direction k: in practice, that the energy density is positive. Through Einstein's equations it means gravity always focuses light rays and never spreads them. Combine it with a trapped surface and a space that starts out open and infinite, and some light rays must come to an end after a finite distance: the spacetime is incomplete, and that is what a singularity is. No symmetry is assumed anywhere.",
+          he: "התנאי היחיד שהמשפט של פנרוז מ־1965 דורש מן החומר, לכל כיוון אור k: בפועל, שצפיפות האנרגיה חיובית. דרך משוואות איינשטיין משמעותו שהכבידה תמיד ממקדת קרני אור ולעולם אינה מפזרת אותן. אם מצרפים אליו משטח לכוד ומרחב שמתחיל פתוח ואינסופי, חלק מקרני האור חייבות להיגמר אחרי מרחק סופי: המרחב־זמן אינו שלם, וזו בדיוק סינגולריות. בשום מקום לא מניחים סימטריה.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "singularity-theorems" },
+      },
+      {
+        tex: "\\tilde g_{\\mu\\nu} = \\Omega^{2}\\, g_{\\mu\\nu}",
+        text: {
+          en: "The conformal rescaling Penrose introduced in 1963. Multiplying the metric by a factor Ω² that falls to zero far away changes every length but keeps every angle, so light rays still run at 45 degrees. Infinitely distant places and the infinite past and future are brought in to the edge of a finite map, where they can be studied like any other boundary. Drawn this way a spacetime becomes a Penrose diagram.",
+          he: "השינוי הקונפורמי של קנה המידה שפנרוז הציג ב־1963. הכפלת המטריקה בגורם Ω² שיורד לאפס הרחק משנה כל אורך אבל שומרת על כל זווית, ולכן קרני האור עדיין נעות בזווית של 45 מעלות. מקומות רחוקים לאין סוף, והעבר והעתיד האינסופיים, מובאים אל השוליים של מפה סופית, ושם אפשר לחקור אותם כמו כל שפה אחרת. מרחב־זמן שמצויר כך הוא דיאגרמת פנרוז.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "penrose-diagrams" },
+      },
+      {
+        tex: "A = 8\\pi M\\left(M + \\sqrt{M^{2} - a^{2}}\\right)",
+        text: {
+          en: "The horizon area of a spinning (Kerr) black hole of mass M and spin parameter a, in units where G = c = 1. In 1969 Penrose showed that a particle sent into the ergosphere, just outside the horizon, can split in two so that one piece falls in and the other escapes with more energy than the original had; the extra is taken from the hole's rotation. The mass goes down while the area goes up, so the process is allowed. Since the area can never shrink, the hole can lose mass only until it stops spinning, at √(A/16π).",
+          he: "שטח האופק של חור שחור מסתובב (חור קר) שמסתו M ופרמטר הסיבוב שלו a, ביחידות שבהן G = c = 1. ב־1969 הראה פנרוז שחלקיק שנשלח אל הארגוספרה, ממש מחוץ לאופק, יכול להתפצל לשניים כך שחלק אחד נופל פנימה והאחר נמלט עם יותר אנרגיה מכפי שהייתה לחלקיק המקורי; התוספת נלקחת מהסיבוב של החור. המסה קטנה בעוד השטח גדל, ולכן התהליך מותר. מאחר שהשטח לעולם אינו קטן, החור יכול לאבד מסה רק עד שהוא מפסיק להסתובב, עד ‎√(A/16π)‎.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "kerr-and-the-ergosphere" },
+      },
+    ],
+    table: {
+      title: { en: "How much energy can be taken from a spinning black hole?", he: "כמה אנרגיה אפשר להוציא מחור שחור מסתובב?" },
+      intro: {
+        en: "Computed from the Kerr horizon area formula above (G = c = 1), a modern calculation, not Penrose's own table. The irreducible mass is the mass of a non-spinning hole with the same horizon area; the rest of the mass is rotational energy that processes like Penrose's can in principle extract.",
+        he: "חושב מהנוסחה לשטח האופק של חור קר שלמעלה (G = c = 1). זה חישוב מודרני, לא טבלה של פנרוז עצמו. המסה הבלתי פריקה היא המסה של חור שאינו מסתובב ששטח האופק שלו זהה; שאר המסה הוא אנרגיית סיבוב שתהליכים כמו זה של פנרוז יכולים, עקרונית, להוציא.",
+      },
+      header: [
+        { en: "Spin a/M", he: "סיבוב a/M" },
+        { en: "Irreducible mass M_irr/M", he: "מסה בלתי פריקה M_irr/M" },
+        { en: "Most energy extractable (% of mass)", he: "האנרגיה המרבית שאפשר להוציא (% מהמסה)" },
+      ],
+      rows: [
+        ["0", "1", "0"],
+        ["0.5", "0.966", "3.4"],
+        ["0.9", "0.847", "15.3"],
+        ["0.99", "0.755", "24.5"],
+        [{ en: "1 (maximal spin)", he: "1 (סיבוב מרבי)" }, "0.707", "29.3"],
+      ],
+    },
+    links: [
+      {
+        url: "https://doi.org/10.1103/PhysRevLett.14.57",
+        label: { en: "Gravitational Collapse and Space-Time Singularities, the singularity theorem, Physical Review Letters 14 (18 January 1965)", he: "״קריסה כבידתית וסינגולריות של המרחב־זמן״, משפט הסינגולריות, Physical Review Letters כרך 14 (18 בינואר 1965)" },
+        publisher: "American Physical Society",
+      },
+      {
+        url: "https://doi.org/10.1098/rspa.1970.0021",
+        label: { en: "The singularities of gravitational collapse and cosmology, with Stephen Hawking, Proceedings of the Royal Society A 314 (1970)", he: "״הסינגולריות של קריסה כבידתית ושל הקוסמולוגיה״, עם סטיבן הוקינג, Proceedings of the Royal Society A כרך 314 (1970)" },
+        publisher: "The Royal Society",
+      },
+      {
+        url: "https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf",
+        label: { en: "Scientific background to the 2020 Nobel Prize in Physics: trapped surfaces, Penrose diagrams and the Penrose process", he: "הרקע המדעי לפרס נובל לפיזיקה 2020: משטחים לכודים, דיאגרמות פנרוז ותהליך פנרוז" },
+        publisher: "Royal Swedish Academy of Sciences",
+      },
+      {
+        url: "https://arxiv.org/abs/1410.5226",
+        label: { en: "The 1965 Penrose singularity theorem, a review of its history and legacy by José Senovilla and David Garfinkle (2015)", he: "משפט הסינגולריות של פנרוז מ־1965, סקירה של ההיסטוריה והמורשת שלו מאת חוסה סנובייה ודייוויד גרפינקל (2015)" },
+        publisher: "Classical and Quantum Gravity, via arXiv",
+      },
+      {
+        url: "https://www.maths.ox.ac.uk/node/15074",
+        label: { en: "A is for Aperiodic Tiles: Penrose's tilings and the paving outside the Mathematical Institute", he: "״A is for Aperiodic Tiles״: הריצופים של פנרוז והריצוף מחוץ למכון המתמטי" },
+        publisher: "Mathematical Institute, University of Oxford",
+      },
+      {
+        url: "https://escherinhetpaleis.nl/en/escher-today/ascending-and-descending",
+        label: { en: "Ascending and Descending: how the Penroses' impossible staircase reached M. C. Escher", he: "״עולים ויורדים״: איך גרם המדרגות הבלתי אפשרי של בני פנרוז הגיע אל מאוריץ קורנליס אשר" },
+        publisher: "Escher in Het Paleis",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Penrose/",
+        label: { en: "Roger Penrose, biography in the MacTutor History of Mathematics archive", he: "רוג׳ר פנרוז, ביוגרפיה בארכיון MacTutor לתולדות המתמטיקה" },
+        publisher: "University of St Andrews",
+      },
+    ],
+    terms: ["trapped-surface", "singularity", "penrose-diagram", "cosmic-censorship", "penrose-process", "ergosphere", "energy-conditions", "event-horizon", "light-cone"],
+  },
+
+  "georges-lemaitre": {
+    figures: [
+      figure("georges-lemaitre/atome-primitif-title-page.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "L'Hypothèse de l'atome primitif, 1946", he: "״השערת האטום הקדמון״, 1946" },
+        caption: {
+          en: "The title page of L'Hypothèse de l'atome primitif. Essai de cosmogonie (The primeval atom hypothesis: an essay on cosmogony), published in 1946 by the Éditions du Griffon in Neuchâtel and Dunod in Paris, with a preface by the Swiss mathematician Ferdinand Gonseth. It gathers Lemaître's essays on the idea he had first put forward in 1931: that the universe began as a single primeval atom that broke into ever smaller pieces. This copy is in the Musée L, the museum of the University of Louvain at Louvain-la-Neuve.",
+          he: "דף השער של L'Hypothèse de l'atome primitif. Essai de cosmogonie (השערת האטום הקדמון: מסה על בריאת העולם), שיצא לאור ב־1946 בהוצאת Éditions du Griffon בנֵשאטל ובהוצאת Dunod בפריז, עם הקדמה של המתמטיקאי השווייצרי פרדיננד גונסת. הספר מקבץ את המסות של למטר על הרעיון שהציע לראשונה ב־1931: שהיקום התחיל כ״אטום קדמון״ יחיד שהתפרק לחלקים קטנים והולכים. העותק הזה שמור במוזיאון L, המוזיאון של אוניברסיטת לוון בלובן־לה־נב.",
+        },
+        alt: {
+          en: "A pale grey printed title page reading Les problèmes de la philosophie des sciences, L'Hypothèse de l'atome primitif, Essai de cosmogonie, par Georges Lemaître, Professeur à l'Université de Louvain, with a small griffin emblem and the publishers' names Neuchâtel, Éditions du Griffon, and Paris, Dunod éditeur at the foot.",
+          he: "דף שער מודפס בצבע אפור בהיר, ועליו בצרפתית: L'Hypothèse de l'atome primitif, Essai de cosmogonie, מאת ז׳ורז׳ למטר, פרופסור באוניברסיטת לוון, סמל קטן של גריפון, ובתחתית שמות ההוצאות בנֵשאטל ובפריז.",
+        },
+      }),
+      figure("georges-lemaitre/burroughs-e101.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "At the Burroughs E101, Louvain, 1959", he: "ליד מחשב ה־Burroughs E101, לוון, 1959" },
+        caption: {
+          en: "Lemaître, standing, with Andrée Bartholomé at the Burroughs E101 in the laboratory for numerical research of the University of Louvain, May 1959. He had founded the laboratory in 1952, and after seeing the machine at the 1958 World's Fair in Brussels he helped pay for it: it was the university's first electronic computer. He spent much of his last years on calculation and programming.",
+          he: "למטר, עומד, עם אנדרה ברתולומה ליד מחשב ה־Burroughs E101 במעבדה למחקר נומרי של אוניברסיטת לוון, מאי 1959. הוא ייסד את המעבדה ב־1952, ואחרי שראה את המכונה בתערוכה העולמית בבריסל ב־1958 עזר לממן את רכישתה: זה היה המחשב האלקטרוני הראשון של האוניברסיטה. בשנותיו האחרונות הקדיש חלק גדול מזמנו לחישוב ולתכנות.",
+        },
+        alt: {
+          en: "A black and white photograph of a room lit by two studio lamps: a woman seated at a desk-sized machine with a keyboard and a printer, a priest in a cassock and glasses standing beside it with his hands on a paper-tape unit, and a man at a desk in the background.",
+          he: "תצלום בשחור־לבן של חדר המואר בשני פנסי סטודיו: אישה יושבת ליד מכונה בגודל שולחן עם מקלדת ומדפסת, כומר בגלימה ובמשקפיים עומד לצדה וידיו על יחידת סרט נייר, ואיש יושב ליד שולחן ברקע.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "v = H_0\\, r",
+        text: {
+          en: "The velocity–distance law: a galaxy at distance r recedes at a speed v proportional to it. Lemaître derived it from general relativity in 1927 and, from 42 nebulae, put the constant at 625 km/s per megaparsec, two years before Hubble published it from better data. In 2018 the International Astronomical Union recommended calling it the Hubble–Lemaître law. It holds for distances small enough that the speed is well below that of light.",
+          he: "חוק המהירות–מרחק: גלקסיה במרחק r מתרחקת במהירות v שפרופורציונלית למרחק. למטר גזר אותו מתורת היחסות הכללית ב־1927, ומתוך 42 ערפיליות העריך את הקבוע ב־625 ק״מ בשנייה למגה־פרסק, שנתיים לפני שהאבל פרסם אותו מנתונים טובים יותר. ב־2018 המליץ האיגוד האסטרונומי הבין־לאומי לקרוא לו חוק האבל–למטר. החוק תקף במרחקים קטנים מספיק כדי שהמהירות תהיה נמוכה בהרבה ממהירות האור.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "hubble-and-cosmological-redshift" },
+      },
+      {
+        tex: "\\frac{R'}{R} = \\frac{v}{r c} = 0.68 \\times 10^{-27}\\ \\mathrm{cm^{-1}}",
+        text: {
+          en: "Equation 24 of the 1927 paper, as Lemaître wrote it. R is the radius of the universe and R′ its rate of change with time, measured in units where time is multiplied by c; dividing the 625 km/s per megaparsec by the speed of light gives this number. In his English translation of 1931 he kept only the number and cut the paragraphs that showed where it came from.",
+          he: "משוואה 24 במאמר של 1927, כפי שלמטר כתב אותה. R הוא הרדיוס של היקום ו־R′ קצב השינוי שלו בזמן, ביחידות שבהן הזמן מוכפל ב־c; חלוקה של 625 ק״מ בשנייה למגה־פרסק במהירות האור נותנת את המספר הזה. בתרגום לאנגלית של 1931 השאיר רק את המספר, וקיצץ את הפסקאות שהראו מאין הוא בא.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "hubble-and-cosmological-redshift" },
+      },
+      {
+        tex: "1 + z = \\frac{R_{\\text{now}}}{R_{\\text{then}}}",
+        text: {
+          en: "Lemaître's reading of the redshift, equation 22 of the 1927 paper in modern letters: light that left a galaxy when the radius of the universe was R_then arrives stretched by the same factor as space itself, so its redshift z measures how much the universe has grown in between. The nebulae are not flying through space; space is expanding.",
+          he: "הקריאה של למטר בהסטה לאדום, משוואה 22 במאמר של 1927 בסימונים מודרניים: אור שיצא מגלקסיה כשהרדיוס של היקום היה R_then מגיע מתוח באותו יחס שבו התמתח המרחב עצמו, ולכן ההסטה לאדום z מודדת בכמה גדל היקום בינתיים. הערפיליות אינן עפות דרך המרחב; המרחב הוא שמתפשט.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "hubble-and-cosmological-redshift" },
+      },
+      {
+        tex: "\\left(\\frac{\\dot R}{R}\\right)^{2} = \\frac{8\\pi G}{3}\\rho - \\frac{k c^{2}}{R^{2}} + \\frac{\\Lambda c^{2}}{3}",
+        text: {
+          en: "The expansion equation of a uniform universe, found by Friedmann in 1922 and again, independently and with pressure included, by Lemaître in 1927, in modern notation. The rate of expansion is set by the density ρ, the curvature k and the cosmological constant Λ. Lemaître used it for a universe that grows out of Einstein's static one, and in 1931 for one that starts from zero radius and pauses before speeding up.",
+          he: "משוואת ההתפשטות של יקום אחיד, שפרידמן מצא ב־1922 ולמטר מצא שוב, באופן עצמאי ועם הלחץ, ב־1927, בכתיב מודרני. קצב ההתפשטות נקבע בידי הצפיפות ρ, העקמומיות k והקבוע הקוסמולוגי Λ. למטר השתמש בה ליקום שצומח מתוך היקום הסטטי של איינשטיין, וב־1931 ליקום שמתחיל מרדיוס אפס ומתעכב לפני שהוא מאיץ.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "friedmann-equations" },
+      },
+      {
+        tex: "\\rho_{\\text{vac}} = \\frac{\\Lambda c^{2}}{8\\pi G}, \\qquad p = -\\rho_{\\text{vac}}\\, c^{2}",
+        text: {
+          en: "The cosmological constant as the energy of empty space, in modern notation. In 1934 Lemaître wrote that everything happens as though the energy of the vacuum were not zero, and that it must carry a pressure p = −ρc² so that motion through the vacuum cannot be detected. A negative pressure like this pushes the expansion to speed up; it is the simplest form of today's dark energy.",
+          he: "הקבוע הקוסמולוגי כאנרגיה של המרחב הריק, בכתיב מודרני. ב־1934 כתב למטר שהכול קורה כאילו האנרגיה של הריק שונה מאפס, ושעליה לשאת לחץ ‎p = −ρc²‎ כדי שאי אפשר יהיה לגלות תנועה ביחס לריק. לחץ שלילי כזה דוחף את ההתפשטות להאיץ; זו הצורה הפשוטה ביותר של האנרגיה האפלה של ימינו.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "dark-matter-and-dark-energy" },
+      },
+    ],
+    table: {
+      title: { en: "The rate of expansion, from 1927 to today", he: "קצב ההתפשטות, מ־1927 ועד היום" },
+      intro: {
+        en: "Lemaître's 1927 values come from the same 42 nebulae, with and without weighting the far ones less; Hubble's is the best slope through his 1929 diagram. The last two rows are modern measurements, which still disagree with each other.",
+        he: "הערכים של למטר מ־1927 באים מאותן 42 ערפיליות, עם משקל קטן יותר לרחוקות ובלעדיו; הערך של האבל הוא השיפוע המתאים ביותר לתרשים שלו מ־1929. שתי השורות האחרונות הן מדידות מודרניות, שעדיין אינן מסכימות זו עם זו.",
+      },
+      header: [
+        { en: "Estimate", he: "הערכה" },
+        { en: "Year", he: "שנה" },
+        { en: "Rate (km/s per Mpc)", he: "קצב (ק״מ בשנייה למגה־פרסק)" },
+      ],
+      rows: [
+        [{ en: "Lemaître, adopted value (weighted)", he: "למטר, הערך שאימץ (עם משקלות)" }, "1927", "625"],
+        [{ en: "Lemaître, unweighted, grouped two ways", he: "למטר, בלי משקלות, בשתי חלוקות" }, "1927", "575 / 670"],
+        [{ en: "Hubble's velocity–distance diagram", he: "תרשים המהירות–מרחק של האבל" }, "1929", "≈ 530"],
+        [{ en: "Planck satellite, from the cosmic microwave background (modern)", he: "הלוויין פלאנק, מקרינת הרקע הקוסמית (מודרני)" }, "2018", "67.4 ± 0.5"],
+        [{ en: "SH0ES, from Cepheids and supernovae (modern)", he: "SH0ES, מכוכבי קפאיד וסופרנובות (מודרני)" }, "2022", "73.0 ± 1.0"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archives.uclouvain.be/exhibits/show/georges-lemaitre-en",
+        label: { en: "The Archives Georges Lemaître: an online exhibition of his papers, photographs and calculating machines", he: "ארכיון ז׳ורז׳ למטר: תערוכה מקוונת של כתביו, תצלומיו ומכונות החישוב שלו" },
+        publisher: "Université catholique de Louvain",
+      },
+      {
+        url: "https://arxiv.org/abs/1305.6470",
+        label: { en: "The 1927 paper in a complete English translation, with an editorial on the cuts of 1931, by Jean-Pierre Luminet (2013)", he: "המאמר של 1927 בתרגום מלא לאנגלית, עם מבוא על הקיצוצים של 1931, מאת ז׳אן־פייר לומינה (2013)" },
+        publisher: "General Relativity and Gravitation, via arXiv",
+      },
+      {
+        url: "https://doi.org/10.1093/mnras/91.5.483",
+        label: { en: "His own English translation of the 1927 paper, Monthly Notices 91 (1931)", he: "התרגום שלו עצמו לאנגלית של המאמר מ־1927, Monthly Notices כרך 91 (1931)" },
+        publisher: "Royal Astronomical Society",
+      },
+      {
+        url: "https://doi.org/10.1038/127706b0",
+        label: { en: "The beginning of the world from the point of view of quantum theory, Nature 127 (1931)", he: "״ראשית העולם מנקודת המבט של תורת הקוונטים״, Nature כרך 127 (1931)" },
+        publisher: "Nature",
+      },
+      {
+        url: "https://doi.org/10.1073/pnas.20.1.12",
+        label: { en: "Evolution of the expanding universe, the cosmological constant as vacuum energy, PNAS 20 (1934)", he: "״התפתחות היקום המתפשט״, הקבוע הקוסמולוגי כאנרגיה של הריק, PNAS כרך 20 (1934)" },
+        publisher: "Proceedings of the National Academy of Sciences",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Lemaitre/",
+        label: { en: "Georges Lemaître, a biography in the MacTutor History of Mathematics archive", he: "ז׳ורז׳ למטר, ביוגרפיה בארכיון MacTutor לתולדות המתמטיקה" },
+        publisher: "University of St Andrews",
+      },
+    ],
+    terms: ["hubble-constant", "cosmological-redshift", "friedmann-equations", "scale-factor", "cosmological-constant", "dark-energy", "flrw-metric", "cosmic-microwave-background"],
+  },
+  "hendrik-antoon-lorentz": {
+    figures: [
+      figure("hendrik-antoon-lorentz/versuch-einleitung.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The opening of the Versuch, 1895", he: "פתיחת ה־Versuch‏, 1895" },
+        caption: {
+          en: "Page 1 of the Versuch einer Theorie der electrischen und optischen Erscheinungen in bewegten Körpern (Leiden: Brill, 1895). Section 1 opens with the question the book sets out to answer: whether the ether takes part in the motion of ponderable bodies. Lorentz sides with Fresnel and an ether at rest, and names the difficulty at once: Michelson's interference experiment.",
+          he: "העמוד הראשון של ה־Versuch einer Theorie der electrischen und optischen Erscheinungen in bewegten Körpern (ליידן: בריל, 1895). סעיף 1 נפתח בשאלה שהספר מבקש לענות עליה: האם האתר משתתף בתנועת הגופים החומריים. לורנץ מצדד בפרנל ובאתר נח, ומציין מיד את הקושי: ניסוי ההתאבכות של מייקלסון.",
+        },
+        alt: {
+          en: "A printed German page headed EINLEITUNG, with a paragraph numbered § 1 and two footnotes at the foot of the page.",
+          he: "עמוד מודפס בגרמנית שבראשו הכותרת EINLEITUNG, ובו פסקה הממוספרת § 1 ושתי הערות שוליים בתחתית העמוד.",
+        },
+        term: "aether-luminiferous",
+      }),
+      figure("hendrik-antoon-lorentz/letter-to-thijsse-1925.avif", {
+        beside: "biography",
+        at: 7,
+        title: { en: "Lorentz to Thijsse, 18 June 1925", he: "לורנץ לתייסה, 18 ביוני 1925" },
+        caption: {
+          en: "Part of the first page of a letter from Lorentz to Jo Thijsse, second secretary of the Zuiderzee State Commission. Measuring x from one end of a channel, he expands the flow s and the water level h as MacLaurin series, s = s₀ + x s₀′ + ½x² s₀″ + …, and notes that the series are surely allowed; the question is only how fast they converge. With such series the storm equations could be solved after an expansion in Bessel functions had failed to converge.",
+          he: "חלק מהעמוד הראשון של מכתב מלורנץ ליו תייסה, המזכיר השני של הוועדה הממלכתית לים הדרומי. כשהוא מודד את x מקצה אחד של תעלה, הוא פורש את הזרם s ואת גובה המים h כטורי מקלורן, s = s₀ + x s₀′ + ½x² s₀″ + …, ומציין שאין ספק שהפיתוח מותר; השאלה היא רק כמה מהר הטורים מתכנסים. בעזרת טורים כאלה אפשר היה לפתור את משוואות הסערה, אחרי שפיתוח בפונקציות בסל לא התכנס.",
+        },
+        alt: {
+          en: "A handwritten page in Dutch beginning '§ 1. Ik reken x', with series for s and h written out term by term.",
+          he: "עמוד בכתב יד בהולנדית שנפתח במילים ״§ 1. Ik reken x״, ובו טורים עבור s ו־h הכתובים איבר אחר איבר.",
+        },
+      }),
+      figure("hendrik-antoon-lorentz/lorentz-force-1892.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "The Lorentz force in 1892", he: "כוח לורנץ ב־1892" },
+        caption: {
+          en: "Page 443 of La théorie électromagnétique de Maxwell et son application aux corps mouvants (1892). Equations (61) give the components X, Y, Z of the force on a charged particle as integrals over its charge density ρ: a first term from the dielectric displacement (f, g, h) of the ether, and a second from the particle's velocity (ξ, η, ζ) crossed with the magnetic force (α, β, γ).",
+          he: "עמוד 443 של La théorie électromagnétique de Maxwell et son application aux corps mouvants‏ (1892). משוואות (61) נותנות את הרכיבים X,‏ Y,‏ Z של הכוח על חלקיק טעון כאינטגרלים על צפיפות המטען ρ שלו: איבר ראשון מן ההעתק הדיאלקטרי (f, g, h) של האתר, ואיבר שני ממכפלה וקטורית של מהירות החלקיק (ξ, η, ζ) בכוח המגנטי (α, β, γ).",
+        },
+        alt: {
+          en: "A printed French page numbered 443, with three displayed equations for X, Y and Z bracketed together and labelled (61).",
+          he: "עמוד מודפס בצרפתית שמספרו 443, ובו שלוש משוואות מודגשות עבור X,‏ Y ו־Z, מחוברות בסוגר ומסומנות (61).",
+        },
+        term: "lorentz-force",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\mathbf{F} = q\\left(\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B}\\right)",
+        text: {
+          en: "In modern notation. In 1892 Lorentz wrote the force on a charged particle moving through the ether as three components: an electric part, and a part from the magnetic field that depends on the particle's velocity and acts across it. In 1904 he wrote the same law per unit charge as the electric force plus 1/c times the vector product of the velocity and the magnetic force.",
+          he: "בסימון מודרני. ב־1892 כתב לורנץ את הכוח על חלקיק טעון הנע דרך האתר כשלושה רכיבים: חלק חשמלי, וחלק מן השדה המגנטי שתלוי במהירות החלקיק ופועל בניצב לה. ב־1904 כתב את אותו חוק ליחידת מטען: הכוח החשמלי ועוד 1/c כפול המכפלה הווקטורית של המהירות בכוח המגנטי.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "the-lorentz-force" },
+      },
+      {
+        tex: "t' = t - \\frac{\\mathbf{p}\\cdot\\mathbf{r}}{V^{2}}",
+        text: {
+          en: "The 'local time' of the Versuch (1895), in Lorentz's own letters: p is the velocity of the moving system, r the position of a point in it, V the speed of light. Using t′ in place of t as the variable, he could write the equations for a moving body in the same form as for a body at rest, for effects of the first order in p/V.",
+          he: "״הזמן המקומי״ של ה־Versuch‏ (1895), באותיות של לורנץ עצמו: p היא מהירות המערכת הנעה, r מקומה של נקודה בה, V מהירות האור. כשהשתמש ב־t′ במקום t כמשתנה, יכול היה לכתוב את המשוואות של גוף נע באותה צורה כמו של גוף במנוחה, באפקטים מסדר ראשון ב־p/V.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "the-lorentz-transformation" },
+      },
+      {
+        tex: "L = L_{0}\\sqrt{1 - \\frac{v^{2}}{c^{2}}}",
+        text: {
+          en: "In modern form. The contraction hypothesis of 1892 and 1895: a body moving at speed v is shortened along its motion in this ratio, which exactly hides the effect Michelson and Morley looked for. For the Earth's orbital motion Lorentz worked out a shrinking of its diameter by about 6.5 cm.",
+          he: "בצורה מודרנית. השערת ההתכווצות מ־1892 ומ־1895: גוף הנע במהירות v מתקצר בכיוון תנועתו ביחס הזה, שמסתיר בדיוק את האפקט שמייקלסון ומורלי חיפשו. עבור תנועת כדור הארץ במסלולו חישב לורנץ שקוטרו מתקצר בכ־6.5 ס״מ.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "length-contraction" },
+      },
+      {
+        tex: "x' = \\gamma\\,(x - vt),\\qquad t' = \\gamma\\left(t - \\frac{vx}{c^{2}}\\right),\\qquad \\gamma = \\frac{1}{\\sqrt{1 - v^{2}/c^{2}}}",
+        text: {
+          en: "In modern form. In the 1904 paper Lorentz set out a change of coordinates and time for a system moving at any speed smaller than that of light, under which the equations of the ether and the electrons keep their form. Einstein made the same equations the basis of special relativity in 1905.",
+          he: "בצורה מודרנית. במאמר מ־1904 הציג לורנץ החלפה של קואורדינטות וזמן למערכת הנעה בכל מהירות הקטנה ממהירות האור, שהמשוואות של האתר והאלקטרונים שומרות תחתיה על צורתן. איינשטיין הניח את אותן משוואות ביסוד תורת היחסות הפרטית ב־1905.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "the-lorentz-transformation" },
+      },
+      {
+        tex: "\\Delta\\nu = \\frac{eB}{4\\pi m}",
+        text: {
+          en: "In modern notation, for the simplest case, the triplet. A charge vibrating in a magnetic field B has its frequency raised or lowered by this amount, so the spacing of the lines gives the ratio e/m of charge to mass. From Zeeman's measurements the vibrating particles came out negative, with the ratio found for cathode rays.",
+          he: "בסימון מודרני, למקרה הפשוט ביותר, השלישייה. תדירותו של מטען הרוטט בשדה מגנטי B עולה או יורדת בשיעור הזה, ולכן המרווח בין הקווים נותן את היחס e/m בין המטען למסה. ממדידות של זימן התברר שהחלקיקים הרוטטים שליליים, והיחס שלהם הוא זה שנמצא בקרני קתודה.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Numbers from Lorentz's work", he: "מספרים מעבודתו של לורנץ" },
+      intro: {
+        en: "The Michelson–Morley figures and the contraction as Lorentz gave them in the Versuch (1895), the electron mass from his Nobel lecture (1902), and tides from the Zuiderzee report (1926).",
+        he: "נתוני מייקלסון־מורלי וההתכווצות כפי שלורנץ הביא אותם ב־Versuch‏ (1895), מסת האלקטרון מהרצאת הנובל שלו (1902), והגאות מדוח הים הדרומי (1926).",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Value", he: "ערך" },
+        { en: "Where", he: "היכן" },
+      ],
+      rows: [
+        [{ en: "Light path in the Michelson–Morley apparatus (1887)", he: "מסלול האור במכשיר של מייקלסון ומורלי (1887)" }, "22 m", { en: "Versuch, § 89", he: "Versuch‏, § 89" }],
+        [{ en: "Fringe shift expected with an ether at rest", he: "הזזת הפסים הצפויה עם אתר נח" }, { en: "0.4 fringe", he: "0.4 פס" }, { en: "Versuch, § 89", he: "Versuch‏, § 89" }],
+        [{ en: "Largest shift observed", he: "ההזזה הגדולה ביותר שנצפתה" }, { en: "0.02 fringe", he: "0.02 פס" }, { en: "Versuch, § 89", he: "Versuch‏, § 89" }],
+        [{ en: "Contraction of the Earth's diameter by its orbital motion", he: "התכווצות קוטר כדור הארץ בגלל תנועתו במסלול" }, { en: "about 6.5 cm", he: "כ־6.5 ס״מ" }, { en: "Versuch, § 91", he: "Versuch‏, § 91" }],
+        [{ en: "Change in a metre rod turned from one position to the other", he: "השינוי במוט של מטר שמסובבים ממצב אחד לאחר" }, "1/200 µm", { en: "Versuch, § 91", he: "Versuch‏, § 91" }],
+        [{ en: "Mass of the electron, from the Zeeman effect and dispersion", he: "מסת האלקטרון, מאפקט זימן ומהנפיצה" }, { en: "about 1/800 of a hydrogen atom (modern value about 1/1837)", he: "כ־1/800 מאטום מימן (הערך המודרני כ־1/1837)" }, { en: "Nobel lecture, 11 December 1902", he: "הרצאת הנובל, 11 בדצמבר 1902" }],
+        [{ en: "Rise of storm levels at Westerland after the Amsteldiep was dammed (1924)", he: "העלייה בגובה המים בסערות בווסטרלנד אחרי סגירת האמסטלדיפ (1924)" }, { en: "calculated 30–35 cm, measured 32 cm", he: "חושב 30–35 ס״מ, נמדד 32 ס״מ" }, { en: "Zuiderzee report, 1926", he: "דוח הים הדרומי, 1926" }],
+        [{ en: "Amplitude of the main lunar tide (M2) at Westerland, north of that dam", he: "משרעת הגאות הירחית העיקרית (M2) בווסטרלנד, מצפון לאותו סכר" }, { en: "calculated 55 cm, measured 51 cm", he: "חושב 55 ס״מ, נמדד 51 ס״מ" }, { en: "Zuiderzee report, 1926", he: "דוח הים הדרומי, 1926" }],
+        [{ en: "Mean tidal range at Zurich, now and after closure (predicted)", he: "הפרש הגאות הממוצע בזוריך, כיום ואחרי הסגירה (חזוי)" }, { en: "105 cm, then about 165 cm", he: "105 ס״מ, ואחר כך כ־165 ס״מ" }, { en: "Zuiderzee report, 1926", he: "דוח הים הדרומי, 1926" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://de.wikisource.org/wiki/Versuch_einer_Theorie_der_electrischen_und_optischen_Erscheinungen_in_bewegten_K%C3%B6rpern",
+        label: { en: "Versuch einer Theorie der electrischen und optischen Erscheinungen in bewegten Körpern (1895), the full text with page scans", he: "Versuch einer Theorie der electrischen und optischen Erscheinungen in bewegten Körpern‏ (1895), הטקסט המלא עם סריקות העמודים" },
+        publisher: "Wikisource, from the copy of the Royal Netherlands Academy of Arts and Sciences",
+      },
+      {
+        url: "https://dwc.knaw.nl/DL/publications/PU00014148.pdf",
+        label: { en: "Electromagnetic phenomena in a system moving with any velocity smaller than that of light, Proceedings 6 (1904), pp. 809–831", he: "Electromagnetic phenomena in a system moving with any velocity smaller than that of light‏, כתבי האקדמיה כרך 6 (1904), עמ׳ 809–831" },
+        publisher: "Royal Netherlands Academy of Arts and Sciences, Digital Library",
+      },
+      {
+        url: "https://www.lorentz.leidenuniv.nl/history/zuiderzee/zuiderzee_rapport.pdf",
+        label: { en: "Verslag van de Staatscommissie Zuiderzee 1918–1926, the full report, scanned", he: "Verslag van de Staatscommissie Zuiderzee 1918–1926‏, הדוח המלא, סרוק" },
+        publisher: "Instituut-Lorentz, Leiden University",
+      },
+      {
+        url: "https://www.ilorentz.org/history/zuiderzee/NTvN_2022_7.pdf",
+        label: { en: "Lorentz en zijn berekening van de Afsluitdijk, by Hans Muller (in Dutch)", he: "Lorentz en zijn berekening van de Afsluitdijk‏, מאת הנס מולר (בהולנדית)" },
+        publisher: "Nederlands Tijdschrift voor Natuurkunde, July 2022",
+      },
+      {
+        url: "https://www.nobelprize.org/prizes/physics/1902/lorentz/lecture/",
+        label: { en: "The Theory of Electrons and the Propagation of Light, Nobel lecture, 11 December 1902", he: "תורת האלקטרונים והתפשטות האור, הרצאת הנובל, 11 בדצמבר 1902" },
+        publisher: "The Nobel Prize",
+      },
+      {
+        url: "https://www.universiteitleiden.nl/en/news/2018/02/original-letters-einstein-and-lorentz-donated-to-museum-boerhaave",
+        label: { en: "Original letters by Einstein and Lorentz donated to Museum Boerhaave (2018)", he: "מכתבים מקוריים של איינשטיין ולורנץ נתרמו למוזיאון בורהאווה (2018)" },
+        publisher: "Leiden University",
+      },
+      {
+        url: "https://dwc.knaw.nl/wp-content/berkelbio/34.lorentz.pdf",
+        label: { en: "Hendrik Antoon Lorentz, a biography with a list of his works and sources", he: "הנדריק אנטון לורנץ, ביוגרפיה עם רשימת חיבוריו ומקורות" },
+        publisher: "Royal Netherlands Academy of Arts and Sciences",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Lorentz/",
+        label: { en: "Hendrik Lorentz, a biography", he: "הנדריק לורנץ, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["lorentz-force", "lorentz-transformation", "length-contraction", "aether-luminiferous", "interferometer", "spectral-line", "refractive-index", "lorentz-transformation-of-fields", "abraham-lorentz-equation"],
+  },
+  "josiah-willard-gibbs": {
+    figures: [
+      figure("josiah-willard-gibbs/maxwell-surface-model.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Maxwell's model of Gibbs's surface", he: "הדגם של מקסוול למשטח של גיבס" },
+        caption: {
+          en: "The cast Maxwell sent to Gibbs shortly before his death in 1879: the thermodynamic surface of water, with energy, entropy and volume as its three coordinates, modelled by Maxwell from Gibbs's paper of 1873. In fig. 1 the energy axis is vertical, volume runs to the front and left and entropy to the right; fig. 2 turns the model to show its cut faces. Gibbs used it in his lectures at Yale; the photographs were published there in 1936.",
+          he: "היציקה שמקסוול שלח לגיבס זמן קצר לפני מותו ב־1879: המשטח התרמודינמי של מים, ששלוש הקואורדינטות שלו הן אנרגיה, אנטרופיה ונפח, כפי שמקסוול פיסל אותו על פי המאמר של גיבס מ־1873. באיור 1 ציר האנרגיה אנכי, הנפח פונה קדימה ושמאלה והאנטרופיה ימינה; איור 2 מסובב את הדגם ומראה את הפאות החתוכות שלו. גיבס השתמש בו בהרצאותיו בייל, והתצלומים התפרסמו שם ב־1936.",
+        },
+        alt: {
+          en: "Two photographs of a pale cast block on a black background: a curved, finely cracked upper surface with folds, seen from two sides, the second showing flat cut faces and a round hole.",
+          he: "שני תצלומים של גוש יצוק בהיר על רקע שחור: משטח עליון מעוקל עם סדקים דקים וקפלים, מצולם משני צדדים; בתצלום השני נראות פאות חתוכות ישרות וחור עגול.",
+        },
+        term: "critical-point",
+      }),
+      figure("josiah-willard-gibbs/equilibrium-offprint-tyndall.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The first part of the memoir, inscribed to Tyndall", he: "החלק הראשון של החיבור, עם הקדשה לטינדל" },
+        caption: {
+          en: "The offprint of the first part of “On the Equilibrium of Heterogeneous Substances”, from volume 3 of the Transactions of the Connecticut Academy, in its grey paper cover. Gibbs is named as professor of mathematical physics in Yale College, and at the top is written “Profr. John Tyndall, F.R.S., from the author”: one of the copies he mailed abroad. It is now in the Dibner Library of the Smithsonian Libraries.",
+          he: "התדפיס של החלק הראשון של ״על שיווי המשקל של חומרים הטרוגניים״, מתוך כרך 3 של כתב העת של האקדמיה של קונטיקט, בכריכת הנייר האפורה שלו. גיבס מוצג בו כפרופסור לפיזיקה מתמטית בקולג׳ של ייל, ובראש העמוד כתוב ״לפרופ׳ ג׳ון טינדל, חבר החברה המלכותית, מאת המחבר״: אחד העותקים ששלח לחוץ לארץ. היום הוא בספריית דיבנר של ספריות הסמית׳סוניאן.",
+        },
+        alt: {
+          en: "A worn grey printed cover reading On the Equilibrium of Heterogeneous Substances, First Part, by J. Willard Gibbs, with a handwritten dedication to John Tyndall at the top.",
+          he: "כריכה מודפסת אפורה ובלויה ועליה On the Equilibrium of Heterogeneous Substances, First Part, by J. Willard Gibbs, ובראשה הקדשה בכתב יד לג׳ון טינדל.",
+        },
+        term: "gibbs-free-energy",
+      }),
+      figure("josiah-willard-gibbs/statistical-mechanics-title-page.avif", {
+        beside: "formulas",
+        at: 3,
+        title: { en: "Elementary Principles in Statistical Mechanics, 1902", he: "״עקרונות יסודיים במכניקה סטטיסטית״, 1902" },
+        caption: {
+          en: "The title page of Gibbs's last book, published by Charles Scribner's Sons in New York and Edward Arnold in London as one of the Yale Bicentennial Publications. Its fourth chapter introduces the distribution he called canonical.",
+          he: "שער ספרו האחרון של גיבס, שיצא בהוצאת צ׳רלס סקריבנר בניו יורק ואדוארד ארנולד בלונדון, בסדרת פרסומי היובל המאתיים של ייל. בפרק הרביעי שלו מופיעה ההתפלגות שכינה קנונית.",
+        },
+        alt: {
+          en: "A printed title page: Elementary Principles in Statistical Mechanics, developed with especial reference to the rational foundation of thermodynamics, by J. Willard Gibbs, New York, Charles Scribner's Sons, London, Edward Arnold, 1902, with University of California library stamps.",
+          he: "שער מודפס: Elementary Principles in Statistical Mechanics, developed with especial reference to the rational foundation of thermodynamics, מאת J. Willard Gibbs, ניו יורק, Charles Scribner's Sons, לונדון, Edward Arnold, ‏1902, עם חותמות של ספריית אוניברסיטת קליפורניה.",
+        },
+        term: "canonical-ensemble",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "d\\varepsilon = t\\,d\\eta - p\\,dv + \\mu_1\\,dm_1 + \\mu_2\\,dm_2 + \\dots + \\mu_n\\,dm_n",
+        text: {
+          en: "Equation 12 of the memoir, in Gibbs's own letters: ε energy, η entropy, t temperature, p pressure, v volume, and m₁ … mₙ the masses of the components of a homogeneous body. The new coefficients μ are what he called the potentials of the components, today's chemical potentials: how much the energy rises when a little of one substance is added at constant entropy and volume. Where several phases meet in equilibrium, each potential must have the same value in all of them.",
+          he: "משוואה 12 בחיבור, באותיות של גיבס עצמו: ε אנרגיה, η אנטרופיה, t טמפרטורה, p לחץ, v נפח, ו־m₁ … mₙ המסות של הרכיבים של גוף הומוגני. המקדמים החדשים μ הם מה שכינה הפוטנציאלים של הרכיבים, הפוטנציאלים הכימיים של היום: בכמה עולה האנרגיה כשמוסיפים מעט מחומר אחד באנטרופיה ובנפח קבועים. במקום שבו כמה פאזות נפגשות בשיווי משקל, לכל פוטנציאל צריך להיות אותו ערך בכולן.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
+      },
+      {
+        tex: "\\zeta = \\varepsilon - t\\eta + p v",
+        text: {
+          en: "Equation 91 of the memoir. At constant temperature and pressure, the conditions of most chemistry, a system is in equilibrium when this function is as small as it can be, and its decrease measures the work a reaction can deliver. Chemists now call it the Gibbs free energy and write G = U − TS + PV; Gibbs's ψ = ε − tη and χ = ε + pv, defined beside it, are the Helmholtz free energy and the enthalpy.",
+          he: "משוואה 91 בחיבור. בטמפרטורה ובלחץ קבועים, התנאים של רוב הכימיה, מערכת נמצאת בשיווי משקל כשהפונקציה הזאת קטנה ככל האפשר, והירידה בה מודדת את העבודה שתגובה יכולה לתת. הכימאים קוראים לה היום האנרגיה החופשית של גיבס וכותבים G = U − TS + PV; הפונקציות ψ = ε − tη ו־χ = ε + pv, שגיבס הגדיר לצידה, הן האנרגיה החופשית של הלמהולץ והאנתלפיה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
+      },
+      {
+        tex: "f = n + 2 - r",
+        text: {
+          en: "The phase rule, as the memoir states it: a system of r coexisting phases built from n independently variable components is capable of n + 2 − r independent variations of phase (here f). Pure water (n = 1) has two freedoms as a single phase, one along the boiling or melting curve, and none at the triple point, where ice, water and vapour coexist at a single temperature and pressure.",
+          he: "כלל הפאזות, כפי שהחיבור מנסח אותו: מערכת של r פאזות המתקיימות יחד, הבנויה מ־n רכיבים שאפשר לשנות כל אחד בנפרד, מסוגלת ל־n + 2 − r שינויים בלתי תלויים (כאן f). למים טהורים (n = 1) יש שתי דרגות חופש בפאזה אחת, אחת לאורך עקומת הרתיחה או ההיתוך, ואפס בנקודה המשולשת, שבה קרח, מים ואדים מתקיימים יחד בטמפרטורה אחת ובלחץ אחד.",
+        },
+      },
+      {
+        tex: "P = e^{(\\psi - \\varepsilon)/\\Theta}",
+        text: {
+          en: "The canonical distribution, equation 91 of Elementary Principles: P is the probability of a phase of the system, ε its energy, Θ the modulus and ψ a constant fixed by requiring the probabilities to add up to one. Θ plays the part of temperature (today Θ = kT), and ψ is the free energy: written with the partition function Z, ψ = −kT ln Z, from which every thermodynamic quantity follows by differentiation.",
+          he: "ההתפלגות הקנונית, משוואה 91 ב״עקרונות יסודיים״: P היא ההסתברות של מופע (פאזה, בלשונו) של המערכת, ε האנרגיה שלו, Θ המודולוס ו־ψ קבוע שנקבע מהדרישה שסכום ההסתברויות יהיה אחד. Θ ממלא את תפקיד הטמפרטורה (היום Θ = kT), ו־ψ הוא האנרגיה החופשית: בכתיב של פונקציית החלוקה Z,‏ ψ = −kT ln Z, ומכאן כל גודל תרמודינמי מתקבל בגזירה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-partition-function" },
+      },
+    ],
+    table: {
+      title: { en: "Gibbs's thermodynamic papers in print", he: "המאמרים התרמודינמיים של גיבס בדפוס" },
+      intro: {
+        en: "Where and when the three papers appeared, as listed in his Scientific Papers (1906). All were printed in the Transactions of the Connecticut Academy of Arts and Sciences; the memoir came out in instalments over almost three years.",
+        he: "היכן ומתי יצאו שלושת המאמרים, לפי ״הכתבים המדעיים״ שלו (1906). כולם נדפסו בכתב העת של האקדמיה של קונטיקט לאמנויות ולמדעים; החיבור הגדול יצא בחלקים במשך כמעט שלוש שנים.",
+      },
+      header: [
+        { en: "Paper", he: "מאמר" },
+        { en: "Volume", he: "כרך" },
+        { en: "Pages", he: "עמודים" },
+        { en: "Printed", he: "נדפס" },
+      ],
+      rows: [
+        [{ en: "Graphical Methods in the Thermodynamics of Fluids", he: "שיטות גרפיות בתרמודינמיקה של זורמים" }, "2", "309–342", "1873"],
+        [{ en: "A Method of Geometrical Representation … by Means of Surfaces", he: "שיטה לייצוג גאומטרי … בעזרת משטחים" }, "2", "382–404", "1873"],
+        [{ en: "On the Equilibrium of Heterogeneous Substances, part 1", he: "על שיווי המשקל של חומרים הטרוגניים, חלק 1" }, "3", "108–248", { en: "Oct. 1875 – May 1876", he: "אוקטובר 1875 – מאי 1876" }],
+        [{ en: "On the Equilibrium of Heterogeneous Substances, part 2", he: "על שיווי המשקל של חומרים הטרוגניים, חלק 2" }, "3", "343–524", { en: "May 1877 – July 1878", he: "מאי 1877 – יולי 1878" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/Onequilibriumhe00Gibb",
+        label: { en: "On the Equilibrium of Heterogeneous Substances, first part: Gibbs's offprint inscribed to John Tyndall, full scan", he: "״על שיווי המשקל של חומרים הטרוגניים״, חלק ראשון: התדפיס של גיבס עם ההקדשה לג׳ון טינדל, סריקה מלאה" },
+        publisher: "Smithsonian Libraries, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/scientificpapers01gibbuoft",
+        label: { en: "The Scientific Papers of J. Willard Gibbs, vol. 1, Thermodynamics (1906), with Bumstead's biographical sketch, full scan", he: "״הכתבים המדעיים של ג׳. וילארד גיבס״, כרך 1, תרמודינמיקה (1906), עם הסקירה הביוגרפית של במסטד, סריקה מלאה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/elementaryprinci00gibbrich",
+        label: { en: "Elementary Principles in Statistical Mechanics (1902), full scan", he: "״עקרונות יסודיים במכניקה סטטיסטית״ (1902), סריקה מלאה" },
+        publisher: "University of California Libraries, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/elementsvectora00gibb",
+        label: { en: "Elements of Vector Analysis, the pamphlet printed for his students (1881), full scan", he: "״יסודות האנליזה הווקטורית״, החוברת שהודפסה לתלמידיו (1881), סריקה מלאה" },
+        publisher: "Smithsonian Libraries, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/commentaryonscie01donn",
+        label: { en: "A Commentary on the Scientific Writings of J. Willard Gibbs, vol. 1 (Yale, 1936), with photographs of Maxwell's model", he: "״פירוש לכתביו המדעיים של ג׳. וילארד גיבס״, כרך 1 (ייל, 1936), עם תצלומים של הדגם של מקסוול" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://hdl.handle.net/10079/fa/beinecke.gibbs",
+        label: { en: "Gibbs-Van Name papers: the family's papers on Gibbs and the editing of his works", he: "ארכיון גיבס–ואן ניים: מסמכי המשפחה על גיבס ועל עריכת כתביו" },
+        publisher: "Beinecke Rare Book and Manuscript Library, Yale University",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Gibbs/",
+        label: { en: "Josiah Willard Gibbs, a biography in the MacTutor History of Mathematics archive", he: "ג׳וסיה וילארד גיבס, ביוגרפיה בארכיון MacTutor לתולדות המתמטיקה" },
+        publisher: "University of St Andrews",
+      },
+    ],
+    terms: [
+      "gibbs-free-energy",
+      "canonical-ensemble",
+      "ensemble",
+      "partition-function",
+      "phase-space",
+      "helmholtz-free-energy",
+      "enthalpy",
+      "triple-point",
+      "critical-point",
+    ],
+  },
+  "alexander-friedmann": {
+    figures: [
+      figure("alexander-friedmann/krummung-manuscript-1922.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "On the curvature of space: the typed manuscript, 1922", he: "״על עקמומיות המרחב״: כתב היד המודפס, 1922" },
+        caption: {
+          en: "The first page of O krivizne prostranstva (On the curvature of space), the Russian typescript Friedmann finished in Petrograd on 29 May 1922 and sent to Paul Ehrenfest in Leiden on 3 June, asking him to place it in a journal if he found it interesting. The names of Einstein and de Sitter and the references at the foot are added by hand. The German translation reached the Zeitschrift für Physik on 29 June 1922. The typescript is kept with Ehrenfest's papers; the originals are at the Rijksmuseum Boerhaave in Leiden.",
+          he: "העמוד הראשון של O krivizne prostranstva (״על עקמומיות המרחב״), כתב היד הרוסי במכונת כתיבה שפרידמן סיים בפטרוגרד ב־29 במאי 1922 ושלח ב־3 ביוני לפאול ארנפסט בליידן, בבקשה שימצא לו כתב עת אם ימצא בו עניין. השמות של איינשטיין ושל דה סיטר וההפניות בתחתית העמוד נוספו בכתב יד. התרגום לגרמנית הגיע ל־Zeitschrift für Physik ב־29 ביוני 1922. כתב היד שמור עם כתביו של ארנפסט; המקור נמצא במוזיאון בורהאבה בליידן.",
+        },
+        alt: {
+          en: "A yellowed typewritten page in Russian headed О кривизне пространства and § 1, with the names Einstein and De Sitter written in by hand in violet ink several times, small handwritten corrections between the lines, and handwritten footnotes at the bottom.",
+          he: "דף מצהיב מודפס במכונת כתיבה ברוסית, שבראשו הכותרת О кривизне пространства ו־§ 1, ובו השמות Einstein ו־De Sitter כתובים ביד בדיו סגולה כמה פעמים, תיקונים קטנים בכתב יד בין השורות, והערות שוליים בכתב יד בתחתית.",
+        },
+        term: "friedmann-equations",
+      }),
+      figure("alexander-friedmann/manuscript-figure-1922.avif", {
+        beside: "formulas",
+        at: 2,
+        title: { en: "The hand-drawn figure of the 1922 manuscript", he: "הציור בכתב היד של 1922" },
+        caption: {
+          en: "A sheet drawn by hand among the pages of the manuscript, with the scale written in Russian (1 cm to 1 on the x axis, 1 cm to 0.1 on the y axis). The bold curve rises to its highest point, marked 4/27A², at x = 3/2 A. The peak is the dividing line of the paper: where λ/3c² lies against it decides whether the cubic under Friedmann's square root has positive roots, and so whether the world grows for ever, starts from a finite radius or swings from a point and back. At the peak itself sits Einstein's static world.",
+          he: "דף מצויר ביד בין דפי כתב היד, עם קנה מידה ברוסית (סנטימטר אחד לכל יחידה בציר x, סנטימטר אחד לכל 0.1 בציר y). העקומה המודגשת עולה לשיאה, המסומן ‎4/27A²‎, בנקודה ‎x = 3/2 A‎. השיא הוא קו פרשת המים של המאמר: המקום של ‎λ/3c²‎ ביחס אליו קובע אם לפולינום ממעלה שלישית שמתחת לשורש של פרידמן יש שורשים חיוביים, ולכן אם העולם גדל לעד, מתחיל מרדיוס סופי או נע מנקודה וחזרה אליה. בשיא עצמו נמצא העולם הסטטי של איינשטיין.",
+        },
+        alt: {
+          en: "A hand-drawn graph in ink on brown paper: x and y axes, a thin curve with a tall sharp peak near x = 1, a bold curve peaking lower at x = 3/2 A with a dashed line to the label 4/27A² on the y axis, a third curve rising from below, and the handwritten note Масштаб with the scales of both axes.",
+          he: "גרף מצויר ביד בדיו על נייר חום: צירי x ו־y, עקומה דקה עם שיא גבוה וחד ליד x = 1, עקומה מודגשת ששיאה נמוך יותר ב־x = 3/2 A עם קו מקווקו אל התווית 4/27A² בציר y, עקומה שלישית שעולה מלמטה, והערה בכתב יד Масштаб עם קני המידה של שני הצירים.",
+        },
+      }),
+      figure("alexander-friedmann/manuscript-last-page-1922.avif", {
+        beside: "formulas",
+        at: 3,
+        title: { en: "The last page, with the crossed-out age of the world", he: "העמוד האחרון, עם גיל העולם המחוק" },
+        caption: {
+          en: "The top of the last page of the typescript, signed A. Friedmann, Professor of Mechanics at the Petrograd Polytechnic Institute, Petrograd, 29 May 1922. The struck-out line gave an age of the world of the order of 10¹² years, with λ = 10⁻³⁷. In the printed paper this became a period of the world of about ten billion years, for λ = 0 and a mass of 5 × 10²¹ suns. The sentence that survives reads: these figures can of course have only an illustrative value.",
+          he: "החלק העליון של העמוד האחרון של כתב היד, חתום א. פרידמן, פרופסור למכניקה במכון הפוליטכני של פטרוגרד, פטרוגרד, 29 במאי 1922. השורה המחוקה נתנה לעולם גיל מסדר גודל של ‎10¹²‎ שנים, עם ‎λ = 10⁻³⁷‎. במאמר המודפס זה הפך למחזור של העולם של כעשרה מיליארד שנים, עבור ‎λ = 0‎ ומסה של ‎5 × 10²¹‎ שמשות. המשפט שנשאר אומר: למספרים האלה יכול להיות, כמובן, רק ערך להמחשה.",
+        },
+        alt: {
+          en: "The top of a typewritten page numbered 11: one line struck through in violet ink, a short typed sentence below it, a violet signature А. Фридман above two typed lines giving his title, and at the left Петроград, 29 мая 1922 года.",
+          he: "החלק העליון של דף מודפס שמספרו 11: שורה אחת מחוקה בדיו סגולה, מתחתיה משפט מודפס קצר, חתימה סגולה А. Фридман מעל שתי שורות מודפסות עם תוארו, ומשמאל Петроград, 29 мая 1922 года.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\frac{R'^2}{R^2} + \\frac{2R''}{R} + \\frac{c^2}{R^2} - \\lambda = 0, \\qquad \\frac{3R'^2}{R^2} + \\frac{3c^2}{R^2} - \\lambda = \\kappa c^2 \\rho",
+        text: {
+          en: "The two equations of the 1922 paper, close to Friedmann's own notation. R is the radius of curvature of a uniformly curved, closed space, now allowed to depend on time; the primes are derivatives with respect to time, ρ is the density of matter, λ the cosmological constant and κ = 8πG/c², which he took as 1.87 × 10⁻²⁷ cm/g. Setting R′ = R″ = 0 gives back Einstein's static world. Today they are called the Friedmann equations.",
+          he: "שתי המשוואות של המאמר מ־1922, קרוב לכתיב של פרידמן עצמו. R הוא רדיוס העקמומיות של מרחב סגור בעל עקמומיות אחידה, שמעתה מותר לו להשתנות עם הזמן; התגים הם נגזרות לפי הזמן, ρ צפיפות החומר, λ הקבוע הקוסמולוגי ו־‎κ = 8πG/c²‎, שאותו לקח כ־‎1.87 × 10⁻²⁷‎ ס״מ לגרם. אם מציבים ‎R′ = R″ = 0‎ חוזרים לעולם הסטטי של איינשטיין. היום הן נקראות משוואות פרידמן.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "friedmann-equations" },
+      },
+      {
+        tex: "\\frac{1}{c^2}\\left(\\frac{dR}{dt}\\right)^2 = \\frac{A - R + \\frac{\\lambda}{3c^2}R^3}{R}, \\qquad A = \\frac{\\kappa M}{6\\pi^2}",
+        text: {
+          en: "Friedmann integrated the first equation once and found this law for the speed at which the radius changes. The constant A is fixed by the total mass M of the closed universe (its volume is 2π²R³). Everything in the paper follows from the cubic in the numerator: the world can exist only where it is positive, so its roots decide how R can move.",
+          he: "פרידמן ביצע אינטגרציה אחת למשוואה הראשונה ומצא את החוק הזה למהירות שבה הרדיוס משתנה. הקבוע A נקבע בידי המסה הכוללת M של היקום הסגור (נפחו ‎2π²R³‎). כל מה שבמאמר נובע מהפולינום ממעלה שלישית שבמונה: העולם יכול להתקיים רק היכן שהוא חיובי, ולכן השורשים שלו קובעים איך R יכול לנוע.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "friedmann-equations" },
+      },
+      {
+        tex: "\\lambda_{\\text{crit}} = \\frac{4c^2}{9A^2}, \\qquad R_E = \\frac{3A}{2}",
+        text: {
+          en: "The dividing value of the cosmological constant. Above it the world expands for ever from a point, first slowing and then speeding up: his monotone world of the first kind. Below it, and for any negative λ, there is a periodic world that grows from a point and shrinks back, and for positive λ also a monotone world of the second kind that expands from a finite radius. At exactly this value the cubic has a double root at R = 3A/2, the radius of Einstein's static universe.",
+          he: "הערך המפריד של הקבוע הקוסמולוגי. מעליו העולם מתפשט לעד מנקודה, תחילה מאט ואחר כך מאיץ: ״העולם המונוטוני מהסוג הראשון״ שלו. מתחתיו, וגם לכל λ שלילי, יש עולם מחזורי שגדל מנקודה ומתכווץ חזרה, ועבור λ חיובי גם ״עולם מונוטוני מהסוג השני״ שמתפשט מרדיוס סופי. בדיוק בערך הזה לפולינום יש שורש כפול ב־‎R = 3A/2‎, הרדיוס של היקום הסטטי של איינשטיין.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "friedmann-equations" },
+      },
+      {
+        tex: "t_\\pi \\approx \\frac{\\pi A}{c} = \\frac{\\kappa M}{6\\pi c}",
+        text: {
+          en: "The period of the periodic world when λ is small, the time for space to grow from a point to its largest radius and shrink back. With λ = 0 and a mass of 5 × 10²¹ suns Friedmann wrote that it comes to the order of ten billion years. In 2013 the historian Ari Belenkiy redid the sum with the same numbers and got only about one billion; where the factor came from is not known. Friedmann himself added that the figures could only illustrate.",
+          he: "המחזור של העולם המחזורי כאשר λ קטן: הזמן שבו המרחב גדל מנקודה עד לרדיוס הגדול ביותר שלו ומתכווץ חזרה. עבור ‎λ = 0‎ ומסה של ‎5 × 10²¹‎ שמשות כתב פרידמן שהמחזור מגיע לסדר גודל של עשרה מיליארד שנים. ב־2013 חזר ההיסטוריון ארי בלנקי על החישוב באותם מספרים וקיבל רק כמיליארד; לא ידוע מאין בא ההפרש. פרידמן עצמו הוסיף שהמספרים יכולים רק להמחיש.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "friedmann-equations" },
+      },
+      {
+        tex: "\\frac{1}{c^2}\\left(\\frac{dR}{dt}\\right)^2 = \\frac{A + R + \\frac{\\lambda}{3c^2}R^3}{R}",
+        text: {
+          en: "The same law in the 1924 paper, for a space of constant negative curvature. Only the sign of R in the numerator changes, but the space is now infinite and holds an infinite mass. Friedmann concluded that Einstein's equations alone cannot tell whether the universe is finite or infinite.",
+          he: "אותו חוק במאמר מ־1924, למרחב בעל עקמומיות שלילית קבועה. רק הסימן של R במונה משתנה, אבל המרחב כעת אינסופי ומכיל מסה אינסופית. פרידמן הסיק שמשוואות איינשטיין לבדן אינן יכולות לקבוע אם היקום סופי או אינסופי.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "the-flrw-metric" },
+      },
+      {
+        tex: "\\left(\\frac{\\dot a}{a}\\right)^{2} = \\frac{8\\pi G}{3}\\rho - \\frac{k c^{2}}{a^{2}} + \\frac{\\Lambda c^{2}}{3}",
+        text: {
+          en: "The first Friedmann equation as it is written today, with the scale factor a in place of the radius. The sign k of the curvature joins his two papers in one line: k = +1 is the closed space of 1922, k = −1 the open space of 1924, and k = 0, flat space, was added by Einstein and de Sitter in 1932.",
+          he: "משוואת פרידמן הראשונה כפי שכותבים אותה היום, עם גורם הקנה מידה a במקום הרדיוס. הסימן k של העקמומיות מאחד את שני המאמרים שלו בשורה אחת: ‎k = +1‎ הוא המרחב הסגור של 1922, ‎k = −1‎ המרחב הפתוח של 1924, ואת ‎k = 0‎, מרחב שטוח, הוסיפו איינשטיין ודה סיטר ב־1932.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "friedmann-equations" },
+      },
+    ],
+    table: {
+      title: { en: "How old is the world? Friedmann's illustrative numbers", he: "בן כמה העולם? המספרים להמחשה של פרידמן" },
+      intro: {
+        en: "Friedmann gave his numbers only as illustrations, without astronomical data to decide which world is ours. The 2013 row is a recomputation of his printed sum; the last row is a modern measurement.",
+        he: "פרידמן נתן את המספרים שלו רק להמחשה, בלי נתונים אסטרונומיים שיכריעו איזה עולם הוא שלנו. השורה של 2013 היא חישוב חוזר של הסכום המודפס שלו; השורה האחרונה היא מדידה מודרנית.",
+      },
+      header: [
+        { en: "Where", he: "היכן" },
+        { en: "Year", he: "שנה" },
+        { en: "Assumption", he: "הנחה" },
+        { en: "Result", he: "תוצאה" },
+      ],
+      rows: [
+        [{ en: "Typed manuscript, last page (crossed out)", he: "כתב היד המודפס, העמוד האחרון (מחוק)" }, "1922", "λ = 10⁻³⁷", { en: "Age of the world of the order of 10¹² years", he: "גיל העולם מסדר גודל של ‎10¹²‎ שנים" }],
+        [{ en: "Zeitschrift für Physik, vol. 10", he: "Zeitschrift für Physik, כרך 10" }, "1922", { en: "λ = 0, mass 5 × 10²¹ suns", he: "‎λ = 0‎, מסה של ‎5 × 10²¹‎ שמשות" }, { en: "Period of the world about 10 billion years", he: "מחזור העולם כעשרה מיליארד שנים" }],
+        [{ en: "Belenkiy, recomputing the printed sum", he: "בלנקי, חישוב חוזר של הסכום המודפס" }, "2013", { en: "λ = 0, mass 5 × 10²¹ suns", he: "‎λ = 0‎, מסה של ‎5 × 10²¹‎ שמשות" }, { en: "About 1 billion years", he: "כמיליארד שנים" }],
+        [{ en: "The World as Space and Time", he: "״העולם כמרחב וכזמן״" }, "1923", { en: "A world grown from a point", he: "עולם שגדל מנקודה" }, { en: "Time since the creation of the world: tens of billions of years", he: "הזמן מאז בריאת העולם: עשרות מיליארדי שנים" }],
+        [{ en: "Planck satellite (modern)", he: "הלוויין פלאנק (מודרני)" }, "2013", { en: "Measured, cosmic microwave background", he: "מדידה, קרינת הרקע הקוסמית" }, { en: "Age of the universe 13.82 billion years", he: "גיל היקום 13.82 מיליארד שנים" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://lorentz.leidenuniv.nl/history/Friedmann_archive/",
+        label: { en: "The Friedmann archive: the 1922 typescript, his letters to Ehrenfest and English translations", he: "ארכיון פרידמן: כתב היד מ־1922, מכתביו לארנפסט ותרגומים לאנגלית" },
+        publisher: "Instituut-Lorentz, Leiden University",
+      },
+      {
+        url: "https://doi.org/10.1007/BF01332580",
+        label: { en: "Über die Krümmung des Raumes, Zeitschrift für Physik 10 (1922)", he: "״על עקמומיות המרחב״, Zeitschrift für Physik כרך 10 (1922)" },
+        publisher: "Springer",
+      },
+      {
+        url: "https://doi.org/10.1007/BF01328280",
+        label: { en: "Über die Möglichkeit einer Welt mit konstanter negativer Krümmung des Raumes, Zeitschrift für Physik 21 (1924)", he: "״על האפשרות של עולם בעל עקמומיות שלילית קבועה של המרחב״, Zeitschrift für Physik כרך 21 (1924)" },
+        publisher: "Springer",
+      },
+      {
+        url: "https://doi.org/10.1007/BF01328424",
+        label: { en: "Einstein's objection, Zeitschrift für Physik 11 (1922)", he: "ההשגה של איינשטיין, Zeitschrift für Physik כרך 11 (1922)" },
+        publisher: "Springer",
+      },
+      {
+        url: "https://doi.org/10.1007/BF01327395",
+        label: { en: "Einstein's retraction, Zeitschrift für Physik 16 (1923)", he: "החזרה של איינשטיין, Zeitschrift für Physik כרך 16 (1923)" },
+        publisher: "Springer",
+      },
+      {
+        url: "https://doi.org/10.1023/A:1026751225741",
+        label: { en: "On the curvature of space, the 1922 paper in English, General Relativity and Gravitation 31 (1999)", he: "המאמר מ־1922 בתרגום לאנגלית, General Relativity and Gravitation כרך 31 (1999)" },
+        publisher: "Springer",
+      },
+      {
+        url: "https://www.mathnet.ru/eng/ufn12049",
+        label: { en: "The 1922 paper in Russian, from his typescript, Uspekhi Fizicheskikh Nauk 80 (1963)", he: "המאמר מ־1922 ברוסית, לפי כתב היד שלו, Uspekhi Fizicheskikh Nauk כרך 80 (1963)" },
+        publisher: "Uspekhi Fizicheskikh Nauk, via Math-Net.Ru",
+      },
+      {
+        url: "https://ufn.ru/ufn88/ufn88_7/ufn887d.pdf",
+        label: { en: "V. Ya. Frenkel', a biographical essay with his full bibliography, Soviet Physics Uspekhi 31 (1988)", he: "ו׳ י׳ פרנקל, מסה ביוגרפית עם רשימת כתביו המלאה, Soviet Physics Uspekhi כרך 31 (1988)" },
+        publisher: "Uspekhi Fizicheskikh Nauk",
+      },
+      {
+        url: "https://arxiv.org/abs/1302.1498",
+        label: { en: "Ari Belenkiy, Alexander Friedman and the origins of modern cosmology (2013)", he: "ארי בלנקי, אלכסנדר פרידמן וראשית הקוסמולוגיה המודרנית (2013)" },
+        publisher: "Astronomical Society of the Pacific, via arXiv",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Friedmann/",
+        label: { en: "Alexander Friedmann, a biography in the MacTutor History of Mathematics archive", he: "אלכסנדר פרידמן, ביוגרפיה בארכיון MacTutor לתולדות המתמטיקה" },
+        publisher: "University of St Andrews",
+      },
+    ],
+    terms: ["friedmann-equations", "flrw-metric", "scale-factor", "cosmological-constant", "einstein-field-equations", "singularity", "hubble-constant", "cosmological-redshift", "critical-density"],
+  },
+
+  "joseph-louis-lagrange": {
+    figures: [
+      figure("joseph-louis-lagrange/mechanique-analitique-1788.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "Méchanique analitique, 1788", he: "״מכניקה אנליטית״ (Méchanique analitique), 1788" },
+        caption: {
+          en: "The title page of the first edition, printed in Paris early in 1788 by the widow Desaint, in the old spelling Méchanique analitique. Lagrange had written it in Berlin; Legendre read the proofs. It names him as a member of the academies of Paris, Berlin, St Petersburg and Turin.",
+          he: "שער המהדורה הראשונה, שנדפסה בפריז בתחילת 1788 אצל אלמנת דזן (Desaint), בכתיב הישן Méchanique analitique. לגראנז׳ כתב את הספר בברלין, ולז׳נדר הגיה אותו. בשער הוא מוצג כחבר האקדמיות של פריז, ברלין, סנקט פטרבורג וטורינו.",
+        },
+        alt: {
+          en: "A printed French title page: MÉCHANIQUE ANALITIQUE; Par M. DE LA GRANGE, de l'Académie des Sciences de Paris, de celles de Berlin, de Pétersbourg, de Turin, &c. A flower ornament, two library stamps, then A PARIS, Chez la Veuve Desaint, Libraire, rue du Foin S. Jacques, M. DCC. LXXXVIII.",
+          he: "שער מודפס בצרפתית: MÉCHANIQUE ANALITIQUE; Par M. DE LA GRANGE, de l'Académie des Sciences de Paris, de celles de Berlin, de Pétersbourg, de Turin, &c. מתחת עיטור פרחים ושתי חותמות של ספרייה, ואחריהם A PARIS, Chez la Veuve Desaint, Libraire, rue du Foin S. Jacques, M. DCC. LXXXVIII.",
+        },
+        term: "lagrangian",
+      }),
+      figure("joseph-louis-lagrange/no-figures-preface-1788.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "\"No figures in this work\"", he: "״לא יימצאו בספר הזה שרטוטים״" },
+        caption: {
+          en: "Page vi of the Avertissement (foreword) of the 1788 edition: \"One will not find figures in this work. The methods that I expound require neither constructions, nor geometrical or mechanical arguments, but only algebraic operations, subject to a regular and uniform course. Those who love analysis will see with pleasure mechanics become a new branch of it.\"",
+          he: "עמוד vi של ההקדמה (Avertissement) במהדורת 1788: ״לא יימצאו בספר הזה שרטוטים. השיטות שאני מציג אינן דורשות בניות, ולא נימוקים גאומטריים או מכניים, אלא רק פעולות אלגבריות הנתונות למהלך סדיר ואחיד. מי שאוהב את האנליזה יראה בהנאה איך המכניקה נעשית ענף חדש שלה.״",
+        },
+        alt: {
+          en: "A printed French page headed vj AVERTISSEMENT. Its second paragraph begins: On ne trouvera point de Figures dans cet Ouvrage.",
+          he: "עמוד מודפס בצרפתית שבראשו vj AVERTISSEMENT. הפסקה השנייה בו נפתחת במילים: On ne trouvera point de Figures dans cet Ouvrage.",
+        },
+        term: "generalised-coordinates",
+      }),
+      figure("joseph-louis-lagrange/poids-et-mesures-1793.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "On weights and measures, 1793", he: "״על המשקלות והמידות״, 1793" },
+        caption: {
+          en: "Sur l'uniformité et le système général des poids et mesures (On the uniformity and the general system of weights and measures), printed by the Imprimerie nationale in Paris in 1793. It joins the report and draft decree that the deputy Arbogast presented to the National Convention for the Committee of Public Instruction with the report made to the Academy of Sciences by Borda, Lagrange and Monge, dated July 1793, Year II of the Republic.",
+          he: "Sur l'uniformité et le système général des poids et mesures (״על האחידות ועל השיטה הכללית של המשקלות והמידות״), שנדפס בפריז בדפוס הלאומי ב־1793. החוברת מצרפת את הדוח ואת הצעת הצו שהציג הציר ארבוגסט לאספה הלאומית (הקונבנט) בשם הוועדה לחינוך ציבורי, לדוח שהגישו בורדה, לגראנז׳ ומונז׳ לאקדמיה למדעים, מיולי 1793, השנה השנייה לרפובליקה.",
+        },
+        alt: {
+          en: "A grey microfilm copy of a printed French title page: SUR L'UNIFORMITÉ ET LE SYSTÈME GÉNÉRAL DES POIDS ET MESURES. RAPPORT ET PROJET DE DÉCRET ... PAR LE CITOYEN ARBOGAST ... ET RAPPORT FAIT A L'ACADÉMIE DES SCIENCES par les citoyens BORDA, LAGRANGE ET MONGE. Juillet 1793. A PARIS, DE L'IMPRIMERIE NATIONALE, 1793.",
+          he: "צילום מיקרופילם אפור של שער מודפס בצרפתית: SUR L'UNIFORMITÉ ET LE SYSTÈME GÉNÉRAL DES POIDS ET MESURES. RAPPORT ET PROJET DE DÉCRET ... PAR LE CITOYEN ARBOGAST ... ET RAPPORT FAIT A L'ACADÉMIE DES SCIENCES par les citoyens BORDA, LAGRANGE ET MONGE. Juillet 1793. A PARIS, DE L'IMPRIMERIE NATIONALE, 1793.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\frac{d}{dt}\\frac{\\partial T}{\\partial \\dot q_{i}} - \\frac{\\partial T}{\\partial q_{i}} + \\frac{\\partial V}{\\partial q_{i}} = 0",
+        text: {
+          en: "Lagrange's equations of motion, in modern notation. The q's are any quantities that fix the position of a system, whatever suits the problem: angles, lengths, the coordinates of a planet. T is what later physics calls the kinetic energy and V the potential energy, so one equation per coordinate gives the whole motion without drawing a single force. Constraints, such as a rod of fixed length, disappear by the choice of coordinates. Euler's 1744 condition for the best curve has the same shape; see his page.",
+          he: "משוואות התנועה של לגראנז׳, בסימון מודרני. ה־q הם גדלים כלשהם שקובעים את מצב המערכת, מה שמתאים לבעיה: זוויות, אורכים, הקואורדינטות של כוכב לכת. T היא מה שהפיזיקה המאוחרת קוראת לו אנרגיה קינטית ו־V האנרגיה הפוטנציאלית, כך שמשוואה אחת לכל קואורדינטה נותנת את כל התנועה בלי לשרטט אף כוח. אילוצים, כמו מוט באורך קבוע, נעלמים מעצמם בבחירת הקואורדינטות. לתנאי שמצא אוילר ב־1744 לעקומה המיטבית יש אותה צורה; ראו את הדף שלו.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "the-lagrangian" },
+      },
+      {
+        tex: "\\sum_{i} \\left(\\mathbf{F}_{i} - m_{i}\\,\\ddot{\\mathbf{r}}_{i}\\right)\\cdot\\delta\\mathbf{r}_{i} = 0",
+        text: {
+          en: "The general formula of dynamics, in modern vector form. In 1782 Lagrange described his treatise as based uniquely on the principle of virtual velocities: a system is in balance when the forces do no work on any small displacement δr that the constraints allow. Following d'Alembert, he added the inertia of each mass, −m r̈, as one more force, which turns the rule of statics into a rule for motion. Lagrange's equations follow from it.",
+          he: "הנוסחה הכללית של הדינמיקה, בניסוח וקטורי מודרני. ב־1782 תיאר לגראנז׳ את ספרו כבנוי כולו על עקרון המהירויות הווירטואליות: מערכת נמצאת בשיווי משקל כשהכוחות אינם עושים עבודה בשום הזזה קטנה δr שהאילוצים מתירים. בעקבות ד׳אלמבר הוסיף את ההתמד של כל מסה, ‎−m r̈‎, ככוח נוסף, וכך הפך את כלל הסטטיקה לכלל של תנועה. משוואות לגראנז׳ נובעות ממנו.",
+        },
+      },
+      {
+        tex: "\\delta \\int \\sum_{i} m_{i}\\, v_{i}\\, ds_{i} = 0",
+        text: {
+          en: "The principle of least action as Lagrange used it in his early dynamics. At the end of the Methodus inveniendi of 1744 Euler had shown that a body moving under a central force follows the path along which the integral of its speed times the element of path is least or greatest. In 1756 Lagrange extended this to any system of bodies, and in a memoir printed in the Mélanges de Turin in 1762 he made it, together with the conservation of vis viva, the foundation of dynamics.",
+          he: "עקרון הפעולה המינימלית כפי שלגראנז׳ השתמש בו בדינמיקה המוקדמת שלו. בסוף הספר Methodus inveniendi משנת 1744 הראה אוילר שגוף הנע תחת כוח מרכזי הולך במסלול שבו האינטגרל של מהירותו כפול אלמנט המסלול הוא הקטן או הגדול ביותר. ב־1756 הרחיב לגראנז׳ את הקביעה לכל מערכת של גופים, ובחיבור שנדפס ב־1762 בכתב העת של טורינו עשה אותה, יחד עם שימור ה״כוח החי״ (vis viva), ליסוד הדינמיקה.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "the-principle-of-least-action" },
+      },
+      {
+        tex: "\\frac{M_{1}}{M_{2}} > 24.96",
+        text: {
+          en: "In 1772 Lagrange showed that three bodies of any masses can turn together keeping their shape, either in a line or at the corners of an equilateral triangle. Whether a small body set at a triangle point stays there is a separate question, answered later: only if the larger of the two main bodies outweighs the smaller by more than about 25 times. The Sun and Jupiter pass this test easily, and the triangle points of Jupiter's orbit hold swarms of asteroids, the Trojans; the first was found in 1906.",
+          he: "ב־1772 הראה לגראנז׳ ששלושה גופים בעלי מסות כלשהן יכולים להסתובב יחד ולשמור על צורתם, בקו ישר או בקודקודים של משולש שווה צלעות. אם גוף קטן שמונח בנקודת המשולש יישאר בה, זו שאלה נפרדת, שנפתרה מאוחר יותר: רק אם הגדול מבין שני הגופים העיקריים כבד מהקטן פי 25 בערך או יותר. השמש וצדק עומדים בתנאי הזה בקלות, ונקודות המשולש במסלולו של צדק מחזיקות נחילים של אסטרואידים, הטרויאנים; הראשון שבהם התגלה ב־1906.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "tides-and-three-body" },
+      },
+    ],
+    table: {
+      title: { en: "The five Lagrange points of the Sun and Earth, today", he: "חמש נקודות לגראנז׳ של השמש וכדור הארץ, היום" },
+      intro: {
+        en: "Modern values, from NASA and ESA. The three points on the Sun–Earth line are unstable: a spacecraft there drifts away within weeks unless it fires its thrusters. The two triangle points are stable.",
+        he: "ערכים מודרניים, לפי נאס״א וסוכנות החלל האירופית. שלוש הנקודות שעל הקו בין השמש לכדור הארץ אינן יציבות: חללית שנמצאת בהן נסחפת משם בתוך שבועות אם אינה מפעילה את המנועים. שתי נקודות המשולש יציבות.",
+      },
+      header: [
+        { en: "Point", he: "נקודה" },
+        { en: "Where", he: "מיקום" },
+        { en: "Stable", he: "יציבה" },
+        { en: "Used by", he: "בשימוש" },
+      ],
+      rows: [
+        ["L1", { en: "1.5 million km from Earth, towards the Sun", he: "1.5 מיליון ק״מ מכדור הארץ, לכיוון השמש" }, { en: "No", he: "לא" }, "SOHO"],
+        ["L2", { en: "1.5 million km from Earth, away from the Sun", he: "1.5 מיליון ק״מ מכדור הארץ, בכיוון הרחק מהשמש" }, { en: "No", he: "לא" }, "WMAP, Planck, Gaia, James Webb"],
+        ["L3", { en: "On Earth's orbit, always hidden behind the Sun", he: "על מסלול כדור הארץ, מוסתרת תמיד מאחורי השמש" }, { en: "No", he: "לא" }, "—"],
+        ["L4", { en: "Apex of an equilateral triangle, leading Earth", he: "קודקוד של משולש שווה צלעות, לפני כדור הארץ במסלולו" }, { en: "Yes", he: "כן" }, { en: "A Trojan asteroid, confirmed by WISE in 2010", he: "אסטרואיד טרויאני, שאושר בטלסקופ WISE ב־2010" }],
+        ["L5", { en: "Apex of the other triangle, trailing Earth", he: "קודקוד המשולש השני, אחרי כדור הארץ במסלולו" }, { en: "Yes", he: "כן" }, "—"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/bub_gb_057Lfb_fsQMC",
+        label: { en: "Méchanique analitique (Paris, 1788), the first edition, a scanned copy", he: "Méchanique analitique (פריז, 1788), המהדורה הראשונה, עותק סרוק" },
+        publisher: "National Library of Naples, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/mcaniqueanalyt01lagr",
+        label: { en: "Mécanique analytique, second edition, volume 1 (Paris, 1811), a scanned copy", he: "Mécanique analytique, מהדורה שנייה, כרך 1 (פריז, 1811), עותק סרוק" },
+        publisher: "Thomas Fisher Rare Book Library, University of Toronto, via Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/uvresdelagrange06lagr",
+        label: { en: "Œuvres de Lagrange, volume 6, with the Essai sur le problème des trois corps (1772) from page 229", he: "Œuvres de Lagrange, כרך 6, ובו ״מסה על בעיית שלושת הגופים״ (1772) מעמוד 229" },
+        publisher: "Boston College Libraries, via Internet Archive",
+      },
+      {
+        url: "https://gallica.bnf.fr/ark:/12148/bpt6k487777",
+        label: { en: "Sur l'uniformité et le système général des poids et mesures (1793), with the report of Borda, Lagrange and Monge", he: "״על האחידות ועל השיטה הכללית של המשקלות והמידות״ (1793), עם הדוח של בורדה, לגראנז׳ ומונז׳" },
+        publisher: "Bibliothèque nationale de France, Gallica",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Lagrange/",
+        label: { en: "Joseph-Louis Lagrange, a biography in the MacTutor History of Mathematics archive", he: "ז׳וזף־לואי לגראנז׳, ביוגרפיה בארכיון MacTutor לתולדות המתמטיקה" },
+        publisher: "University of St Andrews",
+      },
+      {
+        url: "https://science.nasa.gov/resource/what-is-a-lagrange-point/",
+        label: { en: "What is a Lagrange point? The five points and the spacecraft parked at them", he: "מהי נקודת לגראנז׳? חמש הנקודות והחלליות שחונות בהן" },
+        publisher: "NASA",
+      },
+    ],
+    terms: ["lagrangian", "lagrange-points", "euler-lagrange-equations", "generalised-coordinates", "constraint", "principle-of-least-action", "libration", "tautochrone", "normal-modes"],
+  },
+  "lord-kelvin": {
+    figures: [
+      figure("lord-kelvin/mirror-galvanometer-1858.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Thomson's mirror galvanometer, 1858", he: "גלוונומטר המראה של תומסון, 1858" },
+        caption: {
+          en: "A mirror galvanometer of 1858 made by James White of Glasgow, in the Science Museum, London. Inside the coil hangs a tiny mirror with a magnet on its back. The faintest current through the coil turns the magnet, and a beam of light reflected from the mirror moves along a distant scale: a pointer that weighs nothing. The museum calls it the only instrument sensitive enough to detect reliably the first transatlantic telegraph messages.",
+          he: "גלוונומטר מראה מ־1858, מעשה ידיו של ג׳יימס וייט מגלאזגו, במוזיאון המדע בלונדון. בתוך הסליל תלויה מראה זעירה ועל גבה מגנט. הזרם הקלוש ביותר בסליל מסובב את המגנט, וקרן אור המוחזרת מהמראה נעה לאורך סרגל מרוחק: מחוג שאין לו משקל. המוזיאון מתאר אותו כמכשיר היחיד שהיה רגיש דיו כדי לקלוט באמינות את הודעות הטלגרף הטרנס־אטלנטיות הראשונות.",
+        },
+        alt: {
+          en: "A round wooden base on brass levelling screws, with a row of brass terminals and a horizontal cylindrical coil wrapped in dark material, open at one end.",
+          he: "בסיס עגול מעץ על ברגי פילוס מפליז, ועליו שורה של הדקי פליז וסליל גלילי שוכב, עטוף בחומר כהה ופתוח בקצהו האחד.",
+        },
+      }),
+      figure("lord-kelvin/compass-card.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "The card of Thomson's compass", he: "ורד הרוחות של המצפן של תומסון" },
+        caption: {
+          en: "Plan and section of the card of Thomson's compass, from the ninth edition of the Encyclopaedia Britannica. Eight or twelve thin magnets, two to three inches long, hang on silk threads from a rim of aluminium, so that the weight is at the edge: the card of a ten-inch compass, needles included, weighed 178 grains, about 11.5 grams. With its weight at the rim the card swings with a long period and is very steady. The iron globe B beside the bowl corrects the error caused by the ship's own iron.",
+          he: "מבט מלמעלה וחתך של ורד הרוחות במצפן של תומסון, מתוך המהדורה התשיעית של האנציקלופדיה בריטניקה. שמונה או שתים־עשרה מחטים מגנטיות דקות, באורך שניים עד שלושה אינץ׳, תלויות בחוטי משי משפה של אלומיניום, כך שהמשקל מרוכז בשוליים: ורד הרוחות של מצפן בקוטר עשרה אינץ׳, כולל המחטים, שקל 178 גרעינים, כ־11.5 גרם. כשהמשקל בשפה, ורד הרוחות מתנודד במחזור ארוך, ולכן הוא יציב מאוד. כדור הברזל B שליד הקערה מתקן את הסטייה שגורם הברזל של הספינה עצמה.",
+        },
+        alt: {
+          en: "A line engraving seen from above: a round compass card with thin needles crossing the centre inside a square case, a hatched hood holding a ball labelled B at the top, and a cross-section of the card at the bottom.",
+          he: "תחריט קווי במבט מלמעלה: ורד רוחות עגול שמחטים דקות חוצות את מרכזו, בתוך תיבה מרובעת, מכסה מקווקו ובו כדור המסומן B בראש התמונה, וחתך של ורד הרוחות בתחתיתה.",
+        },
+      }),
+      figure("lord-kelvin/siphon-recorder.avif", {
+        beside: "formulas",
+        at: 3,
+        title: { en: "The siphon recorder in its first form", he: "רשם הסיפון בצורתו הראשונה" },
+        caption: {
+          en: "Thomson's siphon recorder as drawn in the Encyclopaedia Britannica of 1911, in the original form patented in 1867. The cable current flows through a light coil hung between the electromagnets M, M, and the coil turns a fine glass siphon whose short end dips into an ink bottle. The small electrical machine E on top electrifies the ink, so that it falls from the siphon in tiny drops onto a paper strip drawn past at a steady rate, leaving a wavy line: swings to one side or the other of the centre line are the dots and dashes of Morse code.",
+          he: "רשם הסיפון של תומסון כפי שצויר באנציקלופדיה בריטניקה של 1911, בצורתו המקורית שעליה ניתן הפטנט ב־1867. זרם הכבל עובר בסליל קל התלוי בין האלקטרומגנטים M, M, והסליל מסובב סיפון דק מזכוכית שקצהו הקצר טבול בבקבוק דיו. המכונה החשמלית הקטנה E שלמעלה מטעינה את הדיו, כך שהיא נוטפת מהסיפון בטיפות זעירות על רצועת נייר הנמשכת בקצב קבוע, ומשאירה קו גלי: סטיות לצד זה או לצד אחר של קו האמצע הן הנקודות והקווים של צופן מורס.",
+        },
+        alt: {
+          en: "An engraving of a bench instrument: a glass dome on top holding a small wheel marked E, two long horizontal electromagnets below it, a thin vertical siphon in the middle and a reel of paper tape at the right.",
+          he: "תחריט של מכשיר שולחני: כיפת זכוכית בראשו ובה גלגל קטן המסומן E, שני אלקטרומגנטים ארוכים ושוכבים מתחתיה, סיפון אנכי דק באמצע וגליל של סרט נייר מימין.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\frac{Q_{\\text{c}}}{Q_{\\text{h}}} = \\frac{T_{\\text{c}}}{T_{\\text{h}}}",
+        text: {
+          en: "Absolute temperature in the form Thomson gave it with Joule in 1854: in a reversible Carnot engine, the heat given up to the cold body and the heat taken from the hot one are in the ratio of their absolute temperatures. The definition needs no mercury, no air and no particular substance, only the engine. In their paper the freezing point of water came out at about 273.7 on this scale.",
+          he: "הטמפרטורה המוחלטת בצורה שנתן לה תומסון עם ג׳ול ב־1854: במנוע קרנו הפיך, היחס בין החום שנמסר לגוף הקר לחום שנלקח מהגוף החם שווה ליחס בין הטמפרטורות המוחלטות שלהם. ההגדרה אינה צריכה כספית, אוויר או חומר מסוים כלשהו, רק את המנוע. במאמרם יצאה נקודת הקפיאה של המים בערך 273.7 בסולם הזה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+      },
+      {
+        tex: "\\eta = \\frac{W}{Q_{\\text{h}}} = 1 - \\frac{T_{\\text{c}}}{T_{\\text{h}}}",
+        text: {
+          en: "The largest fraction of the heat drawn from the hot body that any engine can turn into work. It would reach 1 only with the cold body at absolute zero, so no engine turns all its heat into work. Thomson's axiom of 1851 says the same in words: no mechanical effect can be got from matter by cooling it below the coldest of the surrounding objects.",
+          he: "החלק הגדול ביותר של החום הנלקח מהגוף החם שמנוע כלשהו יכול להפוך לעבודה. הוא היה מגיע ל־1 רק אילו הגוף הקר היה באפס המוחלט, ולכן שום מנוע אינו הופך את כל החום שלו לעבודה. האקסיומה של תומסון מ־1851 אומרת את אותו הדבר במילים: אי אפשר להפיק פעולה מכנית מחומר על ידי קירורו מתחת לקר שבעצמים הסובבים אותו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-second-law" },
+      },
+      {
+        tex: "T\\,[\\text{K}] = t\\,[{}^{\\circ}\\text{C}] + 273.15",
+        text: {
+          en: "The kelvin is the same size as the Celsius degree, but its zero is absolute zero, −273.15 °C. From 1954 the scale was fixed by giving the triple point of water exactly 273.16 K; since the revision of the SI approved in November 2018 the kelvin has been defined by fixing the Boltzmann constant at 1.380 649 × 10⁻²³ J/K.",
+          he: "הקלווין שווה בגודלו למעלת צלזיוס, אבל האפס שלו הוא האפס המוחלט, ‎−273.15 °C. מ־1954 נקבע הסולם כך שלנקודה המשולשת של המים ניתנו בדיוק 273.16 K; מאז תיקון מערכת היחידות הבין־לאומית שאושר בנובמבר 2018, הקלווין מוגדר על ידי קביעת ערכו של קבוע בולצמן ל־‎1.380 649 × 10⁻²³ J/K.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "what-is-temperature" },
+      },
+      {
+        tex: "c\\,k\\,\\frac{\\partial v}{\\partial t} = \\frac{\\partial^{2} v}{\\partial x^{2}},\\qquad t_{\\text{signal}} \\propto k\\,c\\,l^{2}",
+        text: {
+          en: "Thomson's equation for a submarine cable, from his letter to Stokes of 28 October 1854: v is the voltage at a distance x along the wire, c the capacity and k the resistance per unit length. It is the equation of heat flowing along a bar, and its solutions show that the time a signal needs to build up at the far end grows as kcl², the square of the length l: a cable four times as long is sixteen times as slow. He concluded that the wire and its insulation should be made thicker in proportion to the length.",
+          he: "המשוואה של תומסון לכבל תת־ימי, מתוך מכתבו לסטוקס מ־28 באוקטובר 1854: v הוא המתח במרחק x לאורך התיל, c הקיבול ו־k ההתנגדות ליחידת אורך. זו משוואת זרימת החום לאורך מוט, ופתרונותיה מראים שהזמן שאות צריך כדי להתבסס בקצה הרחוק גדל כמו kcl², כלומר כריבוע האורך l: כבל ארוך פי ארבעה איטי פי שש־עשרה. מכאן הסיק שאת התיל ואת הבידוד שלו יש לעבות ביחס לאורך.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "transmission-lines" },
+      },
+    ],
+    table: {
+      title: { en: "How old is the Earth?", he: "בן כמה כדור הארץ?" },
+      intro: {
+        en: "Thomson's estimates of the time since the Earth's crust solidified, from the cooling of a body that was once molten, as printed in his 1862 paper and his 1897 address to the Victoria Institute. The last row is the modern radiometric age.",
+        he: "ההערכות של תומסון לזמן שחלף מאז שקרום כדור הארץ התמצק, לפי התקררותו של גוף שהיה פעם מותך, כפי שנדפסו במאמרו מ־1862 ובנאומו בפני מכון ויקטוריה ב־1897. השורה האחרונה היא הגיל הרדיומטרי של היום.",
+      },
+      header: [
+        { en: "Year", he: "שנה" },
+        { en: "Basis", he: "הנחה" },
+        { en: "Million years", he: "מיליוני שנים" },
+      ],
+      rows: [
+        ["1862", { en: "Melting rock at 10,000 °F, “an extremely high estimate”", he: "סלע נמס ב־10,000 מעלות פרנהייט, ״הערכה גבוהה ביותר״" }, "200"],
+        ["1862", { en: "Melting rock at 7,000 °F", he: "סלע נמס ב־7,000 מעלות פרנהייט" }, "98"],
+        ["1862", { en: "Widest limits, allowing for unknown properties of hot rock", he: "הגבולות הרחבים ביותר, בהתחשב בתכונות לא ידועות של סלע חם" }, "20–400"],
+        ["1897", { en: "Clarence King's estimate from Carl Barus's melting points, quoted by Thomson, whose own reckoning did not differ from it much", he: "ההערכה של קלרנס קינג לפי נקודות ההתכה שמדד קרל בארוס, שתומסון ציטט; החישוב שלו עצמו לא היה שונה ממנה בהרבה" }, "24"],
+        ["1897", { en: "Thomson's conclusion: “probably much nearer 20 than 40”", he: "מסקנתו של תומסון: ״כנראה קרוב הרבה יותר ל־20 מאשר ל־40״" }, "20–40"],
+        [{ en: "Modern", he: "היום" }, { en: "Radiometric dating of Earth and meteorites (USGS)", he: "תיארוך רדיומטרי של כדור הארץ ושל מטאוריטים (USGS)" }, "4,540"],
+      ],
+    },
+    links: [
+      {
+        url: "https://collection.sciencemuseumgroup.org.uk/objects/co6228/mirror-galvanometer-for-the-transatlantic-telegraph-1858",
+        label: { en: "Mirror galvanometer for the transatlantic telegraph, 1858 (object 1876-68)", he: "גלוונומטר מראה לטלגרף הטרנס־אטלנטי, 1858 (פריט 1876-68)" },
+        publisher: "Science Museum Group",
+      },
+      {
+        url: "https://collection.sciencemuseumgroup.org.uk/objects/co33096/siphon-recorder-1870",
+        label: { en: "Siphon recorder designed by Thomson, made by James White & Co., 1870 (object 1923-233)", he: "רשם סיפון בתכנון של תומסון, מעשה ידי ג׳יימס וייט ושות׳, 1870 (פריט 1923-233)" },
+        publisher: "Science Museum Group",
+      },
+      {
+        url: "https://www.rmg.co.uk/collections/objects/rmgc-object-7116",
+        label: { en: "Binnacle and compass patented by Sir William Thomson in 1876 (ACO0036)", he: "כן מצפן ומצפן שעליהם קיבל סר ויליאם תומסון פטנט ב־1876 (ACO0036)" },
+        publisher: "Royal Museums Greenwich",
+      },
+      {
+        url: "https://www.gla.ac.uk/myglasgow/archivespecialcollections/discover/specialcollectionsa-z/kelvincollection",
+        label: { en: "The Kelvin Collection: his books, pamphlets and over 1,000 letters", he: "אוסף קלווין: ספריו, החוברות שלו ויותר מ־1,000 מכתבים" },
+        publisher: "University of Glasgow Archives & Special Collections",
+      },
+      {
+        url: "https://archive.org/details/mathematicalphys01kelv",
+        label: { en: "Mathematical and Physical Papers, vol. 1 (1882), with the papers of 1848, 1851 and 1852, full scan", he: "״כתבים מתמטיים ופיזיקליים״, כרך 1 (1882), ובו המאמרים מ־1848, 1851 ו־1852, סריקה מלאה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://doi.org/10.1098/rstl.1854.0016",
+        label: { en: "Joule and Thomson, On the Thermal Effects of Fluids in Motion, Part II, Philosophical Transactions (1854)", he: "ג׳ול ותומסון, ״על ההשפעות התרמיות של זורמים בתנועה, חלק ב׳״, Philosophical Transactions ‏(1854)" },
+        publisher: "Royal Society",
+      },
+      {
+        url: "https://doi.org/10.1017/S0080456800018512",
+        label: { en: "On the Secular Cooling of the Earth, Transactions of the Royal Society of Edinburgh (1862)", he: "״על ההתקררות הממושכת של כדור הארץ״, כתבי החברה המלכותית של אדינבורו ‏(1862)" },
+        publisher: "Cambridge University Press",
+      },
+      {
+        url: "https://archive.org/details/in.ernet.dli.2015.228470",
+        label: { en: "Thomson and Tait, Treatise on Natural Philosophy, vol. 1 (Oxford, 1867), full scan", he: "תומסון וטייט, ״מסה על פילוסופיה של הטבע״, כרך 1 (אוקספורד, 1867), סריקה מלאה" },
+        publisher: "Internet Archive",
+      },
+    ],
+    terms: [
+      "kelvin-scale",
+      "absolute-zero",
+      "kelvin-planck-statement",
+      "second-law-of-thermodynamics",
+      "carnot-efficiency",
+      "carnot-cycle",
+      "heat-death",
+      "temperature",
+      "thermometer",
+    ],
+  },
+  "karl-schwarzschild": {
+    figures: [
+      figure("karl-schwarzschild/pleiades-extrafocal.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "The Pleiades, out of focus, c. 1900", he: "הפליאדות מחוץ למוקד, בסביבות 1900" },
+        caption: {
+          en: "A photograph of the Pleiades that Schwarzschild took at the Kuffner Observatory near Vienna, with the plate set off the focus. Each star leaves a small round disc instead of a point, and the greyness of the disc, not its size, is what he measured to find the star's brightness.",
+          he: "תצלום של הפליאדות ששוורצשילד צילם במצפה הכוכבים קופנר ליד וינה, כשהלוח מוזז מן המוקד. כל כוכב משאיר דיסקה עגולה קטנה במקום נקודה, ומידת האפרוריות של הדיסקה, ולא גודלה, היא מה שמדד כדי לקבוע את בהירות הכוכב.",
+        },
+        alt: {
+          en: "A pale grey field scattered with small round dots, some dark and some faint, in the pattern of the Pleiades star cluster.",
+          he: "שדה אפור בהיר ובו נקודות עגולות קטנות, חלקן כהות וחלקן חיוורות, בתבנית של צביר הפליאדות.",
+        },
+      }),
+      figure("karl-schwarzschild/massenpunkt-1916-p189.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The first page of the 1916 paper", he: "העמוד הראשון של המאמר מ־1916" },
+        caption: {
+          en: "Page 189 of the proceedings of the Prussian Academy of Sciences for 1916: 'Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie', by K. Schwarzschild, 'presented on 13 January 1916'. The paper opens with the problem Einstein had set in his paper on the perihelion of Mercury of 18 November 1915. The handwritten line at the top was added by a later reader.",
+          he: "עמוד 189 בדברי האקדמיה הפרוסית למדעים לשנת 1916: ״Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie״ מאת ק׳ שוורצשילד, ״הוצג ב־13 בינואר 1916״. המאמר נפתח בבעיה שהציב איינשטיין במאמרו על הפריהליון של כוכב חמה מ־18 בנובמבר 1915. השורה בכתב יד בראש העמוד נוספה בידי קורא מאוחר יותר.",
+        },
+        alt: {
+          en: "A printed German journal page with the page number 189, a two-line title, the author's name, and section 1 with three numbered equations.",
+          he: "עמוד מודפס של כתב עת בגרמנית, עם מספר העמוד 189, כותרת בת שתי שורות, שם המחבר, וסעיף 1 ובו שלוש משוואות ממוספרות.",
+        },
+        term: "schwarzschild-metric",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "ds^{2} = \\left(1-\\frac{\\alpha}{R}\\right)dt^{2} - \\frac{dR^{2}}{1-\\alpha/R} - R^{2}\\left(d\\vartheta^{2} + \\sin^{2}\\vartheta\\,d\\varphi^{2}\\right)",
+        text: {
+          en: "The line element as Schwarzschild printed it in 1916 (equation 14, with the speed of light set to 1). It describes space and time outside a single mass at rest. Far from the mass it becomes the flat spacetime of special relativity; close to it, clocks run slow and radial distances stretch.",
+          he: "אלמנט הקו כפי ששוורצשילד הדפיס אותו ב־1916 (משוואה 14, כשמהירות האור שווה ל־1). הוא מתאר את המרחב והזמן מחוץ למסה יחידה שנמצאת במנוחה. הרחק מן המסה הוא הופך למרחב־הזמן השטוח של תורת היחסות הפרטית; קרוב אליה שעונים מאטים ומרחקים רדיאליים נמתחים.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "the-schwarzschild-metric" },
+      },
+      {
+        tex: "R = \\left(r^{3} + \\alpha^{3}\\right)^{1/3}",
+        text: {
+          en: "The variable that made the exact solution short. Einstein's equations of November 1915 had to be written in coordinates whose determinant is 1; Schwarzschild solved them in such coordinates and then wrote the answer in this auxiliary radius, built from the ordinary radius r and the constant α. For Mercury R and r differ by terms of order 10⁻¹².",
+          he: "המשתנה שבזכותו הפתרון המדויק יצא קצר. את משוואות איינשטיין מנובמבר 1915 היה צריך לכתוב בקואורדינטות שהדטרמיננטה שלהן שווה ל־1; שוורצשילד פתר אותן בקואורדינטות כאלה, ואז כתב את התשובה ברדיוס העזר הזה, שבנוי מן הרדיוס הרגיל r ומן הקבוע α. בכוכב חמה R ו־r נבדלים באיברים מסדר גודל של 10⁻¹².",
+        },
+      },
+      {
+        tex: "r_s = \\frac{2GM}{c^{2}}",
+        text: {
+          en: "In modern notation, Schwarzschild's constant α. At this radius his line element breaks down; for a mass squeezed inside it, it is the event horizon of a black hole that does not rotate. Schwarzschild worked out that for the Sun it is about 3 km, and for one gram 1.5 × 10⁻²⁸ cm.",
+          he: "בסימון מודרני, הקבוע α של שוורצשילד. ברדיוס הזה אלמנט הקו שלו מתמוטט; במסה שנדחסה לתוכו זהו אופק האירועים של חור שחור שאינו מסתובב. שוורצשילד חישב שבשמש הוא כ־3 ק״מ, ובגרם אחד 1.5 × 10⁻²⁸ ס״מ.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "the-event-horizon" },
+      },
+      {
+        tex: "R_{\\min} = \\tfrac{9}{8}\\,\\alpha",
+        text: {
+          en: "From the second paper of 1916, on a sphere of incompressible fluid. Measured from outside, such a sphere cannot be made smaller than 9/8 of α: at that size the pressure at its centre becomes infinite. Any sphere of given mass, Schwarzschild noted, is bounded at α itself.",
+          he: "מן המאמר השני מ־1916, על כדור של נוזל בלתי דחיס. כפי שנמדד מבחוץ, כדור כזה אינו יכול להיות קטן מ־9/8 של α: בגודל הזה הלחץ במרכזו נעשה אינסופי. כל כדור בעל מסה נתונה, ציין שוורצשילד, חסום ב־α עצמו.",
+        },
+      },
+      {
+        tex: "S \\propto I\\,t^{p}, \\qquad p < 1",
+        text: {
+          en: "Schwarzschild's rule for photographic plates, found at the Kuffner Observatory: the blackening S depends on the light's intensity I and the exposure time t through I·t^p, not I·t. He first found p = 0.675 and later, in the Göttingen Aktinometrie, 0.76, so that an exposure expected to reach four magnitudes fainter reaches only about three.",
+          he: "הכלל של שוורצשילד ללוחות צילום, שמצא במצפה קופנר: ההשחרה S תלויה בעוצמת האור I ובזמן החשיפה t דרך I·t^p, ולא דרך I·t. תחילה מצא p = 0.675, ומאוחר יותר, באקטינומטריה של גטינגן, 0.76, כך שחשיפה שאמורה להגיע לכוכבים חלשים יותר בארבעה גדלים מגיעה רק לשלושה בערך.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Schwarzschild's numbers", he: "המספרים של שוורצשילד" },
+      intro: {
+        en: "Values from his photometry and from his two papers of 1916, as he gave them.",
+        he: "ערכים מעבודת הפוטומטריה שלו ומשני מאמריו מ־1916, כפי שהוא עצמו מסר אותם.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Value", he: "ערך" },
+        { en: "Where", he: "היכן" },
+      ],
+      rows: [
+        [{ en: "Exponent p of the plate's response, first value", he: "המעריך p של תגובת הלוח, ערך ראשון" }, "0.675", { en: "Kuffner Observatory, 1896–1899", he: "מצפה קופנר, 1896–1899" }],
+        [{ en: "Exponent p, redetermined", he: "המעריך p, מדידה חוזרת" }, "0.76", { en: "Göttingen Aktinometrie", he: "האקטינומטריה של גטינגן" }],
+        [{ en: "Stars compared, photographic against visual", he: "כוכבים שהושוו, צילומי מול חזותי" }, "367", { en: "Habilitation thesis, Munich, 1899", he: "עבודת ההסמכה, מינכן, 1899" }],
+        [{ en: "Survey limit and zone", he: "גבול הסקר ואזורו" }, { en: "brighter than 7.5 mag, 0° to +20°", he: "בהירים מגודל 7.5, ‏0° עד ‎+20°" }, { en: "Aktinometrie, 1910–1912", he: "אקטינומטריה, 1910–1912" }],
+        [{ en: "Field of one plate", he: "שדה של לוח אחד" }, "20° × 20°", { en: "Aktinometrie", he: "אקטינומטריה" }],
+        [{ en: "Colour indices obtained", he: "מדדי צבע שהתקבלו" }, { en: "about 3,500", he: "כ־3,500" }, { en: "Aktinometrie", he: "אקטינומטריה" }],
+        [{ en: "Difference between R and r at Mercury", he: "ההפרש בין R ל־r בכוכב חמה" }, { en: "terms of order 10⁻¹²", he: "איברים מסדר 10⁻¹²" }, { en: "Point-mass paper, January 1916", he: "המאמר על נקודת מסה, ינואר 1916" }],
+        [{ en: "α for the Sun", he: "α של השמש" }, { en: "about 3 km", he: "כ־3 ק״מ" }, { en: "Fluid-sphere paper, February 1916", he: "המאמר על כדור הנוזל, פברואר 1916" }],
+        [{ en: "α for a mass of 1 g", he: "α של מסה של 1 גרם" }, "1.5 × 10⁻²⁸ cm", { en: "Fluid-sphere paper", he: "המאמר על כדור הנוזל" }],
+        [{ en: "Speed of free fall at the Sun's surface", he: "מהירות הנפילה החופשית על פני השמש" }, { en: "about 1/500 of the speed of light", he: "כ־1/500 ממהירות האור" }, { en: "Fluid-sphere paper", he: "המאמר על כדור הנוזל" }],
+        [{ en: "Smallest radius of a fluid sphere", he: "הרדיוס הקטן ביותר של כדור נוזל" }, "9/8 α", { en: "Fluid-sphere paper", he: "המאמר על כדור הנוזל" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://de.wikisource.org/wiki/%C3%9Cber_das_Gravitationsfeld_eines_Massenpunktes_nach_der_Einsteinschen_Theorie",
+        label: { en: "Über das Gravitationsfeld eines Massenpunktes (1916), the full text with page scans", he: "Über das Gravitationsfeld eines Massenpunktes ‏(1916), הטקסט המלא עם סריקות העמודים" },
+        publisher: "Wikisource",
+      },
+      {
+        url: "https://de.wikisource.org/wiki/Gravitationsfeld_einer_Kugel_aus_inkompressibler_Fl%C3%BCssigkeit",
+        label: { en: "Über das Gravitationsfeld einer Kugel aus inkompressibler Flüssigkeit (1916), the full text with page scans", he: "Über das Gravitationsfeld einer Kugel aus inkompressibler Flüssigkeit ‏(1916), הטקסט המלא עם סריקות העמודים" },
+        publisher: "Wikisource",
+      },
+      {
+        url: "https://gdz.sub.uni-goettingen.de/id/PPN251726223_0006",
+        label: { en: "The Göttingen Academy's Abhandlungen, the volume with the Aktinometrie, Part A (1910)", he: "ה־Abhandlungen של האקדמיה בגטינגן, הכרך ובו האקטינומטריה, חלק א׳ (1910)" },
+        publisher: "Göttinger Digitalisierungszentrum, Göttingen State and University Library",
+      },
+      {
+        url: "https://gdz.sub.uni-goettingen.de/id/PPN251726223_0004",
+        label: { en: "The Göttingen Academy's Abhandlungen, the volume with the Untersuchungen zur geometrischen Optik (1905)", he: "ה־Abhandlungen של האקדמיה בגטינגן, הכרך ובו Untersuchungen zur geometrischen Optik ‏(1905)" },
+        publisher: "Göttinger Digitalisierungszentrum, Göttingen State and University Library",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Obituaries/Schwarzschild_RAS/",
+        label: { en: "Eddington's obituary of Schwarzschild for the Royal Astronomical Society (1917)", he: "ההספד של אדינגטון על שוורצשילד בשביל החברה המלכותית לאסטרונומיה (1917)" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Schwarzschild/",
+        label: { en: "Karl Schwarzschild, a biography", he: "קרל שוורצשילד, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["schwarzschild-metric", "schwarzschild-radius", "event-horizon", "einstein-field-equations", "geodesic-equation", "perihelion-precession", "singularity", "telescope"],
   },
 };

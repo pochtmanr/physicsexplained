@@ -1,1 +1,632 @@
-{}
+{
+  "alexander-friedmann/krummung-manuscript-1922.avif": {
+    "width": 758,
+    "height": 1200,
+    "credit": "Alexander Friedmann, 1922; scan by the Instituut-Lorentz, Leiden University",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://lorentz.leidenuniv.nl/history/Friedmann_archive/Friedmann_1922_letter_manuscript/",
+    "modified": null
+  },
+  "alexander-friedmann/manuscript-figure-1922.avif": {
+    "width": 900,
+    "height": 1103,
+    "credit": "Alexander Friedmann, 1922; scan by the Instituut-Lorentz, Leiden University",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://lorentz.leidenuniv.nl/history/Friedmann_archive/Friedmann_1922_letter_manuscript/",
+    "modified": null
+  },
+  "alexander-friedmann/manuscript-last-page-1922.avif": {
+    "width": 736,
+    "height": 500,
+    "credit": "Alexander Friedmann, 1922; scan by the Instituut-Lorentz, Leiden University",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://lorentz.leidenuniv.nl/history/Friedmann_archive/Friedmann_1922_letter_manuscript/",
+    "modified": "Cropped"
+  },
+  "hendrik-antoon-lorentz/lorentz-force-1892.avif": {
+    "width": 567,
+    "height": 691,
+    "credit": "Hendrik Antoon Lorentz, La théorie électromagnétique de Maxwell et son application aux corps mouvants, Archives néerlandaises des sciences exactes et naturelles 25, 1892, p. 443",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:H._A._Lorentz_-_Lorentz_force_-_La_th%C3%A9orie_electromagn%C3%A9tique_de_Maxwell_et_son_application_aux_corps_mouvants,_Archives_n%C3%A9erlandaises,_1892_-_p_443_Eq._61.png",
+    "modified": null
+  },
+  "hendrik-antoon-lorentz/versuch-einleitung.avif": {
+    "width": 1028,
+    "height": 1600,
+    "credit": "Hendrik Antoon Lorentz, Versuch einer Theorie der electrischen und optischen Erscheinungen in bewegten Körpern, Leiden: E. J. Brill, 1895, p. 1; scan: Royal Netherlands Academy of Arts and Sciences",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elektrische_und_Optische_Erscheinungen_(Lorentz)_001.jpg",
+    "modified": null
+  },
+  "hendrik-antoon-lorentz/letter-to-thijsse-1925.avif": {
+    "width": 990,
+    "height": 673,
+    "credit": "Hendrik Antoon Lorentz, letter to J. Th. Thijsse, 18 June 1925, detail of p. 1; Noord-Hollands Archief, Haarlem, NHA 757, box 2",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brief_van_H.A._Lorentz_aan_J._Th._Thijsse_met_MacLaurin-reeksen_voor_debiet_s_en_waterstand_h,_18_juni_1925.jpg",
+    "modified": null
+  },
+  "roger-penrose/collapse-diagram.avif": {
+    "width": 1313,
+    "height": 1400,
+    "credit": "Osanshouo, 2020",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Penrose_Diagram_of_Gravitational_Collapse.svg",
+    "modified": null
+  },
+  "roger-penrose/oxford-paving.avif": {
+    "width": 1600,
+    "height": 1200,
+    "credit": "Pierre Marshall, 2020",
+    "license": "CC0",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Penrose_tiling_at_Oxford_Mathematical_Institute.jpg",
+    "modified": null
+  },
+  "james-clerk-maxwell/tartan-ribbon.avif": {
+    "width": 1100,
+    "height": 900,
+    "credit": "James Clerk Maxwell and Thomas Sutton, 1861; scan from Jack H. Coote, The Illustrated History of Colour Photography (1993)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tartan_Ribbon.jpg",
+    "modified": null
+  },
+  "james-clerk-maxwell/colour-box.avif": {
+    "width": 960,
+    "height": 575,
+    "credit": "James Clerk Maxwell, Philosophical Transactions of the Royal Society, vol. 150, 1860",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colour_Light_Apparatus_Phil_Trans_-_1866-Maxwell.png",
+    "modified": null
+  },
+  "james-clerk-maxwell/molecular-vortices.avif": {
+    "width": 500,
+    "height": 475,
+    "credit": "James Clerk Maxwell, On Physical Lines of Force, Philosophical Magazine, vol. 21, 1861, plate V, fig. 2",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:On-physical-lines-of-force-p38.png",
+    "modified": null
+  },
+  "james-clerk-maxwell/treatise-title-page.avif": {
+    "width": 500,
+    "height": 707,
+    "credit": "James Clerk Maxwell, A Treatise on Electricity and Magnetism, vol. 1, Oxford: Clarendon Press, 1873, title page",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Treatise_on_Electricity_and_Magnetism_Volume_1_003.jpg",
+    "modified": null
+  },
+  "stephen-hawking/memorial-stone.avif": {
+    "width": 1600,
+    "height": 1200,
+    "credit": "Mx. Granger, 2022",
+    "license": "CC0",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stephen_Hawking%27s_resting_place_at_Westminster_Abbey.jpg",
+    "modified": null
+  },
+  "stephen-hawking/speech-synthesiser.avif": {
+    "width": 1040,
+    "height": 1250,
+    "credit": "Science Museum London / Science and Society Picture Library",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Computer_and_speech_synthesiser_housing,_19_(9663804888).jpg",
+    "modified": null
+  },
+  "stephen-hawking/no-boundary-diagram.avif": {
+    "width": 1364,
+    "height": 568,
+    "credit": "Waterced, 2023",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big_Bang_Singularity_and_Hartle-Hawking_State.jpg",
+    "modified": null
+  },
+  "georges-lemaitre/burroughs-e101.avif": {
+    "width": 987,
+    "height": 660,
+    "credit": "Archives de l'Université catholique de Louvain, 1959",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lemaitre_Burroughs.jpg",
+    "modified": null
+  },
+  "georges-lemaitre/atome-primitif-title-page.avif": {
+    "width": 1199,
+    "height": 1600,
+    "credit": "JoJan, 2019",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_L_0032.jpg",
+    "modified": null
+  },
+  "james-prescott-joule/paddle-wheel.avif": {
+    "width": 632,
+    "height": 956,
+    "credit": "Gaius Cornelius",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joule%27s_heat_apparatus.JPG",
+    "modified": null
+  },
+  "james-prescott-joule/paddle-wheel-diagram.avif": {
+    "width": 1600,
+    "height": 1318,
+    "credit": "Unknown engraver, Harper's New Monthly Magazine, vol. 39, no. 231, p. 327, August 1869",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joule%27s_Apparatus_(Harper%27s_Scan).png",
+    "modified": null
+  },
+  "james-prescott-joule/tangent-galvanometer.avif": {
+    "width": 1600,
+    "height": 1456,
+    "credit": "Andy Dingley",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joule%27s_tangent_galvanometer_(Hunterian_museum).jpg",
+    "modified": null
+  },
+  "leon-foucault/pendulum-note-1851.avif": {
+    "width": 1225,
+    "height": 1600,
+    "credit": "Léon Foucault, Démonstration physique du mouvement de rotation de la terre au moyen du pendule, Comptes rendus hebdomadaires des séances de l'Académie des sciences 32 (3 February 1851), p. 135; scan: Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/comptes-rendus-hebdomadaires-academie-des-sciences_1851-02-03_32_5",
+    "modified": null
+  },
+  "leon-foucault/gyroscope.avif": {
+    "width": 857,
+    "height": 1600,
+    "credit": "Rama, Wikimedia Commons; Foucault's gyroscope, Musée des Arts et Métiers, Paris, inv. 07688",
+    "license": "CC BY-SA 3.0 fr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Foucault_gyroscope-CnAM_7688-IMG_5422-white.jpg",
+    "modified": "Cropped"
+  },
+  "leon-foucault/rotating-mirror.avif": {
+    "width": 1531,
+    "height": 691,
+    "credit": "Albert A. Michelson, Experimental Determination of the Velocity of Light, 1880; colour lines added by a Wikimedia Commons uploader",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelson%27s_illustration_of_the_Foucault_experiment_-_annotated.png",
+    "modified": null
+  },
+  "michael-faraday/first-series-1832.avif": {
+    "width": 1222,
+    "height": 1600,
+    "credit": "Michael Faraday, Experimental Researches in Electricity, Philosophical Transactions of the Royal Society of London 122 (1832), p. 125; scan: JSTOR Early Journal Content via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/jstor-107956",
+    "modified": null
+  },
+  "michael-faraday/laboratory-moore.avif": {
+    "width": 1361,
+    "height": 917,
+    "credit": "Harriet Jane Moore, watercolour, 1850s; Royal Institution of Great Britain",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:M_Faraday_Lab_H_Moore.jpg",
+    "modified": null
+  },
+  "michael-faraday/induction-ring.avif": {
+    "width": 500,
+    "height": 485,
+    "credit": "Unknown photographer; “Faraday Medal”, Institution of Electrical Engineers, vol. 60, no. 308 (April 1922), plate XIV",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Faraday_ring_transformer.jpg",
+    "modified": null
+  },
+  "nikola-tesla/motor-patent.avif": {
+    "width": 1089,
+    "height": 1600,
+    "credit": "Nikola Tesla, Electro-Magnetic Motor, US patent 381,968, 1 May 1888, sheet 1; scan: Google Patents",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://patents.google.com/patent/US381968A/en",
+    "modified": null
+  },
+  "nikola-tesla/induction-motor.avif": {
+    "width": 926,
+    "height": 764,
+    "credit": "Nikola Tesla Museum, Belgrade",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Model_of_the_Induction_Motor_from_1888.png",
+    "modified": null
+  },
+  "nikola-tesla/lighting-patent.avif": {
+    "width": 1089,
+    "height": 1600,
+    "credit": "Nikola Tesla, System of Electric Lighting, US patent 454,622, 23 June 1891, drawing sheet; scan: Google Patents",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://patents.google.com/patent/US454622A/en",
+    "modified": null
+  },
+  "nikola-tesla/wardenclyffe.avif": {
+    "width": 1600,
+    "height": 1419,
+    "credit": "Unknown photographer, c. 1902",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wardenclyffe_Tower.jpg",
+    "modified": null
+  },
+  "christiaan-huygens/saturn.avif": {
+    "width": 714,
+    "height": 954,
+    "credit": "Christiaan Huygens, Systema Saturnium, The Hague, 1659, p. 55; scan: Smithsonian Institution Libraries",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Huygens_Systema_Saturnium.jpg",
+    "modified": null
+  },
+  "christiaan-huygens/clock.avif": {
+    "width": 1600,
+    "height": 769,
+    "credit": "Rob Koopman, 2009",
+    "license": "CC BY-SA 1.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christiaan_Huygens_Clock_and_Horologii_Oscillatorii.jpg",
+    "modified": null
+  },
+  "christiaan-huygens/traite-title-page.avif": {
+    "width": 1236,
+    "height": 1600,
+    "credit": "Christiaan Huygens, Traité de la lumière, Leiden: Pierre van der Aa, 1690",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Web_Huygens690.jpg",
+    "modified": null
+  },
+  "nicolaus-copernicus/manuscript-folio-9v.avif": {
+    "width": 870,
+    "height": 1270,
+    "credit": "Nicolaus Copernicus, autograph manuscript of De revolutionibus, about 1520–1541, Jagiellonian Library, Kraków (BJ 10000), folio 9v",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:De_Revolutionibus_manuscript_p9b.jpg",
+    "modified": null
+  },
+  "nicolaus-copernicus/heliocentric-diagram-1543.avif": {
+    "width": 1600,
+    "height": 1371,
+    "credit": "Nicolaus Copernicus, De revolutionibus orbium coelestium, Nuremberg: Johannes Petreius, 1543; cleaned scan by Professor marginalia",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Copernican_heliocentrism_diagram-2.jpg",
+    "modified": null
+  },
+  "johannes-kepler/mysterium-solids.avif": {
+    "width": 1507,
+    "height": 1600,
+    "credit": "Johannes Kepler, Mysterium cosmographicum, Tübingen, 1596; scan: L. Tom Perry Special Collections, Brigham Young University",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kepler_Platonic_Solids.tif",
+    "modified": null
+  },
+  "johannes-kepler/mars-loops.avif": {
+    "width": 1024,
+    "height": 1536,
+    "credit": "Johannes Kepler, Astronomia nova, Heidelberg, 1609; scan: Bibliothèque nationale de France",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustrations_de_Astronomia_nova._Suivi_de_Physica_coelestis_tradita_commentariis_de_motibus_stellae_martis,_ex_observationibus_g._v._Tychonis_Brah%C3%A9_-_(Non_identifi%C3%A9)_;_Johannes_Kepler,_aut._de_texte_-_btv1b2600017k_(1_of_3).jpg",
+    "modified": null
+  },
+  "johannes-kepler/rudolphine-tables.avif": {
+    "width": 1000,
+    "height": 768,
+    "credit": "Johannes Kepler, Tabulae Rudolphinae, Ulm, 1627",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rudolphine_tables.jpg",
+    "modified": null
+  },
+  "tycho-brahe/nova.avif": {
+    "width": 1015,
+    "height": 1280,
+    "credit": "Tycho Brahe, De nova et nullius aevi memoria prius visa stella, Copenhagen, 1573 (facsimile, 1901)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tycho_Cas_SN1572.jpg",
+    "modified": null
+  },
+  "tycho-brahe/uraniborg.avif": {
+    "width": 1172,
+    "height": 1600,
+    "credit": "Tycho Brahe, Astronomiae instauratae mechanica, Wandsbek, 1598; hand-coloured copy, Royal Danish Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brahe_Uraniborg_1598.jpg",
+    "modified": null
+  },
+  "tycho-brahe/quadrant.avif": {
+    "width": 1185,
+    "height": 1600,
+    "credit": "Tycho Brahe, Astronomiae instauratae mechanica, Wandsbek, 1598; coloured copy, Royal Danish Library; stitched by Axel Boldt",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tycho-Brahe-Mural-Quadrant.jpg",
+    "modified": null
+  },
+  "james-watt/patent-1769.avif": {
+    "width": 1138,
+    "height": 1600,
+    "credit": "James Watt, specification of patent no. 913, 1769; printed edition, 1855",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_Watt_Patent_1769_No_913.pdf",
+    "modified": null
+  },
+  "james-watt/old-bess.avif": {
+    "width": 1600,
+    "height": 1534,
+    "credit": "Photo: Geni, Science Museum, London",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_bess_steam_engine_1777.jpg",
+    "modified": null
+  },
+  "james-watt/lap-engine.avif": {
+    "width": 1200,
+    "height": 1600,
+    "credit": "Photo: Andy Dingley, Science Museum, London, 2008",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boulton_and_Watt_sun_and_planet_gear.jpg",
+    "modified": null
+  },
+  "james-watt/workshop.avif": {
+    "width": 1600,
+    "height": 1200,
+    "credit": "Photo: Frankie Roberto, Science Museum, London, 2008",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inside_James_Watt%27s_workshop_(2538442030).jpg",
+    "modified": null
+  },
+  "albert-einstein/elektrodynamik-1905.avif": {
+    "width": 973,
+    "height": 1600,
+    "credit": "Albert Einstein, Zur Elektrodynamik bewegter Körper, Annalen der Physik 17 (1905), p. 891; scan: Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Einstein-Elektrodynamik.djvu",
+    "modified": "Cropped"
+  },
+  "albert-einstein/eclipse-1919.avif": {
+    "width": 490,
+    "height": 533,
+    "credit": "F. W. Dyson, A. S. Eddington and C. Davidson, Philosophical Transactions of the Royal Society A 220 (1920), Plate 1",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1919_eclipse_positive.jpg",
+    "modified": null
+  },
+  "albert-einstein/grundlage-manuscript.avif": {
+    "width": 993,
+    "height": 1488,
+    "credit": "Albert Einstein, manuscript of Die Grundlage der allgemeinen Relativitätstheorie, 1915–1916",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:GeneralRelativityTheoryManuscript.jpg",
+    "modified": null
+  },
+  "galileo-galilei/telescopes.avif": {
+    "width": 1600,
+    "height": 740,
+    "credit": "Zde, 2022",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galilei_telescopes,_Museo_Galileo,_Florence,_Inv._242,_2428,_224088.jpg",
+    "modified": "Cropped"
+  },
+  "galileo-galilei/moon-drawings.avif": {
+    "width": 1154,
+    "height": 1600,
+    "credit": "Galileo Galilei, Sidereus Nuncius, 1610",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galileo%27s_sketches_of_the_moon.png",
+    "modified": null
+  },
+  "galileo-galilei/medicean-stars.avif": {
+    "width": 1087,
+    "height": 1600,
+    "credit": "Galileo Galilei, Sidereus Nuncius, 1610; scan: History of Science Collections, University of Oklahoma Libraries",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Medicean_Stars.png",
+    "modified": null
+  },
+  "galileo-galilei/discorsi-title-page.avif": {
+    "width": 1276,
+    "height": 1600,
+    "credit": "Galileo Galilei, Discorsi e dimostrazioni matematiche, Leiden: Elsevier, 1638",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galileo_Galilei,_Discorsi_e_Dimostrazioni_Matematiche_Intorno_a_Due_Nuove_Scienze.jpg",
+    "modified": null
+  },
+  "isaac-newton/principia-title-page.avif": {
+    "width": 1155,
+    "height": 1600,
+    "credit": "Isaac Newton, Philosophiae Naturalis Principia Mathematica, London: Joseph Streater for the Royal Society, 1687",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newton%27s_Principia_title_page.png",
+    "modified": null
+  },
+  "isaac-newton/reflecting-telescope.avif": {
+    "width": 1134,
+    "height": 1452,
+    "credit": "Science Museum Group, London (replica by F. L. Agate, 1924)",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Newton_telescope_replica_1668.jpg",
+    "modified": null
+  },
+  "leonhard-euler/mechanica-1736.avif": {
+    "width": 977,
+    "height": 1600,
+    "credit": "Leonhard Euler, Mechanica sive motus scientia analytice exposita, vol. 1, St Petersburg: Academy of Sciences, 1736; scan: Brandeis University Libraries via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/mechanicasivemot01eule/page/n4",
+    "modified": null
+  },
+  "leonhard-euler/scientia-navalis-1749.avif": {
+    "width": 1312,
+    "height": 1600,
+    "credit": "Leonhard Euler, Scientia navalis, part 1, St Petersburg: Academy of Sciences, 1749; scan: John Carter Brown Library via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/scientianavaliss00eule/page/n8",
+    "modified": "Cropped"
+  },
+  "leonhard-euler/theoria-motus-1765.avif": {
+    "width": 1491,
+    "height": 1600,
+    "credit": "Leonhard Euler, Theoria motus corporum solidorum seu rigidorum, Rostock and Greifswald: A. F. Röse, 1765; scan: Ghent University Library via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/theoriamotuscor00eulegoog/page/n3",
+    "modified": "Cropped"
+  },
+  "joseph-louis-lagrange/mechanique-analitique-1788.avif": {
+    "width": 1118,
+    "height": 1600,
+    "credit": "Joseph-Louis Lagrange, Méchanique analitique, Paris: Veuve Desaint, 1788; scan: National Library of Naples via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/bub_gb_057Lfb_fsQMC/page/n6",
+    "modified": "Cropped"
+  },
+  "joseph-louis-lagrange/no-figures-preface-1788.avif": {
+    "width": 1600,
+    "height": 1451,
+    "credit": "Joseph-Louis Lagrange, Méchanique analitique, Paris: Veuve Desaint, 1788, Avertissement, p. vi; scan: National Library of Naples via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/bub_gb_057Lfb_fsQMC/page/n9",
+    "modified": "Cropped"
+  },
+  "joseph-louis-lagrange/poids-et-mesures-1793.avif": {
+    "width": 880,
+    "height": 1250,
+    "credit": "Arbogast; Borda, Lagrange and Monge, Sur l'uniformité et le système général des poids et mesures, Paris: Imprimerie nationale, 1793; scan: Bibliothèque nationale de France (Gallica) via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Borda,_Lagrange,_Monge_-_Sur_l%27uniformit%C3%A9_et_le_syst%C3%A8me_g%C3%A9n%C3%A9ral_des_poids_et_mesures,_rapport_et_projet_de_d%C3%A9cret_pr%C3%A9sent%C3%A9s_%C3%A0_la_Convention_nationale,_1793.pdf?page=6",
+    "modified": "Cropped"
+  },
+  "hermann-minkowski/raum-und-zeit-opening.avif": {
+    "width": 1600,
+    "height": 936,
+    "credit": "Hermann Minkowski, Raum und Zeit, Leipzig and Berlin: B. G. Teubner, 1909, p. 1; scan: Carnegie Mellon University, Posner Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:De_Raum_Zeit_Minkowski_010.jpg",
+    "modified": "Cropped"
+  },
+  "hermann-minkowski/raum-und-zeit-fig1.avif": {
+    "width": 1190,
+    "height": 470,
+    "credit": "Hermann Minkowski, Raum und Zeit, Leipzig and Berlin: B. G. Teubner, 1909, p. 3, Fig. 1; scan: Carnegie Mellon University, Posner Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:De_Raum_Zeit_Minkowski_012.jpg",
+    "modified": "Cropped"
+  },
+  "josiah-willard-gibbs/maxwell-surface-model.avif": {
+    "width": 1590,
+    "height": 702,
+    "credit": "Photographs from E. B. Wilson's chapter in F. G. Donnan and A. Haas, eds., A Commentary on the Scientific Writings of J. Willard Gibbs, vol. 1, New Haven: Yale University Press, 1936, figs. 1 and 2; scan: Internet Archive Book Images",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maxwell%27s_thermodynamic_surface,_commentary_book_figures_1,2.jpg",
+    "modified": null
+  },
+  "josiah-willard-gibbs/equilibrium-offprint-tyndall.avif": {
+    "width": 962,
+    "height": 1600,
+    "credit": "J. Willard Gibbs, On the Equilibrium of Heterogeneous Substances, First Part, offprint from the Transactions of the Connecticut Academy of Arts and Sciences, vol. 3, part 1, inscribed to John Tyndall; scan: Smithsonian Libraries, Dibner Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/Onequilibriumhe00Gibb/page/n2",
+    "modified": null
+  },
+  "lord-kelvin/mirror-galvanometer-1858.avif": {
+    "width": 1250,
+    "height": 1014,
+    "credit": "Science Museum London / Science and Society Picture Library",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomsons_mirror_galvanometer,_1858._(9663806048).jpg",
+    "modified": null
+  },
+  "lord-kelvin/siphon-recorder.avif": {
+    "width": 553,
+    "height": 680,
+    "credit": "Unknown engraver, Encyclopaedia Britannica, 11th edition, vol. 26, 1911, article Telegraph, p. 523, fig. 31",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:EB1911_Telegraph_-_Lord_Kelvin%27s_early_Siphon_Recorder.jpg",
+    "modified": null
+  },
+  "lord-kelvin/compass-card.avif": {
+    "width": 1118,
+    "height": 1600,
+    "credit": "Unknown engraver, Encyclopaedia Britannica, 9th edition, vol. 6, fig. 2: Plan and Transverse Section of Sir William Thomson's Compass-card",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:EB9_Sir_William_Thomson%27s_Compass-card.png",
+    "modified": null
+  },
+  "karl-schwarzschild/massenpunkt-1916-p189.avif": {
+    "width": 993,
+    "height": 1600,
+    "credit": "Karl Schwarzschild, Sitzungsberichte der Königlich Preussischen Akademie der Wissenschaften, 1916, p. 189",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:K._Schwarzschild_-_%C3%9Cber_das_Gravitationsfeld_eines_Massenpunktes_nach_der_Einsteinschen_Theorie_(1916).pdf",
+    "modified": "Cropped"
+  },
+  "karl-schwarzschild/pleiades-extrafocal.avif": {
+    "width": 1111,
+    "height": 943,
+    "credit": "Karl Schwarzschild, Kuffner Observatory, c. 1900",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pleiaden_Karl_Schwarzschild_crop.jpg",
+    "modified": null
+  },
+  "josiah-willard-gibbs/statistical-mechanics-title-page.avif": {
+    "width": 919,
+    "height": 1600,
+    "credit": "J. Willard Gibbs, Elementary Principles in Statistical Mechanics, New York: Charles Scribner's Sons, 1902, title page; scan: University of California Libraries",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/elementaryprinci00gibbrich/page/n10",
+    "modified": null
+  }
+}

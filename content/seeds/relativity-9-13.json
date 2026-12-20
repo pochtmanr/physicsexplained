@@ -1554,29 +1554,64 @@
     {
       "slug": "karl-schwarzschild",
       "name": "Karl Schwarzschild",
-      "subtitle": "The astronomer who solved Einstein's equations exactly — from an artillery position on the Russian front.",
+      "subtitle": "Measured the stars on photographic plates, and from the Eastern front found the first exact solution of Einstein’s field equations.",
       "born": "1873",
       "died": "1916",
       "nationality": "German",
       "bio": [
-        "Karl Schwarzschild was born in Frankfurt am Main on October 9, 1873, the eldest of six children in a prosperous Jewish family. He was a prodigy: he published two papers on celestial mechanics — on the orbits of double stars — at sixteen, before finishing secondary school. He studied at Strasbourg and Munich, earning his doctorate in 1896, and rose quickly through German astronomy, holding posts at Vienna and Göttingen before becoming director of the Potsdam Astrophysical Observatory in 1909, then the most prestigious astronomical position in Germany.",
-        "Schwarzschild's research ranged across nearly the whole of early-twentieth-century astrophysics. He pioneered the use of photography for precise photometry, established the photographic magnitude scale, and worked out the theory of radiative equilibrium in stellar atmospheres — laying foundations for the understanding of how energy flows out of stars. He made early contributions to geometrical optics, spectroscopy, and the quantum theory of the Stark effect. He was, by 1914, one of the most versatile and respected scientists in the German-speaking world.",
-        "When the First World War began, Schwarzschild — already over forty and exempt — volunteered for military service. He was commissioned and posted to a unit computing artillery trajectories, eventually on the Eastern Front in Russia. There, in the winter of 1915, he read Einstein's just-published field equations and, within weeks, derived the first exact solution: the spacetime geometry outside a static, spherically symmetric mass. He communicated it to Einstein in a letter dated December 22, 1915. A second paper, giving the interior solution for a uniform-density fluid sphere, followed in February 1916.",
-        "He did not live to see the significance of his work. In the trenches he contracted pemphigus, a rare and then-incurable autoimmune blistering disease, possibly aggravated by the conditions of the front. Invalided home, he died in Potsdam on May 11, 1916, at the age of forty-two. Einstein delivered his eulogy before the Prussian Academy. The radius that bears his name, the metric that bears his name, and ultimately the theory of black holes all trace back to three weeks of work done under artillery fire."
+        "Karl Schwarzschild was born in Frankfurt am Main on 9 October 1873, the eldest of the six children of Moses Martin Schwarzschild, a well-off Jewish businessman, and Henrietta Sabel; he had four younger brothers and a sister. He went to a Jewish primary school until he was eleven and then to the city’s Gymnasium. His father was a friend of Professor J. Epstein, who kept a private observatory, and Epstein’s son Paul, two years older than Karl, became his close friend and taught him advanced mathematics and how to use a telescope. At sixteen, still at school, Schwarzschild wrote two papers on the orbits of double stars, which appeared in Astronomische Nachrichten in 1890.",
+        "He studied at the University of Strasbourg from 1891 to 1893 and then at Munich, where he took his doctorate under Hugo von Seeliger with a thesis that applied Poincaré’s theory of rotating fluid bodies to the tidal deformation of moons and to Laplace’s theory of the origin of the solar system. From 1896 to 1899 he was assistant at the Kuffner Observatory in Ottakring, a suburb of Vienna, where he set out to measure the brightness of stars on photographic plates. He put the star images slightly out of focus, so that each made a small grey disc instead of a point, and measured how grey the discs were. He found that a plate does not respond simply to the product of the light’s intensity I and the exposure time t: its blackening goes as I·t^p, with p less than one, so a long exposure gains less on a faint star than plain arithmetic promises. In June 1899 he qualified as a lecturer at Munich with Beiträge zur photographischen Photometrie der Gestirne (Contributions to the Photographic Photometry of the Stars). Comparing 367 stars, he found that photographic magnitudes differ from visual ones according to the colour of the star, and that two variable stars changed far more on the plate than to the eye, which he put down to changes in their surface temperature.",
+        "In 1901 he became director of the observatory of the University of Göttingen, succeeding Schur, first as associate professor and within a year as full professor. Göttingen then had Felix Klein, David Hilbert and Hermann Minkowski, and Schwarzschild worked across their fields. In 1905 he published three studies in geometrical optics, on the errors of optical instruments, on reflecting telescopes and on astrophotographic lenses, and designed a telescope with two concave mirrors meant to give a wide, sharp field at a focal ratio of 1 to 3. In 1906 he proposed that in the outer layers of the Sun energy is carried mainly by radiation, each layer emitting as much as it absorbs. With Stefan’s law, that the energy of radiation grows as the fourth power of the temperature, the idea of radiative equilibrium gave definite formulas, and it accounted for the darkening of the Sun’s disc towards its edge. Eddington later noted that Sampson had put forward the same idea twelve years earlier. Schwarzschild also took up the motions of the stars. After Jacobus Kapteyn announced in 1904 that the stars near the Sun move in two streams, Schwarzschild showed that a single distribution of velocities, of Maxwell’s form but with different spreads in three perpendicular directions, fits the observations as well. This velocity ellipsoid is still called the Schwarzschild distribution.",
+        "His largest project at Göttingen, carried out with his assistants Br. Meyermann, A. Kohlschütter and O. Birck, was the Aktinometrie: the photographic magnitudes of all the stars of the Bonn Durchmusterung brighter than magnitude 7.5 between the celestial equator and 20° north. The plates covered fields 20° square, and towards their edges the out-of-focus images were distorted, so he moved the plate in a regular pattern during each exposure to build up a small square of even greyness; the plate holder that did this was called the Schraffierkassette. Part A appeared in 1910 and Part B in 1912. Set against visual magnitudes measured at Potsdam, the photographic ones gave the colour index of some 3,500 stars, and together with similar work by King and Parkhurst they showed that a star’s spectral type follows its colour index very closely. In 1909, at thirty-six, he succeeded Vogel as director of the Astrophysical Observatory at Potsdam, the most prestigious post in German astronomy. On 22 October that year he married Else, the daughter of a Göttingen professor of surgery; they had three children, Agathe, Martin and Alfred. Martin, born on 31 May 1912, became a professor of astronomy at Princeton. At Potsdam Schwarzschild studied the photographs of Halley’s comet taken by an observatory expedition to Tenerife in 1910. He was elected to the Berlin Academy in 1913, and in his address on joining it he said that his interest had never been limited to the things beyond the moon: ‘I have often been untrue to the heavens.’ In 1914 the University of Groningen gave him an honorary doctorate at its tercentenary.",
+        "When the war broke out in August 1914 he volunteered, though he was past forty. He was put in charge of a meteorological station for the German army at Namur in Belgium, then attached to artillery staff, first in France, where he calculated the paths of shells, and later on the Eastern front. In November 1915 he sent the Berlin Academy a paper on the effect of wind and air density on the path of a projectile. That same month Einstein presented to the Academy the field equations of general relativity, and on 18 November used an approximate solution of them to explain the advance of Mercury’s perihelion. Schwarzschild reworked the calculation at the front. On 22 December 1915 he wrote to Einstein from Russia that, in spite of heavy gunfire, the war had treated him kindly enough to allow him this walk in Einstein’s land of ideas, and he gave him an exact line element for the field of a single mass. Einstein answered that he had not expected that one could formulate the exact solution of the problem in such a simple way, and on 13 January 1916 he presented Schwarzschild’s paper, Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie (On the Gravitational Field of a Mass Point according to Einstein’s Theory), to the Prussian Academy. It was printed in the proceedings of the session of 3 February 1916, pages 189–196.",
+        "The step that made an exact solution possible was a new radial variable, R = (r³ + α³)^(1/3), where r is the ordinary radius and α a constant fixed by the mass at the centre. In R the line element took a short closed form. For Mercury, Schwarzschild noted, R and r differ by terms of order 10⁻¹², so Einstein’s approximation was ample in practice, and the equation of the orbit came out exactly as Einstein had found it. He also found that the angular velocity of a circular orbit around a point mass does not grow without limit as the orbit shrinks, but tends to a finite value. A second paper, on the field inside a sphere of incompressible fluid, was presented on 24 February 1916 (pages 424–434). For the Sun, he wrote, α comes to about 3 km, and for a mass of one gram to 1.5 × 10⁻²⁸ cm. A sphere of given mass cannot have a radius, measured from outside, smaller than α, and a fluid sphere cannot be smaller than 9/8 α, for at that point the pressure at its centre becomes infinite. Meanwhile he had turned to the atom. In a letter of 1 March 1916 to Arnold Sommerfeld he pointed out that the quantum conditions of Planck and Sommerfeld amount to quantizing the action variables long used in celestial mechanics, and with them he derived the splitting of hydrogen’s spectral lines in an electric field, the Stark effect. Paul Epstein, a former student of Sommerfeld, reached essentially the same result at the same time. Schwarzschild’s paper, Zur Quantenhypothese (On the Quantum Hypothesis), appeared in the Academy’s proceedings in 1916, pages 548–568; he corrected its proofs during his last illness.",
+        "In Russia he had contracted pemphigus, a rare autoimmune disease that blisters the skin and for which no treatment was then known. He was sent home in March 1916 and died in Potsdam on 11 May 1916, aged forty-two. Writing his obituary for the Royal Astronomical Society, Eddington compared the range of his work to Poincaré’s and wrote that he ‘delighted as much in the design of instrumental methods as in the triumphs of analysis’. Schwarzschild himself regarded his exterior solution as without physical meaning, but it became the starting point for the study of black holes: the radius α at which his line element breaks down, now written r_s = 2GM/c², is the radius of the event horizon of a black hole that does not rotate. His velocity ellipsoid was adopted for good after Jan Oort discovered the rotation of the Galaxy. The observatory founded at Tautenburg in 1960 was named after him, and in 1992 it became the Thüringer Landessternwarte ‘Karl Schwarzschild’. The German Astronomical Society founded a Karl Schwarzschild lecture in 1959, and the first Karl Schwarzschild Medal went to his son Martin."
       ],
       "contributions": [
-        "Derived the Schwarzschild metric (1915–1916), the first exact solution of Einstein's field equations, describing spacetime outside a spherical mass",
-        "Introduced what is now called the Schwarzschild radius, r_s = 2GM/c², the characteristic length scale of a non-rotating mass and the radius of a non-rotating black hole's event horizon",
-        "Produced the interior Schwarzschild solution for a uniform-density fluid sphere, matching the exterior vacuum geometry at the surface",
-        "Pioneered precision photographic photometry and the photographic magnitude scale in observational astronomy",
-        "Developed the theory of radiative equilibrium in stellar atmospheres, foundational to modern astrophysics",
-        "Made early contributions to the quantum theory of the Stark effect and to geometrical optics"
+        "measured the brightness of stars from out-of-focus photographic images and found that a plate’s blackening grows as I·t^p, not as I·t (1896–1899)",
+        "proposed radiative equilibrium for the Sun’s outer layers, which explained the darkening of its disc towards the edge (1906)",
+        "described the motions of nearby stars by one ellipsoidal distribution of velocities, the velocity ellipsoid",
+        "led the Göttingen Aktinometrie (1910–1912), the photographic magnitudes and colour indices of some 3,500 stars",
+        "found the first exact solution of Einstein’s field equations, the field outside a point mass (1916)",
+        "solved the field inside a sphere of incompressible fluid and showed that it cannot be smaller than 9/8 of α (1916)",
+        "brought the action variables of celestial mechanics into quantum theory and derived the Stark effect of hydrogen (1916)"
       ],
       "majorWorks": [
-        "Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie (On the gravitational field of a point mass according to Einstein's theory), 1916 — the exterior solution",
-        "Über das Gravitationsfeld einer Kugel aus inkompressibler Flüssigkeit (On the gravitational field of a sphere of incompressible fluid), 1916 — the interior solution",
-        "Zur Quantenhypothese (On the quantum hypothesis), 1916 — quantization and the Stark effect",
-        "Aktinometrie (Actinometry), 1910–1912 — precision photographic photometry of stars"
+        {
+          "title": "Die Poincarésche Theorie des Gleichgewichts einer homogenen rotierenden Flüssigkeitsmasse (Poincaré’s Theory of the Equilibrium of a Homogeneous Rotating Fluid Mass)",
+          "year": "1897",
+          "description": "Munich. His doctoral work under Hugo von Seeliger, applied to the tidal deformation of moons and to Laplace’s theory of the solar system."
+        },
+        {
+          "title": "Beiträge zur photographischen Photometrie der Gestirne (Contributions to the Photographic Photometry of the Stars)",
+          "year": "1899",
+          "description": "His Munich habilitation thesis, built on the Kuffner plates: photographic and visual magnitudes of 367 stars compared."
+        },
+        {
+          "title": "Untersuchungen zur geometrischen Optik I–III (Studies in Geometrical Optics)",
+          "year": "1905",
+          "description": "Abhandlungen der Gesellschaft der Wissenschaften zu Göttingen. The theory of errors of optical instruments, the theory of reflecting telescopes, and astrophotographic lenses."
+        },
+        {
+          "title": "Aktinometrie der Sterne der B. D. bis zur Größe 7,5 in der Zone 0° bis +20° Deklination (Actinometry of the Stars of the Bonn Durchmusterung to Magnitude 7.5, 0° to +20°)",
+          "year": "1910",
+          "description": "Part A, with Br. Meyermann, A. Kohlschütter and O. Birck, 115 pages; Part B followed in 1912. Colour indices of some 3,500 stars."
+        },
+        {
+          "title": "Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie (On the Gravitational Field of a Mass Point according to Einstein’s Theory)",
+          "year": "1916",
+          "description": "Sitzungsberichte der Preussischen Akademie der Wissenschaften, pp. 189–196, presented by Einstein on 13 January 1916. The first exact solution of the field equations."
+        },
+        {
+          "title": "Über das Gravitationsfeld einer Kugel aus inkompressibler Flüssigkeit nach der Einsteinschen Theorie (On the Gravitational Field of a Sphere of Incompressible Fluid according to Einstein’s Theory)",
+          "year": "1916",
+          "description": "Sitzungsberichte, pp. 424–434, presented on 24 February 1916. The interior solution, with α for the Sun about 3 km."
+        },
+        {
+          "title": "Zur Quantenhypothese (On the Quantum Hypothesis)",
+          "year": "1916",
+          "description": "Sitzungsberichte, pp. 548–568. Quantization through action variables, and the Stark effect of hydrogen."
+        }
       ],
       "relatedTopics": [
         {
@@ -1840,28 +1875,70 @@
     {
       "slug": "stephen-hawking",
       "name": "Stephen Hawking",
-      "subtitle": "Proved that black holes are not black — they glow, and they evaporate.",
+      "subtitle": "Showed that black holes glow with heat and slowly evaporate, and that general relativity makes a beginning of time unavoidable.",
       "born": "1942",
       "died": "2018",
       "nationality": "British",
       "bio": [
-        "Stephen William Hawking was born in Oxford on 8 January 1942 — by his own telling, exactly three hundred years after the death of Galileo. He read physics at University College, Oxford, then moved to the University of Cambridge for graduate work in cosmology in 1962. The following year, at twenty-one, he was diagnosed with amyotrophic lateral sclerosis (motor neurone disease) and given roughly two years to live. He lived another fifty-five, doing his most important work from a wheelchair and, after a 1985 tracheotomy, communicating through a speech synthesizer that gave him his famous mechanical voice.",
-        "Hawking's early work, much of it with Roger Penrose, applied global differential-geometry techniques to general relativity and produced the singularity theorems: under broad and physically reasonable conditions, gravitational collapse must end in a spacetime singularity, and the universe must have begun in one. This recast the Big Bang and the centers of black holes as unavoidable consequences of Einstein's equations rather than artifacts of idealized symmetry. In 1971 he proved the area theorem — that the total area of black-hole horizons can never decrease — which seeded the thermodynamic analogy that Jacob Bekenstein soon pushed further.",
-        "His landmark result came in 1974. Attempting to refute Bekenstein's claim that black holes carry entropy, Hawking instead found that quantum fields in the spacetime of a collapsing star produce a steady thermal flux of particles: a black hole radiates as a blackbody at the temperature T_H = ℏc³/8πGMk_B and slowly evaporates. The discovery united, for the first time, gravity, quantum mechanics, and thermodynamics in a single equation, and immediately raised the information paradox that occupied physicists — and Hawking himself — for the rest of his life.",
-        "From 1979 to 2009 Hawking held the Lucasian Professorship of Mathematics at Cambridge, the chair once occupied by Isaac Newton. His 1988 popular book A Brief History of Time sold over ten million copies and made him the most recognizable scientist of his era. He continued working on quantum cosmology, the no-boundary proposal with James Hartle, and the information paradox until his death in Cambridge on 14 March 2018. His ashes were interred in Westminster Abbey between Newton and Darwin."
+        "Stephen William Hawking was born in Oxford on 8 January 1942, three hundred years after the death of Galileo. His father, Frank Hawking, came from a family of Yorkshire tenant farmers, had studied medicine at Oxford and did research in tropical medicine. His mother, Isobel Walker, born in Dunfermline in Scotland, had read philosophy, politics and economics at Oxford. The family lived in Highgate in London; his mother went to Oxford for the birth to escape the bombing. In 1950 they moved to St Albans, when Frank took a post at the new National Institute for Medical Research at Mill Hill, and Stephen went to St Albans School. In his last two years there he concentrated on mathematics and physics, and with the help of his mathematics teacher, Dikran Tahta, he built a primitive computer.",
+        "At 17 he won a place at University College, Oxford, his father's old college, to read natural sciences, specialising in physics. By his own account he did little work. His finals left him on the border between a first and a second, and at the interview that followed he told the examiners that with a first he would go to Cambridge to do research and with a second he would stay in Oxford; they gave him the first, in 1962. That autumn he arrived at Trinity Hall, Cambridge, hoping to work under Fred Hoyle. Hoyle could not take him, and he went instead to Dennis Sciama, one of the most stimulating figures in British cosmology. He had been growing clumsy since his last year at Oxford, and shortly after his 21st birthday, in early 1963, he was diagnosed with motor neurone disease, amyotrophic lateral sclerosis. The doctors expected him to live about two years. In 1965 he married Jane Wilde, whom he had met in 1962; they had three children, Robert, Lucy and Timothy.",
+        "His first paper attacked the Hoyle–Narlikar theory of gravitation, and at a Royal Society meeting in London in June 1964 he told Hoyle that it gave infinities in an expanding universe. Asked how he knew, he answered that he had calculated it. The real turn came in 1965, when Roger Penrose proved that a star collapsing past a 'trapped surface' must end in a singularity, a place where general relativity breaks down. Hawking saw that in an expanding universe the same reasoning, run backwards in time, applies to the whole cosmos, so the universe must have begun in a singularity. He then generalised the argument in a series of papers in the Proceedings of the Royal Society, bringing in new tools for the causal structure of spacetime. His thesis, Properties of Expanding Universes, was approved on 1 February 1966. That year Penrose won the Adams Prize at Cambridge, and Hawking received an auxiliary Adams Prize for his essay on singularities. By then he held a research fellowship at Gonville and Caius College, which remained his college for the rest of his life. In 1970 he and Penrose published a theorem that covered both the beginning of the universe and the collapse of stars: under very general conditions, singularities cannot be avoided. With George Ellis he wrote The Large Scale Structure of Space-Time (1973), which became the standard reference of the field.",
+        "He then turned to black holes. He showed that the event horizon, the surface from which nothing can escape, always lies outside the 'apparent horizon', and in 1971 he proved that when two black holes merge, the area of the new horizon is at least the sum of the old ones: the total area of black-hole horizons can never decrease. With Brandon Carter and David Robinson he helped show that a black hole that has settled down is described by Roy Kerr's solution, fixed by its mass and spin alone. In 1972 Jacob Bekenstein suggested that a black hole has an entropy proportional to the area of its horizon. Hawking was sceptical: anything with entropy has a temperature, anything with a temperature radiates, and a black hole was thought to emit nothing. In 1973, with James Bardeen and Carter, he set out four laws of black-hole mechanics that mirror the laws of thermodynamics, with the surface gravity in the place of temperature and the area in the place of entropy, but they treated the likeness as an analogy only.",
+        "At a meeting in Kraków in September 1973, Yakov Zeldovich and Alexei Starobinsky told him that a spinning black hole should give off particles. Working through the quantum theory of fields near a black hole, Hawking found a few months later, to his own surprise, that every black hole, spinning or not, emits particles at a steady rate, and that their spectrum is exactly that of a hot body. He announced the result at a meeting on quantum gravity at the Rutherford Laboratory on 15–16 February 1974 and published it in Nature on 1 March under the title Black hole explosions?; the full calculation followed in 1975. For a black hole of the Sun's mass the temperature is less than a ten-millionth of a degree, but small black holes formed in the early universe would be hot and would end in bursts of gamma rays. The result confirmed Bekenstein's entropy, fixed its value, and joined general relativity, quantum theory and thermodynamics in one formula. He was elected a Fellow of the Royal Society in 1974, at 32. He spent 1974–75 at Caltech, where he gave a seminar on the radiation with Richard Feynman in the audience, and where he lost the last of the use of his hands for writing; from then on he worked by picturing geometry in his head. In 1976, in Breakdown of Predictability in Gravitational Collapse, he argued that a black hole which evaporates into featureless heat destroys the information about what fell into it, against a basic rule of quantum mechanics. This information paradox occupied him, and many others, for the rest of his life.",
+        "In 1979 he was appointed to the Lucasian chair at Cambridge, its 17th holder, some 310 years after Isaac Newton became its second; he held it for thirty years, until he reached retirement age in 2009. In 1977, with Gary Gibbons, he had shown that the horizon of an expanding de Sitter universe has a temperature too. Building on this, in 1982 he proposed that quantum fluctuations during an early period of inflation could have produced the seeds of galaxies, with the right spectrum. Their size was worked out at a three-week workshop that he and colleagues organised, from 21 June to 9 July 1982, and which became the foundation of later work; the measurements of the cosmic microwave background by the COBE, WMAP and Planck satellites have been consistent with the picture drawn there. In 1983, with James Hartle, he proposed the no-boundary wave function of the universe: near the beginning, time behaves like a direction of space, so the universe is finite in the past but has no edge.",
+        "In 1985, while in Switzerland, he caught pneumonia, and a tracheotomy saved his life but took away his speech. From then on he talked through a computer speech synthesiser, whose voice became known around the world as his. A team of nurses and assistants now looked after him. He and Jane drifted apart; they separated in 1990 and divorced in 1995, and that year he married Elaine Mason, one of his nurses, whose former husband had designed his synthesiser. They divorced in 2007. A Brief History of Time, published in 1988, was translated into some 35 languages and sold more than ten million copies in the following twenty years. He supervised about 40 graduate students. He made scientific wagers and lost three of them: that Cygnus X-1 held no black hole, that the Higgs boson would not be found, and that no information could come back out of a black hole. He received the Royal Society's Copley Medal in 2006 and the US Presidential Medal of Freedom in 2009.",
+        "He kept working to the end. In 2016, with Malcolm Perry and Andrew Strominger, he showed that black holes carry 'soft hair', an infinite set of subtle features on the horizon that could record how a hole was formed: not a solution of the information paradox, but a possible road to one. He died in Cambridge on 14 March 2018, the 139th anniversary of Einstein's birth. His ashes were interred in Westminster Abbey on 15 June 2018, near the graves of Newton and Darwin, under a stone carved with his formula for the temperature of a black hole; a second stone, at Gonville and Caius College, carries his formula for its entropy, as he had asked. Hawking radiation has never been observed directly, but most physicists accept it, and the questions it raised remain at the centre of the search for a quantum theory of gravity."
       ],
       "contributions": [
-        "Discovered Hawking radiation (1974): black holes emit thermal radiation at T_H ∝ 1/M and evaporate",
-        "Proved the black-hole area theorem (1971), the geometric basis of black-hole thermodynamics",
-        "Co-developed the Penrose–Hawking singularity theorems establishing the inevitability of cosmological and black-hole singularities",
-        "Formulated the black-hole information paradox, the central tension between general relativity and quantum mechanics",
-        "Proposed (with James Hartle) the no-boundary wavefunction of the universe in quantum cosmology"
+        "proved, with Roger Penrose, that general relativity makes singularities unavoidable at the beginning of the universe and inside collapsing stars (1965–1970)",
+        "proved in 1971 that the total area of black-hole horizons can never decrease",
+        "set out the four laws of black-hole mechanics with James Bardeen and Brandon Carter (1973)",
+        "discovered in 1974 that black holes emit thermal radiation and evaporate, fixing the value of Bekenstein's black-hole entropy",
+        "raised the black-hole information paradox (1976)",
+        "proposed that quantum fluctuations during inflation seeded the galaxies (1982)",
+        "proposed with James Hartle the no-boundary wave function of the universe (1983)"
       ],
       "majorWorks": [
-        "Black hole explosions? (Nature, 1974)",
-        "Particle Creation by Black Holes (Communications in Mathematical Physics, 1975)",
-        "The Large Scale Structure of Space-Time (with G. F. R. Ellis, 1973)",
-        "A Brief History of Time (1988)"
+        {
+          "title": "Properties of Expanding Universes",
+          "year": "1966",
+          "description": "PhD thesis, University of Cambridge, approved 1 February 1966. Its last chapter proves that a singularity is inevitable in cosmology under very general conditions."
+        },
+        {
+          "title": "The Singularities of Gravitational Collapse and Cosmology",
+          "year": "1970",
+          "description": "With Roger Penrose, Proceedings of the Royal Society A 314, 529–548. One theorem for both the Big Bang and collapsing stars."
+        },
+        {
+          "title": "Gravitational Radiation from Colliding Black Holes",
+          "year": "1971",
+          "description": "Physical Review Letters 26, 1344–1346. The area theorem, and a limit on the energy a black-hole merger can radiate."
+        },
+        {
+          "title": "The Large Scale Structure of Space-Time",
+          "year": "1973",
+          "description": "With George Ellis, Cambridge University Press. The standard reference on singularities and causal structure."
+        },
+        {
+          "title": "Black hole explosions?",
+          "year": "1974",
+          "description": "Nature 248, 30–31, 1 March 1974. The announcement that black holes radiate as hot bodies."
+        },
+        {
+          "title": "Particle Creation by Black Holes",
+          "year": "1975",
+          "description": "Communications in Mathematical Physics 43, 199–220. The full calculation of black-hole radiation."
+        },
+        {
+          "title": "Wave Function of the Universe",
+          "year": "1983",
+          "description": "With James Hartle, Physical Review D 28, 2960–2975. The no-boundary proposal."
+        },
+        {
+          "title": "A Brief History of Time",
+          "year": "1988",
+          "description": "His book for the general reader, translated into some 35 languages."
+        }
       ],
       "relatedTopics": [
         {
@@ -2065,27 +2142,58 @@
     {
       "slug": "alexander-friedmann",
       "name": "Alexander Friedmann",
-      "subtitle": "The meteorologist who set the universe in motion.",
+      "subtitle": "Showed in 1922 that Einstein's equations allow a universe that expands or contracts, even one that begins from a point, and in 1924 that space may be infinite.",
       "born": "1888",
       "died": "1925",
       "nationality": "Russian",
       "bio": [
-        "Alexander Alexandrovich Friedmann was born in Saint Petersburg in 1888 into a family of musicians, and trained as a mathematician and physicist at Saint Petersburg University. His early career was in applied mathematics and, increasingly, in the physics of the atmosphere. During the First World War he served as an aviator on the Austrian and German fronts, flying reconnaissance and bombing missions and personally working out ballistics tables for accurate bombing — practical applied mathematics under fire. After the war and the revolution he became a leading figure in Soviet theoretical meteorology and dynamical geophysics, the discipline of integrating the equations of a fluid forward in time.",
-        "It was that dynamical instinct that he brought to Einstein's general relativity. In two papers, in 1922 and 1924, Friedmann did something Einstein had not: he treated the field equations for a homogeneous, isotropic universe as an equation of motion for the scale of space itself, and showed that the natural solutions were not static but expanding or contracting. He derived the family of models — closed, flat, and open — that now bear his name, and he showed that a universe could begin from a point of zero size a finite time in the past. He did this as pure mathematics, without reference to any astronomical data on galaxies.",
-        "Einstein's first reaction was disbelief. He submitted a short note to the Zeitschrift für Physik in 1922 asserting that Friedmann's non-static solutions contained an error. Friedmann wrote to him defending the work, and in 1923, after the matter was clarified by a colleague, Einstein published a terse retraction acknowledging that Friedmann's results were correct and shed new light on the equations. The exchange is one of the cleaner examples in physics of a great authority being plainly wrong and admitting it.",
-        "Friedmann did not live to see his universe confirmed. In 1925, shortly after setting a balloon altitude record for meteorological observation, he contracted typhoid fever — probably from food eaten on holiday in Crimea — and died in Leningrad at the age of 37. Within four years Hubble's redshift–distance relation would make the expanding universe an observational fact, and within a decade Friedmann's equations would be the standard framework of cosmology. He is remembered as the man who, working from meteorology and a refusal to assume the universe stood still, discovered that it does not."
+        "Alexander Alexandrovich Friedmann was born in Saint Petersburg on 16 June 1888 (4 June in the Russian calendar of the time). His father, also Alexander Alexandrovich, was a dancer in the imperial ballet company who composed music for ballets; his mother, Lyudmila Ignatievna Voyachek, had studied the piano at the Conservatory and was the daughter of the composer Ignaty Voyachek. His parents divorced when he was nine, and he stayed with his father. At the Second Saint Petersburg Gymnasium, which he entered in 1897, his closest friend and rival was Yakov Tamarkin. In 1905 the two schoolboys wrote a paper on Bernoulli numbers that David Hilbert accepted for the Mathematische Annalen, where it appeared in 1906, and the same year they helped lead a pupils' strike against the government's repression of the schools.",
+        "In 1906 he entered Saint Petersburg University, where his teacher was the mathematician Vladimir Steklov, and he also attended the physics seminar that Paul Ehrenfest started in the city in 1907. He graduated in 1910 and stayed on to prepare for a professorship, passing his master's examinations by 1913 and teaching at the Mining Institute and the Institute of Railway Engineers. In 1911 he married Ekaterina Dorofeeva. In 1913 he joined the aerological observatory at Pavlovsk, under Boris Golitsyn's Main Physical Observatory, and turned from pure mathematics to the physics of the atmosphere: he flew in airships and sent up pilot balloons and kites carrying instruments, and in 1914 he was sent to Leipzig to learn dynamical meteorology from Vilhelm Bjerknes.",
+        "When the First World War began in August 1914 he volunteered for the air force, at first to organise weather observations for the aviators at the front. He was soon flying himself, on reconnaissance and bombing flights, and worked out a theory of bomb aiming with tables for the crews; in February 1915 he tested it in flights over the Austrian fortress of Przemyśl and wrote to Steklov that the bombs fell as the theory predicted. He was awarded the Cross of St George. From 1916 he taught at the military school for observer pilots in Kiev and headed the Central Aeronautical Station there, which he moved to Moscow in April 1917.",
+        "After the revolution the station's work came to a stop. In April 1918 he became a professor at the new university in Perm, near the Urals, where he founded an institute of mechanics and went on teaching while the city changed hands in the civil war. In 1920 he returned to Petrograd and took up posts at the Main Geophysical Observatory, the university, the Polytechnic Institute, the Institute of Railway Engineers and the Naval Academy. His master's dissertation of 1922, on the hydromechanics of a compressible fluid, gathered his work on vortices and the dynamics of the atmosphere. In the same years he and the physicist Vsevolod Frederiks, who had worked in Göttingen as David Hilbert's assistant during the war, ran a seminar on Einstein's general theory of relativity. They planned a textbook together, of which only the first volume, on tensor calculus, appeared, in 1924, and in 1923 Friedmann published a short book of his own on the meaning of the theory, The World as Space and Time.",
+        "His paper on the curvature of space, dated Petrograd, 29 May 1922, took up the question that divided Einstein and Willem de Sitter. Einstein's universe of 1917 was a closed, uniformly curved space whose radius never changed; de Sitter's held no matter at all. Friedmann kept the uniform curvature and let the radius depend on time. Einstein's field equations then gave him two equations for the radius, and he showed that besides the static worlds they allow worlds that change: a monotone world that expands for ever, either from a point or from a finite radius, and a periodic world in which space grows from a point to a largest radius and shrinks back again. He called the time since space was a point the time since the creation of the world, and noted that it could be infinite. The cosmological constant was left as an extra constant that his formulas did not fix. Taking it as zero and the mass of the universe as 5 × 10²¹ suns, he found a period of the order of ten billion years, adding that such figures could only illustrate. He sent the Russian typescript to Ehrenfest in Leiden, and the German version reached the Zeitschrift für Physik on 29 June 1922.",
+        "Einstein answered in a short note that the journal received on 18 September 1922: he found the non-static results suspicious and held that the field equations forced the radius to stay constant. On 6 December Friedmann wrote to him with the calculation in full and asked him, if he found it correct, to tell the journal. Einstein was then travelling to Japan and did not return to Berlin until March 1923. In May, at Ehrenfest's house in Leiden, Friedmann's Petrograd colleague Yuri Krutkov went through the paper with him, and on 18 May Krutkov wrote to his sister that he had won the argument with Einstein about Friedmann: 'The honour of Petrograd is saved.' Einstein's second note, sent to the journal that month, said that his objection had rested on an error of calculation and that he considered Friedmann's results correct and that they shed new light; in the draft he had added that they had no physical meaning, and he struck that out before it was printed. In a second paper, of 1924, Friedmann showed that the equations also allow a space of constant negative curvature, which is infinite, so that they cannot decide whether the world is finite at all.",
+        "In February 1925 Friedmann was made acting director of the Main Geophysical Observatory, and director in June. In July he went up in a balloon with the pilot Pavel Fedoseenko to study atmospheric vortices, sample the air for microbes and observe his own body at height. At altitude their oxygen container burst with a bang that they first took for a fire; they reached 7,400 metres, a Soviet record, and came down near the village of Okoroki in the Nizhny Novgorod province. After a short holiday in the Crimea he fell ill at the end of August with typhoid fever, and he died in hospital in Leningrad on 16 September 1925, aged 37. His son by his second wife, Natalia Malinina, was born after his death. He did not see his worlds tested: Georges Lemaître reached the expanding universe again, independently, in 1927, and Edwin Hubble's velocity–distance law of 1929 made it a matter of observation. Einstein later wrote, in the appendix on cosmology to his book The Meaning of Relativity, that 'the mathematician Friedman found a way out of this dilemma', and Friedmann's equations remain the starting point of the models of the expanding universe used today."
       ],
       "contributions": [
-        "Derived the Friedmann equations (1922, 1924), the equations of motion for the scale factor of a homogeneous isotropic universe",
-        "Showed that general relativity generically predicts an expanding or contracting universe rather than a static one",
-        "Classified the cosmological models by spatial curvature into closed, flat, and open universes",
-        "Demonstrated that an expanding universe could have a finite age, beginning from a state of zero size",
-        "Built the foundations of Soviet dynamical meteorology and theoretical geophysics"
+        "found in 1922 the first non-static solutions of Einstein's field equations: a uniformly curved universe whose radius changes with time",
+        "derived the two equations for the radius of the universe now called the Friedmann equations",
+        "sorted the solutions into monotone worlds that expand for ever and a periodic world that grows from a point and shrinks back, and defined the time since the creation of the world",
+        "showed in 1924 that the equations also allow an infinite space of constant negative curvature, so they cannot decide whether the universe is finite",
+        "answered Einstein's objection of 1922 with the full calculation, and Einstein withdrew it in 1923",
+        "worked out bomb-aiming tables as a military aviator (1915), directed the Main Geophysical Observatory (1925) and reached 7,400 m by balloon for atmospheric research (1925)"
       ],
       "majorWorks": [
-        "\"Über die Krümmung des Raumes\" (On the Curvature of Space), Zeitschrift für Physik (1922)",
-        "\"Über die Möglichkeit einer Welt mit konstanter negativer Krümmung des Raumes\" (On the Possibility of a World with Constant Negative Curvature), Zeitschrift für Physik (1924)",
-        "The World as Space and Time (1923), a popular and philosophical account of relativistic cosmology"
+        {
+          "title": "Опыт гидромеханики сжимаемой жидкости (An essay on the hydromechanics of a compressible fluid)",
+          "year": "1922",
+          "description": "Master's dissertation at Petrograd University, 516 lithographed pages, on vortices and the dynamics of compressible fluids and of the atmosphere."
+        },
+        {
+          "title": "Über die Krümmung des Raumes (On the curvature of space)",
+          "year": "1922",
+          "description": "Zeitschrift für Physik 10, 377–386. The first non-static solutions of Einstein's equations: closed worlds whose radius grows for ever or swings periodically from a point and back."
+        },
+        {
+          "title": "Мир как пространство и время (The world as space and time)",
+          "year": "1923",
+          "description": "A short book on general relativity for a wide readership (Academia, Petrograd, 130 pages), with the expanding and periodic worlds and an estimate of the time since creation of tens of billions of years."
+        },
+        {
+          "title": "Über die Möglichkeit einer Welt mit konstanter negativer Krümmung des Raumes (On the possibility of a world with constant negative curvature of space)",
+          "year": "1924",
+          "description": "Zeitschrift für Physik 21, 326–332. Open, infinite worlds, static and non-static: Einstein's equations do not decide whether space is finite."
+        },
+        {
+          "title": "Основы теории относительности (Foundations of the theory of relativity), vol. 1",
+          "year": "1924",
+          "description": "With Vsevolod Frederiks (Academia, Leningrad, 166 pages): tensor calculus, the only volume of the planned series to appear."
+        },
+        {
+          "title": "На высоте 7400 м (At an altitude of 7,400 metres)",
+          "year": "1925",
+          "description": "His popular account of the record balloon flight of July 1925, written for the magazine Khochu vse znat'."
+        }
       ],
       "relatedTopics": [
         {
@@ -2109,27 +2217,68 @@
     {
       "slug": "georges-lemaitre",
       "name": "Georges Lemaître",
-      "subtitle": "The priest who proposed the Big Bang.",
+      "subtitle": "Showed in 1927 that the universe is expanding and made the first estimate of its rate, then proposed that it began as a single primeval atom.",
       "born": "1894",
       "died": "1966",
       "nationality": "Belgian",
       "bio": [
-        "Georges Henri Joseph Édouard Lemaître was born in Charleroi, Belgium, in 1894. He began studying civil engineering, served as an artillery officer in the Belgian army through the First World War, and afterward turned to mathematics and physics while simultaneously preparing for the priesthood. He was ordained a Catholic priest in 1923 and spent the rest of his life as both an ordained clergyman and a working scientist, holding throughout that the two domains answered different questions and must not be confused.",
-        "In the mid-1920s Lemaître studied with Eddington at Cambridge and with Shapley at Harvard, and earned a doctorate at MIT. In 1927, working independently of Friedmann — whose papers he had not seen — he rederived the equations of an expanding universe from general relativity. But he went further than Friedmann: he connected the expansion directly to observation, deriving a linear relation between a galaxy's recession velocity and its distance and estimating its slope from the available redshift data. This is the relation that, two years later and with better data, became known as Hubble's law; in 2018 the International Astronomical Union recommended it be called the Hubble–Lemaître law in recognition of his priority.",
-        "Lemaître's boldest step came in 1931. Reasoning that an expanding universe must have been smaller and denser in the past, he proposed that it began from a single quantum of enormous density that he called the 'primeval atom' — a concrete physical origin for the cosmos in a finite past. This was the conceptual seed of what Fred Hoyle would later dismissively name the 'Big Bang'. Einstein, who had earlier resisted the expanding universe, is reported to have told Lemaître after a 1933 seminar that his was the most beautiful and satisfactory explanation of creation he had ever heard.",
-        "Lemaître also recognised, decades before it became fashionable, that Einstein's cosmological constant need not be an embarrassment: he interpreted Λ as a vacuum energy density with its own physical meaning, anticipating the modern view of dark energy. He spent his career at the University of Louvain and served as president of the Pontifical Academy of Sciences. He died in 1966, shortly after learning of the discovery of the cosmic microwave background — the relic radiation that confirmed the hot, dense beginning his primeval atom had foretold."
+        "Georges Henri Joseph Édouard Lemaître was born in Charleroi, Belgium, on 17 July 1894, the son of Joseph Lemaître, who owned the family glassworks, and Marguerite Lannoy; he had two brothers, Jacques and Maurice. He went to the Jesuit College of the Sacred Heart in Charleroi, where he was drawn both to the exact sciences and to religion, and at sixteen he felt a call to the priesthood. After a preparatory course in mathematics at the Collège Saint-Michel in Brussels he enrolled in 1913, at his father's wish, to study mining engineering at the Catholic University of Louvain, and at the same time began a degree in Thomist philosophy at the institute founded by Désiré Mercier.",
+        "When Germany invaded Belgium in August 1914, Georges and his elder brother Jacques volunteered together. They joined the army on 9 August, took part in the defence of Antwerp and in the Battle of the Yser that October, and on 3 July 1915 Georges was transferred to the 38th artillery battery. At the front he read Henri Poincaré's lectures on electricity and optics. He was cited for courage and decorated with a military cross in 1918, to which palms were added in 1921. After the war he finished his philosophy degree with distinction and turned from engineering to mathematics and physics, and in 1920 he took his doctorate with a thesis on the approximation of functions of several real variables, written under Charles de la Vallée Poussin.",
+        "On 1 October 1920 he entered the Maison Saint-Rombaut, the seminary of the archdiocese of Mechelen for late vocations, where Cardinal Mercier allowed him to go on with his research; Mercier ordained him on 22 September 1923 in St Rumbold's Cathedral in Mechelen. The same year a three-year fellowship from the Belgian government took him abroad. He spent 1923–24 at Cambridge, learning stellar astronomy, relativistic cosmology and numerical methods from Arthur Eddington, and the next year at the Harvard College Observatory with Harlow Shapley, while enrolling for a doctorate at the Massachusetts Institute of Technology. In Washington he attended the meeting at which Edwin Hubble's discovery of Cepheid stars in spiral nebulae was announced, which showed the nebulae to be galaxies far outside our own. Back in Belgium from July 1925, he published a study of de Sitter's model of the universe in which the speeds of test particles grow in proportion to their distance. He spent most of 1926–27 at MIT again, learned in June 1927 that his doctorate had been granted, and that year became a professor at Louvain, where he stayed for the rest of his career.",
+        "His great paper appeared in 1927 in the Annales de la Société scientifique de Bruxelles, as 'A homogeneous universe of constant mass and increasing radius, accounting for the radial velocity of extragalactic nebulae'. Einstein's static universe held matter but no motion; de Sitter's accounted for the redshifts of the nebulae but held no matter. Lemaître found a solution of Einstein's equations between the two: a closed universe whose radius, starting from the size of Einstein's universe in the infinitely distant past, grows without limit. The redshifts were then not motions of the nebulae through space but an effect of space itself expanding, the first time they had been read that way. From 42 nebulae, with velocities listed by Gustav Strömberg and distances worked out from their brightness with a formula of Hubble's, he found a mean distance of 0.95 megaparsecs and a mean velocity of 600 km/s, that is 625 km/s per megaparsec: the velocity–distance law, with the first estimate of its constant. He did not know that Alexander Friedmann had found expanding solutions in 1922. Written in French in a Belgian journal, the paper went almost unread, and Eddington, to whom he sent a copy, did not take it in. At the Solvay Conference in Brussels in October 1927, Einstein, walking with him in the Parc Léopold, made some favourable technical remarks, told him of Friedmann's work, and said that from the physical point of view the idea was 'tout à fait abominable'.",
+        "In 1929 Hubble published, from better distances, the linear relation between the speeds and distances of galaxies, without linking it to an expanding universe. In January 1930, at a meeting of the Royal Astronomical Society in London, Eddington and Willem de Sitter admitted that they could not explain the observations and called for a model between Einstein's and de Sitter's. Lemaître wrote to remind Eddington that he had solved the problem three years before. Eddington, embarrassed, sent copies to de Sitter and to Shapley and brought the paper before the Society, and de Sitter wrote that it 'had unfortunately escaped my notice'. Eddington sponsored an English translation for the Monthly Notices of the Royal Astronomical Society, published in March 1931. Lemaître made it himself and left out the paragraphs with the data and his estimate of the rate, writing to the editor, William Smart, on 9 March 1931 that the provisional discussion of radial velocities was 'clearly of no actual interest' now that Hubble had better data. So the law came to bear Hubble's name alone. Who had cut the passage puzzled historians until 2011, when Mario Livio settled it from the archives of the Royal Astronomical Society and of Lemaître at Louvain. In 2018 the members of the International Astronomical Union voted, by 78 per cent, to recommend that it be called the Hubble–Lemaître law.",
+        "By then Lemaître had gone further. If the universe is expanding, it must once have been far smaller and denser. In a short letter to Nature, published on 9 May 1931 as 'The beginning of the world from the point of view of quantum theory', he wrote that 'if the world has begun with a single quantum, the notions of space and time would altogether fail to have any sense at the beginning', so that 'the beginning of the world happened a little before the beginning of space and time.' He called this first state the primeval atom, which broke into smaller and smaller pieces, and he compared the history of the world to a display of fireworks that has just ended. In a companion paper in the Monthly Notices he described a universe that starts from zero radius, slows down and lingers near Einstein's static state, then expands again faster and faster, a pause that he thought gave the galaxies time to form. He set out the primeval atom at a meeting of the British Association in London that year. Many found it hard to accept; Eddington called the notion of a beginning of the world repugnant to him. For Lemaître the physical beginning was not the theological idea of creation: science and faith answered different questions, and he warned against mixing them.",
+        "In 1933 he lectured in California, where Einstein was also staying; after one of his seminars Einstein is reported to have called it the most beautiful and satisfactory explanation of creation he had ever listened to. On 17 March 1934 King Leopold III presented him with the Francqui Prize, Belgium's highest scientific award, for which Einstein had been one of his sponsors. In a paper in the Proceedings of the National Academy of Sciences that year he gave the cosmological constant a physical meaning: 'everything happens as though the energy in vacuo would be different from zero', an energy of empty space with a negative pressure, an idea Yakov Zeldovich reached again from quantum field theory in 1967 and the basis of today's dark energy. He became a member of the Pontifical Academy of Sciences in 1936 and its president in 1960. After the war the steady-state theory of Fred Hoyle and his colleagues came into fashion, and Hoyle mocked Lemaître as 'the big bang man'; his book L'Hypothèse de l'atome primitif (1946) and its English version (1950) were by then out of step with the times. More and more he turned to calculation. He had the university buy electromechanical calculating machines in the 1930s, founded a laboratory for numerical research in 1952 and, after seeing a Burroughs E101 at the 1958 World's Fair in Brussels, helped pay for it, the university's first electronic computer. He retired in 1964 and died in Louvain on 20 June 1966, a few weeks after his assistant told him that Arno Penzias and Robert Wilson had detected the cosmic microwave background, the fossil radiation of the hot early universe."
       ],
       "contributions": [
-        "Independently derived the equations of an expanding universe from general relativity (1927)",
-        "Derived the linear velocity–distance relation now called the Hubble–Lemaître law, with an early estimate of its slope",
-        "Proposed the 'primeval atom' hypothesis (1931) — the conceptual origin of Big Bang cosmology",
-        "Interpreted the cosmological constant Λ as a physical vacuum energy, anticipating dark energy",
-        "Pioneered the use of numerical and statistical methods in early computational astrophysics"
+        "solved Einstein's equations for a closed universe whose radius grows with time, and read the redshifts of the nebulae as the expansion of space (1927)",
+        "derived the linear velocity–distance law and made the first estimate of its rate, 625 km/s per megaparsec (1927), now the Hubble–Lemaître law",
+        "proposed that the universe began from a single primeval atom, the first form of the big bang theory (1931)",
+        "described a universe that expands from zero radius, lingers near Einstein's static state and then accelerates (1931)",
+        "interpreted the cosmological constant as the energy of the vacuum, with a negative pressure p = −ρc² (1934)",
+        "founded the laboratory for numerical research at Louvain (1952) and brought the university its first electronic computer"
       ],
       "majorWorks": [
-        "\"Un univers homogène de masse constante et de rayon croissant…\" (A Homogeneous Universe of Constant Mass and Increasing Radius), Annales de la Société Scientifique de Bruxelles (1927)",
-        "\"The Beginning of the World from the Point of View of Quantum Theory,\" Nature (1931)",
-        "L'Hypothèse de l'Atome Primitif (The Primeval Atom Hypothesis) (1946)"
+        {
+          "title": "L'approximation des fonctions de plusieurs variables réelles (The approximation of functions of several real variables)",
+          "year": "1920",
+          "description": "Doctoral thesis in mathematics at Louvain, written under Charles de la Vallée Poussin."
+        },
+        {
+          "title": "The gravitational field in a fluid sphere of uniform invariant density according to the theory of relativity",
+          "year": "1927",
+          "description": "PhD thesis at the Massachusetts Institute of Technology, on a subject suggested by Eddington; granted in June 1927."
+        },
+        {
+          "title": "Un univers homogène de masse constante et de rayon croissant rendant compte de la vitesse radiale des nébuleuses extragalactiques (A homogeneous universe of constant mass and increasing radius, accounting for the radial velocity of extragalactic nebulae)",
+          "year": "1927",
+          "description": "Annales de la Société scientifique de Bruxelles. The expanding universe from general relativity, and the velocity–distance law with a rate of 625 km/s per megaparsec from 42 nebulae."
+        },
+        {
+          "title": "A Homogeneous Universe of Constant Mass and Increasing Radius accounting for the Radial Velocity of Extra-galactic Nebulae",
+          "year": "1931",
+          "description": "Monthly Notices of the Royal Astronomical Society 91, 483–490. His own English translation of the 1927 paper, without the discussion of the data and the estimate of the rate."
+        },
+        {
+          "title": "The Expanding Universe",
+          "year": "1931",
+          "description": "Monthly Notices of the Royal Astronomical Society 91, 490–501. A universe that starts from zero radius, lingers near Einstein's static state and then expands again."
+        },
+        {
+          "title": "The Beginning of the World from the Point of View of Quantum Theory",
+          "year": "1931",
+          "description": "Nature 127, 706, 9 May 1931. A short letter proposing that the world began as a single quantum, 'a little before the beginning of space and time'."
+        },
+        {
+          "title": "Evolution of the Expanding Universe",
+          "year": "1934",
+          "description": "Proceedings of the National Academy of Sciences 20, 12–17. The cosmological constant read as the energy density of the vacuum, with pressure p = −ρc²."
+        },
+        {
+          "title": "L'Hypothèse de l'atome primitif. Essai de cosmogonie (The primeval atom hypothesis: an essay on cosmogony)",
+          "year": "1946",
+          "description": "Neuchâtel: Éditions du Griffon, and Paris: Dunod, with a preface by Ferdinand Gonseth. His essays on the primeval atom in one book; an English version followed in 1950."
+        }
       ],
       "relatedTopics": [
         {
@@ -2376,27 +2525,64 @@
       "died": "—",
       "nationality": "British",
       "bio": [
-        "Roger Penrose was born on 8 August 1931 in Colchester, England, into a family steeped in science and art — his father a medical geneticist, his mother a physician, his brother Oliver a statistical physicist. He took his doctorate in algebraic geometry at Cambridge in 1957, but it was his lifelong habit of thinking in pictures, inherited from a youth spent drawing impossible figures, that shaped his physics. The 'Penrose triangle' and 'Penrose stairs' he devised with his father in the 1950s — objects locally consistent but globally impossible — directly inspired M. C. Escher and prefigured the global-versus-local reasoning that would later define his greatest work.",
-        "In 1965, at the age of 34, Penrose published a three-page paper, 'Gravitational collapse and space-time singularities,' that broke a forty-five-year deadlock. Where everyone before him had tried to compute what a collapsing star's geometry looks like — and concluded that the singularity was an artifact of perfect symmetry — Penrose reframed the entire question. Using global differential topology rather than the explicit solution of Einstein's equations, and his new concept of a trapped surface, he proved that once collapse passes a certain point, a singularity is unavoidable, with no symmetry assumption anywhere in the argument. It was the first theorem of its kind and it founded the modern, geometric era of general relativity.",
-        "Through the late 1960s and 1970s Penrose, often working with Stephen Hawking, extended the result to cosmology and proved the joint Penrose–Hawking theorem of 1970. He introduced the conformal-diagram technique (Penrose diagrams) for visualizing the causal structure of entire spacetimes, formulated the cosmic censorship conjecture, devised the Penrose process for extracting energy from a rotating black hole, and developed twistor theory as a radical reformulation of spacetime geometry. His 1971 invention of Penrose tilings — non-periodic tilings of the plane with five-fold symmetry — later turned out to describe real quasicrystals, an unplanned bridge from pure mathematics to materials science.",
-        "Penrose remained an outspoken and unconventional thinker about consciousness, quantum measurement, and the foundations of physics, arguing in 'The Emperor's New Mind' (1989) and later work that gravity plays a role in wavefunction collapse. In 2020 he was awarded one half of the Nobel Prize in Physics 'for the discovery that black hole formation is a robust prediction of the general theory of relativity' — the word 'robust' a precise nod to the symmetry-free strength of his 1965 theorem. Hawking, his great collaborator, had died in 2018 and so could not share it."
+        "Roger Penrose was born on 8 August 1931 in Colchester, Essex. His father, Lionel Sharples Penrose, was a medical geneticist and a Fellow of the Royal Society; his mother, Margaret Leathes, was a doctor. His brother Oliver, two years older, became a professor of mathematics, and his younger brother Jonathan was British chess champion ten times between 1958 and 1969. In 1939 the family went to the United States and then to London, Ontario, in Canada, where Roger went to school. They came back to England in 1945 and he went to University College School in London. Made to choose between biology and mathematics, he chose mathematics, physics and chemistry.",
+        "He took a first-class degree in mathematics at University College London, where his father was a professor, and went on to St John's College, Cambridge, to do research in algebraic geometry, first under W. V. D. Hodge and after a year under John Todd. He received his doctorate in 1957. Courses he attended in his first year at Cambridge drew him towards physics: Hermann Bondi on general relativity, Paul Dirac on quantum mechanics and Steen on mathematical logic. The cosmologist Dennis Sciama was another early influence. In 1954, in Amsterdam for the International Congress of Mathematicians, he saw an exhibition of M. C. Escher's prints at the Stedelijk Museum and began to draw impossible figures of his own; his father made models from them. Father and son published 'Impossible objects: a special type of visual illusion' in the British Journal of Psychology in February 1958, with a staircase that seems to climb forever. Escher was sent a copy, and the staircase became his lithograph Ascending and Descending, finished on 18 March 1960.",
+        "After a year as an assistant lecturer in pure mathematics at Bedford College, London (1956–57), and a research fellowship at St John's, he spent 1959 to 1961 in the United States as a NATO Research Fellow, at Princeton and then Syracuse, followed by two years at King's College London and a year at the University of Texas at Austin. In these years he brought the tools of geometry to general relativity: a spinor approach to the theory in 1960 and, in 1962 with Ezra Newman, a method of spin coefficients for gravitational radiation. In 1963 he showed in Physical Review Letters how a conformal rescaling of spacetime, which changes lengths but keeps angles and so keeps light rays at 45 degrees, brings infinitely distant regions and the infinite past and future in to the edge of a finite picture. These pictures became known as Penrose diagrams. In 1964 he became a Reader at Birkbeck College, London, and in 1966 Professor of Applied Mathematics there.",
+        "The question he took up at Birkbeck was whether real stars can collapse to a singularity. In 1939 Robert Oppenheimer and Hartland Snyder had followed the collapse of a perfectly spherical cloud to that end, but many doubted that an irregular star would do the same, and in 1963 Evgeny Lifshitz and Isaak Khalatnikov argued that in general singularities do not arise. The discovery of quasars in 1963 led John Wheeler to reopen the question; he discussed it with Penrose, who began work on it late in 1964. By his own later account the key came that autumn, as he crossed a side street during a walk with a colleague in London: the trapped surface, a closed surface from which even the outgoing light rays converge. Assuming only that the energy density of matter is positive, he proved that once a trapped surface has formed, the collapse cannot be stopped: some paths of light come to an end after a finite time, and spacetime has an edge. His three-page letter, Gravitational Collapse and Space-Time Singularities, reached Physical Review Letters on 18 December 1964 and was published on 18 January 1965. It assumed no symmetry at all, and it worked with topology instead of any explicit solution of Einstein's equations.",
+        "The theorem is now described as the first truly post-Einsteinian result in general relativity, and the topological methods it introduced became standard. Stephen Hawking saw that the same argument, run backwards in time, applies to an expanding universe, and in 1970 the two published a theorem that covers both cases: under reasonable conditions a Big Bang model must have a singularity in its past. In a long 1969 review in the Rivista del Nuovo Cimento, Gravitational Collapse: the Role of General Relativity, Penrose also showed that energy can be taken out of a spinning black hole: a particle that splits in two inside the ergosphere, just outside the horizon, can send one piece out with more energy than it brought in, the extra coming from the hole's rotation. He worked this out further with R. M. Floyd in 1971. He also asked whether the singularities of collapse are always hidden behind a horizon, the question now called cosmic censorship, which is still unsettled. In 1967 he set out twistor theory, a reformulation of the geometry of spacetime meant to bring relativity and quantum theory together.",
+        "In 1973 he moved to Oxford as Rouse Ball Professor of Mathematics, a chair he held until 1998, when he became emeritus. With Wolfgang Rindler he wrote Spinors and Space-Time, in two volumes (1984 and 1986). Work he had begun as a graduate student in Cambridge became his best-known piece of geometry: sets of tiles that cover the plane only in patterns that never repeat. His first set came from repeatedly subdividing a regular pentagon and used six tiles; he brought it down to five and, in the mid-1970s, to two: the shapes John Conway named kites and darts, or a fat and a thin rhombus. In a large tiling the ratio of the two kinds approaches the golden ratio. The crystallographer Alan Mackay put atoms at the corners of a Penrose tiling and found that the pattern would diffract with tenfold symmetry. On 8 April 1982 Dan Shechtman saw such a pattern in an alloy of aluminium and manganese; Paul Steinhardt and Dov Levine linked it with Penrose's mosaics and named the new materials quasicrystals, and Shechtman received the 2011 Nobel Prize in Chemistry.",
+        "He also wrote for a wide public about physics and the mind. The Emperor's New Mind (1989), which won the Rhône-Poulenc Science Book Prize in 1990, was followed by Shadows of the Mind (1994); in 1994 he and Hawking debated their opposing views at the Isaac Newton Institute in Cambridge, published as The Nature of Space and Time (1996). He was elected a Fellow of the Royal Society in 1972, shared the 1988 Wolf Prize in Physics with Hawking, was knighted in 1994 and was appointed to the Order of Merit in 2000. In 2020 he received half of the Nobel Prize in Physics 'for the discovery that black hole formation is a robust prediction of the general theory of relativity'; the other half went to Reinhard Genzel and Andrea Ghez for the discovery of a supermassive compact object at the centre of our galaxy."
       ],
       "contributions": [
-        "Penrose singularity theorem (1965): proved that the formation of a trapped surface forces geodesic incompleteness, with no symmetry assumed",
-        "Introduced the concept of the trapped surface as the robust, open condition signalling unavoidable collapse",
-        "Co-authored the 1970 Penrose–Hawking theorem unifying the collapse and cosmological singularity results",
-        "Invented Penrose (conformal) diagrams for depicting the global causal structure of spacetimes",
-        "Formulated the cosmic censorship conjecture (1969), still an open problem in classical GR",
-        "Discovered the Penrose process for extracting rotational energy from a Kerr black hole's ergosphere",
-        "Developed twistor theory and the non-periodic Penrose tilings later realized in quasicrystals"
+        "proved in 1965 that once a trapped surface forms, gravitational collapse must end in a singularity, with no symmetry assumed",
+        "introduced the trapped surface, a closed surface from which even outgoing light converges",
+        "brought infinity into a finite picture by conformal rescaling (1963): the Penrose diagram",
+        "proved with Stephen Hawking (1970) that under general conditions the Big Bang must have begun in a singularity",
+        "showed in 1969 how energy can be extracted from a spinning black hole: the Penrose process",
+        "created twistor theory (1967)",
+        "found pairs of tiles that cover the plane only in patterns that never repeat (mid-1970s), later the model for quasicrystals"
       ],
       "majorWorks": [
-        "'Gravitational Collapse and Space-Time Singularities', Physical Review Letters (1965)",
-        "'The Singularities of Gravitational Collapse and Cosmology' (with S. W. Hawking), Proceedings of the Royal Society (1970)",
-        "'Gravitational Collapse: The Role of General Relativity', Rivista del Nuovo Cimento (1969) — the cosmic censorship paper",
-        "'Techniques of Differential Topology in Relativity' (1972)",
-        "'The Emperor's New Mind' (1989)",
-        "'The Road to Reality' (2004)"
+        {
+          "title": "Impossible Objects: A Special Type of Visual Illusion",
+          "year": "1958",
+          "description": "With his father, L. S. Penrose, British Journal of Psychology 49, 31–33. The impossible staircase and triangle; the staircase inspired Escher's Ascending and Descending (1960)."
+        },
+        {
+          "title": "Asymptotic Properties of Fields and Space-Times",
+          "year": "1963",
+          "description": "Physical Review Letters 10, 66–68. Conformal rescaling brings infinity to a finite boundary, the method behind Penrose diagrams."
+        },
+        {
+          "title": "Gravitational Collapse and Space-Time Singularities",
+          "year": "1965",
+          "description": "Physical Review Letters 14, 57–59, 18 January 1965. The singularity theorem and the trapped surface."
+        },
+        {
+          "title": "Twistor Algebra",
+          "year": "1967",
+          "description": "Journal of Mathematical Physics 8, 345–366. Twistor theory set out."
+        },
+        {
+          "title": "Gravitational Collapse: The Role of General Relativity",
+          "year": "1969",
+          "description": "Rivista del Nuovo Cimento 1, 252. A review of collapse that also describes the extraction of energy from a spinning black hole."
+        },
+        {
+          "title": "The Singularities of Gravitational Collapse and Cosmology",
+          "year": "1970",
+          "description": "With Stephen Hawking, Proceedings of the Royal Society A 314, 529–548. Singularities are unavoidable both in collapse and in the Big Bang."
+        },
+        {
+          "title": "Pentaplexity: A Class of Non-Periodic Tilings of the Plane",
+          "year": "1979",
+          "description": "The Mathematical Intelligencer 2, 32–37. His tilings with fivefold symmetry that never repeat."
+        },
+        {
+          "title": "The Emperor's New Mind",
+          "year": "1989",
+          "description": "Oxford University Press. A book for a wide public on physics and the mind; Rhône-Poulenc Science Book Prize, 1990."
+        }
       ],
       "relatedTopics": [
         {

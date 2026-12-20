@@ -202,7 +202,19 @@ Grouped by product area, newest work last within each group.
   Previous/Next A–Z. Term figures are ported term by term:
   `17-figure-status.md` Part 3 (astrolabe done).
 - **Physicists:** exhibits, portraits, works, client-side search. Portraits
-  and exhibits are repo data (`lib/content/physicist-*.ts|json`).
+  and exhibits are repo data (`lib/content/physicist-*.ts|json`). Since
+  2026-12-20 the app reads them from `GET /api/physicists/<slug>` (contracts
+  §2.10) and draws the web's sections natively (`PhysicistSections.swift`):
+  portrait with credit, biography, formulas with topic links, figures with
+  credits, the table, contributions, terms, the works timeline and Read
+  elsewhere. Related topics and terms go in the Related card or the iPad rail.
+  One difference: figures follow the biography rather than floating beside
+  their paragraphs, so highlights keep their anchors. Live once the web build
+  with the route is deployed. The page search on the physicist index is not
+  ported.
+- **Entry actions:** physicist and term pages have the same ⋯ menu as topics
+  (Share, Ask AI, Save, Highlights, Text size; design system §4.4). Saved entries
+  use `/api/saved` keys `physicist:` and `dictionary:`.
 - **Equations:** `/equations` and `/equations/[slug]` pages, linked from
   guides and problems.
 

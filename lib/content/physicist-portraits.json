@@ -11,6 +11,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albert_Abraham_Michelson2.jpg",
     "modified": null
   },
+  "alexander-friedmann": {
+    "width": 1240,
+    "height": 1600,
+    "focusX": 48,
+    "focusY": 35,
+    "note": null,
+    "credit": "Unknown photographer, Kiev, 1916",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fridman_AA.jpg",
+    "modified": null
+  },
   "amedeo-avogadro": {
     "width": 510,
     "height": 616,
@@ -275,6 +287,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gaspard-Gustave_de_Coriolis.jpg",
     "modified": null
   },
+  "georges-lemaitre": {
+    "width": 602,
+    "height": 900,
+    "focusX": 55,
+    "focusY": 35,
+    "note": null,
+    "credit": "Unknown photographer, early 1930s",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:GLemaitre30.jpg",
+    "modified": null
+  },
   "heike-kamerlingh-onnes": {
     "width": 600,
     "height": 800,
@@ -288,15 +312,15 @@
     "modified": null
   },
   "hendrik-antoon-lorentz": {
-    "width": 280,
-    "height": 396,
-    "focusX": 47,
-    "focusY": 34,
+    "width": 1158,
+    "height": 1600,
+    "focusX": 50,
+    "focusY": 37,
     "note": null,
-    "credit": "Nobel Foundation, 1902",
+    "credit": "Unknown photographer, 1902; Nationaal Archief, The Hague",
     "license": "Public domain",
     "licenseUrl": null,
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:H_A_Lorentz_(Nobel).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nobelprijswinnaars._H.A._Lorentz_(cropped).jpg",
     "modified": null
   },
   "henrietta-leavitt": {
@@ -527,6 +551,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gaylussac.jpg",
     "modified": null
   },
+  "joseph-louis-lagrange": {
+    "width": 795,
+    "height": 1005,
+    "focusX": 48,
+    "focusY": 30,
+    "note": null,
+    "credit": "Robert Hart, engraving from a bust in the library of the Institut de France, Society for the Diffusion of Useful Knowledge, 1833; Library of Congress",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Louis_Lagrange,_1736-1813,_head-and-shoulders_portrait_LCCN2005691518.jpg",
+    "modified": "Cropped"
+  },
   "joseph-taylor": {
     "width": 777,
     "height": 909,
@@ -539,6 +575,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:2008JosephTaylor.jpg",
     "modified": null
   },
+  "josiah-willard-gibbs": {
+    "width": 888,
+    "height": 1184,
+    "focusX": 46,
+    "focusY": 30,
+    "note": null,
+    "credit": "Unknown photographer, before 1903; frontispiece of The Scientific Papers of J. Willard Gibbs, vol. 1 (London and New York: Longmans, Green, and Co., 1906)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Josiah_Willard_Gibbs_-from_MMS-.jpg",
+    "modified": null
+  },
   "julius-von-mayer": {
     "width": 585,
     "height": 685,
@@ -549,6 +597,18 @@
     "license": "Public domain",
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Julius_Robert_Mayer_von_Friedrich_Berrer_(portrait).jpg",
+    "modified": null
+  },
+  "karl-schwarzschild": {
+    "width": 1096,
+    "height": 1498,
+    "focusX": 42,
+    "focusY": 25,
+    "note": null,
+    "credit": "Unknown photographer",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karl_Schwarzschild.png",
     "modified": null
   },
   "kip-thorne": {
@@ -659,6 +719,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linus_Pauling_1962.jpg",
     "modified": null
   },
+  "lord-kelvin": {
+    "width": 1237,
+    "height": 1600,
+    "focusX": 45,
+    "focusY": 24,
+    "note": null,
+    "credit": "T. & R. Annan & Sons, about 1900; restored by Adam Cuerden",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_William_Thomson,_Baron_Kelvin_by_T._%26_R._Annan_%26_Sons.jpg",
+    "modified": null
+  },
   "ludwig-boltzmann": {
     "width": 378,
     "height": 425,
@@ -693,6 +765,18 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mario_Molina_1c389_8387.jpg",
+    "modified": null
+  },
+  "michael-faraday": {
+    "width": 1110,
+    "height": 1437,
+    "focusX": 40,
+    "focusY": 25,
+    "note": null,
+    "credit": "Thomas Phillips, oil on canvas, 1841–1842; National Portrait Gallery, London (NPG 269)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:M_Faraday_Th_Phillips_oil_1842.jpg",
     "modified": null
   },
   "milutin-milankovic": {
@@ -936,16 +1020,16 @@
     "modified": null
   },
   "stephen-hawking": {
-    "width": 250,
-    "height": 359,
-    "focusX": 40,
-    "focusY": 22,
+    "width": 1160,
+    "height": 1300,
+    "focusX": 57,
+    "focusY": 24,
     "note": null,
-    "credit": "NASA, c. 1980",
+    "credit": "²°¹°° (French Wikipedia), Paris, 2006",
     "license": "Public domain",
     "licenseUrl": null,
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stephen_Hawking.StarChild.jpg",
-    "modified": null
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stephen_Hawking_050506.jpg",
+    "modified": "Cropped"
   },
   "thomas-midgley": {
     "width": 953,

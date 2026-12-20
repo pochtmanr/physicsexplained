@@ -49,6 +49,7 @@ const REPLACED = new Set([
   "hipparchus",
   "henry-cavendish",
   "john-wallis",
+  "joseph-louis-lagrange",
   "leonhard-euler",
   "rene-descartes",
 ]);

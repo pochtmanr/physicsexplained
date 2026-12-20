@@ -148,6 +148,7 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "classical-mechanics", topicSlug: "oscillators-everywhere" },
       { branchSlug: "electromagnetism", topicSlug: "transformers" },
       { branchSlug: "electromagnetism", topicSlug: "ac-circuits-and-phasors" },
+      { branchSlug: "electromagnetism", topicSlug: "rlc-circuits-and-resonance" },
     ],
   },
   {
@@ -178,6 +179,8 @@ export const PHYSICISTS: readonly Physicist[] = [
     image: storageUrl("physicists/joseph-louis-lagrange.avif"),
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "tides-and-three-body" },
+      { branchSlug: "classical-mechanics", topicSlug: "the-lagrangian" },
+      { branchSlug: "classical-mechanics", topicSlug: "the-principle-of-least-action" },
       { branchSlug: "electromagnetism", topicSlug: "four-potential-and-em-lagrangian" },
     ],
   },
@@ -271,6 +274,9 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "English",
     image: storageUrl("physicists/james-prescott-joule.webp"),
     relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "heat-and-the-caloric-theory" },
+      { branchSlug: "thermodynamics", topicSlug: "internal-energy-and-the-first-law" },
+      { branchSlug: "electromagnetism", topicSlug: "dc-circuits-and-kirchhoff" },
       { branchSlug: "classical-mechanics", topicSlug: "energy-and-work" },
       { branchSlug: "electromagnetism", topicSlug: "rc-circuits" },
       { branchSlug: "electromagnetism", topicSlug: "rlc-circuits-and-resonance" },
@@ -326,6 +332,10 @@ export const PHYSICISTS: readonly Physicist[] = [
     image: storageUrl("physicists/leonhard-euler.avif"),
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "angular-momentum" },
+      { branchSlug: "classical-mechanics", topicSlug: "gyroscopes-and-precession" },
+      { branchSlug: "classical-mechanics", topicSlug: "the-principle-of-least-action" },
+      { branchSlug: "classical-mechanics", topicSlug: "the-lagrangian" },
+      { branchSlug: "classical-mechanics", topicSlug: "bernoullis-principle" },
     ],
   },
   {

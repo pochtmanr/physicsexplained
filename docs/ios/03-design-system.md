@@ -215,7 +215,7 @@ One renderer (`FormulaView`), four settings (`PXFormulaStyle`): `.article` (topi
 
 ### 4.3 Highlighter palette
 
-Five brand colours, light and dark: Amber, Mint, Sky, Rose, Violet (`PXColors.highlight*` ink, `highlight*Swatch` opaque). `PXHighlightColor` keeps its stored raw values (`yellow/green/blue/pink`, plus `purple`) so highlights saved before the change keep their colour. Highlights stay on the device (`highlights.json`); the side panel's Highlights screen lists them across all articles.
+Five brand colours, light and dark: Amber, Mint, Sky, Rose, Violet (`PXColors.highlight*` ink, `highlight*Swatch` opaque). `PXHighlightColor` keeps its stored raw values (`yellow/green/blue/pink`, plus `purple`) so highlights saved before the change keep their colour. Highlights stay on the device (`highlights.json`); the side panel's Highlights screen lists them across all articles, grouped under Topics, Dictionary and Physicists (`PXSectionHeader` with the sidebar's glyphs), each passage a three-line card with a Copy button (`App/Reader/HighlightColourChip.swift`: `HighlightQuoteRow`, and the colour-filled filter chips both lists share). Opening a passage scrolls its article to it and blinks it twice in its opaque swatch (`PXHighlightStore.flash(_:)`).
 
 **Motion tokens** (`globals.css`): fast 180ms, base 320ms, slow 600ms.
 
@@ -230,6 +230,10 @@ public enum PXMotion {
 Respect `accessibilityReduceMotion` (web honors `prefers-reduced-motion`): skip decorative sweeps; keep functional scene animation but expose pause.
 
 ---
+
+### 4.4 Reader actions menu (2026-12-20) → `App/Reader/ReaderActionsMenu.swift`
+
+Every reading screen (topic, physicist, dictionary term) has one control at the trailing end of the nav bar: `ellipsis.circle`, filled when the page is saved. It is `App/Reader/ReaderActionsMenu.swift`, one component for all three. The rows, in order: Share (the page's physics.it.com address, from `SavedKey.webURL(siteBase:)`), Ask AI about this (seeds a fresh chat, never sends), Save to favorites / Saved (topics through `topic_favorites`, entries through `/api/saved` as `physicist:<slug>` or `dictionary:<slug>`, the sign-in sheet when signed out), Highlights (with the count) and a Text size submenu. The submenu stays nested so its checkmark does not indent the other rows. `TopicActionsMenu` feeds it from a topic; `EntryScreen` feeds it from an entry. `EntrySheet` has no actions: its bar holds only Close. The text-selection edit menu (Highlight, Ask, Copy, Look Up, Share) is separate and unchanged.
 
 ## 5. Controls, layout & spacing
 

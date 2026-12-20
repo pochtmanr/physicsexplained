@@ -158,6 +158,29 @@ A full dictionary article in one language. Public-read. Written by `pnpm content
 
 The app decodes it as `PXModel.TermArticle`, tolerant of missing fields and unknown part kinds. A term's related physicists and topics are not in the body; they stay in `content_entries.meta` (`relatedPhysicists`, `relatedTopics`).
 
+### 2.10 `GET /api/physicists/<slug>?locale=` — source: `app/api/physicists/[slug]/route.ts`
+
+A physicist's page beyond the stored biography. Public, no bearer; the app calls it with the anonymous `WebAPIClient` (`PXAPI.PhysicistPagesAPI`). The body is built by `buildPhysicistPayload` (`lib/physicists/client-payload.ts`) from repo data (`physicist-portraits.json`, `physicist-exhibits.data.ts`, `physicist-terms.ts`, `PHYSICISTS[].relatedTopics`) plus the row's `meta` (dates, contributions, works, `sameAs` from the English row). Every string is already in the asked locale; an unknown locale is `en`. Image `src` values are absolute. `cache-control: public, max-age=300`. Responses: `200` body below, `404 { "error": "NOT_FOUND" }` (unknown slug or no row), `429 { "error": "RATE_LIMITED" }` (600 an hour per IP), `500 { "error": "DB_ERR" }`.
+
+```jsonc
+{
+  "slug": "galileo-galilei", "locale": "en", "born": "1564", "died": "1642", "nationality": "Italian",
+  "portrait": { "src": "https://…/portrait.avif", "width": 720, "height": 530, "focusX": 52, "focusY": 33, "note": null,
+                "credit": { "credit": "…", "license": "Public domain", "licenseUrl": null, "sourceUrl": "https://commons…", "modified": null } },  // credit null for the site's own portraits; portrait may be null
+  "figures": [{ "src": "https://…", "width": 1200, "height": 800, "beside": "biography", "at": 1,   // beside: biography | formulas; at: paragraph or formula index
+                "title": "…", "caption": "…", "alt": "…", "term": "telescope", "credit": { /* as above */ } }],
+  "formulas": [{ "tex": "…", "text": "…", "topic": { "branchSlug": "…", "topicSlug": "…", "title": "…", "branchTitle": "…" } }],  // topic may be null
+  "table": { "title": "…", "intro": "…", "header": ["…"], "rows": [["…"]] },   // or null
+  "links": [{ "url": "https://…", "label": "…", "publisher": "…" }],             // exhibit links, then Wikipedia/Wikidata
+  "contributions": ["…"],
+  "works": [{ "title": "…", "year": "1610", "description": "…" }],                // year may be ""
+  "terms": [{ "slug": "telescope", "title": "telescope" }],                       // published terms only, page order
+  "relatedTopics": [{ "branchSlug": "…", "topicSlug": "…", "title": "…", "branchTitle": "…" }]
+}
+```
+
+The app decodes it as `PXModel.PhysicistPage` and draws it in `App/Reader/PhysicistSections.swift`. The biography is still the `content_entries` row's blocks. A failed read leaves the entry as plain text. The app sees the route only once the web build that has it is deployed.
+
 ## 3. `Block[]` JSON schema — source: `/Users/roman/Developer/physics/lib/content/blocks.ts` (transcribed verbatim)
 
 ```ts

@@ -257,25 +257,64 @@
     {
       "slug": "josiah-willard-gibbs",
       "name": "J. Willard Gibbs",
-      "subtitle": "Reclusive Yale professor who founded chemical thermodynamics and gave statistical mechanics its name and its central tool, the partition function.",
+      "subtitle": "Yale professor of mathematical physics who built thermodynamics into a theory of equilibrium for any mixture of substances, and wrote the founding book of statistical mechanics.",
       "born": "1839",
       "died": "1903",
       "nationality": "American",
       "bio": [
-        "Josiah Willard Gibbs was born in 1839 in New Haven, Connecticut, the son of a Yale professor of sacred literature. He earned one of the first PhDs in engineering granted in the United States from Yale in 1863, then spent three years studying in Paris, Berlin and Heidelberg, absorbing the latest European mathematics and physics. He returned to Yale and in 1871 was appointed professor of mathematical physics — a position he held, at first without salary, for the rest of his life.",
-        "Between 1875 and 1878 Gibbs published On the Equilibrium of Heterogeneous Substances, a long and densely mathematical memoir that single-handedly founded chemical thermodynamics. In it he introduced the chemical potential, the Gibbs free energy, and the phase rule, and showed how to predict the equilibrium of multi-component, multi-phase systems. Published in the obscure Transactions of the Connecticut Academy, the work was at first read by almost no one, though Maxwell in England recognised its importance and built a plaster model of Gibbs's thermodynamic surface.",
-        "In 1902 Gibbs published Elementary Principles in Statistical Mechanics, the book that gave the field its name. Abstracting away from the molecular models of Boltzmann and Maxwell, he organised the subject around statistical ensembles and the partition function, providing the framework — microcanonical, canonical and grand canonical ensembles — in which all of equilibrium statistical mechanics is still taught.",
-        "Gibbs was famously modest and retiring, never marrying and rarely leaving New Haven. He also developed modern vector analysis for his teaching. He died in 1903, the year after his statistical-mechanics book appeared, not living to see quantum mechanics make his abstract sum over discrete states not merely convenient but unavoidable."
+        "Josiah Willard Gibbs was born in New Haven, Connecticut, on 11 February 1839, the fourth child and only son among the five children of Josiah Willard Gibbs and Mary Anna Van Cleve. His father, a philologist, was professor of sacred literature at Yale until his death in 1861. The boy prepared for college at the Hopkins Grammar School, a few rods from the house his father had built, entered Yale College in 1854 and graduated in 1858 with prizes in Latin and mathematics.",
+        "He stayed at Yale as a student of engineering in the new graduate school, and in 1863 received one of the first doctorates of philosophy granted in the United States, for a thesis “On the Form of the Teeth of Wheels in Spur Gearing” that argued by geometry rather than algebra. For the next three years he was a tutor in Yale College, teaching Latin for two years and natural philosophy in the third, and in 1866 he patented an improved railway car brake. Then he went to Europe with his sisters Anna and Julia: the winter of 1866–67 in Paris, a year in Berlin, where he heard Magnus lecture, and 1868–69 in Heidelberg, where Kirchhoff and Helmholtz taught. He returned to New Haven in June 1869 and never left America again.",
+        "In July 1871, two years before he published anything, Yale appointed him professor of mathematical physics. For the first nine years the chair carried no salary and he lived on inherited income; only in 1880, when the new Johns Hopkins University in Baltimore invited him, did Yale begin to pay him, still two thirds of what Baltimore had offered, and he stayed. His first two papers appeared in 1873, when he was thirty-four, in the Transactions of the Connecticut Academy of Arts and Sciences. In “Graphical Methods in the Thermodynamics of Fluids” he took entropy as a basic quantity beside energy, volume, temperature and pressure, and showed what the temperature–entropy and volume–entropy diagrams could do. In the second paper he built a surface with volume, entropy and energy as its three coordinates: the plane touching it at any point gives the temperature and pressure of that state, and the coexistence of solid, liquid and vapour, and the critical point, can be read from its shape.",
+        "The Transactions was a young journal with few readers abroad, so Gibbs mailed offprints to the scientists he thought might understand them. James Clerk Maxwell was the most enthusiastic. He corrected the account of entropy in his own Theory of Heat, and on 13 October 1874 wrote to Tait: “Read Prof. J. Willard Gibbs on the surface whose coordinates are Volume Entropy and Energy”, adding: “He has more sense than any German.” He discussed the surface in the 1875 edition of his book and modelled it for water with his own hands; shortly before his death in 1879 he sent a cast of the model to Gibbs, who used it in his lectures at Yale.",
+        "The great memoir, “On the Equilibrium of Heterogeneous Substances”, appeared in two parts in volume 3 of the Transactions: pages 108–248, from October 1875 to May 1876, and pages 343–524, from May 1877 to July 1878, some 300 pages under Clausius's motto “The energy of the world is constant. The entropy of the world tends to a maximum.” Gibbs started from one principle: an isolated system is in equilibrium when its entropy cannot increase without a change in its energy, or, equivalently, when its energy cannot decrease without a change in its entropy. He added the masses of the component substances to the variables of the fundamental equation and called the derivatives of the energy with respect to them potentials, today's chemical potentials. In equilibrium the temperature, the pressure and the potential of each component are the same in every phase, and from this he derived the phase rule: r coexisting phases made of n independent components allow n + 2 − r independent variations. The same method covered chemical reactions, crystals dissolving in liquids, surfaces between fluids, strained solids and electrochemical cells.",
+        "The memoir was hard reading. Maxwell recommended it in Britain, but Helmholtz and Planck worked out thermodynamic methods for chemistry in the 1880s without knowing it, and chemists rediscovered several of its laws by experiment. Boltzmann referred to Gibbs in 1883; Wilhelm Ostwald's German translation of 1892 and Henry Le Chatelier's French translation of the first part in 1899 brought it to chemists, and Le Chatelier compared the new branch of chemistry it founded with that created by Lavoisier. Gibbs meanwhile turned to optics. From 1882 to 1889 he published papers on Maxwell's electromagnetic theory of light, defending it against the elastic ethers of William Thomson. For his students he printed a short vector analysis in 1881 and 1884, defended it against Tait's quaternions in Nature in 1891, and let his student Edwin Bidwell Wilson make it into a textbook, published in 1901.",
+        "From 1889–90 he lectured on deducing the laws of thermodynamics from the theory of probabilities, and in 1902 he published Elementary Principles in Statistical Mechanics, Developed with Especial Reference to the Rational Foundation of Thermodynamics, in the Yale Bicentennial series. Instead of the molecules of one gas, he considered an ensemble: a great number of copies of a system, alike in structure but different in their coordinates and momenta, spread through phase space. The distribution in which the logarithm of the probability is a linear function of the energy he “ventured to call canonical”; its modulus behaves like temperature, and for a system with as many degrees of freedom as a real body nearly every copy has the same energy. He knew the gaps: radiation lay outside the theory, and a diatomic gas showed five degrees of freedom in specific heat experiments where theory gave six. He therefore presented the work as a branch of rational mechanics, not an explanation of “the mysteries of nature”.",
+        "Gibbs never married, and lived all his life in the house where he had grown up, with his sisters Anna and Julia and Julia's family. The American Academy of Arts and Sciences gave him its Rumford Medal, and in 1901 the Royal Society of London its Copley Medal. He died in New Haven on 28 April 1903, after an illness of a few days, while preparing a new edition of his thermodynamic papers. His collected Scientific Papers, edited by Henry Bumstead and his nephew Ralph Van Name, appeared in 1906. His ensemble methods, more general and easier to apply than Boltzmann's, came in time to dominate statistical mechanics."
       ],
       "contributions": [
-        "Founded chemical thermodynamics: the Gibbs free energy, chemical potential, and the phase rule (1875–1878)",
-        "Coined the term 'statistical mechanics' and organised the field around ensembles and the partition function (1902)",
-        "Defined the canonical, microcanonical and grand canonical ensembles still used today",
-        "Developed modern vector analysis"
+        "Introduced the temperature–entropy and volume–entropy diagrams and the thermodynamic surface with volume, entropy and energy as coordinates (1873)",
+        "Stated the general condition of thermodynamic equilibrium: maximum entropy at fixed energy, or minimum energy at fixed entropy (1875–1878)",
+        "Introduced the potentials of the component substances, now called chemical potentials, and derived the phase rule (1875–1878)",
+        "Defined the functions ψ = ε − tη, χ = ε + pv and ζ = ε − tη + pv, the free energies and enthalpy of later chemistry (1875–1878)",
+        "Developed a vector analysis for physics, printed for his students in 1881 and 1884 and published by E. B. Wilson in 1901",
+        "Built statistical mechanics on ensembles of systems in phase space and named the canonical distribution (1902)"
       ],
       "majorWorks": [
-        "On the Equilibrium of Heterogeneous Substances (1875–1878)",
-        "Elementary Principles in Statistical Mechanics (1902)"
+        {
+          "title": "On the Form of the Teeth of Wheels in Spur Gearing",
+          "year": "1863",
+          "description": "Doctoral thesis, Yale. A geometrical study of the shape of gear teeth."
+        },
+        {
+          "title": "Graphical Methods in the Thermodynamics of Fluids",
+          "year": "1873",
+          "description": "Transactions of the Connecticut Academy of Arts and Sciences, vol. 2, pp. 309–342. His first paper: entropy as a coordinate, and the temperature–entropy and volume–entropy diagrams."
+        },
+        {
+          "title": "A Method of Geometrical Representation of the Thermodynamic Properties of Substances by Means of Surfaces",
+          "year": "1873",
+          "description": "Transactions of the Connecticut Academy, vol. 2, pp. 382–404. The volume–entropy–energy surface that Maxwell modelled for water."
+        },
+        {
+          "title": "On the Equilibrium of Heterogeneous Substances",
+          "year": "1876",
+          "description": "Transactions of the Connecticut Academy, vol. 3, pp. 108–248 (October 1875 – May 1876) and pp. 343–524 (May 1877 – July 1878); abstract in the American Journal of Science, 1878. Chemical potentials, the phase rule and the conditions of equilibrium."
+        },
+        {
+          "title": "Elements of Vector Analysis, Arranged for the Use of Students in Physics",
+          "year": "1881",
+          "description": "Printed privately in New Haven, pp. 1–36 in 1881 and pp. 37–83 in 1884, for his classes and correspondents."
+        },
+        {
+          "title": "Vector Analysis, founded upon the lectures of J. Willard Gibbs, by E. B. Wilson",
+          "year": "1901",
+          "description": "Yale Bicentennial Publications, Scribner's. His student's textbook of his vector methods."
+        },
+        {
+          "title": "Elementary Principles in Statistical Mechanics",
+          "year": "1902",
+          "description": "Yale Bicentennial Publications, New York: Scribner's; London: Edward Arnold. Ensembles, the canonical distribution and the thermodynamic analogies."
+        }
       ],
       "relatedTopics": [
         { "branchSlug": "thermodynamics", "topicSlug": "the-partition-function" },
