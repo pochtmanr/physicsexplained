@@ -7,7 +7,7 @@
 import { diagnoseStep } from "@/lib/problems/diagnoser";
 import { usedToday } from "@/lib/problems/daily-quota";
 import { getProblem } from "@/lib/content/problems";
-import { getSsrClient, getServiceClient } from "@/lib/supabase-server";
+import { getRequestClient, getServiceClient } from "@/lib/supabase-server";
 import { getProblemStringsOrEnglish } from "@/lib/problems/strings";
 import type { Problem, StepAnswerKind } from "@/lib/content/types";
 import type { ProblemStrings } from "@/lib/problems/strings";
@@ -30,7 +30,8 @@ export interface AttemptRow {
 export interface CheckRouteDeps {
   getProblem: (id: string) => Problem | undefined;
   getProblemStrings: (problemId: string, locale: string) => Promise<ProblemStrings | null>;
-  getUser: () => Promise<{ id: string } | null>;
+  /** The caller: the app's bearer token, else the site's session cookie. */
+  getUser: (req: Request) => Promise<{ id: string } | null>;
   getQuota: (userId: string) => Promise<{ plan: string; diagnosesUsedToday: number }>;
   bumpDiagnosesQuota: (userId: string) => Promise<void>;
   insertAttempt: (row: AttemptRow) => Promise<{ id: string }>;
@@ -45,10 +46,9 @@ export function makeDefaultDeps(): CheckRouteDeps {
     getProblem,
     // The problem page shows English where a problem is not translated, so the check does too.
     getProblemStrings: async (id, locale) => (await getProblemStringsOrEnglish(id, locale))?.strings ?? null,
-    getUser: async () => {
-      const ssr = await getSsrClient();
-      const { data } = await ssr.auth.getUser();
-      return data.user ? { id: data.user.id } : null;
+    getUser: async (req) => {
+      const { user } = await getRequestClient(req);
+      return user ? { id: user.id } : null;
     },
     getQuota: async (userId) => {
       const db = getServiceClient();

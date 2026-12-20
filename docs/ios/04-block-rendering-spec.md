@@ -86,6 +86,31 @@ Implementation: `func inlineRun(_ inlines: [Inline], base: PXTextStyle) -> Text`
 
 ---
 
+### 3.1 Selectable paragraphs (2026-12-19)
+
+On iOS a run is no longer a SwiftUI `Text`: `InlineRunView` hands it to
+`ReaderTextView` (`PXBlocks/Reader/`), a read-only, non-scrolling `UITextView`
+built from the same segments and `PXTextStyle`s, with formulas as baseline-aligned
+`NSTextAttachment` bitmaps. SwiftUI `Text` cannot select a range, add edit-menu items
+or replace the link preview, and the reader needs all three:
+
+- **Selection:** ranged, per paragraph, with the system Copy, Look Up, Translate and
+  Share. Copy writes formulas as `$tex$` (`ReaderUITextView.copy`).
+- **Highlights:** the edit menu adds *Highlight* (four colours), *Remove Highlight* and
+  *Ask AI*. Highlights are kept on the device only (`PXHighlightStore`,
+  `Application Support/highlights.json`), keyed by the host's `pxHighlightScope`
+  (`topic:<branch>/<slug>/<locale>`, `entry:<kind>/<slug>/<locale>`), the block id and a
+  UTF-16 range, and are drawn only while the range still matches the saved quote.
+  Only the article body of a topic or entry screen sets a scope.
+- **Links:** a tap routes as before; a long-press opens a card (`PXLinkPreviewCard`:
+  short definition, physicist one-liner or topic subtitle, from `BrowseModel`'s
+  index listings) with *Open*, *Copy* and *Ask about*.
+- **Formulas:** long-press an inline formula for *Copy TeX* and *Ask about this
+  formula*; display equations (equation cards, guide panels, Ask) have *Copy TeX* in a
+  context menu as well as the card's button.
+
+The macOS test build keeps the `Text` path.
+
 ## 4. Figures
 
 ```

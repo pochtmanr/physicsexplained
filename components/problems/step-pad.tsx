@@ -9,11 +9,9 @@ import type { ChoiceId } from "@/lib/content/types";
 import type { ClientProblem } from "@/lib/problems/answer";
 import { StepRow, type SelfRating, type StepIssue, type StepState } from "./step-row";
 
-/** The strings the browser gets: no `why` lines, which name the wrong options. */
-export interface ClientProblemStrings {
-  steps: Record<string, { prompt: string; hint?: string; choices?: readonly { id: ChoiceId; text: string }[] }>;
-  walkthrough?: string;
-}
+import type { ClientProblemStrings } from "@/lib/problems/client-payload";
+
+export type { ClientProblemStrings };
 
 interface Props {
   problem: ClientProblem;

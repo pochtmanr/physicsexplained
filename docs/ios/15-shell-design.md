@@ -6,13 +6,40 @@ The three equal tabs (Home, Ask, Profile) became the split bar Apple's own iOS 2
 
 | Part | Now |
 |---|---|
-| Leading group | **Home** and **Ask** |
+| Leading group | **Home** and **Ask** (Train was here 2026-12-19 to 12-20; it is a card on Home now) |
 | Trailing, detached | **Search** (`Tab(value: .search, role: .search)`), a shortcut rather than a place: one tap turns the bar into the search field with the keyboard up (`.tabViewSearchActivation(.searchTabSelection)`). ⌘F does the same |
 | Ask on a phone | A full-screen chat: the tab bar hidden, Back at the top leading corner, the history drawer button at the top trailing corner |
 | Profile | Not a tab. The avatar in Home's top corner opens it as a sheet |
 | Home | Lost its search field; search is the Search tab |
 
 Decisions by the user: Home + Ask on the left, Search on the right; Profile as a sheet.
+Train joined the leading group on 2026-12-19 and left it on 2026-12-20: the owner judged it
+not a priority tab and moved it to a gold card on Home (`13-home-design.md`, "Changed 2026-12-20").
+
+## Train
+
+`App/Train/`. `TrainView` is `BrowseRoute.train` on Home's stack, pushed from the Train
+card on Home (which it zooms out of), the Train row of the navigation menu and the iPad
+sidebar, `tab/train` and `browse/train`. A topic opened from a problem is the same screen
+as anywhere else. It lists every problem in `lib/content/problems.ts` in the
+web's `/train` order: a progress header (solved of total), "Next up", difficulty chips,
+then branch → module → topic from the taxonomy, with a magenta "Coming soon" row for a
+topic that is announced but not published, or published without problems.
+
+A problem is `BrowseRoute.problem(id:)` → `ProblemScreen`, which plays it natively from
+`GET /api/problems/<id>` (answer-free; `lib/problems/client-payload.ts`) and checks each
+step with `POST /api/problems/<id>/check`, with the bearer when signed in and without a
+token when not. Steps open in order: options show the `why` line after a wrong pick;
+numbers and formulas get a field with symbol keys, units, Check, Hint and Show me (then
+"Did you have it?"). Finishing opens the walkthrough. Prev and Next swap the problem in
+place. Settled steps are kept on the device (`TrainProgressStore`, defaults key
+`px.train.progress.v1`), and a problem counts as solved when its final step was answered
+here or `GET /api/train/progress` says so. If the route cannot serve a problem, or it does
+not decode, `ProblemUnavailableView` says "Coming soon to the app" with "Open on the web".
+
+Problems open the same screen from a topic's Exercises section (`TopicScreen.openProblem`),
+a saved problem (`SavedCard`), an in-article link `/<branch>/<topic>/problems/<id>`
+(`WebPathRoute.problem`) and the deep link `browse/problem/<id>`.
 
 The default Liquid Glass bar is kept (03 §4). Nothing here draws a custom bar.
 
@@ -52,6 +79,8 @@ Results push onto the Search tab's own stack (`WindowState.searchPath`) through 
 | Link | Lands on |
 |---|---|
 | `tab/home`, `tab/ask`, `tab/search` | The tab (Ask: the chat, drawer closed) |
+| `tab/train` (and `tab/problems`), `browse/train` | The practice catalogue, pushed on Home |
+| `browse/problem/<id>` | One practice problem, over Home |
 | `search?q=<text>` | Search with the field filled |
 | `tab/profile`, `profile/<saved\|account\|plan>`, older `tab/you`, `you/...` | The Profile sheet |
 | `ask/new`, `ask/history` | As before |

@@ -31,6 +31,7 @@ import { EquationRail } from "@/components/problems/equation-rail";
 import { ProblemNav } from "@/components/problems/problem-nav";
 import { Tex, symbolTex } from "@/components/problems/math-text";
 import { toClientProblem } from "@/lib/problems/answer";
+import { toClientStrings } from "@/lib/problems/client-payload";
 import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 
@@ -97,15 +98,7 @@ async function ProblemPage(branch: string, { params }: PageProps) {
 
   // The browser gets the steps without their answers, and the options without
   // the lines that say why each wrong one is wrong.
-  const clientStrings = {
-    walkthrough: strings.walkthrough,
-    steps: Object.fromEntries(
-      Object.entries(strings.steps).map(([id, s]) => [
-        id,
-        { prompt: s.prompt, hint: s.hint, choices: s.choices?.map(({ id: choiceId, text }) => ({ id: choiceId, text })) },
-      ]),
-    ),
-  };
+  const clientStrings = toClientStrings(strings);
   const givens = Object.entries(problem.inputs);
   const askPrompt = `${t("sections.aiPrompt")}\n\n${strings.statement}`;
 

@@ -38,8 +38,9 @@ const BodySchema = z.union([
 const FREE_DIAGNOSES_PER_DAY = 5;
 
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
-  // The signed-in path reads the session cookie and writes attempts and spends
-  // the diagnosis quota, so another site must not be able to post here.
+  // The signed-in path reads the session cookie (or the app's bearer token) and
+  // writes attempts and spends the diagnosis quota, so another site must not be
+  // able to post here. The app sends no Origin, which passes.
   if (isForeignOrigin(req)) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
   const { id: problemId } = await ctx.params;
   const deps = getCheckRouteDeps();
@@ -90,7 +91,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
 
   // ── Self-rating after a reveal ────────────────────────────────────────────
   if (body.action === "rate") {
-    const user = await deps.getUser();
+    const user = await deps.getUser(req);
     if (!user) return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
     await deps.rateAttempt({ userId: user.id, attemptId: body.attemptId, selfRating: body.selfRating });
     return NextResponse.json({ ok: true });
@@ -98,7 +99,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
 
   // ── Reveal ("Show me") ────────────────────────────────────────────────────
   if (body.action === "reveal") {
-    const user = await deps.getUser();
+    const user = await deps.getUser(req);
     const attempt = user
       ? await deps.insertAttempt({
           userId: user.id, problemId, stepId: body.stepId,
@@ -140,7 +141,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   // The answer could not be read at all: say so, and do not count it as a try.
   if (verify.errorCode) return NextResponse.json({ verify });
 
-  const user = await deps.getUser();
+  const user = await deps.getUser(req);
   const settled = verify.ok ? { answer: answerForDisplay() } : {};
 
   // Anonymous: return verify result + auth CTA flag if wrong. No attempt logged.

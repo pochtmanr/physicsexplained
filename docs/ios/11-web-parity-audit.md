@@ -118,9 +118,21 @@ Grouped by product area, newest work last within each group.
 - 47 problems today across classical mechanics and electromagnetism, each
   with a vitest-checked solver.
 - **Content source:** problem structure is TypeScript (`lib/content/problems.ts`)
-  and prose is JSON in `messages/<locale>/problems/...`. **None of it is in
-  Supabase and no endpoint serves it.** This is the main blocker for Train on
-  iOS.
+  and prose is JSON in `messages/<locale>/problems/...`, published to
+  `problem_strings`. Since 19 December 2026 `GET /api/problems/[id]?locale=`
+  serves one problem without its answers (`lib/problems/client-payload.ts`, the
+  same view the problem page builds), and the check route accepts the app's
+  bearer (`getRequestClient`).
+- **iOS status (19 December 2026, compiled, not yet checked on a device):** a
+  **Train tab** (`ios/App/Train/`) lists every problem (progress, next up,
+  difficulty chips, branch → module → topic, coming-soon rows) and plays them
+  natively (`ProblemScreen`): choice, number and formula steps, hints, Show me
+  and self-rating, the sign-in prompt for a diagnosis, walkthrough, Prev and
+  Next, "Ask about this problem". A topic's exercises, saved problems and
+  in-article problem links open it too. Not ported: photo OCR of handwritten
+  work, the catalogue's search box and progress filter, `finalAnswerProse`
+  (not served by the web either). A problem the route cannot serve falls back
+  to "Open on the web".
 
 ### 2.4 Figures: scene kit, full view and guides — new standard
 
@@ -155,7 +167,7 @@ Grouped by product area, newest work last within each group.
   (`SceneReadout`) and guide-to-drawing highlighting (`SceneLink`, `FigureLink`)
   exist for one topic so far, **circular motion** (`VelocityTriangleScene`,
   `CentripetalForceScene`, `AngularVelocityScene`, `NewtonsCannonScene`); its
-  page also lists the topic's practice problems, which open the website.
+  page also lists the topic's practice problems (native since 19 December 2026, see §2.3).
   Every other native scene still uses the old loop and has no highlighting.
   Known gaps: opening full view recreates the scene (state is not kept), and
   equation and problem links leave the app because it has no screen for them.

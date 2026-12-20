@@ -19,6 +19,7 @@ Rules: [`charter.md`](charter.md). Curriculum: [`docs/roadmap/05-quantum.md`](..
 | iOS: branch live, coming-soon rows, indigo style | ✅ (migration 0029 applied) | `ios/App/Browse/*`, `supabase/migrations/0029_taxonomy_announced_topics.sql` |
 | Quantum Light Lab (web, EN + HE) | ✅ | `components/playgrounds/quantum-light-lab/` |
 | Quantum Light Lab (iOS; card picture is a stand-in) | 🔶 |
+| iOS: the 25 Module 1 problems play natively (Train tab, `ProblemScreen`, `GET /api/problems/[id]`) | 🔶 compiled, phone check pending; the new route needs a web deploy | `ios/App/Train/`, `app/api/problems/[id]/route.ts` |
 | iOS: every figure of the 27 term articles native (`DoubleSlitBuildupScene`, `RedshiftSpectrumScene` added), coverage test, choices as menus, short figure titles with the caption's rest in full view | 🔶 phone check pending | `ios/…/PXScenes/Scenes/dictionary/`, `Tests/PXScenesTests/QuantumTermFigureCoverageTests.swift` | `ios/…/PXScenes/Playground/QuantumLightLab/` |
 
 ## Module 1 · The Birth of Quantum
@@ -73,4 +74,5 @@ Then rebuild and swap on `core-apps` (`docs/deploy.md`).
 
 - iOS: the 16 scene ports and the Light Lab are committed (`ios` 31b224e); the term-article figures, menus and figure titles are in `ios` 31e6085; phone checks pending.
 - Migration 0029 is applied; run `content:publish-taxonomy` if the app does not yet show the coming-soon rows.
+- iOS problems: native player and Train tab compiled; deploy the web (new `GET /api/problems/[id]`, bearer in the check route) before the app can load them, then check on the phone.
 - `ask:sync-scenes` not yet run for the new scenes.

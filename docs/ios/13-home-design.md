@@ -208,3 +208,27 @@ Supersedes the section order and the branch rows above.
 - **Not done:** VoiceOver's order across columns on an iPad (to check on a device first); room held for Saved and Chats before sign-in resolves.
 
 The pager at the foot of an article changed the same day: `03-design-system.md` §6.
+
+## Changed 2026-12-20: Train on Home, square rows
+
+The owner's decisions: Train leaves the tab bar (not a priority tab) and becomes a card on Home with gold accents and a drawn pattern; Branches stays full width; Continue reading and Term of the day are squares exactly the size of the Dictionary and Physicists cards, which grew to squares; Train and the playground sit under them as a square and a wide card.
+
+```
+[          Branches (cyan, full)          ]
+[Continue 1:1]      [Term 1:1]
+[Dictionary 1:1]    [Physicists 1:1]
+[Train 1:1 gold] [  Spacecraft (wide)    ]
+ Saved · Physicists strip · Chats
+```
+
+- **Order** (`HomeFeed.sections`): branches, resume, term, library, train, play, saved, physicists, equations (slot), chats. `trainAvailable` is on from `HomeView`. Saved moved below the Train row so the two rows of squares stay together.
+- **Squares:** each `min(200, (column − 8) / 2)` on a side (about 176 pt on a 393 pt phone). `LibraryCards` matches with `aspectRatio(1)` and the same gap and cap; from `xxLarge` type the cards take the height their text needs, as the widgets stack.
+- **Train pair** (`HomeLayout.Line.pair`): the square is `min(200, (column − 8) × 0.38)`, about 134 pt on a phone; the wide card takes the rest. A card alone in its pair takes the pair's width at the same height. From `medium` the square rows sit side by side; in `wide` the pair is in the 360 pt rail.
+- **Train card** (`App/Home/TrainCard.swift`, section `.train`): `PXColors.goldFill` (deep amber, 5.0:1 under white dark, 5.9:1 light) with white type (`onGold`). `pencil.and.ruler` and "Train", the line "12 of 80 solved" ("80 practice problems" with nothing solved, "Practice problems" until the list loads), a progress ring on a faint track, and the white arrow disc with a gold arrow. Behind it, drawn once in a `Canvas`: squared paper, a ground line with ticks, a thrown ball's dashed parabola with the ball at its top and the launch angle, masked away from the title and left out at accessibility sizes. Counts come from `PracticeStore` and `TrainProgressStore`, loaded with Home; only ids still in the catalogue count. The card pushes `.train`, which zooms out of it.
+- **Playground** (`PlayCard(tile: true)`, `PlaygroundPictureCard(fills: true)`): no header or blurb, the pair's height. One chip on top, "▶ Play" on `PXColors.roseFill` (the magenta accent deepened for white type, 5.7:1); the satellite glyph sits beside the name at the foot. The index's "8 spacecraft" chip is left off here: over the name "Spacecraft" it said the same word twice and not where the card leads. The playground index keeps its chips and lives in the menu and the sidebar.
+- **Navigation:** Train is a row in the navigation menu and the iPad sidebar, after Playgrounds.
+- **One height (later the same day):** the branches card and Physics.Ask are bands (`HomeLayout.Line.band`): full width at the squares' height. Every square, band and pair uses `HomeLayout.squareSide(content:)`, half the widgets' column, at most 200 pt (about 176 pt on a phone). Train is that square too; the playground takes the rest of its row. From `medium` the page is two even columns throughout, so every square is one size.
+- **Physics.Ask** (`RecentChats`): one card. The sparkles, "Physics.Ask" and the New chat chip at the top, up to six recent chats under them; those that do not fit run on under a fade at the foot. From `xxLarge` type it takes its natural height and nothing fades.
+- **Playground card:** the Play chip carries the web's game controller (`gamecontroller.fill`), and a white disc with a rose arrow sits at the trailing end of the name, as on the branches and Train cards.
+- **Term of the day:** the definition sits on a soft panel (the text colour at 5 %, rounded), apart from the name and category.
+
