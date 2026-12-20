@@ -7,7 +7,14 @@ const LINK =
 /** "Justus Sustermans, 1636. Public domain", linked to the source. */
 export function ImageCredit({ source }: { source: Credit }) {
   const t = useTranslations("common.pages.physicists");
-  const license = source.license === "Public domain" ? t("publicDomain") : source.license;
+  const license =
+    source.license === "Public domain"
+      ? t("publicDomain")
+      : source.license === "Copyrighted free use"
+        ? t("freeUse")
+        : source.license === "No known copyright restrictions"
+          ? t("noKnownRestrictions")
+          : source.license;
   return (
     <span className="text-xs leading-snug text-[var(--color-fg-3)]">
       <a

@@ -13,7 +13,21 @@ import { getPhysicistTerms, getTermImage } from "@/lib/content/physicist-terms";
 import { getPhysicist } from "@/lib/content/physicists";
 
 const PUBLIC = path.resolve(__dirname, "../../public");
-const LICENSE = /^(Public domain|CC0|CC BY(-SA)? \d\.\d)$/;
+const LICENSE =
+  /^(Public domain|Copyrighted free use|No known copyright restrictions|CC0|CC BY(-SA)? \d\.\d( [a-z]{2})?)$/;
+
+/** Physicists whose page comes only from content_entries, with no row in PHYSICISTS. */
+const DATABASE_ONLY = new Set([
+  "claude-cohen-tannoudji",
+  "lars-onsager",
+  "lev-landau",
+  "linus-pauling",
+  "mario-molina",
+  "sherwood-rowland",
+  "thomas-midgley",
+  "walther-nernst",
+  "william-phillips",
+]);
 
 /** Width and height from a WebP file's header. */
 function webpSize(file: string): { width: number; height: number } {
@@ -28,6 +42,19 @@ function webpSize(file: string): { width: number; height: number } {
   return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
 }
 
+/** Width and height from an AVIF file's first `ispe` box. */
+function avifSize(file: string): { width: number; height: number } {
+  const b = readFileSync(file);
+  expect(b.toString("latin1", 4, 8)).toBe("ftyp");
+  const at = b.indexOf("ispe", 0, "latin1");
+  expect(at, file).toBeGreaterThan(0);
+  return { width: b.readUInt32BE(at + 8), height: b.readUInt32BE(at + 12) };
+}
+
+function imageSize(file: string): { width: number; height: number } {
+  return file.endsWith(".avif") ? avifSize(file) : webpSize(file);
+}
+
 function checkImage(image: {
   src: string;
   width: number;
@@ -36,7 +63,7 @@ function checkImage(image: {
 }) {
   const file = path.join(PUBLIC, image.src);
   expect(existsSync(file), image.src).toBe(true);
-  expect(webpSize(file), image.src).toEqual({ width: image.width, height: image.height });
+  expect(imageSize(file), image.src).toEqual({ width: image.width, height: image.height });
   expect(image.source.credit, image.src).not.toBe("");
   expect(image.source.credit, image.src).not.toMatch(/<|&\w+;/);
   expect(image.source.license, image.src).toMatch(LICENSE);
@@ -49,7 +76,7 @@ function checkImage(image: {
 describe("physicist portraits", () => {
   it("belong to known physicists and match their files", () => {
     for (const slug of PORTRAIT_SLUGS) {
-      expect(getPhysicist(slug), slug).toBeDefined();
+      if (!DATABASE_ONLY.has(slug)) expect(getPhysicist(slug), slug).toBeDefined();
       const portrait = getPortrait(slug)!;
       if (portrait.source) checkImage({ ...portrait, source: portrait.source });
       for (const focus of [portrait.focusX, portrait.focusY]) {

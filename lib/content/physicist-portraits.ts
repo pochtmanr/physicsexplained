@@ -32,7 +32,7 @@ export interface Portrait {
 type PortraitRow = Omit<Portrait, "src" | "source"> & ImageCredit;
 
 /**
- * Added portraits live in `public/images/physicists/<slug>/portrait.webp`, with
+ * Added portraits live in `public/images/physicists/<slug>/portrait.avif`, with
  * their sizes and credits in physicist-portraits.json.
  */
 const ROWS = data as Record<string, PortraitRow>;
@@ -65,7 +65,7 @@ export function getPortrait(slug: string): Portrait | null {
   if (!row) return null;
   const { width, height, focusX, focusY, note, ...source } = row;
   return {
-    src: `/images/physicists/${slug}/portrait.webp`,
+    src: `/images/physicists/${slug}/portrait.avif`,
     width,
     height,
     focusX,

@@ -214,6 +214,8 @@
       "close": "Close",
       "modified": "Cropped",
       "publicDomain": "Public domain",
+      "freeUse": "Copyrighted free use",
+      "noKnownRestrictions": "No known copyright restrictions",
       "imageSource": "Image source",
       "wikipedia": "Wikipedia (English)",
       "wikidata": "Wikidata",
