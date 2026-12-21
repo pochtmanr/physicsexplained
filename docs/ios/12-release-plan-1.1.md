@@ -415,7 +415,8 @@ P11-6 and P11-9 are independent of each other.
 ### Release 1.2 (Train): P12-B1 + about 5 iOS sessions
 
 P12-B1 problems delivery (prompt written). Then: P12-1 problem models and
-`ProblemRepository` (GRDB cache, `TrainAPI` for check, progress, OCR); P12-2
+`ProblemRepository` (GRDB cache, `TrainAPI` for check, progress, OCR; the list cache
+landed 2026-12-21 as `PXAPI/ProblemListCache.swift`, read by `PracticeStore`); P12-2
 Train catalogue + dashboard Next up; P12-3 problem player (numeric and
 choice steps, reveal, self-rating, hints, walkthrough); P12-4 native formula
 input (math keyboard, SwiftMath preview); P12-5 camera OCR, equations

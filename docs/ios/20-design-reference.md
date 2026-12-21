@@ -175,6 +175,16 @@ picture chip) predate PXChip; fold them in when you touch those screens.
   bottom edge.
 - **States:** `BrowseStateViews.swift`: loading, failed with retry, `StaleBanner`.
   `LocaleFallbackBanner` (amber 12 % + 2 pt rail) when a page falls back to English.
+- **Loading skeletons** (2026-12-21): a skeleton is **the real view fed placeholder data**, then
+  `.pxSkeleton()` (PXDesign `PXSkeleton.swift`: `.redacted(.placeholder)` + the shared `pxShimmer()`,
+  taps off, VoiceOver "Loading"). Never draw a separate copy: the real view gives the same padding,
+  fonts, radii and grid columns, so nothing moves when the data lands. Placeholder data lives in
+  `App/Components/SkeletonPlaceholders.swift` (taxonomy, index entries) or beside the screen (Train's
+  `placeholderCatalog`). Non-text slots use `PXSkeletonBlock(width:height:cornerRadius:)` at the real
+  slot's size; prose uses `PXSkeletonParagraph(lines:font:)`. Show a skeleton only when nothing is
+  cached; a header the route already knows (a topic's title, an exercise's level) stays real.
+  `BrandSpinner` remains for screens with no layout to stand in for. Gallery `section/loading` swaps
+  each skeleton with its loaded view in place.
 - **Sheets:** `.pxSheetChrome(.adaptive / .full)`, `PXSheetCloseButton` (the round X),
   `PXSheetHeader(eyebrow:title:subtitle:eyebrowColor:art:)` with `PXSheetArt` (200 pt),
   `PXSheetTabs` for an entry sheet's tabs.
@@ -349,7 +359,8 @@ management for web purchases.
    in-card row pattern (§6); status as `PXChip`; one action as `HomeActionLabel`; filters as
    `PXPillChipBar`; people as the avatar from `PhysicistStrip` and portrait rules from §7; formulas
    as `PXFormulaCard`; anything new built on `PXCardSurface` + `PXIconTile`.
-5. **States:** loading (nil input), failed with retry, stale banner, empty state with one action.
+5. **States:** loading (nil input, drawn as a skeleton of the real view, §6), failed with retry, stale
+   banner, empty state with one action. A read that can end with nothing must not leave a spinner.
 6. **Text:** sentence case on cards, uppercase only where §3 says; leading/trailing, never
    left/right (Hebrew comes); every icon has a written label or an accessibility label; 44 pt
    targets; Dynamic Type up to `accessibility2`.
