@@ -25,7 +25,7 @@ counterpart in the Gallery, so you can see a part before you use it.
 | 3 | Type | `section/typography`, `section/fonts` |
 | 4 | Cards | `section/cards`, `section/home` |
 | 5 | Chips and pills | `section/chips` |
-| 6 | Headers, rows, states | `section/reader`, `section/controls` |
+| 6 | Headers, rows, states; 6a account screens | `section/reader`, `section/controls`, `section/chips` |
 | 7 | Reader pages, part by part | `section/reference` |
 | 8 | Figures and graphs | `section/chrome`, `section/figures`, `section/plots` |
 | 9 | Formulas | `section/formulas`, `section/reader` |
@@ -89,7 +89,8 @@ Gallery's Build row turns red if any falls back to SF.
 | Cards and groups (sentence case) | `groupTitle` 20, `figureTitle` 22, `cardTitle` 16, `cardDetail` 14 (fg2), `cardLabel` 13 (fg3, tabular) | Everything on a card. A list's title is `groupTitle`; a row's title `cardTitle`, its line `cardDetail`, its kind or count `cardLabel`. |
 | Labels (UPPER) | `eyebrow` 12 (cyanDim), `meta` 11, `figCaption` 12 | Eyebrows over titles; meta lines; old figure captions. |
 | Scenes | `sceneControl`, `sceneReadout`, `hudSmall` 11, `hudLarge` 13 | Inside figures only; HUD sizes do not scale. |
-| Display (Archivo Narrow) | `displayTitle` 32, `displayBody` 19, `displayBodySmall` 17, `displayItalic` 22 | Onboarding, paywall, sign-in. |
+| Prices and gauges | `price` 28 (Inter SemiBold, tabular) | The paywall price; the big number of the usage gauge. |
+| Display (Archivo Narrow) | `displayTitle` 32, `displayBody` 19, `displayBodySmall` 17, `displayItalic` 22 | Onboarding and playground titles only. Not on the paywall, sign-in or Profile: those use Inter (`h1`, `bodySmall`). |
 | Tables, code, buttons | `tableHeader` 11.7, `tableCell` 14.4, `code` 16.2, `button` 14 (UPPER), `authButton` 17 | Tables and the sign-in buttons. |
 
 ## 4. Cards
@@ -135,6 +136,7 @@ loading state (nil input) and add it to `section/cards`.
 | Need | Use | Settings |
 |---|---|---|
 | Status or meta on a card or row (level, minutes, figure number, century, category) | `PXChip` (`PXChip.swift`) | `PXChip(_ text, systemImage:, meterLevel: 1–3, color:, size: .small / .regular)`. Small 26 pt, regular 32 pt. Fill is the colour at 14 % (fg0 at 6 % with no colour). Monospaced digits. |
+| The reader's plan | `PXPlanChip(_ tier: .free / .pro / .legacy, size:, onPicture:)` | Free is neutral; Pro is cyan with `checkmark.seal.fill`. `onPicture` puts it on glass with white type (profile covers). Map billing with `UserBilling.chipTier` (PXAsk). Used on the profile cover and plan card, Plan screen, Home menu, sidebar chip, paywall comparison and Ask wall. |
 | A problem's level | `DifficultyChip(difficulty:)` (`App/Browse/TopicScreen.swift`) | PXChip small. Easy/medium/hard: 1–3 bar meter; challenge `flame.fill`; exam `graduationcap.fill`. Colour from `difficulty*`. The name is always written. |
 | A filter row over a list (one choice, optional counts) | `PXPillChipBar(items:selection:)` / `PXPillChip` | 34 pt; selected solid accent with `onInk`, else accent 10 %. nil id = "All". Dictionary index, Train. |
 | Compact filters in search results | `PXFilterChip` | uppercase meta; outline off, 10 % fill on. |
@@ -161,11 +163,44 @@ picture chip) predate PXChip; fold them in when you touch those screens.
   glyph). Rows inside a card: padding sm horizontally, ≥ 44 tall, hairline fg4 dividers inset from
   the leading edge, the group on `card` with radius 20 (see `TopicPracticeSection`).
 - **Progress:** `LibraryProgressBar(value:)` (3 pt capsule), `PXSegmentedRing`, the Train ring.
+- **Ask usage:** `PXUsageMeter(billing:style:)` (PXAsk). `.full` (Plan screen): "1 of 3 questions" or
+  "34 % of this month's allowance" in `price`, an 8 pt capsule bar (cyan, magenta from 90 %), "2 left ·
+  resets in 12 days" in `cardLabel`. `.compact` (profile plan card, Ask wall): the number in `cardTitle`,
+  a 6 pt bar.
+- **Icon tile sizes:** `PXIconTile(_, size: .regular)` 36 pt (to 56) on cards and rows; `.large` 56 pt (to
+  72, radius 14) as the one mark at the head of a screen (sign-in).
+- **Open photo:** `PXFadingHero(image:height:fadeStart:grid:) { overlay }`. `.open(fraction: 0.42, min:
+  280, max: 460)` at the top of a scrolling page (paywall), from the visible height via
+  `containerRelativeFrame`; `.fill` as a backdrop (sign-in). Clear above `fadeStart`, reaches `bg` at the
+  bottom edge.
 - **States:** `BrowseStateViews.swift`: loading, failed with retry, `StaleBanner`.
   `LocaleFallbackBanner` (amber 12 % + 2 pt rail) when a page falls back to English.
 - **Sheets:** `.pxSheetChrome(.adaptive / .full)`, `PXSheetCloseButton` (the round X),
   `PXSheetHeader(eyebrow:title:subtitle:eyebrowColor:art:)` with `PXSheetArt` (200 pt),
   `PXSheetTabs` for an entry sheet's tabs.
+
+## 6a. Account screens (sign-in, Profile, Plan, paywall)
+
+- **Sign-in** (`App/Auth/`): `SignInContext` (`.ask`, `.save(kind)`, `.explain`, `.sync`,
+  `.sessionExpired`, `.profile`) supplies eyebrow, title, reason, symbol and benefits; every caller passes
+  one. `SignInBackdrop` = `PXFadingHero(.fill)` over the orbit photo. `SignInContent`: large icon tile,
+  eyebrow `cardLabel` cyan, title `h1`, reason `bodySmall`, three benefit rows, Apple
+  then Google buttons, footnote. Column ≤ 440 pt; bottom-anchored on compact, centred from medium; tile
+  and benefits drop on short layouts and huge type.
+- **Profile** (`App/You/`): `ProfileCard` (name in Inter, `PXPlanChip` on the cover), then plain list rows
+  Saved, Account and Plan (`PXPlanChip` `.small` as the value), then Sign out (`SignOutSection`, also on
+  Account). Signed out: `ProfileSignedOutCard`, one card: the default cover fills it, benefits in an inner
+  glass panel and the sign-in buttons over its foot. No avatar, no title, no Free plan line.
+- **Plan** (`PlanView`): header card (chip `.regular`, name `figureTitle`, status; paid plans only),
+  usage card (`.full`), "What Pro adds" + "Upgrade" (`.glassProminent`, cyan tint) for free readers, Manage subscription for App Store plans, Restore.
+  Two columns from medium. No prices: they appear only on the paywall, from StoreKit.
+- **Paywall** (`App/Paywall/PaywallView.swift`): open `PaywallHero` photo with the title over its foot
+  (`h1`, "Physics.exp Pro"); "What you get with Pro" (`groupTitle`) compact Free | Pro `Grid`: feature
+  name in `cardTitle`, short values ("3/mo", "More", checkmark) in 56 pt scaled columns; plan card with the price in `price`; pinned footer (CTA in
+  `authButton`, renewal terms and Restore · Terms · Privacy in `cardLabel`). Cards ≤ 560 pt from medium.
+  List only features the binary has (`PaywallFeatureFlags`).
+- **Upgrade elsewhere:** Home menu "Plan" row (chip + "Get Pro"), sidebar profile chip, Ask "out of
+  questions" wall (compact usage, Free vs Pro rows, "Upgrade"), Train `ExplainUpsellCard`.
 
 ## 7. Reader pages, part by part
 
