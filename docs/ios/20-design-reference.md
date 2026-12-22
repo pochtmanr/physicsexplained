@@ -26,7 +26,7 @@ counterpart in the Gallery, so you can see a part before you use it.
 | 4 | Cards | `section/cards`, `section/home` |
 | 5 | Chips and pills | `section/chips` |
 | 6 | Headers, rows, states; 6a account screens | `section/reader`, `section/controls`, `section/chips` |
-| 7 | Reader pages, part by part | `section/reference` |
+| 7 | Reader pages, part by part; 7a side panel; 7b two columns | `section/reference`, `section/panel` |
 | 8 | Figures and graphs | `section/chrome`, `section/figures`, `section/plots` |
 | 9 | Formulas | `section/formulas`, `section/reader` |
 | 10 | Callouts | `section/callouts` |
@@ -118,11 +118,12 @@ or a `HomeActionLabel`.
 | SavedShelf | `App/Home/SavedShelf.swift` | header + 156 pt tiles: icon tile, title, kind, ↗ when it opens the web | `cards: [SavedCard], total, open` | Home. |
 | BranchFigureCard | `App/Browse/BranchFigureCard.swift` | branch mark, title, summary; live figure in a 140 pt well with grid wash | `item: BranchList.Item` | Library (branches list). |
 | ResumeCard | `App/Home/ResumeCard.swift` | branch thumbnail, breadcrumb, title, progress, segmented rings | `tree, reading, zoom, openTopic` | Search landing. |
-| RelatedCard | `App/Reader/RelatedCard.swift` | "Related" header, rows with 26 pt picture tile, label, kind, chevron; with 5 or more links, 3 rows (one of each kind first) then "Show N more" | `links, imageFor, onSelect` | Topic and entry foot (phone). |
+| RelatedCard | `App/Reader/RelatedCard.swift` | "Related" header, rows with 26 pt picture tile, label, kind, chevron; with 5 or more links, 3 rows (one of each kind first) then "Show N more" | `links, imageFor, onSelect` | Topic and entry foot, every width. |
 | PhysicistFigureCard | `App/Reader/PhysicistSections.swift` | image, title, caption, credit, cyan "In the dictionary" line | exhibit | Physicist page. |
 | TermPictureCard | `App/Reader/EntryScreen.swift` | picture aspect-fit on a well, title, text, cyan "works" line | picture | Term page. |
 
-**Home layout** (`HomeLayout`): brickwork; a square is half a column, at most 200 pt
+**Home layout** (`HomeLayout`): from 700 pt of content, tiles on four columns that always fill the row
+(`Line.tiles`, 180–220 pt tall, gap 12, page cap `PXLayoutWidths.home` 1240). Narrower, brickwork; a square is half a column, at most 200 pt
 (`widgetCap`), gap 12 (`widgetGap`), sections 24 apart. Order: Branches band → Resume + Term →
 Library → Train + Play → Saved → Physicists (`HomeLayout.rows(for:)`, `PXModel/HomeFeed.swift`).
 
@@ -136,8 +137,9 @@ loading state (nil input) and add it to `section/cards`.
 | Need | Use | Settings |
 |---|---|---|
 | Status or meta on a card or row (level, minutes, figure number, century, category) | `PXChip` (`PXChip.swift`) | `PXChip(_ text, systemImage:, meterLevel: 1–3, color:, size: .small / .regular)`. Small 26 pt, regular 32 pt. Fill is the colour at 14 % (fg0 at 6 % with no colour). Monospaced digits. |
-| The reader's plan | `PXPlanChip(_ tier: .free / .pro / .legacy, size:, onPicture:)` | Free is neutral; Pro is cyan with `checkmark.seal.fill`. `onPicture` puts it on glass with white type (profile covers). Map billing with `UserBilling.chipTier` (PXAsk). Used on the profile cover and plan card, Plan screen, Home menu, sidebar chip, paywall comparison and Ask wall. |
+| The reader's plan | `PXPlanChip(_ tier: .free / .pro / .legacy, size:, onPicture:)` | Free is neutral; Pro is cyan with `checkmark.seal.fill`. `onPicture` puts it on glass with white type (profile covers). Map billing with `UserBilling.chipTier` (PXAsk). Used on the Profile list's Plan row, Plan screen, Home menu, sidebar chip, paywall comparison and Ask wall. |
 | A problem's level | `DifficultyChip(difficulty:)` (`App/Browse/TopicScreen.swift`) | PXChip small. Easy/medium/hard: 1–3 bar meter; challenge `flame.fill`; exam `graduationcap.fill`. Colour from `difficulty*`. The name is always written. |
+| A problem's level in a list | `DifficultyIcon(difficulty:)` (same file) | The chip's meter or glyph alone in a 28 pt round tile, so every title starts at the same place; the name is its accessibility label. Topic exercise rows, Train rows, Next up. Row titles are one line. |
 | A filter row over a list (one choice, optional counts) | `PXPillChipBar(items:selection:)` / `PXPillChip` | 34 pt; selected solid accent with `onInk`, else accent 10 %. nil id = "All". Dictionary index, Train. |
 | Compact filters in search results | `PXFilterChip` | uppercase meta; outline off, 10 % fill on. |
 | The one action inside a card | `HomeActionLabel` (`App/Home/HomeLayout.swift`) | `.filled` (accentFill/onAccent) or `.tinted` (accentSoftStrong/cyan); min 64×32, 44 tap area, optional symbol. Start, Continue, Introduction. |
@@ -188,19 +190,31 @@ picture chip) predate PXChip; fold them in when you touch those screens.
 - **Sheets:** `.pxSheetChrome(.adaptive / .full)`, `PXSheetCloseButton` (the round X),
   `PXSheetHeader(eyebrow:title:subtitle:eyebrowColor:art:)` with `PXSheetArt` (200 pt),
   `PXSheetTabs` for an entry sheet's tabs.
+- **Always dark** (2026-12-22): the introductions (`OnboardingGate`, `BranchIntroSheet`), like the paywall
+  and sign-in. `.environment(\.colorScheme, .dark)` outermost on the presented view, after
+  `presentationBackground`; never `.preferredColorScheme`, which darkens the screen behind.
 
 ## 6a. Account screens (sign-in, Profile, Plan, paywall)
 
-- **Sign-in** (`App/Auth/`): `SignInContext` (`.ask`, `.save(kind)`, `.explain`, `.sync`,
+- **Sign-in** (`App/Auth/`): `SignInContext` (`.ask`, `.save(kind)`, `.explain`, `.welcome`,
   `.sessionExpired`, `.profile`) supplies eyebrow, title, reason, symbol and benefits; every caller passes
-  one. `SignInBackdrop` = `PXFadingHero(.fill)` over the orbit photo. `SignInContent`: large icon tile,
+  one. `SignInBackdrop` = `PXFadingHero(.fill)` over the orbit photo. `SignInContent`: large icon tile (none for Ask: `symbol` is nil),
   eyebrow `cardLabel` cyan, title `h1`, reason `bodySmall`, three benefit rows, Apple
   then Google buttons, footnote. Column ≤ 440 pt; bottom-anchored on compact, centred from medium; tile
   and benefits drop on short layouts and huge type.
-- **Profile** (`App/You/`): `ProfileCard` (name in Inter, `PXPlanChip` on the cover), then plain list rows
-  Saved, Account and Plan (`PXPlanChip` `.small` as the value), then Sign out (`SignOutSection`, also on
-  Account). Signed out: `ProfileSignedOutCard`, one card: the default cover fills it, benefits in an inner
-  glass panel and the sign-in buttons over its foot. No avatar, no title, no Free plan line.
+- **Sign-in after the introduction** (`App/Onboarding/WelcomeSignIn.swift`, 2026-12-22): the same content with
+  `onSkip`, a full-width "Continue without an account" under the buttons and no X. Shown once, by
+  `EntryStep` (PXModel): after the introduction, or on the first launch of an update over a signed-out install.
+- **Profile** (`App/You/`): `ProfileCard` (name in Inter, "Signed in with Google" under it; no plan chip, no
+  email), then plain list rows Saved, Account and Plan (`PXPlanChip` `.small` as the value), About, Legal,
+  then Sign out last (`SignOutSection`; its confirmation opens at the button).
+- **Account** (`AccountView.swift`): cards You, Sign-in, Support, Delete account, Sign out. Each field is an
+  icon tile, label, value and one line saying what it is for; User ID has a Copy button.
+- **Edit profile** (`ProfileEditorSheet`): bar title, the live `ProfileCard` first, no picture header.
+- **Profile, continued.** Signed out: `ProfileSignedOutCard`, the default cover is the card, and one glass panel over it reads
+  down the centre: mark, "Physics.exp" (`h1`), one sentence (`bodySmall`), the buttons, "Free, with 3 Ask
+  questions a month." (`cardLabel`). No benefit rows. From medium width the panel is 360 pt
+  wide at the trailing side, in thumb reach, and the mark and name sit on the photo beside it.
 - **Plan** (`PlanView`): header card (chip `.regular`, name `figureTitle`, status; paid plans only),
   usage card (`.full`), "What Pro adds" + "Upgrade" (`.glassProminent`, cyan tint) for free readers, Manage subscription for App Store plans, Restore.
   Two columns from medium. No prices: they appear only on the paywall, from StoreKit.
@@ -221,13 +235,12 @@ picture chip) predate PXChip; fold them in when you touch those screens.
 2. Banners if any: `StaleBanner`, `LocaleFallbackBanner`.
 3. Header: `TopicPathRow` (branch eyebrow › module in cyan, both open the branch), title `h1`,
    subtitle `bodySmall` fg2, `PXChip("N min read", clock, cyan, .small)`.
-4. Practice on this topic: `TopicPracticeSection`: `PXSectionHeader("Exercises")`, `groupTitle`,
-   rows of `DifficultyChip` + title + chevron on a 20 pt card; opens `ProblemScreen`.
+4. Practice on this topic, after Related at the foot (2026-12-22; the website has it above the article): `TopicPracticeSection`: `PXSectionHeader("Exercises")`, `groupTitle`,
+   rows of `DifficultyIcon` + title + chevron on a 20 pt card; opens `ProblemScreen`.
 5. Body: `BlockListView`: § sections, paragraphs (`ReaderTextView`, takes highlights), figures
    (§8), equations (§9), callouts (§10), lists, tables.
-6. Foot (phone): `RelatedCard`, then `TopicPager` (§11). iPad: the same links in a 280 pt aside
-   rail (`AsideLinks.swift`).
-7. Sheets: `EntrySheet` for a tapped term or physicist, `HighlightsSheet`, `SignInSheet`.
+6. Foot, at every width: `RelatedCard`, the exercises (4), then `TopicPager` (§11).
+7. The side panel (§7a) for a tapped term or physicist and for Highlights; figures open their own sheet (§8); `SignInSheet`.
 
 ### Term: astrolabe (`App/Reader/EntryScreen.swift` → `TermArticleView`)
 `physicsexplained://browse/term/astrolabe`
@@ -248,7 +261,7 @@ places none of its own. Then numbered sections (`PXSectionHeading`, 48 pt apart)
 | 09 | Related terms | rows with 44 pt thumbnail + chevron |
 | 10 | Read elsewhere | rows with publisher + **Safari** glyph (leaves the app) |
 
-Then `RelatedCard` and `TermPager` (A–Z, Previous/Next only). The sheet form (`EntrySheet`) has
+Then `RelatedCard` and `TermPager` (A–Z, Previous/Next only). The panel form (`EntryPanelView`) has
 `PXSheetHeader`, tabs Definition / Formulas / Table / Timeline / Q&A and a "Read the full article"
 capsule.
 
@@ -263,6 +276,34 @@ cyan) · 05 Ideas and instruments (term rows) · 06 Major works (`EntryTimeline`
 elsewhere (Safari). Then `RelatedCard`. No pager. If the route fails, the stored blocks show under
 a `PhysicistPortraitFrame`. Sheet: About / Timeline / Related.
 
+### 7a. The reader's side panel (`App/Reader/ReaderPanelHost.swift`)
+
+One model, two presentations. `ReaderPanelModel` (one per navigation stack, held by `WindowState`)
+says what is open; `readerPanelHost(_:services:path:)`, attached **outside** the `NavigationStack`,
+draws it as a trailing `.inspector` where there is room and as a sheet where there is not. A fold
+or a resize moves an open item from one to the other.
+
+- **When it docks** (`PXReaderPanelRule`, measured on page and panel together): width ≥ 760 pt and
+  not short. Panel 36 % of the width, 320–420 pt. Open before a tap only when the page keeps 712 pt
+  (reading column and margins), so it never narrows the text or its figures unasked.
+  On a half-open iPhone Duo (iOS 27.1+) its edge sits on the fold.
+- **At rest** (`ReaderContentsPanel`): On this page, Highlights, Related, Exercises. A screen gives
+  these with `.readerPanelPage(_:)`.
+- **Links only, no figures** (owner's decision, 2026-12-22): at 320–420 pt a graph is too small to read.
+- **Opening things:** from the page, `panel.show(_:)` replaces; inside the panel, `push` adds with
+  Back. Topics and exercises are always pages of their own.
+- **`ReaderPanelButton`** (`sidebar.trailing`, ⌘\) shows and hides it and is the only thing that
+  writes the reader's preference. It draws nothing where the panel cannot dock.
+- **Never read a closure from the environment in `ReaderPanelHost`** (`askAboutText`, `openURL`): it redraws on
+  every environment update, rebuilds the panel's stack, and loops. `ReaderPanelHandlers` carries them.
+- Hosts: Home, Search and each Library section. Give a new reader-like stack the same modifier.
+
+### 7b. Two columns from `.regular`
+
+Search results (Top hit, Ask, Topics | the rest), the Search landing (Recent | Continue reading),
+`ProblemScreen` (statement and equations | steps) and `BranchView` (modules split by
+`BalancedColumns`). Never branch around the stateful column: add or remove its neighbour.
+
 ## 8. Figures and graphs
 
 - **Resolution** (`PXBlocks/Figures/FigureView.swift`): native scene → snapshot image ("Static
@@ -274,8 +315,10 @@ a `PhysicistPortraitFrame`. Sheet: About / Timeline / Related.
   (zeros stripped, 1–2 letter suffix kept), title = first sentence up to 72 characters (else cut
   at the first pause, 16–72), detail = the rest. Chip reads "Fig 1a". The block's own caption wins
   over the scene catalog's `fig_label`. Term articles number FIG.1, FIG.2… in order.
-- **Full view:** a page sheet, bar title "Fig 1a", figure → `figureTitle` → detail `body` → guide.
+- **Full view:** bar title "Fig 1a", figure → `figureTitle` → detail `body` → guide.
   Guide stacked below regular width, a 360–440 pt trailing panel at regular and up.
+  Everywhere, the reader and its side panel included, the card opens its own sheet: full height on a
+  phone, `.page` size on an iPad or an open Duo. Never in the side panel (§7a).
 - **Guides** (`FigureGuidePanel`): From the article · What the numbers mean · What you can change ·
   The relation at work · Try this · What this model leaves out · Go deeper (Dictionary, Physicists,
   Equations, Practice).
@@ -322,8 +365,7 @@ a `PhysicistPortraitFrame`. Sheet: About / Timeline / Related.
   at a branch end the arrow turns `arrow.up.backward`. Slot 44 (40 tight), max width 420.
   `TopicPagerStep(symbol:emphasis: .primary/.secondary/.off)` is the round button.
 - **TermPager:** the same steps, A–Z, no numbers.
-- **ReaderActionsMenu** (`App/Reader/ReaderActionsMenu.swift`, `ellipsis.circle`, filled when
-  saved): Share · Ask AI about this · Save · Highlights (N) · Text size (submenu). Topics reach it
+- **ReaderActionsMenu** (`App/Reader/ReaderActionsMenu.swift`, plain `ellipsis`): Share · Ask AI about this · Save · Highlights (N) · Text size (submenu). Topics reach it
   through `TopicActionsMenu`, terms and physicists through `EntryScreen`. Ask seeds live in
   `App/Reader/ReaderActions.swift`. Inside the text (`PXBlocks/Reader/ReaderTextView.swift`):
   selection menu (Highlight, Ask AI), link long press (preview, Open, Copy, Ask about), inline
@@ -352,7 +394,7 @@ management for web purchases.
 1. **Place it in the shell** per `15-shell-design.md`: a tab, a pushed `BrowseRoute`, a sheet, or
    a side-panel row. Home is a plain `NavigationStack`; never add a second sidebar.
 2. **Lay out by width,** never device: read `\.pxLayout`, cap text at `PXMeasure.readingWidth`,
-   use `pxReadableContent`, add an aside rail or second column from `.regular`.
+   use `pxReadableContent`, add a second column from `.regular` (§7b); links out of a reader page go to the side panel (§7a).
 3. **Title:** `LibraryTitle` for a library-style page; for a reader-style page, eyebrow + `h1`/`h2`
    + subtitle as in §7.
 4. **Content from parts already here:** groups as `HomeHeader` + card; rows as `HomeListRow` or the
@@ -379,4 +421,5 @@ management for web purchases.
 - **Gaps against the web:** the topic eyebrow (`FIG.01 · THE BIRTH OF QUANTUM`) is not shown on iOS
   (the path row replaces it); the physicist eyebrow with lifespan and nationality
   (`§ PHYSICIST · 1564–1642 · ITALIAN`) depends on `meta.eyebrow`; no native equation screen.
+- **`PXMeasure.asideRailWidth`** is unused since the side panel replaced the aside rail (§7a).
 - **Ad-hoc capsules** listed in §5.

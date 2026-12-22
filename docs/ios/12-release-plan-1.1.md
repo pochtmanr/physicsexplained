@@ -45,7 +45,9 @@ Written 2026-12-15 by the P11-0 planning session. Input:
   (`com.apple.CoreSimulator.display.resizableScene`), so the simulator can
   probably resize the scene freely. `DeviceSupportsEnhancedMultitasking` is
   false: no Stage Manager on the Duo.
-- **Fold APIs exist only in UIKit, and need iOS 27.1** (none in SwiftUI's interface):
+- **Fold APIs need iOS 27.1.** Correction, 2026-12-22: the iOS 27.3 SDK also has them in SwiftUI
+  (`GeometryProxy.reservedRegions(kind: .division)`, `ArrangementView`); the reader's side panel uses
+  the first. In UIKit:
   - `UIView.ReservedRegion` with kinds `.division` ("where an element should
     divide into two separate regions", i.e. the crease) and `.occlusion`;
     `UIView.reservedRegions(kind:options:)`.
@@ -201,13 +203,13 @@ size class. We do not control it.
 | **Shell** | Tab bar | Tab bar or sidebar (system) | Sidebar (system) | Sidebar | Tab bar (system) |
 | **Browse hub** | One column of cards | 2-column card grid | 2-column grid beside the system sidebar (library rows are sidebar tabs since 2026-12-20) | 3-column grid, max content 1100 | as width |
 | **Branch / topic list** | List | 2-column grid of topic cards | 2-column grid | 3-column grid | as width |
-| **Reader** | One column, asides inline at the end, figures full width | Centred column at `PXMeasure.readingWidth` (680), asides inline, figures up to 760 | Reading column + trailing aside rail (≥ 240) when width ≥ 680 + 240 + margins, else as medium | Same, figures break out to 900 | Figures capped at 80 % of viewport height |
+| **Reader** | One column, asides inline at the end, figures full width | Centred column at `PXMeasure.readingWidth` (680), asides inline, figures up to 760 | Reading column + docked side panel from 760 pt (since 2026-12-22, replaces the aside rail; `20-design-reference.md` §7a) | Same | Figures capped at 80 % of viewport height |
 | **Figure full view** (1.1: controls only; 1.3 adds the guide) | Figure on top, controls below, scroll | Figure on top, controls below | Figure leading ~60 %, controls (later guide) trailing panel | Same, panel ≥ 360 | Figure leading, controls trailing |
 | **Ask** | Full-screen chat, history in the side panel | Full-screen chat where a size class is compact, else chat + trailing inspector | Chat + history in a trailing inspector (since 2026-12-20) | Same; sources two-up; composer capped at 760 | Full-screen chat; composer stays visible |
 | **Play** | Full-bleed canvas, bottom glass cluster | Full-bleed, cluster bottom-trailing | Same + orbital info panel trailing | Same | Cluster moves to a trailing column |
 | **Profile** | Grouped list: cover header, saved, account, plan, about, legal | Same | Same (system list margins) | Same | as width |
 | **Paywall** | Full sheet: hero, included table, one plan, purchase bar pinned at the bottom | Form sheet (`.presentationSizing(.form)`), same single column, content max 680 | same | same | Same single column, scroll |
-| **Onboarding** | Paged, full screen, Skip top trailing | Full screen where a size class is compact, else a centred form-sized card over the dimmed app (since 2026-12-20) | Centred card (`.presentationSizing(.form)`), laid out for the card's own width: picture on top, copy below | same | Full screen; illustration trailing, copy leading; copy scrolls if it cannot fit |
+| **Onboarding** | Paged, full screen (no Skip since 2026-12-22) | Full screen where a size class is compact, else a centred form-sized card over the dimmed app (since 2026-12-20) | Centred card (`.presentationSizing(.form)`), laid out for the card's own width: picture on top, copy below | same | Full screen; illustration trailing, copy leading; copy scrolls if it cannot fit |
 | **Sign-in** | Full sheet | Form sheet, max 480 | same | same | Scrolls; buttons never clipped |
 
 Device mapping, for the verification matrix (§7):
@@ -252,8 +254,9 @@ this table rather than the thresholds, unless a layout looks wrong.
 - Uses, only when a `.division` region is active:
   - **Figure full view and Play:** canvas on one side of the crease,
     controls on the other; never a slider across it.
-  - **Reader:** do not change. Text reflows past a crease on every
-    foldable, and moving the column would undo rule 4.
+  - **Reader:** the side panel's edge sits on the crease (2026-12-22, in
+    `PXReaderPanelRule`, through SwiftUI, with no `PXFoldRegionReader`). The
+    text column itself does not move.
   - **Ask:** the composer must not sit on the crease. Pad if it would.
 - Do not use `UIHingeInteraction` for layout (the header forbids it). No
   hinge-angle features in 1.1.

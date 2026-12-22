@@ -124,7 +124,7 @@ On iPad the shell had three leading surfaces at once: the system sidebar of the 
 - **Losing the sidebar** (a split narrowed, a fold) while on a sidebar row moves to Home with the row's root and its stack pushed, so the place is kept.
 - **Ask** is one structure at every width (`RootView.askPage`): the stack, an inspector bound to `isAskHistoryOpen` where Ask is not full screen, the tab bar hidden where it is. The chat is not rebuilt on a fold or resize. The flag resets when Ask changes between full screen and not.
 - **Playgrounds** are presented by `RootView` over whichever tab is in front; a link out of one pushes on that tab's stack (`WindowState.pushOnCurrentStack`).
-- Not done: fold-crease layout (release plan §2.2), pinning library rows into the iPad top bar, multiple windows.
+- Not done: fold-crease layout outside the reader's side panel (below), pinning library rows into the iPad top bar, multiple windows.
 
 ## Changed 2026-12-20: the introduction as a card on iPad
 
@@ -134,3 +134,23 @@ On iPad the shell had three leading surfaces at once: the system sidebar of the 
 - **Inside**, `OnboardingView` lays out for the space it is given (the card's or the screen's), never which presentation it is in. A form card is taller than wide, so it takes the tall layout: picture on top, copy below. Sign-in on the last card opens from inside the card.
 - **Added:** Skip (glass capsule, top trailing, every card but the last; it finishes the intro like "Start reading"); copy that scrolls rather than clips at accessibility text sizes or on a phone on its side; VoiceOver hints on the buttons, the page indicator as one adjustable "Introduction page, n of 3".
 - **To check on a device:** reset from Profile, "Repeat introduction". iPad portrait and landscape (card), drag a Stage Manager window narrow and back (card to full screen, same card), iPhone portrait and landscape, the largest accessibility text size.
+
+
+## Changed 2026-12-22
+
+- **No Edit button on the iPad sidebar.** `tabViewCustomization` and the customization ids are gone: every row was locked, so the system's Edit had nothing to edit.
+- **Signed-out sidebar foot:** `SidebarProfileChip` is a soft accent card (icon tile, "Sign in", one line, chevron). It opens Profile. The phone's navigation panel shows the same card.
+- **Introduction:** no Skip on any card. The network picture is on card 1, the pillars on card 3.
+
+## Changed 2026-12-22: the reader's side panel, and dark introductions
+
+- **Side panel:** each stack (Home, Search, every Library section) has a `ReaderPanelModel` in `WindowState.readerPanel(for:)`, drawn by `readerPanelHost` outside its `NavigationStack`: a trailing inspector from 760 pt of width, a sheet below. Rules, parts and hosts: `20-design-reference.md` §7a. It is content beside a page, not navigation: the shell's sidebar stays the only sidebar.
+- **Folding or resizing** changes the presentation, not the model, so an open term stays open.
+- **Introductions are always dark** (the first-launch intro and "Introduction to the branch"), like the paywall and sign-in; see `20-design-reference.md` §6, Sheets.
+- **To check on a device:** a topic on iPad with and without the sidebar, a window dragged narrow and back with a term open, the Duo opened and folded with a term open, both introductions with the device in light mode.
+
+## Changed 2026-12-22, later: figures out of the panel, sign-in after the introduction
+
+- **Figures** open in their own sheet at every width again; the side panel holds links, highlights and contents. It opens unasked only where the article keeps its full column (712 pt).
+- **Entry:** `OnboardingGate` shows the introduction, then `WelcomeSignIn` in the same presentation: Apple, Google, "Continue without an account". The rule is `EntryStep`. It is answered once (`signInOfferSeen`), by skipping or by any session; "Repeat introduction" offers it again when signed out. Reading, figures, playgrounds and Train need no account; Ask, saving and explanations still ask when used.
+- **To check on a device:** reinstall (introduction, offer, skip, relaunch); update over a signed-out install (offer once); a signed-in install (never).

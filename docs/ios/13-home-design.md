@@ -242,3 +242,20 @@ The owner's decisions: Train leaves the tab bar (not a priority tab) and becomes
 - **Train and Playground titles** follow the Dictionary and Ask squares: the icon in a white `PXIconTile` (new `fill:` parameter), the glyph in the card's blue or rose, the title (`cardTitle`) under it.
 - **Branches card** carries the brand mark (`BrandMark` asset) in place of the system atom.
 - **Playground card** says how many scenes there are ("12 scenes") on its own line above the arrow, as Train has its count, instead of naming two: names no longer fit once the title sat under its icon.
+
+
+## Changed 2026-12-22: a grid of tiles on a wide Home
+
+With the iPad sidebar closed, the squares (at most 200 pt) stood in columns of about 538 pt and left a gap beside each pair. From 700 pt of content width Home is now four equal columns that always fill the row:
+
+```
+[ Branches (2 columns)  ] [ Continue ] [ Term  ]
+[ Dictionary ] [ Ask    ] [ Train    ] [ Play  ]
+  Saved, full width
+  Physicists, full width
+```
+
+- `HomeLayout.Line.tiles([Tile(section:span:)])`: every tile `tileHeight(content:)` tall (72 % of a column, 180 to 220 pt), 12 pt gaps both ways. A tile that is not on screen gives its room to the others.
+- `LibraryCards` (Dictionary + Ask) is one section spanning two columns; `LibraryPair` fills a given height and draws squares without one.
+- Home's cap is `PXLayoutWidths.home` (1240). A failed topics read shows above the cards.
+- Under 700 pt, and from `xxLarge` type, the arrangement is unchanged.

@@ -52,3 +52,5 @@ Supersedes the push style in the table above.
 ## Changed 2026-12-20: the panel's foot
 
 The history panel (drawer and inspector) has no New chat button at the top any more. Its foot is one row of round glass icon buttons, no text: a gear at the leading end opens Plan and usage inside Profile (`ProfileRoute.plan`), and New chat (⌘N) sits at the trailing end. Signed out, Sign in stays above the row and the gear is hidden. The usage meter is no longer in the panel; it is on the Plan screen. The Gallery's sheet keeps New chat in its toolbar.
+
+Signed out (2026-12-22) the panel holds only "Your chats live here": no search, New chat or Sign in. The sign-in buttons are on the Ask screen itself.
