@@ -1060,6 +1060,10 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "atmospheric-pressure",
     category: "concept",
+    images: [
+      { src: "/images/dictionary/mercury-barometer.avif" },
+      { src: "/images/dictionary/magdeburg-hemispheres.avif" },
+    ],
     relatedPhysicists: ["evangelista-torricelli", "blaise-pascal"],
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "pressure-and-buoyancy" },

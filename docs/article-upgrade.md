@@ -31,7 +31,8 @@ Finished examples: `/electromagnetism/coulombs-law` (topic page),
    names in captions (the figure mirrors in Hebrew), and a first caption
    sentence of 72 characters at most (it becomes the title).
 6. **Hebrew.** Write `content.he.mdx` (or the `he` strings) by hand. No
-   scripts, no services, no agents.
+   scripts and no services. An agent may write it, by hand and in the file, and
+   the session that started the agent reviews it.
 7. **Problems and equations.** Add them where the page has none and they fit
    (`lib/content/problems.ts`, `lib/content/equations.ts`).
    **Write formulas as TeX, never as Unicode text.** An `<EquationBlock>`

@@ -539,6 +539,20 @@ Guides: `AstrolabeScene` and the quantum scenes are in `figure_guides` and
 2026-12-19 the app refreshes guides and the scene catalog on every launch (`maxAge: 0` in
 `App/Reader/SceneCatalogStore.swift`), so a newly published guide shows on the next launch.
 
+### Term: absolute-zero
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `GasToZeroScene` | current | done | yes | static | yes | web | `AbsoluteZeroGoldenTests` (golden) | no | gas buttons are a menu |
+| 2 | `TemperatureLadderScene` | current | done | yes | static | yes | web | `AbsoluteZeroGoldenTests` (golden) | no | the two buttons stack where they do not fit |
+
+### Term: atmospheric-pressure
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `BarometerScene` | current | done | yes | static | yes | web | `AtmosphericPressureGoldenTests` (golden) | no | the example buttons are a menu |
+| 2 | `PressureAltitudeScene` | current | done | yes | static | yes | web | `AtmosphericPressureGoldenTests` (golden) | no | places and axis buttons are menus |
+
 ### Quantum Module 1 terms
 
 The 27 terms of `birth-of-quantum` name 23 scenes. 21 are the module's topic figures (rows under

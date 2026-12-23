@@ -198,7 +198,7 @@ picture chip) predate PXChip; fold them in when you touch those screens.
 
 - **Sign-in** (`App/Auth/`): `SignInContext` (`.ask`, `.save(kind)`, `.explain`, `.welcome`,
   `.sessionExpired`, `.profile`) supplies eyebrow, title, reason, symbol and benefits; every caller passes
-  one. `SignInBackdrop` = `PXFadingHero(.fill)` over the orbit photo. `SignInContent`: large icon tile (none for Ask: `symbol` is nil),
+  one. `SignInBackdrop` = `PXFadingHero(.fill)` over the orbit photo. `SignInContent`: large icon tile (none for Ask or the welcome offer: `symbol` is nil),
   eyebrow `cardLabel` cyan, title `h1`, reason `bodySmall`, three benefit rows, Apple
   then Google buttons, footnote. Column ≤ 440 pt; bottom-anchored on compact, centred from medium; tile
   and benefits drop on short layouts and huge type.
@@ -212,7 +212,7 @@ picture chip) predate PXChip; fold them in when you touch those screens.
   icon tile, label, value and one line saying what it is for; User ID has a Copy button.
 - **Edit profile** (`ProfileEditorSheet`): bar title, the live `ProfileCard` first, no picture header.
 - **Profile, continued.** Signed out: `ProfileSignedOutCard`, the default cover is the card, and one glass panel over it reads
-  down the centre: mark, "Physics.exp" (`h1`), one sentence (`bodySmall`), the buttons, "Free, with 3 Ask
+  down the centre: the mark and "Physics.exp" on one line at one size (`figureTitle`), one sentence (`bodySmall`), the buttons, "Free, with 3 Ask
   questions a month." (`cardLabel`). No benefit rows. From medium width the panel is 360 pt
   wide at the trailing side, in thumb reach, and the mark and name sit on the photo beside it.
 - **Plan** (`PlanView`): header card (chip `.regular`, name `figureTitle`, status; paid plans only),

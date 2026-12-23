@@ -1,13 +1,13 @@
 # Dictionary status — letter A, web and iOS
 
-One row per dictionary term whose English title starts with A (28 rows), with what each platform
+One row per dictionary term whose English title starts with A (27 rows), with what each platform
 has. The standard is [`dictionary-articles.md`](dictionary-articles.md) and the checklist
 [`article-upgrade.md`](article-upgrade.md). For iOS figures it is
 [`ios/16-figure-standard-plan.md`](ios/16-figure-standard-plan.md) §4–5. The prompt that works
 through this table is [`dictionary-loop-prompt.md`](dictionary-loop-prompt.md).
 
 Filled 2026-12-20 from the code and the live dictionary index (sorted by title, so
-`aether-luminiferous` ("Luminiferous aether") belongs to L). 2 terms have a full article; 26 have
+`aether-luminiferous` ("Luminiferous aether") belongs to L). 2 terms have a full article; 25 have
 none. 1 row is iOS-only work (`absolute-zero`).
 
 ## How to read it
@@ -46,11 +46,11 @@ Edit only your own row, plus your own lines in "Pictures wanted".
 | Term | Article | Figures | Guides | Hebrew | Tests | Links | iOS scenes | Pictures | Publish | Status | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `astrolabe` | full | `AstrolabeScene`, `StereographicScene` | yes | yes | pass | via glossary (kepler) | native | ok | published | done | no | iOS showed no picture: the illustration is an SVG. Fixed 2026-12-20: `astrolabe.png` beside it and `ImageURLResolver` reads site SVGs as PNG. Live after the next web deploy. |
-| `absolute-zero` | full | `GasToZeroScene`, `TemperatureLadderScene` | yes | yes | pass | what-is-temperature, the-ideal-gas-law | missing: `GasToZeroScene`, `TemperatureLadderScene` | none | published | todo | no | iOS only: port both scenes to `PXScenes/Scenes/dictionary/`. Web untouched unless a port finds a fault. |
+| `absolute-zero` | full | `GasToZeroScene`, `TemperatureLadderScene` | yes | yes | pass | what-is-temperature, the-ideal-gas-law | native | none | published | done | no | Both scenes ported 2026-12-23; they reach the phone with the next app build. |
 | `abbe-number` | none | `PrismSpectrumScene` (-, -), `AbbeDiagramScene` (-, -), `RainbowFormationScene` (-, -) | - | - | - | optical-dispersion | - | wanted | not ready | todo | no | |
 | `abraham-lorentz-equation` | none | `AbrahamLorentzPhaseScene` (-, -), `RunawayVsReducedOrderScene` (-, -), `RadiationReactionTimescaleScene` (-, -) | - | - | - | radiation-reaction | - | none | not ready | todo | no | |
 | `ac-frequency` | none | `PhasorDiagramScene` (-, -), `ImpedanceTriangleScene` (-, -), `PowerFactorScene` (-, -) | - | - | - | ac-circuits-and-phasors | - | none | not ready | todo | no | |
-| `acceleration` | none | `InclinedPlaneScene` (g, i), `TangentZoomScene` (g, i), `FreeFallScene` (g, i), `KinematicsGraphScene` (g, i) | - | - | - | motion-in-a-straight-line | - | none | not ready | todo | no | All candidates already at the standard on both platforms. |
+| `acceleration` | full | `KinematicsGraphScene`, `VelocityTriangleScene`, `InclinedPlaneScene` | yes | yes | pass | motion-in-a-straight-line, newtons-three-laws, circular-motion | native | none | ready | done | no | All three scenes reused unchanged, no new scene. `TangentZoomScene` and `FreeFallScene` not used: they belong to `derivative` and `free-fall`. |
 | `action` | none | `SnellFermatScene` (-, -) | - | - | - | the-principle-of-least-action | - | none | not ready | todo | no | One candidate only; a second figure (action over trial paths) likely needs building. |
 | `adiabatic-demagnetisation` | none | none on a topic page | - | - | - | the-approach-to-absolute-zero (check) | - | wanted | not ready | todo | no | Not in `lib/content/glossary.ts` (database row only, from `seed-em-03.ts`). Add the glossary entry first: category, related topics, related terms. |
 | `adiabatic-exponent` | none | `BicyclePumpScene` (-, i), `IsothermalVsAdiabaticScene` (-, i), `CloudFormationScene` (-, i), `DegreesOfFreedomScene` (-, i), `EquipartitionFailureScene` (-, i) | - | - | - | isothermal-and-adiabatic-processes | - | none | not ready | todo | no | Do it after `adiabatic-process` so the two do not tell the same story or chase the same search. |
@@ -69,17 +69,20 @@ Edit only your own row, plus your own lines in "Pictures wanted".
 | `antinode` | none | `StringModesScene` (-, -), `ChladniScene` (-, -) | - | - | - | standing-waves-and-modes | - | wanted | not ready | todo | no | |
 | `arrhenius-equation` | none | `BoltzmannFactorScene` (g, i), `MaxwellBoltzmannScene` (g, i) | - | - | - | the-maxwell-boltzmann-distribution | - | none | not ready | todo | no | Glossary `visualization: "BoltzmannFactorScene"` has no guide line in `visualization-scenes.ts`. An Arrhenius plot (ln k against 1/T) is likely a new scene. |
 | `arrow-of-time` | none | `ReversibleMoviesScene` (-, i), `LoschmidtReversalScene` (-, i), `MaxwellsDemonScene` (-, i), `MultiplicityToEntropyScene` (-, i) | - | - | - | the-arrow-of-time | - | none | not ready | todo | no | `entropy` and `second-law-of-thermodynamics` already have articles: link to them. |
-| `atmospheric-pressure` | none | `BuoyancyScene` (g, -) | - | - | - | pressure-and-buoyancy | - | wanted | not ready | todo | no | Needs a pressure-against-altitude graph (barometric formula); probably a new scene. |
+| `atmospheric-pressure` | full | `BarometerScene`, `PressureAltitudeScene` | yes | yes | pass, `tests/physics/atmospheric-pressure.test.ts` | pressure-and-buoyancy, the-ideal-gas-law | native | ok | ready | done | no | `BuoyancyScene` not used: it does not show air pressure. Maths in `lib/physics/atmospheric-pressure.ts`. Labels not checked in a browser. |
 | `avogadro-number` | none | `PerrinCountingScene` (-, i), `BrownianWalkScene` (-, i), `GasLawsTripleScene` (-, i) | - | - | - | the-ideal-gas-law | - | wanted | not ready | todo | no | Exact value since 2019: 6.02214076 × 10²³ mol⁻¹. |
 | `axial-precession` | none | `ChandlerWobbleScene` (-, -) | - | - | - | the-wobbling-earth | - | wanted | not ready | todo | no | Glossary `visualization: "chandler-wobble"` has no guide line. Needs a pole-star-over-26,000-years figure; likely a new scene. |
 
 ## Pictures wanted
 
-Photos and drawings for the owner to download. The rules:
+Photos and drawings for the owner, or a run, to download. The rules:
 - Use only public-domain or CC images, and note the licence and the author.
 - Save each file under the name given, in any format. The run that uses it converts it to AVIF in
   `public/images/dictionary/` and adds it to the term's `images` in `glossary.ts`.
-- Runs add lines here and never download pictures themselves.
+- Since 2026-12-23 a run may download them itself. Read the licence on the file's own source page
+  (public domain, CC0, CC BY or CC BY-SA only; nothing "non-commercial" or "no derivatives"),
+  convert to AVIF, at most 1600 px wide, and write the author, licence and source link in State. Where the licence
+  asks for credit, the caption gives it. No such picture: leave it out and say so in State.
 - Mark a line `have` when the file is in place.
 
 | Term | What it should show | Save as | Where to look | State |
@@ -92,6 +95,6 @@ Photos and drawings for the owner to download. The rules:
 | `anomalous-magnetic-moment` | The Muon g−2 storage ring at Fermilab | `muon-g-2-ring` | Fermilab image library (free with credit); Wikimedia Commons: "Muon g-2" | wanted |
 | `antenna-gain` | A large parabolic dish antenna (a radio telescope or a deep-space-network dish) | `dish-antenna` | NASA DSN images (public domain); Wikimedia Commons: "parabolic antenna" | wanted |
 | `antinode` | A Chladni plate pattern in sand, or a vibrating string photographed showing nodes | `chladni-plate` | Wikimedia Commons: "Chladni plate" | wanted |
-| `atmospheric-pressure` | The Magdeburg hemispheres engraving (Schott, 1672), and a mercury barometer | `magdeburg-hemispheres`, `mercury-barometer` | Wikimedia Commons: "Magdeburg hemispheres" (the engraving is public domain), "mercury barometer" | wanted |
+| `atmospheric-pressure` | The Magdeburg hemispheres engraving (Schott, 1672), and a mercury barometer | `magdeburg-hemispheres`, `mercury-barometer` | Wikimedia Commons: "Magdeburg hemispheres" (the engraving is public domain), "mercury barometer" | have. `magdeburg-hemispheres.avif`: Gaspar Schott, in Guericke, *Experimenta nova*, 1672, public domain, https://commons.wikimedia.org/wiki/File:Magdeburg.jpg. `mercury-barometer.avif`: Franz van Duns, CC BY-SA 4.0 (credited in the caption), https://commons.wikimedia.org/wiki/File:Mercury_barometer_-_Pariser_Maasz_-_Germany_-_19th_century.jpg |
 | `avogadro-number` | The silicon-28 sphere of the Avogadro project | `avogadro-silicon-sphere` | Wikimedia Commons: "Avogadro project", "silicon sphere"; check the licence (PTB/CSIRO) | wanted |
 | `axial-precession` | Star trails around the north celestial pole, with Polaris near the centre | `star-trails-pole` | Wikimedia Commons: "star trails Polaris" | wanted |

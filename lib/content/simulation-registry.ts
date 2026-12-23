@@ -2002,6 +2002,12 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   TemperatureLadderScene: lazyScene(() =>
     import("@/components/physics/temperature-ladder-scene").then((m) => ({ default: m.TemperatureLadderScene })),
   ),
+  BarometerScene: lazyScene(() =>
+    import("@/components/physics/barometer-scene").then((m) => ({ default: m.BarometerScene })),
+  ),
+  PressureAltitudeScene: lazyScene(() =>
+    import("@/components/physics/pressure-altitude-scene").then((m) => ({ default: m.PressureAltitudeScene })),
+  ),
   WeighedInWaterScene: lazyScene(() =>
     import("@/components/physics/weighed-in-water-scene").then((m) => ({ default: m.WeighedInWaterScene })),
   ),

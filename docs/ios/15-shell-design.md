@@ -129,11 +129,11 @@ On iPad the shell had three leading surfaces at once: the system sidebar of the 
 ## Changed 2026-12-20: the introduction as a card on iPad
 
 - **One presentation** (`App/Onboarding/OnboardingGate.swift`): a `.sheet` with `.presentationSizing(.form)`, `.interactiveDismissDisabled()` and `.presentationCompactAdaptation(horizontal: .fullScreenCover, vertical: .fullScreenCover)`. Where both size classes are regular (iPad full screen and wide splits, an unfolded Duo that reports regular/regular) the intro is a centred card over the dimmed app; wherever either is compact (iPhone either way up, the Duo folded, a narrow split) the system shows the same sheet full screen. Resizing a Stage Manager window or a split switches between the two live.
-- **The card in view** lives in the gate (`page`, passed to `OnboardingView` as a binding), so changing shape keeps the reader's place. "Repeat introduction" starts again at the first card.
+- **The card in view** lives in the gate (`page`, passed to `OnboardingView` as a binding), so changing shape keeps the reader's place. A new intro version starts again at the first card.
 - **Completion** is still written only by the finish callback; the presentation is derived from `completedVersion` and nothing writes back through it.
 - **Inside**, `OnboardingView` lays out for the space it is given (the card's or the screen's), never which presentation it is in. A form card is taller than wide, so it takes the tall layout: picture on top, copy below. Sign-in on the last card opens from inside the card.
 - **Added:** Skip (glass capsule, top trailing, every card but the last; it finishes the intro like "Start reading"); copy that scrolls rather than clips at accessibility text sizes or on a phone on its side; VoiceOver hints on the buttons, the page indicator as one adjustable "Introduction page, n of 3".
-- **To check on a device:** reset from Profile, "Repeat introduction". iPad portrait and landscape (card), drag a Stage Manager window narrow and back (card to full screen, same card), iPhone portrait and landscape, the largest accessibility text size.
+- **To check on a device:** reinstall the app (Profile no longer has a "Repeat introduction" row, 2026-12-23). iPad portrait and landscape (card), drag a Stage Manager window narrow and back (card to full screen, same card), iPhone portrait and landscape, the largest accessibility text size.
 
 
 ## Changed 2026-12-22
@@ -152,5 +152,5 @@ On iPad the shell had three leading surfaces at once: the system sidebar of the 
 ## Changed 2026-12-22, later: figures out of the panel, sign-in after the introduction
 
 - **Figures** open in their own sheet at every width again; the side panel holds links, highlights and contents. It opens unasked only where the article keeps its full column (712 pt).
-- **Entry:** `OnboardingGate` shows the introduction, then `WelcomeSignIn` in the same presentation: Apple, Google, "Continue without an account". The rule is `EntryStep`. It is answered once (`signInOfferSeen`), by skipping or by any session; "Repeat introduction" offers it again when signed out. Reading, figures, playgrounds and Train need no account; Ask, saving and explanations still ask when used.
+- **Entry:** `OnboardingGate` shows the introduction, then `WelcomeSignIn` in the same presentation: Apple, Google, "Continue without an account". The rule is `EntryStep`. It is answered once (`signInOfferSeen`), by skipping or by any session; a new intro version offers it again when signed out. Reading, figures, playgrounds and Train need no account; Ask, saving and explanations still ask when used.
 - **To check on a device:** reinstall (introduction, offer, skip, relaunch); update over a signed-out install (offer once); a signed-in install (never).

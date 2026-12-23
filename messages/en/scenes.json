@@ -5700,6 +5700,130 @@
       "limits": "The block is solid and stays level, and the level of the liquid is drawn as fixed, as in a very wide tank. The glide from one place to the next is only a transition: a real block would bob. On the floor, the liquid is taken to get in underneath. The push of the air is left out."
     }
   },
+  "barometer": {
+    "aria": "A closed glass tube of mercury standing in an open dish, beside a ruler, with arrows for the air pressing on the dish",
+    "air": "air",
+    "empty": "no air",
+    "height": "Height of the mercury",
+    "length": "Length along the tube",
+    "top": "Pressure at the closed end",
+    "pressure": "Air pressure",
+    "tilt": "Lean of the tube",
+    "places": {
+      "seaLevel": "Sea level",
+      "typhoon": "Typhoon Tip, 1979",
+      "everest": "Everest, 1981"
+    },
+    "guide": {
+      "items": {
+        "height": {
+          "label": "Height of the mercury",
+          "text": "Measured straight up from the mercury in the dish, the dashed line. This is the reading of the barometer. 76 cm is one standard atmosphere."
+        },
+        "length": {
+          "label": "Length along the tube",
+          "text": "How much of the tube is filled. It equals the height when the tube is upright and grows as the tube leans."
+        },
+        "top": {
+          "label": "Pressure at the closed end",
+          "text": "Zero while there is an empty space at the top. Once the mercury fills the tube it presses on the glass there, and the height no longer tells you the air pressure."
+        },
+        "pressure": {
+          "label": "Air pressure",
+          "text": "From 300 to 1090 hPa. The arrows on the dish grow with it. Pressure at sea level stays between about 870 and 1084 hPa; lower values belong to mountains."
+        },
+        "tilt": {
+          "label": "Lean of the tube",
+          "text": "The angle from the vertical, up to 50°. The tube reaches 1 m above the dish when it is upright."
+        },
+        "places": {
+          "label": "Examples",
+          "text": "The standard value at sea level, the lowest pressure measured at sea level outside a tornado, and the pressure measured on the summit of Everest."
+        }
+      },
+      "formulas": {
+        "column": "The weight of the column on each unit of area equals the pressure of the air. ρ is the density of mercury, 13,595 kg/m³ at 0 °C.",
+        "lean": "A tube at angle θ needs a longer column ℓ to reach the same height h."
+      },
+      "try": {
+        "1": "Move the air pressure up and down. The height follows it exactly: half the pressure gives half the height.",
+        "2": "Set the pressure to 1013 hPa and lean the tube to 30°. The column is now 87.7 cm long, but its top is still 76 cm above the dish.",
+        "3": "Go on to 41°. The empty space disappears, because the closed end is now lower than 76 cm.",
+        "4": "Choose Everest. The mercury drops to 25.3 cm, a third of its height at sea level."
+      },
+      "limits": "The mercury is taken at 0 °C; at room temperature the column is about 0.4% longer. The tube is drawn much wider than a real one, and the level in the dish is drawn as fixed. The faint vapour of mercury in the empty space, less than one pascal, is left out."
+    }
+  },
+  "pressureAltitude": {
+    "aria": "Graph of air pressure against altitude from 1 km below sea level to 30 km, with the standard atmosphere and the simple exponential formula",
+    "pressureAxis": "Pressure (hPa)",
+    "altitudeAxis": "Altitude (km)",
+    "standard": "standard atmosphere",
+    "oneTemperature": "15 °C at every height",
+    "pressure": "Pressure",
+    "share": "Of the sea-level pressure",
+    "isothermal": "Simple formula",
+    "temperature": "Air temperature",
+    "boil": "Water boils at",
+    "altitude": "Altitude",
+    "axis": "Pressure axis",
+    "linear": "Even steps",
+    "logarithmic": "Logarithmic",
+    "places": {
+      "deadSea": "Dead Sea",
+      "mexicoCity": "Mexico City",
+      "everest": "Everest",
+      "airliner": "Airliner",
+      "balloon": "Weather balloon"
+    },
+    "guide": {
+      "items": {
+        "pressure": {
+          "label": "Pressure",
+          "text": "The solid curve and the dot: the U.S. Standard Atmosphere of 1976 at the chosen altitude."
+        },
+        "share": {
+          "label": "Of the sea-level pressure",
+          "text": "The pressure as a part of its value at sea level. It is also, very nearly, the part of the atmosphere that is still above you."
+        },
+        "isothermal": {
+          "label": "Simple formula",
+          "text": "The dashed curve: the barometric formula with the air at 15 °C all the way up. It is close near the ground and too high further up."
+        },
+        "temperature": {
+          "label": "Air temperature",
+          "text": "The temperature in the standard atmosphere. It falls by 6.5 °C per kilometre up to 11 km, stays at −56.5 °C up to 20 km and then slowly rises."
+        },
+        "boil": {
+          "label": "Water boils at",
+          "text": "The temperature at which pure water boils under this pressure."
+        },
+        "altitude": {
+          "label": "Altitude",
+          "text": "Height above sea level, from half a kilometre below it to 30 km."
+        },
+        "places": {
+          "label": "Places",
+          "text": "The shore of the Dead Sea at −0.44 km, Mexico City at 2.24 km, the summit of Everest at 8.85 km, an airliner at 11 km and a weather balloon at 30 km."
+        },
+        "axis": {
+          "label": "Pressure axis",
+          "text": "Even steps, or a logarithmic axis on which each step up is ten times the pressure."
+        }
+      },
+      "formulas": {
+        "balance": "Each thin layer of air carries the weight of the air above it, and its density follows from the gas law. T is the temperature in kelvin and M the mass of a mole of air.",
+        "isothermal": "What follows if T is the same everywhere. H is the scale height, 8.4 km at 15 °C."
+      },
+      "try": {
+        "1": "Move to 5.5 km. The pressure is half its value at sea level: half of the air is already below you.",
+        "2": "Move on to 11 km. It has halved again, and a little more, to 22%.",
+        "3": "Compare the two pressures at 2.24 km and at 11 km. The simple formula is less than 1% too high in Mexico City and 21% too high around an airliner.",
+        "4": "Switch to the logarithmic axis. The simple formula is a straight line, and the standard curve bends below it because the air above is colder."
+      },
+      "limits": "The standard atmosphere is an average for middle latitudes. Real pressure changes with the weather, the season and the latitude; on Everest it is about 7% higher than shown. This form of the model holds from 5 km below sea level to 86 km. The graph stops at 30 km because the curve is then too close to zero to read. The air is taken as dry."
+    }
+  },
   "weighedInWater": {
     "aria": "A block on a spring scale is lowered into water, with graphs of the push of the water on its bottom and top faces, and of the upward push and the scale reading, against depth",
     "pushAxis": "Push of the water on each face (N)",

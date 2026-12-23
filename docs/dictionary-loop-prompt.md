@@ -13,8 +13,7 @@ Bring the next dictionary term up to the article standard on the web and in the 
 2. In docs/dictionary-status.md take the first row whose Status is `todo`, by the protocol in
    "Taking rows". If the edit does not match, another run has the row: take the next one. If no
    row is free, say so and stop.
-3. Read one finished article as the model: lib/content/term-articles/ellipse.ts (or
-   epicycle.ts for an instrument or a history-heavy term). Read the term's entry in
+3. Read one finished article as the model: lib/content/term-articles/astrolabe.ts. Read the term's entry in
    lib/content/glossary.ts and its related topic page (content.en.mdx). Do not copy the topic
    page's text, and keep the two search titles different.
 4. Web article. Write lib/content/term-articles/<slug>.ts and register it in index.ts:
@@ -30,8 +29,8 @@ Bring the next dictionary term up to the article standard on the web and in the 
    figure gets a guide in lib/content/figure-guides.ts, a line in visualization-scenes.ts if
    another term's visualization uses it, and strings in messages/en/scenes.json and
    messages/he/scenes.json. Write all Hebrew by hand.
-6. Pictures: use a `picture` block only for a file that exists. For a photo the article
-   should have, add a line to "Pictures wanted" in the status doc and leave the block out.
+6. Pictures: use a `picture` block only for a file that exists. You may download a freely
+   licensed photo by the rules under "Pictures wanted" in the status doc, and record it there.
    Every picture must decode on iOS: no SVG without a PNG beside it.
 7. iOS. For each figure the article uses that has no Swift port, port it to the Circular
    Motion standard: docs/ios/16-figure-standard-plan.md sections 4 and 5, with
@@ -63,6 +62,8 @@ production database. Shared files (index.ts, glossary.ts, figure-guides.ts,
 visualization-scenes.ts, messages/*/scenes.json, the SceneRegistry files, the status doc) get
 small exact-match additions only. Never rewrite or reorder them, and never revert a change you
 did not make: other sessions edit this folder at the same time.
+When a session runs several agents, a web agent does steps 1–6 and its part of 8–10, and one iOS
+agent at a time does step 7: two Swift writers break each other's build.
 If a rule is unclear or two rules disagree, finish what does not depend on it, then ask the
 owner, and fix the rule in these documents before the next run.
 ```

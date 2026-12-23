@@ -1,5 +1,7 @@
 import { absoluteZero } from "./absolute-zero";
+import { acceleration } from "./acceleration";
 import { astrolabe } from "./astrolabe";
+import { atmosphericPressure } from "./atmospheric-pressure";
 import { buoyancy } from "./buoyancy";
 import { centripetalForce } from "./centripetal-force";
 import { comptonShift } from "./compton-shift";
@@ -64,6 +66,7 @@ import { correspondencePrinciple } from "./correspondence-principle";
 import type { TermArticle } from "./types";
 
 const ARTICLES: Readonly<Record<string, TermArticle>> = {
+  "atmospheric-pressure": atmosphericPressure,
   "correspondence-principle": correspondencePrinciple,
   "balmer-series": balmerSeries,
   "spectral-line": spectralLine,
@@ -83,6 +86,7 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "excited-state": excitedState,
   "energy-level": energyLevel,
   "absolute-zero": absoluteZero,
+  acceleration,
   astrolabe,
   buoyancy,
   "centripetal-force": centripetalForce,
