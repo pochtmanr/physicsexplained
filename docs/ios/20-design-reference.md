@@ -120,6 +120,7 @@ or a `HomeActionLabel`.
 | ResumeCard | `App/Home/ResumeCard.swift` | branch thumbnail, breadcrumb, title, progress, segmented rings | `tree, reading, zoom, openTopic` | Search landing. |
 | RelatedCard | `App/Reader/RelatedCard.swift` | "Related" header, rows with 26 pt picture tile, label, kind, chevron; with 5 or more links, 3 rows (one of each kind first) then "Show N more" | `links, imageFor, onSelect` | Topic and entry foot, every width. |
 | PhysicistFigureCard | `App/Reader/PhysicistSections.swift` | image, title, caption, credit, cyan "In the dictionary" line | exhibit | Physicist page. |
+| TermHeaderCard | `App/Reader/TermSections.swift` | category `PXChip`, name `h2`, one-line definition `bodySmall` | `title, category, definition, isLoading` | Head of a term page (2026-12-23). |
 | TermPictureCard | `App/Reader/EntryScreen.swift` | picture aspect-fit on a well, title, text, cyan "works" line | picture | Term page. |
 
 **Home layout** (`HomeLayout`): from 700 pt of content, tiles on four columns that always fill the row
@@ -245,7 +246,7 @@ picture chip) predate PXChip; fold them in when you touch those screens.
 ### Term: astrolabe (`App/Reader/EntryScreen.swift` → `TermArticleView`)
 `physicsexplained://browse/term/astrolabe`
 
-Eyebrow (`meta.eyebrow` or category) · name `h2` · subtitle. A hero picture only when the article
+`TermHeaderCard`: category chip, name `h2` and definition on one grey card. A hero picture only when the article
 places none of its own. Then numbered sections (`PXSectionHeading`, 48 pt apart):
 
 | § | Section | Drawn by |
