@@ -271,6 +271,7 @@ the data exists only in the web repo. **Native** = pure app work.
 | Spacecraft globe playground | Yes | Ported (`feat/spacecraft-playground`), native upgrades (doc 19) | Native Metal + SwiftUI; real Earth and sky layers; no URL sharing or Ask link | L |
 | Black hole playground | In progress | No | Wait for web to finish | — |
 | Quantum Light Lab playground | Yes | Ported (`PXScenes/Playground/QuantumLightLab/`, `play/quantum-light-lab`) | Black body, Photocell, Spectra on Canvas; NIST lines verbatim; maths from `PXMath/Quantum`. Laid out as a figure full view on the kit (tray of stage, numbers and controls cards; guide cards): one scroll on a phone, drawing beside a side column on a phone on its side, guide column on iPad. Presets, metals and lamps are menus. Read more opens the quantum topics. No URL sharing or Ask link | M |
+| Matter Wave Lab playground | Yes | Ported (`PXScenes/Playground/MatterWaveLab/`, `play/matter-wave-lab`) | Slits and foil; the web's seeds and maths, so hits land in the same places. Same layout as the Quantum Light Lab. No URL sharing. Card picture is a stand-in | M |
 | Dictionary articles | 36 full articles | Full articles from `term_articles` (2026-12-18) | Published by `pnpm content:publish-term-articles`; rerun after an article changes. Per-term web and iOS status (figures, pictures): `../dictionary-status.md` | Done |
 | Physicist exhibits and portraits | Yes | Text entries | **Needs API** for exhibits; portraits are images | M |
 | Equations pages | Yes | No | **Needs API** | M |

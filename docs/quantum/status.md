@@ -56,10 +56,10 @@ balmer-series · correspondence-principle — all ✅, published EN + HE
 
 | FIG | Topic | Maths+tests | Figures (3) | Guides | EN essay | Problems (5) | Review | HE essay | HE strings | iOS ports | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 06 | de-broglie-matter-waves | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 ported, not committed | live |
-| 07 | electron-diffraction | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 ported, not committed | live |
-| 08 | the-double-slit-one-at-a-time | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 ported, not committed | live |
-| 09 | wave-packets-and-group-velocity | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 ported, not committed | live |
+| 06 | de-broglie-matter-waves | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 committed, phone check pending | live |
+| 07 | electron-diffraction | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 committed, phone check pending | live |
+| 08 | the-double-slit-one-at-a-time | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 committed, phone check pending | live |
+| 09 | wave-packets-and-group-velocity | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 committed, phone check pending | live |
 
 | Topic | Scene components |
 |---|---|
@@ -78,7 +78,7 @@ wave-packet · group-velocity · phase-velocity (the last three were stubs; thei
 Scientists (EN + HE): louis-de-broglie · paul-langevin · clinton-davisson · lester-germer ·
 george-paget-thomson · william-henry-bragg · william-lawrence-bragg · claus-jonsson · akira-tonomura.
 
-Playground: Matter Wave Lab, `/play/matter-wave-lab`, `components/playgrounds/matter-wave-lab/`; iOS port in progress.
+Playground: Matter Wave Lab, `/play/matter-wave-lab`, `components/playgrounds/matter-wave-lab/`; iOS: `PXScenes/Playground/MatterWaveLab/`, phone check pending; its card picture is a stand-in.
 
 Text for terms and scientists: `content/seeds/quantum-module-2.*.json`. Publish them with
 `pnpm content:publish-seeds --only quantum-module-2`, never without `--only`: the older seeds would overwrite newer live text.
@@ -100,6 +100,8 @@ Then rebuild and swap on `core-apps` (`docs/deploy.md`).
 
 - 2026-12-19 · `aa53ad0`: Module 1 live on the web (topics, problems, guides, seeds, EN term articles published).
 - 2026-12-19 · `6422ab3`: Hebrew for all 27 term articles and the Quantum Light Lab; term articles published EN + HE.
+
+- 2026-12-23 · `909986fe`: Module 2 live on the web (topics, lab, 20 terms, 9 scientists, EN + HE); iOS port in `ios` d82385b.
 
 ## Still open
 
