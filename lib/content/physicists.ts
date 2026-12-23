@@ -1941,6 +1941,176 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
     ],
   },
+  {
+    slug: "claude-cohen-tannoudji",
+    born: "1933",
+    died: "—",
+    nationality: "French",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "ernst-ising",
+    born: "1900",
+    died: "1998",
+    nationality: "German-American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "jacob-perkins",
+    born: "1766",
+    died: "1849",
+    nationality: "Anglo-American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+    ],
+  },
+  {
+    slug: "james-dewar",
+    born: "1842",
+    died: "1923",
+    nationality: "Scottish",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "johannes-van-der-waals",
+    born: "1837",
+    died: "1923",
+    nationality: "Dutch",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+    ],
+  },
+  {
+    slug: "kenneth-wilson",
+    born: "1936",
+    died: "2013",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "lars-onsager",
+    born: "1903",
+    died: "1976",
+    nationality: "Norwegian-American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+    ],
+  },
+  {
+    slug: "lev-landau",
+    born: "1908",
+    died: "1968",
+    nationality: "Soviet",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "linus-pauling",
+    born: "1901",
+    died: "1994",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+    ],
+  },
+  {
+    slug: "mario-molina",
+    born: "1943",
+    died: "2020",
+    nationality: "Mexican",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+    ],
+  },
+  {
+    slug: "sherwood-rowland",
+    born: "1927",
+    died: "2012",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+    ],
+  },
+  {
+    slug: "steven-chu",
+    born: "1948",
+    died: "—",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "thomas-andrews",
+    born: "1813",
+    died: "1885",
+    nationality: "Irish",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
+    ],
+  },
+  {
+    slug: "thomas-midgley",
+    born: "1889",
+    died: "1944",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+    ],
+  },
+  {
+    slug: "walther-nernst",
+    born: "1864",
+    died: "1941",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "wilhelm-lenz",
+    born: "1888",
+    died: "1957",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "william-giauque",
+    born: "1895",
+    died: "1982",
+    nationality: "Canadian-American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+    ],
+  },
+  {
+    slug: "william-phillips",
+    born: "1948",
+    died: "—",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
 ];
 
 export function getPhysicist(slug: string): Physicist | undefined {

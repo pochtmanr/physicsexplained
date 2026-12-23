@@ -6,9 +6,10 @@ this table is [`physicists-prompt.md`](physicists-prompt.md).
 
 Filled 2026-12-20 from the code and the live database (read with the anon key). Rows are in
 work order: the 12 exhibit models first, then by related topics plus dictionary terms, most
-first, so the best-known pages are done first. 180 rows have a web page; the last 18 are
-database rows with no entry in `lib/content/physicists.ts` (their address is a 404), marked
-skipped until someone adds them to the registry.
+first, so the best-known pages are done first. All 198 rows
+have a web page. The last 18 were missing from `lib/content/physicists.ts` until 2026-12-23:
+their pages opened, but `GET /api/physicists/<slug>` answered 404 (it still does until that
+change is deployed), so the app showed only their stored text.
 
 ## How to read it
 
@@ -220,21 +221,21 @@ Edit only your own row.
 | `robert-mills` | Robert Mills | none | no | no | no | todo | bio 3 para, 3 works, no he row |
 | `wilhelm-ostwald` | Wilhelm Ostwald | none | no | no | no | todo | bio 4 para, 3 works, no he row; seed: thermo-module-4 |
 | `yakir-aharonov` | Yakir Aharonov | yes | no | no | no | todo | bio 3 para, 3 works, no he row |
-| `claude-cohen-tannoudji` | Claude Cohen-Tannoudji | yes | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 3 works, no he row |
-| `ernst-ising` | Ernst Ising | none | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 1 works, no he row |
-| `jacob-perkins` | Jacob Perkins | none | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 2 works, no he row |
-| `james-dewar` | James Dewar | none | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 2 works, no he row |
-| `johannes-van-der-waals` | Johannes Diderik van der Waals | none | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 2 works, no he row |
-| `kenneth-wilson` | Kenneth Wilson | none | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 3 works, no he row |
-| `lars-onsager` | Lars Onsager | low-res | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 2 works, no he row |
-| `lev-landau` | Lev Landau | yes | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 3 works, no he row |
-| `linus-pauling` | Linus Pauling | yes | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 4 works, no he row |
-| `mario-molina` | Mario Molina | yes | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 2 works, no he row |
-| `sherwood-rowland` | F. Sherwood Rowland | low-res | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 2 works, no he row |
-| `steven-chu` | Steven Chu | none | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 3 works, no he row |
-| `thomas-andrews` | Thomas Andrews | none | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 2 works, no he row |
-| `thomas-midgley` | Thomas Midgley Jr. | yes | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 2 works, no he row |
-| `walther-nernst` | Walther Nernst | yes | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 3 works, no he row |
-| `wilhelm-lenz` | Wilhelm Lenz | none | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 2 works, no he row |
-| `william-giauque` | William Giauque | none | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 3 works, no he row |
-| `william-phillips` | William Phillips | low-res | no | no | no | skipped: not in lib/content/physicists.ts, so no web page | bio 4 para, 3 works, no he row |
+| `claude-cohen-tannoudji` | Claude Cohen-Tannoudji | yes | no | no | no | todo | bio 4 para, 3 works, no he row |
+| `ernst-ising` | Ernst Ising | none | no | no | no | todo | bio 4 para, 1 works, no he row |
+| `jacob-perkins` | Jacob Perkins | none | no | no | no | todo | bio 4 para, 2 works, no he row |
+| `james-dewar` | James Dewar | none | no | no | no | todo | bio 4 para, 2 works, no he row |
+| `johannes-van-der-waals` | Johannes Diderik van der Waals | none | no | no | no | todo | bio 4 para, 2 works, no he row |
+| `kenneth-wilson` | Kenneth Wilson | none | no | no | no | todo | bio 4 para, 3 works, no he row |
+| `lars-onsager` | Lars Onsager | low-res | no | no | no | todo | bio 4 para, 2 works, no he row |
+| `lev-landau` | Lev Landau | yes | no | no | no | todo | bio 4 para, 3 works, no he row |
+| `linus-pauling` | Linus Pauling | yes | no | no | no | todo | bio 4 para, 4 works, no he row |
+| `mario-molina` | Mario Molina | yes | no | no | no | todo | bio 4 para, 2 works, no he row |
+| `sherwood-rowland` | F. Sherwood Rowland | low-res | no | no | no | todo | bio 4 para, 2 works, no he row |
+| `steven-chu` | Steven Chu | none | no | no | no | todo | bio 4 para, 3 works, no he row |
+| `thomas-andrews` | Thomas Andrews | none | no | no | no | todo | bio 4 para, 2 works, no he row |
+| `thomas-midgley` | Thomas Midgley Jr. | yes | no | no | no | todo | bio 4 para, 2 works, no he row |
+| `walther-nernst` | Walther Nernst | yes | no | no | no | todo | bio 4 para, 3 works, no he row |
+| `wilhelm-lenz` | Wilhelm Lenz | none | no | no | no | todo | bio 4 para, 2 works, no he row |
+| `william-giauque` | William Giauque | none | no | no | no | todo | bio 4 para, 3 works, no he row |
+| `william-phillips` | William Phillips | low-res | no | no | no | todo | bio 4 para, 3 works, no he row |

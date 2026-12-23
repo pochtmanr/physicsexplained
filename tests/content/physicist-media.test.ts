@@ -16,19 +16,6 @@ const PUBLIC = path.resolve(__dirname, "../../public");
 const LICENSE =
   /^(Public domain|Copyrighted free use|No known copyright restrictions|CC0|CC BY(-SA)? \d\.\d( [a-z]{2})?)$/;
 
-/** Physicists whose page comes only from content_entries, with no row in PHYSICISTS. */
-const DATABASE_ONLY = new Set([
-  "claude-cohen-tannoudji",
-  "lars-onsager",
-  "lev-landau",
-  "linus-pauling",
-  "mario-molina",
-  "sherwood-rowland",
-  "thomas-midgley",
-  "walther-nernst",
-  "william-phillips",
-]);
-
 /** Width and height from a WebP file's header. */
 function webpSize(file: string): { width: number; height: number } {
   const b = readFileSync(file);
@@ -76,7 +63,7 @@ function checkImage(image: {
 describe("physicist portraits", () => {
   it("belong to known physicists and match their files", () => {
     for (const slug of PORTRAIT_SLUGS) {
-      if (!DATABASE_ONLY.has(slug)) expect(getPhysicist(slug), slug).toBeDefined();
+      expect(getPhysicist(slug), slug).toBeDefined();
       const portrait = getPortrait(slug)!;
       if (portrait.source) checkImage({ ...portrait, source: portrait.source });
       for (const focus of [portrait.focusX, portrait.focusY]) {
