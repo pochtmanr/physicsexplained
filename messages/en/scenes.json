@@ -919,6 +919,57 @@
       "limits": "A mass of 1 kg with a period of 2 s and no friction. Bends of three and more, not shown, raise the action even more, so the real path is never the one with the greatest action."
     }
   },
+  "chandlerWobble": {
+    "aria": "The path of the Earth's pole seen from above, circling its average position a few metres away, beside a graph of the latitude of an observatory over 6.4 years",
+    "observatory": "towards the observatory",
+    "axisLatitude": "change in latitude",
+    "axisYears": "years",
+    "metres": "{n} m",
+    "days": "{n} days",
+    "rate": "90 days a second",
+    "time": "Time",
+    "distance": "Distance from the average pole",
+    "latitude": "Change in latitude",
+    "modes": {
+      "real": "Real Earth, 433 days",
+      "rigid": "Rigid Earth, 305 days",
+      "yearly": "With the yearly wobble"
+    },
+    "guide": {
+      "items": {
+        "time": {
+          "label": "Time",
+          "text": "Days since the pole was nearest the observatory."
+        },
+        "distance": {
+          "label": "Distance from the average pole",
+          "text": "The dot on the map is the point where the axis of rotation meets the ground. The cross is its average position."
+        },
+        "latitude": {
+          "label": "Change in latitude",
+          "text": "When the pole comes closer to the observatory, its latitude goes up. A tenth of a second of arc is about 3 metres on the ground."
+        },
+        "scrub": {
+          "label": "The pole's path",
+          "text": "The map is seen from above the North Pole. The pole circles anticlockwise, the way the Earth turns. Drag the bar to move along the path."
+        },
+        "mode": {
+          "label": "Which Earth",
+          "text": "Euler's rigid Earth, the real one that gives a little, or the real one with the yearly wobble added. Air and water that shift with the seasons cause the yearly wobble."
+        }
+      },
+      "formulas": {
+        "euler": "Euler's period. C and A are the moments of inertia about the poles and about the equator.",
+        "beat": "The yearly wobble gains one full turn on the Chandler wobble in about 2330 days, or 6.4 years."
+      },
+      "try": {
+        "1": "Play the real Earth and count the peaks of the curve after the start. There are five in 6.4 years, one every 433 days.",
+        "2": "Switch to the rigid Earth. The peaks come every 305 days, which is what astronomers looked for and never found.",
+        "3": "Add the yearly wobble and drag to about 3.2 years. The two almost cancel and the pole stays close to the cross. By 6.4 years the circle is wide again."
+      },
+      "limits": "The circles have a constant, typical size. The real wobble grows and shrinks over the years, and from 2015 to about 2020 it almost disappeared. The slow drift of the average pole is left out."
+    }
+  },
   "poleStarCircle": {
     "aria": "A map of the northern stars with a circle traced by the celestial pole between 11,000 BC and AD 15,000. It passes Thuban, Polaris, Errai, Alderamin and Vega.",
     "centre": "ecliptic pole",

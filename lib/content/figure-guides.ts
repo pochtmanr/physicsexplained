@@ -817,6 +817,25 @@ const FIGURE_GUIDES: Readonly<Record<string, FigureGuide>> = {
     equations: [],
     problems: [],
   },
+  ChandlerWobbleScene: {
+    namespace: "chandlerWobble",
+    prose: { before: 2, after: 0 },
+    readouts: [
+      { key: "time" },
+      { key: "distance", color: "var(--color-cyan)" },
+      { key: "latitude", color: "var(--color-amber)" },
+    ],
+    controls: [{ key: "scrub" }, { key: "mode" }],
+    formulas: [
+      { key: "euler", tex: "T_\\text{Euler} = \\dfrac{2\\pi}{\\omega}\\,\\dfrac{A}{C - A} \\approx 305\\ \\text{d}" },
+      { key: "beat", tex: "\\dfrac{1}{365} - \\dfrac{1}{433} \\approx \\dfrac{1}{2330}" },
+    ],
+    trySteps: 3,
+    terms: ["chandler-wobble", "principal-axes"],
+    physicists: ["seth-carlo-chandler", "leonhard-euler"],
+    equations: [],
+    problems: [],
+  },
   PoleStarDistanceScene: {
     namespace: "poleStarDistance",
     prose: { before: 1, after: 1 },

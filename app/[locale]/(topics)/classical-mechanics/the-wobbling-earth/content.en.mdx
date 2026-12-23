@@ -4,6 +4,7 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { ChandlerWobbleScene } from "@/components/physics/chandler-wobble-scene";
+import { PoleStarCircleScene } from "@/components/physics/pole-star-circle-scene";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 
 <TopicPageLayout aside={[
@@ -53,11 +54,11 @@ The cone has real, visible consequences. The "north star" — the star the rotat
 
 This is slow-music astronomy. One full revolution of the cone takes 25,800 years — longer than recorded human history. An eye watching the sky all its life sees nothing. A civilisation watching for a thousand years sees the equinox drift through half a zodiac sign. A planet watching for thirteen thousand years sees the entire sky flip upside down relative to its rotation axis.
 
-<SceneCard caption="FIG.12a — the rotation axis precesses around the ecliptic pole" className="w-full">
-  <ChandlerWobbleScene />
+<SceneCard caption="FIG.12a — The pole's path among the stars. One turn takes about 25,800 years. Go to each star and see how close the pole comes to it." className="w-full">
+  <PoleStarCircleScene />
 </SceneCard>
 
-Two motions live in this scene. Switch between them. **Axial precession** is the slow cone: the rotation axis keeps its 23.4° tilt but sweeps around the ecliptic pole with a 25,800-year period. **Chandler wobble** is something quite different, and we will get to it in section 5.
+The map shows the cone as it looks on the sky. The circle is the path of the celestial pole, the point the axis aims at, and in its centre is the pole of the ecliptic. The distance between the two is the tilt of the axis, 23.4°, so the tilt sets the size of the circle. There is also a second motion, the **Chandler wobble**, which is far smaller and much faster. We get to it in section 5.
 
 </Section>
 
@@ -110,6 +111,10 @@ where C is the polar moment of inertia and A the equatorial one. Astronomers loo
 In 1891, a Boston insurance actuary and amateur astronomer named <PhysicistLink slug="seth-carlo-chandler">Seth Carlo Chandler</PhysicistLink> re-analysed decades of nineteenth-century latitude observations. He spotted a clear periodic signal — but at **433 days**, not 305. Simon Newcomb explained the discrepancy within the year: the Earth isn't rigid. Its equatorial bulge flexes slightly under the rotational stresses of the wobble, and that elastic give lengthens the period from 305 to about 430 days. The detailed period depends on the Earth's interior rheology, so Chandler wobble measurements are now a standard probe of the deep-Earth elastic response.
 
 The amplitude is small — the instantaneous rotation pole traces a circle about **6 metres across** at the Earth's surface. The International Earth Rotation Service tracks it to sub-millimetre precision today; it is baked into every GPS-quality Earth model.
+
+<SceneCard caption="FIG.12b — The Chandler wobble, seen from above the pole. The pole circles a few metres from its average position, and an observatory's latitude rises and falls with it." className="w-full">
+  <ChandlerWobbleScene />
+</SceneCard>
 
 One open puzzle remains. The wobble should damp out in ~70 years as internal friction dissipates its energy. It hasn't. Something keeps re-exciting it. The current leading hypothesis is random forcing by ocean-bottom pressure and atmospheric mass variations, but the accounting is still debated in 2020s geophysics papers. The Chandler wobble is a small motion whose *maintenance* is not yet fully explained.
 

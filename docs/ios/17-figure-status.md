@@ -171,6 +171,15 @@ FIG.16 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
 | 16b | `BoltzmannFactorScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 5 formatted numbers |
 | 16c | `SternExperimentScene` | current | todo | no | simulation | no | web | to check | no | group A+E; raw `Slider`; 1 formatted numbers |
 
+### classical-mechanics/the-wobbling-earth
+
+FIG.12 in `branches.ts`, module `rotation-rigid-bodies`. Hebrew article: yes. iOS has both of the page's figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 12a | `PoleStarCircleScene` | current | done | yes | duration 26 s, scrub, note | yes | web | `PoleStarsGoldenTests` (golden) | no | also in the dictionary article axial-precession |
+| 12b | `ChandlerWobbleScene` | current | done | yes | duration 26 s, scrub, note | yes | web | `PolarMotionGoldenTests` (golden) | no | map above the graph below 520 pt wide, as on the web; the three Earths are a menu; pointer measurement left out |
+
 ## Part 2. Web scene is outdated: web first, then port
 
 

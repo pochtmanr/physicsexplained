@@ -102,7 +102,8 @@ describe("FigureGuide", () => {
         view.unmount();
       }
     }
-  });
+    // Every guide on the site, twice: close to the default 5 s on a busy machine.
+  }, 30_000);
 
   it("shows the article's words first, without hover previews", async () => {
     const ui = await FigureGuide({
