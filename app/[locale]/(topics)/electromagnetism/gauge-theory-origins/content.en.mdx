@@ -40,7 +40,7 @@ But here is the thing that took sixty years to accept: that "redundancy" is not 
 
 The word "gauge" comes from `<PhysicistLink slug="hermann-weyl" />`. In 1918 Weyl tried to unify gravity and electromagnetism by letting the *length* of vectors rescale from point to point — a local change of "gauge", as in the gauge of a railway track. The geometry was beautiful, but Einstein shot it down within months: an atom's spectral lines depend on its history if lengths can rescale, and they observably do not. Length-rescaling does not work.
 
-Weyl came back to it in 1929, with quantum mechanics now in hand. Replace length-rescaling by *phase-rescaling*. The wave function ψ of a charged particle is complex; multiply it by e^{iθ} and you change nothing measurable, since |ψ|² is unchanged. If we promote θ from a constant to a function θ(x) of spacetime — a local phase — and *demand* that the theory still be invariant, the bare derivative ∂_μψ stops being covariant. To restore invariance we must replace ∂_μ by something that absorbs the phase shift. That something is the four-potential A_μ. Weyl found that the same object Maxwell had been carrying since 1865 is exactly the connection a locally phase-rotated wave function needs. The 1918 word survived the 1929 re-attachment, and "gauge" now refers to phase, not length.
+Weyl came back to it in 1929, with quantum mechanics now in hand. Replace length-rescaling by *phase-rescaling*. The wave function ψ of a charged particle is complex; multiply it by $e^{i\theta}$ and you change nothing measurable, since |ψ|² is unchanged. If we promote θ from a constant to a function θ(x) of spacetime — a local phase — and *demand* that the theory still be invariant, the bare derivative ∂_μψ stops being covariant. To restore invariance we must replace ∂_μ by something that absorbs the phase shift. That something is the four-potential A_μ. Weyl found that the same object Maxwell had been carrying since 1865 is exactly the connection a locally phase-rotated wave function needs. The 1918 word survived the 1929 re-attachment, and "gauge" now refers to phase, not length.
 
 <SceneCard caption="FIG.63a — Local U(1) phase rotation. ψ rotates in the complex plane (cyan disk). Toggle GLOBAL (one rotation everywhere) versus LOCAL (a position-dependent θ(x), amber wedges). Without a gauge field A_μ to absorb the local θ-gradient, the kinetic term in the Lagrangian is no longer invariant.">
   <U1PhaseRotationScene />
@@ -50,13 +50,13 @@ Weyl came back to it in 1929, with quantum mechanics now in hand. Replace length
 
 <Section index={3} title="Local symmetry forces a connection">
 
-Make this precise. The free Schrödinger or Dirac Lagrangian contains a term like (∂_μψ)*(∂^μψ). Under a global phase rotation ψ → e^{iqθ}ψ with constant θ, the derivative passes through cleanly and the Lagrangian is invariant — that is just U(1) symmetry. Now demand local invariance: θ = θ(x). The derivative produces an extra piece, ∂_μ(e^{iqθ}ψ) = e^{iqθ}(∂_μ + iq∂_μθ)ψ. The extra iq∂_μθ ruins invariance.
+Make this precise. The free Schrödinger or Dirac Lagrangian contains a term like (∂_μψ)*(∂^μψ). Under a global phase rotation $\psi \to e^{iq\theta}\psi$ with constant θ, the derivative passes through cleanly and the Lagrangian is invariant — that is just U(1) symmetry. Now demand local invariance: θ = θ(x). The derivative produces an extra piece, $\partial_\mu(e^{iq\theta}\psi) = e^{iq\theta}(\partial_\mu + iq\,\partial_\mu\theta)\psi$. The extra iq∂_μθ ruins invariance.
 
 The fix: introduce a four-potential A_μ that transforms as A_μ → A_μ − ∂_μθ/q, and replace ∂_μ everywhere with the **covariant derivative** D_μ:
 
 <EquationBlock id="EQ.01">$$ D_{\mu} \;\equiv\; \partial_{\mu} + i\,q\,A_{\mu}. $$</EquationBlock>
 
-By construction D_μψ transforms exactly like ψ — D_μψ → e^{iqθ}D_μψ — so (D_μψ)*(D^μψ) is locally invariant. The price of demanding local U(1) symmetry is that the gauge field A_μ must exist and must couple to ψ with strength q. This is "minimal coupling", and it is not a derivation of electromagnetism so much as a statement that **electromagnetism is the unique field that local U(1) invariance of charged matter requires**. The transformation law of A is precisely Maxwell's gauge freedom from §07.3, now re-derived from a symmetry principle.
+By construction D_μψ transforms exactly like ψ — $D_\mu\psi \to e^{iq\theta} D_\mu\psi$ — so (D_μψ)*(D^μψ) is locally invariant. The price of demanding local U(1) symmetry is that the gauge field A_μ must exist and must couple to ψ with strength q. This is "minimal coupling", and it is not a derivation of electromagnetism so much as a statement that **electromagnetism is the unique field that local U(1) invariance of charged matter requires**. The transformation law of A is precisely Maxwell's gauge freedom from §07.3, now re-derived from a symmetry principle.
 
 </Section>
 
@@ -76,11 +76,11 @@ When the symmetry is *gauged* — promoted to a local invariance — the conserv
 
 In 1954 `<PhysicistLink slug="chen-ning-yang" />` and `<PhysicistLink slug="robert-mills" />` asked the obvious question. U(1) is the simplest continuous group, a circle. What if you replace it by a non-Abelian group like SU(2) or SU(3) — groups whose generators do not commute? Repeat the construction: demand local invariance under ψ → U(x)ψ where U is now an N×N matrix. The covariant derivative becomes D_μ = ∂_μ + igA_μ, but A_μ is now a matrix-valued field, an element of the Lie algebra with components A^a_μ along the generators T^a.
 
-The field strength gains a new term. For U(1), F_{μν} = ∂_μA_ν − ∂_νA_μ and that is the whole story. For SU(N), the non-commutativity of the generators forces an extra piece:
+The field strength gains a new term. For U(1), $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ and that is the whole story. For SU(N), the non-commutativity of the generators forces an extra piece:
 
 <EquationBlock id="EQ.02">$$ F^{a}_{\mu\nu} \;=\; \partial_{\mu} A^{a}_{\nu} - \partial_{\nu} A^{a}_{\mu} + g\,f^{abc}\,A^{b}_{\mu}\,A^{c}_{\nu}. $$</EquationBlock>
 
-The structure constants f^{abc} encode the commutator [T^a, T^b] = if^{abc}T^c of the Lie algebra. The g·f·A·A term is the algebraic shadow of [A_μ, A_ν] not vanishing. It means the gauge field couples to itself — gluons radiate gluons in a way photons never radiate photons. This single change generates asymptotic freedom, color confinement, and the entire structure of `<Term slug="yang-mills-equations" />` quantum chromodynamics. Forward to `<Term slug="non-abelian-gauge" />` for the full machinery; here we just gesture at the commutator.
+The structure constants $f^{abc}$ encode the commutator $[T^a, T^b] = i f^{abc} T^c$ of the Lie algebra. The g·f·A·A term is the algebraic shadow of [A_μ, A_ν] not vanishing. It means the gauge field couples to itself — gluons radiate gluons in a way photons never radiate photons. This single change generates asymptotic freedom, color confinement, and the entire structure of `<Term slug="yang-mills-equations" />` quantum chromodynamics. Forward to `<Term slug="non-abelian-gauge" />` for the full machinery; here we just gesture at the commutator.
 
 <SceneCard caption="FIG.63c — Non-Abelian gesture. Two generators T^a and T^b (drawn as 4×4 matrix tiles) with their commutator [A_μ, A_ν] = A_μA_ν − A_νA_μ. For U(1) the commutator is zero; for SU(N) it is not, and that non-zero piece is what makes gauge bosons self-couple.">
   <NonAbelianGestureScene />

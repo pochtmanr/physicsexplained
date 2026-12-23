@@ -43,6 +43,14 @@ Finished examples: `/electromagnetism/coulombs-law` (topic page),
    around them: give each formula its own `<EquationBlock>` and put the words
    in the paragraph before or after it. `quantum/black-body-radiation`
    (EQ.01–EQ.06, 2026-12-20) is the example.
+   **Markdown the site can store:** paragraphs, bold, italics, code, links,
+   inline and display maths, lists, tables written as `<table>`, and block
+   quotes (shown as plain paragraphs). A list item is one paragraph: no nested
+   lists, no display maths inside, and numbered lists start at 1. Words under
+   an `<EquationBlock>` go inside it, not in a `caption`. Symbols in braces such
+   as `F^{μν}` must be maths, `$F^{\mu\nu}$`. Anything else makes
+   `scripts/content/parse-mdx.ts` stop with the line number, so nothing is
+   dropped silently.
 8. **Best effort.** Do every item you can. If one is impossible or not worth
    it (no good figure, no source to check a fact against, a playground that
    has nothing to add), skip it, note it, and carry on. List what was skipped

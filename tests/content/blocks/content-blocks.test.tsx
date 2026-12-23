@@ -239,6 +239,8 @@ describe("<ContentBlocks>", () => {
     ];
     const { container } = render(<ContentBlocks blocks={blocks} />);
     expect(container.querySelector("ol")?.children.length).toBe(2);
+    // Tailwind's reset hides the numbers unless the list asks for them.
+    expect(container.querySelector("ol")).toHaveClass("list-decimal");
   });
 
   it("renders a table with header + rows", () => {

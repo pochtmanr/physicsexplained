@@ -5,7 +5,7 @@ The site runs on the Azure VM `core-apps` (resource group `doppler-core`): `next
 ## When a deploy is needed
 
 - Any code change.
-- **Any content publish.** Pages are prerendered from the database, so `pnpm content:publish` changes nothing on the live site until it is rebuilt.
+- **Not a topic publish.** Topic pages read the database on every request, so `pnpm content:publish` shows on the live site at once (checked 2026-12-23, English and Hebrew). Dictionary and physicist pages were not checked.
 - Any change to a `NEXT_PUBLIC_*` value: those are read at build time.
 
 ## Steps

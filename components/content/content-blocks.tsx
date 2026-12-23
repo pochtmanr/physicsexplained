@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import katex from "katex";
 import type { Block } from "@/lib/content/blocks";
 import { setFormulasApart } from "@/lib/content/display-equations";
@@ -122,7 +123,13 @@ function BlockNode({
     case "list": {
       const Tag = block.ordered ? "ol" : "ul";
       return (
-        <Tag>
+        // Tailwind's reset removes the markers and the indent.
+        <Tag
+          className={clsx(
+            "my-4 space-y-2 ps-6 marker:text-[var(--color-fg-3)]",
+            block.ordered ? "list-decimal" : "list-disc",
+          )}
+        >
           {block.items.map((item, i) => (
             <li key={i}><ContentInline inlines={item} /></li>
           ))}

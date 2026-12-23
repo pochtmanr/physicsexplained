@@ -66,7 +66,9 @@ Reduce H back toward zero. Domains don't unflip just because you stopped pushing
 
 To bring B back to zero you have to reverse the applied field. A specific magnitude of reversed H, the **coercive field** H_c, is where enough domains flip back that the contributions cancel. Keep going and the piece saturates at *−M_sat.* Cycle once more and you retrace the same loop forever.
 
-<EquationBlock latex="\oint B\,dH = W_\mathrm{loss}\ \text{(per unit volume, per cycle)}" caption="EQ.01 — the area inside the hysteresis loop is the heat dissipated by domain-wall friction, per unit volume per cycle." />
+<EquationBlock id="EQ.01" latex="\oint B\,dH = W_\mathrm{loss}\ \text{(per unit volume, per cycle)}">
+  The area inside the hysteresis loop is the heat dissipated by domain-wall friction, per unit volume per cycle.
+</EquationBlock>
 
 The symbol ∮ is a closed-loop integral — adding up B·dH as H makes one full round trip. Geometrically it is the *area enclosed by the loop.* In a soft iron transformer core that area becomes heat with every cycle of the AC — the hum and warmth of a plugged-in transformer.
 
@@ -88,15 +90,15 @@ Heat iron past 1043 kelvin — red-orange hot — and the ferromagnetism evapora
 
 Below T_c, exchange coupling wins against thermal agitation and domains exist. The spontaneous magnetisation of a single domain is the **order parameter** of the transition — zero in the disordered phase, non-zero in the ordered phase. Mean-field theory gives
 
-<EquationBlock latex="M(T) \approx M_\mathrm{sat}\sqrt{1 - T/T_c}" caption="EQ.02 — mean-field order parameter, exponent β = 1/2." />
+<EquationBlock id="EQ.02" latex="M(T) \approx M_\mathrm{sat}\sqrt{1 - T/T_c}" />
 
-the square-root shape visible on the magenta curve. Real iron deviates slightly (measured β ≈ 0.36), but √ is the clean textbook shape and carries the intuition.
+This is the mean-field order parameter, with exponent β = 1/2: the square-root shape visible on the magenta curve. Real iron deviates slightly (measured β ≈ 0.36), but √ is the clean textbook shape and carries the intuition.
 
 Above T_c the domains dissolve. Iron becomes an ordinary paramagnet — but with a susceptibility that *diverges* as T drops toward T_c from above,
 
-<EquationBlock latex="\chi(T) = \dfrac{C}{T - T_c}" caption="EQ.03 — Curie-Weiss law, paramagnetic-side susceptibility just above the transition." />
+<EquationBlock id="EQ.03" latex="\chi(T) = \dfrac{C}{T - T_c}" />
 
-the divergence being the fingerprint of the order about to form. The Curie law's plain 1/T picks up the −T_c correction because atoms near the transition already feel their neighbours' influence, even though cooperation hasn't frozen in yet. The cyan dotted tail is this divergence.
+This is the Curie-Weiss law, the susceptibility on the paramagnetic side just above the transition, the divergence being the fingerprint of the order about to form. The Curie law's plain 1/T picks up the −T_c correction because atoms near the transition already feel their neighbours' influence, even though cooperation hasn't frozen in yet. The cyan dotted tail is this divergence.
 
 You can watch the transition by eye: hang an iron paperclip from a thread, hold a magnet near it so the clip swings to attach, then heat the clip with a blowtorch. As it passes red heat the clip suddenly swings back, released. Cool it; it re-attaches. A phase transition, witnessed.
 

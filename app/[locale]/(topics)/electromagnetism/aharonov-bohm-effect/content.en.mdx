@@ -33,7 +33,7 @@ Back in [the-vector-potential](/en/electromagnetism/the-vector-potential), §03.
 
 Their paper showed something different. Quantum-mechanically, the wave function of each electron picks up a phase along its path proportional to the line integral of **A** taken along that path. The phase difference between the two paths is the line integral of **A** taken once around the loop they enclose, which by Stokes' theorem equals the magnetic flux Φ_B threading the solenoid. The fringe pattern shifts laterally by an amount that depends on Φ_B — and only on Φ_B. The field is zero everywhere the electrons go, and yet the pattern moves.
 
-That is the `<Term slug="aharonov-bohm-effect" />`. It is the most direct experimental statement that, in quantum mechanics, the four-potential is not just a bookkeeping device — it carries observable phase information that the field tensor F^{μν} alone does not.
+That is the `<Term slug="aharonov-bohm-effect" />`. It is the most direct experimental statement that, in quantum mechanics, the four-potential is not just a bookkeeping device — it carries observable phase information that the field tensor $F^{\mu\nu}$ alone does not.
 
 </Section>
 
@@ -81,10 +81,10 @@ $$ \oint (\nabla\Lambda)\cdot d\boldsymbol{\ell} \;=\; \Lambda(\text{end}) - \La
 
 for a closed loop, by the fundamental theorem of calculus and the requirement that Λ be single-valued. Pure-gauge contributions vanish around any closed contour. The loop integral of **A** is a gauge-invariant, observable quantity — even though the integrand itself is not.
 
-So the AB effect does not say "the potential A is observable in the same sense the field B is." It says something more subtle. It says that the *loop integral* of A — equivalently, the holonomy of the U(1) connection — is observable, and that this loop integral carries information that no point-by-point measurement of B in the region traversed by the electron could ever recover. The field tensor F^{μν} along the electron's worldline does not determine its quantum phase; the four-potential along its worldline does.
+So the AB effect does not say "the potential A is observable in the same sense the field B is." It says something more subtle. It says that the *loop integral* of A — equivalently, the holonomy of the U(1) connection — is observable, and that this loop integral carries information that no point-by-point measurement of B in the region traversed by the electron could ever recover. The field tensor $F^{\mu\nu}$ along the electron's worldline does not determine its quantum phase; the four-potential along its worldline does.
 
 <Callout variant="math">
-The shorthand "the potential is more fundamental than the field" reads grandiose but is precise. F^{μν} = ∂^μA^ν − ∂^νA^μ is a derived quantity. A^μ is what enters the Lagrangian density, the Schrödinger equation, and every gauge theory. The AB effect makes the choice testable: the four-potential carries information the field strength alone does not.
+The shorthand "the potential is more fundamental than the field" reads grandiose but is precise. $F^{\mu\nu} = \partial^\mu A^\nu - \partial^\nu A^\mu$ is a derived quantity. A^μ is what enters the Lagrangian density, the Schrödinger equation, and every gauge theory. The AB effect makes the choice testable: the four-potential carries information the field strength alone does not.
 </Callout>
 
 </Section>
@@ -129,7 +129,7 @@ The 1959 paper itself, *Significance of Electromagnetic Potentials in the Quantu
 
 Stop and look at what we have just shown.
 
-Maxwell's theory in classical form said: the field tensor F^{μν} contains all the dynamics, and the potential A^μ is convenient bookkeeping that you can change by any gradient ∇Λ without consequence. §07.3 introduced **A** that way. §11.5 gave it covariant form as A^μ. The Lagrangian formulation made A^μ the variable of variation, but even there it was tempting to read F as the "real" object and A as the auxiliary scaffold.
+Maxwell's theory in classical form said: the field tensor $F^{\mu\nu}$ contains all the dynamics, and the potential A^μ is convenient bookkeeping that you can change by any gradient ∇Λ without consequence. §07.3 introduced **A** that way. §11.5 gave it covariant form as A^μ. The Lagrangian formulation made A^μ the variable of variation, but even there it was tempting to read F as the "real" object and A as the auxiliary scaffold.
 
 Quantum mechanics will not let you. The Schrödinger equation is built from the gauge-covariant momentum, and the gauge-covariant momentum is built from A^μ. The AB experiment shows that this is not a formal preference but a physical claim with observable consequences: the loop integral of A^μ — the holonomy of the U(1) connection — is gauge-invariant, real, and detectable, while the field strength along the same loop is identically zero.
 

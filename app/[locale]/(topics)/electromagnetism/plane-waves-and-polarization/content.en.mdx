@@ -54,8 +54,8 @@ The scene renders a plane wave along +x̂. Magenta is E, cyan is B, amber is k. 
 The *polarisation* is the trajectory the tip of E traces in that transverse plane over one period. Slide **ellipticity** from 0 to 1 and **phase δ** from 0 to π, and watch the shape morph:
 
 - **(χ = 0, δ = 0)** — E stays on one axis, sweeping back and forth along a line. **Linear polarisation**.
-- **(χ = 1, δ = π/2)** — both transverse components have equal amplitude, the second lagging by a quarter wavelength. The tip traces a circle. **Circular polarisation** — right-handed for positive δ, left-handed for negative.
-- **(χ = 1, δ = π)** — equal amplitudes back in phase (a half-wave shift is the same as the two components flipping sign). The tip traces a line along the other diagonal. Linear, rotated.
+- **(χ = 1, δ = π/2)** — both transverse components have equal amplitude, the second lagging by a quarter wavelength. The tip traces a circle. **Circular polarisation** — turning with the right-hand rule along k̂ for positive δ, against it for negative. (Optics books often name the two hands the other way round.)
+- **(χ = 1, δ = π)** — equal amplitudes exactly out of step (a half-wave shift is the same as flipping the sign of one component). The tip traces a line along the other diagonal. Linear, rotated.
 - Everything in between — **elliptical polarisation**, whose eccentricity and orientation slide continuously with the two parameters.
 
 There is no fourth kind. Linear and circular are the two degenerate edges of the ellipse family — one family, two real parameters, the whole space of what light in vacuum can be. That is the point worth sitting with. A single plane wave, with a fixed wavelength and a fixed direction of travel, carries an extra bit of structure that the scalar wave equation you met in §04 did not have. Scalar waves have amplitude and phase. Vector waves have amplitude, phase, and a polarisation. The polariser in front of your sunglasses is a device that cares about the difference.
@@ -102,7 +102,7 @@ Polaroid sunglasses use this. The filter axis is vertical, so the horizontally-p
 
 <Section index={5} title="The map of Jones vectors">
 
-Any 2D polarisation state can be specified by a **Jones vector** — a two-component complex amplitude (E_y, E_z·e^{iδ}) — or, equivalently, by the real triple (|E_y|, |E_z|, δ). Normalise by the larger amplitude and two parameters remain: the ratio r = |E_z|/|E_y| and the phase delay δ. Every plane-polarised state in vacuum sits at one point of that 2D map.
+Any 2D polarisation state can be specified by a **Jones vector** — a two-component complex amplitude $(E_y,\; E_z\,e^{i\delta})$ — or, equivalently, by the real triple (|E_y|, |E_z|, δ). Normalise by the larger amplitude and two parameters remain: the ratio r = |E_z|/|E_y| and the phase delay δ. Every plane-polarised state in vacuum sits at one point of that 2D map.
 
 <SceneCard caption="FIG.39c — parameter-space map. Click anywhere to set the state; the right panel animates the tip of E in the transverse plane. Magenta = linear, amber = elliptical, green = circular." className="w-full">
   <JonesVectorsScene />

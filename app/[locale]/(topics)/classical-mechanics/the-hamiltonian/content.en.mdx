@@ -116,18 +116,18 @@ Small oscillations trace ellipses around the origin. Larger amplitudes trace fat
 Any smooth function *f(q, p, t)* on phase space has a time derivative along a Hamiltonian trajectory. Chain rule it, plug in Hamilton's equations, and you get a formula that deserves its own name. Define the **<Term slug="poisson-bracket">Poisson bracket</Term>** of two functions *f* and *g* as
 
 <EquationBlock id="EQ.06">
-  <span className="font-mono text-base">{"{f, g} = ∑ᵢ ( ∂f/∂qᵢ · ∂g/∂pᵢ  −  ∂f/∂pᵢ · ∂g/∂qᵢ )"}</span>
+  $$ \{f, g\} \;=\; \sum_i \left( \frac{\partial f}{\partial q_i}\,\frac{\partial g}{\partial p_i} \;-\; \frac{\partial f}{\partial p_i}\,\frac{\partial g}{\partial q_i} \right) $$
 </EquationBlock>
 
 Then the time evolution of any observable is
 
 <EquationBlock id="EQ.07">
-  <span className="font-mono text-base">{"df/dt  =  {f, H}  +  ∂f/∂t"}</span>
+  $$ \frac{df}{dt} \;=\; \{f, H\} \;+\; \frac{\partial f}{\partial t} $$
 </EquationBlock>
 
 Read that carefully. The Hamiltonian, bracketed against any quantity you care about, tells you how that quantity changes in time. It is the generator of time evolution — the thing that moves everything.
 
-<PhysicistLink slug="simeon-denis-poisson">Poisson</PhysicistLink> introduced this bracket in 1809, before Hamilton's reformulation existed, originally as a calculational tool in celestial mechanics. Hamilton picked it up and made it structural. The brackets satisfy three properties that any algebraist would flag as important: antisymmetry {"{f, g} = −{g, f}"}, linearity in each slot, and a thing called the Jacobi identity {"{f, {g, h}} + {g, {h, f}} + {h, {f, g}} = 0"}.
+<PhysicistLink slug="simeon-denis-poisson">Poisson</PhysicistLink> introduced this bracket in 1809, before Hamilton's reformulation existed, originally as a calculational tool in celestial mechanics. Hamilton picked it up and made it structural. The brackets satisfy three properties that any algebraist would flag as important: antisymmetry $\{f, g\} = -\{g, f\}$, linearity in each slot, and a thing called the Jacobi identity $\{f, \{g, h\}\} + \{g, \{h, f\}\} + \{h, \{f, g\}\} = 0$.
 
 These three properties are the definition of a *Lie algebra*. Poisson was computing in one a century before the structure had a name.
 
