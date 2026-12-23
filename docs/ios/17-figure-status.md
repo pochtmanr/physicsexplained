@@ -445,7 +445,7 @@ FIG.13 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 13a | `ReversibleMoviesScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide, own loop |
-| 13b | `LoschmidtReversalScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 13b | `LoschmidtReversalScene` | current | done | yes | duration 3.2, rate 0.4, scrub | yes | web | `AtomsAndTimeGoldenTests` (golden start, then behaviour) | no | rewritten with the web scene: 144 hard discs that collide; the run is worked out off the main thread when a slider settles; no pointer guidelines (touch) |
 | 13c | `MaxwellsDemonScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
 
 ### thermodynamics/the-ideal-gas-law
@@ -548,12 +548,40 @@ Figure 1 is also on `electromagnetism/optical-dispersion`; it is in `Scenes/elec
 | 1 | `AbbeDiagramScene` | current | done | yes | static | yes | web | `LightAndPhaseGoldenTests` (golden) | no | glass buttons are a menu; a tap on a point of the diagram also chooses |
 | 2 | `AchromatScene` | current | done | yes | static | yes | web | `LightAndPhaseGoldenTests` (golden) | no | one menu for each lens; the three buttons take two lines where they do not fit |
 
+### Term: abraham-lorentz-equation
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `RecoilRingDownScene` | current | done | yes | duration 10 s, scrub | yes | web | `RadiationRecoilGoldenTests` (golden) | no | a finger gets more reach around the charge; no pointer guidelines (touch) |
+| 2 | `RecoilPushScene` | current | done | yes | duration 9.2 s, scrub, note | yes | web | `RadiationRecoilGoldenTests` (golden) | no | the three solutions are a menu; no pointer guidelines (touch) |
+
 ### Term: absolute-zero
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | `GasToZeroScene` | current | done | yes | static | yes | web | `AbsoluteZeroGoldenTests` (golden) | no | gas buttons are a menu |
 | 2 | `TemperatureLadderScene` | current | done | yes | static | yes | web | `AbsoluteZeroGoldenTests` (golden) | no | the two buttons stack where they do not fit |
+
+### Term: action
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `ActionThrowScene` | current | done | yes | static | yes | web | `ActionPathsGoldenTests` (golden) | no | the two shapes stay buttons and stack where they do not fit; pointer measurement left out |
+| 2 | `ActionSaddleScene` | current | done | yes | static | yes | web | `ActionPathsGoldenTests` (golden) | no | pointer measurement left out |
+
+### Term: adiabatic-demagnetisation
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `MagneticCoolingEntropyScene` | current | done | yes | static | yes | web | `MagneticCoolingGoldenTests` (golden) | no | a tap on the dotted line lights "ln 4"; pointer measurement left out |
+| 2 | `MagneticCoolingStepsScene` | current | done | yes | duration 20 s, scrub, note | yes | web | `MagneticCoolingGoldenTests` (golden) | no | the two switch buttons stack where they do not fit; pointer measurement left out |
+
+### Term: ac-frequency
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `MainsFrequencyScene` | current | done | yes | duration 10 s, scrub | yes | web | `MainsFrequencyGoldenTests` (golden) | no | the frequencies in use are a menu; no pointer guidelines (touch) |
+| 2 | `GridBalanceScene` | current | done | yes | duration 60 s, scrub | yes | web | `MainsFrequencyGoldenTests` (golden) | no | the run is worked out when a slider moves, not per frame; a finger gets more reach around the dashed line; no pointer guidelines (touch) |
 
 ### Term: adiabatic-exponent
 
@@ -598,6 +626,15 @@ Both figures are also on `electromagnetism/aharonov-bohm-effect`; they are in `S
 | 1 | `AmpereLoopWireScene` | current | done | yes | duration 8 s, scrub | yes | web | `AmpereGoldenTests` (golden) | no | also on the topic page amperes-law; shape buttons are a menu; on a phone the long distance label stays out of the label column |
 | 2 | `RoundConductorFieldScene` | current | done | yes | static | yes | web | `AmpereGoldenTests` (golden) | no | conductor buttons are a menu |
 
+### Term: amplitude-response
+
+Figure 1 is also in the term `resonance` and on `classical-mechanics/damped-and-driven-oscillations` and `classical-mechanics/oscillators-everywhere`; it is in `Scenes/classical-mechanics/`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `ResonanceCurveScene` | current | done | yes | static | yes | web | `ResonanceGoldenTests` (golden) | no | pointer measurement left out |
+| 2 | `SeismometerResponseScene` | current | done | yes | simulation, open-ended | yes | web | `ResonanceGoldenTests` (golden) | no | instrument above the graph below 500 pt wide, as on the web; pointer measurement left out |
+
 ### Term: angular-acceleration
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
@@ -627,12 +664,67 @@ Figure 1, `AngularVelocityScene`, belongs to `circular-motion`.
 | 1 | `AnomalousDispersionScene` | current | done | yes | static | yes | web | `LightAndPhaseGoldenTests` (golden) | no | pointer guidelines left out |
 | 2 | `FastLightPulseScene` | current | done | yes | duration 8 s, scrub, note | yes | web | `LightAndPhaseGoldenTests` (golden) | no | both curves are worked out when a slider moves, not per frame; the two cut buttons stack where they do not fit |
 
+### Term: anomalous-magnetic-moment
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `MuonSpinRingScene` | current | done | yes | duration 20 s, scrub, note | yes | web | `MagneticAnomalyGoldenTests` (golden) | no | the three muons are a menu; "→ momentum" and "→ spin" name the arrows above the numbers |
+| 2 | `MagneticMomentTestScene` | current | done | yes | static | yes | web | `MagneticAnomalyGoldenTests` (golden) | no | particle and prediction stay buttons and stack where they do not fit; the number of the row under the pointer is left out |
+
+### Term: antenna-gain
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `BeamGainScene` | current | done | yes | static | yes | web | `AntennaBeamGoldenTests` (golden) | no | a finger gets more reach around the receiver, the circle and the half-power lines |
+| 2 | `DishGainScene` | current | done | yes | static | yes | web | `AntennaBeamGoldenTests` (golden) | no | the three real dishes are a menu; no pointer guidelines (touch) |
+
+### Term: antinode
+
+Figures 1 and 3 are also on `classical-mechanics/standing-waves-and-modes`; they are in `Scenes/classical-mechanics/`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `StringModesScene` | current | done | yes | open-ended (cycle 2.5 s), note | yes | web | `ResonanceGoldenTests` (golden) | no | prop `startInFourier` for the topic's second string; the two views stay buttons and stack where they do not fit |
+| 2 | `PipeAntinodesScene` | current | done | yes | open-ended (cycle 4.2 s), note | yes | web | `ResonanceGoldenTests` (golden) | no | a tap on a graph shows the web's pointer measurement, which guide step 4 asks for; the two ends stay buttons and stack where they do not fit |
+| 3 | `ChladniScene` | current | done | yes | simulation, 10 s | yes | web | `ResonanceGoldenTests` (golden) | no | patterns are a menu; the plate is worked out once per pattern and drawn on a canvas of its own |
+
+### Term: arrhenius-equation
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `ArrheniusPlotScene` | current | done | yes | static | yes | web | `AtomsAndTimeGoldenTests` (golden) | no | reactions and axes are menus; "Best fit" stays a button |
+
+Figure 2, `MaxwellBoltzmannScene`, belongs to `the-maxwell-boltzmann-distribution`: row 16a above
+(native, not yet on the current kit).
+
+### Term: arrow-of-time
+
+Figure 1, `LoschmidtReversalScene`, belongs to `thermodynamics/the-arrow-of-time`: row 13b above.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | `DraggedBeadScene` | current | done | yes | duration 3 s, rate 0.5, scrub, note | yes | web | `AtomsAndTimeGoldenTests` (golden) | no | the two run buttons stack where they do not fit; no pointer guidelines (touch) |
+
 ### Term: atmospheric-pressure
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | `BarometerScene` | current | done | yes | static | yes | web | `AtmosphericPressureGoldenTests` (golden) | no | the example buttons are a menu |
 | 2 | `PressureAltitudeScene` | current | done | yes | static | yes | web | `AtmosphericPressureGoldenTests` (golden) | no | places and axis buttons are menus |
+
+### Term: avogadro-number
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `CrystalCountScene` | current | done | yes | static | yes | web | `AtomsAndTimeGoldenTests` (golden) | no | crystals are a menu; a tap on an atom or its line picks out that kind, where the web follows the pointer |
+| 2 | `PerrinHeightScene` | current | done | yes | static | yes | web | `AtomsAndTimeGoldenTests` (golden) | no | the values are a menu; no pointer guidelines (touch) |
+
+### Term: axial-precession
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `PoleStarCircleScene` | current | done | yes | duration 26 s, scrub, note | yes | web | `PoleStarsGoldenTests` (golden) | no | the five closest approaches are a menu |
+| 2 | `PoleStarDistanceScene` | current | done | yes | static | yes | web | `PoleStarsGoldenTests` (golden) | no | sky above the graph below 520 pt wide, as on the web; pointer measurement left out |
 
 ### Quantum Module 1 terms
 

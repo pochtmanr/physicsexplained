@@ -5558,7 +5558,7 @@
         "1": "Compare the two graphs. Every antinode of one stands at a node of the other.",
         "2": "Choose the pipe open at both ends and note 1. The air moves most at the ends, and the pressure swings most in the middle, at 30 cm.",
         "3": "Close one end, still with note 1. The frequency drops from 286 to 143 Hz, because the pipe now holds a quarter of a wavelength instead of a half.",
-        "4": "Point at a graph and slide along it: the number at the side shows how large the swing is at each place."
+        "4": "Point at a place on a graph, or tap it: the number at the side shows how large the swing is there."
       },
       "limits": "The slices are drawn moving by centimetres; in an ordinary sound the air moves by a tiny fraction of a millimetre. The antinode at a real open end lies a little outside the pipe, by about 0.6 of its radius, which makes the note slightly lower than shown. The pipe is straight and has no holes."
     }
@@ -7513,10 +7513,10 @@
         "entropy": "The entropy of the arrangement, in units of k for each disc. pᵢ is the share of the discs in cell i, and the most it can be is ln 16."
       },
       "try": {
-        "1": "Play with no error. The entropy climbs to 98%, falls back to zero as the gas gathers in its corner, and then climbs again.",
-        "2": "Set the error to 10⁻⁶. The gas still tries, but some discs miss their partners, and the entropy falls only to 18%.",
-        "3": "Set it to 10⁻². Now the entropy falls only to about 60%, and the corner never fills again.",
-        "4": "Set no error and turn at 1.4. Even now a few discs go astray: the computer rounds in the sixteenth digit, and after so many collisions that is enough."
+        "1": "Play with no error. The entropy climbs to 98%, falls back almost to zero as the gas gathers in its corner, and then climbs again.",
+        "2": "Set the error to 10⁻⁶. The gas still tries, but some discs miss their partners, and the entropy no longer gets close to zero.",
+        "3": "Set it to 10⁻². Now the entropy stays above half of its maximum, and the corner never fills again.",
+        "4": "Set no error and turn at 1.4. Even now a few discs go astray: the computer rounds in the sixteenth digit, and after so many collisions that is enough. Browsers and phones round differently, so the numbers vary a little between them."
       },
       "limits": "The discs are drawn a little larger than they are. This entropy counts only where the discs are, not how fast they move. A real gas has far more molecules and collisions, so its way back is lost far sooner."
     }

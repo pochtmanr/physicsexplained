@@ -6,6 +6,8 @@ describe("formatPow", () => {
     expect(formatPow(2.95)).toBe("2.95");
     expect(formatPow(12_700)).toBe("12,700");
     expect(formatPow(-0.5)).toBe("−0.500");
+    expect(formatPow(300, 2)).toBe("300");
+    expect(formatPow(999.9)).toBe("1,000");
   });
 
   it("writes large and small numbers with a power of ten", () => {

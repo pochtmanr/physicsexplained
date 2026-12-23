@@ -13,7 +13,9 @@ export function formatPow(value: number, digits = 3): string {
   if (value === 0) return "0";
   const abs = Math.abs(value);
   if (abs >= 0.01 && abs < 1e5) {
-    const text = abs >= 1000 ? Math.round(value).toLocaleString("en-US") : value.toPrecision(digits);
+    let text = abs >= 1000 ? Math.round(value).toLocaleString("en-US") : value.toPrecision(digits);
+    // With few digits toPrecision writes 300 as "3.0e+2".
+    if (text.includes("e")) text = Number(text).toLocaleString("en-US");
     return text.replace(/-/g, "−");
   }
   const exp = Math.floor(Math.log10(abs));
