@@ -1,7 +1,30 @@
+import { abbeNumber } from "./abbe-number";
+import { anomalousMagneticMoment } from "./anomalous-magnetic-moment";
+import { anomalousDispersion } from "./anomalous-dispersion";
+import { abrahamLorentzEquation } from "./abraham-lorentz-equation";
+import { acFrequency } from "./ac-frequency";
+import { antennaGain } from "./antenna-gain";
 import { absoluteZero } from "./absolute-zero";
 import { acceleration } from "./acceleration";
+import { action } from "./action";
+import { adiabaticDemagnetisation } from "./adiabatic-demagnetisation";
+import { adiabaticExponent } from "./adiabatic-exponent";
+import { adiabaticProcess } from "./adiabatic-process";
+import { angularAcceleration } from "./angular-acceleration";
+import { angularMomentum } from "./angular-momentum";
+import { angularVelocity } from "./angular-velocity";
+import { ampereUnit } from "./ampere-unit";
+import { amperesLaw } from "./amperes-law-term";
+import { amplitudeResponse } from "./amplitude-response";
+import { antinode } from "./antinode";
+import { aharonovBohmEffect } from "./aharonov-bohm-effect";
+import { aharonovBohmPhase } from "./aharonov-bohm-phase";
+import { arrheniusEquation } from "./arrhenius-equation";
+import { arrowOfTime } from "./arrow-of-time";
+import { avogadroNumber } from "./avogadro-number";
 import { astrolabe } from "./astrolabe";
 import { atmosphericPressure } from "./atmospheric-pressure";
+import { axialPrecession } from "./axial-precession";
 import { buoyancy } from "./buoyancy";
 import { centripetalForce } from "./centripetal-force";
 import { comptonShift } from "./compton-shift";
@@ -85,9 +108,32 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "ground-state": groundState,
   "excited-state": excitedState,
   "energy-level": energyLevel,
+  "abbe-number": abbeNumber,
+  "anomalous-dispersion": anomalousDispersion,
+  "anomalous-magnetic-moment": anomalousMagneticMoment,
+  "abraham-lorentz-equation": abrahamLorentzEquation,
+  "ac-frequency": acFrequency,
+  "antenna-gain": antennaGain,
   "absolute-zero": absoluteZero,
   acceleration,
+  action,
+  "adiabatic-demagnetisation": adiabaticDemagnetisation,
+  "adiabatic-exponent": adiabaticExponent,
+  "adiabatic-process": adiabaticProcess,
+  "angular-acceleration": angularAcceleration,
+  "angular-momentum": angularMomentum,
+  "angular-velocity": angularVelocity,
+  "ampere-unit": ampereUnit,
+  "amperes-law-term": amperesLaw,
+  "amplitude-response": amplitudeResponse,
+  antinode,
+  "aharonov-bohm-effect": aharonovBohmEffect,
+  "aharonov-bohm-phase": aharonovBohmPhase,
+  "arrhenius-equation": arrheniusEquation,
+  "arrow-of-time": arrowOfTime,
+  "avogadro-number": avogadroNumber,
   astrolabe,
+  "axial-precession": axialPrecession,
   buoyancy,
   "centripetal-force": centripetalForce,
   "compton-shift": comptonShift,

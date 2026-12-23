@@ -57,13 +57,13 @@ Reversibility lives in the equations of motion; irreversibility lives in the cou
 
 If the microscopic laws are reversible, how can a one-way macroscopic law be *derived* from them at all? You cannot get an arrow out of arrowless equations by pure logic. This was the objection pressed on [Ludwig Boltzmann](/physicists/ludwig-boltzmann) in 1876 by his friend and colleague <PhysicistLink slug="josef-loschmidt" /> — the same Loschmidt who had first estimated the size of air molecules. It is <Term slug="loschmidt-paradox">Loschmidt's paradox</Term>, and it is sharp: take any gas evolving toward equilibrium with its entropy rising, and at some instant reverse every molecular velocity. The gas must now retrace its path exactly, entropy *falling*, un-mixing itself back to where it began. Every reversed trajectory is a legal solution of the equations. So the equations cannot, by themselves, forbid entropy from decreasing.
 
-The scene below stages exactly Loschmidt's reversal. A gas starts clustered and diffuses; press "Reverse velocities" and, with perfect arithmetic, it retraces and un-mixes. Boltzmann's answer is built into what happens next.
+The scene below stages exactly Loschmidt's reversal. A gas starts in one corner and spreads; at the moment you choose, every velocity is reversed and, if the turn is exact, the gas retraces its path and un-mixes. Boltzmann's answer is built into what happens next.
 
-<SceneCard caption="FIG.13b — Loschmidt's reversal. The gas starts in the left third (low entropy) and spreads, its coarse-grained entropy rising toward S_max. Press ⇄ and every velocity flips. With round-off ε = 0 the reversal is perfect: the gas un-mixes and the entropy dips all the way back down. Raise ε and the reversal degrades — the tiny velocity error compounds and the gas re-mixes, the entropy climbing again. Reversibility is real, but it is infinitely fragile; the forward direction is the one robust against perturbation.">
+<SceneCard caption="FIG.13b — Loschmidt's reversal. 144 hard discs spread from the shaded corner, and their entropy climbs. At the marked moment every velocity is turned round. With no error the discs retrace every collision and gather in the corner again, and after that they spread once more. Give each reversed velocity an error of one part in a million and part of the gas never finds its way back, because each collision makes the error many times larger. The way back is real, but it is fragile; the way forward survives any nudge.">
   <LoschmidtReversalScene />
 </SceneCard>
 
-Boltzmann's reply was not to deny the paradox but to relocate the asymmetry. The equations are reversible; the *initial conditions* are not. Entropy increases toward the future because the system started in an exceptionally low-entropy state, and there is nowhere to go but up. A reversed, entropy-decreasing trajectory exists — but to realise it you would have to prepare the molecular velocities with impossible precision, and the slightest error (the round-off slider) sends entropy climbing again. The arrow is not in the dynamics. It is in the boundary condition.
+Boltzmann's reply was not to deny the paradox but to relocate the asymmetry. The equations are reversible; the *initial conditions* are not. Entropy increases toward the future because the system started in an exceptionally low-entropy state, and there is nowhere to go but up. A reversed, entropy-decreasing trajectory exists — but to realise it you would have to prepare the molecular velocities with impossible precision, and the slightest error (the error slider) sends entropy climbing again. The arrow is not in the dynamics. It is in the boundary condition.
 
 </Section>
 
@@ -73,9 +73,9 @@ A second objection arrived in 1896, from the mathematician <PhysicistLink slug="
 
 Boltzmann's answer was a single devastating estimate: yes, the gas recurs — but the recurrence time is unthinkable. For a system of $N$ particles the time to return scales like
 
-<EquationBlock id="EQ.02">$$t_{\text{rec}} \sim \tau_0\,\mathrm{e}^{S/k_{\mathrm B}} \sim \tau_0\,\mathrm{e}^{\,\Omega},$$</EquationBlock>
+<EquationBlock id="EQ.02">$$t_{\text{rec}} \sim \tau_0\,\mathrm{e}^{S/k_{\mathrm B}} = \tau_0\,\Omega,$$</EquationBlock>
 
-exponential in the number of accessible microstates. For a mole of gas the exponent is of order $10^{23}$, so the recurrence time, in any units you like — seconds, or ages of the universe — is $10$ raised to a power of $10^{23}$. The present age of the cosmos is a rounding error against it. Recurrence is real and changes nothing: on every timescale a human or a galaxy will ever experience, entropy rises and does not come back.
+proportional to the number $\Omega$ of accessible microstates, and so exponential in the entropy. For a mole of gas the exponent is of order $10^{23}$, so the recurrence time, in any units you like — seconds, or ages of the universe — is $10$ raised to a power of $10^{23}$. The present age of the cosmos is a rounding error against it. Recurrence is real and changes nothing: on every timescale a human or a galaxy will ever experience, entropy rises and does not come back.
 
 </Section>
 

@@ -590,6 +590,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     slug: "angular-momentum",
     category: "concept",
     visualization: "skater-spin",
+    images: [{ src: "/images/dictionary/skater-spin.avif" }],
     relatedPhysicists: ["johannes-kepler", "leonhard-euler", "isaac-newton"],
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "angular-momentum" },
@@ -760,7 +761,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "axial-precession",
     category: "phenomenon",
-    visualization: "chandler-wobble",
+    visualization: "pole-star-circle",
+    images: [{ src: "/images/dictionary/star-trails-pole.avif" }],
     relatedPhysicists: ["hipparchus", "isaac-newton"],
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "the-wobbling-earth" },
@@ -853,6 +855,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "antinode",
     category: "concept",
+    images: [{ src: "/images/dictionary/chladni-plate.avif" }],
+    relatedPhysicists: ["ernst-chladni"],
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "standing-waves-and-modes" },
     ],
@@ -1621,6 +1625,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "ampere-unit",
     category: "unit",
+    images: [{ src: "/images/dictionary/kibble-balance.avif" }],
     relatedPhysicists: ["andre-marie-ampere"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "amperes-law" },
@@ -1739,6 +1744,17 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedPhysicists: ["pierre-curie"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "dia-and-paramagnetism" },
+    ],
+  },
+  {
+    slug: "adiabatic-demagnetisation",
+    category: "phenomenon",
+    images: [{ src: "/images/dictionary/adr-cryostat.avif" }],
+    relatedPhysicists: ["william-giauque", "peter-debye"],
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "dia-and-paramagnetism" },
+      { branchSlug: "thermodynamics", topicSlug: "isothermal-and-adiabatic-processes" },
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
     ],
   },
   {
@@ -2246,15 +2262,20 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "abbe-number",
     category: "concept",
+    images: [{ src: "/images/dictionary/abbe-achromat.avif" }],
+    relatedPhysicists: ["joseph-fraunhofer", "isaac-newton"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "optical-dispersion" },
+      { branchSlug: "electromagnetism", topicSlug: "geometric-optics" },
     ],
   },
   {
     slug: "anomalous-dispersion",
     category: "phenomenon",
+    relatedPhysicists: ["hendrik-antoon-lorentz", "steven-chu"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "optical-dispersion" },
+      { branchSlug: "classical-mechanics", topicSlug: "dispersion-and-group-velocity" },
     ],
   },
   {
@@ -2438,6 +2459,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "antenna-gain",
     category: "concept",
+    images: [{ src: "/images/dictionary/dish-antenna.avif" }],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "antennas-and-radio" },
     ],
@@ -2652,6 +2674,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "anomalous-magnetic-moment",
     category: "concept",
+    images: [{ src: "/images/dictionary/muon-g-2-ring.avif" }],
+    relatedPhysicists: ["paul-dirac"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "classical-limit-of-qed" },
     ],
@@ -3926,6 +3950,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "avogadro-number",
     category: "concept",
+    images: [{ src: "/images/dictionary/avogadro-silicon-sphere.avif" }],
     relatedPhysicists: ["amedeo-avogadro", "jean-baptiste-perrin"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },

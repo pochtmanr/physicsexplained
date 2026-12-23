@@ -387,8 +387,8 @@ FIG.07 in `branches.ts`, module `first-law`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 07a | `IsothermalVsAdiabaticScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 7 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 07b | `BicyclePumpScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 07a | `IsothermalVsAdiabaticScene` | current | done | yes | static | yes | web | `ProcessesTests`, `PvPlotTests` | no | gas buttons are a menu; no pointer guidelines (touch) |
+| 07b | `BicyclePumpScene` | current | done | yes | duration (time of the stroke, shown in 3 s), scrub | yes | web | `AdiabaticGoldenTests` (golden) | no | rewritten with the web scene: one stroke with a heat leak; stroke buttons are a menu; no pointer guidelines (touch) |
 | 07c | `CloudFormationScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
 
 ### thermodynamics/heat-engines-and-carnot
@@ -539,12 +539,93 @@ Guides: `AstrolabeScene` and the quantum scenes are in `figure_guides` and
 2026-12-19 the app refreshes guides and the scene catalog on every launch (`maxAge: 0` in
 `App/Reader/SceneCatalogStore.swift`), so a newly published guide shows on the next launch.
 
+### Term: abbe-number
+
+Figure 1 is also on `electromagnetism/optical-dispersion`; it is in `Scenes/electromagnetism/`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `AbbeDiagramScene` | current | done | yes | static | yes | web | `LightAndPhaseGoldenTests` (golden) | no | glass buttons are a menu; a tap on a point of the diagram also chooses |
+| 2 | `AchromatScene` | current | done | yes | static | yes | web | `LightAndPhaseGoldenTests` (golden) | no | one menu for each lens; the three buttons take two lines where they do not fit |
+
 ### Term: absolute-zero
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | `GasToZeroScene` | current | done | yes | static | yes | web | `AbsoluteZeroGoldenTests` (golden) | no | gas buttons are a menu |
 | 2 | `TemperatureLadderScene` | current | done | yes | static | yes | web | `AbsoluteZeroGoldenTests` (golden) | no | the two buttons stack where they do not fit |
+
+### Term: adiabatic-exponent
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `GammaTemperatureScene` | current | done | yes | static | yes | web | `AdiabaticGoldenTests` (golden) | no | temperature buttons are a menu |
+| 2 | `ClementDesormesScene` | current | done | yes | duration 65 s, rate 8, scrub | yes | web | `AdiabaticGoldenTests` (golden) | no | gas buttons are a menu; the flask keeps room for the words "valve open" on its left |
+
+### Term: adiabatic-process
+
+Both figures belong to `thermodynamics/isothermal-and-adiabatic-processes`: rows 07a and 07b above.
+
+### Term: aharonov-bohm-effect
+
+Figure 1 is also on `electromagnetism/aharonov-bohm-effect`; it is in `Scenes/electromagnetism/`, with the drawing helpers in `AharonovBohmKit.swift`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `TwoSlitWithSolenoidScene` | current | done | yes | duration 7 s | yes | web | `LightAndPhaseGoldenTests` (golden) | no | the field buttons are a menu |
+| 2 | `TonomuraRingScene` | current | done | yes | static | yes | web | `LightAndPhaseGoldenTests` (golden) | no | the shell buttons are a menu; the fringes are a repeating gradient |
+
+### Term: aharonov-bohm-phase
+
+Both figures are also on `electromagnetism/aharonov-bohm-effect`; they are in `Scenes/electromagnetism/`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `FluxPhaseShiftFringesScene` | current | done | yes | static | yes | web | `LightAndPhaseGoldenTests` (golden) | no | the charge buttons are a menu |
+| 2 | `FieldFreeElectronPathsScene` | current | done | yes | duration 6 s, scrub | yes | web | `LightAndPhaseGoldenTests` (golden) | no | pointer guidelines left out |
+
+### Term: ampere-unit
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `ElectronPumpScene` | current | done | yes | duration 12.8 s, scrub | yes | web | `AmpereGoldenTests` (golden) | no | electrons per cycle are a menu |
+| 2 | `ParallelWiresScene` | current | done | yes | static | yes | web | `AmpereGoldenTests` (golden) | no | examples are a menu; the two directions stay buttons and stack where they do not fit |
+
+### Term: amperes-law-term
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `AmpereLoopWireScene` | current | done | yes | duration 8 s, scrub | yes | web | `AmpereGoldenTests` (golden) | no | also on the topic page amperes-law; shape buttons are a menu; on a phone the long distance label stays out of the label column |
+| 2 | `RoundConductorFieldScene` | current | done | yes | static | yes | web | `AmpereGoldenTests` (golden) | no | conductor buttons are a menu |
+
+### Term: angular-acceleration
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `AngularAccelerationScene` | current | done | yes | duration 6 s, scrub | yes | web | `RotationGoldenTests` (golden) | no | also on the topic page torque-and-rotational-dynamics; "After 3 s" is a menu; more room above the wheel for τ than on the web |
+| 2 | `RimAccelerationScene` | current | done | yes | duration 1.22 s at α = 2 (follows α), rate 0.5, scrub | yes | web | `RotationGoldenTests` (golden) | no | more room above the wheel for αr than on the web |
+
+### Term: angular-momentum
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `SkaterSpinScene` | current | done | yes | simulation, open-ended | yes | web | `RotationGoldenTests` (golden) | no | also on the topic page angular-momentum; turns anticlockwise |
+| 2 | `PassingPuckScene` | current | done | yes | duration 6 s, scrub | yes | web | `RotationGoldenTests` (golden) | no | the two cord buttons stack where they do not fit; the ice is drawn a little smaller on a phone, to keep "v" off its arrow |
+
+### Term: angular-velocity
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | `DiscSpeedScene` | current | done | yes | simulation, open-ended, rate 0.25 | yes | web | `RotationGoldenTests` (golden) | no | the two discs stay two buttons |
+
+Figure 1, `AngularVelocityScene`, belongs to `circular-motion`.
+
+### Term: anomalous-dispersion
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `AnomalousDispersionScene` | current | done | yes | static | yes | web | `LightAndPhaseGoldenTests` (golden) | no | pointer guidelines left out |
+| 2 | `FastLightPulseScene` | current | done | yes | duration 8 s, scrub, note | yes | web | `LightAndPhaseGoldenTests` (golden) | no | both curves are worked out when a slider moves, not per frame; the two cut buttons stack where they do not fit |
 
 ### Term: atmospheric-pressure
 

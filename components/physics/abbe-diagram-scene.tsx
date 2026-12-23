@@ -1,220 +1,364 @@
 "use client";
 
-/**
- * AbbeDiagramScene — the "Abbe diagram" beloved of optical-glass catalogues.
- * One point per glass, plotted with n_d on the vertical axis and V_d on the
- * horizontal. The Schott glass catalogue lives in roughly the rectangle
- * drawn here; crown glasses cluster top-right (high n, weak dispersion),
- * flints bottom-left (low n, strong dispersion wait — low V means strong).
- *
- * Hover any dot: the readout panel reveals name, chemistry, and the exact
- * n_d / V_d / (n_F − n_C).
- */
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
+  formatTick,
+  hexToRgba,
+  niceTicks,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import {
+  CATALOGUE,
+  GLASSES,
+  LINE_UM,
+  glassNumbers,
+  sellmeierIndex,
+  type GlassFamily,
+  type GlassName,
+} from "@/lib/physics/optical-glass";
 
-import { useMemo, useState } from "react";
-import { abbeNumber } from "@/lib/physics/electromagnetism/optical-dispersion";
+/** The map: V falls from one side to the other, as in glass catalogues. */
+const V_AXIS = { from: 98, to: 18, ticks: [90, 80, 70, 60, 50, 40, 30, 20] };
+const N_AXIS = { lo: 1.4, hi: 2.06, ticks: [1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2] };
+/** SCHOTT TIE-29: glasses above this Abbe number are called crowns. */
+const CROWN_LIMIT = 50;
+/** The curve: visible wavelengths in nm, and a window of index around n_d
+ *  that is the same height for every glass, so steepness can be compared. */
+const NM = { lo: 400, hi: 700, ticks: [400, 500, 600, 700] };
+const WINDOW = { below: 0.022, above: 0.078 };
+const LINES = ["F", "d", "C"] as const;
+/** Focal length of the example lens in the readout, mm. */
+const LENS_MM = 100;
 
-const WIDTH = 640;
-const HEIGHT = 400;
+/** Where the name goes, so that it covers no other named glass. */
+const LABEL_SIDE: Partial<Record<GlassName, "left" | "right" | "below">> = {
+  "N-BK7": "left",
+  "N-SK16": "left",
+  "N-LAK34": "left",
+  "N-F2": "right",
+  "N-SF11": "below",
+};
 
-/**
- * Representative optical glasses from the Schott catalogue (all values match
- * handbook figures to three decimals). V_d is computed from (n_d, n_F, n_C)
- * via the Abbe formula — keeps the numbers self-consistent instead of
- * hard-coding both.
- */
-const GLASSES: Array<{
-  name: string;
-  family: string;
-  chemistry: string;
-  n_d: number;
-  n_F: number;
-  n_C: number;
-}> = [
-  // Crown glasses — high V, moderate n.
-  { name: "N-FK5", family: "fluor crown", chemistry: "B₂O₃·Na₂O·K₂O·CaF₂", n_d: 1.4874, n_F: 1.4924, n_C: 1.4853 },
-  { name: "N-BK7", family: "borosilicate crown", chemistry: "B₂O₃·SiO₂·Na₂O·K₂O", n_d: 1.5168, n_F: 1.5224, n_C: 1.5143 },
-  { name: "N-K5", family: "crown", chemistry: "SiO₂·K₂O·Na₂O", n_d: 1.5224, n_F: 1.5285, n_C: 1.5198 },
-  { name: "N-ZK7", family: "zinc crown", chemistry: "SiO₂·ZnO·B₂O₃", n_d: 1.5085, n_F: 1.5134, n_C: 1.5064 },
-  // Fluorite — very high V, low n.
-  { name: "CaF₂", family: "fluorite", chemistry: "CaF₂ (single crystal)", n_d: 1.4338, n_F: 1.4370, n_C: 1.4325 },
-  // Flints — lower V, higher n.
-  { name: "N-F2", family: "flint", chemistry: "SiO₂·PbO·Na₂O·K₂O", n_d: 1.6200, n_F: 1.6321, n_C: 1.6150 },
-  { name: "N-SF2", family: "dense flint", chemistry: "SiO₂·PbO (higher PbO)", n_d: 1.6477, n_F: 1.6618, n_C: 1.6421 },
-  { name: "N-SF11", family: "dense flint", chemistry: "SiO₂·PbO (~40% PbO)", n_d: 1.7847, n_F: 1.8065, n_C: 1.7760 },
-  { name: "N-SF57", family: "extra-dense flint", chemistry: "SiO₂·PbO (very high PbO)", n_d: 1.8467, n_F: 1.8721, n_C: 1.8366 },
-  // Lanthanum — high n, respectable V.
-  { name: "N-LaK10", family: "lanthanum crown", chemistry: "SiO₂·La₂O₃·B₂O₃", n_d: 1.7200, n_F: 1.7330, n_C: 1.7147 },
-  { name: "N-LaSF9", family: "lanthanum dense flint", chemistry: "SiO₂·La₂O₃·Nb₂O₅", n_d: 1.8503, n_F: 1.8698, n_C: 1.8425 },
-];
+const POINTS = GLASSES.map((g) => ({ ...g, ...glassNumbers(g) }));
 
-type GlassRow = typeof GLASSES[number] & { V_d: number };
-
-export function AbbeDiagramScene() {
-  const data: GlassRow[] = useMemo(
-    () =>
-      GLASSES.map((g) => ({
-        ...g,
-        V_d: abbeNumber(g.n_d, g.n_F, g.n_C),
-      })),
-    [],
+function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
+  return (
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
+    </div>
   );
+}
 
-  const [hovered, setHovered] = useState<string | null>(null);
-  const active = data.find((d) => d.name === hovered) ?? null;
+/**
+ * The Abbe diagram (index against Abbe number, one point per glass) beside the
+ * curve n(λ) of the chosen glass, with the three spectral lines the number is
+ * made of. Every value comes from the maker's Sellmeier coefficients.
+ */
+export function AbbeDiagramScene() {
+  const t = useTranslations("scenes.abbeDiagram");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 1.5,
+    maxHeight: 460,
+    minHeight: 440,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [name, setName] = useState<GlassName>("N-BK7");
+  const chosen = POINTS.find((g) => g.name === name)!;
 
-  // Plot bounds — Abbe diagrams conventionally run V_d 20 → 95 left-to-right
-  // with V_d DECREASING along +x (so high-dispersion flints are on the right).
-  const V_LEFT = 95;
-  const V_RIGHT = 18;
-  const N_BOT = 1.42;
-  const N_TOP = 1.90;
-  const padL = 56;
-  const padR = 18;
-  const padT = 20;
-  const padB = 44;
-  const plotW = WIDTH - padL - padR;
-  const plotH = HEIGHT - padT - padB;
+  // ---- Layout: side by side when there is room, else the map above ----
+  const u = (n: number) => n * tokens.scale;
+  const wide = width >= u(560);
+  const mapW = wide ? width * 0.55 : width;
+  // Above the map: its axis title, then the names of the two families.
+  const mapH = wide ? height : height * 0.57;
+  const map = { left: u(40), right: mapW - u(12), top: u(42), bottom: mapH - u(40) };
+  const curve = {
+    left: (wide ? mapW : 0) + u(48),
+    right: width - u(12),
+    top: (wide ? 0 : mapH) + u(42),
+    bottom: height - u(40),
+  };
+  const mapX = (v: number) => map.left + ((V_AXIS.from - v) / (V_AXIS.from - V_AXIS.to)) * (map.right - map.left);
+  const mapY = (n: number) => map.bottom - ((n - N_AXIS.lo) / (N_AXIS.hi - N_AXIS.lo)) * (map.bottom - map.top);
+  const nLo = chosen.nd - WINDOW.below;
+  const nHi = chosen.nd + WINDOW.above;
+  const curveX = (nm: number) => curve.left + ((nm - NM.lo) / (NM.hi - NM.lo)) * (curve.right - curve.left);
+  const curveY = (n: number) => curve.bottom - ((n - nLo) / (nHi - nLo)) * (curve.bottom - curve.top);
+  const inside = (r: typeof map, x: number, y: number) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
 
-  const xOf = (V: number) =>
-    padL + plotW * ((V_LEFT - V) / (V_LEFT - V_RIGHT));
-  const yOf = (n: number) =>
-    padT + plotH * (1 - (n - N_BOT) / (N_TOP - N_BOT));
-
-  const familyColor = (family: string): string => {
-    if (family.includes("fluorite")) return "#9AE6B4";
-    if (family.includes("lanthanum")) return "#F6AD55";
-    if (family.includes("flint")) return "#FC8181";
-    return "#6FB8C6"; // crowns
+  /** The named glass within reach of a point of the map. */
+  const glassAt = (x: number, y: number, reach: number): GlassName | null => {
+    let best: GlassName | null = null;
+    let gap = reach;
+    for (const g of POINTS) {
+      const d = Math.hypot(x - mapX(g.abbe), y - mapY(g.nd));
+      if (d < gap) {
+        gap = d;
+        best = g.name;
+      }
+    }
+    return best;
   };
 
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    if (glassAt(x, y, u(14))) return "glass";
+    if (inside(map, x, y)) return Math.abs(y - mapY(chosen.nd)) < u(8) && x < mapX(chosen.abbe) ? "index" : "abbe";
+    if (inside(curve, x, y)) return Math.abs(y - curveY(chosen.nd)) < u(6) ? "index" : "spread";
+    return null;
+  });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const on = (key: string) => activeKey === key;
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    const prose = { bounds, color: tokens.textDim, font: tokens.fontLabel, direction: "inherit" } as const;
+    const familyColor: Record<GlassFamily, string> = {
+      crystal: tokens.mint,
+      crown: tokens.cyan,
+      flint: tokens.amber,
+    };
+    const accent = familyColor[chosen.family];
+    const lineColor = { F: tokens.blue, d: tokens.amber, C: tokens.red };
+    const line = (ax: number, ay: number, bx: number, by: number) => {
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+    };
+    const dot = (x: number, y: number, r: number, color: string) => {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    const frame = (r: typeof map) => {
+      ctx.strokeStyle = tokens.axes;
+      ctx.lineWidth = 1;
+      line(r.left, r.top, r.left, r.bottom);
+      line(r.left, r.bottom, r.right, r.bottom);
+    };
+
+    // ---- The map ----
+    ctx.lineWidth = 1;
+    for (const n of N_AXIS.ticks) {
+      ctx.strokeStyle = tokens.grid;
+      line(map.left, mapY(n), map.right, mapY(n));
+      drawLabel(ctx, n.toFixed(1), map.left - u(6), mapY(n), { ...small, align: "right" });
+    }
+    for (const v of V_AXIS.ticks) {
+      ctx.strokeStyle = tokens.grid;
+      line(mapX(v), map.top, mapX(v), map.bottom);
+      drawLabel(ctx, String(v), mapX(v), map.bottom + u(12), { ...small, align: "center" });
+    }
+    frame(map);
+    ctx.strokeStyle = tokens.textDim;
+    ctx.setLineDash([u(5), u(4)]);
+    line(mapX(CROWN_LIMIT), map.top - u(16), mapX(CROWN_LIMIT), map.bottom);
+    ctx.setLineDash([]);
+    const familyY = map.top - u(10);
+    drawLabel(ctx, t("crowns"), (map.left + mapX(CROWN_LIMIT)) / 2, familyY, {
+      ...prose,
+      font: tokens.fontHudSmall,
+      color: tokens.cyan,
+      align: "center",
+    });
+    drawLabel(ctx, t("flints"), (map.right + mapX(CROWN_LIMIT)) / 2, familyY, {
+      ...prose,
+      font: tokens.fontHudSmall,
+      color: tokens.amber,
+      align: "center",
+    });
+    drawLabel(ctx, t("indexAxis"), u(4), map.top - u(28), prose);
+    drawLabel(ctx, t("abbeAxis"), (map.left + map.right) / 2, map.bottom + u(29), { ...prose, align: "center" });
+
+    for (const [n, v] of CATALOGUE) dot(mapX(v), mapY(n), u(1.8), hexToRgba(tokens.axes, 0.55));
+    for (const g of POINTS) dot(mapX(g.abbe), mapY(g.nd), u(4), familyColor[g.family]);
+
+    const px = mapX(chosen.abbe);
+    const py = mapY(chosen.nd);
+    ctx.setLineDash([u(3), u(3)]);
+    ctx.strokeStyle = on("index") ? tokens.textBright : hexToRgba(accent, 0.7);
+    ctx.lineWidth = u(on("index") ? 2 : 1);
+    line(map.left, py, px, py);
+    ctx.strokeStyle = on("abbe") ? tokens.textBright : hexToRgba(accent, 0.7);
+    ctx.lineWidth = u(on("abbe") ? 2 : 1);
+    line(px, py, px, map.bottom);
+    ctx.setLineDash([]);
+    dot(px, py, u(6), accent);
+    ctx.strokeStyle = tokens.textBright;
+    ctx.lineWidth = u(1.5);
+    ctx.beginPath();
+    ctx.arc(px, py, u(6), 0, Math.PI * 2);
+    ctx.stroke();
+    if (on("glass")) drawFocusRing(ctx, px, py, u(11), accent, tokens.scale);
+    const side = LABEL_SIDE[chosen.name];
+    const beside = side === "left" || side === "right";
+    drawLabel(
+      ctx,
+      chosen.name,
+      px + (side === "left" ? -u(11) : side === "right" ? u(11) : 0),
+      py + (beside ? 0 : side === "below" ? u(12) : -u(12)),
+      {
+        bounds,
+        color: tokens.textBright,
+        font: tokens.fontHudLarge,
+        align: side === "left" ? "right" : side === "right" ? "left" : "center",
+        baseline: beside ? "middle" : side === "below" ? "top" : "bottom",
+        plate: tokens.bg1,
+        scale: tokens.scale,
+      },
+    );
+
+    // ---- The curve n(λ) of the chosen glass ----
+    const { ticks, step } = niceTicks(nLo, nHi, 5);
+    ctx.lineWidth = 1;
+    for (const n of ticks) {
+      ctx.strokeStyle = tokens.grid;
+      line(curve.left, curveY(n), curve.right, curveY(n));
+      drawLabel(ctx, formatTick(n, step), curve.left - u(6), curveY(n), { ...small, align: "right" });
+    }
+    frame(curve);
+    for (const nm of NM.ticks) {
+      ctx.strokeStyle = tokens.axes;
+      line(curveX(nm), curve.bottom, curveX(nm), curve.bottom + u(4));
+      drawLabel(ctx, String(nm), curveX(nm), curve.bottom + u(12), { ...small, align: "center" });
+    }
+    drawLabel(ctx, t("curveTitle", { glass: chosen.name }), curve.left - u(44), curve.top - u(28), {
+      ...prose,
+      align: "left",
+    });
+    drawLabel(ctx, t("wavelengthAxis"), (curve.left + curve.right) / 2, curve.bottom + u(29), {
+      ...prose,
+      align: "center",
+    });
+    const values = { F: chosen.nF, d: chosen.nd, C: chosen.nC };
+    for (const key of LINES) {
+      const x = curveX(LINE_UM[key] * 1000);
+      ctx.strokeStyle = hexToRgba(lineColor[key], 0.55);
+      ctx.lineWidth = u(1);
+      ctx.setLineDash([u(3), u(3)]);
+      line(x, curve.top, x, curve.bottom);
+      ctx.setLineDash([]);
+      drawLabel(ctx, key, x, curve.top - u(9), {
+        bounds,
+        color: lineColor[key],
+        font: tokens.fontLabel,
+        align: "center",
+      });
+    }
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = u(2);
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const nm = NM.lo + (i / 60) * (NM.hi - NM.lo);
+      const y = curveY(sellmeierIndex(chosen, nm / 1000));
+      if (i === 0) ctx.moveTo(curveX(nm), y);
+      else ctx.lineTo(curveX(nm), y);
+    }
+    ctx.stroke();
+
+    // The bracket n_F − n_C, between the C line and the edge.
+    const barX = curveX(680);
+    const strong = on("spread");
+    ctx.strokeStyle = hexToRgba(tokens.magenta, strong ? 1 : 0.7);
+    ctx.lineWidth = u(1);
+    line(curveX(LINE_UM.F * 1000), curveY(chosen.nF), barX, curveY(chosen.nF));
+    line(curveX(LINE_UM.C * 1000), curveY(chosen.nC), barX, curveY(chosen.nC));
+    ctx.strokeStyle = tokens.magenta;
+    ctx.lineWidth = u(strong ? 6 : 4);
+    line(barX, curveY(chosen.nF), barX, curveY(chosen.nC));
+    drawLabel(ctx, chosen.spread.toFixed(4), curve.right, curveY(chosen.nF) - u(10), {
+      bounds,
+      color: tokens.magenta,
+      font: tokens.fontLabel,
+      align: "right",
+      plate: tokens.bg,
+      scale: tokens.scale,
+    });
+    for (const key of LINES) dot(curveX(LINE_UM[key] * 1000), curveY(values[key]), u(4), lineColor[key]);
+    if (on("index")) {
+      drawFocusRing(ctx, curveX(LINE_UM.d * 1000), curveY(chosen.nd), u(9), tokens.textBright, tokens.scale);
+    }
+
+    // ---- Measurement at the pointer ----
+    if (pointer && inside(curve, pointer.x, pointer.y)) {
+      const nm = NM.lo + ((pointer.x - curve.left) / (curve.right - curve.left)) * (NM.hi - NM.lo);
+      const n = sellmeierIndex(chosen, nm / 1000);
+      ctx.strokeStyle = tokens.textBright;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(4), u(3)]);
+      line(curve.left, curveY(n), pointer.x, curveY(n));
+      line(pointer.x, curveY(n), pointer.x, curve.bottom);
+      ctx.setLineDash([]);
+      const plate = { ...small, color: tokens.textBright, plate: tokens.bg1, scale: tokens.scale } as const;
+      drawLabel(ctx, n.toFixed(4), curve.left - u(2), curveY(n), { ...plate, align: "right" });
+      drawLabel(ctx, nm.toFixed(0), pointer.x, curve.bottom + u(12), { ...plate, align: "center" });
+    }
+  });
+
   return (
-    <div className="w-full">
-      <div className="relative" style={{ width: WIDTH, maxWidth: "100%" }}>
-        <svg
-          width={WIDTH}
-          height={HEIGHT}
-          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-          style={{ maxWidth: "100%", height: "auto", background: "#0b0d10", display: "block" }}
-        >
-          {/* Axes */}
-          <line x1={padL} y1={HEIGHT - padB} x2={WIDTH - padR} y2={HEIGHT - padB} stroke="rgba(200,200,210,0.45)" strokeWidth={1} />
-          <line x1={padL} y1={padT} x2={padL} y2={HEIGHT - padB} stroke="rgba(200,200,210,0.45)" strokeWidth={1} />
-
-          {/* V_d grid */}
-          {[90, 80, 70, 60, 50, 40, 30, 20].map((V) => (
-            <g key={`vx-${V}`}>
-              <line x1={xOf(V)} y1={padT} x2={xOf(V)} y2={HEIGHT - padB} stroke="rgba(200,200,210,0.08)" />
-              <text x={xOf(V)} y={HEIGHT - padB + 16} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize={10} fill="rgba(200,200,210,0.65)">
-                {V}
-              </text>
-            </g>
-          ))}
-          {/* n_d grid */}
-          {[1.45, 1.55, 1.65, 1.75, 1.85].map((n) => (
-            <g key={`ny-${n}`}>
-              <line x1={padL} y1={yOf(n)} x2={WIDTH - padR} y2={yOf(n)} stroke="rgba(200,200,210,0.08)" />
-              <text x={padL - 8} y={yOf(n) + 4} textAnchor="end" fontFamily="ui-monospace, monospace" fontSize={10} fill="rgba(200,200,210,0.65)">
-                {n.toFixed(2)}
-              </text>
-            </g>
-          ))}
-
-          {/* Axis labels */}
-          <text
-            x={padL + plotW / 2}
-            y={HEIGHT - 8}
-            textAnchor="middle"
-            fontFamily="ui-monospace, monospace"
-            fontSize={11}
-            fill="rgba(200,200,210,0.8)"
-          >
-            Abbe number V_d  (higher V → weaker dispersion)
-          </text>
-          <text
-            transform={`translate(${padL - 38}, ${padT + plotH / 2}) rotate(-90)`}
-            textAnchor="middle"
-            fontFamily="ui-monospace, monospace"
-            fontSize={11}
-            fill="rgba(200,200,210,0.8)"
-          >
-            refractive index n_d  (587.6 nm)
-          </text>
-
-          {/* Points */}
-          {data.map((g) => {
-            const x = xOf(g.V_d);
-            const y = yOf(g.n_d);
-            const isActive = hovered === g.name;
-            return (
-              <g key={g.name}>
-                <circle
-                  cx={x}
-                  cy={y}
-                  r={isActive ? 8 : 5}
-                  fill={familyColor(g.family)}
-                  fillOpacity={isActive ? 1 : 0.9}
-                  stroke={isActive ? "#fff" : "rgba(11,13,16,0.7)"}
-                  strokeWidth={isActive ? 1.2 : 1}
-                  style={{ cursor: "pointer" }}
-                  onMouseEnter={() => setHovered(g.name)}
-                  onMouseLeave={() => setHovered((h) => (h === g.name ? null : h))}
-                  onPointerDown={() => setHovered(g.name)}
-                />
-                <text
-                  x={x + 8}
-                  y={y - 6}
-                  fontFamily="ui-monospace, monospace"
-                  fontSize={9.5}
-                  fill="rgba(200,200,210,0.85)"
-                  pointerEvents="none"
-                >
-                  {g.name}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* Readout panel */}
-          <g transform={`translate(${WIDTH - padR - 210}, ${padT + 4})`}>
-            <rect width={200} height={72} fill="rgba(11,13,16,0.82)" stroke="rgba(200,200,210,0.28)" rx={4} />
-            {active ? (
-              <>
-                <text x={10} y={18} fill="#fff" fontFamily="ui-monospace, monospace" fontSize={11} fontWeight={600}>
-                  {active.name} · {active.family}
-                </text>
-                <text x={10} y={34} fill="rgba(200,200,210,0.85)" fontFamily="ui-monospace, monospace" fontSize={10}>
-                  {active.chemistry}
-                </text>
-                <text x={10} y={50} fill="rgba(200,200,210,0.85)" fontFamily="ui-monospace, monospace" fontSize={10}>
-                  n_d = {active.n_d.toFixed(4)}  ·  V_d = {active.V_d.toFixed(1)}
-                </text>
-                <text x={10} y={64} fill="rgba(200,200,210,0.65)" fontFamily="ui-monospace, monospace" fontSize={10}>
-                  n_F − n_C = {(active.n_F - active.n_C).toFixed(4)}
-                </text>
-              </>
-            ) : (
-              <text x={10} y={38} fill="rgba(200,200,210,0.65)" fontFamily="ui-monospace, monospace" fontSize={11}>
-                hover a point for glass data
-              </text>
-            )}
-          </g>
-        </svg>
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-center gap-4 px-2 font-mono text-xs text-[var(--color-fg-3)]">
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full" style={{ background: "#6FB8C6" }} /> crown
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full" style={{ background: "#FC8181" }} /> flint
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full" style={{ background: "#F6AD55" }} /> lanthanum
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full" style={{ background: "#9AE6B4" }} /> fluorite
-        </span>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria", { glass: chosen.name })}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+            onPointerDown={(e) => {
+              const box = e.currentTarget.getBoundingClientRect();
+              const hit = glassAt(e.clientX - box.left, e.clientY - box.top, u(22));
+              if (hit) setName(hit);
+            }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: <>n<sub>d</sub></>, value: chosen.nd.toFixed(4), guideKey: "index" },
+              {
+                label: <>n<sub>F</sub> − n<sub>C</sub></>,
+                value: chosen.spread.toFixed(4),
+                color: "var(--color-magenta)",
+                guideKey: "spread",
+              },
+              { label: t("abbe"), value: chosen.abbe.toFixed(1), color: "var(--color-cyan)", guideKey: "abbe" },
+              { label: t("lens"), value: `${(LENS_MM / chosen.abbe).toFixed(1)} mm`, guideKey: "lens" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedRow guideKey="glass">
+            {GLASSES.map((g) => (
+              <Button key={g.name} active={g.name === name} aria-pressed={g.name === name} onClick={() => setName(g.name)}>
+                <span dir="ltr">{g.name}</span>
+              </Button>
+            ))}
+          </LinkedRow>
+        </SceneControlGroup>
       </div>
     </div>
   );

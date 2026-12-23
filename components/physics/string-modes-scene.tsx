@@ -1,259 +1,277 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  stringModeAt,
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useScenePlayback,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import {
   pluckedStringCoefficient,
+  pluckedStringShape,
+  stringAntinodes,
+  stringMode,
+  stringNodes,
   triangularPluck,
 } from "@/lib/physics/modes";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
-import { Button } from "@/components/ui/button";
 
-const RATIO = 0.55;
-const MAX_HEIGHT = 360;
-const SAMPLES = 200;
+type View = "single" | "fourier";
+const VIEWS = ["single", "fourier"] as const;
 
-type Mode = "single" | "fourier";
+const N_MAX = 8;
+const SUM_MAX = 40;
+const SAMPLES = 240;
+/** Where the string is plucked, as a share of its length. */
+const PLUCK_AT = 0.3;
+/** Lowest frequency in the drawing, Hz: slow enough to follow. */
+const DRAWN_HZ = 0.4;
 
 export interface StringModesSceneProps {
-  /** Start in Fourier/superposition mode instead of single-mode. */
+  /** Start with the plucked string instead of a single mode. */
   startInFourier?: boolean;
 }
 
-export function StringModesScene({
-  startInFourier = false,
-}: StringModesSceneProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+function ViewRow({ children }: { children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget("view", "scene");
+  return (
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * A string fixed at both ends. Either one mode, with its nodes and antinodes
+ * marked, or a plucked string built from its first modes, each swinging at
+ * its own frequency.
+ */
+export function StringModesScene({ startInFourier = false }: StringModesSceneProps) {
+  const t = useTranslations("scenes.stringModes");
   const containerRef = useRef<HTMLDivElement>(null);
-  const colors = useThemeColors();
-  const [mode, setMode] = useState<Mode>(startInFourier ? "fourier" : "single");
-  const [n, setN] = useState(1);
-  const [nFourier, setNFourier] = useState(12);
-  const [size, setSize] = useState({ width: 480, height: 280 });
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.5,
+    maxHeight: 320,
+    minHeight: 220,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [view, setView] = useState<View>(startInFourier ? "fourier" : "single");
+  const [n, setN] = useState(3);
+  const [sum, setSum] = useState(12);
+  const single = view === "single";
 
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) {
-          setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-        }
-      }
-    });
-    ro.observe(container);
-    return () => ro.disconnect();
-  }, []);
+  const nodes = stringNodes(n, 1);
+  const antinodes = stringAntinodes(n, 1);
 
-  const { width, height } = size;
+  // ---- Layout ----
+  const u = (v: number) => v * tokens.scale;
+  const left = u(18);
+  const right = width - u(18);
+  const top = u(28);
+  const bottom = height - u(28);
+  const midY = (top + bottom) / 2;
+  const swing = (bottom - top) / 2 - u(4);
+  const toX = (s: number) => left + s * (right - left);
+  const near = (places: readonly number[], x: number) => places.some((s) => Math.abs(x - toX(s)) <= u(9));
 
-  // Physical parameters — fixed, so we can focus on modal shape.
-  const L = 1;
-  const c = 1;
-  const pluckPos = 0.3;
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    if (x < left - u(9) || x > right + u(9)) return null;
+    if (!single) {
+      return Math.hypot(x - toX(PLUCK_AT), y - (midY - swing)) <= u(18) ? "corner" : "sum";
+    }
+    if (near(nodes, x)) return "nodes";
+    if (near(antinodes, x)) return "antinodes";
+    return Math.abs(y - midY) <= swing ? "n" : null;
+  });
 
-  useAnimationFrame({
+  const playback = useScenePlayback({
     elementRef: containerRef,
-    onFrame: (t) => {
+    draw: (time) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const ctx = canvas.getContext("2d");
+      const ctx = syncCanvas(canvas, width, height);
       if (!ctx) return;
+      const bounds = { width, height };
+      const on = (key: string) => activeKey === key;
+      const line = (ax: number, ay: number, bx: number, by: number) => {
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+      };
+      const trace = (shape: (s: number) => number) => {
+        for (let i = 0; i <= SAMPLES; i++) {
+          const s = i / SAMPLES;
+          const y = midY - shape(s) * swing;
+          if (i === 0) ctx.moveTo(toX(s), y);
+          else ctx.lineTo(toX(s), y);
+        }
+      };
 
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.scale(dpr, dpr);
+      // String at rest, and the posts that hold it
+      ctx.strokeStyle = tokens.axes;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(3), u(4)]);
+      line(left, midY, right, midY);
+      ctx.setLineDash([]);
+      ctx.fillStyle = tokens.textMute;
+      for (const x of [left, right]) ctx.fillRect(x - u(3), midY - u(13), u(6), u(26));
+
+      if (single) {
+        // Everything the string sweeps through
+        ctx.fillStyle = hexToRgba(tokens.cyan, on("n") ? 0.2 : 0.1);
+        for (const side of [1, -1]) {
+          ctx.beginPath();
+          trace((s) => side * Math.abs(stringMode(s, n, 1)));
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Full swing at the antinodes
+        ctx.strokeStyle = on("antinodes") ? tokens.amber : hexToRgba(tokens.amber, 0.6);
+        ctx.lineWidth = u(on("antinodes") ? 2.5 : 1.25);
+        for (const s of antinodes) {
+          line(toX(s), midY - swing, toX(s), midY + swing);
+          for (const y of [midY - swing, midY + swing]) line(toX(s) - u(4), y, toX(s) + u(4), y);
+        }
       }
 
-      ctx.clearRect(0, 0, width, height);
-
-      const marginL = 40;
-      const marginR = 20;
-      const topPad = 24;
-      const botPad = 30;
-      const plotW = width - marginL - marginR;
-      const plotH = height - topPad - botPad;
-      const midY = topPad + plotH / 2;
-      const amp = plotH * 0.42;
-
-      // Equilibrium / baseline
-      ctx.strokeStyle = colors.fg3;
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 4]);
+      const w = 2 * Math.PI * DRAWN_HZ * time;
+      ctx.strokeStyle = tokens.cyan;
+      ctx.lineWidth = u(2.5);
+      ctx.lineJoin = "round";
       ctx.beginPath();
-      ctx.moveTo(marginL, midY);
-      ctx.lineTo(marginL + plotW, midY);
+      if (single) {
+        const now = Math.cos(n * w);
+        trace((s) => stringMode(s, n, 1) * now);
+      } else {
+        const parts = Array.from(
+          { length: sum },
+          (_, i) => pluckedStringCoefficient(i + 1, PLUCK_AT) * Math.cos((i + 1) * w),
+        );
+        trace((s) => parts.reduce((y, part, i) => y + part * stringMode(s, i + 1, 1), 0));
+      }
       ctx.stroke();
-      ctx.setLineDash([]);
 
-      // Fixed endpoints
-      const endW = 6;
-      const endH = 24;
-      ctx.fillStyle = colors.fg2;
-      ctx.fillRect(marginL - endW / 2, midY - endH / 2, endW, endH);
-      ctx.fillRect(
-        marginL + plotW - endW / 2,
-        midY - endH / 2,
-        endW,
-        endH,
-      );
-
-      // Build y(x, t)
-      const values: number[] = [];
-      if (mode === "single") {
-        for (let i = 0; i <= SAMPLES; i++) {
-          const x = (L * i) / SAMPLES;
-          values.push(stringModeAt(x, t, n, L, c, 1));
+      if (single) {
+        const now = Math.cos(n * w);
+        for (const s of antinodes) {
+          ctx.fillStyle = tokens.amber;
+          ctx.beginPath();
+          ctx.arc(toX(s), midY - stringMode(s, n, 1) * now * swing, u(4.5), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (const s of nodes) {
+          ctx.fillStyle = tokens.bg;
+          ctx.strokeStyle = tokens.mint;
+          ctx.lineWidth = u(2);
+          ctx.beginPath();
+          ctx.arc(toX(s), midY, u(4), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          if (on("nodes")) drawFocusRing(ctx, toX(s), midY, u(9), tokens.mint, tokens.scale);
+        }
+        const mark = { bounds, font: tokens.fontLabel, align: "center", margin: 1 } as const;
+        for (const s of antinodes) drawLabel(ctx, t("antinodeMark"), toX(s), u(14), { ...mark, color: tokens.amber });
+        for (const s of nodes) {
+          drawLabel(ctx, t("nodeMark"), toX(s), height - u(14), { ...mark, color: tokens.mint });
         }
       } else {
-        // Fourier pluck: sum first nFourier modes, each oscillating at its
-        // own frequency ω_k = k π c / L. Time evolution makes the shape
-        // "breathe" — the pluck peak decomposes and recomposes.
-        for (let i = 0; i <= SAMPLES; i++) {
-          const x = (L * i) / SAMPLES;
-          let y = 0;
-          for (let k = 1; k <= nFourier; k++) {
-            const bk = pluckedStringCoefficient(k, pluckPos);
-            y += stringModeAt(x, t, k, L, c, bk);
-          }
-          values.push(y);
-        }
-      }
-
-      // Normalise amplitude so both visualisations fill the frame well.
-      const yScale =
-        mode === "single"
-          ? amp
-          : amp / 1.0; // triangular pluck has peak ≈ 1
-
-      // Nodes: for single mode, mark them; for Fourier, skip (not useful)
-      if (mode === "single") {
-        ctx.fillStyle = colors.fg2;
-        ctx.font = "11px monospace";
-        ctx.textAlign = "center";
-        for (let i = 0; i <= n; i++) {
-          const sNode = i / n;
-          const px = marginL + plotW * sNode;
-          // small tick + label
-          ctx.strokeStyle = colors.fg3;
-          ctx.setLineDash([2, 3]);
-          ctx.beginPath();
-          ctx.moveTo(px, topPad);
-          ctx.lineTo(px, topPad + plotH);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.fillText("N", px, topPad + plotH + 14);
-        }
-
-        // Antinodes (halfway between adjacent nodes)
-        ctx.fillStyle = "#FFD93D";
-        for (let i = 0; i < n; i++) {
-          const sAnti = (i + 0.5) / n;
-          const px = marginL + plotW * sAnti;
-          ctx.fillText("A", px, topPad - 6);
-        }
-      }
-
-      // Draw the string
-      ctx.strokeStyle = "#6FB8C6";
-      ctx.lineWidth = 2;
-      ctx.shadowColor = "rgba(111, 184, 198, 0.55)";
-      ctx.shadowBlur = 8;
-      ctx.beginPath();
-      for (let i = 0; i <= SAMPLES; i++) {
-        const px = marginL + (plotW * i) / SAMPLES;
-        const py = midY - values[i]! * yScale;
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      }
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-
-      // In Fourier mode, overlay the exact triangular pluck shape (target).
-      if (mode === "fourier") {
-        ctx.strokeStyle = colors.fg2;
-        ctx.lineWidth = 1;
-        ctx.setLineDash([3, 4]);
+        // The shape the finger let go of
+        ctx.strokeStyle = tokens.textDim;
+        ctx.lineWidth = u(on("corner") ? 2 : 1.25);
+        ctx.setLineDash([u(4), u(4)]);
         ctx.beginPath();
-        for (let i = 0; i <= SAMPLES; i++) {
-          const sX = i / SAMPLES;
-          // Static target shape — doesn't move in time
-          const target = triangularPluck(sX, pluckPos);
-          const px = marginL + (plotW * i) / SAMPLES;
-          const py = midY - target * yScale;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
+        trace((s) => triangularPluck(s, PLUCK_AT));
         ctx.stroke();
         ctx.setLineDash([]);
+        if (on("corner")) {
+          drawFocusRing(ctx, toX(PLUCK_AT), midY - swing, u(11), tokens.amber, tokens.scale);
+        }
       }
-
-      // Label
-      ctx.fillStyle = colors.fg1;
-      ctx.font = "12px monospace";
-      ctx.textAlign = "left";
-      const label =
-        mode === "single"
-          ? `mode n = ${n}    ω = ${n}·π·c/L`
-          : `pluck · first ${nFourier} modes`;
-      ctx.fillText(label, marginL, topPad - 8);
     },
   });
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas ref={canvasRef} style={{ width, height }} className="block" />
-
-      <div className="mt-3 flex gap-2 text-xs font-mono">
-        <Button active={mode === "single"} onClick={() => setMode("single")}>
-          SINGLE MODE
-        </Button>
-        <Button active={mode === "fourier"} onClick={() => setMode("fourier")}>
-          PLUCK (FOURIER)
-        </Button>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t(single ? "ariaSingle" : "ariaFourier")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} note={t("slow")} noteKey="slow" />
+          <SceneReadout
+            items={
+              single
+                ? [
+                    { label: t("antinodes"), value: `${n}`, color: "var(--color-amber)", guideKey: "antinodes" },
+                    { label: t("nodes"), value: `${n + 1}`, color: "var(--color-mint)", guideKey: "nodes" },
+                    { label: t("spacing"), value: n === 1 ? "L" : `L/${n}`, guideKey: "spacing" },
+                    { label: t("frequency"), value: n === 1 ? "f₁" : `${n} f₁`, guideKey: "frequency" },
+                  ]
+                : [
+                    {
+                      label: t("corner"),
+                      value: `${(100 * pluckedStringShape(PLUCK_AT, PLUCK_AT, sum)).toFixed(0)}%`,
+                      guideKey: "corner",
+                    },
+                  ]
+            }
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <ViewRow>
+            {VIEWS.map((v) => (
+              <Button key={v} active={view === v} onClick={() => setView(v)}>
+                {t(v)}
+              </Button>
+            ))}
+          </ViewRow>
+          {single ? (
+            <SceneSlider
+              label={t("n")}
+              guideKey="n"
+              value={n}
+              min={1}
+              max={N_MAX}
+              onChange={setN}
+              display={`n = ${n}`}
+            />
+          ) : (
+            <SceneSlider
+              label={t("sum")}
+              guideKey="sum"
+              value={sum}
+              min={1}
+              max={SUM_MAX}
+              onChange={setSum}
+              display={`${sum}`}
+            />
+          )}
+        </SceneControlGroup>
       </div>
-
-      {mode === "single" ? (
-        <div className="mt-2 flex items-center gap-3 px-2">
-          <label className="text-sm text-[var(--color-fg-3)]">
-            n
-          </label>
-          <input
-            type="range"
-            min={1}
-            max={8}
-            step={1}
-            value={n}
-            onChange={(e) => setN(parseInt(e.target.value, 10))}
-            className="flex-1 accent-[#6FB8C6]"
-          />
-          <span className="w-8 text-right text-sm font-mono text-[var(--color-fg-1)]">
-            {n}
-          </span>
-        </div>
-      ) : (
-        <div className="mt-2 flex items-center gap-3 px-2">
-          <label className="text-sm text-[var(--color-fg-3)]">
-            modes summed
-          </label>
-          <input
-            type="range"
-            min={1}
-            max={40}
-            step={1}
-            value={nFourier}
-            onChange={(e) => setNFourier(parseInt(e.target.value, 10))}
-            className="flex-1 accent-[#6FB8C6]"
-          />
-          <span className="w-8 text-right text-sm font-mono text-[var(--color-fg-1)]">
-            {nFourier}
-          </span>
-        </div>
-      )}
     </div>
   );
 }

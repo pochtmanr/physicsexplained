@@ -20,23 +20,17 @@ import {
   useSceneTokens,
 } from "@/components/physics/_shared";
 import {
+  SKATER_L,
   rigidAngularMomentum,
   rotationalKE,
+  skaterArmLength,
+  skaterInertia,
   skaterOmega,
 } from "@/lib/physics/angular";
 
 const RATIO = 0.6;
 /** Inline height cap; the skater's line widths grow with the canvas beyond it. */
 const MAX_HEIGHT = 360;
-
-// Simplified I model: body + two outstretched arm masses on extending limbs.
-// When arms go from fully out (1.3 m) to fully in (0.6 m), I drops.
-const BODY_I = 0.1;
-const ARM_MASS = 2 * 3.5; // kg, two arms' worth
-const armLengthAt = (pullIn: number) => 0.6 + (1 - pullIn) * 0.7; // metres (effective)
-const inertiaAt = (pullIn: number) => BODY_I + ARM_MASS * armLengthAt(pullIn) ** 2;
-// Constant angular momentum L (initial state: arms fully out, ω = 2 rad/s).
-const L0 = inertiaAt(0) * 2.0;
 
 /**
  * FIG.07a — a stylised figure skater viewed from above. Arms extend or
@@ -63,9 +57,9 @@ export function SkaterSpinScene() {
   const [pullIn, setPullIn] = useState(0); // 0 = arms out, 1 = arms in
   const thetaRef = useRef(0);
 
-  const armLength = armLengthAt(pullIn);
-  const I = inertiaAt(pullIn);
-  const omega = skaterOmega(I, L0);
+  const armLength = skaterArmLength(pullIn);
+  const I = skaterInertia(pullIn);
+  const omega = skaterOmega(I, SKATER_L);
   const L = rigidAngularMomentum(I, omega);
   const ke = rotationalKE(I, omega);
 
@@ -87,7 +81,7 @@ export function SkaterSpinScene() {
   // A hand (the masses that set I), an arm (what the slider moves), the axis
   // (L) or the torso (how fast she turns).
   const hover = useSceneHover(canvasRef, (px, py) => {
-    const th = thetaRef.current;
+    const th = -thetaRef.current;
     const ax = Math.cos(th);
     const ay = Math.sin(th);
     const dx = px - cx;
@@ -124,7 +118,9 @@ export function SkaterSpinScene() {
       const ctx = syncCanvas(canvas, width, height);
       if (!ctx) return;
       const bounds = { width, height };
-      const theta = thetaRef.current;
+      // Anticlockwise seen from above, so that L points out of the page. The
+      // canvas angle grows clockwise, hence the sign.
+      const theta = -thetaRef.current;
 
       // Ice hatching background
       ctx.strokeStyle = tokens.textMute;
@@ -152,19 +148,19 @@ export function SkaterSpinScene() {
       // Rotation arrow round the torso, while ω is pointed at.
       if (activeKey === "omega") {
         const rr = torsoR + u(10);
-        const a0 = theta + Math.PI * 0.15;
-        const a1 = a0 + Math.PI * 0.7;
+        const a0 = theta - Math.PI * 0.15;
+        const a1 = a0 - Math.PI * 0.7;
         ctx.strokeStyle = tokens.cyan;
         ctx.lineWidth = u(2);
         ctx.beginPath();
-        ctx.arc(cx, cy, rr, a0, a1);
+        ctx.arc(cx, cy, rr, a0, a1, true);
         ctx.stroke();
         const tipX = cx + rr * Math.cos(a1);
         const tipY = cy + rr * Math.sin(a1);
         drawArrow(
           ctx,
-          tipX + rr * 0.3 * Math.sin(a1),
-          tipY - rr * 0.3 * Math.cos(a1),
+          tipX - rr * 0.3 * Math.sin(a1),
+          tipY + rr * 0.3 * Math.cos(a1),
           tipX,
           tipY,
           tokens.cyan,

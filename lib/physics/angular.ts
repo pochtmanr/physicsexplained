@@ -47,6 +47,23 @@ export function skaterOmega(
   return Linitial / I;
 }
 
+/** The skater of the figure: a slim body, and two arms' worth of mass that moves in. */
+const SKATER_BODY_I = 0.1;
+const SKATER_ARM_MASS = 7;
+
+/** Effective distance of the arm mass from the axis, m; pullIn 0 = arms out, 1 = in. */
+export function skaterArmLength(pullIn: number): number {
+  return 0.6 + (1 - pullIn) * 0.7;
+}
+
+/** Moment of inertia of the skater, kg·m². */
+export function skaterInertia(pullIn: number): number {
+  return SKATER_BODY_I + SKATER_ARM_MASS * skaterArmLength(pullIn) ** 2;
+}
+
+/** Her angular momentum, kg·m²/s: 2 rad/s with the arms fully out. */
+export const SKATER_L = skaterInertia(0) * 2;
+
 /**
  * Linear interpolation for a smooth time-dependent moment of inertia.
  * Returns I(t) that eases from I0 at t=0 to I1 at t=duration.

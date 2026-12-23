@@ -372,6 +372,752 @@
       "limits": "The three circles are drawn at the same size and speed to show what they share; the real ones differ enormously, as the numbers show. The bodies move at constant speed, the Earth's orbit is drawn as a circle, and the bend is level. On a banked road part of the push of the road also points inward. After the release only the straight path is shown: the ball's fall to the ground and the car's skid marks are left out."
     }
   },
+  "passingPuck": {
+    "aria": "A puck sliding in a straight line past a mark on the ice, with the area swept by the line between them, above graphs of angular momentum and of how fast that line turns",
+    "distance": "Distance of the path d",
+    "mass": "Mass of the puck m",
+    "area": "Area swept",
+    "pass": "Slides past",
+    "catch": "Caught by a cord",
+    "guide": {
+      "items": {
+        "momentum": {
+          "label": "Angular momentum L",
+          "text": "Taken about the mark. It is m·v·d, with v = 1 m/s, and the graph is flat the whole way. A plus sign means that the puck passes the mark anticlockwise."
+        },
+        "radius": {
+          "label": "Distance r",
+          "text": "From the mark to the puck. It shrinks to d and grows again, or stays at d once the cord is taut."
+        },
+        "omega": {
+          "label": "Turning rate ω",
+          "text": "How fast the line from the mark to the puck swings round. It is largest at the closest point, where r is smallest, so that m·r²·ω always comes to the same L."
+        },
+        "area": {
+          "label": "Area swept",
+          "text": "Each shaded slice is one second. The slices differ in shape, but all have the same area, half of v·d."
+        },
+        "distance": {
+          "label": "Distance of the path d",
+          "text": "How far from the mark the straight path runs, measured at right angles to it. A minus sign puts the path on the other side."
+        },
+        "mass": {
+          "label": "Mass of the puck m",
+          "text": "Twice the mass gives twice the angular momentum. The motion does not change."
+        },
+        "cord": {
+          "label": "Slides past or caught",
+          "text": "A slack cord tied to the mark goes taut at the closest point and swings the puck round. It pulls straight towards the mark, so it exerts no torque about it."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to stop the puck at any moment. It is closest to the mark at 3 s."
+        }
+      },
+      "formulas": {
+        "momentum": "Only the distance d counts, not where the puck is on its path.",
+        "area": "Equal areas in equal times is another way to say that L is constant."
+      },
+      "try": {
+        "1": "Let the puck slide past and compare the graphs. L is flat at 1 kg·m²/s although ω climbs from 0.1 to 1 rad/s and falls again.",
+        "2": "Choose the cord. The puck now goes in a circle at the same speed, and L does not move at all when the cord goes taut.",
+        "3": "Set d to zero. The puck runs straight through the mark and has no angular momentum about it, though it moves as fast as before."
+      },
+      "limits": "The ice has no friction and the puck is treated as a point, so its own spin is left out. The cord has no mass and does not stretch. With d = 0 it has nothing to catch."
+    }
+  },
+  "angularAcceleration": {
+    "aria": "A flywheel driven by a steady torque that is then switched off, beside graphs of angular acceleration, angular velocity and angle against time",
+    "torque": "Torque τ",
+    "inertia": "Moment of inertia I",
+    "after": "After 3 s",
+    "coast": "Motor off",
+    "brake": "Brake",
+    "guide": {
+      "items": {
+        "alpha": {
+          "label": "Angular acceleration α",
+          "text": "How fast the turning rate changes. It is steady while the torque is steady, so the graph is flat. It drops to zero when the motor stops, and is negative while the brake is on."
+        },
+        "omega": {
+          "label": "Angular velocity ω",
+          "text": "The turning rate. A steady α makes it climb in a straight line, and α is the slope of that line. With the motor off it stays where it is."
+        },
+        "theta": {
+          "label": "Angle θ",
+          "text": "How far the marked point has turned since the start, counting every turn. It curves upwards while the wheel speeds up: twice the time gives four times the angle."
+        },
+        "torque": {
+          "label": "Torque τ",
+          "text": "The twist from the motor, shown by the curved arrow. Twice the torque gives twice the angular acceleration."
+        },
+        "inertia": {
+          "label": "Moment of inertia I",
+          "text": "How hard the flywheel is to set turning. It is drawn as the thickness of the rim. Twice as much halves the angular acceleration."
+        },
+        "after": {
+          "label": "After 3 seconds",
+          "text": "The motor can simply stop, or an equal torque can act the other way as a brake. The brake then needs the same three seconds to bring the wheel to rest."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to stop at any moment and compare the three graphs."
+        }
+      },
+      "formulas": {
+        "newton": "Newton's second law for a body turning about a fixed axis.",
+        "motion": "From rest, with a steady α."
+      },
+      "try": {
+        "1": "Keep τ = 4 N·m and I = 2 kg·m². α is 2 rad/s², and after 3 s the wheel turns at 6 rad/s, about one turn a second.",
+        "2": "Double the moment of inertia to 4 kg·m². α, ω and θ all halve at every moment.",
+        "3": "Choose Brake. ω comes down along the same slope it went up, but θ never comes down: the wheel keeps turning forwards until it stops."
+      },
+      "limits": "Bearings and air are left out, so with the motor off the wheel would turn for ever. A real motor also gives less torque as it speeds up."
+    }
+  },
+  "mainsFrequency": {
+    "aria": "A magnet turning between two coils that feed a lamp, above graphs of the voltage and of the power in the lamp over a tenth of a second",
+    "powerAxis": "power / average",
+    "time": "time (ms)",
+    "period": "one cycle",
+    "pulses": "pulses of power",
+    "speed": "rotor speed",
+    "frequency": "Frequency",
+    "guide": {
+      "items": {
+        "voltage": {
+          "label": "Voltage v / V₀",
+          "text": "The voltage of the coils as a share of its peak. It is zero when the magnet points at a coil and greatest when the magnet stands across, because then the field in the coils changes fastest."
+        },
+        "period": {
+          "label": "One cycle",
+          "text": "The time of one full swing, marked by the thick line on the voltage graph: 20 ms at 50 Hz and 16.7 ms at 60 Hz."
+        },
+        "pulses": {
+          "label": "Pulses of power",
+          "text": "The power in the lamp peaks whichever way the current flows, so there are two pulses in every cycle: 100 a second at 50 Hz."
+        },
+        "speed": {
+          "label": "Rotor speed",
+          "text": "Turns per minute for a rotor with one north and one south pole. Such a rotor makes one cycle in each turn."
+        },
+        "omega": {
+          "label": "Angular frequency ω",
+          "text": "The same frequency counted in radians per second and not in cycles. This is the number that goes into circuit formulas."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "The film lasts ten seconds and shows a tenth of a second, so everything is a hundred times slower than in reality."
+        },
+        "presets": {
+          "label": "Frequencies in use",
+          "text": "16.7 Hz drives trains in Germany, Austria, Switzerland, Sweden and Norway. 50 and 60 Hz are the frequencies of the wall sockets of the world."
+        },
+        "frequency": {
+          "label": "Frequency",
+          "text": "Turn the rotor faster and all three change together: the speed, the voltage and the pulses in the lamp."
+        }
+      },
+      "formulas": {
+        "speed": "n is the speed in turns per minute and p the number of poles.",
+        "power": "The power in a resistor beats at twice the frequency of the voltage."
+      },
+      "try": {
+        "1": "Choose 50 Hz and count: five cycles of the voltage in 100 ms, and ten pulses of power.",
+        "2": "Choose 60 Hz. A cycle gets shorter by 3.3 ms, and the rotor has to run at 3600 turns a minute.",
+        "3": "Choose 16.7 Hz. The gaps between the pulses grow to 30 ms, long enough for the eye to see a lamp flicker."
+      },
+      "limits": "The lamp is drawn as if its light followed the power at once. A glowing filament cools too slowly for that and smooths the pulses. Real generators have three sets of coils, and many have more than two poles."
+    }
+  },
+  "gridBalance": {
+    "aria": "Two bars for the generation and the demand of a grid, above a graph of its frequency in the minute after part of the generation is lost",
+    "generation": "generation",
+    "demand": "demand",
+    "frequencyAxis": "frequency (Hz)",
+    "time": "time (s)",
+    "shedLine": "customers cut off below 48.8",
+    "frequency": "frequency",
+    "balance": "surplus",
+    "lowest": "lowest point",
+    "shed": "customers cut off",
+    "yes": "yes",
+    "no": "no",
+    "britain": "Britain, 9 August 2019",
+    "shortage": "Generation lost",
+    "reserve": "Reserve",
+    "inertia": "Inertia",
+    "guide": {
+      "items": {
+        "frequency": {
+          "label": "Frequency",
+          "text": "The solid line. It is the same in the whole grid, because all the generators turn in step. It falls as long as demand is larger than generation."
+        },
+        "generation": {
+          "label": "Generation",
+          "text": "What the power stations make, as a share of the demand before the fault. The reserve fills the gap in a few seconds."
+        },
+        "demand": {
+          "label": "Demand",
+          "text": "What the customers take. It falls a little by itself, because motors turn more slowly at a lower frequency."
+        },
+        "balance": {
+          "label": "Surplus",
+          "text": "Generation minus demand. When it is negative, the missing energy comes out of the turning rotors. The frequency is steady when it is zero."
+        },
+        "lowest": {
+          "label": "Lowest point",
+          "text": "The lowest frequency in the whole minute, whatever moment is shown."
+        },
+        "shed": {
+          "label": "Customers cut off",
+          "text": "At 48.8 Hz, the dashed line, relays disconnect 5% of the demand. This is the first step of the British scheme."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Real time. The fault happens after 3 seconds."
+        },
+        "britain": {
+          "label": "Britain, 9 August 2019",
+          "text": "The numbers of a real fault, with its losses combined into one. In reality they came one after another within about a minute and a half."
+        },
+        "shortage": {
+          "label": "Generation lost",
+          "text": "The share of the supply that suddenly disappears. A negative value means that customers disappear instead, and then the frequency rises."
+        },
+        "reserve": {
+          "label": "Reserve",
+          "text": "Power held ready. It answers to the frequency and is fully in use half a hertz away from 50 Hz."
+        },
+        "inertia": {
+          "label": "Inertia",
+          "text": "How many seconds the grid could run on the energy stored in its turning rotors alone. Solar panels and most wind turbines add nothing to it."
+        }
+      },
+      "formulas": {
+        "swing": "ΔP is generation minus demand as a share of demand, H the inertia in seconds and f₀ = 50 Hz."
+      },
+      "try": {
+        "1": "Lose 3% with a reserve of 4%. The frequency falls to about 49.6 Hz and settles at 49.7 Hz, not at 50.",
+        "2": "Now lower the inertia to 1.5 s. The fall is four times as steep and goes deeper, but the frequency settles at the same value.",
+        "3": "Choose Britain in 2019. The reserve is too small, the frequency sinks to 48.8 Hz, and only cutting off customers turns it round."
+      },
+      "limits": "The whole grid is treated as one rotor. The answer time of the reserve (3 s) and the fall in demand (2.5% per hertz) are typical assumed values. The slow control that brings the frequency back to exactly 50 Hz takes minutes and is left out, and so are the further steps of disconnection."
+    }
+  },
+  "beamGain": {
+    "aria": "The outline of equal signal strength around an antenna, stretched into a beam, with a dashed circle for an antenna that radiates evenly and a line toward a receiver",
+    "isotropicLabel": "same power, sent evenly",
+    "peak": "peak gain",
+    "power": "signal ahead",
+    "beamwidth": "beamwidth",
+    "toward": "toward the receiver",
+    "gain": "Peak gain",
+    "aim": "Receiver off the axis",
+    "guide": {
+      "items": {
+        "peak": {
+          "label": "Peak gain",
+          "text": "The gain along the axis of the beam, against an isotropic antenna (dBi) and against a half-wave dipole (dBd). The solid outline joins the points where the signal is equally strong, so along the axis it reaches farther."
+        },
+        "power": {
+          "label": "Signal ahead",
+          "text": "The same gain as a plain ratio: how many times stronger the signal is on the axis than it would be from an isotropic antenna at the same distance."
+        },
+        "beamwidth": {
+          "label": "Beamwidth",
+          "text": "The angle between the two directions where the power has fallen to half, shown by the dashed lines. A gentle beam never falls to half, and then there is no value."
+        },
+        "toward": {
+          "label": "Toward the receiver",
+          "text": "The gain in the direction of the receiver, the dot on the outline. A negative number means that an isotropic antenna would serve it better."
+        },
+        "isotropic": {
+          "label": "Dashed circle",
+          "text": "An antenna that sends the same power equally in all directions. The signal on the circle is as strong as on the outline of the beam."
+        },
+        "gain": {
+          "label": "Peak gain",
+          "text": "Move it up and the outline grows longer and thinner. The power sent out does not change."
+        },
+        "aim": {
+          "label": "Receiver off the axis",
+          "text": "The angle between the axis of the beam and the receiver. At 180° the receiver is straight behind."
+        }
+      },
+      "formulas": {
+        "gain": "S is the power per square metre at distance r, and P the power fed to the antenna.",
+        "average": "Averaged over all directions the gain of a lossless antenna is exactly 1."
+      },
+      "try": {
+        "1": "Set the gain to 0 dBi. The outline becomes the dashed circle, and the direction no longer matters.",
+        "2": "Set it to 20 dBi. The signal ahead is 100 times stronger, so the outline reaches 10 times as far, and the beam is only 19° wide.",
+        "3": "Keep 20 dBi and move the receiver to 25°. It now gets no more than from an isotropic antenna, and at 30° it gets less."
+      },
+      "limits": "The beam is an idealised smooth one with no losses. Real antennas also have side lobes, weaker beams at other angles, and a dipole sends its power into a ring around itself and not into one beam. The outline is a cut through a shape that is round about the axis."
+    }
+  },
+  "dishGain": {
+    "aria": "A dish antenna and its beam beside a graph of gain against frequency on a logarithmic axis",
+    "gainAxis": "gain (dBi)",
+    "frequencyAxis": "frequency (GHz)",
+    "gain": "gain",
+    "beamwidth": "beamwidth",
+    "area": "effective area",
+    "home": "Home satellite dish",
+    "voyager": "Voyager",
+    "deepSpace": "70 m deep-space dish",
+    "diameter": "Diameter",
+    "frequency": "Frequency",
+    "efficiency": "Efficiency",
+    "guide": {
+      "items": {
+        "gain": {
+          "label": "Gain",
+          "text": "The solid line, for the diameter and the efficiency you chose. Every tenfold rise in frequency adds 20 dB."
+        },
+        "beamwidth": {
+          "label": "Beamwidth",
+          "text": "The angle by which the beam spreads, drawn true to scale. Below about 2° its edges look parallel."
+        },
+        "area": {
+          "label": "Effective area",
+          "text": "The area from which the dish really collects a passing wave: the area of its opening times the efficiency. It does not depend on the frequency."
+        },
+        "wavelength": {
+          "label": "Wavelength λ",
+          "text": "The speed of light divided by the frequency. What counts for the gain is how many wavelengths fit across the dish."
+        },
+        "examples": {
+          "label": "Three real dishes",
+          "text": "The rings on the graph. A 60 cm home dish at 12 GHz (calculated), the 3.7 m dish of a Voyager spacecraft (measured gain 48.2 dBi), and a 70 m antenna of NASA's Deep Space Network (74.2 dBi)."
+        },
+        "diameter": {
+          "label": "Diameter",
+          "text": "From half a metre to 70 m. The drawing grows more slowly than the dish, or it would not fit."
+        },
+        "frequency": {
+          "label": "Frequency",
+          "text": "From 1 to 40 GHz. The dashed line on the graph follows it."
+        },
+        "efficiency": {
+          "label": "Efficiency",
+          "text": "The share of the opening that does useful work. The feed misses part of the dish, its supports cast a shadow, and the surface is never perfect. Real dishes reach 55 to 70%."
+        }
+      },
+      "formulas": {
+        "gain": "A is the area of the opening, η the efficiency and λ the wavelength.",
+        "beam": "A common estimate of the width between the half-power directions."
+      },
+      "try": {
+        "1": "Choose Voyager and double the frequency to 17 GHz. The gain rises by 6 dB, the beam becomes half as wide, and the effective area stays the same.",
+        "2": "Choose the 70 m dish. Its beam is about 0.04° wide, so it has to be aimed with great care.",
+        "3": "Drop the efficiency from 70% to 35%. Half of the signal is lost, but that costs only 3 dB."
+      },
+      "limits": "The formulas hold for a dish many wavelengths across, so the smallest dish at the lowest frequency is only a rough guide. The width is an estimate: the measured beams are 0.5° for Voyager and 0.032° for the 70 m antenna, a little narrower than shown. Side lobes are left out."
+    }
+  },
+  "recoilRingDown": {
+    "aria": "A charge swinging on a spring and sending out light, with arrows for its velocity and for the recoil force, above graphs of its displacement and its energy against time",
+    "velocity": "velocity",
+    "recoil": "recoil",
+    "energy": "energy left",
+    "lifetime": "1/e after",
+    "time": "time (swings)",
+    "strength": "Recoil strength ω₀τ₀",
+    "guide": {
+      "items": {
+        "x": {
+          "label": "Displacement x",
+          "text": "Where the charge is, compared with where it was let go. The swings shrink inside the dashed envelope, but each one takes the same time."
+        },
+        "recoil": {
+          "label": "Recoil force",
+          "text": "The Abraham–Lorentz force, as a share of the strongest pull of the spring. Here it always points against the velocity, so it only takes energy away. The arrow is drawn enlarged; at the largest setting the force is still only 5% of the pull."
+        },
+        "energy": {
+          "label": "Energy left",
+          "text": "What the charge and the spring still have. The rest has left as light, shown as crests that spread sideways from the motion. No light goes out along the line of motion."
+        },
+        "lifetime": {
+          "label": "1/e after",
+          "text": "The number of swings after which 37% of the energy is left. It is 1/(2πω₀τ₀). The dotted lines mark it when it falls inside the graph."
+        },
+        "strength": {
+          "label": "Recoil strength ω₀τ₀",
+          "text": "The recoil time τ₀ compared with the time of a swing. For an electron that swings as fast as visible light it is about 0.00000002, so the figure exaggerates it a million times."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to stop at any moment of a swing."
+        }
+      },
+      "formulas": {
+        "force": "The recoil force. For a swing at angular frequency ω₀, the rate of change of the acceleration is −ω₀² times the velocity, so the force acts as a drag.",
+        "life": "Time for the energy to fall to 1/e."
+      },
+      "try": {
+        "1": "Set the strength to 0. The charge no longer radiates, and it swings for ever.",
+        "2": "Set it to 0.01, then to 0.02. Twice the recoil halves the number of swings, from 16 to 8.",
+        "3": "Stop the film as the charge passes the middle. The velocity is largest there, and so is the recoil. At the ends of the swing both are zero."
+      },
+      "limits": "The recoil is treated as a small correction, which is the Landau–Lifshitz form of the equation. The motion is much slower than light. The distance between the crests is not to scale: real light is far longer than the swing."
+    }
+  },
+  "recoilPush": {
+    "aria": "A charge with arrows for the push on it and for its acceleration, above a graph of both against time, for three solutions of the Abraham–Lorentz equation",
+    "before": "no push",
+    "slow": "1 s here = 2.5 τ₀",
+    "recoil": "recoil / F₀",
+    "fromRest": "Runaway",
+    "noRunaway": "Early start",
+    "reduced": "Landau–Lifshitz",
+    "rise": "Edges of the push",
+    "guide": {
+      "items": {
+        "force": {
+          "label": "Push F",
+          "text": "The dashed curve and the upper arrow. The push begins at t = 0, holds steady, and starts to fall at 8 τ₀. F₀ is its full strength."
+        },
+        "acceleration": {
+          "label": "Mass times acceleration, ma",
+          "text": "The solid curve and the lower arrow, for the solution you chose. Without radiation it would lie exactly on the push. The other two solutions are drawn faintly."
+        },
+        "recoil": {
+          "label": "Recoil",
+          "text": "The difference ma − F. This is the force of the charge's own radiation."
+        },
+        "solution": {
+          "label": "Three solutions",
+          "text": "Runaway: the charge has no acceleration until the push begins. Early start: the only solution that stays finite. Landau–Lifshitz: the recoil is worked out from the push itself."
+        },
+        "rise": {
+          "label": "Edges of the push",
+          "text": "How long the push takes to reach full strength, and to fade. For an electron one τ₀ is 6.27 × 10⁻²⁴ s, so every push in a laboratory has edges far longer than these."
+        },
+        "scrub": {
+          "label": "Time in units of τ₀",
+          "text": "Zero is the moment the push begins. Drag the bar to stop at any time."
+        },
+        "slow": {
+          "label": "Slow motion",
+          "text": "One second of the film shows 2.5 τ₀. For an electron that is slower than reality by about 10²³ times."
+        }
+      },
+      "formulas": {
+        "full": "The Abraham–Lorentz equation. It has one solution for every starting acceleration, and all but one run away.",
+        "reduced": "Landau and Lifshitz: put the change of the push where the change of the acceleration was."
+      },
+      "try": {
+        "1": "Choose Early start and stop at t = 0. The push has not begun, but the acceleration is already 0.43 of its full value.",
+        "2": "Choose Runaway. The charge starts off against the push, faster and faster, and does not stop when the push is over.",
+        "3": "Choose Landau–Lifshitz and stretch the edges from 1 to 6 τ₀. The step at each corner shrinks, and the curve comes close to the early-start one."
+      },
+      "limits": "A point charge moving much slower than light. At these times classical physics is no longer valid for a real electron, so this shows what the equation says and not what an electron does. The runaway curve leaves the graph and its arrow stops at the edge of the drawing."
+    }
+  },
+  "actionThrow": {
+    "aria": "A throw and a bent trial path with the same start and end, the graph of T minus V whose area is the action, and the action against the size of the bend, lowest at the real path",
+    "height": "height (m)",
+    "lagrangian": "T − V (J)",
+    "time": "time (s)",
+    "actionAxis": "action S (J·s)",
+    "bendAxis": "size of the bend (m)",
+    "real": "real",
+    "trial": "trial",
+    "one": "One bend",
+    "two": "Two bends",
+    "bend": "Size of the bend",
+    "action": "Action S",
+    "change": "Above the real path",
+    "quanta": "The same in Planck constants",
+    "guide": {
+      "items": {
+        "action": {
+          "label": "Action S",
+          "text": "The shaded area in the T − V graph. Parts above zero count as positive and parts below zero as negative."
+        },
+        "change": {
+          "label": "Above the real path",
+          "text": "How much larger the action of the trial path is than the action of the real throw, which is −0.401 J·s."
+        },
+        "quanta": {
+          "label": "The same in Planck constants",
+          "text": "The difference divided by h = 6.626 × 10⁻³⁴ J·s. For a thrown ball even a tiny bend costs an enormous number of them."
+        },
+        "bend": {
+          "label": "Size of the bend",
+          "text": "Pushes the trial path away from the real one in the middle. The start, the end and the time of one second stay the same."
+        },
+        "shape": {
+          "label": "One bend or two",
+          "text": "One bend makes the ball fly higher or lower. Two bends make it hurry in one half and lag in the other. The dotted curve shows the shape that is not chosen."
+        }
+      },
+      "formulas": {
+        "action": "The action of a path: T − V added up over the whole time.",
+        "change": "The change of action for a bend of size ε with n = 1 or 2. It has no term in ε itself, which is what stationary means."
+      },
+      "try": {
+        "1": "Bring the bend from 0.6 m to zero. The action falls and settles at its lowest value on the real path.",
+        "2": "Go from 0 to 0.1 m and then from 0.9 to 1 m. The same step costs far more when you are already far from the real path.",
+        "3": "Keep the size and choose two bends. The extra action is four times as large, because the ball must move faster."
+      },
+      "limits": "A 100 g ball goes straight up and is caught at the same height after exactly one second. There is no air, and V is zero at the hand. Only two shapes of bend are shown out of endlessly many."
+    }
+  },
+  "actionSaddle": {
+    "aria": "The path of a mass on a spring with two bent trial paths, and the change of action for each. After half a period one curve opens downwards and the other upwards",
+    "positionAxis": "position (cm)",
+    "timeAxis": "time (s)",
+    "actionAxis": "change of action (mJ·s)",
+    "sizeAxis": "change of path (cm)",
+    "real": "real path",
+    "half": "half a period",
+    "one": "One bend",
+    "two": "Two bends",
+    "kind": "The real path is",
+    "kinds": {
+      "least": "the least",
+      "level": "on the border",
+      "saddle": "a saddle"
+    },
+    "time": "Time followed",
+    "size": "Change of path",
+    "guide": {
+      "items": {
+        "one": {
+          "label": "One bend",
+          "text": "The change of action when the path bulges once to one side. It is positive for a short stretch of motion and negative after half a period."
+        },
+        "two": {
+          "label": "Two bends",
+          "text": "The change when the path bulges to one side and then to the other. It stays positive for the whole range shown."
+        },
+        "kind": {
+          "label": "The real path is",
+          "text": "The least if every small change raises the action. A saddle if some changes raise it and others lower it, like the seat of a horse saddle."
+        },
+        "time": {
+          "label": "Time followed",
+          "text": "How long the motion is watched, from its start in the middle. The two dots are the fixed ends."
+        },
+        "size": {
+          "label": "Change of path",
+          "text": "The largest distance between a trial path and the real one, the same for both shapes."
+        }
+      },
+      "formulas": {
+        "change": "The change of action for n bends. The first term comes from the extra speed and the second from the extra stretch of the spring."
+      },
+      "try": {
+        "1": "Set the time to 0.80 s. Both curves open upwards, and the real path has the least action.",
+        "2": "Set it to exactly 1.00 s. The curve for one bend is flat: swings of every size reach the middle at that moment, so all of them are real paths.",
+        "3": "Go on to 1.50 s. One bend now lowers the action and two bends still raise it, yet the real path is the same one that nature follows."
+      },
+      "limits": "A mass of 1 kg with a period of 2 s and no friction. Bends of three and more, not shown, raise the action even more, so the real path is never the one with the greatest action."
+    }
+  },
+  "poleStarCircle": {
+    "aria": "A map of the northern stars with a circle traced by the celestial pole between 11,000 BC and AD 15,000. It passes Thuban, Polaris, Errai, Alderamin and Vega.",
+    "centre": "ecliptic pole",
+    "rate": "1000 years a second",
+    "year": "Year",
+    "nearest": "Nearest of the named stars",
+    "distance": "Distance",
+    "bc": "{year} BC",
+    "ad": "AD {year}",
+    "jump": "{star}, {year}",
+    "stars": {
+      "edasich": "Edasich",
+      "thuban": "Thuban",
+      "kochab": "Kochab",
+      "polaris": "Polaris",
+      "errai": "Errai",
+      "alderamin": "Alderamin",
+      "deneb": "Deneb",
+      "deltaCygni": "δ Cygni",
+      "vega": "Vega"
+    },
+    "guide": {
+      "items": {
+        "year": {
+          "label": "Year",
+          "text": "The large dot is the celestial pole, the point of the sky straight above the North Pole. The years beside the circle show when it is there."
+        },
+        "star": {
+          "label": "Nearest of the named stars",
+          "text": "The ring marks the closest to the pole of the nine stars named on the map. Edasich and δ Cygni are fainter than the stars that usually get the title."
+        },
+        "distance": {
+          "label": "Distance",
+          "text": "The angle between that star and the pole. The full Moon is half a degree wide."
+        },
+        "scrub": {
+          "label": "The pole's path",
+          "text": "There is a tick for every thousand years. Drag the bar to move the pole along the path."
+        },
+        "jump": {
+          "label": "Closest approaches",
+          "text": "Each button goes to the time when that star is nearest the pole."
+        }
+      },
+      "formulas": {
+        "radius": "The dashed line from the centre to the pole is the tilt of the axis, which is why the circle has this size."
+      },
+      "try": {
+        "1": "Go to Thuban and then to Polaris. The pole needs about 4900 years for the trip, almost a fifth of the circle.",
+        "2": "Play the whole run and look for long stretches with no star near the pole. Around AD 300 the best one is more than 9° away.",
+        "3": "Compare the two ends of the path near Vega. They do not meet exactly, because the tilt and the plane of the Earth's orbit change a little too."
+      },
+      "limits": "The map is centred on the ecliptic pole of the year 2000 and shows stars brighter than magnitude 4.5, plus a few that the constellation lines need. The stars drift with their own motions. Nutation is far too small to see here."
+    }
+  },
+  "poleStarDistance": {
+    "aria": "Star trails around the celestial pole in a chosen year, and a graph of the distance of seven bright stars from the pole between 11,000 BC and AD 15,000",
+    "year": "Year",
+    "nearest": "Nearest star",
+    "distance": "Distance from the pole",
+    "circle": "Width of its daily circle",
+    "axisDistance": "distance from the pole",
+    "axisYear": "year (minus = BC)",
+    "bc": "{year} BC",
+    "ad": "AD {year}",
+    "stars": {
+      "thuban": "Thuban",
+      "kochab": "Kochab",
+      "polaris": "Polaris",
+      "errai": "Errai",
+      "alderamin": "Alderamin",
+      "deneb": "Deneb",
+      "vega": "Vega",
+      "edasich": "Edasich",
+      "deltaCygni": "δ Cygni"
+    },
+    "guide": {
+      "items": {
+        "star": {
+          "label": "Nearest star",
+          "text": "The closest to the pole of the seven stars on the graph. In the picture of the sky it has the same colour as its curve."
+        },
+        "distance": {
+          "label": "Distance from the pole",
+          "text": "Each curve falls as the pole approaches the star and rises again as it leaves. The lowest point is the star's best time as a pole star."
+        },
+        "circle": {
+          "label": "Width of its daily circle",
+          "text": "The star goes round the pole once a day on the dotted circle, whose width is twice the distance. The smaller it is, the better the star shows north."
+        },
+        "year": {
+          "label": "Year",
+          "text": "Moves the dashed line on the graph and shows the sky around the pole in that year."
+        }
+      },
+      "formulas": {
+        "speed": "How fast the pole crosses the sky: the precession rate times the sine of the tilt. That is 20 seconds of arc a year, or a degree in 180 years."
+      },
+      "try": {
+        "1": "Start at AD 2000 and go to AD 2100. The daily circle of Polaris shrinks from 1.5° to 0.9°.",
+        "2": "Go to 1 BC. No bright trail starts near the cross: a sailor of that time had no star to mark the pole.",
+        "3": "Find the four stars whose curves come below 2°. Vega, the brightest of the seven, is not one of them."
+      },
+      "limits": "The trails show two hours, 30° of the daily turn, for stars down to about magnitude 4.5 within 12° of the pole. A real photograph shows many fainter stars, and air near the horizon bends the circles slightly."
+    }
+  },
+  "rimAcceleration": {
+    "aria": "A wheel speeding up from rest, with arrows for the acceleration of one point on the rim along the path and toward the axis, beside a graph of both against the angle turned",
+    "alpha": "Angular acceleration α",
+    "slow": "½× speed",
+    "guide": {
+      "items": {
+        "angle": {
+          "label": "Angle turned θ",
+          "text": "Measured from the dashed line where the point started. One radian is about 57°. The run ends at 1.5 rad, a little less than a quarter turn."
+        },
+        "omega": {
+          "label": "Angular velocity ω",
+          "text": "The turning rate of the wheel, which starts at zero. After an angle θ it is √(2αθ)."
+        },
+        "tangential": {
+          "label": "Along the path, αr",
+          "text": "Changes how fast the point moves. It is there from the first instant and stays the same as long as α does."
+        },
+        "centripetal": {
+          "label": "Toward the axis, ω²r",
+          "text": "Changes the direction in which the point moves. It is zero at the start and grows with the square of ω."
+        },
+        "total": {
+          "label": "Whole acceleration a",
+          "text": "The two parts are at right angles, so they add by Pythagoras. The arrow starts along the path and swings towards the axis."
+        },
+        "alpha": {
+          "label": "Angular acceleration α",
+          "text": "A larger value makes every arrow longer in the same proportion. The angles between them do not change."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to stop the wheel at any angle."
+        }
+      },
+      "formulas": {
+        "parts": "The two parts for a point at distance r from the axis. Here r = 0.5 m.",
+        "ratio": "From rest with a steady α, ω² = 2αθ, so the ratio depends on the angle alone."
+      },
+      "try": {
+        "1": "Stop at θ = 0.5 rad. The two parts are equal, and the whole acceleration points halfway between the path and the axis.",
+        "2": "Move α from 1 to 3 rad/s². The lines on the graph get steeper, but they still cross at half a radian.",
+        "3": "Let the run end. At 1.5 rad the inward part is three times the other. After one full turn it would be more than twelve times."
+      },
+      "limits": "The angular acceleration is steady and the wheel is rigid. Gravity is left out: only the acceleration needed for the motion is shown."
+    }
+  },
+  "discSpeed": {
+    "aria": "A disc turning under a reading head, beside graphs of angular velocity and track speed against distance from the centre, for a vinyl record and a compact disc",
+    "record": "Record",
+    "cd": "CD",
+    "rpm": "Turns per minute",
+    "radius": "Distance from the centre",
+    "slow": "¼× speed",
+    "guide": {
+      "items": {
+        "omega": {
+          "label": "Angular velocity ω",
+          "text": "The angle the disc turns through each second. The shaded slice is the part that passes the reading head in a tenth of a second: 20° on the record at every radius, and from 128° to 298° on the CD."
+        },
+        "rpm": {
+          "label": "Turns per minute",
+          "text": "The same rate in everyday units. The record stays at 33⅓. The CD goes from about 500 near the centre to about 210 at the edge."
+        },
+        "speed": {
+          "label": "Track speed v",
+          "text": "How fast the track passes under the head: v = ωr. It is the length of the bright arc divided by a tenth of a second. The CD holds it at 1.3 m/s."
+        },
+        "disc": {
+          "label": "Record or CD",
+          "text": "The band on the disc is where the music is. Both discs fill the same space in the drawing, but the record is 30 cm across and the CD 12 cm."
+        },
+        "radius": {
+          "label": "Distance from the centre",
+          "text": "Where the needle or the laser is reading. A record plays from the edge inwards, a CD from the inside out."
+        },
+        "slow": {
+          "label": "Quarter speed",
+          "text": "The disc is shown turning four times slower than in a real player. The numbers are the real ones."
+        }
+      },
+      "formulas": {
+        "speed": "Track speed at distance r from the centre.",
+        "cd": "How a CD player sets its motor to keep v the same."
+      },
+      "try": {
+        "1": "Choose the record and move the head from the edge to the centre. ω stays at 3.49 rad/s, while v falls from 0.51 to 0.21 m/s.",
+        "2": "Choose the CD and do the same. Now v stays put, and ω climbs from 22 to 52 rad/s.",
+        "3": "Look at the dotted line in the lower graph. Carried on inwards, the record's line reaches zero at r = 0: the centre turns but does not travel."
+      },
+      "limits": "Grooves and pits are not drawn, and only one radius is read at a time. The CD speed is set to the middle of the allowed range, 1.2 to 1.4 m/s. Computer drives spin discs many times faster than a music player does."
+    }
+  },
   "angularVelocity": {
     "aria": "A wheel turning, with the velocity of one point on its rim",
     "period": "Period T",
@@ -4636,6 +5382,224 @@
       "limits": "The push is a smooth sine wave that pulls as well as pushes; a real hand gives a short shove once per swing. For that reason a real hand can also push on every second swing with success. The friction is taken as proportional to the speed, and the swing as keeping the same rhythm at every height. A real swing at 35° takes about 2% longer, which would slowly put the push out of step."
     }
   },
+  "seismometerResponse": {
+    "aria": "A mass hanging on a damped spring in a frame that shakes with the ground, with a pen writing on paper fixed to the frame, beside a graph in decibels of how far the pen and the mass move at each frequency of the ground",
+    "pen": "Pen",
+    "mass": "Mass",
+    "ground": "Ground",
+    "lag": "Pen lags by",
+    "flat": "Flat above",
+    "responseAxis": "Motion ÷ ground motion (dB)",
+    "frequencyAxis": "Frequency ÷ natural f₀",
+    "drive": "Ground frequency",
+    "q": "Q factor",
+    "guide": {
+      "items": {
+        "pen": {
+          "label": "Pen",
+          "text": "How far the pen moves on the paper for each unit of ground motion. The paper rides with the ground, so this is the mass measured against its shaken frame. Each step of 20 dB is a factor of ten."
+        },
+        "mass": {
+          "label": "Mass",
+          "text": "How far the mass really moves, seen by someone who is not shaken. The dotted line across the instrument is its place at rest. Low values are what a soft mounting under a machine or a microphone is after."
+        },
+        "lag": {
+          "label": "Pen lags by",
+          "text": "How far the pen runs behind the ground, where 360° is a full cycle. It is 90° at the natural frequency and nears 180° for fast shaking: the pen then moves opposite to the ground, because the mass stays put."
+        },
+        "flat": {
+          "label": "Flat above",
+          "text": "From this frequency up, the pen's swing stays within a factor of 1.41 of the ground's, larger or smaller. The shaded band on the graph shows this flat range."
+        },
+        "drive": {
+          "label": "Ground frequency",
+          "text": "The frequency of the shaking, as a multiple of the natural frequency f₀ of the mass on its spring. The slider and the axis go in equal ratios, from a tenth of f₀ to ten times f₀."
+        },
+        "q": {
+          "label": "Q factor",
+          "text": "Set by the damper under the mass. Less damping gives a higher Q and a peak at f₀."
+        }
+      },
+      "formulas": {
+        "pen": "The pen's curve, with r the ground frequency divided by f₀. For large r it settles at 1.",
+        "mass": "The curve of the mass itself. For large r it falls towards zero.",
+        "decibel": "Decibels of an amplitude ratio R. A ratio of 1 is 0 dB, and 0.1 is −20 dB."
+      },
+      "try": {
+        "1": "Set the frequency to 0.10. Ground, frame and mass rise and fall together, and the pen moves only a hundredth as far as the ground: −40 dB.",
+        "2": "Set it to 10. Now the mass hardly moves, and the pen draws the ground's motion at full size.",
+        "3": "Go to 1.00 and raise Q from 0.7 to 4. The pen swings 4 times as far as the ground, and the flat range now starts at 1.81 f₀ instead of 1.01 f₀.",
+        "4": "Find the frequency where the mass moves exactly as far as the ground, 0 dB. It is 1.41 f₀, whatever Q you choose. Only above it does a soft mounting protect what stands on it."
+      },
+      "limits": "The motion shown is the settled one, for shaking at a single frequency. Real ground moves at many frequencies at once, and the start of an earthquake adds a short extra swing. The drawing runs with a natural frequency of 0.4 Hz. Modern seismometers hold the mass in place with an electric force and record that force, which widens the flat range far beyond what a spring and a damper give."
+    }
+  },
+  "stringModes": {
+    "ariaSingle": "A string fixed at both ends swinging in one standing wave, with the still points marked N and the points of largest swing marked A",
+    "ariaFourier": "A plucked string built from its first modes, each swinging at its own frequency, with the shape at the moment of release drawn dashed",
+    "nodeMark": "N",
+    "antinodeMark": "A",
+    "slow": "slow motion",
+    "single": "One mode",
+    "fourier": "Plucked string",
+    "antinodes": "Antinodes",
+    "nodes": "Nodes",
+    "spacing": "Antinode to antinode",
+    "frequency": "Frequency",
+    "corner": "Height at the plucked point",
+    "n": "Mode number",
+    "sum": "Modes added up",
+    "guide": {
+      "items": {
+        "antinodes": {
+          "label": "Antinodes (A)",
+          "text": "The points that swing farthest, one in the middle of every loop. The upright bars show how far they go. Mode n has n of them."
+        },
+        "nodes": {
+          "label": "Nodes (N)",
+          "text": "The points that never move: the two fixed ends and one between each pair of loops. Mode n has n + 1 of them, counting the ends."
+        },
+        "spacing": {
+          "label": "Antinode to antinode",
+          "text": "Half a wavelength, which is the length L of the string divided by n. From an antinode to the nearest node is half of that."
+        },
+        "frequency": {
+          "label": "Frequency",
+          "text": "Compared with the lowest note f₁. Shorter loops swing faster, in exact proportion."
+        },
+        "corner": {
+          "label": "Height at the plucked point",
+          "text": "How much of the sharp corner under the finger the chosen modes reproduce at the moment of release."
+        },
+        "view": {
+          "label": "One mode or a plucked string",
+          "text": "A single mode keeps its shape and has fixed antinodes. A plucked string is many modes at once, and its shape changes all the time. The dashed line is the shape at the moment of release."
+        },
+        "n": {
+          "label": "Mode number",
+          "text": "How many loops fit between the ends. The shaded area is everything the string sweeps through."
+        },
+        "sum": {
+          "label": "Modes added up",
+          "text": "How many of the lowest modes are used to build the plucked string."
+        },
+        "slow": {
+          "label": "Slow motion",
+          "text": "The lowest mode is drawn at 0.4 swings a second. A real guitar string makes a hundred or more."
+        }
+      },
+      "formulas": {
+        "shape": "Shape and motion of mode n. The sine says how far each place swings, the cosine when.",
+        "antinode": "Where the antinodes are: m runs from 1 to n."
+      },
+      "try": {
+        "1": "Set the mode number to 1. There is one antinode, in the middle of the string.",
+        "2": "Go to mode 2. The middle has turned from an antinode into a node, and the frequency has doubled.",
+        "3": "Watch two neighbouring antinodes in any mode. When one is up, the other is down.",
+        "4": "Choose the plucked string and add up only 1 mode, then 40. The corner grows sharp, and no point between the ends stays still any more."
+      },
+      "limits": "The swing is drawn far larger than on a real string, and nothing dies away. Every mode is an exact multiple of the lowest; on a real string stiffness makes the high ones slightly sharp."
+    }
+  },
+  "pipeAntinodes": {
+    "aria": "Slices of air sliding to and fro in a pipe, tinted where the air is squeezed, above graphs of the displacement and of the pressure along the pipe with their antinodes marked",
+    "displacementAxis": "Displacement (share of largest)",
+    "pressureAxis": "Pressure (share of largest)",
+    "lengthAxis": "Distance along the pipe (cm)",
+    "slow": "600× slower",
+    "open": "Open at both ends",
+    "closed": "Closed at one end",
+    "displacement": "Displacement antinodes",
+    "pressure": "Pressure antinodes",
+    "spacing": "Between neighbours",
+    "frequency": "Frequency",
+    "n": "Note of the pipe",
+    "guide": {
+      "items": {
+        "displacement": {
+          "label": "Displacement antinodes",
+          "text": "Places where the air slides to and fro the most. An open end is always one of them, or very nearly. The curve shows how far each slice is from its place; up means forwards along the pipe."
+        },
+        "pressure": {
+          "label": "Pressure antinodes",
+          "text": "Places where the pressure rises and falls the most. The air there stays put while its neighbours squeeze it from both sides and then pull back. A closed end is always one of them."
+        },
+        "spacing": {
+          "label": "Between neighbours",
+          "text": "Distance between two antinodes of the same kind: half a wavelength. A displacement antinode and the nearest pressure antinode are half as far apart."
+        },
+        "frequency": {
+          "label": "Frequency",
+          "text": "For a pipe 60 cm long and sound at 343 m/s, the speed in air at 20 °C."
+        },
+        "air": {
+          "label": "The air",
+          "text": "Each upright line is a thin slice of air. The tint is stronger where the air is squeezed and weaker where it is thinned out."
+        },
+        "end": {
+          "label": "End of the pipe",
+          "text": "At a closed end the air cannot move. At an open end the pressure cannot rise much, because the room outside takes up the air."
+        },
+        "n": {
+          "label": "Note of the pipe",
+          "text": "1 is the lowest note, and the next ones follow in order. A pipe closed at one end has only the odd multiples of its lowest note."
+        },
+        "slow": {
+          "label": "600× slower",
+          "text": "Real air swings hundreds of times a second. All notes are slowed down by the same factor, so higher notes still look faster."
+        }
+      },
+      "formulas": {
+        "slope": "The pressure follows the slope of the displacement. K is the stiffness of the air. Where the displacement has a peak its slope is zero, and so is the change of pressure.",
+        "open": "Frequencies of a pipe open at both ends.",
+        "closed": "Frequencies of a pipe closed at one end."
+      },
+      "try": {
+        "1": "Compare the two graphs. Every antinode of one stands at a node of the other.",
+        "2": "Choose the pipe open at both ends and note 1. The air moves most at the ends, and the pressure swings most in the middle, at 30 cm.",
+        "3": "Close one end, still with note 1. The frequency drops from 286 to 143 Hz, because the pipe now holds a quarter of a wavelength instead of a half.",
+        "4": "Point at a graph and slide along it: the number at the side shows how large the swing is at each place."
+      },
+      "limits": "The slices are drawn moving by centimetres; in an ordinary sound the air moves by a tiny fraction of a millimetre. The antinode at a real open end lies a little outside the pipe, by about 0.6 of its radius, which makes the note slightly lower than shown. The pipe is straight and has no holes."
+    }
+  },
+  "chladni": {
+    "aria": "A square metal plate seen from above with grains of sand hopping away from the places that vibrate and gathering along the lines that stay still, with rings around the antinodes",
+    "antinodes": "Antinodes",
+    "sand": "Sand that has settled",
+    "ratio": "Against the lowest note",
+    "guide": {
+      "items": {
+        "antinodes": {
+          "label": "Antinodes",
+          "text": "The ringed places move more than everything around them. The two tints mark opposite directions: while one kind is up, the other is down."
+        },
+        "sand": {
+          "label": "Sand that has settled",
+          "text": "Share of the grains lying where the plate moves less than a tenth of its largest swing. The thin line under the sand is where it does not move at all."
+        },
+        "ratio": {
+          "label": "Against the lowest note",
+          "text": "This frequency divided by the lowest one of the plate. Unlike the notes of a string, these are not whole multiples."
+        },
+        "pattern": {
+          "label": "Pattern",
+          "text": "Eight of the plate's own vibrations, by the frequency each would have on a steel plate 24 cm wide and 1 mm thick. Choosing one scatters fresh sand."
+        }
+      },
+      "formulas": {
+        "shape": "Shape of the plate in its simplest form: vibrations u of a free bar along one side, times those along the other. The drawing adds a few small terms of the same kind.",
+        "still": "Where the sand ends up."
+      },
+      "try": {
+        "1": "Press replay and follow the sand. Nothing pulls it to the lines. The grains are thrown about until they happen to land where the plate is still.",
+        "2": "Choose 57 Hz, the lowest pattern. The still lines form a cross through the middle, and the four corners are the antinodes.",
+        "3": "Choose 103 Hz. The still line is a ring, and the middle of the plate has become an antinode.",
+        "4": "Go up to 715 Hz. More antinodes fit on the plate, each with less room, and the figure becomes finer."
+      },
+      "limits": "The plate floats freely, with nothing holding it. A real one is often clamped in the middle, and then patterns that need the middle to move cannot form. Real grains also bounce up and are pushed by the air: very fine powder does the opposite and collects at the antinodes. The shapes come from Ritz's method and are close to the exact ones."
+    }
+  },
   "resonanceCurve": {
     "aria": "Two graphs against the push frequency: the amplitude of an oscillator, with a peak near its natural frequency, and the lag of the motion behind the push, which rises from 0 to 180 degrees",
     "amplitudeAxis": "Amplitude (× steady push)",
@@ -5512,6 +6476,519 @@
       "limits": "The sample is heated slowly and evenly at normal air pressure. The specific heats of ice, water and steam are taken as constant, which is close but not exact. The 35 dots stand for about 10²⁴ molecules, and steam really takes up some 1,600 times the space of the water, far more than the picture can show."
     }
   },
+  "bicyclePump": {
+    "aria": "A pump with its outlet shut squeezes air in one stroke, beside a thermometer and a graph of the air's temperature against how far it is squeezed, with the limits for no heat escaping and for all of it escaping",
+    "temperatureAxis": "Air temperature (°C)",
+    "ratioAxis": "Compression V₁/V",
+    "noEscape": "no heat escapes",
+    "allEscapes": "all heat escapes",
+    "temperature": "Air temperature",
+    "pressure": "Pressure",
+    "ratio": "Compression",
+    "escaped": "Work lost as heat",
+    "stroke": "Time of the stroke",
+    "presets": {
+      "fast": "Fast, 0.1 s",
+      "steady": "Steady, 1 s",
+      "slow": "Slow, 30 s"
+    },
+    "guide": {
+      "items": {
+        "temperature": {
+          "label": "Air temperature",
+          "text": "The solid curve, the dot and the thermometer. The air starts at the temperature of the room, 22 °C."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "The pressure of the air in the barrel. It starts at one atmosphere, 101 kPa. Hotter air pushes back harder, so a fast stroke ends at a higher pressure."
+        },
+        "ratio": {
+          "label": "Compression",
+          "text": "The volume at the start divided by the volume now. A full stroke squeezes the air 3.2 times. Drag the time bar to move the piston."
+        },
+        "escaped": {
+          "label": "Work lost as heat",
+          "text": "The part of the work done on the air that has already left through the wall. Zero would be a perfect adiabatic stroke."
+        },
+        "sealed": {
+          "label": "No heat escapes",
+          "text": "The upper dashed curve, the adiabatic limit. A full stroke would end at 197 °C."
+        },
+        "room": {
+          "label": "All heat escapes",
+          "text": "The lower dashed line, the isothermal limit. The air stays at the temperature of the room."
+        },
+        "stroke": {
+          "label": "Time of the stroke",
+          "text": "From a tenth of a second to half a minute. The slider moves in equal ratios, and changing it leaves the piston where it is. Every stroke is played in 3 seconds; t is the real time."
+        },
+        "presets": {
+          "label": "Three strokes",
+          "text": "Each button sets the time and plays the stroke from the start."
+        }
+      },
+      "formulas": {
+        "limit": "The upper dashed curve. T is in kelvin, and γ = 1.4 for air.",
+        "leak": "The solid curve. Squeezing warms the air, and the leak cools it towards the room temperature T₀ with a time constant τ of 1 second."
+      },
+      "try": {
+        "1": "Press Fast. The curve almost follows the upper limit and ends at 189 °C. Only 4% of the work has escaped.",
+        "2": "Press Steady. The stroke takes as long as the leak needs, and the air ends in between, at 139 °C.",
+        "3": "Press Slow. The air ends at 30 °C, 8 degrees above the room, and 94% of the work has gone out as heat.",
+        "4": "Compare the final pressures of Fast and Slow. The air is squeezed into the same space, but the hot air pushes about one and a half times as hard."
+      },
+      "limits": "The outlet stays shut, the piston moves at a steady speed and there is no friction. All the air has one temperature, the wall stays at the temperature of the room, and the 1 second for the leak is a round value chosen for a small pump. Real pumps let the air out into the tyre, and their barrels warm up after many strokes."
+    }
+  },
+  "isothermalVsAdiabatic": {
+    "aria": "Graph of pressure against volume for one mole of gas squeezed from 40 litres to a chosen volume, once at constant temperature and once with no heat exchanged. The adiabatic curve is steeper and ends at a higher pressure",
+    "pressureAxis": "Pressure (kPa)",
+    "volumeAxis": "Volume (L)",
+    "adiabat": "adiabatic",
+    "isotherm": "isothermal",
+    "start": "start",
+    "adPressure": "Adiabatic: pressure",
+    "adTemperature": "temperature",
+    "adWork": "work done on it",
+    "isoPressure": "Isothermal: pressure",
+    "isoWork": "work done on it",
+    "volume": "Squeeze to",
+    "monatomic": "Single atoms, γ = 5/3",
+    "diatomic": "Pairs of atoms, γ = 7/5",
+    "guide": {
+      "items": {
+        "adPressure": {
+          "label": "Adiabatic: pressure",
+          "text": "The final pressure when no heat is exchanged, the upper curve."
+        },
+        "adTemperature": {
+          "label": "Adiabatic: temperature",
+          "text": "How hot the gas is at the end of the adiabatic squeeze. It started at 300 K, or 27 °C."
+        },
+        "adWork": {
+          "label": "Adiabatic: work done on the gas",
+          "text": "The area under the upper curve. All of it stays in the gas as internal energy."
+        },
+        "isoPressure": {
+          "label": "Isothermal: pressure",
+          "text": "The final pressure when the gas is kept at 300 K, the lower curve."
+        },
+        "isoWork": {
+          "label": "Isothermal: work done on the gas",
+          "text": "The area under the lower curve. All of it leaves the gas as heat."
+        },
+        "volume": {
+          "label": "Squeeze to",
+          "text": "The final volume, from 39 down to 10 litres. Both paths start at 40 litres and end at the same volume."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Helium and argon are made of single atoms. Nitrogen and oxygen, and so air, are made of pairs."
+        }
+      },
+      "formulas": {
+        "adiabat": "The upper curve. V₁ and p₁ belong to the start.",
+        "isotherm": "The lower curve, Boyle's law."
+      },
+      "try": {
+        "1": "Squeeze to 20 litres, half the volume. The isothermal pressure doubles from 62 to 125 kPa. The adiabatic one reaches 198 kPa.",
+        "2": "Go on to 10 litres. The gas of single atoms ends at 756 K, two and a half times its first temperature.",
+        "3": "Switch to pairs of atoms. The adiabatic curve comes down and the gas ends at 522 K, because pairs also store energy by turning.",
+        "4": "Open the figure in full view and point at each work. The shaded areas show that the adiabatic squeeze costs more."
+      },
+      "limits": "The gas is ideal and γ stays constant. Both squeezes are smooth and slow enough for the pressure to be the same everywhere in the gas; the adiabatic one is perfectly insulated. Air close to 1000 K would have a slightly smaller γ."
+    }
+  },
+  "magneticCoolingEntropy": {
+    "aria": "Graph of spin entropy against temperature from 10 millikelvin to 10 kelvin, with two curves: one without a magnetic field and one with it. One arrow drops from the first curve to the second at constant temperature, a second arrow runs at constant entropy back to the first curve at a far lower temperature",
+    "entropyAxis": "Spin entropy S/R",
+    "temperatureAxis": "Temperature (K)",
+    "final": "Final temperature",
+    "removed": "Entropy removed",
+    "heat": "Heat to the bath",
+    "field": "Magnetic field B",
+    "bath": "Starting temperature",
+    "guide": {
+      "items": {
+        "final": {
+          "label": "Final temperature",
+          "text": "Where step 2 meets the curve for no field. The isolated salt keeps its entropy, so it can only move sideways on this graph, towards the cold."
+        },
+        "removed": {
+          "label": "Entropy removed",
+          "text": "The length of step 1, as a share of the entropy the spins had at the start. The bath carries it off while the field rises."
+        },
+        "heat": {
+          "label": "Heat to the bath",
+          "text": "The entropy removed times the starting temperature, for one mole of the salt. The helium bath has to absorb it."
+        },
+        "zeroField": {
+          "label": "Curve B = 0",
+          "text": "No magnet. The spins stay almost fully random down to about 0.2 K. Below that they start to feel their neighbours, and the entropy falls."
+        },
+        "withField": {
+          "label": "Curve with the field",
+          "text": "The same salt in the magnet. The field puts the spins in order at a far higher temperature, so the whole curve shifts towards the warm side."
+        },
+        "ceiling": {
+          "label": "Dotted line ln 4",
+          "text": "The most entropy these spins can have. A chromium ion of spin 3/2 can point in 4 ways, and here all 4 are equally likely."
+        },
+        "field": {
+          "label": "Magnetic field B",
+          "text": "The strongest field used, from 0.2 to 4 tesla. A hospital MRI scanner usually has 1.5 or 3 tesla."
+        },
+        "bath": {
+          "label": "Starting temperature",
+          "text": "The temperature of the helium bath. Ordinary liquid helium boils at 4.2 K, and pumping on it brings it down to a little above 1 K."
+        }
+      },
+      "formulas": {
+        "final": "The temperature after the field is switched off. b is the small field the neighbouring ions make, 0.041 T here. It sets how cold the salt can get.",
+        "heat": "The heat given to the bath in step 1. ΔS is the length of the vertical arrow."
+      },
+      "try": {
+        "1": "Start with 2 T and 1.3 K. Step 1 removes 69% of the entropy, and step 2 ends at 27 mK, about 49 times colder than the bath.",
+        "2": "Double the field to 4 T. The final temperature halves, to 13 mK.",
+        "3": "Go back to 2 T and start from 4.2 K. Only 16% of the entropy can be removed, and the salt ends at 86 mK. A colder start pays twice.",
+        "4": "Lower the field to 0.2 T. The two curves almost touch, step 1 shrinks to nothing, and there is little left to cool with."
+      },
+      "limits": "The salt is chrome alum, treated as free spins in the applied field plus a fixed field of 0.041 T from their neighbours, chosen to match the published entropy at 50 mK. In the real salt the spins order by themselves near 10 mK, so the coldest results shown here are optimistic. The heat stored in the vibrations of the crystal is tiny at these temperatures and is left out."
+    }
+  },
+  "magneticCoolingSteps": {
+    "aria": "A block of salt holding 24 spins sits between a helium bath above and a detector below, with a magnet coil on each side. Two graphs show the magnetic field and the temperature over five steps. The field rises at constant temperature, the switch opens, the field falls and the temperature falls with it",
+    "bath": "helium bath, 1.3 K",
+    "detector": "detector",
+    "magnet": "magnet",
+    "switchClosed": "switch closed",
+    "switchOpen": "switch open",
+    "fieldAxis": "Field (T)",
+    "temperatureAxis": "Temperature (K)",
+    "notToScale": "times not to scale",
+    "step": "Step",
+    "steps": {
+      "magnetise": "raise the field",
+      "isolate": "open the switch",
+      "lower": "lower the field",
+      "hold": "hold the cold",
+      "warm": "used up",
+      "stuck": "no cooling"
+    },
+    "field": "Field",
+    "temperature": "Temperature",
+    "entropy": "Spin entropy",
+    "capacity": "Holds for",
+    "peak": "Highest field",
+    "hold": "Hold at",
+    "openIt": "Open the switch",
+    "keepClosed": "Leave it closed",
+    "guide": {
+      "items": {
+        "step": {
+          "label": "Step",
+          "text": "The five steps, numbered under the graphs. In a real refrigerator steps 1 to 3 take about an hour and step 4 can last a day or more."
+        },
+        "field": {
+          "label": "Field",
+          "text": "The field of the magnet now. The coils beside the salt are drawn stronger when the field is stronger."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "The temperature of the salt. The axis is logarithmic, because the salt gets dozens of times colder. The spins also jiggle less when the crystal is cold."
+        },
+        "entropy": {
+          "label": "Spin entropy",
+          "text": "How disordered the spins are, in units of the gas constant R. The most possible is 1.39. It drops in step 1 and does not change in step 3."
+        },
+        "capacity": {
+          "label": "Holds for",
+          "text": "How long one mole of the salt, about 500 g, could absorb a leak of one microwatt from the detector before the field is used up."
+        },
+        "peak": {
+          "label": "Highest field",
+          "text": "The field reached in step 1. The magnet is superconducting, so holding the field costs almost no power."
+        },
+        "hold": {
+          "label": "Hold at",
+          "text": "The temperature the detector needs. The field stops falling when the salt gets there, and is then let down slowly to keep it."
+        },
+        "switch": {
+          "label": "Heat switch",
+          "text": "The link between the salt and the bath. It has to conduct well in step 1 and hardly at all afterwards."
+        }
+      },
+      "formulas": {
+        "ratio": "What stays fixed while the salt is isolated. The effective field and the temperature fall together, so each spin keeps its place.",
+        "capacity": "The heat the salt can absorb while it holds the temperature T: the entropy it has left to gain, times T."
+      },
+      "try": {
+        "1": "Watch step 3. The field falls and the temperature falls with it, but hardly a spin turns over. The order won in step 1 is what does the cooling.",
+        "2": "Watch step 4. Heat from the detector now tips the spins over one by one, while the temperature stays at 50 mK.",
+        "3": "Leave the switch closed. The field goes up and down and the spins end as random as they began. Heat goes out to the bath and comes straight back, and nothing gets cold.",
+        "4": "Set the highest field to 4 T. The same salt now holds 50 mK for 93 hours instead of 52."
+      },
+      "limits": "The salt is chrome alum in the same simple model as the graph of entropy. Only 24 spins stand for some 10²³, so one of them turning looks like a jump. The bath, the switch and the magnet are perfect, and the leak comes only from the detector."
+    }
+  },
+  "muonSpinRing": {
+    "aria": "A muon circles a storage ring seen from above, carrying one arrow for its momentum and one for its spin. A dial in the middle shows the spin slowly getting ahead of the momentum, and a graph shows the number of fast positrons rising and falling once per turn gained",
+    "rateAxis": "Fast positrons (average = 1)",
+    "lapAxis": "Laps of the ring",
+    "slowed": "4.5 million × slower",
+    "momentum": "momentum",
+    "spin": "spin",
+    "laps": "Laps",
+    "ahead": "Spin ahead by",
+    "positrons": "Fast positrons",
+    "period": "Laps per turn gained",
+    "cases": {
+      "none": "g = 2 exactly",
+      "real": "Real muon",
+      "five": "Anomaly × 5"
+    },
+    "guide": {
+      "items": {
+        "momentum": {
+          "label": "Momentum",
+          "text": "The direction the muon is flying. The magnetic field bends it round the ring, so this arrow makes one turn per lap. In the dial it is held still, pointing up."
+        },
+        "spin": {
+          "label": "Spin",
+          "text": "The direction of the muon's own small magnet. The same field turns it too, slightly faster than it turns the motion."
+        },
+        "ahead": {
+          "label": "Spin ahead by",
+          "text": "The angle between the two arrows. The marks on the rim of the dial show where the spin pointed after each lap."
+        },
+        "positrons": {
+          "label": "Fast positrons",
+          "text": "Muons decay into positrons, which fly off mostly along the spin. When the spin points forwards the positrons get the speed of the muon as well, so detectors inside the ring count more fast ones."
+        },
+        "period": {
+          "label": "Laps per turn gained",
+          "text": "How many laps it takes the spin to gain a whole turn, marked by the dashed lines. The experiment measures this time very precisely."
+        },
+        "laps": {
+          "label": "Laps",
+          "text": "Each lap of the 14-metre ring takes 0.149 microseconds. Drag the bar to stop at any moment."
+        },
+        "case": {
+          "label": "Which muon",
+          "text": "The real one, one with g exactly 2, and an invented one whose anomaly is five times larger, to make the effect easy to see."
+        }
+      },
+      "formulas": {
+        "gain": "How fast the spin turns, compared with the motion. The anomaly a is about 0.00117 and γ is 29.3 in this ring, so the spin gains 3.4% of a turn per lap.",
+        "frequency": "The rate at which the spin gets ahead. The speed of the muon has dropped out: only the field B and the anomaly a are left."
+      },
+      "try": {
+        "1": "Run the real muon. After one lap the spin is only 12° ahead. The full turn takes 29.3 laps, which is 4.4 microseconds.",
+        "2": "Choose g = 2 exactly. The two arrows stay locked together for ever and the count of positrons is flat. A wave on the graph means that g is not 2.",
+        "3": "Choose the anomaly × 5. The spin now gains a turn in 5.9 laps, and the wave is five times quicker. The frequency of the wave is a direct measure of the anomaly.",
+        "4": "Stop the real muon near lap 15. The spin points backwards, and the count of fast positrons is at its lowest."
+      },
+      "limits": "The size of the wave on the graph is a round value. Real muons also decay as they go, so the real count shrinks while it waves, with a time constant of 64 microseconds. Here the spin starts out along the motion, which need not be the case in the real beam. The field points towards you and the muon is positive."
+    }
+  },
+  "magneticMomentTest": {
+    "aria": "A chart of measured and predicted values of the magnetic anomaly, one row per value with a bar for its uncertainty. For the muon, all four measurements agree, the 2020 prediction lies well below them and the 2025 prediction overlaps them. For the electron, two predictions lie on either side of the measurement",
+    "axis": {
+      "muon": "a × 10¹¹ − 116 592 000",
+      "electron": "a × 10¹² − 1 159 652 180"
+    },
+    "values": {
+      "bnl2006": "Brookhaven, 2006",
+      "fnal2021": "Fermilab, 2021",
+      "fnal2023": "Fermilab, 2023",
+      "fnal2025": "Fermilab final, 2025",
+      "world": "World average",
+      "theory2020": "Theory, 2020",
+      "theory2025": "Theory, 2025",
+      "harvard2008": "Harvard, 2008",
+      "nw2023": "Northwestern, 2023",
+      "caesium": "Theory, caesium α",
+      "rubidium": "Theory, rubidium α"
+    },
+    "particles": {
+      "muon": "Muon",
+      "electron": "Electron"
+    },
+    "measured": "Measured a",
+    "predicted": "Predicted a",
+    "difference": "Difference",
+    "sigma": "Gap",
+    "guide": {
+      "items": {
+        "measured": {
+          "label": "Measured a",
+          "text": "The value used for the comparison: the average of the Brookhaven and Fermilab results for the muon, and the most precise measurement for the electron."
+        },
+        "predicted": {
+          "label": "Predicted a",
+          "text": "What the Standard Model of particle physics gives. Predictions are drawn as squares, measurements as circles."
+        },
+        "values": {
+          "label": "The other rows",
+          "text": "Earlier results and the prediction not chosen. Each bar runs one standard uncertainty to either side of the value."
+        },
+        "difference": {
+          "label": "Difference",
+          "text": "Measured minus predicted, in the units of the last digits."
+        },
+        "sigma": {
+          "label": "Gap",
+          "text": "The difference divided by the combined uncertainty, in standard deviations σ. Up to about 2 means nothing special. Physicists ask for 5 before they claim a discovery."
+        },
+        "particle": {
+          "label": "Particle",
+          "text": "The muon or the electron. The electron's chart is far more magnified: its whole width is less than a thousandth of that of the muon's chart."
+        },
+        "theory": {
+          "label": "Which prediction",
+          "text": "For the muon, the two reports of the Muon g−2 Theory Initiative. For the electron, the same theory fed with two measurements of the fine-structure constant α, made with caesium and with rubidium atoms."
+        }
+      },
+      "formulas": {
+        "anomaly": "The anomaly: how far g is from 2, divided by 2.",
+        "sigma": "The gap in standard deviations. The two uncertainties add like the sides of a right-angled triangle."
+      },
+      "try": {
+        "1": "Look at the four measurements of the muon. Each is more precise than the one above it, and they all agree.",
+        "2": "Compare them with the theory of 2020. The gap is 5.8 σ, well past the 5 needed for a discovery, had the prediction been right.",
+        "3": "Switch to the theory of 2025. The gap falls to 0.6 σ. The measurement hardly moved: the prediction did.",
+        "4": "Switch to the electron. The measured value lies between the two predictions, 3.8 σ from one and 2.2 σ from the other, because the two measurements of α disagree."
+      },
+      "limits": "The bars show one standard uncertainty. The two theory values for the muon rest on different inputs for the effect of quarks, and the reason they differ is not yet settled. The 2020 value is shown as published at the time."
+    }
+  },
+  "clementDesormes": {
+    "aria": "A flask of gas with a valve and a water gauge, and a graph of the gauge height against time. The valve opens, the height drops to zero, and after the valve shuts the height climbs again to a lower value",
+    "heightAxis": "Height on the gauge (cm)",
+    "timeAxis": "Time (s)",
+    "valveOpen": "valve open",
+    "valveShut": "valve shut",
+    "height": "Height h",
+    "temperature": "Gas temperature",
+    "gamma": "γ from the heights",
+    "start": "First height h₁",
+    "open": "Valve open for",
+    "speed": "8× speed",
+    "speedSlow": "¼× speed",
+    "gases": {
+      "helium": "Helium",
+      "air": "Air",
+      "carbonDioxide": "Carbon dioxide"
+    },
+    "guide": {
+      "items": {
+        "height": {
+          "label": "Height h",
+          "text": "The difference between the two water levels now. It shows how far the pressure in the flask is above the air outside: 1 cm of water is about 98 Pa."
+        },
+        "temperature": {
+          "label": "Gas temperature",
+          "text": "The gas left in the flask, starting at 20 °C. The deeper the tint of the flask, the colder the gas."
+        },
+        "h1": {
+          "label": "First height h₁",
+          "text": "The height before the valve opens, with the gas at room temperature. The slider sets it."
+        },
+        "h2": {
+          "label": "Second height h₂",
+          "text": "The height the gauge settles at, once the gas that stayed has warmed back to 20 °C."
+        },
+        "gamma": {
+          "label": "γ from the heights",
+          "text": "What the experiment would report: h₁ divided by h₁ − h₂."
+        },
+        "time": {
+          "label": "Time",
+          "text": "A run lasts 65 seconds and is played 8 times faster, except for the moment when the gas rushes out, which is slowed down 4 times. Drag the bar to stop at any moment."
+        },
+        "open": {
+          "label": "Valve open for",
+          "text": "The gas needs 0.2 seconds to rush out. After that an open valve only lets the cold gas warm up, which spoils the result."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "True values: 1.67 for helium, 1.40 for air and 1.29 for carbon dioxide."
+        }
+      },
+      "formulas": {
+        "heights": "The result of the experiment, for pressures only a little above the air outside.",
+        "exact": "The same with no approximation. p₀ is the pressure of the air, p₁ and p₂ the pressures in the flask at the two heights."
+      },
+      "try": {
+        "1": "Run it with air. The gauge falls from 20 cm to zero and climbs back to 5.7 cm. The first height divided by the drop from h₁ to h₂ is 1.40.",
+        "2": "Choose helium. The gas cools more, so the second height is larger, 8.0 cm, and γ comes out at 1.66.",
+        "3": "Leave the valve open for 5 seconds. Heat leaks in while the valve is open, h₂ drops to 3.5 cm and γ reads 1.21, far too low.",
+        "4": "Raise the first height to 40 cm with the valve open for 0.2 seconds. The simple formula now gives 1.39: it is made for small heights."
+      },
+      "limits": "The water would swing for a moment before it settles; here it follows the pressure at once. The gas warms with a time constant of 10 seconds, a round value for a flask of a few litres. The gas is ideal and dry, and nothing leaves the flask after the pressures are equal."
+    }
+  },
+  "gammaTemperature": {
+    "aria": "Graph of the adiabatic exponent against temperature from 20 to 2500 kelvin for helium, hydrogen, nitrogen and carbon dioxide. Helium stays at 1.67, the others step down as the gas warms",
+    "gammaAxis": "Adiabatic exponent γ",
+    "temperatureAxis": "Temperature (K)",
+    "notGas": "not a gas",
+    "temperature": "Temperature",
+    "gases": {
+      "helium": "helium",
+      "hydrogen": "hydrogen",
+      "nitrogen": "nitrogen",
+      "carbonDioxide": "carbon dioxide"
+    },
+    "presets": {
+      "50": "Deep cold, 50 K",
+      "293": "Room, 293 K",
+      "1000": "Flame, 1000 K"
+    },
+    "guide": {
+      "items": {
+        "helium": {
+          "label": "Helium",
+          "text": "Single atoms can only fly about, which is 3 ways to hold energy. γ is 5/3 at every temperature."
+        },
+        "hydrogen": {
+          "label": "Hydrogen",
+          "text": "The lightest pair. It turns freely only above about 200 K; when it is very cold it behaves like a single atom."
+        },
+        "nitrogen": {
+          "label": "Nitrogen",
+          "text": "The main gas in air. It turns at every temperature at which it is a gas, and starts to vibrate above about 500 K."
+        },
+        "carbonDioxide": {
+          "label": "Carbon dioxide",
+          "text": "Three atoms in a line. They bend easily, so vibration already counts at room temperature. The curve starts at 195 K, where dry ice turns to gas."
+        },
+        "ways": {
+          "label": "Dotted lines f = 3, 5 and 7",
+          "text": "The values you get by counting whole ways to hold energy, f. Real gases slide from one line to the next."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 20 to 2500 K. The axis is logarithmic, so equal steps multiply the temperature by the same number."
+        },
+        "presets": {
+          "label": "Three temperatures",
+          "text": "Cold enough to freeze air, an ordinary room, and hot gas such as burning makes."
+        }
+      },
+      "formulas": {
+        "count": "γ from the number f of ways a molecule holds energy.",
+        "vibration": "What one vibration adds to the heat capacity. θ is large for a stiff bond. Far below θ the vibration sleeps; far above it adds R."
+      },
+      "try": {
+        "1": "Set 293 K. Hydrogen and nitrogen sit together near 1.4, although one molecule is 14 times as heavy as the other. The shape matters and the weight does not.",
+        "2": "Go down to 50 K. Hydrogen has climbed almost to the line of helium: its molecules no longer turn.",
+        "3": "Go up to 1000 K. Nitrogen has dropped to 1.34, so a hot gas in an engine heats up less than the usual 1.4 predicts.",
+        "4": "Follow carbon dioxide. At room temperature it is at 1.29, already well below the line f = 5."
+      },
+      "limits": "The gases are ideal and at low pressure. Vibrations are treated as perfect springs, and hydrogen is the ordinary mixture of its two kinds, one part to three. Between 300 and 1000 K the curves stay within 1% of the NIST tables. Molecules breaking apart in great heat is left out."
+    }
+  },
   "gasToZero": {
     "aria": "Graph of pressure against temperature for helium, hydrogen and nitrogen in closed vessels. The three straight lines, extended past the points where the gases turn liquid, meet at zero pressure at minus 273.15 degrees Celsius",
     "pressureAxis": "Pressure (bar)",
@@ -5700,6 +7177,252 @@
       "limits": "The block is solid and stays level, and the level of the liquid is drawn as fixed, as in a very wide tank. The glide from one place to the next is only a transition: a real block would bob. On the floor, the liquid is taken to get in underneath. The push of the air is left out."
     }
   },
+  "electronPump": {
+    "aria": "A channel with two energy barriers through which one electron at a time is carried, beside a staircase graph of the electrons counted against time",
+    "energy": "Energy along the channel",
+    "source": "source",
+    "dot": "trap",
+    "drain": "exit side",
+    "countAxis": "Electrons passed",
+    "timeAxis": "Time ({unit})",
+    "slow": "slowed down",
+    "counted": "Counted",
+    "current": "Current",
+    "rate": "Electrons per second",
+    "pumps": "Pumps for 1 A",
+    "frequency": "Cycles per second",
+    "perCycle": "Electrons per cycle",
+    "ptb": "The 2015 test",
+    "guide": {
+      "items": {
+        "counted": {
+          "label": "Counted",
+          "text": "Electrons that have gone over the exit barrier in this run. Each cycle adds one step to the staircase."
+        },
+        "current": {
+          "label": "Current",
+          "text": "Electrons per cycle × charge of one electron × cycles per second. The dashed line is a perfectly smooth current of the same size: the average slope of the staircase."
+        },
+        "rate": {
+          "label": "Electrons per second",
+          "text": "One ampere is 6.24 × 10¹⁸ of them per second."
+        },
+        "pumps": {
+          "label": "Pumps for 1 A",
+          "text": "How many such pumps would have to run side by side to give one ampere."
+        },
+        "slow": {
+          "label": "Slowed down",
+          "text": "On the screen a cycle takes 1.6 seconds. The time axis shows the real time of eight cycles."
+        },
+        "scrub": {
+          "label": "Time in the run",
+          "text": "Move through the eight cycles by hand."
+        },
+        "frequency": {
+          "label": "Cycles per second",
+          "text": "From 1 MHz to 1 GHz. It changes the time axis and the current, and not the shape of the staircase."
+        },
+        "perCycle": {
+          "label": "Electrons per cycle",
+          "text": "How many electrons the trap catches each time. Real pumps are tuned with a voltage to hold exactly one, two or three."
+        },
+        "ptb": {
+          "label": "The 2015 test",
+          "text": "One electron per cycle at 545 MHz, the setting at which the German institute PTB confirmed the current to 0.2 parts per million."
+        }
+      },
+      "formulas": {
+        "pump": "The current of the pump. n is the number of electrons per cycle, e the elementary charge and f the number of cycles per second.",
+        "ampere": "One ampere written as electrons per second. The elementary charge is exactly 1.602176634 × 10⁻¹⁹ C."
+      },
+      "try": {
+        "1": "Play one cycle. An electron slips over the low barrier into the trap, the trap is lifted, and the electron rolls off over the other side. The staircase climbs one step.",
+        "2": "Choose two electrons per cycle. The steps are twice as high, and so is the slope of the dashed line.",
+        "3": "Raise the frequency to 1 GHz. A billion electrons pass each second, and the current is only 160 pA.",
+        "4": "Read the number of pumps at 1 GHz. It would take 6.24 billion of them to make one ampere."
+      },
+      "limits": "The energies and the timing are drawn to show the idea, not to scale. A real pump works close to absolute zero, and now and then it misses an electron or takes one too many. Electrons carry negative charge, so the conventional current runs the other way."
+    }
+  },
+  "parallelWires": {
+    "aria": "Two parallel wires with arrows for their currents and for the force between them, beside a graph of the force per metre against distance",
+    "forceAxis": "Force on each metre",
+    "distanceAxis": "Distance between the wires",
+    "oldDefinition": "old definition",
+    "force": "Force on each metre",
+    "weight": "Same as the weight of",
+    "current": "Current in each wire",
+    "distance": "Distance",
+    "same": "Same direction",
+    "opposite": "Opposite directions",
+    "presets": {
+      "definition": "1 A at 1 m",
+      "strong": "100 A at 10 cm"
+    },
+    "guide": {
+      "items": {
+        "force": {
+          "label": "Force on each metre",
+          "text": "The push or pull on every metre of either wire. Both wires feel the same force, in opposite directions."
+        },
+        "weight": {
+          "label": "Same as the weight of",
+          "text": "The mass whose weight equals that force."
+        },
+        "definition": {
+          "label": "Old definition",
+          "text": "The ring on the graph: one ampere in each wire, one metre apart, 2 × 10⁻⁷ newtons on each metre. From 1948 to 2019 this point was exact by definition."
+        },
+        "current": {
+          "label": "Current in each wire",
+          "text": "From 1 to 100 A, the same in both. The dashed line keeps the force for 1 A."
+        },
+        "distance": {
+          "label": "Distance",
+          "text": "From 2 cm to 2 m between the centres of the wires."
+        },
+        "direction": {
+          "label": "Direction of the currents",
+          "text": "Currents that run the same way attract. Currents that run in opposite ways repel. The size of the force is the same."
+        },
+        "presets": {
+          "label": "Examples",
+          "text": "The conditions of the old definition, and a strong current in wires that lie close together."
+        }
+      },
+      "formulas": {
+        "force": "The force F on a length L of either wire. I₁ and I₂ are the currents and d is the distance."
+      },
+      "try": {
+        "1": "Start with 1 A at 1 m. The force is 200 nN on each metre, the weight of 20 millionths of a gram.",
+        "2": "Move the wires to 10 cm. The force grows tenfold, as the distance shrinks tenfold.",
+        "3": "Go up to 100 A in each wire. The force grows ten thousand times, because both currents count.",
+        "4": "Switch the direction of one current. The arrows turn around, and the wires push each other away."
+      },
+      "limits": "The wires are thin, straight and endless. In the drawing the gap follows a logarithmic scale and the force arrows show only the direction; the graph gives the size. On the graph each main line is ten times the one below."
+    }
+  },
+  "ampereLoopWire": {
+    "aria": "A wire seen end on with its circling magnetic field, a closed loop drawn near it, and a graph of the field added up along the loop",
+    "sumAxis": "Sum of B · dℓ (µT·m)",
+    "wayAxis": "Way around the loop",
+    "sum": "Sum so far",
+    "circulation": "Whole loop",
+    "enclosed": "Current through the loop",
+    "offset": "Distance of the loop's centre from the wire",
+    "current": "Current in the wire",
+    "shapes": {
+      "circle": "Circle",
+      "square": "Square",
+      "blob": "Irregular"
+    },
+    "guide": {
+      "items": {
+        "sum": {
+          "label": "Sum so far",
+          "text": "The walker's running total. At each step it takes the part of the field that points along the path, the thick bar, and multiplies it by the length of the step. Walking against the field makes the sum go down."
+        },
+        "circulation": {
+          "label": "Whole loop",
+          "text": "The sum after one full turn, called the circulation of the field. The dashed line on the graph marks μ₀ times the current through the loop, and the curve always ends on it."
+        },
+        "enclosed": {
+          "label": "Current through the loop",
+          "text": "The current of the wire if the loop goes around it, and zero if the wire is outside. A dot in the wire means current coming towards you, a cross means current going away."
+        },
+        "field": {
+          "label": "Field arrows",
+          "text": "The magnetic field circles the wire and gets weaker with distance, which is drawn as fainter arrows. It is the same field whether or not you draw a loop."
+        },
+        "scrub": {
+          "label": "Place on the loop",
+          "text": "Move the walker along the loop by hand. It starts on the side away from the wire and goes counter-clockwise."
+        },
+        "shape": {
+          "label": "Shape of the loop",
+          "text": "A circle, a square or an irregular loop, all about 33 mm across."
+        },
+        "offset": {
+          "label": "Distance from the wire",
+          "text": "Slides the loop sideways, up to 26 mm. The circle and the square leave the wire outside from 17 mm on, the irregular loop from 14 mm."
+        },
+        "current": {
+          "label": "Current in the wire",
+          "text": "From 10 A towards you to 10 A away from you. The field turns around when the current does."
+        }
+      },
+      "formulas": {
+        "law": "The sum of the field along a closed path equals μ₀ times the current through it.",
+        "piece": "One step. Near a long straight wire it is just the angle dφ by which the walker turns as seen from the wire, so the shape of the path drops out."
+      },
+      "try": {
+        "1": "Leave the circle around the wire and play. The sum grows evenly and ends at 6.28 µT·m, which is μ₀ times 5 A.",
+        "2": "Choose the square or the irregular loop. The sum now grows in fits and starts, and ends at the same number.",
+        "3": "Slide the circle to 10 mm. The wire is no longer in the middle, and the total does not change.",
+        "4": "Go on to 20 mm. The wire is outside. The sum rises, falls, dips below zero and comes back to exactly nothing."
+      },
+      "limits": "The wire is straight and endless, and its return path is far away. The current is steady. The Earth's own field, about 50 µT, is left out; it would not change the total, because it also adds up to zero around any closed loop."
+    }
+  },
+  "roundConductorField": {
+    "aria": "Cross-section of a round conductor with a circle drawn around its axis, beside a graph of the magnetic field against distance from the axis",
+    "fieldAxis": "Field B (mT)",
+    "radiusAxis": "Distance from the axis (mm)",
+    "enclosed": "Current inside the circle",
+    "around": "Length of the circle",
+    "field": "Field on the circle",
+    "radius": "Radius of the circle",
+    "current": "Current",
+    "kinds": {
+      "wire": "Solid wire",
+      "tube": "Hollow tube",
+      "coax": "Coaxial cable"
+    },
+    "guide": {
+      "items": {
+        "enclosed": {
+          "label": "Current inside the circle",
+          "text": "Only the metal inside the circle counts, the part with the stronger shade. Current that goes the other way is subtracted."
+        },
+        "around": {
+          "label": "Length of the circle",
+          "text": "The circumference 2πr, the distance over which the field is added up."
+        },
+        "field": {
+          "label": "Field on the circle",
+          "text": "The current inside, times μ₀, divided by the length of the circle. The solid curve gives it for every radius, and the arrows show its direction."
+        },
+        "thin": {
+          "label": "Dashed curve",
+          "text": "The field of an ideal thin wire with the same current. Outside a solid wire or a tube the two curves are one."
+        },
+        "kind": {
+          "label": "Conductor",
+          "text": "A solid wire 8 mm thick; a tube with the same outside and a wall of 1 mm; a coaxial cable with a core 2 mm thick and a shield that carries the current back."
+        },
+        "radius": {
+          "label": "Radius of the circle",
+          "text": "From 0.2 to 10 mm. The dot on the graph moves with it."
+        },
+        "current": {
+          "label": "Current",
+          "text": "Up to 15 A, spread evenly over the metal. The height of the whole curve is proportional to it."
+        }
+      },
+      "formulas": {
+        "field": "On a circle around the axis the field has the same strength everywhere, so the sum along it is just B times the length.",
+        "inside": "Inside a solid wire of radius a the circle holds only a part of the current, in the ratio of the areas. That makes B grow in proportion to r."
+      },
+      "try": {
+        "1": "Take the solid wire with 10 A and set the radius to 2 mm, half the wire's. The circle holds a quarter of the current, and the field is half of its value at the surface.",
+        "2": "Move out to 8 mm. All the current is inside, the circle is twice as long as the wire's edge, and the field is again 0.250 mT.",
+        "3": "Choose the hollow tube and go inside it, to 2 mm. There is no current in the circle and no field, however strong the current in the wall.",
+        "4": "Choose the coaxial cable. Between core and shield the field is that of a thin wire. Outside the shield the two currents cancel and the field is zero."
+      },
+      "limits": "The conductors are straight, endless and exactly round, and nothing in them is magnetic. The current is steady. Alternating current of high frequency crowds towards the surface of a wire and changes the curve inside it."
+    }
+  },
   "barometer": {
     "aria": "A closed glass tube of mercury standing in an open dish, beside a ruler, with arrows for the air pressing on the dish",
     "air": "air",
@@ -5752,6 +7475,277 @@
         "4": "Choose Everest. The mercury drops to 25.3 cm, a third of its height at sea level."
       },
       "limits": "The mercury is taken at 0 °C; at room temperature the column is about 0.4% longer. The tube is drawn much wider than a real one, and the level in the dish is drawn as fixed. The faint vapour of mercury in the empty space, less than one pascal, is left out."
+    }
+  },
+  "loschmidtReversal": {
+    "aria": "144 discs spread from one corner of a box, turn round and gather again, beside a graph of their entropy that rises, falls back and rises again",
+    "entropyAxis": "Entropy (share of the most)",
+    "timeAxis": "Time (box crossings)",
+    "entropy": "Entropy now",
+    "home": "Entropy at the return",
+    "turn": "Turn round at",
+    "error": "Error in the turn",
+    "none": "none",
+    "guide": {
+      "items": {
+        "entropy": {
+          "label": "Entropy now",
+          "text": "How evenly the discs fill the 16 cells. 0% means all in one cell, 100% the same number in each."
+        },
+        "home": {
+          "label": "Entropy at the return",
+          "text": "The entropy when as much time has passed since the turn as before it. If the gas found its way back, all the discs are in the shaded corner."
+        },
+        "turn": {
+          "label": "Turn round at",
+          "text": "The moment when every velocity is reversed. One unit is the time a typical disc needs to cross the empty box."
+        },
+        "error": {
+          "label": "Error in the turn",
+          "text": "How far each reversed velocity is off, as a fraction of the typical speed. 10⁻⁶ is one part in a million. The dashed curve shows the turn with no error."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Drag through the run. The film is the same either side of an exact turn, one half the mirror of the other."
+        }
+      },
+      "formulas": {
+        "entropy": "The entropy of the arrangement, in units of k for each disc. pᵢ is the share of the discs in cell i, and the most it can be is ln 16."
+      },
+      "try": {
+        "1": "Play with no error. The entropy climbs to 98%, falls back to zero as the gas gathers in its corner, and then climbs again.",
+        "2": "Set the error to 10⁻⁶. The gas still tries, but some discs miss their partners, and the entropy falls only to 18%.",
+        "3": "Set it to 10⁻². Now the entropy falls only to about 60%, and the corner never fills again.",
+        "4": "Set no error and turn at 1.4. Even now a few discs go astray: the computer rounds in the sixteenth digit, and after so many collisions that is enough."
+      },
+      "limits": "The discs are drawn a little larger than they are. This entropy counts only where the discs are, not how fast they move. A real gas has far more molecules and collisions, so its way back is lost far sooner."
+    }
+  },
+  "draggedBead": {
+    "aria": "A plastic bead in water pulled along by a moving trap of light, above a graph of the entropy made during the run, which sometimes falls below zero",
+    "entropyAxis": "Entropy made (in units of k)",
+    "timeAxis": "Time (s)",
+    "slow": "½× speed",
+    "entropy": "Entropy made",
+    "chance": "Film runs the right way",
+    "share": "Runs below zero",
+    "speed": "Speed of the trap",
+    "another": "Another run",
+    "rare": "A rare run",
+    "guide": {
+      "items": {
+        "entropy": {
+          "label": "Entropy made",
+          "text": "The work done by the trap so far, divided by the temperature. It rises when the trap pulls the bead forward and falls when the bead has got ahead and is held back."
+        },
+        "chance": {
+          "label": "Film runs the right way",
+          "text": "You are shown this film, and it is as likely to be played backwards as forwards. This is the chance that it is being played forwards."
+        },
+        "share": {
+          "label": "Runs below zero",
+          "text": "The share of all runs that have lost entropy by this moment. The dashed curve is the average run, and about two thirds of runs lie in the band round it."
+        },
+        "speed": {
+          "label": "Speed of the trap",
+          "text": "The upright bar marks the middle of the light trap. The arrow is its pull on the bead. In the experiment of 2002 it moved at 1.25 µm/s."
+        },
+        "runs": {
+          "label": "Runs",
+          "text": "The same experiment with new kicks from the water. In the rare run the entropy stays below zero for more than two seconds."
+        },
+        "slow": {
+          "label": "Half speed",
+          "text": "The three seconds are shown in six."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Drag to choose the length of the film."
+        }
+      },
+      "formulas": {
+        "entropy": "The entropy made: the force F of the trap times its speed v, added up over the run and divided by the temperature.",
+        "chance": "The chance that the film runs forwards. At S = 0 it is one half, at S = 5k it is more than 99%."
+      },
+      "try": {
+        "1": "Let the first run play. The entropy ends near 11k, and there is no doubt which way time runs.",
+        "2": "Press A rare run and stop near 1.5 s. The entropy is −4k. If you had to guess, you would say the film was running backwards, and you would be wrong.",
+        "3": "Watch Runs below zero as the time goes on: 50% at the start, 15% after one second, 0.3% after three.",
+        "4": "Set the slowest speed. The arrow of time almost vanishes, and films of three seconds still go below zero more than a quarter of the time."
+      },
+      "limits": "The runs are computed, not recorded. The bead moves along one line only, and the stiffness of the trap is a value fitted to the experiment by others. The rare run was picked by hand."
+    }
+  },
+  "perrinHeight": {
+    "aria": "A column of water 100 micrometres deep with tiny grains crowding towards the bottom, and beside it a graph of the number of grains at each height with Perrin's four counts",
+    "heightAxis": "Height (µm)",
+    "countAxis": "Grains counted (lowest level = 100)",
+    "halving": "Half as many every",
+    "miss": "Worst count off by",
+    "number": "Avogadro's number N",
+    "values": {
+      "perrin": "Perrin, 1908",
+      "today": "Today",
+      "tiny": "Much smaller atoms"
+    },
+    "guide": {
+      "items": {
+        "halving": {
+          "label": "Half as many every",
+          "text": "The climb that halves the number of grains. In air the same thing takes about 5.5 km."
+        },
+        "miss": {
+          "label": "Worst count off by",
+          "text": "The biggest ratio between one of the four counts and the curve. ×1.00 would be a perfect fit."
+        },
+        "boltzmann": {
+          "label": "k = R/N",
+          "text": "The Boltzmann constant that goes with this N. It sets how hard the molecules of the water kick the grains."
+        },
+        "number": {
+          "label": "Avogadro's number N",
+          "text": "The assumed number of molecules in a mole. More molecules means smaller ones and weaker kicks, so the grains sink lower."
+        },
+        "values": {
+          "label": "Values",
+          "text": "The number Perrin got from this series, 7.05 × 10²³, today's exact number, and a number that would mean much lighter atoms. The dashed curve always shows today's number."
+        }
+      },
+      "formulas": {
+        "height": "How the count n falls with height h. m′g is the weight of a grain less the lift of the water.",
+        "number": "The slope of the graph gives kT, and the gas constant R turns it into Avogadro's number."
+      },
+      "try": {
+        "1": "Press Perrin, 1908. The curve passes within 9% of all four counts.",
+        "2": "Press Today. The curve is still close at the lower levels, but the top count is off by 38%. Perrin's number was 17% too high.",
+        "3": "Press Much smaller atoms. The kicks are so weak that every grain lies on the floor. The grains that Perrin saw floating rule this out.",
+        "4": "Slide N down to 10²³. The grains spread almost evenly, and the curve misses his counts the other way."
+      },
+      "limits": "The grains are drawn far larger than their true size and are shown at rest: under the microscope they jitter without stopping. The curve starts from the lowest count, which is taken as exact. Counting errors are not shown."
+    }
+  },
+  "crystalCount": {
+    "aria": "The repeating cube of a crystal with its atoms at the corners, on the faces and inside, and a tally of how many atoms belong to one cube",
+    "sites": {
+      "corner": "Corners",
+      "face": "Faces",
+      "inside": "Inside"
+    },
+    "perCell": "Atoms per cell",
+    "count": "Atoms per cell",
+    "edge": "Edge of the cell",
+    "density": "Density",
+    "atom": "One atom",
+    "mole": "One mole",
+    "result": "Atoms in a mole",
+    "turn": "Turn",
+    "crystals": {
+      "silicon": "Silicon",
+      "copper": "Copper",
+      "iron": "Iron",
+      "silicon28": "Silicon-28"
+    },
+    "guide": {
+      "items": {
+        "count": {
+          "label": "Atoms per cell",
+          "text": "An atom at a corner is shared by eight cells, one on a face by two. Point at an atom to pick out its kind."
+        },
+        "edge": {
+          "label": "Edge of the cell",
+          "text": "The size of the repeating cube, measured with X-rays. 1 pm is a millionth of a millionth of a metre."
+        },
+        "density": {
+          "label": "Density",
+          "text": "Mass divided by volume, measured on a piece large enough to hold."
+        },
+        "atom": {
+          "label": "One atom",
+          "text": "The mass of one cell, density times edge cubed, divided by the atoms in it."
+        },
+        "mole": {
+          "label": "One mole",
+          "text": "The mass of a mole of these atoms. It comes from comparing their mass with that of carbon-12."
+        },
+        "result": {
+          "label": "Atoms in a mole",
+          "text": "The mass of a mole divided by the mass of one atom: Avogadro's number."
+        },
+        "turn": {
+          "label": "Turn",
+          "text": "Turns the cube about its upright axis."
+        },
+        "crystal": {
+          "label": "Crystals",
+          "text": "Three ordinary elements, and the silicon-28 of the Avogadro project, measured far more exactly."
+        }
+      },
+      "formulas": {
+        "count": "M is the mass of a mole, n the atoms in a cell, ρ the density and a the edge of the cell."
+      },
+      "try": {
+        "1": "Choose iron. It has 8 atoms at the corners and 1 inside, but only 2 belong to the cell.",
+        "2": "Go from iron to copper to silicon. The cell, the density and the count all change. The last number stays at 6.022 × 10²³.",
+        "3": "Choose silicon-28. With better measurements the answer holds to a few parts in a hundred million."
+      },
+      "limits": "The atoms are drawn small so that you can see between them. A real crystal has missing atoms and impurities, and the silicon-28 result includes corrections for them that are not shown."
+    }
+  },
+  "arrheniusPlot": {
+    "ariaStraight": "Arrhenius plot: the natural logarithm of a measured rate constant against one over the temperature. The points lie on a falling straight line whose slope gives the activation energy",
+    "ariaCurve": "The same measured rate constants against temperature: the points lie on a curve that hugs zero and then climbs steeply",
+    "slope": "Slope",
+    "miss": "Worst point off by",
+    "ten": "10 °C more, at {celsius} °C",
+    "barrier": "Activation energy Eₐ",
+    "best": "Best fit",
+    "axes": "Axes",
+    "reactions": {
+      "hydrogenIodide": "2 HI → H₂ + I₂",
+      "nitrogenPentoxide": "N₂O₅ breaks up"
+    },
+    "guide": {
+      "items": {
+        "slope": {
+          "label": "Slope",
+          "text": "How steeply the line falls: −Eₐ/R. A high barrier gives a steep line and a rate that reacts strongly to temperature."
+        },
+        "factorA": {
+          "label": "A",
+          "text": "The rate constant if every attempt succeeded. It is where the line would arrive at 1/T = 0, far outside the graph."
+        },
+        "miss": {
+          "label": "Worst point off by",
+          "text": "The biggest ratio between a measured point and the line. The short bars show the gaps. ×1.00 would be a perfect fit."
+        },
+        "ten": {
+          "label": "10 °C more",
+          "text": "How many times faster the reaction runs after 10 °C of warming, in the middle of the measured range."
+        },
+        "barrier": {
+          "label": "Activation energy Eₐ",
+          "text": "Turns the line about the centre of the points."
+        },
+        "reaction": {
+          "label": "Reactions",
+          "text": "Hydrogen iodide splitting, measured from 282 to 508 °C, and nitrogen pentoxide, measured from 0 to 65 °C by Daniels and Johnston in 1921. Changing the reaction sets its best fit."
+        },
+        "axes": {
+          "label": "Axes",
+          "text": "The straight-line form, or the plain rate constant against temperature. The points are the same."
+        }
+      },
+      "formulas": {
+        "rate": "The Arrhenius equation. k is the rate constant, T the temperature in kelvin and R = 8.314 J/(mol·K).",
+        "line": "Its logarithm. Plotted against 1/T it is a straight line."
+      },
+      "try": {
+        "1": "Set Eₐ to 150 kJ/mol. The line still crosses the middle of the points, but the end points are now off by up to 3.6 times.",
+        "2": "Press Best fit. The line passes within 13% of every point, although the rate itself changes more than 100,000 times.",
+        "3": "Switch to k, T. The first three points lie on the floor and tell you almost nothing. The logarithm is what makes them readable.",
+        "4": "Choose N₂O₅. Its barrier is much lower, 103 kJ/mol, and it breaks up at room temperature."
+      },
+      "limits": "The equation treats A and Eₐ as constants. Over a wide range of temperature A changes a little, and precise work adds a power of T. The line is fitted to the logarithms with equal weight for every point."
     }
   },
   "pressureAltitude": {
@@ -5822,6 +7816,449 @@
         "4": "Switch to the logarithmic axis. The simple formula is a straight line, and the standard curve bends below it because the air above is colder."
       },
       "limits": "The standard atmosphere is an average for middle latitudes. Real pressure changes with the weather, the season and the latitude; on Everest it is about 7% higher than shown. This form of the model holds from 5 km below sea level to 86 km. The graph stops at 30 km because the curve is then too close to zero to read. The air is taken as dry."
+    }
+  },
+  "abTwoSlit": {
+    "aria": "Electrons pass two slits on either side of a thin magnetic coil and land one by one on a screen, beside a graph of the brightness of the fringes",
+    "source": "source",
+    "slits": "slits",
+    "coil": "coil",
+    "screen": "screen",
+    "brightness": "brightness",
+    "now": "with flux",
+    "noFlux": "no flux",
+    "envelope": "envelope",
+    "phase": "Phase difference",
+    "shift": "Shift in fringes",
+    "hits": "Electrons",
+    "flux": "Flux between the paths",
+    "field": "The field is",
+    "inCoil": "In the coil",
+    "onPaths": "On the paths",
+    "guide": {
+      "items": {
+        "phase": {
+          "label": "Phase difference",
+          "text": "How far one electron wave has moved out of step with the other because of the flux. 2π is one whole wave."
+        },
+        "shift": {
+          "label": "Shift in fringes",
+          "text": "The arrow on the graph: how far each bright fringe has moved, counted in fringe spacings. One whole fringe puts the pattern back on top of the old one."
+        },
+        "hits": {
+          "label": "Electrons",
+          "text": "How many have landed, out of 700. Each arrives as one dot at one place. The fringes appear only when many dots are seen together."
+        },
+        "envelope": {
+          "label": "Envelope",
+          "text": "The broad shape that limits the fringes, set by the width of one slit. It shows where the beam as a whole is going, so it moves only when a force acts."
+        },
+        "paths": {
+          "label": "Paths",
+          "text": "The two ways to the middle of the pattern. With the field in the coil they are straight. With the field on the paths they bend."
+        },
+        "flux": {
+          "label": "Flux between the paths",
+          "text": "The magnetic flux enclosed by the two paths, from 0 to 2 in units of h/e, about 4.14 × 10⁻¹⁵ Wb."
+        },
+        "field": {
+          "label": "Where the field is",
+          "text": "Shut inside the coil, where no electron goes, or spread evenly over the space the electrons cross. The flux between the paths is the same in both cases. The × marks show a field pointing into the page."
+        }
+      },
+      "formulas": {
+        "shift": "The shift of the fringes. λL/d is the distance between two fringes, and Φ is the flux between the paths.",
+        "force": "The magnetic force on a moving charge. It is zero wherever B is zero, which is everywhere outside the coil."
+      },
+      "try": {
+        "1": "Set the flux to 0.50. The middle of the screen turns dark, and the envelope has not moved at all.",
+        "2": "Go on to 1.00. The fringes sit exactly where they were without any flux. From the screen alone nobody could tell the two cases apart.",
+        "3": "Choose “On the paths”. The fringes stay where they are, but now the envelope has moved with them: this is an ordinary deflection.",
+        "4": "Press Replay and watch the first fifty electrons. No single dot shows the effect."
+      },
+      "limits": "The coil is taken as endless, so that no field leaks out. Lengths are not to scale: in a real instrument the slits are micrometres apart or replaced by a charged wire, and the fringes must be magnified to be seen. The slits are drawn four times as far apart as they are wide. The order in which the electrons land is a fixed sequence and not real chance. A field turned the other way moves the fringes the other way."
+    }
+  },
+  "abRing": {
+    "aria": "Interference fringes seen through the hole of a magnetised ring and around it, beside a graph of the phase difference against the flux of the magnet",
+    "ring": "ring",
+    "phaseAxis": "phase difference",
+    "fluxAxis": "flux of the magnet (h/2e)",
+    "flux": "Flux in the ring",
+    "phase": "Phase difference",
+    "offset": "Offset of the fringes",
+    "magnet": "Magnet",
+    "shell": "Niobium shell",
+    "superconducting": "Superconducting",
+    "normal": "Not superconducting",
+    "guide": {
+      "items": {
+        "flux": {
+          "label": "Flux in the ring",
+          "text": "The total flux that runs round inside the ring, in units of h/2e. In a superconducting shell it is always a whole number."
+        },
+        "phase": {
+          "label": "Phase difference",
+          "text": "Between electrons that went through the hole and electrons that passed outside. Each unit h/2e adds π, half a wave."
+        },
+        "offset": {
+          "label": "Offset of the fringes",
+          "text": "How far the fringes in the hole are out of line with those outside, as a part of one fringe. The dashed line continues the middle fringe from outside across the hole."
+        },
+        "magnet": {
+          "label": "Magnet",
+          "text": "The flux that the magnetised metal would give by itself. It was fixed when each ring was made, so the experiment needed many rings."
+        },
+        "shell": {
+          "label": "Niobium shell",
+          "text": "Cooled until it superconducts, the shell keeps the field in and makes the total flux a whole number of units: a current on its surface supplies what is missing. When it is not superconducting, any flux is possible."
+        }
+      },
+      "formulas": {
+        "quantum": "The flux inside a superconducting shell. The 2e is the charge of a pair of electrons, the carriers of the current.",
+        "phase": "The phase of a single electron, charge e, that passes such a ring. It can only be a whole number of times π."
+      },
+      "try": {
+        "1": "Leave the shell superconducting and move the magnet from 1.0 to 1.4. The picture stays the same, half a fringe out.",
+        "2": "Move the magnet past 1.5. The fringes jump into line, because the ring now holds two units.",
+        "3": "Choose “Not superconducting” and move the magnet again. The offset now follows it smoothly.",
+        "4": "Compare 1 and 3 units. The pictures are the same: the fringes show the phase only up to whole waves."
+      },
+      "limits": "The picture is computed, not a photograph. In the experiment the fringes come from a second, undisturbed electron wave added to the first. The edges of the ring are drawn sharp and the bending of the waves at them is left out. The magnet's flux would really change a little with temperature."
+    }
+  },
+  "abFringes": {
+    "aria": "Two graphs: interference fringes under a fixed envelope, and the brightness in the middle of the screen against the enclosed magnetic flux",
+    "now": "with flux",
+    "noFlux": "no flux",
+    "envelope": "envelope",
+    "position": "place on the screen (fringes)",
+    "middleTitle": "brightness in the middle",
+    "fluxAxis": "enclosed flux (h/e)",
+    "phase": "Phase",
+    "shift": "Shift in fringes",
+    "middle": "Brightness in the middle",
+    "flux": "Enclosed flux",
+    "charge": "Charge",
+    "one": "One electron, e",
+    "pair": "A pair, 2e",
+    "guide": {
+      "items": {
+        "phase": {
+          "label": "Phase",
+          "text": "The Aharonov–Bohm phase for the chosen flux and charge, in multiples of π."
+        },
+        "shift": {
+          "label": "Shift in fringes",
+          "text": "The phase divided by 2π. The arrow under the fringes shows it, from the middle of the screen to the fringe that started there."
+        },
+        "middle": {
+          "label": "Brightness in the middle",
+          "text": "The dot at place 0 in the upper graph and the dot on the lower one are the same number."
+        },
+        "envelope": {
+          "label": "Envelope",
+          "text": "The pattern of one slit. The phase never changes it, and the fringes stay under it."
+        },
+        "flux": {
+          "label": "Enclosed flux",
+          "text": "From 0 to 2 in units of h/e. Every whole number gives a phase that an electron cannot tell from zero."
+        },
+        "charge": {
+          "label": "Charge",
+          "text": "One electron, or two that move as one particle, as in a superconductor. Twice the charge gives twice the phase, so the lower curve repeats twice as often. The faint curve is the other choice."
+        }
+      },
+      "formulas": {
+        "phase": "The phase from the flux Φ and the charge q, taken here as positive numbers. The unit h/q is the flux that gives one whole turn.",
+        "middle": "What the phase does to the middle of the screen."
+      },
+      "try": {
+        "1": "Move the flux from 0 to 1. The middle goes from bright to dark and back, once.",
+        "2": "Choose the pair and do it again. The middle goes dark twice, at 0.25 and at 0.75, and is bright again at 0.50.",
+        "3": "Set the flux to 0.50 and switch between the two charges. The same flux gives an electron half a turn and a pair a whole one.",
+        "4": "Follow the arrow as you raise the flux to 2. The fringe has moved two places, yet the picture is the one you started with."
+      },
+      "limits": "An ideal instrument, with perfect contrast and no field on the paths. A beam of electron pairs is not something anyone sends through two slits; the period h/2e is seen in superconducting rings, where the current is carried by pairs."
+    }
+  },
+  "abPaths": {
+    "aria": "Two electron paths round opposite sides of a magnetic coil, with arrows for the vector potential, above a graph of its sum along each path",
+    "path1": "path 1",
+    "path2": "path 2",
+    "difference": "difference",
+    "start": "start",
+    "end": "end",
+    "progressAxis": "part of the way done",
+    "gauge": "Change of potential",
+    "guide": {
+      "items": {
+        "path1": {
+          "label": "Path 1",
+          "text": "The sum of A along the path over the coil, in units of the flux Φ. It grows because this path runs with the arrows."
+        },
+        "path2": {
+          "label": "Path 2",
+          "text": "The same sum along the path under the coil. It is negative because this path runs against the arrows."
+        },
+        "difference": {
+          "label": "Difference",
+          "text": "Path 1 minus path 2. At the end it is the whole flux Φ, whatever the potential. Multiplied by q/ħ it is the phase."
+        },
+        "gauge": {
+          "label": "Change of potential",
+          "text": "Adds the same arrow to A at every point. The magnetic field does not notice it: it stays zero outside the coil. The arrows and both sums change."
+        },
+        "progress": {
+          "label": "Time",
+          "text": "How far along the paths the sums have been taken. Drag it to stop anywhere."
+        }
+      },
+      "formulas": {
+        "outside": "The simplest vector potential outside a long coil: it runs in circles and weakens with the distance r.",
+        "loop": "Going out along path 1 and back along path 2 is one closed loop round the coil, and the sum of A round a loop is the flux inside it."
+      },
+      "try": {
+        "1": "Watch the run once. Each path collects half the flux, with opposite signs.",
+        "2": "Set the change of potential to 0.50. Path 1 now collects everything and path 2 nothing.",
+        "3": "Set it to −0.50. The roles are swapped, and the difference still ends at 1.",
+        "4": "Stop half way and move the slider. Even here the difference stays put, because both paths have gone equally far across."
+      },
+      "limits": "The coil is taken as endless, with no field outside. The arrows show the direction of A, and their length its size, up to a limit near the coil. Real electrons spread as waves; the two lines stand for the two sides on which the waves pass. The sum along a single path is not something an experiment can measure."
+    }
+  },
+  "abbeDiagram": {
+    "aria": "Abbe diagram of optical glasses, refractive index against Abbe number, with {glass} chosen, and its refractive index against wavelength with the F, d and C lines marked",
+    "indexAxis": "Refractive index",
+    "abbeAxis": "Abbe number V",
+    "crowns": "crown glasses",
+    "flints": "flint glasses",
+    "curveTitle": "Refractive index of {glass}",
+    "wavelengthAxis": "Wavelength (nm)",
+    "abbe": "Abbe number V",
+    "lens": "Colour error of a 100 mm lens",
+    "guide": {
+      "items": {
+        "index": {
+          "label": "Refractive index n_d",
+          "text": "The index in the yellow light of helium, the d line at 587.6 nm. The larger it is, the more a given curve of glass bends light."
+        },
+        "spread": {
+          "label": "n_F − n_C",
+          "text": "The bracket beside the curve: how much the index falls from the blue line F at 486.1 nm to the red line C at 656.3 nm. The window of the graph has the same height for every glass, so a steeper curve is a stronger spread."
+        },
+        "abbe": {
+          "label": "Abbe number V",
+          "text": "The index minus one, divided by the bracket. On the diagram it falls along the axis, as in glass catalogues. The dashed line at 50 is the traditional border between crowns and flints."
+        },
+        "lens": {
+          "label": "Colour error of a 100 mm lens",
+          "text": "How far apart a simple lens of this glass, with a focal length of 100 mm, focuses the blue line F and the red line C: about 100 mm divided by V."
+        },
+        "glass": {
+          "label": "Glass",
+          "text": "Nine materials from the weakest spread to the strongest. Use the buttons or press a point on the diagram. The small points are the other standard glasses of the same maker."
+        }
+      },
+      "formulas": {
+        "abbe": "The definition. F, d and C are the spectral lines at 486.1, 587.6 and 656.3 nm.",
+        "sellmeier": "The maker measures a glass and publishes six numbers, B and C. This formula then gives the index at any visible wavelength, and all the curves here are drawn with it."
+      },
+      "try": {
+        "1": "Compare N-SK16 with N-F2. Both have an index of 1.62, so they bend yellow light equally, but the flint spreads the colours 1.65 times as much.",
+        "2": "Go from N-BK7 to N-SF11 and watch the bracket grow from 0.0081 to 0.0306. The colour error of the lens grows from 1.6 mm to 3.9 mm.",
+        "3": "Look at N-LAK34, a crown glass with lanthanum. Its index is 1.73, higher than that of the flint N-F2, and it still spreads the colours less.",
+        "4": "Choose CaF₂, calcium fluoride. It is a crystal, not a glass, and it lies at the far end of the axis with V = 95."
+      },
+      "limits": "The values are for 20 °C (24 °C for CaF₂) and are relative to air. A real melt can differ from the catalogue by a few units in the fourth decimal place. The colour error is for one thin lens. V uses only three wavelengths, so two glasses with the same V can still differ in the violet."
+    }
+  },
+  "achromat": {
+    "aria": "A lens of crown glass with an optional flint lens, blue, yellow and red light coming to a focus behind it, and a graph of the focus position for wavelengths from 400 to 700 nm",
+    "wavelengthAxis": "Wavelength (nm)",
+    "shiftAxis": "Focus shift (mm)",
+    "crown": "Crown lens",
+    "flint": "Flint lens",
+    "spread": "Colour error",
+    "single": "Without the flint",
+    "correction": "Correction",
+    "one": "One lens",
+    "full": "Achromat",
+    "magnify": "Magnify {times}×",
+    "guide": {
+      "items": {
+        "colours": {
+          "label": "Three colours",
+          "text": "Light of the blue line F, the yellow line d and the red line C. Each dot on the optical axis is the focus of one colour, and a dotted line joins it to the same colour on the graph."
+        },
+        "crown": {
+          "label": "Crown lens",
+          "text": "The converging lens and its focal length. As the flint lens grows stronger, the crown lens has to do the same to keep the focus of yellow light 100 mm away."
+        },
+        "flint": {
+          "label": "Flint lens",
+          "text": "The diverging lens cemented to it. Its focal length is negative."
+        },
+        "spread": {
+          "label": "Colour error",
+          "text": "The distance between the nearest and the farthest focus for all wavelengths from the F line to the C line."
+        },
+        "single": {
+          "label": "Without the flint",
+          "text": "The colour error of the crown lens alone at the same focal length. On the graph it is the dashed curve."
+        },
+        "correction": {
+          "label": "Correction",
+          "text": "The strength of the flint lens. At 100% it cancels the difference between F and C; above that the order of the colours is reversed."
+        },
+        "states": {
+          "label": "One lens, Achromat, Magnify",
+          "text": "Jump to no correction or to full correction. Near full correction the horizontal axis can be stretched to show the error that is left."
+        },
+        "glasses": {
+          "label": "Glasses",
+          "text": "Two crowns and two flints from the Abbe diagram. The wider apart their Abbe numbers, the weaker the two lenses can be."
+        }
+      },
+      "formulas": {
+        "powers": "Two thin lenses in contact: their powers add.",
+        "condition": "The condition for an achromat. Both Abbe numbers are positive, so one of the focal lengths has to be negative."
+      },
+      "try": {
+        "1": "Start with one lens. Blue light comes to a focus 1.55 mm before red light: a white point gets a coloured rim.",
+        "2": "Raise the correction slowly. The curve swings upright, and at 100% blue and red meet. The error is now 0.06 mm.",
+        "3": "Magnify the result. The curve is bent, not straight: blue and red share a focus, and green lies a little nearer to the lens. This is the secondary spectrum.",
+        "4": "Change the crown to N-FK51A. The secondary spectrum shrinks by about half, to 0.03 mm. That is why expensive lenses use such glass."
+      },
+      "limits": "Thin lenses in contact, light near the axis, focal length 100 mm. The curves of the glass surfaces are to scale. The distance from the lens to the focus is not: the axis shows only a few millimetres around the focus. A real design also corrects the errors of rays far from the axis."
+    }
+  },
+  "anomalousDispersion": {
+    "aria": "Two graphs on one frequency axis: the refractive index and the absorption across an absorption line, with a shaded band where the index falls",
+    "nAxis": "Refractive index n",
+    "kappaAxis": "Absorption κ",
+    "frequencyAxis": "Frequency ω / ω₀",
+    "normal": "normal",
+    "anomalous": "anomalous",
+    "phase": "Phase velocity",
+    "group": "Group velocity",
+    "lag": "Electrons lag",
+    "frequency": "Frequency",
+    "width": "Width of the line",
+    "guide": {
+      "items": {
+        "band": {
+          "label": "Anomalous band",
+          "text": "The shaded range between the highest and the lowest index. Only here does the index fall as the frequency rises. It is about as wide as the line."
+        },
+        "n": {
+          "label": "Index n",
+          "text": "The speed of light in vacuum divided by the speed of the wave crests in the material. The dotted line at 1 is vacuum."
+        },
+        "kappa": {
+          "label": "Absorption κ",
+          "text": "How fast the light dies out. At κ = 0.1, a little over a quarter of the light is left after a path of one vacuum wavelength."
+        },
+        "phase": {
+          "label": "Phase velocity",
+          "text": "The speed of the crests of a steady wave, c / n. It is above c wherever n is below 1."
+        },
+        "group": {
+          "label": "Group velocity",
+          "text": "The speed of the peak of a long smooth pulse of this frequency. In the band it can be above c, infinite or negative."
+        },
+        "lag": {
+          "label": "Electrons lag",
+          "text": "How far the motion of the electrons is behind the field of the light: near 0° below the line, 90° at its centre, near 180° above it."
+        },
+        "frequency": {
+          "label": "Frequency",
+          "text": "The colour of the light, in units of ω₀, the natural frequency of the electrons."
+        },
+        "width": {
+          "label": "Width of the line",
+          "text": "The damping γ of the electrons. More damping makes the line wider and lower, and the drop of the index gentler."
+        }
+      },
+      "formulas": {
+        "lorentz": "One Lorentz line with natural frequency ω₀, damping γ and strength ω_p². Here ω_p² = 0.02 ω₀².",
+        "group": "The slope of the index decides the speed of a pulse. A steep fall makes the denominator small or negative."
+      },
+      "try": {
+        "1": "Start at 0.6 ω₀ and raise the frequency slowly. Up to 0.95 ω₀ the index climbs from 1.015 to 1.052. This is normal dispersion, as in glass.",
+        "2": "Go on through the line. By 1.05 ω₀ the index has dropped to 0.953. At the centre the lag passes 90° and the absorption is greatest.",
+        "3": "Stop at 1.0 ω₀. The group velocity is −1.02 c. Now widen the line: near 0.14 ω₀ the value runs through infinity, and at 0.2 ω₀ it is +2.00 c.",
+        "4": "Set the width back to 0.1 ω₀ and the frequency to 1.2 ω₀. The index is below 1, so the crests move at 1.02 c, yet a pulse moves at only 0.91 c."
+      },
+      "limits": "One absorption line in a material that is otherwise like vacuum. Real glass has many lines, and their sum lifts the whole curve. The group velocity describes a pulse only while the pulse is long and the path is short; strong absorption changes its shape."
+    }
+  },
+  "fastLightPulse": {
+    "aria": "Two detectors record a pulse of light, one after a path through vacuum and one after a cell of absorbing gas, and a graph compares the two signals in time",
+    "vacuum": "vacuum",
+    "gas": "absorbing gas",
+    "intensityAxis": "Intensity, each peak = 1",
+    "timeAxis": "Time at the detector (ns)",
+    "cutMark": "cut",
+    "clock": "1 s = {ns} ns",
+    "early": "Peak early by",
+    "speed": "Group velocity",
+    "left": "Peak let through",
+    "depth": "Absorption αL",
+    "length": "Pulse length",
+    "whole": "Whole pulse",
+    "cutOff": "Cut it off",
+    "cutTime": "Time of the cut",
+    "guide": {
+      "items": {
+        "vacuum": {
+          "label": "Through vacuum",
+          "text": "The pulse that crossed 30 cm of vacuum. Its peak reaches the detector at time 0."
+        },
+        "gas": {
+          "label": "Through the gas",
+          "text": "The same pulse after 30 cm of gas tuned to its frequency. The curve is magnified so that the peak of the whole pulse has the height 1."
+        },
+        "early": {
+          "label": "Peak early by",
+          "text": "How long before the vacuum peak the gas peak arrives. The bar above the curves shows it. If the cut comes before the peak, there is nothing to measure."
+        },
+        "speed": {
+          "label": "Group velocity",
+          "text": "Calculated from the slope of the index at the centre of the line. Negative means that the peak comes out before the incoming peak has gone in."
+        },
+        "left": {
+          "label": "Peak let through",
+          "text": "The real height of the gas peak, compared with the vacuum peak."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "The clock of the detectors. One second of the figure is 25 ns, and the bright part of each curve has been recorded already."
+        },
+        "depth": {
+          "label": "Absorption αL",
+          "text": "How strongly the gas absorbs at the centre of the line. At 0 the gas is gone. A steady beam is dimmed to e^(−αL)."
+        },
+        "length": {
+          "label": "Pulse length",
+          "text": "The time for which the vacuum pulse is above half of its peak."
+        },
+        "cut": {
+          "label": "Cut it off",
+          "text": "The source is switched off suddenly. The dashed line is the moment at which light sent at the switch reaches the detector through vacuum."
+        }
+      },
+      "formulas": {
+        "early": "The lead of a long pulse at the centre of a line with width γ. Here 1/γ is 5 ns. A shorter pulse gains a little less.",
+        "left": "The price of the lead: the part of a long pulse that survives."
+      },
+      "try": {
+        "1": "Play the pulse with αL = 2. The gas detector reaches its peak 8.4 ns before the vacuum detector, and 15% of the light gets through.",
+        "2": "Raise αL to 3. The lead grows to 12.6 ns, but only 6% is left. Without the magnification the gas curve would stay under the vacuum curve all the time.",
+        "3": "Go back to αL = 2 and cut the pulse at −5 ns. The gas detector still records its peak, although the vacuum pulse never reached its own. The early peak was made from the light before it.",
+        "4": "Move the cut to −15 ns. Both curves change at exactly that moment, and nothing in the gas curve before it gives the cut away. Then the gas flashes for a few nanoseconds: its atoms still ring, and no light is left for their wave to cancel."
+      },
+      "limits": "A thin gas with one narrow line, weak light and no other loss. The pulse is about 20 m long, far longer than the 30 cm cell, so the lanes are not to scale. The flash after a cut can go above the top of the graph. A real cut takes a short time of its own."
     }
   },
   "weighedInWater": {

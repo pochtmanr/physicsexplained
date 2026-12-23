@@ -1,338 +1,276 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { GuideRow, drawLegend } from "@/components/physics/aharonov-bohm-kit";
 import {
-  abPhaseFromFluxRatio,
-  interferencePattern,
-} from "@/lib/physics/electromagnetism/aharonov-bohm";
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { abCentreIntensity, abEnvelope, abIntensity } from "@/lib/physics/electromagnetism/aharonov-bohm";
+
+/** Half of the screen shown, in fringe spacings. */
+const S_MAX = 3.5;
+/** Largest flux, in h/e. */
+const FLUX_MAX = 2;
+const STEPS = 280;
+const GHOST_DASH = [4, 3];
+const CHARGES = [1, 2] as const;
 
 /**
- * FIG.64b — The fringe pattern, alone, sliding past its own baseline.
- *
- * Sub-scene of the §12.2 money shot. Strip away the apparatus; just plot
- * the intensity I(x) against position on the screen, with a slider on
- * Φ_B/Φ_0. A faint amber-yellow GHOST overlay shows the OFF (Φ_B = 0)
- * pattern frozen in place, so the eye instantly reads the lateral shift
- * relative to baseline.
- *
- * Auto-play toggle: optionally drives the slider in a slow loop from 0 → 2.
- *
- * Palette:
- *   pale-blue       — active fringe maxima
- *   yellow-amber    — ghost baseline (Φ_B = 0)
- *   lilac           — phase readout
- *   cyan            — Φ_B/Φ_0 slider accent
+ * The phase read off the fringes: above, the pattern on the screen under its
+ * fixed envelope; below, the brightness in the middle against the flux, which
+ * repeats every h/e for one electron charge and every h/2e for two.
  */
-
-const RATIO = 0.42;
-const MAX_HEIGHT = 360;
-
-const PALE_BLUE = "rgba(140, 200, 255,";
-const GHOST = "rgba(255, 210, 150,";
-const LILAC = "rgba(200, 160, 255,";
-const CYAN = "rgba(120, 220, 255,";
-
-const SLIT_SEP_MM = 0.4;
-const WAVELENGTH_NM = 550;
-const SCREEN_DIST_MM = 600;
-const SCREEN_HALF_WIDTH_MM = 8;
-
 export function FluxPhaseShiftFringesScene() {
+  const t = useTranslations("scenes.abFringes");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const colors = useThemeColors();
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.64,
+    maxHeight: 450,
+    minHeight: 390,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [flux, setFlux] = useState(0.25);
+  const [charge, setCharge] = useState<1 | 2>(1);
+  const shift = flux * charge;
+  const middle = abCentreIntensity(flux, charge);
 
-  const [size, setSize] = useState({ width: 880, height: 360 });
-  const [fluxRatio, setFluxRatio] = useState(0.0);
-  const [autoplay, setAutoplay] = useState(true);
+  // ---- Layout: the screen above, the periodic graph below ----
+  const u = (n: number) => n * tokens.scale;
+  const left = u(30);
+  const right = width - u(14);
+  const room = height - u(28 + 68 + 42);
+  const screen = { top: u(28), bottom: u(28) + room * 0.6 };
+  const period = { top: screen.bottom + u(68), bottom: height - u(42) };
+  const sToX = (s: number) => left + ((s + S_MAX) / (2 * S_MAX)) * (right - left);
+  const fToX = (f: number) => left + (f / FLUX_MAX) * (right - left);
+  const toY = (i: number, box: { top: number; bottom: number }) => box.bottom - i * (box.bottom - box.top);
+  const inBox = (x: number, y: number, box: { top: number; bottom: number }) =>
+    x >= left && x <= right && y >= box.top && y <= box.bottom;
+  const toS = (x: number) => -S_MAX + ((x - left) / (right - left)) * 2 * S_MAX;
+  const toF = (x: number) => ((x - left) / (right - left)) * FLUX_MAX;
 
-  const fluxRatioRef = useRef(fluxRatio);
-  const autoplayRef = useRef(autoplay);
-  useEffect(() => {
-    fluxRatioRef.current = fluxRatio;
-  }, [fluxRatio]);
-  useEffect(() => {
-    autoplayRef.current = autoplay;
-  }, [autoplay]);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const w = entry.contentRect.width;
-        if (w > 0) setSize({ width: w, height: Math.min(w * RATIO, MAX_HEIGHT) });
-      }
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const baseline = useMemo(
-    () =>
-      interferencePattern(
-        SLIT_SEP_MM,
-        SCREEN_DIST_MM,
-        WAVELENGTH_NM * 1e-6,
-        0,
-      ),
-    [],
-  );
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (t, dt) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      const { width, height } = size;
-      const dpr = window.devicePixelRatio || 1;
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.scale(dpr, dpr);
-      }
-      ctx.clearRect(0, 0, width, height);
-
-      // Drive the slider when autoplay is on. One full loop takes 8 s.
-      if (autoplayRef.current) {
-        const next = (fluxRatioRef.current + dt * (2 / 8)) % 2.0;
-        fluxRatioRef.current = next;
-        // Kick a state update on a rough cadence so the slider knob moves
-        // without flooding React. (rAF-state pattern: setState ≈ 10 Hz.)
-        if (Math.floor(t * 10) % 2 === 0) {
-          setFluxRatio(next);
-        }
-      }
-
-      const ratio = fluxRatioRef.current;
-      const phaseShift = abPhaseFromFluxRatio(ratio, 1);
-
-      const live = interferencePattern(
-        SLIT_SEP_MM,
-        SCREEN_DIST_MM,
-        WAVELENGTH_NM * 1e-6,
-        phaseShift,
-      );
-
-      drawPanel(ctx, colors, 0, 0, width, height, baseline, live, ratio, phaseShift);
-    },
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    if (inBox(x, y, screen)) {
+      return Math.abs(y - toY(abEnvelope(toS(x)), screen)) < u(8) ? "envelope" : "shift";
+    }
+    if (inBox(x, y, period)) return "middle";
+    return null;
   });
 
-  const phaseShift = abPhaseFromFluxRatio(fluxRatio, 1);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const on = (key: string) => activeKey === key;
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    const prose = { bounds, color: tokens.textDim, font: tokens.fontLabel, direction: "inherit" } as const;
+    const line = (ax: number, ay: number, bx: number, by: number) => {
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+    };
+    const curve = (box: { top: number; bottom: number }, value: (part: number) => number) => {
+      ctx.beginPath();
+      for (let i = 0; i <= STEPS; i++) {
+        const x = left + (i / STEPS) * (right - left);
+        const y = toY(value(i / STEPS), box);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+    };
+    const atS = (f: (s: number) => number) => (part: number) => f(-S_MAX + part * 2 * S_MAX);
+
+    // ---- Axes ----
+    ctx.lineWidth = 1;
+    for (const box of [screen, period]) {
+      ctx.strokeStyle = tokens.grid;
+      line(left, box.top, right, box.top);
+      ctx.strokeStyle = tokens.axes;
+      line(left, box.top, left, box.bottom);
+      line(left, box.bottom, right, box.bottom);
+      for (const i of [0, 1]) drawLabel(ctx, String(i), left - u(6), toY(i, box), { ...small, align: "right" });
+    }
+    for (let s = -3; s <= 3; s++) {
+      line(sToX(s), screen.bottom, sToX(s), screen.bottom + u(4));
+      drawLabel(ctx, String(s).replace("-", "−"), sToX(s), screen.bottom + u(13), { ...small, align: "center" });
+    }
+    for (const f of [0, 0.5, 1, 1.5, 2]) {
+      line(fToX(f), period.bottom, fToX(f), period.bottom + u(4));
+      drawLabel(ctx, String(f), fToX(f), period.bottom + u(13), { ...small, align: "center" });
+    }
+    const middleX = (left + right) / 2;
+    drawLabel(ctx, t("position"), middleX, screen.bottom + u(31), { ...prose, align: "center" });
+    drawLabel(ctx, t("middleTitle"), middleX, period.top - u(13), { ...prose, align: "center" });
+    drawLabel(ctx, t("fluxAxis"), middleX, period.bottom + u(31), { ...prose, align: "center" });
+
+    // ---- Fringes on the screen ----
+    const live = (s: number) => abIntensity(s, shift);
+    curve(screen, atS(live));
+    ctx.lineTo(right, screen.bottom);
+    ctx.lineTo(left, screen.bottom);
+    ctx.closePath();
+    ctx.fillStyle = hexToRgba(tokens.cyan, 0.14);
+    ctx.fill();
+    ctx.strokeStyle = hexToRgba(tokens.textLabel, 0.8);
+    ctx.lineWidth = u(1);
+    ctx.setLineDash(GHOST_DASH.map(u));
+    curve(screen, atS((s) => abIntensity(s, 0)));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = on("envelope") ? tokens.purple : hexToRgba(tokens.purple, 0.7);
+    ctx.lineWidth = u(on("envelope") ? 3 : 1.25);
+    curve(screen, atS((s) => abEnvelope(s)));
+    ctx.stroke();
+    ctx.strokeStyle = on("envelope") ? hexToRgba(tokens.cyan, 0.35) : tokens.cyan;
+    ctx.lineWidth = u(on("shift") || on("phase") ? 3 : 2);
+    curve(screen, atS(live));
+    ctx.stroke();
+    if (shift >= 0.15) {
+      const y = screen.bottom - u(9);
+      drawArrow(ctx, sToX(0), y, sToX(Math.min(shift, S_MAX)), y, tokens.mint, u(2), u(6));
+    }
+    ctx.fillStyle = tokens.amber;
+    ctx.beginPath();
+    ctx.arc(sToX(0), toY(middle, screen), u(4), 0, Math.PI * 2);
+    ctx.fill();
+
+    // ---- The middle of the screen against the flux ----
+    for (const q of [charge === 1 ? 2 : 1, charge] as const) {
+      const chosen = q === charge;
+      ctx.strokeStyle = chosen ? tokens.amber : hexToRgba(tokens.textLabel, 0.4);
+      ctx.lineWidth = u(chosen ? (on("middle") || on("charge") ? 3 : 2) : 1);
+      curve(period, (part) => abCentreIntensity(part * FLUX_MAX, q));
+      ctx.stroke();
+    }
+    const dot = { x: fToX(flux), y: toY(middle, period) };
+    ctx.strokeStyle = on("flux") ? tokens.cyan : tokens.textDim;
+    ctx.lineWidth = u(on("flux") ? 1.75 : 1);
+    ctx.setLineDash([u(3), u(3)]);
+    line(dot.x, dot.y, dot.x, period.bottom);
+    ctx.setLineDash([]);
+    ctx.fillStyle = tokens.amber;
+    ctx.beginPath();
+    ctx.arc(dot.x, dot.y, u(5), 0, Math.PI * 2);
+    ctx.fill();
+    if (on("middle")) {
+      drawFocusRing(ctx, dot.x, dot.y, u(10), tokens.amber, tokens.scale);
+      drawFocusRing(ctx, sToX(0), toY(middle, screen), u(9), tokens.amber, tokens.scale);
+    }
+
+    drawLegend(
+      ctx,
+      [
+        { text: t("now"), color: tokens.cyan },
+        { text: t("noFlux"), color: tokens.textLabel, dash: GHOST_DASH },
+        { text: t("envelope"), color: tokens.purple },
+      ],
+      width / 2,
+      u(12),
+      tokens,
+      bounds,
+    );
+
+    // ---- Measurement at the pointer ----
+    if (pointer) {
+      const box = inBox(pointer.x, pointer.y, screen) ? screen : inBox(pointer.x, pointer.y, period) ? period : null;
+      if (box) {
+        const upper = box === screen;
+        const at = upper ? toS(pointer.x) : toF(pointer.x);
+        const value = upper ? live(at) : abCentreIntensity(at, charge);
+        const y = toY(value, box);
+        const color = upper ? tokens.cyan : tokens.amber;
+        ctx.strokeStyle = tokens.textBright;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([u(4), u(3)]);
+        line(left, y, pointer.x, y);
+        line(pointer.x, y, pointer.x, box.bottom);
+        ctx.setLineDash([]);
+        ctx.fillStyle = tokens.bg1;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = u(2);
+        ctx.beginPath();
+        ctx.arc(pointer.x, y, u(4), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        const plate = { ...small, plate: tokens.bg1, scale: tokens.scale } as const;
+        drawLabel(ctx, value.toFixed(2), left - u(2), y, { ...plate, color, align: "right" });
+        drawLabel(ctx, at.toFixed(2).replace("-", "−"), pointer.x, box.bottom + u(13), {
+          ...plate,
+          color: tokens.textBright,
+          align: "center",
+        });
+      }
+    }
+  });
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width: size.width, height: size.height }}
-        className="block"
-      />
-
-      <div className="mt-2 grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-1 px-2 text-sm">
-        <label className="text-[var(--color-fg-3)]">Φ_B / Φ_0</label>
-        <input
-          type="range"
-          min={0}
-          max={2}
-          step={0.01}
-          value={fluxRatio}
-          onChange={(e) => {
-            setAutoplay(false);
-            setFluxRatio(parseFloat(e.target.value));
-          }}
-          className="accent-[rgb(120,220,255)]"
-        />
-        <span className="w-16 text-right font-mono text-[var(--color-fg-1)]">
-          {fluxRatio.toFixed(2)}
-        </span>
-      </div>
-
-      <div className="mt-2 flex flex-wrap items-center gap-3 px-2 font-mono text-[11px] text-[var(--color-fg-3)]">
-        <Button variant="ghost" size="sm" onClick={() => setAutoplay((a) => !a)}>
-          {autoplay ? "pause sweep" : "auto-sweep"}
-        </Button>
-        <span>
-          φ_AB ={" "}
-          <span style={{ color: "rgb(200,160,255)" }}>
-            {(phaseShift / Math.PI).toFixed(2)}π rad
-          </span>
-        </span>
-        <span>
-          ghost ={" "}
-          <span style={{ color: "rgb(255,210,150)" }}>baseline (Φ_B = 0)</span>
-        </span>
-      </div>
-
-      <div className="mt-2 px-2 text-xs text-[var(--color-fg-3)]">
-        At Φ_B = Φ_0/2 the central peak coincides with a baseline trough —
-        constructive interference at x = 0 has flipped to destructive. At
-        Φ_B = Φ_0 the active and ghost curves coincide again. The shift is
-        periodic in the flux quantum.
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: t("phase"), value: `${(2 * shift).toFixed(2)}π`, guideKey: "phase" },
+              { label: t("shift"), value: shift.toFixed(2), color: "var(--color-mint)", guideKey: "shift" },
+              {
+                label: t("middle"),
+                value: `${Math.round(100 * middle)}%`,
+                color: "var(--color-amber)",
+                guideKey: "middle",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("flux")}
+            guideKey="flux"
+            value={flux}
+            min={0}
+            max={FLUX_MAX}
+            step={0.01}
+            onChange={setFlux}
+            display={`${flux.toFixed(2)} h/e`}
+          />
+          <GuideRow guideKey="charge">
+            <span className="text-sm text-[var(--color-fg-2)]">{t("charge")}</span>
+            {CHARGES.map((q) => (
+              <Button key={q} active={charge === q} aria-pressed={charge === q} onClick={() => setCharge(q)}>
+                {t(q === 1 ? "one" : "pair")}
+              </Button>
+            ))}
+          </GuideRow>
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-function drawPanel(
-  ctx: CanvasRenderingContext2D,
-  colors: { fg0: string; fg1: string; fg2: string; fg3: string },
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  baseline: (yMm: number) => number,
-  live: (yMm: number) => number,
-  ratio: number,
-  phaseShift: number,
-) {
-  const padL = 56;
-  const padR = 16;
-  const padT = 28;
-  const padB = 38;
-  const left = x + padL;
-  const right = x + w - padR;
-  const top = y + padT;
-  const bot = y + h - padB;
-  const plotW = right - left;
-  const plotH = bot - top;
-
-  // Frame
-  ctx.strokeStyle = colors.fg3;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(left, top, plotW, plotH);
-
-  // Y-axis: I(x), 0..4 (since I = 4cos²)
-  // X-axis: position on screen, [-SCREEN_HALF_WIDTH_MM, +SCREEN_HALF_WIDTH_MM]
-  const xMmToPx = (xMm: number) =>
-    left + ((xMm + SCREEN_HALF_WIDTH_MM) / (2 * SCREEN_HALF_WIDTH_MM)) * plotW;
-  const intensityToPx = (I: number) => bot - (I / 4) * plotH;
-
-  // X-axis label and centre line
-  ctx.strokeStyle = `${LILAC} 0.45)`;
-  ctx.lineWidth = 1;
-  ctx.setLineDash([2, 3]);
-  ctx.beginPath();
-  ctx.moveTo(xMmToPx(0), top);
-  ctx.lineTo(xMmToPx(0), bot);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  ctx.fillStyle = colors.fg2;
-  ctx.font = "9.5px monospace";
-  ctx.textAlign = "center";
-  ctx.fillText("x (screen position)", x + w / 2, y + h - 14);
-  ctx.fillText("x = 0", xMmToPx(0), bot + 12);
-
-  // Y-axis ticks
-  ctx.textAlign = "right";
-  ctx.fillStyle = colors.fg2;
-  ctx.font = "9px monospace";
-  for (let v = 0; v <= 4; v += 1) {
-    const py = intensityToPx(v);
-    ctx.strokeStyle = colors.fg3;
-    ctx.beginPath();
-    ctx.moveTo(left - 3, py);
-    ctx.lineTo(left, py);
-    ctx.stroke();
-    ctx.fillText(v.toFixed(0), left - 6, py + 3);
-  }
-  ctx.save();
-  ctx.translate(x + 14, y + h / 2);
-  ctx.rotate(-Math.PI / 2);
-  ctx.fillStyle = colors.fg2;
-  ctx.textAlign = "center";
-  ctx.fillText("I(x)  /  I_0", 0, 0);
-  ctx.restore();
-
-  // Sample resolution
-  const samples = 320;
-  // ── Ghost baseline: filled + dashed line
-  ctx.fillStyle = `${GHOST} 0.10)`;
-  ctx.beginPath();
-  ctx.moveTo(left, bot);
-  for (let i = 0; i <= samples; i += 1) {
-    const xMm = -SCREEN_HALF_WIDTH_MM + (i / samples) * 2 * SCREEN_HALF_WIDTH_MM;
-    const px = xMmToPx(xMm);
-    const py = intensityToPx(baseline(xMm));
-    ctx.lineTo(px, py);
-  }
-  ctx.lineTo(right, bot);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.strokeStyle = `${GHOST} 0.65)`;
-  ctx.lineWidth = 1;
-  ctx.setLineDash([3, 3]);
-  ctx.beginPath();
-  for (let i = 0; i <= samples; i += 1) {
-    const xMm = -SCREEN_HALF_WIDTH_MM + (i / samples) * 2 * SCREEN_HALF_WIDTH_MM;
-    const px = xMmToPx(xMm);
-    const py = intensityToPx(baseline(xMm));
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // ── Live curve: filled + bold line
-  ctx.fillStyle = `${PALE_BLUE} 0.20)`;
-  ctx.beginPath();
-  ctx.moveTo(left, bot);
-  for (let i = 0; i <= samples; i += 1) {
-    const xMm = -SCREEN_HALF_WIDTH_MM + (i / samples) * 2 * SCREEN_HALF_WIDTH_MM;
-    const px = xMmToPx(xMm);
-    const py = intensityToPx(live(xMm));
-    ctx.lineTo(px, py);
-  }
-  ctx.lineTo(right, bot);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.strokeStyle = `${PALE_BLUE} 0.95)`;
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  for (let i = 0; i <= samples; i += 1) {
-    const xMm = -SCREEN_HALF_WIDTH_MM + (i / samples) * 2 * SCREEN_HALF_WIDTH_MM;
-    const px = xMmToPx(xMm);
-    const py = intensityToPx(live(xMm));
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
-  }
-  ctx.stroke();
-
-  // ── Title strip
-  ctx.fillStyle = colors.fg1;
-  ctx.font = "bold 10px monospace";
-  ctx.textAlign = "left";
-  ctx.fillText("FRINGE PATTERN  vs  Φ_B / Φ_0", x + 12, y + 18);
-
-  ctx.fillStyle = `${CYAN} 0.95)`;
-  ctx.font = "10px monospace";
-  ctx.textAlign = "right";
-  ctx.fillText(
-    `Φ_B = ${ratio.toFixed(2)} Φ_0    φ_AB = ${(phaseShift / Math.PI).toFixed(2)}π`,
-    x + w - 14,
-    y + 18,
-  );
-
-  // ── Annotation for the "click" moment (Φ_B = Φ_0/2 → flip)
-  if (Math.abs(ratio - 0.5) < 0.04) {
-    ctx.fillStyle = `${LILAC} 0.95)`;
-    ctx.font = "bold 10px monospace";
-    ctx.textAlign = "center";
-    ctx.fillText("→  central peak ↔ central trough", x + w / 2, y + 32);
-  } else if (Math.abs(ratio - 1.0) < 0.04 || ratio > 1.96) {
-    ctx.fillStyle = `${LILAC} 0.95)`;
-    ctx.font = "bold 10px monospace";
-    ctx.textAlign = "center";
-    ctx.fillText("→  pattern returns to baseline", x + w / 2, y + 32);
-  }
 }

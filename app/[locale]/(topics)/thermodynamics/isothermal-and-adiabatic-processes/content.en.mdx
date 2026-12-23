@@ -28,7 +28,7 @@ import { CloudFormationScene } from "@/components/physics/isothermal-and-adiabat
 
 Pump a bicycle tyre fast and the barrel of the pump grows hot enough to be uncomfortable. Pump it slowly and the same barrel barely warms, even though you have compressed exactly the same air to the same pressure. The air does not know how hard you are breathing; what differs is *time* — whether the heat of compression has a chance to leak away before the next stroke. That single difference is the gap between the two most important idealised processes in thermodynamics, and it is built into every tyre valve on Earth.
 
-<SceneCard caption="FIG.07b — the bicycle pump. The slider sets your stroke speed. Work it slowly and each compression's heat leaks into the barrel and the room before the next stroke: the gas stays near ambient, an isothermal process. Work it fast and the heat is trapped — an adiabatic process — and the thermometer climbs sharply. Same air, same compression, opposite outcome, decided entirely by speed.">
+<SceneCard caption="FIG.07b — one stroke of a bicycle pump, fast or slow. The slider sets how long the stroke takes. Take half a minute and the heat leaks into the barrel and the room as quickly as it is made: the gas stays near room temperature, almost an isothermal process. Finish in a tenth of a second and the heat is trapped, almost an adiabatic process, and the temperature climbs sharply. Same air, same compression, opposite outcome, decided entirely by speed.">
   <BicyclePumpScene />
 </SceneCard>
 
@@ -74,7 +74,7 @@ Because $\gamma > 1$, the adiabat $PV^{\gamma} = \text{const}$ always falls more
 
 <Section index={5} title="Diesel engines and the birth of clouds">
 
-These are not blackboard idealisations; the adiabat runs real machines and real weather. A diesel engine has no spark plug. It compresses air to about a twentieth of its volume so quickly that the process is essentially adiabatic, and $TV^{\gamma-1} = \text{const}$ drives the temperature past 800 °C — hot enough that injected fuel ignites on contact. Rudolf Diesel's engine is an adiabatic compression turned into a controlled explosion.
+These are not blackboard idealisations; the adiabat runs real machines and real weather. A diesel engine has no spark plug. It compresses air to about a twentieth of its volume so quickly that the process is essentially adiabatic, and $TV^{\gamma-1} = \text{const}$ drives the temperature past 700 °C — hot enough that injected fuel ignites on contact. Rudolf Diesel's engine is an adiabatic compression turned into a controlled explosion.
 
 The same physics paints the sky. A parcel of warm, moist air that is nudged upward finds lower pressure above it and expands. Sealed from the surrounding air, it expands adiabatically and cools at about 9.8 K per kilometre. Lift it far enough and it reaches its dew point; the water vapour it carries condenses into droplets, and a cloud is born. The flat base of every fair-weather cumulus is the altitude — the lifting condensation level — where rising air first cools to saturation.
 

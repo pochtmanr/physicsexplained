@@ -137,15 +137,15 @@ A 1 m open pipe at 343 m/s gives 171.5 Hz, 343 Hz, 514.5 Hz, 686 Hz, … — eve
 
 In 1787, a German lawyer-turned-physicist named <PhysicistLink slug="ernst-chladni">Ernst Chladni</PhysicistLink> drew a bow across the edge of a brass plate sprinkled with fine sand. The plate sang. The sand danced, then abruptly settled — into sharp geometric patterns he could sketch.
 
-The plate is a two-dimensional version of the string. Same logic, more room to move. Its eigenfunctions on a square of side L look like
+The plate is a two-dimensional version of the string. Same logic, more room to move. But its edge is free, not pinned, so sines that vanish at the edge will not do: the corners often move most of all. To a good approximation the patterns of a free square plate are
 
 <EquationBlock id="EQ.07">
-  <span className="font-mono text-lg">φ_{`{m,n}`}(x, y) = sin(m π x / L) sin(n π y / L) ± sin(n π x / L) sin(m π y / L)</span>
+  <span className="font-mono text-lg">φ_{`{m,n}`}(x, y) ≈ uₘ(x) uₙ(y) ± uₙ(x) uₘ(y)</span>
 </EquationBlock>
 
-The ± accounts for the plate's symmetry. Wherever φ = 0, the surface is not moving — that's the **nodal set**. Sand bouncing around the plate eventually lands on the nodes and stays. The peaks shake it off; the nodes hold it.
+where uₘ is the m-th vibration of a bar with free ends. The ± accounts for the plate's symmetry. Wherever φ = 0, the surface is not moving — that's the **nodal set**. Sand bouncing around the plate eventually lands on the nodes and stays. The peaks shake it off; the nodes hold it.
 
-<SceneCard caption="FIG.03 — Chladni patterns on a square plate. Each (m, n) is a distinct eigenmode; white lines are nodal curves where sand settles.">
+<SceneCard caption="FIG.03 — Chladni patterns on a square plate with free edges. Each frequency is a distinct mode. The sand settles on the nodal lines, and rings mark the antinodes.">
   <ChladniScene />
 </SceneCard>
 

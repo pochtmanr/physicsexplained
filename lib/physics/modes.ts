@@ -63,6 +63,11 @@ export function stringNodes(n: number, L: number): number[] {
   return xs;
 }
 
+/** x-coordinates of the n antinodes of mode n, halfway between its nodes. */
+export function stringAntinodes(n: number, L: number): number[] {
+  return Array.from({ length: n }, (_, i) => ((i + 0.5) * L) / n);
+}
+
 /**
  * Fourier-sine coefficient of the nth mode for the triangular plucked-string
  * shape with the pluck at fractional position p ∈ (0, 1) and peak height 1.

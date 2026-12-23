@@ -354,6 +354,14 @@ const ChandlerWobbleScene = dynamic(
   { ssr: false, loading },
 );
 
+const PoleStarCircleScene = dynamic(
+  () =>
+    import("@/components/physics/pole-star-circle-scene").then((m) => ({
+      default: m.PoleStarCircleScene,
+    })),
+  { ssr: false, loading },
+);
+
 const CollisionScene = dynamic(
   () =>
     import("@/components/physics/collision-scene").then((m) => ({
@@ -638,6 +646,7 @@ const VISUALIZATIONS: Record<string, React.ComponentType> = {
   "drag-regimes": DragRegimesScene,
   "gyroscope": GyroscopeScene,
   "chandler-wobble": ChandlerWobbleScene,
+  "pole-star-circle": PoleStarCircleScene,
   "collision": CollisionScene,
   "torque-lever": TorqueLeverScene,
   "skater-spin": SkaterSpinScene,

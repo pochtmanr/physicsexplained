@@ -211,6 +211,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   RampRaceScene: lazyScene(() =>
     import("@/components/physics/ramp-race-scene").then((m) => ({ default: m.RampRaceScene })),
   ),
+  SeismometerResponseScene: lazyScene(() =>
+    import("@/components/physics/seismometer-response-scene").then((m) => ({ default: m.SeismometerResponseScene })),
+  ),
   ResonanceCurveScene: lazyScene(() =>
     import("@/components/physics/resonance-curve-scene").then((m) => ({ default: m.ResonanceCurveScene })),
   ),
@@ -228,6 +231,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   ShmOscillatorScene: lazyScene(() =>
     import("@/components/physics/shm-oscillator-scene").then((m) => ({ default: m.ShmOscillatorScene })),
+  ),
+  PassingPuckScene: lazyScene(() =>
+    import("@/components/physics/passing-puck-scene").then((m) => ({ default: m.PassingPuckScene })),
   ),
   SkaterSpinScene: lazyScene(() =>
     import("@/components/physics/skater-spin-scene").then((m) => ({ default: m.SkaterSpinScene })),
@@ -280,6 +286,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   StringModesScene: lazyScene(() =>
     import("@/components/physics/string-modes-scene").then((m) => ({ default: m.StringModesScene })),
   ),
+  PipeAntinodesScene: lazyScene(() =>
+    import("@/components/physics/pipe-antinodes-scene").then((m) => ({ default: m.PipeAntinodesScene })),
+  ),
   ChladniScene: lazyScene(() =>
     import("@/components/physics/chladni-scene").then((m) => ({ default: m.ChladniScene })),
   ),
@@ -327,6 +336,42 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   AngularVelocityScene: lazyScene(() =>
     import("@/components/physics/angular-velocity-scene").then((m) => ({ default: m.AngularVelocityScene })),
+  ),
+  MainsFrequencyScene: lazyScene(() =>
+    import("@/components/physics/mains-frequency-scene").then((m) => ({ default: m.MainsFrequencyScene })),
+  ),
+  GridBalanceScene: lazyScene(() =>
+    import("@/components/physics/grid-balance-scene").then((m) => ({ default: m.GridBalanceScene })),
+  ),
+  BeamGainScene: lazyScene(() =>
+    import("@/components/physics/beam-gain-scene").then((m) => ({ default: m.BeamGainScene })),
+  ),
+  DishGainScene: lazyScene(() =>
+    import("@/components/physics/dish-gain-scene").then((m) => ({ default: m.DishGainScene })),
+  ),
+  RecoilRingDownScene: lazyScene(() =>
+    import("@/components/physics/recoil-ring-down-scene").then((m) => ({ default: m.RecoilRingDownScene })),
+  ),
+  RecoilPushScene: lazyScene(() =>
+    import("@/components/physics/recoil-push-scene").then((m) => ({ default: m.RecoilPushScene })),
+  ),
+  RimAccelerationScene: lazyScene(() =>
+    import("@/components/physics/rim-acceleration-scene").then((m) => ({ default: m.RimAccelerationScene })),
+  ),
+  ActionThrowScene: lazyScene(() =>
+    import("@/components/physics/action-throw-scene").then((m) => ({ default: m.ActionThrowScene })),
+  ),
+  ActionSaddleScene: lazyScene(() =>
+    import("@/components/physics/action-saddle-scene").then((m) => ({ default: m.ActionSaddleScene })),
+  ),
+  PoleStarCircleScene: lazyScene(() =>
+    import("@/components/physics/pole-star-circle-scene").then((m) => ({ default: m.PoleStarCircleScene })),
+  ),
+  PoleStarDistanceScene: lazyScene(() =>
+    import("@/components/physics/pole-star-distance-scene").then((m) => ({ default: m.PoleStarDistanceScene })),
+  ),
+  DiscSpeedScene: lazyScene(() =>
+    import("@/components/physics/disc-speed-scene").then((m) => ({ default: m.DiscSpeedScene })),
   ),
   NewtonsCannonScene: lazyScene(() =>
     import("@/components/physics/newtons-cannon-scene").then((m) => ({ default: m.NewtonsCannonScene })),
@@ -508,6 +553,15 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   // EM §03 — amperes-law
   AmpereLoopWireScene: lazyScene(() =>
     import("@/components/physics/ampere-loop-wire-scene").then((m) => ({ default: m.AmpereLoopWireScene })),
+  ),
+  ElectronPumpScene: lazyScene(() =>
+    import("@/components/physics/electron-pump-scene").then((m) => ({ default: m.ElectronPumpScene })),
+  ),
+  ParallelWiresScene: lazyScene(() =>
+    import("@/components/physics/parallel-wires-scene").then((m) => ({ default: m.ParallelWiresScene })),
+  ),
+  RoundConductorFieldScene: lazyScene(() =>
+    import("@/components/physics/round-conductor-field-scene").then((m) => ({ default: m.RoundConductorFieldScene })),
   ),
   SolenoidFieldScene: lazyScene(() =>
     import("@/components/physics/solenoid-field-scene").then((m) => ({ default: m.SolenoidFieldScene })),
@@ -886,6 +940,15 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   RainbowFormationScene: lazyScene(() =>
     import("@/components/physics/rainbow-formation-scene").then((m) => ({ default: m.RainbowFormationScene })),
   ),
+  AnomalousDispersionScene: lazyScene(() =>
+    import("@/components/physics/anomalous-dispersion-scene").then((m) => ({ default: m.AnomalousDispersionScene })),
+  ),
+  FastLightPulseScene: lazyScene(() =>
+    import("@/components/physics/fast-light-pulse-scene").then((m) => ({ default: m.FastLightPulseScene })),
+  ),
+  AchromatScene: lazyScene(() =>
+    import("@/components/physics/achromat-scene").then((m) => ({ default: m.AchromatScene })),
+  ),
   AbbeDiagramScene: lazyScene(() =>
     import("@/components/physics/abbe-diagram-scene").then((m) => ({ default: m.AbbeDiagramScene })),
   ),
@@ -1057,6 +1120,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   FieldFreeElectronPathsScene: lazyScene(() =>
     import("@/components/physics/field-free-electron-paths-scene").then((m) => ({ default: m.FieldFreeElectronPathsScene })),
+  ),
+  TonomuraRingScene: lazyScene(() =>
+    import("@/components/physics/tonomura-ring-scene").then((m) => ({ default: m.TonomuraRingScene })),
   ),
   // EM §12 — magnetic-monopoles-and-duality
   DualTensorAndMonopoleSourceScene: lazyScene(() =>
@@ -1759,6 +1825,12 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   BicyclePumpScene: lazyScene(() =>
     import("@/components/physics/isothermal-and-adiabatic-processes/bicycle-pump-scene").then((m) => ({ default: m.BicyclePumpScene })),
   ),
+  ClementDesormesScene: lazyScene(() =>
+    import("@/components/physics/clement-desormes-scene").then((m) => ({ default: m.ClementDesormesScene })),
+  ),
+  GammaTemperatureScene: lazyScene(() =>
+    import("@/components/physics/gamma-temperature-scene").then((m) => ({ default: m.GammaTemperatureScene })),
+  ),
   CloudFormationScene: lazyScene(() =>
     import("@/components/physics/isothermal-and-adiabatic-processes/cloud-formation-scene").then((m) => ({ default: m.CloudFormationScene })),
   ),
@@ -2005,8 +2077,32 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   BarometerScene: lazyScene(() =>
     import("@/components/physics/barometer-scene").then((m) => ({ default: m.BarometerScene })),
   ),
+  MuonSpinRingScene: lazyScene(() =>
+    import("@/components/physics/muon-spin-ring-scene").then((m) => ({ default: m.MuonSpinRingScene })),
+  ),
+  MagneticMomentTestScene: lazyScene(() =>
+    import("@/components/physics/magnetic-moment-test-scene").then((m) => ({ default: m.MagneticMomentTestScene })),
+  ),
+  MagneticCoolingEntropyScene: lazyScene(() =>
+    import("@/components/physics/magnetic-cooling-entropy-scene").then((m) => ({ default: m.MagneticCoolingEntropyScene })),
+  ),
+  MagneticCoolingStepsScene: lazyScene(() =>
+    import("@/components/physics/magnetic-cooling-steps-scene").then((m) => ({ default: m.MagneticCoolingStepsScene })),
+  ),
   PressureAltitudeScene: lazyScene(() =>
     import("@/components/physics/pressure-altitude-scene").then((m) => ({ default: m.PressureAltitudeScene })),
+  ),
+  DraggedBeadScene: lazyScene(() =>
+    import("@/components/physics/dragged-bead-scene").then((m) => ({ default: m.DraggedBeadScene })),
+  ),
+  PerrinHeightScene: lazyScene(() =>
+    import("@/components/physics/perrin-height-scene").then((m) => ({ default: m.PerrinHeightScene })),
+  ),
+  CrystalCountScene: lazyScene(() =>
+    import("@/components/physics/crystal-count-scene").then((m) => ({ default: m.CrystalCountScene })),
+  ),
+  ArrheniusPlotScene: lazyScene(() =>
+    import("@/components/physics/arrhenius-plot-scene").then((m) => ({ default: m.ArrheniusPlotScene })),
   ),
   WeighedInWaterScene: lazyScene(() =>
     import("@/components/physics/weighed-in-water-scene").then((m) => ({ default: m.WeighedInWaterScene })),

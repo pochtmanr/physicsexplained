@@ -1,276 +1,273 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
+import { useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
   hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import {
-  createRng,
-  gaussian,
-  randomRange,
-  type Rng,
-} from "@/lib/physics/thermodynamics/random";
-import { binEntropy } from "@/lib/physics/thermodynamics/irreversibility";
+} from "@/components/physics/_shared";
+import { LOSCHMIDT, loschmidtRun } from "@/lib/physics/thermodynamics/hard-discs";
+
+/** The lowest stop of the error slider means no error at all. */
+const EXACT = -14;
+const SUPERSCRIPT = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const power = (exponent: number) =>
+  `10⁻${[...String(-exponent)].map((digit) => SUPERSCRIPT[Number(digit)]).join("")}`;
+const percent = (share: number) => `${(100 * share).toFixed(0)}%`;
+const T_TICKS = [0, 1, 2, 3];
 
 /**
- * FIG.13b — Loschmidt's reversal.
- *
- * A gas of free particles starts clustered in the left third of the box (low
- * entropy) and diffuses to fill it (entropy rises). Press "Reverse velocities"
- * and every velocity flips: with perfect arithmetic the gas would exactly
- * retrace its path and un-mix, briefly running the second law backward —
- * Loschmidt's 1876 objection made literal. But nudge the round-off slider up
- * and the reversal is imperfect; the small velocity error compounds and the gas
- * re-mixes, its entropy climbing again instead of staying down.
- * The arrow of time is the statement that low-entropy initial conditions are
- * the rare ones — not that the laws forbid the reverse.
+ * Loschmidt's reversal with real collisions. 144 hard discs spread from one
+ * cell of the box; at the chosen time every velocity is turned round, off by
+ * the chosen error. Turned exactly they gather again, and then spread again.
  */
-
-const N = 240;
-const GRID_X = 12;
-const GRID_Y = 6;
-const SEED = 0x10c_5c_d17 & 0xffffffff;
-
-interface P {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-}
-
-function initGas(rng: Rng): P[] {
-  const gas: P[] = [];
-  for (let i = 0; i < N; i++) {
-    const angle = randomRange(rng, 0, Math.PI * 2);
-    const speed = randomRange(rng, 0.1, 0.26);
-    gas.push({
-      x: randomRange(rng, 0.02, 0.32), // clustered on the left
-      y: randomRange(rng, 0.04, 0.96),
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-    });
-  }
-  return gas;
-}
-
-function gridEntropy(gas: P[]): number {
-  const counts = new Array(GRID_X * GRID_Y).fill(0);
-  for (const p of gas) {
-    const gx = Math.min(GRID_X - 1, Math.floor(p.x * GRID_X));
-    const gy = Math.min(GRID_Y - 1, Math.floor(p.y * GRID_Y));
-    counts[gy * GRID_X + gx]++;
-  }
-  return binEntropy(counts); // 0 … ln(GRID_X·GRID_Y)
-}
-
-const HISTORY = 260;
-
 export function LoschmidtReversalScene() {
+  const t = useTranslations("scenes.loschmidtReversal");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-
-  const [epsilon, setEpsilon] = useState(0.004);
-  const epsRef = useRef(epsilon);
-  epsRef.current = epsilon;
-
-  const rngRef = useRef<Rng>(createRng(SEED));
-  const gasRef = useRef<P[]>(initGas(rngRef.current));
-  const histRef = useRef<number[]>([]);
-  const marksRef = useRef<number[]>([]); // history indices of reverse events
-
+  const stacked = tokens.scale * 520;
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.52,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 280,
+    ratio: 0.5,
+    maxHeight: 440,
+    minHeight: 400,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [turnAt, setTurnAt] = useState(1);
+  const [exponent, setExponent] = useState(EXACT);
+  const exact = exponent === EXACT;
+
+  const run = useMemo(() => loschmidtRun(turnAt, exact ? 0 : 10 ** exponent), [turnAt, exact, exponent]);
+  /** The exact return, to compare with. */
+  const ideal = useMemo(() => loschmidtRun(turnAt, 0), [turnAt]);
+
+  // ---- Layout: the box beside the graph, or above it on a phone ----
+  const u = (n: number) => n * tokens.scale;
+  const beside = width >= stacked;
+  const side = beside ? Math.min(height - u(16), width * 0.46) : Math.min(width - u(16), height * 0.52);
+  const box = beside
+    ? { x: u(8), y: (height - side) / 2, side }
+    : { x: (width - side) / 2, y: u(6), side };
+  const plot = {
+    left: beside ? box.x + side + u(52) : u(46),
+    right: width - u(14),
+    top: beside ? u(34) : box.y + side + u(30),
+    bottom: height - u(42),
+  };
+  const toX = (time: number) => plot.left + (time / LOSCHMIDT.duration) * (plot.right - plot.left);
+  const toY = (share: number) => plot.bottom - share * (plot.bottom - plot.top);
+  const inGraph = (x: number, y: number) => x >= plot.left && x <= plot.right && y >= plot.top && y <= plot.bottom;
+  const frameAt = (time: number) => Math.min(run.frames.length - 1, Math.max(0, time * LOSCHMIDT.rate));
+
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    if (inGraph(x, y)) {
+      if (Math.abs(x - toX(turnAt)) < u(6)) return "turn";
+      return Math.abs(x - toX(2 * turnAt)) < u(8) ? "home" : "entropy";
+    }
+    const bx = (x - box.x) / side;
+    const by = (y - box.y) / side;
+    if (bx < 0 || by < 0 || bx > 1 || by > 1) return null;
+    return bx * LOSCHMIDT.cells < 1 && by * LOSCHMIDT.cells < 1 ? "home" : "entropy";
   });
 
-  function reset() {
-    rngRef.current = createRng(SEED);
-    gasRef.current = initGas(rngRef.current);
-    histRef.current = [];
-    marksRef.current = [];
-  }
-  useEffect(() => {
-    reset();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  function reverseVelocities() {
-    const eps = epsRef.current;
-    const rng = rngRef.current;
-    for (const p of gasRef.current) {
-      p.vx = -p.vx + (eps > 0 ? gaussian(rng, 0, eps) : 0);
-      p.vy = -p.vy + (eps > 0 ? gaussian(rng, 0, eps) : 0);
-    }
-    marksRef.current.push(histRef.current.length);
-  }
-
-  useAnimationFrame({
+  const playback = useScenePlayback({
     elementRef: containerRef,
-    onFrame: (_t, dt) => {
+    duration: LOSCHMIDT.duration,
+    rate: 0.4,
+    draw: (time) => {
       const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = applyDpr(canvas, width, height);
+      const ctx = canvas && syncCanvas(canvas, width, height);
       if (!ctx) return;
+      const bounds = { width, height };
+      const on = (key: string) => activeKey === key;
+      const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+      const prose = { bounds, color: tokens.textDim, font: tokens.fontLabel, direction: "inherit" } as const;
+      const line = (ax: number, ay: number, bx: number, by: number) => {
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+      };
 
-      const step = Math.min(dt, 0.04);
-      const gas = gasRef.current;
-      for (const p of gas) {
-        p.x += p.vx * step;
-        p.y += p.vy * step;
-        if (p.x < 0) { p.x = -p.x; p.vx = -p.vx; }
-        else if (p.x > 1) { p.x = 2 - p.x; p.vx = -p.vx; }
-        if (p.y < 0) { p.y = -p.y; p.vy = -p.vy; }
-        else if (p.y > 1) { p.y = 2 - p.y; p.vy = -p.vy; }
+      // ---- The box, its cells and the corner where the gas began ----
+      const cell = side / LOSCHMIDT.cells;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = on("entropy") ? tokens.axes : tokens.grid;
+      for (let i = 1; i < LOSCHMIDT.cells; i++) {
+        line(box.x + i * cell, box.y, box.x + i * cell, box.y + side);
+        line(box.x, box.y + i * cell, box.x + side, box.y + i * cell);
+      }
+      ctx.fillStyle = hexToRgba(tokens.mint, on("home") ? 0.28 : 0.12);
+      ctx.fillRect(box.x, box.y, cell, cell);
+      ctx.strokeStyle = tokens.axes;
+      ctx.lineWidth = u(1.5);
+      ctx.strokeRect(box.x, box.y, side, side);
+
+      // ---- The discs, between two stored positions ----
+      const f = frameAt(time);
+      const a = run.frames[Math.floor(f)];
+      const b = run.frames[Math.ceil(f)];
+      const share = f - Math.floor(f);
+      const r = Math.max(u(1.6), LOSCHMIDT.radius * side);
+      ctx.fillStyle = tokens.cyan;
+      for (let i = 0; i < a.length; i += 2) {
+        ctx.beginPath();
+        ctx.arc(
+          box.x + (a[i] + (b[i] - a[i]) * share) * side,
+          box.y + (a[i + 1] + (b[i + 1] - a[i + 1]) * share) * side,
+          r,
+          0,
+          Math.PI * 2,
+        );
+        ctx.fill();
       }
 
-      const s = gridEntropy(gas);
-      const hist = histRef.current;
-      hist.push(s);
-      if (hist.length > HISTORY) {
-        hist.shift();
-        marksRef.current = marksRef.current
-          .map((m) => m - 1)
-          .filter((m) => m >= 0);
+      // ---- Graph: axes ----
+      ctx.lineWidth = 1;
+      for (const s of [0, 0.5, 1]) {
+        ctx.strokeStyle = s === 0 ? tokens.axes : tokens.grid;
+        line(plot.left, toY(s), plot.right, toY(s));
+        drawLabel(ctx, percent(s), plot.left - u(6), toY(s), { ...small, align: "right" });
       }
+      ctx.strokeStyle = tokens.axes;
+      line(plot.left, plot.top, plot.left, plot.bottom);
+      for (const tick of T_TICKS) {
+        line(toX(tick), plot.bottom, toX(tick), plot.bottom + u(4));
+        drawLabel(ctx, String(tick), toX(tick), plot.bottom + u(13), { ...small, align: "center" });
+      }
+      drawLabel(ctx, t("entropyAxis"), (plot.left + plot.right) / 2, plot.top - u(16), { ...prose, align: "center" });
+      drawLabel(ctx, t("timeAxis"), (plot.left + plot.right) / 2, plot.bottom + u(30), { ...prose, align: "center" });
 
-      drawScene(ctx, tokens, width, height, gas, hist, marksRef.current);
+      // The moment of the turn.
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = u(on("turn") ? 2.5 : 1.5);
+      line(toX(turnAt), plot.top, toX(turnAt), plot.bottom);
+
+      // ---- Entropy: the exact return, the whole run, and the part played ----
+      const curve = (entropy: number[], end: number) => {
+        ctx.beginPath();
+        entropy.forEach((s, i) => {
+          if (i > end) return;
+          if (i === 0) ctx.moveTo(toX(0), toY(s));
+          else ctx.lineTo(toX(i / LOSCHMIDT.rate), toY(s));
+        });
+        ctx.stroke();
+      };
+      if (!exact) {
+        ctx.strokeStyle = tokens.mint;
+        ctx.lineWidth = u(1.5);
+        ctx.setLineDash([u(5), u(4)]);
+        curve(ideal.entropy, Infinity);
+        ctx.setLineDash([]);
+      }
+      ctx.strokeStyle = hexToRgba(tokens.cyan, 0.35);
+      ctx.lineWidth = u(1.5);
+      curve(run.entropy, Infinity);
+      ctx.strokeStyle = tokens.cyan;
+      ctx.lineWidth = u(on("entropy") ? 3 : 2.25);
+      curve(run.entropy, f);
+
+      const dot = (time: number, color: string, size: number) => {
+        ctx.fillStyle = tokens.bg1;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = u(2);
+        ctx.beginPath();
+        ctx.arc(toX(time), toY(run.entropy[Math.round(frameAt(time))]), u(size), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      };
+      dot(2 * turnAt, tokens.mint, on("home") ? 6 : 4.5);
+      dot(time, tokens.cyan, 4);
+
+      // ---- Measurement at the pointer ----
+      if (pointer && inGraph(pointer.x, pointer.y)) {
+        const when = ((pointer.x - plot.left) / (plot.right - plot.left)) * LOSCHMIDT.duration;
+        const s = run.entropy[Math.round(frameAt(when))];
+        ctx.strokeStyle = tokens.textBright;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([u(4), u(3)]);
+        line(plot.left, toY(s), pointer.x, toY(s));
+        line(pointer.x, toY(s), pointer.x, plot.bottom);
+        ctx.setLineDash([]);
+        dot(when, tokens.textBright, 4);
+        const plate = { ...small, plate: tokens.bg1, scale: tokens.scale } as const;
+        drawLabel(ctx, percent(s), plot.left - u(2), toY(s), { ...plate, color: tokens.cyan, align: "right" });
+        drawLabel(ctx, when.toFixed(2), pointer.x, plot.bottom + u(13), {
+          ...plate,
+          color: tokens.textBright,
+          align: "center",
+        });
+      }
     },
   });
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="A gas diffuses from a clustered start; reversing all velocities briefly un-mixes it until round-off re-mixes it."
-      />
-      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <label className="block w-full font-mono text-xs text-[var(--color-fg-3)] sm:max-w-[16rem]">
-          <div className="mb-1 flex items-center justify-between">
-            <span>round-off ε</span>
-            <span className="text-[var(--color-fg-2)]">{epsilon.toFixed(3)}</span>
-          </div>
-          <input
-            type="range"
-            min={0}
-            max={0.02}
-            step={0.001}
-            value={epsilon}
-            onChange={(e) => setEpsilon(parseFloat(e.target.value))}
-            className="w-full"
-            style={{ accentColor: "var(--color-cyan)" }}
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
           />
-        </label>
-        <div className="flex gap-2 font-mono text-xs">
-          <button
-            type="button"
-            onClick={reverseVelocities}
-            className="rounded-sm border border-[var(--color-amber)] px-3 py-1 text-[var(--color-amber)] transition-colors hover:bg-[var(--color-amber)]/10"
-          >
-            ⇄ Reverse velocities
-          </button>
-          <button
-            type="button"
-            onClick={reset}
-            className="rounded-sm border border-[var(--color-fg-4)] px-3 py-1 text-[var(--color-fg-3)] transition-colors hover:border-[var(--color-cyan)] hover:text-[var(--color-cyan)]"
-          >
-            Reset
-          </button>
-        </div>
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" />
+          <SceneReadout
+            items={[
+              {
+                label: t("entropy"),
+                value: percent(run.entropy[Math.round(frameAt(playback.time))]),
+                color: "var(--color-cyan)",
+                guideKey: "entropy",
+              },
+              {
+                label: t("home"),
+                value: percent(run.entropy[Math.round(frameAt(2 * turnAt))]),
+                color: "var(--color-mint)",
+                guideKey: "home",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("turn")}
+            guideKey="turn"
+            value={turnAt}
+            min={0.4}
+            max={1.4}
+            step={0.1}
+            onChange={setTurnAt}
+            display={turnAt.toFixed(1)}
+          />
+          <SceneSlider
+            label={t("error")}
+            guideKey="error"
+            value={exponent}
+            min={EXACT}
+            max={-1}
+            step={1}
+            onChange={setExponent}
+            display={exact ? t("none") : power(exponent)}
+          />
+        </SceneControlGroup>
       </div>
-      <p className="mt-2 font-mono text-[11px] text-[var(--color-fg-3)]">
-        With ε = 0 the reversal is perfect and the entropy dip returns all the
-        way down. Any ε &gt; 0 and the dip is shallower — the velocity error
-        compounds and the second law reasserts itself.
-      </p>
     </div>
   );
-}
-
-function drawScene(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  W: number,
-  H: number,
-  gas: P[],
-  hist: number[],
-  marks: number[],
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const gap = 16;
-  const boxW = Math.min(H, (W - gap) * 0.5);
-  const bx = 0;
-  const by = (H - boxW) / 2;
-
-  // ── Gas box
-  ctx.strokeStyle = tokens.gridHeavy;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(bx + 0.5, by + 0.5, boxW, boxW);
-  for (const p of gas) {
-    ctx.fillStyle = p.x < 0.5 ? tokens.cyan : tokens.magenta;
-    ctx.beginPath();
-    ctx.arc(bx + p.x * boxW, by + p.y * boxW, 1.7, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // ── Entropy-vs-time plot
-  const px = bx + boxW + gap;
-  const pw = W - px - 4;
-  const py = by;
-  const ph = boxW;
-  const sMax = Math.log(GRID_X * GRID_Y);
-
-  ctx.strokeStyle = tokens.gridHeavy;
-  ctx.strokeRect(px + 0.5, py + 0.5, pw, ph);
-
-  // S_max guide line.
-  ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.4);
-  ctx.setLineDash([3, 3]);
-  ctx.beginPath();
-  ctx.moveTo(px, py + ph * 0.08);
-  ctx.lineTo(px + pw, py + ph * 0.08);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Reverse-event markers.
-  for (const m of marks) {
-    const x = px + (m / HISTORY) * pw;
-    ctx.strokeStyle = hexToRgba(tokens.amber, 0.7);
-    ctx.beginPath();
-    ctx.moveTo(x, py);
-    ctx.lineTo(x, py + ph);
-    ctx.stroke();
-  }
-
-  // Entropy curve (normalised so S_max sits near the top).
-  ctx.strokeStyle = tokens.cyan;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  for (let i = 0; i < hist.length; i++) {
-    const x = px + (i / HISTORY) * pw;
-    const frac = sMax > 0 ? hist[i] / sMax : 0;
-    const y = py + ph - frac * ph * 0.9 - ph * 0.04;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.stroke();
-
-  ctx.fillStyle = tokens.textFaint;
-  ctx.font = tokens.fontHud;
-  ctx.textBaseline = "top";
-  ctx.fillText("S_max", px + 4, py + ph * 0.08 + 2);
-  ctx.fillStyle = tokens.textMute;
-  ctx.fillText("coarse-grained entropy →", px + 4, py + 4);
 }

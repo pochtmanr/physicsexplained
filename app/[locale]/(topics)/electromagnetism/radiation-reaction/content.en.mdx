@@ -29,7 +29,7 @@ import { RadiationReactionTimescaleScene } from "@/components/physics/radiation-
 
 The clean question: what is that force?
 
-Max Abraham wrote the first computation in 1903. <PhysicistLink slug="hendrik-antoon-lorentz" /> pushed it into its modern form in 1904. The procedure is conceptually direct: model the electron as a small charged sphere of radius a, compute the self-force of the sphere on itself (each patch of charge exerts an electromagnetic force on every other patch, including via retarded effects), take the limit a → 0, and throw away the piece that just renormalises the mass. What is left is a finite, computable force. It is called the <Term slug="abraham-lorentz-equation">Abraham-Lorentz force</Term>, and it is:
+<PhysicistLink slug="hendrik-antoon-lorentz" /> wrote the first computation in 1892, without linking the force to radiation. Max Abraham made that link part of his theory of the electron, and by 1905 he had extended the force to any speed. The procedure is conceptually direct: model the electron as a small charged sphere of radius a, compute the self-force of the sphere on itself (each patch of charge exerts an electromagnetic force on every other patch, including via retarded effects), take the limit a → 0, and throw away the piece that just renormalises the mass. What is left is a finite, computable force. It is called the <Term slug="abraham-lorentz-equation">Abraham-Lorentz force</Term>, and it is:
 
 <EquationBlock id="EQ.01">
   $$ F_{\mathrm{rad}} \;=\; \frac{\mu_0\, q^2}{6\pi c}\,\dot{a} $$
@@ -91,7 +91,7 @@ Stand back from the equation for a moment. Ask the more basic question: what is 
 
 That integral diverges at r → 0. The field of a point charge stores infinite energy in the neighbourhood of the charge itself. This is the <Term slug="self-energy-divergence">self-energy divergence</Term>, and it is the root of the whole mess. The classical electron radius r_e = q² / (4π ε₀ m c²) ≈ 2.82 × 10⁻¹⁵ m is the radius at which the stored field energy equals the rest energy m·c². Below r_e the field energy exceeds the rest energy. Something is already very wrong down there before radiation reaction enters the picture.
 
-One way to read the Abraham-Lorentz coefficient is that it is the finite piece of the self-interaction that survives *after* the divergent self-energy has been absorbed into the bare electron mass. This is already renormalisation, and Abraham and Lorentz did it without a name in 1903.
+One way to read the Abraham-Lorentz coefficient is that it is the finite piece of the self-interaction that survives *after* the divergent self-energy has been absorbed into the bare electron mass. This is already renormalisation, and Abraham and Lorentz did it without a name, around the start of the twentieth century.
 
 </Section>
 
@@ -101,7 +101,7 @@ One way to read the Abraham-Lorentz coefficient is that it is the finite piece o
   <RunawayVsReducedOrderScene />
 </SceneCard>
 
-In 1962 Lev Landau and Evgeny Lifshitz wrote down a reduced-order form. The idea is an approximation that is valid whenever the external force's timescale τ_ext is much longer than τ₀ — which, for any physically reasonable force acting on an electron, is basically always. To leading order Newton's law gives a ≈ F_ext/m, so ȧ ≈ Ḟ_ext/m, and substituting this into Abraham-Lorentz collapses the third-order ODE back to a second-order one:
+In 1948 Lev Landau, and independently C. J. Eliezer, wrote down a reduced-order form. It is known by the names of Landau and Evgeny Lifshitz, from their textbook. The idea is an approximation that is valid whenever the external force's timescale τ_ext is much longer than τ₀ — which, for any physically reasonable force acting on an electron, is basically always. To leading order Newton's law gives a ≈ F_ext/m, so ȧ ≈ Ḟ_ext/m, and substituting this into Abraham-Lorentz collapses the third-order ODE back to a second-order one:
 
 <EquationBlock id="EQ.06">
   $$ a(t) \;\approx\; \frac{F_{\mathrm{ext}}(t)}{m} \;+\; \frac{\tau_0}{m}\,\dot{F}_{\mathrm{ext}}(t) $$

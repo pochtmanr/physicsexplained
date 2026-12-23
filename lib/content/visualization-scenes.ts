@@ -28,6 +28,7 @@ const GUIDED: Readonly<Record<string, string>> = {
   "velocity-triangle": "VelocityTriangleScene",
   "centripetal-force": "CentripetalForceScene",
   "angular-velocity": "AngularVelocityScene",
+  "angular-acceleration": "AngularAccelerationScene",
   "newtons-cannon": "NewtonsCannonScene",
   carousel: "CarouselScene",
   "coriolis-turntable": "CoriolisTurntableScene",
@@ -38,6 +39,9 @@ const GUIDED: Readonly<Record<string, string>> = {
   "restoring-force": "RestoringForceScene",
   "shm-oscillator": "ShmOscillatorScene",
   "resonance-curve": "ResonanceCurveScene",
+  "pole-star-circle": "PoleStarCircleScene",
+  BoltzmannFactorScene: "BoltzmannFactorScene",
+  MaxwellBoltzmannScene: "MaxwellBoltzmannScene",
 };
 
 export function guidedScene(vizKey: string): string | undefined {

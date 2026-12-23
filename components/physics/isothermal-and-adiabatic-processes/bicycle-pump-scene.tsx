@@ -1,236 +1,332 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD,
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { adiabaticTemperatureRatio } from "@/lib/physics/thermodynamics/processes";
+} from "@/components/physics/_shared";
+import {
+  PUMP,
+  pumpCompression,
+  pumpStateAt,
+  pumpStroke,
+  sealedTemperature,
+} from "@/lib/physics/thermodynamics/pump-stroke";
+
+/** Ends of the temperature axis, °C. */
+const T_MAX = 215;
+const T_TICKS = [0, 50, 100, 150, 200];
+const R_TICKS = [1, 1.5, 2, 2.5, 3];
+/** Every stroke is shown in this many real seconds. */
+const SHOWN_SECONDS = 3;
+/** Stroke times, s: the ends of the slider (it is logarithmic) and the buttons. */
+const T_FAST = 0.1;
+const T_SLOW = 30;
+const PRESETS = [
+  ["fast", 0.1],
+  ["steady", 1],
+  ["slow", 30],
+] as const;
+
+const celsius = (kelvin: number) => kelvin - 273.15;
+const seconds = (d: number) => (d < 1 ? d.toFixed(2) : d < 10 ? d.toFixed(1) : d.toFixed(0));
 
 /**
- * FIG.07b — the bicycle pump.
- *
- * Work the pump slowly and each compression has time to leak its heat to the
- * barrel and the air around it: the process is nearly isothermal and the barrel
- * barely warms. Work it fast and the heat has nowhere to go between strokes: the
- * process is nearly adiabatic and the barrel scalds. The speed slider slides the
- * gas continuously between those two limits; the thermometer on the barrel reads
- * the result. Same air, same stroke, opposite temperature outcome.
+ * FIG.07b — the bicycle pump. One stroke with the outlet shut. The time the
+ * stroke takes decides how much of the heat escapes, and so where the
+ * temperature runs between the adiabatic and the isothermal limit.
  */
-
-const T_AMBIENT = 295; // K (~22 °C)
-const COMPRESSION_RATIO = 3.2;
-const GAMMA_AIR = 1.4;
-// peak temperature if a stroke were fully adiabatic
-const T_ADIABATIC = T_AMBIENT * adiabaticTemperatureRatio(COMPRESSION_RATIO, GAMMA_AIR);
-
 export function BicyclePumpScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.bicyclePump");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-
-  const [speed, setSpeed] = useState(0.3); // 0 slow .. 1 fast
-  const phaseRef = useRef(0); // piston stroke phase
-  const tempRef = useRef(T_AMBIENT); // current barrel temperature (K)
-
   const { width, height } = useSceneSize(containerRef, {
     ratio: 0.56,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
+    maxHeight: 380,
     minHeight: 300,
+    fullView: "fill",
+  });
+  const [duration, setDuration] = useState(0.3);
+  const path = useMemo(() => pumpStroke(duration), [duration]);
+
+  // ---- Layout: pump, thermometer on the temperature axis, graph ----
+  const u = (n: number) => n * tokens.scale;
+  const plot = { left: 0, right: width - u(14), top: u(30), bottom: height - u(44) };
+  const barrelW = Math.min(Math.max(u(30), width * 0.09), u(90));
+  const pumpX = Math.max(u(12) + Math.max(barrelW / 2, u(20)), width * 0.09);
+  const thermX = pumpX + barrelW / 2 + u(56);
+  plot.left = thermX + u(16);
+  const top = u(12);
+  const barrelH = (plot.bottom - top - u(12)) / (2 - 1 / PUMP.ratio);
+  const barrelTop = plot.bottom - barrelH;
+  const toY = (c: number) => plot.bottom - (c / T_MAX) * (plot.bottom - plot.top);
+  const toX = (r: number) => plot.left + ((r - 1) / (PUMP.ratio - 1)) * (plot.right - plot.left);
+  const toRatio = (x: number) => 1 + ((x - plot.left) / (plot.right - plot.left)) * (PUMP.ratio - 1);
+  /** Fraction of the stroke at which the compression is r. */
+  const toStroke = (r: number) => (1 - 1 / r) / (1 - 1 / PUMP.ratio);
+  const inPlot = (x: number, y: number) =>
+    x >= plot.left && x <= plot.right && y >= plot.top && y <= plot.bottom;
+  const curves = {
+    temperature: (r: number) => celsius(pumpStateAt(path, toStroke(r)).temperature),
+    sealed: (r: number) => celsius(sealedTemperature(r)),
+    room: () => celsius(PUMP.room),
+  };
+  type Curve = keyof typeof curves;
+  const nearest = (x: number, y: number): Curve => {
+    const r = toRatio(x);
+    const gap = (c: Curve) => Math.abs(y - toY(curves[c](r)));
+    return (["sealed", "room"] as const).reduce<Curve>((best, c) => (gap(c) < gap(best) ? c : best), "temperature");
+  };
+
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    if (inPlot(x, y)) return nearest(x, y);
+    if (Math.abs(x - thermX) < u(12)) return "temperature";
+    if (Math.abs(x - pumpX) < barrelW / 2 + u(6)) return y > barrelTop ? "pressure" : "stroke";
+    return null;
   });
 
-  // keep latest speed available to the animation loop without restarting it
-  const speedRef = useRef(speed);
-  speedRef.current = speed;
-
-  useEffect(() => {
+  const draw = (time: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-
-    let raf = 0;
-    let prev = performance.now();
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - prev) / 1000);
-      prev = now;
-      const sp = speedRef.current;
-      // stroke frequency grows with speed
-      const freq = 0.4 + sp * 3.2; // Hz-ish
-      phaseRef.current = (phaseRef.current + dt * freq) % 1;
-
-      // adiabaticity: slow → isothermal (0), fast → adiabatic (1)
-      const adiabaticity = sp * sp; // emphasise the fast end
-      const targetPeak = T_AMBIENT + adiabaticity * (T_ADIABATIC - T_AMBIENT);
-      // barrel heats on the compression half-stroke, relaxes toward ambient always
-      const compressing = phaseRef.current < 0.5;
-      const heatRate = compressing ? 6 * (0.3 + sp) : 0;
-      const coolRate = 1.4; // leak to surroundings
-      tempRef.current +=
-        heatRate * dt * (targetPeak - tempRef.current) / Math.max(1, targetPeak - T_AMBIENT)
-        - coolRate * dt * (tempRef.current - T_AMBIENT);
-      if (tempRef.current < T_AMBIENT) tempRef.current = T_AMBIENT;
-
-      draw(
-        ctx,
-        tokens,
-        { phase: phaseRef.current, temp: tempRef.current, speed: sp },
-        width,
-        height,
-      );
-      raf = requestAnimationFrame(tick);
+    const s = time / duration;
+    const now = pumpStateAt(path, s);
+    const nowC = celsius(now.temperature);
+    const on = (key: string) => activeKey === key;
+    const bounds = { width, height };
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    const prose = { bounds, color: tokens.textDim, font: tokens.fontLabel, direction: "inherit" } as const;
+    const line = (ax: number, ay: number, bx: number, by: number) => {
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [tokens, width, height]);
 
-  const regime =
-    speed < 0.33 ? "slow → nearly isothermal" : speed > 0.66 ? "fast → nearly adiabatic" : "in between";
+    // ---- Pump ----
+    const warm = Math.min(1, Math.max(0, (now.temperature - PUMP.room) / (sealedTemperature(PUMP.ratio) - PUMP.room)));
+    const pistonY = plot.bottom - barrelH / now.ratio;
+    const left = pumpX - barrelW / 2;
+    ctx.fillStyle = hexToRgba(tokens.cyan, 0.1 + 0.12 * now.ratio * (1 - warm));
+    ctx.fillRect(left, pistonY, barrelW, plot.bottom - pistonY);
+    ctx.fillStyle = hexToRgba(tokens.red, 0.65 * warm);
+    ctx.fillRect(left, pistonY, barrelW, plot.bottom - pistonY);
+    ctx.strokeStyle = on("pressure") ? tokens.cyan : tokens.textDim;
+    ctx.lineWidth = u(on("pressure") ? 3 : 2);
+    ctx.beginPath();
+    ctx.moveTo(left, barrelTop);
+    ctx.lineTo(left, plot.bottom);
+    ctx.lineTo(left + barrelW, plot.bottom);
+    ctx.lineTo(left + barrelW, barrelTop);
+    ctx.stroke();
+    const metal = on("stroke") || on("presets") ? tokens.cyan : tokens.textDim;
+    ctx.strokeStyle = metal;
+    ctx.fillStyle = metal;
+    ctx.lineWidth = u(3);
+    const rod = barrelH * (1 - 1 / PUMP.ratio) + u(8);
+    line(pumpX, pistonY, pumpX, pistonY - rod);
+    ctx.fillRect(left + u(1), pistonY - u(6), barrelW - u(2), u(6));
+    ctx.fillRect(pumpX - u(18), pistonY - rod - u(3), u(36), u(6));
+
+    // ---- Axes ----
+    ctx.lineWidth = 1;
+    for (const c of T_TICKS) {
+      ctx.strokeStyle = tokens.grid;
+      line(plot.left, toY(c), plot.right, toY(c));
+      drawLabel(ctx, String(c), thermX - u(11), toY(c), { ...small, align: "right" });
+    }
+    ctx.strokeStyle = tokens.axes;
+    line(plot.left, plot.bottom, plot.right, plot.bottom);
+    for (const r of R_TICKS) {
+      line(toX(r), plot.bottom, toX(r), plot.bottom + u(4));
+      drawLabel(ctx, String(r), toX(r), plot.bottom + u(13), { ...small, align: "center" });
+    }
+    drawLabel(ctx, t("temperatureAxis"), (thermX - u(24) + plot.right) / 2, plot.top - u(15), { ...prose, align: "center" });
+    drawLabel(ctx, t("ratioAxis"), (plot.left + plot.right) / 2, plot.bottom + u(31), { ...prose, align: "center" });
+
+    // ---- Thermometer, on the same temperature axis ----
+    const mercury = tokens.red;
+    ctx.strokeStyle = on("temperature") ? tokens.red : tokens.axes;
+    ctx.lineWidth = u(on("temperature") ? 2 : 1);
+    ctx.beginPath();
+    ctx.arc(thermX, plot.top, u(4), Math.PI, 0);
+    ctx.lineTo(thermX + u(4), plot.bottom + u(6));
+    ctx.arc(thermX, plot.bottom + u(11), u(7), -0.9, Math.PI + 0.9);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fillStyle = mercury;
+    ctx.beginPath();
+    ctx.arc(thermX, plot.bottom + u(11), u(5), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(thermX - u(2), toY(nowC), u(4), plot.bottom + u(8) - toY(nowC));
+
+    // ---- Curves ----
+    const focused = on("temperature") || on("sealed") || on("room");
+    const stroke = (c: Curve, color: string, upTo: number, alpha = 1) => {
+      ctx.strokeStyle = hexToRgba(color, focused && !on(c) ? 0.35 * alpha : alpha);
+      ctx.lineWidth = u(on(c) ? 3 : 2);
+      ctx.beginPath();
+      const n = 80;
+      for (let i = 0; i <= n; i++) {
+        const r = 1 + (i / n) * (upTo - 1);
+        if (i === 0) ctx.moveTo(toX(r), toY(curves[c](r)));
+        else ctx.lineTo(toX(r), toY(curves[c](r)));
+      }
+      ctx.stroke();
+    };
+    ctx.setLineDash([u(6), u(4)]);
+    stroke("sealed", tokens.amber, PUMP.ratio);
+    stroke("room", tokens.cyan, PUMP.ratio);
+    ctx.setLineDash([]);
+    stroke("temperature", tokens.red, PUMP.ratio, 0.3);
+    stroke("temperature", tokens.red, now.ratio);
+    const plate = { plate: tokens.bg, scale: tokens.scale } as const;
+    drawLabel(ctx, t("noEscape"), plot.left + u(6), toY(188), { ...prose, ...plate, color: tokens.amber });
+    drawLabel(ctx, t("allEscapes"), plot.right, toY(celsius(PUMP.room)) + u(12), {
+      ...prose,
+      color: tokens.cyan,
+      align: "right",
+    });
+
+    // ---- Now ----
+    const x = toX(now.ratio);
+    const y = toY(nowC);
+    ctx.fillStyle = tokens.red;
+    ctx.beginPath();
+    ctx.arc(x, y, u(5), 0, Math.PI * 2);
+    ctx.fill();
+    if (on("temperature") || on("pressure")) drawFocusRing(ctx, x, y, u(10), tokens.red, tokens.scale);
+    if (on("escaped")) {
+      ctx.strokeStyle = tokens.mint;
+      ctx.lineWidth = u(3);
+      line(x, y, x, toY(celsius(sealedTemperature(now.ratio))));
+    }
+
+    // ---- Measurement at the pointer ----
+    if (pointer && inPlot(pointer.x, pointer.y)) {
+      const c = nearest(pointer.x, pointer.y);
+      const r = toRatio(pointer.x);
+      const value = curves[c](r);
+      const my = toY(value);
+      const color = { temperature: tokens.red, sealed: tokens.amber, room: tokens.cyan }[c];
+      ctx.strokeStyle = tokens.textBright;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(4), u(3)]);
+      line(plot.left, my, pointer.x, my);
+      line(pointer.x, my, pointer.x, plot.bottom);
+      ctx.setLineDash([]);
+      ctx.fillStyle = tokens.bg1;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = u(2);
+      ctx.beginPath();
+      ctx.arc(pointer.x, my, u(4), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      const box = { ...small, plate: tokens.bg1, scale: tokens.scale } as const;
+      drawLabel(ctx, value.toFixed(0), thermX - u(8), my, { ...box, color, align: "right" });
+      drawLabel(ctx, r.toFixed(2), pointer.x, plot.bottom + u(13), {
+        ...box,
+        color: tokens.textBright,
+        align: "center",
+      });
+    }
+  };
+
+  const playback = useScenePlayback({
+    elementRef: containerRef,
+    draw,
+    duration,
+    rate: duration / SHOWN_SECONDS,
+  });
+
+  /** A new stroke time keeps the piston where it is. */
+  const changeDuration = (next: number) => {
+    playback.seek((playback.getTime() / duration) * next);
+    setDuration(next);
+  };
+
+  const shown = pumpStateAt(path, playback.time / duration);
+  const { props: presetLink } = useFigureLinkTarget("presets", "scene");
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="A bicycle pump strokes at a speed you set. Slow strokes keep the barrel near room temperature (isothermal); fast strokes heat it sharply (adiabatic), shown on a thermometer."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-28 shrink-0">stroke speed</span>
-        <span className="text-[var(--color-fg-3)]">slow</span>
-        <input
-          type="range"
-          min={0}
-          max={1}
-          step={0.01}
-          value={speed}
-          onChange={(e) => setSpeed(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-amber)" }}
-        />
-        <span className="text-[var(--color-fg-3)]">fast</span>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="ratio" />
+          <SceneReadout
+            items={[
+              {
+                label: t("temperature"),
+                value: `${celsius(shown.temperature).toFixed(0)} °C`,
+                color: "var(--color-red)",
+                guideKey: "temperature",
+              },
+              { label: t("pressure"), value: `${(shown.pressure / 1000).toFixed(0)} kPa`, guideKey: "pressure" },
+              { label: t("ratio"), value: `${pumpCompression(playback.time / duration).toFixed(2)}×`, guideKey: "ratio" },
+              {
+                label: t("escaped"),
+                value: `${(100 * shown.escaped).toFixed(0)}%`,
+                color: "var(--color-mint)",
+                guideKey: "escaped",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("stroke")}
+            guideKey="stroke"
+            value={Math.log10(duration)}
+            min={Math.log10(T_FAST)}
+            max={Math.log10(T_SLOW)}
+            step={0.001}
+            onChange={(v) => changeDuration(Math.min(T_SLOW, Math.max(T_FAST, 10 ** v)))}
+            display={`${seconds(duration)} s`}
+          />
+          <div className="figure-link flex flex-wrap items-center gap-2" {...presetLink}>
+            {PRESETS.map(([key, value]) => (
+              <Button
+                key={key}
+                active={duration === value}
+                aria-pressed={duration === value}
+                onClick={() => {
+                  changeDuration(value);
+                  playback.replay();
+                }}
+              >
+                {t(`presets.${key}`)}
+              </Button>
+            ))}
+          </div>
+        </SceneControlGroup>
       </div>
-      <p className="mt-2 font-mono text-xs text-[var(--color-fg-3)]">{regime}</p>
     </div>
-  );
-}
-
-interface DrawState {
-  phase: number;
-  temp: number;
-  speed: number;
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  s: DrawState,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  drawSectionTitle(ctx, 16, 10, "BICYCLE PUMP — SLOW vs FAST", tokens.textMute);
-
-  // ── pump barrel (left-centre) ──
-  const barrelX = W * 0.18;
-  const barrelW = W * 0.16;
-  const barrelTop = H * 0.24;
-  const barrelBot = H * 0.82;
-  const barrelH = barrelBot - barrelTop;
-
-  // piston position: 0 (top, fully out) .. 1 (bottom, compressed) via cosine
-  const compress = (1 - Math.cos(s.phase * Math.PI * 2)) / 2; // 0..1..0
-  const pistonY = barrelTop + 10 + compress * (barrelH * 0.5);
-
-  // barrel walls
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1.5;
-  ctx.strokeRect(barrelX, barrelTop, barrelW, barrelH);
-
-  // compressed gas, tinted by temperature
-  const warm = Math.max(0, Math.min(1, (s.temp - T_AMBIENT) / (T_ADIABATIC - T_AMBIENT)));
-  const gasColor = warm < 0.5
-    ? tokens.cyan
-    : tokens.amber;
-  ctx.fillStyle = hexToRgba(gasColor, 0.2 + warm * 0.5);
-  ctx.fillRect(barrelX + 2, pistonY + 8, barrelW - 4, barrelBot - pistonY - 8);
-
-  // piston + rod
-  ctx.fillStyle = hexToRgba(tokens.textFaint, 0.9);
-  ctx.fillRect(barrelX + 2, pistonY, barrelW - 4, 8);
-  ctx.strokeStyle = tokens.textMute;
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(barrelX + barrelW / 2, pistonY);
-  ctx.lineTo(barrelX + barrelW / 2, barrelTop - 22);
-  ctx.stroke();
-  // handle
-  ctx.fillStyle = tokens.textMute;
-  ctx.fillRect(barrelX + barrelW / 2 - 18, barrelTop - 28, 36, 7);
-
-  // hose to tyre
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(barrelX + barrelW / 2, barrelBot);
-  ctx.lineTo(barrelX + barrelW / 2, barrelBot + 14);
-  ctx.stroke();
-
-  // ── thermometer (right) ──
-  const thX = W * 0.62;
-  const thTop = H * 0.2;
-  const thBot = H * 0.8;
-  const thH = thBot - thTop;
-  const bulbR = 14;
-
-  // stem
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(thX - 6, thTop);
-  ctx.lineTo(thX - 6, thBot);
-  ctx.moveTo(thX + 6, thTop);
-  ctx.lineTo(thX + 6, thBot);
-  ctx.arc(thX, thTop, 6, Math.PI, 0);
-  ctx.stroke();
-  // bulb
-  ctx.beginPath();
-  ctx.arc(thX, thBot + bulbR - 2, bulbR, 0, Math.PI * 2);
-  ctx.strokeStyle = tokens.panelBorder;
-  ctx.stroke();
-
-  // mercury fill
-  const tFrac = Math.max(0, Math.min(1, (s.temp - T_AMBIENT) / (T_ADIABATIC - T_AMBIENT + 5)));
-  const fillTop = thBot - tFrac * thH;
-  const merc = warm > 0.45 ? tokens.red : tokens.cyan;
-  ctx.fillStyle = merc;
-  ctx.beginPath();
-  ctx.arc(thX, thBot + bulbR - 2, bulbR - 2, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillRect(thX - 4, fillTop, 8, thBot - fillTop);
-
-  // readout
-  const tempC = s.temp - 273.15;
-  ctx.fillStyle = tokens.textBright;
-  ctx.font = FONT_HUD;
-  ctx.textAlign = "left";
-  ctx.fillText(`barrel: ${tempC.toFixed(0)} °C`, thX + 28, thTop + 30);
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillText(`ambient: ${(T_AMBIENT - 273.15).toFixed(0)} °C`, thX + 28, thTop + 48);
-  ctx.fillText(
-    warm > 0.45 ? "heat trapped — adiabatic" : "heat leaks out — isothermal",
-    thX + 28,
-    thTop + 66,
   );
 }
