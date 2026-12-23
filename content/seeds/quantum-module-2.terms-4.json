@@ -1,0 +1,37 @@
+{
+  "glossary": [
+    {
+      "slug": "dispersion-relation",
+      "title": "Dispersion relation",
+      "subtitle": "The rule that gives a wave's frequency for each wavenumber, ω(k), and with it the speed of its crests and the speed of a packet.",
+      "definition": [
+        "A dispersion relation is the function ω(k) that links the angular frequency of a wave to its wavenumber k = 2π/λ. It belongs to the thing that is waving. Light in vacuum has ω = ck, waves on deep water have ω = √(gk), and the matter wave of a slow free particle has ω = ħk²/2m.",
+        "Two slopes on the graph of ω against k give two speeds. The line from the origin to a point has the slope ω/k, the phase velocity of the crests. The tangent at the point has the slope dω/dk, the group velocity of a packet. If the graph is a straight line through the origin the two are equal and a pulse keeps its shape. If the graph bends, different wavelengths move at different speeds and a pulse spreads.",
+        "In quantum physics E = ħω and p = ħk, so a dispersion relation is also a relation between energy and momentum. The straight line of light is E = pc, and the parabola of a slow electron is E = p²/2m. Counting the rest energy as well gives ω² = c²k² + (mc²/ħ)², which has a lowest frequency, as light in a plasma has. For vibrations of a crystal the relation is measured by scattering slow neutrons."
+      ],
+      "history": "In 1839 William Rowan Hamilton wrote down how the frequency of vibrations along a row of equal particles depends on their wavenumber, and derived both velocities from it. Max Born and Theodore von Kármán published the first paper on the vibrations of a crystal lattice in 1912. Louis de Broglie's thesis of 1924 gave matter a frequency from its energy and a wavelength from its momentum. In 1955 Bertram Brockhouse and Alec Stewart published the first results from scattering slow neutrons on a crystal of aluminium to find frequency and wavenumber of its phonons together.",
+      "category": "concept",
+      "relatedPhysicists": ["louis-de-broglie"],
+      "relatedTopics": [
+        { "branchSlug": "quantum", "topicSlug": "wave-packets-and-group-velocity" }
+      ]
+    },
+    {
+      "slug": "wave-packet-spreading",
+      "title": "Wave-packet spreading",
+      "subtitle": "The growth in length of a wave packet as it travels, because the waves it is made of move at different speeds.",
+      "definition": [
+        "Wave-packet spreading is the widening of a wave packet as it travels through a medium with dispersion. The packet is a sum of waves with different wavenumbers. If they move at different speeds, the fast ones run ahead and the slow ones fall behind. It happens to light pulses in glass, to groups of waves on deep water, and to the matter wave of every free particle, even in empty space. Light in vacuum has no dispersion, and its pulses do not lengthen.",
+        "A free Gaussian packet of a particle of mass m that starts at its narrowest, with standard deviation σ₀, has the width σ(t) = σ₀√(1 + (ħt/2mσ₀²)²). The width doubles after the time 2√3·mσ₀²/ħ. That is 0.3 femtoseconds for an electron held to 0.1 nm, about 10 microseconds for a C₆₀ molecule behind a slit 55 nm wide, and a million years for a dust grain of one microgram placed to within a micrometre. A narrower start means a wider range of speeds and faster spreading.",
+        "The particle itself does not swell. What widens is the range of places where it may be found; every detection finds a whole particle at one spot. The spread of momentum stays the same all the time. A force can hold a packet together: the packet of a particle on a spring can swing for ever without changing its width."
+      ],
+      "history": "On 27 May 1926 Hendrik Lorentz wrote to Erwin Schrödinger that a wave packet can never stay together in the long run, and so makes a poor picture of an electron. Schrödinger answered with the one case he had found in which it does, a particle on a spring. In 1927 Werner Heisenberg showed that a free Gaussian packet spreads, and Earle Kennard discussed the spreading as a property of probabilities.",
+      "category": "phenomenon",
+      "relatedPhysicists": ["louis-de-broglie"],
+      "relatedTopics": [
+        { "branchSlug": "quantum", "topicSlug": "wave-packets-and-group-velocity" }
+      ]
+    }
+  ],
+  "physicists": []
+}

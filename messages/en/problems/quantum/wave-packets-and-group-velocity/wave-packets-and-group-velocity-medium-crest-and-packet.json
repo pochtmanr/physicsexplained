@@ -1,0 +1,55 @@
+{
+  "statement": "A packet of slow electrons has a central wavelength of 0.500 nm. Find its wavenumber and the speed at which the packet moves. By the time the packet has moved 100 nm, how many crests has it overtaken, that is, how many wavelengths have passed through it from front to back? Use ħ = 1.055 × 10⁻³⁴ J·s and m = 9.109 × 10⁻³¹ kg, and take ω = ħk²/2m.",
+  "steps": {
+    "approach": {
+      "prompt": "Which speed belongs to the electron, and which to a crest?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The electron moves with the packet, at dω/dk = ħk/m. A crest moves at ω/k, half as fast."
+        },
+        {
+          "id": "b",
+          "text": "The electron moves with the crests, at ω/k; the packet is faster.",
+          "why": "ω/k = ħk/2m is only half of p/m. An electron is found where the packet is, and the crests keep dropping out at its rear."
+        },
+        {
+          "id": "c",
+          "text": "Both move at ω/k, because the packet is made of the crests.",
+          "why": "That holds only when ω is proportional to k, as for light in vacuum. For matter ω grows as k², and slope and ratio differ."
+        },
+        {
+          "id": "d",
+          "text": "A crest moves twice as fast as the packet.",
+          "why": "That is the case for waves on deep water. For a slow particle it is the other way round."
+        }
+      ]
+    },
+    "k": {
+      "prompt": "Find the wavenumber k, in nm⁻¹.",
+      "hint": "k = 2π/λ.",
+      "commonMistakes": [
+        "left out the 2π"
+      ]
+    },
+    "v_g": {
+      "prompt": "Find the packet's speed, in units of 10⁶ m/s.",
+      "hint": "v_g = dω/dk = ħk/m, with k in m⁻¹: 1 nm⁻¹ = 10⁹ m⁻¹.",
+      "commonMistakes": [
+        "used ω/k = ħk/2m, which gives half the speed",
+        "left k in nm⁻¹",
+        "used h instead of ħ together with k"
+      ]
+    },
+    "passed": {
+      "prompt": "The packet has moved 100 nm. How many wavelengths has it overtaken?",
+      "hint": "In the same time a crest moves half as far. Divide the gap by λ.",
+      "commonMistakes": [
+        "divided the whole 100 nm by λ, as if the crests stood still",
+        "assumed crests and packet move together, giving zero"
+      ]
+    }
+  },
+  "finalAnswerProse": "The packet moves at 1.46 × 10⁶ m/s, and by the time it has gone 100 nm it has overtaken 100 crests.",
+  "walkthrough": "The wavenumber is k = 2π/λ = 2π/0.500 nm = 12.57 nm⁻¹.\n\nThe packet moves at the slope of ω = ħk²/2m: v_g = ħk/m = 1.055 × 10⁻³⁴ × 1.257 × 10¹⁰ / 9.109 × 10⁻³¹ ≈ 1.46 × 10⁶ m/s. This is p/m, the electron's speed.\n\nA crest moves at ω/k = ħk/2m, exactly half as fast. While the packet covers 100 nm, a crest covers 50 nm. The gap of 50 nm holds 50/0.500 = 100 wavelengths.\n\nThe number needs no speed at all: it is D/(2λ). Crests appear at the front of the packet, run back through it and vanish at the rear."
+}

@@ -1,0 +1,161 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { PacketBuilderScene } from "@/components/physics/wave-packets-and-group-velocity/packet-builder-scene";
+import { PhaseGroupScene } from "@/components/physics/wave-packets-and-group-velocity/phase-group-scene";
+import { PacketSpreadingScene } from "@/components/physics/wave-packets-and-group-velocity/packet-spreading-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Louis de Broglie", href: "/physicists/louis-de-broglie" },
+  { type: "physicist", label: "Hendrik Lorentz", href: "/physicists/hendrik-antoon-lorentz" },
+  { type: "physicist", label: "Joseph Fourier", href: "/physicists/joseph-fourier" },
+  { type: "term", label: "Wave packet", href: "/dictionary/wave-packet" },
+  { type: "term", label: "Group velocity", href: "/dictionary/group-velocity" },
+  { type: "term", label: "Phase velocity", href: "/dictionary/phase-velocity" },
+  { type: "term", label: "Dispersion relation", href: "/dictionary/dispersion-relation" },
+  { type: "term", label: "Wave-packet spreading", href: "/dictionary/wave-packet-spreading" },
+  { type: "term", label: "Wavenumber", href: "/dictionary/wavenumber" },
+  { type: "term", label: "Matter wave", href: "/dictionary/matter-wave" },
+]}>
+
+
+<TopicHeader
+  eyebrow="FIG.09 · WAVE–PARTICLE DUALITY"
+  title="WAVE PACKETS AND GROUP VELOCITY"
+  subtitle="How a spread of waves becomes a particle that moves, and spreads."
+/>
+
+<Section index={1} title="A letter from Haarlem">
+
+On 27 May 1926 <PhysicistLink slug="hendrik-antoon-lorentz">Hendrik Lorentz</PhysicistLink> sat down in Haarlem to answer Erwin Schrödinger, whose wave mechanics was a few months old. Schrödinger hoped that an electron would turn out to be a small bundle of waves, a <Term slug="wave-packet">wave packet</Term>, moving as a whole. Lorentz admired the theory and did not believe the bundle. "But a wave packet can never stay together and remain confined to a small volume in the long run," he wrote. "The slightest dispersion in the medium will pull it apart in the direction of propagation, and even without that dispersion it will always spread more and more in the transverse direction."
+
+Schrödinger answered from Zürich on 6 June. He had worried about the same thing, he said, and he enclosed a note on one case in which the packet does hold together: a particle on a spring, the harmonic oscillator. In his next letter, on 19 June, Lorentz explained why the electron in a hydrogen atom could not copy it. (The letters are printed in *Letters on Wave Mechanics*.)
+
+Lorentz was right about free particles, and this page shows why. A packet solves one problem completely: it moves at exactly the speed of the particle. It creates another, because it does not keep its size. Both results follow from one formula, and together they show what a <Term slug="matter-wave">matter wave</Term> can and cannot be.
+
+</Section>
+
+<Section index={2} title="One wave is nowhere in particular">
+
+[De Broglie](/quantum/de-broglie-matter-waves) gave a particle of momentum p the wavelength λ = h/p. Take that literally for an electron whose momentum is known exactly. Its wave has one wavelength, and a wave with one wavelength has no beginning and no end. It is equally strong here, in the next room and beyond the Moon. Nothing in it says where the electron is, and nothing in it moves from one place to another except a row of identical crests. It cannot be the whole description of an electron that left a hot wire at one moment and arrived at a screen at another.
+
+From here on a change of notation saves much writing. The <Term slug="wavenumber">wavenumber</Term> $k = 2\pi/\lambda$ counts radians of phase per metre, and the angular frequency $\omega = 2\pi\nu$ counts radians per second, so that a wave is simply $\cos(kx - \omega t)$. The factors of 2π move into the constant, $\hbar = h/2\pi$, and the relations of the last three pages become
+
+<EquationBlock id="EQ.01">
+$$p = \hbar k, \qquad E = \hbar\omega$$
+</EquationBlock>
+
+Nothing physical has changed. A definite k is a definite momentum. The way out of "everywhere" is to give up the definite k. Waves can be added, and by the <Term slug="superposition-principle">superposition principle</Term> a sum of possible waves is again a possible wave. Two waves of slightly different k agree in some places and cancel in others, which gives <Term slug="beats">beats</Term>. Many waves can be made to agree in one place and cancel nearly everywhere else.
+
+</Section>
+
+<Section index={3} title="Building a packet">
+
+Start from one wave with λ = 1 nm and add neighbours with slightly larger and smaller k, chosen so that all of them have a crest at the same point. Near that point they stay in step and the sum is large. Further away their crests drift apart, positive values meet negative ones, and the sum shrinks. The result is a short train of ripples inside an envelope.
+
+<SceneCard caption="FIG.09a — a packet is a sum of waves. The waves above add up to the packet below, and the bars show which wavenumbers were used and how strongly. Add waves, then widen their range and watch the packet narrow." className="w-full">
+  <PacketBuilderScene />
+</SceneCard>
+
+With few waves the packet has company. Evenly spaced waves that agree at one point agree again a fixed distance away, and there they build a copy. Each added wave brings the wavenumbers closer together and sends the copies further off. A continuous range of k, the kind of sum <PhysicistLink slug="joseph-fourier">Joseph Fourier</PhysicistLink> introduced for heat, leaves exactly one packet.
+
+The second control matters more. Waves from a narrow range of k stay in step over a long distance, so the packet is long. Waves from a wide range fall out of step almost at once, so it is short. Measure the length by the standard deviation $\sigma_x$ of the squared envelope and the range by the standard deviation $\sigma_k$, and no choice of waves can beat
+
+<EquationBlock id="EQ.02">
+$$\sigma_x\,\sigma_k \ge \frac{1}{2}$$
+</EquationBlock>
+
+The bell-shaped (Gaussian) mixture reaches ½; every other mixture gives more. Written loosely, Δx·Δk ≥ ½.
+
+<Callout variant="note">
+This is a fact about waves, with no quantum physics in it. It holds for a click of sound, which needs a wide range of pitches, and for a radar pulse. Quantum physics enters only when k is read as a momentum, and that step has a famous name and a module of its own later in this branch.
+</Callout>
+
+</Section>
+
+<Section index={4} title="How fast does the packet move?">
+
+To move the packet, let every wave run at its own pace. That needs ω for each k: the <Term slug="dispersion-relation">dispersion relation</Term>. For a slow free particle the energy is $E = p^2/2m$. Put in $E = \hbar\omega$ and $p = \hbar k$:
+
+<EquationBlock id="EQ.03">
+$$\omega = \frac{\hbar k^2}{2m}$$
+</EquationBlock>
+
+Now take two waves of equal strength, with wavenumbers $k \pm \delta k$ and frequencies $\omega \pm \delta\omega$. Their sum is $2\cos(kx - \omega t)\,\cos(\delta k\,x - \delta\omega\,t)$: a fast ripple multiplied by a slow envelope. The ripple keeps its phase where $x = (\omega/k)\,t$. The envelope keeps its phase where $x = (\delta\omega/\delta k)\,t$. A narrow packet made of many waves works the same way, with the ratio of small differences becoming a slope. The crests move at the <Term slug="phase-velocity">phase velocity</Term> ω/k and the packet at the <Term slug="group-velocity">group velocity</Term> dω/dk, the two speeds of every wave with [dispersion](/classical-mechanics/dispersion-and-group-velocity). For matter,
+
+<EquationBlock id="EQ.04">
+$$v_g = \frac{d\omega}{dk} = \frac{\hbar k}{m} = \frac{p}{m} = v, \qquad v_p = \frac{\omega}{k} = \frac{\hbar k}{2m} = \frac{v}{2}$$
+</EquationBlock>
+
+The packet travels at p/m, the speed the particle has in Newton's mechanics. The crests travel half as fast.
+
+<SceneCard caption="FIG.09b — the packet moves at v, its crests at v/2. An electron's packet with one crest marked, and the positions of both against time. Switch to light in vacuum, where the two speeds are the same." className="w-full">
+  <PhaseGroupScene />
+</SceneCard>
+
+Follow the marked crest. It starts ahead of the packet's centre, the packet catches up, and the crest drops out at the rear while new crests grow at the front. In the graph the two speeds are two slopes, one twice the other. For light in vacuum ω = ck: the slope and the ratio are the same number, every wave moves at c, and the picture slides along unchanged. The bend in ω = ħk²/2m makes matter different, and the same bend will soon pull the packet apart.
+
+</Section>
+
+<Section index={5} title="De Broglie's crests, faster than light">
+
+<PhysicistLink slug="louis-de-broglie">De Broglie</PhysicistLink> had met the two speeds three years earlier, with a more alarming number. He counted the whole energy of the particle, rest energy included. Then $\omega/k = E/p$, and with Einstein's $E = \gamma mc^2$ and $p = \gamma mv$
+
+<EquationBlock id="EQ.05">
+$$v_p = \frac{E}{p} = \frac{c^2}{v}$$
+</EquationBlock>
+
+which is greater than c for any particle slower than light. In his first note on the subject, "Ondes et quanta", presented to the Paris Academy of Sciences on 10 September 1923, he said at once that a wave with a speed above c cannot correspond to a transport of energy, and called it a fictitious wave associated with the motion of the body. In his thesis he proved what made the idea work: the group velocity of these waves is exactly the velocity of the body.
+
+So are the crests at v/2 or at c²/v? For an electron at 500 km/s the two differ by a factor of about 700 000. The answer is that it does not matter. For a slow particle, counting the rest energy adds the same constant, mc²/ħ, to every ω. That changes the ratio ω/k. It does not change the slope dω/dk, and it turns all the waves of a packet by the same extra phase, so the envelope stays exactly as it was. The speed of a crest depends on where we choose the zero of energy, and nothing observable can depend on that.
+
+It also carries nothing. An endless wave only repeats itself, and a message needs a change: something switched on, cut short or altered. Any change means adding other wavenumbers, which means a packet, and the packet goes at v.
+
+</Section>
+
+<Section index={6} title="The packet spreads">
+
+Now Lorentz's objection. A packet of width $\sigma_0$ contains a range of k of at least $1/(2\sigma_0)$. A range of k is a range of momenta, and so of speeds, $\Delta v = \hbar\sigma_k/m$. The fast parts run ahead and the slow parts fall behind, like runners who start together. After a long time t the packet is about Δv × t wide. At short times it is still about as wide as it started. For a Gaussian packet that starts at its narrowest, the two contributions add as squares:
+
+<EquationBlock id="EQ.06">
+$$\sigma(t) = \sqrt{\sigma_0^2 + (\Delta v\,t)^2} = \sigma_0\sqrt{1 + \left(\frac{\hbar t}{2m\sigma_0^2}\right)^2}, \qquad \Delta v = \frac{\hbar}{2m\sigma_0}$$
+</EquationBlock>
+
+Two features go against intuition. The narrower the start, the faster the spreading, because a narrow packet needs a wide range of speeds. And the time to double the width, $2\sqrt{3}\,m\sigma_0^2/\hbar$, grows with the mass and with the square of the size, so the same law gives absurdly different answers for different things.
+
+<SceneCard caption="FIG.09c — an electron spreads at once, a dust grain never does. Width against time for three free bodies, both axes logarithmic, with the probability density of the chosen one above. Move the time, or change the starting width." className="w-full">
+  <PacketSpreadingScene />
+</SceneCard>
+
+An electron confined to 0.1 nm, the size of an atom, doubles its width in 0.3 fs, and left alone for one second it would be spread over some 580 km. A C₆₀ molecule just behind a slit 55 nm wide takes about 10 µs. A dust grain of one microgram, placed to within a micrometre, takes a million years. This is why nobody has seen a grain of dust spread, and why Newton's mechanics may treat it as a point on a path.
+
+</Section>
+
+<Section index={7} title="Spread, but not smeared out">
+
+It is tempting to picture the electron itself as a cloud that swells to 580 km, thinning as it goes. The experiments say otherwise. However wide the wave has become, a detector finds a whole electron, with its full charge, at one spot, as in the [double slit with one electron at a time](/quantum/the-double-slit-one-at-a-time). What has spread is the range of places where it may be found. The packet is not the particle's body.
+
+The spreading itself is real, and laboratories live with it.
+
+*Molecules.* In Vienna C₆₀ molecules flew at about 200 m/s through a grating with 55 nm slits, 100 nm apart, to a detector 1.2 m away (Nairz, Arndt and Zeilinger, *Am. J. Phys.* 71, 319, 2003). In those 6 ms EQ.06 widens the wave from one slit to about 17 µm across the beam. Waves from many slits overlap, and that overlap is what lets them interfere.
+
+*Electron pulses.* Films of moving atoms are made with electron flashes about 100 fs long. Dispersion in empty space is one of the two effects that limit how short the flash can be; the other is the electrons' repulsion, which disappears when each pulse holds a single electron. For a typical 100 keV pulse of 100 fs, with an energy spread near 1 eV, the pulse has grown by √2 after a few metres (D. Ehberger, thesis, LMU Munich). That energy spread is many times more than EQ.02 demands, so better sources can still gain.
+
+*Cold atoms.* At Stanford a cloud of 100 000 rubidium atoms, 56 µm in size and at 1.6 nK, was thrown up a 10 m vacuum tube and photographed 2.8 s later (Kovachy and others, *Phys. Rev. Lett.* 114, 143004, 2015). At that temperature it grows to about a millimetre in the time, mostly because different atoms have different speeds, not because each atom's packet spreads. With a lens made of laser light the team brought the spread of speeds below 70 µm/s, a temperature under 50 pK. The floor set by the wave nature of the atoms, about 10 femtokelvin for a cloud 400 µm wide, is still far below.
+
+<Callout variant="intuition">
+A free packet always ends by spreading, but a force can hold one together. Schrödinger's packet on a spring keeps its width as it swings, because the spring turns the fast parts back in time.
+</Callout>
+
+</Section>
+
+<Section index={8} title="What's next — what is waving?">
+
+This module began with a formula, λ = h/p, and ends with an object: a packet that moves like a particle, interferes like a wave, spreads, and is always caught in one piece. One question has been put off all the way through. The height of the wave has been drawn, squared and called a chance of finding the particle, without saying what the height is or why the square should be a probability. A wave that spreads over kilometres and is caught at one spot cannot be the electron's own substance. The next module, The Wavefunction, begins with what it is instead.
+
+</Section>
+
+</TopicPageLayout>

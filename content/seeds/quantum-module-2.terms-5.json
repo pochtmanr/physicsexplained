@@ -1,0 +1,87 @@
+{
+  "glossary": [
+    {
+      "slug": "wave-packet",
+      "title": "Wave packet",
+      "subtitle": "A short train of ripples inside a moving envelope, built by adding many waves with slightly different wavenumbers.",
+      "definition": [
+        "A wave packet is a wave that fills only a limited stretch of space. It is a sum of endless waves whose wavenumbers lie close to one value k₀. Near one place their crests agree and the sum is large; everywhere else they cancel. The ripples move at the phase velocity ω/k and the envelope moves at the group velocity dω/dk.",
+        "A shorter packet needs a wider range of wavenumbers. With both widths taken as standard deviations of the squared wave, σₓ·σₖ is never less than ½. This holds for sound and water as well as for matter waves. If ω(k) bends, the waves of the packet move at different speeds and the packet grows longer as it travels.",
+        "In quantum mechanics a packet describes a particle that is roughly in one place and moves at roughly one speed. The square of the envelope gives the probability of finding the particle at each place; a detector always finds a whole particle at one spot."
+      ],
+      "history": "Joseph Fourier built functions out of sines and cosines in his theory of heat of 1822. In 1839 William Rowan Hamilton worked out how a train of waves advances into a medium at rest. Louis de Broglie's thesis of 1924 showed that a group of matter waves moves at the speed of the particle, and in May 1926 Hendrik Lorentz pointed out to Erwin Schrödinger that such a packet cannot stay together for long.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "william-rowan-hamilton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "dispersion-and-group-velocity"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "wave-packets-and-group-velocity"
+        }
+      ]
+    },
+    {
+      "slug": "group-velocity",
+      "title": "Group velocity",
+      "subtitle": "The speed of a group of waves as a whole, dω/dk: the speed of the envelope, not of the crests inside it.",
+      "definition": [
+        "The group velocity is the slope of the dispersion relation, v_g = dω/dk, taken at the wavenumber around which the group is built. It is the speed of the place where waves of slightly different wavelength agree. In a medium that absorbs little, the energy of the wave travels at this speed.",
+        "If every wavelength moves at the same speed, as light does in vacuum, the group and its crests move together. On deep water the group moves at half the speed of its crests, so crests appear at the back of the group and die out at the front. For the matter wave of a slow particle the group moves at the particle's own speed, twice as fast as the crests when only kinetic energy is counted.",
+        "Close to a strong absorption line dω/dk can exceed the speed of light or be negative. No message travels faster than light there: the front of a signal never moves faster than c."
+      ],
+      "history": "William Rowan Hamilton described both velocities in 1839, but his full paper never appeared and the work was forgotten. George Gabriel Stokes set the deep-water case as an examination question in 1876. In 1877 Osborne Reynolds and Lord Rayleigh showed that the energy of water waves moves at the group velocity. Arnold Sommerfeld and Léon Brillouin settled the case of absorbing media in 1914.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "william-rowan-hamilton",
+        "john-william-strutt-rayleigh"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "dispersion-and-group-velocity"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "wave-packets-and-group-velocity"
+        }
+      ]
+    },
+    {
+      "slug": "phase-velocity",
+      "title": "Phase velocity",
+      "subtitle": "The speed ω/k at which one crest of a wave moves. It can be greater than the speed of light, because a steady wave carries no message.",
+      "definition": [
+        "The phase velocity is the speed of a point of constant phase, such as a crest or a trough: v_p = ω/k, which is the same as wavelength times frequency. The refractive index of a material is a statement about it, n = c/v_p.",
+        "X-rays in glass, radio waves in the ionosphere and microwaves in a waveguide all have a phase velocity greater than c. Relativity is not broken. An endless, perfectly regular wave is always the same and can tell nobody anything. To send a message the wave has to be changed, and the front of that change never moves faster than c.",
+        "For a matter wave the value depends on where the energy is counted from: half the particle's speed if only kinetic energy is counted, c²/v if the rest energy is included. No experiment sees these crests, and the group velocity is the same in both cases."
+      ],
+      "history": "William Rowan Hamilton told the two velocities of a wave apart in 1839. In 1881 Lord Rayleigh pointed out that experiments with interrupted beams of light measure the speed of the group. In 1923 Louis de Broglie attached to every moving body a wave whose crests outrun light.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "william-rowan-hamilton",
+        "john-william-strutt-rayleigh",
+        "jean-d-alembert"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "the-wave-equation"
+        },
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "dispersion-and-group-velocity"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "wave-packets-and-group-velocity"
+        }
+      ]
+    }
+  ],
+  "physicists": []
+}

@@ -191,6 +191,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Claude-Louis_Navier.jpg",
     "modified": null
   },
+  "clinton-davisson": {
+    "width": 280,
+    "height": 396,
+    "focusX": 50,
+    "focusY": 35,
+    "note": null,
+    "credit": "Nobel Foundation, 1937",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clinton_Davisson.jpg",
+    "modified": null
+  },
   "daniel-fahrenheit": {
     "width": 580,
     "height": 600,
@@ -803,6 +815,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_William_Thomson,_Baron_Kelvin_by_T._%26_R._Annan_%26_Sons.jpg",
     "modified": null
   },
+  "louis-de-broglie": {
+    "width": 1326,
+    "height": 1600,
+    "focusX": 50,
+    "focusY": 35,
+    "note": null,
+    "credit": "Agence Rol, 13 November 1929; Bibliothèque nationale de France",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prince_Louis-Victor_de_Broglie_(prix_Nobel_de_physique,_13_novembre_1929)_-_btv1b532220521.jpg",
+    "modified": "Cropped"
+  },
   "ludwig-boltzmann": {
     "width": 378,
     "height": 425,
@@ -898,6 +922,18 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Dirac,_1933.jpg",
     "modified": null
+  },
+  "paul-langevin": {
+    "width": 1150,
+    "height": 1420,
+    "focusX": 50,
+    "focusY": 28,
+    "note": null,
+    "credit": "Henri Manuel, undated; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Langevin._Photograph_by_Henri_Manuel._Wellcome_V0028151.jpg",
+    "modified": "Cropped"
   },
   "philipp-lenard": {
     "width": 947,
@@ -1185,6 +1221,78 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yakir_aharonov.jpg",
+    "modified": null
+  },
+  "lester-germer": {
+    "width": 720,
+    "height": 900,
+    "focusX": 36,
+    "focusY": 40,
+    "note": null,
+    "credit": "Bell Telephone Laboratories, printed in Electronics, September 1935",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/sim_electronics_1935-09_8_9",
+    "modified": "Cropped"
+  },
+  "george-paget-thomson": {
+    "width": 570,
+    "height": 720,
+    "focusX": 42,
+    "focusY": 30,
+    "note": null,
+    "credit": "Willy Pragher, 1965; Landesarchiv Baden-Württemberg, Staatsarchiv Freiburg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:15._Tagung_1965_Physiker;_Maikäferrede-_Sir_George_P._Thomson_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._078952b.jpeg",
+    "modified": "Cropped"
+  },
+  "akira-tonomura": {
+    "width": 640,
+    "height": 800,
+    "focusX": 51,
+    "focusY": 32,
+    "note": null,
+    "credit": "OIST, 2009",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Akira_Tonomura_2009.jpg",
+    "modified": "Cropped"
+  },
+  "william-henry-bragg": {
+    "width": 1174,
+    "height": 1600,
+    "focusX": 50,
+    "focusY": 32,
+    "note": null,
+    "credit": "Unknown photographer; published by the Nobel Foundation in Les Prix Nobel, 1916",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Henry_Bragg_Nobel_bw_(cropped).jpg",
+    "modified": "Cropped"
+  },
+  "william-lawrence-bragg": {
+    "width": 500,
+    "height": 702,
+    "focusX": 62,
+    "focusY": 24,
+    "note": null,
+    "credit": "Unknown photographer, about 1930; State Library of South Australia, B 4012",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Lawrence_Bragg.jpeg",
+    "modified": null
+  },
+  "claus-jonsson": {
+    "width": 190,
+    "height": 310,
+    "focusX": 60,
+    "focusY": 33,
+    "note": null,
+    "credit": "Zorres, 2008; Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prof._Dr._Claus_J%C3%B6nsson.jpg",
     "modified": null
   }
 }

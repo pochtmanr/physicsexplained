@@ -1,0 +1,47 @@
+{
+  "statement": "An electron is released as a free Gaussian packet and looked for 1.00 ns later. You may choose the starting width σ₀. Which σ₀ makes the packet as narrow as possible at that later moment, and how narrow is it then? Use ħ = 1.055 × 10⁻³⁴ J·s and m = 9.109 × 10⁻³¹ kg.",
+  "steps": {
+    "approach": {
+      "prompt": "How should σ₀ be chosen?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "As small as possible: a packet that starts narrow stays narrow.",
+          "why": "A narrow start holds a wide range of speeds, ħ/2mσ₀. As σ₀ goes to zero the later width grows without limit."
+        },
+        {
+          "id": "b",
+          "text": "As large as possible: a wide packet hardly spreads.",
+          "why": "It hardly spreads, but it was wide to begin with, and σ(t) is never less than σ₀."
+        },
+        {
+          "id": "c",
+          "text": "It does not matter, because σ₀·Δv is fixed.",
+          "why": "The product is fixed, but the later width is √(σ₀² + (Δv·t)²), a sum. It changes as one term is traded for the other."
+        },
+        {
+          "id": "d",
+          "text": "In between: make the sum of σ₀² and (ħt/2mσ₀)² as small as possible."
+        }
+      ]
+    },
+    "sigma_0": {
+      "prompt": "Find the best σ₀, in µm.",
+      "hint": "Two terms with a fixed product have the smallest sum when they are equal: σ₀ = ħt/(2mσ₀).",
+      "commonMistakes": [
+        "differentiated σ(t) but dropped the square root in σ₀ = √(ħt/2m)",
+        "left t in nanoseconds"
+      ]
+    },
+    "sigma_t": {
+      "prompt": "Find the width of that packet after 1.00 ns, in µm.",
+      "hint": "With the two terms equal, σ² = 2σ₀².",
+      "commonMistakes": [
+        "reported σ₀ itself, forgetting that the packet has spread",
+        "doubled σ₀ instead of multiplying by √2"
+      ]
+    }
+  },
+  "finalAnswerProse": "Start with σ₀ = 0.241 µm; after 1.00 ns the packet is 0.340 µm wide, and no other start does better.",
+  "walkthrough": "The later width obeys σ² = σ₀² + (ħt/2mσ₀)². The first term rises with σ₀, the second falls, and their product (ħt/2m)² does not depend on σ₀. Two positive numbers with a fixed product have the smallest sum when they are equal.\n\nSo σ₀² = ħt/2m = 1.055 × 10⁻³⁴ × 1.00 × 10⁻⁹ / (2 × 9.109 × 10⁻³¹) = 5.79 × 10⁻¹⁴ m², which gives σ₀ ≈ 0.241 µm.\n\nThen σ² = 2σ₀² = ħt/m, and σ ≈ 0.340 µm.\n\nWithout any control over the electron after its release, its position 1 ns later cannot be spread over less than a third of a micrometre. A heavier particle does better, as 1/√m."
+}

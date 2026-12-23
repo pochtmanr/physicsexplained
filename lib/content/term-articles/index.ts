@@ -28,9 +28,24 @@ import { axialPrecession } from "./axial-precession";
 import { buoyancy } from "./buoyancy";
 import { centripetalForce } from "./centripetal-force";
 import { comptonShift } from "./compton-shift";
+import { deBroglieWavelength } from "./de-broglie-wavelength";
+import { braggsLaw } from "./braggs-law";
+import { crystalLattice } from "./crystal-lattice";
+import { waveParticleDuality } from "./wave-particle-duality";
+import { electronBiprism } from "./electron-biprism";
+import { matterWaveInterferometry } from "./matter-wave-interferometry";
+import { matterWave } from "./matter-wave";
+import { electronDiffraction } from "./electron-diffraction";
+import { davissonGermerExperiment } from "./davisson-germer-experiment";
+import { electronMicroscope } from "./electron-microscope";
 import { comptonWavelength } from "./compton-wavelength";
 import { conservationOfEnergy } from "./conservation-of-energy";
 import { coriolisForce } from "./coriolis-force";
+import { wavePacket } from "./wave-packet";
+import { groupVelocity } from "./group-velocity";
+import { phaseVelocity } from "./phase-velocity";
+import { dispersionRelation } from "./dispersion-relation";
+import { wavePacketSpreading } from "./wave-packet-spreading";
 import { darkMatter } from "./dark-matter";
 import { dopplerEffect } from "./doppler-effect";
 import { doubleSlitDiffraction } from "./double-slit-diffraction";
@@ -86,11 +101,21 @@ import { rydbergFormula } from "./rydberg-formula";
 import { spectralLine } from "./spectral-line";
 import { balmerSeries } from "./balmer-series";
 import { correspondencePrinciple } from "./correspondence-principle";
+import { whichPathInformation } from "./which-path-information";
+import { fringeVisibility } from "./fringe-visibility";
+import { probabilityAmplitude } from "./probability-amplitude";
+import { complementarity } from "./complementarity";
+import { quantumEraser } from "./quantum-eraser";
 import type { TermArticle } from "./types";
 
 const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "atmospheric-pressure": atmosphericPressure,
   "correspondence-principle": correspondencePrinciple,
+  "which-path-information": whichPathInformation,
+  "fringe-visibility": fringeVisibility,
+  "probability-amplitude": probabilityAmplitude,
+  complementarity,
+  "quantum-eraser": quantumEraser,
   "balmer-series": balmerSeries,
   "spectral-line": spectralLine,
   "rydberg-formula": rydbergFormula,
@@ -141,6 +166,11 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "conservation-of-energy": conservationOfEnergy,
   "coriolis-force": coriolisForce,
   "dark-matter": darkMatter,
+  "wave-packet": wavePacket,
+  "group-velocity": groupVelocity,
+  "phase-velocity": phaseVelocity,
+  "dispersion-relation": dispersionRelation,
+  "wave-packet-spreading": wavePacketSpreading,
   "doppler-effect": dopplerEffect,
   "double-slit-diffraction": doubleSlitDiffraction,
   eccentricity,
@@ -177,6 +207,16 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "rayleigh-jeans-law": rayleighJeansLaw,
   "ultraviolet-catastrophe": ultravioletCatastrophe,
   "wien-displacement-law": wienDisplacementLaw,
+  "de-broglie-wavelength": deBroglieWavelength,
+  "braggs-law": braggsLaw,
+  "crystal-lattice": crystalLattice,
+  "wave-particle-duality": waveParticleDuality,
+  "electron-biprism": electronBiprism,
+  "matter-wave-interferometry": matterWaveInterferometry,
+  "matter-wave": matterWave,
+  "electron-diffraction": electronDiffraction,
+  "davisson-germer-experiment": davissonGermerExperiment,
+  "electron-microscope": electronMicroscope,
 };
 
 /** The full article about a term; undefined if it has only its stored text. */

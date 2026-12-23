@@ -1,0 +1,205 @@
+{
+  "glossary": [],
+  "physicists": [
+    {
+      "slug": "lester-germer",
+      "name": "Lester Germer",
+      "subtitle": "The experimenter whose nickel crystal showed electrons diffracting like waves, and who returned three decades later to use them to map surfaces one atom deep.",
+      "born": "1896",
+      "died": "1971",
+      "nationality": "American",
+      "bio": [
+        "Lester Halbert Germer was born in Chicago on 10 October 1896, the first of two children of Hermann Germer, a physician, and Marcia Halbert. Two years later the family moved to Canastota, a small town on the Erie Canal in upstate New York where his mother had grown up. His father became its mayor and president of its board of education. Germer won a four-year scholarship to Cornell University. In his third year he and two classmates, dissatisfied with the course in electricity and magnetism, bought a harder textbook and met in an empty classroom to work through it themselves. The class of 1917 graduated six weeks early because the United States had entered the war.",
+        "He took a research job at Western Electric in New York, the manufacturing arm of the telephone company AT&T, and left after about two months to volunteer for the Army's aviation section. As a lieutenant he flew with the first group of American airplanes on the Western Front, was credited with four German aircraft and received a citation from General Pershing. He was discharged on 5 February 1919 with headaches, nervousness and loss of sleep that doctors put down to combat. He refused to claim compensation because, he said, others were worse off. After three weeks of rest Western Electric hired him back, and his new supervisor was Clinton Davisson. That autumn he married Ruth Woodard, whom he had met at Cornell.",
+        "Their first joint work was about vacuum tubes, which amplified calls on the long-distance telephone lines. Did the hot coated filament give off electrons by itself, or because positive ions were striking it? In 1920 they showed that the ions hardly mattered. Germer then measured electron emission from hot tungsten for about four years, studying part-time at Columbia University, where he received his doctorate in 1927. He said later that he had learned relatively little at Columbia and an enormous amount from Davisson: how to do experiments, how to think about them and how to write them up. In October 1924, after a 15-month illness, he joined Davisson's other project, bouncing electrons off a nickel target to explore the inside of the atom.",
+        "On 5 February 1925 a glass trap cracked, air reached the hot tube and the nickel oxidised. Germer's handwriting records it in the notebook. Long heating in hydrogen and vacuum cleaned the metal, and also turned its many tiny crystals into about ten large ones. In May the scattered electrons suddenly came off in a new and complicated pattern, so the two men concluded that the arrangement of the atoms mattered, and they prepared a target cut from a single crystal. Results stayed weak until Davisson learned in England, in the summer of 1926, that his data were being read as evidence for Louis de Broglie's electron waves. On 6 January 1927 the detector current jumped at 65 volts. Their assistant Chester Calbick wrote down the numbers, and across the bottom of the page Germer wrote 'First Appearance of Electron Beam'.",
+        "Their note in Nature of 16 April 1927 listed thirteen sets of beams between 15 and 200 volts. The clearest left the crystal at 50 degrees from the incoming beam when the electrons had 54 volts, and the spacing of the atoms gave it a wavelength of 1.65 × 10⁻⁸ cm, against 1.67 × 10⁻⁸ cm from de Broglie's formula. The full paper followed in the Physical Review in December; Davisson did most of the writing and left Germer the drawings and the numbers still missing from the text. Niels Bohr was already citing the result that September. In 1931 the Franklin Institute gave both men its Elliott Cresson Medal. The Nobel Prize of 1937 went to Davisson and George Paget Thomson. Germer and Thomson's student Alexander Reid, the junior partners, were not included.",
+        "Germer had seen early that slow electrons could do something X-rays could not. They hardly enter a solid, so the pattern they make comes from its outermost atoms. The 1927 data already contained beams from a layer of gas, one molecule thick, lying on the nickel. Few people were interested. Germer spent the following decades on fast electrons of about 50,000 volts and their use in studying crystals, and then led a department at Bell Laboratories that studied why the contacts of telephone relays wear out. In 1959 and 1960 he and his colleagues revived a method that Wilhelm Ehrenberg had proposed in 1934 and could not develop: speed the diffracted electrons up after they leave the crystal, so that the whole pattern lights up a fluorescent screen at once. A measurement that had been made point by point became a picture.",
+        "He retired from Bell Laboratories in 1961 and carried on with the same work at Cornell, where he had been a student. In 1964 he predicted that understanding catalysis, the chemistry that happens on surfaces, would change the world more than all the solid-state devices that could ever be developed. Low-energy electron diffraction, or LEED, is now a standard way to check the order and cleanliness of a crystal surface. Outside the laboratory he was a keen rock climber for the last quarter-century of his life. He died of a heart attack on a climb on 4 October 1971, six days before his 75th birthday."
+      ],
+      "contributions": [
+        "Showed with Clinton Davisson that positive ions play almost no part in the emission of electrons from oxide-coated filaments (1920)",
+        "Observed the diffraction of electrons by a single crystal of nickel with Davisson and confirmed de Broglie's wavelength (1927)",
+        "Recognised in the same measurements the pattern of a single layer of gas on a metal surface",
+        "Applied electron beams of about 50,000 volts to the study of crystals",
+        "Revived Ehrenberg's fluorescent-screen method and made low-energy electron diffraction a practical tool for surfaces (1959–1960)",
+        "Led the Bell Laboratories department that studied why relay contacts wear out"
+      ],
+      "majorWorks": [
+        {
+          "title": "The Scattering of Electrons by a Single Crystal of Nickel",
+          "year": "1927",
+          "description": "The first note, in Nature, volume 119, with Davisson. Thirteen sets of electron beams are compared with X-ray beams from the same crystal."
+        },
+        {
+          "title": "Diffraction of Electrons by a Crystal of Nickel",
+          "year": "1927",
+          "description": "The full report, with Davisson, in the Physical Review, volume 30. It accounts for 29 of 30 observed beams by giving electrons a wavelength."
+        },
+        {
+          "title": "Apparatus for Direct Observation of Low-Energy Electron Diffraction Patterns",
+          "year": "1960",
+          "description": "With E. J. Scheibner and C. D. Hartman, in the Review of Scientific Instruments, volume 31: the tube that shows the whole pattern on a screen."
+        },
+        {
+          "title": "Study of adsorbed gas films by electron diffraction",
+          "year": "1960",
+          "description": "With Scheibner and Hartman, in the Philosophical Magazine, volume 5. The gas layer glimpsed in 1927 is studied with the new apparatus."
+        },
+        {
+          "title": "Low-Energy Electron Diffraction",
+          "year": "1964",
+          "description": "An article in Physics Today that explains the method and tells how the 1927 discovery grew out of work on vacuum tubes."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        }
+      ]
+    },
+    {
+      "slug": "george-paget-thomson",
+      "name": "George Paget Thomson",
+      "subtitle": "The Aberdeen professor who sent electrons through metal films and photographed their rings, proving that his father's particle also travels as a wave.",
+      "born": "1892",
+      "died": "1975",
+      "nationality": "English",
+      "bio": [
+        "George Paget Thomson was born in Cambridge on 3 May 1892 into the centre of British physics. His father, J. J. Thomson, ran the Cavendish Laboratory and announced the discovery of the electron in 1897. His mother, Rose Paget, had studied physics there herself. George, known all his life as G. P., won a scholarship to Trinity College, took a double first in mathematics and physics, and had spent a year on research under his father when the First World War began. He was elected a fellow of Corpus Christi College in 1914, served for a short time as an infantry officer in France, and from 1915 worked at Farnborough on the stability of aeroplanes. The book that came out of it, Applied Aerodynamics, gathered his own and other people's work into a complete textbook.",
+        "He returned to Cambridge in 1919 and to his father's subject, the beams of charged atoms that form in a gas discharge. In 1922 the University of Aberdeen made him professor of natural philosophy, as physics was called there. Two years later he married Kathleen Smith, the daughter of the head of the university. His experiments fired positive particles through gases. He also read theory: in 1925 he tried to build a model of the atom out of Louis de Broglie's matter waves and his father's picture of light. By 1926 he had a steady list of papers and nothing spectacular among them.",
+        "In September 1926, on the way home from a scientific meeting in Oxford, he stopped in Cambridge and talked with E. G. Dymond, who had scattered electrons in helium and thought he saw signs of waves. Clinton Davisson had been at the same meeting, but the two apparently did not meet. Thomson realised that his Aberdeen apparatus needed little change to try the experiment with a solid film in place of the gas. His student Alexander Reid sent electrons through celluloid about 3 × 10⁻⁶ cm thick. On the photographic plate the central spot was surrounded by rings, which their letter to Nature, dated 24 May 1927, compared to the haloes that mist forms round the sun. The rings shrank as the electrons went faster, as waves of length h/mv should make them do.",
+        "Nobody knew how the molecules of celluloid were arranged, so its rings could not test the formula. Thomson turned to metals, whose crystals had already been measured with X-rays. The difficulty was the film: an electron had to be deflected once and no more, so the metal had to be thin enough to see through. He etched aluminium foil in caustic potash and thinned gold leaf in acid. Both metals gave the ring pattern that X-rays give with powdered crystals. To make sure that the rings were made by electrons and not by X-rays, he held a magnet beside the tube, and the spot and its rings moved across the plate together. The sizes agreed with de Broglie's wavelength to about 5 per cent, with no adjustable number in the calculation. He soon traced the difference to voltage lost in the cables, and with the voltage measured at the tube platinum agreed to about 1 per cent.",
+        "Davisson and Lester Germer had published their nickel experiment in April 1927, two months before the letter from Aberdeen. The two methods were very different. The Americans bounced slow electrons off one crystal in an extreme vacuum; Thomson shot fast ones through thousands of tiny crystals with much simpler apparatus. The two men shared the Nobel Prize in Physics for 1937. J. J. Thomson, who had received his own prize in 1906 for work that led to the electron as a particle, was very pleased, his son recalled, partly 'because it was in the family'. He took the waves as support for his belief in the ether. The son accepted a good part of the new quantum mechanics.",
+        "In 1930 Thomson moved to Imperial College in London, where his group turned electron diffraction into a method for examining surfaces and films. Then nuclear physics drew him in. In 1939, after the discovery of fission, he persuaded the Air Ministry to buy a ton of uranium oxide, and his tests showed that it could not sustain a chain reaction. In April 1940 he read the memorandum in which Otto Frisch and Rudolf Peierls argued that a few pounds of pure uranium-235 might make a bomb. A committee was set up with Thomson in the chair, soon known by the code name MAUD. It reported in 1941 that a bomb was possible, and Thomson was authorised to give the report to Vannevar Bush and James Conant in the United States. He was knighted in 1943.",
+        "In 1946 he worked out a scheme for controlled fusion: deuterium gas held by magnetism inside a ring-shaped tube and heated by radio waves. He and Moses Blackman lodged it that May as a secret patent. It was never built, and British fusion research followed a different design, but his proposal is probably the first detailed one on record, and the ring shape is still in use. In 1952 he went back to Cambridge as Master of Corpus Christi, retiring in 1962. He wrote for general readers, including The Foreseeable Future and a life of his father, and made model ships. He died in Cambridge on 10 September 1975. The pattern of rings he photographed is now an everyday sight in electron microscopes, where it identifies the crystals in a sample."
+      ],
+      "contributions": [
+        "Photographed the diffraction rings of electrons passing through thin films, first of celluloid with Alexander Reid, then of gold, aluminium and platinum (1927)",
+        "Confirmed de Broglie's wavelength for electrons of 17,500 to 61,200 volts, with no adjustable constants (1928)",
+        "Showed with a magnet that the rings are made by the electrons themselves and not by X-rays",
+        "Developed electron diffraction at Aberdeen and Imperial College into a method for studying surfaces and thin films",
+        "Chaired the MAUD Committee, which reported in 1941 that an atomic bomb was possible",
+        "Proposed, with Moses Blackman, a ring-shaped fusion device in a secret patent of 1946"
+      ],
+      "majorWorks": [
+        {
+          "title": "Applied Aerodynamics",
+          "year": "1920",
+          "description": "A textbook on the performance and stability of aeroplanes, from his wartime work at Farnborough."
+        },
+        {
+          "title": "Diffraction of Cathode Rays by a Thin Film",
+          "year": "1927",
+          "description": "A letter to Nature with Alexander Reid, volume 119, page 890: the first rings, from celluloid."
+        },
+        {
+          "title": "Experiments on the Diffraction of Cathode Rays",
+          "year": "1928",
+          "description": "The full paper on gold and aluminium, in the Proceedings of the Royal Society A, volume 117, pages 600 to 609."
+        },
+        {
+          "title": "The Wave Mechanics of Free Electrons",
+          "year": "1930",
+          "description": "A short textbook on electrons as waves, published the year he left Aberdeen."
+        },
+        {
+          "title": "Theory and Practice of Electron Diffraction",
+          "year": "1939",
+          "description": "The standard account of the method, written with W. Cochrane."
+        },
+        {
+          "title": "The Foreseeable Future",
+          "year": "1955",
+          "description": "A book for general readers on what physics would and would not allow technology to do."
+        },
+        {
+          "title": "J. J. Thomson and the Cavendish Laboratory in His Day",
+          "year": "1964",
+          "description": "A life of his father and a history of the laboratory where the electron was found."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        }
+      ]
+    },
+    {
+      "slug": "akira-tonomura",
+      "name": "Akira Tonomura",
+      "subtitle": "The Hitachi physicist who filmed an interference pattern growing one electron at a time, and settled a long argument about magnetism and the phase of an electron.",
+      "born": "1942",
+      "died": "2012",
+      "nationality": "Japanese",
+      "bio": [
+        "Akira Tonomura was born on 25 April 1942 in Hyogo Prefecture, Japan. He took his degree in physics at the University of Tokyo in 1965 and went straight to the Central Research Laboratory of Hitachi. He was drawn there by Hiroshi Watanabe, who had used electron beams to confirm a theory of how the electrons in a metal move together. Watanabe suggested a subject for him: electron holography.",
+        "The idea belonged to Dennis Gabor, who in the late 1940s was looking for a way round the faults of electron lenses. A photograph records only the intensity of a wave. A hologram records where a wave that has met an object interferes with one that has not, so it keeps the phase as well. This needs an electron wave whose crests stay in step across the whole picture, and the sources of the time were far too weak and too wide. Tonomura and his colleagues showed in 1968, with an ordinary microscope, that the principle works for electrons. He wrote often to Gabor, who encouraged him to go on.",
+        "The answer was a source of a different kind. A strong electric field pulls electrons out of a metal tip less than a tenth of a micrometre in radius, and the beam behaves almost as if it came from a point. Albert Crewe had used such a source in a scanning microscope at 30,000 volts. Tonomura needed more than three times the voltage and a much larger current, from a tip that must not tremble. He also worked in Tübingen with Gottfried Möllenstedt, the inventor of the electron biprism, a charged wire that brings two halves of a beam together. In 1979, after more than ten years of work, he had a practical holography microscope. Its beam could record 3,000 interference fringes.",
+        "He turned it on an old dispute. In 1959 Yakir Aharonov and David Bohm had predicted that a magnetic field can shift the phase of an electron that never enters the field. Tonomura's first test, in 1982, used a tiny ring-shaped magnet, and critics answered that some field might leak out. After advice from the theorist C. N. Yang, his group covered the ring with superconducting niobium, which keeps the field inside, and with copper, which keeps the electrons out. The whole ring was a few micrometres across. In 1986 they compared electrons that went through the hole with electrons that went round the outside. The phase difference was still there.",
+        "The same beam served for a simpler experiment. Textbooks said that if electrons are sent one at a time towards two slits, each will land at a single point and the points will still build up fringes. With J. Endo, T. Matsuda, T. Kawasaki and H. Ezawa, Tonomura showed the build-up on a television monitor. A biprism took the place of the slits. About a thousand electrons a second crossed the instrument, more than a hundred kilometres apart on average, in an apparatus 1.5 metres long. The first few seemed to land at random. After about twenty minutes and 70,000 electrons the fringes were plain. No electron had met another on the way, so the pattern could not come from electrons pushing on each other.",
+        "An earlier experiment had been made in Bologna. Pier Giorgio Merli, Gian Franco Missiroli and Giulio Pozzi combined a biprism with a sensitive television camera and filmed electrons arriving as separate flashes; their film and paper came out in 1976. The two groups disagreed over what the film had shown. The Hitachi paper of 1989 said that it did not record the accumulation, and the Bologna authors later replied in print that this was wrong. Tonomura, in his answer, acknowledged their work and listed what his own had added: a weak and constant beam from beginning to end, and a detector that caught almost every electron and logged its position.",
+        "In 1989 his group used holography to image a single quantum of magnetic flux emerging from a superconducting lead film. In 1992 they watched whole lattices of these flux lines, called vortices, move inside a superconductor in real time. A microscope of one million volts, finished in 2000, let them look into thicker films of the high-temperature superconductors. He received the Nishina Memorial Prize in 1982, the Imperial Prize and Japan Academy Prize in 1991 and the Benjamin Franklin Medal in Physics in 1999. He also led research groups at RIKEN and at the Okinawa Institute of Science and Technology, and was known for his photographs of nature.",
+        "From 2010 he directed a national project to build a holography microscope that could resolve single atoms. He did not see it finished: he died on 2 May 2012. A colleague of many years, Nobuyuki Osakabe, recalled his advice to aim so high that a scientist who fails can still say that no one else in the world could have done it."
+      ],
+      "contributions": [
+        "Showed that electron holography is possible, using an ordinary electron microscope (1968)",
+        "Built a practical holography microscope with a field-emission electron source, able to record 3,000 fringes (1979)",
+        "Confirmed the Aharonov–Bohm effect with a magnet fully covered by a superconductor (1986)",
+        "Recorded an interference pattern being built up by single electrons, with a detector that caught almost every one (1989)",
+        "Imaged single magnetic flux lines in superconductors, and with his group watched them move in real time (1989–1992)",
+        "Developed, with Hitachi engineers, a field-emission microscope of one million volts (2000)"
+      ],
+      "majorWorks": [
+        {
+          "title": "Optical Reconstruction of Image from Fraunhofer Electron-Hologram",
+          "year": "1968",
+          "description": "His first holography paper, with Fukuhara, Watanabe and Komoda, in the Japanese Journal of Applied Physics, volume 7, page 295."
+        },
+        {
+          "title": "Observation of Aharonov-Bohm Effect by Electron Holography",
+          "year": "1982",
+          "description": "The first test with a ring-shaped magnet, in Physical Review Letters, volume 48, pages 1443 to 1446."
+        },
+        {
+          "title": "Evidence for Aharonov-Bohm Effect with Magnetic Field Completely Shielded from Electron Wave",
+          "year": "1986",
+          "description": "The test with a superconducting cover, in Physical Review Letters, volume 56, pages 792 to 795."
+        },
+        {
+          "title": "Applications of Electron Holography",
+          "year": "1987",
+          "description": "A long review of the method, in Reviews of Modern Physics, volume 59, pages 639 to 669."
+        },
+        {
+          "title": "Demonstration of Single-Electron Buildup of an Interference Pattern",
+          "year": "1989",
+          "description": "The one-at-a-time experiment, in the American Journal of Physics, volume 57, pages 117 to 120."
+        },
+        {
+          "title": "Real-Time Observation of Vortex Lattices in a Superconductor by Electron Microscopy",
+          "year": "1992",
+          "description": "Moving flux lines, with Ken Harada and others, in Nature, volume 360, pages 51 to 53."
+        },
+        {
+          "title": "Electron Holography",
+          "year": "1993",
+          "description": "His textbook on the method, published by Springer; a second edition followed in 1999."
+        },
+        {
+          "title": "The Quantum World Unveiled by Electron Waves",
+          "year": "1998",
+          "description": "A book on what electron waves can show, published by World Scientific."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-double-slit-one-at-a-time"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "statement": "In the Hitachi experiment of 1989 electrons were accelerated through 50 kV and reached the screen at about 1000 a second, 1.5 m from their source. Find their speed as a fraction of the speed of light, the average distance between one electron and the next, and the average number of electrons between source and screen at any moment. Use m_e c² = 511.0 keV and c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "How can you find the speed of a 50 keV electron?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "From the total energy: γ = 1 + K/m_e c², then v/c = √(1 − 1/γ²)."
+        },
+        {
+          "id": "b",
+          "text": "From K = ½mv², which holds for every electron.",
+          "why": "At 50 keV the kinetic energy is about a tenth of the rest energy, and ½mv² gives a speed 7 % too high. It is the slow limit of the exact formula."
+        },
+        {
+          "id": "c",
+          "text": "Electrons always move at nearly the speed of light, so v = c.",
+          "why": "Only when K is much larger than 511 keV. Here it is ten times smaller."
+        },
+        {
+          "id": "d",
+          "text": "From v = hc/(Kλ), as for a photon.",
+          "why": "E = hc/λ is the relation for a photon, which has no mass. An electron's speed follows from its energy and its mass."
+        }
+      ]
+    },
+    "beta": {
+      "prompt": "Find the speed as a fraction of the speed of light, v/c.",
+      "hint": "γ = 1 + 50.0/511.0 = 1.0978.",
+      "commonMistakes": [
+        "used K/m_e c² for γ and forgot the 1",
+        "used ½mv²"
+      ]
+    },
+    "gap": {
+      "prompt": "Find the average distance between one electron and the next, in km.",
+      "hint": "One electron arrives every 1/1000 s. How far has the one before it gone in that time?",
+      "commonMistakes": [
+        "multiplied the speed by 1000 instead of dividing",
+        "left the answer in metres"
+      ]
+    },
+    "N": {
+      "prompt": "Find the average number of electrons in flight, in units of 10⁻⁵.",
+      "hint": "Rate times flight time: N = R × L/v.",
+      "commonMistakes": [
+        "gave the flight time instead of the number",
+        "rounded the answer to one electron"
+      ]
+    }
+  },
+  "finalAnswerProse": "The electrons moved at 0.41 c, about 124 km apart, and on average 1.2 × 10⁻⁵ of an electron was in flight.",
+  "walkthrough": "Speed: γ = 1 + K/m_e c² = 1.0978, so v/c = √(1 − 1/1.0978²) = 0.413 and v = 1.24 × 10⁸ m/s.\n\nDistance between electrons: in the thousandth of a second between two arrivals an electron goes 1.24 × 10⁸ / 1000 = 1.24 × 10⁵ m, about 124 km. The authors rounded the speed to c/2 and wrote 150 km.\n\nNumber in flight: the trip takes 1.5 / 1.24 × 10⁸ = 12 ns, so N = 1000 × 1.2 × 10⁻⁸ = 1.2 × 10⁻⁵. The apparatus was empty for all but about 12 µs of each second. Whatever makes the fringes, it is not one electron pushing on another."
+}

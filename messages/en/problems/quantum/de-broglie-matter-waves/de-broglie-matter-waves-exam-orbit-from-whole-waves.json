@@ -1,0 +1,62 @@
+{
+  "statement": "Assume, as de Broglie did, that a stable circular orbit of the electron in hydrogen holds a whole number n of its wavelengths, and that the proton's electric attraction keeps the electron on the circle. For n = 2 find the radius of the orbit, the electron's wavelength, its kinetic energy and its total energy. Use hc = 1239.84 eV·nm, mₑc² = 511 000 eV and ke² = 1.44 eV·nm.",
+  "steps": {
+    "approach": {
+      "prompt": "Which pair of conditions fixes the orbit?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "nλ = 2r and λ = h/mv: the waves must fit across the orbit.",
+          "why": "The wave runs along the orbit, so the length to fill is the circumference 2πr, not the diameter."
+        },
+        {
+          "id": "b",
+          "text": "nλ = 2πr with λ = h/mv, and mv²/r = ke²/r² for the force."
+        },
+        {
+          "id": "c",
+          "text": "nλ/2 = 2πr, as on a string: half waves are allowed too.",
+          "why": "A string is held at both ends, so half waves fit. A ring has no ends: after one lap the wave must return to the same height and slope, which takes whole waves."
+        },
+        {
+          "id": "d",
+          "text": "nλ = 2πr alone; the force plays no part.",
+          "why": "Every radius can satisfy that condition at some speed. The electric attraction ties speed to radius, and only the two together pick out one orbit for each n."
+        }
+      ]
+    },
+    "r": {
+      "prompt": "Find the radius of the orbit, in nm.",
+      "hint": "From the waves, mv = nh/2πr. Put it into mv² = ke²/r and solve: r = n²(hc)²/(4π² mₑc² ke²).",
+      "commonMistakes": [
+        "forgot to square n",
+        "used h where h/2π belongs"
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the electron's wavelength on this orbit, in nm.",
+      "hint": "Two whole waves fill the circumference: λ = 2πr/n.",
+      "commonMistakes": [
+        "gave the whole circumference",
+        "used the n = 1 wavelength"
+      ]
+    },
+    "K": {
+      "prompt": "Find the kinetic energy, in eV.",
+      "hint": "The force condition gives mv² = ke²/r, so K = ke²/2r.",
+      "commonMistakes": [
+        "left out the factor 2"
+      ]
+    },
+    "E_total": {
+      "prompt": "Find the total energy, in eV, with its sign.",
+      "hint": "The potential energy is −ke²/r, which is −2K. Add K.",
+      "commonMistakes": [
+        "gave a positive energy",
+        "added the kinetic and potential energies as if both were positive"
+      ]
+    }
+  },
+  "finalAnswerProse": "The n = 2 orbit has a radius of 0.212 nm and holds two waves of 0.665 nm. The kinetic energy is 3.40 eV and the total energy −3.40 eV, Bohr's second level.",
+  "walkthrough": "Whole waves: nλ = 2πr with λ = h/mv gives mvr = nh/2π.\n\nForce: mv²/r = ke²/r² gives mv² = ke²/r. Eliminating v, r = n²(hc)²/(4π² mₑc² ke²) = 4 × 0.05292 ≈ 0.2117 nm.\n\nThe wavelength is λ = 2πr/n = π × 0.2117 ≈ 0.665 nm.\n\nThe kinetic energy is K = ke²/2r = 1.44/0.4233 ≈ 3.40 eV. The potential energy is −ke²/r ≈ −6.80 eV, so the total is −3.40 eV.\n\nThat is −13.6 eV/4, the measured second level of hydrogen. The energy is right although the picture is not: hydrogen has no circular orbits, and the full theory reaches the same energies with a wave in three dimensions."
+}

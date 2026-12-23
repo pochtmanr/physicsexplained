@@ -114,8 +114,8 @@ export const doubleSlitDiffraction: TermArticle = {
           },
         },
         {
-          en: "Matter does the same. In 2012 a group at the University of Nebraska sent electrons through two slits 50 nm wide and 280 nm apart, about one a second. On average the next electron was some 2300 km behind. The pattern took about two hours to appear.",
-          he: "גם חומר מתנהג כך. ב־2012 שלחה קבוצה באוניברסיטת נברסקה אלקטרונים דרך שני סדקים ברוחב ⁦50 nm⁩ ובמרחק ⁦280 nm⁩ זה מזה, בערך אחד בשנייה. בממוצע האלקטרון הבא היה ⁦2300 km⁩ מאחור. לדפוס נדרשו כשעתיים להופיע.",
+          en: "Matter does the same. In 2012 a group at the University of Nebraska sent electrons through two slits 50 nm wide and 280 nm apart, about one a second. On average the next electron was some 2300 km behind. The pattern took about two hours to appear. [[/quantum/the-double-slit-one-at-a-time|The double slit, one at a time]] builds it up hit by hit.",
+          he: "גם חומר מתנהג כך. ב־2012 שלחה קבוצה באוניברסיטת נברסקה אלקטרונים דרך שני סדקים ברוחב ⁦50 nm⁩ ובמרחק ⁦280 nm⁩ זה מזה, בערך אחד בשנייה. בממוצע האלקטרון הבא היה ⁦2300 km⁩ מאחור. לדפוס נדרשו כשעתיים להופיע. [[/quantum/the-double-slit-one-at-a-time|הפרק על הסדק הכפול באלקטרונים בודדים]] בונה אותו פגיעה אחר פגיעה.",
         },
       ],
     },

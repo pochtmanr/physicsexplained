@@ -1,0 +1,7 @@
+{
+  "name": "De Broglie Relation",
+  "whatItSolves": "Gives the wavelength of any moving particle from its momentum: λ = h/p. A large momentum means a short wave. The same relation holds for photons, where p = E/c.",
+  "whenToUse": "Electrons, neutrons, atoms and molecules, whenever you need to know whether wave effects will show: compare λ with the size of the slit, crystal or atom in the way. Use the relativistic momentum when the speed is not small beside c.",
+  "whenNotTo": "To find a particle's size: λ is not how big the particle is. Not for the frequency either, which needs E = hν.",
+  "commonMistakes": "Using λ = hc/E for a particle with mass. Forgetting to convert grams or electronvolts to SI units. Putting in the speed without the mass. Using mv for an electron moving at a large fraction of c."
+}

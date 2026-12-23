@@ -1,0 +1,53 @@
+{
+  "statement": "In nickel one set of atomic planes is 0.08075 nm apart and tilted by 22.0° from the surface. A beam that comes straight down is strongly reflected by these planes, in first order, when the accelerating voltage is 54 V. The wavelength of 54-volt electrons outside the crystal does not satisfy Bragg's law for these planes. Assume that the electrons gain energy as they enter the metal and find by how many volts. Use λ = k/√V with k = 1.2264 nm·V^½.",
+  "steps": {
+    "approach": {
+      "prompt": "Which wavelength must satisfy Bragg's law, and at what angle?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The wavelength outside, at a glancing angle of 22°.",
+          "why": "22° is the tilt of the planes from the surface. The beam comes along the vertical, so it meets the planes at 90° − 22° = 68°. And the waves that must be in step have travelled inside."
+        },
+        {
+          "id": "b",
+          "text": "The wavelength outside, at a glancing angle of 68°.",
+          "why": "The angle is right. But the extra path 2d sin θ lies inside the metal, where the wavelength is different."
+        },
+        {
+          "id": "c",
+          "text": "The wavelength inside, at a glancing angle of 22°.",
+          "why": "The wavelength is right. The glancing angle is measured from the planes, not from the vertical: 90° − 22° = 68°."
+        },
+        {
+          "id": "d",
+          "text": "The wavelength inside, at a glancing angle of 68°."
+        }
+      ]
+    },
+    "lambda_in": {
+      "prompt": "Find the wavelength inside the crystal, in nm. Keep four figures.",
+      "hint": "λ = 2d sin 68° = 2d cos 22°.",
+      "commonMistakes": [
+        "left out the factor 2",
+        "used sin 22°"
+      ]
+    },
+    "V_in": {
+      "prompt": "Find the voltage that corresponds to this wavelength, in volts.",
+      "hint": "V = (k/λ)².",
+      "commonMistakes": [
+        "used the relativistic formula with the wrong units; at these speeds the simple one is enough"
+      ]
+    },
+    "V_0": {
+      "prompt": "Find how many volts' worth of energy the crystal supplies.",
+      "hint": "Subtract the 54 V the electrons already had. Use the unrounded value from the last step.",
+      "commonMistakes": [
+        "rounded the wavelength to two figures, which changes the answer by more than a volt"
+      ]
+    }
+  },
+  "finalAnswerProse": "Inside the metal the electrons behave as if they had been accelerated through 67.1 V, so nickel adds about 13 V.",
+  "walkthrough": "The beam travels along the vertical and the planes are tilted by 22.0°, so the glancing angle is 68.0°. First order: λ = 2d sin θ = 2 × 0.08075 nm × sin 68.0° = 0.1497 nm.\n\nOutside, 54-volt electrons have λ = 1.2264/√54 = 0.1669 nm, which is too long. The voltage that gives 0.1497 nm is (1.2264/0.1497)² = 67.1 V.\n\nThe difference, 67.1 − 54 = 13.1 V, is the inner potential of the metal: an electron that enters gains 13 eV of kinetic energy and its wave shortens. Leaving the crystal it loses this energy again, so outside the wavelength is 0.1669 nm once more, and the direction of the beam is still given by D sin φ = λ with the outside value: φ = 51°."
+}

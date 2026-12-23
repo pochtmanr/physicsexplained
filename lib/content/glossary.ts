@@ -817,6 +817,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "the-wave-equation" },
       { branchSlug: "classical-mechanics", topicSlug: "dispersion-and-group-velocity" },
+      { branchSlug: "quantum", topicSlug: "wave-packets-and-group-velocity" },
     ],
   },
   {
@@ -931,6 +932,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedPhysicists: ["william-rowan-hamilton", "john-william-strutt-rayleigh"],
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "dispersion-and-group-velocity" },
+      { branchSlug: "quantum", topicSlug: "wave-packets-and-group-velocity" },
     ],
   },
   {
@@ -939,6 +941,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedPhysicists: ["william-rowan-hamilton"],
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "dispersion-and-group-velocity" },
+      { branchSlug: "quantum", topicSlug: "wave-packets-and-group-velocity" },
     ],
   },
   {
@@ -2358,6 +2361,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedPhysicists: ["thomas-young"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "diffraction-and-the-double-slit" },
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
     ],
   },
   {
@@ -4805,6 +4809,147 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedPhysicists: ["niels-bohr"],
     relatedTopics: [
       { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
+    ],
+  },
+  {
+    slug: "de-broglie-wavelength",
+    category: "concept",
+    relatedPhysicists: ["louis-de-broglie"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+    ],
+  },
+  {
+    slug: "matter-wave",
+    category: "concept",
+    relatedPhysicists: ["louis-de-broglie", "albert-einstein"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+    ],
+  },
+  {
+    slug: "wave-particle-duality",
+    category: "concept",
+    relatedPhysicists: ["louis-de-broglie", "albert-einstein", "niels-bohr"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+    ],
+  },
+  {
+    slug: "electron-diffraction",
+    category: "phenomenon",
+    relatedPhysicists: ["clinton-davisson", "lester-germer", "george-paget-thomson"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+    ],
+  },
+  {
+    slug: "davisson-germer-experiment",
+    category: "phenomenon",
+    relatedPhysicists: ["clinton-davisson", "lester-germer"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+    ],
+  },
+  {
+    slug: "braggs-law",
+    category: "concept",
+    relatedPhysicists: ["william-lawrence-bragg", "william-henry-bragg"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+    ],
+  },
+  {
+    slug: "crystal-lattice",
+    category: "concept",
+    relatedPhysicists: ["william-lawrence-bragg", "william-henry-bragg"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+    ],
+  },
+  {
+    slug: "electron-microscope",
+    category: "instrument",
+    relatedPhysicists: ["louis-de-broglie", "akira-tonomura"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+    ],
+  },
+  {
+    slug: "which-path-information",
+    category: "concept",
+    relatedPhysicists: ["niels-bohr", "richard-feynman"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+    ],
+  },
+  {
+    slug: "complementarity",
+    category: "concept",
+    relatedPhysicists: ["niels-bohr"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+    ],
+  },
+  {
+    slug: "probability-amplitude",
+    category: "concept",
+    relatedPhysicists: ["richard-feynman"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+    ],
+  },
+  {
+    slug: "fringe-visibility",
+    category: "concept",
+    relatedPhysicists: ["albert-michelson"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+    ],
+  },
+  {
+    slug: "quantum-eraser",
+    category: "phenomenon",
+    relatedPhysicists: ["john-archibald-wheeler"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+    ],
+  },
+  {
+    slug: "electron-biprism",
+    category: "instrument",
+    relatedPhysicists: ["claus-jonsson", "akira-tonomura"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+    ],
+  },
+  {
+    slug: "matter-wave-interferometry",
+    category: "concept",
+    relatedPhysicists: ["louis-de-broglie", "akira-tonomura"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+      { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+    ],
+  },
+  {
+    slug: "dispersion-relation",
+    category: "concept",
+    relatedPhysicists: ["louis-de-broglie"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "wave-packets-and-group-velocity" },
+    ],
+  },
+  {
+    slug: "wave-packet-spreading",
+    category: "phenomenon",
+    relatedPhysicists: ["louis-de-broglie"],
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "wave-packets-and-group-velocity" },
     ],
   },
 ];

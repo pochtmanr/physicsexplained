@@ -1,0 +1,60 @@
+{
+  "statement": "Electrons accelerated through 50.0 kV cross a thin metal foil made of many tiny crystals. On a plate 32.5 cm behind the foil the two innermost rings have radii 8.34 mm and 9.63 mm. The metal is copper (cube edge 0.3615 nm), nickel (0.3524 nm), aluminium (0.4050 nm) or iron (0.2866 nm). Find the crystal type from the ratio of the rings, then the wavelength, the spacing of the planes behind the first ring and the edge of the cubic cell. Use h = 6.626 × 10⁻³⁴ J·s, m_e = 9.109 × 10⁻³¹ kg, e = 1.602 × 10⁻¹⁹ C, m_e c² = 511.0 keV, and small angles.",
+  "steps": {
+    "ratio": {
+      "prompt": "Find the square of the ratio of the two radii, (r₂/r₁)².",
+      "hint": "For small angles r = λL/d, and in a cubic crystal 1/d² is proportional to h² + k² + l². So r² is too.",
+      "commonMistakes": [
+        "forgot to square"
+      ]
+    },
+    "approach": {
+      "prompt": "In a face-centred cubic metal h, k, l are all odd or all even. In a body-centred one h + k + l is even. Which rings are these?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Body-centred, with first rings (110) and (200).",
+          "why": "Then the sums h² + k² + l² are 2 and 4, and the ratio of the squares would be 2."
+        },
+        {
+          "id": "b",
+          "text": "Face-centred, with first rings (111) and (200)."
+        },
+        {
+          "id": "c",
+          "text": "Face-centred, with first rings (100) and (110).",
+          "why": "(100) and (110) mix odd and even numbers. In a face-centred crystal the atoms at the face centres cancel them."
+        },
+        {
+          "id": "d",
+          "text": "The ratio cannot tell, because the wavelength is not known yet.",
+          "why": "The wavelength and the distance to the plate are the same for both rings and drop out of the ratio."
+        }
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the wavelength of the electrons, in pm, allowing for relativity.",
+      "hint": "p = √(2·m_e·eV·(1 + eV/2m_e c²)). The correction in the bracket is 50/1022.",
+      "commonMistakes": [
+        "left out the relativistic factor, which makes the wavelength 2.4 per cent too long",
+        "put 50 instead of 50 000 volts into eV"
+      ]
+    },
+    "d": {
+      "prompt": "Find the spacing d of the planes that make the first ring, in nm.",
+      "hint": "d = λL/r₁. Turn pm, cm and mm into metres first.",
+      "commonMistakes": [
+        "used the diameter of the ring instead of its radius"
+      ]
+    },
+    "a": {
+      "prompt": "Find the edge a of the cubic cell, in nm.",
+      "hint": "For the (111) planes d = a/√(1² + 1² + 1²).",
+      "commonMistakes": [
+        "took a = d"
+      ]
+    }
+  },
+  "finalAnswerProse": "The rings belong to a face-centred cubic metal with a cell edge of 0.361 nm: the foil is copper.",
+  "walkthrough": "For small angles r = λL/d and d = a/√(h² + k² + l²), so r² is proportional to h² + k² + l². The measured ratio is (9.63/8.34)² = 1.333 = 4/3. Face-centred cubic crystals begin with (111), sum 3, and (200), sum 4, which is exactly this ratio. A body-centred metal such as iron would give 2.\n\nMomentum: p = √(2·m_e·eV·(1 + eV/2m_e c²)) with the factor 1 + 50/1022 = 1.049, so λ = h/p = 5.356 pm. Without the correction it would be 5.485 pm.\n\nSpacing: d = λL/r₁ = 5.356 × 10⁻¹² × 0.325/(8.34 × 10⁻³) = 0.2087 nm.\n\nCell edge: a = √3·d = 0.3615 nm. That is copper. Nickel, 0.3524 nm, is only 2.5 per cent smaller, about the size of the relativistic correction: leave the correction out and the answer comes out at 0.370 nm, which fits none of the four."
+}

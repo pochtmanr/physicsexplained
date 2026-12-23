@@ -1,0 +1,46 @@
+{
+  "statement": "Davisson and Germer sent 54-volt electrons straight down on a nickel crystal whose surface rows of atoms are D = 0.215 nm apart. The strongest first-order beam left at 50° from the incoming beam. Find the wavelength this angle implies, then the wavelength h/p predicts. Use λ = k/√V with k = 1.2264 nm·V^½.",
+  "steps": {
+    "approach": {
+      "prompt": "Which relation turns the measured angle into a wavelength?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "2D sin φ = λ, with D = 0.215 nm and φ = 50°.",
+          "why": "This is Bragg's form with the wrong numbers in it. The factor 2 belongs to a wave that goes down to a deeper plane and back, with the plane spacing and the glancing angle. Here the beam comes straight down on rows a distance D apart."
+        },
+        {
+          "id": "b",
+          "text": "D cos φ = λ, because the detector is 50° from the beam.",
+          "why": "At φ = 0 the paths from two neighbouring rows are equal, so the extra path must vanish there. The cosine is largest there."
+        },
+        {
+          "id": "c",
+          "text": "D sin φ = λ: the extra path between neighbouring rows is one wavelength."
+        },
+        {
+          "id": "d",
+          "text": "D sin φ = λ/2: half a wavelength of extra path gives the peak.",
+          "why": "With half a wavelength of extra path, neighbouring rows cancel. That is a minimum."
+        }
+      ]
+    },
+    "lambda_meas": {
+      "prompt": "Find the wavelength implied by the angle, in nm.",
+      "hint": "λ = D sin φ with n = 1.",
+      "commonMistakes": [
+        "used the glancing angle 65° together with D",
+        "left the calculator in radians"
+      ]
+    },
+    "lambda_pred": {
+      "prompt": "Find the wavelength h/p predicts for 54 V, in nm.",
+      "hint": "λ = k/√V. The formula is h/√(2·m_e·e·V) with the constants multiplied out.",
+      "commonMistakes": [
+        "divided by V instead of √V"
+      ]
+    }
+  },
+  "finalAnswerProse": "The angle gives 0.165 nm and the voltage gives 0.167 nm: a difference of about 1.3 per cent.",
+  "walkthrough": "The beam strikes all surface rows in step. Towards a detector at angle φ, the wave from the farther of two neighbouring rows travels an extra D sin φ. The first strong direction has an extra path of one wavelength: λ = 0.215 nm × sin 50° = 0.165 nm.\n\nThe prediction uses no crystal at all. An electron accelerated through 54 V has momentum p = √(2·m_e·e·V), so λ = h/p = 1.2264/√54 nm = 0.167 nm.\n\nOne number came from an angle and an X-ray spacing, the other from a voltmeter and Planck's constant. Their agreement is the evidence that the electron has the wavelength h/p."
+}

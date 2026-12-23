@@ -2178,6 +2178,73 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   MercuryLevelsScene: lazyScene(() =>
     import("@/components/physics/the-franck-hertz-experiment/mercury-levels-scene").then((m) => ({ default: m.MercuryLevelsScene })),
   ),
+  // Quantum § 05 · de-broglie-matter-waves
+  MatterWavelengthScene: lazyScene(() =>
+    import("@/components/physics/de-broglie-matter-waves/matter-wavelength-scene").then((m) => ({ default: m.MatterWavelengthScene })),
+  ),
+  WavelengthEnergyScene: lazyScene(() =>
+    import("@/components/physics/de-broglie-matter-waves/wavelength-energy-scene").then((m) => ({ default: m.WavelengthEnergyScene })),
+  ),
+  OrbitStandingWaveScene: lazyScene(() =>
+    import("@/components/physics/de-broglie-matter-waves/orbit-standing-wave-scene").then((m) => ({ default: m.OrbitStandingWaveScene })),
+  ),
+  // Quantum § 05 · electron-diffraction
+  DavissonGermerScene: lazyScene(() =>
+    import("@/components/physics/electron-diffraction/davisson-germer-scene").then((m) => ({ default: m.DavissonGermerScene })),
+  ),
+  BraggPlanesScene: lazyScene(() =>
+    import("@/components/physics/electron-diffraction/bragg-planes-scene").then((m) => ({ default: m.BraggPlanesScene })),
+  ),
+  ThomsonRingsScene: lazyScene(() =>
+    import("@/components/physics/electron-diffraction/thomson-rings-scene").then((m) => ({ default: m.ThomsonRingsScene })),
+  ),
+  // Quantum § 05 · wave-packets-and-group-velocity
+  PacketBuilderScene: lazyScene(() =>
+    import("@/components/physics/wave-packets-and-group-velocity/packet-builder-scene").then((m) => ({ default: m.PacketBuilderScene })),
+  ),
+  PhaseGroupScene: lazyScene(() =>
+    import("@/components/physics/wave-packets-and-group-velocity/phase-group-scene").then((m) => ({ default: m.PhaseGroupScene })),
+  ),
+  PacketSpreadingScene: lazyScene(() =>
+    import("@/components/physics/wave-packets-and-group-velocity/packet-spreading-scene").then((m) => ({ default: m.PacketSpreadingScene })),
+  ),
+  // Quantum § 05 · the-double-slit-one-at-a-time
+  ElectronBuildupScene: lazyScene(() =>
+    import("@/components/physics/the-double-slit-one-at-a-time/electron-buildup-scene").then((m) => ({ default: m.ElectronBuildupScene })),
+  ),
+  TwoPathPhasorScene: lazyScene(() =>
+    import("@/components/physics/the-double-slit-one-at-a-time/two-path-phasor-scene").then((m) => ({ default: m.TwoPathPhasorScene })),
+  ),
+  WhichPathScene: lazyScene(() =>
+    import("@/components/physics/the-double-slit-one-at-a-time/which-path-scene").then((m) => ({ default: m.WhichPathScene })),
+  ),
+  // Quantum § 05 · dictionary-duality
+  CrystalLatticeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-duality/crystal-lattice-scene").then((m) => ({ default: m.CrystalLatticeScene })),
+  ),
+  ElectronBiprismScene: lazyScene(() =>
+    import("@/components/physics/dictionary-duality/electron-biprism-scene").then((m) => ({ default: m.ElectronBiprismScene })),
+  ),
+  MatterRecordsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-duality/matter-records-scene").then((m) => ({ default: m.MatterRecordsScene })),
+  ),
+  MicroscopeResolutionScene: lazyScene(() =>
+    import("@/components/physics/dictionary-duality/microscope-resolution-scene").then((m) => ({ default: m.MicroscopeResolutionScene })),
+  ),
+  // Quantum § 05 · dictionary: wave speeds
+  DispersionRelationScene: lazyScene(() =>
+    import("@/components/physics/dictionary-duality/dispersion-relation-scene").then((m) => ({ default: m.DispersionRelationScene })),
+  ),
+  WaterWaveGroupScene: lazyScene(() =>
+    import("@/components/physics/dictionary-duality/water-wave-group-scene").then((m) => ({ default: m.WaterWaveGroupScene })),
+  ),
+  // Quantum § 05 · dictionary: quantum-eraser, fringe-visibility
+  QuantumEraserScene: lazyScene(() =>
+    import("@/components/physics/dictionary-duality/quantum-eraser-scene").then((m) => ({ default: m.QuantumEraserScene })),
+  ),
+  StarVisibilityScene: lazyScene(() =>
+    import("@/components/physics/dictionary-duality/star-visibility-scene").then((m) => ({ default: m.StarVisibilityScene })),
+  ),
   // Quantum § 05 · dictionary: correspondence-principle
   BohrCorrespondenceScene: lazyScene(() =>
     import("@/components/physics/the-bohr-atom/bohr-correspondence-scene").then((m) => ({ default: m.BohrCorrespondenceScene })),

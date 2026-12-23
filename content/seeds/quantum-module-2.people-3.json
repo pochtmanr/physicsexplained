@@ -1,0 +1,182 @@
+{
+  "glossary": [],
+  "physicists": [
+    {
+      "slug": "william-henry-bragg",
+      "name": "William Henry Bragg",
+      "subtitle": "The English physicist who built the first X-ray spectrometer and, with his son Lawrence, worked out how atoms are arranged in crystals.",
+      "born": "1862",
+      "died": "1942",
+      "nationality": "English",
+      "bio": [
+        "William Henry Bragg was born on 2 July 1862 on his father's farm at Westward, near Wigton in Cumberland. His father had been an officer in the merchant navy; his mother, a vicar's daughter, died when he was seven. An uncle, a pharmacist also called William Bragg, took him in at Market Harborough, and after six years his father sent him to King William's College on the Isle of Man. In 1881 he entered Trinity College, Cambridge, on a scholarship and read nothing but mathematics for three years under the coach Edward Routh. In the mathematics examination of 1884 he came third in the whole university.",
+        "At the end of 1885, aged 23, he was appointed professor of mathematics and physics at the University of Adelaide in South Australia. He knew little physics, and studied it on the voyage out. He proved a clear and popular lecturer, opened his classes to schoolteachers without charge and had his apparatus built by the instrument maker Arthur Rogers. In 1889 he married Gwendoline Todd, a daughter of Charles Todd, the colony's postmaster general and government astronomer. Demonstrations followed news from Europe: X-rays in 1896, and wireless telegraphy in 1899, when he and Todd sent Morse signals about 8 kilometres from the city observatory to Henley Beach. In his first eighteen years in Adelaide he published only three minor papers.",
+        "Research began when he was 41. For a presidential address at Dunedin, New Zealand, in January 1904 he reviewed what was known about radiation passing through matter, and found the reasoning weak. An alpha particle, he argued, is thousands of times heavier than an electron and should go straight through atoms until its energy runs out. With a gift of radium and his assistant Richard Kleeman he tested the idea that same year. The alpha particles from radium fell into groups, each with its own definite range in air, one for each radioactive substance in the source. Range became a way to identify radioactive elements. The Royal Society elected him a Fellow in 1907, and in 1909 he moved to the Cavendish chair of physics at Leeds.",
+        "In those years he also defended an unpopular view of X-rays and gamma rays. A wave spreads out, he pointed out, yet an X-ray can hand a large amount of energy to a single electron far from its source. He concluded that the rays were particles, at first picturing each as an electron paired with a positive charge, and argued about it in print with Charles Barkla, who held that they were waves. His model was wrong, but one inference from it was right: X-rays ionise a gas indirectly, through the fast electrons they release. C. T. R. Wilson's cloud chamber photographs of 1911 showed exactly those tracks.",
+        "In the summer of 1912 a letter from the Norwegian physicist Lars Vegard told him that Max von Laue's group in Munich had seen X-rays diffracted by a crystal. That was strong evidence for waves. Bragg first tried to explain the spots with particles, but his son Lawrence, then a research student at Cambridge, showed that they could be read as reflections of waves from planes of atoms. Bragg accepted it and wrote in Nature that the problem was now to find 'one theory which possesses the capacities of both'. The sentence describes well what quantum mechanics later had to do.",
+        "He then turned the idea into an instrument. In January 1913 he detected the reflected rays with an ionisation chamber, and by March he had built the X-ray spectrometer. Turning a crystal in the beam, he found that each metal target gives out X-rays of a few sharp wavelengths. With the wavelength known, the same instrument measured the distances between planes of atoms. By the end of 1913 father and son, together or separately, had worked out common salt, diamond, calcite and iron pyrites, and finding a structure had become a standard procedure. In 1915 they shared the Nobel Prize in Physics 'for their services in the analysis of crystal structure by means of X-rays'. He repeatedly told readers that the law of reflection was his son's.",
+        "The war stopped the work. Bragg, by then at University College London, was put in charge of research on hearing submarines under water, first at Hawkcraig and then at Harwich, and he was knighted in 1920. In 1923 he became head of the Royal Institution in London. By agreement with his son, who took the inorganic crystals, his group studied organic ones, and its members included Kathleen Lonsdale, J. D. Bernal and William Astbury. In his Christmas lectures and other series for general audiences he explained sound, atoms and light, and the lectures became popular books.",
+        "He was President of the Royal Society from 1935 to 1940, years of refugees from Germany, disputes over the social duties of science, and preparation for war. He died in London on 12 March 1942, two days after taking to his bed. The method he and his son created went on to reveal the structures of proteins and of DNA. His Leeds spectrometer had another effect on physics: once X-rays had shown how to read a crystal, crystals were ready to be used in 1927 to show that electrons are waves as well."
+      ],
+      "contributions": [
+        "Showed with Richard Kleeman in 1904 that alpha particles from each radioactive substance have a definite range",
+        "Found that an atom's power to stop alpha particles grows roughly as the square root of its atomic weight",
+        "Argued that X-rays ionise a gas through the fast electrons they release, which cloud chamber photographs confirmed in 1911",
+        "Built the first X-ray spectrometer, in 1913, and found sharp lines in the X-rays given out by metal targets",
+        "Solved the structure of diamond with his son Lawrence in 1913",
+        "Built up the Royal Institution's X-ray group from 1923 and directed its work on organic crystals",
+        "Directed research on detecting submarines by sound during the First World War"
+      ],
+      "majorWorks": [
+        {
+          "title": "On the Absorption of α Rays, and on the Classification of the α Rays from Radium",
+          "year": "1904",
+          "description": "Philosophical Magazine, December. Shows that alpha rays come in groups, each with a definite range. A companion paper with Richard Kleeman gives the ionisation curves."
+        },
+        {
+          "title": "Studies in Radioactivity",
+          "year": "1912",
+          "description": "His account of the work on alpha, beta, gamma and X-rays, published in the year X-ray diffraction was discovered."
+        },
+        {
+          "title": "The Reflection of X-rays by Crystals",
+          "year": "1913",
+          "description": "Proceedings of the Royal Society, with W. L. Bragg, received on 7 April. Describes the X-ray spectrometer and the first X-ray spectra."
+        },
+        {
+          "title": "The Structure of the Diamond",
+          "year": "1913",
+          "description": "Proceedings of the Royal Society, with W. L. Bragg. Shows each carbon atom at the centre of four others."
+        },
+        {
+          "title": "X Rays and Crystal Structure",
+          "year": "1915",
+          "description": "The book with W. L. Bragg that taught the new method, from the instrument to finished structures."
+        },
+        {
+          "title": "The World of Sound",
+          "year": "1920",
+          "description": "Six lectures for young listeners, given at the Royal Institution at Christmas 1919."
+        },
+        {
+          "title": "Concerning the Nature of Things",
+          "year": "1925",
+          "description": "Six Royal Institution lectures on atoms, gases, liquids and crystals."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        }
+      ]
+    },
+    {
+      "slug": "william-lawrence-bragg",
+      "name": "William Lawrence Bragg",
+      "subtitle": "The Australian-born physicist who found, at 22, the law that lets X-rays show where the atoms in a crystal are.",
+      "born": "1890",
+      "died": "1971",
+      "nationality": "Australian-British",
+      "bio": [
+        "William Lawrence Bragg was born on 31 March 1890 in Adelaide, South Australia, where his father, William Henry Bragg, was professor of mathematics and physics. As a small boy he broke his arm in a fall from a tricycle, and his father examined it with X-rays, which had only just been discovered. He entered the University of Adelaide at 15 and took a first-class degree in mathematics in 1908. The family moved to England in 1909. At Trinity College, Cambridge, he changed from mathematics to physics on his father's advice, took a first in 1912, and began research under J. J. Thomson.",
+        "That summer his father told him about the experiment made in Munich for Max von Laue, in which a crystal had split a beam of X-rays into a pattern of spots. Laue had explained the spots with a mixture of a few exact wavelengths. Walking by the river in Cambridge, Bragg saw a simpler picture. A crystal can be divided into sheets of atoms, and each sheet reflects a little of the wave, like a faint mirror. The many reflections add up only when each path is longer than the one before it by a whole number of wavelengths. The crystal picks the wavelengths it can reflect out of a continuous mixture.",
+        "His paper was read to the Cambridge Philosophical Society on 11 November 1912. It did a second thing as well. Laue had assumed that zinc blende, the crystal in the photographs, had atoms only at the corners of small cubes. Bragg showed that the spots fitted if there were also atoms at the centres of the cube faces. The pattern could therefore be read backwards, from the spots to the arrangement of atoms. In 1913 he did this for common salt and its relatives. In salt he found no separate molecules, only sodium and chlorine alternating in every direction.",
+        "His father had meanwhile built the X-ray spectrometer at Leeds, and the two worked with it through 1913. 'It was a wonderful time,' he wrote later, 'like discovering a new goldfield.' It also hurt. The older and better known man spoke for both of them, and although he always gave his son the credit, listeners often did not notice. Bragg said so publicly only in 1965. In 1915, aged 25, he shared the Nobel Prize in Physics with his father. He is still the youngest person to have won the physics prize. His brother Robert had been killed in the war that September.",
+        "His war work was sound ranging: finding enemy guns by the time their sound took to reach a line of microphones. Earlier attempts had failed partly because the sound of heavy guns was too low for the microphones. From 1915 he worked on the problem in France with Lucien Bull and Charles Nordmann. New microphones for low frequencies made the method work, and the American army later adopted the British system. He was awarded the Military Cross and the OBE in 1918.",
+        "In 1919 he followed Ernest Rutherford as professor of physics at Manchester. There he turned the measurement of how strongly X-rays are reflected into an exact method, and used it on crystals with many atoms in the repeating unit. His group worked out the silicates, the minerals that make up most rocks, and showed that they are built from one silicon atom among four oxygens, linked in different ways. With E. J. Williams he explained how the atoms in an alloy become ordered as it cools. In 1938 he followed Rutherford again, as Cavendish Professor at Cambridge.",
+        "At the Cavendish he backed Max Perutz, who wanted to use X-rays on proteins, molecules with thousands of atoms. He set up a unit for this work, paid for by the Medical Research Council. Francis Crick and James Watson worked in the same unit when they found the structure of DNA in 1953, and Perutz and John Kendrew solved the first protein structures. All four received Nobel Prizes in 1962. Bragg also liked models that people could see: with John Nye he used rafts of tiny soap bubbles to show how rows of atoms slip in a metal.",
+        "From 1954 to 1966 he led the Royal Institution in London, as his father had done. He began lectures with experiments for school pupils, and David Phillips's group there solved the enzyme lysozyme. He died on 1 July 1971. His law had by then been used on far more than X-rays. When Davisson and Germer found beams of electrons coming from a nickel crystal in 1927, they read them in the same way: as waves sent back in step by regular rows and sheets of atoms."
+      ],
+      "contributions": [
+        "Found the law of X-ray reflection from planes of atoms, nλ = 2d sin θ, in 1912",
+        "Made the first correct reading of a crystal lattice from X-ray spots, for zinc blende",
+        "Solved the structure of common salt in 1913 and showed that it contains no separate molecules",
+        "Led the development of British sound ranging, which located enemy guns in the First World War",
+        "Worked out, with his Manchester group, how silicate minerals are built",
+        "Explained with E. J. Williams how atoms in alloys become ordered as the temperature falls",
+        "Supported the Cambridge group that first solved protein structures and found the structure of DNA"
+      ],
+      "majorWorks": [
+        {
+          "title": "The Diffraction of Short Electromagnetic Waves by a Crystal",
+          "year": "1912",
+          "description": "Read on 11 November 1912 and printed in the Proceedings of the Cambridge Philosophical Society in 1913. Contains the law of reflection."
+        },
+        {
+          "title": "The Structure of Some Crystals as Indicated by Their Diffraction of X-rays",
+          "year": "1913",
+          "description": "Proceedings of the Royal Society. The structures of common salt, potassium chloride and potassium bromide."
+        },
+        {
+          "title": "X Rays and Crystal Structure",
+          "year": "1915",
+          "description": "The book with his father, W. H. Bragg, that taught the new method."
+        },
+        {
+          "title": "The Arrangement of Atoms in Crystals",
+          "year": "1920",
+          "description": "Philosophical Magazine. Gives each kind of atom a radius, so that a likely structure can be guessed. The starting value was later corrected."
+        },
+        {
+          "title": "Atomic Arrangement in the Silicates",
+          "year": "1929",
+          "description": "Shows the common building unit of the silicate minerals."
+        },
+        {
+          "title": "A Dynamical Model of a Crystal Structure",
+          "year": "1947",
+          "description": "Proceedings of the Royal Society, with J. F. Nye. Rafts of soap bubbles act as a visible model of a metal."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        }
+      ]
+    },
+    {
+      "slug": "claus-jonsson",
+      "name": "Claus Jönsson",
+      "subtitle": "The German physicist who first sent electrons through real slits and photographed the double-slit pattern that textbooks had only imagined.",
+      "born": "1930",
+      "died": "2024",
+      "nationality": "German",
+      "bio": [
+        "Claus Jönsson was born in 1930 in Berlin-Charlottenburg and grew up near Hamburg. In 1953 he came to Tübingen to study physics. He found a room only in Rottenburg, about 12 kilometres away. He stayed with the university for the rest of his working life, and joined the institute of Gottfried Möllenstedt, one of the leading places for electron microscopy.",
+        "The double slit is the standard way to show that light is a wave, and by the 1950s teachers used it to explain that electrons are waves too. Nobody had done it with electrons and real slits. Diffraction by crystals had been known since 1927, and in the mid 1950s Möllenstedt and Heinrich Düker had made electron waves interfere with a biprism, a thin charged wire that bends the two halves of a beam towards each other. That device has no slits. In 1957 J. Faget and C. Fert had also obtained interference from two small holes. For electrons of 50 000 volts the wavelength is about 0.05 ångström, some hundred thousand times shorter than that of visible light, so real slits would have to be extremely small and close together.",
+        "Jönsson took on the problem for his doctorate, begun in 1957. The first difficulty was the slits. They must be holes with nothing in them, because even a thin film scatters electrons. He did not cut them. On a glass plate covered with a very thin layer of silver he used a fine electron beam to print narrow strips of an insulating deposit. Then he grew copper on the silver by electroplating. The copper covered everything except the strips. When the foil, half a thousandth of a millimetre thick, was peeled off the glass, open slits remained where the strips had been. They were 50 micrometres long. The ones he used for the patterns were 0.5 micrometres wide and 2 micrometres apart; the finest he could make were 0.3 micrometres wide and 1 micrometre apart.",
+        "The second difficulty was the beam. To interfere, the waves arriving at both slits must keep in step, so the source has to look very narrow. He used electron lenses to shrink its image to 50 ångström. The pattern 35 centimetres behind the slits was still too fine to see, with bright lines less than a micrometre apart, and more lenses enlarged it before it was photographed. The apparatus had to be shielded from the magnetic field of the mains supply. After many nights awake he saw the stripes one morning, and called a fellow doctoral student, W. Dietrich, as a witness.",
+        "He finished the work in 1959, and it appeared in Zeitschrift für Physik in 1961. It contains the patterns of one, two, three, four and five slits. As the number of slits grows the bright lines become sharper, as wave theory predicts for light. The experiment did not follow single electrons. His photographs record very many of them. Later experiments, in Bologna in the 1970s and at Hitachi in Japan in 1989, showed the pattern building up electron by electron, using biprisms.",
+        "The paper was in German and few people outside the field noticed it. An English translation was printed in the American Journal of Physics in 1974, thirteen years after the original, for use in teaching. Jönsson continued in electron microscopy and became a professor of applied physics at Tübingen, where he worked until he retired in 1995.",
+        "In 2002 the magazine Physics World asked its readers for the most beautiful experiment in physics. The double slit with electrons was named most often. The magazine then found that standard books did not say who had done it, and a search of the literature led to Tübingen. Jönsson, already retired, became known for work he had done as a student. He died in Tübingen on 25 August 2024."
+      ],
+      "contributions": [
+        "Made the first double-slit experiment with electrons, using real slits in a metal foil",
+        "Found a way to grow copper foils with open slits about 0.3 micrometres wide",
+        "Photographed the first electron patterns from three, four and five slits",
+        "Showed that the bright lines sharpen as slits are added, as wave theory predicts",
+        "Combined electron lenses to make a source narrow enough, and to enlarge a pattern too fine to see"
+      ],
+      "majorWorks": [
+        {
+          "title": "Elektroneninterferenzen an mehreren künstlich hergestellten Feinspalten (Electron interference at several artificially made fine slits)",
+          "year": "1961",
+          "description": "Zeitschrift für Physik 161, 454–474. The published form of his doctoral work, with patterns from one to five slits."
+        },
+        {
+          "title": "Electron Diffraction at Multiple Slits",
+          "year": "1974",
+          "description": "American Journal of Physics 42, 4–11. A shortened English translation of the 1961 paper by Dietrich Brandt and Stanley Hirschi."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-double-slit-one-at-a-time"
+        }
+      ]
+    }
+  ]
+}

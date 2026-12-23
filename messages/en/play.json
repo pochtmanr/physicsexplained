@@ -709,5 +709,206 @@
         "b": "Arrow keys step through the lines"
       }
     }
+  },
+  "matter-wave-lab": {
+    "title": "Matter Wave Lab",
+    "subtitle": "Electrons, neutrons, atoms and molecules, one hit at a time",
+    "indexCardDescription": "Send electrons, neutrons, helium atoms or C₆₀ molecules at one slit, two slits or a metal foil. Each leaves a single dot on the screen, and thousands of dots draw the pattern of a wave of length λ = h/p. Record which slit was taken and the fringes fade.",
+    "aiPrompt": "I'm using a matter wave lab simulation. A source sends electrons, neutrons, helium atoms or C₆₀ molecules, one at a time, at one slit, two slits or a foil of tiny metal crystals; each makes one dot on a screen, and a histogram of the dots grows towards the curve that λ = h/p predicts. I can change the speed, the slits, the distance, and how well a record tells which slit was taken. Explain what I'm seeing with the target I have, where the wavelength shows up in the pattern, and why a record of the path removes the fringes.",
+    "targetLabel": "Target",
+    "targets": {
+      "one": "One slit",
+      "two": "Two slits",
+      "foil": "Foil"
+    },
+    "clear": "Clear the screen",
+    "particles": {
+      "electron": "electrons",
+      "neutron": "neutrons",
+      "helium": "helium atoms",
+      "c60": "C₆₀ molecules"
+    },
+    "metals": {
+      "gold": "Gold",
+      "aluminium": "Aluminium"
+    },
+    "controls": {
+      "particle": "Particle",
+      "voltage": "Voltage",
+      "speed": "Speed",
+      "which": "Path record",
+      "whichLong": "How well the record tells which slit was taken, from not at all to certainly",
+      "metal": "Metal",
+      "rate": "Hits",
+      "rateLong": "Hits a second, on average",
+      "curve": "Prediction",
+      "a": "Slit width a",
+      "aLong": "Width of each slit",
+      "d": "Slit spacing d",
+      "dLong": "Distance between the centres of the slits",
+      "distance": "Distance L",
+      "distanceLong": "Distance from the target to the screen"
+    },
+    "targetIntro": {
+      "one": {
+        "title": "One slit spreads the beam",
+        "text": "Every particle that passes the slit makes one dot. Together the dots fill a wide central band with dark gaps beside it, as a wave of length λ = h/p does. Make the slit narrower and the band grows wider."
+      },
+      "two": {
+        "title": "One dot each, fringes together",
+        "text": "Each particle lands in one place, and no one can say where the next will land. After thousands, the dots stand in fringes λL/d apart. The spacing is set by both slits, although the particles come one at a time."
+      },
+      "foil": {
+        "title": "A foil makes rings",
+        "text": "A metal foil is a crowd of tiny crystals turned every way. Each family of atomic planes a distance d apart reflects the wave where 2d sin θ = λ. With crystals in every direction, each family makes a cone, and the screen shows a ring."
+      }
+    },
+    "noFoil": "The foil is for electrons and neutrons only: atoms and molecules do not get through a sheet of metal.",
+    "presetsTitle": "Real experiments",
+    "presets": {
+      "jonsson": {
+        "name": "Jönsson",
+        "meta": "Electrons, 1961",
+        "story": "Claus Jönsson in Tübingen cut slits half a micrometre wide in copper foil and sent 50 kV electrons through them. The pattern was so fine that electron lenses had to enlarge it before it could be photographed.",
+        "source": "C. Jönsson, Z. Phys. 161, 454 (1961); English translation in Am. J. Phys. 42, 4 (1974)."
+      },
+      "tonomura": {
+        "name": "Tonomura",
+        "meta": "Electrons, 1989",
+        "story": "Akira Tonomura's group at Hitachi filmed the pattern growing from single electrons, about 1000 a second. They had no slits: a charged wire, a biprism, split the beam. This bench uses two slits that make the beams cross at the same angle, which gives the same 0.7 µm fringes.",
+        "source": "A. Tonomura et al., Am. J. Phys. 57, 117 (1989)."
+      },
+      "zeilinger": {
+        "name": "Cold neutrons",
+        "meta": "Neutrons, 1988",
+        "story": "Neutrons slowed to about 214 m/s have λ = 1.85 nm. A boron wire in a slit left two openings of about 22 µm, and the detector stood 5 m away. The measured contrast was about 0.6, below the ideal 1 that this bench shows; later papers disagree on how much of the loss came from the beam itself.",
+        "source": "A. Zeilinger et al., Rev. Mod. Phys. 60, 1067 (1988); figures as given by Sanz, Borondo and Bastiaans, arXiv:quant-ph/0310095."
+      },
+      "carnal": {
+        "name": "Helium atoms",
+        "meta": "Atoms, 1991",
+        "story": "Olivier Carnal and Jürgen Mlynek in Konstanz sent whole helium atoms through two slits 1 µm wide and 8 µm apart. At λ = 0.103 nm the fringes, 64 cm away, were about 8 µm apart.",
+        "source": "O. Carnal and J. Mlynek, Phys. Rev. Lett. 66, 2689 (1991); figures as reported in Physics Today, July 1991, p. 17."
+      },
+      "vienna": {
+        "name": "C₆₀ in Vienna",
+        "meta": "Molecules, 1999",
+        "story": "A football of 60 carbon atoms, about 350 times wider than its own wavelength, still interferes. The Vienna group used a grating of many slits, 100 nm from one to the next, not two. This bench uses two of them: the maxima fall in the same places, 34 µm apart, but are broader. The mixed speeds of the real beam blurred the outer ones.",
+        "source": "M. Arndt et al., Nature 401, 680 (1999); figures from O. Nairz, M. Arndt and A. Zeilinger, Am. J. Phys. 71, 319 (2003)."
+      },
+      "thomson": {
+        "name": "G. P. Thomson",
+        "meta": "Gold foil, 1928",
+        "story": "George Paget Thomson sent electrons through gold leaf, etched thinner still, onto a plate 32.5 cm away. From 24.6 to 61.2 kV the rings shrank as the wavelength did: the diameter of the inner ones times the square root of the voltage stayed the same within about 3 per cent.",
+        "source": "G. P. Thomson, Proc. R. Soc. A 117, 600 (1928)."
+      }
+    },
+    "readings": "Readings",
+    "status": {
+      "running": "Particles are arriving, one at a time.",
+      "paused": "Paused.",
+      "full": "The screen is full. Clear it to start again."
+    },
+    "read": {
+      "hits": "Hits",
+      "momentum": "Momentum p",
+      "speed": "Speed v",
+      "energy": "Kinetic energy",
+      "fringe": "Fringes λL/d",
+      "contrast": "Contrast V",
+      "measured": "V from the hits",
+      "tooFew": "more hits needed",
+      "guess": "Path guessed right",
+      "darkBand": "First dark band λL/a",
+      "ring": "Ring {hkl} radius",
+      "planes": "Planes {hkl} spacing",
+      "gap": "Mean gap",
+      "gapHint": "Mean gap: how far apart, along the beam, two particles that hit one after the other are on average. When it is far longer than the bench, there is rarely more than one inside.",
+      "contrastHint": "V is the contrast of the fringes: 1 when the dark ones are empty, 0 when there are none. If the record tells the path to degree D, at best V = √(1 − D²). The second value is worked out from the hits alone."
+    },
+    "geometryTitle": "The bench",
+    "geometryHint": "Each particle has its own ranges, chosen around experiments that were really done.",
+    "ruler": {
+      "title": "How long is λ?",
+      "hydrogen": "hydrogen atom",
+      "c60": "C₆₀ molecule",
+      "green": "green light, λ",
+      "slit": "slit width",
+      "hint": "The ruler is logarithmic: equal steps are equal factors. The slits are far wider than the wave, so it spreads by a tiny angle only, and the screen has to be far away.",
+      "hintFoil": "The ruler is logarithmic: equal steps are equal factors. Atoms in a metal stand a few tenths of a nanometre apart, close enough to spread even this short wave by an angle you can see."
+    },
+    "seeTitle": "What you see",
+    "see": {
+      "wave": {
+        "term": "Moving lines.",
+        "text": "Crests of the matter wave, drawn far too long. Between target and screen only the wave is shown, because nothing there says where the particle is."
+      },
+      "hits": {
+        "term": "Flashes and dots.",
+        "text": "One for each particle that arrives, always whole and in one place."
+      },
+      "bars": {
+        "term": "Bars.",
+        "text": "How many hits fell in each part of the screen."
+      },
+      "curve": {
+        "term": "Curve and ticks.",
+        "text": "What λ = h/p predicts for this many hits. Switch the prediction off and guess it from the dots."
+      },
+      "record": {
+        "term": "Disc by a slit.",
+        "text": "The record of the path. The stronger it is, the more the two paths differ, and the weaker the fringes."
+      },
+      "rings": {
+        "term": "Three-digit names.",
+        "text": "The family of atomic planes behind each ring; 111 has the widest spacing and the smallest ring. The disc in the middle of the screen stops the beam that goes straight through."
+      }
+    },
+    "readMore": "Read more",
+    "topics": {
+      "deBroglie": "De Broglie matter waves",
+      "electronDiffraction": "Electron diffraction",
+      "doubleSlit": "The double slit, one at a time",
+      "wavePackets": "Wave packets and group velocity",
+      "lightSlits": "The double slit with light"
+    },
+    "modelTitle": "About the model",
+    "modelNote": {
+      "slits": "The curve is the far-field pattern of ideal slits lit by a wave of one exact wavelength. Real beams have a spread of speeds, slits pull on atoms and molecules, and both lower the contrast. The slits and the wave in the side view are not to scale.",
+      "foil": "Ring radii come from Bragg's law and the X-ray size of the metal's unit cube. Ring strengths are an estimate from the number of equivalent planes and a simple screened atom; the width of a ring, set by the beam in a real camera, is chosen for the drawing. Only the five smallest rings are drawn, without the haze of electrons scattered at random.",
+      "hits": "Each hit is drawn at random from the predicted curve, so the hits show what a real screen looks like but do not test the theory. Move a control and the same number of hits is shown for the new setting.",
+      "constants": "Constants: CODATA 2018. Momentum is relativistic throughout. The path record follows Englert, Phys. Rev. Lett. 77, 2154 (1996)."
+    },
+    "canvas": {
+      "source": "source",
+      "screenSide": "screen",
+      "notToScale": "from the side, not to scale",
+      "record": "path record",
+      "screenFace": "the screen, face on",
+      "hitsAxis": "hits",
+      "positionAxis": "position on the screen",
+      "radiusAxis": "distance from the centre",
+      "fringe": "fringe spacing",
+      "darkBand": "first dark band"
+    },
+    "canvasLabel": {
+      "one": "A beam of {particle} with wavelength {lambda} passes one slit. Single hits build up a wide central band on the screen; a histogram below compares them with the predicted curve.",
+      "two": "A beam of {particle} with wavelength {lambda} passes two slits, with a path record of {record} per cent. Single hits build up a pattern on the screen; a histogram below compares them with the predicted curve.",
+      "foil": "A beam of {particle} with wavelength {lambda} passes a foil. Metal: {metal}. Single hits build up rings on the screen; a histogram of their distance from the centre compares them with the predicted curve."
+    },
+    "hint": {
+      "one": {
+        "a": "Make the slit narrower and watch the band widen",
+        "b": "Slow the hits down to see them one by one"
+      },
+      "two": {
+        "a": "Turn up the path record and the fringes fade",
+        "b": "Slow the hits down to see them one by one"
+      },
+      "foil": {
+        "a": "Raise the voltage or speed and the rings shrink",
+        "b": "Switch the prediction off and find the rings yourself"
+      }
+    }
   }
 }

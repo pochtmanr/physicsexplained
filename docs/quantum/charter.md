@@ -27,8 +27,8 @@ that cannot be traced to a source, animations that look right and are wrong.
 
 | Quantity | Write | Notes |
 |---|---|---|
-| Reduced Planck constant | ℏ = h/2π | Use ℏ from Module 3 on; Module 1 uses h, as the historical papers did, and introduces ℏ with Bohr's L = nℏ. |
-| Frequency | ν (Greek nu) in Module 1, ω = 2πν from Module 3 | Never mix ν and f in one topic. |
+| Reduced Planck constant | ℏ = h/2π | Use ℏ from Module 3 on; Module 1 uses h, as the historical papers did, and introduces ℏ with Bohr's L = nℏ. Module 2 keeps h and λ = h/p in FIG.06–08 (ℏ only for L = nℏ) and moves to k = 2π/λ, ω and p = ℏk in FIG.09, where the change is explained. |
+| Frequency | ν (Greek nu) in Modules 1–2 up to FIG.08, ω = 2πν from FIG.09 | Never mix ν and f in one topic. |
 | Photon energy | E = hν = hc/λ | hc = 1239.84 eV·nm is the working value in problems. |
 | Energy unit | eV for atomic energies, J in derivations | Always state which. 1 eV = 1.602176634 × 10⁻¹⁹ J (exact). |
 | Wavelength | nm for light, pm for X-rays/Compton | Å only in historical quotes, with conversion. |
@@ -62,6 +62,19 @@ Primary papers each Module-1 topic cites in its guide or term article:
 - E. Rutherford, *Phil. Mag.* 21, 669 (1911).
 - N. Bohr, *Phil. Mag.* 26, 1, 476, 857 (1913).
 - J. Franck & G. Hertz, *Verh. Dtsch. Phys. Ges.* 16, 457 (1914).
+
+Primary papers for Module 2:
+
+- L. de Broglie, *Recherches sur la théorie des quanta* (thesis, Paris 1924); *Ann. Phys. (Paris)* 3, 22 (1925).
+- C. Davisson & L. H. Germer, *Phys. Rev.* 30, 705 (1927); *Nature* 119, 558 (1927).
+- G. P. Thomson & A. Reid, *Nature* 119, 890 (1927); G. P. Thomson, *Proc. R. Soc. A* 117, 600 (1928).
+- W. L. Bragg, *Proc. Camb. Phil. Soc.* 17, 43 (1913).
+- G. Möllenstedt & H. Düker, *Naturwissenschaften* 42, 41 (1955), the biprism; C. Jönsson, *Z. Phys.* 161, 454 (1961), real slits cut in copper foil.
+- P. G. Merli, G. F. Missiroli & G. Pozzi, *Am. J. Phys.* 44, 306 (1976); A. Tonomura et al., *Am. J. Phys.* 57, 117 (1989), single electrons.
+- M. Arndt et al., *Nature* 401, 680 (1999), C₆₀; Y. Y. Fein et al., *Nat. Phys.* 15, 1242 (2019), molecules above 25 000 u.
+- B.-G. Englert, *Phys. Rev. Lett.* 77, 2154 (1996), D² + V² ≤ 1.
+
+Module 2 wording: a path record removes the fringes because the two paths leave different records, not because "the detector kicks the electron" and never because of an observer's mind. Give a phase velocity with its convention: v/2 (kinetic energy only) or c²/v (rest energy counted). Δx·Δk ≥ ½ is stated as a fact about waves; the uncertainty principle is Module 5.
 
 Textbooks for the modern treatment: Griffiths & Schroeter, *Introduction to
 Quantum Mechanics* (3rd ed.); Sakurai & Napolitano, *Modern Quantum

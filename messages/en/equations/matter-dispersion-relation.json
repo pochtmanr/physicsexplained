@@ -1,0 +1,7 @@
+{
+  "name": "Dispersion Relation of a Free Particle",
+  "whatItSolves": "Gives the angular frequency ω of a slow free particle's matter wave from its wavenumber k. It is the kinetic energy E = p²/2m rewritten with E = ħω and p = ħk.",
+  "whenToUse": "Electrons, neutrons, atoms and molecules moving much slower than light with no force on them. Its slope gives the packet's speed, its curvature ħ/m sets how fast a packet spreads.",
+  "whenNotTo": "Fast particles, where the energy is √((pc)² + (mc²)²), and light, where ω = ck. A particle in a constant potential V has an extra V/ħ.",
+  "commonMistakes": "Using ω = ck for a matter wave. Expecting ω to be measurable by itself: counting the rest energy adds the constant mc²/ħ to every ω and changes no measured speed. Confusing k with 1/λ: k is 2π/λ."
+}

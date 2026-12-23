@@ -1,0 +1,7 @@
+{
+  "name": "Whole Waves Around an Orbit",
+  "whatItSolves": "States that a wave running round a circle matches itself only if a whole number of wavelengths fits: nλ = 2πr. With λ = h/mv it gives Bohr's rule for angular momentum, L = nh/2π.",
+  "whenToUse": "Bohr's circular orbits, and any wave confined to a ring. It is the quickest way from matter waves to the energy levels of hydrogen.",
+  "whenNotTo": "As a description of the real atom. The electron has no orbit, and hydrogen's ground state has angular momentum 0, not h/2π. The full answer needs a wave in three dimensions.",
+  "commonMistakes": "Using 2r or πr for the length of the orbit. Allowing n = 0 or half waves, which are right for a string with fixed ends, not for a closed ring. Taking λ to be the same for every orbit: it grows with n."
+}

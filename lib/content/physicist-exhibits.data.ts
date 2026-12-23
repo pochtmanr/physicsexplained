@@ -3386,4 +3386,1057 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
     ],
     terms: ["schwarzschild-metric", "schwarzschild-radius", "event-horizon", "einstein-field-equations", "geodesic-equation", "perihelion-precession", "singularity", "telescope"],
   },
+  "louis-de-broglie": {
+    figures: [
+      figure("louis-de-broglie/soldiers-1914.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "De Broglie among the conscripts, 1914", he: "דה ברויי בין המגויסים, 1914" },
+        caption: {
+          en: "A French army unit photographed in 1914. The Wellcome Collection identifies Louis de Broglie in the front row, third from the end nearest the doorway. He had been called up in 1913 and stayed in uniform until 1919, most of that time at the wireless station on the Eiffel Tower.",
+          he: "יחידה של הצבא הצרפתי שצולמה ב־1914. לפי אוסף ולקום, לואי דה ברויי נמצא בשורה הקדמית, השלישי מהקצה הקרוב לפתח. הוא גויס ב־1913 ונשאר במדים עד 1919, רוב הזמן בתחנת האלחוט שעל מגדל אייפל.",
+        },
+        alt: {
+          en: "Several rows of soldiers in dark double-breasted greatcoats and peaked caps, seated and standing in front of a stone building with columns.",
+          he: "כמה שורות של חיילים במעילים כהים עם שתי שורות כפתורים ובכובעי מצחייה, יושבים ועומדים לפני בניין אבן עם עמודים.",
+        },
+      }),
+      figure("louis-de-broglie/ondes-et-mouvements-1926.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Waves and motions, 1926", he: "גלים ותנועות, 1926" },
+        caption: {
+          en: "Title page of Ondes et mouvements, his first book on matter waves. It was published by Gauthier-Villars in Paris in 1926, the year Schrödinger's wave equation appeared, as the first volume of a series on mathematical physics. This copy belonged to the physics institute in Florence.",
+          he: "עמוד השער של Ondes et mouvements, ספרו הראשון על גלי חומר. הספר יצא בהוצאת גוטייה־וילאר בפריז ב־1926, השנה שבה הופיעה משוואת הגלים של שרדינגר, ככרך הראשון בסדרה על פיזיקה מתמטית. העותק הזה היה שייך למכון לפיזיקה בפירנצה.",
+        },
+        alt: {
+          en: "A French title page reading Ondes et mouvements, par L. de Broglie, Docteur ès Sciences, Paris, Gauthier-Villars, 1926, with library stamps in Italian.",
+          he: "עמוד שער בצרפתית ובו הכתוב Ondes et mouvements, par L. de Broglie, Docteur ès Sciences, Paris, Gauthier-Villars, 1926, עם חותמות ספרייה באיטלקית.",
+        },
+        term: "matter-wave",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\lambda = \\frac{h}{p}",
+        text: {
+          en: "The de Broglie relation. A particle of momentum p has a wavelength λ, and Planck's constant h sets the scale. Because h is so small, only light and slow particles have wavelengths long enough to notice. In his Nobel lecture he called it 'a fundamental relation of the theory'.",
+          he: "הקשר של דה ברויי. לחלקיק שהתנע שלו p יש אורך גל λ, וקבוע פלאנק h קובע את קנה המידה. h קטן כל כך, שרק לאור ולחלקיקים איטיים יש אורך גל ארוך מספיק כדי להבחין בו. בהרצאת הנובל שלו קרא לו ״קשר יסודי של התאוריה״.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      },
+      {
+        tex: "h\\nu_0 = m_0 c^{2}",
+        text: {
+          en: "Where the first note of 1923 begins. Relativity gives a particle at rest the energy m₀c², and the quantum rule turns any energy into a frequency. So de Broglie gave each particle an internal rhythm of frequency ν₀, and looked for a wave that stays in step with it when the particle moves.",
+          he: "מכאן יוצאת הרשימה הראשונה מ־1923. תורת היחסות נותנת לחלקיק במנוחה את האנרגיה m₀c², והכלל הקוונטי הופך כל אנרגיה לתדירות. לכן ייחס דה ברויי לכל חלקיק קצב פנימי בתדירות ν₀, וחיפש גל שנשאר מתואם עם הקצב הזה כשהחלקיק נע.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      },
+      {
+        tex: "2\\pi r = n\\lambda, \\qquad n = 1, 2, 3, \\ldots",
+        text: {
+          en: "The orbit condition. The circumference of an allowed orbit holds a whole number of wavelengths, so the wave closes on itself. With λ = h/p this becomes Bohr's rule for angular momentum. Modern quantum mechanics keeps the resonance and drops the orbit: the electron's wave fills the space round the nucleus.",
+          he: "התנאי למסלול. בהיקף של מסלול מותר נכנס מספר שלם של אורכי גל, וכך הגל נסגר על עצמו. עם λ = h/p זה הופך לכלל של בור לתנע הזוויתי. מכניקת הקוונטים המודרנית שמרה את התהודה וויתרה על המסלול: הגל של האלקטרון ממלא את המרחב סביב הגרעין.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      },
+      {
+        tex: "v_{\\text{phase}}\\, v_{\\text{group}} = c^{2}, \\qquad v_{\\text{group}} = v",
+        text: {
+          en: "The crests of de Broglie's wave move at c²/v, faster than light, when the rest energy is counted. He pointed out that such a wave cannot carry energy. A group of waves of nearly equal frequency moves at v, the speed of the particle itself.",
+          he: "הפסגות בגל של דה ברויי נעות במהירות c²/v, מהר יותר מהאור, כשסופרים גם את אנרגיית המנוחה. הוא הדגיש שגל כזה אינו יכול לשאת אנרגיה. קבוצה של גלים בתדירויות כמעט שוות נעה במהירות v, המהירות של החלקיק עצמו.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "wave-packets-and-group-velocity" },
+      },
+      {
+        tex: "\\lambda = \\frac{h}{\\sqrt{2 m_0 e P}} \\approx \\frac{12.24}{\\sqrt{P}} \\times 10^{-8}\\ \\text{cm}",
+        text: {
+          en: "The working formula from his Nobel lecture, for an electron accelerated through P volts. At 100 volts it gives 1.22 × 10⁻⁸ cm, about the spacing of atoms in a crystal. That is why crystals were the place to look for electron diffraction. It holds for electrons much slower than light.",
+          he: "הנוסחה המעשית מהרצאת הנובל שלו, לאלקטרון שהואץ במתח של P וולט. ב־100 וולט היא נותנת ‎1.22 × 10⁻⁸ cm‎, בערך המרחק בין אטומים בגביש. לכן היה נכון לחפש עקיפת אלקטרונים דווקא בגבישים. הנוסחה נכונה לאלקטרונים איטיים בהרבה מהאור.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+      },
+    ],
+    table: {
+      title: { en: "Wavelengths from h/p", he: "אורכי גל מתוך h/p" },
+      intro: {
+        en: "Modern values, computed from λ = h/p with relativistic momentum. An atom is about 100 pm across (1 pm = 10⁻¹² m).",
+        he: "ערכים מודרניים, שחושבו מתוך λ = h/p עם תנע יחסותי. רוחבו של אטום הוא כ־‎100 pm‎ (‎1 pm = 10⁻¹² m‎).",
+      },
+      header: [
+        { en: "Particle", he: "חלקיק" },
+        { en: "Energy or speed", he: "אנרגיה או מהירות" },
+        { en: "Wavelength", he: "אורך גל" },
+      ],
+      rows: [
+        [{ en: "Electron in the first Bohr orbit", he: "אלקטרון במסלול בור הראשון" }, "13.6 eV", "332 pm"],
+        [{ en: "Electron in Davisson and Germer's best-known beam", he: "אלקטרון באלומה הידועה ביותר של דייוויסון וגרמר" }, "54 eV", "167 pm"],
+        [{ en: "Electron after 100 volts", he: "אלקטרון אחרי 100 וולט" }, "100 eV", "123 pm"],
+        [{ en: "Electron in a transmission electron microscope", he: "אלקטרון במיקרוסקופ אלקטרונים חודר" }, "200 keV", "2.51 pm"],
+        [{ en: "Neutron at room temperature", he: "נייטרון בטמפרטורת החדר" }, "0.0253 eV", "180 pm"],
+        [{ en: "C₆₀ molecule in a beam", he: "מולקולת C₆₀ באלומה" }, "220 m/s", "2.52 pm"],
+        [{ en: "Ball of 0.145 kg", he: "כדור של ‎0.145 kg‎" }, "40 m/s", "1.1 × 10⁻³⁴ m"],
+      ],
+    },
+    links: [
+      {
+        url: "https://theses.hal.science/tel-00006807",
+        label: { en: "Recherches sur la théorie des quanta, the thesis of 1924", he: "Recherches sur la théorie des quanta, עבודת הדוקטורט מ־1924" },
+        publisher: "TEL, HAL theses",
+      },
+      {
+        url: "https://fondationlouisdebroglie.org/LDB-oeuvres/De_Broglie_Kracklauer.pdf",
+        label: { en: "On the Theory of Quanta, the thesis in English, translated by A. F. Kracklauer", he: "On the Theory of Quanta, עבודת הדוקטורט באנגלית, בתרגום א׳ פ׳ קרקלאואר" },
+        publisher: "Fondation Louis de Broglie",
+      },
+      {
+        url: "https://fondationlouisdebroglie.org/LDB-oeuvres/LDB-oeuvres-a/TAP1923_10Sept.pdf",
+        label: { en: "Ondes et quanta, the note of 10 September 1923", he: "Ondes et quanta, הרשימה מ־10 בספטמבר 1923" },
+        publisher: "Fondation Louis de Broglie",
+      },
+      {
+        url: "https://fondationlouisdebroglie.org/LDB-oeuvres/LDB-oeuvres-a/TAP1923_24Sept.pdf",
+        label: { en: "The note of 24 September 1923, with the prediction of electron diffraction", he: "הרשימה מ־24 בספטמבר 1923, ובה התחזית של עקיפת אלקטרונים" },
+        publisher: "Fondation Louis de Broglie",
+      },
+      {
+        url: "https://www.nobelprize.org/uploads/2016/04/broglie-lecture.pdf",
+        label: { en: "The wave nature of the electron, Nobel lecture, 1929", he: "הטבע הגלי של האלקטרון, הרצאת הנובל, 1929" },
+        publisher: "Nobel Foundation",
+      },
+      {
+        url: "https://www.academie-francaise.fr/les-immortels/louis-de-broglie",
+        label: { en: "Louis de Broglie at the Académie française", he: "לואי דה ברויי באקדמיה הצרפתית" },
+        publisher: "Académie française",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Broglie/",
+        label: { en: "Louis de Broglie, a biography", he: "לואי דה ברויי, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["de-broglie-wavelength", "matter-wave", "wave-particle-duality", "electron-diffraction", "dispersion-relation", "wave-packet-spreading", "electron-microscope", "matter-wave-interferometry"],
+  },
+  "paul-langevin": {
+    figures: [
+      figure("paul-langevin/magnetisation-curve-1905.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Langevin's magnetisation curve, 1905", he: "עקומת המגנוט של לנז׳וון, 1905" },
+        caption: {
+          en: "Page 118 of 'Magnétisme et théorie des électrons'. The curve shows how far the molecular magnets of a gas are lined up, from 0 to 1, as the quantity a (field divided by temperature) grows. The dashed line is the simple proportion that holds for weak fields.",
+          he: "עמוד 118 של ״Magnétisme et théorie des électrons״. העקומה מראה עד כמה המגנטים המולקולריים של גז מסודרים בכיוון אחד, מ־0 עד 1, ככל שהגודל a (השדה חלקי הטמפרטורה) עולה. הקו המקווקו הוא היחס הישר הפשוט שנכון בשדות חלשים.",
+        },
+        alt: {
+          en: "A printed French page with a formula in hyperbolic functions and, below it, a graph on a grid: a curve that rises steeply from zero, bends, and levels off near 0.9.",
+          he: "עמוד מודפס בצרפתית עם נוסחה בפונקציות היפרבוליות, ומתחתיה גרף על רשת: עקומה שעולה בתלילות מאפס, מתעקמת ומתיישרת קרוב ל־0.9.",
+        },
+        term: "paramagnetism",
+      }),
+      figure("paul-langevin/traveller-1911.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The traveller who comes home in the future", he: "הנוסע ששב הביתה אל העתיד" },
+        caption: {
+          en: "Page 50 of the journal Scientia, volume 10, 1911. It belongs to Langevin's 'L'évolution de l'espace et du temps'. The third paragraph sends a traveller out in a projectile and brings him back two years older to an Earth 200 years older, if his speed is only one part in 20,000 below that of light.",
+          he: "עמוד 50 בכתב העת Scientia, כרך 10, 1911, מתוך ״L'évolution de l'espace et du temps״ של לנז׳וון. הפסקה השלישית שולחת נוסע בתוך קליע ומחזירה אותו מבוגר בשנתיים אל כדור ארץ שהזדקן ב־200 שנה, אם מהירותו נמוכה ממהירות האור רק בחלק אחד מ־20,000.",
+        },
+        alt: {
+          en: "A printed page in French numbered 50 and headed Scientia, with five paragraphs of text and no pictures.",
+          he: "עמוד מודפס בצרפתית שמספרו 50 ובראשו הכותרת Scientia, עם חמש פסקאות של טקסט ובלי תמונות.",
+        },
+        term: "time-dilation",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\frac{I}{I_0} = \\coth a - \\frac{1}{a}, \\qquad a = \\frac{\\mu B}{k_B T}",
+        text: {
+          en: "The Langevin function, here with a in modern symbols. It gives the magnetisation I of a gas as a share of the most it could have, I₀. The number a compares the energy that lines a molecule of magnetic moment μ up with the field B to the energy of heat, k_BT. For large a every molecule points along the field and the curve levels off.",
+          he: "פונקציית לנז׳וון, כאן כש־a כתוב בסימנים מודרניים. היא נותנת את המגנוט I של גז כחלק מהמגנוט הגדול ביותר האפשרי, I₀. המספר a משווה בין האנרגיה שמסדרת מולקולה בעלת מומנט מגנטי μ בכיוון השדה B לבין אנרגיית החום, k_BT. כש־a גדול כל המולקולות פונות בכיוון השדה, והעקומה מתיישרת.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "dia-and-paramagnetism" },
+      },
+      {
+        tex: "\\chi = \\frac{\\mu_0 N \\mu^{2}}{3 k_B T}",
+        text: {
+          en: "Curie's law, which follows when a is small. The susceptibility χ, the ease with which a gas of N molecules per unit volume is magnetised, falls as 1/T. From Curie's measurement on oxygen Langevin found that a single circling electron per molecule would be enough to explain the effect.",
+          he: "חוק קירי, שמתקבל כש־a קטן. הסוספטיביליות χ, כלומר הקלות שבה מתמגנט גז עם N מולקולות ליחידת נפח, יורדת כמו ‎1/T‎. מהמדידה של קירי בחמצן מצא לנז׳וון שדי באלקטרון אחד שחג בכל מולקולה כדי להסביר את התופעה.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "dia-and-paramagnetism" },
+      },
+      {
+        tex: "m\\,\\frac{d^{2}x}{dt^{2}} = -6\\pi\\mu a\\,\\frac{dx}{dt} + X",
+        text: {
+          en: "The Langevin equation of 1908, in his own symbols. A small sphere of radius a in a liquid of viscosity μ is slowed by drag and pushed by a force X that is as often positive as negative. All that he needed to know about X is that it keeps the particle's thermal motion going.",
+          he: "משוואת לנז׳וון מ־1908, בסימנים שלו. כדור קטן ברדיוס a, בנוזל שצמיגותו μ, מואט בגלל הגרר ונדחף בכוח X, שהוא חיובי באותה תכיפות שבה הוא שלילי. כל מה שהיה צריך לדעת על X הוא שהכוח הזה מקיים את התנועה התרמית של החלקיק.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+      {
+        tex: "\\overline{\\Delta x^{2}} = \\frac{RT}{N}\\,\\frac{1}{3\\pi\\mu a}\\,\\tau",
+        text: {
+          en: "What the equation gives for the mean square displacement after a time τ, with R the gas constant and N Avogadro's number. It is Einstein's formula, reached in about a page. Smoluchowski had found the same expression with an extra factor of 64/27, and Langevin showed that his method, correctly applied, also gives Einstein's result.",
+          he: "מה שהמשוואה נותנת לממוצע ריבוע ההעתק אחרי זמן τ, כאשר R הוא קבוע הגזים ו־N מספר אבוגדרו. זו הנוסחה של איינשטיין, שהושגה בעמוד אחד בערך. סמולוכובסקי מצא את אותו ביטוי עם גורם נוסף של ‎64/27‎, ולנז׳וון הראה שגם השיטה של סמולוכובסקי, כשמיישמים אותה נכון, נותנת את התוצאה של איינשטיין.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+      {
+        tex: "\\Delta\\tau = \\Delta t\\,\\sqrt{1 - \\frac{v^{2}}{c^{2}}}",
+        text: {
+          en: "The rule behind the traveller of 1911, in modern notation. At a speed one part in 20,000 below c the square root is 1/100, so two years pass in the projectile while 200 pass on Earth. The two cases are not alike, because the traveller has to change velocity to come back.",
+          he: "הכלל שמאחורי הנוסע מ־1911, בסימון מודרני. במהירות שנמוכה מ־c בחלק אחד מ־20,000 השורש שווה ל־‎1/100‎, ולכן עוברות שנתיים בקליע בזמן שעל כדור הארץ עוברות 200. שני המצבים אינם זהים, כי הנוסע חייב לשנות את מהירותו כדי לחזור.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "the-twin-paradox" },
+      },
+    ],
+    table: {
+      title: { en: "Langevin's numbers", he: "המספרים של לנז׳וון" },
+      intro: {
+        en: "Values he used or found, as given in his papers and in a history of his ultrasound work.",
+        he: "ערכים שהשתמש בהם או מצא, כפי שהם מופיעים במאמריו ובמחקר היסטורי על עבודתו באולטרסאונד.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Value", he: "ערך" },
+        { en: "Where", he: "היכן" },
+      ],
+      rows: [
+        [{ en: "Speed of the one electron that would make an oxygen molecule magnetic", he: "מהירות האלקטרון היחיד שדי בו כדי להפוך מולקולת חמצן למגנטית" }, "2 × 10⁸ cm/s", { en: "Magnetism paper, 1905", he: "המאמר על מגנטיות, 1905" }],
+        [{ en: "Radius taken for that electron's orbit", he: "הרדיוס שהניח למסלול של אותו אלקטרון" }, "1.5 × 10⁻⁸ cm", { en: "Magnetism paper, 1905", he: "המאמר על מגנטיות, 1905" }],
+        [{ en: "Time in which a Brownian particle forgets its velocity", he: "הזמן שבו חלקיק בראוני ״שוכח״ את מהירותו" }, { en: "about 10⁻⁸ s", he: "כ־‎10⁻⁸ s‎" }, { en: "Brownian motion note, 1908", he: "הרשימה על התנועה הבראונית, 1908" }],
+        [{ en: "Time that passes for the traveller and for the Earth", he: "הזמן שעובר על הנוסע ועל כדור הארץ" }, { en: "2 years and 200 years", he: "שנתיים ו־200 שנה" }, { en: "Scientia, 1911", he: "Scientia, ‏1911" }],
+        [{ en: "Power needed to launch one tonne at that speed within a year", he: "ההספק הדרוש כדי להביא טון אחד למהירות הזאת בתוך שנה" }, { en: "400 billion horsepower", he: "400 מיליארד כוחות סוס" }, { en: "Scientia, 1911", he: "Scientia, ‏1911" }],
+        [{ en: "Frequency of the quartz and steel sandwich", he: "התדירות של כריך הקוורץ והפלדה" }, "40 kHz", { en: "Submarine work, 1917–1918", he: "העבודה על צוללות, 1917–1918" }],
+        [{ en: "Quartz layer, between two steel plates of 3 cm", he: "שכבת הקוורץ, בין שני לוחות פלדה של ‎3 cm‎" }, "4 mm", { en: "Submarine work, 1917–1918", he: "העבודה על צוללות, 1917–1918" }],
+        [{ en: "Diameter of the sandwich", he: "קוטר הכריך" }, "10 cm", { en: "Submarine work, 1917–1918", he: "העבודה על צוללות, 1917–1918" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://fr.wikisource.org/wiki/Magn%C3%A9tisme_et_th%C3%A9orie_des_%C3%A9lectrons",
+        label: { en: "Magnétisme et théorie des électrons (1905), the full text with page scans", he: "Magnétisme et théorie des électrons ‏(1905), הטקסט המלא עם סריקות העמודים" },
+        publisher: "Wikisource",
+      },
+      {
+        url: "https://fr.wikisource.org/wiki/Sur_la_th%C3%A9orie_du_mouvement_brownien",
+        label: { en: "Sur la théorie du mouvement brownien (1908), the full text with page scans", he: "Sur la théorie du mouvement brownien ‏(1908), הטקסט המלא עם סריקות העמודים" },
+        publisher: "Wikisource",
+      },
+      {
+        url: "https://fr.wikisource.org/wiki/L%E2%80%99%C3%89volution_de_l%E2%80%99espace_et_du_temps",
+        label: { en: "L'évolution de l'espace et du temps (1911), the full text with page scans", he: "L'évolution de l'espace et du temps ‏(1911), הטקסט המלא עם סריקות העמודים" },
+        publisher: "Wikisource",
+      },
+      {
+        url: "https://aip.brightspotcdn.com/PTO.v75.i11.42_1.online.pdf",
+        label: { en: "Paul Langevin, U-boats, and ultrasonics, by Francis Duck (2022)", he: "פול לנז׳וון, צוללות ואולטרסאונד, מאת פרנסיס דאק (2022)" },
+        publisher: "Physics Today",
+      },
+      {
+        url: "https://blog.espci.fr/jbok/files/2010/05/Acr55.tmp1.pdf",
+        label: { en: "Paul Langevin: from Montmartre to the Panthéon, by Julien Bok and Catherine Kounelis (2007)", he: "פול לנז׳וון: ממונמארטר אל הפנתאון, מאת ז׳וליאן בוק וקתרין קונליס (2007)" },
+        publisher: "Europhysics News",
+      },
+      {
+        url: "https://www.college-de-france.fr/en/chair/paul-langevin-general-and-experimental-physics-statutory-chair/biography",
+        label: { en: "Paul Langevin at the Collège de France", he: "פול לנז׳וון בקולז׳ דה פראנס" },
+        publisher: "Collège de France",
+      },
+      {
+        url: "https://fondationlouisdebroglie.org/AFLB-26j/aflb26jp241.pdf",
+        label: { en: "What Langevin really thought of de Broglie's thesis, by Chieko Kojima (2001, in French)", he: "מה באמת חשב לנז׳וון על עבודת הדוקטורט של דה ברויי, מאת צ׳יאקו קוג׳ימה (2001, בצרפתית)" },
+        publisher: "Annales de la Fondation Louis de Broglie",
+      },
+    ],
+    terms: ["paramagnetism", "diamagnetism", "magnetic-susceptibility", "magnetic-moment", "brownian-motion", "time-dilation", "piezoelectricity", "matter-wave", "equipartition-theorem"],
+  },
+  "clinton-davisson": {
+    figures: [
+      figure("clinton-davisson/electron-tube-1927.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Davisson with the electron tube", he: "דייוויסון עם שפופרת האלקטרונים" },
+        caption: {
+          en: "Davisson, at the left, and Lester Germer with the glass tube of the 1927 experiment. Inside it, in a vacuum, were the electron gun, the nickel crystal and the movable collector that found the beams. This print appeared in the magazine Electronics in September 1935.",
+          he: "דייוויסון, משמאל, ולסטר גרמר עם שפופרת הזכוכית של הניסוי מ־1927. בתוכה, בריק, היו תותח האלקטרונים, גביש הניקל והגלאי הנע שמצא את האלומות. התצלום הזה נדפס בכתב העת Electronics בספטמבר 1935.",
+        },
+        alt: {
+          en: "Two men in suits and round glasses sit close together, looking down at a glass tube the length of a forearm that the man at the left holds; metal parts are visible inside it.",
+          he: "שני גברים בחליפות ובמשקפיים עגולים יושבים צמודים ומביטים מטה אל שפופרת זכוכית באורך של אמת יד, שהאיש שמשמאל מחזיק; בתוכה נראים חלקי מתכת.",
+        },
+        term: "davisson-germer-experiment",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "D\\,\\sin\\varphi = n\\lambda",
+        text: {
+          en: "How the crystal measures the wavelength. Rows of atoms a distance D apart on the surface send back waves that agree only in directions φ from the incoming beam that satisfy this rule. For nickel D is 2.15 × 10⁻⁸ cm, and the peak at 50 degrees gives λ = 1.65 × 10⁻⁸ cm.",
+          he: "כך הגביש מודד את אורך הגל. שורות אטומים על פני השטח, במרחק D זו מזו, מחזירות גלים שמחזקים זה את זה רק בכיוונים φ, ביחס לאלומה הנכנסת, שמקיימים את הכלל הזה. בניקל D הוא ‎2.15 × 10⁻⁸ cm‎, והשיא ב־50 מעלות נותן ‎λ = 1.65 × 10⁻⁸ cm‎.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+      },
+      {
+        tex: "\\lambda = \\frac{h}{p} = \\frac{h}{\\sqrt{2 m_e e V}} \\approx \\frac{12.25}{\\sqrt{V}} \\times 10^{-8}\\ \\text{cm}",
+        text: {
+          en: "De Broglie's prediction for an electron accelerated through V volts. At 54 volts it gives 1.67 × 10⁻⁸ cm, within about one per cent of the value from the crystal. Davisson showed this comparison in his Nobel lecture as a straight line, with λ plotted against 1/√V.",
+          he: "התחזית של דה ברויי לאלקטרון שהואץ במתח של V וולט. ב־54 וולט היא נותנת ‎1.67 × 10⁻⁸ cm‎, בהפרש של כאחוז אחד מהערך שמתקבל מהגביש. דייוויסון הציג את ההשוואה הזאת בהרצאת הנובל שלו כקו ישר, בגרף של λ כתלות ב־‎1/√V‎.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      },
+      {
+        tex: "2d\\,\\sin\\theta = n\\lambda",
+        text: {
+          en: "Bragg's law, the other way to describe the same beam. Here the waves reflect from planes of atoms inside the crystal, d = 0.91 × 10⁻⁸ cm apart, and θ is the angle between the beam and the planes: 65 degrees for the 54-volt beam. In 1928 Davisson and Germer reflected electrons from a crystal face and found that slow ones do not quite obey this law. They explained most of the difference by refraction: the wavelength is shorter inside the metal.",
+          he: "חוק בראג, הדרך האחרת לתאר את אותה אלומה. כאן הגלים מוחזרים ממישורי אטומים בתוך הגביש, במרחק ‎d = 0.91 × 10⁻⁸ cm‎ זה מזה, ו־θ היא הזווית בין האלומה למישורים: 65 מעלות באלומה של 54 וולט. ב־1928 החזירו דייוויסון וגרמר אלקטרונים מפאה של גביש, ומצאו שהאיטיים שבהם אינם מצייתים לחוק הזה בדיוק. את רוב ההפרש הם הסבירו בשבירה: אורך הגל קצר יותר בתוך המתכת.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+      },
+    ],
+    table: {
+      title: { en: "Six beams from the first note", he: "שש אלומות מהרשימה הראשונה" },
+      intro: {
+        en: "From Table I of the note in Nature, 1927, for two directions of the crystal. The last column is computed from h/p with modern constants. Wavelengths are in units of 10⁻⁸ cm. The authors put the growing gap down to faults in the alignment of the beam and the apparatus.",
+        he: "מתוך טבלה I ברשימה ב־Nature, ‏1927, לשני כיוונים של הגביש. העמודה האחרונה חושבה מתוך h/p עם קבועים מודרניים. אורכי הגל ביחידות של ‎10⁻⁸ cm‎. את הפער, שהולך וגדל, ייחסו המחברים לליקויים בכיוון האלומה והמערכת.",
+      },
+      header: [
+        { en: "Voltage", he: "מתח" },
+        { en: "Angle from the beam", he: "הזווית מהאלומה" },
+        { en: "Wavelength from the crystal", he: "אורך הגל מתוך הגביש" },
+        { en: "Wavelength from h/p", he: "אורך הגל מתוך h/p" },
+      ],
+      rows: [
+        ["54 V", "50°", "1.65", "1.67"],
+        ["65 V", "44°", "1.49", "1.52"],
+        ["100 V", "31°", "1.11", "1.23"],
+        ["126 V", "29°", "1.04", "1.09"],
+        ["174 V", "21°", "0.77", "0.93"],
+        ["190 V", "20°", "0.74", "0.89"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/sim_nature-uk_1927-04-16_119_2998",
+        label: { en: "Nature, 16 April 1927, with the note on pages 558 to 560", he: "Nature, ‏16 באפריל 1927, עם הרשימה בעמודים 558 עד 560" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1085652",
+        label: { en: "Reflection and Refraction of Electrons by a Crystal of Nickel (1928), the original paper", he: "Reflection and Refraction of Electrons by a Crystal of Nickel ‏(1928), המאמר המקורי" },
+        publisher: "Proceedings of the National Academy of Sciences, PubMed Central",
+      },
+      {
+        url: "https://www.nobelprize.org/uploads/2018/06/davisson-lecture.pdf",
+        label: { en: "The discovery of electron waves, Nobel lecture, 1937", he: "גילוי גלי האלקטרון, הרצאת הנובל, 1937" },
+        publisher: "Nobel Foundation",
+      },
+      {
+        url: "https://aip.brightspotcdn.com/PTO.v31.i1.34_1.online.pdf",
+        label: { en: "Electron diffraction: fifty years ago, by Richard Gehrenbeck (1978), with pages of the notebook", he: "עקיפת אלקטרונים: לפני חמישים שנה, מאת ריצ׳רד גרנבק (1978), עם עמודים מהמחברת" },
+        publisher: "Physics Today",
+      },
+      {
+        url: "https://www.nobelprize.org/prizes/physics/1937/davisson/biographical/",
+        label: { en: "Clinton Davisson, a biography", he: "קלינטון דייוויסון, ביוגרפיה" },
+        publisher: "Nobel Foundation",
+      },
+      {
+        url: "https://encyclopedia.com/people/science-and-technology/physics-biographies/clinton-joseph-davisson",
+        label: { en: "Clinton Davisson in the Complete Dictionary of Scientific Biography", he: "קלינטון דייוויסון ב־Complete Dictionary of Scientific Biography" },
+        publisher: "Encyclopedia.com",
+      },
+    ],
+    terms: ["davisson-germer-experiment", "electron-diffraction", "de-broglie-wavelength", "braggs-law", "crystal-lattice", "work-function"],
+  },
+  "lester-germer": {
+    figures: [
+      figure("lester-germer/electron-tube-1927.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The tube that showed the wave", he: "השפופרת שהראתה את הגל" },
+        caption: {
+          en: "Davisson and Germer with the glass tube of the 1927 experiment. The electron gun, the nickel crystal and the movable collector were sealed inside a vacuum. Every change to them meant cutting the glass open, closing it again and pumping out the air. Germer is the one with the dark-rimmed glasses. This print appeared in the magazine Electronics in September 1935.",
+          he: "דייוויסון וגרמר עם שפופרת הזכוכית של הניסוי מ־1927. תותח האלקטרונים, גביש הניקל והגלאי הנע היו אטומים בתוכה, בריק. כדי לשנות בהם משהו היה צריך לחתוך את הזכוכית, לסגור אותה מחדש ולשאוב את האוויר החוצה. גרמר הוא זה שמשקפיו עם מסגרת כהה. התצלום הזה נדפס בכתב העת Electronics בספטמבר 1935.",
+        },
+        alt: {
+          en: "Two men in suits and round glasses sit close together, looking down at a glass tube the length of a forearm that one of them holds; metal parts are visible inside it.",
+          he: "שני גברים בחליפות ובמשקפיים עגולים יושבים צמודים ומביטים מטה אל שפופרת זכוכית באורך של אמת יד, שאחד מהם מחזיק; בתוכה נראים חלקי מתכת.",
+        },
+        term: "davisson-germer-experiment",
+      }),
+      figure("lester-germer/beam-curves-1928.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "A beam grows and fades", he: "אלומה מתחזקת ודועכת" },
+        caption: {
+          en: "Measurements by Davisson and Germer, as Davisson printed them in the Bell System Technical Journal of January 1928. In each upper curve the distance from the crystal shows how many electrons came off in that direction. A spur appears as the voltage rises, is longest at 54 volts and 50 degrees, and fades by 68. The lower graph was made by turning the crystal at 54 volts. The three tall peaks repeat every third of a turn, as the rows of atoms do.",
+          he: "מדידות של דייוויסון וגרמר, כפי שדייוויסון הדפיס אותן ב־Bell System Technical Journal של ינואר 1928. בכל אחת מהעקומות העליונות המרחק מהגביש מראה כמה אלקטרונים יצאו בכיוון הזה. כשהמתח עולה מופיע זיז. הוא ארוך ביותר ב־54 וולט וב־50 מעלות, ודועך עד 68 וולט. הגרף התחתון נמדד בסיבוב הגביש ב־54 וולט. שלושת השיאים הגבוהים חוזרים כל שליש סיבוב, כמו שורות האטומים.",
+        },
+        alt: {
+          en: "A printed figure with a drawing of the cut crystal, a row of eight curves marked from 36 to 68 volts, the one at 54 volts with a long spur marked 50 degrees, and below them a graph with three tall and three low peaks.",
+          he: "איור מודפס: ציור של הגביש החתוך, שורה של שמונה עקומות המסומנות מ־36 עד 68 וולט, ובעקומה של 54 וולט זיז ארוך המסומן 50 מעלות, ומתחתיהן גרף עם שלושה שיאים גבוהים ושלושה נמוכים.",
+        },
+        term: "davisson-germer-experiment",
+      }),
+      figure("lester-germer/leed-screen.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "A surface on a screen", he: "פני שטח על מסך" },
+        caption: {
+          en: "A modern low-energy electron diffraction pattern of silicon. The electrons come back from the (100) face of the crystal, are speeded up and strike a fluorescent screen, the arrangement Germer and his colleagues made practical in 1960. Each spot is one diffracted beam. The faint spots between the bright ones appear because the top layer of atoms has paired up, so its pattern repeats at twice the spacing of the layers below.",
+          he: "תבנית מודרנית של עקיפת אלקטרונים איטיים מצורן. האלקטרונים חוזרים מפאת (100) של הגביש, מואצים ופוגעים במסך פלואורסצנטי, המערך שגרמר ועמיתיו הפכו לשימושי ב־1960. כל כתם הוא אלומה אחת שעברה עקיפה. הכתמים החלשים שבין הבהירים מופיעים משום שהאטומים בשכבה העליונה הסתדרו בזוגות, ולכן התבנית שלה חוזרת במרווח כפול מזה של השכבות שמתחתיה.",
+        },
+        alt: {
+          en: "A round glowing screen seen through a window, covered with a square grid of bright and faint spots; the dark holder of the crystal blocks the middle.",
+          he: "מסך עגול וזוהר שנראה דרך חלון, מכוסה ברשת ריבועית של כתמים בהירים וחלשים; המחזיק הכהה של הגביש מסתיר את האמצע.",
+        },
+        term: "electron-diffraction",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\lambda = \\frac{h}{\\sqrt{2 m_e e V}} \\approx \\frac{1.226\\ \\text{nm}}{\\sqrt{V}}",
+        text: {
+          en: "The wavelength of an electron that has been accelerated through V volts, with V as a plain number in the last form. It explains why both of Germer's fields worked. At about 100 volts the wavelength is 0.12 nm, comparable to the distance between atoms, so the beams leave at wide angles. At 50,000 volts it is only 0.005 nm (there relativity shortens it by another two per cent), and the whole pattern shrinks to within a few degrees of the beam.",
+          he: "אורך הגל של אלקטרון שהואץ במתח של V וולט; בצורה האחרונה V הוא מספר בלבד. הנוסחה מסבירה מדוע שני התחומים שבהם עבד גרמר הצליחו. בכ־100 וולט אורך הגל הוא ‎0.12 nm‎, דומה למרחק בין אטומים, ולכן האלומות יוצאות בזוויות רחבות. ב־50,000 וולט הוא רק ‎0.005 nm‎ (שם היחסות מקצרת אותו בעוד שני אחוזים), והתבנית כולה מתכווצת לכמה מעלות סביב האלומה.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      },
+      {
+        tex: "D\\,\\sin\\varphi = n\\lambda \\quad\\longrightarrow\\quad 2D\\,\\sin\\varphi = n\\lambda",
+        text: {
+          en: "Reading a surface from its beams. Rows of atoms a distance D apart, struck head-on, send beams out at the angles φ from the incoming direction given by the first form. If the outermost layer repeats only at every second row, because gas has settled on it or its atoms have shifted, the spacing becomes 2D and new beams appear halfway between the old ones, measured in sin φ. Extra spots therefore reveal a layer one atom thick that X-rays pass straight through.",
+          he: "כך קוראים פני שטח מהאלומות שלהם. שורות אטומים במרחק D זו מזו, שהאלומה פוגעת בהן חזיתית, שולחות אלומות בזוויות φ ביחס לכיוון הכניסה, לפי הצורה הראשונה. אם השכבה החיצונית חוזרת על עצמה רק בכל שורה שנייה, כי התיישב עליה גז או כי האטומים שלה זזו, המרווח נעשה ‎2D‎ ואלומות חדשות מופיעות באמצע הדרך בין הישנות, כשמודדים לפי sin φ. לכן כתמים נוספים מגלים שכבה בעובי של אטום אחד, שקרני רנטגן עוברות ישר דרכה.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+      },
+    ],
+    table: {
+      title: { en: "Electrons Germer worked with", he: "האלקטרונים שגרמר עבד איתם" },
+      intro: {
+        en: "Voltages from the 1927 records and from Germer's article of 1964. The wavelengths are computed from h/p with modern constants.",
+        he: "המתחים לקוחים מהרישומים של 1927 ומהמאמר של גרמר מ־1964. אורכי הגל חושבו מתוך h/p עם קבועים מודרניים.",
+      },
+      header: [
+        { en: "Voltage", he: "מתח" },
+        { en: "Wavelength", he: "אורך גל" },
+        { en: "Where it was used", he: "היכן שימש" },
+      ],
+      rows: [
+        ["54 V", "0.167 nm", { en: "The best-known beam from nickel, at 50 degrees, 1927", he: "האלומה הידועה ביותר מניקל, ב־50 מעלות, 1927" }],
+        ["65 V", "0.152 nm", { en: "The first beam ever seen, 6 January 1927", he: "האלומה הראשונה שנראתה אי פעם, 6 בינואר 1927" }],
+        ["75 V", "0.142 nm", { en: "Tungsten covered with one full layer of oxygen, 1964", he: "טונגסטן מכוסה בשכבה מלאה אחת של חמצן, 1964" }],
+        ["98 V", "0.124 nm", { en: "A clean tungsten surface on the fluorescent screen, 1964", he: "משטח טונגסטן נקי על המסך הפלואורסצנטי, 1964" }],
+        ["50,000 V", "0.0054 nm", { en: "Conventional electron diffraction by thin films and crystals", he: "עקיפת אלקטרונים רגילה בשכבות דקות ובגבישים" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://aip.brightspotcdn.com/PTO.v31.i1.34_1.online.pdf",
+        label: { en: "Electron diffraction: fifty years ago, by Richard Gehrenbeck (1978), with notebook pages in Germer's hand", he: "עקיפת אלקטרונים: לפני חמישים שנה, מאת ריצ׳רד גרנבק (1978), עם עמודי מחברת בכתב ידו של גרמר" },
+        publisher: "Physics Today",
+      },
+      {
+        url: "https://aip.brightspotcdn.com/PTO.v17.i7.19_1.online.pdf",
+        label: { en: "Low-Energy Electron Diffraction, by Lester Germer (1964)", he: "Low-Energy Electron Diffraction, מאת לסטר גרמר (1964)" },
+        publisher: "Physics Today",
+      },
+      {
+        url: "https://aip.brightspotcdn.com/PTO.v25.i1.97_2.online.pdf",
+        label: { en: "Obituary by Alfred MacRae, January 1972", he: "הספד מאת אלפרד מקריי, ינואר 1972" },
+        publisher: "Physics Today",
+      },
+      {
+        url: "https://archive.org/details/sim_nature-uk_1927-04-16_119_2998",
+        label: { en: "Nature, 16 April 1927, with the note on pages 558 to 560", he: "Nature, ‏16 באפריל 1927, עם הרשימה בעמודים 558 עד 560" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.lindahall.org/about/news/scientist-of-the-day/lester-germer/",
+        label: { en: "Scientist of the Day: Lester Germer", he: "מדען היום: לסטר גרמר" },
+        publisher: "Linda Hall Library",
+      },
+      {
+        url: "https://www.fi.edu/en/laureates/lester-h-germer",
+        label: { en: "The Elliott Cresson Medal of 1931", he: "מדליית אליוט קרסון לשנת 1931" },
+        publisher: "The Franklin Institute",
+      },
+    ],
+    terms: ["davisson-germer-experiment", "electron-diffraction", "de-broglie-wavelength", "crystal-lattice", "matter-wave", "braggs-law"],
+  },
+  "george-paget-thomson": {
+    figures: [
+      figure("george-paget-thomson/gold-rings-trillat.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Rings from beaten gold", he: "טבעות מזהב מרוקע" },
+        caption: {
+          en: "Electrons of 40,000 volts after passing through beaten gold leaf. The French physicist Jean-Jacques Trillat took this photograph; Thomson used the same metal and voltages between 24,600 and 61,200. The leaf holds a great many small crystals. Each ring comes from one set of atomic planes, reflected by every crystal that happens to be tilted at the right angle. The two innermost rings lie close together, just as Thomson described.",
+          he: "אלקטרונים של 40,000 וולט אחרי שעברו דרך עלה זהב מרוקע. את התצלום צילם הפיזיקאי הצרפתי ז׳אן־ז׳אק טרייא; תומסון השתמש באותה מתכת ובמתחים שבין 24,600 ל־61,200. בעלה יש גבישים קטנים רבים מאוד. כל טבעת באה מקבוצה אחת של מישורי אטומים, ומחזיר אותה כל גביש שנטוי במקרה בזווית הנכונה. שתי הטבעות הפנימיות ביותר קרובות זו לזו, בדיוק כפי שתיאר תומסון.",
+        },
+        alt: {
+          en: "A square photographic print of thin dark concentric rings around a dark central spot, parts of the rings darker than the rest; handwriting underneath reads Or battu 40 K.V.",
+          he: "תצלום ריבועי של טבעות דקות וכהות בעלות מרכז משותף סביב כתם מרכזי כהה, חלקים מהן כהים יותר מהשאר; מתחתיו כתוב בכתב יד Or battu 40 K.V.",
+        },
+        term: "electron-diffraction",
+      }),
+      figure("george-paget-thomson/aluminium-arcs-trillat.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "When the crystals line up", he: "כשהגבישים מסתדרים" },
+        caption: {
+          en: "Aluminium at the same voltage, also photographed by Trillat. The rings have broken into short arcs because rolling the foil has turned most of its crystals the same way. Thomson saw this in 1927 and used it as a second test: he worked out which rings should vanish and where the arcs should fall for crystals lined up by rolling, and found them there.",
+          he: "אלומיניום באותו מתח, גם הוא בצילום של טרייא. הטבעות נשברו לקשתות קצרות, כי ערגול הרדיד סובב את רוב הגבישים שלו לאותו כיוון. תומסון ראה זאת ב־1927 והפך זאת למבחן שני: הוא חישב אילו טבעות אמורות להיעלם והיכן אמורות להופיע הקשתות אם הגבישים הסתדרו בערגול, ומצא אותן שם.",
+        },
+        alt: {
+          en: "A square photographic print with a dark central spot and, around it, two circles made of short separate dark arcs; handwriting underneath reads Aluminium, 40 K.V.",
+          he: "תצלום ריבועי עם כתם מרכזי כהה, וסביבו שני מעגלים שעשויים מקשתות כהות קצרות ונפרדות; מתחתיו כתוב בכתב יד Aluminium, 40 K.V.",
+        },
+        term: "crystal-lattice",
+      }),
+      figure("george-paget-thomson/aberdeen-plaque.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "Where the rings were made", he: "המקום שבו נוצרו הטבעות" },
+        caption: {
+          en: "The Institute of Physics plaque at Marischal College, Aberdeen. It marks the building where Thomson worked from 1922 to 1930, and it also names C. G. Fraser, the technician. Thomson thanked Fraser in the 1928 paper for help in preparing the films, the hardest part of the experiment.",
+          he: "הלוחית של המכון לפיזיקה בקולג׳ מרישל, אברדין. היא מציינת את הבניין שבו עבד תומסון מ־1922 עד 1930, ומזכירה גם את הטכנאי ק׳ ג׳ פרייזר. במאמר מ־1928 הודה תומסון לפרייזר על עזרתו בהכנת השכבות הדקות, החלק הקשה ביותר בניסוי.",
+        },
+        alt: {
+          en: "A round plaque on a granite wall with the name George Paget Thomson, the years 1892 to 1975 and a text about the Nobel Prize of 1937.",
+          he: "לוחית עגולה על קיר גרניט, עם השם George Paget Thomson, השנים 1892 עד 1975 וטקסט על פרס נובל של 1937.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "D\\,\\sqrt{V} \\approx \\text{constant}",
+        text: {
+          en: "Thomson's first test. The wavelength of an electron falls as one over the square root of the voltage V, and the diameter D of a ring grows in proportion to the wavelength, so their product should not change. In gold, V went from 24,600 to 61,200 volts and the product stayed within 3 per cent of its average (with a small correction for relativity). This shows that λ is proportional to 1/p, and needs no knowledge of the crystal.",
+          he: "המבחן הראשון של תומסון. אורך הגל של אלקטרון קטן ביחס הפוך לשורש המתח V, וקוטר הטבעת D גדל ביחס ישר לאורך הגל, ולכן המכפלה D√V אינה אמורה להשתנות. בזהב עלה V מ־24,600 ל־61,200 וולט, והמכפלה נשארה בטווח של 3 אחוזים מהממוצע שלה (עם תיקון יחסותי קטן). זה מראה ש־λ פרופורציוני ל־‎1/p‎, ואין צורך לדעת דבר על הגביש.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      },
+      {
+        tex: "2d\\,\\sin\\theta = n\\lambda, \\qquad d = \\frac{a}{\\sqrt{h^2+k^2+l^2}}",
+        text: {
+          en: "His second test. Bragg's law gives the angle θ at which planes a distance d apart reflect the wave, and the beam is turned through 2θ. In a cubic crystal with cell edge a, the whole numbers h, k and l label the planes; here h is not Planck's constant. For gold the rings should have diameters in the ratio √3 : √4 : √8 : √11, and they did. The wavelength from h/p then gave a cell edge about 6 per cent below the X-ray value, the error he later traced to his voltage measurement.",
+          he: "המבחן השני שלו. חוק בראג נותן את הזווית θ שבה מישורים במרחק d זה מזה מחזירים את הגל, והאלומה מוסטת ב־‎2θ‎. בגביש קובי שאורך הצלע של התא שלו a, המספרים השלמים h, ‏k ו־l מסמנים את המישורים; כאן h אינו קבוע פלאנק. בזהב קוטרי הטבעות אמורים להתייחס זה לזה כמו ‎√3 : √4 : √8 : √11‎, וכך היה. אורך הגל מתוך h/p נתן אז תא שצלעו קטנה בכ־6 אחוזים מהערך של קרני רנטגן, שגיאה שאחר כך מצא את מקורה במדידת המתח שלו.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+      },
+      {
+        tex: "D \\approx \\frac{2 L \\lambda}{d}",
+        text: {
+          en: "Why the rings were large enough to measure. At 40,000 volts the electron's wavelength is only 0.006 nm, about a fortieth of the distance between the planes in gold, so the beam is turned by about a degree and a half. Over the L = 32.5 cm from the film to the plate this opens into a ring roughly 2 cm across.",
+          he: "מדוע הטבעות היו גדולות מספיק כדי למדוד אותן. ב־40,000 וולט אורך הגל של האלקטרון הוא רק ‎0.006 nm‎, בערך חלק הארבעים מהמרחק בין המישורים בזהב, ולכן האלומה מוסטת בכמעלה וחצי. לאורך ‎L = 32.5 cm‎ מהשכבה עד הלוח זה נפתח לטבעת ברוחב של כ־‎2 cm‎.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+      },
+    ],
+    table: {
+      title: { en: "Six plates of gold, October 1927", he: "שישה לוחות של זהב, אוקטובר 1927" },
+      intro: {
+        en: "The voltage, the ring diameter and the product are Thomson's own, from page 604 of the 1928 paper; the product includes his relativity correction, and D is the mean of the two inner rings. The wavelengths are computed here from h/p with modern constants.",
+        he: "המתח, קוטר הטבעת והמכפלה הם של תומסון עצמו, מעמוד 604 במאמר מ־1928; המכפלה כוללת את התיקון היחסותי שלו, ו־D הוא הממוצע של שתי הטבעות הפנימיות. אורכי הגל חושבו כאן מתוך h/p עם קבועים מודרניים.",
+      },
+      header: [
+        { en: "Voltage", he: "מתח" },
+        { en: "Wavelength from h/p", he: "אורך הגל מתוך h/p" },
+        { en: "Ring diameter D", he: "קוטר הטבעת D" },
+        { en: "D × √V, corrected", he: "‎D × √V‎, אחרי תיקון" },
+      ],
+      rows: [
+        ["24,600 V", "7.73 pm", "2.50 cm", "398"],
+        ["31,800 V", "6.77 pm", "2.15 cm", "390"],
+        ["39,400 V", "6.06 pm", "2.00 cm", "404"],
+        ["45,600 V", "5.62 pm", "1.86 cm", "405"],
+        ["54,300 V", "5.13 pm", "1.63 cm", "388"],
+        ["61,200 V", "4.82 pm", "1.61 cm", "410"],
+      ],
+    },
+    links: [
+      {
+        url: "https://collection.sciencemuseumgroup.org.uk/objects/co5610/electron-diffraction-camera-1925",
+        label: { en: "Thomson's original electron diffraction camera", he: "מצלמת עקיפת האלקטרונים המקורית של תומסון" },
+        publisher: "Science Museum Group",
+      },
+      {
+        url: "https://web.pdx.edu/~pmoeck/pdf/Thomson%201928.pdf",
+        label: { en: "Experiments on the Diffraction of Cathode Rays (1928), the original paper", he: "Experiments on the Diffraction of Cathode Rays ‏(1928), המאמר המקורי" },
+        publisher: "Portland State University",
+      },
+      {
+        url: "https://archive.org/details/sim_nature-uk_1927-06-18_119_3007",
+        label: { en: "Nature, 18 June 1927, with the first rings on page 890", he: "Nature, ‏18 ביוני 1927, עם הטבעות הראשונות בעמוד 890" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.nobelprize.org/prizes/physics/1937/thomson/biographical/",
+        label: { en: "George Paget Thomson, a biography", he: "ג׳ורג׳ פאג׳ט תומסון, ביוגרפיה" },
+        publisher: "Nobel Foundation",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/thomson-george-paget",
+        label: { en: "George Paget Thomson in the Complete Dictionary of Scientific Biography", he: "ג׳ורג׳ פאג׳ט תומסון ב־Complete Dictionary of Scientific Biography" },
+        publisher: "Encyclopedia.com",
+      },
+      {
+        url: "https://www.cambridge.org/core/product/identifier/S0007087410000026/type/journal_article",
+        label: { en: "Electron diffraction chez Thomson, by Jaume Navarro (2010), on father and son", he: "Electron diffraction chez Thomson, מאת ז׳אומה נבארו (2010), על האב והבן" },
+        publisher: "British Journal for the History of Science",
+      },
+    ],
+    terms: ["electron-diffraction", "de-broglie-wavelength", "matter-wave", "braggs-law", "crystal-lattice", "wave-particle-duality", "electron-microscope"],
+  },
+  "akira-tonomura": {
+    figures: [
+      figure("akira-tonomura/single-electron-buildup.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "One electron at a time", he: "אלקטרון אחד בכל פעם" },
+        caption: {
+          en: "Every dot is one electron arriving at the detector. The picture gives 11 electrons in frame a, 200 in b, 6,000 in c and 140,000 in d. The first frames look random. The fringes appear only when thousands of arrivals are added together, although each electron crossed the instrument alone. These frames came from Tonomura himself; the ones printed in the 1989 paper have other counts, up to 70,000.",
+          he: "כל נקודה היא אלקטרון אחד שהגיע לגלאי. התמונה מציינת 11 אלקטרונים בפריים a, ‏200 ב־b, ‏6,000 ב־c ו־140,000 ב־d. הפריימים הראשונים נראים אקראיים. הפסים מופיעים רק כשמצטברות אלפי פגיעות, אף שכל אלקטרון עבר במכשיר לבדו. הפריימים האלה הגיעו מטונומורה עצמו; באלה שנדפסו במאמר מ־1989 המספרים אחרים, עד 70,000.",
+        },
+        alt: {
+          en: "Four panels of bright dots on a dark ground, marked a to d. Panel a has a few scattered dots, b has many, c is crowded, and in d the dots form upright bands.",
+          he: "ארבע תמונות של נקודות בהירות על רקע כהה, מסומנות a עד d. ב־a כמה נקודות מפוזרות, ב־b רבות, c צפופה, וב־d הנקודות יוצרות פסים אנכיים.",
+        },
+        term: "wave-particle-duality",
+      }),
+      figure("akira-tonomura/electron-holography.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "How an electron hologram is made", he: "איך יוצרים הולוגרמה של אלקטרונים" },
+        caption: {
+          en: "The object fills one half of the beam and the other half passes it by. Below the lenses a thin charged wire, the biprism, bends the two halves towards each other. Where they overlap they make fringes, and the object's effect on the phase shows as a shift of those fringes. Take the object away and this is the arrangement that replaces two slits in the experiment of 1989.",
+          he: "העצם ממלא חצי אחד של האלומה, והחצי השני עובר לצידו. מתחת לעדשות חוט טעון ודק, הדו־מנסרה, מטה את שני החצאים זה אל זה. במקום שבו הם חופפים נוצרים פסים, וההשפעה של העצם על המופע נראית כהסחה של הפסים האלה. הוציאו את העצם, וקיבלתם את המערך שמחליף שני סדקים בניסוי של 1989.",
+        },
+        alt: {
+          en: "A diagram from top to bottom: an electron source, a lens, an irregular object in one half of the beam, a second lens, a biprism wire between two plates, and two overlapping beams with a wavy fringe line at the bottom.",
+          he: "תרשים מלמעלה למטה: מקור אלקטרונים, עדשה, עצם לא סדיר בחצי אחד של האלומה, עדשה שנייה, חוט של דו־מנסרה בין שני לוחות, ולמטה שתי אלומות חופפות עם קו פסים גלי.",
+        },
+        term: "electron-biprism",
+      }),
+      figure("akira-tonomura/aharonov-bohm-paths.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "A field that neither path enters", he: "שדה שאף מסלול אינו נכנס אליו" },
+        caption: {
+          en: "Two electron paths enclose a magnetic field B without touching it. Aharonov and Bohm predicted that the fringes on the screen still shift when the enclosed field changes. The diagram shows the principle with two slits. Tonomura's group closed the field into a ring instead, so that one path ran through the hole and the other outside.",
+          he: "שני מסלולים של אלקטרונים מקיפים שדה מגנטי B בלי לגעת בו. אהרונוב ובוהם חזו שהפסים על המסך יזוזו בכל זאת כשהשדה המוקף משתנה. התרשים מראה את העיקרון עם שני סדקים. הקבוצה של טונומורה סגרה את השדה בתוך טבעת, כך שמסלול אחד עבר דרך החור והאחר מחוצה לו.",
+        },
+        alt: {
+          en: "A line diagram: electrons leave a point at the top, pass through two openings in a barrier along path one and path two, go round a circle marked B, and meet on a dashed screen marked interference.",
+          he: "תרשים קווי: אלקטרונים יוצאים מנקודה למעלה, עוברים בשני פתחים במחסום לאורך מסלול 1 ומסלול 2, מקיפים עיגול המסומן B, ונפגשים על מסך מקווקו המסומן כהתאבכות.",
+        },
+        term: "aharonov-bohm-effect",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\lambda = \\frac{h}{\\sqrt{2 m_e e V\\left(1 + \\dfrac{eV}{2 m_e c^2}\\right)}}",
+        text: {
+          en: "The wavelength of an electron accelerated through a voltage V; the bracket is the correction for relativity. At the 50,000 volts of the 1989 experiment it gives 0.0054 nm, dozens of times less than the width of an atom. That is why no ordinary pair of slits would do, and why the fringes had to be magnified before they could be seen.",
+          he: "אורך הגל של אלקטרון שהואץ במתח V; הסוגריים הם התיקון היחסותי. ב־50,000 הוולט של הניסוי מ־1989 הנוסחה נותנת ‎0.0054 nm‎, עשרות מונים פחות מרוחבו של אטום. לכן שום זוג סדקים רגיל לא היה מתאים, ולכן היה צריך להגדיל את הפסים לפני שאפשר היה לראות אותם.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      },
+      {
+        tex: "s = \\frac{\\lambda}{2\\beta}",
+        text: {
+          en: "The distance s between fringes when two waves cross at a small angle 2β, in radians. In the 1989 experiment the two halves of the beam met at 2β = 8 × 10⁻⁶, eight millionths of a radian, and the fringes were 0.7 micrometres apart. Magnified 2,000 times, they were 1.4 mm apart on the detector.",
+          he: "המרחק s בין הפסים כששני גלים נחתכים בזווית קטנה ‎2β‎, ברדיאנים. בניסוי מ־1989 נפגשו שני חצאי האלומה בזווית ‎2β = 8 × 10⁻⁶‎, שמונה מיליוניות הרדיאן, והמרחק בין הפסים היה 0.7 מיקרומטר. אחרי הגדלה של פי 2,000 הם היו במרחק ‎1.4 mm‎ זה מזה על הגלאי.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+      },
+      {
+        tex: "\\Delta\\varphi = \\frac{e\\,\\Phi}{\\hbar}",
+        text: {
+          en: "The size of the Aharonov–Bohm phase difference between two paths that enclose a magnetic flux Φ. Only the enclosed flux matters, not any field on the paths. The flux trapped by a superconductor comes in steps of h/2e, and one step gives a phase of exactly π, or half a fringe.",
+          he: "גודל הפרש המופע של אהרונוב–בוהם בין שני מסלולים שמקיפים שטף מגנטי Φ. רק השטף המוקף קובע, ולא שדה כלשהו שנמצא על המסלולים. השטף שלכוד במוליך־על בא בצעדים של h/2e, וצעד אחד נותן מופע של π בדיוק, כלומר חצי פס.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "aharonov-bohm-effect" },
+      },
+    ],
+    table: {
+      title: { en: "The 1989 experiment in numbers", he: "הניסוי של 1989 במספרים" },
+      intro: {
+        en: "All values are from the paper in the American Journal of Physics, rounded as the authors give them.",
+        he: "כל הערכים לקוחים מהמאמר ב־American Journal of Physics, מעוגלים כפי שהמחברים נתנו אותם.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Value", he: "ערך" },
+      ],
+      rows: [
+        [{ en: "Accelerating voltage", he: "מתח מאיץ" }, "50,000 V"],
+        [{ en: "Electron wavelength", he: "אורך הגל של האלקטרון" }, "0.0054 nm"],
+        [{ en: "Fringe spacing before magnification", he: "המרחק בין הפסים לפני ההגדלה" }, "0.7 μm"],
+        [{ en: "Fringe spacing on the detector", he: "המרחק בין הפסים על הגלאי" }, "1.4 mm"],
+        [{ en: "Arrival rate", he: "קצב ההגעה" }, { en: "about 1,000 per second", he: "כ־1,000 בשנייה" }],
+        [{ en: "Distance from source to screen", he: "המרחק מהמקור למסך" }, "1.5 m"],
+        [{ en: "Average gap between electrons", he: "המרחק הממוצע בין אלקטרונים" }, { en: "more than 100 km", he: "יותר מ־‎100 km‎" }],
+        [{ en: "Recording time", he: "משך הרישום" }, { en: "about 20 minutes", he: "כ־20 דקות" }],
+        [{ en: "Electrons in the last frame", he: "אלקטרונים בפריים האחרון" }, "70,000"],
+      ],
+    },
+    links: [
+      {
+        url: "https://www.famaf.unc.edu.ar/~gcas/cuantica1/tonomura89-young_e-.pdf",
+        label: { en: "Demonstration of single-electron buildup of an interference pattern (1989), the original paper", he: "Demonstration of single-electron buildup of an interference pattern ‏(1989), המאמר המקורי" },
+        publisher: "National University of Córdoba",
+      },
+      {
+        url: "https://aip.brightspotcdn.com/PTO.v66.i4.70_1.online.pdf",
+        label: { en: "Akira Tonomura, an obituary by Nobuyuki Osakabe (2013)", he: "אקירה טונומורה, הספד מאת נובויוקי אוסקבה (2013)" },
+        publisher: "Physics Today",
+      },
+      {
+        url: "https://www.oist.jp/node/6279",
+        label: { en: "A tribute to Akira Tonomura", he: "לזכרו של אקירה טונומורה" },
+        publisher: "Okinawa Institute of Science and Technology",
+      },
+      {
+        url: "https://snf.ieeecsc.org/files/ieeecsc/2023-09/Akira_tonomura_achievements.pdf",
+        label: { en: "Scientific achievements of Akira Tonomura, with references", he: "ההישגים המדעיים של אקירה טונומורה, עם הפניות" },
+        publisher: "IEEE Council on Superconductivity",
+      },
+      {
+        url: "https://physicsworld.com/a/the-double-slit-experiment/",
+        label: { en: "The double-slit experiment, with letters from the Bologna group and from Tonomura", he: "ניסוי שני הסדקים, עם מכתבים של הקבוצה מבולוניה ושל טונומורה" },
+        publisher: "Physics World",
+      },
+      {
+        url: "https://www.fi.edu/laureates/akira-tonomura",
+        label: { en: "Akira Tonomura, Benjamin Franklin Medal", he: "אקירה טונומורה, מדליית בנג׳מין פרנקלין" },
+        publisher: "The Franklin Institute",
+      },
+    ],
+    terms: ["electron-biprism", "matter-wave-interferometry", "wave-particle-duality", "fringe-visibility", "probability-amplitude", "which-path-information", "electron-microscope", "aharonov-bohm-effect", "de-broglie-wavelength"],
+  },
+  "william-henry-bragg": {
+    figures: [
+      figure("william-henry-bragg/range-apparatus-1912.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "Measuring how far alpha rays go", he: "איך מודדים כמה רחוק מגיעות קרני אלפא" },
+        caption: {
+          en: "The range apparatus, drawn in his Studies in Radioactivity (1912). Radium lies on the plate RR, under a bundle of narrow tubes that lets only upright rays through. A screw raises it towards the ionisation chamber between the plate QQ and the gauze. The scale at the foot reads the distance.",
+          he: "מתקן הטווח, כפי שצויר בספרו Studies in Radioactivity ‏(1912). הרדיום מונח על הלוח RR, מתחת לצרור של צינורות צרים שמעביר רק קרניים זקופות. בורג מרים אותו לעבר תא היינון שבין הלוח QQ לרשת. בסולם שבתחתית קוראים את המרחק.",
+        },
+        alt: {
+          en: "A printed section drawing of a sealed metal chamber with a central rod carrying a small platform, a flat plate above it, a thermometer, and a long screw with a scale below.",
+          he: "שרטוט חתך מודפס של תא מתכת אטום, ובו מוט מרכזי הנושא במה קטנה, לוח שטוח מעליה, מד חום, ובורג ארוך עם סולם מתחת.",
+        },
+      }),
+      figure("william-henry-bragg/x-ray-spectrometer.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "The X-ray spectrometer", he: "ספקטרומטר קרני הרנטגן" },
+        caption: {
+          en: "A spectrometer Bragg developed at Leeds and used with his son. X-rays pass through two adjustable slits and strike a crystal on the round, graduated table. The brass cylinder on the swinging arm is the ionisation chamber: the gas inside conducts when reflected X-rays enter it.",
+          he: "ספקטרומטר שבראג פיתח בלידס ועבד בו עם בנו. קרני רנטגן עוברות בשני סדקים מתכווננים ופוגעות בגביש שעל השולחן העגול והמשונת. גליל הפליז שעל הזרוע המסתובבת הוא תא היינון: הגז שבתוכו מוליך כשנכנסות אליו קרני רנטגן מוחזרות.",
+        },
+        alt: {
+          en: "A wooden stand with a round brass turntable holding a small crystal, two brass slits behind it, and an arm carrying a horizontal brass cylinder; a dark metal box sits on the base.",
+          he: "כן עץ ועליו שולחן פליז עגול ומסתובב הנושא גביש קטן, מאחוריו שני סדקי פליז, וזרוע שעליה גליל פליז אופקי; על הבסיס עומדת תיבת מתכת כהה.",
+        },
+        term: "braggs-law",
+      }),
+      figure("william-henry-bragg/ionisation-curves-1912.avif", {
+        beside: "formulas",
+        at: 2,
+        title: { en: "Four steps, four substances", he: "ארבע מדרגות, ארבעה חומרים" },
+        caption: {
+          en: "Ionisation at each distance from a radium source. The vertical scale is distance in centimetres. Curve A was taken with fresh radium and has one step. By curve E, 28 days later, three more substances have grown in the source and each has added a step at its own range.",
+          he: "היינון בכל מרחק ממקור רדיום. הציר האנכי הוא המרחק בסנטימטרים. עקומה A נמדדה עם רדיום טרי, ויש בה מדרגה אחת. עד עקומה E, כעבור 28 ימים, נוצרו במקור עוד שלושה חומרים, וכל אחד הוסיף מדרגה בטווח שלו.",
+        },
+        alt: {
+          en: "A printed graph on a square grid with five stepped curves marked A to E and a scale from 1 to 7 centimetres, above the printed caption of Fig. 10.",
+          he: "גרף מודפס על רשת משבצות, עם חמש עקומות מדורגות המסומנות A עד E וסולם מ־1 עד 7 סנטימטרים, מעל הכיתוב המודפס של Fig. 10.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "n\\lambda = 2d\\sin\\theta, \\qquad n = 1, 2, 3, \\ldots",
+        text: {
+          en: "The law his son found, and the one his spectrometer uses. X-rays of wavelength λ reflect strongly from planes a distance d apart only at certain glancing angles θ. In one experiment with rock salt and X-rays from palladium, the angles were 5.9°, 11.85° and 18.15°. Their sines stand very nearly as 1 : 2 : 3.",
+          he: "החוק שמצא בנו, ושעליו מבוסס הספקטרומטר שלו. קרני רנטגן באורך גל λ מוחזרות בעוצמה ממישורים שהמרחק ביניהם d רק בזוויות החליקה θ מסוימות. בניסוי אחד, במלח סלע ובקרני רנטגן מפלדיום, הזוויות היו ⁦5.9°⁩, ⁦11.85°⁩ ו־⁦18.15°⁩. הסינוסים שלהן מתייחסים זה לזה כמעט בדיוק כמו ⁦1 : 2 : 3⁩.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+      },
+      {
+        tex: "h\\nu = \\frac{hc}{\\lambda} \\approx E_{\\text{electron}}",
+        text: {
+          en: "With wavelengths measured, he could test Planck's rule on X-rays. The quantum hν of a metal's X-ray came out close to the energy an electron needs to produce that ray. For nickel the 1915 book compares 1.18 × 10⁻⁸ erg from the wavelength with 1.7 × 10⁻⁸ erg from experiments on electrons: the right size, but not exact.",
+          he: "כשאורכי הגל נמדדו, הוא יכול היה לבדוק את הכלל של פלאנק בקרני רנטגן. הקוונט hν של קרן הרנטגן של מתכת יצא קרוב לאנרגיה שאלקטרון צריך כדי ליצור את הקרן הזאת. בניקל משווה הספר מ־1915 בין ⁦1.18 × 10⁻⁸ erg⁩, לפי אורך הגל, ל־⁦1.7 × 10⁻⁸ erg⁩, לפי ניסויים באלקטרונים: סדר הגודל נכון, אבל ההתאמה אינה מדויקת.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+      },
+      {
+        tex: "s \\propto \\sqrt{A}",
+        text: {
+          en: "The rule he found with Kleeman for alpha particles. The stopping power s of one atom grows roughly as the square root of its atomic weight A, whether the atom is in a gas, a metal or a compound. A silver atom stops 3.11 times as much as an atom of air; the rule alone gives 2.7. It is a useful approximation, not an exact law.",
+          he: "הכלל שמצא עם קלימן לחלקיקי אלפא. כושר העצירה s של אטום אחד גדל בקירוב כמו השורש הריבועי של המשקל האטומי שלו A, בין שהאטום נמצא בגז, במתכת או בתרכובת. אטום כסף עוצר פי 3.11 מאטום של אוויר; הכלל לבדו נותן 2.7. זה קירוב שימושי, לא חוק מדויק.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "How far alpha particles travel in air", he: "כמה רחוק מגיעים חלקיקי אלפא באוויר" },
+      intro: {
+        en: "Bragg's values from Studies in Radioactivity (1912), for air at 760 mm of mercury and 20 °C. All four substances sit in one old radium source. He noted that later work raised the last value to 7.14 cm.",
+        he: "הערכים של בראג מתוך Studies in Radioactivity ‏(1912), לאוויר בלחץ של 760 מ״מ כספית ובטמפרטורה של ⁦20 °C⁩. כל ארבעת החומרים נמצאים במקור רדיום ישן אחד. הוא ציין שעבודה מאוחרת יותר העלתה את הערך האחרון ל־⁦7.14 cm⁩.",
+      },
+      header: [
+        { en: "Name in 1912", he: "השם ב־1912" },
+        { en: "Modern name", he: "השם היום" },
+        { en: "Range in air", he: "הטווח באוויר" },
+      ],
+      rows: [
+        [{ en: "Radium", he: "רדיום" }, { en: "Radium-226", he: "רדיום־226" }, { en: "3.50 cm", he: "3.50 cm" }],
+        [{ en: "Radium emanation", he: "אמנציית הרדיום" }, { en: "Radon-222", he: "רדון־222" }, { en: "4.23 cm", he: "4.23 cm" }],
+        [{ en: "Radium A", he: "רדיום A" }, { en: "Polonium-218", he: "פולוניום־218" }, { en: "4.83 cm", he: "4.83 cm" }],
+        [{ en: "Radium C", he: "רדיום C" }, { en: "Polonium-214", he: "פולוניום־214" }, { en: "7.06 cm", he: "7.06 cm" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/studiesinradioac00bragrich",
+        label: { en: "Studies in Radioactivity (1912), a scanned copy", he: "Studies in Radioactivity ‏(1912), עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/xrayscrystalstru00braguoft",
+        label: { en: "X Rays and Crystal Structure (1915), with W. L. Bragg, a scanned copy", he: "X Rays and Crystal Structure ‏(1915), עם ויליאם לורנס בראג, עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://rigb.org/node/2689",
+        label: { en: "His years at the Royal Institution", he: "שנותיו במכון המלכותי" },
+        publisher: "Royal Institution",
+      },
+      {
+        url: "https://connect.adelaide.edu.au/nodes/view/25487",
+        label: { en: "His research in Adelaide, with letters and newspaper reports", he: "המחקר שלו באדלייד, עם מכתבים וידיעות מהעיתונות" },
+        publisher: "Adelaide University",
+      },
+      {
+        url: "https://www.nobelprize.org/prizes/physics/1915/wh-bragg/biographical/",
+        label: { en: "Biography from the 1915 Nobel Prize", he: "ביוגרפיה מפרס נובל 1915" },
+        publisher: "Nobel Foundation",
+      },
+    ],
+    terms: ["braggs-law", "crystal-lattice", "constructive-interference", "photon", "wave-particle-duality", "planck-constant", "electron-diffraction"],
+  },
+  "william-lawrence-bragg": {
+    figures: [
+      figure("william-lawrence-bragg/spectrometer-detail.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Where the law is measured", he: "כאן מודדים את החוק" },
+        caption: {
+          en: "The working part of the Braggs' X-ray spectrometer. The rays pass through the two slits to the crystal on the graduated table. The arm carries the brass detector round to meet the reflected ray. The angle between crystal and beam is the θ of Bragg's law.",
+          he: "החלק הפעיל בספקטרומטר קרני הרנטגן של האב והבן בראג. הקרניים עוברות בשני הסדקים אל הגביש שעל השולחן המשונת. הזרוע מסובבת את גלאי הפליז עד שהוא פוגש את הקרן המוחזרת. הזווית בין הגביש לאלומה היא ה־θ של חוק בראג.",
+        },
+        alt: {
+          en: "A close view of two adjustable brass slits, a round graduated turntable with a small crystal and a dial, and a brass cylinder lying on a wooden arm.",
+          he: "מבט מקרוב על שני סדקי פליז מתכווננים, שולחן עגול, משונת ומסתובב עם גביש קטן וחוגה, וגליל פליז המונח על זרוע עץ.",
+        },
+        term: "braggs-law",
+      }),
+      figure("william-lawrence-bragg/sound-ranging-1918.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The end of the war, as sound", he: "סוף המלחמה, כקול" },
+        caption: {
+          en: "An American sound-ranging film from the front near the River Moselle, 11 November 1918. Each line follows one microphone. One minute before the armistice all guns are firing; one minute after it the lines are flat. The two minutes between are cut out. The American army had taken over the British system.",
+          he: "סרט איכון קולי אמריקאי מהחזית ליד נהר המוזל, 11 בנובמבר 1918. כל קו עוקב אחרי מיקרופון אחד. דקה לפני שביתת הנשק כל התותחים יורים; דקה אחריה הקווים שטוחים. שתי הדקות שביניהן נחתכו מהסרט. צבא ארצות הברית אימץ את המערכת הבריטית.",
+        },
+        alt: {
+          en: "A strip of film with several horizontal traces, jagged in one part and nearly straight in the other, with printed times from 10.58-56 to 11.01-03 below.",
+          he: "רצועת סרט עם כמה קווים אופקיים, משוננים בחלק אחד וכמעט ישרים בחלק האחר, ומתחתם שעות מודפסות מ־10.58-56 עד 11.01-03.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "n\\lambda = 2d\\sin\\theta",
+        text: {
+          en: "Bragg's law. The wave reflected from the next plane of atoms down travels 2d sin θ farther. The reflections add up when that extra path is a whole number n of wavelengths λ. Here d is the distance between planes and θ is the angle between the beam and the planes. In 1912 he wrote it with a cosine, because he measured the angle from the perpendicular.",
+          he: "חוק בראג. הגל שמוחזר ממישור האטומים הבא בעומק עובר דרך ארוכה יותר ב־⁦2d sin θ⁩. ההחזרות מתחברות כשהדרך הנוספת היא מספר שלם n של אורכי גל λ. כאן d הוא המרחק בין המישורים, ו־θ היא הזווית בין האלומה למישורים. ב־1912 הוא כתב את החוק עם קוסינוס, כי מדד את הזווית מהאנך.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+      },
+      {
+        tex: "\\tfrac{1}{2}Mm = \\rho\\,d^{3}",
+        text: {
+          en: "How the first spacing was found without knowing any wavelength. In rock salt a cube of side d holds, on average, half a molecule. Its mass, half the molecular weight M times the mass m of a hydrogen atom, equals the density ρ times the volume. With the values of 1915 this gives d = 2.80 × 10⁻⁸ cm.",
+          he: "איך נמצא המרווח הראשון בלי לדעת שום אורך גל. במלח סלע, קובייה שצלעה d מכילה בממוצע חצי מולקולה. המסה שלה, מחצית המשקל המולקולרי M כפול המסה m של אטום מימן, שווה לצפיפות ρ כפול הנפח. עם הערכים של 1915 מתקבל ⁦d = 2.80 × 10⁻⁸ cm⁩.",
+        },
+      },
+      {
+        tex: "\\lambda = 2d\\sin\\theta = 2(2.80\\times10^{-8}\\ \\text{cm})\\sin 5.9^\\circ = 0.576\\times10^{-8}\\ \\text{cm}",
+        text: {
+          en: "With d known, one angle gives the wavelength. The X-rays of palladium reflect from rock salt at 5.9°, so their wavelength is 0.576 × 10⁻⁸ cm, or 57.6 picometres. After that the same rays can measure any other crystal.",
+          he: "כש־d ידוע, זווית אחת נותנת את אורך הגל. קרני הרנטגן של פלדיום מוחזרות ממלח סלע ב־⁦5.9°⁩, ולכן אורך הגל שלהן הוא ⁦0.576 × 10⁻⁸ cm⁩, כלומר 57.6 פיקומטרים. מכאן אפשר למדוד באותן קרניים כל גביש אחר.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Testing a guess: calcite", he: "בודקים ניחוש: קלציט" },
+      intro: {
+        en: "From X Rays and Crystal Structure (1915). The Braggs assumed a lattice for calcite, calculated the spacing of five sets of planes, and from it the angle for palladium X-rays. Then they compared the angles with their measurements.",
+        he: "מתוך X Rays and Crystal Structure ‏(1915). האב והבן בראג הניחו סריג לקלציט, חישבו את המרווח של חמש משפחות של מישורים, וממנו את הזווית לקרני הרנטגן של פלדיום. אחר כך השוו את הזוויות למדידות שלהם.",
+      },
+      header: [
+        { en: "Planes", he: "מישורים" },
+        { en: "Calculated spacing", he: "מרווח מחושב" },
+        { en: "Calculated angle", he: "זווית מחושבת" },
+        { en: "Observed angle", he: "זווית שנמדדה" },
+      ],
+      rows: [
+        ["(100)", { en: "3.04 × 10⁻⁸ cm", he: "⁦3.04 × 10⁻⁸ cm⁩" }, "5.43°", "5.35°"],
+        ["(11̄0)", { en: "2.48 × 10⁻⁸ cm", he: "⁦2.48 × 10⁻⁸ cm⁩" }, "6.67°", "6.6°"],
+        ["(110)", { en: "1.917 × 10⁻⁸ cm", he: "⁦1.917 × 10⁻⁸ cm⁩" }, "8.63°", "8.70°"],
+        ["(111)", { en: "2.79 × 10⁻⁸ cm", he: "⁦2.79 × 10⁻⁸ cm⁩" }, "5.92°", "5.77°"],
+        ["(21̄1̄)", { en: "1.43 × 10⁻⁸ cm", he: "⁦1.43 × 10⁻⁸ cm⁩" }, "11.59°", "11.65°"],
+      ],
+    },
+    links: [
+      {
+        url: "https://www.nobelprize.org/uploads/2018/06/wl-bragg-lecture.pdf",
+        label: { en: "His Nobel lecture, given on 6 September 1922", he: "הרצאת הנובל שלו, שנישאה ב־6 בספטמבר 1922" },
+        publisher: "Nobel Foundation",
+      },
+      {
+        url: "https://archive.org/details/xrayscrystalstru00braguoft",
+        label: { en: "X Rays and Crystal Structure (1915), with W. H. Bragg, a scanned copy", he: "X Rays and Crystal Structure ‏(1915), עם ויליאם הנרי בראג, עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.rigb.org/node/2686",
+        label: { en: "His years at the Royal Institution", he: "שנותיו במכון המלכותי" },
+        publisher: "Royal Institution",
+      },
+      {
+        url: "https://www.aps.org/apsnews/2019/07/bragg-sound-ranging-artillery",
+        label: { en: "Bragg and the sound ranging of guns", he: "בראג והאיכון הקולי של תותחים" },
+        publisher: "American Physical Society",
+      },
+      {
+        url: "https://www.nobelprize.org/prizes/physics/1915/perspectives/",
+        label: { en: "The parent trap: father, son and the credit for the work", he: "מלכודת ההורה: אב, בן והזכות על העבודה" },
+        publisher: "Nobel Foundation",
+      },
+    ],
+    terms: ["braggs-law", "crystal-lattice", "constructive-interference", "diffraction-em", "wavelength", "huygens-principle", "electron-diffraction"],
+  },
+  "claus-jonsson": {
+    figures: [
+      figure("claus-jonsson/two-slits-2013.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "One slit, two slits, one slit", he: "סדק אחד, שני סדקים, סדק אחד" },
+        caption: {
+          en: "A modern repeat, not Jönsson's own plate: Bach, Pope, Liou and Batelaan, 2013. A movable mask uncovers one slit, then both, then only the other, as the small drawings show. One slit gives a smooth band. Both together give separate bright spots. The slits are 62 nm wide and 272 nm apart.",
+          he: "חזרה מודרנית על הניסוי, לא לוח של ינסון: באך, פופ, ליו ובטלאן, 2013. מסכה נעה חושפת סדק אחד, אחר כך את שניהם, ואחר כך רק את האחר, כפי שמראים הציורים הקטנים. סדק אחד נותן פס חלק. שניהם יחד נותנים כתמים בהירים נפרדים. רוחב הסדקים ⁦62 nm⁩ והמרחק ביניהם ⁦272 nm⁩.",
+        },
+        alt: {
+          en: "Thirteen narrow strips stacked vertically. Strips near the top and the bottom show one smooth bright band, and the middle strips show the band broken into a row of bright spots.",
+          he: "שלוש־עשרה רצועות צרות, זו מעל זו. ברצועות שליד הקצה העליון והתחתון נראה פס בהיר חלק אחד, וברצועות האמצעיות הפס שבור לשורה של כתמים בהירים.",
+        },
+        term: "double-slit-diffraction",
+      }),
+      figure("claus-jonsson/electron-build-up-2013.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "The step he could not take", he: "הצעד שלא יכול היה לעשות" },
+        caption: {
+          en: "The same 2013 experiment, recorded electron by electron. The panels hold 2, 7, 209, 1004 and 6235 electrons. Each arrives as one dot, and the bands appear only when many dots have collected. Jönsson's photographs of 1961 show only the finished pattern.",
+          he: "אותו ניסוי מ־2013, רשום אלקטרון אחר אלקטרון. בתמונות יש 2, 7, 209, 1004 ו־6235 אלקטרונים. כל אחד מגיע כנקודה אחת, והפסים מופיעים רק כשנאספות נקודות רבות. בתצלומים של ינסון מ־1961 רואים רק את התבנית המוגמרת.",
+        },
+        alt: {
+          en: "A bright row of spots at the top and five dark panels below it, with more and more dots in each, until the last shows several vertical bands.",
+          he: "שורה בהירה של כתמים בראש, ומתחתיה חמש תמונות כהות שבכל אחת יותר ויותר נקודות, עד שבאחרונה נראים כמה פסים אנכיים.",
+        },
+        term: "wave-particle-duality",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\lambda = \\frac{h}{p} \\approx 0.05\\ \\text{Å} \\quad \\text{at } 50\\ \\text{kV}",
+        text: {
+          en: "De Broglie's wavelength for the electrons Jönsson used: Planck's constant h divided by the momentum p. It is about a hundred thousand times shorter than the wavelength of visible light. That is why the slits had to be so small and the pattern had to be enlarged.",
+          he: "אורך גל דה ברויי של האלקטרונים שבהם השתמש ינסון: קבוע פלאנק h חלקי התנע p. הוא קצר פי מאה אלף בערך מאורך הגל של אור נראה. לכן הסדקים היו צריכים להיות קטנים כל כך, ואת התבנית היה צריך להגדיל.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      },
+      {
+        tex: "\\Delta x = \\frac{\\lambda L}{d} \\approx \\frac{(5\\times10^{-12}\\ \\text{m})(0.35\\ \\text{m})}{2\\times10^{-6}\\ \\text{m}} \\approx 0.9\\ \\mu\\text{m}",
+        text: {
+          en: "The distance between neighbouring bright lines. L is the distance from the slits to the pattern and d the distance between the slits. The numbers are from his paper, for slits 2 micrometres apart. The result, worked out here, is under a thousandth of a millimetre.",
+          he: "המרחק בין קווים בהירים שכנים. L הוא המרחק מהסדקים לתבנית ו־d המרחק בין הסדקים. המספרים לקוחים מהמאמר שלו, לסדקים במרחק 2 מיקרומטר זה מזה. התוצאה, שחושבה כאן, קטנה מאלפית המילימטר.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+      },
+      {
+        tex: "I_N \\propto \\frac{\\sin^{2} N\\zeta}{\\sin^{2}\\zeta}, \\qquad \\zeta = \\frac{\\pi d\\sin\\varphi}{\\lambda}",
+        text: {
+          en: "The pattern of N very narrow slits, seen at the angle φ. The strongest lines are N² times as bright as one slit alone, and they get sharper as N grows. The real slits have a width, which makes the outer lines weaker.",
+          he: "התבנית של N סדקים צרים מאוד, במבט בזווית φ. הקווים החזקים ביותר בהירים פי N² מסדק אחד לבדו, והם נעשים חדים יותר ככל ש־N גדל. לסדקים האמיתיים יש רוחב, והוא מחליש את הקווים החיצוניים.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "What each added slit does", he: "מה עושה כל סדק נוסף" },
+      intro: {
+        en: "Relative brightness that wave theory gives for very narrow slits, with one slit counted as 1, as listed in Jönsson's paper. Between the strong lines there are weak ones. He noted that the weak lines are hard to find in his photographs.",
+        he: "הבהירות היחסית שתורת הגלים נותנת לסדקים צרים מאוד, כשסדק אחד נחשב 1, כפי שהיא מופיעה במאמר של ינסון. בין הקווים החזקים יש קווים חלשים. הוא ציין שקשה למצוא את הקווים החלשים בתצלומים שלו.",
+      },
+      header: [
+        { en: "Slits", he: "סדקים" },
+        { en: "Strong lines", he: "קווים חזקים" },
+        { en: "Weak lines between them", he: "קווים חלשים ביניהם" },
+      ],
+      rows: [
+        ["2", "4", { en: "none", he: "אין" }],
+        ["3", "9", "1"],
+        ["4", "16", "32/27 ≈ 1.19"],
+        ["5", "25", { en: "25/16 ≈ 1.56, and 1", he: "⁦25/16 ≈ 1.56⁩, וגם 1" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://doi.org/10.1007/BF01342460",
+        label: { en: "The original paper of 1961, in German", he: "המאמר המקורי מ־1961, בגרמנית" },
+        publisher: "Zeitschrift für Physik",
+      },
+      {
+        url: "https://www.unicamp.br/~chibeni/textosdidaticos/jonsson-electron-diffraction-ajp-1974.pdf",
+        label: { en: "The English translation of 1974", he: "התרגום לאנגלית מ־1974" },
+        publisher: "American Journal of Physics; copy at Unicamp",
+      },
+      {
+        url: "https://physicsworld.com/a/the-double-slit-experiment/",
+        label: { en: "The double-slit experiment: who did it first with electrons", he: "ניסוי הסדק הכפול: מי היה הראשון שעשה אותו באלקטרונים" },
+        publisher: "Physics World",
+      },
+      {
+        url: "https://uni-tuebingen.de/en/271884",
+        label: { en: "Obituary by Amand Faessler, 2024", he: "הספד מאת אמנד פסלר, 2024" },
+        publisher: "University of Tübingen",
+      },
+      {
+        url: "https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018",
+        label: { en: "Controlled double-slit electron diffraction, the 2013 repeat", he: "עקיפת אלקטרונים מבוקרת בסדק כפול, החזרה על הניסוי מ־2013" },
+        publisher: "New Journal of Physics",
+      },
+    ],
+    terms: ["double-slit-diffraction", "matter-wave", "de-broglie-wavelength", "electron-biprism", "electron-microscope", "constructive-interference", "single-slit-diffraction", "wave-particle-duality"],
+  },
 };

@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { supabase } from "@/lib/supabase";
 import type { Block } from "@/lib/content/blocks";
+import type { SeedRow } from "@/lib/content/seed-rows";
 
 export type ContentKind = "topic" | "physicist" | "glossary";
 
@@ -111,9 +112,70 @@ export const getContentEntry = cache(
         return { ...fallback, localeFallback: true };
       }
     }
+    // Local preview of an entry that has never been published: it has no row in
+    // any language, so take all of it from the working tree. Same conditions.
+    if (
+      process.env.NODE_ENV === "development" &&
+      process.env.NEXT_RUNTIME !== "edge" &&
+      process.env.CONTENT_FROM_MDX === "1"
+    ) {
+      return unpublishedEntry(kind, slug, locale);
+    }
     return null;
   },
 );
+
+async function unpublishedEntry(
+  kind: ContentKind,
+  slug: string,
+  locale: string,
+): Promise<ContentEntry | null> {
+  if (
+    process.env.NODE_ENV === "development" &&
+    process.env.NEXT_RUNTIME !== "edge" &&
+    process.env.CONTENT_FROM_MDX === "1"
+  ) {
+    const { loadTopicPreview, loadSeedPreviews } = await import("./mdx-preview");
+    for (const from of locale === "en" ? ["en"] : [locale, "en"]) {
+      const localeFallback = from !== locale;
+      if (kind === "topic") {
+        const parsed = await loadTopicPreview(slug, from);
+        if (!parsed) continue;
+        return {
+          kind,
+          slug,
+          locale: from,
+          title: parsed.title,
+          subtitle: parsed.subtitle || null,
+          blocks: parsed.blocks,
+          asideBlocks: parsed.asideBlocks,
+          meta: { eyebrow: parsed.eyebrow, aside: parsed.aside },
+          sourceHash: null,
+          updatedAt: null,
+          localeFallback,
+        };
+      }
+      const row = (await loadSeedPreviews(kind, from)).find((r) => r.slug === slug);
+      if (row) return { ...seedEntry(row), localeFallback };
+    }
+  }
+  return null;
+}
+
+function seedEntry(row: SeedRow): Omit<ContentEntry, "localeFallback"> {
+  return {
+    kind: row.kind,
+    slug: row.slug,
+    locale: row.locale,
+    title: row.title,
+    subtitle: row.subtitle,
+    blocks: row.blocks,
+    asideBlocks: row.aside_blocks,
+    meta: row.meta,
+    sourceHash: null,
+    updatedAt: null,
+  };
+}
 
 async function fetchMany(
   kind: ContentKind,
@@ -135,7 +197,7 @@ async function fetchMany(
   if (error) throw error;
   if (!data) return [];
 
-  return (data as unknown as Array<Record<string, unknown>>).map((row) => ({
+  const entries = (data as unknown as Array<Record<string, unknown>>).map((row) => ({
     kind: row.kind as ContentKind,
     slug: row.slug as string,
     locale: row.locale as string,
@@ -147,6 +209,22 @@ async function fetchMany(
     sourceHash: (row.source_hash as string | null) ?? null,
     updatedAt: (row.updated_at as string | null) ?? null,
   }));
+
+  // Local preview: lists and link cards also show seed entries not yet published.
+  if (
+    process.env.NODE_ENV === "development" &&
+    process.env.NEXT_RUNTIME !== "edge" &&
+    process.env.CONTENT_FROM_MDX === "1" &&
+    kind !== "topic"
+  ) {
+    const { loadSeedPreviews } = await import("./mdx-preview");
+    const known = new Set(entries.map((e) => e.slug));
+    for (const row of await loadSeedPreviews(kind, locale)) {
+      if (known.has(row.slug) || (slugs && !slugs.includes(row.slug))) continue;
+      entries.push(seedEntry(row));
+    }
+  }
+  return entries;
 }
 
 /**

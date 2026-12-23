@@ -1,0 +1,77 @@
+{
+  "statement": "In Vienna in 1999 a beam of C₆₀ molecules (720 u) with a most probable speed of 220 m/s passed a grating of period 100 nm; the pattern was read 1.25 m behind it. Find the wavelength of the molecules and the distance from the central peak to the first side peak. Then decide what heat radiation from the hot molecules does to the fringes. In 2019 the same city saw interference of molecules of 25 000 u with wavelengths down to 53 fm: find the speed that goes with 53 fm. Use h = 6.626 × 10⁻³⁴ J·s and 1 u = 1.6605 × 10⁻²⁷ kg.",
+  "steps": {
+    "approach": {
+      "prompt": "Which mass and which length go into the fringe spacing for a molecule?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The mass of one carbon atom, because the atoms go through one by one.",
+          "why": "The sixty atoms travel together as one body, and its momentum is the momentum of the whole molecule."
+        },
+        {
+          "id": "b",
+          "text": "The mass of the whole molecule in λ = h/(mv), and the period of the grating as d."
+        },
+        {
+          "id": "c",
+          "text": "The mass of an electron, since only electrons make waves.",
+          "why": "λ = h/p holds for every body. A heavier one only has a shorter wavelength."
+        },
+        {
+          "id": "d",
+          "text": "The diameter of the molecule as its wavelength.",
+          "why": "The wavelength follows from the momentum. For C₆₀ here it is hundreds of times smaller than the molecule."
+        }
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the wavelength of the C₆₀ molecules, in pm.",
+      "hint": "λ = h/(mv) with m = 720 × 1.6605 × 10⁻²⁷ kg.",
+      "commonMistakes": [
+        "left the mass in atomic mass units",
+        "used the mass of a single carbon atom"
+      ]
+    },
+    "dy": {
+      "prompt": "Find the distance from the central peak to the first side peak, in µm.",
+      "hint": "For small angles Δy = λL/d, as for two slits a distance d apart.",
+      "commonMistakes": [
+        "used the width of a slit instead of the period"
+      ]
+    },
+    "photon": {
+      "prompt": "The molecules are hot and give off infrared photons of about 10 µm on the way. Neighbouring slits are 0.1 µm apart. What happens to the fringes?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "They vanish: each photon kicks the molecule off its course.",
+          "why": "The recoil from an infrared photon is tiny, and what matters is whether the photon carries a record of the path."
+        },
+        {
+          "id": "b",
+          "text": "They vanish: a molecule that shines is no longer a quantum object.",
+          "why": "There is no such switch. What counts is whether the light tells the two paths apart."
+        },
+        {
+          "id": "c",
+          "text": "They survive: a wave 10 µm long cannot tell apart two places 0.1 µm apart, so it records almost nothing about the path."
+        },
+        {
+          "id": "d",
+          "text": "They survive, but only because nobody collects the photons.",
+          "why": "Collecting them makes no difference. A photon that could tell the paths apart would spoil the fringes even if it flew off unseen."
+        }
+      ]
+    },
+    "v_M": {
+      "prompt": "Find the speed of a 25 000 u molecule whose wavelength is 53 fm, in m/s.",
+      "hint": "v = h/(Mλ). One femtometre is 10⁻¹⁵ m.",
+      "commonMistakes": [
+        "used 10⁻¹² for femto"
+      ]
+    }
+  },
+  "finalAnswerProse": "C₆₀ at 220 m/s has a wavelength of 2.5 pm and its first side peak lies 31 µm from the centre; the 25 000 u molecule moves at about 300 m/s.",
+  "walkthrough": "C₆₀: p = 720 × 1.6605 × 10⁻²⁷ kg × 220 m/s = 2.63 × 10⁻²² kg·m/s, so λ = h/p = 2.52 × 10⁻¹² m = 2.52 pm.\n\nFirst side peak: Δy = λL/d = 2.52 × 10⁻¹² × 1.25 / 10⁻⁷ = 3.15 × 10⁻⁵ m, about 31 µm.\n\nHeat radiation: light can only show a position to within about its own wavelength. A 10 µm wave cannot separate paths 0.1 µm apart, so the photon leaves with almost the same state whichever path the molecule took, and the fringes stay.\n\nHeavy molecule: v = h/(Mλ) = 6.626 × 10⁻³⁴ / (25 000 × 1.6605 × 10⁻²⁷ × 53 × 10⁻¹⁵) ≈ 301 m/s. It is about as fast as the C₆₀ but 35 times heavier, so its wavelength is about 50 times shorter."
+}

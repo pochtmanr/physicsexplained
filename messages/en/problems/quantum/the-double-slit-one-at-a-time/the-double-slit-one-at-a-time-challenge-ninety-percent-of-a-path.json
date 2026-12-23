@@ -1,0 +1,54 @@
+{
+  "statement": "Two equally strong paths lead to a screen. Each electron leaves a record from which an experimenter can name its path correctly 90 % of the time, and nothing else disturbs the experiment. Find the distinguishability D of the paths, the best fringe contrast V that is still possible, and the chance of a hit at a dark fringe divided by that at the bright fringe beside it.",
+  "steps": {
+    "approach": {
+      "prompt": "What does a guess that is right 90 % of the time say about the fringes?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "They are gone: any path record destroys the interference completely.",
+          "why": "Only a certain record does. A partial record leaves partial fringes."
+        },
+        {
+          "id": "b",
+          "text": "They have contrast 0.10, because 10 % of the path is unknown.",
+          "why": "Knowledge and contrast do not add up to 1. It is their squares that do, and a guess of 50 % already counts as no knowledge."
+        },
+        {
+          "id": "c",
+          "text": "Nothing: they are unchanged unless somebody reads the record.",
+          "why": "The fringes depend on the records the paths leave, not on whether anyone looks at them."
+        },
+        {
+          "id": "d",
+          "text": "Turn the guess into D, where 50 % means D = 0 and 100 % means D = 1; then V can be at most √(1 − D²)."
+        }
+      ]
+    },
+    "D": {
+      "prompt": "Find the distinguishability D.",
+      "hint": "A guess with no information is right half the time. The chance of being right is (1 + D)/2.",
+      "commonMistakes": [
+        "took D = 0.90"
+      ]
+    },
+    "V": {
+      "prompt": "Find the largest possible contrast V.",
+      "hint": "D² + V² = 1 at best.",
+      "commonMistakes": [
+        "used V = 1 − D",
+        "forgot the square root"
+      ]
+    },
+    "ratio": {
+      "prompt": "Find P_min/P_max.",
+      "hint": "The pattern goes as 1 + V cos φ: its extremes are 1 − V and 1 + V.",
+      "commonMistakes": [
+        "gave 1 − V",
+        "used V itself as the ratio"
+      ]
+    }
+  },
+  "finalAnswerProse": "D = 0.80 leaves a contrast of at most 0.60: the dark fringes hold a quarter of what the bright ones do.",
+  "walkthrough": "A coin toss names the path correctly half the time, so knowledge starts from there: w = (1 + D)/2 gives D = 2 × 0.90 − 1 = 0.80.\n\nFor two paths D² + V² ≤ 1. With no noise the equality holds: V = √(1 − 0.64) = 0.60.\n\nThe pattern is proportional to 1 + V cos φ, so the darkest and brightest places are in the ratio (1 − 0.60)/(1 + 0.60) = 0.25.\n\nEven a path that is known nine times out of ten leaves fringes that are easy to see. And no one has to read the record: the contrast has already dropped to 0.60 when it exists."
+}

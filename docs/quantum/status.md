@@ -52,10 +52,41 @@ stationary-state · bohr-model · energy-level · quantum-number · ground-state
 excited-state · ionization-energy · rydberg-formula · spectral-line ·
 balmer-series · correspondence-principle — all ✅, published EN + HE
 
+## Module 2 · Wave–Particle Duality
+
+| FIG | Topic | Maths+tests | Figures (3) | Guides | EN essay | Problems (5) | Review | HE essay | HE strings | iOS ports | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 06 | de-broglie-matter-waves | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 ported, not committed | live |
+| 07 | electron-diffraction | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 ported, not committed | live |
+| 08 | the-double-slit-one-at-a-time | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 ported, not committed | live |
+| 09 | wave-packets-and-group-velocity | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | 🔶 ported, not committed | live |
+
+| Topic | Scene components |
+|---|---|
+| de-broglie-matter-waves | `MatterWavelengthScene` · `WavelengthEnergyScene` · `OrbitStandingWaveScene` |
+| electron-diffraction | `DavissonGermerScene` · `BraggPlanesScene` · `ThomsonRingsScene` |
+| the-double-slit-one-at-a-time | `ElectronBuildupScene` · `TwoPathPhasorScene` · `WhichPathScene` |
+| wave-packets-and-group-velocity | `PacketBuilderScene` · `PhaseGroupScene` · `PacketSpreadingScene` |
+| dictionary only (`components/physics/dictionary-duality/`) | `MicroscopeResolutionScene` · `CrystalLatticeScene` · `ElectronBiprismScene` · `MatterRecordsScene` · `DispersionRelationScene` · `WaterWaveGroupScene` · `QuantumEraserScene` · `StarVisibilityScene` |
+
+Dictionary articles (full, EN + HE): de-broglie-wavelength · matter-wave · wave-particle-duality ·
+electron-diffraction · davisson-germer-experiment · braggs-law · crystal-lattice · electron-microscope ·
+which-path-information · complementarity · probability-amplitude · fringe-visibility · quantum-eraser ·
+electron-biprism · matter-wave-interferometry · dispersion-relation · wave-packet-spreading ·
+wave-packet · group-velocity · phase-velocity (the last three were stubs; their short glossary text is replaced too).
+
+Scientists (EN + HE): louis-de-broglie · paul-langevin · clinton-davisson · lester-germer ·
+george-paget-thomson · william-henry-bragg · william-lawrence-bragg · claus-jonsson · akira-tonomura.
+
+Playground: Matter Wave Lab, `/play/matter-wave-lab`, `components/playgrounds/matter-wave-lab/`; iOS port in progress.
+
+Text for terms and scientists: `content/seeds/quantum-module-2.*.json`. Publish them with
+`pnpm content:publish-seeds --only quantum-module-2`, never without `--only`: the older seeds would overwrite newer live text.
+
 ## Publishing (owner only, in this order)
 
 ```
-DOTENV_CONFIG_PATH=.env.local pnpm content:publish-seeds
+DOTENV_CONFIG_PATH=.env.local pnpm content:publish-seeds --only quantum-module-<n>
 DOTENV_CONFIG_PATH=.env.local pnpm content:publish --only quantum/<topic>   # each live topic
 DOTENV_CONFIG_PATH=.env.local pnpm content:publish-taxonomy
 DOTENV_CONFIG_PATH=.env.local pnpm content:publish-problems

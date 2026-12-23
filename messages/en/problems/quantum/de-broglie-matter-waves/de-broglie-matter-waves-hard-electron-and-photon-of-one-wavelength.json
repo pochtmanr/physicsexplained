@@ -1,0 +1,56 @@
+{
+  "statement": "To see detail the size of an atom you need waves about 0.10 nm long. Compare two ways of getting them: X-ray photons and electrons. Find the photon energy, the electron's kinetic energy, and how many times larger the first is. Use hc = 1239.84 eV·nm and mₑc² = 511 000 eV, and treat the electron as slow.",
+  "steps": {
+    "approach": {
+      "prompt": "The photon and the electron have the same wavelength. What else do they share?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Their momentum, h/λ. Their energies differ."
+        },
+        {
+          "id": "b",
+          "text": "Their energy, because E = hν and equal wavelengths mean equal frequencies.",
+          "why": "Equal wavelength does not mean equal frequency: the two waves do not travel at the same speed. The relation that λ fixes is p = h/λ."
+        },
+        {
+          "id": "c",
+          "text": "Their speed, since both are waves of the same length.",
+          "why": "The photon moves at c. The electron here moves at about 2.4 % of c, given by its momentum and its mass."
+        },
+        {
+          "id": "d",
+          "text": "Nothing: photons and electrons follow different wavelength formulas.",
+          "why": "Both obey λ = h/p. Only the step from momentum to energy differs: E = pc for the photon, K = p²/2m for the slow electron."
+        }
+      ]
+    },
+    "E_photon": {
+      "prompt": "Find the photon's energy, in keV.",
+      "hint": "E = pc = hc/λ. With hc in eV·nm and λ in nm the result is in eV.",
+      "commonMistakes": [
+        "gave the answer in eV where keV was asked for",
+        "used K = p²/2m for the photon"
+      ]
+    },
+    "K": {
+      "prompt": "Find the electron's kinetic energy, in eV.",
+      "hint": "K = p²/2m = (hc)²/(2mₑc²λ²).",
+      "commonMistakes": [
+        "used K = hc/λ for the electron",
+        "forgot to square hc or λ",
+        "left out the factor 2"
+      ]
+    },
+    "ratio": {
+      "prompt": "Find the ratio of the photon's energy to the electron's.",
+      "hint": "Divide, with both energies in the same unit. In symbols it is 2mₑc²λ/hc.",
+      "commonMistakes": [
+        "divided keV by eV",
+        "turned the fraction over"
+      ]
+    }
+  },
+  "finalAnswerProse": "The photon needs 12.4 keV and the electron only 150 eV: about 82 times less for the same wavelength.",
+  "walkthrough": "Equal wavelengths mean equal momenta, p = h/λ, so pc = hc/λ = 1239.84/0.10 ≈ 12 398 eV for both.\n\nFor the photon that is the energy: E = 12.4 keV, an X-ray.\n\nFor the slow electron K = p²/2m = (pc)²/(2mₑc²) = 12 398²/(2 × 511 000) ≈ 150 eV. This is tiny beside 511 keV, so treating the electron as slow was justified.\n\nThe ratio is 12 398/150.4 ≈ 82. An electron reaches atomic wavelengths after a voltage of 150 V, while X-rays of that wavelength take a tube of many kilovolts."
+}

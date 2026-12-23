@@ -1,0 +1,46 @@
+{
+  "statement": "An electron's wave packet has a central wavelength of 1.00 nm and is to be no wider than σ_x = 0.200 nm. Find the smallest spread of wavenumbers σ_k it can be built from, and compare that spread with the central wavenumber.",
+  "steps": {
+    "approach": {
+      "prompt": "Can the packet be built from the single wavelength 1.00 nm?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, if the wave is switched on and off quickly enough.",
+          "why": "Switching a wave on and off is what adds other wavenumbers to it. A wave that starts and stops is no longer one wavelength."
+        },
+        {
+          "id": "b",
+          "text": "Yes, but only for an electron at rest.",
+          "why": "An electron with p = 0 has k = 0 and no wavelength of 1 nm. And one value of k gives a wave of the same strength everywhere, whatever the value."
+        },
+        {
+          "id": "c",
+          "text": "No. One wavenumber gives a wave that is equally strong everywhere; a packet needs a range of them, with σ_x·σ_k ≥ 1/2."
+        },
+        {
+          "id": "d",
+          "text": "No, because a packet must be at least one wavelength wide.",
+          "why": "A packet may be narrower than its central wavelength, as here. The price is a wide range of wavenumbers."
+        }
+      ]
+    },
+    "sigma_k": {
+      "prompt": "Find the smallest possible σ_k, in nm⁻¹.",
+      "hint": "The narrowest range belongs to a Gaussian packet, for which σ_x·σ_k = 1/2.",
+      "commonMistakes": [
+        "used σ_x·σ_k = 1 or 2π instead of 1/2",
+        "multiplied by σ_x instead of dividing"
+      ]
+    },
+    "fraction": {
+      "prompt": "Divide it by the central wavenumber k₀ = 2π/λ.",
+      "hint": "k₀ = 2π/1.00 nm = 6.28 nm⁻¹.",
+      "commonMistakes": [
+        "used 1/λ for the wavenumber, leaving out 2π"
+      ]
+    }
+  },
+  "finalAnswerProse": "The packet needs σ_k of at least 2.50 nm⁻¹, about 40 % of its central wavenumber.",
+  "walkthrough": "One wavenumber means one endless wave, with the same strength everywhere. To confine the wave to σ_x, waves of different k must be added so that they agree in the middle and cancel outside.\n\nThe least spread that does it is σ_k = 1/(2σ_x) = 1/(2 × 0.200 nm) = 2.50 nm⁻¹.\n\nThe central wavenumber is k₀ = 2π/λ = 6.28 nm⁻¹, so σ_k/k₀ = 2.50/6.28 ≈ 0.40.\n\nMomentum is ħk, so the electron's momentum is spread by 40 % too. A packet five times shorter than its own central wavelength has hardly any wavelength of its own."
+}

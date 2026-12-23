@@ -9,8 +9,13 @@ import * as momentumOfLight from "./the-momentum-of-light";
 import * as bohrAtom from "./the-bohr-atom";
 import * as franckHertz from "./the-franck-hertz-experiment";
 import * as dictionaryBohr from "./dictionary-bohr";
+import * as deBroglie from "./de-broglie-matter-waves";
+import * as electronDiffraction from "./electron-diffraction";
+import * as doubleSlit from "./the-double-slit-one-at-a-time";
+import * as wavePackets from "./wave-packets-and-group-velocity";
+import * as dictionaryDuality from "./dictionary-duality";
 
-const TOPICS = [blackBody, photoelectric, momentumOfLight, bohrAtom, franckHertz, dictionaryBohr];
+const TOPICS = [blackBody, photoelectric, momentumOfLight, bohrAtom, franckHertz, dictionaryBohr, deBroglie, electronDiffraction, doubleSlit, wavePackets, dictionaryDuality];
 
 export const QUANTUM_GUIDES: Readonly<Record<string, FigureGuide>> = Object.assign(
   {},

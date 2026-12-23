@@ -1,0 +1,227 @@
+{
+  "glossary": [],
+  "physicists": [
+    {
+      "slug": "louis-de-broglie",
+      "name": "Louis de Broglie",
+      "subtitle": "The French theorist who proposed that every moving particle has a wavelength, λ = h/p, three years before electrons were seen to diffract.",
+      "born": "1892",
+      "died": "1987",
+      "nationality": "French",
+      "bio": [
+        "Louis-Victor de Broglie was born in Dieppe on 15 August 1892, one of five children of Victor, duc de Broglie, and Pauline d'Armaillé. The family, Piedmontese in origin, had supplied France with soldiers and diplomats since the seventeenth century. After his father's death in 1906 his education was supervised by his elder brother Maurice, a naval officer who had become a physicist and kept a private laboratory. Louis left the Lycée Janson de Sailly in 1909, took a degree in history at the Sorbonne in 1910 and briefly tried law. Reading Henri Poincaré turned him to science, and so did the reports of the first Solvay conference of 1911, where Maurice was one of the secretaries and the subject was quanta. He took his science degree in 1913.",
+        "Military service came next, and the war stretched it to 1919. De Broglie spent it with the army's wireless service at the station on the Eiffel Tower, where he worked with Maurice and Léon Brillouin on radio links for submarines. Back in physics, he followed Paul Langevin's lectures on relativity and quanta at the Collège de France and joined his brother's laboratory, which studied the electrons that X-rays knock out of atoms. Those measurements made light look like a stream of particles, while the diffraction of the same X-rays by crystals showed waves. The brothers concluded that X-rays had to be described as both.",
+        "In the summer of 1923 Louis extended the idea to matter. Three short notes appeared in the Comptes rendus of the Academy of Sciences, dated 10 September, 24 September and 8 October. He gave a particle an internal rhythm whose frequency follows from its rest energy, then used relativity to find the wave that always stays in step with it. For an electron circling an atom, the wave must meet itself in phase after each turn, and that condition is exactly Bohr's rule for the allowed orbits. A rule that had been imposed without a reason became a resonance. The second note made a prediction: a stream of electrons passing through a small enough opening would be diffracted, and this was where to look for a test.",
+        "He worked the notes into a doctoral thesis, Recherches sur la théorie des quanta, and defended it at the Sorbonne on 25 November 1924 before Jean Perrin, Élie Cartan, Charles Mauguin and Langevin. Perrin asked how the waves might be observed; de Broglie later recalled answering that electrons should be scattered from crystals. Mauguin admitted years afterwards that he had accepted the results without believing that the waves were real. Langevin's report listed difficulties, yet found the originality and depth of the ideas ample reason to accept the thesis. Langevin also brought it to Albert Einstein. Accounts disagree on when, but Einstein's letter saying that de Broglie had 'lifted a corner of the great veil' is dated 16 December 1924, three weeks after the defence.",
+        "Einstein cited the thesis in a paper on the quantum theory of gases published in early 1925, and that citation carried it to readers who had missed the notes. Erwin Schrödinger followed it up and in 1926 published the wave equation that replaced de Broglie's picture of a wave running round an orbit. He told Einstein that without the remark in that paper he might never have found it. Experiment followed in 1927: Clinton Davisson and Lester Germer in New York and George Paget Thomson in Aberdeen diffracted electrons from crystals and measured the predicted wavelength. In 1929 de Broglie received the Nobel Prize in Physics 'for his discovery of the wave nature of electrons'.",
+        "What the wave is remained the question of his life. In 1927 he tried to keep both a real particle and a wave that guides it, and presented a simplified form, the pilot wave, at the Solvay conference that October. It was criticised there, and he soon adopted the view of Bohr and Born, in which the wave gives probabilities. He taught that view for two decades. In 1952 David Bohm published a theory in which waves again guide particles, and de Broglie went back to his first idea and worked on it with a small group for the rest of his career. Most physicists did not follow him. Pilot-wave theory survives today as one of the interpretations of quantum mechanics.",
+        "He taught at the Institut Henri Poincaré from 1928, held the chair of theoretical physics at the Paris Faculty of Sciences from the early 1930s, and retired in 1962. The Academy of Sciences elected him in 1933 and made him a permanent secretary in 1942; the Académie française elected him on 12 October 1944, by a vote of 17 members because the war had left it short of its quorum of 20. In 1952 he received the first Kalinga Prize of UNESCO for explaining physics to the public. He became duke when Maurice died in 1960, never married, and died at Louveciennes on 19 March 1987. His relation λ = h/p is now a working tool: electron microscopes, neutron diffraction and atom interferometers are all designed with it."
+      ],
+      "contributions": [
+        "Proposed in 1923 that every moving particle has an associated wave, extending to matter what Einstein had proposed for light",
+        "Related a particle's momentum to a wavelength, λ = h/p",
+        "Explained Bohr's allowed orbits as those on which the electron's wave meets itself in phase",
+        "Predicted in September 1923 that a stream of electrons would be diffracted by a small enough opening",
+        "Showed that a particle moves at the group velocity of its waves, and matched the principle of least action to Fermat's principle for rays",
+        "Studied X-ray absorption and photoelectrons with Maurice de Broglie and Alexandre Dauvillier, 1920 to 1924",
+        "Presented the pilot-wave interpretation of quantum mechanics in 1927 and returned to it from 1952"
+      ],
+      "majorWorks": [
+        {
+          "title": "Ondes et quanta (Waves and quanta)",
+          "year": "1923",
+          "description": "The first of three notes in the Comptes rendus, volume 177. It attaches a wave to a moving particle and recovers Bohr's orbits from it."
+        },
+        {
+          "title": "Quanta de lumière, diffraction et interférences (Light quanta, diffraction and interference)",
+          "year": "1923",
+          "description": "The second note, dated 24 September. It predicts that electrons can be diffracted."
+        },
+        {
+          "title": "Recherches sur la théorie des quanta (Researches on the theory of quanta)",
+          "year": "1924",
+          "description": "His doctoral thesis, defended on 25 November 1924 and printed in the Annales de Physique in 1925."
+        },
+        {
+          "title": "Ondes et mouvements (Waves and motions)",
+          "year": "1926",
+          "description": "His first book on the new mechanics, the opening volume of a series edited by Émile Borel and Marcel Brillouin."
+        },
+        {
+          "title": "La mécanique ondulatoire (Wave mechanics)",
+          "year": "1928",
+          "description": "A textbook on wave mechanics, published by Gauthier-Villars."
+        },
+        {
+          "title": "The wave nature of the electron",
+          "year": "1929",
+          "description": "His Nobel lecture, which derives λ = h/p and gives the wavelength of an electron for any accelerating voltage."
+        },
+        {
+          "title": "Une tentative d'interprétation causale et non linéaire de la mécanique ondulatoire (Non-linear Wave Mechanics: A Causal Interpretation)",
+          "year": "1956",
+          "description": "The book-length return to his idea of 1927 that a real particle rides on a real wave."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "de-broglie-matter-waves"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "wave-packets-and-group-velocity"
+        }
+      ]
+    },
+    {
+      "slug": "paul-langevin",
+      "name": "Paul Langevin",
+      "subtitle": "The French physicist who explained magnetism with electrons, turned quartz into sonar, and put de Broglie's thesis in Einstein's hands.",
+      "born": "1872",
+      "died": "1946",
+      "nationality": "French",
+      "bio": [
+        "Paul Langevin was born in Montmartre, Paris, on 23 January 1872, the second son of Victor Langevin, a surveyor who appraised building work. His parents had lived through the siege of Paris and the crushing of the Commune, and he later said that their stories gave him a horror of violence and a longing for social justice. He was a pupil of the free public schools and in 1888 entered the city's new school of industrial physics and chemistry, today ESPCI, where Pierre Curie supervised his laboratory work. He came first in the entrance examination of the École Normale Supérieure in 1893 and first in the national teaching examination in physics in 1897.",
+        "A scholarship then took him to Cambridge for a year with J. J. Thomson at the Cavendish Laboratory, where Ernest Rutherford and C. T. R. Wilson became his friends. He studied gases ionised by X-rays and found, independently of Georges Sagnac, that X-rays striking a metal knock out secondary electrons. Ionised gases became the subject of his doctorate at the Sorbonne in 1902. That year he began lecturing at the Collège de France in place of Éleuthère Mascart, whose chair he took over in 1909. He also followed Curie as professor at the school where he had been a student. He published little and slowly; much of his influence came through his lectures, which brought the new physics to a generation of French students.",
+        "In 1905 he published the first quantitative theory of magnetism built on electrons. A molecule in which electrons circulate can act as a tiny magnet. A field pulls these magnets into line, heat keeps knocking them out of it, and Langevin used Boltzmann's statistics to work out the balance. The result explained the law Curie had measured ten years earlier, that the magnetism of a gas such as oxygen falls in proportion as the absolute temperature rises. Where the moments inside a molecule cancel, he showed that a field still induces a weak opposing magnetism that does not depend on temperature. Pierre Weiss extended the theory to iron in the following years. Quantum mechanics later replaced the circling electrons, but the balance between field and heat remains.",
+        "He was among the first in France to teach relativity, and he had come close to parts of it himself. Einstein wrote after his death that Langevin would have developed the special theory if it had not been done elsewhere. In a lecture printed in 1911 Langevin described a traveller shut in a projectile that leaves the Earth at almost the speed of light, turns round at a star and comes home two years older, to find that two centuries have passed. This is the story now told as the twin paradox, and he already gave the reason for the difference: only the traveller changes velocity. In 1908 he had also given a short new derivation of Einstein's law of Brownian motion. His equation, with a drag and a random push, is still called the Langevin equation.",
+        "In the First World War he was asked to help find submerged submarines. The engineer Constantin Chilowski had proposed listening for echoes of high-pitched sound. Langevin's laboratory began work for the navy in March 1915, and in 1917 he turned to quartz, whose crystals give an electric charge when squeezed and change size when a voltage is applied, as Pierre and Jacques Curie had found in 1880 and 1881. One crystal could thus both send and receive. He glued thin quartz between two steel plates to make a source that rang at 40 kilohertz. The war ended before the system had detected an enemy submarine, but in 1920 it measured the depth of the sea off Nice. Sonar and medical ultrasound both descend from it.",
+        "Maurice de Broglie had been his student, and Maurice's brother Louis followed his lectures after the war. When Louis submitted his thesis on matter waves in 1924, Langevin wrote the report for the jury. It named difficulties that remained, such as what the waves physically are, yet judged that its originality and depth fully justified the degree. He sent the thesis to Albert Einstein, whose praise and citation made it known outside France. Langevin's own lectures treated the theory only from 1927, and critically: he did not accept the small mass that de Broglie gave to particles of light. He succeeded Hendrik Lorentz as head of the Solvay conferences on physics and chaired those of 1930 and 1933.",
+        "His politics were as public as his physics. He had signed the petition for Dreyfus as a student in 1898, joined the League of the Rights of Man, and in March 1934 was one of three founders of a committee of intellectuals against fascism. German forces arrested him at his school on 30 October 1940. He was held in the Fresnes prison and then confined to Troyes, while the Vichy government dismissed him. His son-in-law, the physicist Jacques Solomon, was executed in 1942, and his daughter Hélène was deported to Auschwitz, from which she returned. In May 1944 friends led by Frédéric Joliot helped him escape to Switzerland on false papers.",
+        "Back in Paris that autumn, he headed the commission on the reform of French schools, returned to lead his old school, and joined the Communist Party. He died in Paris on 19 December 1946 and was given a state funeral. In November 1948 his ashes were moved to the Panthéon together with those of his friend Jean Perrin. His name is on the function that describes a paramagnet, on the equation of a particle jostled by heat, and on the sandwich of quartz and steel that is still a common design for powerful ultrasound sources."
+      ],
+      "contributions": [
+        "Explained paramagnetism and diamagnetism with electrons and statistical mechanics (1905), and derived Curie's law",
+        "Found, independently of Georges Sagnac, that X-rays release secondary electrons from metals",
+        "Derived Einstein's law of Brownian motion from an equation with a random force, now the Langevin equation (1908)",
+        "Set out the story of the space traveller who ages less than the Earth, later called the twin paradox (1911)",
+        "Built the first working ultrasonic echo system based on piezoelectric quartz (1917 to 1918)",
+        "Reported on Louis de Broglie's thesis and brought it to Einstein (1924)",
+        "Taught relativity and quantum theory at the Collège de France and chaired the Solvay conferences of 1930 and 1933"
+      ],
+      "majorWorks": [
+        {
+          "title": "Recherches sur les gaz ionisés (Researches on ionised gases)",
+          "year": "1902",
+          "description": "His doctoral thesis, on how ions move, spread and recombine in a gas."
+        },
+        {
+          "title": "Magnétisme et théorie des électrons (Magnetism and the theory of electrons)",
+          "year": "1905",
+          "description": "The theory of paramagnetism and diamagnetism, in the Annales de chimie et de physique, series 8, volume 5."
+        },
+        {
+          "title": "Sur la théorie du mouvement brownien (On the theory of Brownian motion)",
+          "year": "1908",
+          "description": "A note of a few pages to the Academy of Sciences that contains the Langevin equation."
+        },
+        {
+          "title": "L'évolution de l'espace et du temps (The evolution of space and time)",
+          "year": "1911",
+          "description": "An account of relativity in the journal Scientia, with the traveller in the projectile."
+        },
+        {
+          "title": "Quartz and steel sandwich transducer",
+          "year": "1918",
+          "description": "A source and receiver of 40 kHz sound under water. The patent application is dated 17 September 1918."
+        },
+        {
+          "title": "Le principe de relativité (The principle of relativity)",
+          "year": "1922",
+          "description": "A lecture to the Société française des électriciens, published in the year Einstein spoke in Paris at his invitation."
+        },
+        {
+          "title": "La physique depuis vingt ans (Physics over the last twenty years)",
+          "year": "1923",
+          "description": "His collected essays on electrons, magnetism, relativity, quanta and teaching."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "de-broglie-matter-waves"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "dia-and-paramagnetism"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "the-twin-paradox"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "brownian-motion"
+        }
+      ]
+    },
+    {
+      "slug": "clinton-davisson",
+      "name": "Clinton Davisson",
+      "subtitle": "The American experimenter who, with Lester Germer, showed that electrons bounce off a crystal as waves, and measured their wavelength.",
+      "born": "1881",
+      "died": "1958",
+      "nationality": "American",
+      "bio": [
+        "Clinton Joseph Davisson was born in Bloomington, Illinois, on 22 October 1881. His father, a veteran of the Civil War, painted and papered houses; his mother taught school. He finished high school at twenty and won a one-year scholarship to the University of Chicago, where Robert Millikan's lectures decided him for physics. Money kept running out, so he worked for a telephone company, taught at Purdue, and from 1905 was a part-time instructor at Princeton, returning to Chicago in the summers for a degree he received in 1908. At Princeton he worked under the British physicist Owen Richardson on the charged particles given off by hot salts. He took his doctorate in 1911 and married Richardson's sister Charlotte the same summer.",
+        "The Carnegie Institute of Technology in Pittsburgh gave him a post with eighteen hours of teaching a week and almost no time for research. In 1917 the army refused him as too frail, and he took leave to do war work in New York for Western Electric, the manufacturing arm of the American telephone company. He stayed on after the war because he was promised time for basic research. The laboratory, which became Bell Telephone Laboratories in 1925, needed to understand the vacuum tubes that amplified long-distance calls, and Davisson studied how hot filaments emit electrons and what happens when electrons strike metal.",
+        "Around 1920 he and Charles Kunsman noticed that about one in a hundred of the electrons fired at nickel came back with no loss of energy. Davisson hoped to use them as Rutherford had used alpha particles, to explore the inside of the atom. Several years of measurements on six metals gave little, and Kunsman left. Lester Germer took his place in October 1924. On 5 February 1925 they found their vacuum tube cracked and the nickel target badly oxidised. They cleaned the metal by long heating in hydrogen and in vacuum. When the tube ran again that spring the pattern of scattered electrons had changed completely. The heating had turned a mass of tiny crystals into about ten large ones, and it was the arrangement of the atoms, not the atoms themselves, that steered the electrons.",
+        "They spent a year preparing a single crystal of nickel, and the first results were weak. In the summer of 1926 Davisson went on holiday to England and attended the meeting of the British Association at Oxford. There he heard Max Born cite his own earlier curves as evidence for Louis de Broglie's electron waves. Walter Elsasser had made the suggestion in print in 1925, but Davisson had not taken it up. He spent the voyage home studying Erwin Schrödinger's papers. Back in New York the search had a definite target, and on 6 January 1927 a sharp peak appeared at 65 volts. Germer wrote across the notebook page: 'First Appearance of Electron Beam.'",
+        "Their note in Nature of 16 April 1927 listed thirteen beams. The best known, for electrons accelerated through 54 volts, left the crystal at 50 degrees from the incoming beam. From that angle and the spacing of the rows of nickel atoms the wavelength is 1.65 × 10⁻⁸ centimetres; de Broglie's formula gives 1.67 × 10⁻⁸. The wording was cautious, because the other beams fitted less well, but the full paper in the Physical Review that December accounted for 29 of 30 beams. George Paget Thomson, working in Aberdeen with fast electrons and thin foils, published his own evidence two months after the first note. He later called the New York work 'a triumph of experimental skill'.",
+        "Davisson and Thomson shared the 1937 Nobel Prize in Physics. Germer, his partner throughout the decisive work, was not included; Davisson told the audience in Stockholm that a great part of the success was due to Germer's skill and perseverance. In the same lecture he described the discovery as a story with 'less of perspicacity and more of chance': the experiment had not been designed to test the wave theory, and became a test only after Oxford. The chance favoured a laboratory with an unusually good vacuum, careful habits and the freedom to follow a puzzle for eight years.",
+        "In the 1930s he turned to electron optics, the design of electric fields that focus electrons as lenses focus light, and during the Second World War to electronic devices and the physics of crystals. He retired from Bell Laboratories in 1946, went to the University of Virginia as a visiting professor in 1947, and died in Charlottesville on 1 February 1958. Scattering slow electrons from a crystal remained a difficult experiment for decades. Around 1960 Germer returned to it and helped to turn it into low-energy electron diffraction, now a standard way to see how atoms are arranged on a surface."
+      ],
+      "contributions": [
+        "Observed with Lester Germer in 1927 that electrons are diffracted by a crystal, and measured the wavelength",
+        "Verified de Broglie's relation λ = h/p for electron beams of 54 to several hundred volts",
+        "Discovered with Charles Kunsman that a small share of electrons bounce off a metal without losing energy",
+        "Showed that the crystal arrangement of a metal, not its single atoms, sets the directions of the scattered electrons",
+        "Measured the work function of tungsten and other thermionic properties of metals with Germer",
+        "Developed electron optics at Bell Laboratories in the 1930s"
+      ],
+      "majorWorks": [
+        {
+          "title": "The Scattering of Electrons by Nickel",
+          "year": "1921",
+          "description": "A two-column note in Science with Charles Kunsman on electrons that rebound without losing energy."
+        },
+        {
+          "title": "The Thermionic Work Function of Tungsten",
+          "year": "1922",
+          "description": "A paper with Lester Germer in the Physical Review on the energy needed to take an electron out of the metal."
+        },
+        {
+          "title": "The Scattering of Electrons by a Single Crystal of Nickel",
+          "year": "1927",
+          "description": "The first announcement of electron diffraction, with Germer, in Nature on 16 April."
+        },
+        {
+          "title": "Diffraction of Electrons by a Crystal of Nickel",
+          "year": "1927",
+          "description": "The full report, with Germer, in the Physical Review, volume 30, pages 705 to 740."
+        },
+        {
+          "title": "Reflection and Refraction of Electrons by a Crystal of Nickel",
+          "year": "1928",
+          "description": "A paper with Germer in the Proceedings of the National Academy of Sciences. Electrons reflect from a crystal face at chosen speeds, as X-rays do at chosen wavelengths, but the crystal also refracts them."
+        },
+        {
+          "title": "The Discovery of Electron Waves",
+          "year": "1937",
+          "description": "His Nobel lecture, which tells how a study of vacuum tubes became a test of wave mechanics."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        }
+      ]
+    }
+  ]
+}

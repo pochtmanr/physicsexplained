@@ -1,0 +1,55 @@
+{
+  "statement": "Many electron microscopes accelerate their electrons through 300 kV. Find pc for such an electron, its wavelength, and by how many percent the slow-particle formula h/√(2mK) overestimates that wavelength. Use mₑc² = 511.0 keV and hc = 1239.84 eV·nm.",
+  "steps": {
+    "approach": {
+      "prompt": "The kinetic energy is more than half the rest energy. How do you get the momentum?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "From K = p²/2m, which is exact for any particle with mass.",
+          "why": "That is the low-speed limit. At 300 keV the electron moves at 0.78 c, and K = p²/2m gives too small a momentum."
+        },
+        {
+          "id": "b",
+          "text": "From pc = K, because at this speed the electron behaves like light.",
+          "why": "That is the opposite limit, true only when K is far above 511 keV. Here it would give less than half the real momentum."
+        },
+        {
+          "id": "c",
+          "text": "From p = mv with v = √(2K/m).",
+          "why": "This v comes out at 1.08 c, faster than light: a sure sign that relativity is missing."
+        },
+        {
+          "id": "d",
+          "text": "From (K + mc²)² = (pc)² + (mc²)², which gives (pc)² = K² + 2Kmc²."
+        }
+      ]
+    },
+    "pc": {
+      "prompt": "Find pc, in keV.",
+      "hint": "The rest energy squared cancels, leaving pc = √(K² + 2Kmc²).",
+      "commonMistakes": [
+        "used the total energy in place of K",
+        "dropped the factor 2"
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the wavelength, in pm.",
+      "hint": "λ = hc/(pc). With hc in eV·nm and pc in keV, eV·nm/keV = pm.",
+      "commonMistakes": [
+        "divided hc by K instead of pc",
+        "was out by 1000 between nm and pm"
+      ]
+    },
+    "excess": {
+      "prompt": "By how many percent is the slow formula's wavelength too long?",
+      "hint": "The slow formula has √(2Kmc²) in place of √(K² + 2Kmc²). The ratio of the two is √(1 + K/2mc²).",
+      "commonMistakes": [
+        "compared the squares of the wavelengths",
+        "gave the slow value as a percentage of the true one without subtracting 100"
+      ]
+    }
+  },
+  "finalAnswerProse": "The electron's wavelength is 1.97 pm. The slow formula would give 2.24 pm, about 13.7 % too long.",
+  "walkthrough": "Total energy is E = K + mc², and E² = (pc)² + (mc²)². Subtracting gives (pc)² = K² + 2Kmc² = 300² + 2 × 300 × 511.0 = 396 600 keV², so pc ≈ 629.8 keV.\n\nThen λ = hc/(pc) = 1239.84/629.8 ≈ 1.969 pm.\n\nThe slow formula leaves out K²: hc/√306 600 ≈ 2.239 pm. The ratio is √(1 + 300/1022) ≈ 1.137, so it is 13.7 % too long.\n\nThe wave is about fifty times shorter than an atom is wide. A real microscope does not resolve 2 pm; its lenses, not the wavelength, set the limit."
+}

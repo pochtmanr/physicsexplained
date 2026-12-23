@@ -1,0 +1,124 @@
+{
+  "glossary": [
+    {
+      "slug": "braggs-law",
+      "title": "Bragg's law",
+      "subtitle": "The rule nλ = 2d sin θ for the angles at which a crystal reflects X-rays, electrons or neutrons.",
+      "definition": [
+        "Bragg's law gives the angles at which a crystal reflects a wave strongly: nλ = 2d sin θ. Here λ is the wavelength, d the distance between neighbouring planes of atoms, θ the angle between the ray and the planes, and n a whole number called the order.",
+        "Each plane reflects a small part of the wave. The part reflected one plane deeper travels farther by 2d sin θ. If this is a whole number of wavelengths, the reflections from all planes leave in step and add up. At other angles they cancel, and since a crystal has thousands of planes the reflections are very sharp. No reflection is possible if λ is longer than 2d.",
+        "The law links an angle that can be measured to a distance between atoms. For copper X-rays of 0.154 nm and the 0.282 nm planes of table salt, θ is 15.8° and the beam is turned by twice that. The law is the basis of X-ray crystallography. It holds for electrons and neutrons as well, with their de Broglie wavelength h/p."
+      ],
+      "history": "Lawrence Bragg found the law as a research student in Cambridge while explaining the X-ray photographs of Laue, Friedrich and Knipping. His paper was read on 11 November 1912 and used the angle from the perpendicular, so that the law had a cosine. The form with a sine appeared in 1913 in a paper with his father, William Henry Bragg, whose X-ray spectrometer turned the law into a method. They shared the Nobel Prize in Physics for 1915.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "william-lawrence-bragg",
+        "william-henry-bragg"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        }
+      ]
+    },
+    {
+      "slug": "crystal-lattice",
+      "title": "Crystal lattice",
+      "subtitle": "The regular grid of points on which a crystal repeats itself.",
+      "definition": [
+        "A crystal lattice is the regular grid of points on which a crystal repeats itself. From every point the surroundings look exactly the same. Put the same group of atoms, the basis, on each point and the result is the crystal.",
+        "The block that repeats is the unit cell, a few tenths of a nanometre along an edge in metals and simple salts. A cube allows three lattices: simple, with points at the corners; body-centred, as in iron; and face-centred, as in nickel, copper and gold. Their points have 6, 8 and 12 nearest neighbours. In three dimensions there are 14 different lattices in all.",
+        "The points lie on many families of parallel planes, and for a cubic cell of edge a the planes (hkl) are a/√(h² + k² + l²) apart. These distances are close to the wavelengths of X-rays and of slow electrons and neutrons, so a crystal acts as a diffraction grating for them. The directions of the diffracted beams reveal the lattice, and their strengths the atoms on it."
+      ],
+      "history": "René-Just Haüy explained the faces of crystals by equal stacked blocks in 1784. Moritz Frankenheim counted 15 lattices in 1842, and Auguste Bravais gave the right number, 14, in 1848. The diffraction of X-rays, found in 1912 by Laue, Friedrich and Knipping, showed that the lattices are real. In 1982 Dan Shechtman saw a solid that is ordered but does not repeat, a quasicrystal.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "william-lawrence-bragg",
+        "william-henry-bragg"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        }
+      ]
+    },
+    {
+      "slug": "wave-particle-duality",
+      "title": "Wave–particle duality",
+      "subtitle": "Light and matter spread and interfere like waves, and are detected as whole particles.",
+      "definition": [
+        "Wave–particle duality is the fact that light and matter show both wave and particle behaviour. They spread, bend and interfere as waves do, but whenever they are detected they give up their energy in whole portions, one at a time. It is true of light, electrons, neutrons, atoms and large molecules.",
+        "Two formulas join the sides: E = hν and p = h/λ. Energy and momentum belong to the particle, frequency and wavelength to the wave, and Planck's constant h converts one into the other. Single electrons sent past two slits show both sides at once: each makes one dot at a place that cannot be predicted, and thousands of dots form fringes.",
+        "Quantum mechanics does not switch between two pictures. A wave of probability amplitudes gives the chance of each detection, and each detection is a single whole event. If a physical record of the path exists the fringes fade, whether or not anybody reads it. Duality is a summary of experiments; what the wave is in itself is still debated."
+      ],
+      "history": "Thomas Young showed in 1801 that light interferes. Albert Einstein explained the photoelectric effect by portions of light in 1905 and in 1909 called for a fusion of the wave and particle theories. Louis de Broglie extended the idea to matter in 1923 and 1924, and electron diffraction confirmed it in 1927, the year in which Niels Bohr presented complementarity. In 1986 Grangier, Roger and Aspect showed both sides with single photons from one source.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "louis-de-broglie",
+        "albert-einstein",
+        "niels-bohr"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "de-broglie-matter-waves"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-double-slit-one-at-a-time"
+        }
+      ]
+    },
+    {
+      "slug": "electron-biprism",
+      "title": "Electron biprism",
+      "subtitle": "A thin charged filament that bends the two halves of an electron beam together and makes them interfere.",
+      "definition": [
+        "An electron biprism is a very thin charged filament stretched across a beam of electrons between two earthed plates. A positive filament bends the electrons on each side towards the other side, so that the two halves of the beam overlap behind it and form evenly spaced fringes.",
+        "Electrons that pass farther out feel a weaker force but for a longer stretch, and the two effects cancel. Each half is therefore turned as a whole by one small angle, as if by a prism. The two halves seem to come from two virtual sources that are perfectly in step. A higher voltage moves these sources apart, which widens the overlap and makes the fringes finer. At 50 kV and 10 V the angle is about 36 millionths of a radian.",
+        "Many double-slit experiments with single electrons, including that of Akira Tonomura's group in 1989, used a biprism and no slits. The biprism is also the central part of electron holography, which maps electric and magnetic fields, and of tests of the Aharonov–Bohm effect."
+      ],
+      "history": "In 1953 Gottfried Möllenstedt in Tübingen put a tungsten wire into an electron microscope to block the direct beam. The wire became charged and gave a double image. With his student Heinrich Düker he turned the accident into an instrument; the first fringes were published in 1955 and a full paper in 1956.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "claus-jonsson",
+        "akira-tonomura"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-double-slit-one-at-a-time"
+        }
+      ]
+    },
+    {
+      "slug": "matter-wave-interferometry",
+      "title": "Matter-wave interferometry",
+      "subtitle": "Splitting the wave of a particle into separate paths and joining them again, to make and read fringes.",
+      "definition": [
+        "Matter-wave interferometry splits the wave of a particle into two or more paths and joins them again so that they interfere. The result is a pattern of fringes in the number of particles counted. Each particle is found whole and interferes with itself.",
+        "The wave can be split by a charged filament for electrons, by a perfect silicon crystal for neutrons, and by fine gratings or standing waves of laser light for atoms, molecules and clusters. The wavelength h/mv shrinks as the mass grows: 2.5 picometres for C₆₀ at 220 m/s, and 10 to 22 femtometres for clusters of more than 7000 sodium atoms, above 170,000 atomic mass units, which showed fringes in an experiment reported in 2026.",
+        "Anything that delays the wave on one path more than on the other shifts the fringes. Matter-wave interferometers have measured the acceleration of gravity to 3 parts in a billion and the fine-structure constant to 81 parts in a trillion, and they are used as sensors of rotation. With heavy particles they also test whether quantum rules hold for large objects."
+      ],
+      "history": "Ladislaus Marton described the first electron interferometer in 1952. Rauch, Treimer and Bonse saw the first fringes of a neutron interferometer in Vienna in 1974, and in 1975 Colella, Overhauser and Werner used one to see the effect of gravity on a quantum phase. Several groups built atom interferometers in 1991. The Vienna group reported diffraction of C₆₀ in 1999, molecules beyond 25,000 atomic mass units in 2019 and sodium clusters beyond 170,000 in 2026.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "louis-de-broglie",
+        "akira-tonomura"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-double-slit-one-at-a-time"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "de-broglie-matter-waves"
+        }
+      ]
+    }
+  ],
+  "physicists": []
+}

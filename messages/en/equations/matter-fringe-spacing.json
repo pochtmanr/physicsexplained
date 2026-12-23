@@ -1,0 +1,7 @@
+{
+  "name": "Fringe Spacing for Matter Waves",
+  "whatItSolves": "Gives the distance Δy between neighbouring bright fringes when particles of momentum p pass two slits a distance d apart and land on a screen a distance L behind them. The wavelength is the particle's own, λ = h/p.",
+  "whenToUse": "Electrons, neutrons, atoms or molecules behind two slits or a grating of period d, near the middle of a distant screen. Turned round, a measured spacing gives the wavelength, or the momentum.",
+  "whenNotTo": "A screen so close that the two paths are not nearly parallel, or angles so large that sin θ and tan θ differ. For a biprism, which bends the two beams towards each other, the spacing is λ divided by the angle between the beams.",
+  "commonMistakes": "Using the width of a slit instead of the distance between the slits. Using hc/E for the wavelength of a particle with mass. Forgetting that lenses may have enlarged the pattern after it formed."
+}

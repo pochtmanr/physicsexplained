@@ -99,7 +99,7 @@ export function schrodingerFreeParticle(
 /**
  * Deep-water gravity waves: omega = sqrt(g * k).
  * v_g = v_p / 2 — the famous "group travels at half the phase speed" result
- * that Stokes published in 1847.
+ * from Stokes's Smith's Prize question of 1876.
  */
 export function deepWaterGravityWave(
   gAccel: number = 9.80665,

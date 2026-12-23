@@ -1,0 +1,27 @@
+/*
+ * The drawing area inside the well: clear of the side card (start side, wide
+ * screens), the opener and hint pills (top) and the dock (bottom).
+ */
+.stage {
+  position: absolute;
+  inset-block: 3.25rem 4.5rem;
+  inset-inline: 0.25rem;
+}
+
+@media (min-width: 48rem) {
+  .stage {
+    inset-block: 3.25rem 5rem;
+    inset-inline: 0.75rem;
+  }
+
+  .stage[data-panel="open"] {
+    inset-block-start: 0.75rem;
+    inset-inline-start: 25.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .stage[data-panel="open"] {
+    inset-block-start: 3.25rem;
+  }
+}

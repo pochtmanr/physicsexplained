@@ -628,5 +628,194 @@
     "licenseUrl": null,
     "sourceUrl": "https://archive.org/details/elementaryprinci00gibbrich/page/n10",
     "modified": null
+  },
+  "louis-de-broglie/ondes-et-mouvements-1926.avif": {
+    "width": 865,
+    "height": 1283,
+    "credit": "Louis de Broglie, Ondes et mouvements (Gauthier-Villars, Paris, 1926); scan by the BEIC digital library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Broglie,_Louis_de_%E2%80%93_Ondes_et_mouvements,_1926_%E2%80%93_BEIC_3903635.jpg",
+    "modified": null
+  },
+  "louis-de-broglie/soldiers-1914.avif": {
+    "width": 1600,
+    "height": 1017,
+    "credit": "Unknown photographer, 1914; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:French_soldiers_including_Louis_de_Broglie_(front_row,_third_Wellcome_V0028213.jpg",
+    "modified": null
+  },
+  "paul-langevin/magnetisation-curve-1905.avif": {
+    "width": 937,
+    "height": 1600,
+    "credit": "Paul Langevin, Annales de chimie et de physique, series 8, volume 5 (1905), page 118; scan by the Bibliothèque nationale de France (Gallica)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Annales_de_chimie_et_de_physique,_s%C3%A9rie_8,_tome_5,_1905.djvu",
+    "modified": "Cropped"
+  },
+  "paul-langevin/traveller-1911.avif": {
+    "width": 971,
+    "height": 1600,
+    "credit": "Paul Langevin, Scientia, volume 10 (1911), page 50; scan by AlmaDL, University of Bologna",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scientia_-_Vol._X.djvu",
+    "modified": "Cropped"
+  },
+  "clinton-davisson/electron-tube-1927.avif": {
+    "width": 932,
+    "height": 1200,
+    "credit": "Bell Telephone Laboratories, printed in Electronics, volume 8, number 9 (September 1935), page 25; scan by the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/sim_electronics_1935-09_8_9",
+    "modified": "Cropped"
+  },
+  "lester-germer/electron-tube-1927.avif": {
+    "width": 932,
+    "height": 1200,
+    "credit": "Bell Telephone Laboratories, printed in Electronics, volume 8, number 9 (September 1935), page 25; scan by the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/sim_electronics_1935-09_8_9",
+    "modified": "Cropped"
+  },
+  "lester-germer/beam-curves-1928.avif": {
+    "width": 1295,
+    "height": 1131,
+    "credit": "C. J. Davisson, Bell System Technical Journal, volume 7, number 1 (January 1928), page 95; scan by the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/bstj7-1-90",
+    "modified": "Cropped"
+  },
+  "lester-germer/leed-screen.avif": {
+    "width": 1200,
+    "height": 1126,
+    "credit": "Killkoll at English Wikipedia, 2008",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Si100Reconstructed.png",
+    "modified": null
+  },
+  "george-paget-thomson/gold-rings-trillat.avif": {
+    "width": 1261,
+    "height": 1280,
+    "credit": "Jean-Jacques Trillat, undated; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diffraction_of_electrons_on_microcrystallitic_crystals_or_po_Wellcome_V0018969ETR.jpg",
+    "modified": null
+  },
+  "george-paget-thomson/aluminium-arcs-trillat.avif": {
+    "width": 1280,
+    "height": 1270,
+    "credit": "Jean-Jacques Trillat, undated; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diffraction_of_electrons_on_microcrystallitic_crystals_or_po_Wellcome_V0018969ETL.jpg",
+    "modified": null
+  },
+  "george-paget-thomson/aberdeen-plaque.avif": {
+    "width": 500,
+    "height": 500,
+    "credit": "watty62, 2019",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Paget_Thomson_plaque.jpg",
+    "modified": null
+  },
+  "akira-tonomura/single-electron-buildup.avif": {
+    "width": 1280,
+    "height": 754,
+    "credit": "Akira Tonomura, supplied to Wikimedia Commons through Belsazar; arranged by MikeRun",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Double-slit_experiment_results_Tanamura_4.jpg",
+    "modified": null
+  },
+  "akira-tonomura/electron-holography.avif": {
+    "width": 500,
+    "height": 1080,
+    "credit": "Koogid, 2010",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Off_axis_in_TEM.jpg",
+    "modified": null
+  },
+  "akira-tonomura/aharonov-bohm-paths.avif": {
+    "width": 500,
+    "height": 400,
+    "credit": "Khm082, 2009",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AB_effect_schematics.JPG",
+    "modified": null
+  },
+  "william-henry-bragg/range-apparatus-1912.avif": {
+    "width": 708,
+    "height": 1600,
+    "credit": "W. H. Bragg, Studies in Radioactivity, London: Macmillan, 1912, p. 14, Fig. 6; scan by the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/studiesinradioac00bragrich",
+    "modified": "Cropped"
+  },
+  "william-henry-bragg/x-ray-spectrometer.avif": {
+    "width": 1423,
+    "height": 1600,
+    "credit": "Wellcome Images L0059138; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bragg_X-ray_spectrometer,_England_Wellcome_L0059138.jpg",
+    "modified": "Cropped"
+  },
+  "william-henry-bragg/ionisation-curves-1912.avif": {
+    "width": 1600,
+    "height": 1507,
+    "credit": "W. H. Bragg, Studies in Radioactivity, London: Macmillan, 1912, p. 21, Fig. 10; scan by the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/studiesinradioac00bragrich",
+    "modified": "Cropped"
+  },
+  "william-lawrence-bragg/spectrometer-detail.avif": {
+    "width": 940,
+    "height": 420,
+    "credit": "Wellcome Images L0059139; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bragg_X-ray_spectrometer,_England_Wellcome_L0059139.jpg",
+    "modified": "Cropped"
+  },
+  "william-lawrence-bragg/sound-ranging-1918.avif": {
+    "width": 1600,
+    "height": 587,
+    "credit": "America's Munitions 1917–1918, Washington: Government Printing Office, 1919, frontispiece; scan by the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/americasmunition00unit",
+    "modified": "Rotated and cropped"
+  },
+  "claus-jonsson/two-slits-2013.avif": {
+    "width": 392,
+    "height": 887,
+    "credit": "R. Bach, D. Pope, S.-H. Liou and H. Batelaan, New Journal of Physics 15, 033018 (2013), Fig. 2",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "sourceUrl": "https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018",
+    "modified": null
+  },
+  "claus-jonsson/electron-build-up-2013.avif": {
+    "width": 324,
+    "height": 813,
+    "credit": "R. Bach, D. Pope, S.-H. Liou and H. Batelaan, New Journal of Physics 15, 033018 (2013), Fig. 3",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "sourceUrl": "https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018",
+    "modified": null
   }
 }

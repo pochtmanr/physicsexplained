@@ -1,0 +1,158 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { ElectronBuildupScene } from "@/components/physics/the-double-slit-one-at-a-time/electron-buildup-scene";
+import { TwoPathPhasorScene } from "@/components/physics/the-double-slit-one-at-a-time/two-path-phasor-scene";
+import { WhichPathScene } from "@/components/physics/the-double-slit-one-at-a-time/which-path-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Akira Tonomura", href: "/physicists/akira-tonomura" },
+  { type: "physicist", label: "Claus Jönsson", href: "/physicists/claus-jonsson" },
+  { type: "physicist", label: "Richard Feynman", href: "/physicists/richard-feynman" },
+  { type: "physicist", label: "Niels Bohr", href: "/physicists/niels-bohr" },
+  { type: "term", label: "Probability amplitude", href: "/dictionary/probability-amplitude" },
+  { type: "term", label: "Fringe visibility", href: "/dictionary/fringe-visibility" },
+  { type: "term", label: "Which-path information", href: "/dictionary/which-path-information" },
+  { type: "term", label: "Complementarity", href: "/dictionary/complementarity" },
+  { type: "term", label: "Quantum eraser", href: "/dictionary/quantum-eraser" },
+  { type: "term", label: "Electron biprism", href: "/dictionary/electron-biprism" },
+  { type: "term", label: "Matter-wave interferometry", href: "/dictionary/matter-wave-interferometry" },
+]}>
+
+
+<TopicHeader
+  eyebrow="FIG.08 · WAVE–PARTICLE DUALITY"
+  title="THE DOUBLE SLIT, ONE AT A TIME"
+  subtitle="Send electrons one by one and the interference pattern still builds up."
+/>
+
+<Section index={1} title="Tokyo, 1989: five photographs">
+
+In February 1989 the *American Journal of Physics* printed five pictures of the same small screen. They came from the Hitachi research laboratory in Kokubunji, Tokyo, where <PhysicistLink slug="akira-tonomura">Akira Tonomura</PhysicistLink> and his colleagues had let electrons through an electron microscope and marked each arrival with a dot. The first picture holds 10 dots, the second 100. They look like dust. At 3000 a faint striping appears, at 20 000 it is plain, and at 70 000 the screen is crossed by clean, evenly spaced fringes.
+
+Fringes are what waves make when they arrive by two routes. But no wave ever showed itself on that screen. Each electron arrived whole, at one spot, and the instrument was almost always empty: about a thousand electrons a second crossed its 1.5 metres at 0.41 of the speed of light, so that each was more than a hundred kilometres behind the one before. Two of them were practically never in flight together. The pattern took about twenty minutes to form, and every electron added its dot to it alone.
+
+<PhysicistLink slug="richard-feynman">Richard Feynman</PhysicistLink> had opened the third volume of his *Lectures on Physics* with this experiment. It is a phenomenon, he told his students, "which is impossible, absolutely impossible, to explain in any classical way", and "in reality, it contains the only mystery". This page is about what the experiment shows, and about the short rule that predicts it.
+
+</Section>
+
+<Section index={2} title="Eighty years of making it fainter">
+
+The idea of a source so weak that its light comes in single pieces is older than quantum mechanics. In 1909 the young G. I. Taylor, at Cambridge, photographed the shadow of a needle by gaslight. A needle's shadow has fringes along its edges, and J. J. Thomson had suggested that they might blur if the light were very feeble. Taylor dimmed the flame with smoked glass until the plate needed 2000 hours, about three months. The energy reaching it was that of a candle burning a little over a mile away. "In no case was there any diminution in the sharpness of the pattern", he reported.
+
+For electrons the difficulty is size. Their <Term slug="de-broglie-wavelength">wavelength</Term> at 50 kV is about 5 picometres, a hundred thousand times shorter than that of light, and slits must be cut to match. In Tübingen <PhysicistLink slug="claus-jonsson">Claus Jönsson</PhysicistLink> grew a copper foil around lines half a micrometre wide, peeled it from its glass plate, and had real slits with nothing in them. His patterns from one, two, three, four and five slits were published in 1961. The fringes behind two slits were about a micrometre apart and had to be magnified by electron lenses before anyone could see them. The [double slit for light](/electromagnetism/diffraction-and-the-double-slit) had been carried over to matter, though with a strong beam.
+
+A second route needs no slits. An <Term slug="electron-biprism">electron biprism</Term> is a charged filament, thinner than a micrometre, stretched across the beam. Electrons passing on one side are bent towards those passing on the other, and where the two halves overlap there are fringes. In Bologna, Pier Giorgio Merli, Gian Franco Missiroli and Giulio Pozzi combined a biprism with a sensitive television camera and filmed electrons arriving as separate flashes; their film and paper came out in 1976. Tonomura's group also used a biprism, with a detector that recorded nearly every electron and kept a running total. The two groups later disagreed in print over how much the earlier film had shown. Both saw the same thing: single spots, and fringes made of them.
+
+</Section>
+
+<Section index={3} title="One dot at a time">
+
+Feynman's version has one more step: close a slit and look again. That was done with single electrons at the University of Nebraska–Lincoln, in work published in 2013 by Roger Bach, Damian Pope, Sy-Hwang Liou and Herman Batelaan. Their slits were 62 nanometres wide and 272 nanometres apart, and a movable mask could cover either one. Electrons of 600 eV, with a wavelength of 50 picometres, arrived about once a second.
+
+The figure below computes that experiment. The film starts slowly, so that you can watch single arrivals, and then speeds up. Before it has gone far, try to say where the next dot will be.
+
+<SceneCard caption="FIG.08a — fringes built from single electrons. A computed run with the slits, the energy and the pace of the 2013 Nebraska experiment. The bars count the dots; the solid curve is the prediction from two amplitudes, the dashed one what two separate one-slit patterns would add up to. Cover a slit and watch where the electrons go." className="w-full">
+  <ElectronBuildupScene />
+</SceneCard>
+
+You cannot say, and nobody can. What is fixed is the share of electrons that each place will collect in the long run, and that share has fringes. Now cover one slit. Half as many electrons get through, the fringes vanish, and dots begin to appear in the places that had been dark. Read that the other way round: at those places, opening a second way in *stops* electrons from arriving.
+
+No stream of little pellets does this. If each electron simply went through one slit or the other, the ones that came through the first would not care whether the second was open. The two one-slit patterns would add, as the dashed curve shows, and opening a slit could only ever raise the count. The screen follows the solid curve. Nor can the electrons be arranging themselves by pushing on one another, because each is long gone before the next one sets out.
+
+</Section>
+
+<Section index={4} title="Add first, then square">
+
+The rule that gives the solid curve is short. To each way an electron can reach a point, assign a complex number, a <Term slug="probability-amplitude">probability amplitude</Term>. It behaves like a <Term slug="matter-wave">matter wave</Term> travelling that path: its phase turns once for every wavelength of the way. If nothing records which way was taken, add the amplitudes, and then square the size of the sum. The result is the chance of a hit.
+
+Take a point on a screen at distance L, a height y from the middle. The paths from two slits a distance d apart differ in length by d sin θ, so the amplitudes ψ₁ and ψ₂ have the same size A and differ in phase by
+
+<EquationBlock id="EQ.01">
+$$\varphi = \frac{2\pi}{\lambda}\,d\sin\theta \approx \frac{2\pi\,d\,y}{\lambda L}$$
+</EquationBlock>
+
+Adding first and squaring afterwards gives
+
+<EquationBlock id="EQ.02">
+$$P = |\psi_1 + \psi_2|^2 = |\psi_1|^2 + |\psi_2|^2 + 2|\psi_1||\psi_2|\cos\varphi = 4A^2\cos^2\frac{\varphi}{2}$$
+</EquationBlock>
+
+In the figure each amplitude is an arrow. Put them head to tail; the arrow from start to finish is the sum, and the area of the square drawn on it is the chance.
+
+<SceneCard caption="FIG.08b — two amplitudes, added and then squared. Move a point along the screen behind Jönsson's two slits. The second arrow turns once for each wavelength of path difference, and the area of the square on the sum traces the fringes. The dashed curve is what adding the chances would give." className="w-full">
+  <TwoPathPhasorScene />
+</SceneCard>
+
+In the middle the arrows line up. The sum is twice as long as one arrow and the square four times as large: twice what two separate slits would give. Half a turn later the arrows cancel, and two ways of arriving make a place where nothing arrives. On average over a fringe the last term of EQ.02 is zero, so no electrons are created or lost. They are moved from the dark places to the bright ones. The bright fringes come wherever φ has made a full turn, a distance
+
+<EquationBlock id="EQ.03">
+$$\Delta y = \frac{\lambda L}{d}, \qquad \lambda = \frac{h}{p}$$
+</EquationBlock>
+
+apart. For Jönsson's slits, 2.0 micrometres apart, with the pattern forming 0.35 metres behind them, this is 0.94 micrometres. Adding the chances instead would leave out the term with cos φ. What remains is |ψ₁|² + |ψ₂|², the dashed curve, and it has no dark places.
+
+</Section>
+
+<Section index={5} title="What interferes with what?">
+
+It is often said that each electron interferes with itself. The sentence is useful if it is read with care. It rules out the idea that electrons interfere with one another: if they did, a weaker beam would give weaker fringes. The Hitachi group varied the rate from 200 to 5000 electrons a second and found the contrast the same to within 10 percent.
+
+It does not mean that an electron splits in two. No one has ever found half an electron at a slit. Put a detector there and it reports a whole one, at one slit or the other. Nor does a single electron show a pattern: it makes one dot, and one dot is not a fringe. What interferes are the two *amplitudes* that belong to the one electron, and the interference shows only in where a great many electrons end up, all prepared in the same way.
+
+So which slit did it go through? In this arrangement nothing in the world holds the answer, and the rule that works treats both paths as open. The interpretations of the theory put different pictures behind the rule, and a later module compares them. They agree on every count of dots.
+
+<Callout variant="intuition">
+A pellet is counted and lands in one place. A wave spreads and passes both slits. An electron is found like a pellet, and its chances are worked out like a wave. The amplitude is the wave; the dot is what is counted. Keep the two apart and <Term slug="wave-particle-duality">wave–particle duality</Term> is no contradiction.
+</Callout>
+
+</Section>
+
+<Section index={6} title="A record of the path">
+
+Suppose that something keeps track. A particle at the slits, or a change inside the electron itself, ends up in one state if the first path was taken and in another if the second was. Now there is <Term slug="which-path-information">which-path information</Term>, and the fringes suffer. How much? Measure them by their <Term slug="fringe-visibility">visibility</Term>,
+
+<EquationBlock id="EQ.04">
+$$V = \frac{P_{\max} - P_{\min}}{P_{\max} + P_{\min}}$$
+</EquationBlock>
+
+which is 1 when the dark fringes are empty and 0 when there are none. Picture the two states of the record as arrows an angle α apart. Amplitudes interfere only so far as their records agree, which multiplies the last term of EQ.02 by cos α, so V = cos α. If α is zero the records are identical and say nothing. If α is a right angle they can be told apart with certainty. In between, the best possible reading names the path correctly with chance ½(1 + sin α). Call sin α the distinguishability D. The sine and the cosine of one angle are tied together:
+
+<EquationBlock id="EQ.05">
+$$D^2 + V^2 = 1$$
+</EquationBlock>
+
+Berthold-Georg Englert, writing in 1996, treated records blurred by noise as well, for which D² + V² is less than 1, never more. (Gregg Jaeger, Abner Shimony and Lev Vaidman had reached the same limit independently.) It turns into a formula what <PhysicistLink slug="niels-bohr">Bohr</PhysicistLink> had called <Term slug="complementarity">complementarity</Term>. The trade is gentler than the usual telling suggests: a record good enough to name the path 80 percent of the time (D = 0.6) still allows fringes of visibility 0.8.
+
+<SceneCard caption="FIG.08c — the more the path is known, the weaker the fringes. The slider improves the path record from nothing to certainty; the point moves along the quarter circle D² + V² = 1 and the hits are redrawn from the pattern. The second button sorts the same hits with a quantum eraser." className="w-full">
+  <WhichPathScene />
+</SceneCard>
+
+Two things do *not* matter. Nobody has to read the record: the fringes fade because it exists, not because somebody learns from it. And the electron need not be knocked off course. In 1998 S. Dürr, T. Nonn and G. Rempe in Konstanz recorded the paths of atoms so gently that the push was far too small to blur the fringes, and the fringes went all the same. They put it down to the link between the record and the path, not to any disturbance.
+
+A record can sometimes be made useless again. In a <Term slug="quantum-eraser">quantum eraser</Term>, proposed by Marlan Scully and Kai Drühl in 1982, the marker is not asked for the path. It is asked a different question whose answer, 1 or 2, says nothing about the path. Sort the hits by that answer and each group shows full fringes, one set lying in the gaps of the other. Experiments with pairs of photons have done this even when the marker was measured after its partner had been detected. It is tempting to say that the later choice changed what had already happened. It did not. All the hits together never show fringes, whatever is done to the markers, so someone who sees only the screen learns nothing of the choice, and no signal goes back in time. The fringes appear only when the list of answers is brought to the list of hits and used to sort them.
+
+</Section>
+
+<Section index={7} title="Heavier and heavier">
+
+Nothing in the rule mentions the mass, except through λ = h/p. In 1999 Markus Arndt, Anton Zeilinger and their group in Vienna sent C₆₀, a cage of sixty carbon atoms, through a grating with a period of 100 nanometres. At 220 metres a second its wavelength was 2.5 picometres, some four hundred times smaller than the molecule itself, and the side peaks of the interference pattern were there. In 2019 a Vienna team led by Arndt reported interference with molecules of up to 2000 atoms and more than 25 000 atomic mass units, with wavelengths down to 53 *femtometres*. That experiment used a row of gratings, a form of <Term slug="matter-wave-interferometry">matter-wave interferometry</Term> suited to such short waves, instead of two slits. In January 2026 groups in Vienna and Duisburg reported the same kind of interference with clusters of more than 7000 sodium atoms, heavier than 170 000 atomic mass units. Their three gratings were standing waves of ultraviolet laser light.
+
+The C₆₀ molecules came from an oven so hot that they glowed in the infrared, giving off a few photons on the way. Those photons were records, but poor ones: a wave some micrometres long cannot tell apart slits a tenth of a micrometre apart. Gas does better. In a later experiment the Vienna group let gas into the apparatus little by little and watched the fringes of fullerenes fade as the pressure rose, because each colliding gas molecule carried away news of where the fullerene had been.
+
+<Callout variant="note">
+This is how large things come to behave classically. A dust grain meets so much air and light that its path is recorded over and over, and its fringes are gone before they could be seen. The process is called decoherence, and it has a topic of its own in Module 11. No mass at which quantum mechanics stops working has been found.
+</Callout>
+
+</Section>
+
+<Section index={8} title="What's next — a wave that goes somewhere">
+
+The amplitude in this story is a wave that fills the space from slits to screen, and the electron is found at one point of it. Before the screen there was a beam, with electrons that left the source at some moment and arrived at a later one, moving at a definite speed. An endless wave of one wavelength does none of this: it is the same everywhere and always. To describe something that is roughly *here* and moves *there*, waves of many wavelengths have to be added, just as two were added on this page. They make a bump that travels at the speed of the particle, and that slowly spreads. Next: [wave packets and group velocity](/quantum/wave-packets-and-group-velocity).
+
+</Section>
+
+</TopicPageLayout>

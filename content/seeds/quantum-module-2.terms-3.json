@@ -1,0 +1,111 @@
+{
+  "glossary": [
+    {
+      "slug": "which-path-information",
+      "title": "Which-path information",
+      "subtitle": "Any trace that could tell which way a particle went; the better the trace, the weaker the interference.",
+      "definition": [
+        "Which-path information is any trace that could tell which of two or more ways a particle took. If the trace names the way with certainty, the interference between the ways is gone; if it only improves the odds of guessing, the fringes are weakened. The trace may be a detector click, a scattered photon, or a changed state inside the particle itself, and nobody has to read it.",
+        "The reason lies in how quantum theory combines chances. Amplitudes are added only for ways that end in exactly the same final state. When the two ways leave different records, the final states differ, each amplitude is squared alone, and the cross term that makes fringes is absent. No push on the particle is needed, and no observer's mind is involved.",
+        "Path knowledge comes in degrees. With distinguishability D, from 0 to 1, and fringe visibility V, the limit is D² + V² ≤ 1. A record good enough to name the way 80 percent of the time (D = 0.6) still allows fringes with a visibility of 0.8."
+      ],
+      "history": "Einstein proposed at the 1927 Solvay conference to find the path from the recoil of a slit, and debated it with Bohr. Wootters and Zurek analysed partial path knowledge in 1979, and Englert proved the limit D² + V² ≤ 1 for path detectors in 1996. In 1998 Dürr, Nonn and Rempe removed the fringes of atoms with a record that disturbed their motion far too little to blur them.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "niels-bohr",
+        "richard-feynman"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-double-slit-one-at-a-time"
+        }
+      ]
+    },
+    {
+      "slug": "fringe-visibility",
+      "title": "Fringe visibility",
+      "subtitle": "The contrast of an interference pattern, from 0 for even light to 1 for completely dark gaps.",
+      "definition": [
+        "Fringe visibility is the contrast of interference fringes: the brightest intensity minus the darkest, divided by their sum. It is 1 when the dark fringes are completely dark and 0 when there are no fringes at all. For single particles the chances of a hit take the place of the intensities.",
+        "Visibility drops when the two beams differ in strength, when the source is wide, when the light holds many wavelengths, when the pattern shakes, or when anything records the path. For two beams of equal strength it equals the degree of coherence of the light. It does not depend on the spacing of the fringes.",
+        "Because a wide source blurs its own fringes, visibility measures size. The fringes of a round star of angular diameter θ first vanish when the openings that collect its light are 1.22 λ/θ apart. In quantum physics visibility also limits what can be known about the path of a particle: D² + V² ≤ 1."
+      ],
+      "history": "Albert Michelson defined the visibility of fringes in a paper of 1891, taking up a suggestion of Hippolyte Fizeau that fringes could give the sizes of stars. On 13 December 1920 he and Francis Pease found that the fringes of Betelgeuse vanished with mirrors 121 inches apart, which gave a diameter of 0.047 seconds of arc, the first measured for a star other than the Sun. Van Cittert in 1934 and Zernike in 1938 connected visibility with coherence.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "albert-michelson"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-double-slit-one-at-a-time"
+        }
+      ]
+    },
+    {
+      "slug": "probability-amplitude",
+      "title": "Probability amplitude",
+      "subtitle": "A complex number whose squared size is the chance of an outcome; amplitudes of indistinguishable ways are added before squaring.",
+      "definition": [
+        "A probability amplitude is a complex number that quantum theory attaches to a possible outcome. The square of its size is the probability of that outcome, P = |ψ|². It can be pictured as an arrow whose squared length is the chance and whose direction is the phase.",
+        "If an outcome can be reached in several ways and nothing records which, the amplitudes of the ways are added and the sum is squared. Arrows that point the same way reinforce each other and arrows that point in opposite ways cancel, which is the origin of interference. If the ways can be told apart, the chances are added instead and there is no interference.",
+        "The wavefunction ψ(x) of a particle is an amplitude for every place x, and |ψ(x)|² is the probability density. Turning all amplitudes by the same angle changes nothing, so only differences of phase can be observed."
+      ],
+      "history": "Max Born introduced the reading of the wave as a probability in June 1926; the square appears in a footnote to his first note. Pascual Jordan based his 1927 form of quantum mechanics on 'probability amplitudes', a term for which he credited Wolfgang Pauli. Richard Feynman made the adding of amplitudes over all paths into a full formulation of the theory. In 2010 a test with three slits confirmed the squaring rule to better than one hundredth of the two-path interference.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "richard-feynman"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-double-slit-one-at-a-time"
+        }
+      ]
+    },
+    {
+      "slug": "complementarity",
+      "title": "Complementarity",
+      "subtitle": "Bohr's principle that some descriptions of a quantum object exclude each other in one experiment, though all are needed.",
+      "definition": [
+        "Complementarity is the principle that a quantum object can have properties, or allow descriptions, that cannot be displayed together in one experiment, although both are needed for a full account of it. Wave and particle behaviour are the best-known pair: an arrangement that shows interference fringes cannot tell the path, and one that tells the path shows no fringes.",
+        "Bohr's own formulation set the description of where and when against the strict conservation of energy and momentum. A wave with an exact wavelength has an exact momentum but no place; a wave confined to one region needs many wavelengths. In the modern sense two quantities are complementary if exact knowledge of one makes every result for the other equally likely.",
+        "For two paths the principle has become a formula, D² + V² ≤ 1, where D says how well the path can be known and V is the visibility of the fringes. Everything between the extremes is allowed. The principle concerns the experimental arrangement, not the awareness of an observer."
+      ],
+      "history": "Niels Bohr presented the idea in a short lecture at Como on 16 September 1927, developed it at the Solvay conference in October and published it in Nature on 14 April 1928. Wootters and Zurek gave a quantitative statement for the double slit in 1979; work by Greenberger and Yasin, by Jaeger, Shimony and Vaidman, and by Englert led to the present inequality by 1996.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "niels-bohr"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-double-slit-one-at-a-time"
+        }
+      ]
+    },
+    {
+      "slug": "quantum-eraser",
+      "title": "Quantum eraser",
+      "subtitle": "An experiment that recovers interference by sorting particles with a measurement that hides their path.",
+      "definition": [
+        "A quantum eraser is an experiment in which particles leave a record of their path, so that their fringes disappear, and the record is then measured in a way that can no longer reveal the path. Sorted by the result of that measurement, each group of particles shows fringes again.",
+        "One group has its bright fringes where the other has its dark ones, so all the particles together never show fringes. Nothing on the screen changes when the records are measured. The fringes appear only when the list of answers is compared with the list of hits.",
+        "In a delayed-choice eraser the record is measured after the particle has been detected, and the sorted groups look the same. This sends no signal back in time: the complete pattern is the same whatever is done to the records, and the answers needed for the sorting travel by ordinary means."
+      ],
+      "history": "Marlan Scully and Kai Drühl proposed the quantum eraser in 1982, following John Wheeler's delayed-choice idea of 1978. Experiments with photon pairs followed in the 1990s. Kim and colleagues reported a delayed-choice version in 1999, Walborn and colleagues one with a real double slit in 2001, and a Vienna group published in 2013 a version in which no signal at the speed of light could link the choice to the interference.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "john-archibald-wheeler"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-double-slit-one-at-a-time"
+        }
+      ]
+    }
+  ],
+  "physicists": []
+}

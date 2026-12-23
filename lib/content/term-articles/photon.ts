@@ -98,8 +98,8 @@ export const photon: TermArticle = {
           },
         },
         {
-          en: "So a photon has neither a definite path nor a definite size. Quantum theory gives the chance of finding it here or there, and that chance follows the classical wave pattern exactly. This is the sense in which light is both: it travels like a wave and is detected like a particle.",
-          he: "כך לפוטון אין מסלול מוגדר ואין גודל מוגדר. תורת הקוונטים נותנת את הסיכוי למצוא אותו כאן או שם, והסיכוי הזה עוקב בדיוק אחרי תבנית הגל הקלאסית. זה המובן שבו האור הוא שניהם: הוא נע כמו גל ומתגלה כמו חלקיק.",
+          en: "So a photon has neither a definite path nor a definite size. Quantum theory gives the chance of finding it here or there, and that chance follows the classical wave pattern exactly. This is the sense in which light is both: it travels like a wave and is detected like a particle. Matter does the same: see [[term:wave-particle-duality|wave–particle duality]].",
+          he: "כך לפוטון אין מסלול מוגדר ואין גודל מוגדר. תורת הקוונטים נותנת את הסיכוי למצוא אותו כאן או שם, והסיכוי הזה עוקב בדיוק אחרי תבנית הגל הקלאסית. זה המובן שבו האור הוא שניהם: הוא נע כמו גל ומתגלה כמו חלקיק. גם החומר מתנהג כך: ראו [[term:wave-particle-duality|דואליות גל–חלקיק]].",
         },
       ],
     },

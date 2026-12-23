@@ -26,7 +26,8 @@ Finished examples: `/electromagnetism/coulombs-law` (topic page),
    `presets.ts`). Port the drawing to a scene instead of embedding the
    playground.
 4. **Playground link.** Put `<PlaygroundLink slug="…" />` on the topic page
-   (`page.tsx`, after the content) or `playground: "…"` in a term article.
+   (`page.tsx`, after the content). A term article has no playground field:
+   link the playground in its text, `[[/play/<slug>|name]]`.
 5. **Text.** Revise the English: plain sentences, no LEFT/RIGHT or colour
    names in captions (the figure mirrors in Hebrew), and a first caption
    sentence of 72 characters at most (it becomes the title).

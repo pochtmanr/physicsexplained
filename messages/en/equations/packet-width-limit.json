@@ -1,0 +1,7 @@
+{
+  "name": "Smallest Width of a Wave Packet",
+  "whatItSolves": "Gives the least spread of wavenumbers σ_k a packet of width σ_x must contain, or the narrowest packet that can be built from a given spread.",
+  "whenToUse": "Any wave: matter waves, light pulses, sound, water. σ_x and σ_k are standard deviations of the squared amplitude in position and in wavenumber. A Gaussian packet at its narrowest reaches the equals sign.",
+  "whenNotTo": "As an exact relation between the two spreads. Most packets have a larger product, and a free matter packet's product grows as it spreads.",
+  "commonMistakes": "Using full widths instead of standard deviations, which changes the number on the right. Using the width of ψ instead of |ψ|², which is √2 times larger for a Gaussian. Forgetting the 2π between k and 1/λ."
+}

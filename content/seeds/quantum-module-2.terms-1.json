@@ -1,0 +1,126 @@
+{
+  "glossary": [
+    {
+      "slug": "de-broglie-wavelength",
+      "title": "De Broglie wavelength",
+      "subtitle": "The wavelength of anything that has momentum: Planck's constant divided by the momentum, λ = h/p.",
+      "definition": [
+        "The de Broglie wavelength is the wavelength that belongs to anything with momentum: λ = h/p, the Planck constant divided by the momentum. It is the distance between neighbouring crests of the particle's matter wave, and it decides how the particle spreads and interferes. The same relation holds for light, where p is the momentum of a photon.",
+        "For a slow particle of mass m and kinetic energy K the wavelength is h/√(2mK). An electron accelerated through V volts has about 1.226 nm divided by √V: 0.123 nm at 100 volts, close to the width of an atom. At higher energies the relativistic momentum must be used; at 200 kV it gives 2.51 pm. A neutron at room temperature has 0.18 nm, and a baseball thrown at 40 m/s about 10⁻³⁴ m, far too small to have any effect.",
+        "The wavelength is not the size of the particle and depends on the motion of the observer, as momentum does. It must not be confused with the Compton wavelength h/(mc), which contains no speed. In a gas one uses the thermal wavelength h/√(2πmk_BT); when it reaches the distance between the atoms, the gas can no longer be treated as a crowd of separate balls."
+      ],
+      "history": "Louis de Broglie attached a wave to every moving body in notes to the Paris Academy of Sciences in September 1923 and in his doctoral thesis of 1924. Clinton Davisson and Lester Germer in New York, and George Paget Thomson in Aberdeen, measured the wavelength of electrons with crystals in 1927. Immanuel Estermann and Otto Stern showed the waves of helium atoms in 1930. In 2019 a group in Vienna saw interference of molecules with wavelengths down to 53 femtometres.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "louis-de-broglie"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "de-broglie-matter-waves"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        }
+      ]
+    },
+    {
+      "slug": "matter-wave",
+      "title": "Matter wave",
+      "subtitle": "The quantum wave of a particle of matter: it spreads and interferes, and its strength gives the chance of finding the particle.",
+      "definition": [
+        "A matter wave is the wave that quantum physics assigns to a particle of matter such as an electron, an atom or a molecule. It bends round obstacles, passes through two openings at once and interferes with itself. Its wavelength is h/p, where h is the Planck constant and p the momentum.",
+        "Nothing material moves up and down in it. The wave is a complex number at each point of space, and the square of its size gives the chance of finding the particle there. Each particle arrives whole, at one place; the wave shows in the pattern that many arrivals build up, even when they pass one at a time.",
+        "Matter waves differ from light because matter has rest mass. Short matter waves travel faster than long ones even in empty space, so a packet of them grows wider with time. The packet moves at the speed of the particle; the crests inside it move at a different speed. A matter wave that is confined must fit its space, which is why atoms have separate energy levels. Electron microscopes, neutron diffraction and atom interferometers all use matter waves."
+      ],
+      "history": "Louis de Broglie proposed the waves in 1923. In 1926 Erwin Schrödinger found the equation they obey, and Max Born read them as probabilities. Experiments with crystals showed electron waves in 1927, helium waves in 1930 and neutron waves in 1936. Interference was reported for C₆₀ molecules in 1999 and for clusters of more than 7000 sodium atoms in 2026.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "louis-de-broglie",
+        "albert-einstein"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "de-broglie-matter-waves"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        },
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "the-double-slit-one-at-a-time"
+        }
+      ]
+    },
+    {
+      "slug": "electron-diffraction",
+      "title": "Electron diffraction",
+      "subtitle": "The scattering of an electron beam into sharp directions by a crystal, because electrons travel as waves.",
+      "definition": [
+        "Electron diffraction is the scattering of an electron beam into certain directions only, because electrons travel as waves. When the beam meets a crystal, the waves scattered by its atoms add up in some directions and cancel in all others. A single crystal gives spots, many small crystals together give rings, and a material without order gives broad haloes.",
+        "The directions follow Bragg's law, 2d sin θ = nλ, where d is the distance between planes of atoms, θ the angle between the beam and the planes and λ = h/p the electron's wavelength. For fast electrons the angles are small, and a ring of radius r on a screen at distance L gives the spacing d = λL/r.",
+        "Slow electrons, from about 20 to 200 electronvolts, hardly get below the surface and are used to study the top layers of atoms. Fast electrons, of 100 keV and more, pass through thin samples; a transmission electron microscope can show both the image of a grain and its diffraction pattern. Matter scatters electrons far more strongly than X-rays, so tiny crystals and thin films are enough."
+      ],
+      "history": "Louis de Broglie predicted in 1923 that electrons should show diffraction. Clinton Davisson and Lester Germer reported beams from a nickel crystal in April 1927, and George Paget Thomson and Alexander Reid rings from a thin film in June. Davisson and Thomson shared the 1937 Nobel Prize in Physics. In 1982 an electron diffraction pattern with a symmetry that no repeating crystal can have led Dan Shechtman to the discovery of quasicrystals.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "clinton-davisson",
+        "lester-germer",
+        "george-paget-thomson"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        }
+      ]
+    },
+    {
+      "slug": "davisson-germer-experiment",
+      "title": "Davisson–Germer experiment",
+      "subtitle": "The 1927 experiment in which electrons bounced off a nickel crystal in the directions a wave would take.",
+      "definition": [
+        "The Davisson–Germer experiment was the first measurement of the wavelength of electrons. Clinton Davisson and Lester Germer, at Bell Telephone Laboratories in New York, fired slow electrons straight at a nickel crystal and measured the current that came back at each angle. The electrons left strongly in a few directions only, as a wave does from a grating.",
+        "The best-known beam is strongest at 54 volts and 50° from the incoming beam. The rows of atoms on the crystal face are 0.215 nm apart, so the wavelength is 0.215 nm × sin 50° = 0.165 nm. De Broglie's formula λ = h/p gives 0.167 nm for 54 volts. The same beam can be described as a Bragg reflection from tilted planes 0.091 nm apart at a glancing angle of 65°; this is the same geometry in other words, not a second test.",
+        "The full paper reports thirty sets of beams below 370 volts, six of them from gas on the surface; all but one of the thirty could be explained as waves. The voltages at which the beams were strong did not quite suit nickel's true spacing, because electrons speed up when they enter the metal and their wavelength becomes shorter inside."
+      ],
+      "history": "Early in 1925 a bottle of liquid air exploded and the hot nickel target oxidised; the heating used to clean it turned many tiny crystals into a few large ones, and the scattering changed completely. In the summer of 1926 Davisson learned at a meeting in Oxford that his data might show de Broglie's waves. The first clear beam appeared on 6 January 1927. The results were printed in Nature in April and in the Physical Review in December 1927. Davisson shared the 1937 Nobel Prize in Physics with George Paget Thomson.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "clinton-davisson",
+        "lester-germer"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        }
+      ]
+    },
+    {
+      "slug": "electron-microscope",
+      "title": "Electron microscope",
+      "subtitle": "A microscope that forms images with a beam of electrons, focused by magnetic lenses, in place of light.",
+      "definition": [
+        "An electron microscope forms its image with a beam of electrons in place of light. The electrons are accelerated through a high voltage in a vacuum and focused by coils that act as magnetic lenses. In a transmission microscope (TEM) the beam passes through a very thin sample; in a scanning microscope (SEM) a fine beam sweeps over a surface and the electrons knocked out are counted point by point.",
+        "Fast electrons have a far shorter wavelength than light: 2.51 pm at 200 kV. An ordinary light microscope cannot separate points closer than about 200 nm; an uncorrected 200 kV microscope reaches about 0.24 nm, near the distance between atoms in a solid. The limit is set by the lenses, which bend the outer rays too strongly, not by the wavelength. With that error corrected, detail below 0.05 nm has been resolved.",
+        "The same instrument can record the electron diffraction pattern of a crystal. In cryo-electron microscopy, molecules of life are held in water cooled so fast that it becomes a glass, and thousands of faint pictures are combined into one structure."
+      ],
+      "history": "Ernst Ruska and Max Knoll enlarged an image with two magnetic lenses in Berlin on 7 April 1931. Ruska's instrument of 1933 surpassed the light microscope, and Siemens delivered the first of a series in 1939. Corrected lenses were reported in 1998. Ruska received half of the 1986 Nobel Prize in Physics; the 2017 Nobel Prize in Chemistry went to Jacques Dubochet, Joachim Frank and Richard Henderson for cryo-electron microscopy.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "louis-de-broglie",
+        "akira-tonomura"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "quantum",
+          "topicSlug": "electron-diffraction"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "statement": "A counter stands behind two slits, one of which lets through fewer electrons than the other. With only slit 1 open it counts 100 electrons a minute, with only slit 2 open 25 a minute, anywhere near the middle of the screen. Both slits are now opened and nothing records the path. Find the count rate at a bright fringe, the rate at a dark fringe, and the contrast (visibility) of the fringes.",
+  "steps": {
+    "approach": {
+      "prompt": "How do the two single-slit rates combine at a bright fringe?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Add them: 125 a minute everywhere, bright fringe or not.",
+          "why": "That is the rule when the path is recorded. With no record the amplitudes are added first, and the result depends on the place."
+        },
+        {
+          "id": "b",
+          "text": "Take the larger one: the stronger slit decides.",
+          "why": "Both paths contribute an amplitude. Opening slit 2 changes the rate even though it is the weaker one."
+        },
+        {
+          "id": "c",
+          "text": "Each rate is the square of an amplitude. Take square roots, add those, and square the sum."
+        },
+        {
+          "id": "d",
+          "text": "Double their sum, because interference doubles the rate at a bright fringe.",
+          "why": "Doubling holds only when the two amplitudes are equal. Here they are in the ratio 2 to 1."
+        }
+      ]
+    },
+    "R_max": {
+      "prompt": "Find the count rate at a bright fringe, per minute.",
+      "hint": "The amplitudes are √100 = 10 and √25 = 5. In step they add.",
+      "commonMistakes": [
+        "added the rates, 100 + 25",
+        "squared the rates instead of taking their square roots"
+      ]
+    },
+    "R_min": {
+      "prompt": "Find the count rate at a dark fringe, per minute.",
+      "hint": "Half a wavelength out of step the amplitudes subtract: 10 − 5.",
+      "commonMistakes": [
+        "assumed a dark fringe always has zero electrons",
+        "subtracted the rates, 100 − 25"
+      ]
+    },
+    "V": {
+      "prompt": "Find the contrast V of the fringes.",
+      "hint": "V = (R_max − R_min)/(R_max + R_min).",
+      "commonMistakes": [
+        "divided by R_max alone",
+        "used the ratio 25/100"
+      ]
+    }
+  },
+  "finalAnswerProse": "The rate swings between 225 and 25 electrons a minute, a contrast of 0.80.",
+  "walkthrough": "A rate is the square of an amplitude, so the amplitudes are √100 = 10 and √25 = 5 in units of the square root of a count per minute.\n\nIn step: (10 + 5)² = 225 a minute. This is more than 100 + 25 = 125.\n\nOut of step: (10 − 5)² = 25 a minute. The dark fringes are not empty, because the weaker amplitude cannot cancel the stronger one.\n\nContrast: V = (225 − 25)/(225 + 25) = 0.80.\n\nThe average of 225 and 25 is 125, the sum of the two single rates: interference moves electrons from dark places to bright ones and creates none. Notice also that a rate four times smaller through one slit still leaves strong fringes. The unequal rates already tell something about the path: betting on slit 1 would be right 100 times in 125, so D = 2 × 0.8 − 1 = 0.6, and D² + V² = 0.36 + 0.64 = 1."
+}

@@ -1,0 +1,55 @@
+{
+  "statement": "A C₆₀ molecule (mass 1.196 × 10⁻²⁴ kg) passes one slit of a diffraction grating. Just behind the slit its wave across the beam has a width σ₀ = 15.9 nm. It flies on at 200 m/s to a detector 1.20 m away. Treat the wave across the beam as a free Gaussian packet at its narrowest behind the slit. Find the spread of its sideways speeds, the time of flight, and the width of the wave at the detector. Use ħ = 1.055 × 10⁻³⁴ J·s.",
+  "steps": {
+    "approach": {
+      "prompt": "Why does the wave become wider across the beam?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The slit's edges push the molecule sideways, and stronger pushes give more width.",
+          "why": "No push is needed. A wave cut to a narrow width contains a range of sideways wavenumbers, and so a range of sideways speeds."
+        },
+        {
+          "id": "b",
+          "text": "Being narrow, it holds a range of sideways wavenumbers and so of sideways speeds; its parts drift apart."
+        },
+        {
+          "id": "c",
+          "text": "The molecule itself swells as it flies.",
+          "why": "The molecule keeps its size, and the detector finds a whole molecule at one spot. What widens is the wave that says where it may be found."
+        },
+        {
+          "id": "d",
+          "text": "The forward speed of 200 m/s stretches the wave across the beam.",
+          "why": "The forward motion only sets how long the flight lasts. The sideways spread has its own speed, ħ/2mσ₀."
+        }
+      ]
+    },
+    "dv": {
+      "prompt": "Find the spread of sideways speeds Δv, in mm/s.",
+      "hint": "σ_k = 1/(2σ₀), and Δv = ħσ_k/M.",
+      "commonMistakes": [
+        "used h instead of ħ",
+        "left out the factor 2",
+        "left σ₀ in nanometres"
+      ]
+    },
+    "t": {
+      "prompt": "Find the time of flight, in ms.",
+      "hint": "t = L/v.",
+      "commonMistakes": [
+        "used the sideways speed instead of 200 m/s"
+      ]
+    },
+    "sigma": {
+      "prompt": "Find the width σ at the detector, in µm.",
+      "hint": "σ² = σ₀² + (Δv·t)². Compare the two terms before you add them.",
+      "commonMistakes": [
+        "added σ₀ and Δv·t directly instead of their squares",
+        "reported the growth factor instead of the width"
+      ]
+    }
+  },
+  "finalAnswerProse": "The sideways speeds spread over 2.77 mm/s; after 6.00 ms the wave is 16.6 µm wide, about a thousand times wider than at the slit.",
+  "walkthrough": "A Gaussian packet at its narrowest has σ_k = 1/(2σ₀), and a wavenumber k means a speed ħk/M. The spread of sideways speeds is Δv = ħ/(2Mσ₀) = 1.055 × 10⁻³⁴ / (2 × 1.196 × 10⁻²⁴ × 15.9 × 10⁻⁹) ≈ 2.77 × 10⁻³ m/s.\n\nThe flight lasts t = 1.20 m / 200 m/s = 6.00 ms.\n\nThe width follows from σ² = σ₀² + (Δv·t)². Here Δv·t = 16.6 µm and σ₀ = 0.0159 µm, so the starting width no longer matters: σ ≈ 16.6 µm.\n\nThat is 166 times the 100 nm between neighbouring slits. Waves from different slits therefore overlap at the detector and interfere, which is how C₆₀ showed diffraction. The number is an estimate: a real slit cuts the wave off sharply, not as a Gaussian."
+}

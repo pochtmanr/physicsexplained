@@ -811,3 +811,67 @@ FIG.05 in `branches.ts`, module `birth-of-quantum`. Registered in `SceneRegistry
 | 05a | `FranckHertzTubeScene` | current | done | yes | cycle 8 s (web open-ended simulation whose clock only adds dt), note "not to scale" | yes | web | `QuantumFranckHertzGoldenTests` (golden) | no | new port 2026-12-19; stream and atoms from the web seeds 1925/1914 |
 | 05b | `FranckHertzCurveScene` | current | done | yes | static | yes | web | `QuantumFranckHertzGoldenTests` (golden, full 601-point curves and dips) | no | new port 2026-12-19; level choice a menu (`SceneChoiceMenu`) linked to `level`; pointer guidelines left out; curve cached per parameter set |
 | 05c | `MercuryLevelsScene` | current | done | yes | static | yes | web | `QuantumFranckHertzGoldenTests` (golden) | no | new port 2026-12-19; `metastable`/`singlet` reached from drawn levels only, as on the web |
+
+## § 05 Quantum — Module 2
+
+Scenes of the quantum branch after `birth-of-quantum`. Swift files in `PXScenes/Scenes/quantum/`, maths in `PXMath/Quantum/`, one `SceneRegistry+Quantum<Topic>.swift` per topic.
+
+### quantum/de-broglie-matter-waves
+
+FIG.06 in `branches.ts`. Registered in `SceneRegistry+QuantumDeBroglieMatterWaves.swift`; maths in `PXMath/Quantum/MatterWaves.swift` and `MatterScale.swift`; number formats in `Scenes/quantum/MatterWaveFormat.swift` (`MatterWaveFormatTests`), shared paths in `MatterWaveDrawing.swift`, both ready for the dictionary figures.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 06a | `MatterWavelengthScene` | current | done | yes | static | yes | web | `QuantumMatterWavesGoldenTests` (golden) | no | new port 2026-12-23; body buttons are a menu ("Body") linked to `particle`; pointer reading left out |
+| 06b | `WavelengthEnergyScene` | current | done | yes | static | yes | web | `QuantumMatterWavesGoldenTests` (golden) | no | new port 2026-12-23; pointer guidelines left out |
+| 06c | `OrbitStandingWaveScene` | current | done | yes | duration 6.6 s, scrub | yes | web | `QuantumMatterWavesGoldenTests` (golden) | no | new port 2026-12-23; examples are a menu linked to `examples`; pointer guidelines left out |
+
+### quantum/electron-diffraction
+
+FIG.07 in `branches.ts`. Registered in `SceneRegistry+QuantumElectronDiffraction.swift`; maths in `PXMath/Quantum/ElectronDiffraction.swift` and `CrystalFigures.swift`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 07a | `DavissonGermerScene` | current | done | yes | static | yes | web | `QuantumMatterWavesGoldenTests` (golden) | no | new port 2026-12-23; the tube and the rows stacked below 560 pt |
+| 07b | `BraggPlanesScene` | current | done | yes | duration 8 s | yes | web | `QuantumMatterWavesGoldenTests` (golden) | no | new port 2026-12-23; "Go to order:" is a menu of the orders in reach; pointer guidelines left out; stacked below 560 pt |
+| 07c | `ThomsonRingsScene` | current | done | yes | static | yes | web | `QuantumMatterWavesGoldenTests` (golden) | no | new port 2026-12-23; same 5000 spots as the web (seed 1927); pointer radius left out |
+
+### quantum/the-double-slit-one-at-a-time
+
+FIG.08 in `branches.ts`. Registered in `SceneRegistry+QuantumDoubleSlitOneAtATime.swift`; maths in `PXMath/Quantum/TwoPath.swift` and `OneAtATime.swift` (landing points from `DoubleSlit.swift`), shared drawing in `Scenes/quantum/SlitPatternPlot.swift` (web `pattern-kit.ts`).
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 08a | `ElectronBuildupScene` | current | done | yes | duration 20 s, scrub | yes | web | `QuantumMatterPacketsGoldenTests` (golden: the same 20,000 electrons and the same bars) | no | new port 2026-12-23; web seeds 2013/600; slits and paper frames are menus linked to `cover` and `frames`; pointer probe left out |
+| 08b | `TwoPathPhasorScene` | current | done | yes | duration 16 s, no autoplay | yes | web | `QuantumMatterPacketsGoldenTests` (golden) | no | new port 2026-12-23; sideways drag on the graph moves the point; the four places are a menu linked to `jump`; arrows above the graph below 560 pt |
+| 08c | `WhichPathScene` | current | done | yes | static | yes | web | `QuantumMatterPacketsGoldenTests` (golden: the same 5000 hits and rows) | no | new port 2026-12-23; web seeds 1996/2154/1982; sorting a menu linked to `sort`; pointer probe left out; V–D graph under the screen below 600 pt |
+
+### quantum/wave-packets-and-group-velocity
+
+FIG.09 in `branches.ts`. Registered in `SceneRegistry+QuantumWavePackets.swift`; maths in `PXMath/Quantum/WavePacket.swift` and `PacketFigures.swift`, number formats in `PacketFormat.swift` (web `format.ts`).
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 09a | `PacketBuilderScene` | current | done | yes | static | yes | web | `QuantumMatterPacketsGoldenTests` (golden) | no | new port 2026-12-23; amplitudes a menu linked to `shape`; pointer reading of one bar left out; spectrum under the sum below 560 pt |
+| 09b | `PhaseGroupScene` | current | done | yes | duration 10 s, scrub; the remark on its own line under the bar | yes | web | `QuantumMatterPacketsGoldenTests` (golden) | no | new port 2026-12-23; kind a menu linked to `kind`; pointer guidelines left out |
+| 09c | `PacketSpreadingScene` | current | done | yes | static | yes | web | `QuantumMatterPacketsGoldenTests` (golden) | no | new port 2026-12-23; body a menu linked to `body`; pointer guidelines left out |
+
+### Dictionary figures of Module 2
+
+Web `components/physics/dictionary-duality/`; each belongs to one term article, none to a topic page. Registered in `SceneRegistry+QuantumDuality.swift`; maths in `PXMath/Quantum/MicroscopeResolution.swift`, `CrystalLattice.swift`, `ElectronBiprism.swift` and `MatterRecords.swift`.
+
+| Term | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `electron-microscope` | `MicroscopeResolutionScene` | current | done | yes | static | yes | web | `QuantumDualityGoldenTests` (golden) | no | new port 2026-12-23; pointer guidelines left out |
+| `crystal-lattice` | `CrystalLatticeScene` | current | done | yes | static | yes | web | `QuantumDualityGoldenTests` (golden) | no | new port 2026-12-23; lattice and planes are menus ("Lattice", "Family of planes") linked to `lattice` and `planes` |
+| `electron-biprism` | `ElectronBiprismScene` | current | done | yes | static | yes | web | `QuantumDualityGoldenTests` (golden) | no | new port 2026-12-23; pointer reading left out; graph under the beam below 560 pt |
+| `matter-wave-interferometry` | `MatterRecordsScene` | current | done | yes | static | yes | web | `QuantumDualityGoldenTests` (golden), `MatterRecordsFormatTests` | no | new port 2026-12-23; experiments are a menu linked to `experiment`; below about 490 pt only the chosen point is named, as on the web |
+
+Four more from the same web folder, registered in `SceneRegistry+QuantumDualityWaves.swift`; maths in `PXMath/Quantum/DispersionFigures.swift`, `QuantumEraser.swift` and `StarVisibility.swift`, on `PXMath/Electromagnetism/Dispersion.swift` and `PXMath/Astronomy/Telescope.swift` (the parts of the web `dispersion.ts` and `telescope.ts` they need).
+
+| Term | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `dispersion-relation`, `group-velocity` | `DispersionRelationScene` | current | done | yes | static | yes | web | `QuantumDualityWavesGoldenTests` (golden) | no | new port 2026-12-23; kind a menu linked to `kind`; pointer guidelines left out |
+| `group-velocity` | `WaterWaveGroupScene` | current | done | yes | duration 12 s, scrub; the remark on its own line under the bar | yes | web | `QuantumDualityWavesGoldenTests` (golden) | no | new port 2026-12-23; pointer guidelines left out |
+| `quantum-eraser` | `QuantumEraserScene` | current | done | yes | static | yes | web | `QuantumDualityWavesGoldenTests` (golden: the same 6000 hits, answers and bars) | no | new port 2026-12-23; web seeds 1982/2208/25; the question a menu ("Markers") linked to `ask`; pointer probe left out; one stack below 560 pt |
+| `fringe-visibility` | `StarVisibilityScene` | current | done | yes | static | yes | web | `QuantumDualityWavesGoldenTests` (golden) | no | new port 2026-12-23; pointer probe left out; curve under the fringes below 560 pt; fewer numbers under a narrow fringe graph |

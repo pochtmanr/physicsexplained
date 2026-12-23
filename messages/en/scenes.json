@@ -11190,5 +11190,1151 @@
       },
       "limits": "Frequencies use R∞ (an infinitely heavy nucleus); the ratio does not depend on that choice. Real atoms have no orbits, and in quantum mechanics the matching at large n comes from wave packets built of many neighbouring levels. The curves are drawn through all n for clarity, but only whole numbers are levels; dots mark them up to n = 30."
     }
+  },
+  "matterWavelength": {
+    "aria": "A snapshot of the matter wave of a chosen particle or ball at a chosen speed, above a logarithmic ruler that places its wavelength among the sizes of a nucleus, an atom, a virus, a cell and a hair",
+    "snapshot": "snapshot of the wave along its path",
+    "ratio": "λ / atom",
+    "speed": "speed v",
+    "size": {
+      "nucleus": "nucleus",
+      "atom": "atom",
+      "virus": "virus",
+      "cell": "cell",
+      "hair": "hair"
+    },
+    "body": {
+      "electron": "Electron",
+      "proton": "Proton",
+      "neutron": "Neutron",
+      "helium": "Helium atom",
+      "c60": "C₆₀ molecule",
+      "ball": "Thrown ball"
+    },
+    "guide": {
+      "items": {
+        "wavelength": {
+          "label": "λ",
+          "text": "The wavelength h/p: the distance from crest to crest in the snapshot, and the marked point on the ruler."
+        },
+        "momentum": {
+          "label": "p",
+          "text": "The momentum, with relativity included. Double it and the wavelength halves, whatever is moving."
+        },
+        "energy": {
+          "label": "K",
+          "text": "The kinetic energy: in electronvolts for particles, in joules for the ball."
+        },
+        "ratio": {
+          "label": "λ / atom",
+          "text": "The wavelength divided by the width of a hydrogen atom, 0.106 nm. Near 1, the rows of atoms in a crystal can act as a grating for the wave."
+        },
+        "particle": {
+          "label": "What is moving",
+          "text": "Five particles from 1 to about 1.3 million electron masses, and a 145 g baseball. Each starts at a speed it really has: a 100 eV electron, a neutron at room temperature, C₆₀ from an oven, a hard throw."
+        },
+        "speed": {
+          "label": "Speed v",
+          "text": "A logarithmic slider: equal steps multiply the speed. Its range changes with the particle."
+        }
+      },
+      "formulas": {
+        "relation": "De Broglie's relation. Mass enters only through the momentum.",
+        "momentum": "The momentum at any speed below c. For slow particles it is mv."
+      },
+      "try": {
+        "1": "Start with the electron at 100 eV. Its wavelength, 0.123 nm, is about one atom wide.",
+        "2": "Choose the C₆₀ molecule at 220 m/s. The wave is only 2.5 pm long, some 40 times shorter than an atom, although each molecule holds 60 of them.",
+        "3": "Choose the thrown ball. The ruler has to grow by 21 powers of ten to reach its wavelength, about 10⁻³⁴ m.",
+        "4": "Slow the ball to 1 cm/s, the slowest setting. The wavelength is still under 10⁻³⁰ m."
+      },
+      "limits": "The height of the wave means nothing here. The window above the ruler is always a power of ten wide, so it changes scale as you move the slider; its true width is written under it. The wave is a single endless one, while a real particle is a packet of many waves. Virus, cell and hair sizes are typical values; the nucleus is gold's."
+    }
+  },
+  "wavelengthEnergy": {
+    "aria": "Logarithmic graph of wavelength against kinetic energy for an electron, a neutron, a C60 molecule and light; the electron line bends to join the line of light above its rest energy",
+    "xAxis": "kinetic energy (light: photon energy)",
+    "yAxis": "wavelength λ",
+    "spacingLong": "distance between atoms in solids",
+    "spacingShort": "atoms",
+    "slow": "slow formula",
+    "electronSpeed": "electron v",
+    "energy": "kinetic energy K",
+    "line": {
+      "light": "light",
+      "electron": "electron",
+      "neutron": "neutron",
+      "c60": "C₆₀"
+    },
+    "guide": {
+      "items": {
+        "light": {
+          "label": "Light",
+          "text": "A photon of this energy, λ = hc/E. On these axes a steep straight line: ten times the energy, a tenth of the wavelength."
+        },
+        "electron": {
+          "label": "Electron",
+          "text": "A line half as steep as light's, until the energy nears mₑc² = 511 keV. There it bends, and beyond a few MeV it runs along the line for light."
+        },
+        "slow": {
+          "label": "Slow formula",
+          "text": "The dashed line and its value: h/√(2mK), which leaves relativity out. It is right at low energy and gives too long a wave at high energy."
+        },
+        "electronSpeed": {
+          "label": "Electron v",
+          "text": "The electron's speed as a fraction of the speed of light. The bend comes where this gets close to 1."
+        },
+        "neutron": {
+          "label": "Neutron",
+          "text": "1839 times heavier than the electron, so at equal low energy its wave is √1839 ≈ 43 times shorter."
+        },
+        "c60": {
+          "label": "C₆₀",
+          "text": "720 atomic mass units. Its line keeps the slow slope across the whole graph."
+        },
+        "spacing": {
+          "label": "Atoms in solids",
+          "text": "The shaded band, 0.15 to 0.4 nm: the distance between neighbouring atoms in common solids. Each line crosses it at a different energy."
+        },
+        "energy": {
+          "label": "Energy K",
+          "text": "Moves the vertical line. Read the four wavelengths where it cuts the graph."
+        }
+      },
+      "formulas": {
+        "full": "The wavelength from kinetic energy, correct at every speed. For light, m = 0 turns it into the last formula.",
+        "slow": "What is left when K is small beside the rest energy.",
+        "light": "A photon has no rest energy, so its line never bends."
+      },
+      "try": {
+        "1": "Set K to 100 eV. The electron has 0.123 nm; light of that energy has a wavelength a hundred times longer.",
+        "2": "Set K to about 25 meV, the energy of neutrons at room temperature. The neutron's wavelength is then 0.18 nm, inside the band.",
+        "3": "Find the energy at which light reaches the band: 3 to 8 keV. These are X-rays.",
+        "4": "Move K from 10 keV to 10 MeV and compare the electron with the slow formula. They part near 100 keV; at 10 MeV the slow value is more than three times too long."
+      },
+      "limits": "All four lines are computed, not measured. Both axes are logarithmic. The horizontal axis is kinetic energy for matter and total energy for light, which has no rest energy. The C₆₀ line is drawn across the whole range for comparison; a real molecule would break up long before the energies at the far end."
+    }
+  },
+  "orbitStandingWave": {
+    "aria": "A wave wrapped lap after lap around a circular orbit, with the average of the laps, beside a graph of what is left of the average for each number of waves per lap",
+    "orbit": "every lap, and their average",
+    "graph": "left at lap {laps}",
+    "wavesAxis": "waves per lap, n",
+    "laps": "laps",
+    "left": "left",
+    "waves": "waves per lap n",
+    "guide": {
+      "items": {
+        "laps": {
+          "label": "Laps",
+          "text": "How many times the wave has run round and been added to itself. Each lap is a thin line, starting at the top and going clockwise."
+        },
+        "left": {
+          "label": "Left",
+          "text": "The height of the average of all laps (the thick line), as a share of one lap's height. The graph shows it for every number of waves per lap."
+        },
+        "momentum": {
+          "label": "L",
+          "text": "The angular momentum of an electron with this many waves per lap, in units of h/2π. It is the same number n."
+        },
+        "wavelength": {
+          "label": "λ",
+          "text": "The electron's wavelength on the hydrogen orbit with this n: 2πn a₀, where a₀ = 0.0529 nm."
+        },
+        "waves": {
+          "label": "Waves per lap n",
+          "text": "Slide through values that are not whole. The next lap then starts out of step with the last one."
+        },
+        "examples": {
+          "label": "Examples",
+          "text": "A whole number, a value that slips by a tenth of a wave each lap, and one that slips by half."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Steps through the laps. Drag it back to see the first ones."
+        }
+      },
+      "formulas": {
+        "closure": "The wave closes on itself when a whole number of wavelengths fits the orbit.",
+        "momentum": "The same condition written for angular momentum, using λ = h/mv. This is Bohr's rule.",
+        "left": "What is left after N laps. It is 1 for whole n and falls towards 0 for any other."
+      },
+      "try": {
+        "1": "Press n = 3 and play. Every lap lies on the one before, and all of the wave is left.",
+        "2": "Press n = 3.5. The second lap is the first upside down: after two laps nothing is left.",
+        "3": "Press n = 3.1. Each lap slips by a tenth of a wave, and after ten laps they cancel exactly.",
+        "4": "Set n to 3.02, let all twelve laps run, and drag the time bar back. A near miss survives a few laps and fades slowly: the more laps, the narrower the peaks."
+      },
+      "limits": "This is a picture of Bohr's circular orbits, which hydrogen does not have: a real state is a wave in three dimensions. All orbits are drawn the same size, although the real radius grows as n². The wave is a snapshot at one instant, and its height is exaggerated. A lap of the smallest hydrogen orbit would take about 1.5 × 10⁻¹⁶ s."
+    }
+  },
+  "packetBuilder": {
+    "aria": "Waves of slightly different wavelength drawn one above another, their sum forming a packet inside an envelope, and a bar chart of the wavenumbers they were made from",
+    "waves": "the waves",
+    "wavesSome": "the waves ({shown} of {count} drawn)",
+    "sum": "their sum against x (nm)",
+    "spectrum": "amplitude against k (nm⁻¹)",
+    "copy": "copy",
+    "copies": "copies every",
+    "count": "number of waves",
+    "spread": "spread σₖ",
+    "bell": "bell of amplitudes",
+    "equal": "equal amplitudes",
+    "guide": {
+      "items": {
+        "sigmaX": {
+          "label": "Width σₓ",
+          "text": "Standard deviation of |ψ|² in position, taken over the one packet at the centre. The bracket under the sum is 2σₓ long. One wave alone has no width: it is the same everywhere."
+        },
+        "sigmaK": {
+          "label": "Spread σₖ",
+          "text": "Standard deviation of the wavenumbers, each wave weighted by its amplitude squared. The bracket over the bars is 2σₖ long. Zero for one wave."
+        },
+        "product": {
+          "label": "σₓ·σₖ",
+          "text": "The two spreads multiplied. It has no unit, and it never falls below 1/2 whatever you do with the controls."
+        },
+        "copies": {
+          "label": "Copies",
+          "text": "Evenly spaced waves come back into step at regular distances, 2π divided by the spacing in k, and make the packet again. More waves lie closer together in k, so the copies move off. Only a continuous range of k leaves a single packet."
+        },
+        "count": {
+          "label": "Number of waves",
+          "text": "From 1 to 31. When there are too many to read, the top panel draws a sample of them; the sum always uses all. The dashed line marks the place where every wave has a crest."
+        },
+        "spread": {
+          "label": "Spread σₖ",
+          "text": "How wide a range of k the waves are taken from. A wider range makes a narrower packet."
+        },
+        "shape": {
+          "label": "Amplitudes",
+          "text": "A bell gives the narrowest packet for its spread. Equal amplitudes stop abruptly at both ends of the range, and the packet pays with ripples that reach far out and raise σₓ."
+        }
+      },
+      "formulas": {
+        "sum": "The sum: one term for each wave, with its own amplitude and wavenumber.",
+        "copies": "Distance between copies, from the spacing δk of neighbouring waves.",
+        "limit": "True for every wave of every kind. Only a Gaussian bell reaches the equals sign."
+      },
+      "try": {
+        "1": "Go from one wave to two. The even wave breaks into beats: a row of identical lumps, none of them special.",
+        "2": "Set σₖ to 0.60 nm⁻¹ and go from 7 waves to 12. The copies slide out of the picture and one packet is left.",
+        "3": "With 31 waves, raise σₖ from 0.60 to 1.20 nm⁻¹. The width halves, from 0.83 to 0.42 nm, and the product stays at 0.50.",
+        "4": "Switch to equal amplitudes with 31 waves. The product jumps to 2.68: the same spread in k, spent badly."
+      },
+      "limits": "One moment is drawn, for an electron whose central wavelength is 1 nm. The curve is the real part of ψ; the envelope is |ψ|. A finite sum repeats for ever, so σₓ describes one copy. With fewer than ten waves the bell is made from binomial amplitudes (1 2 1, 1 3 3 1 and so on), with more from a Gaussian cut off at four standard deviations."
+    }
+  },
+  "phaseGroup": {
+    "aria": "A wave packet moving through space with one crest marked, above a graph of position against time with one line for the packet and one for the crest",
+    "stripElectron": "Re ψ and |ψ| against x (nm)",
+    "stripLight": "field and envelope against x (nm)",
+    "graphFs": "x (nm) against t (fs)",
+    "graphAs": "x (nm) against t (as)",
+    "packet": "packet",
+    "crest": "crest",
+    "elapsed": "elapsed",
+    "packetSpeed": "packet",
+    "crestSpeed": "crest",
+    "restSpeed": "crest, rest energy counted",
+    "slowFs": "1 s here is 2 fs",
+    "slowAs": "1 s here is 4.8 as",
+    "wavelength": "wavelength λ",
+    "electron": "electron",
+    "light": "light in vacuum",
+    "guide": {
+      "items": {
+        "clock": {
+          "label": "Time",
+          "text": "The bar counts seconds on your screen. The electron's run lasts 20 fs and the light pulse's 48 as, so both cover a similar distance. Drag the bar to any moment."
+        },
+        "packetSpeed": {
+          "label": "Packet speed",
+          "text": "The speed of the envelope, dω/dk: the group velocity. For the electron it equals p/m, the speed the particle would be measured to have. The triangle marks the packet's centre."
+        },
+        "crestSpeed": {
+          "label": "Crest speed",
+          "text": "The speed of the marked crest, ω/k: the phase velocity. For the electron it is half the packet's speed when ω comes from kinetic energy alone. The dot rides on the crest."
+        },
+        "restSpeed": {
+          "label": "Rest energy counted",
+          "text": "The crest speed in de Broglie's own account, c²/v, given in units of c. Adding the rest energy to ω changes the crests completely and the packet not at all. It is not drawn: this crest would cross the picture at once."
+        },
+        "wavelength": {
+          "label": "Wavelength",
+          "text": "The central wavelength of the packet. For the electron a shorter wavelength means more momentum and more speed. For light it changes nothing but the wave itself."
+        },
+        "kind": {
+          "label": "Kind of wave",
+          "text": "An electron's wave has ω proportional to k², light in vacuum has ω proportional to k. Only the second lets every wave travel at one speed."
+        }
+      },
+      "formulas": {
+        "group": "The packet: the slope of ω against k.",
+        "phase": "The crests: ω divided by k.",
+        "light": "Light in vacuum: slope and ratio are the same number."
+      },
+      "try": {
+        "1": "With λ at 1.45 nm, watch the marked crest. It starts ahead of the packet's centre, the packet draws level at about 12 fs and leaves it behind.",
+        "2": "Compare the slopes in the graph: the packet's line rises twice as steeply as the crest's, at every wavelength.",
+        "3": "Switch to light. The two lines are parallel, and the gap between crest and packet never changes."
+      },
+      "limits": "The electron's packet starts with σ = 2.5 nm and is the exact free solution, so it also widens, by less than 2 % here. The light pulse has the same shape and wavelength (soft X-rays), and shows the electric field. The two waves are drawn on the same length scale but not on the same time scale."
+    }
+  },
+  "packetSpreading": {
+    "aria": "Graph of packet width against time on logarithmic axes for an electron, a C60 molecule and a dust grain, with the spreading probability density of the chosen one above it",
+    "density": "|ψ|² now, and at the start (dashed)",
+    "widthTime": "width σ against time",
+    "electron": "electron",
+    "c60": "C₆₀ molecule",
+    "dust": "dust grain",
+    "year": "yr",
+    "doubling": "doubles in",
+    "time": "time since release",
+    "start": "starting width σ₀",
+    "toDoubling": "Go to the doubling time",
+    "guide": {
+      "items": {
+        "width": {
+          "label": "Width σ(t)",
+          "text": "Standard deviation of |ψ|² at the chosen time: the dot on the graph, and the solid shape above it. The area under that shape stays the same as it flattens, because the particle is always somewhere."
+        },
+        "doubling": {
+          "label": "Doubling time",
+          "text": "When σ reaches 2σ₀: the square on the curve. It grows with the mass and with the square of the starting width."
+        },
+        "speedSpread": {
+          "label": "Spread of speeds Δv",
+          "text": "The range of speeds the packet contains, ħ/2mσ₀. Long after the doubling time the width is simply Δv × t, the straight rising part of the curve."
+        },
+        "body": {
+          "label": "Body",
+          "text": "An electron held to the size of an atom (0.1 nm); a C₆₀ molecule just behind one 55 nm slit of the Vienna diffraction grating (σ₀ = 16 nm); a dust grain of one microgram placed to within a micrometre."
+        },
+        "time": {
+          "label": "Time",
+          "text": "From an attosecond to 30 billion years, in equal steps of the exponent."
+        },
+        "start": {
+          "label": "Starting width",
+          "text": "From a quarter to four times the body's own value. A narrower start means a wider spread of speeds, so the packet that starts smaller ends up larger."
+        }
+      },
+      "formulas": {
+        "width": "Width of a free Gaussian packet that starts at its narrowest.",
+        "doubling": "Time for the width to double.",
+        "speeds": "The spread of speeds: the narrowest spread of k allowed, times ħ/m."
+      },
+      "try": {
+        "1": "Press the doubling-time button for each body: 0.3 fs, 10 µs, a million years.",
+        "2": "Choose C₆₀ and set the time to 6 ms, the flight from the grating to the detector in Vienna. The molecule's wave is about 17 µm wide, over a hundred slits of the grating.",
+        "3": "Take the electron and halve its starting width. The doubling time falls to a quarter, and at late times the curve lies higher, not lower."
+      },
+      "limits": "Free packets in one dimension, nothing touching them. Air, light and heat would disturb a real dust grain long before its packet widened. The packet behind a slit is really cut off sharply; a Gaussian with the same standard deviation (55 nm/√12) stands in for it. The formula takes slow particles: an electron's late curve is cut at the top of the graph, not followed. The upper picture spans eight starting widths each way, so a much wider packet looks flat."
+    }
+  },
+  "davissonGermer": {
+    "aria": "An electron gun fires straight down on a nickel crystal while a detector moves on an arc; a polar curve of the current shows a spur near 50 degrees at 54 volts, beside a drawing of two rows of surface atoms and the extra path between them",
+    "gun": "electron gun",
+    "crystal": "nickel crystal",
+    "detector": "detector",
+    "rows": "rows of surface atoms",
+    "peak": "peak φ",
+    "current": "current",
+    "voltage": "accelerating voltage V",
+    "angle": "detector angle φ",
+    "famous": "54 V, 50°",
+    "guide": {
+      "items": {
+        "wavelength": {
+          "label": "Wavelength λ = h/p",
+          "text": "What de Broglie's rule predicts from the voltage alone, 0.167 nm at 54 V. The lower bar shows it on the scale of the spacing D between the rows, 0.215 nm."
+        },
+        "peak": {
+          "label": "Peak direction",
+          "text": "The angle at which D sin φ equals h/p: the dashed line. It is computed, not fitted. It gives 50.9° at 54 V; Davisson and Germer measured 50°."
+        },
+        "path": {
+          "label": "Extra path D sin φ",
+          "text": "How much farther the wave from the more distant row travels to the detector. In the drawing it is the thick piece of the ray up to the dashed perpendicular, and the upper bar."
+        },
+        "current": {
+          "label": "Current",
+          "text": "What the detector collects at its present angle, as a share of the full radius of the arc. The curve shows it for all angles: the farther from the crystal, the stronger the current in that direction."
+        },
+        "voltage": {
+          "label": "Voltage V",
+          "text": "From 40 to 68 volts. A higher voltage gives faster electrons and a shorter wave, so the peak swings towards the incoming beam. The spur is strongest at 54 V."
+        },
+        "detector": {
+          "label": "Detector angle φ",
+          "text": "Measured from the incoming beam, from 20° to 90° as in the 1927 tube. Closer than 20° the detector would have got in the way of the gun."
+        }
+      },
+      "formulas": {
+        "wavelength": "The electron's wavelength after a voltage V, from h/p.",
+        "rows": "Waves from neighbouring rows arrive in step when the extra path is a whole number of wavelengths."
+      },
+      "try": {
+        "1": "Press “54 V, 50°”. The two bars are almost the same length: 0.165 nm from the angle, 0.167 nm from the voltage.",
+        "2": "Keep 54 V and move the detector to 30°. The extra path is now much shorter than the wavelength, the rows are out of step, and only the smooth background is left.",
+        "3": "Slide the voltage from 40 V to 68 V. The dashed line moves from 64° to 44°, while the spur grows, is strongest at 54 V and fades."
+      },
+      "limits": "The direction of the peak is computed from h/p and the row spacing. The height of the spur, its width and the smooth background are schematic, shaped after the published curves (Phys. Rev. 30, 705, 1927). In the measurements the spur stood a few degrees nearer to the beam than the formula at the ends of this range: 60° at 40 V and 40° at 66 V. The tube is not to scale. The atoms are drawn as single points in a row; the drawn wavelength and extra path share one scale."
+    }
+  },
+  "braggPlanes": {
+    "aria": "Two rays of one wave are reflected by neighbouring planes of atoms; the extra path of the deeper ray is highlighted, beside a graph of the reflected intensity against the glancing angle",
+    "rays": "two neighbouring planes",
+    "reflected": "intensity from N planes",
+    "intensity": "intensity",
+    "angle": "glancing angle θ",
+    "wavelength": "wavelength λ",
+    "planes": "number of planes N",
+    "goTo": "Go to order:",
+    "guide": {
+      "items": {
+        "extra": {
+          "label": "Extra path 2d sin θ",
+          "text": "The highlighted piece of the deeper ray, d sin θ on the way in and the same on the way out. Up to the dashed lines both rays have travelled equally far."
+        },
+        "order": {
+          "label": "Extra path in wavelengths",
+          "text": "At a whole number n the two rays leave in step, crest beside crest. At 0.5, 1.5 and so on they leave exactly out of step. The numbers above the graph mark the orders n."
+        },
+        "intensity": {
+          "label": "Intensity",
+          "text": "What all N planes reflect together at this angle, as a share of the most they could reflect. The dot on the graph is the present angle."
+        },
+        "angle": {
+          "label": "Glancing angle θ",
+          "text": "Measured between the ray and the planes, not from the vertical as in ordinary optics. The reflected ray leaves at the same angle, so the beam turns by 2θ."
+        },
+        "wavelength": {
+          "label": "Wavelength λ",
+          "text": "From 0.05 to 0.30 nm. The planes stay where they are, 0.282 nm apart; a longer wave needs a larger angle and has fewer orders. The start value, 0.154 nm, is a common laboratory X-ray."
+        },
+        "planes": {
+          "label": "Number of planes N",
+          "text": "How many planes take part in the graph. More planes make the peaks narrower but do not move them."
+        }
+      },
+      "formulas": {
+        "law": "Bragg's law: the reflections are in step.",
+        "intensity": "N equal waves added together. δ is the phase between neighbouring planes."
+      },
+      "try": {
+        "1": "Press n = 1 and look at the two outgoing waves: their crests are side by side. Now lower θ until the extra path is 0.50 λ, and crest meets trough.",
+        "2": "Change N from 2 to 12. The peaks stay in place and become much narrower.",
+        "3": "Raise λ to 0.30 nm. Order 2 is gone: 2λ would be longer than 2d, and no angle can make the extra path that long."
+      },
+      "limits": "The spacing is that of rock salt, whose structure the Braggs worked out. The geometry, the drawn wavelength and the graph are computed on one scale; the height of the waves is for the eye, and they are slowed down enormously. All N planes are given the same weight, though in a real crystal deeper planes contribute less. For slow electrons the wavelength inside the crystal is the one that counts."
+    }
+  },
+  "thomsonRings": {
+    "aria": "A beam of electrons passes through a gold foil and makes a central spot and rings on a photographic plate, shown from the side and face on",
+    "beam": "beam",
+    "foil": "foil",
+    "plate": "plate",
+    "voltage": "accelerating voltage V",
+    "crystals": "reflecting crystals",
+    "magnet": "Magnet behind the foil",
+    "product": "2r₁₁₁√V*",
+    "guide": {
+      "items": {
+        "wavelength": {
+          "label": "Wavelength λ = h/p",
+          "text": "In picometres, with the relativistic momentum. At 60 kV an electron moves at 45 per cent of the speed of light and the correction is 3 per cent."
+        },
+        "ring111": {
+          "label": "Radius r₁₁₁",
+          "text": "The innermost ring, from the planes of gold that lie farthest apart, 0.235 nm. The three digits name a family of planes."
+        },
+        "ring220": {
+          "label": "Radius r₂₂₀",
+          "text": "The third ring, from planes 0.144 nm apart. It is 1.63 times as large as the first at every voltage, because the ratio depends only on the crystal."
+        },
+        "product": {
+          "label": "Diameter × √V*",
+          "text": "Thomson's test. V* is the voltage with its small relativistic correction. If the wave has the length h/p, this number may not change, and it does not."
+        },
+        "voltage": {
+          "label": "Voltage V",
+          "text": "From 10 to 60 kilovolts. Faster electrons have shorter waves, so all rings shrink together."
+        },
+        "crystals": {
+          "label": "Reflecting crystals",
+          "text": "How many of the foil's small crystals happen to sit at a Bragg angle. Each sends one spot to the plate, in a direction set by how it lies in the foil."
+        },
+        "magnet": {
+          "label": "Magnet",
+          "text": "A magnet between the foil and the plate pushes the beam aside. The small cross marks where the central spot was. X-rays would not have moved."
+        }
+      },
+      "formulas": {
+        "radius": "The beam is turned by 2θ, and the cone of turned electrons meets the plate in a circle.",
+        "spacing": "Spacing of the planes (hkl) in a cubic crystal with edge a, here gold. In gold h, k and l must be all odd or all even.",
+        "wavelength": "Wavelength of an electron after a voltage V, with relativity."
+      },
+      "try": {
+        "1": "Set 5 crystals: a few scattered spots with no visible order. Go up step by step to 5000 and watch the rings appear.",
+        "2": "Slide the voltage from 10 to 60 kV. The first ring shrinks from 16.9 mm to 6.7 mm, while the product in the last readout stays the same.",
+        "3": "Switch on the magnet. Spot and rings move together, so the rings are made by the same electrons as the spot. At a higher voltage they move less."
+      },
+      "limits": "The radii are computed for gold and the 32.5 cm between foil and plate in Thomson's 1927 camera. How the spots are shared between the rings, the width of the rings and the strength of the magnet are schematic. The side view is squeezed along the beam: the real cones are only a few degrees wide. The central spot, by far the brightest, is drawn small."
+    }
+  },
+  "electronBuildup": {
+    "aria": "A wall with two slits, a screen on which single electrons land as dots one after another, and a graph that counts the dots. With both slits open the dots gather into bright and dark fringes; with one slit covered they spread smoothly",
+    "slits": "slits",
+    "mask": "mask",
+    "countAxis": "Electrons per 0.02 mrad",
+    "angleAxis": "Angle from the middle (mrad)",
+    "curveBoth": "both slits, computed",
+    "curveAdded": "two one-slit patterns added",
+    "curveOne": "one slit, computed",
+    "curveBothOpen": "with both slits open",
+    "electrons": "Electrons",
+    "labTime": "Time in the lab",
+    "labSeconds": "{s} s",
+    "labMinutes": "{m} min",
+    "labHours": "{h} h {m} min",
+    "fringe": "Fringe spacing",
+    "bothOpen": "Both slits open",
+    "oneCovered": "Cover one slit",
+    "frames": "Frames in the paper",
+    "guide": {
+      "items": {
+        "electrons": {
+          "label": "Electrons",
+          "text": "Every electron makes one dot, whole, at one place. A ring marks the newest while they still come one by one. Where the next will land cannot be predicted; only the chances are fixed."
+        },
+        "labTime": {
+          "label": "Time in the lab",
+          "text": "About one electron a second reached the pattern in the real experiment, so 6,235 of them took nearly two hours. The film runs faster and faster to fit that into seconds."
+        },
+        "fringe": {
+          "label": "Fringe spacing λ/d",
+          "text": "The short gauge under the screen: 50 pm divided by 272 nm is 0.184 thousandths of a radian from one bright fringe to the next."
+        },
+        "bars": {
+          "label": "Bars and solid curve",
+          "text": "The bars count the dots in each narrow strip of the screen. The solid curve is computed from the slits and the wavelength, for the same number of electrons."
+        },
+        "added": {
+          "label": "Dashed curve",
+          "text": "With both slits open: what would arrive if each electron came through one slit or the other and the two one-slit patterns were added. With one slit covered: the fringes of both slits open, for the same time in the lab."
+        },
+        "cover": {
+          "label": "Cover one slit",
+          "text": "Slides the mask over one slit. Half as many electrons arrive in the same time, and the fringes are gone. Covering the other slit instead gives the same pattern on a screen this far away."
+        },
+        "frames": {
+          "label": "Frames in the paper",
+          "text": "Jumps to the electron counts of four of the five pictures printed by Bach and colleagues; the first of the five had only two dots."
+        },
+        "time": {
+          "label": "Film",
+          "text": "Drag it to run the build-up back and forth."
+        }
+      },
+      "formulas": {
+        "wavelength": "Wavelength of an electron of kinetic energy K. At 600 eV this gives 50 pm.",
+        "open": "Both slits open: the amplitudes of the two paths are added and the sum is squared.",
+        "fringe": "Angle between neighbouring bright fringes."
+      },
+      "try": {
+        "1": "Go to 7 electrons, then 209. Say where the fringes will be before you go on to 1,004.",
+        "2": "Let the film end, then cover one slit. At 0.09 mrad from the middle, where nothing landed, electrons now arrive: closing a way through has sent electrons to a place they did not reach before.",
+        "3": "With both slits open, compare the bars with the dashed curve. The number of electrons is the same; they have moved from the dark fringes to the bright ones."
+      },
+      "limits": "A calculation, not a recording. Slit width, spacing, electron energy, rate and frame counts are those of Bach, Pope, Liou and Batelaan (New Journal of Physics 15, 033018, 2013). That run ended at 6,235 electrons; the film goes on to 20,000. The paper's build-up frames show the middle five fringes, this screen shows about eleven. The slits are drawn to scale in width and spacing but not in height, the height of a dot on the screen is random, and electrons that would miss the 2 mrad shown are left out. When you cover a slit, all electrons are redrawn as if the whole run had been made that way."
+    }
+  },
+  "twoPathPhasor": {
+    "aria": "Two arrows, one for each slit, are placed head to tail; a square is drawn on their sum. Below or beside them, a graph shows how the area of that square changes as the point moves along the screen, making fringes",
+    "arrowsTitle": "Arrows added",
+    "squareTitle": "Then squared",
+    "chanceAxis": "Chance (one slit = 1)",
+    "positionAxis": "Distance from the middle (µm)",
+    "legendAdd": "add, then square",
+    "legendSquares": "square, then add",
+    "pathDifference": "Path difference",
+    "phase": "Phase",
+    "point": "Point on the screen",
+    "spacing": "Slit spacing",
+    "jumpMiddle": "Middle",
+    "jumpQuarter": "Quarter fringe",
+    "jumpDark": "First dark",
+    "jumpBright": "Next bright",
+    "guide": {
+      "items": {
+        "arrows": {
+          "label": "The two arrows",
+          "text": "One amplitude for the path through each slit, ψ₁ and ψ₂. Their lengths are equal. The second starts where the first ends, and the broad arrow from start to finish is their sum. Only the angle between them matters, so the first is held still."
+        },
+        "pathDifference": {
+          "label": "Path difference",
+          "text": "How much longer one path to the point is than the other. At Jönsson's 50 kV a whole wavelength is only 5.36 pm, far less than the size of an atom."
+        },
+        "phase": {
+          "label": "Phase",
+          "text": "The angle between the two arrows. It turns once for every wavelength of path difference and is written here between −180° and 180°."
+        },
+        "added": {
+          "label": "|ψ₁ + ψ₂|²",
+          "text": "The area of the filled square on the sum, and the height of the solid curve. This is the chance of a hit at the point, and it is what experiments find. It runs from 0 to 4."
+        },
+        "squares": {
+          "label": "|ψ₁|² + |ψ₂|²",
+          "text": "The dashed square and the dashed curve: the answer if the chances of the two paths were added instead. It never makes a dark place."
+        },
+        "point": {
+          "label": "Point on the screen",
+          "text": "Moves the point outward from the middle. You can also press Play or drag on the graph."
+        },
+        "spacing": {
+          "label": "Slit spacing d",
+          "text": "Slits farther apart make the path difference grow faster, so the arrow turns faster and the fringes close up."
+        },
+        "jump": {
+          "label": "Four places",
+          "text": "The middle, a quarter fringe out, the first dark fringe and the next bright one, for the spacing you have set."
+        }
+      },
+      "formulas": {
+        "phase": "Phase difference from the path difference at distance y from the middle, on a screen a distance L away.",
+        "sum": "Add the amplitudes, then square. The last term is the interference.",
+        "squares": "Adding the chances leaves that term out."
+      },
+      "try": {
+        "1": "Go to the first dark fringe. Both arrows are as long as before, but they point in opposite directions and the square vanishes.",
+        "2": "Go to a quarter fringe. The arrows stand at a right angle, and the filled square and the dashed one have the same area: here the two rules agree.",
+        "3": "Move the point to 3.75 µm. The arrows shrink to nothing, because each slit alone sends no electrons there, and with d = 2.0 µm the fourth bright fringe is missing."
+      },
+      "limits": "Computed for Jönsson's two slits: 50 kV electrons, slits 0.5 µm wide and 2.0 µm apart, pattern formed 0.35 m behind them, before magnification. The arrows are a way of drawing complex numbers. They do not show a direction in space, and nothing about where the electron is."
+    }
+  },
+  "whichPath": {
+    "aria": "A screen of electron hits with fringes that fade as the slider makes the path record more certain, a graph of the pattern, and a quarter circle that shows fringe contrast against path knowledge with a point on it",
+    "chanceAxis": "Chance (one slit = 1)",
+    "angleAxis": "Angle from the middle (mrad)",
+    "allHits": "all hits",
+    "groupOne": "outcome 1",
+    "groupTwo": "outcome 2",
+    "together": "both together",
+    "visibilityAxis": "V: fringe contrast",
+    "knowledgeAxis": "D: path knowledge",
+    "guess": "Path guessed right",
+    "record": "Path record",
+    "showAll": "All hits",
+    "showSorted": "Sort with the eraser",
+    "guide": {
+      "items": {
+        "distinguishability": {
+          "label": "D, path knowledge",
+          "text": "How well the two paths can be told apart from the record they leave, from 0 (not at all) to 1 (with certainty)."
+        },
+        "visibility": {
+          "label": "V, fringe contrast",
+          "text": "The brightest minus the darkest, divided by their sum, taken between neighbouring fringes. 1 means the dark fringes are empty, 0 means there are no fringes."
+        },
+        "guess": {
+          "label": "Path guessed right",
+          "text": "The best chance of naming the slit from the record: (1 + D)/2. With no record it is a coin toss, 50 %."
+        },
+        "limit": {
+          "label": "The quarter circle",
+          "text": "The best that can be had. Noise and disorder can put an experiment inside the shaded region, but nothing can put it outside."
+        },
+        "hits": {
+          "label": "The screen",
+          "text": "5,000 electrons drawn from the pattern. Each one is a single dot at every setting of the slider."
+        },
+        "pattern": {
+          "label": "The pattern",
+          "text": "The computed chance along the screen. As the record improves the dark fringes fill up and the bright ones sink, until the two one-slit patterns are simply added."
+        },
+        "record": {
+          "label": "Path record",
+          "text": "Sets D, from no trace of the path to a certain one. The figure then draws the best contrast that is still possible."
+        },
+        "sort": {
+          "label": "Sort with the eraser",
+          "text": "Instead of asking the record for the path, ask it a question that hides the path. The two possible answers split the same hits into two rows. No dot moves along the screen: only the sorting is new."
+        }
+      },
+      "formulas": {
+        "duality": "The limit for two paths. Equality holds when nothing is lost to noise.",
+        "pattern": "The pattern with contrast V. A is the amplitude of one slit and φ the phase difference.",
+        "guess": "Best chance of naming the path from the record."
+      },
+      "try": {
+        "1": "Set D to 0.60. You would guess the path correctly 80 % of the time, yet the contrast is still 0.80. The two can be had together, up to the circle.",
+        "2": "Set D to 1. The path is certain and the fringes are gone, although nothing pushed the electrons aside.",
+        "3": "Stay at D = 1 and sort with the eraser. Each row has full fringes, and the bright fringes of one lie on the dark fringes of the other. Go back to all hits and they fill each other in."
+      },
+      "limits": "The slits are those of FIG.08a; the path record is imagined, and no particular detector is meant. The figure shows the best contrast for each D. When the slider moves, all electrons are redrawn from the new pattern. An eraser needs a record that can still be read in either way, and the rows can be made only with the list of its answers in hand."
+    }
+  },
+  "microscopeResolution": {
+    "aria": "Logarithmic graph of the smallest visible detail against accelerating voltage: the electron's wavelength lies lowest, the limit of an uncorrected magnetic lens about a hundred times higher near the distance between atoms, and the limit of a light microscope far above both; squares mark six real microscopes",
+    "xAxis": "accelerating voltage",
+    "yAxis": "smallest detail",
+    "spacing": "distance between atoms",
+    "spacingShort": "atoms",
+    "corrected": "corrected",
+    "voltage": "accelerating voltage V",
+    "aberration": "spherical aberration of the lens",
+    "ratio": "detail / λ",
+    "line": {
+      "light": "light microscope",
+      "detail": "electron lens",
+      "wavelength": "wavelength λ"
+    },
+    "guide": {
+      "items": {
+        "detail": {
+          "label": "Electron lens",
+          "text": "The smallest distance at which two points still look separate, for a microscope whose magnetic lens has not been corrected. At 200 kV and 1.2 mm it is 0.24 nm (237 pm). The shaded band, 0.15 to 0.4 nm, is the distance between neighbouring atoms in common solids: when the lens line falls into it, rows of atoms begin to show."
+        },
+        "wavelength": {
+          "label": "Wavelength λ",
+          "text": "The electron's wavelength h/p after the voltage V, with relativity included: 2.51 pm at 200 kV."
+        },
+        "ratio": {
+          "label": "Detail / λ",
+          "text": "How many wavelengths long the smallest visible detail is. For light the best answer is about one half. For electrons it is near a hundred, because of the lens."
+        },
+        "light": {
+          "label": "Light microscope",
+          "text": "The limit for ordinary light microscopes, λ/(2 NA) for 550 nm light and an oil lens with numerical aperture (NA) 1.4: 196 nm."
+        },
+        "voltage": {
+          "label": "Voltage V",
+          "text": "From 10 kV to 2 MV, on a logarithmic slider. A higher voltage shortens the wave, and the lens line follows more slowly."
+        },
+        "aberration": {
+          "label": "Lens error Cₛ",
+          "text": "Spherical aberration: rays that pass far from the middle of the lens are bent too strongly. Cₛ measures by how much. In good uncorrected lenses it is near one millimetre."
+        }
+      },
+      "formulas": {
+        "scherzer": "The finest detail through a lens with spherical aberration, at the best focus. This is the lens line.",
+        "wavelength": "The electron's wavelength after a voltage V, with relativity.",
+        "abbe": "Abbe's limit for light. NA describes how wide a cone of light the lens takes in."
+      },
+      "try": {
+        "1": "Start at 200 kV and 1.2 mm. The lens lets through 0.24 nm, which is 95 wavelengths. A real microscope with these values is the open square beside the line.",
+        "2": "Raise V from 100 kV to 1 MV. The wavelength falls from 3.70 to 0.87 pm, more than four times. The detail improves only three times, because it follows λ to the power ¾.",
+        "3": "Lower Cₛ from 1.2 to 0.3 mm. A lens four times better shows detail only 1.4 times finer, the fourth root of 4.",
+        "4": "Look at the squares, the stated resolutions of real microscopes. The three open ones, at 200 and 300 kV, have no lens correction. In the three filled ones, at 300 kV, the lens error was removed by extra lenses or by computation. They lie far below the lens line, the finest, from 2021, at 16 pm, and all of them are still above the wavelength."
+      },
+      "limits": "The lens line is Scherzer's formula for a very thin sample at the best focus. The factor 0.64 depends on how the limit is defined, and values up to 0.7 are in use. One value of Cₛ is kept for all voltages, while real lenses differ. The spread of electron energies, vibration and noise are left out. So is damage: a protein is destroyed by the beam before a single picture can show its atoms. The light limit is for ordinary microscopes; methods that switch fluorescent molecules on and off go below it. All lines are computed, only the squares are measured."
+    }
+  },
+  "dispersionRelation": {
+    "aria": "Graph of angular frequency against wavenumber for one kind of wave, with a point on the curve, a line from the origin to the point and the tangent at the point",
+    "omegaAxis": "ω (rad/s)",
+    "omegaAxisLarge": "ω (10¹⁵ rad/s)",
+    "kAxis": "wavenumber k ({unit})",
+    "crests": "crests",
+    "group": "group",
+    "phaseSpeed": "crests ω/k",
+    "groupSpeed": "group dω/dk",
+    "ratio": "group ÷ crests",
+    "light": "light in vacuum",
+    "water": "deep water",
+    "electron": "electron",
+    "point": "wavenumber k",
+    "guide": {
+      "items": {
+        "wavelength": {
+          "label": "Wavelength λ",
+          "text": "2π divided by k, so a larger wavenumber means a shorter wave. The dotted lines lead from the point to its k and its ω."
+        },
+        "phaseSpeed": {
+          "label": "Crest speed",
+          "text": "The slope of the dashed line from the origin to the point, ω/k. This is the phase velocity, the speed of one crest."
+        },
+        "groupSpeed": {
+          "label": "Group speed",
+          "text": "The slope of the solid line that touches the curve at the point, dω/dk. This is the group velocity, the speed of a group of waves with nearly this k."
+        },
+        "ratio": {
+          "label": "Group ÷ crests",
+          "text": "One slope divided by the other: 1 for light in vacuum, 1/2 for deep water, 2 for a slow particle. For these three curves it is the same at every point."
+        },
+        "kind": {
+          "label": "Kind of wave",
+          "text": "Each wave has its own curve and its own axes. Light: ω = ck. Deep water: ω = √(gk). Electron: ω = ħk²/2m."
+        },
+        "point": {
+          "label": "Wavenumber k",
+          "text": "Moves the point along the curve. Both lines turn with it, unless the curve is straight."
+        }
+      },
+      "formulas": {
+        "phase": "The slope from the origin.",
+        "group": "The slope of the curve itself.",
+        "three": "The three curves drawn here."
+      },
+      "try": {
+        "1": "Start with deep water at k = 0.060 m⁻¹, a wave 105 m long. The crests run at 12.8 m/s and the group at 6.4 m/s.",
+        "2": "Lower k to 0.020 m⁻¹. The curve is steeper there, so both speeds rise: long waves outrun short ones, and swell from a far storm arrives long waves first.",
+        "3": "Choose the electron. The curve bends the other way and the solid line is now the steeper one. Halve k from 6 to 3 nm⁻¹, and both speeds halve.",
+        "4": "Choose light. The two lines fall on each other and stay there: every wavelength moves at 3.00 × 10⁸ m/s."
+      },
+      "limits": "The axes change with the kind of wave, so steepness can be compared within one graph but not between two; the numbers can be compared. Water is deep, without surface tension, and the waves are low. The electron's ω counts kinetic energy only. Counting the rest energy as well would lift the whole curve, change ω/k and leave dω/dk as it is."
+    }
+  },
+  "waterWaveGroup": {
+    "aria": "A group of water waves moving along with one crest marked, above a graph of position against time with one line for the group and one for the crest",
+    "strip": "height of the water against x (m)",
+    "graph": "x (m) against t (s)",
+    "group": "group",
+    "crest": "crest",
+    "elapsed": "elapsed",
+    "groupSpeed": "group",
+    "crestSpeed": "crest",
+    "ratio": "group ÷ crest",
+    "period": "period",
+    "clock": "1 s here is {s} s at sea",
+    "depth": "depth of the water",
+    "wavelength": "wavelength λ",
+    "guide": {
+      "items": {
+        "groupSpeed": {
+          "label": "Group speed",
+          "text": "The speed of the envelope, dω/dk. The triangle marks the middle of the group. The energy of the waves travels at this speed."
+        },
+        "crestSpeed": {
+          "label": "Crest speed",
+          "text": "The speed of the marked crest, ω/k. The dot rides on it. In deep water it enters the group at the rear, grows, shrinks and dies out at the front."
+        },
+        "ratio": {
+          "label": "Group ÷ crest",
+          "text": "From 0.50 in deep water to 1.00 in shallow. The water counts as deep once the depth is more than half a wavelength."
+        },
+        "period": {
+          "label": "Period",
+          "text": "The time between two crests at a fixed post. One run of the figure lasts ten periods."
+        },
+        "clock": {
+          "label": "Time",
+          "text": "The bar counts seconds on your screen. Drag it to any moment."
+        },
+        "depth": {
+          "label": "Depth",
+          "text": "From 2 m to 200 m, in equal steps of the exponent. Waves much longer than the depth feel the bottom and slow down."
+        },
+        "wavelength": {
+          "label": "Wavelength",
+          "text": "The distance between crests. The picture is always 18 wavelengths long, so the metres on the axes change and the shape does not."
+        }
+      },
+      "formulas": {
+        "relation": "Low waves on water of depth h.",
+        "deep": "Deep water: the group moves at half the speed of the crests.",
+        "shallow": "Shallow water: one speed for every wavelength, so crests and group move together."
+      },
+      "try": {
+        "1": "Follow the marked crest at a depth of 200 m. It starts three wavelengths behind the middle of the group, passes it after six periods and ends two wavelengths ahead.",
+        "2": "Compare the two lines in the graph: 15.3 m/s for the crest, 7.6 m/s for the group.",
+        "3": "Lower the depth to 20 m and then to 2 m. The ratio climbs to 0.83 and then to 1.00, the lines become parallel, and no crest passes through the group any more."
+      },
+      "limits": "The height is greatly exaggerated: the formula holds for waves that are low compared with their length and with the depth. The group is computed as a sum of 61 waves, each at its own speed. The two edge lines show its envelope and are not in the water. Wind, friction and breaking are left out."
+    }
+  },
+  "quantumEraser": {
+    "aria": "A screen covered with electron hits and no fringes. Two graphs show the same hits sorted by the answers of their markers; with the eraser question each graph has fringes, one set in the gaps of the other, and a last graph shows that together they make the smooth pattern of the screen",
+    "screen": "the screen: every hit",
+    "first": "hits with answer 1",
+    "second": "hits with answer 2",
+    "total": "both answers together",
+    "notAsked": "no answers yet",
+    "angleAxis": "Angle from the middle (mrad)",
+    "firstHits": "Answer 1",
+    "secondHits": "Answer 2",
+    "halfContrast": "V in each half",
+    "totalContrast": "V of all hits",
+    "askNothing": "Do not ask",
+    "askPath": "Ask: which path?",
+    "askEraser": "Ask the eraser question",
+    "electrons": "Electrons",
+    "guide": {
+      "items": {
+        "screen": {
+          "label": "The screen",
+          "text": "Every hit, in one colour. Each electron has left a marker behind that could tell its path, so there are no fringes. Press the three buttons and watch this panel: no dot moves, appears or goes."
+        },
+        "first": {
+          "label": "Hits with answer 1",
+          "text": "The hits whose markers gave the first answer. Bars count them in strips of 0.02 mrad; the curve is the prediction. The number beside the figure is how many there are."
+        },
+        "second": {
+          "label": "Hits with answer 2",
+          "text": "All the others. After the eraser question their bright fringes lie exactly on the dark fringes of the first half."
+        },
+        "contrast": {
+          "label": "V in each half",
+          "text": "The computed fringe visibility of a sorted half. It is 0 when the markers were asked for the path and 1 after the eraser question."
+        },
+        "total": {
+          "label": "Both answers together",
+          "text": "The two halves stacked on each other. They always rebuild the smooth pattern of the screen, with visibility 0, whichever question was asked."
+        },
+        "ask": {
+          "label": "What the markers are asked",
+          "text": "Nothing, the path, or a question whose two answers say nothing about the path. The choice changes how the hits are sorted. It changes no hit."
+        },
+        "electrons": {
+          "label": "Electrons",
+          "text": "Uses the first 200 to 6,000 hits of one run. With few of them the sorted fringes are hard to make out: they too are built from single dots."
+        }
+      },
+      "formulas": {
+        "halves": "Chance of a hit with answer 1 (plus) or 2 (minus) after the eraser question. A is the amplitude of one slit, φ the phase difference between the paths.",
+        "path": "After the path question both halves are the pattern of a single slit.",
+        "sum": "The sum has no φ in it, whichever question was asked."
+      },
+      "try": {
+        "1": "Before asking anything, look for fringes on the screen. There are none to find, and nothing on it hints that the hits could be sorted.",
+        "2": "Ask which path. Each half is a smooth one-slit pattern, and still there are no fringes anywhere.",
+        "3": "Ask the eraser question instead. Both halves have fringes, with the crests of one at the gaps of the other. Compare the screen before and after: it is the same.",
+        "4": "Point at 0 mrad in the two halves. The first expects its highest count there and the second none; the total expects the same as before."
+      },
+      "limits": "A calculation, not a recording. The slits and the energy are those of the electrons in FIG.08a of the topic page; the markers are imagined and perfect. Real erasers have used pairs of photons, or atoms that carry their own record. Each marker can be asked only one question, so the two ways of sorting shown here are two possible ends of one run, never both. In a real run the answers have to be sent to the place where the hits are listed, no faster than light."
+    }
+  },
+  "starVisibility": {
+    "aria": "Fringes made by the light of a star, a graph of their brightness with the brightest and darkest levels marked, and a curve of fringe visibility that falls to zero as the mirrors of the interferometer move apart",
+    "fringesTitle": "the fringes",
+    "brightnessTitle": "their brightness (average = 1)",
+    "curveTitle": "visibility V",
+    "placeAxis": "Place across the fringes (mm)",
+    "separationAxis": "Distance between the mirrors (m)",
+    "brightest": "Brightest",
+    "darkest": "Darkest",
+    "vanishing": "Fringes vanish at",
+    "separation": "Distance between the mirrors",
+    "diameter": "Angular diameter of the star",
+    "guide": {
+      "items": {
+        "fringes": {
+          "label": "The fringes",
+          "text": "What the eye would see at the telescope: bright and dark lines 0.02 mm apart. Moving the outer mirrors does not change that spacing, only the contrast."
+        },
+        "brightest": {
+          "label": "Brightest",
+          "text": "Brightness of the brightest line, with the average set to 1. It is 2 for perfect fringes."
+        },
+        "darkest": {
+          "label": "Darkest",
+          "text": "Brightness of the darkest line, 0 for perfect fringes. As it rises the brightest line sinks by the same amount."
+        },
+        "visibility": {
+          "label": "Visibility V",
+          "text": "The brightest minus the darkest, divided by their sum. The large dot on the curve marks the present setting."
+        },
+        "vanishing": {
+          "label": "Fringes vanish at",
+          "text": "The distance between the mirrors at which V first reaches zero, 1.22 λ/θ. When it is read off the instrument, it gives the diameter of the star."
+        },
+        "separation": {
+          "label": "Distance between the mirrors",
+          "text": "From 0.30 m to 6.09 m, about the full length of the 20-foot beam on Mount Wilson."
+        },
+        "diameter": {
+          "label": "Angular diameter",
+          "text": "How large the star looks, in seconds of arc. It starts at 0.047″, the value Michelson and Pease published for Betelgeuse. A smaller star keeps its fringes to a larger distance."
+        }
+      },
+      "formulas": {
+        "visibility": "Michelson's definition, with the intensities of a bright line and the dark line beside it.",
+        "disc": "Visibility for an evenly bright round disc of angular diameter θ, seen with mirrors a distance B apart. J₁ is a Bessel function.",
+        "vanishing": "The first distance at which the fringes vanish, solved for the diameter."
+      },
+      "try": {
+        "1": "Leave the star at 0.047″ and move the mirrors from 0.30 m to 3.08 m. The spacing stays the same while the fringes fade away. On 13 December 1920 they vanished at 121 inches, 3.07 m.",
+        "2": "Go on to 4.12 m. Weak fringes return with V = 0.13, and bright and dark lines have changed places.",
+        "3": "Set the star to 0.020″. Now the fringes survive all the way along the beam: this star is too small for the instrument."
+      },
+      "limits": "The star is an evenly bright disc and the light has one wavelength, 575 nm, the value Michelson and Pease assumed. Real stars are darker towards the edge, and Betelgeuse is not perfectly round. Starlight holds many wavelengths, so only the few fringes near the middle are sharp, and the unsteady air of a real night lowers V further."
+    }
+  },
+  "crystalLattice": {
+    "aria": "A block of eight cubic cells with atoms at the points of the lattice. One cell is outlined, two neighbouring planes of atoms are shaded, and an arrow between them shows their spacing d",
+    "metal": {
+      "polonium": "polonium",
+      "iron": "iron",
+      "nickel": "nickel"
+    },
+    "lattice": {
+      "simple": "Simple",
+      "body": "Body-centred",
+      "face": "Face-centred"
+    },
+    "points": "Points per cell",
+    "neighbours": "Neighbours",
+    "filled": "Space filled",
+    "turn": "Turn",
+    "guide": {
+      "items": {
+        "spacing": {
+          "label": "Plane spacing d",
+          "text": "The distance between the two shaded planes, measured straight across, along the arrow. This is the d of Bragg's law."
+        },
+        "cell": {
+          "label": "Cell edge a",
+          "text": "The side of the outlined cube, for a real metal with this lattice at room temperature: polonium, iron or nickel."
+        },
+        "points": {
+          "label": "Points per cell",
+          "text": "A corner is shared by eight cells and a face by two, so a simple cell owns one point, a body-centred cell two and a face-centred cell four."
+        },
+        "neighbours": {
+          "label": "Neighbours",
+          "text": "How many points lie at the shortest distance from any one point. It is the same for every point of the lattice."
+        },
+        "filled": {
+          "label": "Space filled",
+          "text": "The share of the volume that equal balls would fill if one sat on each point and touched its nearest neighbours. No packing of equal balls fills more than the face-centred one."
+        },
+        "lattice": {
+          "label": "Lattice",
+          "text": "The three lattices that a cube allows: points at the corners only, at the corners and the centre, or at the corners and the middle of each face."
+        },
+        "planes": {
+          "label": "Family of planes",
+          "text": "The three digits say how often the family cuts each edge of the cell. Every point of the lattice lies on some plane of the family; the ones on the two shaded planes stand out."
+        },
+        "turn": {
+          "label": "Turn",
+          "text": "Turns the crystal about its upright axis. Nothing in the crystal changes."
+        }
+      },
+      "formulas": {
+        "spacing": "Planes (hkl) of a cubic cell with edge a. If the extra points of a centred lattice lie halfway between these planes, the true spacing is half of this.",
+        "points": "Every point of the lattice is reached by whole numbers of three steps."
+      },
+      "try": {
+        "1": "Choose Face-centred and (111). Turn the crystal: each shaded plane is a flat sheet in which every atom touches six others. This is the face of nickel that Davisson and Germer used.",
+        "2": "Stay with (100) and go from Simple to Body-centred. A new plane appears halfway between the old ones, through the centres of the cells, and d drops to half the cell edge.",
+        "3": "Compare d for the three families in one lattice. The planes that lie farthest apart are (100), (110) and (111) for the simple, body-centred and face-centred lattice.",
+        "4": "Watch the filled space go from 52 to 68 to 74 % as the neighbours go from 6 to 8 to 12."
+      },
+      "limits": "Points and spacings are computed. The balls are drawn small so that the planes can be seen; atoms in a metal touch. The three cells are drawn equally large, although their real edges differ. There is no perspective. Real atoms also vibrate about these points, and real crystals have gaps and faults. Polonium is the only element with a simple cubic crystal at ordinary temperature and pressure."
+    }
+  },
+  "electronBiprism": {
+    "aria": "A beam of electrons from a point source passes on both sides of a thin charged filament. The two halves are bent together and overlap in a plane below, where a graph shows evenly spaced fringes",
+    "source": "source",
+    "filament": "filament",
+    "overlap": "overlap",
+    "shadow": "shadow of the filament",
+    "intensity": "middle of the plane",
+    "position": "position (µm)",
+    "fringe": "Fringe spacing",
+    "deflection": "Bend",
+    "overlapWidth": "Overlap",
+    "sources": "Virtual sources",
+    "filamentVolts": "Filament",
+    "beamVolts": "Beam",
+    "guide": {
+      "items": {
+        "fringe": {
+          "label": "Fringe spacing",
+          "text": "The distance between neighbouring bright fringes, marked on the graph. A larger angle between the two halves makes it smaller. It is empty while the halves do not overlap."
+        },
+        "deflection": {
+          "label": "Bend α",
+          "text": "The angle by which each half is turned towards the axis, in millionths of a radian. It is the same for every electron on one side, however far from the filament it passes, so each half stays a clean beam."
+        },
+        "overlap": {
+          "label": "Overlap",
+          "text": "The part of the plane that both halves reach. Fringes exist only here. Its width divided by the fringe spacing is the number of fringes."
+        },
+        "sources": {
+          "label": "Virtual sources",
+          "text": "Trace the bent rays back and each half seems to come from its own point beside the real source. These two points do the work of two slits, and this is the distance between them."
+        },
+        "wavelength": {
+          "label": "Wavelength λ",
+          "text": "From the beam voltage, with relativity. At 50 kV it is about a hundred thousand times shorter than the fringe spacing."
+        },
+        "filament": {
+          "label": "Filament voltage",
+          "text": "The voltage of the filament against two earthed plates. A positive filament attracts electrons and draws the halves together; a negative one pushes them apart."
+        },
+        "beam": {
+          "label": "Beam voltage",
+          "text": "The voltage that accelerated the electrons. Faster electrons have a shorter wave but are also harder to bend."
+        }
+      },
+      "formulas": {
+        "deflection": "Bend for a filament of radius a at voltage V, with earthed plates at distance b. p and v are the electron's momentum and speed.",
+        "fringe": "Fringe spacing for a source at distance l before the filament and a plane at distance l′ behind it."
+      },
+      "try": {
+        "1": "Set the filament to 0 V. There is only the filament's shadow, and no overlap.",
+        "2": "Raise the voltage slowly. At about 4 V the two halves meet, and just above that the first broad fringe appears.",
+        "3": "Go from 10 to 20 V. The bend doubles and the fringe spacing halves, while the overlap grows: more fringes, but finer ones.",
+        "4": "Keep the filament at 10 V and raise the beam from 20 to 100 kV. The wavelength falls, yet the fringes get wider, because the faster electrons are bent less."
+      },
+      "limits": "The filament radius (0.5 µm), the plates (5 mm away), 50 kV and 10 V are those of Tonomura's 1989 paper. The paper does not give the two distances. Here they are 4 and 32 cm, chosen so that at 10 V the halves cross at the angle it reports, 8 millionths of a radian, which makes its fringes of about 0.7 µm. It gives the ratio of the distances as 1 to 6, but with the formula used here and the electrons' true speed that ratio would make them 0.53 µm. Across the beam the drawing is to scale, along it it is squeezed several thousand times. Diffraction at the edges of the filament, which adds a slow ripple to real patterns, is left out."
+    }
+  },
+  "matterRecords": {
+    "aria": "A graph with mass across and wavelength up, both logarithmic. Seven points mark experiments with an electron, a neutron, a helium atom, a sodium atom, C60, large molecules and sodium clusters. A sloping line shows the wavelength at one speed",
+    "yAxis": "wavelength λ",
+    "xAxis": "mass (u)",
+    "year": "Published",
+    "speed": "Line: speed",
+    "name": {
+      "electron": "Electron",
+      "neutron": "Neutron",
+      "helium": "Helium",
+      "sodium": "Sodium",
+      "c60": "C₆₀",
+      "porphyrin": "Large molecules",
+      "cluster": "Sodium clusters"
+    },
+    "guide": {
+      "items": {
+        "mass": {
+          "label": "Mass m",
+          "text": "In atomic mass units: one twelfth of a carbon-12 atom, close to the mass of one proton. From the electron to the sodium clusters it grows three hundred million times."
+        },
+        "wavelength": {
+          "label": "Wavelength λ",
+          "text": "As published for the electron, neutron, helium, sodium, C₆₀ and the large molecules, for which it is the shortest reported. For the clusters it is worked out from their mean mass and speed."
+        },
+        "recordSpeed": {
+          "label": "Speed v",
+          "text": "The speed that goes with this mass and wavelength. Only the electron is fast, at 41 per cent of the speed of light."
+        },
+        "experiment": {
+          "label": "Experiment",
+          "text": "One published interference experiment for each kind of particle, with its year. Several others exist for most of them."
+        },
+        "speed": {
+          "label": "Speed of the line",
+          "text": "Draws λ = h/mv for one speed and every mass. A point on the line moves at that speed; a point above it is slower."
+        }
+      },
+      "formulas": {
+        "wavelength": "The de Broglie wavelength of a slow particle.",
+        "slope": "On logarithmic axes one speed is one straight line, falling one power of ten for each power of ten in mass."
+      },
+      "try": {
+        "1": "Set the line to about 200 m/s. The neutron, C₆₀ and the sodium clusters lie close to it, although their masses differ 170,000 times.",
+        "2": "Raise the line to about 1000 m/s, and it passes through helium and sodium.",
+        "3": "Choose the electron. At 100 km/s the line is still far above it.",
+        "4": "Go through the experiments in order of mass and read the wavelength: from the sodium atom on it is far smaller than the particle itself."
+      },
+      "limits": "Sources: Tonomura 1989 (electron, 50 kV); Zeilinger 1988 (neutron, 1.845 nm); Carnal and Mlynek 1991 (helium, about 100 pm); Keith 1991 (sodium, 16 pm); Arndt 1999 (C₆₀, 2.5 pm); Fein 2019 (molecules beyond 25,000 u, down to 53 fm); Pedalino 2026 (sodium clusters, mean mass 172,000 u at about 160 m/s). Each beam holds a range of speeds and so of wavelengths; one value stands for all. The point for the large molecules sits at 25,000 u, the round figure in the paper."
+    }
   }
 }

@@ -292,6 +292,7 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "classical-mechanics", topicSlug: "energy-and-work" },
       { branchSlug: "electromagnetism", topicSlug: "interference" },
       { branchSlug: "electromagnetism", topicSlug: "diffraction-and-the-double-slit" },
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
     ],
   },
   {
@@ -405,6 +406,7 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "relativity", topicSlug: "the-newtonian-limit" },
       { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
       { branchSlug: "quantum", topicSlug: "the-momentum-of-light" },
+      { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
     ],
   },
   {
@@ -1151,6 +1153,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "classical-limit-of-qed" },
       { branchSlug: "relativity", topicSlug: "four-vectors-and-proper-time" },
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
     ],
   },
   {
@@ -1303,6 +1306,7 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "relativity", topicSlug: "the-event-horizon" },
       { branchSlug: "relativity", topicSlug: "black-hole-thermodynamics" },
       { branchSlug: "relativity", topicSlug: "the-information-paradox" },
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
     ],
   },
   {
@@ -1903,6 +1907,8 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
       { branchSlug: "quantum", topicSlug: "the-franck-hertz-experiment" },
+      { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
     ],
   },
   {
@@ -2109,6 +2115,92 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "American",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "louis-de-broglie",
+    born: "1892",
+    died: "1987",
+    nationality: "French",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+      { branchSlug: "quantum", topicSlug: "wave-packets-and-group-velocity" },
+    ],
+  },
+  {
+    slug: "paul-langevin",
+    born: "1872",
+    died: "1946",
+    nationality: "French",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      { branchSlug: "electromagnetism", topicSlug: "dia-and-paramagnetism" },
+      { branchSlug: "relativity", topicSlug: "the-twin-paradox" },
+      { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+    ],
+  },
+  {
+    slug: "clinton-davisson",
+    born: "1881",
+    died: "1958",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+    ],
+  },
+  {
+    slug: "lester-germer",
+    born: "1896",
+    died: "1971",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+    ],
+  },
+  {
+    slug: "george-paget-thomson",
+    born: "1892",
+    died: "1975",
+    nationality: "English",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+    ],
+  },
+  {
+    slug: "william-henry-bragg",
+    born: "1862",
+    died: "1942",
+    nationality: "English",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+    ],
+  },
+  {
+    slug: "william-lawrence-bragg",
+    born: "1890",
+    died: "1971",
+    nationality: "Australian-British",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "electron-diffraction" },
+    ],
+  },
+  {
+    slug: "claus-jonsson",
+    born: "1930",
+    died: "2024",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
+    ],
+  },
+  {
+    slug: "akira-tonomura",
+    born: "1942",
+    died: "2012",
+    nationality: "Japanese",
+    relatedTopics: [
+      { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
     ],
   },
 ];

@@ -1,0 +1,7 @@
+{
+  "name": "Path Knowledge and Visibility",
+  "whatItSolves": "Sets the limit on having both fringes and knowledge of the path. D says how well a record can tell the two paths apart (a guess from it is right with chance (1 + D)/2), V is the fringe visibility.",
+  "whenToUse": "Two-path experiments with a partial path record. Given D it gives the best possible visibility, √(1 − D²); given V it gives the most that any record can hold.",
+  "whenNotTo": "More than two paths, where D and V must be defined anew. It gives only an upper limit when noise is present: low visibility alone does not prove that a path record exists.",
+  "commonMistakes": "Writing D + V = 1. Taking a guess that is right half the time as D = 0.5, when it means D = 0. Supposing that someone has to read the record before the fringes fade."
+}

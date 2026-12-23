@@ -1,0 +1,161 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { MatterWavelengthScene } from "@/components/physics/de-broglie-matter-waves/matter-wavelength-scene";
+import { WavelengthEnergyScene } from "@/components/physics/de-broglie-matter-waves/wavelength-energy-scene";
+import { OrbitStandingWaveScene } from "@/components/physics/de-broglie-matter-waves/orbit-standing-wave-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Louis de Broglie", href: "/physicists/louis-de-broglie" },
+  { type: "physicist", label: "Paul Langevin", href: "/physicists/paul-langevin" },
+  { type: "physicist", label: "Albert Einstein", href: "/physicists/albert-einstein" },
+  { type: "physicist", label: "Niels Bohr", href: "/physicists/niels-bohr" },
+  { type: "term", label: "Matter wave", href: "/dictionary/matter-wave" },
+  { type: "term", label: "De Broglie wavelength", href: "/dictionary/de-broglie-wavelength" },
+  { type: "term", label: "Wave–particle duality", href: "/dictionary/wave-particle-duality" },
+  { type: "term", label: "Planck constant", href: "/dictionary/planck-constant" },
+  { type: "term", label: "Standing wave", href: "/dictionary/standing-wave" },
+  { type: "term", label: "Bohr model", href: "/dictionary/bohr-model" },
+]}>
+
+
+<TopicHeader
+  eyebrow="FIG.06 · WAVE–PARTICLE DUALITY"
+  title="DE BROGLIE MATTER WAVES"
+  subtitle="A prince's doctoral thesis gives every particle a wavelength."
+/>
+
+<Section index={1} title="Paris, September 1923">
+
+On 10 September 1923 the Paris Academy of Sciences received a note of about three pages called "Ondes et quanta", waves and quanta (*Comptes rendus* 177, 507). Its author, <PhysicistLink slug="louis-de-broglie">Louis de Broglie</PhysicistLink>, was 31. His first degree was in history. He had then turned to physics, spent six years in the army, stationed at the radio post on the Eiffel Tower, and come back to work beside his older brother Maurice, who ran a private X-ray laboratory. The family held a French dukedom and a German princely title, and Louis was a prince.
+
+X-rays were the right place to be puzzled. In his brother's laboratory they arrived as lumps of energy that tore single electrons out of atoms. In a crystal they made interference patterns, as only waves do. Compton's collisions, published that same year, had shown the lumps to carry [momentum](/quantum/the-momentum-of-light) as well. Light needed both descriptions.
+
+De Broglie asked whether light was really a special case. Electrons had been treated as particles since 1897, and in atoms they obeyed rules full of whole numbers. In the rest of physics whole numbers are a mark of waves: the overtones of a string, the bright bands of an interference pattern. That summer the thought reversed itself. If a wave can act as a particle, a particle may have a wave. Two more notes followed, on 24 September and 8 October, and by November 1924 they had grown into a doctoral thesis, *Recherches sur la théorie des quanta*.
+
+</Section>
+
+<Section index={2} title="Two rules for light, now for everything">
+
+For light, two relations tie the particle to the wave. A photon's energy fixes the frequency of the wave, and its momentum fixes the wavelength:
+
+<EquationBlock id="EQ.01">
+$$E = h\nu, \qquad p = \frac{h}{\lambda}$$
+</EquationBlock>
+
+On the particle's side stand E and p; on the wave's side ν and λ; between them <Term slug="planck-constant">Planck's constant</Term>. Nothing in these two lines says "light". De Broglie's proposal was that they hold for an electron too, and for anything else that carries momentum. The second one, turned round, is the formula that bears his name:
+
+<EquationBlock id="EQ.02">
+$$\lambda = \frac{h}{p}$$
+</EquationBlock>
+
+He did not simply copy it from light. He began with energy alone. A body of mass m at rest has energy mc², so give it an internal rhythm of frequency mc²/h. Now let it move past you at speed v. Its energy, and so the frequency hν = E, goes up by the factor γ = 1/√(1 − v²/c²). But a moving clock runs slow, so its inner rhythm should go down by the same factor. The two frequencies disagree.
+
+De Broglie found the way out. Suppose the higher frequency belongs to a wave that travels along with the body, and require the inner rhythm to stay in step with that wave wherever the body has got to. After a time t the body is at x = vt, and the step is kept only if the crests move at one particular speed:
+
+<EquationBlock id="EQ.03">
+$$\nu\left(t - \frac{vt}{V}\right) = \frac{\nu}{\gamma^2}\,t \quad\Rightarrow\quad 1 - \frac{v}{V} = 1 - \frac{v^2}{c^2} \quad\Rightarrow\quad V = \frac{c^2}{v}$$
+</EquationBlock>
+
+The wavelength is the speed of the crests divided by their frequency. With ν = γmc²/h it comes out as
+
+<EquationBlock id="EQ.04">
+$$\lambda = \frac{V}{\nu} = \frac{c^2}{v}\cdot\frac{h}{\gamma m c^2} = \frac{h}{\gamma m v} = \frac{h}{p}$$
+</EquationBlock>
+
+Relativity and E = hν together lead to the same rule that light obeys. Today nobody gives the electron a ticking clock inside, and the <Term slug="matter-wave">matter wave</Term> stands on experiment instead. But the relation has survived unchanged. In the thesis itself it is easy to miss: it is written out as h/mv only once, near the end, in a chapter about gases.
+
+</Section>
+
+<Section index={3} title="How long is an electron's wave?">
+
+Take an electron that has been accelerated through 100 volts. Its kinetic energy is 100 eV, its speed 5.9 × 10⁶ m/s, about 2 percent of the speed of light, and its momentum 5.4 × 10⁻²⁴ kg·m/s. Dividing h by that gives a <Term slug="de-broglie-wavelength">wavelength</Term> of 0.123 nm. An atom is about 0.1 nm across. A voltage you could get from a stack of batteries gives electrons a wave the size of an atom.
+
+<SceneCard caption="FIG.06a — the wavelength of anything that moves. Choose a particle or a thrown ball and set its speed. The wave is drawn in a window whose width is marked, and its length is placed on a ruler among real sizes." className="w-full">
+  <MatterWavelengthScene />
+</SceneCard>
+
+The size matters because waves show themselves only when they meet something about as big as their wavelength. Sound a metre long bends round a door; light, at half a micrometre, does not, and needs a [narrow slit](/electromagnetism/diffraction-and-the-double-slit). For electrons of this energy the slit has to be as narrow as an atom, which is why nobody had stumbled on their wave with ordinary apparatus.
+
+Now throw a ball. A baseball of 145 g at 40 m/s has a momentum of 5.8 kg·m/s and a wavelength of 1.1 × 10⁻³⁴ m, some 10²⁰ times smaller than an atomic nucleus. Send it through a gap of 10 cm, and at a wall 100 m away the wave would spread the ball's path by about 10⁻³¹ m. The relation does not fail for the ball. It says that the ball has a wave, and that no experiment with a gap a ball fits through could ever reveal it. Planck's constant is small, and that is why the world of balls looks as if it had no waves in it.
+
+</Section>
+
+<Section index={4} title="Energy in, wavelength out">
+
+In the laboratory you set an energy, not a momentum. For a slow particle K = p²/2m, so the momentum is √(2mK). For an electron accelerated from rest through a voltage V, that gives a rule worth remembering:
+
+<EquationBlock id="EQ.05">
+$$\lambda = \frac{h}{\sqrt{2 m_e e V}} \approx \frac{1.226\ \text{nm}}{\sqrt{V/\text{volt}}}$$
+</EquationBlock>
+
+At higher energies relativity steps in. Combining E = K + mc² with E² = (pc)² + (mc²)² gives a form that is right at every speed:
+
+<EquationBlock id="EQ.06">
+$$\lambda = \frac{hc}{\sqrt{K^2 + 2K m c^2}}$$
+</EquationBlock>
+
+When K is small beside the rest energy mc², the first term under the root can be dropped and the slow formula returns. When K is large, the second can be dropped, and what remains is hc/K, the formula for light. A particle that is fast enough forgets that it has mass.
+
+<SceneCard caption="FIG.06b — wavelength against kinetic energy. An electron, a neutron and a C₆₀ molecule beside light, on logarithmic axes. The electron's line bends towards light's near 511 keV; the shaded band is the distance between atoms in solids." className="w-full">
+  <WavelengthEnergyScene />
+</SceneCard>
+
+The band across the graph is where a crystal can act as a grating, and each kind of particle reaches it at its own energy. Light needs several thousand electronvolts, which makes it an X-ray. Electrons need tens of <Term slug="electron-volt">electronvolts</Term>. Neutrons, 1839 times heavier than electrons, need only hundredths of an electronvolt, the energy they have at room temperature. All three are used today to find out where the atoms in a material sit.
+
+</Section>
+
+<Section index={5} title="A wave that must meet itself">
+
+De Broglie's first note already contained the result he was proudest of. In 1913 <PhysicistLink slug="niels-bohr">Niels Bohr</PhysicistLink> had explained the colours of hydrogen by allowing the electron [only certain orbits](/quantum/the-bohr-atom), those whose <Term slug="angular-momentum">angular momentum</Term> is a whole number times h/2π. The rule worked, and nobody could say where it came from.
+
+Let the electron's wave run round the orbit. After one lap it arrives where it started and overlaps itself. If the circumference holds a whole number of wavelengths, crest falls on crest, lap after lap. If it does not, each new lap is out of step with the last, and the laps cancel. Only orbits of the first kind can last:
+
+<EquationBlock id="EQ.07">
+$$n\lambda = 2\pi r, \quad \lambda = \frac{h}{m v} \quad\Rightarrow\quad L = m v r = \frac{n h}{2\pi} = n\hbar$$
+</EquationBlock>
+
+<SceneCard caption="FIG.06c — a wave wrapped round an orbit. Set the number of waves in one lap and let the laps pile up. A whole number survives; any other cancels, and the graph shows how sharply." className="w-full">
+  <OrbitStandingWaveScene />
+</SceneCard>
+
+Bohr's rule drops out in one line. Try 3 waves, then 3.1: the second value misses by only a tenth of a wave per lap, yet after ten laps nothing is left. A small mismatch, repeated often enough, is as fatal as a large one. In his conclusions de Broglie wrote that he believed this to be the first physical explanation of the stability of the orbits in the theories of Bohr and Sommerfeld.
+
+<Callout variant="note">
+The picture is a stepping stone, not the atom. Hydrogen has no circular orbits, and its lowest state has angular momentum zero, not h/2π. A real <Term slug="stationary-state">stationary state</Term> is a wave filling three dimensions around the nucleus. What survives is the reason for the whole numbers: a confined wave must fit. Going once round any axis, the true wave still has to match itself, and that still gives whole numbers.
+</Callout>
+
+</Section>
+
+<Section index={6} title="Faster than light, and harmless">
+
+One result of section 2 looks alarming. The crests move at V = c²/v, and since v is less than c, V is always more than c. For our 100 eV electron it is about 50 times the speed of light. De Broglie saw this at once. In the first note he called the wave "fictive" and wrote that a wave faster than c could not be carrying energy. It carries only the phase, the information about where the crests are.
+
+The rest is a matter of what a single endless wave can do. It has the same height everywhere and always. It has no front, no bump, no beginning, so watching its crests go by tells you nothing about when anything was sent or where the electron is. To mark a place you must add waves of slightly different wavelengths, so that they agree in one region and cancel elsewhere. That region, the packet, moves at the <Term slug="group-velocity">group velocity</Term>, and de Broglie showed that for his waves this is exactly v, the speed of the particle. Nothing that could be detected outruns light.
+
+The number c²/v also depends on a choice. De Broglie counted the rest energy mc² in the frequency. Count only the kinetic energy, as slow-electron theory usually does, and the crests move at v/2 instead. No experiment on a single kind of particle sees the difference, because the wavelength and the group velocity come out the same. How a packet forms, moves and spreads is the subject of [FIG.09](/quantum/wave-packets-and-group-velocity).
+
+</Section>
+
+<Section index={7} title="A corner of the great veil">
+
+The thesis was defended at the Sorbonne on 25 November 1924 before <PhysicistLink slug="jean-baptiste-perrin">Jean Perrin</PhysicistLink>, the mathematician Élie Cartan, the crystallographer Charles Mauguin and <PhysicistLink slug="paul-langevin">Paul Langevin</PhysicistLink>. The work impressed them, but not all of them believed it. Mauguin recalled in 1952 that he had accepted the explanation of Bohr's rules but not the physical reality of the waves that provided it.
+
+Langevin had already sent the text to <PhysicistLink slug="albert-einstein">Einstein</PhysicistLink>, who had argued for the light quantum almost alone for years and knew a symmetry when he saw one. On 16 December 1924 Einstein wrote back that de Broglie had "lifted a corner of the great veil". He was working on the theory of gases, and in a paper published in early 1925 he pointed his readers to the thesis. That is how many physicists first heard of it, Erwin Schrödinger among them.
+
+Was there a test? In the note of 24 September 1923 de Broglie had written that a stream of electrons passing through a small enough opening should show diffraction, and that this might be where to look for confirmation. The thesis is silent about experiments. But by his own later account Perrin raised the question at the defence, and he answered: try electrons on a crystal. He suggested it to Alexandre Dauvillier, a colleague in his brother's laboratory, whose early attempt with a mica crystal gave nothing.
+
+In Göttingen a student of 21, Walter Elsasser, followed Einstein's reference to the thesis and saw that the evidence might already exist. Electrons scattered from metal in New York by <PhysicistLink slug="clinton-davisson">Clinton Davisson</PhysicistLink> and Charles Kunsman came off more strongly at some angles than at others. Slow electrons passed through certain gases, in experiments by Carl Ramsauer, almost as if the atoms were not there. In July 1925 Elsasser sent a short note to *Die Naturwissenschaften* arguing that both could be effects of de Broglie's waves, whose length was about right. It was a hint, not a proof: the metal was a jumble of small crystals, and the angles agreed only roughly.
+
+</Section>
+
+<Section index={8} title="What's next — a broken tube in New York">
+
+The proof needed one large crystal and a beam of electrons with a known energy. Davisson got his crystal by accident. Early in 1925 a bottle of liquid air exploded in his laboratory, air rushed into a hot vacuum tube, and the heating used to rescue the damaged nickel target changed it into a few large crystals. The electrons then scattered in a completely new way, and two years later the angle gave de Broglie's wavelength. In 1929 de Broglie received the Nobel Prize in Physics "for his discovery of the wave nature of electrons". Next: [electron diffraction](/quantum/electron-diffraction).
+
+</Section>
+
+</TopicPageLayout>

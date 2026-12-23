@@ -10,6 +10,7 @@
 // Usage:
 //   DOTENV_CONFIG_PATH=.env.local pnpm content:publish-seeds            # upsert all seeds
 //   DOTENV_CONFIG_PATH=.env.local pnpm content:publish-seeds --dry-run  # parse + report only
+//   … pnpm content:publish-seeds --only quantum-module-2                # one seed, every language
 //
 // A seed file may set a top-level "locale" (default "en"), e.g. "he" for a
 // hand-written Hebrew companion file carrying the same slugs.
@@ -31,130 +32,46 @@
 //     "subtitle": "epithet line", "born": "1873", "died": "1916",
 //     "nationality": "German",
 //     "bio": ["paragraph 1", "paragraph 2"],
-//     "contributions": ["…"], "majorWorks": ["…"],
+//     "contributions": ["…"], "majorWorks": [{ "title": "…", "year": "1916", "description": "…" }],
 //     "relatedTopics": [{ "branchSlug": "relativity", "topicSlug": "the-schwarzschild-metric" }]
 //   }]
 // }
 import "dotenv/config";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import fg from "fast-glob";
 import { getServiceClient } from "@/lib/supabase-server";
-import type { Block } from "@/lib/content/blocks";
+import { seedRows, type SeedFile, type SeedRow } from "@/lib/content/seed-rows";
 
 const ROOT = path.resolve(__dirname, "..", "..");
 
-interface TopicRefSeed { branchSlug: string; topicSlug: string }
-
-interface GlossarySeed {
-  slug: string;
-  title: string;
-  subtitle: string;
-  definition: string[];
-  history?: string;
-  category: "instrument" | "concept" | "unit" | "phenomenon";
-  relatedPhysicists?: string[];
-  relatedTopics?: TopicRefSeed[];
-  visualization?: string;
-}
-
-interface PhysicistSeed {
-  slug: string;
-  name: string;
-  subtitle?: string;
-  born: string;
-  died: string;
-  nationality: string;
-  bio: string[];
-  contributions?: string[];
-  majorWorks?: string[];
-  relatedTopics?: TopicRefSeed[];
-}
-
-// `locale` defaults to "en". A Hebrew file (e.g. quantum-module-1.he.json)
-// sets "locale": "he" and repeats each slug with hand-written Hebrew text.
-interface SeedFile { locale?: string; glossary?: GlossarySeed[]; physicists?: PhysicistSeed[] }
-
-function paragraphs(texts: string[]): Block[] {
-  return texts.map((t) => ({ type: "paragraph", inlines: [t] }));
-}
-
-function sha256(buf: string): string {
-  return createHash("sha256").update(buf).digest("hex");
-}
-
-interface Row {
-  kind: "glossary" | "physicist";
-  slug: string;
-  locale: string;
-  title: string;
-  subtitle: string | null;
-  blocks: Block[];
-  aside_blocks: Block[];
-  meta: Record<string, unknown>;
-  source_hash: string;
-}
-
-function glossaryRow(seed: GlossarySeed, locale: string): Row {
-  const meta: Record<string, unknown> = { category: seed.category };
-  if (seed.relatedPhysicists?.length) meta.relatedPhysicists = seed.relatedPhysicists;
-  if (seed.relatedTopics?.length) meta.relatedTopics = seed.relatedTopics;
-  if (seed.history) meta.history = seed.history;
-  if (seed.visualization) meta.visualization = seed.visualization;
-  return {
-    kind: "glossary",
-    slug: seed.slug,
-    locale,
-    title: seed.title,
-    subtitle: seed.subtitle || null,
-    blocks: paragraphs(seed.definition),
-    aside_blocks: [],
-    meta,
-    source_hash: sha256(JSON.stringify(seed)),
-  };
-}
-
-function physicistRow(seed: PhysicistSeed, locale: string): Row {
-  const meta: Record<string, unknown> = {
-    born: seed.born,
-    died: seed.died,
-    nationality: seed.nationality,
-  };
-  if (seed.contributions?.length) meta.contributions = seed.contributions;
-  if (seed.majorWorks?.length) meta.majorWorks = seed.majorWorks;
-  if (seed.relatedTopics?.length) meta.relatedTopics = seed.relatedTopics;
-  return {
-    kind: "physicist",
-    slug: seed.slug,
-    locale,
-    title: seed.name,
-    subtitle: seed.subtitle || null,
-    blocks: paragraphs(seed.bio),
-    aside_blocks: [],
-    meta,
-    source_hash: sha256(JSON.stringify(seed)),
-  };
-}
-
 async function main() {
-  const args = new Set(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  const args = new Set(argv);
   const dryRun = args.has("--dry-run");
   const force = args.has("--force");
 
-  const files = fg.sync("content/seeds/*.json", { cwd: ROOT });
-  if (files.length === 0) {
-    console.error("no seed files found under content/seeds/");
+  // --only quantum-module-2 takes that seed and its companions (….he.json).
+  const onlyAt = argv.indexOf("--only");
+  const only = onlyAt === -1 ? null : argv[onlyAt + 1];
+  if (onlyAt !== -1 && (!only || only.startsWith("--"))) {
+    console.error("--only needs a seed name, for example --only quantum-module-2");
     process.exit(1);
   }
 
-  const rows: Row[] = [];
+  const files = fg
+    .sync("content/seeds/*.json", { cwd: ROOT })
+    .filter((f) => !only || path.basename(f).split(".")[0] === only);
+  if (files.length === 0) {
+    console.error("no matching seed files under content/seeds/");
+    process.exit(1);
+  }
+
+  const rows: SeedRow[] = [];
   const seen = new Set<string>();
   for (const file of files) {
     const seedFile = JSON.parse(readFileSync(path.join(ROOT, file), "utf8")) as SeedFile;
-    const locale = seedFile.locale ?? "en";
-    for (const g of seedFile.glossary ?? []) rows.push(glossaryRow(g, locale));
-    for (const p of seedFile.physicists ?? []) rows.push(physicistRow(p, locale));
+    rows.push(...seedRows(seedFile));
   }
   for (const row of rows) {
     const key = `${row.kind}/${row.slug}/${row.locale}`;

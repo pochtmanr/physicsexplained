@@ -1,0 +1,47 @@
+{
+  "statement": "A baseball has a mass of 145 g. How slowly would it have to move for its de Broglie wavelength to be 0.10 nm, the size of an atom? And how long would it then take to move by that one wavelength? Use h = 6.626 × 10⁻³⁴ J·s and 1 year = 3.156 × 10⁷ s.",
+  "steps": {
+    "approach": {
+      "prompt": "What has to be true of the ball for its wavelength to reach the size of an atom?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It must move very fast, so that quantum effects switch on.",
+          "why": "Faster means more momentum and a shorter wave. To lengthen the wave the ball has to slow down."
+        },
+        {
+          "id": "b",
+          "text": "Its momentum must fall to h/λ, so its speed must be h/(mλ)."
+        },
+        {
+          "id": "c",
+          "text": "Nothing can do it: λ = h/p holds only for particles smaller than an atom.",
+          "why": "The relation has no size limit that anyone has found. Molecules of up to 2000 atoms have been shown to obey it. The ball's trouble is its mass, which makes h/(mλ) absurdly small."
+        },
+        {
+          "id": "d",
+          "text": "It must be divided into atoms, because each atom has its own wave.",
+          "why": "A body moving as one piece has one momentum, the total one, and λ = h/p with that momentum. Adding the atoms' separate waves would give a wavelength that is far too long."
+        }
+      ]
+    },
+    "v": {
+      "prompt": "Find the speed, in units of 10⁻²³ m/s.",
+      "hint": "v = h/(mλ), with m = 0.145 kg and λ = 1.0 × 10⁻¹⁰ m.",
+      "commonMistakes": [
+        "left the mass in grams",
+        "left the wavelength in nanometres"
+      ]
+    },
+    "t": {
+      "prompt": "Find the time to move by one wavelength, in years.",
+      "hint": "t = λ/v = mλ²/h in seconds. Divide by the seconds in a year.",
+      "commonMistakes": [
+        "multiplied λ by v",
+        "forgot to convert seconds to years"
+      ]
+    }
+  },
+  "finalAnswerProse": "The ball would have to creep at 4.6 × 10⁻²³ m/s, and would need about 69 000 years to move by the width of one atom.",
+  "walkthrough": "Setting λ = h/(mv) equal to 1.0 × 10⁻¹⁰ m gives v = h/(mλ) = 6.626 × 10⁻³⁴ / (0.145 × 1.0 × 10⁻¹⁰) ≈ 4.57 × 10⁻²³ m/s.\n\nThe time to move one wavelength is t = λ/v = 1.0 × 10⁻¹⁰ / 4.57 × 10⁻²³ ≈ 2.19 × 10¹² s. Divided by 3.156 × 10⁷ s, that is about 69 000 years.\n\nA body we would call motionless is moving incomparably faster than this. Its wavelength is therefore always far smaller than anything it could pass through, and it shows no wave effects."
+}

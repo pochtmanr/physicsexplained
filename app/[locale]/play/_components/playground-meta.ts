@@ -5,6 +5,7 @@ import { orbitalSchema } from "@/components/playgrounds/orbital-mechanics/schema
 import { spacecraftSchema } from "@/components/playgrounds/spacecraft-globe/schema";
 import { blackHoleSchema } from "@/components/playgrounds/black-hole/schema";
 import { quantumLightLabSchema } from "@/components/playgrounds/quantum-light-lab/schema";
+import { matterWaveLabSchema } from "@/components/playgrounds/matter-wave-lab/schema";
 
 export interface PlaygroundMeta<S extends z.ZodTypeAny = z.ZodTypeAny> {
   slug: string;
@@ -70,6 +71,18 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     loader: () =>
       import("@/components/playgrounds/quantum-light-lab").then((m) => ({
         default: m.QuantumLightLabPlayground,
+      })),
+  },
+  "matter-wave-lab": {
+    slug: "matter-wave-lab",
+    titleKey: "play.matter-wave-lab.title",
+    aiPromptKey: "play.matter-wave-lab.aiPrompt",
+    sceneId: "MatterWaveLabPlayground",
+    schema: matterWaveLabSchema,
+    urlMode: "blob",
+    loader: () =>
+      import("@/components/playgrounds/matter-wave-lab").then((m) => ({
+        default: m.MatterWaveLabPlayground,
       })),
   },
 };

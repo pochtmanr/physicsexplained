@@ -1,0 +1,46 @@
+{
+  "statement": "In Tübingen in 1961 Claus Jönsson sent 50 kV electrons, of wavelength 5.36 pm, through two slits 2.0 µm apart in a copper foil. The pattern formed 0.35 m behind the foil and was then enlarged by electron lenses. Find the distance between neighbouring bright fringes, first where the pattern formed and then after an enlargement of 100 times.",
+  "steps": {
+    "approach": {
+      "prompt": "What decides the distance between neighbouring bright fringes?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The width of each slit: narrower slits give narrower fringes.",
+          "why": "The slit width sets how far the whole pattern spreads, and a narrower slit spreads it more. The spacing of the fringes comes from the distance between the slits."
+        },
+        {
+          "id": "b",
+          "text": "The paths from the two slits differ by one more wavelength at each bright fringe, so Δy = λL/d."
+        },
+        {
+          "id": "c",
+          "text": "The number of electrons sent: more electrons push the fringes apart.",
+          "why": "The fringes are in the same places after ten electrons and after a million. More electrons only make them easier to see."
+        },
+        {
+          "id": "d",
+          "text": "The electrons' electric repulsion as they pass the slits side by side.",
+          "why": "The pattern does not depend on how many electrons are present, and it forms even when they pass one at a time."
+        }
+      ]
+    },
+    "dy": {
+      "prompt": "Find the distance Δy between bright fringes 0.35 m behind the slits, in µm.",
+      "hint": "Δy = λL/d. With λ in pm, L in m and d in µm the answer comes out in µm.",
+      "commonMistakes": [
+        "turned the fraction over and used λd/L",
+        "used half the slit distance"
+      ]
+    },
+    "image": {
+      "prompt": "Find the distance after an enlargement of 100 times, in mm.",
+      "hint": "Multiply by 100, then divide by 1000 to go from µm to mm.",
+      "commonMistakes": [
+        "divided by the enlargement instead of multiplying"
+      ]
+    }
+  },
+  "finalAnswerProse": "The fringes are 0.94 µm apart where they form and about 0.09 mm apart after enlargement.",
+  "walkthrough": "The paths from the two slits to a point at height y differ by d sin θ ≈ dy/L. A bright fringe appears wherever this difference is a whole number of wavelengths, so neighbouring bright fringes are Δy = λL/d apart.\n\nΔy = 5.36 × 10⁻¹² m × 0.35 m / 2.0 × 10⁻⁶ m = 0.938 × 10⁻⁶ m, just under a micrometre.\n\nEnlarged 100 times this is 93.8 µm ≈ 0.094 mm. That is still about the width of a hair, which is why Jönsson looked at his fluorescent screen through an optical microscope as well."
+}

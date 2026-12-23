@@ -1,0 +1,53 @@
+{
+  "statement": "X-rays, electrons and neutrons are all used to find how atoms are arranged. Suppose all three have the wavelength λ = 0.165 nm. Find the energy of the X-ray photon in keV, the kinetic energy of the electron in eV and that of the neutron in meV. Use hc = 1239.84 eV·nm, m_e c² = 511.0 keV and m_n c² = 939.57 MeV.",
+  "steps": {
+    "approach": {
+      "prompt": "What do the photon, the electron and the neutron have in common?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The same energy, E = hc/λ.",
+          "why": "E = hc/λ holds only for light, which has no mass and moves at c. For the electron it would give 7.5 keV, over a hundred times too much."
+        },
+        {
+          "id": "b",
+          "text": "The same momentum, p = h/λ. Their energies differ because energy depends on p and on the mass."
+        },
+        {
+          "id": "c",
+          "text": "The same speed.",
+          "why": "The photon moves at c. At equal momentum the electron is about 1800 times faster than the neutron, because it is that much lighter."
+        },
+        {
+          "id": "d",
+          "text": "The same frequency, because the wavelength is the same.",
+          "why": "Frequency and wavelength are tied to one speed only for light. For matter ν = E/h, and the energies are different."
+        }
+      ]
+    },
+    "E_x": {
+      "prompt": "Find the energy of the X-ray photon, in keV.",
+      "hint": "For light E = pc = hc/λ.",
+      "commonMistakes": [
+        "gave the answer in eV"
+      ]
+    },
+    "K_e": {
+      "prompt": "Find the kinetic energy of the electron, in eV.",
+      "hint": "K = p²/2m. Multiply top and bottom by c²: K = (pc)²/(2·m_e c²), with pc = hc/λ in eV.",
+      "commonMistakes": [
+        "mixed keV and eV",
+        "used hc/λ for a particle with mass"
+      ]
+    },
+    "K_n": {
+      "prompt": "Find the kinetic energy of the neutron, in meV (thousandths of an electronvolt).",
+      "hint": "The same formula with the neutron's rest energy, 939.57 × 10⁶ eV.",
+      "commonMistakes": [
+        "read meV as MeV"
+      ]
+    }
+  },
+  "finalAnswerProse": "One wavelength, three energies: 7.51 keV for the photon, 55.2 eV for the electron and 30.0 meV for the neutron.",
+  "walkthrough": "The wavelength fixes the momentum: p = h/λ for all three. It is handy to work with pc = hc/λ = 1239.84/0.165 = 7514 eV.\n\nPhoton: E = pc = 7.51 keV.\n\nElectron: K = (pc)²/(2·m_e c²) = 7514²/(2 × 511 000) = 55.2 eV. This is close to the 54 eV of Davisson and Germer's strongest beam.\n\nNeutron: K = 7514²/(2 × 939.57 × 10⁶) = 0.0300 eV = 30.0 meV, about the energy of thermal motion at room temperature. Neutrons that have come to rest among atoms at room temperature therefore have just the wavelength needed to study crystals.\n\nBoth kinetic energies are far below the rest energies, so p²/2m is good enough."
+}

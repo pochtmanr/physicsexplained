@@ -1,0 +1,7 @@
+{
+  "name": "Electron Wavelength from Voltage",
+  "whatItSolves": "Gives the wavelength of an electron accelerated from rest through a voltage V: about 1.226 nm divided by the square root of V in volts. At 100 V it is 0.123 nm, the size of an atom.",
+  "whenToUse": "Electron beams up to about 10 kV, where the electron is slow beside light: diffraction tubes and slow-electron experiments on crystals.",
+  "whenNotTo": "Above about 10 kV the electron is fast enough for relativity to matter: the formula gives 0.5 % too long a wave at 10 kV and 9 % at 200 kV. Not for protons, neutrons or photons: 1.226 contains the electron's mass.",
+  "commonMistakes": "Dividing by V instead of √V. Using it for a neutron or a photon of the same energy. Forgetting that the electron must start from rest."
+}

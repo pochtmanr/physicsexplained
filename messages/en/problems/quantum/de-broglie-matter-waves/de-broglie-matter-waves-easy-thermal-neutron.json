@@ -1,0 +1,47 @@
+{
+  "statement": "Neutrons that have cooled to room temperature inside a reactor move at about 2200 m/s. Find the momentum and the de Broglie wavelength of such a neutron. Use m = 1.675 × 10⁻²⁷ kg and h = 6.626 × 10⁻³⁴ J·s.",
+  "steps": {
+    "approach": {
+      "prompt": "Which relation gives the neutron's wavelength?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "λ = hc/K, with the kinetic energy in place of the photon energy.",
+          "why": "That relation needs p = E/c, which is true only for a particle without rest mass. A neutron at 2200 m/s has far more momentum than a photon of the same energy, so its wave is far shorter."
+        },
+        {
+          "id": "b",
+          "text": "λ = v/ν, with the frequency at which the neutron vibrates.",
+          "why": "No vibration is given or needed. The speed of the crests of a matter wave is not the neutron's speed, so v/ν would not give λ either."
+        },
+        {
+          "id": "c",
+          "text": "λ = h/p, with p = mv."
+        },
+        {
+          "id": "d",
+          "text": "λ is the neutron's diameter, about 1.7 fm.",
+          "why": "The wavelength is not the size of the particle. It depends on the momentum: the same neutron moving more slowly has a longer wave."
+        }
+      ]
+    },
+    "p": {
+      "prompt": "Find the neutron's momentum, in units of 10⁻²⁴ kg·m/s.",
+      "hint": "At 2200 m/s relativity does not matter, so p = mv.",
+      "commonMistakes": [
+        "used the electron's mass",
+        "left out the power of ten in the requested unit"
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the wavelength, in nm.",
+      "hint": "λ = h/p comes out in metres; multiply by 10⁹.",
+      "commonMistakes": [
+        "divided by the speed alone and forgot the mass",
+        "turned the fraction over, p/h"
+      ]
+    }
+  },
+  "finalAnswerProse": "The neutron's wavelength is about 0.180 nm, close to the distance between atoms in a crystal.",
+  "walkthrough": "The neutron is slow beside light, so p = mv = 1.675 × 10⁻²⁷ × 2200 ≈ 3.685 × 10⁻²⁴ kg·m/s.\n\nThe wavelength is λ = h/p = 6.626 × 10⁻³⁴ / 3.685 × 10⁻²⁴ ≈ 1.80 × 10⁻¹⁰ m = 0.180 nm.\n\nNeighbouring atoms in a solid are 0.15 to 0.4 nm apart, so a crystal acts as a grating for these neutrons. That is why reactors are used to study how atoms are arranged."
+}

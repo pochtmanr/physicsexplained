@@ -1,0 +1,69 @@
+{
+  "statement": "An electron accelerated from rest through 100 V leaves as a wave packet of width σ₀ = 1.00 nm along its motion. Find the speed of the packet; the speed of its crests if only the kinetic energy is counted in ω; the speed of the crests if the rest energy is counted too, in units of c; the time in which the packet doubles its width; and the distance it covers meanwhile. The electron is slow enough for the formulas without relativity. Use e = 1.602 × 10⁻¹⁹ C, m = 9.109 × 10⁻³¹ kg, ħ = 1.055 × 10⁻³⁴ J·s and c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "Two conventions give two crest speeds, v/2 and c²/v. What does that say about the electron?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "One of the two must be wrong, because a wave can have only one speed.",
+          "why": "Both follow from their own zero of energy. Adding the constant mc² to E adds the same amount to every ω: ω/k changes, dω/dk does not."
+        },
+        {
+          "id": "b",
+          "text": "Nothing measurable: the zero of energy is a convention, and the packet's speed dω/dk is the same in both."
+        },
+        {
+          "id": "c",
+          "text": "The electron's rest energy travels faster than light.",
+          "why": "Energy travels with the packet, at v. A crest carries neither energy nor a signal, so its speed may exceed c."
+        },
+        {
+          "id": "d",
+          "text": "The electron moves at the average of the two.",
+          "why": "The electron moves at dω/dk = p/m. Neither crest speed enters."
+        }
+      ]
+    },
+    "v_g": {
+      "prompt": "Find the packet's speed, in units of 10⁶ m/s.",
+      "hint": "eV = ½mv², and the packet moves at the particle's speed.",
+      "commonMistakes": [
+        "forgot the factor 2 under the root",
+        "used hν = eV, the relation for a photon"
+      ]
+    },
+    "v_p": {
+      "prompt": "Find the crest speed with kinetic energy only, in units of 10⁶ m/s.",
+      "hint": "ω/k = E/p = (½mv²)/(mv).",
+      "commonMistakes": [
+        "gave the packet's speed again",
+        "doubled the speed instead of halving it"
+      ]
+    },
+    "v_rest": {
+      "prompt": "Find the crest speed with the rest energy counted, c²/v, in units of c.",
+      "hint": "c²/v divided by c is c/v.",
+      "commonMistakes": [
+        "gave v/c instead of c/v"
+      ]
+    },
+    "t_2": {
+      "prompt": "Find the time for the width to double, in fs.",
+      "hint": "σ(t) = 2σ₀ when ħt/(2mσ₀²) = √3.",
+      "commonMistakes": [
+        "set ħt/(2mσ₀²) equal to 1, where the width has grown by √2 only",
+        "used 2 instead of √3"
+      ]
+    },
+    "d": {
+      "prompt": "Find the distance covered in that time, in nm.",
+      "hint": "The packet moves at v_g.",
+      "commonMistakes": [
+        "used the crest speed"
+      ]
+    }
+  },
+  "finalAnswerProse": "The packet moves at 5.93 × 10⁶ m/s, its crests at 2.97 × 10⁶ m/s or at 50.5 c depending on the convention, and it doubles its width in 29.9 fs, after 177 nm.",
+  "walkthrough": "Speed of the packet: v = √(2eV/m) = √(2 × 1.602 × 10⁻¹⁹ × 100 / 9.109 × 10⁻³¹) ≈ 5.93 × 10⁶ m/s, about 2 % of c.\n\nCrests, kinetic energy only: E/p = v/2 ≈ 2.97 × 10⁶ m/s.\n\nCrests, rest energy counted: E/p = c²/v = c × (2.998 × 10⁸ / 5.93 × 10⁶) ≈ 50.5 c. The two answers differ enormously and nothing observable depends on which is used.\n\nDoubling: √(1 + (ħt/2mσ₀²)²) = 2 needs ħt/2mσ₀² = √3, so t = 2√3·mσ₀²/ħ ≈ 29.9 fs.\n\nDistance: 5.93 × 10⁶ m/s × 29.9 fs ≈ 177 nm. A beam tube is a million times longer, so an electron that begins this narrow does not arrive this narrow."
+}

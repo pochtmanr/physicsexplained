@@ -1,0 +1,7 @@
+{
+  "name": "Diffraction from Rows of Surface Atoms",
+  "whatItSolves": "Gives the directions in which a wave that falls straight down on a crystal face is diffracted by the rows of atoms on it: D sin φ = nλ. D is the distance between rows, φ is the angle between the diffracted beam and the incoming one, n is a whole number.",
+  "whenToUse": "Waves at normal incidence on a crystal face: the Davisson–Germer experiment and other work with slow electrons, which hardly get below the surface. Use the wavelength outside the crystal. It also gives the lowest voltage at which a beam exists, from λ = D.",
+  "whenNotTo": "A beam that arrives at a slant; then the incoming side has an extra path too. It does not say how bright a beam is: that depends on whether waves from deeper layers join in step. For planes and a glancing angle use Bragg's law, with the plane spacing instead of the row spacing.",
+  "commonMistakes": "Mixing it with Bragg's law, for example 2D sin φ, or D = 0.215 nm with the glancing angle 65°. Measuring φ from the surface instead of from the beam. Using the distance between neighbouring atoms instead of the distance between rows."
+}

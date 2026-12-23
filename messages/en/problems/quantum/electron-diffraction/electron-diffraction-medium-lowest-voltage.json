@@ -1,0 +1,45 @@
+{
+  "statement": "Electrons fall straight down on a nickel face whose rows of atoms are D = 0.215 nm apart. Below a certain accelerating voltage the rows give no diffracted beam at all, whatever the angle. Find the longest wavelength that still gives one, and that voltage. Use λ = k/√V with k = 1.2264 nm·V^½.",
+  "steps": {
+    "approach": {
+      "prompt": "Why is there a lowest voltage?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Slow electrons have long waves, and when λ is longer than D no angle makes the extra path D sin φ as long as λ."
+        },
+        {
+          "id": "b",
+          "text": "Slow electrons do not have enough energy to get out of the crystal again.",
+          "why": "Electrons bounce off nickel at voltages well below this. They leave in all directions, but not in a diffracted beam."
+        },
+        {
+          "id": "c",
+          "text": "Slow electrons have waves too short to reach from one row to the next.",
+          "why": "It is the other way round. λ = h/p, so a slower electron has a longer wave."
+        },
+        {
+          "id": "d",
+          "text": "Below that voltage electrons stop behaving as waves.",
+          "why": "The wave is still there and still has the length h/p. What is missing is an angle at which neighbouring rows are one wavelength apart in path."
+        }
+      ]
+    },
+    "lambda_max": {
+      "prompt": "Find the longest wavelength that gives a first-order beam, in nm.",
+      "hint": "The largest value of sin φ is 1, at φ = 90°, where the beam runs along the surface.",
+      "commonMistakes": [
+        "took λ = 2D, which is the limit for Bragg planes, not for rows struck head-on"
+      ]
+    },
+    "V_min": {
+      "prompt": "Find the voltage at which electrons have this wavelength, in volts.",
+      "hint": "Turn λ = k/√V round: V = (k/λ)².",
+      "commonMistakes": [
+        "forgot to square k/λ"
+      ]
+    }
+  },
+  "finalAnswerProse": "The wavelength may not exceed 0.215 nm, so no beam from the rows exists below about 32.5 V.",
+  "walkthrough": "A first-order beam needs D sin φ = λ. Since sin φ cannot exceed 1, λ cannot exceed D = 0.215 nm. At exactly this wavelength the beam leaves at 90°, grazing the surface.\n\nThe voltage: V = (k/λ)² = (1.2264/0.215)² = 32.5 V.\n\nDavisson and Germer looked for this beam. On a carefully cleaned crystal they found it at 32 V at 85° from the incoming beam, and followed it as it rose from the surface with increasing voltage. A layer of gas on the nickel was enough to make it vanish, because near grazing only the top layer of atoms counts."
+}

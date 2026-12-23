@@ -1,0 +1,160 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { DavissonGermerScene } from "@/components/physics/electron-diffraction/davisson-germer-scene";
+import { BraggPlanesScene } from "@/components/physics/electron-diffraction/bragg-planes-scene";
+import { ThomsonRingsScene } from "@/components/physics/electron-diffraction/thomson-rings-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Clinton Davisson", href: "/physicists/clinton-davisson" },
+  { type: "physicist", label: "Lester Germer", href: "/physicists/lester-germer" },
+  { type: "physicist", label: "George Paget Thomson", href: "/physicists/george-paget-thomson" },
+  { type: "physicist", label: "William Lawrence Bragg", href: "/physicists/william-lawrence-bragg" },
+  { type: "physicist", label: "Louis de Broglie", href: "/physicists/louis-de-broglie" },
+  { type: "term", label: "Electron diffraction", href: "/dictionary/electron-diffraction" },
+  { type: "term", label: "Davisson–Germer experiment", href: "/dictionary/davisson-germer-experiment" },
+  { type: "term", label: "Bragg's law", href: "/dictionary/braggs-law" },
+  { type: "term", label: "Crystal lattice", href: "/dictionary/crystal-lattice" },
+  { type: "term", label: "De Broglie wavelength", href: "/dictionary/de-broglie-wavelength" },
+  { type: "term", label: "Electron microscope", href: "/dictionary/electron-microscope" },
+]}>
+
+
+<TopicHeader
+  eyebrow="FIG.07 · WAVE–PARTICLE DUALITY"
+  title="ELECTRON DIFFRACTION"
+  subtitle="A cracked vacuum tube, a nickel crystal, and electrons that interfere."
+/>
+
+<Section index={1} title="A broken tube in New York">
+
+On the afternoon of 5 February 1925 <PhysicistLink slug="lester-germer">Lester Germer</PhysicistLink> wrote in the laboratory notebook at Bell Telephone Laboratories, New York, that his vacuum tube had cracked and the target inside was badly oxidised. The published account says that a bottle of liquid air had exploded while the target was hot, and dates the accident to April; the notebook shows that by 6 April the repair was already finished. The target was a piece of nickel. Germer and <PhysicistLink slug="clinton-davisson">Clinton Davisson</PhysicistLink> were firing electrons at it to learn, from the way they bounced, how electrons are arranged inside an atom.
+
+To remove the oxide they heated the nickel for a long time in hydrogen and in vacuum. In the middle of May the results changed completely. Where the scattered current had varied smoothly with angle, there were now sharp peaks. They cut the tube open and found the reason: the metal had been a mass of tiny crystals, and the heating had grown about ten large ones where the beam struck. The pattern depended on how the atoms were arranged in the crystal, not on what was inside each atom.
+
+They still did not think of waves. It took them a year to make a target from one large crystal, and its first curves were dull. In the summer of 1926 Davisson, on holiday in England, went to a meeting of the British Association in Oxford and heard Max Born present his own older measurements as evidence for <PhysicistLink slug="louis-de-broglie">de Broglie's</PhysicistLink> electron waves. He spent the voyage home trying to understand Schrödinger's papers. On 6 January 1927 the current jumped at 65 volts, and Germer wrote across the bottom of the page: "First Appearance of Electron Beam."
+
+</Section>
+
+<Section index={2} title="A grating made of atoms">
+
+De Broglie's rule gives an electron of momentum p the wavelength h/p, as the [previous page](/quantum/de-broglie-matter-waves) shows. For an electron accelerated from rest through a voltage V, slow enough for Newton's formula, the kinetic energy is eV = p²/2m, so
+
+<EquationBlock id="EQ.01">
+$$\lambda = \frac{h}{p} = \frac{h}{\sqrt{2 m_e e V}} \approx \frac{1.226\ \text{nm}}{\sqrt{V/\text{volt}}}$$
+</EquationBlock>
+
+At 54 volts this is 0.167 nm. To see a wave bend you need something of about its own size. The lines of a ruled optical grating are about a micrometre apart, six thousand times too far, and would turn this wave by a hundredth of a degree. Nobody could rule a finer one. A <Term slug="crystal-lattice">crystal</Term> comes ready-made: its atoms stand a few tenths of a nanometre apart, in perfect rows.
+
+On the face of the nickel crystal that Davisson and Germer used, the rows lie D = 0.215 nm apart, a distance known from X-rays. Let the beam come straight down. All rows are struck in step. Now look from a direction at angle φ to the incoming beam. The wave from the farther of two neighbouring rows has an extra distance D sin φ to travel. If that is a whole number of wavelengths, the waves from all the rows arrive together:
+
+<EquationBlock id="EQ.02">
+$$D \sin\varphi = n\lambda$$
+</EquationBlock>
+
+This is the ordinary grating formula, the same one that rules [light through slits](/electromagnetism/diffraction-and-the-double-slit).
+
+<SceneCard caption="FIG.07a — the Davisson–Germer tube and its 54-volt beam. Electrons strike a nickel crystal head-on and a detector moves round it. The curve is the current at each angle. Beside it: the extra path between two rows of atoms, and the wavelength h/p. The direction of the peak is computed; its height is schematic." className="w-full">
+  <DavissonGermerScene />
+</SceneCard>
+
+At 40 volts there is a slight hump. As the voltage rises the hump grows into a spur, strongest at 54 volts and 50° from the beam. Then it shrinks, and near 66 volts it is gone. Move the detector to the spur and compare the two bars: the extra path and the wavelength are the same length.
+
+</Section>
+
+<Section index={3} title="Two numbers that had to agree">
+
+The <Term slug="davisson-germer-experiment">test</Term> is a comparison between two numbers that have nothing to do with each other. One comes from a ruler and an angle. The spur stands at 50°, so the wave, whatever it is, has the length
+
+<EquationBlock id="EQ.03">
+$$\lambda_{\text{measured}} = D\sin\varphi = 0.215\ \text{nm} \times \sin 50^\circ = 0.165\ \text{nm}$$
+</EquationBlock>
+
+The other comes from a voltmeter and Planck's constant: h/p for 54 volts is 0.167 nm. They differ by about one per cent. In the ångströms of the original paper, 1.65 against 1.67. Nothing was adjusted to make them meet. The spacing D had been measured with X-rays, and h came from light and heat.
+
+One agreement might be luck. The prediction also says where beams cannot be. Since sin φ is never more than one, no first-order beam exists when λ is longer than D, that is, below about 32.5 volts. After cleaning the crystal thoroughly Davisson and Germer watched a beam appear almost along the surface, at 85°, at 32 volts, within a volt of that limit, and climb towards the incoming beam as they raised the voltage. In all they recorded thirty sets of beams below 370 volts and could account for twenty-nine as waves. Six of the thirty came from gas atoms lying on the nickel.
+
+<Callout variant="intuition">
+A single electron does not arrive at the detector as a smeared ripple. It arrives whole. What the wave decides is where electrons go in large numbers and where hardly any go. The [next page](/quantum/the-double-slit-one-at-a-time) slows the beam until they come one at a time.
+</Callout>
+
+</Section>
+
+<Section index={4} title="The same beam, seen as a reflection">
+
+There is a second way to describe diffraction by a crystal, older than electron waves. In 1912, in Munich, Max von Laue had Walter Friedrich and Paul Knipping send X-rays through a crystal of copper sulphate, and a photographic plate behind it recorded a pattern of spots. X-rays were waves about as short as the distance between atoms. In November of that year <PhysicistLink slug="william-lawrence-bragg">Lawrence Bragg</PhysicistLink>, a research student of 22, read a paper in Cambridge that made the pattern simple: treat each sheet of atoms as a weak mirror. He and his father, <PhysicistLink slug="william-henry-bragg">William Henry Bragg</PhysicistLink>, turned the idea into a method for finding how atoms are arranged, and shared the 1915 Nobel Prize. Lawrence was 25.
+
+Let the wave meet the sheets at a glancing angle θ, measured from the sheets themselves. The part reflected one sheet deeper, a distance d below, goes down and comes back up by d sin θ each way. The reflections add when
+
+<EquationBlock id="EQ.04">
+$$2d\sin\theta = n\lambda$$
+</EquationBlock>
+
+<SceneCard caption="FIG.07b — Bragg reflection from planes of atoms. Two rays of one wave meet neighbouring planes at the glancing angle θ. The deeper one travels 2d sin θ farther. When that is a whole number of wavelengths they leave in step. The graph shows what N planes together reflect at each angle." className="w-full">
+  <BraggPlanesScene />
+</SceneCard>
+
+This is <Term slug="braggs-law">Bragg's law</Term>. With two planes the peaks are broad; each added plane makes them narrower, because at a slightly wrong angle the eleventh plane is out of step with the first ten times as much as the second is. That is why a good crystal picks out one direction so sharply.
+
+The 54-volt beam fits this picture too, with different numbers. It turned from straight down to 50° from the vertical, so the mirror must be tilted by half of that, 25°, and the beam meets it at a glancing angle of 65°. Sheets drawn through the surface rows with that tilt are D sin 25° = 0.091 nm apart, and 2 × 0.091 nm × sin 65° is again 0.165 nm. It is not a second measurement. It is the same geometry described twice, and the one mistake to avoid is to mix them: 0.215 nm goes with 50°, 0.091 nm goes with 65°.
+
+</Section>
+
+<Section index={5} title="What did not quite fit">
+
+Look closer and the agreement has flaws, and Davisson and Germer printed them. The hump at 40 volts stood at 60°, where the formula gives 64°. The spur faded out at 40° at 66 volts, where it gives 45°. More seriously, X-rays of the right wavelength also give strong beams from nickel, and the electron beams did not match them one for one. None of nickel's main sets of sheets is tilted by 25°. To make the lists agree the authors had to pretend that the crystal was squeezed along the beam, to 0.7 of its true spacing for the slowest electrons and 0.9 for the fastest.
+
+The cause is refraction. A metal holds its electrons in, so an electron that enters from outside drops into a region of lower potential energy and speeds up. Its wavelength inside is shorter:
+
+<EquationBlock id="EQ.05">
+$$\lambda_{\text{inside}} = \frac{h}{\sqrt{2 m_e e\,(V + V_0)}}$$
+</EquationBlock>
+
+V₀ is the crystal's inner potential. The rows on the surface do not care: the direction in which a beam leaves is still fixed by D sin φ = λ with the wavelength outside. But the spur is strong only when waves from deeper layers join in step, and those have travelled inside. So refraction decides at which voltage a beam shines. Take real sheets of nickel, 0.081 nm apart and tilted by 22°. They reinforce when the wavelength inside is 0.150 nm, which takes 67 volts. The beam shone at 54, so the crystal supplied 13. A calculation of nickel's surface in the 1970s expected 13.5. Several physicists proposed a refractive index within months of the first announcement, and in 1928 Hans Bethe solved Schrödinger's equation for a wave inside a crystal and gave the effect its proper theory.
+
+</Section>
+
+<Section index={6} title="Rings in Aberdeen">
+
+While New York worked with slow electrons and one crystal, <PhysicistLink slug="george-paget-thomson">George Paget Thomson</PhysicistLink> in Aberdeen used fast electrons and a great many. With his student Alexander Reid he sent a fine beam through a film of celluloid and found, on a photographic plate behind it, rings round the central spot, "recalling in appearance the haloes formed by mist round the sun." Their note appeared in *Nature* in June 1927, two months after Davisson and Germer's. Then Thomson turned to foils of gold and aluminium, whose crystals had been measured with X-rays.
+
+A foil contains tiny crystals pointing every way. For each family of sheets, some of them happen to sit at the Bragg angle θ and turn the beam by 2θ. All directions round the beam are equally likely, so the turned electrons form a cone, and the plate cuts the cone in a circle. At a distance L its radius is
+
+<EquationBlock id="EQ.06">
+$$r = L\tan 2\theta \approx \frac{\lambda L}{d}$$
+</EquationBlock>
+
+<SceneCard caption="FIG.07c — Thomson's rings from a gold foil. Each small crystal at a Bragg angle sends one spot to the plate; many crystals make rings. Raise the voltage and the rings shrink. Switch on the magnet and the whole pattern moves. Ring radii are computed for 32.5 cm between foil and plate." className="w-full">
+  <ThomsonRingsScene />
+</SceneCard>
+
+At 30 000 volts the wavelength is 7 pm and θ is under two degrees, so the rings are only two to four centimetres across. Faster electrons have shorter waves and make smaller rings. For gold, between 24 600 and 61 200 volts, Thomson found the diameter multiplied by the square root of the voltage to be the same within a few per cent. The sizes gave the spacing of gold atoms 6 per cent too small. In a note added in proof he traced the error to voltage lost in his wiring; measured directly across the tube, a platinum film agreed within 1 per cent.
+
+Could the rings be made by X-rays, knocked out of the foil by the beam? Thomson brought up a magnet behind the foil. The central spot and the rings moved together. A magnet does nothing to X-rays, so whatever drew the rings carried charge.
+
+<Callout variant="note">
+His father, J. J. Thomson, had shown that cathode rays are charged particles far lighter than any atom, and it was he who presented his son's paper to the Royal Society. It is often said that the father won the Nobel Prize for proving the electron a particle and the son for proving it a wave. The father's citation, in 1906, is for "the conduction of electricity by gases", although his lecture was about the particle. The son shared the 1937 prize with Davisson "for their experimental discovery of the diffraction of electrons by crystals". Germer did not share it. Neither did Reid, who had been killed in a motorcycle accident soon after the work was published.
+</Callout>
+
+</Section>
+
+<Section index={7} title="What short waves are good for">
+
+A microscope with lenses cannot show detail much finer than the wavelength it uses, and for light that means a few hundred nanometres. Electrons at 100 000 volts have a wavelength of 3.7 pm, far smaller than an atom. The first <Term slug="electron-microscope">electron microscope</Term> was not built for that reason. In Berlin on 7 April 1931 Max Knoll and Ernst Ruska magnified an image in two stages with magnetic coils as lenses. They were engineers and had not heard of de Broglie. When Ruska did, that summer, he was "very much disappointed" that a wavelength would limit him again, until he worked out how short it was.
+
+In fact the wavelength has never been the limit. Magnetic lenses are poor lenses: they bend the outer rays too strongly. An uncorrected 200 000 volt microscope resolves about 0.2 nm, eighty times its wavelength. Correcting the lenses brings this below 0.05 nm. In 2021 a group at Cornell removed the remaining blur by computation, and what was left was the trembling of the atoms themselves.
+
+Nor is the electron special. In 1930 Immanuel Estermann and Otto Stern saw helium atoms diffracted by the face of a lithium fluoride crystal: whole atoms, with nucleus and electrons, behaving as one wave. Neutrons followed in 1936. Each has its use. Slow electrons hardly get below the surface, so they are used to study surfaces, as Davisson and Germer did without intending to. Neutrons carry no charge and pass deep into matter. All obey the one relation, λ = h/p.
+
+</Section>
+
+<Section index={8} title="What's next — one electron, two ways">
+
+A crystal is a crowd of scatterers, and the beams here held enormous numbers of electrons. One could still suspect that the pattern is something electrons do to each other. The way to find out is to take the simplest interference experiment there is, two openings, and send the electrons through so rarely that no two are ever in the apparatus together. Next: [the double slit, one at a time](/quantum/the-double-slit-one-at-a-time).
+
+</Section>
+
+</TopicPageLayout>
