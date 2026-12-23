@@ -23,13 +23,15 @@ export interface Portrait {
   /** Centre of the face, in percent, kept in view when the frame trims. */
   focusX: number;
   focusY: number;
-  /** Null for the site's own pictures, which have no recorded source. */
+  /** Null for pictures with no recorded source. */
   source: ImageCredit | null;
   /** A doubt about the likeness, e.g. an imagined portrait. English. */
   note: string | null;
 }
 
-type PortraitRow = Omit<Portrait, "src" | "source"> & ImageCredit;
+/** `credit` is null where the source of an added picture is not known. */
+type PortraitRow = Omit<Portrait, "src" | "source"> &
+  (ImageCredit | { [K in keyof ImageCredit]: K extends "modified" ? string | null : null });
 
 /**
  * Added portraits live in `public/images/physicists/<slug>/portrait.avif`, with
@@ -64,7 +66,11 @@ export function getPortrait(slug: string): Portrait | null {
     return { src, width, height, focusX, focusY, source: null, note: null };
   }
   if (!row) return null;
-  const { width, height, focusX, focusY, note, ...source } = row;
+  const { width, height, focusX, focusY, note, credit, license, licenseUrl, sourceUrl, modified } = row;
+  const source =
+    credit !== null && license !== null && sourceUrl !== null
+      ? { credit, license, licenseUrl, sourceUrl, modified }
+      : null;
   return {
     src: `/images/physicists/${slug}/portrait.avif`,
     width,

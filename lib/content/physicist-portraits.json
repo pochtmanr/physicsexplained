@@ -383,6 +383,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sir_Humphry_Davy,_Bt_by_Thomas_Phillips.jpg",
     "modified": null
   },
+  "irwin-shapiro": {
+    "width": 180,
+    "height": 180,
+    "focusX": 47,
+    "focusY": 27,
+    "note": null,
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "sourceUrl": null,
+    "modified": "Cropped"
+  },
   "jacob-bekenstein": {
     "width": 960,
     "height": 720,
@@ -393,6 +405,18 @@
     "license": "Public domain",
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bekenstein100.JPG",
+    "modified": null
+  },
+  "jacques-charles": {
+    "width": 512,
+    "height": 648,
+    "focusX": 51,
+    "focusY": 27,
+    "note": null,
+    "credit": "Adélaïde Labille-Guiard, c. 1798",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_du_physicien_Charles_(cropped).jpg",
     "modified": null
   },
   "james-clerk-maxwell": {
@@ -417,6 +441,18 @@
     "license": "Public domain",
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_baptiste_biot.jpg",
+    "modified": null
+  },
+  "jean-baptiste-perrin": {
+    "width": 816,
+    "height": 1074,
+    "focusX": 52,
+    "focusY": 38,
+    "note": null,
+    "credit": "Agence de presse Meurisse, 1926",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Perrin_1926.jpg",
     "modified": null
   },
   "jean-d-alembert": {
@@ -503,6 +539,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_William_Strutt.jpg",
     "modified": null
   },
+  "josef-loschmidt": {
+    "width": 568,
+    "height": 506,
+    "focusX": 46,
+    "focusY": 43,
+    "note": null,
+    "credit": null,
+    "license": null,
+    "licenseUrl": null,
+    "sourceUrl": null,
+    "modified": "Cropped"
+  },
   "joseph-fourier": {
     "width": 960,
     "height": 1214,
@@ -527,6 +575,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_v_Fraunhofer.jpg",
     "modified": null
   },
+  "joseph-henry": {
+    "width": 612,
+    "height": 766,
+    "focusX": 47,
+    "focusY": 31,
+    "note": null,
+    "credit": "Thomas William Smillie, 1874",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Henry-Smillie_Photo-1874.jpg",
+    "modified": null
+  },
   "joseph-larmor": {
     "width": 238,
     "height": 326,
@@ -537,6 +597,18 @@
     "license": "Public domain",
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Larmor.jpeg",
+    "modified": null
+  },
+  "joseph-liouville": {
+    "width": 815,
+    "height": 1055,
+    "focusX": 50,
+    "focusY": 27,
+    "note": null,
+    "credit": "Marie Liouville, 1868",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photo_of_Joseph_Liouville_1868.jpg",
     "modified": null
   },
   "joseph-louis-gay-lussac": {

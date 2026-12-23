@@ -98,7 +98,7 @@ Edit only your own row.
 | `hermann-von-helmholtz` | Hermann von Helmholtz | low-res | no | no | no | todo | bio 3 para, 3 works, no he row |
 | `hippolyte-fizeau` | Armand-Hippolyte-Louis Fizeau | low-res | no | no | no | todo | bio 3 para, 3 works, no he row |
 | `jean-d-alembert` | Jean le Rond d'Alembert | yes | no | no | no | todo | bio 3 para, 3 works, no he row |
-| `joseph-liouville` | Joseph Liouville | none | no | no | no | todo | bio 3 para, 3 works, no he row |
+| `joseph-liouville` | Joseph Liouville | yes | no | no | no | todo | bio 3 para, 3 works, no he row |
 | `leonard-susskind` | Leonard Susskind | yes | no | no | no | todo | bio 4 para, 4 works, no he row; seed: relativity-9-13 |
 | `max-planck` | Max Planck | none | no | no | no | todo | bio 4 para, 3 works, no he row; seed: thermo-module-3 |
 | `peter-debye` | Peter Debye | none | no | no | no | todo | bio 4 para, 2 works, no he row; seed: thermo-module-5 |
@@ -107,9 +107,9 @@ Edit only your own row.
 | `don-page` | Don N. Page | none | no | no | no | todo | bio 4 para, 4 works, no he row; seed: relativity-9-13 |
 | `evangelista-torricelli` | Evangelista Torricelli | yes | no | no | no | todo | bio 4 para, 3 works, he row |
 | `fritz-zwicky` | Fritz Zwicky | none | no | no | no | todo | bio 4 para, 5 works, no he row; seed: relativity-9-13 |
-| `irwin-shapiro` | Irwin I. Shapiro | none | no | no | no | todo | bio 4 para, 3 works, no he row; seed: relativity-9-13 |
+| `irwin-shapiro` | Irwin I. Shapiro | low-res | no | no | no | todo | bio 4 para, 3 works, no he row; seed: relativity-9-13; portrait supplied by the owner 2026-12-23, source and licence not known |
 | `joseph-fraunhofer` | Joseph von Fraunhofer | yes | no | no | no | todo | bio 3 para, 3 works, no he row |
-| `joseph-henry` | Joseph Henry | none | no | no | no | todo | bio 3 para, 3 works, no he row |
+| `joseph-henry` | Joseph Henry | yes | no | no | no | todo | bio 3 para, 3 works, no he row |
 | `joseph-larmor` | Joseph Larmor | low-res | no | no | no | todo | bio 3 para, 3 works, no he row |
 | `paul-dirac` | Paul Adrien Maurice Dirac | yes | no | no | no | todo | bio 3 para, 3 works, no he row |
 | `roland-eotvos` | Loránd (Roland) Eötvös | yes | no | no | no | todo | bio 3 para, 2 works, no he row |
@@ -123,7 +123,7 @@ Edit only your own row.
 | `david-hilbert` | David Hilbert | yes | no | no | no | todo | bio 2 para, 0 works, he row |
 | `guillaume-amontons` | Guillaume Amontons | yes | no | no | no | todo | bio 3 para, 3 works, he row |
 | `henrietta-leavitt` | Henrietta Swan Leavitt | yes | no | no | no | todo | bio 4 para, 3 works, no he row; seed: relativity-9-13 |
-| `jean-baptiste-perrin` | Jean Baptiste Perrin | none | no | no | no | todo | bio 4 para, 2 works, no he row; seed: thermo-module-5 |
+| `jean-baptiste-perrin` | Jean Baptiste Perrin | yes | no | no | no | todo | bio 4 para, 2 works, no he row; seed: thermo-module-5 |
 | `jean-poiseuille` | Jean Léonard Marie Poiseuille | low-res | no | no | no | todo | bio 3 para, 2 works, no he row |
 | `joseph-fourier` | Jean-Baptiste Joseph Fourier | yes | no | no | no | todo | bio 3 para, 2 works, no he row |
 | `julius-von-mayer` | Julius Robert von Mayer | yes | no | no | no | todo | bio 4 para, 2 works, no he row; seed: thermo-module-2 |
@@ -152,7 +152,7 @@ Edit only your own row.
 | `heike-kamerlingh-onnes` | Heike Kamerlingh Onnes | yes | no | no | no | todo | bio 3 para, 3 works, no he row |
 | `hermann-weyl` | Hermann Weyl | none | no | no | no | todo | bio 3 para, 3 works, no he row |
 | `hipparchus` | Hipparchus of Nicaea | low-res | no | no | no | todo | bio 3 para, 0 works, he row |
-| `jacques-charles` | Jacques Charles | none | no | no | no | todo | bio 4 para, 1 works, no he row; seed: thermo-module-5 |
+| `jacques-charles` | Jacques Charles | yes | no | no | no | todo | bio 4 para, 1 works, no he row; seed: thermo-module-5 |
 | `james-franck` | James Franck | none | no | no | no | todo | bio 4 para, 3 works, he row; seed: quantum-module-1 |
 | `james-jeans` | James Jeans | none | no | no | no | todo | bio 4 para, 4 works, he row; seed: quantum-module-1 |
 | `johann-balmer` | Johann Balmer | yes | no | no | no | todo | bio 4 para, 2 works, he row; seed: quantum-module-1 |
@@ -191,7 +191,7 @@ Edit only your own row.
 | `johann-bohnenberger` | Johann Gottlieb Friedrich von Bohnenberger | yes | no | no | no | todo | bio 3 para, 3 works, no he row |
 | `john-b-johnson` | John B. Johnson | none | no | no | no | todo | bio 4 para, 1 works, no he row; seed: thermo-module-6 |
 | `john-wallis` | John Wallis | low-res | no | no | no | todo | bio 3 para, 0 works, he row |
-| `josef-loschmidt` | Josef Loschmidt | none | no | no | no | todo | bio 4 para, 2 works, no he row; seed: thermo-module-4 |
+| `josef-loschmidt` | Josef Loschmidt | yes | no | no | no | todo | bio 4 para, 2 works, no he row; seed: thermo-module-4; portrait supplied by the owner 2026-12-23, source and licence not known |
 | `joseph-louis-gay-lussac` | Joseph Louis Gay-Lussac | yes | no | no | no | todo | bio 4 para, 2 works, no he row; seed: thermo-module-5 |
 | `jurgen-moser` | Jürgen Moser | none | no | no | no | todo | bio 3 para, 3 works, no he row |
 | `konstantin-tsiolkovsky` | Konstantin Tsiolkovsky | yes | no | no | no | todo | bio 3 para, 3 works, no he row |
