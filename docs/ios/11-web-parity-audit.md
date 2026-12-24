@@ -184,7 +184,8 @@ Grouped by product area, newest work last within each group.
   Swift Charts period chart; maths in `PXMath/Orbits` with goldens from the TS.
   Since 2026-12-18 the app goes past the web: photo Earth, real star sky, clouds and
   city lights, true scale by default, one tabbed panel (`19-spacecraft-playground.md`).
-- **Black hole:** in progress in the working tree (`components/playgrounds/black-hole/`).
+- **Black hole:** light traced through curved spacetime (`components/playgrounds/black-hole/`).
+  *Ported* 2026-12-24 with a realistic gas look beside the web's dots (`22-black-hole-playground.md`).
 - Shareable state in the URL (`encode-state.ts`), share buttons, an AI starter
   prompt per playground.
 
@@ -269,11 +270,11 @@ the data exists only in the web repo. **Native** = pure app work.
 | Converted figures (kinematics, conservation, Coulomb, field) | Updated | Older ports or snapshots | Native re-ports; snapshots may be stale | L |
 | Orbital playground collision rules | New rules | Old rules | Native port + regenerate goldens | S |
 | Spacecraft globe playground | Yes | Ported (`feat/spacecraft-playground`), native upgrades (doc 19) | Native Metal + SwiftUI; real Earth and sky layers; no URL sharing or Ask link | L |
-| Black hole playground | In progress | No | Wait for web to finish | — |
+| Black hole playground | Yes | Ported (`PXScenes/BlackHole/`, `play/black-hole`) | Metal: light traced once per view, gas and dot looks, HDR glow, MetalFX; maths in `PXMath/Relativity` with goldens from the TS. No URL sharing or Ask link (`22-black-hole-playground.md`) | L |
 | Quantum Light Lab playground | Yes | Ported (`PXScenes/Playground/QuantumLightLab/`, `play/quantum-light-lab`) | Black body, Photocell, Spectra on Canvas; NIST lines verbatim; maths from `PXMath/Quantum`. Laid out as a figure full view on the kit (tray of stage, numbers and controls cards; guide cards): one scroll on a phone, drawing beside a side column on a phone on its side, guide column on iPad. Presets, metals and lamps are menus. Read more opens the quantum topics. No URL sharing or Ask link | M |
 | Matter Wave Lab playground | Yes | Ported (`PXScenes/Playground/MatterWaveLab/`, `play/matter-wave-lab`) | Slits and foil; the web's seeds and maths, so hits land in the same places. Same layout as the Quantum Light Lab. No URL sharing. Card picture is a stand-in | M |
+| Motion Lab playground | Yes | Ported (`PXScenes/Playground/MotionLab/`, `play/motion-lab`) | Launch and Disc benches, six real cases, the path before the last change, the path without air, three graphs to drag through time; the web's maths, checked against goldens, and its label test. Same layout as the Quantum Light Lab. No URL sharing or Ask link. Card picture `ascii-magic-50`, as on the web | M |
 | Dictionary articles | 36 full articles | Full articles from `term_articles` (2026-12-18) | Published by `pnpm content:publish-term-articles`; rerun after an article changes. Per-term web and iOS status (figures, pictures): `../dictionary-status.md` | Done |
-| Motion Lab playground | Yes | Ported (`PXScenes/Playground/MotionLab/`, `play/motion-lab`) | Launch and Disc benches, six real cases, the path before the last change, the path without air, three graphs to drag through time; the web's maths, checked against goldens, and its label test. Same layout as the Quantum Light Lab. No URL sharing or Ask link. Plain card, as on the web: no card picture exists | M |
 | Physicist exhibits and portraits | Yes | Text entries | **Needs API** for exhibits; portraits are images | M |
 | Equations pages | Yes | No | **Needs API** | M |
 | Search (global) | Search dialog | Browse lists only | Supabase full-text exists for Ask | M |

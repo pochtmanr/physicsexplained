@@ -1,60 +1,69 @@
-/* The playground index cards: the dictionary card's shape with the
-   playground (magenta) hover. Surfaces come from
-   components/sections/surface.module.css (.card + .tonePlay). */
+/* The playground index cards, as in the iOS app (PlaygroundPictureCard): the
+   playground's picture fills the card and its name stands at the foot. The
+   surface and the magenta hover come from components/sections/surface.module.css
+   (.card + .tonePlay). */
 
-.title {
-  transition: color 240ms ease-out;
-}
-
-/* The tray holds the picture and clips it; its bottom padding (page.tsx)
-   leaves room below the cards for the fade to show. */
-.tray {
+.card {
   position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 100%;
+  min-height: 14rem;
+  flex-direction: column;
   overflow: hidden;
+  padding: 1.25rem;
 }
 
-.backdrop {
+@media (min-width: 768px) {
+  .card {
+    min-height: 16rem;
+    padding: 1.5rem;
+  }
+}
+
+.picture {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 30%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, transparent 30%, #000 100%);
+  z-index: -1;
 }
 
-.backdropImage {
+.picture img {
   object-fit: cover;
-  object-position: center bottom;
-  opacity: 0.9;
 }
 
-/* The picture is dark art; on the light theme it is inverted so the page
-   stays white with pale blue lines (as dictionary illustrations are). */
-:global([data-theme="light"]) .backdropImage {
-  filter: invert(1) hue-rotate(180deg);
-  opacity: 0.55;
+/* Darkens the picture under the words, so they read as white on any part of it. */
+.picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.15) 0%, rgb(0 0 0 / 0.35) 40%, rgb(0 0 0 / 0.8) 100%);
 }
 
-.grid {
-  position: relative;
-  z-index: 1;
-}
-
-/* A playground's own picture, at the foot of its card. Dark art on both
-   themes: it is not inverted like the backdrop. */
-.cardImage {
+.title {
   margin-top: auto;
   padding-top: 1.25rem;
+  color: var(--color-fg-0);
 }
 
-.cardImage img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: calc(var(--radius-tile) - 6px);
-  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+.text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--color-fg-1);
+}
+
+/* The pictures are dark in both themes, so the words over them are light in both. */
+.pictured {
+  background: #0b0e13;
+}
+
+.pictured .title {
+  color: #fff;
+}
+
+.pictured .text {
+  color: rgb(255 255 255 / 0.88);
 }
 
 /* The round bordered arrow: it turns −45° on hover. */
@@ -64,6 +73,7 @@
   height: 1.75rem;
   flex-shrink: 0;
   align-items: center;
+  align-self: flex-end;
   justify-content: center;
   border: 1px solid var(--color-fg-4);
   border-radius: 999px;
@@ -75,11 +85,22 @@
     border-color 240ms ease-out;
 }
 
+.pictured .arrow {
+  border-color: rgb(255 255 255 / 0.35);
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+}
+
 .card:hover .arrow,
 .card:focus-visible .arrow {
   border-color: var(--color-magenta);
   color: var(--color-magenta);
   transform: rotate(-45deg);
+}
+
+.pictured:hover .arrow,
+.pictured:focus-visible .arrow {
+  color: #fff;
 }
 
 :global([dir="rtl"]) .arrow {

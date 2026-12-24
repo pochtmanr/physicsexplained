@@ -148,8 +148,7 @@ loading state (nil input) and add it to `section/cards`.
 | Legacy uppercase tag | `PXBadge` | New surfaces use PXChip. |
 
 The ad-hoc capsules (recent search in `App/Search/SearchLanding.swift`, formula keys in
-`App/Train/ProblemStepCard.swift`, the Given pill in `ProblemScreen.swift`, the playground
-picture chip) predate PXChip; fold them in when you touch those screens.
+`App/Train/ProblemStepCard.swift`, the Given pill in `ProblemScreen.swift`) predate PXChip; fold them in when you touch those screens.
 
 ## 6. Headers, rows, states
 

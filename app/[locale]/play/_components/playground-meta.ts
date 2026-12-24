@@ -18,8 +18,9 @@ export interface PlaygroundMeta<S extends z.ZodTypeAny = z.ZodTypeAny> {
   sceneId: string;
   schema: S;
   urlMode: UrlMode;
-  /** Picture on the playground's card in /play, under public/. Optional. */
-  cardImage?: { src: string; width: number; height: number };
+  /** Picture that fills the playground's card in /play, under public/: the same
+   *  one as in the iOS app (`PlaygroundID.picture`). Without it the card is plain. */
+  cardImage?: string;
   /** The actual playground component, lazily loaded */
   loader: () => Promise<{ default: ComponentType }>;
 }
@@ -32,6 +33,7 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     sceneId: "OrbitalMechanicsPlayground",
     schema: orbitalSchema,
     urlMode: "blob",
+    cardImage: "/images/play/orbital-mechanics.avif",
     loader: () =>
       import("@/components/playgrounds/orbital-mechanics").then((m) => ({
         default: (m as { OrbitalMechanicsPlayground: ComponentType }).OrbitalMechanicsPlayground,
@@ -44,6 +46,7 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     sceneId: "SpacecraftGlobePlayground",
     schema: spacecraftSchema,
     urlMode: "blob",
+    cardImage: "/images/play/spacecraft.avif",
     loader: () =>
       import("@/components/playgrounds/spacecraft-globe").then((m) => ({
         default: m.SpacecraftGlobePlayground,
@@ -56,6 +59,7 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     sceneId: "BlackHolePlayground",
     schema: blackHoleSchema,
     urlMode: "blob",
+    cardImage: "/images/play/black-hole.avif",
     loader: () =>
       import("@/components/playgrounds/black-hole").then((m) => ({
         default: m.BlackHolePlayground,
@@ -68,7 +72,7 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     sceneId: "QuantumLightLabPlayground",
     schema: quantumLightLabSchema,
     urlMode: "blob",
-    cardImage: { src: "/images/play/quantum-light-lab.avif", width: 960, height: 538 },
+    cardImage: "/images/play/quantum-light-lab.avif",
     loader: () =>
       import("@/components/playgrounds/quantum-light-lab").then((m) => ({
         default: m.QuantumLightLabPlayground,
@@ -81,6 +85,7 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     sceneId: "MatterWaveLabPlayground",
     schema: matterWaveLabSchema,
     urlMode: "blob",
+    cardImage: "/images/play/matter-wave-lab.avif",
     loader: () =>
       import("@/components/playgrounds/matter-wave-lab").then((m) => ({
         default: m.MatterWaveLabPlayground,
@@ -93,6 +98,7 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     sceneId: "MotionLabPlayground",
     schema: motionLabSchema,
     urlMode: "blob",
+    cardImage: "/images/play/motion-lab.avif",
     loader: () =>
       import("@/components/playgrounds/motion-lab").then((m) => ({
         default: m.MotionLabPlayground,

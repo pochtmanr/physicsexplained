@@ -8,13 +8,9 @@ import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
 import { ArrowRight, Gamepad2 } from "@/components/ui/icons";
 import surface from "@/components/sections/surface.module.css";
-import dict from "@/components/dictionary/dictionary.module.css";
 import { locales } from "@/i18n/config";
 import { SITE } from "@/lib/seo/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
-
-/** Already on the site, unused elsewhere: an orbit-like ASCII spiral. */
-const BACKDROP = "/images/landing/ascii-spiral.avif";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -53,48 +49,33 @@ export default async function PlayIndex({
 
         <section className={`${PAGE_SHELL} mt-2 md:mt-4`}>
           <div className={clsx(surface.shell, "p-2 md:p-4")}>
-            <div className={clsx(surface.tray, styles.tray, "px-2 pb-28 pt-2 md:px-3 md:pb-40 md:pt-3")}>
-              {/* The ASCII spiral fades in toward the bottom, behind the cards. */}
-              <div aria-hidden="true" className={styles.backdrop}>
-                <Image src={BACKDROP} alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" className={styles.backdropImage} />
-              </div>
-              <ul className={clsx(styles.grid, "grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3 lg:grid-cols-3")}>
+            <div className={clsx(surface.tray, "p-2 md:p-3")}>
+              <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3 lg:grid-cols-3">
                 {PLAYGROUND_SLUGS.map((slug) => {
                   const meta = getPlayground(slug)!;
                   return (
                     <li key={slug}>
                       <Link
                         href={`/play/${slug}`}
-                        className={clsx(surface.card, surface.tonePlay, dict.term, styles.card)}
+                        className={clsx(surface.card, surface.tonePlay, styles.card, meta.cardImage && styles.pictured)}
                       >
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="ui-eyebrow pt-0.5 text-xs text-[var(--color-magenta)]">{slug}</span>
-                          <span aria-hidden="true" className={styles.arrow}>
-                            <ArrowRight size={14} />
-                          </span>
-                        </div>
-                        <h2
-                          className={clsx(
-                            styles.title,
-                            "mt-4 text-xl uppercase leading-[1.15] tracking-tight text-[var(--color-fg-0)] break-words md:text-2xl",
-                          )}
-                        >
-                          {t(meta.titleKey)}
-                        </h2>
-                        <p className="mt-3 text-sm text-[var(--color-fg-1)]">
-                          {t(`play.${slug}.indexCardDescription`)}
-                        </p>
                         {meta.cardImage ? (
-                          <div aria-hidden="true" className={styles.cardImage}>
+                          <span aria-hidden="true" className={styles.picture}>
                             <Image
-                              src={meta.cardImage.src}
+                              src={meta.cardImage}
                               alt=""
-                              width={meta.cardImage.width}
-                              height={meta.cardImage.height}
+                              fill
                               sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                             />
-                          </div>
+                          </span>
                         ) : null}
+                        <span aria-hidden="true" className={styles.arrow}>
+                          <ArrowRight size={14} />
+                        </span>
+                        <h2 className={clsx(styles.title, "text-xl uppercase leading-[1.15] tracking-tight break-words md:text-2xl")}>
+                          {t(meta.titleKey)}
+                        </h2>
+                        <p className={clsx(styles.text, "mt-2 text-sm")}>{t(`play.${slug}.indexCardDescription`)}</p>
                       </Link>
                     </li>
                   );
