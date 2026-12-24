@@ -380,6 +380,10 @@
       "title": "Payment did not complete",
       "text": "Nothing was charged. You can try again from the billing page."
     },
+    "refunded": {
+      "title": "Payment refunded",
+      "text": "This payment was refunded. The billing page shows your current plan."
+    },
     "timeout": {
       "title": "Still waiting",
       "text": "The payment processor has not answered yet. Your plan starts by itself once it does. Reload this page in a minute."
@@ -402,6 +406,6 @@
     "viewBilling": "View billing",
     "tryAgain": "Try again",
     "reload": "Reload",
-    "receipt": "A receipt has been emailed to you."
+    "receipt": "Your receipt goes to your email. If it does not arrive, this payment is also listed on the billing page."
   }
 }

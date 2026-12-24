@@ -188,6 +188,8 @@ picture chip) predate PXChip; fold them in when you touch those screens.
   cached; a header the route already knows (a topic's title, an exercise's level) stays real.
   `BrandSpinner` remains for screens with no layout to stand in for. Gallery `section/loading` swaps
   each skeleton with its loaded view in place.
+  A figure opening its full view is the one drawn stand-in: `PXFigureSkeleton(height:)`, in the card
+  while the sheet is up and in the sheet until the figure is built (`SceneCardFrame`, about 0.45 s).
 - **Sheets:** `.pxSheetChrome(.adaptive / .full)`, `PXSheetCloseButton` (the round X),
   `PXSheetHeader(eyebrow:title:subtitle:eyebrowColor:art:)` with `PXSheetArt` (200 pt),
   `PXSheetTabs` for an entry sheet's tabs.
@@ -224,6 +226,11 @@ picture chip) predate PXChip; fold them in when you touch those screens.
   name in `cardTitle`, short values ("3/mo", "More", checkmark) in 56 pt scaled columns; plan card with the price in `price`; pinned footer (CTA in
   `authButton`, renewal terms and Restore · Terms · Privacy in `cardLabel`). Cards ≤ 560 pt from medium.
   List only features the binary has (`PaywallFeatureFlags`).
+- **After a purchase** (`App/Paywall/PurchaseThanksView.swift`): takes the paywall's place in the same
+  sheet. Mark settles with one ring, `PXPlanChip`, `h1` title, what Pro adds, one button. States:
+  confirming, thank you / welcome back, waiting for approval, and a quiet line while the server
+  catches up. The bought plan is held on the device meanwhile (`PXModel/PurchasedPlan.swift`,
+  `AskViewModel.notePurchase`). Gallery `section/purchase` shows each without a purchase.
 - **Upgrade elsewhere:** Home menu "Plan" row (chip + "Get Pro"), sidebar profile chip, Ask "out of
   questions" wall (compact usage, Free vs Pro rows, "Upgrade"), Train `ExplainUpsellCard`.
 

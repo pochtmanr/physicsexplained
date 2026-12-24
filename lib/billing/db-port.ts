@@ -1,8 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { allowanceFor, type PlanId } from "./plans";
 import type { DbPort } from "./webhook-handler";
-import { reconcileFromEvent, type RCEvent } from "./revenuecat";
-import type { RawBilling } from "./snapshot";
+import { reconcileFromEvent, type AppleBillingRow, type RCEvent } from "./revenuecat";
 
 export function makeDbPort(db: SupabaseClient): DbPort {
   return {
@@ -67,8 +66,10 @@ export function makeDbPort(db: SupabaseClient): DbPort {
  *  - "duplicate" — a redelivered event we already processed (route → 200, no-op)
  *  - "applied"   — mutations written
  *
- * A genuine DB write failure releases the idempotency claim and throws, so the
- * route surfaces a 5xx and RevenueCat's retry re-processes the event.
+ * A failed read or claim throws, and a failed write releases the idempotency
+ * claim and throws, so the route surfaces a 5xx and RevenueCat's retry
+ * re-processes the event. Answering "unknown" or "duplicate" to a database
+ * error would lose the event for good.
  */
 export async function applyRevenueCatEvent(
   db: SupabaseClient,
@@ -76,28 +77,30 @@ export async function applyRevenueCatEvent(
 ): Promise<"applied" | "duplicate" | "unknown"> {
   const { appUserId, event, now } = args;
 
-  const { data: row } = await db
+  const { data: row, error: readErr } = await db
     .from("user_billing")
     .select(
-      "plan,status,tokens_allowance,tokens_used,free_questions_used,cycle_end,next_charge_at,canceled_at,provider",
+      "plan,status,tokens_allowance,tokens_used,free_questions_used,cycle_end,next_charge_at,canceled_at,provider,apple_expires_at",
     )
     .eq("user_id", appUserId)
     .maybeSingle();
+  if (readErr) throw new Error(`user_billing read failed: ${readErr.message}`);
   if (!row) return "unknown";
 
   // Idempotency: on-conflict-do-nothing on the event id. `ignoreDuplicates`
   // issues ON CONFLICT DO NOTHING; the .select() then returns only rows we
   // actually inserted, so an empty result means this event was already applied.
-  const { data: claimed } = await db
+  const { data: claimed, error: claimErr } = await db
     .from("billing_rc_events")
     .upsert(
       { event_id: event.id, app_user_id: appUserId, event_type: event.type },
       { onConflict: "event_id", ignoreDuplicates: true },
     )
     .select("event_id");
+  if (claimErr) throw new Error(`billing_rc_events claim failed: ${claimErr.message}`);
   if (!claimed || claimed.length === 0) return "duplicate";
 
-  const mutations = reconcileFromEvent(row as RawBilling & { provider: string }, event, now);
+  const mutations = reconcileFromEvent(row as AppleBillingRow, event, now);
   // Nothing to write (an event that does not apply to this row): keep the
   // claim so the redelivery is a no-op too.
   if (Object.keys(mutations).length === 0) return "applied";

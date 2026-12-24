@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { PLANS, type PlanId } from "@/lib/billing/plans";
 import { PAGE_SHELL } from "@/lib/layout";
 import surface from "@/components/sections/surface.module.css";
+import motion from "./thank-you.module.css";
 
 interface OrderPayload {
   orderId: string;
@@ -20,11 +21,13 @@ interface OrderPayload {
   createdAt: string;
 }
 
-type Phase = "polling" | "success" | "failed" | "timeout" | "error";
+type Phase = "polling" | "success" | "failed" | "refunded" | "timeout" | "error";
 type Settled = Exclude<Phase, "polling">;
 
 const POLL_INTERVAL_MS = 2000;
 const MAX_ATTEMPTS = 30; // ~60 seconds
+/** Checks that may fail in a row (a dropped connection, a 5xx) before saying so. */
+const MAX_FAILURES = 4;
 
 /**
  * Where the reader lands after paying: waits for the payment processor to
@@ -36,10 +39,17 @@ export function ThankYouClient({ orderId }: { orderId: string }) {
   const [phase, setPhase] = useState<Phase>("polling");
   const [order, setOrder] = useState<OrderPayload | null>(null);
   const attemptsRef = useRef(0);
+  const failuresRef = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const failedCheck = () => {
+      failuresRef.current += 1;
+      if (failuresRef.current >= MAX_FAILURES) setPhase("error");
+      else timer = setTimeout(poll, POLL_INTERVAL_MS);
+    };
 
     const poll = async () => {
       if (cancelled) return;
@@ -50,20 +60,23 @@ export function ThankYouClient({ orderId }: { orderId: string }) {
         });
         if (cancelled) return;
         if (!res.ok) {
-          setPhase("error");
+          // A 4xx (signed out, not this reader's order) will not change by asking again.
+          if (res.status >= 500 || res.status === 429) failedCheck();
+          else setPhase("error");
           return;
         }
         const data = (await res.json()) as OrderPayload;
         if (cancelled) return;
+        failuresRef.current = 0;
         setOrder(data);
 
         if (data.state === "completed") { setPhase("success"); return; }
-        if (data.state === "failed" || data.state === "refunded") { setPhase("failed"); return; }
+        if (data.state === "failed" || data.state === "refunded") { setPhase(data.state); return; }
 
         if (attemptsRef.current >= MAX_ATTEMPTS) { setPhase("timeout"); return; }
         timer = setTimeout(poll, POLL_INTERVAL_MS);
       } catch {
-        if (!cancelled) setPhase("error");
+        if (!cancelled) failedCheck();
       }
     };
 
@@ -104,7 +117,7 @@ export function ThankYouClient({ orderId }: { orderId: string }) {
               <p className="mt-2 max-w-[42ch] text-base text-[var(--color-fg-2)]">{t("verifyingText")}</p>
             </div>
           ) : (
-            <div className="w-full max-w-xl">
+            <div className={clsx("w-full max-w-xl", phase === "success" && motion.arrive)}>
               <StateHeader
                 phase={phase}
                 title={phase === "success" && order ? t("success.titlePlan", { plan: planLabel }) : t(`${phase}.title`)}
@@ -118,7 +131,7 @@ export function ThankYouClient({ orderId }: { orderId: string }) {
                 }
               />
 
-              {order && phase === "success" ? (
+              {order && (phase === "success" || phase === "refunded") ? (
                 <dl className={clsx(surface.tray, "mt-8 px-4 py-1")}>
                   <Row label={t("plan")} value={planLabel} />
                   <Row label={t("amount")} value={amount(order)} />
@@ -137,8 +150,9 @@ export function ThankYouClient({ orderId }: { orderId: string }) {
                     {billingLink("ghost", t("viewBilling"))}
                   </>
                 ) : null}
-                {phase === "failed" || phase === "error" ? billingLink("primary", phase === "failed" ? t("tryAgain") : t("viewBilling")) : null}
-                {phase === "timeout" ? (
+                {phase === "failed" ? billingLink("primary", t("tryAgain")) : null}
+                {phase === "refunded" ? billingLink("primary", t("viewBilling")) : null}
+                {phase === "timeout" || phase === "error" ? (
                   <>
                     <Button variant="primary" size="hero" onClick={() => window.location.reload()}>
                       {t("reload")}
@@ -169,6 +183,7 @@ const ORDER_TONE: Record<OrderPayload["state"], BadgeTone> = {
 const LOOK: Record<Settled, { icon: ReactNode; tone: string }> = {
   success: { icon: <Check size={22} aria-hidden="true" />, tone: "var(--color-mint)" },
   failed: { icon: <AlertTriangle size={22} aria-hidden="true" />, tone: "var(--color-red)" },
+  refunded: { icon: <Clock size={22} aria-hidden="true" />, tone: "var(--color-amber)" },
   timeout: { icon: <Clock size={22} aria-hidden="true" />, tone: "var(--color-amber)" },
   error: { icon: <AlertTriangle size={22} aria-hidden="true" />, tone: "var(--color-red)" },
 };
@@ -179,7 +194,10 @@ function StateHeader({ phase, title, body, badge }: { phase: Settled; title: str
     <div role="status" aria-live="polite">
       <div className="flex items-center gap-3">
         <span
-          className="flex size-12 shrink-0 items-center justify-center rounded-[var(--radius-tile)] border"
+          className={clsx(
+            "flex size-12 shrink-0 items-center justify-center rounded-[var(--radius-tile)] border",
+            phase === "success" && motion.mark,
+          )}
           style={{
             color: tone,
             borderColor: `color-mix(in srgb, ${tone} 45%, transparent)`,

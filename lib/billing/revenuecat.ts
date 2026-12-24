@@ -73,6 +73,9 @@ export interface RCEvent {
   cancelReason?: string | null;
 }
 
+/** The user_billing columns the reducer reads. */
+export type AppleBillingRow = RawBilling & { provider: string; apple_expires_at?: string | null };
+
 /** The subset of user_billing columns the reducer may mutate. */
 export type BillingMutation = Partial<{
   provider: "apple";
@@ -154,7 +157,7 @@ export function parseRevenueCatEvent(raw: unknown): RCEvent | null {
  * DB write. Semantics mirror the Revolut reconcile + web status-pill meanings.
  */
 export function reconcileFromEvent(
-  current: RawBilling & { provider: string },
+  current: AppleBillingRow,
   event: RCEvent,
   now: Date,
 ): BillingMutation {
@@ -204,6 +207,17 @@ export function reconcileFromEvent(
   // Apple owns: a late or stray Apple event must not cancel or downgrade a
   // plan the user has since bought on the web.
   if (current.provider !== "apple") return {};
+
+  // Events can arrive out of order. An expiry of a period that has since been
+  // renewed or bought again says nothing about the current one.
+  if (
+    event.type === "EXPIRATION" &&
+    event.expirationAtMs !== null &&
+    current.apple_expires_at &&
+    event.expirationAtMs < Date.parse(current.apple_expires_at)
+  ) {
+    return {};
+  }
 
   if (event.type === "CANCELLATION" && event.cancelReason !== "CUSTOMER_SUPPORT") {
     return {

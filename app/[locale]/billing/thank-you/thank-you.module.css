@@ -1,0 +1,55 @@
+/* The success state's entrance: the check settles in with one ring, and the
+   rest rises after it. Runs once; nothing moves under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .mark {
+    position: relative;
+    animation: settle 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+
+  .mark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid currentColor;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: ring 1s ease-out 0.25s both;
+  }
+
+  .arrive > * {
+    animation: rise 0.5s ease-out both;
+  }
+
+  .arrive > *:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .arrive > *:nth-child(n + 3) {
+    animation-delay: 0.22s;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes ring {
+  from {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

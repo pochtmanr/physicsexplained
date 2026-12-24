@@ -168,6 +168,15 @@ describe("reconcileFromEvent", () => {
     expect(mut).toMatchObject({ plan: "free", status: "canceled", tokens_allowance: 0, tokens_used: 0 });
   });
 
+  it("a late EXPIRATION of an earlier period leaves a renewed plan alone", () => {
+    const row = {
+      ...currentRow({ plan: "pro", provider: "apple", tokens_allowance: allowanceFor("pro") }),
+      apple_expires_at: new Date(EXPIRY_MS).toISOString(),
+    };
+    expect(reconcileFromEvent(row, event("EXPIRATION", { expirationAtMs: EXPIRY_MS - 86_400_000 }), NOW)).toEqual({});
+    expect(reconcileFromEvent(row, event("EXPIRATION"), NOW)).toMatchObject({ plan: "free" });
+  });
+
   it("REFUND → free / canceled", () => {
     const mut = reconcileFromEvent(currentRow({ plan: "pro", provider: "apple" }), event("REFUND"), NOW);
     expect(mut.plan).toBe("free");
@@ -230,12 +239,52 @@ describe("parseRevenueCatEvent", () => {
   });
 });
 
+// --- applyRevenueCatEvent: a database error must reach RevenueCat as a retry --
+describe("applyRevenueCatEvent", () => {
+  type Reply = { data: unknown; error: { message: string } | null };
+  /** Just enough of the client: one reply for the read, one for the claim. */
+  function fakeDb(read: Reply, claim: Reply) {
+    const update = vi.fn(() => ({ eq: async () => ({ error: null }) }));
+    const db = {
+      from: (table: string) =>
+        table === "user_billing"
+          ? { select: () => ({ eq: () => ({ maybeSingle: async () => read }) }), update }
+          : { upsert: () => ({ select: async () => claim }) },
+    };
+    return { db: db as unknown as SupabaseClient, update };
+  }
+  const args = { appUserId: UID, event: event("INITIAL_PURCHASE"), now: NOW };
+  const failed: Reply = { data: null, error: { message: "timeout" } };
+  const claimed: Reply = { data: [{ event_id: "evt_1" }], error: null };
+
+  it("throws when the row cannot be read", async () => {
+    await expect(applyRevenueCatEvent(fakeDb(failed, claimed).db, args)).rejects.toThrow("read failed");
+  });
+
+  it("throws when the claim cannot be written", async () => {
+    const { db, update } = fakeDb({ data: currentRow(), error: null }, failed);
+    await expect(applyRevenueCatEvent(db, args)).rejects.toThrow("claim failed");
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it("still reports unknown, duplicate and applied", async () => {
+    const row: Reply = { data: currentRow(), error: null };
+    expect(await applyRevenueCatEvent(fakeDb({ data: null, error: null }, claimed).db, args)).toBe("unknown");
+    expect(await applyRevenueCatEvent(fakeDb(row, { data: [], error: null }).db, args)).toBe("duplicate");
+    const ok = fakeDb(row, claimed);
+    expect(await applyRevenueCatEvent(ok.db, args)).toBe("applied");
+    expect(ok.update).toHaveBeenCalledOnce();
+  });
+});
+
 // --- Route-level: auth + environment gate ------------------------------------
 const { getServiceClient } = vi.hoisted(() => ({ getServiceClient: vi.fn() }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase-server", () => ({ getServiceClient }));
 
 import { POST } from "@/app/api/billing/revenuecat/route";
+import { applyRevenueCatEvent } from "@/lib/billing/db-port";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 function makeReq(body: unknown, auth?: string): Request {
   return new Request("http://localhost/api/billing/revenuecat", {
