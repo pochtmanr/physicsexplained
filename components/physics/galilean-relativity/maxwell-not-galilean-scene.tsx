@@ -1,206 +1,270 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { galileanWaveSpeed } from "@/lib/physics/relativity/galilean";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  applyDpr,
-  hexToRgba,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+  type ScenePlayback,
+} from "@/components/physics/_shared";
+import { ModeRow } from "@/components/physics/capacitor-mode-row";
+import { SPEED_OF_LIGHT } from "@/lib/physics/constants";
+import { galileanWaveSpeeds } from "@/lib/physics/relativity/galilean";
 
-/**
- * FIG.01b — Maxwell is not Galilean-invariant.
- *
- * Three stacked rows.
- *   Row 1 — LAB FRAME: a sinusoidal EM wave (amber pulse) propagating at c.
- *   Row 2 — BOOSTED FRAME (Galilean prediction): same wave, but Galilean
- *           kinematics says it should propagate at c − v in this frame.
- *   Row 3 — BOOSTED FRAME (what Maxwell + experiment actually give): the
- *           wave propagates at c. Same as the lab.
- *
- *   The discrepancy between rows 2 and 3 is the entire engine of §01.
- *   A "Galilean prediction failed" tag lights up when v ≠ 0.
- *
- *   c is shown in arbitrary scene units (1.0 means "speed-of-light in this
- *   plot"); v is the boost as a fraction of c.
- */
+/** Speed of sound in air at 20 °C, m/s. */
+const SPEED_OF_SOUND = 343;
+/** One run, s. Lengths are in units of the distance the wave covers in it. */
+const RUN = 1;
+/** Four real seconds for one second of the run. */
+const RATE = 0.25;
+/** Stretch shown, in those units. */
+const VIEW = { from: -2.1, to: 1.2 };
+const V_MAX = 0.9;
+/** A pulse, in the same units: its wavelength and the width of its envelope. */
+const WAVELENGTH = 0.11;
+const ENVELOPE = 0.06;
 
+type Wave = "light" | "sound";
+
+const grouped = (n: number) =>
+  Math.round(n)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+
+/** FIG.01d — two pulses and a moving observer: the Galilean prediction against experiment, for light and for sound. */
 export function MaxwellNotGalileanScene() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const t = useTranslations("scenes.maxwellNotGalilean");
   const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-
-  const [v, setV] = useState(0.4); // boost fraction of c
-  const vRef = useRef(v);
-  useEffect(() => {
-    vRef.current = v;
-  }, [v]);
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.65,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
+    ratio: 0.56,
+    maxHeight: 400,
+    minHeight: 296,
+    initialWidth: 700,
+    fullView: "fill",
+  });
+  const [wave, setWave] = useState<Wave>("light");
+  const [v, setV] = useState(0.5);
+  const light = wave === "light";
+  const speed = light ? SPEED_OF_LIGHT : SPEED_OF_SOUND;
+  const galileo = galileanWaveSpeeds(speed, v * speed);
+  const measured = light ? { along: speed, against: speed } : galileo;
+
+  // ---- Layout ---- three lanes over one axis.
+  const u = (n: number) => n * tokens.scale;
+  const side = u(8);
+  const px = (width - 2 * side) / (VIEW.to - VIEW.from);
+  const x0 = side - VIEW.from * px;
+  const axisH = u(38);
+  const rowH = (height - axisH) / 3;
+  const baseOf = (i: number) => i * rowH + u(20) + (rowH - u(40)) / 2;
+  const amplitude = Math.min((rowH - u(42)) / 2, u(46));
+  /** Places after one run, in units of speed × run. S′ is the observer who moves at v in S. */
+  const lanes = [
+    { key: "frameS", along: 1, against: 1, s: 0, sPrime: v, dashed: false, title: t(light ? "laneS" : "laneAir") },
+    {
+      key: "galileo",
+      along: galileo.along / speed,
+      against: galileo.against / speed,
+      s: -v,
+      sPrime: 0,
+      dashed: true,
+      title: t("laneGalileo"),
+    },
+    {
+      key: "measured",
+      along: measured.along / speed,
+      against: measured.against / speed,
+      s: -v,
+      sPrime: 0,
+      dashed: false,
+      title: t("laneMeasured"),
+    },
+  ];
+
+  const playbackRef = useRef<ScenePlayback | null>(null);
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    const time = (playbackRef.current?.getTime() ?? 0) / RUN;
+    if (y > 3 * rowH) return null;
+    const i = Math.min(2, Math.max(0, Math.floor(y / rowH)));
+    if (i === 0) return "speed";
+    const lane = lanes[i];
+    if (i === 1) return x < x0 + ((lane.along - lane.against) / 2) * time * px ? "against" : "along";
+    return "measured";
   });
 
-  useAnimationFrame({
+  const playback = useScenePlayback({
     elementRef: containerRef,
-    onFrame: (t) => {
+    duration: RUN,
+    rate: RATE,
+    draw: (seconds) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const ctx = applyDpr(canvas, width, height);
+      const ctx = syncCanvas(canvas, width, height);
       if (!ctx) return;
+      const bounds = { width, height };
+      const time = seconds / RUN;
 
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = tokens.bg;
-      ctx.fillRect(0, 0, width, height);
-
-      const margin = 24;
-      const plotW = width - 2 * margin;
-
-      const cScene = 1.0; // dimensionless "c" in scene units
-      const vNow = vRef.current * cScene;
-      const cMinusV = galileanWaveSpeed(cScene, vNow);
-
-      const rowH = (height - 60) / 3;
-      const rowGap = 6;
-      const rows = [
-        {
-          y: 12,
-          title: "LAB FRAME",
-          subtitle: "Maxwell wave equation: speed = c.",
-          speed: cScene,
-          color: tokens.amber,
-          accent: tokens.textMute,
-        },
-        {
-          y: 12 + rowH + rowGap,
-          title: "BOOSTED FRAME — Galilean prediction",
-          subtitle: `If kinematics were Galilean, observer at +v would measure c − v = ${cMinusV.toFixed(2)} c.`,
-          speed: cMinusV,
-          color: tokens.orange,
-          accent: tokens.magenta,
-          flag: vRef.current !== 0 ? "PREDICTION ≠ EXPERIMENT" : null,
-        },
-        {
-          y: 12 + 2 * (rowH + rowGap),
-          title: "BOOSTED FRAME — what Maxwell + measurement actually give",
-          subtitle: "Speed = c. Same as the lab. Galilean rule fails for light.",
-          speed: cScene,
-          color: tokens.amber,
-          accent: tokens.cyan,
-        },
-      ] as const;
-
-      for (const r of rows) {
-        // panel background
-        ctx.fillStyle = hexToRgba(tokens.textBright, 0.02);
-        ctx.fillRect(margin, r.y, plotW, rowH);
-        ctx.strokeStyle = tokens.panelBorder;
-        ctx.lineWidth = 0.6;
-        ctx.strokeRect(margin + 0.5, r.y + 0.5, plotW - 1, rowH - 1);
-
-        // title
-        ctx.fillStyle = tokens.textDim;
-        ctx.font = tokens.fontHudSmall;
-        ctx.textAlign = "left";
-        ctx.fillText(r.title, margin + 6, r.y + 14);
-        ctx.fillStyle = r.accent;
-        ctx.font = "10px monospace";
-        ctx.fillText(r.subtitle, margin + 6, r.y + 28);
-
-        // axis
-        const axY = r.y + rowH - 18;
-        ctx.strokeStyle = tokens.panelBorder;
-        ctx.setLineDash([3, 3]);
-        ctx.beginPath();
-        ctx.moveTo(margin + 6, axY);
-        ctx.lineTo(margin + plotW - 6, axY);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // wave packet — sinusoid inside a Gaussian envelope, drifting at r.speed
-        const ampPx = (rowH - 50) / 2;
-        const lambdaPx = plotW / 6; // visual wavelength
-        const k = (2 * Math.PI) / lambdaPx;
-        const omega = (k * r.speed) * (plotW / 5); // tune so visible motion at speed=1 is reasonable
-        const period = 6.0; // s for one full sweep
-        const sweep = ((r.speed === 0 ? 0 : (t / period) * r.speed) % 1 + 1) % 1;
-        const xCentrePx = margin + 12 + sweep * (plotW - 24);
-        ctx.strokeStyle = r.color;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        const samples = Math.floor(plotW);
-        for (let i = 0; i <= samples; i++) {
-          const px = margin + 6 + i * ((plotW - 12) / samples);
-          const dx = px - xCentrePx;
-          const env = Math.exp(-(dx * dx) / (2 * 60 * 60));
-          const y = axY - env * ampPx * Math.sin(k * dx + omega * t);
-          if (i === 0) ctx.moveTo(px, y);
-          else ctx.lineTo(px, y);
-        }
-        ctx.stroke();
-
-        // crest marker — shows the speed visually
-        const crestX = xCentrePx;
-        ctx.strokeStyle = r.color;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.moveTo(crestX, axY - ampPx - 4);
-        ctx.lineTo(crestX, axY + 6);
-        ctx.stroke();
-
-        // speed readout
-        ctx.fillStyle = r.color;
-        ctx.font = "10px monospace";
-        ctx.textAlign = "right";
-        ctx.fillText(`speed = ${r.speed.toFixed(2)} c`, margin + plotW - 6, r.y + 14);
-
-        // failure flag
-        if ("flag" in r && r.flag) {
-          ctx.fillStyle = tokens.magenta;
-          ctx.font = "10px monospace";
-          ctx.textAlign = "right";
-          ctx.fillText(r.flag, margin + plotW - 6, r.y + 28);
-        }
+      // Lines of equal distance, through all lanes, and the axis
+      const axisY = height - axisH + u(4);
+      ctx.strokeStyle = tokens.grid;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const n of [-2, -1, 0, 1]) {
+        ctx.moveTo(x0 + n * px, u(20));
+        ctx.lineTo(x0 + n * px, axisY + u(4));
       }
+      ctx.stroke();
+      ctx.strokeStyle = tokens.axes;
+      ctx.beginPath();
+      ctx.moveTo(side, axisY);
+      ctx.lineTo(width - side, axisY);
+      ctx.stroke();
+      for (const n of [-2, -1, 0, 1]) {
+        drawLabel(ctx, n < 0 ? `−${-n}` : `${n}`, x0 + n * px, axisY + u(11), {
+          bounds,
+          color: tokens.textLabel,
+          font: tokens.fontHudSmall,
+          align: "center",
+        });
+      }
+      drawLabel(ctx, t(light ? "axisLight" : "axisSound"), width / 2, height - u(9), {
+        bounds,
+        color: tokens.textLabel,
+        font: tokens.fontHudSmall,
+        align: "center",
+        direction: "inherit",
+      });
 
-      // Bottom HUD
-      ctx.fillStyle = tokens.textDim;
-      ctx.font = tokens.fontHud;
-      ctx.textAlign = "center";
-      ctx.fillText(
-        `boost v = ${vRef.current.toFixed(2)} c   →   Galilean predicts c − v = ${cMinusV.toFixed(2)} c   ✗`,
-        width / 2,
-        height - 10,
-      );
+      lanes.forEach((lane, i) => {
+        const base = baseOf(i);
+        ctx.strokeStyle = tokens.gridHeavy;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(side, base);
+        ctx.lineTo(width - side, base);
+        ctx.stroke();
+
+        // A pulse keeps its shape and moves as a whole.
+        const pulse = (at: number, focus: boolean) => {
+          const centre = x0 + at * px;
+          const reach = 3 * ENVELOPE * px;
+          ctx.strokeStyle = hexToRgba(tokens.amber, focus || activeKey === null ? 1 : 0.6);
+          ctx.lineWidth = u(focus ? 2.8 : 1.8);
+          if (lane.dashed) ctx.setLineDash([u(3), u(2)]);
+          ctx.beginPath();
+          for (let k = 0; k <= 120; k++) {
+            const d = -reach + (2 * reach * k) / 120;
+            const s = d / px;
+            const y =
+              base -
+              amplitude * Math.exp(-(s * s) / (2 * ENVELOPE * ENVELOPE)) * Math.cos((2 * Math.PI * s) / WAVELENGTH);
+            if (k === 0) ctx.moveTo(centre + d, y);
+            else ctx.lineTo(centre + d, y);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+        };
+        pulse(lane.along * time, activeKey === "along" ? i === 1 : activeKey === "measured" && i === 2);
+        pulse(-lane.against * time, activeKey === "against" ? i === 1 : activeKey === "measured" && i === 2);
+
+        // The two observers
+        const observer = (at: number, name: string, color: string, focus: boolean) => {
+          const x = x0 + at * px;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = u(focus ? 3 : 2);
+          ctx.beginPath();
+          ctx.moveTo(x, base - u(7));
+          ctx.lineTo(x, base + u(7));
+          ctx.stroke();
+          return drawLabel(ctx, name, x, base + (rowH - u(40)) / 2 + u(10), {
+            bounds,
+            color,
+            font: tokens.fontHudSmall,
+            align: "center",
+          });
+        };
+        const clear = Math.abs(lane.s - lane.sPrime) * time * px >= u(20);
+        if (clear) observer(lane.s * time, "S", tokens.cyan, false);
+        observer(lane.sPrime * time, "S′", tokens.magenta, activeKey === "speed");
+
+        drawLabel(ctx, lane.title, width / 2, i * rowH + u(11), {
+          bounds,
+          color: tokens.textDim,
+          font: tokens.fontHudSmall,
+          align: "center",
+          direction: "inherit",
+          plate: tokens.bg,
+          scale: tokens.scale,
+        });
+      });
     },
   });
+  playbackRef.current = playback;
 
+  const show = (n: number) => (light ? `${grouped(n / 1000)} km/s` : `${Math.round(n)} m/s`);
   return (
-    <div ref={containerRef} className="w-full pb-3">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-      />
-      <div className="mt-3 grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2 px-3 text-xs">
-        <label className="font-mono text-[var(--color-fg-3)]">boost v / c</label>
-        <input
-          type="range"
-          min={0}
-          max={0.95}
-          step={0.01}
-          value={v}
-          onChange={(e) => setV(parseFloat(e.target.value))}
-          style={{ accentColor: "var(--color-magenta)" }}
-        />
-        <span className="w-20 text-right font-mono text-[var(--color-fg-1)]">{v.toFixed(2)} c</span>
-      </div>
-      <div className="mt-1 px-3 font-mono text-[10px] text-[var(--color-fg-3)]">
-        Slide v upward. The middle panel — Galilean prediction — slows down. The bottom panel — actual physics — does not.
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" note={t("slow")} noteKey="slow" />
+          <SceneReadout
+            items={[
+              { label: t("along"), value: show(galileo.along), guideKey: "along" },
+              { label: t("against"), value: show(galileo.against), guideKey: "against" },
+              {
+                label: t("measured"),
+                value: light ? show(speed) : `${show(measured.along)}, ${show(measured.against)}`,
+                color: "var(--color-amber)",
+                guideKey: "measured",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <ModeRow
+            guideKey="wave"
+            label={t("wave")}
+            value={wave}
+            options={[
+              { value: "light", label: t("light") },
+              { value: "sound", label: t("sound") },
+            ]}
+            onChange={setWave}
+          />
+          <SceneSlider
+            label={t("speed")}
+            guideKey="speed"
+            value={v}
+            min={0}
+            max={V_MAX}
+            step={0.05}
+            onChange={(n) => setV(Math.round(n * 100) / 100)}
+            display={light ? `${v.toFixed(2)} c` : `${Math.round(v * SPEED_OF_SOUND)} m/s`}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );

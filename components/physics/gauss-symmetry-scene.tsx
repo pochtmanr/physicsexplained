@@ -22,8 +22,8 @@ import {
 import {
   fieldFromLineSymmetry,
   fieldFromPlaneSymmetry,
+  fieldFromSphericalSymmetry,
 } from "@/lib/physics/gauss";
-import { K_COULOMB } from "@/lib/physics/constants";
 import { formatSi } from "@/lib/physics/format-si";
 
 /** Inline height cap; the drawing grows past it in full view. */
@@ -34,19 +34,22 @@ const LAMBDA = 1e-9;
 const SIGMA = 1e-9;
 /** Metres from the centre of each panel to its side edge. */
 const HALF = 1.1;
-/** Distances at which sample arrows are drawn, m. */
-const SAMPLES = [0.3, 0.6, 0.9];
+/** Distances at which sample arrows start, m, and the length of the inner ones, m. */
+const SAMPLES = [0.35, 0.75];
+const ARROW = 0.35;
+/** Panel width (at scale 1) below which a panel's name takes two lines. */
+const NAME_IN_A_ROW = 128;
 
 type Kind = "sphere" | "line" | "plane";
 const KINDS: readonly Kind[] = ["sphere", "line", "plane"];
 
 const fieldAt = (kind: Kind, d: number) =>
-  kind === "sphere" ? (K_COULOMB * Q) / (d * d) : kind === "line" ? fieldFromLineSymmetry(LAMBDA, d) : fieldFromPlaneSymmetry(SIGMA);
+  kind === "sphere" ? fieldFromSphericalSymmetry(Q, d) : kind === "line" ? fieldFromLineSymmetry(LAMBDA, d) : fieldFromPlaneSymmetry(SIGMA);
 
 /**
- * FIG.03b — the three symmetries Gauss's law can solve in one line: a point
+ * FIG.03c — the three symmetries Gauss's law can solve in one line: a point
  * (sphere), a long line (cylinder) and a flat sheet (pillbox). The arrows are
- * drawn to scale within each panel, so their shrinking shows 1/r², 1/s and
+ * drawn to scale within each panel, so their shrinking shows 1/r², 1/r and
  * no fall-off at all. One slider sets the size of all three Gaussian surfaces.
  */
 export function GaussSymmetryScene() {
@@ -66,7 +69,8 @@ export function GaussSymmetryScene() {
   const scale = tokens.scale;
   const u = (n: number) => n * scale;
   const panelW = width / 3;
-  const titleH = u(24);
+  const nameRows = panelW < u(NAME_IN_A_ROW) ? 2 : 1;
+  const titleH = u(nameRows === 2 ? 38 : 24);
   const pxPerM = Math.min((panelW / 2 - u(8)) / HALF, (height - titleH - u(10)) / 2 / HALF);
   const centre = (i: number) => ({ x: panelW * (i + 0.5), y: titleH + (height - titleH) / 2 });
 
@@ -82,7 +86,7 @@ export function GaussSymmetryScene() {
     if (!ctx) return;
     const bounds = { width, height };
     const on = (k: string) => activeKey === k;
-    const maxLen = 0.26 * pxPerM;
+    const maxLen = ARROW * pxPerM;
 
     KINDS.forEach((kind, i) => {
       const c = centre(i);
@@ -98,12 +102,22 @@ export function GaussSymmetryScene() {
         ctx.lineTo(panelW * i, height - u(6));
         ctx.stroke();
       }
-      drawLabel(ctx, t(`panel.${kind}`), c.x, u(12), {
-        bounds, color: hexToRgba(tokens.textDim, alpha), font: tokens.fontLabel, align: "center", scale,
+      // "point · sphere": the charge, then the surface around it
+      const name = t(`panel.${kind}`);
+      (nameRows === 2 ? name.split(" · ") : [name]).forEach((row, k) => {
+        drawLabel(ctx, row, c.x, u(12 + 15 * k), {
+          bounds,
+          color: hexToRgba(tokens.textDim, alpha),
+          font: tokens.fontLabel,
+          align: "center",
+          direction: "inherit",
+          scale,
+        });
       });
 
       const reference = fieldAt(kind, SAMPLES[0]);
-      const len = (d: number) => Math.max(u(5), (maxLen * fieldAt(kind, d)) / reference);
+      const len = (d: number) => (maxLen * fieldAt(kind, d)) / reference;
+      const head = (l: number) => Math.min(u(6), 0.6 * l);
       const arrowColor = hexToRgba(tokens.cyan, 0.8 * alpha);
 
       // Source
@@ -114,7 +128,7 @@ export function GaussSymmetryScene() {
             const x = c.x + Math.cos(a) * d * pxPerM;
             const y = c.y - Math.sin(a) * d * pxPerM;
             const l = len(d);
-            drawArrow(ctx, x, y, x + Math.cos(a) * l, y - Math.sin(a) * l, arrowColor, u(1.3), u(5));
+            drawArrow(ctx, x, y, x + Math.cos(a) * l, y - Math.sin(a) * l, arrowColor, u(1.5), head(l));
           }
         }
         drawChargeGlyph(ctx, tokens, c.x, c.y, u(8), 1, u(1.3));
@@ -124,7 +138,7 @@ export function GaussSymmetryScene() {
             for (const d of SAMPLES) {
               const x = c.x + side * d * pxPerM;
               const y = c.y - row * pxPerM;
-              drawArrow(ctx, x, y, x + side * len(d), y, arrowColor, u(1.3), u(5));
+              drawArrow(ctx, x, y, x + side * len(d), y, arrowColor, u(1.5), head(len(d)));
             }
           }
         }

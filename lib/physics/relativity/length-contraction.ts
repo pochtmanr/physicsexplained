@@ -72,7 +72,7 @@ export function muonFrameTraversalTime(
 /**
  * Survival fraction in the muon's own frame: the atmosphere is contracted,
  * the traversal takes L0/(γ·β·c) of muon proper time, and survival is
- * 2^(-t_proper / τ_rest).
+ * e^(-t_proper / τ_rest), τ_rest the mean life.
  *
  * This must agree with the §02.1 lab-frame answer
  * `muonSurvivalFraction(L0, β, τ, c)` — both frames compute the same
@@ -81,9 +81,9 @@ export function muonFrameTraversalTime(
 export function muonSurvivalFromMuonFrame(
   L0Atmosphere: number,
   beta: number,
-  halfLifeRest: number,
+  meanLifeRest: number,
   c: number,
 ): number {
   const tProper = muonFrameTraversalTime(L0Atmosphere, beta, c);
-  return Math.pow(2, -tProper / halfLifeRest);
+  return Math.exp(-tProper / meanLifeRest);
 }

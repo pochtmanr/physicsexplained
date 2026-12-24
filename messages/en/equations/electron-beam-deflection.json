@@ -1,0 +1,16 @@
+{
+  "name": "Deflection of an Electron Beam",
+  "whatItSolves": "Gives how far from its undeflected spot a beam lands on a screen after passing between two charged plates. Charge and mass cancel, so only the two voltages and the lengths matter.",
+  "whenToUse": "For an oscilloscope tube or a beam of any one kind of charged particle that starts from rest, is accelerated by a voltage, and then crosses a uniform field at right angles.",
+  "whenNotTo": "If the beam strikes a plate before it gets out. For magnetic deflection, as in most television tubes, where charge and mass do not cancel. For accelerating voltages of tens of kilovolts, where relativity matters.",
+  "commonMistakes": "Stopping at the edge of the plates and leaving out the straight flight after them. Mixing up the accelerating voltage and the plate voltage. Measuring D from the middle of the plates, when L/2 is already added.",
+  "validity": "Uniform field between the plates and none outside, a beam that enters midway and parallel to them, speeds well below that of light, gravity ignored. Real plates have fringe fields that make them act slightly longer.",
+  "symbols": {
+    "Y": "Distance on the screen from the undeflected spot.",
+    "V_d": "Voltage between the deflecting plates.",
+    "V_a": "Voltage that accelerated the particle from rest.",
+    "L": "Length of the plates along the beam.",
+    "d": "Gap between the plates.",
+    "D": "Distance from the far end of the plates to the screen."
+  }
+}

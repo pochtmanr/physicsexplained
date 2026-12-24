@@ -1,0 +1,14 @@
+{
+  "name": "Fresnel's Drag Formula",
+  "whatItSolves": "Speed of light in a transparent body that itself moves along the light at v. The light picks up only a part of the body's speed, 1 − 1/n². For water that is about 0.43.",
+  "whenToUse": "Light in flowing water or moving glass at everyday speeds. Fizeau's result of 1851 agrees with it.",
+  "whenNotTo": "Speeds near c, or light that crosses the body at an angle. For precise work the change of n with wavelength adds a small term.",
+  "commonMistakes": "Adding the whole speed of the body, as for a passenger who walks in a train. Taking the formula as proof that matter drags an aether: relativity gives it without one, from the addition of velocities.",
+  "validity": "First order in v/c. Fresnel proposed it in 1818 for a partly dragged aether; it is also the first term of the relativistic sum of c/n and v.",
+  "symbols": {
+    "u": "Speed of the light in the laboratory, when it runs the same way as the body.",
+    "n": "Refractive index of the body at rest.",
+    "v": "Speed of the body in the laboratory; negative if it moves against the light.",
+    "c": "Speed of light, 299 792 458 m/s."
+  }
+}

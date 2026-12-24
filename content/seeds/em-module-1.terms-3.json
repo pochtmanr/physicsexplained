@@ -1,0 +1,112 @@
+{
+  "glossary": [
+    {
+      "slug": "gaussian-surface",
+      "title": "Gaussian surface",
+      "subtitle": "An imaginary closed surface used with Gauss's law: the flux out through it equals the charge inside divided by ε₀.",
+      "definition": [
+        "A Gaussian surface is an imaginary closed surface drawn in space in order to use Gauss's law. The law says that the flux of the electric field out through the surface equals the charge inside it divided by ε₀, the permittivity of empty space. The surface has no effect on the field and may have any shape, size and place. For a charge of 1 nC inside, the flux is always 112.9 N·m²/C.",
+        "The law gives only the sum over the whole surface. It gives the field itself when the field has the same strength over the surface and crosses it straight, which takes symmetry in the charge. A sphere suits a point charge or a round ball, a cylinder suits a long wire, and a flat pillbox suits a wide sheet or the surface of a conductor.",
+        "Charges outside the surface change the field on it but not the total flux: what they send in through one part goes out through another. So zero flux does not mean zero field. The law can also be read backwards. The field inside a metal at rest is zero, so a surface drawn just under its skin has no flux, and all the extra charge must be on the surface of the metal."
+      ],
+      "history": "Joseph-Louis Lagrange cut space into thin cones in 1773 to study the gravity of ellipsoids, and Carl Friedrich Gauss used the same step in 1813 for a lemma about closed surfaces. In March 1840 Gauss gave the general theorem in a memoir handed to the Royal Society of Sciences in Göttingen. In 1843 Michael Faraday lowered a charged ball into a metal ice pail and saw that the charge on the outside did not depend on where the ball hung. James Clerk Maxwell proved the rule for closed surfaces of any form in his Treatise of 1873.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "carl-friedrich-gauss"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "gauss-law"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "conductors-and-shielding"
+        }
+      ]
+    },
+    {
+      "slug": "gradient",
+      "title": "Gradient",
+      "subtitle": "An arrow at each point that shows which way a quantity grows fastest, and how fast.",
+      "definition": [
+        "The gradient of a quantity is a vector that points the way the quantity grows fastest. Its length is the rate of that growth. On a hillside it points straight up the steepest way, and its length is the slope. It can be drawn for anything that has a number at each place, such as height, temperature, pressure or electric potential.",
+        "One arrow gives the slope in every direction: the slope along any path is the length of the gradient times the cosine of the angle between them. At a right angle to the gradient the quantity does not change, so the gradient always crosses contour lines at right angles. It is worked out from the slopes along the axes, ∇f = (∂f/∂x, ∂f/∂y, ∂f/∂z), and its unit is that of the quantity divided by metres.",
+        "The electric field is the gradient of the potential with a minus sign, E = −∇V, because a positive charge is pushed towards lower potential. Only the slope of the potential matters, not its value: the potential can be zero where the field is not, and high where the field is zero. Two plates 1 cm apart with 9 V between them have a field of 900 V/m."
+      ],
+      "history": "Lines of equal depth, whose spacing shows the slope, are known from a Dutch river map of 1584. William Rowan Hamilton introduced the operator that takes all three slopes at once in 1846. Its sign ∇ was named nabla in 1870, after an ancient harp. James Clerk Maxwell called the vector the slope in 1873 and let it point towards the fastest decrease. The word gradient came into use for it around 1900.",
+      "category": "concept",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "electric-potential"
+        }
+      ]
+    },
+    {
+      "slug": "line-integral",
+      "title": "Line integral",
+      "subtitle": "A sum along a path: the part of a field that points along each short step, times the length of the step.",
+      "definition": [
+        "A line integral adds up a field along a path. The path is cut into short steps. For each step, the part of the field that points along it is multiplied by its length, and the results are added. The value that this sum approaches as the steps get shorter is the line integral, written ∫F·dℓ. For a force it is the work done along the path.",
+        "In some fields the sum depends only on the two ends and not on the route. Such a field is called conservative, and the sum round any closed loop is zero. The electric field of charges at rest is one: its line integral from A to B is the voltage V_A − V_B. This is what makes it possible to give every point a potential.",
+        "In other fields the route matters. Friction takes more work on a longer path. The electric field around a changing magnetic field does not add up to zero round a loop; the sum there is the electromotive force that drives the current in a generator."
+      ],
+      "history": "Gaspard-Gustave de Coriolis gave the word work its present meaning in 1829. In 1850 William Thomson wrote to George Gabriel Stokes with a theorem that links the sum round a closed curve to an integral over a surface inside it, and Stokes set it as an examination question in 1854. James Clerk Maxwell, who sat that examination, used the name line-integral in his Treatise of 1873.",
+      "category": "concept",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "electric-potential"
+        }
+      ]
+    },
+    {
+      "slug": "divergence",
+      "title": "Divergence",
+      "subtitle": "The net outflow of a field from a tiny region, for each unit of its volume. It is positive at a source and negative at a sink.",
+      "definition": [
+        "Divergence tells whether a field has a source at a point. Take a tiny box around the point and compare what flows out of it with what flows in. The difference, divided by the volume of the box, is the divergence. It is positive at a source, negative at a sink and zero where as much enters as leaves. It is a plain number at each point and is written ∇·F.",
+        "Arrows that fan out need not have a divergence. The field of a point charge spreads in all directions but weakens as 1/r², while the area it passes through grows as r². The same flux crosses every sphere, so the divergence is zero everywhere except at the charge. Parallel arrows, on the other hand, have a divergence if they grow longer along their own direction.",
+        "For the electric field ∇·E = ρ/ε₀: the divergence is the charge density divided by the permittivity of empty space. This is Gauss's law at a point. A strong field can have zero divergence, and the divergence can be large where the field is zero. Added up over a volume, the divergence gives the flux through its surface, which is the divergence theorem. The magnetic field has zero divergence everywhere, because no magnetic charge has been found."
+      ],
+      "history": "Leonhard Euler's paper on fluids printed in 1761 contains the condition that the divergence of the flow is zero when a fluid keeps its volume. Joseph-Louis Lagrange in 1762 and Carl Friedrich Gauss in 1813 turned volume integrals into surface integrals in special cases, and Mikhail Ostrogradsky presented a general proof in 1826. James Clerk Maxwell named the quantity convergence in 1871, with the opposite sign. William Kingdon Clifford introduced the word divergence in 1878.",
+      "category": "concept",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "gauss-law"
+        }
+      ]
+    },
+    {
+      "slug": "laplace-equation",
+      "title": "Laplace's equation",
+      "subtitle": "The rule for the electric potential where there is no charge: at each point it is the mean of the potential around it.",
+      "definition": [
+        "Laplace's equation, ∇²V = 0, is the rule that the electric potential obeys in a region without charge. It says that the potential at any point is the mean of the potential over a sphere around it. So the potential has no peaks and no pits in empty space, and its highest and lowest values lie at the edges of the region.",
+        "The equation joins two facts: the field is the downhill slope of the potential, and in empty space the field has no source. Where there is charge, it is replaced by Poisson's equation, ∇²V = −ρ/ε₀. On a grid it can be solved by replacing each value with the mean of its four neighbours again and again until nothing changes. In a long square box with one side at 100 V and the others at 0 V, this gives 25 V in the middle.",
+        "If the potential is fixed on all the edges, there is only one solution. The method of images rests on this. An empty metal box has the same potential everywhere inside, so there is no field in it. And a charge cannot be held still by the forces of other charges at rest, because there is no pit for it to sit in. The same equation describes gravity in empty space and steady temperatures in a solid."
+      ],
+      "history": "The equation appears in Leonhard Euler's paper on the motion of fluids printed in 1761. It became widely known through Pierre-Simon Laplace's work on gravity, above all a memoir printed in 1785. Siméon-Denis Poisson studied the potential inside matter in 1813, and Carl Friedrich Gauss proved the rule of the mean in a paper of 1840. Lewis Fry Richardson published a way to solve it by arithmetic on a grid in 1910.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "pierre-simon-laplace",
+        "simeon-denis-poisson"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "method-of-images"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "conductors-and-shielding"
+        }
+      ]
+    }
+  ]
+}

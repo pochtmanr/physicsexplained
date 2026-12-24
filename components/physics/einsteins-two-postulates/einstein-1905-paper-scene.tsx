@@ -1,167 +1,173 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import {
+  SCENE_CANVAS_CLASS,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneStage,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useSceneSize,
+  useSceneTokens,
+} from "@/components/physics/_shared";
+import { PAPER, PAPER_SECTIONS, PASSAGES, sectionAt, type PassageId } from "@/lib/physics/relativity/einstein-1905-map";
+import { ChoiceRow } from "./choice-row";
+
 /**
- * FIG.04c — annotated facsimile of the opening of "Zur Elektrodynamik
- * bewegter Körper" ("On the Electrodynamics of Moving Bodies"), Annalen der
- * Physik 17 (1905), p. 891 — the paper in which Einstein, age 26, working as
- * a Patent Office clerk in Bern, replaced the aether with two postulates.
- *
- * This is a stylised SVG. The "manuscript" is presented as a column of
- * monospace lines on a parchment-coloured background; the two postulates are
- * highlighted in cyan and magenta and pulled out into side annotations.
- * The famous opening sentence — "It is known that Maxwell's electrodynamics
- * — as usually understood at the present time — when applied to moving
- * bodies, leads to asymmetries which do not appear to be inherent in the
- * phenomena" — sets up the problem. The line "The introduction of a
- * 'luminiferous aether' will prove to be superfluous" is the rupture.
- *
- * Translations are Stachel's, from THE COLLECTED PAPERS OF ALBERT EINSTEIN
- * vol. 2 (Princeton, 1989). Pull-quote text is rendered crisply rather than
- * scanned, so the typography stays legible at any zoom.
- *
- * The parchment + ink colors are intrinsic to the artifact (a real 1905
- * journal page) and are kept literal across themes.
+ * FIG.04a — a map of "Zur Elektrodynamik bewegter Körper" (1905): its 31 pages as a strip divided into sections, and seven
+ * passages pinned to the pages they stand on. The chosen passage is printed under the map in the translation of Perrett and
+ * Jeffery (1923), with one sentence on what it does. Text only, no imitation of the printed page.
  */
-
-const W = 760;
-const H = 460;
-
 export function Einstein1905PaperScene() {
+  const t = useTranslations("scenes.einstein1905Paper");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, { ratio: 0.3, maxHeight: 210, minHeight: 190, initialWidth: 640 });
+  const [id, setId] = useState<PassageId>("magnet");
+  const chosen = PASSAGES.find((p) => p.id === id)!;
+
+  const u = (n: number) => n * tokens.scale;
+  const pad = u(14);
+  const w = width - 2 * pad;
+  const toX = (page: number) => pad + ((page - PAPER.first) / (PAPER.end - PAPER.first)) * w;
+  const pinY = u(24);
+  const pinR = u(10);
+  const pinX = (i: number) => pad + ((i + 0.5) / PASSAGES.length) * w;
+  const barH = u(30);
+  const barY = height - u(66) - barH;
+
+  const pinAt = (px: number, py: number) => PASSAGES.findIndex((_, i) => Math.hypot(px - pinX(i), py - pinY) < pinR + u(8));
+  const hover = useSceneHover(canvasRef, (px, py) => {
+    if (pinAt(px, py) >= 0) return "passage";
+    return px >= pad && px <= pad + w && py >= barY - u(4) && py <= barY + barH + u(4) ? "section" : null;
+  });
+  const key = hover.activeKey;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const current = sectionAt(chosen.at);
+
+    // The pages, divided into sections
+    PAPER_SECTIONS.forEach(({ section, start }, i) => {
+      const x = toX(start);
+      const end = toX(PAPER_SECTIONS[i + 1]?.start ?? PAPER.end);
+      const color = section === 0 ? tokens.textDim : section <= 5 ? tokens.cyan : tokens.magenta;
+      const on = section === current;
+      ctx.fillStyle = hexToRgba(color, on ? 0.45 : 0.14);
+      ctx.fillRect(x, barY, end - x, barH);
+      ctx.strokeStyle = on && key === "section" ? tokens.textBright : tokens.axes;
+      ctx.lineWidth = on && key === "section" ? u(2) : 1;
+      ctx.strokeRect(x, barY, end - x, barH);
+      if (section > 0) {
+        drawLabel(ctx, String(section), (x + end) / 2, barY + barH / 2, {
+          bounds, color: on ? tokens.textBright : tokens.textLabel, align: "center", font: tokens.fontHudSmall,
+        });
+      }
+    });
+
+    for (const page of [891, 900, 910, 921]) {
+      const x = toX(page);
+      ctx.strokeStyle = tokens.axes;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, barY + barH);
+      ctx.lineTo(x, barY + barH + u(5));
+      ctx.stroke();
+      drawLabel(ctx, String(page), x, barY + barH + u(14), { bounds, color: tokens.textLabel, align: "center", font: tokens.fontHudSmall });
+    }
+
+    // The two parts
+    const parts = [
+      { from: PAPER_SECTIONS[1].start, to: PAPER_SECTIONS[6].start, text: t("partOne"), color: tokens.cyan },
+      { from: PAPER_SECTIONS[6].start, to: PAPER.end, text: t("partTwo"), color: tokens.magenta },
+    ];
+    for (const part of parts) {
+      const y = barY + barH + u(30);
+      ctx.strokeStyle = part.color;
+      ctx.lineWidth = u(1.5);
+      ctx.beginPath();
+      ctx.moveTo(toX(part.from) + u(2), y);
+      ctx.lineTo(toX(part.to) - u(2), y);
+      ctx.stroke();
+      drawLabel(ctx, part.text, (toX(part.from) + toX(part.to)) / 2, y + u(14), {
+        bounds, color: part.color, align: "center", font: tokens.fontHudSmall, direction: "inherit",
+      });
+    }
+
+    // Passages: numbered pins, each tied to its place; the chosen one is drawn last.
+    const order = PASSAGES.map((p, i) => ({ ...p, i })).sort((a, b) => Number(a.id === id) - Number(b.id === id));
+    for (const p of order) {
+      const on = p.id === id;
+      const color = on ? tokens.textBright : tokens.axes;
+      const x = pinX(p.i);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = on ? u(1.75) : 1;
+      ctx.beginPath();
+      ctx.moveTo(x, pinY + pinR);
+      ctx.lineTo(toX(p.at), barY);
+      if (on) ctx.lineTo(toX(p.at), barY + barH);
+      ctx.stroke();
+      ctx.fillStyle = on ? tokens.textBright : tokens.bg;
+      ctx.beginPath();
+      ctx.arc(x, pinY, pinR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = on || key === "passage" ? tokens.textBright : tokens.axes;
+      ctx.lineWidth = u(key === "passage" ? 2 : 1.25);
+      ctx.stroke();
+      drawLabel(ctx, String(p.i + 1), x, pinY, { bounds, color: on ? tokens.bg : tokens.textLabel, align: "center", font: tokens.fontHudSmall });
+    }
+  });
+
+  const section = sectionAt(chosen.at);
   return (
-    <div className="w-full max-w-[820px] mx-auto p-3">
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label="Einstein 1905 — On the Electrodynamics of Moving Bodies, opening paragraph annotated with the two postulates."
-        className="w-full h-auto"
-      >
-        <defs>
-          <linearGradient id="parchment" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#f5ecd6" />
-            <stop offset="100%" stopColor="#e6d8b3" />
-          </linearGradient>
-          <filter id="paper-noise">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" />
-            <feColorMatrix
-              type="matrix"
-              values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.30  0 0 0 0.10 0"
-            />
-            <feComposite in2="SourceGraphic" operator="in" />
-          </filter>
-        </defs>
-
-        {/* page */}
-        <rect x="40" y="20" width={W - 80} height={H - 40} fill="url(#parchment)" rx="3" />
-        <rect x="40" y="20" width={W - 80} height={H - 40} fill="#000" opacity="0.05" rx="3" filter="url(#paper-noise)" />
-
-        {/* journal header */}
-        <text x={W / 2} y="50" textAnchor="middle" fontSize="11" fontFamily="ui-serif, Georgia, serif" fill="#5b4a2a" fontStyle="italic">
-          Annalen der Physik · Bd. 17 · 1905 · S. 891
-        </text>
-        <line x1="80" y1="62" x2={W - 80} y2="62" stroke="#5b4a2a" strokeWidth="0.5" />
-
-        {/* title */}
-        <text x={W / 2} y="92" textAnchor="middle" fontSize="18" fontFamily="ui-serif, Georgia, serif" fill="#2a1f0d" fontWeight="700">
-          ZUR ELEKTRODYNAMIK BEWEGTER KÖRPER
-        </text>
-        <text x={W / 2} y="112" textAnchor="middle" fontSize="11" fontFamily="ui-serif, Georgia, serif" fill="#3a2c14" fontStyle="italic">
-          (On the Electrodynamics of Moving Bodies)
-        </text>
-        <text x={W / 2} y="130" textAnchor="middle" fontSize="11" fontFamily="ui-serif, Georgia, serif" fill="#3a2c14">
-          von A. Einstein
-        </text>
-
-        {/* opening prose, paraphrased English */}
-        <g fontFamily="ui-serif, Georgia, serif" fontSize="11" fill="#2a1f0d">
-          <text x="80" y="166">
-            It is known that Maxwell&rsquo;s electrodynamics &mdash; as usually
-            understood at the present time &mdash; when
-          </text>
-          <text x="80" y="182">
-            applied to moving bodies, leads to asymmetries which do not appear
-            to be inherent in the phenomena.
-          </text>
-          <text x="80" y="206">
-            Examples of this sort, together with the unsuccessful attempts to
-            discover any motion of the
-          </text>
-          <text x="80" y="222">
-            earth relatively to the &ldquo;light medium&rdquo;, suggest that
-            the phenomena of electrodynamics as well as of
-          </text>
-          <text x="80" y="238">
-            mechanics possess no properties corresponding to the idea of
-            absolute rest.
-          </text>
-        </g>
-
-        {/* The big rupture line — superfluous aether */}
-        <rect x="74" y="252" width={W - 148} height="22" fill="#f4a23e" opacity="0.18" rx="2" />
-        <text
-          x="80"
-          y="268"
-          fontFamily="ui-serif, Georgia, serif"
-          fontSize="11"
-          fill="#2a1f0d"
-          fontWeight="600"
-          fontStyle="italic"
-        >
-          The introduction of a &ldquo;luminiferous aether&rdquo; will prove to be superfluous.
-        </text>
-
-        {/* postulate 1 — cyan */}
-        <rect x="74" y="288" width={W - 148} height="38" fill="#4cc7ff" opacity="0.16" rx="2" />
-        <text x="80" y="304" fontFamily="ui-serif, Georgia, serif" fontSize="11" fill="#0d2a3a" fontWeight="700">
-          1. The laws by which the states of physical systems undergo change are
-          not affected, whether
-        </text>
-        <text x="80" y="320" fontFamily="ui-serif, Georgia, serif" fontSize="11" fill="#0d2a3a" fontWeight="700">
-          these changes of state be referred to the one or the other of two
-          systems of co-ordinates in
-        </text>
-        <text x="80" y="336" fontFamily="ui-serif, Georgia, serif" fontSize="11" fill="#0d2a3a" fontWeight="700">
-          uniform translatory motion.
-        </text>
-
-        {/* postulate 2 — magenta */}
-        <rect x="74" y="346" width={W - 148} height="38" fill="#cc6edc" opacity="0.18" rx="2" />
-        <text x="80" y="362" fontFamily="ui-serif, Georgia, serif" fontSize="11" fill="#3a0d34" fontWeight="700">
-          2. Any ray of light moves in the &ldquo;stationary&rdquo; system of
-          co-ordinates with the determined
-        </text>
-        <text x="80" y="378" fontFamily="ui-serif, Georgia, serif" fontSize="11" fill="#3a0d34" fontWeight="700">
-          velocity c, whether the ray be emitted by a stationary or by a moving
-          body.
-        </text>
-
-        {/* signature line */}
-        <text x={W / 2} y={H - 36} textAnchor="middle" fontFamily="ui-serif, Georgia, serif" fontSize="10" fill="#5b4a2a" fontStyle="italic">
-          Bern, June 30, 1905. — A. Einstein, Patent Office (Third Class).
-        </text>
-
-        {/* annotations on the right margin — done OUTSIDE the page in dark UI colour */}
-        <g fontFamily="ui-monospace, SFMono-Regular, monospace" fontSize="9" fill="#9aa3b2">
-          <text x="20" y="263">[the rupture]</text>
-          <line x1="60" y1="260" x2="78" y2="260" stroke="#f4a23e" strokeWidth="1" />
-        </g>
-        <g fontFamily="ui-monospace, SFMono-Regular, monospace" fontSize="9" fill="#4cc7ff">
-          <text x="20" y="316">postulate 1</text>
-          <text x="20" y="328">(relativity)</text>
-          <line x1="60" y1="314" x2="78" y2="314" stroke="#4cc7ff" strokeWidth="1" />
-        </g>
-        <g fontFamily="ui-monospace, SFMono-Regular, monospace" fontSize="9" fill="#cc6edc">
-          <text x="20" y="372">postulate 2</text>
-          <text x="20" y="384">(constancy of c)</text>
-          <line x1="60" y1="370" x2="78" y2="370" stroke="#cc6edc" strokeWidth="1" />
-        </g>
-      </svg>
-
-      <p className="mt-2 font-mono text-xs text-[var(--color-fg-3)]">
-        Annalen der Physik 17 (1905) p. 891. Translation after Stachel, COLLECTED
-        PAPERS, vol. 2 (Princeton, 1989). Two postulates. The rest of the paper
-        — and a century of physics — drops out of these two sentences.
-      </p>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+            onClick={(e) => {
+              const box = e.currentTarget.getBoundingClientRect();
+              const i = pinAt(e.clientX - box.left, e.clientY - box.top);
+              if (i >= 0) setId(PASSAGES[i].id);
+            }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <figure className="mt-2 px-2 text-sm" aria-live="polite">
+            <blockquote className="text-[var(--color-fg-1)]">{t(`passage.${id}.quote`)}</blockquote>
+            <figcaption className="mt-2 text-[var(--color-fg-2)]">{t(`passage.${id}.note`)}</figcaption>
+          </figure>
+          <SceneReadout
+            items={[
+              { label: t("page"), value: chosen.pages, guideKey: "passage" },
+              { label: t("section"), value: section === 0 ? t("introduction") : `§ ${section}`, guideKey: "section" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <ChoiceRow
+            guideKey="passage"
+            label={t("choose")}
+            value={id}
+            onChange={setId}
+            options={PASSAGES.map((p, i) => ({ id: p.id, label: `${i + 1}. ${t(`passage.${p.id}.title`)}` }))}
+          />
+        </SceneControlGroup>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,13 @@
+{
+  "name": "Wave Speed from the Nodes of a Standing Wave",
+  "whatItSolves": "Gives the speed of a wave from its frequency and the distance between neighbouring nodes of the standing wave that it forms with its own reflection.",
+  "whenToUse": "When a wave is reflected straight back and the places where it cancels can be found: radio waves before a metal sheet, sound in a tube, microwaves in an oven.",
+  "whenNotTo": "When there is no reflected wave, or it comes back at an angle: then the pattern has a different spacing.",
+  "commonMistakes": "Taking the distance between nodes for a whole wavelength; it is half of one. Measuring from a node to the nearest antinode, which is a quarter. Averaging without counting the intervals: four nodes have three spaces.",
+  "validity": "Any wave of a single frequency in a uniform medium. The nodes are sharp only if the reflected wave is about as strong as the arriving one.",
+  "symbols": {
+    "v": "Speed of the travelling wave.",
+    "a": "Distance between two neighbouring nodes.",
+    "f": "Frequency of the wave."
+  }
+}

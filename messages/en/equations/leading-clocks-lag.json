@@ -1,0 +1,15 @@
+{
+  "name": "The Rear Clock Is Ahead",
+  "whatItSolves": "Gives how far two clocks that are synchronised in a train disagree when somebody on the platform compares them at one moment. The rear clock shows the later time.",
+  "whenToUse": "Clocks fixed to one moving body, one behind the other along the motion, and read at one time in the frame that sees them move.",
+  "whenNotTo": "Clocks side by side across the motion: they agree. To compare events that are not at one time on the platform, use Δt′ = γ(Δt − vΔx/c²).",
+  "commonMistakes": "Putting a factor γ in: it cancels, because the train is shorter for the platform. Putting the front clock ahead. Thinking that one of the clocks is faulty or has run faster: both run at the same rate, and each frame has its own synchronisation.",
+  "validity": "Exact in special relativity for clocks at rest in one inertial frame. For clocks on the turning Earth it holds from each clock to its neighbour, and the small differences add up.",
+  "symbols": {
+    "t_rear": "Reading of the clock at the rear, at a given moment on the platform.",
+    "t_front": "Reading of the clock at the front, at the same moment on the platform.",
+    "v": "Speed of the train relative to the platform.",
+    "L_0": "Distance between the two clocks measured in the train, where they are at rest.",
+    "c": "Speed of light in vacuum, the same in every inertial frame."
+  }
+}

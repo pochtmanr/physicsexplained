@@ -1,0 +1,13 @@
+{
+  "name": "Synchronising Clocks with Light",
+  "whatItSolves": "Says what it means for two distant clocks at rest in one inertial frame to agree. A flash leaves clock A at t_A, is reflected at clock B and is back at A at t_A′. The clocks are synchronised if B showed the time halfway between.",
+  "whenToUse": "Whenever two events at different places are compared in time: it is what 'at the same time' means in a given frame. Also to set real clocks by exchanged signals.",
+  "whenNotTo": "Clocks that move relative to each other, or clocks on a rotating body: a chain of clocks round the Earth's equator set in this way does not close on itself; the last disagrees with the first by 207 ns.",
+  "commonMistakes": "Setting clock B to the time shown by the signal when it arrives, without adding the travel time. Thinking that the result is the same for every observer: clocks set this way in a train are out of step for the platform.",
+  "validity": "Einstein's 1905 definition. It takes light to need equal times out and back. This cannot be tested on its own, since a test would need clocks that are already synchronised. It is free from contradiction for any number of clocks at rest in one inertial frame.",
+  "symbols": {
+    "t_B": "Reading of clock B when the flash is reflected there.",
+    "t_A": "Reading of clock A when the flash leaves.",
+    "t_A_prime": "Reading of clock A when the flash is back."
+  }
+}

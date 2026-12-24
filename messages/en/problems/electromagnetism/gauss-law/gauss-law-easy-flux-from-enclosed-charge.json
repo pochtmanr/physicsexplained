@@ -7,7 +7,7 @@
         {
           "id": "a",
           "text": "All three, since the field of the outside charge passes through the walls too.",
-          "why": "Its field lines do pass through the box, but each one that enters also leaves. Their in and out flux cancel, so an outside charge adds nothing to the net flux."
+          "why": "The field of the outside charge does go through the walls, but it goes in through some and out through others by equal amounts. An outside charge adds nothing to the net flux."
         },
         {
           "id": "b",
@@ -43,5 +43,5 @@
     }
   },
   "finalAnswerProse": "The box encloses +3.0 nC, so the net flux out of it is about 339 N·m²/C, whatever its shape.",
-  "walkthrough": "Gauss's law counts field lines leaving a closed surface: the net flux out equals the enclosed charge divided by ε₀. Only charge inside counts.\n\nInside the box are +5.0 nC and −2.0 nC, so Q_enc = +3.0 nC. Lines from the +5.0 nC charge leave the box, but some of them end on the −2.0 nC charge instead of escaping, so the net count is set by the sum.\n\nThe +4.0 nC charge outside sends field lines through the box, but every line that comes in through one wall goes out through another. In and out cancel, so it contributes nothing to the net flux, even though it does change the field at every point of the walls.\n\nSo Φ = 3.0 × 10⁻⁹ C / 8.85 × 10⁻¹² F/m ≈ 339 N·m²/C. The box could be a cube, a shoebox or a crumpled bag: the answer is the same."
+  "walkthrough": "Gauss's law counts field lines leaving a closed surface: the net flux out equals the enclosed charge divided by ε₀. Only charge inside counts.\n\nInside the box are +5.0 nC and −2.0 nC, so Q_enc = +3.0 nC. Lines from the +5.0 nC charge leave the box, but some of them end on the −2.0 nC charge instead of escaping, so the net count is set by the sum.\n\nThe field of the +4.0 nC charge outside also goes through the walls, but on its own it brings in through the near walls exactly as much flux as it takes out through the others. In and out cancel, so it contributes nothing to the net flux, even though it does change the field at every point of the walls.\n\nSo Φ = 3.0 × 10⁻⁹ C / 8.85 × 10⁻¹² F/m ≈ 339 N·m²/C. The box could be a cube, a shoebox or a crumpled bag: the answer is the same."
 }

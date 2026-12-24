@@ -24,7 +24,7 @@ import {
 import { electricFieldAtPoint, type Charge } from "@/lib/physics/electric-field";
 import { alongPolyline, traceFieldLine } from "@/lib/physics/field-lines";
 import { formatSi } from "@/lib/physics/format-si";
-import { forceOnRealCharge, imageChargeForPlane } from "@/lib/physics/method-of-images";
+import { forceOnRealCharge, imageChargeForPlane, inducedSigmaPlane } from "@/lib/physics/method-of-images";
 
 /** Inline height cap; the drawing grows past it in full view. */
 const MAX_HEIGHT = 400;
@@ -38,7 +38,8 @@ const N_LINES = 18;
 
 type View = "real" | "image";
 
-function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+/** A row of buttons linked to its guide entry. */
+export function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
   const { props } = useFigureLinkTarget(guideKey, "scene");
   return (
     <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
@@ -154,18 +155,22 @@ export function ImageChargePlaneScene() {
       }
     }
 
-    // Induced charge on the plane's surface, densest under the charge
+    // Induced charge on the plane's surface: minus signs, largest under the charge
     if (real) {
+      const lit = on("induced") || on("plane");
+      const peak = inducedSigmaPlane(Q, d, 0);
       const n = Math.round(width / u(14));
       for (let i = 0; i < n; i++) {
         const x = ((i + 0.5) / n) * width;
-        const xm = (x - cx) / pxPerM;
-        const share = Math.pow(d * d / (xm * xm + d * d), 1.5);
+        const share = inducedSigmaPlane(Q, d, (x - cx) / pxPerM) / peak;
         if (share < 0.04) continue;
-        ctx.fillStyle = hexToRgba(tokens.blue, (on("induced") || on("plane") ? 0.4 : 0.2) + 0.7 * share);
+        const arm = u(1.5) + u(3) * share;
+        ctx.strokeStyle = hexToRgba(tokens.blue, Math.min(1, (lit ? 0.5 : 0.3) + 0.7 * share));
+        ctx.lineWidth = u(1) + u(1) * share;
         ctx.beginPath();
-        ctx.arc(x, planeY + u(5), u(1.5) + u(2.5) * share, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(x - arm, planeY + u(7));
+        ctx.lineTo(x + arm, planeY + u(7));
+        ctx.stroke();
       }
     }
 
@@ -179,11 +184,11 @@ export function ImageChargePlaneScene() {
       ctx.globalAlpha = 1;
       if (on("image")) drawFocusRing(ctx, imagePx.x, imagePx.y, chargeR + u(5), tokens.cyan, scale);
       drawLabel(ctx, "−q", imagePx.x + chargeR + u(6), imagePx.y + u(4), {
-        bounds, color: tokens.blue, font: tokens.fontLabel, align: "left", scale,
+        bounds, color: tokens.blue, font: tokens.fontLabel, align: "left", plate: tokens.bg, scale,
       });
     }
     drawLabel(ctx, "+q", realPx.x + chargeR + u(6), realPx.y + u(4), {
-      bounds, color: tokens.red, font: tokens.fontLabel, align: "left", scale,
+      bounds, color: tokens.red, font: tokens.fontLabel, align: "left", plate: tokens.bg, scale,
     });
 
     // Height bracket
@@ -196,8 +201,12 @@ export function ImageChargePlaneScene() {
       ctx.lineTo(bx, on("separation") ? imagePx.y : planeY);
       ctx.stroke();
     }
-    // Force on the real charge, toward the plane
-    drawArrow(ctx, realPx.x, realPx.y + chargeR, realPx.x, realPx.y + chargeR + u(26), tokens.amber, u(2), u(8));
+    // Force on the real charge, toward the plane: direction only, and never past the plane
+    const room = planeY - u(3) - (realPx.y + chargeR);
+    const reach = Math.min(u(26), room);
+    if (reach > u(4)) {
+      drawArrow(ctx, realPx.x, realPx.y + chargeR, realPx.x, realPx.y + chargeR + reach, tokens.amber, on("force") ? u(3) : u(2), Math.min(u(8), reach));
+    }
   });
 
   return (

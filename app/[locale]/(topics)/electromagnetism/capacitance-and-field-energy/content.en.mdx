@@ -7,133 +7,196 @@ import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { ParallelPlateCapacitorScene } from "@/components/physics/parallel-plate-capacitor-scene";
 import { CapacitorChargingScene } from "@/components/physics/capacitor-charging-scene";
 import { EnergyDensityScene } from "@/components/physics/energy-density-scene";
+import { PlateSeparationScene } from "@/components/physics/plate-separation-scene";
 
 <TopicPageLayout aside={[
-  { type: "physicist", label: "Michael Faraday", href: "/physicists/michael-faraday" },
   { type: "physicist", label: "Benjamin Franklin", href: "/physicists/benjamin-franklin" },
+  { type: "physicist", label: "Pieter van Musschenbroek", href: "/physicists/pieter-van-musschenbroek" },
+  { type: "physicist", label: "Henry Cavendish", href: "/physicists/henry-cavendish" },
+  { type: "physicist", label: "Michael Faraday", href: "/physicists/michael-faraday" },
+  { type: "term", label: "Capacitor", href: "/dictionary/capacitor" },
   { type: "term", label: "Capacitance", href: "/dictionary/capacitance-term" },
+  { type: "term", label: "Leyden jar", href: "/dictionary/leyden-jar" },
   { type: "term", label: "Farad", href: "/dictionary/farad" },
-  { type: "term", label: "Field energy density", href: "/dictionary/field-energy-density" },
   { type: "term", label: "Dielectric constant", href: "/dictionary/dielectric-constant" },
   { type: "term", label: "Capacitor charging", href: "/dictionary/capacitor-charging" },
+  { type: "term", label: "Field energy density", href: "/dictionary/field-energy-density" },
+  { type: "term", label: "Dielectric breakdown", href: "/dictionary/dielectric-breakdown" },
 ]}>
 
 
 <TopicHeader
   eyebrow="FIG.05 · ELECTROSTATICS"
   title="CAPACITANCE AND FIELD ENERGY"
-  subtitle="Two plates, a gap, and the quiet truth that energy lives in the field itself."
+  subtitle="Where the charge goes when you let go of the switch."
 />
 
-<Section index={1} title="Two plates, one insulator">
+<Section index={1} title="Philadelphia, 1749">
 
-Take two flat sheets of metal. Hold them close but not touching, a sliver of air or plastic between them, and wire each sheet to one terminal of a battery. Nothing dramatic happens. The wires don't glow. No current keeps flowing. And yet something has changed: electrons have piled up on one sheet and drained off the other. The two sheets now carry equal and opposite <Term slug="electric-charge">charges</Term>, separated by an insulator that refuses to let them recombine.
+In a letter of 29 April 1749 <PhysicistLink slug="benjamin-franklin">Benjamin Franklin</PhysicistLink> told how he had taken a bottle apart to find out where it kept its shock. It was a <Term slug="leyden-jar">Leyden jar</Term>: a glass bottle of water with a wire through the cork. Ewald von Kleist in Pomerania had stumbled on it in October 1745, and by January 1746 <PhysicistLink slug="pieter-van-musschenbroek">Pieter van Musschenbroek</PhysicistLink> was describing the same discovery from Leiden. Charged from a friction machine while someone held it, the bottle gave a blow that no spark from a rubbed rod could match. There was no metal foil on the first ones. The water was one conductor and the hand was the other.
 
-That is a **capacitor**. Remove the battery and the charge stays put, held in place by its own attraction across the gap. Reconnect the plates through a wire and the charge rushes back, releasing — in a flash — whatever you put in.
+Franklin charged his bottle, drew out the wire, and still got the shock. He charged it again and poured the water into a second bottle: the second bottle gave nothing, but the first, refilled with fresh water from a teapot, still gave its shock. Then he did away with the bottle. He laid a pane of window glass between two sheets of lead, charged them, pulled the three apart and put them together again, and the shock was still there. "The whole force of the bottle, and power of giving a shock, is in the glass itself," he wrote to Peter Collinson in London.
 
-The Leyden jar of 1745 — a glass vessel lined with foil inside and out — did this for the first time. Eighteenth-century natural philosophers used it to deliver shocks across rooms full of joined hands, with no idea what was being stored. We do now, and the answer is stranger than they would have guessed.
+A sheet of insulator between two sheets of metal is a <Term slug="capacitor">capacitor</Term>, and every electronic device is full of them. Franklin went on to join eleven such panes into what he called an "electrical battery". This page asks his question again. How much <Term slug="electric-charge">charge</Term> does the thing hold, how much energy, and where is that energy?
 
 </Section>
 
-<Section index={2} title="Capacitance">
+<Section index={2} title="Charge per volt">
 
-How much charge piles up for a given voltage? That ratio is the device's **<Term slug="capacitance-term">capacitance</Term>**.
+Move some charge from one conductor to another, so that one carries $+Q$ and the other $-Q$. A field appears between them, and with it a [potential difference](/electromagnetism/electric-potential) $V$. Now double the charge everywhere. By <Term slug="superposition-principle">superposition</Term> the field doubles at every point, so the voltage doubles too. The ratio of charge to voltage therefore does not depend on how much charge there is. It belongs to the conductors themselves, and it is their <Term slug="capacitance-term">capacitance</Term>:
 
 <EquationBlock id="EQ.01">
-  <span className="font-mono text-lg">C = Q / V</span>
+$$C = \frac{Q}{V}$$
 </EquationBlock>
 
-Linear. Double the voltage and you double the charge. `C` is a property of the device — not the battery, not the wires, just the geometry and materials of the capacitor itself.
+Here $Q$ is the charge on one of the two conductors. The capacitor as a whole is neutral: it does not store charge so much as keep charge apart. The unit, one <Term slug="coulomb-unit">coulomb</Term> per <Term slug="volt">volt</Term>, is the <Term slug="farad">farad</Term>, after <PhysicistLink slug="michael-faraday">Michael Faraday</PhysicistLink>. When Latimer Clark and Charles Bright proposed the name in 1861 they meant it for a unit of charge. By 1873 it stood for capacitance, and the electrical congress in Paris made that official in 1881.
 
-The unit, the **<Term slug="farad">farad</Term>**, is named after <PhysicistLink slug="michael-faraday">Michael Faraday</PhysicistLink>. One farad is one <Term slug="coulomb-unit">coulomb</Term> per <Term slug="volt">volt</Term> — and it is enormous. The capacitors on a typical circuit board are measured in microfarads (10⁻⁶ F) or picofarads (10⁻¹² F); an ordinary one-farad capacitor would be the size of a soda can. (Supercapacitors reach thousands of farads by cheating: their "plates" are porous carbon with an enormous surface, separated by a single layer of ions.) The name was proposed in 1861, while Faraday was still alive, and adopted internationally in 1881 — honouring the man whose field-line picture made the whole subject thinkable.
+A single body has a capacitance too, with the other conductor taken to be very far away. The potential at the surface of a lone sphere of radius $R$ is $V = Q/4\pi\varepsilon_0 R$, so
+
+<EquationBlock id="EQ.02">
+$$C = 4\pi\varepsilon_0 R$$
+</EquationBlock>
+
+It is just the radius, in other units. In the 1770s <PhysicistLink slug="henry-cavendish">Henry Cavendish</PhysicistLink> used this directly. He compared bodies with a globe 12.1 inches across and wrote down their capacitance in "inches of electricity", the diameter of the sphere that would hold as much. His battery of 49 Leyden jars came to 321 000 inches. That is a sphere eight kilometres across, and in modern units about 0.45 µF. The whole Earth, by the same formula, has only about 710 µF. A farad is a very large unit.
 
 </Section>
 
-<Section index={3} title="Parallel plates">
+<Section index={3} title="Two plates and a gap">
 
-For the simplest geometry — two flat plates of area `A`, separated by a vacuum gap of thickness `d` — the capacitance has a beautifully clean form.
+Cavendish's battery fitted in a room because two conductors close together do far better than one alone. Take two flat plates of area $A$ separated by an empty gap $d$ much smaller than their width. [Gauss's law](/electromagnetism/gauss-law) gives the field of one large charged sheet as $\sigma/2\varepsilon_0$, the same at any distance. Between the plates the fields of the two sheets point the same way and add; outside they cancel. With $\sigma = Q/A$ the field in the gap is
 
-<EquationBlock id="EQ.02">
-  <span className="font-mono text-lg">C = ε₀ · A / d</span>
+$$E = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 A}$$
+
+The field is uniform, so the voltage is $V = Ed = Qd/\varepsilon_0 A$. Divide $Q$ by it:
+
+<EquationBlock id="EQ.03">
+$$C = \frac{\varepsilon_0 A}{d}$$
 </EquationBlock>
 
-Bigger plates store more charge at the same voltage. Closer plates store more too. The constant `ε₀` is the **vacuum <Term slug="permittivity">permittivity</Term>** — the same number that scaled Coulomb's law, now reappearing as the natural unit of electrical real estate per unit area per unit gap.
+More area gives more room for charge. A narrower gap means that the same charge makes the same field over a shorter distance, and so a smaller voltage. Plates of one square metre, a millimetre apart, have 8.85 nF. To reach one farad at that gap, each plate would have to cover 113 square kilometres.
 
-<SceneCard caption="FIG.05a — sliders for area, gap, dielectric, and voltage" className="w-full">
+<SceneCard caption="FIG.05a — A capacitor with adjustable plates, gap and filling. C follows from the area A, the gap d and the dielectric constant κ. With the battery connected the voltage is fixed; disconnected, the charge is." className="w-full">
   <ParallelPlateCapacitorScene />
 </SceneCard>
 
-Push the gap slider down and watch `C` climb: halve the gap and the capacitance doubles. The idealisation has no upper limit. The last readout keeps the score: the field `V/d`, and how close it is to the breakdown of air. In practice, the field eventually rips the air between the plates apart and the capacitor arcs over. Air breaks down at about three million volts per metre; every real capacitor lives one short distance away from a tiny lightning bolt.
+Halve the gap in the figure and $C$ doubles. With the battery connected the charge doubles with it, and so does the field. That sets a limit. When the field is too strong the air stops insulating and a spark crosses: <Term slug="dielectric-breakdown">dielectric breakdown</Term>. Dry air stands about 3 MV/m in a gap of a centimetre, and more in a narrower one. One millimetre stands about 4.6 MV/m, which is 4600 V, whatever the size of the plates.
 
 </Section>
 
-<Section index={4} title="Dielectrics as amplifiers">
+<Section index={4} title="An insulator in the gap">
 
-Slide a slab of glass, plastic, or an engineered ceramic into the gap. The capacitance jumps. The geometry hasn't changed — what changed is that the insulator between the plates is no longer empty space.
-
-<EquationBlock id="EQ.03">
-  <span className="font-mono text-lg">C = ε₀ · κ · A / d</span>
-</EquationBlock>
-
-The dimensionless number `κ` — the **<Term slug="dielectric-constant">dielectric constant</Term>** — is a property of the material. Air is about 1.0006. Paper is around 3. Common ceramics are 100. Specialised perovskites reach 10,000.
-
-Inside the dielectric, each molecule polarises in response to the field — its positive and negative charges shift apart slightly, and the resulting <Term slug="bound-charge">bound charges</Term> on the inner surfaces partially cancel the field of the plates. The plates respond by accumulating *more* free charge to hold the same voltage. Raise κ in the figure above and the faint bound charges appear on the slab's faces, while the marks on the plates multiply. The next module, on fields in matter, tells the bound-charge story properly. For now, a dielectric is a capacitance amplifier.
-
-</Section>
-
-<Section index={5} title="Energy stored">
-
-Charging a capacitor is <Term slug="work">work</Term>. Moving the first bit of charge from one plate to the other is easy; the next is harder, because the charge already moved is pushing back; the hundredth is harder still. The total work to assemble charge `Q` against the rising voltage of the partly-charged plates comes out to:
+Now fill the gap with glass, paper or plastic. The molecules of an insulator cannot travel, but the field shifts their positive and negative charges slightly apart. Inside the slab these shifts cancel. On its two faces they do not, and a layer of <Term slug="bound-charge">bound charge</Term> appears: negative beside the positive plate, positive beside the negative one. It undoes part of the plates' field. For the same charge on the plates the field, and with it the voltage, is smaller by a factor $\kappa$, the <Term slug="dielectric-constant">dielectric constant</Term>, also written $\varepsilon_r$. So the capacitance is larger by the same factor:
 
 <EquationBlock id="EQ.04">
-  <span className="font-mono text-lg">U = ½ · C · V²</span>
+$$C = \frac{\kappa\,\varepsilon_0 A}{d}$$
 </EquationBlock>
 
-That factor of one half is the source of a physical surprise.
+What happens to everything else depends on what is held fixed. Push a slab with $\kappa = 5$ into the gap of FIG.05a, first with the battery connected and then with it removed:
 
-Connect a battery of voltage `V` to an empty capacitor through a wire. The battery does work `Q · V` moving the charge `Q = CV` across the gap. But the energy that ends up *stored* is only half of that — `½CV²`. Where did the other half go?
+<table>
+  <thead>
+    <tr><th>Quantity</th><th>Battery connected</th><th>Battery removed</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Capacitance</td><td>5 times larger</td><td>5 times larger</td></tr>
+    <tr><td>Voltage</td><td>the same</td><td>5 times smaller</td></tr>
+    <tr><td>Charge on the plates</td><td>5 times larger</td><td>the same</td></tr>
+    <tr><td>Field in the gap</td><td>the same</td><td>5 times smaller</td></tr>
+    <tr><td>Stored energy</td><td>5 times larger</td><td>5 times smaller</td></tr>
+  </tbody>
+</table>
 
-Heat. The wire and the battery's internal resistance dissipate exactly `½CV²` as warmth, no matter how thick the wire or how cold the battery. A smaller resistance only makes the current larger and briefer; the loss stays the same. Use a superconductor and the missing half leaves as radio waves instead. Charging a capacitor directly from a fixed voltage is fundamentally a 50% efficient operation, and the fact feels wrong every time.
+With the battery connected, more charge flows until the field is back to $V/d$. With it removed, no charge can arrive, and the energy that goes missing is work done on the slab: the charged plates pull it in.
 
-<SceneCard caption="FIG.05b — charging through a resistor: where the battery's energy goes" className="w-full">
+Dry air has $\kappa = 1.0006$, close enough to 1 to ignore. Paper has about 3.7, glass 4 to 6, water 80, and barium titanate between 1200 and 10 000 (typical values at room temperature from OpenStax, *University Physics*, Table 8.1). Cavendish had found that his glass plates held about eight times the charge that their area and thickness predicted, and beeswax ones about three and a half times. He left it in his notebooks. Faraday discovered the effect again for himself, and Cavendish's figures were printed only in 1879.
+
+</Section>
+
+<Section index={5} title="Charging, bit by bit">
+
+Start with an empty capacitor and carry charge across in small portions $dq$. The first portion costs nothing, since there is no voltage yet. When the plates already hold $q$ the voltage is $q/C$, and the next portion costs $(q/C)\,dq$ of <Term slug="work">work</Term>. Add up the portions from zero to the final charge:
+
+$$U = \int_0^Q \frac{q}{C}\,dq = \frac{Q^2}{2C}$$
+
+With $Q = CV$ the same energy reads
+
+<EquationBlock id="EQ.05">
+$$U = \tfrac{1}{2} C V^2$$
+</EquationBlock>
+
+The half is there because the voltage climbed from zero to $V$ on the way, so an average portion crossed only $\tfrac{1}{2}V$. A battery does not work like that. Its voltage is $V$ from the first portion to the last, so it does work $QV = CV^2$, twice what is stored. The other half is lost in the wires. The resistance $R$ does not appear in this account, and it does not matter: a small $R$ gives a large, brief current, a large $R$ a small, long one, and the heat is $\tfrac{1}{2}CV^2$ either way.
+
+<SceneCard caption="FIG.05b — Where the work of the battery goes. A 100 µF capacitor is charged to 9 V through a resistor, in one voltage step or several. The bars show the work done, the energy stored and the heat." className="w-full">
   <CapacitorChargingScene />
 </SceneCard>
 
-Watch the bars on the left as the figure runs: the battery's work climbs towards `QV`, and the energy stored and the heat dissipated climb side by side, each towards half of it. Change the resistance and the race runs faster or slower, but it always ends in a tie. On the right, the charge approaches full along `q(t) = CV(1 − e^(−t/RC))` while the current dies away; the <Term slug="capacitor-charging">time constant</Term> `τ = RC` sets the pace, and it governs how fast everything in electronics settles. Real chargers — switching supplies, the brick on your laptop cable — dodge the tie by swapping inductors in and out of the circuit, so the energy parks for a moment in magnetic fields instead of burning off as heat. That is a story for the circuits module, later in the course.
+Resistance only sets the pace. The charge approaches its final value as $1 - e^{-t/RC}$, with the time constant $\tau = RC$. The [page on RC circuits](/electromagnetism/rc-circuits) follows this in detail. If there were no resistance at all, the current would overshoot and swing back and forth, and radio waves would carry off the surplus.
+
+But the loss is no law of nature. It is the price of connecting an empty capacitor to a source at full voltage. Raise the source in $N$ equal steps instead, and let each step settle. Each one meets a voltage gap of only $V/N$ and wastes $\tfrac{1}{2}C(V/N)^2$. There are $N$ of them, so the heat in all is
+
+<EquationBlock id="EQ.06">
+$$W_{\text{heat}} = \frac{C V^2}{2N}$$
+</EquationBlock>
+
+Four steps cut the loss to a quarter; a slow, smooth rise makes it as small as you like. Practical chargers get there with a coil. It takes up the surplus as energy of its magnetic field and hands it on to the capacitor, instead of letting a resistor turn it to heat.
 
 </Section>
 
-<Section index={6} title="Where the energy lives">
+<Section index={6} title="The energy is in the field">
 
-Now the deeper question. We've been talking as if the stored energy sat "on" the plates with the charges. But the charges aren't really *doing* anything — they're parked. What's between them is a uniform electric field pointing from the positive plate to the negative one. Could the energy live in *that*?
+Franklin put the power of the jar in the glass, not in the metal. Put $C = \varepsilon_0 A/d$ and $V = Ed$ into the stored energy and see what remains:
 
-It can. It does. The energy density of an electric field — joules per cubic metre — is:
+$$U = \tfrac{1}{2}\,\frac{\varepsilon_0 A}{d}\,(Ed)^2 = \tfrac{1}{2}\varepsilon_0 E^2 \times Ad$$
 
-<EquationBlock id="EQ.05">
-  <span className="font-mono text-lg">u = ½ · ε₀ · E²</span>
+The product $Ad$ is the volume of the gap, the only place where there is a field. So each cubic metre of field holds
+
+<EquationBlock id="EQ.07">
+$$u = \tfrac{1}{2}\varepsilon_0 E^2$$
 </EquationBlock>
 
-To see that this is the same energy we just computed, slice the space between the plates into tiny boxes. Ask each box how much energy lives in it: that's `u` times the box's volume. Add up every box. The integral `∫ ½ε₀E² dV` over the gap, with `E = V/d` and volume `A·d`, comes out to exactly `½CV²`. Two formulas, one energy, two angles of view. (For the integral worked in detail, see <Term slug="field-energy-density">energy density</Term>.)
-
-<SceneCard caption="FIG.05c — the field region shaded by ½ε₀E²" className="w-full">
+<SceneCard caption="FIG.05c — The energy of the field in the gap. The shading follows the energy density ½ε₀E². Density times volume always equals ½CV², with the battery connected or not." className="w-full">
   <EnergyDensityScene />
 </SceneCard>
 
-This is not a bookkeeping trick. The field is *physical*. It carries energy in locatable amounts you can integrate over a region of space. In the figure, the readout `u·A·d` — density times volume — always matches `½CV²`. Raise the voltage and the shading brightens as `V²`. Now disconnect the battery and pull the plates apart: the charge has nowhere to go, so the field between the plates stays exactly as strong, but there is more of it — and the stored energy grows with the volume. That extra energy is the work you did pulling the plates apart against their attraction. It went into making more field.
+This is the <Term slug="field-energy-density">energy density</Term> of an electric field. We found it for flat plates, but it holds for any field in empty space. For charges at rest it might seem mere bookkeeping, since $\tfrac{1}{2}QV$ gives the same total. Light settles the matter: the energy of a flash crosses empty space long after the charges that sent it have come to rest, and only the fields can be carrying it.
 
-This quiet observation will return, much later and much louder. Light is an electromagnetic field that has detached itself from any source and propagates through empty space, carrying its `½ε₀E²` along. The Sun warms your face because energy that left it eight minutes ago, carried by the field, arrives at your skin and is absorbed. Radio waves carry information the same way. All of it begins here: the field stores energy, and a parallel-plate capacitor is the cleanest place to see it.
+In a dielectric the density is $\tfrac{1}{2}\kappa\varepsilon_0 E^2$, because work also went into stretching its molecules. And since no material stands more than its breakdown field $E_{\max}$, there is a most that a cubic metre can hold:
+
+<EquationBlock id="EQ.08">
+$$u_{\max} = \tfrac{1}{2}\kappa\,\varepsilon_0 E_{\max}^2$$
+</EquationBlock>
+
+For air at the round value of 3 MV/m that is 40 joules in a cubic metre, enough to lift one kilogram about four metres. Paper, with $\kappa = 3.7$ and 16 MV/m, holds a hundred times more. The area and the gap no longer matter, only the volume and the material. A capacitor is still a poor store beside a battery, but it can empty itself in a moment. A defibrillator charged to 400 J through 10 000 V needs only 8 µF, and it delivers the energy in a short burst.
 
 </Section>
 
-<Section index={7} title="Where capacitors show up">
+<Section index={7} title="Pulling the plates apart">
 
-Open any electronic device and you will find capacitors by the dozen. A camera's flash dumps a capacitor through a xenon tube in two milliseconds, after several seconds of trickle-charging from the battery. A defibrillator does the same trick at lethal voltages, sending a few hundred joules through a heart in fibrillation to jolt it back into rhythm. Every dynamic-RAM cell in your computer is a tiny capacitor — one bit of memory, charged or discharged, which leaks and so has to be refreshed every few hundredths of a second.
+The plates carry opposite charges and attract each other. How strongly? The tempting answer, $QE$, is twice too large. The field $E$ in the gap belongs to both plates, and a plate does not push itself. Each one feels only the other's half, $E/2$. Energy gives the same result. Disconnect the capacitor and pull the plates apart by a small distance $\Delta d$. The charge is fixed, so the field stays as it was, and a new slice of it appears, of volume $A\,\Delta d$. Its energy can only have come from your work $F\,\Delta d$, and so
 
-Less visibly: a capacitor across a noisy power rail smooths it; in series with a microphone it blocks DC and passes the audio; on the input of an op-amp it turns the amplifier into an integrator.
+<EquationBlock id="EQ.09">
+$$F = \tfrac{1}{2}QE = \tfrac{1}{2}\varepsilon_0 E^2 A$$
+</EquationBlock>
 
-They are everywhere because they do something nothing else can: store energy *in a field*, with no moving parts and no chemistry. Charge in microseconds, hold for hours, discharge in nanoseconds — the same geometry the eighteenth century stumbled into by accident.
+The pull on each square metre equals the energy in each cubic metre. Plates of 100 cm² at 100 V, one millimetre apart, attract with 0.44 mN, about the weight of a drop of water.
 
-[The next topic](/electromagnetism/conductors-and-shielding) picks up conductors with no insulator at all — metal in equilibrium, where the field inside is forced to be zero, with consequences like the Faraday cage, the lightning-safe car, and every shielded cable in the building.
+<SceneCard caption="FIG.05d — Moving the plates of a charged capacitor. Six graphs against the gap, each as a multiple of its starting value. The bars add the work of the hand and of the battery to the starting energy." className="w-full">
+  <PlateSeparationScene />
+</SceneCard>
+
+With the battery removed the story is simple. Double the gap: the charge, the field and the pull stay the same, the voltage doubles, and the stored energy grows by exactly the work you did, from 443 to 885 nJ.
+
+Now repeat it with the battery connected. You still have to pull, so you still do work, 221 nJ this time. Yet the stored energy *falls*, from 443 to 221 nJ. The voltage is fixed and the capacitance has halved, so half the charge has been pushed back into the battery, and that took $V\,\Delta Q$ = 443 nJ. It is your 221 nJ and another 221 nJ out of the field. Whatever the gap, a connected battery takes back twice what the hand puts in.
+
+<Callout variant="intuition">
+Before answering any question about a capacitor that is changed, ask what is held fixed. A connected battery fixes the voltage. An isolated capacitor keeps its charge. The stored energy can go up in one case and down in the other, for the same movement of the same plates.
+</Callout>
+
+</Section>
+
+<Section index={8} title="What's next — inside the metal">
+
+Throughout this page the metal plates did one job without being asked: the charge spread over their faces, and each plate had one potential all over. We never explained why. The reason is that charge in a metal is free to move, and it stops moving only when nothing pushes it any more. From that one fact follow a field of zero inside every conductor, the safety of a closed car in a thunderstorm, and the danger of a sharp point. Next: [conductors and shielding](/electromagnetism/conductors-and-shielding).
 
 </Section>
 

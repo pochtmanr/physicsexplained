@@ -1,5 +1,5 @@
 {
-  "statement": "A solid plastic ball of radius 0.10 m carries +0.80 µC spread evenly through its volume. Find the charge inside a Gaussian sphere of radius 0.050 m centred on the ball, the field at that radius, and the field 0.30 m from the centre. Use ε₀ = 8.85 × 10⁻¹² F/m.",
+  "statement": "A solid ball of light plastic foam, radius 0.10 m, carries +0.80 µC spread evenly through its volume. Foam is mostly air, so ignore its own polarisation. Find the charge inside a Gaussian sphere of radius 0.050 m centred on the ball, the field at that radius, and the field 0.30 m from the centre. Use ε₀ = 8.85 × 10⁻¹² F/m.",
   "steps": {
     "approach": {
       "prompt": "How does Gauss's law give the field inside the ball?",
@@ -7,7 +7,7 @@
         {
           "id": "a",
           "text": "Inside the ball the field is zero, as it is inside any charged object.",
-          "why": "That is true inside a conductor in equilibrium, or a hollow shell. Here the charge fills the plastic, and some of it is always inside your Gaussian sphere."
+          "why": "That is true inside a conductor in equilibrium, or a hollow shell. Here the charge fills the ball, and some of it is always inside your Gaussian sphere."
         },
         {
           "id": "b",

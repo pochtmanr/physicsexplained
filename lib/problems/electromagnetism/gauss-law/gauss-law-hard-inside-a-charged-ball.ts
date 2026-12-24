@@ -1,7 +1,7 @@
 /**
  * HARD — Inside and outside a uniformly charged ball.
  *
- * A plastic ball of radius 0.10 m carries 0.80 µC spread evenly through its
+ * A ball of plastic foam of radius 0.10 m carries 0.80 µC spread evenly through its
  * volume. Find the charge inside a Gaussian sphere of radius 0.050 m, the
  * field there, and the field 0.30 m from the centre.
  *

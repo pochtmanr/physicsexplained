@@ -1,0 +1,15 @@
+{
+  "name": "Potential of a Charged Metal Sphere",
+  "whatItSolves": "Gives the potential of a metal sphere that carries charge Q, with zero taken far away, and ties it to the field at its surface: the potential is that field times the radius.",
+  "whenToUse": "The dome of a high-voltage generator, a charged metal ball, or how much charge a sphere takes at a given potential. The whole sphere, inside and surface, is at this one potential.",
+  "whenNotTo": "A sphere close to other charges or conductors, which shift its potential. Bodies of another shape. At a point outside the sphere use the distance from its centre in place of R.",
+  "commonMistakes": "Taking the potential inside to be zero because the field there is zero. Using R squared, which belongs to the field. Using the diameter in place of the radius.",
+  "validity": "Exact for a sphere with evenly spread charge, alone in vacuum, with zero potential far away. Air changes it by less than a tenth of a percent.",
+  "symbols": {
+    "V": "Potential of the sphere, compared with a place far away.",
+    "Q": "Total charge on the sphere, with its sign.",
+    "R": "Radius of the sphere.",
+    "E": "Field just outside the surface, positive when it points outward.",
+    "epsilon0": "Vacuum permittivity."
+  }
+}

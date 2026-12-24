@@ -1,7 +1,13 @@
 {
   "name": "Field at a Conductor's Surface",
-  "whatItSolves": "Gives the field just outside a conductor in equilibrium, where the surface carries charge σ per square metre. The field points straight out of the surface (into it for negative σ), and is zero inside the metal.",
-  "whenToUse": "Charged metal plates and spheres, induced charge on metal in an outside field, and the breakdown limit of a charged dome.",
-  "whenNotTo": "An isolated sheet of charge with field on both sides, which gives σ/(2ε₀). Points farther from the surface, where the field depends on the conductor's whole shape.",
-  "commonMistakes": "Using σ/(2ε₀), the result for a free-standing sheet. Using the total charge instead of the charge per area. Forgetting that the field is perpendicular to the surface."
+  "whatItSolves": "Gives the field just outside a conductor whose charges are at rest, where the surface carries charge σ per square metre. The field stands at right angles to the surface, out of it for positive σ and into it for negative σ, and it is zero inside the metal.",
+  "whenToUse": "Charged metal plates and balls, charge induced on metal by an outside field, and the breakdown limit of a charged dome. Read backwards, σ = ε₀E gives the charge a known field has gathered on the metal.",
+  "whenNotTo": "A sheet of charge standing alone, which has a field on both sides and gives σ/(2ε₀). Points farther from the surface, where the field depends on the whole shape and on every other charge.",
+  "commonMistakes": "Using σ/(2ε₀), the result for a free sheet. Dividing the field by ε₀ to get σ instead of multiplying. Using the total charge in place of the charge per area at that spot.",
+  "validity": "Holds at a point just outside any conductor in vacuum, and very nearly in air, once its charges have come to rest. The distance from the surface must be small compared with the curve of the surface.",
+  "symbols": {
+    "E": "Field just outside the surface, positive when it points out of the metal.",
+    "sigma": "Charge per area at that place on the surface, with its sign.",
+    "epsilon0": "Vacuum permittivity."
+  }
 }

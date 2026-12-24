@@ -2,6 +2,16 @@
   "name": "Superposition of Electric Forces",
   "whatItSolves": "Gives the total force on a charge from many others: work out each force with Coulomb's law as if the rest were absent, then add them as vectors.",
   "whenToUse": "Any arrangement of point charges: a charge on a line between two others, the corners of a triangle or square, a test charge near a dipole. It also underlies every field and potential calculation.",
-  "whenNotTo": "Adding the sizes of forces that point in different directions. Superposition is vector addition; use components or symmetry.",
-  "commonMistakes": "Subtracting a force because its source is negative, instead of working out its direction. Adding the charges into one total charge at some point. Forgetting that sideways components can cancel by symmetry while the others add."
+  "whenNotTo": "Not with charges held at their old places if some of them are free to move: a metal body nearby rearranges its charge, and the sum must use the new positions. Adding only the sizes of the forces is correct only when they all point the same way.",
+  "commonMistakes": "Subtracting a force because its source is negative, instead of working out its direction. Adding the charges into one total charge at some point. Forgetting that sideways components can cancel by symmetry while the others add.",
+  "validity": "Charges at rest in a vacuum, all distances larger than zero. That forces add is an experimental fact, and no exception is known in classical electrostatics.",
+  "symbols": {
+    "F_vector": "Total force on the charge q, a vector.",
+    "F_i": "Force on q from source i alone.",
+    "k": "Coulomb's constant, 8.99 × 10⁹ N·m²/C² in a vacuum.",
+    "q": "The charge the force acts on, with its sign.",
+    "q_i": "Charge of source i, with its sign.",
+    "r_i": "Distance from source i to q.",
+    "r_hat_i": "Vector of length one pointing from source i to q."
+  }
 }

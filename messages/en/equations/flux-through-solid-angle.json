@@ -1,0 +1,14 @@
+{
+  "name": "Flux in a Cone from a Point Charge",
+  "whatItSolves": "Gives the flux that a point charge sends through any patch of surface filling a narrow cone with its tip at the charge. The distance and the tilt of the patch cancel; only the width of the cone, its solid angle, is left.",
+  "whenToUse": "Deriving Gauss's law, or finding the flux of a point charge through part of a surface, such as one face of a cube or a disc.",
+  "whenNotTo": "Any force that does not fall exactly as 1/r²: then the distance does not cancel. For several charges, apply it to each and add.",
+  "commonMistakes": "Using the area of the patch instead of the solid angle it covers. Forgetting the minus sign where the cone enters a closed surface instead of leaving it.",
+  "validity": "A point charge at rest and an exact inverse-square law. All directions together make a solid angle of 4π, about 12.57 steradians.",
+  "symbols": {
+    "dPhi_E": "The flux through the patch, positive where the cone leaves the surface.",
+    "q": "The point charge at the tip of the cone, with its sign.",
+    "dOmega": "The solid angle of the cone: the area it cuts out of a sphere of radius 1 around the charge, in steradians.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m."
+  }
+}

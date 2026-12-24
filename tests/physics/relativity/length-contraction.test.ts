@@ -79,9 +79,8 @@ describe("muon survival agrees across frames", () => {
 
     // Both frames must compute the same physical fraction.
     expect(muonFrame).toBeCloseTo(labFrame, 12);
-    // And it should be ≈ 0.35 (≈ 1.5 half-lives at the contracted distance).
-    expect(muonFrame).toBeGreaterThan(0.34);
-    expect(muonFrame).toBeLessThan(0.36);
+    // And it should be ≈ 0.22 (≈ 1.5 mean lives at the contracted distance).
+    expect(muonFrame).toBeCloseTo(0.218, 3);
   });
 
   it("muon-frame traversal time of contracted 1-km atmosphere ≈ 3.35 μs", () => {
@@ -90,7 +89,7 @@ describe("muon survival agrees across frames", () => {
     const t = muonFrameTraversalTime(L0, beta, C);
     expect(t).toBeGreaterThan(3.3e-6);
     expect(t).toBeLessThan(3.4e-6);
-    // ≈ 1.52 half-lives of 2.2 μs.
+    // ≈ 1.52 mean lives of 2.2 μs.
     expect(t / 2.2e-6).toBeCloseTo(1.522, 2);
   });
 });

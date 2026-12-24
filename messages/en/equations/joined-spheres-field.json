@@ -1,0 +1,14 @@
+{
+  "name": "Surface Fields of Two Joined Spheres",
+  "whatItSolves": "Compares the fields at the surfaces of two metal spheres joined by a wire. They share one potential, so the smaller sphere has the stronger field, by the inverse ratio of the radii.",
+  "whenToUse": "To see why sharp parts of a conductor have the strongest field, and to estimate how much a small tip on a large body raises it.",
+  "whenNotTo": "Spheres that are close together, or a tip that sits on the large sphere itself. Then each changes the charge on the other, and the ratio is only a rough guide.",
+  "commonMistakes": "Turning the ratio over. Thinking that the smaller sphere has more charge: it has less, but packed more densely. Thinking that the smaller sphere is at a higher potential.",
+  "validity": "An idealisation. The spheres must be much farther apart than either radius, and the wire long and so thin that its own charge can be ignored.",
+  "symbols": {
+    "E1": "Field at the surface of the first sphere.",
+    "E2": "Field at the surface of the second sphere.",
+    "R1": "Radius of the first sphere.",
+    "R2": "Radius of the second sphere."
+  }
+}

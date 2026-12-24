@@ -1,7 +1,15 @@
 {
   "name": "Potential of a Point Charge",
-  "whatItSolves": "Gives the electric potential at distance r from a point charge q, taking zero far away. It is a signed number, positive near a positive charge and negative near a negative one.",
-  "whenToUse": "Finding the voltage at a point near charges, the work to move a charge between two points, or the potential energy of a pair. With several charges, add their potentials as plain numbers.",
-  "whenNotTo": "Inside a charged conductor or ball, where the potential no longer follows 1/r. When the zero of potential is not at infinity, as in some circuit problems.",
-  "commonMistakes": "Squaring r, as in the field formula. Dropping the sign of a negative charge. Adding potentials as vectors. Assuming the field is zero wherever the potential is zero."
+  "whatItSolves": "Gives the electric potential at distance r from a point charge q, with zero taken far away. It is a signed number, positive near a positive charge and negative near a negative one.",
+  "whenToUse": "For the voltage at a point near small charges, the work to move a charge between two points, or the energy of a pair. It also holds outside any charged ball whose charge is spread evenly in all directions, with r measured from the centre.",
+  "whenNotTo": "Inside a charged ball or a hollow charged shell, where the potential does not follow 1/r. When the zero of potential is somewhere other than infinity, add the constant that this requires.",
+  "commonMistakes": "Squaring r, as in the field formula. Dropping the sign of a negative charge. Adding potentials as vectors. Assuming the field is zero wherever the potential is zero.",
+  "validity": "Exact for a point charge at rest in vacuum, with V = 0 at infinity. In air the difference is negligible.",
+  "symbols": {
+    "V": "The electric potential at the point, compared with a point very far away.",
+    "q": "The charge that makes the potential, with its sign.",
+    "r": "The distance from the charge to the point.",
+    "eps0": "The vacuum permittivity, a measured constant.",
+    "k": "Coulomb's constant, equal to 1/(4πε₀)."
+  }
 }

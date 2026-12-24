@@ -435,6 +435,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
 
   // EM §01 — coulombs-law
+  TorsionBalanceScene: lazyScene(() =>
+    import("@/components/physics/torsion-balance-scene").then((m) => ({ default: m.TorsionBalanceScene })),
+  ),
   TwoChargeForceScene: lazyScene(() =>
     import("@/components/physics/two-charge-force-scene").then((m) => ({ default: m.TwoChargeForceScene })),
   ),
@@ -455,6 +458,41 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   FieldLinesParallelPlatesScene: lazyScene(() =>
     import("@/components/physics/field-lines-parallel-plates-scene").then((m) => ({ default: m.FieldLinesParallelPlatesScene })),
   ),
+  ElectronDeflectionScene: lazyScene(() =>
+    import("@/components/physics/electron-deflection-scene").then((m) => ({ default: m.ElectronDeflectionScene })),
+  ),
+
+  // Dictionary — electric field, field line, dipole, charge density, flux
+  TestChargeFieldScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/test-charge-field-scene").then((m) => ({ default: m.TestChargeFieldScene })),
+  ),
+  FieldFalloffScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/field-falloff-scene").then((m) => ({ default: m.FieldFalloffScene })),
+  ),
+  FieldLinePairScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/field-line-pair-scene").then((m) => ({ default: m.FieldLinePairScene })),
+  ),
+  LineDensityScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/line-density-scene").then((m) => ({ default: m.LineDensityScene })),
+  ),
+  ReleasedChargeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/released-charge-scene").then((m) => ({ default: m.ReleasedChargeScene })),
+  ),
+  BondDipoleScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/bond-dipole-scene").then((m) => ({ default: m.BondDipoleScene })),
+  ),
+  DipoleInFieldScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/dipole-in-field-scene").then((m) => ({ default: m.DipoleInFieldScene })),
+  ),
+  ChargedRodScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/charged-rod-scene").then((m) => ({ default: m.ChargedRodScene })),
+  ),
+  ChargeGrainsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/charge-grains-scene").then((m) => ({ default: m.ChargeGrainsScene })),
+  ),
+  FluxThroughHoopScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/flux-through-hoop-scene").then((m) => ({ default: m.FluxThroughHoopScene })),
+  ),
 
   // EM §01 — gauss-law (money shot)
   GaussianSurfacesScene: lazyScene(() =>
@@ -463,6 +501,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   GaussSymmetryScene: lazyScene(() =>
     import("@/components/physics/gauss-symmetry-scene").then((m) => ({ default: m.GaussSymmetryScene })),
   ),
+  ChargedBallFieldScene: lazyScene(() =>
+    import("@/components/physics/charged-ball-field-scene").then((m) => ({ default: m.ChargedBallFieldScene })),
+  ),
   FluxThroughSurfaceScene: lazyScene(() =>
     import("@/components/physics/flux-through-surface-scene").then((m) => ({ default: m.FluxThroughSurfaceScene })),
   ),
@@ -470,6 +511,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   // EM §01 — electric-potential
   PotentialSurfaceScene: lazyScene(() =>
     import("@/components/physics/potential-surface-scene").then((m) => ({ default: m.PotentialSurfaceScene })),
+  ),
+  PotentialProfileScene: lazyScene(() =>
+    import("@/components/physics/potential-profile-scene").then((m) => ({ default: m.PotentialProfileScene })),
   ),
   EquipotentialLinesScene: lazyScene(() =>
     import("@/components/physics/equipotential-lines-scene").then((m) => ({ default: m.EquipotentialLinesScene })),
@@ -488,6 +532,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   EnergyDensityScene: lazyScene(() =>
     import("@/components/physics/energy-density-scene").then((m) => ({ default: m.EnergyDensityScene })),
   ),
+  PlateSeparationScene: lazyScene(() =>
+    import("@/components/physics/plate-separation-scene").then((m) => ({ default: m.PlateSeparationScene })),
+  ),
 
   // EM §01 — conductors-and-shielding
   FaradayCageScene: lazyScene(() =>
@@ -498,6 +545,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   LightningShelterScene: lazyScene(() =>
     import("@/components/physics/lightning-shelter-scene").then((m) => ({ default: m.LightningShelterScene })),
+  ),
+  SharpPointScene: lazyScene(() =>
+    import("@/components/physics/sharp-point-scene").then((m) => ({ default: m.SharpPointScene })),
   ),
 
   // EM §01 — method-of-images
@@ -510,6 +560,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   InducedChargeScene: lazyScene(() =>
     import("@/components/physics/induced-charge-scene").then((m) => ({ default: m.InducedChargeScene })),
   ),
+  ImageEnergyScene: lazyScene(() =>
+    import("@/components/physics/image-energy-scene").then((m) => ({ default: m.ImageEnergyScene })),
+  ),
 
   // EM §02 — polarization-and-bound-charges
   DipoleAlignmentScene: lazyScene(() =>
@@ -520,6 +573,35 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   PolarizationVsFieldScene: lazyScene(() =>
     import("@/components/physics/polarization-vs-field-scene").then((m) => ({ default: m.PolarizationVsFieldScene })),
+  ),
+
+  // EM §01 — dictionary: capacitance, capacitor, Leyden jar, farad, field energy, charging
+  CapacitorShapesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/capacitor-shapes-scene").then((m) => ({ default: m.CapacitorShapesScene })),
+  ),
+  CapacitorNetworkScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/capacitor-network-scene").then((m) => ({ default: m.CapacitorNetworkScene })),
+  ),
+  CapacitorSmoothingScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/capacitor-smoothing-scene").then((m) => ({ default: m.CapacitorSmoothingScene })),
+  ),
+  LeydenJarChargingScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/leyden-jar-charging-scene").then((m) => ({ default: m.LeydenJarChargingScene })),
+  ),
+  LeydenBatteryScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/leyden-battery-scene").then((m) => ({ default: m.LeydenBatteryScene })),
+  ),
+  FaradPlatesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/farad-plates-scene").then((m) => ({ default: m.FaradPlatesScene })),
+  ),
+  FaradTankScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/farad-tank-scene").then((m) => ({ default: m.FaradTankScene })),
+  ),
+  BallFieldEnergyScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/ball-field-energy-scene").then((m) => ({ default: m.BallFieldEnergyScene })),
+  ),
+  CapacitorTimerScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/capacitor-timer-scene").then((m) => ({ default: m.CapacitorTimerScene })),
   ),
 
   // EM §02 — dielectrics-and-the-d-field
@@ -1172,6 +1254,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
     import("@/components/physics/running-coupling-and-corrections-scene").then((m) => ({ default: m.RunningCouplingAndCorrectionsScene })),
   ),
   // RT §01 — galilean-relativity
+  ShipCabinDropScene: lazyScene(() =>
+    import("@/components/physics/galilean-relativity/ship-cabin-drop-scene").then((m) => ({ default: m.ShipCabinDropScene })),
+  ),
   GalileanBoatScene: lazyScene(() =>
     import("@/components/physics/galilean-relativity/galilean-boat-scene").then((m) => ({ default: m.GalileanBoatScene })),
   ),
@@ -1182,6 +1267,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
     import("@/components/physics/galilean-relativity/inertial-frames-scene").then((m) => ({ default: m.InertialFramesScene })),
   ),
   // RT §01 — maxwell-and-the-speed-of-light
+  FizeauWheelScene: lazyScene(() =>
+    import("@/components/physics/maxwell-and-the-speed-of-light/fizeau-wheel-scene").then((m) => ({ default: m.FizeauWheelScene })),
+  ),
   CFromMuEpsilonScene: lazyScene(() =>
     import("@/components/physics/maxwell-and-the-speed-of-light/c-from-mu-epsilon-scene").then((m) => ({ default: m.CFromMuEpsilonScene })),
   ),
@@ -1194,6 +1282,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   // RT §01 — michelson-morley
   InterferometerApparatusScene: lazyScene(() =>
     import("@/components/physics/michelson-morley/interferometer-apparatus-scene").then((m) => ({ default: m.InterferometerApparatusScene })),
+  ),
+  InterferometerArmsScene: lazyScene(() =>
+    import("@/components/physics/michelson-morley/interferometer-arms-scene").then((m) => ({ default: m.InterferometerArmsScene })),
   ),
   FringePredictionVsDataScene: lazyScene(() =>
     import("@/components/physics/michelson-morley/fringe-prediction-vs-data-scene").then((m) => ({ default: m.FringePredictionVsDataScene })),
@@ -1211,9 +1302,15 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   Einstein1905PaperScene: lazyScene(() =>
     import("@/components/physics/einsteins-two-postulates/einstein-1905-paper-scene").then((m) => ({ default: m.Einstein1905PaperScene })),
   ),
+  PostulatesToGammaScene: lazyScene(() =>
+    import("@/components/physics/einsteins-two-postulates/postulates-to-gamma-scene").then((m) => ({ default: m.PostulatesToGammaScene })),
+  ),
   // RT §01 — relative-simultaneity
   TrainAndPlatformScene: lazyScene(() =>
     import("@/components/physics/relative-simultaneity/train-and-platform-scene").then((m) => ({ default: m.TrainAndPlatformScene })),
+  ),
+  TwoFrameLightningScene: lazyScene(() =>
+    import("@/components/physics/relative-simultaneity/two-frame-lightning-scene").then((m) => ({ default: m.TwoFrameLightningScene })),
   ),
   SpacetimeDiagramScene: lazyScene(() =>
     import("@/components/physics/relative-simultaneity/spacetime-diagram-scene").then((m) => ({ default: m.SpacetimeDiagramScene })),
@@ -2310,6 +2407,28 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   OilDropScene: lazyScene(() =>
     import("@/components/physics/dictionary-motion/oil-drop-scene").then((m) => ({ default: m.OilDropScene })),
   ),
+  // Relativity § 04 · dictionary-foundations-1
+  CollisionTwoFramesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/collision-two-frames-scene").then((m) => ({ default: m.CollisionTwoFramesScene })),
+  ),
+  GalileanRulersScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/galilean-rulers-scene").then((m) => ({ default: m.GalileanRulersScene })),
+  ),
+  SharedNowScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/shared-now-scene").then((m) => ({ default: m.SharedNowScene })),
+  ),
+  ClockLagScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/clock-lag-scene").then((m) => ({ default: m.ClockLagScene })),
+  ),
+  LightTravelScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/light-travel-scene").then((m) => ({ default: m.LightTravelScene })),
+  ),
+  LightSpeedHistoryScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/light-speed-history-scene").then((m) => ({ default: m.LightSpeedHistoryScene })),
+  ),
+  AirOrWaterScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/air-or-water-scene").then((m) => ({ default: m.AirOrWaterScene })),
+  ),
   // Classical mechanics § 01 · dictionary: frames of reference
   FreeBallFramesScene: lazyScene(() =>
     import("@/components/physics/dictionary-motion/free-ball-frames-scene").then((m) => ({ default: m.FreeBallFramesScene })),
@@ -2366,6 +2485,146 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   WeightHeightScene: lazyScene(() =>
     import("@/components/physics/dictionary-motion/weight-height-scene").then((m) => ({ default: m.WeightHeightScene })),
+  ),
+  ResistivityLadderScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/resistivity-ladder-scene").then((m) => ({ default: m.ResistivityLadderScene })),
+  ),
+  HeatAndConductionScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/heat-and-conduction-scene").then((m) => ({ default: m.HeatAndConductionScene })),
+  ),
+  ChargeTransferScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/charge-transfer-scene").then((m) => ({ default: m.ChargeTransferScene })),
+  ),
+  ChargeUnitScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/charge-unit-scene").then((m) => ({ default: m.ChargeUnitScene })),
+  ),
+  ChargeScaleScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/charge-scale-scene").then((m) => ({ default: m.ChargeScaleScene })),
+  ),
+  BatteryChargeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/battery-charge-scene").then((m) => ({ default: m.BatteryChargeScene })),
+  ),
+  CavendishBalanceScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/cavendish-balance-scene").then((m) => ({ default: m.CavendishBalanceScene })),
+  ),
+  CrossingPulsesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/crossing-pulses-scene").then((m) => ({ default: m.CrossingPulsesScene })),
+  ),
+  InductionStepsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/induction-steps-scene").then((m) => ({ default: m.InductionStepsScene })),
+  ),
+  NeutralPullScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/neutral-pull-scene").then((m) => ({ default: m.NeutralPullScene })),
+  ),
+  SphereFluxScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/sphere-flux-scene").then((m) => ({ default: m.SphereFluxScene })),
+  ),
+  SlopeMapScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/slope-map-scene").then((m) => ({ default: m.SlopeMapScene })),
+  ),
+  PathWorkScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/path-work-scene").then((m) => ({ default: m.PathWorkScene })),
+  ),
+  BoxFlowScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/box-flow-scene").then((m) => ({ default: m.BoxFlowScene })),
+  ),
+  ChargedLayersScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/charged-layers-scene").then((m) => ({ default: m.ChargedLayersScene })),
+  ),
+  RelaxationGridScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/relaxation-grid-scene").then((m) => ({ default: m.RelaxationGridScene })),
+  ),
+  CircleMeanScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/circle-mean-scene").then((m) => ({ default: m.CircleMeanScene })),
+  ),
+  // Electromagnetism § 02 · dictionary-electrostatics-4
+  TestChargePotentialScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/test-charge-potential-scene").then((m) => ({ default: m.TestChargePotentialScene })),
+  ),
+  VoltEnergyScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/volt-energy-scene").then((m) => ({ default: m.VoltEnergyScene })),
+  ),
+  JosephsonStepsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/josephson-steps-scene").then((m) => ({ default: m.JosephsonStepsScene })),
+  ),
+  StepVoltageScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/step-voltage-scene").then((m) => ({ default: m.StepVoltageScene })),
+  ),
+  PermittivitySlopeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/permittivity-slope-scene").then((m) => ({ default: m.PermittivitySlopeScene })),
+  ),
+  ElectricLightSpeedScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/electric-light-speed-scene").then((m) => ({ default: m.ElectricLightSpeedScene })),
+  ),
+  WaterDielectricScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/water-dielectric-scene").then((m) => ({ default: m.WaterDielectricScene })),
+  ),
+  ImagePotentialScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/image-potential-scene").then((m) => ({ default: m.ImagePotentialScene })),
+  ),
+  // Relativity § 04 · dictionary: aether, interferometer, stellar aberration, length contraction
+  AetherModelsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/aether-models-scene").then((m) => ({ default: m.AetherModelsScene })),
+  ),
+  LightInWindScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/light-in-wind-scene").then((m) => ({ default: m.LightInWindScene })),
+  ),
+  AetherSearchesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/aether-searches-scene").then((m) => ({ default: m.AetherSearchesScene })),
+  ),
+  MovingMirrorScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/moving-mirror-scene").then((m) => ({ default: m.MovingMirrorScene })),
+  ),
+  EtalonPeaksScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/etalon-peaks-scene").then((m) => ({ default: m.EtalonPeaksScene })),
+  ),
+  TiltedTelescopeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/tilted-telescope-scene").then((m) => ({ default: m.TiltedTelescopeScene })),
+  ),
+  AberrationYearScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/aberration-year-scene").then((m) => ({ default: m.AberrationYearScene })),
+  ),
+  TrainAndPlatformLengthScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/train-and-platform-length-scene").then((m) => ({ default: m.TrainAndPlatformLengthScene })),
+  ),
+  PassingCubePhotoScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/passing-cube-photo-scene").then((m) => ({ default: m.PassingCubePhotoScene })),
+  ),
+  PaschenCurveScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/paschen-curve-scene").then((m) => ({ default: m.PaschenCurveScene })),
+  ),
+  AvalancheScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/avalanche-scene").then((m) => ({ default: m.AvalancheScene })),
+  ),
+  MovingLampScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/moving-lamp-scene").then((m) => ({ default: m.MovingLampScene })),
+  ),
+  DoubleStarLightScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/double-star-light-scene").then((m) => ({ default: m.DoubleStarLightScene })),
+  ),
+  LyingLightClockScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/lying-light-clock-scene").then((m) => ({ default: m.LyingLightClockScene })),
+  ),
+  GammaCurveScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/gamma-curve-scene").then((m) => ({ default: m.GammaCurveScene })),
+  ),
+  MuonMountainScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/muon-mountain-scene").then((m) => ({ default: m.MuonMountainScene })),
+  ),
+  EventOrderScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/event-order-scene").then((m) => ({ default: m.EventOrderScene })),
+  ),
+  BoostGridScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/boost-grid-scene").then((m) => ({ default: m.BoostGridScene })),
+  ),
+  GalileanLimitScene: lazyScene(() =>
+    import("@/components/physics/dictionary-foundations/galilean-limit-scene").then((m) => ({ default: m.GalileanLimitScene })),
+  ),
+  RollingSphereScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/rolling-sphere-scene").then((m) => ({ default: m.RollingSphereScene })),
+  ),
+  RodTipFieldScene: lazyScene(() =>
+    import("@/components/physics/dictionary-electrostatics/rod-tip-field-scene").then((m) => ({ default: m.RodTipFieldScene })),
   ),
 };
 

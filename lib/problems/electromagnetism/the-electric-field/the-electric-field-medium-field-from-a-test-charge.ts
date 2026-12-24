@@ -2,9 +2,9 @@
  * MEDIUM — Measuring a field with a test charge.
  *
  * A +2.0 nC test charge at point P feels a force of 0.60 mN, pointing
- * straight away from a small charged sphere 0.20 m away. Find the field at P,
+ * straight away from the centre of a charged ball 0.20 m away. Find the field at P,
  * the force a −5.0 nC charge would feel there instead, and the charge on the
- * sphere.
+ * ball.
  *
  * Steps:
  *   1. E = F₁ / q₁                 (field = force per unit charge)

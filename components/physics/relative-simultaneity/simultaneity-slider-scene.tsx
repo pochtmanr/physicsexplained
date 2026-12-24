@@ -1,208 +1,247 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
-  hexToRgba,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { tPrimeDifference } from "@/lib/physics/relativity/simultaneity";
+} from "@/components/physics/_shared";
 import { SPEED_OF_LIGHT } from "@/lib/physics/constants";
+import { orderCanFlip, tPrimeDifference } from "@/lib/physics/relativity/simultaneity";
+import { signed } from "./train-picture";
+
+const US = 1e-6;
+/** A and B are two light-microseconds apart: 599.6 m. */
+const LIGHT_GAP_US = 2;
+const SEPARATION = LIGHT_GAP_US * US * SPEED_OF_LIGHT;
+const BETA_MAX = 0.8;
+const DELAY_MAX_US = 3;
+/** Holds every value the two sliders can produce: −2.67 to 7.67 µs. */
+const AXIS: readonly [number, number] = [-3.2, 8.2];
+const TICKS = [-2, 0, 2, 4, 6, 8];
+
+const ROWS = ["still", "towardA", "towardB"] as const;
+type Row = (typeof ROWS)[number];
 
 /**
- * FIG.05c — Three observers, one slider.
- *
- * Two events A and B, simultaneous in the lab frame, separated by L = 600 m
- * along x. Three observers:
- *
- *   • cyan stationary observer (β = 0):    A and B simultaneous.
- *   • magenta toward-A observer (β = -|s|): sees A first.
- *   • amber toward-B observer (β = +|s|):   sees B first.
- *
- * The slider drives |s| from 0 → 0.95. Each observer's strip shows two
- * markers placed by the actual t' values from `tPrimeDifference`.
- *
- * The bottom-of-canvas conclusion text fades in as |β| crosses 0.05:
- *   "There is no privileged 'now' extending across space."
+ * FIG.05d — one pair of events, three observers. A happens at x = 0, B a
+ * distance of two light-microseconds away and `delay` later, for the observer
+ * at rest. Each row puts B on that observer's own time axis, with A at zero:
+ * Δt′ = γ(Δt − vΔx/c²). While Δt is shorter than light's travel time the
+ * observer who moves towards B fast enough has B first; beyond it nobody has.
  */
-
-const L = 600; // meters between events along x
-const T_MAX_FRAMING = (1.05 * L) / SPEED_OF_LIGHT; // domain for the strip mapping
-
 export function SimultaneitySliderScene() {
+  const t = useTranslations("scenes.simultaneitySlider");
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [beta, setBeta] = useState(0);
-
-  const { width: W, height: H } = useSceneSize(containerRef, {
-    ratio: 0.5,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.45,
+    maxHeight: 330,
+    minHeight: 250,
+    initialWidth: 600,
+    fullView: "fill",
   });
+  const [beta, setBeta] = useState(0.6);
+  const [delayUs, setDelayUs] = useState(0);
+
+  const u = (n: number) => n * tokens.scale;
+  const x0 = u(10);
+  const x1 = width - u(10);
+  const toPx = (us: number) => x0 + ((us - AXIS[0]) / (AXIS[1] - AXIS[0])) * (x1 - x0);
+  const axisY = height - u(38);
+  const rowHeight = (axisY - u(8)) / ROWS.length;
+  const lineY = (i: number) => u(8) + (i + 1) * rowHeight - u(12);
+
+  const betaOf: Record<Row, number> = { still: 0, towardA: -beta, towardB: beta };
+  const delayFor = (row: Row) =>
+    tPrimeDifference(delayUs * US, SEPARATION, 0, 0, betaOf[row]) / US;
+  const colors: Record<Row, string> = { still: tokens.cyan, towardA: tokens.magenta, towardB: tokens.mint };
+  const flips = orderCanFlip(delayUs * US, SEPARATION);
+
+  const hover = useSceneHover(canvasRef, (_px, py) => {
+    const i = Math.floor((py - u(8)) / rowHeight);
+    return py >= u(8) && i < ROWS.length ? ROWS[i] : null;
+  });
+  const key = hover.activeKey;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, W, H);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = tokens.bg;
-    ctx.fillRect(0, 0, W, H);
+    const bounds = { width, height };
 
-    // Common strip layout: time axis maps from -T_MAX to +T_MAX onto the strip.
-    const stripX0 = Math.max(110, W * 0.18);
-    const stripX1 = W - 50;
-    const stripW = stripX1 - stripX0;
-    const cxStrip = stripX0 + stripW / 2;
-    const tToFraction = (t: number) =>
-      Math.max(-1, Math.min(1, t / T_MAX_FRAMING));
-    const tToPx = (t: number) => cxStrip + tToFraction(t) * (stripW / 2);
-
-    const rowYs = [H * 0.31, H * 0.5, H * 0.69];
-
-    // Observer mappings. Events A at x = 0, B at x = +L, both at t = 0 (lab).
-    type ObserverRow = {
-      label: string;
-      betaUsed: number;
-      color: string;
-      y: number;
-      conclusion: string;
-    };
-    const observers: ObserverRow[] = [
-      {
-        label: "stationary",
-        betaUsed: 0,
-        color: tokens.cyan,
-        y: rowYs[0],
-        conclusion: "A and B simultaneous",
-      },
-      {
-        label: "toward A",
-        betaUsed: -Math.abs(beta),
-        color: tokens.magenta,
-        y: rowYs[1],
-        conclusion: "A first",
-      },
-      {
-        label: "toward B",
-        betaUsed: +Math.abs(beta),
-        color: tokens.amber,
-        y: rowYs[2],
-        conclusion: "B first",
-      },
-    ];
-
-    // Headers
-    ctx.fillStyle = tokens.textBright;
-    ctx.font = "13px ui-monospace, monospace";
-    ctx.fillText("Three observers, one pair of events", 12, 28);
-    ctx.fillStyle = tokens.textMute;
-    ctx.font = "11px ui-monospace, monospace";
-    ctx.fillText(
-      `A at x = 0,  B at x = ${L} m,  both at t = 0 (lab frame).  |β| = ${Math.abs(beta).toFixed(2)}`,
-      12,
-      46,
-    );
-
-    // Time axis label
-    ctx.fillStyle = tokens.textFaint;
-    ctx.fillText("← earlier   t' (each observer's frame)   later →", stripX0, 70);
-
-    // Center reference line
-    ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.5);
-    ctx.setLineDash([2, 4]);
+    ctx.strokeStyle = tokens.grid;
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(cxStrip, rowYs[0] - 20);
-    ctx.lineTo(cxStrip, rowYs[2] + 30);
+    for (const tick of TICKS) {
+      if (tick === 0) continue;
+      ctx.moveTo(toPx(tick), u(8));
+      ctx.lineTo(toPx(tick), axisY);
+    }
     ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.strokeStyle = tokens.axes;
+    ctx.beginPath();
+    ctx.moveTo(toPx(0), u(8));
+    ctx.lineTo(toPx(0), axisY);
+    ctx.moveTo(x0, axisY);
+    ctx.lineTo(x1, axisY);
+    ctx.stroke();
 
-    // Each observer row
-    for (const obs of observers) {
-      // Strip line
-      ctx.strokeStyle = obs.color;
-      ctx.lineWidth = 1.5;
+    ROWS.forEach((row, i) => {
+      const y = lineY(i);
+      const focused = key === row;
+      const dt = delayFor(row);
+      const color = colors[row];
+      ctx.globalAlpha = key !== null && ROWS.includes(key as Row) && !focused ? 0.45 : 1;
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = u(focused ? 2.5 : 1.5);
       ctx.beginPath();
-      ctx.moveTo(stripX0, obs.y);
-      ctx.lineTo(stripX1, obs.y);
+      ctx.moveTo(x0, y);
+      ctx.lineTo(x1, y);
       ctx.stroke();
 
-      // Label
-      ctx.fillStyle = obs.color;
-      ctx.font = "12px ui-monospace, monospace";
-      ctx.fillText(obs.label, 12, obs.y - 4);
-      ctx.fillStyle = tokens.textMute;
-      ctx.font = "10px ui-monospace, monospace";
-      ctx.fillText(`β = ${obs.betaUsed.toFixed(2)}`, 12, obs.y + 12);
-
-      // Compute t'_A and t'_B in this observer's frame using the lab event
-      // pair (A at (0,0), B at (0, L)). Reference event = A.
-      const dtA = tPrimeDifference(0, 0, 0, 0, obs.betaUsed); // = 0
-      const dtB = tPrimeDifference(0, L, 0, 0, obs.betaUsed); // = γ ( -β L / c )
-
-      // Draw markers for A and B on the strip
-      const drawMark = (
-        t: number,
-        label: string,
-        markerColor: string,
-      ) => {
-        const px = tToPx(t);
-        ctx.fillStyle = markerColor;
+      const a = toPx(0);
+      const b = toPx(dt);
+      if (key === "delay" || focused) {
+        ctx.strokeStyle = tokens.amber;
+        ctx.lineWidth = u(4);
         ctx.beginPath();
-        ctx.arc(px, obs.y, 5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = tokens.textBright;
-        ctx.font = "11px ui-monospace, monospace";
-        ctx.fillText(label, px - 3, obs.y - 10);
-      };
-      drawMark(dtA, "A", tokens.cyan);
-      drawMark(dtB, "B", tokens.amber);
+        ctx.moveTo(a, y);
+        ctx.lineTo(b, y);
+        ctx.stroke();
+      }
+      ctx.fillStyle = tokens.textBright;
+      ctx.beginPath();
+      ctx.arc(a, y, u(5), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = tokens.amber;
+      const s = u(6);
+      ctx.beginPath();
+      ctx.moveTo(b, y - s);
+      ctx.lineTo(b + s, y);
+      ctx.lineTo(b, y + s);
+      ctx.lineTo(b - s, y);
+      ctx.fill();
 
-      // Conclusion text (right-aligned at end of row)
-      const concText =
-        obs.betaUsed === 0
-          ? obs.conclusion
-          : Math.abs(beta) < 0.02
-            ? obs.conclusion + " (≈ simultaneous)"
-            : obs.conclusion;
-      ctx.fillStyle = obs.color;
-      ctx.font = "11px ui-monospace, monospace";
-      const tw = ctx.measureText(concText).width;
-      ctx.fillText(concText, stripX1 - tw, obs.y + 22);
+      const letter = (text: string, px: number, ink: string) =>
+        drawLabel(ctx, text, px, y - u(14), {
+          bounds,
+          color: ink,
+          align: "center",
+          font: tokens.fontHudSmall,
+          plate: tokens.bg,
+          scale: tokens.scale,
+        });
+      if (Math.abs(b - a) < u(18)) letter(dt < 0 ? "B A" : "A B", (a + b) / 2, tokens.textBright);
+      else {
+        letter("A", a, tokens.textBright);
+        letter("B", b, tokens.amber);
+      }
+
+      const nameY = u(8) + i * rowHeight + u(11);
+      drawLabel(ctx, t(row), x0, nameY, {
+        bounds,
+        color,
+        font: tokens.fontLabel,
+        direction: "inherit",
+        plate: tokens.bg,
+        scale: tokens.scale,
+      });
+      const verdict = Math.abs(dt) < 0.005 ? "together" : dt < 0 ? "bFirst" : "aFirst";
+      drawLabel(ctx, t(verdict), x1, nameY, {
+        bounds,
+        color: tokens.textBright,
+        align: "right",
+        font: tokens.fontLabel,
+        direction: "inherit",
+        plate: tokens.bg,
+        scale: tokens.scale,
+      });
+      ctx.globalAlpha = 1;
+    });
+
+    for (const tick of TICKS) {
+      drawLabel(ctx, tick < 0 ? `−${-tick}` : String(tick), toPx(tick), axisY + u(11), {
+        bounds,
+        color: tokens.textLabel,
+        align: "center",
+        font: tokens.fontHudSmall,
+      });
     }
-
-    // Bottom conclusion (fades in past |β| > 0.05)
-    const opacity = Math.min(1, Math.max(0, (Math.abs(beta) - 0.05) / 0.15));
-    ctx.fillStyle = hexToRgba(tokens.amber, opacity);
-    ctx.font = 'italic 13px ui-monospace, monospace';
-    const conclusion = "There is no privileged 'now' extending across space.";
-    const cwidth = ctx.measureText(conclusion).width;
-    ctx.fillText(conclusion, (W - cwidth) / 2, H - 24);
-  }, [beta, tokens, W, H]);
+    drawLabel(ctx, t("axis"), width / 2, axisY + u(27), {
+      bounds,
+      color: tokens.textLabel,
+      align: "center",
+      font: tokens.fontHudSmall,
+      direction: "inherit",
+    });
+  });
 
   return (
-    <div ref={containerRef} className="flex w-full flex-col gap-2">
-      <canvas
-        ref={canvasRef}
-        style={{ width: W, height: H, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-      />
-      <label className="flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span>|β| = {Math.abs(beta).toFixed(2)}</span>
-        <input
-          type="range"
-          min={0}
-          max={0.95}
-          step={0.01}
-          value={Math.abs(beta)}
-          onChange={(e) => setBeta(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-cyan)" }}
-        />
-      </label>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              ...ROWS.map((row) => ({
+                label: t(`${row}Delay`),
+                value: `${signed(delayFor(row))} µs`,
+                color: { still: "var(--color-cyan)", towardA: "var(--color-magenta)", towardB: "var(--color-mint)" }[row],
+                guideKey: row,
+              })),
+              {
+                label: t("link"),
+                value: delayUs === 0 ? "∞" : `${(LIGHT_GAP_US / delayUs).toFixed(2)} c`,
+                guideKey: "link",
+              },
+              { label: t("order"), value: t(flips ? "orderFlips" : "orderFixed"), guideKey: "order" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("speed")}
+            guideKey="speed"
+            value={beta}
+            min={0}
+            max={BETA_MAX}
+            step={0.05}
+            onChange={setBeta}
+            display={`${beta.toFixed(2)} c`}
+          />
+          <SceneSlider
+            label={t("delay")}
+            guideKey="delay"
+            value={delayUs}
+            min={0}
+            max={DELAY_MAX_US}
+            step={0.1}
+            onChange={setDelayUs}
+            display={`${delayUs.toFixed(1)} µs`}
+          />
+        </SceneControlGroup>
+      </div>
     </div>
   );
 }

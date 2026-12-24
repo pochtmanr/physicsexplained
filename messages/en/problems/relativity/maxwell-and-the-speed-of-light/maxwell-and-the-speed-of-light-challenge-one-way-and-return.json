@@ -1,0 +1,31 @@
+{
+  "statement": "Suppose, as James Clerk Maxwell did in 1878, that light moves at c = 299 792 km/s relative to an aether that streams past the Earth at 29.8 km/s, along Fizeau's path of 8633 m. By how much would the stream delay light that travels one way against it? By how much would it delay the journey out and back? What fraction of the total time is that?",
+  "steps": {
+    "approach": {
+      "prompt": "What does the stream do to the journey out and back?",
+      "choices": [
+        { "id": "a", "text": "Nothing: the time lost against the stream is regained with it.", "why": "The light spends longer on the slow leg than on the fast one, so the loss is a little larger than the gain." },
+        { "id": "b", "text": "It adds a small delay, of the order (u/c)² of the whole time." },
+        { "id": "c", "text": "It adds a delay of the order u/c of the whole time.", "why": "That is the size of the effect one way. On the way back it has the opposite sign, and the two parts of order u/c cancel." },
+        { "id": "d", "text": "It shortens the journey, because the light is carried along on one leg.", "why": "The gain on that leg is smaller than the loss on the other. A swimmer who goes out and back in a current always loses time for the same reason." }
+      ]
+    },
+    "one_way": {
+      "prompt": "Find the extra time one way against the stream, in ns.",
+      "hint": "The light moves at c − u, so the extra time is L/(c − u) − L/c = Lu/(c(c − u)).",
+      "commonMistakes": ["rounded the two times before subtracting, which leaves nothing"]
+    },
+    "round": {
+      "prompt": "Find the extra time for the journey out and back, in ps.",
+      "hint": "Add L/(c − u) and L/(c + u), then subtract 2L/c. What is left is (2L/c) · u²/(c² − u²).",
+      "commonMistakes": ["doubled the one-way delay", "used c + u on both legs"]
+    },
+    "ratio": {
+      "prompt": "Find this delay as a fraction of the whole time 2L/c, in units of 10⁻⁸.",
+      "hint": "It is u²/(c² − u²).",
+      "commonMistakes": ["gave u/c, which is about 10⁻⁴"]
+    }
+  },
+  "finalAnswerProse": "One way the stream would cost 2.86 ns, but out and back only 0.569 ps, about 0.99 × 10⁻⁸ of the whole time.",
+  "walkthrough": "One way against the stream the light moves at c − u. The extra time is Lu/(c(c − u)) = 2.86 ns, about one part in ten thousand of the 28.8 µs that the light needs.\n\nOut and back the time is L/(c − u) + L/(c + u) = 2Lc/(c² − u²). Compared with 2L/c = 57.6 µs the excess is (2L/c) · u²/(c² − u²) = 0.569 ps, five thousand times less than the one-way delay.\n\nAs a fraction this is u²/(c² − u²) = 0.988 × 10⁻⁸. James Clerk Maxwell gave the same estimate in 1878: about one hundred millionth part of the whole time, and quite insensible. No clock could show it. In 1887 Albert Michelson and Edward Morley looked for it by letting two beams of light time each other."
+}

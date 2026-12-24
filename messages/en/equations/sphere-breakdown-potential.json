@@ -1,0 +1,13 @@
+{
+  "name": "Highest Potential of a Sphere in Air",
+  "whatItSolves": "Gives the highest potential a metal sphere can reach before the field at its surface breaks down the gas around it. In dry air the limit is about 3 MV/m, so each centimetre of radius allows about 30 kV.",
+  "whenToUse": "Sizing the dome of a Van de Graaff generator or the round ends of high-voltage parts, or estimating the voltage of a charged ball that has just begun to spark.",
+  "whenNotTo": "Bodies with edges or points, which break down at a far lower potential. Spheres close to a grounded object, where the field on the facing side is higher.",
+  "commonMistakes": "Dividing the field by the radius. Taking 3 MV/m as an exact constant: it changes with pressure, humidity and the size of the gap.",
+  "validity": "For a smooth sphere alone in space. The value of about 3 MV/m is for dry air at sea level over gaps of about a centimetre. Spheres of a few millimetres need a higher field.",
+  "symbols": {
+    "Vmax": "Highest potential of the sphere, with zero far away.",
+    "Emax": "Field at which the surrounding gas breaks down.",
+    "R": "Radius of the sphere."
+  }
+}

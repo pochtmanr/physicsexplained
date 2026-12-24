@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { locales } from "@/i18n/config";
 import { getContentEntry } from "@/lib/content/fetch";
 import { ContentBlocks } from "@/components/content/content-blocks";
+import { PlaygroundLink } from "@/components/content/playground-link";
 import { TopicHeader } from "@/components/layout/topic-header";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import type { AsideLink } from "@/components/layout/aside-links";
@@ -50,6 +51,7 @@ export default async function Page({
       ) : null}
       <ProblemsSection topicSlug="conductors-and-shielding" branchSlug="electromagnetism" locale={locale} />
       <ContentBlocks blocks={entry.blocks} />
+      <PlaygroundLink slug="electric-field-lab" locale={locale} />
     </TopicPageLayout>
   );
 }

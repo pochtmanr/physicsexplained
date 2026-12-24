@@ -1,0 +1,15 @@
+{
+  "name": "Fringe Shift Expected on Turning the Interferometer",
+  "whatItSolves": "Number of fringes by which the pattern should move when an interferometer with equal arms is turned through 90°, if light moved at c only relative to an aether and the arms kept their length.",
+  "whenToUse": "To see what an aether-wind experiment should have found, or to turn a measured limit on the shift into a limit on the speed of the wind. For 11 m arms, 550 nm and 29.8 km/s it gives 0.4 fringe.",
+  "whenNotTo": "As a prediction of what happens: relativity predicts no shift at any speed. Not for an instrument that is not turned, nor for a wind that is not along the plane of the arms.",
+  "commonMistakes": "Using the length there and back for L, which doubles the result. Forgetting that turning swaps the arms, so that the change is twice the delay in one position. Reading a shift twenty times smaller as a wind twenty times slower: the shift goes with the square of the speed.",
+  "validity": "Second order in v/c; the next terms are smaller by about v²/c², 10⁻⁸ for the Earth. It is the aether theory's prediction, and experiment has ruled it out.",
+  "symbols": {
+    "N": "Change of the fringe pattern on turning through 90°, in fringes.",
+    "L": "Length of one arm, one way, after folding.",
+    "lambda": "Wavelength of the light.",
+    "v": "Speed of the instrument through the aether, in the old theory.",
+    "c": "Speed of light, 299 792 458 m/s."
+  }
+}

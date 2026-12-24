@@ -1,0 +1,60 @@
+{
+  "statement": "A ball of 0.20 kg moves at 3.0 m/s along a quay and hits a ball of 0.10 kg at rest, head-on and without loss of kinetic energy. Christiaan Huygens solved such collisions by watching them from a boat that glides past at a well chosen steady speed. Find the speed of that boat and the velocities of both balls after the collision, measured on the quay.",
+  "steps": {
+    "approach": {
+      "prompt": "Which boat makes the collision simple?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "One that keeps pace with the heavy ball, so that this ball is at rest.",
+          "why": "From there the light ball runs into a ball at rest, which is the same kind of problem again."
+        },
+        {
+          "id": "b",
+          "text": "One that moves at half the speed of the heavy ball, 1.5 m/s.",
+          "why": "That is right only for equal masses. Here the total momentum seen from such a boat is not zero."
+        },
+        {
+          "id": "c",
+          "text": "None: a collision has to be worked out in the frame where it happens.",
+          "why": "A collision happens in every frame. The laws of mechanics hold in all inertial ones, so any of them may be used."
+        },
+        {
+          "id": "d",
+          "text": "One from which the total momentum is zero: seen from there, each ball simply turns back with the speed it came with."
+        }
+      ]
+    },
+    "V": {
+      "prompt": "Find the speed of the boat over the quay, in m/s.",
+      "hint": "The total momentum in the boat's frame is P − MV. Set it to zero, with P = m₁u₁ and M = m₁ + m₂.",
+      "commonMistakes": [
+        "divided by the mass of one ball instead of the total mass",
+        "took the average of the two speeds"
+      ]
+    },
+    "u1_boat": {
+      "prompt": "Find the velocity of the heavy ball before the collision as seen from the boat, in m/s.",
+      "hint": "Go into the moving frame with u′ = u − V.",
+      "commonMistakes": [
+        "added V instead of subtracting it"
+      ]
+    },
+    "w1": {
+      "prompt": "Find the velocity of the heavy ball after the collision, measured on the quay, in m/s.",
+      "hint": "In the boat's frame the velocity changes its sign. Then add V to come back to the quay.",
+      "commonMistakes": [
+        "forgot to go back to the frame of the quay and gave −1 m/s"
+      ]
+    },
+    "w2": {
+      "prompt": "Find the velocity of the light ball after the collision, measured on the quay, in m/s.",
+      "hint": "Before the collision the light ball moves at −V in the boat's frame. Turn it round and add V.",
+      "commonMistakes": [
+        "gave V instead of 2V, the velocity in the boat's frame"
+      ]
+    }
+  },
+  "finalAnswerProse": "The boat moves at 2.0 m/s. After the collision the heavy ball goes on at 1.0 m/s and the light one leaves at 4.0 m/s.",
+  "walkthrough": "On the quay the total momentum is 0.20 × 3.0 = 0.60 kg·m/s and the total mass 0.30 kg. A boat at V = 0.60/0.30 = 2.0 m/s sees a total momentum of zero.\n\nFrom the boat the heavy ball comes at 3.0 − 2.0 = 1.0 m/s and the light one at 0 − 2.0 = −2.0 m/s. If both turn back at the same speeds, the momentum is still zero and the kinetic energy is unchanged. So after the collision they move at −1.0 and +2.0 m/s.\n\nBack on the quay: −1.0 + 2.0 = 1.0 m/s and 2.0 + 2.0 = 4.0 m/s.\n\nCheck on the quay: the momentum is 0.20 × 1.0 + 0.10 × 4.0 = 0.60 kg·m/s, and the kinetic energy 0.10 + 0.80 = 0.90 J, the same as before. Nobody needs to be in the boat. It is enough that the laws would hold there."
+}

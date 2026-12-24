@@ -1,12 +1,12 @@
 /**
  * Relativity of simultaneity (RT §01.5).
  *
- * Closed-form helpers for the time-component of a Lorentz boost. The whole
- * apparatus of "Newtonian time dies" lives in the cross-term β·Δx/c: when two
- * events are spatially separated, a boost mixes time and space and the events
- * stop being simultaneous in the new frame.
+ * Closed-form helpers for the time part of a Lorentz boost. The term β·Δx/c
+ * mixes position into time, so two events at different places that share a
+ * time in one frame do not share it in another.
  *
- * Conventions match `lib/physics/relativity/types.ts` (mostly-minus, +x boost).
+ * Conventions match `lib/physics/relativity/types.ts`: the primed frame moves
+ * at +β along x and the origins meet at t = t′ = 0.
  */
 
 import { SPEED_OF_LIGHT } from "@/lib/physics/constants";
@@ -23,7 +23,8 @@ import { gamma } from "./types";
  *
  * Sign convention: for events simultaneous in lab (t1 = t2) and x1 < x2,
  * the boosted observer sees t1' − t2' = +γ β (x2 − x1)/c > 0 when β > 0,
- * i.e. the trailing-x event is later in the boosted frame.
+ * i.e. the event at smaller x (the rear one, for an observer moving along +x)
+ * is later in the boosted frame, and the front event is earlier.
  */
 export function tPrimeDifference(
   t1: number,
@@ -39,7 +40,7 @@ export function tPrimeDifference(
 
 /**
  * Convenience: full t' for one event under the same boost. Same algebra,
- * useful in the SpacetimeDiagramCanvas wrapper to label simultaneity slices.
+ * used to label simultaneity slices.
  */
 export function tPrime(t: number, x: number, beta: number): number {
   const c = SPEED_OF_LIGHT;
@@ -76,4 +77,32 @@ export function ordering(
   const dt = tPrimeDifference(t1, x1, t2, x2, beta);
   if (Math.abs(dt) <= tol) return 0;
   return dt > 0 ? 1 : -1;
+}
+
+/**
+ * How far apart the readings of two clocks that are synchronised in their own
+ * rest frame, a rest distance `restSeparation` apart, are when they are
+ * compared at one time in a frame that sees them move at β along the line that
+ * joins them: βL₀/c. The rear clock is ahead by this amount. No factor γ.
+ */
+export function restClockOffset(beta: number, restSeparation: number): number {
+  return (beta * restSeparation) / SPEED_OF_LIGHT;
+}
+
+/**
+ * The β of the frame in which two events (Δt, Δx) are simultaneous: cΔt/Δx.
+ * Null when no frame slower than light makes them simultaneous, that is when
+ * a light signal could travel from one to the other. The same event twice
+ * is simultaneous in every frame; 0 is returned.
+ */
+export function betaOfSimultaneity(dt: number, dx: number): number | null {
+  if (dt === 0) return 0;
+  if (dx === 0) return null;
+  const beta = (SPEED_OF_LIGHT * dt) / dx;
+  return Math.abs(beta) < 1 ? beta : null;
+}
+
+/** True when some frame puts the two events in the opposite order: c|Δt| < |Δx|. */
+export function orderCanFlip(dt: number, dx: number): boolean {
+  return SPEED_OF_LIGHT * Math.abs(dt) < Math.abs(dx);
 }

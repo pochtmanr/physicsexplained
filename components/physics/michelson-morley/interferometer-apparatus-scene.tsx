@@ -1,240 +1,270 @@
 "use client";
 
-import { useRef } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  applyDpr,
-  hexToRgba,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_TALL,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneStage,
+  drawArrow,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
+import { LinkedGroup } from "@/components/physics/michelson-morley/linked-group";
+import {
+  EARTH_ORBITAL_SPEED,
+  INSTRUMENTS,
+  predictedFringeShift,
+  predictedFringeShiftAtAngle,
+} from "@/lib/physics/relativity/michelson-morley";
+
+/** One turn of the stone took six minutes; here it takes this many seconds. */
+const TURN = 12;
+/** Fringes shown across one strip. */
+const FRINGES_SHOWN = 5;
+/** Distance of the mirrors from the centre and sideways step between crossings, as parts of the half-diagonal. */
+const MIRROR_AT = 0.78;
+const CROSSING_STEP = 0.035;
+
+type Point = readonly [number, number];
+
+/** Folded path along +x of the arm, from the splitter to its last mirror. The number of crossings is schematic. */
+function foldedArm(folded: boolean): Point[] {
+  const crossings = folded ? 5 : 0;
+  const points: Point[] = [[0, 0]];
+  for (let i = 0; i <= crossings; i++) {
+    points.push([i % 2 === 0 ? MIRROR_AT : -MIRROR_AT, i * CROSSING_STEP]);
+  }
+  return points;
+}
 
 /**
- * FIG.03a — Michelson-Morley interferometer schematic.
- *
- *   monochromatic source ──► beam splitter ──► two perpendicular arms
- *                                              with end mirrors ──►
- *   recombiner / fringe-pattern viewer.
- *
- * The whole apparatus rotates slowly about its centre. In the 1887
- * protocol Michelson and Morley spun the optical bench on a granite
- * slab floating in a mercury bath — a single full rotation took about
- * six minutes. The animation here speeds that up. As θ changes, the
- * cosine-of-2θ aether prediction would carry the fringe pattern
- * through ±0.4 fringes; the lab observation never moved more than
- * ±0.01.
+ * FIG.03a — the instrument from above, turning in the wind it was built to find, with the
+ * fringes a wind of 29.8 km/s should give and the fringes that were seen.
  */
 export function InterferometerApparatusScene() {
+  const t = useTranslations("scenes.interferometerApparatus");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.66,
-    maxHeight: SCENE_HEIGHT_TALL,
+    ratio: 0.56,
+    maxHeight: 420,
+    minHeight: 400,
+    fullView: "fill",
   });
+  const [index, setIndex] = useState(1);
+  const instrument = INSTRUMENTS[index];
+  const u = (n: number) => n * tokens.scale;
 
-  useAnimationFrame({
+  // Side by side on a wide canvas, stacked on a narrow one.
+  const wide = width >= u(520);
+  const plan = { w: wide ? width * 0.58 : width, h: wide ? height : height - u(142) };
+  const cx = plan.w / 2;
+  const cy = plan.h / 2 + u(8);
+  // The lamp and the telescope stand at 1.1 half-diagonals and need room for a letter beyond.
+  const half = (Math.min(plan.w / 2, plan.h / 2 - u(8)) - u(26)) / 1.1;
+  const strip = wide
+    ? { x: plan.w + u(10), w: width - plan.w - u(30), h: Math.min(u(90), height * 0.22) }
+    : { x: u(20), w: width - u(40), h: u(36) };
+  const stripTop = wide
+    ? ([height / 2 - strip.h - u(14), height / 2 + u(30)] as const)
+    : ([plan.h + u(22), plan.h + u(94)] as const);
+
+  const change = predictedFringeShift(instrument.L, instrument.lambda, EARTH_ORBITAL_SPEED);
+
+  const hover = useSceneHover(canvasRef, (x, y) => {
+    for (const i of [0, 1] as const) {
+      if (x >= strip.x && x <= strip.x + strip.w && y >= stripTop[i] - u(20) && y <= stripTop[i] + strip.h) {
+        return i === 0 ? "expected" : "seen";
+      }
+    }
+    if (Math.hypot(x - cx, y - cy) <= half) return "angle";
+    if (x <= plan.w && y <= plan.h) return "wind";
+    return null;
+  });
+  const { activeKey } = hover;
+
+  const playback = useScenePlayback({
     elementRef: containerRef,
-    onFrame: (t) => {
+    duration: TURN,
+    draw: (time) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const ctx = applyDpr(canvas, width, height);
+      const ctx = syncCanvas(canvas, width, height);
       if (!ctx) return;
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = tokens.bg;
-      ctx.fillRect(0, 0, width, height);
+      const bounds = { width, height };
+      const theta = (2 * Math.PI * time) / TURN;
 
-      // ── Layout: apparatus on left 70%, fringe viewer on right 30% ──
-      const apparatusW = width * 0.7;
-      const cx = apparatusW * 0.5;
-      const cy = height * 0.5;
+      // The wind: parallel arrows, the same all over the room.
+      const windOn = activeKey === "wind";
+      const rows = 5;
+      for (let i = 0; i < rows; i++) {
+        const y = u(32) + ((plan.h - u(44)) * i) / (rows - 1);
+        drawArrow(ctx, plan.w - u(8), y, u(8), y, hexToRgba(tokens.amber, windOn ? 0.9 : 0.4), u(windOn ? 2 : 1), u(8));
+      }
+      drawLabel(ctx, t("wind"), u(8), u(13), {
+        bounds,
+        color: windOn ? tokens.textBright : tokens.amber,
+        direction: "inherit",
+        font: tokens.fontLabel,
+      });
 
-      // Slow rotation: 12 s per full spin (much faster than 1887's 6 min).
-      const theta = (t * (Math.PI * 2)) / 12;
-
-      // Arm length in pixels.
-      const arm = Math.min(apparatusW, height) * 0.32;
-
-      // Photon-pulse phase along each arm — amber pulse bouncing back and forth.
-      const period = 1.6;
-      const phase = (t % period) / period;
-      const triPhase = phase < 0.5 ? phase * 2 : 2 - phase * 2; // 0..1..0
-
-      // ── Static labels (frame-independent) ──
-      ctx.fillStyle = tokens.textMute;
-      ctx.font = "10px monospace";
-      ctx.textAlign = "left";
-      ctx.fillText("monochromatic source", 16, 18);
-      ctx.fillText("(λ = 589 nm Na D-line)", 16, 32);
-      ctx.textAlign = "right";
-      ctx.fillText("fringe-pattern viewer", apparatusW - 8, 18);
-
-      // ── Source (off the lower-left of the apparatus) ──
-      const srcX = cx - arm * 1.7;
-      const srcY = cy;
-      ctx.save();
-      ctx.shadowColor = hexToRgba(tokens.amber, 0.8);
-      ctx.shadowBlur = 14;
-      ctx.fillStyle = tokens.amber;
-      ctx.beginPath();
-      ctx.arc(srcX, srcY, 7, 0, Math.PI * 2);
+      // The stone, with everything on it, turned by θ. At θ = 0 one arm lies along the wind.
+      const at = ([x, y]: Point): Point => [
+        cx + half * (x * Math.cos(theta) + y * Math.sin(theta)),
+        cy - half * (x * Math.sin(theta) - y * Math.cos(theta)),
+      ];
+      const trace = (points: readonly Point[], close = false) => {
+        ctx.beginPath();
+        points.forEach((p, i) => {
+          const [x, y] = at(p);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        if (close) ctx.closePath();
+      };
+      trace([[1, 0], [0, 1], [-1, 0], [0, -1]], true);
+      ctx.fillStyle = tokens.bg1;
       ctx.fill();
-      ctx.restore();
-      ctx.fillStyle = tokens.textMute;
-      ctx.font = tokens.fontHudSmall;
-      ctx.textAlign = "center";
-      ctx.fillText("source", srcX, srcY + 22);
+      ctx.strokeStyle = activeKey === "angle" ? tokens.textBright : tokens.axes;
+      ctx.lineWidth = u(activeKey === "angle" ? 2 : 1.25);
+      ctx.stroke();
 
-      // Source-to-splitter beam (always horizontal in lab frame)
-      ctx.strokeStyle = hexToRgba(tokens.amber, 0.55);
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([4, 3]);
-      ctx.beginPath();
-      ctx.moveTo(srcX + 7, srcY);
-      ctx.lineTo(cx, cy);
+      const armOne = foldedArm(instrument.folded);
+      const armTwo = armOne.map(([x, y]): Point => [y, -x]);
+      const lamp: Point = [-1.1, 0];
+      const telescope: Point = [0, 1.1];
+      ctx.lineWidth = u(1.25);
+      ctx.strokeStyle = tokens.amber;
+      trace([lamp, [0, 0]]);
+      ctx.stroke();
+      trace([[0, 0], telescope]);
+      ctx.stroke();
+      ctx.strokeStyle = tokens.cyan;
+      trace(armOne);
+      ctx.stroke();
+      ctx.strokeStyle = tokens.magenta;
+      ctx.setLineDash([u(5), u(2)]);
+      trace(armTwo);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // ── The rotating apparatus: arms, mirrors, splitter ──
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(theta);
-
-      // Beam splitter (45° plate at the centre, drawn as a diagonal line)
-      ctx.strokeStyle = tokens.textDim;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(-9, -9);
-      ctx.lineTo(9, 9);
+      // Mirrors stand square to their arm; the splitter at 45° to both.
+      ctx.strokeStyle = tokens.textBright;
+      ctx.lineWidth = u(2);
+      const reach = instrument.folded ? 0.028 : 0.07;
+      armOne.slice(1).forEach(([x, y]) => {
+        trace([[x, y - reach], [x, y + reach]]);
+        ctx.stroke();
+      });
+      armTwo.slice(1).forEach(([x, y]) => {
+        trace([[x - reach, y], [x + reach, y]]);
+        ctx.stroke();
+      });
+      trace([[-0.07, 0.07], [0.07, -0.07]]);
       ctx.stroke();
 
-      // Arm 1: along the apparatus +x axis (becomes "horizontal" at θ=0)
-      ctx.strokeStyle = hexToRgba(tokens.cyan, 0.55);
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(arm, 0);
-      ctx.stroke();
-
-      // Arm 2: along the apparatus +y axis (perpendicular)
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(0, -arm);
-      ctx.stroke();
-
-      // End mirrors
-      ctx.strokeStyle = tokens.textDim;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(arm, -10);
-      ctx.lineTo(arm, 10);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(-10, -arm);
-      ctx.lineTo(10, -arm);
-      ctx.stroke();
-
-      // Photon pulses: amber dots travelling out to mirrors and back
-      const pulseR = 4;
-      ctx.shadowColor = hexToRgba(tokens.amber, 0.85);
-      ctx.shadowBlur = 8;
+      // Lamp and telescope turn with the stone.
+      const [lampX, lampY] = at(lamp);
       ctx.fillStyle = tokens.amber;
-      // Arm 1 pulse
-      const x1 = triPhase * arm;
       ctx.beginPath();
-      ctx.arc(x1, 0, pulseR, 0, Math.PI * 2);
+      ctx.arc(lampX, lampY, u(4.5), 0, Math.PI * 2);
       ctx.fill();
-      // Arm 2 pulse
-      const y2 = -triPhase * arm;
-      ctx.beginPath();
-      ctx.arc(0, y2, pulseR, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
+      ctx.lineWidth = u(5);
+      ctx.strokeStyle = tokens.textDim;
+      trace([[0, 1.04], [0, 1.14]]);
+      ctx.stroke();
+      const letter = (text: string, p: Point) => {
+        const [x, y] = at(p);
+        const away = Math.hypot(x - cx, y - cy);
+        drawLabel(ctx, text, x + ((x - cx) / away) * u(14), y + ((y - cy) / away) * u(14), {
+          bounds,
+          color: tokens.textDim,
+          align: "center",
+          font: tokens.fontLabel,
+          plate: tokens.bg,
+          scale: tokens.scale,
+        });
+      };
+      letter("S", lamp);
+      letter("T", telescope);
 
-      // Splitter dot
-      ctx.fillStyle = tokens.textBright;
-      ctx.beginPath();
-      ctx.arc(0, 0, 3, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-
-      // ── Apparatus rotation θ readout ──
-      const thetaDeg = ((theta * 180) / Math.PI) % 360;
-      ctx.fillStyle = tokens.textDim;
-      ctx.font = tokens.fontHudSmall;
-      ctx.textAlign = "left";
-      ctx.fillText(`θ = ${thetaDeg.toFixed(0)}°`, 16, height - 20);
-      ctx.fillStyle = tokens.textMute;
-      ctx.font = "9px monospace";
-      ctx.fillText("apparatus rotates on a mercury-floated granite slab", 16, height - 6);
-
-      // Beam-splitter / mirror labels
-      ctx.fillStyle = tokens.textMute;
-      ctx.font = "9px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText("beam splitter", cx, cy + 28);
-
-      // ── Fringe-pattern viewer (right panel) ──
-      const viewerX = apparatusW + 12;
-      const viewerW = width - viewerX - 12;
-      const viewerY = height * 0.18;
-      const viewerH = height * 0.64;
-
-      ctx.strokeStyle = tokens.panelBorder;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(viewerX, viewerY, viewerW, viewerH);
-
-      // Fringes: vertical bands. The 1887 OBSERVATION never moved more
-      // than 0.01 of a fringe. Visualise this by holding the bands almost
-      // perfectly still — a sub-pixel drift the eye can barely detect.
-      const observedShiftFringes = 0.01 * Math.sin(t * 0.4);
-      const fringeSpacing = viewerW / 8;
-      const drift = observedShiftFringes * fringeSpacing;
-      for (let i = 0; i < 9; i++) {
-        const xc = viewerX + i * fringeSpacing + drift;
-        const grad = ctx.createLinearGradient(xc - fringeSpacing * 0.5, 0, xc + fringeSpacing * 0.5, 0);
-        grad.addColorStop(0, hexToRgba(tokens.amber, 0));
-        grad.addColorStop(0.5, hexToRgba(tokens.amber, 0.6));
-        grad.addColorStop(1, hexToRgba(tokens.amber, 0));
-        ctx.fillStyle = grad;
-        ctx.fillRect(
-          Math.max(viewerX, xc - fringeSpacing * 0.5),
-          viewerY,
-          fringeSpacing,
-          viewerH,
-        );
-      }
-
-      // Viewer caption
-      ctx.fillStyle = tokens.textDim;
-      ctx.font = tokens.fontHudSmall;
-      ctx.textAlign = "center";
-      ctx.fillText("fringes", viewerX + viewerW / 2, viewerY - 6);
-      ctx.fillStyle = tokens.textMute;
-      ctx.font = "9px monospace";
-      ctx.fillText(
-        `observed shift: ${observedShiftFringes >= 0 ? "+" : ""}${observedShiftFringes.toFixed(3)} fringes`,
-        viewerX + viewerW / 2,
-        viewerY + viewerH + 14,
-      );
-      ctx.fillText(
-        "(noise floor ≈ 0.01)",
-        viewerX + viewerW / 2,
-        viewerY + viewerH + 26,
-      );
+      // What the telescope should show, and what it showed.
+      const shift = predictedFringeShiftAtAngle(instrument.L, instrument.lambda, EARTH_ORBITAL_SPEED, theta);
+      ([["expected", shift], ["seen", 0]] as const).forEach(([key, move], i) => {
+        const top = stripTop[i];
+        const on = activeKey === key;
+        const spacing = strip.w / FRINGES_SHOWN;
+        const middle = strip.x + strip.w / 2;
+        const column = Math.max(1, strip.w / 240);
+        for (let x = 0; x < strip.w; x += column) {
+          const n = (x + column / 2 - strip.w / 2) / spacing - move;
+          // White light: a black fringe in the middle, paler ones towards the sides.
+          const light = 0.5 - 0.5 * Math.exp(-((n / 1.7) ** 2)) * Math.cos(2 * Math.PI * n);
+          ctx.fillStyle = hexToRgba(tokens.amber, 0.85 * light);
+          ctx.fillRect(strip.x + x, top, Math.min(column + 0.5, strip.w - x), strip.h);
+        }
+        ctx.strokeStyle = on ? tokens.textBright : tokens.axes;
+        ctx.lineWidth = u(on ? 2 : 1);
+        ctx.strokeRect(strip.x, top, strip.w, strip.h);
+        // The cross wire of the telescope.
+        ctx.strokeStyle = tokens.textBright;
+        ctx.lineWidth = u(1);
+        ctx.beginPath();
+        ctx.moveTo(middle, top - u(4));
+        ctx.lineTo(middle, top + strip.h + u(4));
+        ctx.stroke();
+        drawLabel(ctx, t(key === "expected" ? "expectedStrip" : "seenStrip"), strip.x, top - u(12), {
+          bounds,
+          color: on ? tokens.textBright : tokens.textDim,
+          direction: "inherit",
+          font: tokens.fontLabel,
+        });
+      });
     },
   });
 
+  const theta = (2 * Math.PI * playback.time) / TURN;
+  const now = predictedFringeShiftAtAngle(instrument.L, instrument.lambda, EARTH_ORBITAL_SPEED, theta);
+  const signed = (n: number) => `${n < -0.0005 ? "−" : "+"}${Math.abs(n).toFixed(3)}`;
+
   return (
-    <div ref={containerRef} className="w-full pb-3">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-      />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas ref={canvasRef} role="img" aria-label={t("aria")} className={SCENE_CANVAS_CLASS} style={{ width, height }} />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="turn" note={t("sixMinutes")} />
+          <SceneReadout
+            items={[
+              { label: t("angle"), value: `${Math.round((theta * 180) / Math.PI)}°`, guideKey: "angle" },
+              { label: t("shiftNow"), value: signed(now), color: "var(--color-amber)", guideKey: "expected" },
+              { label: t("change"), value: change.toFixed(2), color: "var(--color-amber)", guideKey: "change" },
+              { label: t("seen"), value: `< ${instrument.seenBelow}`, guideKey: "seen" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedGroup guideKey="instrument">
+            {INSTRUMENTS.map((item, i) => (
+              <Button key={item.id} active={i === index} onClick={() => setIndex(i)}>
+                {t(item.id)}
+              </Button>
+            ))}
+          </LinkedGroup>
+        </SceneControlGroup>
+      </div>
     </div>
   );
 }

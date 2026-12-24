@@ -1,0 +1,15 @@
+{
+  "name": "Far Field of an Electric Dipole",
+  "whatItSolves": "Gives the size of a dipole's field at a distance much larger than the dipole itself, along its axis and across its middle. Both fall as 1/r³, and the field on the axis is twice as strong.",
+  "whenToUse": "For a molecule, a small pair of charges, or any neutral body with a dipole moment, at distances of many times its size. On the axis the field points along the moment; across the middle it points against it.",
+  "whenNotTo": "Close to the charges, where the exact sum of two Coulomb fields is needed. In directions between the axis and the middle, where both parts contribute. For a body with a net charge, whose 1/r² field wins far away.",
+  "commonMistakes": "Using 1/r² because each charge follows it. Forgetting the factor 2 on the axis. Taking the two fields to point the same way. Measuring r from one of the charges instead of the centre.",
+  "validity": "Needs r much larger than the separation d. At r = 5d the axis formula is about 2 percent low and the other about 1.5 percent high.",
+  "symbols": {
+    "E_axis": "Size of the field on the line through both charges, beyond them.",
+    "E_perp": "Size of the field on the plane halfway between the charges, at right angles to the axis.",
+    "p": "Size of the dipole moment.",
+    "r": "Distance from the centre of the dipole.",
+    "k": "Coulomb's constant, 1/(4πε₀)."
+  }
+}

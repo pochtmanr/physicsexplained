@@ -1,7 +1,14 @@
 {
   "name": "Field of a Long Line of Charge",
   "whatItSolves": "Gives the field at distance r from a long straight line carrying charge λ per metre. It points straight away from the line (toward it for negative λ) and falls off as 1/r.",
-  "whenToUse": "Charged wires, rods and coaxial cables, at distances much smaller than their length and far from their ends.",
-  "whenNotTo": "Near the end of a wire, or far enough away that the wire looks like a point; there the field falls as 1/r².",
-  "commonMistakes": "Using r² instead of r. Using 4π instead of 2π. Leaving λ in nC/m. Using the total charge of the wire instead of the charge per metre."
+  "whenToUse": "Charged wires and rods, and the gap inside a coaxial cable or a Geiger tube, at distances much smaller than the length and far from the ends.",
+  "whenNotTo": "Near the end of a wire, or so far away that the wire looks short; there the field falls as 1/r².",
+  "commonMistakes": "Using r² instead of r. Using 4π instead of 2π. Leaving λ in nC/m. Using the total charge of the wire instead of the charge per metre.",
+  "validity": "Exact for an endless straight line, and outside a round wire charged evenly around its axis. For a real wire it is good close to the middle.",
+  "symbols": {
+    "E": "The size of the field at distance r, pointing straight away from the line for positive charge.",
+    "lambda": "The charge per metre of the line, with its sign.",
+    "r": "The distance from the line, measured at right angles to it.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m."
+  }
 }

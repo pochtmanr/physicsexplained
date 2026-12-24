@@ -1,0 +1,16 @@
+{
+  "name": "Force in a Torsion Balance",
+  "whatItSolves": "Turns the reading of a torsion balance into a force and a distance. The wire's torque equals the torque of the repulsion between a fixed ball and a ball on the end of the needle.",
+  "whenToUse": "Coulomb's experiment of 1785 and others like it, where the force acts along the line joining a fixed ball to the moving one and the needle is at rest.",
+  "whenNotTo": "While the needle is still swinging. Not for a wire twisted so far that it no longer springs back fully, where torque is no longer proportional to the twist.",
+  "commonMistakes": "Taking the angle between the balls as the total twist and forgetting how far the top of the wire was turned. Using the arc instead of the straight-line distance. Leaving out the cosine: the force does not push at right angles to the needle.",
+  "validity": "Both balls at the same distance from the wire, the untwisted needle pointing at the fixed ball, and a twist small enough for the wire to stay elastic.",
+  "symbols": {
+    "F": "Force between the two balls, along the line joining them.",
+    "L": "Distance from the wire to the centre of each ball.",
+    "theta": "Angle between the balls, seen from the wire.",
+    "D": "Stiffness of the wire: torque per unit of twist.",
+    "alpha": "Total twist of the wire from one end to the other.",
+    "d": "Straight-line distance between the centres of the balls."
+  }
+}

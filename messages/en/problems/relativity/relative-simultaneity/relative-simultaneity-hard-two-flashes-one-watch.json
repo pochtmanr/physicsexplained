@@ -1,0 +1,61 @@
+{
+  "statement": "A train is 900 m long at rest and passes a platform at 0.60c. On the platform's clocks lightning strikes both ends at t = 0, just when the passenger in the middle of the train passes the observer P. When do the two flashes reach the passenger on the platform's clocks, and how far apart are the two arrivals on the passenger's own watch? Use c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "How do you find the arrival times on the platform's clocks?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Both flashes need L/(2c), because light moves at c.",
+          "why": "That is when they reach P, who is at rest midway. The passenger has moved in the meantime."
+        },
+        {
+          "id": "b",
+          "text": "Let the flashes move at c + v and c − v.",
+          "why": "The flashes move at c. It is the gap between a flash and the passenger that closes at c + v or c − v. The formula is the same but the idea matters: nothing here moves faster than light."
+        },
+        {
+          "id": "c",
+          "text": "Use the rest length: the gaps are 450 m each.",
+          "why": "On the platform the moving train is contracted, so each gap is shorter than 450 m."
+        },
+        {
+          "id": "d",
+          "text": "Contract the train, then let the two gaps close at c + v and c − v."
+        }
+      ]
+    },
+    "L": {
+      "prompt": "Find the length of the train in the platform's frame, in metres.",
+      "hint": "L = L₀·√(1 − β²); √(1 − 0.36) = 0.8.",
+      "commonMistakes": [
+        "multiplied by γ and not divided"
+      ]
+    },
+    "t_front": {
+      "prompt": "When does the front flash reach the passenger, in microseconds after the strikes, on the platform's clocks?",
+      "hint": "The gap L/2 closes at c·(1 + β).",
+      "commonMistakes": [
+        "used 1 − β for the front flash",
+        "used the whole length L"
+      ]
+    },
+    "t_rear": {
+      "prompt": "When does the rear flash reach the passenger, in microseconds?",
+      "hint": "The gap L/2 closes at c·(1 − β).",
+      "commonMistakes": [
+        "used 1 + β for the rear flash"
+      ]
+    },
+    "watch": {
+      "prompt": "Find the time between the two arrivals on the passenger's watch, in microseconds.",
+      "hint": "The watch is present at both arrivals and runs slow for the platform: divide the platform's difference by γ = 1.25.",
+      "commonMistakes": [
+        "multiplied by γ",
+        "gave the platform's difference"
+      ]
+    }
+  },
+  "finalAnswerProse": "The flashes arrive at 0.750 µs and 3.00 µs on the platform's clocks, and 1.80 µs apart on the passenger's watch.",
+  "walkthrough": "The moving train is L = 900 × 0.8 = 720 m long on the platform, so each mark is 360 m from the passenger at t = 0.\n\nFront flash: 360/(1.60 × 2.998 × 10⁸) = 0.750 µs. Rear flash: 360/(0.40 × 2.998 × 10⁸) = 3.00 µs. The difference is 2.25 µs.\n\nThe passenger's one watch is at both arrivals. It runs slow for the platform by γ = 1.25, so it shows 2.25/1.25 = 1.80 µs.\n\nCheck in the train's frame: the passenger is at rest midway, both trips take 450 m/c = 1.50 µs, so the strikes are 1.80 µs apart as well. The rule for clocks in the train gives β·L₀/c = 0.60 × 900 / 2.998 × 10⁸ = 1.80 µs."
+}

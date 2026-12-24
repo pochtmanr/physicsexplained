@@ -2,6 +2,14 @@
   "name": "Field of a Point Charge",
   "whatItSolves": "Gives the size of the electric field at a distance r from a point charge q: the force per coulomb that any other charge placed there would feel. It points away from a positive charge and toward a negative one.",
   "whenToUse": "A single small charge, or a charged sphere seen from outside it. With several charges, find each field this way and add them as vectors.",
-  "whenNotTo": "Extended charge distributions such as a plate, a line or a ball seen from inside, unless you integrate or use Gauss's law. It also does not hold for charges moving fast enough that magnetic effects matter.",
-  "commonMistakes": "Leaving the charge in nC or µC. Using r instead of r². Dividing by the test charge's size as well, when the field does not depend on the test charge at all. Treating the field as a number when two sources point in different directions."
+  "whenNotTo": "Extended charge such as a plate, a line, or the inside of a charged ball, unless you add up the pieces or use Gauss's law. Not for a charge that is accelerating or moving close to the speed of light.",
+  "commonMistakes": "Leaving the charge in nC or µC. Using r instead of r². Dividing by the test charge as well, when the field does not depend on it at all. Adding the sizes of two fields that point in different directions.",
+  "validity": "A point charge at rest in vacuum; in air the difference is under a tenth of a percent. It also holds outside any charge spread evenly over a sphere, with r measured from the centre.",
+  "symbols": {
+    "E": "Size of the electric field at the point, in newtons per coulomb, which is the same as volts per metre.",
+    "q": "The charge that makes the field. The formula uses its size; the sign gives the direction.",
+    "r": "Distance from the charge to the point.",
+    "k": "Coulomb's constant, 1/(4πε₀).",
+    "epsilon_0": "Vacuum permittivity, the electric constant."
+  }
 }

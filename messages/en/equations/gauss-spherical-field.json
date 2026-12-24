@@ -1,7 +1,14 @@
 {
   "name": "Field with Spherical Symmetry",
-  "whatItSolves": "Gives the field at distance r from the centre of any spherically symmetric charge: E = Q_enc / (4π·ε₀·r²), where Q_enc is the charge inside radius r.",
-  "whenToUse": "Point charges, charged balls and spherical shells, metal spheres, the region inside a uniformly charged ball (where Q_enc grows as r³).",
-  "whenNotTo": "Charge that is not spread with spherical symmetry, such as a sphere with a charge placed off-centre next to it.",
-  "commonMistakes": "Using the total charge when the point is inside the ball. Measuring r from the surface instead of from the centre. Forgetting that charge on shells outside radius r adds nothing to the field at r."
+  "whatItSolves": "Gives the field at distance r from the centre of any charge that looks the same from all directions. Only the charge within r counts, and it acts as if it sat at the centre.",
+  "whenToUse": "Point charges, charged balls and shells, isolated metal spheres, and the inside of a ball once you know how much charge lies within r.",
+  "whenNotTo": "Charge that is not arranged evenly around the centre, or a metal sphere with another charge nearby, which pulls its charge to one side.",
+  "commonMistakes": "Using the whole charge when the point is inside the ball. Measuring r from the surface instead of from the centre. Adding a contribution from the charge farther out than r: it cancels.",
+  "validity": "Exact for spherical symmetry in vacuum, and very nearly in air. Inside an insulating material the field is weaker, because the material polarises.",
+  "symbols": {
+    "E": "The size of the field at distance r. It points along the radius, outward if the enclosed charge is positive.",
+    "Q_enc": "The charge inside a sphere of radius r about the centre, with its sign.",
+    "r": "The distance from the centre to the point where the field is wanted.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m."
+  }
 }

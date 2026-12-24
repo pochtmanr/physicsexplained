@@ -130,66 +130,6 @@ FIG.08 in `branches.ts`, module `conservation-laws`. Hebrew article: yes.
 | 06a | `CenterOfMassScene` | current | todo | no | duration | no | web | to check | no | group B+C; `SceneTicker` |
 | 06b | `CollisionScene` | current | todo | no | duration | no | web | to check | no | group A+C+E; `SceneTicker`; 2 formatted numbers |
 
-### electromagnetism/the-electric-field
-
-FIG.02 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 02a | `FieldLinesPointScene` | current | todo | no | static | no | web | to check | no | group A+C; `SceneTicker` |
-| 02b | `FieldLinesDipoleScene` | current | todo | no | static | no | web | to check | no | group B+C; `SceneTicker` |
-| 02c | `FieldLinesParallelPlatesScene` | current | todo | no | static | no | web | to check | no | group B+C; `SceneTicker` |
-
-### electromagnetism/gauss-law
-
-FIG.03 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 03a | `FluxThroughSurfaceScene` | current | todo | no | static | no | web | to check | no | group A+E; 3 formatted numbers |
-| 03b | `GaussSymmetryScene` | current | todo | no | static | no | web | to check | no | group B+C; `SceneTicker` |
-| 03c | `GaussianSurfacesScene` | current | todo | no | static | no | web | to check | no | group B+C+E; `SceneTicker`; 1 formatted numbers |
-
-### electromagnetism/electric-potential
-
-FIG.04 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 04a | `PotentialSurfaceScene` | current | todo | no | static | no | web | to check | no | group B+C; `SceneTicker` |
-| 04b | `EquipotentialLinesScene` | current | todo | no | static | no | web | to check | no | group A+C; `SceneTicker` |
-| 04c | `VoltageRampScene` | current | todo | no | duration | no | web | to check | no | group A+C+E; `SceneTicker`; 7 formatted numbers |
-
-### electromagnetism/capacitance-and-field-energy
-
-FIG.05 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 05a | `ParallelPlateCapacitorScene` | current | todo | no | static | no | web | to check | no | group A+C+E; `SceneTicker`; 18 formatted numbers |
-| 05b | `CapacitorChargingScene` | current | todo | no | simulation | no | web | to check | no | group A+C+D+E; `SceneTicker`; `ScenePlayhead`; 3 formatted numbers |
-| 05c | `EnergyDensityScene` | current | todo | no | static | no | web | to check | no | group A+C+E; `SceneTicker`; 9 formatted numbers |
-
-### electromagnetism/conductors-and-shielding
-
-FIG.06 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 06a | `FaradayCageScene` | current | todo | no | duration | no | web | to check | no | group B+C+E; `SceneTicker`; 2 formatted numbers |
-| 06b | `ConductorChargeDistributionScene` | current | todo | no | static | no | web | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 1 formatted numbers |
-| 06c | `LightningShelterScene` | current | todo | no | duration | no | web | to check | no | group B+C; `SceneTicker` |
-
-### electromagnetism/method-of-images
-
-FIG.07 in `branches.ts`, module `electrostatics`. Hebrew article: yes.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 07a | `ImageChargePlaneScene` | current | todo | no | static | no | web | to check | no | group A+C+E; `SceneTicker`; 2 formatted numbers |
-| 07b | `InducedChargeScene` | current | todo | no | static | no | web | to check | no | group A+E; 6 formatted numbers |
-| 07c | `ImageChargeSphereScene` | current | todo | no | static | no | web | to check | no | group A+E; 8 formatted numbers |
-
 ### thermodynamics/the-maxwell-boltzmann-distribution
 
 FIG.16 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
@@ -227,14 +167,6 @@ FIG.19 in `branches.ts`, module `oscillations`. Hebrew article: no. iOS has 1 of
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 19d | `DampedPendulumScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-
-### relativity/relative-simultaneity
-
-FIG.05 in `branches.ts`, module `sr-foundations`. Hebrew article: no. iOS has 1 of the page's 3 figures.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 05b | `SpacetimeDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group B+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
 
 ### relativity/time-dilation
 
@@ -952,3 +884,204 @@ Web `components/physics/dictionary-motion/`; each belongs to one term article, n
 | `centripetal-force` | `BendGripScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; web in `components/physics/`; road and graph axis are menus; pointer reading left out |
 | `terminal-velocity` | `SkydiverSpeedScene` | current | done | yes | duration 20 s, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; web in `components/physics/`; pointer reading left out |
 | `terminal-velocity` | `TerminalSpeedSizeScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; web in `components/physics/`; pointer reading left out |
+
+## § 02 Electromagnetism — Module 1
+
+Ported 2026-12-24. Page figures are in `PXScenes/Scenes/electromagnetism/`, dictionary figures in `PXScenes/Scenes/dictionary/`, maths in `PXMath/Electromagnetism/`.
+
+### electromagnetism/coulombs-law
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 01a | `TorsionBalanceScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | new port 2026-12-24; trials menu; graph below the balance on a phone |
+| 01b | `TwoChargeForceScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | new port 2026-12-24 |
+| 01c | `ChargeSuperpositionScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | new port 2026-12-24; sign menu; tap adds or removes a charge, drag moves it |
+| 01d | `DipoleFieldScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | new port 2026-12-24; movable probe |
+
+### electromagnetism/the-electric-field
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 02a | `FieldLinesPointScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | rewritten 2026-12-24; sign menu |
+| 02b | `FieldLinesDipoleScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | rewritten 2026-12-24; movable probe |
+| 02c | `FieldLinesParallelPlatesScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | rewritten 2026-12-24 |
+| 02d | `ElectronDeflectionScene` | current | done | yes | duration, note | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | new port 2026-12-24; a new setting keeps the electron's place in its flight |
+
+### electromagnetism/gauss-law
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 03a | `FluxThroughSurfaceScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | rewritten 2026-12-24; the normal turns under a finger |
+| 03b | `GaussianSurfacesScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) + `ElectromagnetismModule1PagesACoverageTests` (sums) | no | rewritten 2026-12-24; shape menu; movable charge |
+| 03c | `GaussSymmetryScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | rewritten 2026-12-24; three canvases, stacked on a phone |
+| 03d | `ChargedBallFieldScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | new port 2026-12-24; ball or shell menu; graph below on a phone |
+
+### electromagnetism/electric-potential
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 04a | `VoltageRampScene` | current | done | yes | duration 5 s | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) + `ElectromagnetismModule1PagesACoverageTests` (sums) | no | rewritten 2026-12-24; route menu |
+| 04b | `PotentialSurfaceScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) + `ElectromagnetismModule1PagesACoverageTests` (sums) | no | rewritten 2026-12-24; charges menu; landscape below the map on a phone |
+| 04c | `PotentialProfileScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) + `ElectromagnetismModule1PagesACoverageTests` (sums) | no | new port 2026-12-24; charges menu; movable cursor |
+| 04d | `EquipotentialLinesScene` | current | done | yes | static | yes | web | `ElectromagnetismM1PagesAGoldenTests` (golden) | no | rewritten 2026-12-24; movable probe |
+
+### electromagnetism/capacitance-and-field-energy
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 05a | `ParallelPlateCapacitorScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) | no | rewritten 2026-12-24 |
+| 05b | `CapacitorChargingScene` | current | done | yes | simulation | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) + `ElectromagnetismModule1PagesBCoverageTests` (run) | no | rewritten 2026-12-24 |
+| 05c | `EnergyDensityScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) | no | rewritten 2026-12-24 |
+| 05d | `PlateSeparationScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; battery menu |
+
+### electromagnetism/conductors-and-shielding
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 06a | `ConductorChargeDistributionScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) | no | rewritten 2026-12-24 |
+| 06b | `FaradayCageScene` | current | done | yes | duration, scrub | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) | no | rewritten 2026-12-24; clock remark under the bar |
+| 06c | `ChargeInsideCageScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; earthing menu; also in the dictionary |
+| 06d | `SharpPointScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24 |
+| 06e | `LightningShelterScene` | current | done | yes | duration, loop | yes | web | none (a drawing, no maths) | no | rewritten 2026-12-24; body menu; clock remark under the bar |
+
+### electromagnetism/method-of-images
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 07a | `ImageChargePlaneScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) | no | rewritten 2026-12-24; view menu |
+| 07b | `InducedChargeScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) | no | rewritten 2026-12-24 |
+| 07c | `ImageEnergyScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; charge menu |
+| 07d | `ImageChargeSphereScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1PagesBGoldenTests` (golden) | no | rewritten 2026-12-24; sphere menu |
+
+### Dictionary figures of Electromagnetism Module 1
+
+| Term | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `electric-charge` | `ChargeTransferScene` | current | done | yes | duration 8 s, scrub | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; ways are a menu ("Experiment"); under Reduce Motion a new way does not play; pointer reading left out |
+| `elementary-charge` | `ChargeUnitScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `coulomb-unit` | `ChargeScaleScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `coulomb-unit` | `BatteryChargeScene` | current | done | yes | duration = the charge, shown in 8 s, scrub, note | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `torsion-balance` | `CavendishBalanceScene` | current | done | yes | duration 5400 s at 450, scrub, note | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `superposition-principle` | `CrossingPulsesScene` | current | done | yes | duration 6 s, scrub | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `electric-field` | `TestChargeFieldScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; tap or sideways drag moves the test charge |
+| `electric-field` | `FieldFalloffScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; axes are a menu; pointer reading left out |
+| `field-line` | `FieldLinePairScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; none |
+| `field-line` | `LineDensityScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `field-line` | `ReleasedChargeScene` | current | done | yes | duration = the bead's run, shown in 5 s, scrub | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; medium is a menu; a new angle keeps the share of the run, not the seconds; under Reduce Motion a new medium does not play |
+| `electric-dipole` | `BondDipoleScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; molecules are a menu ("Molecule", "other angle"); pointer reading left out |
+| `electric-dipole` | `DipoleInFieldScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `charge-density` | `ChargedRodScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `charge-density` | `ChargeGrainsScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `flux` | `FluxThroughHoopScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; flows are a menu ("Flow or field"); pointer reading left out |
+| `gaussian-surface` | `SphereFluxScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; inside/outside is a menu ("Case"); tap or sideways drag moves the charge; pointer reading left out |
+| `gradient` | `SlopeMapScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; tap or sideways drag moves the walker; pointer reading left out |
+| `line-integral` | `PathWorkScene` | current | done | yes | duration 8 s, scrub | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; choices are menus ("Force", "Path"); under Reduce Motion a new choice does not replay |
+| `divergence` | `BoxFlowScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; flows are a menu ("Flow"); tap or sideways drag moves the box |
+| `divergence` | `ChargedLayersScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; tap or sideways drag moves the place; pointer reading left out |
+| `laplace-equation` | `RelaxationGridScene` | current | done | yes | duration 15 s, scrub | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; set-ups are a menu ("Walls"); tap or sideways drag marks a square; under Reduce Motion new walls do not replay; pointer reading left out |
+| `laplace-equation` | `CircleMeanScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsAGoldenTests` (golden) | no | new port 2026-12-24; tap or sideways drag moves the circle; pointer reading left out |
+| `electric-potential-term` | `TestChargePotentialScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; source menu |
+| `volt` | `VoltEnergyScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; sources menu, shows the voltage when the slider leaves them |
+| `volt` | `JosephsonStepsScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; the curve is integrated off the main thread and follows a drag a moment later |
+| `equipotential` | `StepVoltageScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; two readouts share guide entry `feet` |
+| `permittivity` | `PermittivitySlopeScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; material menu |
+| `permittivity` | `ElectricLightSpeedScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; experiment menu |
+| `dielectric-constant` | `WaterDielectricScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24 |
+| `capacitance-term` | `CapacitorShapesScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; shape menu |
+| `capacitance-term` | `CapacitorNetworkScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; connection menu |
+| `capacitor` | `CapacitorSmoothingScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24 |
+| `leyden-jar` | `LeydenJarChargingScene` | current | done | yes | duration, scrub | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; outer coating menu |
+| `leyden-jar` | `LeydenBatteryScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24 |
+| `farad` | `FaradTankScene` | current | done | yes | duration, scrub | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24 |
+| `farad` | `FaradPlatesScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; filling menu |
+| `field-energy-density` | `BallFieldEnergyScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24 |
+| `capacitor-charging` | `CapacitorTimerScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24 |
+| `electrical-conductor` | `ResistivityLadderScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24 |
+| `electrical-conductor` | `HeatAndConductionScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24 |
+| `induced-charge` | `InductionStepsScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; order menu; the sentence of each step stands above the readouts |
+| `induced-charge` | `NeutralPullScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; ball menu |
+| `image-charge` | `ImagePotentialScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; conductor menu |
+| `dielectric-breakdown` | `PaschenCurveScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; three-figure numbers are always written out |
+| `dielectric-breakdown` | `AvalancheScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24 |
+| `lightning-rod` | `RollingSphereScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24; radius menu |
+| `lightning-rod` | `RodTipFieldScene` | current | done | yes | static | yes | web | `ElectromagnetismModule1TermsBGoldenTests` (golden) | no | new port 2026-12-24 |
+
+## § 04 Relativity — Module 1
+
+Ported 2026-12-24. Page figures are in `PXScenes/Scenes/relativity/`, dictionary figures in `PXScenes/Scenes/dictionary/`, maths in `PXMath/Relativity/`.
+
+### relativity/galilean-relativity
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 01a | `ShipCabinDropScene` | current | done | yes | duration (the fall, 0.64 s) at ¼×, scrub, note | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24 |
+| 01b | `InertialFramesScene` | current | done | yes | duration 4.01 s, scrub | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24; view a menu linked to `view` |
+| 01c | `GalileanBoatScene` | current | done | yes | duration 3 s, scrub | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24; names of the velocity arrows drawn under the arrows |
+| 01d | `MaxwellNotGalileanScene` | current | done | yes | duration 1 s at ¼×, scrub, note | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24; wave a menu linked to `wave` |
+
+### relativity/maxwell-and-the-speed-of-light
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 02a | `FizeauWheelScene` | current | done | yes | duration 10 s, note | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24; pointer measurement left out |
+| 02b | `FoucaultRotatingMirrorScene` | current | done | yes | duration 4.6 s, note | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24; also the figure of the term `rotating-mirror` |
+| 02c | `CFromMuEpsilonScene` | current | done | yes | duration 6 s, note | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24 |
+| 02d | `HertzSparkGapScene` | current | done | yes | duration 8 s, note | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24 |
+
+### relativity/michelson-morley
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 03a | `InterferometerApparatusScene` | current | done | yes | duration 12 s, scrub, note | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24; instruments a menu ("Instrument") linked to `instrument`; strips under the plan on a phone |
+| 03b | `InterferometerArmsScene` | current | done | yes | duration 3.2 s at ½×, scrub, note | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24; also the figure of the term `michelson-morley-experiment` |
+| 03c | `FringePredictionVsDataScene` | current | done | yes | static | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24; readings copied from the web file by script; a tap on a point writes its value |
+| 03d | `AetherWindAttemptScene` | current | done | yes | duration 12 s, scrub, note (the month) | yes | web | `RelativityModule1PagesAGoldenTests` (golden) | no | new port 2026-12-24; month names written out in English; graph under the orbit on a phone |
+
+### relativity/einsteins-two-postulates
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 04a | `Einstein1905PaperScene` | current | done | yes | static | yes | web | `RelativityModule1PagesBGoldenTests` (golden), `RelativityModule1PagesBCoverageTests` (quotations) | no | new port 2026-12-24; passage menu; a tap on a pin chooses its passage |
+| 04b | `PostulateComparisonScene` | current | done | yes | static | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; menu for who moves |
+| 04c | `LightClockScene` | current | done | yes | duration (one tick of the moving clock), scrub | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; frame menu; also term `light-clock` |
+| 04d | `PostulatesToGammaScene` | current | done | yes | static | yes | web | `RelativityModule1PagesBGoldenTests` (golden), `RelativityModule1PagesBCoverageTests` (text) | no | new port 2026-12-24; menus for the eight speeds and the scale |
+
+### relativity/relative-simultaneity
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 05a | `TrainAndPlatformScene` | current | done | yes | duration 6.4 s, scrub | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; slow-motion note under the bar |
+| 05b | `TwoFrameLightningScene` | current | done | yes | duration 7.6 s, scrub | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; slow-motion note under the bar; also term `simultaneity-relative` |
+| 05c | `SpacetimeDiagramScene` | current | done | yes | static | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | rewritten 2026-12-24 (was 05b); registered in `registerSceneWave01()` |
+| 05d | `SimultaneitySliderScene` | current | done | yes | static | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24 |
+
+### Dictionary figures of Relativity Module 1
+
+| Term | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `two-postulates` | `MovingLampScene` | current | done | yes | duration 4.5 s, scrub | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; signal menu; note under the bar |
+| `two-postulates` | `DoubleStarLightScene` | current | done | yes | static | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; rule menu; a finger places the day line |
+| `light-clock` | `LyingLightClockScene` | current | done | yes | static | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; mirror menu |
+| `time-dilation` | `GammaCurveScene` | current | done | yes | static | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; speed buttons are a menu |
+| `time-dilation` | `MuonMountainScene` | current | done | yes | duration 6 s, scrub | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; note under the bar |
+| `simultaneity-relative` | `EventOrderScene` | current | done | yes | static | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; B moves by drag, tap or sliders |
+| `lorentz-transformation` | `BoostGridScene` | current | done | yes | static | yes | web | `RelativityModule1PagesBGoldenTests` (golden) | no | new port 2026-12-24; event moves by drag, tap or sliders; rule menu |
+| `lorentz-transformation` | `GalileanLimitScene` | current | done | yes | static | yes | web | `RelativityModule1PagesBGoldenTests` (golden), `RelativityModule1PagesBCoverageTests` (text) | no | new port 2026-12-24; examples menu |
+| `galilean-invariance` | `CollisionTwoFramesScene` | current | done | yes | 3 s | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons; probe left out |
+| `galilean-transformation` | `GalileanRulersScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; no choices to change |
+| `absolute-time` | `SharedNowScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons |
+| `absolute-time` | `ClockLagScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons; menu reads "other speed" off the examples; probe left out |
+| `speed-of-light` | `LightTravelScene` | current | done | yes | trip at the target's pace | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons; pace is a line under the bar |
+| `speed-of-light` | `LightSpeedHistoryScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; name under the pointer left out |
+| `rotating-mirror` | `AirOrWaterScene` | current | done | yes | 4.5 s | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons; pace is a line under the bar; probe left out |
+| `aether-luminiferous` | `AetherModelsScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons |
+| `aether-luminiferous` | `LightInWindScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; probe left out |
+| `michelson-morley-experiment` | `AetherSearchesScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; tap or sideways drag chooses a run |
+| `interferometer` | `MovingMirrorScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons; probe left out |
+| `interferometer` | `EtalonPeaksScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; probe left out |
+| `stellar-aberration` | `TiltedTelescopeScene` | current | done | yes | 4 s | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons |
+| `stellar-aberration` | `AberrationYearScene` | current | done | yes | 12 s | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons; probe left out |
+| `length-contraction` | `TrainAndPlatformLengthScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons; probe left out |
+| `length-contraction` | `PassingCubePhotoScene` | current | done | yes | static | yes | web | `RelativityModule1TermsGoldenTests` (golden) | no | new port 2026-12-24; menus instead of rows of buttons |
+| `galilean-invariance` | `FreeBallFramesScene` | current | done | yes | see its Mechanics row | yes | web | see its Mechanics row | no | already ported with Mechanics Module 1; web file and strings unchanged, nothing edited 2026-12-24 |
+| `galilean-transformation` | `RelativeVelocityScene` | current | done | yes | see its Mechanics row | yes | web | see its Mechanics row | no | already ported with Mechanics Module 1; web file and strings unchanged, nothing edited 2026-12-24 |

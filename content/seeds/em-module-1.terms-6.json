@@ -1,0 +1,138 @@
+{
+  "glossary": [
+    {
+      "slug": "electrical-conductor",
+      "title": "Electrical conductor",
+      "subtitle": "A material in which electric charge can move freely, such as a metal or salt water.",
+      "definition": [
+        "An electrical conductor is a material through which electric charge can move freely. In a metal the moving charges are electrons that belong to no single atom; in salt water they are ions. An insulator, such as glass or dry wood, has almost no free charge, and a semiconductor, such as silicon, has a little.",
+        "The resistivity ρ measures the difference. At 20 °C it is 1.68 × 10⁻⁸ Ω·m for copper, about 2 × 10³ Ω·m for pure silicon in most tables, and 10¹¹ to 10¹⁵ Ω·m for glass. Heat makes a metal conduct worse, because its atoms shake and scatter the electrons more. Heat makes a pure semiconductor conduct far better, because it sets more electrons free.",
+        "When charge on a conductor has come to rest, the field inside the material is zero, all extra charge sits on the surface, and the whole piece is at one potential. The line between conductor and insulator is not sharp: moisture, impurities or a strong enough electric field can turn a poor conductor into a good one."
+      ],
+      "history": "Stephen Gray found in 1729 that electricity travels along damp thread but not along silk, and John Theophilus Desaguliers introduced the names conductor and insulator. Humphry Davy reported in 1821 that hot metals conduct worse, and Michael Faraday in 1833 that silver sulphide does the opposite. Heike Kamerlingh Onnes saw the resistance of mercury vanish at 4.2 K in 1911. Alan Wilson explained metals, semiconductors and insulators by energy bands in 1931.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "michael-faraday"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "conductors-and-shielding"
+        }
+      ]
+    },
+    {
+      "slug": "induced-charge",
+      "title": "Induced charge",
+      "subtitle": "Charge that gathers on parts of a conductor because another charge is nearby.",
+      "definition": [
+        "Induced charge is electric charge that collects on parts of a conductor because another charge is nearby. The outside charge pulls or pushes the free electrons in the metal, and they shift until the field inside the metal is zero. The near side takes the opposite sign and the far side the same sign.",
+        "On an insulated conductor the total stays as it was. If the conductor is joined to the ground while the outside charge is near, electrons can leave or arrive. Cut that connection first, then take the outside charge away, and the conductor is left with a charge opposite to it. This is charging by induction.",
+        "A charged object attracts a neutral conductor because the opposite induced charge is closer to it than the like charge. A point charge Q draws −Q onto a very large grounded plane, and −QR/a onto a grounded ball of radius R whose centre is a distance a away."
+      ],
+      "history": "John Canton described electrostatic induction to the Royal Society in 1753, and Johan Carl Wilcke published his experiments with plates in 1762. Alessandro Volta made the electrophorus, which charges by induction, widely known in 1775. In 1843 Michael Faraday showed with a pewter ice pail that a charge enclosed by metal induces exactly its own amount.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "michael-faraday"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "conductors-and-shielding"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "method-of-images"
+        }
+      ]
+    },
+    {
+      "slug": "image-charge",
+      "title": "Image charge",
+      "subtitle": "An imaginary charge that stands in for a conductor's surface charge in a calculation.",
+      "definition": [
+        "An image charge is an imaginary charge, placed inside a conductor in a calculation, that has the same effect outside the conductor as the real charge on its surface. A charge q at distance d from a large, flat, grounded sheet has the image −q at the mirror point behind the surface. The pull on the charge is then kq²/(2d)².",
+        "The method works because only one field fits the given charges and the potential on every boundary. If the charge and its images give the surface the right potential, they give the right field everywhere outside. Inside the metal they describe nothing: the real field there is zero.",
+        "In a grounded ball of radius R the image is −qR/a, at distance R²/a from the centre, where a is the distance of the charge from the centre. An insulated, neutral ball needs a second image, +qR/a, at its centre. Taking the charge away from a sheet costs half the energy it would cost to part two real charges, because the image moves too."
+      ],
+      "history": "William Thomson, later Lord Kelvin, described the principle of images to Joseph Liouville in a letter of 8 October 1845, at the age of 21. In a series of papers that began in 1848 he set out the method in full and explained the name electrical images, which he took from optics.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "lord-kelvin"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "method-of-images"
+        }
+      ]
+    },
+    {
+      "slug": "dielectric-breakdown",
+      "title": "Dielectric breakdown",
+      "subtitle": "The sudden change of an insulator into a conductor when the electric field in it is too strong.",
+      "definition": [
+        "Dielectric breakdown is the sudden change of an insulator into a conductor when the electric field in it becomes too strong. The greatest field a material stands is its dielectric strength. For dry air at sea level it is about 3 million volts per metre over a gap of about a centimetre, and more over smaller gaps.",
+        "In a gas a free electron gains enough energy between collisions to knock another electron out of a molecule, and the number grows as an avalanche. The gas has broken down when the ions of each avalanche free at least one new electron at the negative plate. Between flat plates the voltage needed depends on pressure times gap: this is Paschen's law. In air the lowest value is 327 volts.",
+        "Air recovers when the spark is over; a solid keeps a hole or a track. Breakdown limits the voltage of capacitors and charged domes, and it is put to use in spark plugs, fluorescent lamps and surge protectors."
+      ],
+      "history": "Friedrich Paschen measured sparking voltages in air, hydrogen and carbon dioxide in 1889 and found the law that carries his name. John Townsend explained it by electron avalanches, in work that he began about 1897 and set out in a book in 1910.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "benjamin-franklin"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "capacitance-and-field-energy"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "conductors-and-shielding"
+        }
+      ]
+    },
+    {
+      "slug": "lightning-rod",
+      "title": "Lightning rod",
+      "subtitle": "A grounded metal rod on a building that takes a lightning strike and leads it into the ground.",
+      "definition": [
+        "A lightning rod is a metal rod on the highest part of a building, joined by a thick wire to metal buried in the ground. When lightning is about to strike, it meets the rod first, and the current runs into the earth and not through the walls.",
+        "A rod does not keep lightning away and does not empty the cloud. The current that leaks from its tip is usually less than a few hundred microamperes, while a typical stroke carries about 30,000 amperes. Engineers find the space a rod protects with an imaginary ball of 20 to 60 m radius rolled over the building: what the ball cannot touch is protected.",
+        "The field right at a sharp tip is stronger than at a blunt one, but it falls off faster. A few centimetres away the blunt rod has the stronger field, and in a comparison in New Mexico moderately blunt rods were struck while sharp ones near them were not. Height and a good connection to the ground matter more than the shape of the tip."
+      ],
+      "history": "Benjamin Franklin proposed pointed iron rods in 1750, with an experiment to test whether clouds are electrified. It was first carried out at Marly near Paris on 10 May 1752, on the instructions of Thomas-François Dalibard, with an insulated rod 40 French feet high. Franklin's design of 1762, with thick conductors and a deep ground bar, is still the basis of modern systems.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "benjamin-franklin"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "conductors-and-shielding"
+        }
+      ]
+    },
+    {
+      "slug": "faraday-cage",
+      "title": "Faraday cage",
+      "subtitle": "A metal enclosure that shields what is inside it from outside electric fields.",
+      "definition": [
+        "A Faraday cage is an enclosure made of metal, or of another material that conducts, that shields whatever is inside it from electric fields outside. Free electrons in the walls shift until their own field cancels the outside field in the space within. It needs no power and no connection to the ground.",
+        "The field of a charge inside does not stay in unless the cage is grounded: an insulated cage carries an equal charge on its outer surface. Slowly changing magnetic fields pass through ordinary metal almost unhindered.",
+        "A cage may be a mesh. It weakens radio waves if its holes are much smaller than the wave. The metal body of a car or an aircraft protects the people inside from lightning because the current flows round them."
+      ],
+      "history": "Michael Faraday built a cube twelve feet across in January 1836, a wooden frame with copper wire, paper and tin foil, and sat inside it while its outside was strongly charged. He found no effect on his instruments. Benjamin Franklin had described in 1755 that a cork ball lowered into a charged metal can is not drawn to its sides.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "michael-faraday"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "conductors-and-shielding"
+        }
+      ]
+    }
+  ]
+}

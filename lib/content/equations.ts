@@ -1,6 +1,8 @@
 import type { Equation } from "./types";
 import { circularMotion, frictionAndDrag, newtonsLaws, projectiles, rotatingFrames, straightLine } from "./classical-mechanics";
+import { ELECTROMAGNETISM_EQUATIONS } from "./electromagnetism";
 import { QUANTUM_EQUATIONS } from "./quantum";
+import { RELATIVITY_EQUATIONS } from "./relativity";
 
 /**
  * Structural metadata for every equation index page on the site.
@@ -125,106 +127,8 @@ export const EQUATIONS: readonly Equation[] = [
     relatedTopicSlugs: ["damped-and-driven-oscillations"],
   },
   // ── Electrostatics ───────────────────────────────────────────────────────
-  {
-    slug: "coulombs-law",
-    latex: "F = k\\,\\frac{|q_1 q_2|}{r^2}",
-    relatedTopicSlugs: ["coulombs-law"],
-  },
-  {
-    slug: "coulomb-superposition",
-    latex: "\\vec F = \\sum_i \\vec F_i",
-    relatedTopicSlugs: ["coulombs-law"],
-  },
-  {
-    slug: "electric-field-point-charge",
-    latex: "E = k\\,\\frac{|q|}{r^2}",
-    relatedTopicSlugs: ["the-electric-field"],
-  },
-  {
-    slug: "electric-force-from-field",
-    latex: "\\vec F = q\\,\\vec E",
-    relatedTopicSlugs: ["the-electric-field"],
-  },
-  {
-    slug: "electric-field-superposition",
-    latex: "\\vec E = \\sum_i k\\,\\frac{q_i}{r_i^2}\\,\\hat r_i",
-    relatedTopicSlugs: ["the-electric-field"],
-  },
-  {
-    slug: "gauss-law",
-    latex: "\\oint_S \\vec E \\cdot d\\vec A = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}",
-    relatedTopicSlugs: ["gauss-law"],
-  },
-  {
-    slug: "gauss-spherical-field",
-    latex: "E = \\frac{Q_{\\text{enc}}}{4\\pi\\varepsilon_0\\, r^2}",
-    relatedTopicSlugs: ["gauss-law"],
-  },
-  {
-    slug: "gauss-line-charge-field",
-    latex: "E = \\frac{\\lambda}{2\\pi\\varepsilon_0\\, r}",
-    relatedTopicSlugs: ["gauss-law"],
-  },
-  {
-    slug: "gauss-plane-field",
-    latex: "E = \\frac{\\sigma}{2\\varepsilon_0}",
-    relatedTopicSlugs: ["gauss-law"],
-  },
-  {
-    slug: "electric-potential-point-charge",
-    latex: "V = k\\,\\frac{q}{r}",
-    relatedTopicSlugs: ["electric-potential"],
-  },
-  {
-    slug: "potential-difference-uniform-field",
-    latex: "\\Delta V = E\\,d",
-    relatedTopicSlugs: ["electric-potential", "capacitance-and-field-energy"],
-  },
-  {
-    slug: "electric-potential-energy",
-    latex: "U = qV = k\\,\\frac{qQ}{r}",
-    relatedTopicSlugs: ["electric-potential"],
-  },
-  {
-    slug: "capacitance-definition",
-    latex: "C = \\frac{Q}{V}",
-    relatedTopicSlugs: ["capacitance-and-field-energy"],
-  },
-  {
-    slug: "capacitance-parallel-plate",
-    latex: "C = \\frac{\\kappa\\,\\varepsilon_0 A}{d}",
-    relatedTopicSlugs: ["capacitance-and-field-energy"],
-  },
-  {
-    slug: "capacitor-energy",
-    latex: "U = \\tfrac{1}{2} C V^2",
-    relatedTopicSlugs: ["capacitance-and-field-energy"],
-  },
-  {
-    slug: "field-energy-density",
-    latex: "u = \\tfrac{1}{2}\\varepsilon_0 E^2",
-    relatedTopicSlugs: ["capacitance-and-field-energy"],
-  },
-  {
-    slug: "conductor-surface-field",
-    latex: "E = \\frac{\\sigma}{\\varepsilon_0}",
-    relatedTopicSlugs: ["conductors-and-shielding"],
-  },
-  {
-    slug: "image-charge-plane-force",
-    latex: "F = k\\,\\frac{q^2}{(2d)^2}",
-    relatedTopicSlugs: ["method-of-images"],
-  },
-  {
-    slug: "image-charge-sphere",
-    latex: "q' = -q\\,\\frac{R}{a}, \\quad b = \\frac{R^2}{a}",
-    relatedTopicSlugs: ["method-of-images"],
-  },
-  {
-    slug: "induced-charge-plane",
-    latex: "\\sigma(x) = -\\frac{q\\,d}{2\\pi\\,(x^2 + d^2)^{3/2}}",
-    relatedTopicSlugs: ["method-of-images"],
-  },
+  ...ELECTROMAGNETISM_EQUATIONS,
+
   ...circularMotion.equations,
   ...rotatingFrames.equations,
   {
@@ -333,6 +237,7 @@ export const EQUATIONS: readonly Equation[] = [
     relatedTopicSlugs: ["noethers-theorem"],
   },
   ...QUANTUM_EQUATIONS,
+  ...RELATIVITY_EQUATIONS,
 ];
 
 export function getEquation(slug: string): Equation | undefined {

@@ -1,0 +1,15 @@
+{
+  "name": "Second Image for an Insulated Sphere",
+  "whatItSolves": "Gives the charge to place at the centre of an insulated conducting sphere of net charge Q, besides the first image −q·R/a, when a point charge q is at distance a. For a neutral sphere Q is zero.",
+  "whenToUse": "Metal balls on insulating stands: the force on a nearby charge, the potential of the ball, and the attraction of a charge to a neutral ball.",
+  "whenNotTo": "Grounded spheres or spheres held at a fixed potential, whose charge is free to change.",
+  "commonMistakes": "Leaving the second image out, which makes the sphere's net charge −q·R/a instead of Q. Putting it anywhere but the centre, which would spoil the constant potential of the surface.",
+  "validity": "Point charge at rest outside a perfectly conducting insulated sphere, a greater than R. The potential of the sphere is then the second image divided by 4πε₀R.",
+  "symbols": {
+    "q_second": "Second image charge, at the centre of the sphere.",
+    "Q": "Net charge the sphere carries.",
+    "q": "The real charge, with its sign.",
+    "R": "Radius of the sphere.",
+    "a": "Distance of the point charge from the centre."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Field from Potential",
+  "whatItSolves": "Gives the electric field when the potential is known around a point. The field is the slope of the potential, pointing the way the potential falls fastest.",
+  "whenToUse": "To get the field after adding up potentials, to read a map of equipotentials, or to find the field along a line from a graph of the potential.",
+  "whenNotTo": "When the potential is known at one point only: a single value says nothing about the slope. When a magnetic field changes in time, a further term is needed.",
+  "commonMistakes": "Taking zero potential to mean zero field, or the reverse. Forgetting the minus sign. Reading the field from the height of the graph instead of its slope.",
+  "validity": "For fields of charges at rest. It does not depend on where V = 0 is chosen.",
+  "symbols": {
+    "E": "The electric field at the point.",
+    "Ex": "The part of the field along the x direction.",
+    "V": "The potential as a function of position.",
+    "x": "The position along the chosen direction.",
+    "nabla": "The gradient: the rates of change along x, y and z taken together as a vector."
+  }
+}

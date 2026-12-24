@@ -1,0 +1,15 @@
+{
+  "name": "Force from a Grounded Sphere",
+  "whatItSolves": "Gives the size of the attraction between a point charge q and a grounded conducting sphere of radius R whose centre is a distance a away. It is Coulomb's law between the charge and its image inside the sphere.",
+  "whenToUse": "A small charged body near a grounded metal ball. Far away the force falls as 1/a³; close to the surface it becomes the force from a plane.",
+  "whenNotTo": "Spheres that are insulated or carry charge: add the force of the second image at the centre.",
+  "commonMistakes": "Putting the image at the centre, or using a as the distance to the image. Expecting an inverse-square law: the image itself changes as the charge moves.",
+  "validity": "Point charge at rest outside a perfectly conducting sphere at zero potential, a greater than R.",
+  "symbols": {
+    "F": "Size of the force on the charge, towards the sphere.",
+    "q": "The real charge. Its sign does not affect the size of the result.",
+    "R": "Radius of the sphere.",
+    "a": "Distance of the charge from the centre of the sphere.",
+    "epsilon_0": "Vacuum permittivity."
+  }
+}

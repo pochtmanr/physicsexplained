@@ -1,0 +1,75 @@
+{
+  "glossary": [],
+  "physicists": [
+    {
+      "slug": "edward-morley",
+      "name": "Edward Morley",
+      "subtitle": "Chemist who weighed oxygen against hydrogen to one part in ten thousand, and shared with Michelson the search for the aether wind.",
+      "born": "1838",
+      "died": "1923",
+      "nationality": "American",
+      "bio": [
+        "Edward Williams Morley was born in Newark, New Jersey, on 29 January 1838, the eldest child of a Congregational minister, Sardis Morley, and of Anna Clarissa Treat, who had been a schoolteacher. The family soon moved to Hartford, Connecticut. He was often ill and learned at home until he was nineteen. His father taught him: he read before he was three, began Latin at six and Greek at eleven. On a shelf in his father's library he found a book called Conversations on Chemistry and liked it better than the Arabian Nights that stood beside it. At twelve he spent all his pocket money on experiments.",
+        "He entered Williams College in Massachusetts in 1857 and graduated in 1860 at the head of his class. He stayed to do astronomy, set up a transit telescope, and measured the latitude of the college observatory; that was his first published paper. He meant to be a minister like his father and finished his studies at Andover Theological Seminary in 1864. Then he served for a year with the Sanitary Commission, which cared for soldiers in the Civil War, at Fort Monroe in Virginia, and taught school. In 1868 a church at Twinsburg, Ohio, called him. At about the same time Western Reserve College, in nearby Hudson, offered him its chair of natural history and chemistry. He took the chair, and in December that year he married Isabella Birdsall.",
+        "He taught chemistry, geology and botany, turned a small room into a laboratory, and had his students do experiments instead of only hearing about them. From 1873 to 1888 he also taught chemistry and toxicology at the medical school in Cleveland and travelled between the two towns. In 1882 the college itself moved to Cleveland and became part of Western Reserve University. His classes there were on the third floor and his research in the basement. One day he wore a pedometer, and it showed that he had walked about twenty miles.",
+        "His first large research was on the air. The share of oxygen in it changes very slightly from day to day, and he built apparatus that measured the share to one four-hundredth of a per cent. The meteorologist Elias Loomis had suggested that sudden cold waves are not wind from the north but air that sinks from high above. Dalton's atomic theory said that high air should hold a little less oxygen. In 1880 Morley analysed the air of Hudson on 110 days in a row and compared the results with the weather maps. The oxygen ran low when air was likely to be sinking. He wrote only that the theory \"fairly well agrees with the facts\".",
+        "Then he turned from air to water, and to the number that chemistry needed most. Nearly every atomic weight was found by way of oxygen, so an error in oxygen spread through the whole table. William Prout had once supposed that all elements are built of hydrogen, which would make their weights whole numbers. Is oxygen exactly 16 times hydrogen? Morley worked on it for eleven years. He stored hydrogen in 600 grams of palladium, a metal that soaks up the gas, and weighed it there. He burned 42 litres of it at a time with 21 litres of oxygen in a sealed glass vessel, over an hour and a half, and weighed the water. Nobody before him had weighed all three in one experiment. He also found the ratio a second way, from the densities of the two gases.",
+        "Both ways gave 15.879. The Smithsonian Institution printed the work in 1895, and the chemist Frank Clarke later put its uncertainty at about one part in ten thousand. Morley took it as the end of Prout's idea. The reason that atomic weights are not whole numbers came later, with isotopes: a chemist's weight is an average over the kinds of atom in the sample. The effort broke his health. In 1895 he was given a year's leave and spent it resting in Europe.",
+        "In the middle of those eleven years came the work for which physicists know him. Albert Michelson, at the Case School next door, wanted to repeat Fizeau's measurement of light in moving water, and Morley's laboratory had what he needed. When Michelson fell ill he handed the money and the experiment to Morley, who had it ready when Michelson returned; they published it together in 1886. The search for the aether wind followed in the same laboratory in July 1887, and it too was a joint work. In 1900 Lord Kelvin asked Morley whether the result might depend on the stone that carried the mirrors. With Dayton Miller he built one cross of pine and one of steel, and reported in 1905 that any effect was at most a hundredth of the expected one.",
+        "He was president of the American Association for the Advancement of Science in 1895 and of the American Chemical Society in 1899, and the Royal Society gave him its Davy Medal in 1907. In 1906 he retired to West Hartford, Connecticut, and built a house with a small laboratory, where he analysed rocks from Java and Celebes, grew gladioli and drove his own car. He had once practised the piano for four hours a day, and one of his last acts was to give money for a church organ in memory of his wife, who died a few months before him. He died in Hartford on 24 February 1923."
+      ],
+      "contributions": [
+        "Found the atomic weight of oxygen, 15.879 with hydrogen as 1, by two independent methods (1895)",
+        "Was the first to weigh the hydrogen, the oxygen and the water in one synthesis of water",
+        "Measured the densities of oxygen and hydrogen and the volumes in which they combine",
+        "Followed the share of oxygen in the air day by day and linked its dips to sinking cold air (1878–82)",
+        "Repeated Fizeau's moving-water experiment with Michelson (1886) and searched with him for the aether wind (1887)",
+        "Repeated the search with Dayton Miller on frames of pine and steel (1902–05), and found at most a hundredth of the expected effect",
+        "Measured how much moisture gases keep after drying, which other exact work with gases depends on"
+      ],
+      "majorWorks": [
+        {
+          "title": "Influence of Motion of the Medium on the Velocity of Light",
+          "year": "1886",
+          "description": "With Albert Michelson, American Journal of Science 31. Fizeau's result confirmed."
+        },
+        {
+          "title": "On the Relative Motion of the Earth and the Luminiferous Ether",
+          "year": "1887",
+          "description": "With Albert Michelson, American Journal of Science 34. The Cleveland experiment."
+        },
+        {
+          "title": "Amount of moisture left in a gas after drying by phosphorus pentoxide",
+          "year": "1887",
+          "description": "American Journal of Science 34. A preparation for weighing gases exactly."
+        },
+        {
+          "title": "On the feasibility of establishing a light-wave as the ultimate standard of length",
+          "year": "1889",
+          "description": "With Albert Michelson. The plan that Michelson carried out on the standard metre in 1892–93."
+        },
+        {
+          "title": "On the Densities of Oxygen and Hydrogen, and on the Ratio of Their Atomic Weights",
+          "year": "1895",
+          "description": "Smithsonian Contributions to Knowledge, no. 980. His main work: every weighing, the apparatus and the result."
+        },
+        {
+          "title": "Report of an experiment to detect the FitzGerald–Lorentz effect",
+          "year": "1905",
+          "description": "With Dayton Miller. The aether search on a steel cross with mirrors held apart by rods of pine."
+        },
+        {
+          "title": "Contributions to the petrography of Java and Celebes",
+          "year": "1915",
+          "description": "With Joseph Iddings, Journal of Geology 23. Rock analyses from his private laboratory; his last contribution to chemistry."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "michelson-morley"
+        }
+      ]
+    }
+  ]
+}

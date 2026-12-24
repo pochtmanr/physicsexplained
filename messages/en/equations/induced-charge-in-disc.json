@@ -1,0 +1,14 @@
+{
+  "name": "Induced Charge Within a Disc",
+  "whatItSolves": "Gives how much of the charge induced on a grounded plane lies within a disc of radius w centred under the charge q. As the disc grows the result tends to −q.",
+  "whenToUse": "Judging how large a real plate must be to act as an infinite one: the part outside the disc is about d/w of the total when w is much larger than d.",
+  "whenNotTo": "Discs that are not centred under the charge, and plates that end within the disc.",
+  "commonMistakes": "Taking the plate to be infinite as soon as it is a little wider than the height: a disc with w = d holds only 29% of the induced charge, and one with w = 10d holds 90%.",
+  "validity": "Point charge at rest above an infinite, grounded, perfectly conducting plane.",
+  "symbols": {
+    "Q": "Induced charge within the disc, opposite in sign to q.",
+    "q": "The real charge, with its sign.",
+    "d": "Height of the charge above the plane.",
+    "w": "Radius of the disc."
+  }
+}

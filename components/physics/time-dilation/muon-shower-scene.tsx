@@ -19,17 +19,16 @@ import { SPEED_OF_LIGHT } from "@/lib/physics/constants";
 /**
  * §02.1 MONEY SHOT — atmospheric muon shower.
  *
- * Cosmic-ray muons are created at ~10 km altitude with rest-frame half-life
- * τ = 2.2 μs. At β = 0.995, classical reasoning predicts ~660 m of travel
- * before half decay; only ~7% should reach sea level. Detectors observe
- * ~7× that survival rate. γ ≈ 10 explains it exactly: in the lab the muon's
- * internal clock runs slow, so 22 μs of lab time corresponds to only 2.2 μs
- * of proper time — exactly one half-life.
+ * Cosmic-ray muons are created at ~10 km altitude with a mean life at rest of
+ * τ = 2.2 μs. At β = 0.995, classical reasoning predicts ~660 m of travel on
+ * average, and about 2 in ten million at sea level. γ ≈ 10 changes that to 22 %:
+ * in the lab the muon's internal clock runs slow, so 22 μs of lab time
+ * corresponds to only 2.2 μs of proper time — one mean life.
  *
  * The scene drops 300 muons from the top of a 10 km column. Each muon
  * travels at 0.995c. A proper-time clock on each muon advances at 1/γ the
  * rate of the lab clock. Each muon decays at a random proper time drawn
- * from `2^(-t_proper/τ)`. The HUD reports lab clock, proper clock, γ,
+ * from `e^(-t_proper/τ)`. The HUD reports lab clock, proper clock, γ,
  * surviving population, and the classical-vs-relativistic counts.
  */
 
@@ -38,14 +37,14 @@ const MAX_HEIGHT = 540;
 const N_MUONS = 300;
 const ALT_M = 10_000; // 10 km column
 const BETA = 0.995;
-const TAU = 2.2e-6; // seconds — rest-frame muon half-life
+const TAU = 2.2e-6; // seconds — mean life of a muon at rest
 const RUN_LAB_DURATION = 1.05 * (ALT_M / (BETA * SPEED_OF_LIGHT)); // ~35 μs
 const ANIMATION_SPEED = RUN_LAB_DURATION / 5; // play full descent in ~5 s
 const MARGIN_X = 110;
 const MARGIN_Y = 32;
 
 interface Muon {
-  /** Proper-time half-life sample: muon decays once t_proper exceeds this. */
+  /** Proper time of decay: the muon decays once t_proper exceeds this. */
   decayProperTime: number;
   /** Horizontal jitter in [-1, 1] for visual spread. */
   xJitter: number;
@@ -62,10 +61,10 @@ export function MuonShowerScene() {
   const muons = useMemo<Muon[]>(() => {
     const arr: Muon[] = [];
     for (let i = 0; i < N_MUONS; i++) {
-      // Sample a decay proper-time from N₀ · 2^(−t/τ).
-      // Equivalent: t = -τ · log2(U) for U ∈ (0,1].
+      // Sample a decay proper-time from N₀ · e^(−t/τ).
+      // Equivalent: t = -τ · ln(U) for U ∈ (0,1].
       const u = Math.random();
-      const decay = -TAU * Math.log2(u || 1e-12);
+      const decay = -TAU * Math.log(u || 1e-12);
       const xJitter = Math.random() * 2 - 1;
       arr.push({ decayProperTime: decay, xJitter });
     }
@@ -208,7 +207,7 @@ export function MuonShowerScene() {
       ctx.fillText(`proper clock  = ${(tProper * 1e6).toFixed(3)} μs`, hudX, hy);
       hy += lh;
       ctx.fillStyle = tokens.textDim;
-      ctx.fillText(`τ (half-life) = ${(TAU * 1e6).toFixed(1)} μs`, hudX, hy);
+      ctx.fillText(`τ (mean life) = ${(TAU * 1e6).toFixed(1)} μs`, hudX, hy);
       hy += lh + 4;
 
       ctx.fillStyle = tokens.cyan;
@@ -223,14 +222,14 @@ export function MuonShowerScene() {
       hy += lh;
       ctx.fillStyle = tokens.orange;
       ctx.fillText(
-        `classical     = ${(classicalFrac * N_MUONS).toFixed(0)}  (${(classicalFrac * 100).toFixed(1)}%)`,
+        `classical     = ${(classicalFrac * N_MUONS).toFixed(0)}  (${classicalFrac >= 0.001 ? (classicalFrac * 100).toFixed(1) : "< 0.1"}%)`,
         hudX,
         hy,
       );
       hy += lh;
       const ratio = relFrac / Math.max(1e-30, classicalFrac);
       ctx.fillStyle = tokens.textBright;
-      ctx.fillText(`excess factor = ×${ratio < 1e6 ? ratio.toFixed(0) : ratio.toExponential(1)}`, hudX, hy);
+      ctx.fillText(`excess factor = ×${ratio < 1000 ? ratio.toFixed(0) : Number(ratio.toPrecision(2)).toLocaleString("en-US")}`, hudX, hy);
 
       // Bottom-right: status caption
       ctx.fillStyle = tokens.textFaint;
@@ -253,9 +252,9 @@ export function MuonShowerScene() {
       />
       <p className="font-mono text-[11px] text-[var(--color-fg-3)]">
         300 muons, 10 km column, β = 0.995. Cyan dots = living muons; faint
-        magenta dots mark where each muon decayed. The cyan reading is what
-        sea-level detectors actually see; the orange reading is the
-        no-dilation prediction. The disagreement is the experimental fact.
+        magenta dots mark where each muon decayed. The cyan reading is the
+        count with time dilation, which measurements bear out; the orange reading
+        is the no-dilation prediction. The disagreement is the experimental fact.
       </p>
     </div>
   );

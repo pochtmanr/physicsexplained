@@ -4,6 +4,9 @@ import {
   tPrime,
   xPrime,
   ordering,
+  restClockOffset,
+  betaOfSimultaneity,
+  orderCanFlip,
 } from "@/lib/physics/relativity/simultaneity";
 import { SPEED_OF_LIGHT } from "@/lib/physics/constants";
 import { gamma } from "@/lib/physics/relativity/types";
@@ -48,7 +51,7 @@ describe("tPrimeDifference — sign convention (train and platform)", () => {
   it("observer moving toward the smaller-x event sees that event later", () => {
     // Events: A at x = 0, B at x = +L = 100 m, both at t = 0.
     // Boost β = +0.5 means the new frame moves in +x relative to lab,
-    // i.e. toward event B. From that frame, B is the "rear" event, A is "front".
+    // i.e. toward event B: B is the front event, A the rear one.
     // Algebra: t_A' − t_B' = γ β (L − 0) / c > 0  ⇒  A is LATER (B is EARLIER).
     // i.e. the observer moving toward A (β < 0) would see A first; the
     // observer moving toward B (β > 0) sees B first.
@@ -101,5 +104,45 @@ describe("ordering — edge cases", () => {
     // t1 = 1 ns later than t2, same x
     expect(ordering(1e-9, 0, 0, 0, 0)).toBe(1);
     expect(ordering(0, 0, 1e-9, 0, 0)).toBe(-1);
+  });
+});
+
+describe("restClockOffset — the rear clock is ahead by βL₀/c", () => {
+  it("matches two train clocks read at one platform time", () => {
+    const beta = 0.6;
+    const L0 = 600;
+    // Ends of the train at platform time 0, train centre at the origin.
+    const half = L0 / gamma(beta) / 2;
+    const rear = tPrime(0, -half, beta);
+    const front = tPrime(0, half, beta);
+    expect(rear - front).toBeCloseTo(restClockOffset(beta, L0), 18);
+    expect(rear).toBeGreaterThan(front);
+  });
+
+  it("is 0.198 ps for a 200 m train at 320 km/h", () => {
+    expect(restClockOffset(320 / 3.6 / C, 200) * 1e12).toBeCloseTo(0.1978, 4);
+  });
+
+  it("adds up to 207.4 ns once around the equator (Ashby 2003)", () => {
+    const v = 7.2921151e-5 * 6378137;
+    expect(restClockOffset(v / C, 2 * Math.PI * 6378137) * 1e9).toBeCloseTo(207.4, 1);
+  });
+});
+
+describe("betaOfSimultaneity and orderCanFlip", () => {
+  it("finds the frame that puts both events at one time", () => {
+    const beta = betaOfSimultaneity(2e-6, 900)!;
+    expect(beta).toBeCloseTo(0.6662, 4);
+    expect(tPrimeDifference(2e-6, 900, 0, 0, beta)).toBeCloseTo(0, 18);
+    expect(ordering(2e-6, 900, 0, 0, 0.8)).toBe(-1);
+    expect(orderCanFlip(2e-6, 900)).toBe(true);
+  });
+
+  it("has no such frame when light can connect the events", () => {
+    expect(betaOfSimultaneity(4e-6, 900)).toBeNull();
+    expect(orderCanFlip(4e-6, 900)).toBe(false);
+    expect(betaOfSimultaneity(1e-6, 0)).toBeNull();
+    expect(betaOfSimultaneity(0, 900)).toBe(0);
+    for (const b of [-0.99, -0.5, 0.5, 0.99]) expect(ordering(4e-6, 900, 0, 0, b)).toBe(1);
   });
 });

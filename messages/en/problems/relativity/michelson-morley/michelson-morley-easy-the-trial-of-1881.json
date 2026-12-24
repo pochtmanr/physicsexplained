@@ -1,0 +1,47 @@
+{
+  "statement": "In April 1881, at Potsdam, Michelson turned his first interferometer in the supposed aether wind. Each arm was 1.2 m long, and he reckoned with light of 600 nm. How far should the fringes have moved in a quarter turn, if the aether stands still and the Earth moves through it at 29.8 km/s? Use c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "Why does the pattern move at all when the instrument is turned?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "One beam gets a head start of v/c, about one part in ten thousand.",
+          "why": "That first-power effect cancels between the way out and the way back. Only v²/c² is left, about one part in a hundred million."
+        },
+        {
+          "id": "b",
+          "text": "Turning takes time, and the Earth moves on meanwhile.",
+          "why": "The Earth's speed hardly changes during a turn. What changes is which arm lies along it."
+        },
+        {
+          "id": "c",
+          "text": "The beam along the wind is late by a little, and turning makes the other beam the late one."
+        },
+        {
+          "id": "d",
+          "text": "The wind bends the beams, so they miss each other in the telescope.",
+          "why": "A beam does run at a slant across the wind, but the two still meet. The effect is a delay, counted in wavelengths."
+        }
+      ]
+    },
+    "waves": {
+      "prompt": "How many wavelengths fit into one arm, there and back?",
+      "hint": "Divide 2L by λ, both in metres.",
+      "commonMistakes": [
+        "used the arm one way only",
+        "left the wavelength in nanometres"
+      ]
+    },
+    "dN": {
+      "prompt": "Find the expected change of the pattern, in fringes.",
+      "hint": "Multiply that number by v²/c². The factor 2 for the swap of the arms and the factor ½ from the difference of the two times have already cancelled.",
+      "commonMistakes": [
+        "used v/c instead of its square",
+        "doubled the result once more, as Michelson himself did in 1881"
+      ]
+    }
+  },
+  "finalAnswerProse": "The pattern should have moved by about 0.04 of a fringe, too little for the instrument of 1881 to settle the matter.",
+  "walkthrough": "There and back, one arm holds 2L/λ = 2.4 m / 600 nm = 4.0 × 10⁶ wavelengths.\n\nThe Earth's speed gives v/c = 2.98 × 10⁴ / 2.998 × 10⁸ = 9.94 × 10⁻⁵, so v²/c² = 9.88 × 10⁻⁹.\n\nThe change is ΔN = (2L/λ)(v²/c²) = 4.0 × 10⁶ × 9.88 × 10⁻⁹ ≈ 0.040 fringe.\n\nMichelson expected twice as much from the Earth's motion alone, because he took the time across the wind to be 2L/c. Potier and then Lorentz corrected him. The stone of 1887 had arms about nine times as long, which brought the number up to 0.4."
+}

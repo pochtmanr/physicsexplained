@@ -1,0 +1,53 @@
+{
+  "statement": "A light clock has two mirrors 0.300 m apart, one above the other. It passes you at 0.600 c, moving sideways to its light. Find the time of one tick, up and back, in the clock's own frame and in yours, and how far the clock moves in your frame during that tick. Use c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "What is the same in both frames?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The time of one tick.",
+          "why": "That was the old assumption. If the tick were the same, the light on its longer path in your frame would have to move faster than c."
+        },
+        {
+          "id": "b",
+          "text": "The speed of the light and the distance between the mirrors."
+        },
+        {
+          "id": "c",
+          "text": "The length of the light's path.",
+          "why": "In the clock's frame the path goes straight up and down. In your frame the mirrors move on meanwhile, so the path is a longer slant."
+        },
+        {
+          "id": "d",
+          "text": "Only the speed of the light; the distance between the mirrors shrinks.",
+          "why": "Lengths shrink along the motion only. The mirrors are apart at right angles to it, and such a distance is the same in both frames."
+        }
+      ]
+    },
+    "tau": {
+      "prompt": "Find the tick in the clock's own frame, Δτ, in ns.",
+      "hint": "The light goes up and back: a path 2L at speed c.",
+      "commonMistakes": [
+        "counted only the way up"
+      ]
+    },
+    "t": {
+      "prompt": "Find the tick in your frame, Δt, in ns.",
+      "hint": "Δt = γΔτ, with γ = 1/√(1 − 0.600²) = 1/0.800.",
+      "commonMistakes": [
+        "multiplied by √(1 − v²/c²), which makes the moving clock fast",
+        "used 1 − v/c in place of √(1 − v²/c²)"
+      ]
+    },
+    "x": {
+      "prompt": "Find how far the clock moves in your frame during one tick, in m.",
+      "hint": "Distance = v Δt, with the time of your frame.",
+      "commonMistakes": [
+        "used the clock's own time Δτ, which gives 0.36 m"
+      ]
+    }
+  },
+  "finalAnswerProse": "One tick lasts 2.00 ns in the clock's own frame and 2.50 ns in yours; the clock moves 0.450 m meanwhile.",
+  "walkthrough": "In its own frame the light covers 2L = 0.600 m, so Δτ = 0.600 / 2.998 × 10⁸ s = 2.00 ns.\n\nIn your frame γ = 1/√(1 − 0.36) = 1.25, so Δt = 1.25 × 2.00 ns = 2.50 ns.\n\nThe clock moves v Δt = 0.600 × 2.998 × 10⁸ × 2.50 × 10⁻⁹ m = 0.450 m.\n\nCheck with the triangle: half the path is √(0.300² + 0.225²) m = 0.375 m, the whole path 0.750 m, and 0.750 m / 2.50 ns = c."
+}

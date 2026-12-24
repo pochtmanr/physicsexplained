@@ -2,6 +2,15 @@
   "name": "Superposition of Fields",
   "whatItSolves": "Gives the total electric field at a point from several charges: the vector sum of the field each charge would make on its own.",
   "whenToUse": "Any arrangement of point charges: dipoles, charges on a line or at the corners of a shape. Split each field into components, add the components, then combine.",
-  "whenNotTo": "It is always true in vacuum, but for continuous charge the sum becomes an integral; with symmetry, Gauss's law is usually quicker.",
-  "commonMistakes": "Adding the sizes of the fields without regard to direction. Getting the direction of a negative charge's field wrong: it points toward the charge. Using the distance to the wrong charge in one of the terms."
+  "whenNotTo": "It holds for every arrangement of charge in vacuum. For charge spread over a line, a surface or a volume the sum becomes an integral, and with enough symmetry Gauss's law is quicker. If a conductor is near, include the charges induced on it.",
+  "commonMistakes": "Adding the sizes of the fields without regard to direction. Getting the direction of a negative charge's field wrong: it points toward the charge. Using the distance to the wrong charge in one of the terms.",
+  "validity": "An experimental law: the field of each charge at rest is not changed by the presence of the others. The charges must be counted where they actually are, after any conductor or insulator nearby has responded.",
+  "symbols": {
+    "E": "Total electric field at the point, a vector.",
+    "r": "Position of the point where the field is wanted.",
+    "q_i": "Charge number i, with its sign.",
+    "r_i": "Distance from charge number i to the point.",
+    "r_hat_i": "Unit vector from charge number i to the point; it has no unit.",
+    "k": "Coulomb's constant, 1/(4πε₀)."
+  }
 }

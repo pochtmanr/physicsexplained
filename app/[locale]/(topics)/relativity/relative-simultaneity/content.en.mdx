@@ -5,95 +5,180 @@ import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { TrainAndPlatformScene } from "@/components/physics/relative-simultaneity/train-and-platform-scene";
+import { TwoFrameLightningScene } from "@/components/physics/relative-simultaneity/two-frame-lightning-scene";
 import { SpacetimeDiagramScene } from "@/components/physics/relative-simultaneity/spacetime-diagram-scene";
 import { SimultaneitySliderScene } from "@/components/physics/relative-simultaneity/simultaneity-slider-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Albert Einstein", href: "/physicists/albert-einstein" },
+  { type: "physicist", label: "Henri Poincaré", href: "/physicists/henri-poincare" },
   { type: "physicist", label: "Hermann Minkowski", href: "/physicists/hermann-minkowski" },
   { type: "term", label: "Relativity of simultaneity", href: "/dictionary/simultaneity-relative" },
+  { type: "term", label: "Two postulates", href: "/dictionary/two-postulates" },
+  { type: "term", label: "Lorentz transformation", href: "/dictionary/lorentz-transformation" },
+  { type: "term", label: "Length contraction", href: "/dictionary/length-contraction" },
+  { type: "term", label: "Spacetime", href: "/dictionary/spacetime" },
+  { type: "term", label: "Invariant interval", href: "/dictionary/invariant-interval" },
 ]}>
 
 
 <TopicHeader
   eyebrow="FIG.05 · SPECIAL RELATIVITY: FOUNDATIONS"
   title="THE RELATIVITY OF SIMULTANEITY"
-  subtitle="Two lightning bolts strike — and the train passenger disagrees with you about which came first."
+  subtitle="Two lightning bolts strike — and the train passenger disagrees with you about whether they struck together."
 />
 
-<Section index={1} title="The setup">
+<Section index={1} title="A fine day in Bern">
 
-A train moves to the right past a platform at constant velocity $v$. Stand on the platform; call yourself observer P. At the exact moment the center of the train passes you, two lightning bolts strike — one at the front of the train, one at the rear. Both leave scorch marks. Both leave a flash. The marks are physical: anyone, in any frame, can later walk along the train and confirm that yes, the front of the carriage and the rear of the carriage were each struck once.
+One day in May 1905 <PhysicistLink slug="albert-einstein">Albert Einstein</PhysicistLink> went to see his friend Michele Besso, a colleague at the patent office in Bern, with a problem he could not solve. He wanted to keep [two principles](/relativity/einsteins-two-postulates): the laws of physics are the same in every <Term slug="inertial-frame">inertial frame</Term>, and light moves at $c$ whatever its source does. Together they seemed impossible. If a flash passes the platform at $c$, how can it also pass a moving train at $c$?
 
-Inside the train, sitting in the middle car, is observer T. She watches the same two bolts — the same two physical strikes — through her window. The question is sharp and small: did the bolts strike at the same time?
+They talked it through from every side and Einstein went home. The next day he came back and, without saying hello, told Besso that he had solved it. "Time cannot be absolutely defined," he explained years later, "and there is an inseparable relation between time and signal velocity." The manuscript reached the journal on 30 June, and the one person it thanks is Besso.
 
-P will say *yes*. T will say *no*. Neither is mistaken. Neither is using the wrong instrument. Both are reading off light pulses that move at $c$ in their own frame, and both are answering the same question. The disagreement is not measurement error. It is geometry. Before this page is over, the universal "now" that has structured every physical statement you have ever heard — the assumption that two events spatially separated can sensibly be called simultaneous — will be gone.
+The story comes from a talk Einstein gave in Kyoto on 14 December 1922, seventeen years after the event, and we have it only through the notes of his interpreter, Jun Ishiwara (here in Yoshimasa Ono's translation). The exact words may be off. The physics is not in doubt, because the paper opens with it. Before any formula for moving bodies, it asks what we mean when we say that two things happen at the same time.
 
 </Section>
 
-<Section index={2} title="The platform observer's view">
+<Section index={2} title="What &quot;at the same time&quot; means">
 
-P stands at the midpoint of the platform. The bolts strike both ends of the train at the moment the train's center passes her. Light from each strike then propagates at $c$ outward in both directions. The front-bolt's light moves backward toward her at speed $c$; the rear-bolt's light moves forward toward her at $c$. The two pulses started at equal distances from P (the train half-length $L/2$, in the platform frame) and travel at the same speed. They arrive at P at the same instant.
+When a train arrives at 7 o'clock, the hand of your watch points to 7 and the train is beside you. Both things happen here, and you can see them together. This is Einstein's own example, and it is the easy case. But when did something happen a kilometre away? You could note when you *saw* it, but light took time to reach you. To correct for that you need a clock over there, and that clock has to be set to agree with yours.
 
-<SceneCard caption="FIG.05a — Train and platform. Two bolts strike at t = 0; amber pulses propagate at c in both directions. Platform observer P (cyan) receives both pulses simultaneously. Passenger T (magenta) is moving toward the front-bolt's pulse and meets it first.">
+Einstein gave a recipe. Send a flash from clock A at the time $t_A$. It reaches clock B, is reflected, and is back at A at $t_A'$. The two clocks are synchronised if B showed the time halfway between:
+
+<EquationBlock id="EQ.01">
+$$t_B = \frac{t_A + t_A'}{2}$$
+</EquationBlock>
+
+This says that light needs as long to go out as to come back. Nobody can check that with one clock, and with two clocks you would first have to synchronise them. Einstein called it a definition. <PhysicistLink slug="henri-poincare">Henri Poincaré</PhysicistLink> had made the same point in 1898, in "The Measure of Time": astronomers assume that light is equally fast in all directions, and the assumption gives them a rule for simultaneity.
+
+One consequence is all we shall need. Stand midway between two places. If flashes sent from them reach you together, they were sent together. If one reaches you first, it was sent first. The rule holds for anyone *at rest* midway, in any inertial frame, since light moves at $c$ in all of them.
+
+</Section>
+
+<Section index={3} title="Two strikes, seen from the platform">
+
+The railway version comes from the popular book on relativity that Einstein finished in December 1916. A train runs past a platform at the speed $v$. A passenger T sits exactly in the middle of the train, and an observer P stands on the platform. At the moment when T passes P, lightning strikes both ends of the train. Each bolt leaves a scorch mark on the train and another on the platform.
+
+P stands midway between the marks on the platform, and the two flashes reach P together. By the rule, the strikes were simultaneous. Call the moment of the strikes $t = 0$ and the length of the train on the platform $L$. Then both flashes arrive at $L/2c$.
+
+Now follow the passenger, still using the platform's clocks and rulers. T is moving towards the place where the front was struck and away from the place where the rear was struck. The front flash and T approach each other, and the gap $L/2$ between them closes at the rate $c + v$. The rear flash has to catch up, and its gap closes at only $c - v$. The flashes meet T at
+
+<EquationBlock id="EQ.02">
+$$t_{\text{front}} = \frac{L/2}{c + v}, \qquad t_{\text{rear}} = \frac{L/2}{c - v}$$
+</EquationBlock>
+
+No flash has gone faster or slower than $c$. The rates $c \pm v$ say how fast a *gap* between two things changes, as judged by a third party.
+
+<SceneCard caption="FIG.05a — the strikes in the platform's frame. Lightning hits both ends of the moving train at once. The two flashes reach P together and reach the passenger T one after the other, the front one first." className="w-full">
   <TrainAndPlatformScene />
 </SceneCard>
 
-P's argument is airtight given Galileo and given Newton: equal distances, equal speeds, equal travel times — therefore equal departure times. The bolts struck simultaneously. She writes it in her notebook and signs it. The two events are *simultaneous in the platform frame*. <PhysicistLink slug="albert-einstein" /> built the 1905 paper around exactly this style of operational reasoning: a "simultaneous" judgment is a judgment about the *arrival* of light signals at a midpoint, not about some abstract Newtonian time-coordinate. P has done it correctly.
+For a train that is 600 m long at rest and moves at $0.6\,c$, the front flash reaches T at 0.50 µs and the rear flash at 2.00 µs. So far nobody disagrees about anything. That T receives the front flash first is a plain fact: T can record both arrivals on one wristwatch, at one seat. The question is what T should conclude from it.
 
 </Section>
 
-<Section index={3} title="The passenger's view">
+<Section index={4} title="The same strikes, in the train">
 
-Now ride along with T inside the train. In her frame, she is at rest at the center of her carriage, and the bolts struck both ends of *her* car. Light from each bolt propagates outward at $c$ — postulate two, the speed of light is the same in all inertial frames, applies inside the train as much as outside it.
+It is tempting to say: the passenger got the front flash early because of running into it, so allow for that and the strikes come out simultaneous after all. That is the platform's account. In the train's own frame it is false. There the passenger sits still, and the platform slides past.
 
-But T is not standing equidistant from where the pulses *will* be when they meet her. While the front-bolt's flash propagates rearward at $c$ inside the train, T is moving forward; the front-bolt pulse and T are converging. While the rear-bolt's flash propagates forward at $c$ inside the train, T is moving away from it; the rear-bolt pulse and T are receding. The two pulses move at the same speed inside her frame, but the geometry of approach is asymmetric for as long as the train is moving relative to whatever launched the pulses — and since the strikes are events fixed in spacetime, that motion is not removable by changing reference frame.
+So let T reason as P did.
 
-T meets the front-bolt's pulse first. Some moments later, she meets the rear-bolt's pulse. Two pulses, same speed, two different arrival times — the only possible explanation, *given postulate two*, is that the front bolt struck before the rear bolt. T writes it in her notebook and signs it: the front-bolt struck first.
+1. I am at rest in the middle of the train. The scorch marks on the train are equally far from me.
+2. Light from each mark comes to me at $c$, as it does in every inertial frame. Both trips take the same time.
+3. The front flash arrived first. Therefore the front was struck first.
 
-</Section>
+Every step is as good as P's. The passenger has corrected for the travel time of light, exactly as P has, and *still* finds that the strikes were not simultaneous. This is the <Term slug="simultaneity-relative">relativity of simultaneity</Term>.
 
-<Section index={4} title="Both are right">
+By how much do they differ? On the platform's clocks the two flashes reach T a time $t_{\text{rear}} - t_{\text{front}} = Lv/(c^2 - v^2) = \gamma^2 vL/c^2$ apart, with $\gamma = 1/\sqrt{1 - v^2/c^2}$. T's watch, present at both arrivals, runs slow for the platform by the factor $\gamma$ that the [light clock](/relativity/einsteins-two-postulates) gives, so it shows $\gamma vL/c^2$. The two trips took equal times in the train, so the strikes themselves were just as far apart. With $\Delta x$ for the distance from the rear strike to the front one on the platform, and $\Delta t'$ for the time from the rear strike to the front one in the train,
 
-P says simultaneous. T says front first. Newton would have called one of them mistaken; relativity calls them *both correct in their own frame*. The Lorentz transformation of the time coordinate makes this precise: for two events $E_1 = (t_1, x_1)$ and $E_2 = (t_2, x_2)$ in the platform frame, the time interval the train passenger measures is
-
-<EquationBlock id="EQ.01">
-$$ t_1' - t_2' = \gamma\!\left[\,(t_1 - t_2) - \frac{\beta}{c}\,(x_1 - x_2)\right]. $$
+<EquationBlock id="EQ.03">
+$$\Delta t' = -\,\frac{\gamma v\,\Delta x}{c^2}$$
 </EquationBlock>
 
-Read the second term. When the events are simultaneous in the platform frame, $t_1 - t_2 = 0$ — but if they are spatially separated along the boost direction, $x_1 - x_2 \neq 0$, and the cross-term $\gamma \beta (x_1 - x_2)/c$ is *not* zero. The train passenger sees a non-zero $\Delta t'$. The sign of that interval depends on the sign of $\beta$: an observer moving in $+x$ assigns a later $t'$ to the event with smaller $x$, an observer moving in $-x$ assigns a later $t'$ to the event with larger $x$, and the stationary observer sees both events at the same $t'$. Galilean relativity, with its rule $t' = t$, has no such cross-term and no such disagreement. The new term is the entire content of "Newtonian time was an approximation."
+The minus sign says that the front strike comes first.
+
+<SceneCard caption="FIG.05b — one pair of strikes, drawn in two frames. Above, the train moves and the strikes are simultaneous. Below, the platform moves, the passenger sits still midway, and the front is struck first. In each picture light moves at c and the moving body is contracted." className="w-full">
+  <TwoFrameLightningScene />
+</SceneCard>
+
+The two pictures look different and agree on everything that happens at one place. The passenger can even explain why P received both flashes together: P is carried towards the rear, away from the front flash, which had a head start and needed it. Neither picture is the true one of which the other is a distortion.
+
+<Callout variant="warning">
+The disagreement is not about when the flashes were seen. It is what remains after both observers have allowed for the time that light took to reach them.
+</Callout>
 
 </Section>
 
-<Section index={5} title="The geometry">
+<Section index={5} title="The rear clock is ahead">
 
-Plot the events on a spacetime diagram. Lab-frame axes: $ct$ vertical, $x$ horizontal. Two events at the same $ct$ coordinate but different $x$ — they sit on the same horizontal line, the lab observer's "now". A boosted frame's "now", however, is *not* horizontal: it is tilted by $\beta$. The line of constant $t'$ is the slope-$\beta$ line through any event in the boosted frame. As $|\beta|$ increases, the boosted-frame's simultaneity slice tilts more and more. Two events that were horizontally aligned in the lab are no longer aligned on any boosted-frame slice — except $\beta = 0$.
+Put clocks along the train and let the crew synchronise them with flashes. In the train's frame they all agree. Look at them from the platform at the moment of the strikes. The bolt at the front hits a clock that reads $-0.60$ µs, and the bolt at the rear hits a clock that reads $+0.60$ µs. The readings where the bolts struck are burnt in, so both frames must accept them. The train says: the front was struck 1.20 µs earlier. The platform says: the strikes were simultaneous, and the train's rear clock is ahead.
 
-<SceneCard caption="FIG.05b — Spacetime diagram. Two events at (x = ±1, ct = 2). Drag β to tilt the boosted frame's axes. The magenta dashed line is the boosted observer's 'now' through event A; event B falls off it as soon as β ≠ 0.">
+The moving train is shorter than its rest length by the <Term slug="length-contraction">contraction</Term> factor, $L = L_0/\gamma$, so the factor $\gamma$ in EQ.03 cancels:
+
+<EquationBlock id="EQ.04">
+$$t'_{\text{rear}} - t'_{\text{front}} = \frac{v L_0}{c^2}$$
+</EquationBlock>
+
+The division by $c^2$ explains why no clock had ever shown it. A French TGV Duplex is 200 m long and runs at up to 320 km/h. Its rear clock is ahead by $2 \times 10^{-13}$ s, in which light covers 0.06 mm. Speed was never the only way to make the effect large, though: distance works as well.
+
+Clocks around the Earth's equator move at 465 m/s. Synchronise each with its neighbour to the east by light signals, all the way round, and the last clock disagrees with the first by 207 ns. A GPS receiver turns a timing error of 207 ns into 62 m, so the correction is built into the system. In 1984 it was tested round the world, with clocks in Boulder, Braunschweig and Tokyo compared through GPS satellites; the result agreed with the calculation to better than 2 percent.
+
+For the stars it grows to hours. The Earth goes round the Sun at 29.8 km/s. For a star 4.25 light-years away in the plane of the orbit, "now" in the Earth's frame is 3.7 hours off the Sun's "now", one way at one time of year and the other way six months later. For the Andromeda galaxy, 2.5 million light-years off, a stroll is enough. Two people who pass in the street at walking speed differ by days about what is happening there now, a point made by <PhysicistLink slug="roger-penrose">Roger Penrose</PhysicistLink>. Neither can see it: light from those events will arrive in 2.5 million years.
+
+</Section>
+
+<Section index={6} title="Now is a slice">
+
+Two results are enough to compare any two clocks. A train clock fixed at the distance $x_0$ in front of the middle runs slow, and is behind by $v x_0/c^2$. On the platform it reads $t' = t/\gamma - v x_0/c^2$. At the time $t$ it is at the place $x = vt + x_0/\gamma$, so $x_0 = \gamma(x - vt)$. Put this in, use $1/\gamma^2 = 1 - v^2/c^2$, and the time in the train of an event at $(t, x)$ is $t' = \gamma(t - vx/c^2)$. For two events,
+
+<EquationBlock id="EQ.05">
+$$\Delta t' = \gamma\left(\Delta t - \frac{v\,\Delta x}{c^2}\right)$$
+</EquationBlock>
+
+This is the time part of the <Term slug="lorentz-transformation">Lorentz transformation</Term>. Galileo's rule was $\Delta t' = \Delta t$. The new term depends on *where* the events are, and it is what two frames disagree about when they disagree about "now".
+
+Draw it. In a diagram with position along and $ct$ upward, all events at one platform time lie on a horizontal line. All events at one train time lie on a line that rises by $\beta = v/c$ for each unit of distance.
+
+<SceneCard caption="FIG.05c — the two strikes on a spacetime diagram. A and B lie on one horizontal line, the platform's now. The dashed lines are the now of a moving frame through each event. They tilt with its speed, so A and B fall on different ones." className="w-full">
   <SpacetimeDiagramScene />
 </SceneCard>
 
-The geometry was given its definitive form by <PhysicistLink slug="hermann-minkowski" /> in his 1908 Cologne lecture, where he announced "henceforth space by itself, and time by itself, are doomed to fade away" — meaning, exactly, that the slicing of spacetime into "this instant of space" depends on the slicer's worldline. There is no slice the universe prefers. The full geometric apparatus — light cones, four-vectors, the invariant interval — gets its own treatment in §03.
-
-<SceneCard caption="FIG.05c — Three observers, one slider. Stationary observer (cyan): A and B simultaneous. Toward-A observer (magenta): A first. Toward-B observer (amber): B first. The 'now' line tilts with each observer's β.">
-  <SimultaneitySliderScene />
-</SceneCard>
-
-The phenomenon has a name: the <Term slug="simultaneity-relative" />.
+The events do not move when you change $\beta$. What changes is how they are sorted into moments. <PhysicistLink slug="hermann-minkowski">Hermann Minkowski</PhysicistLink> took this picture as the real content of the theory. "Henceforth space by itself, and time by itself, are doomed to fade away into mere shadows," he told a meeting in Cologne on 21 September 1908, "and only a kind of union of the two will preserve an independent reality" (in the translation of W. Perrett and G. B. Jeffery). The union is <Term slug="spacetime">spacetime</Term>. A frame cuts it into slices, each slice a "now", and different frames cut at different angles.
 
 </Section>
 
-<Section index={6} title="What dies on this page">
+<Section index={7} title="Why causes still come first">
 
-Stop. Look at what just happened. Two events. Two competent observers. Both reading off the same physical light signals. Neither is wrong. The "fact" of which event came first has *evaporated* — not because we don't know the answer, but because there is no observer-independent answer. The question "which event came first" is, for spacelike-separated events, a question whose answer depends on the observer's velocity.
+If the order of two events can depend on the observer, could an effect come before its cause? Take B a time $\Delta t$ after A on the platform and a distance $\Delta x$ away. By EQ.05 the two are simultaneous in a frame that moves at
 
-This is not a measurement subtlety. It is not a quirk of high-precision instruments. It applies to lightning bolts, to dinner reservations, to the heartbeats of two people in different cities, to every pair of events anywhere in the universe whose separation is spacelike. The Newtonian assumption that there is a single unfolding "present" sweeping forward through time, the same for all observers — that assumption was always smuggling in an unstated premise. Galileo and Newton built classical mechanics on the unspoken contract that the observer was at rest with respect to whatever they were measuring. As long as you stay slow, the contract is invisible. As soon as you move at any appreciable fraction of $c$, the contract collapses, and you discover that "the same time" was always frame-relative.
+<EquationBlock id="EQ.06">
+$$v = \frac{c^2\,\Delta t}{\Delta x}$$
+</EquationBlock>
 
-<Callout variant="warning">
-Every assumption you have ever made about &quot;two things happening at the same time&quot; was actually an assumption that you are not moving relative to those things. Drop that assumption — and you have to drop simultaneity itself.
+In a frame faster than that, B comes first. But a frame must be slower than light, so a reversal needs $c\,\Delta t < \Delta x$: the time between the events is too short for light to get from one to the other. Such a pair is called <Term slug="spacelike">spacelike</Term>. No signal can connect its events, neither can be the cause of the other, and their order means nothing physical.
+
+<SceneCard caption="FIG.05d — one pair of events, three observers. Each axis shows when B happens after A on that observer's clocks. While light could not get from A to B, the order depends on the observer. Once it could, A comes first for all." className="w-full">
+  <SimultaneitySliderScene />
+</SceneCard>
+
+If something does travel from A to B at a speed $u$ no greater than $c$, then $\Delta x = u\,\Delta t$, and $\Delta t' = \gamma\,\Delta t\,(1 - uv/c^2)$. The bracket is positive for every $v$ below $c$. The spark comes before the explosion in every frame.
+
+So what do all frames share? They share what happens at one place and one time: which clock reading was burnt in, and that both flashes met at P. They share the order of cause and effect, and the speed of light. And for every pair of events they agree on one number, the <Term slug="invariant-interval">interval</Term>
+
+<EquationBlock id="EQ.07">
+$$s^2 = (c\,\Delta t)^2 - \Delta x^2$$
+</EquationBlock>
+
+written here for events along one line. Its sign tells you which kind of pair you have: negative, and the order depends on the frame; positive or zero, and it does not.
+
+<Callout variant="intuition">
+What relativity removes is a single present moment that runs through the whole universe. The past that can have affected you and the future that you can affect stay the same for everyone who passes you, however fast they go.
 </Callout>
 
-What replaces the universal "now"? Each observer carries their own foliation of spacetime — their own family of constant-$t'$ slices, their own ordering of spacelike-separated events. Physics survives. Causality survives, because the only events whose ordering matters causally are timelike or lightlike-separated, and *those* orderings are Lorentz-invariant. But the universal Newtonian "present" — the river of time the same for everyone — is gone for good. Time dilation in §02.1 and length contraction in §02.2 are downstream of this. They are the same cross-term, viewed from different angles.
+</Section>
+
+<Section index={8} title="What's next — how slow is a moving clock?">
+
+On this page a factor $\gamma$ was borrowed twice: the passenger's watch ran slow for the platform, and the train was short. Yet by the principle of relativity the platform's clocks must run slow for the passenger, by the same factor. How can each of two clocks be slower than the other? The way out is the one you have just seen: to judge a moving clock you need two clocks of your own, and whether those two agree depends on the frame. Next: [time dilation](/relativity/time-dilation).
 
 </Section>
 

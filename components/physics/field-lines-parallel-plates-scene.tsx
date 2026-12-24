@@ -17,9 +17,9 @@ import {
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
-import { stripsField, type ChargedStrip } from "@/lib/physics/charged-strip";
+import { stripLineSeeds, stripsField, type ChargedStrip } from "@/lib/physics/charged-strip";
 import { EPSILON_0 } from "@/lib/physics/constants";
-import { alongPolyline, traceFieldLine } from "@/lib/physics/field-lines";
+import { alongPolyline, traceFieldLine, visiblePrefix } from "@/lib/physics/field-lines";
 import type { Vec2 } from "@/lib/physics/coulomb";
 import { formatSi } from "@/lib/physics/format-si";
 
@@ -33,8 +33,12 @@ const L = 4;
 /** Surface charge, chosen so an ideal (infinite) capacitor has E = 1000 N/C. */
 const SIGMA = 1000 * EPSILON_0;
 const IDEAL = SIGMA / EPSILON_0;
-/** Lines from the inner face of the positive plate. */
-const N_INNER = 18;
+/** Lines leaving the positive plate, from both faces, each for the same share of its flux. */
+const N_LINES = 20;
+/** Metres off a plate where its lines start. */
+const SEED = 0.03;
+/** Tracing stops this far from the centre, m. */
+const FAR = 10;
 /** Height above the top plate where the outside field is read, m. */
 const OUTSIDE = 0.6;
 
@@ -43,7 +47,9 @@ const OUTSIDE = 0.6;
  * running far into the page. The field is computed exactly for two finite
  * charged strips, so the fringing at the edges is real, not drawn by hand.
  * Readouts compare the field in the middle with the ideal σ/ε₀ and show what
- * leaks outside as the gap widens.
+ * leaks outside as the gap widens. Every line stands for the same flux, and the
+ * field has no component into the page, so here the spacing of the lines on
+ * the page does follow the strength of the field.
  */
 export function FieldLinesParallelPlatesScene() {
   const t = useTranslations("scenes.fieldLinesParallelPlates");
@@ -69,16 +75,19 @@ export function FieldLinesParallelPlatesScene() {
   const lines = useMemo(() => {
     const field = (p: Vec2) => stripsField(strips, p);
     const lower = -gap / 2;
-    const stop = (p: Vec2) =>
-      (Math.abs(p.x) <= L / 2 && Math.abs(p.y - lower) < 0.02) || Math.abs(p.x) > 10 || Math.abs(p.y) > 10;
-    const opts = { step: 0.025, maxSteps: 2000, stop };
-    const seeds: Vec2[] = [];
-    for (let i = 0; i < N_INNER; i++) seeds.push({ x: -L / 2 + ((i + 0.5) * L) / N_INNER, y: gap / 2 - 0.03 });
-    // A few from the outer face near each end: the fringe that curls round.
-    for (const x of [L / 2 - 0.08, L / 2 - 0.35]) {
-      seeds.push({ x, y: gap / 2 + 0.03 }, { x: -x, y: gap / 2 + 0.03 });
-    }
-    return seeds.map((s) => traceFieldLine(field, s, 1, opts));
+    const landed = (p: Vec2) => Math.abs(p.x) <= L / 2 && Math.abs(p.y - lower) < 0.02;
+    const opts = { step: 0.025, maxSteps: 2000, stop: (p: Vec2) => landed(p) || Math.hypot(p.x, p.y) > FAR };
+    return stripLineSeeds(strips[0], [strips[1]], N_LINES, SEED).map(({ point, side }) => {
+      const points = traceFieldLine(field, point, 1, opts);
+      const prefix = visiblePrefix(points, VIEW_W / 2, VIEW_H / 2);
+      return {
+        points,
+        prefix,
+        edge: side === 1 || Math.abs(point.x) > L / 2 - 0.5,
+        leaves: prefix.length < points.length,
+        returns: landed(points[points.length - 1]),
+      };
+    });
   }, [strips, gap]);
 
   const centreField = Math.hypot(...Object.values(stripsField(strips, { x: 0, y: 0 })));
@@ -114,27 +123,36 @@ export function FieldLinesParallelPlatesScene() {
     if (!ctx) return;
     const on = (k: string) => activeKey === k;
 
-    lines.forEach((line, i) => {
-      const nearEnd = i >= N_INNER || Math.abs(line[0].x) > L / 2 - 0.5;
-      const bright = on("lines") || (on("fringe") && nearEnd);
-      const dim = on("fringe") && !nearEnd;
+    lines.forEach(({ points, prefix, edge, leaves, returns }) => {
+      const bright = on("lines") || (on("fringe") && edge);
+      const dim = on("fringe") && !edge;
       const color = hexToRgba(tokens.cyan, bright ? 0.95 : dim ? 0.25 : 0.6);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = bright ? u(1.8) : u(1.2);
-      ctx.beginPath();
-      line.forEach((p, k) => {
-        const q = toPx(p.x, p.y);
-        if (k === 0) ctx.moveTo(q.x, q.y);
-        else ctx.lineTo(q.x, q.y);
-      });
-      ctx.stroke();
-      const mid = alongPolyline(line, 0.5);
-      if (mid) {
-        const a = toPx(mid.at.x, mid.at.y);
-        const head = u(6);
-        drawArrow(ctx, a.x - (mid.dir.x * head) / 2, a.y + (mid.dir.y * head) / 2,
-          a.x + (mid.dir.x * head) / 2, a.y - (mid.dir.y * head) / 2, color, u(1.2), head);
-      }
+      // `mirror` −1 draws the same line upside down: the picture is its own
+      // mirror image, so a line that leaves the view comes back in below.
+      const stroke = (mirror: 1 | -1) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = bright ? u(1.8) : u(1.2);
+        ctx.beginPath();
+        points.forEach((p, k) => {
+          const q = toPx(p.x, mirror * p.y);
+          if (k === 0) ctx.moveTo(q.x, q.y);
+          else ctx.lineTo(q.x, q.y);
+        });
+        ctx.stroke();
+      };
+      const arrowhead = (mirror: 1 | -1) => {
+        const mid = alongPolyline(prefix, 0.5);
+        if (!mid) return;
+        const a = toPx(mid.at.x, mirror * mid.at.y);
+        const size = u(6);
+        const dx = (mirror * mid.dir.x * size) / 2;
+        const dy = (-mid.dir.y * size) / 2;
+        drawArrow(ctx, a.x - dx, a.y - dy, a.x + dx, a.y + dy, color, u(1.2), size);
+      };
+      stroke(1);
+      arrowhead(1);
+      if (!returns) stroke(-1);
+      if (leaves) arrowhead(-1);
     });
 
     // Plates
@@ -152,6 +170,11 @@ export function FieldLinesParallelPlatesScene() {
       const sy = positive ? y - plateH / 2 - u(9) : y + plateH / 2 + u(9);
       for (let k = 0; k < 5; k++) {
         const sx = cx - plateW / 2 + ((k + 0.5) * plateW) / 5;
+        // A field line from the back of the plate may run behind the sign.
+        ctx.fillStyle = tokens.bg1;
+        ctx.beginPath();
+        ctx.arc(sx, sy, u(6), 0, Math.PI * 2);
+        ctx.fill();
         ctx.beginPath();
         ctx.moveTo(sx - arm, sy);
         ctx.lineTo(sx + arm, sy);

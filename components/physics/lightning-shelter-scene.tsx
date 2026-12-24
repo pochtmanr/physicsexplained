@@ -24,7 +24,11 @@ import {
 
 /** Inline height cap; the drawing grows past it in full view. */
 const MAX_HEIGHT = 380;
-/** One strike: flash, then the current runs off, then a pause. Seconds of scene time. */
+/**
+ * One strike: flash, then the current runs off, then a pause. Seconds of
+ * scene time, about ten thousand times slower than a real stroke: the
+ * current falls to 1/e in 0.55 s here and in about 55 µs in this model.
+ */
 const DURATION = 3.2;
 const FLASH = 0.25;
 const FLOW = 2.2;
@@ -63,9 +67,9 @@ function along(points: readonly Pt[], f: number): Pt {
 }
 
 /**
- * FIG.06c — lightning strikes a car. With a closed metal body the current
- * runs over the outside of the shell and jumps to the ground below it, and
- * the cabin's field stays zero. Take the roof away, or make the body of
+ * Lightning strikes a car. With a closed metal body the current runs over the
+ * outside of the shell and reaches the ground through the wheels, and the
+ * cabin's field stays close to zero. Take the roof away, or make the body of
  * fibreglass, and the current's shortest way to the ground runs through the
  * cabin.
  */
@@ -87,7 +91,7 @@ export function LightningShelterScene() {
   const scale = tokens.scale;
   const u = (n: number) => n * scale;
   const groundY = height * 0.84;
-  const carW = Math.min(width * 0.62, height * 1.5);
+  const carW = Math.min(width * 0.8, height * 1.5);
   const cx = width / 2;
   const left = cx - carW / 2;
   const right = cx + carW / 2;
@@ -105,8 +109,8 @@ export function LightningShelterScene() {
   // Current paths: over the shell on both sides, or straight through the cabin.
   const paths: Pt[][] = shielded
     ? [
-        [strike, { x: roofL, y: roofY }, { x: left + carW * 0.12, y: beltY }, { x: left, y: beltY + carW * 0.03 }, { x: left + carW * 0.02, y: sillY }, { x: wheels[0] - wheelR * 1.4, y: sillY }],
-        [strike, { x: roofR, y: roofY }, { x: right - carW * 0.1, y: beltY }, { x: right, y: beltY + carW * 0.03 }, { x: right - carW * 0.02, y: sillY }, { x: wheels[1] + wheelR * 1.4, y: sillY }],
+        [strike, { x: roofL, y: roofY }, { x: left + carW * 0.12, y: beltY }, { x: left, y: beltY + carW * 0.03 }, { x: left + carW * 0.02, y: sillY }, { x: wheels[0], y: groundY - wheelR }],
+        [strike, { x: roofR, y: roofY }, { x: right - carW * 0.1, y: beltY }, { x: right, y: beltY + carW * 0.03 }, { x: right - carW * 0.02, y: sillY }, { x: wheels[1], y: groundY - wheelR }],
       ]
     : [[strike, { x: strike.x, y: sillY }]];
 
@@ -158,7 +162,7 @@ export function LightningShelterScene() {
             tokens.red, u(1.6), u(7));
         }
       }
-      drawLabel(ctx, shielded ? "E = 0" : t("unshielded"), cabin.x + cabin.w / 2, cabin.y + cabin.h / 2 + u(4), {
+      drawLabel(ctx, shielded ? "E ≈ 0" : t("unshielded"), cabin.x + cabin.w / 2, cabin.y + cabin.h / 2 + u(4), {
         bounds, color: shielded ? tokens.cyan : tokens.red, font: tokens.fontHudLarge, align: "center", plate: tokens.bg1, scale,
       });
 
@@ -214,7 +218,7 @@ export function LightningShelterScene() {
       }
 
       // Current: dots running along each path, then a spark to the ground.
-      if (flowing || on("current")) {
+      if (flowing || on("current") || on("path")) {
         const phase = flowing ? (time - FLASH) / FLOW : 0.5;
         for (const path of paths) {
           for (let k = 0; k < 6; k++) {
@@ -261,7 +265,7 @@ export function LightningShelterScene() {
               { label: t("path"), value: shielded ? t("paths.shell") : t("paths.cabin"), guideKey: "path" },
               {
                 label: t("field"),
-                value: shielded ? "0" : t("large"),
+                value: shielded ? "≈ 0" : t("large"),
                 color: shielded ? "var(--color-cyan)" : "var(--color-red)",
                 guideKey: "field",
               },

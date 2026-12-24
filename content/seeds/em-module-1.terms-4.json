@@ -1,0 +1,123 @@
+{
+  "glossary": [
+    {
+      "slug": "electric-potential-term",
+      "title": "Electric potential",
+      "subtitle": "The energy that each coulomb of charge has at a point because of the charges around it. Measured in volts.",
+      "definition": [
+        "Electric potential is the energy that each coulomb of charge has because of where it is. It is a number that belongs to a place, like height on a map. A charge q at a point of potential V has the potential energy U = qV. The unit is the volt, one joule per coulomb.",
+        "Only differences of potential can be measured, and the difference between two points is the voltage between them. The zero is a matter of choice: often a place very far from all charges, and in a circuit usually the ground. With zero far away, the potential of a point charge Q at a distance r is V = Q/(4πε₀r), so 1 nC gives 9 V at one metre. The potentials of several charges are simply added.",
+        "The electric field points the way the potential falls fastest, and its strength is the number of volts lost per metre. A high potential does not mean a strong field: midway between two equal charges the field is zero and the potential is not. A single potential describes the field of charges at rest; where a magnetic field changes, it is not enough."
+      ],
+      "history": "Joseph-Louis Lagrange used such a function for gravity in 1773, and Siméon Denis Poisson applied it to electricity in 1812. George Green called it the potential function in an essay of 1828 that few people read. William Thomson, later Lord Kelvin, found the essay in 1845 and had it reprinted, and James Clerk Maxwell built his Treatise of 1873 on it.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "alessandro-volta",
+        "simeon-denis-poisson"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "electric-potential"
+        }
+      ]
+    },
+    {
+      "slug": "volt",
+      "title": "Volt",
+      "subtitle": "The SI unit of voltage: one joule of energy for each coulomb of charge. Symbol: V.",
+      "definition": [
+        "The volt, symbol V, is the SI unit of voltage, the difference of electric potential between two points. There is one volt between them if each coulomb of charge that goes from one to the other takes up or gives out one joule. A 1.5 V cell gives 1.5 joules to every coulomb, and a 12 V car battery gives 12.",
+        "Volts times amperes give watts: a phone charging at 5 V and 2 A takes 10 watts. Voltage alone does not say how much energy a source holds, since that also depends on how much charge it can move. Common values are about 0.07 V across the wall of a nerve cell, 1.5 V for an AA cell, 120 or 230 V for the mains and up to 1.1 million volts on a power line.",
+        "The SI defines the volt as one watt per ampere. Laboratories make it with Josephson junctions, pairs of superconductors with a thin barrier between them. Under microwaves of frequency f the voltage waits at whole multiples of hf/2e, which depend only on the frequency and on two constants that have been fixed since 2019."
+      ],
+      "history": "The unit is named after Alessandro Volta, who described the first battery in 1800. Latimer Clark and Charles Bright proposed names for electrical units in 1861, and a congress in Paris adopted the volt in 1881. From 1893 it was tied to the voltage of a chemical cell. Brian Josephson predicted his effect in 1962, the United States based its volt on it from 1972, and the first practical one-volt chip, with 1,484 junctions, was made in 1985.",
+      "category": "unit",
+      "relatedPhysicists": [
+        "alessandro-volta"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "electric-potential"
+        }
+      ]
+    },
+    {
+      "slug": "equipotential",
+      "title": "Equipotential",
+      "subtitle": "A surface, or a line on a drawing, that joins points at the same electric potential. The electric field crosses it at a right angle.",
+      "definition": [
+        "An equipotential is a surface, or a line on a drawing, that joins all the points with the same electric potential, as a contour line on a map joins places of the same height. There is no voltage between any two of its points, and the field does no net work on a charge that is moved from one to another.",
+        "The electric field crosses every equipotential at a right angle, and it is strong where neighbouring ones lie close together. Around a point charge they are spheres, and between two wide flat plates they are evenly spaced sheets. A piece of metal whose charge is at rest is all one equipotential. Two equipotentials of different value never meet.",
+        "A bird on a power line has both feet at almost the same potential, so hardly any current passes through it. Around a wire that has fallen on the ground, the equipotentials of the soil are rings. A person who takes a long step across them has a voltage between the feet, the step voltage, which can be deadly. Electricians join metal parts together so that no such difference can arise."
+      ],
+      "history": "George Green named the potential in 1828 and used the fact that it is constant throughout a charged conductor. James Clerk Maxwell defined equipotential surfaces in his Treatise of 1873 and printed plates of them for pairs of charges. The geoid, from which heights on maps are measured, is an equipotential of the Earth's gravity.",
+      "category": "concept",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "electric-potential"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "conductors-and-shielding"
+        }
+      ]
+    },
+    {
+      "slug": "permittivity",
+      "title": "Permittivity",
+      "subtitle": "How much electric charge it takes to set up a given field in a material or in empty space. Symbol ε, measured in farads per metre.",
+      "definition": [
+        "Permittivity, symbol ε, tells how much electric charge it takes to set up a given electric field. In the space between two wide plates the charge on each square metre is σ = εE. The higher the permittivity, the more charge the same field needs; for the same charge, the field is weaker.",
+        "Empty space has a permittivity of its own, ε₀ = 8.854 × 10⁻¹² F/m. It stands in Coulomb's law as 1/(4πε₀). Together with the magnetic constant μ₀ it gives the speed of light, c = 1/√(μ₀ε₀).",
+        "Until 2019 the value of ε₀ was exact, because μ₀ was fixed by the definition of the ampere and c by that of the metre. Now the elementary charge is fixed instead, and ε₀ is measured, to about 2 parts in 10 billion. The permittivity of a material is usually given as a multiple of ε₀, the dielectric constant. It depends on temperature and on how fast the field changes."
+      ],
+      "history": "In 1855 Wilhelm Weber and Rudolf Kohlrausch measured charge in two ways and found a ratio close to the speed of light. James Clerk Maxwell concluded that light is an electromagnetic wave. Oliver Heaviside introduced the word permittivity in the 1880s. Edward Rosa and Noah Dorsey repeated the comparison in 1907 and came within 0.03% of the speed of light.",
+      "category": "concept",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "dielectrics-and-the-d-field"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "coulombs-law"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "capacitance-and-field-energy"
+        }
+      ]
+    },
+    {
+      "slug": "dielectric-constant",
+      "title": "Dielectric constant",
+      "subtitle": "A plain number that says how many times more charge a capacitor holds at the same voltage when a material fills it. Symbol κ.",
+      "definition": [
+        "The dielectric constant κ of a material says how many times more charge a capacitor holds at the same voltage when the material fills it, compared with empty space. It is the permittivity of the material divided by that of empty space, so it has no unit. It is also called the relative permittivity, ε_r.",
+        "Air has 1.0006, Teflon 2.1, paper 3.7, glass 4 to 6 and mica 6. Water has 78.3 at 25 °C, because its molecules are small dipoles that turn in the field, and barium titanate ceramics reach thousands. A high value does not make a good insulator: the strongest field a material can bear is a separate property.",
+        "The number is not constant. In water it falls from 87.7 at 0 °C to 55.7 at 100 °C. It also falls when the field changes too fast for the molecules to follow, to about 42 at 19 GHz and 1.77 for visible light. Where the molecules lag behind, the field heats the water, which is how a microwave oven works."
+      ],
+      "history": "Henry Cavendish measured the effect for glass, shellac and beeswax in the 1770s but did not publish it. Michael Faraday found it independently in 1837 and named such materials dielectrics. Peter Debye explained in 1912 how permanent dipoles make the value depend on temperature. In 2007 Intel put insulators of high κ, based on hafnium, into its transistors.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "michael-faraday",
+        "henry-cavendish"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "dielectrics-and-the-d-field"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "capacitance-and-field-energy"
+        }
+      ]
+    }
+  ]
+}

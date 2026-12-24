@@ -16,7 +16,7 @@
         },
         {
           "id": "c",
-          "text": "Because the field points straight out from the wire and has the same size all over the curved side, so the flux there is E·2π·s·L, while the flat ends catch none."
+          "text": "Because the field points straight out from the wire and has the same size all over the curved side, so the flux there is E·2π·r·L, while the flat ends catch none."
         },
         {
           "id": "d",
@@ -43,14 +43,14 @@
     },
     "E": {
       "prompt": "Find the size of the field at the curved surface, 5.0 cm from the wire.",
-      "hint": "All the flux goes through the curved side, of area 2π·s·L. So E = Φ / (2π·s·L), which simplifies to λ / (2π·ε₀·s).",
+      "hint": "All the flux goes through the curved side, of area 2π·r·L. So E = Φ / (2π·r·L), which simplifies to λ / (2π·ε₀·r).",
       "commonMistakes": [
-        "divided by the area of a sphere, 4π·s²",
+        "divided by the area of a sphere, 4π·r²",
         "included the flat ends in the area",
-        "used s = 5.0 instead of 0.050 m"
+        "used r = 5.0 instead of 0.050 m"
       ]
     }
   },
   "finalAnswerProse": "The cylinder encloses 0.60 nC, the flux through it is about 67.8 N·m²/C, and the field 5.0 cm from the wire is about 1.08 × 10³ N/C, pointing straight away from it.",
-  "walkthrough": "A long wire looks the same if you slide along it or turn around it, so its field must point straight out from the wire and have the same size at the same distance. A cylinder around the wire matches that symmetry.\n\nThe 0.20 m of wire inside the cylinder carries Q_enc = 3.0 nC/m × 0.20 m = 0.60 nC. Gauss's law gives the flux out: Φ = 0.60 × 10⁻⁹ / 8.85 × 10⁻¹² ≈ 67.8 N·m²/C.\n\nNone of that flux goes through the flat ends, because the field runs along them. All of it goes through the curved side, of area 2π·s·L = 2π × 0.050 × 0.20 ≈ 0.0628 m², where E is the same everywhere and straight through the surface. So E = 67.8 / 0.0628 ≈ 1.08 × 10³ N/C.\n\nIn symbols, E·2π·s·L = λ·L/ε₀, and the length L cancels: E = λ/(2π·ε₀·s). The cylinder's length was only a tool. The field falls off as 1/s, more slowly than a point charge's 1/r², because however far you go, there is always more wire."
+  "walkthrough": "A long wire looks the same if you slide along it or turn around it, so its field must point straight out from the wire and have the same size at the same distance. A cylinder around the wire matches that symmetry.\n\nThe 0.20 m of wire inside the cylinder carries Q_enc = 3.0 nC/m × 0.20 m = 0.60 nC. Gauss's law gives the flux out: Φ = 0.60 × 10⁻⁹ / 8.85 × 10⁻¹² ≈ 67.8 N·m²/C.\n\nNone of that flux goes through the flat ends, because the field runs along them. All of it goes through the curved side, of area 2π·r·L = 2π × 0.050 × 0.20 ≈ 0.0628 m², where E is the same everywhere and straight through the surface. So E = 67.8 / 0.0628 ≈ 1.08 × 10³ N/C.\n\nIn symbols, E·2π·r·L = λ·L/ε₀, and the length L cancels: E = λ/(2π·ε₀·r). The cylinder's length was only a tool. The field falls off as 1/r, more slowly than a point charge's 1/r², because however far you go, there is always more wire."
 }

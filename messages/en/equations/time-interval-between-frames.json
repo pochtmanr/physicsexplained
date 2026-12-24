@@ -1,0 +1,16 @@
+{
+  "name": "Time Between Two Events in a Moving Frame",
+  "whatItSolves": "Gives the time between any two events in a moving frame from the time and the distance between them in the frame at rest. It is the time part of the Lorentz transformation.",
+  "whenToUse": "Any pair of events when both their time difference and their distance along the motion are known in one inertial frame.",
+  "whenNotTo": "Frames that accelerate or rotate, and regions where gravity matters. Distances at right angles to the motion do not enter.",
+  "commonMistakes": "Using Δt′ = γΔt for events at different places; that holds only when Δx = 0. Taking the wrong sign for v or Δx: both are positive in the same direction. Mixing microseconds and metres without c.",
+  "validity": "Exact in special relativity at any speed below c. With v much smaller than c, and Δx not enormous, it becomes Galileo's Δt′ = Δt.",
+  "symbols": {
+    "dt_prime": "Time between the events in the moving frame.",
+    "gamma": "Lorentz factor, 1/√(1 − v²/c²). It is 1 at rest and grows without limit as v approaches c.",
+    "dt": "Time between the events in the frame at rest.",
+    "v": "Speed of the primed frame (the train) relative to the unprimed one (the platform), along the line that joins the events.",
+    "dx": "Distance between the events in the frame at rest, measured along the motion.",
+    "c": "Speed of light in vacuum, the same in every inertial frame."
+  }
+}

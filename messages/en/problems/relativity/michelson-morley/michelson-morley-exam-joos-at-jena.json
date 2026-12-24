@@ -1,0 +1,53 @@
+{
+  "statement": "In 1930 Georg Joos published a repeat of the experiment, made at Jena: arms of 21 m, light of 546.1 nm, fringes recorded by photography. He found that any wave with two crests a turn had an amplitude below 0.001 fringe. Find the change of the fringes that the Earth's 29.8 km/s should have given in a quarter turn, the highest wind his limit allows, and the amplitude a wind of 300 km/s would have produced. Use c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "How is the amplitude of the wave related to the change in a quarter turn?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "They are the same thing.",
+          "why": "The amplitude is counted from the mean position. In a quarter turn the pattern goes from one extreme to the other."
+        },
+        {
+          "id": "b",
+          "text": "The amplitude is half the change: A = (L/λ)(v²/c²)."
+        },
+        {
+          "id": "c",
+          "text": "The amplitude is twice the change.",
+          "why": "The other way round: the change runs from plus the amplitude to minus the amplitude."
+        },
+        {
+          "id": "d",
+          "text": "The amplitude is the change divided by √2.",
+          "why": "That factor belongs to the root-mean-square of a wave. Here the distance between the two extremes is asked for."
+        }
+      ]
+    },
+    "change": {
+      "prompt": "Find the change expected in a quarter turn for 29.8 km/s, in fringes.",
+      "hint": "ΔN = (2L/λ)(v²/c²).",
+      "commonMistakes": [
+        "used the amplitude formula without the factor 2"
+      ]
+    },
+    "vmax": {
+      "prompt": "Find the highest wind allowed by an amplitude below 0.001 fringe, in km/s.",
+      "hint": "Solve A = (L/λ)(v²/c²) for v.",
+      "commonMistakes": [
+        "used the formula for the whole change with the amplitude",
+        "forgot to take the root"
+      ]
+    },
+    "fast": {
+      "prompt": "Find the amplitude for a wind of 300 km/s, in fringes.",
+      "hint": "The same formula, with the speed ten times the Earth's and the result a hundred times as large.",
+      "commonMistakes": [
+        "scaled with v instead of v²"
+      ]
+    }
+  },
+  "finalAnswerProse": "The Earth's motion should have moved the fringes by 0.76. The limit allows at most 1.5 km/s, and a wind of 300 km/s would have given a wave with an amplitude of 38.5 fringes.",
+  "walkthrough": "The expected change is ΔN = (2L/λ)(v²/c²) = 42 / 5.461 × 10⁻⁷ × 9.88 × 10⁻⁹ ≈ 0.76 fringe.\n\nFor the limit use the amplitude, A = (L/λ)(v²/c²): v = c √(Aλ/L) = 2.998 × 10⁸ × √(0.001 × 5.461 × 10⁻⁷ / 21) = 2.998 × 10⁸ × 5.10 × 10⁻⁶ ≈ 1.53 × 10³ m/s, about 1.5 km/s.\n\nA wind of 300 km/s gives A = 21 / 5.461 × 10⁻⁷ × (1.0007 × 10⁻³)² ≈ 38.5 fringes.\n\nThe last number answers an objection of the time: if the whole solar system rushed through a resting aether at hundreds of kilometres a second, no one could have overlooked it. Joos's limit is a twentieth of the Earth's orbital speed, and the shift it corresponds to is about four hundred times smaller than expected."
+}

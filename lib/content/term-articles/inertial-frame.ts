@@ -213,8 +213,8 @@ export const inertialFrame: TermArticle = {
       year: "1905",
       title: { en: "The same laws, light included", he: "אותם חוקים, כולל האור" },
       text: {
-        en: "[[person:albert-einstein|Einstein]] builds special relativity on two statements: the laws of physics are the same in all inertial frames, and so is the speed of light.",
-        he: "[[person:albert-einstein|איינשטיין]] בונה את תורת היחסות הפרטית על שתי הנחות: חוקי הפיזיקה זהים בכל המערכות האינרציאליות, וכך גם מהירות האור.",
+        en: "[[person:albert-einstein|Einstein]] builds special relativity on two statements: the laws of physics are the same in all inertial frames, and the speed of light does not depend on the motion of its source. Together they give light the same speed in every inertial frame.",
+        he: "[[person:albert-einstein|איינשטיין]] בונה את תורת היחסות הפרטית על שתי הנחות: חוקי הפיזיקה זהים בכל המערכות האינרציאליות, ומהירות האור אינה תלויה בתנועת המקור שלו. משתיהן יחד נובע שמהירות האור זהה בכל מערכת אינרציאלית.",
       },
     },
     {

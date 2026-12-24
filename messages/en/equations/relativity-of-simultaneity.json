@@ -1,0 +1,15 @@
+{
+  "name": "Relativity of Simultaneity",
+  "whatItSolves": "Gives the time between two events in a moving frame when they are simultaneous in the frame at rest. The event on the side towards which the frame moves is the earlier one.",
+  "whenToUse": "Two events at one time in one frame and at different places along the direction of motion: lightning at both ends of a train, or measuring the two ends of a moving rod.",
+  "whenNotTo": "If the events are not simultaneous in the first frame, use the full rule Δt′ = γ(Δt − vΔx/c²). If they are separated only at right angles to the motion, they are simultaneous in both frames.",
+  "commonMistakes": "Taking it for the delay with which light arrives: it is what is left after both observers have corrected for that delay. Losing the minus sign and putting the rear event first. Using the rest length of the train for Δx when the strikes are simultaneous on the platform; there the distance is the shortened one.",
+  "validity": "Exact in special relativity for inertial frames, at any speed below c. For low speeds γ is close to 1 and the result is close to −vΔx/c².",
+  "symbols": {
+    "dt_prime": "Time from the first event to the second in the moving frame. Negative means that the second one, the one further along the motion, comes first.",
+    "gamma": "Lorentz factor, 1/√(1 − v²/c²). It is 1 at rest and grows without limit as v approaches c.",
+    "v": "Speed of the primed frame (the train) relative to the unprimed one (the platform), along the line that joins the events.",
+    "dx": "Distance from the first event to the second in the frame where they are simultaneous, positive in the direction of v.",
+    "c": "Speed of light in vacuum, the same in every inertial frame."
+  }
+}

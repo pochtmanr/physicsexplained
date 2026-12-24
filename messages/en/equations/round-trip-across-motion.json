@@ -1,0 +1,14 @@
+{
+  "name": "Light's Round Trip Across the Motion",
+  "whatItSolves": "Time for light to go out to a mirror and back when the instrument moves at right angles to the arm. The light covers the slanted side of a triangle with sides L and vt.",
+  "whenToUse": "The arm across the motion in an interferometer, or a light clock that moves sideways. The same formula, read as the period of a moving clock, is time dilation.",
+  "whenNotTo": "An arm at any other angle to the motion. In the instrument's own frame the time is 2L/c.",
+  "commonMistakes": "Taking the time to be just 2L/c, as Michelson did in 1881: that doubled the effect he expected. Making the light move at √(c² + v²) along the slanted path; its speed there is c.",
+  "validity": "Exact in one inertial frame for v below c. Lengths across the motion are the same in all frames, so relativity changes nothing in this formula.",
+  "symbols": {
+    "t": "Time from the splitter to the mirror and back.",
+    "L": "Length of the arm across the motion.",
+    "v": "Speed of the instrument in the frame of the description.",
+    "c": "Speed of light, 299 792 458 m/s."
+  }
+}

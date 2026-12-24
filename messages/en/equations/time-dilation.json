@@ -1,0 +1,13 @@
+{
+  "name": "Time Dilation",
+  "whatItSolves": "Gives the time between two events in a frame where they happen at different places, from the time shown by one clock that was present at both.",
+  "whenToUse": "For a moving clock of any kind, from a satellite's atomic clock to a decaying particle. First find the clock that is present at both events: its time is the proper time.",
+  "whenNotTo": "For two events with no single clock present at both, when the full Lorentz transformation is needed. For the effect of gravity on clocks. For clocks that part and meet again after one of them has turned round, unless the time is added up along each path in one inertial frame.",
+  "commonMistakes": "Swapping the two times: the proper time is the shorter one. Thinking that the moving clock is faulty, or that its owner notices anything. Concluding that the effect is not mutual: each frame finds the other's clocks slow.",
+  "validity": "Exact in special relativity for uniform motion between inertial frames. For a clock that changes its speed it holds for each short piece of the path, seen from one inertial frame.",
+  "symbols": {
+    "dt": "The time between two events in a frame where they happen at two places, read from two synchronized clocks.",
+    "gamma": "The Lorentz factor of the clock's speed: 1 at rest, larger at every other speed.",
+    "dtau": "The proper time: the time between the same two events shown by the one clock that is present at both."
+  }
+}

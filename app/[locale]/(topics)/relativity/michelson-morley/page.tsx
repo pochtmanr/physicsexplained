@@ -3,6 +3,8 @@ import { setRequestLocale } from "next-intl/server";
 import { locales } from "@/i18n/config";
 import { getContentEntry } from "@/lib/content/fetch";
 import { ContentBlocks } from "@/components/content/content-blocks";
+import { ProblemsSection } from "@/components/problems/problems-section";
+import { PlaygroundLink } from "@/components/content/playground-link";
 import { TopicHeader } from "@/components/layout/topic-header";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import type { AsideLink } from "@/components/layout/aside-links";
@@ -47,7 +49,9 @@ export default async function Page({
           Translation pending. Showing English.
         </p>
       ) : null}
+      <ProblemsSection topicSlug="michelson-morley" branchSlug="relativity" locale={locale} />
       <ContentBlocks blocks={entry.blocks} />
+      <PlaygroundLink slug="relativity-lab" locale={locale} />
     </TopicPageLayout>
   );
 }

@@ -13,7 +13,9 @@ import {
   drawChargeGlyph,
   drawFocusRing,
   drawLabel,
+  formatTick,
   hexToRgba,
+  niceTicks,
   syncCanvas,
   useFigureLinkTarget,
   useSceneHover,
@@ -36,6 +38,8 @@ const SOURCE: Charge = { q: 50e-9, x: 0, y: 0 };
 const TEST_Q = 1e-9;
 /** Equipotential rings drawn on the map, V. */
 const RINGS = [300, 450, 600, 900, 1200];
+/** Where each ring carries its label, degrees anticlockwise from the x axis. */
+const RING_LABEL_ANGLE: Record<number, number> = { 300: -25, 450: 180, 600: 0, 900: -90, 1200: 90 };
 const K_Q = potentialAtPoint([SOURCE], { x: 1, y: 0 }); // k·q, in V·m
 
 const A: Vec2 = { x: -0.9, y: 0.25 };
@@ -75,7 +79,7 @@ function LinkedRow({ guideKey, children }: { guideKey: string; children: React.R
 }
 
 /**
- * FIG.04c — a 1 nC test charge carried from A to B near a 50 nC source, by
+ * FIG.04a — a 1 nC test charge carried from A to B near a 50 nC source, by
  * three different routes. Below the map, its potential energy along the way:
  * the routes climb and dip differently, and all end at the same height,
  * q·(V_B − V_A). The field is conservative.
@@ -110,7 +114,7 @@ export function VoltageRampScene() {
   const cx = width / 2;
   const cy = mapH / 2;
   const toPx = (p: Vec2) => ({ x: cx + p.x * pxPerM, y: cy - p.y * pxPerM });
-  const graph = { x: u(44), y: mapH + u(14), w: width - u(56), h: height - mapH - u(30) };
+  const graph = { x: u(44), y: mapH + u(18), w: width - u(56), h: height - mapH - u(38) };
   const gx = (f: number) => graph.x + f * graph.w;
   const gy = (du: number) => graph.y + graph.h - ((du - duMin) / (duMax - duMin)) * graph.h;
   const srcPx = toPx(SOURCE);
@@ -149,7 +153,11 @@ export function VoltageRampScene() {
       const on = (k: string) => activeKey === k;
       const now = at(time);
 
-      // Equipotential rings
+      // Equipotential rings, kept inside the map
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, width, mapH);
+      ctx.clip();
       for (const v of RINGS) {
         ctx.strokeStyle = hexToRgba(tokens.red, on("rings") ? 0.8 : 0.3);
         ctx.lineWidth = on("rings") ? u(1.5) : u(1);
@@ -158,12 +166,8 @@ export function VoltageRampScene() {
         ctx.arc(srcPx.x, srcPx.y, (K_Q / v) * pxPerM, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
-        if (on("rings")) {
-          drawLabel(ctx, `${v} V`, srcPx.x, srcPx.y - (K_Q / v) * pxPerM, {
-            bounds, color: tokens.red, font: tokens.fontLabel, align: "center", plate: tokens.bg1, scale,
-          });
-        }
       }
+      ctx.restore();
 
       // Routes: the others faint, the chosen one bright up to the test charge.
       for (const r of ROUTE_NAMES) {
@@ -208,6 +212,17 @@ export function VoltageRampScene() {
       ctx.beginPath();
       ctx.arc(tp.x, tp.y, u(8), 0, Math.PI * 2);
       ctx.stroke();
+
+      if (on("rings")) {
+        for (const v of RINGS) {
+          const angle = (RING_LABEL_ANGLE[v] * Math.PI) / 180;
+          const p = toPx({ x: (K_Q / v) * Math.cos(angle), y: (K_Q / v) * Math.sin(angle) });
+          if (p.x < 0 || p.x > width || p.y < 0 || p.y > mapH) continue;
+          drawLabel(ctx, `${v} V`, p.x, p.y, {
+            bounds, color: tokens.red, font: tokens.fontHudSmall, align: "center", plate: tokens.bg1, scale,
+          });
+        }
+      }
 
       // ---- Energy graph ----
       const gOn = on("graph") || on("energy") || on("final");
@@ -255,9 +270,15 @@ export function VoltageRampScene() {
       ctx.beginPath();
       ctx.arc(gx(now.f), gy(now.du), u(4), 0, Math.PI * 2);
       ctx.fill();
-      drawLabel(ctx, "ΔU", graph.x - u(8), graph.y + u(6), {
-        bounds, color: tokens.textDim, font: tokens.fontLabel, align: "right", scale,
+      drawLabel(ctx, "ΔU (µJ)", graph.x, graph.y - u(9), {
+        bounds, color: tokens.textDim, font: tokens.fontLabel, align: "left", scale,
       });
+      const { ticks, step } = niceTicks(0, duMax * 1e6, 2);
+      for (const tick of ticks) {
+        drawLabel(ctx, formatTick(tick, step), graph.x - u(6), gy(tick * 1e-6), {
+          bounds, color: tokens.textLabel, font: tokens.fontHudSmall, align: "right", scale,
+        });
+      }
       drawLabel(ctx, t("along"), graph.x + graph.w, graph.y + graph.h + u(12), {
         bounds, color: tokens.textDim, font: tokens.fontLabel, align: "right", scale,
       });

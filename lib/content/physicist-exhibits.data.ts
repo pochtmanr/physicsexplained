@@ -5315,4 +5315,2066 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
     ],
     terms: ["coriolis-force", "centrifugal-force", "fictitious-force", "work", "kinetic-energy", "angular-velocity", "foucault-pendulum", "kinetic-friction", "rolling-without-slipping"],
   },
+  "charles-augustin-de-coulomb": {
+    figures: [
+      figure("charles-augustin-de-coulomb/torsion-balance-1785.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The electric balance of 1785", he: "המאזניים החשמליים של 1785" },
+        caption: {
+          en: "The plate printed with Coulomb's first memoir on electricity. In Fig. 1 a wire hangs down the tall tube and carries the needle inside the glass cylinder. Fig. 2 is the head that twists the wire and shows the angle, Fig. 3 the needle with its pith ball, and Fig. 4 the insulated pin that brings the charge.",
+          he: "הלוח שנדפס עם החיבור הראשון של קולון על החשמל. ב־Fig. 1 תיל יורד בצינור הגבוה ונושא את המחט שבתוך גליל הזכוכית. Fig. 2 הוא הראש שמפתל את התיל ומראה את הזווית, Fig. 3 הוא המחט עם הכדור שלה, ו־Fig. 4 הוא הסיכה המבודדת שמביאה את המטען.",
+        },
+        alt: {
+          en: "An engraved plate: a wide glass cylinder with a tall narrow tube on its lid, and around it drawings of the separate parts, lettered and numbered.",
+          he: "לוח חרוט: גליל זכוכית רחב ועל מכסהו צינור גבוה וצר, וסביבו ציורים של החלקים הנפרדים עם אותיות ומספרים.",
+        },
+        term: "torsion-balance",
+      }),
+      figure("charles-augustin-de-coulomb/friction-bench-1821.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The friction bench", he: "שולחן הניסויים בחיכוך" },
+        caption: {
+          en: "Coulomb's apparatus for measuring friction. In Fig. 3 a loaded sledge rests on a heavy oak bench. A rope runs from it over a pulley to a lever with a weight P, which pulls until the sledge moves. The other figures show sledges with different runners.",
+          he: "המתקן שבו מדד קולון חיכוך. ב־Fig. 3 מזחלת עמוסה מונחת על שולחן עבודה כבד. חבל עובר ממנה מעל גלגלת אל מנוף עם משקולת P, שמושכת עד שהמזחלת זזה. בציורים האחרים מופיעות מזחלות עם מגלשיים שונים.",
+        },
+        alt: {
+          en: "Engraved side views of a heavy wooden bench with a loaded sledge, a rope over a pulley and a hanging weight, and five smaller drawings of sledges.",
+          he: "תחריט של שולחן עץ כבד מהצד, ועליו מזחלת עמוסה, חבל מעל גלגלת ומשקולת תלויה, ולצידו ציורים קטנים של מזחלות.",
+        },
+        term: "static-friction",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "F = k\\,\\frac{|q_1 q_2|}{r^2},\\qquad k = \\frac{1}{4\\pi\\varepsilon_0}",
+        text: {
+          en: "Coulomb's law. The force between two point charges is proportional to each charge and falls as the square of the distance r. The constant k is 8.99 × 10⁹ N·m²/C². Two charges of one microcoulomb, 10 cm apart, push each other with 0.9 N, about the weight of a small apple.",
+          he: "חוק קולון. הכוח בין שני מטענים נקודתיים יחסי לכל אחד מהמטענים ונחלש לפי ריבוע המרחק r. הקבוע k הוא ⁦8.99 × 10⁹ N·m²/C²⁩. שני מטענים של מיקרו־קולון אחד, במרחק ⁦10 cm⁩, דוחים זה את זה בכוח של ⁦0.9 N⁩, בערך משקלו של תפוח קטן.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
+      },
+      {
+        tex: "\\tau = \\mu\\,\\frac{D^{4}}{L}\\,\\theta",
+        text: {
+          en: "The torsion law of 1784. A wire of length L and diameter D, twisted through the angle θ, turns back with the torque τ; μ depends on the metal. Half the diameter gives one sixteenth of the torque. The wire of 1785 needed only 1/340 of a grain, 1.5 millionths of a newton, pulling 4 French inches from the axis for a full turn.",
+          he: "חוק הפיתול מ־1784. תיל שאורכו L וקוטרו D, שפותל בזווית θ, מתנגד במומנט τ; הגודל μ תלוי במתכת. חצי מהקוטר נותן שש־עשרית מהמומנט. לתיל של 1785 הספיק כוח של ⁦1/340⁩ גרגיר, מיליונית וחצי של ניוטון, במרחק 4 אינץ׳ צרפתי מהציר, כדי להשלים סיבוב מלא.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "torque-and-rotational-dynamics" },
+      },
+      {
+        tex: "f = \\mu N",
+        text: {
+          en: "Friction is proportional to the force N that presses the surfaces together. Amontons published the rule in 1699; Coulomb tested it under heavy loads and gave separate values of μ for rest and for sliding. He also found that time of contact, speed and lubricant change the result, so the rule is an approximation.",
+          he: "החיכוך יחסי לכוח N שלוחץ את המשטחים זה אל זה. אמונטון פרסם את הכלל ב־1699; קולון בדק אותו בעומסים כבדים ונתן ל־μ ערכים נפרדים למנוחה ולהחלקה. הוא גם מצא שמשך המגע, המהירות וחומר הסיכה משנים את התוצאה, ולכן הכלל הוא קירוב.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "friction-and-drag" },
+      },
+    ],
+    table: {
+      title: { en: "The three readings of 1785", he: "שלוש המדידות של 1785" },
+      intro: {
+        en: "The angle between the balls gives the distance, and the total twist of the wire gives the force. The last column is calculated here from the first reading by the inverse-square law, with the straight-line distance between the balls. The readings alone give a power of 1.98 from the first pair, and 1.91 from the first and third. Coulomb gave one reason for the difference in the third row himself: the zero of so thin a wire is uncertain by 2° or 3°.",
+        he: "הזווית בין הכדורים נותנת את המרחק, והפיתול הכולל של התיל נותן את הכוח. הטור האחרון חושב כאן מהמדידה הראשונה לפי חוק הריבוע ההפוך, עם המרחק בקו ישר בין הכדורים. מהמדידות עצמן יוצאת חזקה של ⁦1.98⁩ מהזוג הראשון, ו־⁦1.91⁩ מהראשונה ומהשלישית. סיבה אחת לפער בשורה השלישית נתן קולון עצמו: נקודת האפס של תיל דק כל כך אינה ודאית, והיא עשויה לזוז ב־⁦2°⁩ או ⁦3°⁩.",
+      },
+      header: [
+        { en: "Angle between the balls", he: "הזווית בין הכדורים" },
+        { en: "Twist measured", he: "הפיתול שנמדד" },
+        { en: "Twist expected", he: "הפיתול הצפוי" },
+      ],
+      rows: [
+        ["36°", "36°", "36°"],
+        ["18°", "144°", "146°"],
+        ["8½°", "575½°", "656°"],
+      ],
+    },
+    links: [
+      {
+        url: "https://www.ifi.unicamp.br/~assis/Coulomb-in-English.pdf",
+        label: { en: "Coulomb's memoirs on torsion, electricity and magnetism in English, edited by A. K. T. Assis", he: "חיבוריו של קולון על פיתול, חשמל ומגנטיות באנגלית, בעריכת א״ק״ט אסיס" },
+        publisher: "University of Campinas",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/coulomb-charles-augustin",
+        label: { en: "Coulomb, from the Dictionary of Scientific Biography", he: "קולון, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "Encyclopedia.com",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Coulomb/",
+        label: { en: "Biography of Coulomb", he: "ביוגרפיה של קולון" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://www.aps.org/apsnews/2016/06/coulomb-measures-electric-force",
+        label: { en: "June 1785: Coulomb measures the electric force", he: "יוני 1785: קולון מודד את הכוח החשמלי" },
+        publisher: "American Physical Society",
+      },
+    ],
+    terms: ["torsion-balance", "inverse-square-law", "electric-charge", "coulomb-unit", "charge-density", "electrical-conductor", "static-friction", "kinetic-friction", "normal-force"],
+  },
+  "henry-cavendish": {
+    figures: [
+      figure("henry-cavendish/globe-and-hemispheres.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The globe and the two hemispheres", he: "הכדור ושני חצאי הכדור" },
+        caption: {
+          en: "Cavendish's test of the electric force law, December 1772. The globe G sits on a glass rod. The hemispheres H and h are carried by hinged wooden frames, so that they can close around the globe or swing away from it. The pith balls hanging at x showed that no charge was left on the globe.",
+          he: "המבחן של קוונדיש לחוק הכוח החשמלי, דצמבר 1772. הכדור G יושב על מוט זכוכית. חצאי הכדור H ו־h מחוברים למסגרות עץ על צירים, וכך הם נסגרים סביב הכדור או נפתחים. הכדורים הקלים שתלויים ב־x הראו שלא נשאר מטען על הכדור.",
+        },
+        alt: {
+          en: "A line drawing of a globe on a rod between two open hinged frames, each holding half of a hollow sphere, with two tiny balls hanging below the globe.",
+          he: "ציור קו של כדור על מוט בין שתי מסגרות פתוחות על צירים, ובכל אחת מהן מחצית של כדור חלול; מתחת לכדור תלויים שני כדורים זעירים.",
+        },
+        term: "inverse-square-law",
+      }),
+      figure("henry-cavendish/density-of-the-earth-1798.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "The balance that measured the Earth", he: "המאזניים שמדדו את כדור הארץ" },
+        caption: {
+          en: "A section through the closed room, from the paper of 1798. The rod with its small balls hangs inside the narrow case. The large weights W hang from a beam that is turned from outside by the pulley m. The telescopes T, set in the walls, read the scale by the light of the lamps L.",
+          he: "חתך בחדר הסגור, מתוך המאמר של 1798. המוט והכדורים הקטנים תלויים בתוך תיבה צרה. המשקולות הגדולות W תלויות מקורה שמסובבים מבחוץ בעזרת הגלגלת m. הטלסקופים T, שקבועים בקירות, קוראים את הסקלה לאור המנורות L.",
+        },
+        alt: {
+          en: "A section drawing of a room: two large balls hang from a beam on each side of a narrow case with a long rod inside, and small telescopes pass through both walls.",
+          he: "ציור חתך של חדר: שני כדורים גדולים תלויים מקורה משני צידיה של תיבה צרה ובה מוט ארוך, וטלסקופים קטנים עוברים דרך שני הקירות.",
+        },
+        term: "torsion-balance",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "F \\propto \\frac{1}{r^{\\,n}},\\qquad 2-\\tfrac{1}{50} < n < 2+\\tfrac{1}{50}",
+        text: {
+          en: "What the empty globe proved. If n were a little more or less than 2, some charge would stay on the inner globe. Cavendish could have detected 1/60 of the total and saw nothing, which leaves n within 1/50 of 2. The method is still the most sensitive one: only the detectors have changed.",
+          he: "מה שהוכיח הכדור הריק. אילו היה n קצת יותר או קצת פחות מ־2, היה נשאר מטען על הכדור הפנימי. קוונדיש היה מגלה ⁦1/60⁩ מהמטען ולא ראה דבר, ומכאן ש־n קרוב ל־2 עד כדי ⁦1/50⁩. השיטה הזאת היא עדיין הרגישה ביותר; רק הגלאים השתנו.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
+      },
+      {
+        tex: "C = 4\\pi\\varepsilon_0 R",
+        text: {
+          en: "The capacitance of a globe of radius R. Cavendish gave every charge in \"inches of electricity\": the diameter of the globe that would hold as much at the same potential. His own globe, 12.1 inches across, has 17 pF. His battery of 49 jars counted 321,000 inches, which is 0.45 μF.",
+          he: "הקיבול של כדור ברדיוס R. קוונדיש רשם כל מטען ב״אינצ׳ים של חשמל״: קוטר הכדור שהיה מחזיק אותו מטען באותו פוטנציאל. לכדור שלו, בקוטר ⁦12.1⁩ אינץ׳, יש קיבול של ⁦17 pF⁩. סוללה של 49 צנצנות הגיעה אצלו ל־321,000 אינץ׳, שהם ⁦0.45 μF⁩.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+      },
+      {
+        tex: "F = \\frac{G\\,m\\,M}{r^{2}},\\qquad \\bar\\rho = \\frac{3g}{4\\pi G R_{\\oplus}}",
+        text: {
+          en: "How a balance measures the Earth. The first formula gives the pull F of a lead weight M on a ball m, a force the wire can measure. The second gives the mean density of the Earth from the same constant G, the free fall g and the Earth's radius. Cavendish compared the two pulls directly, by proportion, and never wrote G.",
+          he: "איך מאזניים מודדים את כדור הארץ. הנוסחה הראשונה נותנת את הכוח F שבו משקולת עופרת M מושכת כדור m, כוח שהתיל יכול למדוד. השנייה נותנת את הצפיפות הממוצעת של כדור הארץ מאותו קבוע G, מתאוצת הנפילה g ומהרדיוס של כדור הארץ. קוונדיש השווה בין שתי המשיכות ישירות, ביחסים, ואף פעם לא כתב G.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "universal-gravitation" },
+      },
+    ],
+    table: {
+      title: { en: "Cavendish's numbers and today's", he: "המספרים של קוונדיש והמספרים של היום" },
+      intro: {
+        en: "Three of his results beside the modern values. The share of oxygen was worked out later from his own readings, because he used other units.",
+        he: "שלוש מהתוצאות שלו לצד הערכים המודרניים. שיעור החמצן חושב מאוחר יותר מהמדידות שלו, כי הוא השתמש ביחידות אחרות.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Cavendish", he: "קוונדיש" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Mean density of the Earth, water = 1 (1798)", he: "צפיפות ממוצעת של כדור הארץ, מים = 1 (1798)" }, "5.48", "5.51"],
+        [{ en: "Oxygen in air (1783)", he: "חמצן באוויר (1783)" }, "20.83%", "20.95%"],
+        [{ en: "Power of the distance in the electric force (1772; Williams, Faller and Hill, 1971)", he: "החזקה של המרחק בכוח החשמלי (1772; ויליאמס, פאלר והיל, 1971)" }, "2 ± 1/50", "2 + (2.7 ± 3.1) × 10⁻¹⁶"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/electricalresear00caveuoft",
+        label: { en: "The Electrical Researches of Henry Cavendish, edited by Maxwell (1879), a scanned copy", he: "מחקרי החשמל של הנרי קוונדיש, בעריכת מקסוול (1879), עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.mprl-series.mpg.de/studies/7/index.html",
+        label: { en: "Cavendish: The Experimental Life, by Christa Jungnickel and Russell McCormmach, free to read", he: "קוונדיש: חיים של ניסויים, מאת כריסטה יונגניקל וראסל מק׳קורמך, לקריאה חופשית" },
+        publisher: "Max Planck Institute for the History of Science",
+      },
+      {
+        url: "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.26.721",
+        label: { en: "The 1971 test of Coulomb's law by the same method (abstract)", he: "המבחן של חוק קולון באותה שיטה, 1971 (תקציר)" },
+        publisher: "Physical Review Letters",
+      },
+      {
+        url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        label: { en: "Earth fact sheet, with the modern density", he: "דף נתונים על כדור הארץ, ובו הצפיפות המודרנית" },
+        publisher: "NASA",
+      },
+    ],
+    terms: ["torsion-balance", "inverse-square-law", "capacitance-term", "capacitor", "leyden-jar", "dielectric-constant", "shell-theorem", "gravitational-field", "electrical-conductor"],
+  },
+  "joseph-priestley": {
+    figures: [
+      figure("joseph-priestley/electrical-machine.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "Priestley's electrical machine", he: "מכונת החשמל של פריסטלי" },
+        caption: {
+          en: "A plate from his history of electricity, signed J. Priestley as the draughtsman. The crank turns a glass globe that rubs against a cushion below it and becomes charged. A wire leads the charge to the pear-shaped conductor k on its insulating stand.",
+          he: "לוח מתוך ספרו על תולדות החשמל, חתום בשמו של פריסטלי כצייר. הידית מסובבת כדור זכוכית, שמתחכך בכרית שמתחתיו ונטען. תיל מוביל את המטען אל המוליך k, שצורתו כאגס, על מעמד מבודד.",
+        },
+        alt: {
+          en: "An engraving of a machine on a table: a glass globe between two wooden pillars, a large wheel with a crank, and a pear-shaped conductor on a stand joined to the globe by a curved wire.",
+          he: "תחריט של מכונה על שולחן: כדור זכוכית בין שני עמודי עץ, גלגל גדול עם ידית, ומוליך בצורת אגס על מעמד, שתיל מעוקל מחבר אותו לכדור.",
+        },
+        term: "electric-charge",
+      }),
+      figure("joseph-priestley/battery-of-jars.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "A battery of sixty-four jars", he: "סוללה של שישים וארבע צנצנות" },
+        caption: {
+          en: "Sixty-four Leyden jars joined to act as one. Priestley gives each jar half a square foot of coated glass. With such batteries he melted wires and compared how well different metals conduct.",
+          he: "שישים וארבע צנצנות ליידן שחוברו כדי לפעול כאחת. לפי פריסטלי, בכל צנצנת היה חצי רגל רבוע של זכוכית מצופה. בסוללות כאלה התיך תילים והשווה את המוליכות של מתכות שונות.",
+        },
+        alt: {
+          en: "An engraving of a large wooden box holding rows of open glass jars, with metal rods lying across the rows.",
+          he: "תחריט של תיבת עץ גדולה ובה שורות של צנצנות זכוכית פתוחות, ומוטות מתכת מונחים לרוחב השורות.",
+        },
+        term: "leyden-jar",
+      }),
+      figure("joseph-priestley/pneumatic-trough-1775.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "How to catch a gas", he: "איך תופסים גז" },
+        caption: {
+          en: "The frontispiece of his book on airs. Jars filled with liquid stand upside down in the tub, and a gas led in from below pushes the liquid out. The mice under the glass and the plant in the tall jar tested whether the air could keep them alive.",
+          he: "התמונה שבפתח ספרו על סוגי האוויר. צנצנות מלאות נוזל עומדות הפוכות בגיגית, וגז שמוכנס מלמטה דוחק את הנוזל החוצה. העכברים שמתחת לזכוכית והצמח שבצנצנת הגבוהה בדקו אם האוויר יכול לקיים אותם.",
+        },
+        alt: {
+          en: "An engraving of an oval tub with several glass jars standing upside down in it; around it are a bell jar with mice, a jar with a plant, funnels and tubes.",
+          he: "תחריט של גיגית סגלגלה ובה צנצנות זכוכית הפוכות; סביבה פעמון זכוכית עם עכברים, צנצנת עם צמח, משפכים וצינורות.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "F \\propto \\frac{1}{r^{2}}",
+        text: {
+          en: "The law Priestley proposed. Seen from a point inside a charged sphere, a near patch of the shell and the far patch opposite it cover areas that grow as r², while the force of each unit of charge falls as 1/r². The two pushes cancel, wherever the point is. No other power of r does this.",
+          he: "החוק שהציע פריסטלי. מנקודה שבתוך כדור חלול וטעון רואים אזור קרוב של הקליפה, ומולו אזור רחוק. השטחים שלהם גדלים כמו r², והכוח של כל יחידת מטען נחלש כמו ⁦1/r²⁩. שתי הדחיפות מבטלות זו את זו בכל נקודה. אף חזקה אחרת של r לא עושה זאת.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
+      },
+      {
+        tex: "\\mathbf E_{\\text{inside}} = 0",
+        text: {
+          en: "Inside a closed conductor with no charge in the hollow, the electric field is zero. Priestley's tin vessel was open at the top, so near the mouth the field is only weak and not zero. Deep inside, his pith balls could not tell the difference.",
+          he: "בתוך מוליך סגור שאין מטען בחללו, השדה החשמלי הוא אפס. הכלי של פריסטלי היה פתוח מלמעלה, ולכן ליד הפתח השדה רק חלש ואינו אפס. בעומק הכלי, הכדורים הקלים שלו לא יכלו להבחין בהבדל.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "conductors-and-shielding" },
+      },
+      {
+        tex: "2\\,\\mathrm{HgO} \\to 2\\,\\mathrm{Hg} + \\mathrm{O_2}",
+        text: {
+          en: "The reaction under the burning lens in August 1774, in modern symbols. The powder breaks up into mercury and oxygen when it is heated strongly. Priestley had made the powder's gas; the equation belongs to the chemistry of Lavoisier, which he rejected.",
+          he: "התגובה שמתחת לעדשה באוגוסט 1774, בסימנים של היום. בחימום חזק האבקה מתפרקת לכספית ולחמצן. את הגז הפיק פריסטלי; המשוואה שייכת לכימיה של לבואזיה, שאותה דחה.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Priestley's airs and their names today", he: "סוגי האוויר של פריסטלי ושמותיהם היום" },
+      intro: {
+        en: "Every gas was a kind of \"air\" to him, named after how it was made or how it behaved. The modern names came with the new chemistry that he opposed. Fixed air was already known from Joseph Black; Scheele made oxygen independently.",
+        he: "כל גז היה בעיניו סוג של ״אוויר״, שנקרא על שם הדרך שבה הופק או על שם התנהגותו. השמות המודרניים באו עם הכימיה החדשה, שהוא התנגד לה. האוויר הקבוע היה מוכר כבר מג׳וזף בלק; את החמצן הפיק גם שלה, באופן עצמאי.",
+      },
+      header: [
+        { en: "His name", he: "השם שלו" },
+        { en: "Today", he: "היום" },
+        { en: "Formula", he: "נוסחה" },
+      ],
+      rows: [
+        [{ en: "Fixed air", he: "אוויר קבוע" }, { en: "Carbon dioxide", he: "פחמן דו־חמצני" }, "CO₂"],
+        [{ en: "Marine acid air", he: "אוויר חומצת ים" }, { en: "Hydrogen chloride", he: "מימן כלורי" }, "HCl"],
+        [{ en: "Alkaline air", he: "אוויר בסיסי" }, { en: "Ammonia", he: "אמוניה" }, "NH₃"],
+        [{ en: "Vitriolic acid air", he: "אוויר חומצת ויטריול" }, { en: "Sulphur dioxide", he: "גופרית דו־חמצנית" }, "SO₂"],
+        [{ en: "Dephlogisticated air", he: "אוויר נטול פלוגיסטון" }, { en: "Oxygen", he: "חמצן" }, "O₂"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/10058663bsb",
+        label: { en: "The History and Present State of Electricity (London, 1767), a scanned copy; the cup is on pages 731–733", he: "תולדות החשמל ומצבו הנוכחי (לונדון, 1767), עותק סרוק; הכוס בעמודים 731–733" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/memoirsofdrjos00prie",
+        label: { en: "Priestley's own memoirs, a scanned copy", he: "זיכרונותיו של פריסטלי, עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/priestley-joseph",
+        label: { en: "Priestley, from the Dictionary of Scientific Biography", he: "פריסטלי, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "Encyclopedia.com",
+      },
+      {
+        url: "https://www.birmingham.ac.uk/libraries/collections/stories/birmingham-riots-1791",
+        label: { en: "The Birmingham riots of 1791", he: "מהומות בירמינגהם, 1791" },
+        publisher: "University of Birmingham",
+      },
+      {
+        url: "https://www.aps.org/apsnews/2010/08/physics-history-joseph-priestley",
+        label: { en: "Joseph Priestley and the discovery of oxygen", he: "ג׳וזף פריסטלי וגילוי החמצן" },
+        publisher: "American Physical Society",
+      },
+    ],
+    terms: ["inverse-square-law", "electric-charge", "shell-theorem", "faraday-cage", "electrical-conductor", "leyden-jar", "electric-field"],
+  },
+  "robert-millikan": {
+    figures: [
+      figure("robert-millikan/oil-drop-scheme-1917.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "The oil-drop apparatus, section", he: "מתקן טיפות השמן, בחתך" },
+        caption: {
+          en: "The refined apparatus, as drawn in Millikan's book of 1917. The atomizer A sprays oil into the vessel D. A drop falls through a pinhole into the space between the plates M and N, which the battery B charges. X-rays from X change the drop's charge, and the oil bath G keeps the temperature steady.",
+          he: "המתקן המשופר, כפי שצויר בספרו של מיליקן מ־1917. המרסס A מתיז שמן לתוך הכלי D. טיפה נופלת דרך חור זעיר אל המרווח שבין הלוחות M ו־N, שהסוללה B טוענת. קרני רנטגן מ־X משנות את מטען הטיפה, ואמבט השמן G שומר על טמפרטורה קבועה.",
+        },
+        alt: {
+          en: "A line diagram in section: a tank of liquid around an inner vessel with an atomizer at the top and two parallel plates at the bottom, joined to a battery, a pressure gauge and a lamp.",
+          he: "תרשים קו בחתך: מכל נוזל סביב כלי פנימי, ובו מרסס למעלה ושני לוחות מקבילים למטה, המחוברים לסוללה, למד לחץ ולמנורה.",
+        },
+        term: "elementary-charge",
+      }),
+      figure("robert-millikan/oil-drop-vessel.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The vessel that held the drops", he: "הכלי שהחזיק את הטיפות" },
+        caption: {
+          en: "Millikan's oil-drop apparatus, dated about 1916 by the museum. The heavy bolted lid is raised to show the inside. The vessel had to be airtight, because the correction to Stokes's law was found by letting drops fall at different air pressures.",
+          he: "מתקן טיפות השמן של מיליקן, מ־1916 בערך לפי המוזיאון. המכסה הכבד עם הברגים הורם כדי להראות את הפנים. הכלי היה חייב להיות אטום, כי את התיקון לחוק סטוקס מצאו כשהפילו טיפות בלחצי אוויר שונים.",
+        },
+        alt: {
+          en: "A large round metal tank in a museum case, with taps and a window in its side; above it hangs its thick round lid with a ring of bolts.",
+          he: "מכל מתכת עגול וגדול בוויטרינה של מוזיאון, עם ברזים וחלון בדופן; מעליו תלוי המכסה העגול והעבה שלו, עם טבעת של ברגים.",
+        },
+        term: "viscosity",
+      }),
+      figure("robert-millikan/stopping-voltage-1916.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Six points on Einstein's line", he: "שש נקודות על הקו של איינשטיין" },
+        caption: {
+          en: "The graph from the paper of 1916. Across is the frequency of the light, and up is the voltage that just stops the electrons. The points lie on a straight line. In the box Millikan works out its slope and from it Planck's constant, 6.56 × 10⁻²⁷ erg-seconds.",
+          he: "הגרף מהמאמר של 1916. לרוחב מסומנת תדירות האור, ולגובה המתח שבדיוק עוצר את האלקטרונים. הנקודות נמצאות על קו ישר. במסגרת מיליקן מחשב את השיפוע וממנו את קבוע פלאנק, ⁦6.56 × 10⁻²⁷⁩ ארג־שנייה.",
+        },
+        alt: {
+          en: "A graph on squared paper: six small circles lie along one straight line that rises steadily, with a handwritten calculation in a box beside it.",
+          he: "גרף על נייר משובץ: שישה עיגולים קטנים לאורך קו ישר אחד שעולה בקצב קבוע, ולצידו מסגרת עם חישוב בכתב יד.",
+        },
+        term: "stopping-voltage",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "n\\,e\\,\\frac{V}{d} = m g",
+        text: {
+          en: "A drop that hangs still. The charge n·e times the field V/d between the plates balances the weight. In one example from his book the plates were 16 mm apart at 5,088.8 V, a field of 318,000 V/m. In practice Millikan timed moving drops, which is more precise than waiting for a perfect balance.",
+          he: "טיפה שתלויה במקומה. המטען ⁦n·e⁩ כפול השדה ⁦V/d⁩ שבין הלוחות מאזן את המשקל. בדוגמה אחת מספרו היו הלוחות במרחק ⁦16 mm⁩ ובמתח ⁦5,088.8 V⁩, כלומר שדה של ⁦318,000 V/m⁩. בפועל מדד מיליקן את זמן התנועה של טיפות נעות, וזה מדויק יותר מאשר לחכות לאיזון מושלם.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "electric-potential" },
+      },
+      {
+        tex: "m g = 6\\pi\\eta\\,r\\,v",
+        text: {
+          en: "How to weigh a drop too small for any scale. It falls at a steady speed v when the drag of the air equals its weight, and that gives its radius r, a few thousandths of a millimetre. The viscosity of air, η, enters here, and an error in it was the reason that his value of e came out too small.",
+          he: "איך שוקלים טיפה קטנה מכדי לשים על מאזניים. היא נופלת במהירות קבועה v כשהגרר של האוויר שווה למשקלה, ומכאן מוצאים את הרדיוס r שלה, אלפיות אחדות של מילימטר. כאן נכנסת צמיגות האוויר η, ושגיאה בה היא הסיבה שהערך שלו ל־e יצא קטן מדי.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "friction-and-drag" },
+      },
+      {
+        tex: "e V_{0} = h\\nu - \\varphi",
+        text: {
+          en: "Einstein's equation, as Millikan tested it. V₀ is the voltage that stops the fastest electrons, ν the frequency of the light and φ the work needed to leave the metal. Plotted against ν, V₀ is a straight line with the slope h/e, whatever the metal.",
+          he: "המשוואה של איינשטיין, כפי שמיליקן בחן אותה. V₀ הוא המתח שעוצר את האלקטרונים המהירים ביותר, ν היא תדירות האור ו־φ היא העבודה שדרושה כדי לצאת מהמתכת. בגרף מול ν, המתח V₀ הוא קו ישר ששיפועו ⁦h/e⁩, בכל מתכת.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+      },
+    ],
+    table: {
+      title: { en: "The charge of the electron, year by year", he: "מטען האלקטרון, שנה אחר שנה" },
+      intro: {
+        en: "Millikan's values converted to coulombs, beside the exact value of today. In 1913 he claimed an error of 0.2%; the real one was three times larger, because of the viscosity of air.",
+        he: "הערכים של מיליקן בקולונים, לצד הערך המדויק של היום. ב־1913 הצהיר על שגיאה של ⁦0.2%⁩; השגיאה האמיתית הייתה גדולה פי שלושה, בגלל צמיגות האוויר.",
+      },
+      header: [
+        { en: "Result", he: "תוצאה" },
+        { en: "10⁻¹⁹ C", he: "⁦10⁻¹⁹ C⁩" },
+        { en: "Away from today's value", he: "הפרש מהערך של היום" },
+      ],
+      rows: [
+        [{ en: "Water drops, 1909", he: "טיפות מים, 1909" }, "1.551", "−3.2%"],
+        [{ en: "Oil drops, 1910", he: "טיפות שמן, 1910" }, "1.631", "+1.8%"],
+        [{ en: "Oil drops, 1913", he: "טיפות שמן, 1913" }, "1.592", "−0.6%"],
+        [{ en: "Exact value since 2019", he: "ערך מדויק, מאז 2019" }, "1.602176634", { en: "exact", he: "מדויק" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/electronitsisola00millrich",
+        label: { en: "The Electron (Chicago, 1917), a scanned copy", he: "The Electron (שיקגו, 1917), עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://physicstoday.aip.org/features/my-work-with-millikan-on-the-oil-drop-experiment",
+        label: { en: "My work with Millikan on the oil-drop experiment, by Harvey Fletcher", he: "עבודתי עם מיליקן על ניסוי טיפות השמן, מאת הארווי פלטשר" },
+        publisher: "Physics Today",
+      },
+      {
+        url: "https://calteches.library.caltech.edu/4014/",
+        label: { en: "In defense of Robert Andrews Millikan, by David Goodstein, on the notebooks", he: "להגנתו של רוברט אנדרוז מיליקן, מאת דייוויד גודסטין, על המחברות" },
+        publisher: "Engineering and Science, Caltech",
+      },
+      {
+        url: "https://inclusive.caltech.edu/documents/18182/CNR_Report_FINAL.pdf",
+        label: { en: "Report of the Caltech committee on naming, 2020", he: "דוח ועדת השמות של קלטק, 2020" },
+        publisher: "California Institute of Technology",
+      },
+      {
+        url: "https://arxiv.org/abs/2309.13468",
+        label: { en: "Robert Millikan, Japanese internment and eugenics, by Thomas Hales", he: "רוברט מיליקן, מחנות המעצר ליפנים והאאוגניקה, מאת תומס היילס" },
+        publisher: "arXiv",
+      },
+      {
+        url: "https://www.nobelprize.org/prizes/physics/1923/millikan/biographical/",
+        label: { en: "Biography on the Nobel Prize site", he: "ביוגרפיה באתר פרס נובל" },
+        publisher: "Nobel Prize",
+      },
+    ],
+    terms: ["elementary-charge", "photoelectric-effect", "stopping-voltage", "planck-constant", "work-function", "viscosity", "terminal-velocity", "stokes-law", "brownian-motion"],
+  },
+  "carl-friedrich-gauss": {
+    figures: [
+      figure("carl-friedrich-gauss/heliotrope.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "A heliotrope", he: "הליוטרופ" },
+        caption: {
+          en: "Mirrors at the end of a telescope send sunlight to a distant hill. The surveyor aims the telescope at the far station and turns the mirrors until the reflected beam goes the same way. This one was made in Göttingen about 1870 by Moritz Meyerstein, in the second design of Gauss's instrument.",
+          he: "מראות בקצה של טלסקופ שולחות את אור השמש אל גבעה רחוקה. המודד מכוון את הטלסקופ אל התחנה המרוחקת ומסובב את המראות עד שהאלומה המוחזרת יוצאת באותו כיוון. את המכשיר הזה בנה מוריץ מאיירשטיין בגטינגן בסביבות 1870, לפי הדגם השני של המכשיר של גאוס.",
+        },
+        alt: {
+          en: "A brass telescope on a stand with three feet, in a glass case, with small mirrors in a hinged frame at one end.",
+          he: "טלסקופ פליז על כן בעל שלוש רגליים בתוך ארון זכוכית, ובקצהו מראות קטנות במסגרת מתכווננת.",
+        },
+      }),
+      figure("carl-friedrich-gauss/magnetometer.avif", {
+        beside: "formulas",
+        at: 2,
+        title: { en: "Reading a magnet with a mirror", he: "קריאת מגנט בעזרת מראה" },
+        caption: {
+          en: "A magnet M hangs on a long thread and carries a mirror N. The observer looks through the telescope R and sees the scale m reflected in the mirror, so a tiny turn of the magnet moves the numbers a long way. Here the magnet hangs inside a coil H, whose wires g and g′ bring the current, as in the telegraph. From a history of experimental physics of 1899.",
+          he: "מגנט M תלוי על חוט ארוך ונושא מראה N. הצופה מביט דרך הטלסקופ R ורואה במראה את הסרגל m, ולכן סיבוב זעיר של המגנט מזיז את המספרים מרחק רב. כאן המגנט תלוי בתוך סליל H, והחוטים g ו־⁦g′⁩ מביאים אליו זרם, כמו בטלגרף. מתוך ספר על תולדות הפיזיקה הניסויית מ־1899.",
+        },
+        alt: {
+          en: "An engraving of a bar magnet hanging from the ceiling inside a box-shaped coil on a table, with a mirror above it, and a telescope on a tripod with a horizontal scale facing it.",
+          he: "תחריט של מוט מגנטי שתלוי מהתקרה בתוך סליל דמוי תיבה על שולחן, מעליו מראה, ומולו טלסקופ על חצובה עם סרגל אופקי.",
+        },
+        term: "magnetic-field",
+      }),
+      figure("carl-friedrich-gauss/telegraph-reconstruction.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The telegraph of 1833, rebuilt", he: "הטלגרף מ־1833, בשחזור" },
+        caption: {
+          en: "A modern working model in Göttingen, not the original. A current sent along the wire turns the hanging bar a little one way or the other, and a spot of light from its mirror shows the turn. The plate below lists a code in which each letter is a row of such turns.",
+          he: "דגם עובד מודרני בגטינגן, לא המכשיר המקורי. זרם שנשלח בחוט מסובב מעט את המוט התלוי לכיוון אחד או לכיוון ההפוך, וכתם אור מהמראה שלו מראה את הסיבוב. בלוח שמתחת רשום צופן שבו כל אות היא שורה של סיבובים כאלה.",
+        },
+        alt: {
+          en: "A metal cabinet with a window showing a hanging bar, a small round mirror and a spot of light on a scale; below are push buttons and a plate reading Gauss-Weber-Telegraph 1833.",
+          he: "ארון מתכת עם חלון שבו נראים מוט תלוי, מראה עגולה קטנה וכתם אור על סרגל; מתחתיו כפתורים ולוח שעליו כתוב Gauss-Weber-Telegraph 1833.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\oint_S \\mathbf E\\cdot d\\mathbf A = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}",
+        text: {
+          en: "Gauss's law as it is written today. Add up the electric field that passes through a closed surface S, and the total depends only on the charge Q_enc inside. A charge outside sends as much in as out. Gauss's own theorem of 1840 has no field and no ε₀: it speaks of the force normal to the surface.",
+          he: "חוק גאוס כפי שהוא נכתב היום. מסכמים את השדה החשמלי שעובר דרך משטח סגור S, והסכום תלוי רק במטען ⁦Q_enc⁩ שבפנים. מטען שבחוץ מכניס בדיוק כמה שהוא מוציא. במשפט של גאוס עצמו מ־1840 אין שדה ואין ε₀: הוא מדבר על הכוח שמאונך למשטח.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "gauss-law" },
+      },
+      {
+        tex: "\\oint_S \\frac{\\cos\\theta}{r^2}\\,dA = \\begin{cases} 4\\pi & \\text{inside}\\\\ 2\\pi & \\text{on } S\\\\ 0 & \\text{outside}\\end{cases}",
+        text: {
+          en: "The lemma of 1813, in modern notation. Stand at a point and look at every small piece dA of a closed surface: r is its distance and θ the angle between your line of sight and the outward normal. The sum is the solid angle the surface covers. It is 4π from inside, half of that for a point on a smooth part of the surface, and zero from outside.",
+          he: "הלמה מ־1813, בכתיב של היום. עומדים בנקודה ומסתכלים על כל פיסה קטנה ⁦dA⁩ של משטח סגור: r הוא המרחק אליה, ו־θ היא הזווית בין קו הראייה לנורמל שפונה החוצה. הסכום הוא הזווית המרחבית שהמשטח מכסה. מבפנים היא ⁦4π⁩, לנקודה על חלק חלק של המשטח היא חצי מזה, ומבחוץ היא אפס.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "gauss-law" },
+      },
+      {
+        tex: "T = 2\\pi\\sqrt{\\frac{I}{mB}}",
+        text: {
+          en: "How a swinging magnet measures the Earth's field. T is the time of one swing, I the moment of inertia, m the magnet's own moment and B the horizontal part of the field. The swing gives only the product mB. Gauss then let the same magnet turn a second needle, which gives the ratio m/B. From the two together, m and B separate.",
+          he: "איך מגנט מתנודד מודד את השדה של כדור הארץ. T הוא זמן התנודה, I מומנט ההתמד, m המומנט של המגנט עצמו ו־B הרכיב האופקי של השדה. התנודה נותנת רק את המכפלה ⁦mB⁩. אחר כך נתן גאוס לאותו מגנט להסיט מחט שנייה, וזה נותן את היחס ⁦m/B⁩. משניהם יחד אפשר לחלץ את m ואת B.",
+        },
+      },
+      {
+        tex: "S = \\sum_i \\left(y_i - f(x_i)\\right)^2 \\;\\to\\; \\min",
+        text: {
+          en: "Least squares. yᵢ is what was observed and f(xᵢ) what the theory gives. No orbit passes exactly through every observation, so choose the one for which the sum of the squared differences is smallest. Squaring makes one large miss cost more than several small ones.",
+          he: "הריבועים הפחותים. ⁦yᵢ⁩ הוא מה שנצפה, ו־⁦f(xᵢ)⁩ הוא מה שהתאוריה נותנת. שום מסלול לא עובר בדיוק דרך כל התצפיות, ולכן בוחרים את זה שבו סכום ריבועי ההפרשים הוא הקטן ביותר. בגלל הריבוע, החטאה גדולה אחת עולה יותר מכמה קטנות.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "The Earth's magnetism in Göttingen, 1832", he: "המגנטיות של כדור הארץ בגטינגן, 1832" },
+      intro: {
+        en: "The ten values Gauss printed for the horizontal part of the field. His unit is built from the millimetre, the milligram and the second; one of it is 10 µT. The ten agree to within 2 percent, although the magnets were different and some were measured in other places.",
+        he: "עשרת הערכים שגאוס הדפיס לרכיב האופקי של השדה. היחידה שלו בנויה מן המילימטר, המיליגרם והשנייה; אחת כזאת היא ⁦10 µT⁩. עשרת הערכים מסכימים ביניהם עד כדי 2 אחוזים, אף שהמגנטים היו שונים וחלק מן המדידות נעשו במקומות אחרים.",
+      },
+      header: [
+        { en: "Date in 1832", he: "תאריך ב־1832" },
+        { en: "Gauss's value", he: "הערך של גאוס" },
+        { en: "In µT", he: "ב־µT" },
+      ],
+      rows: [
+        [{ en: "21 May", he: "21 במאי" }, "1.7820", "17.8"],
+        [{ en: "24 May", he: "24 במאי" }, "1.7694", "17.7"],
+        [{ en: "4 June", he: "4 ביוני" }, "1.7713", "17.7"],
+        [{ en: "24–28 June", he: "24–28 ביוני" }, "1.7625", "17.6"],
+        [{ en: "23–24 July", he: "23–24 ביולי" }, "1.7826", "17.8"],
+        [{ en: "25–26 July", he: "25–26 ביולי" }, "1.7845", "17.8"],
+        [{ en: "9 September", he: "9 בספטמבר" }, "1.7764", "17.8"],
+        [{ en: "18 September", he: "18 בספטמבר" }, "1.7821", "17.8"],
+        [{ en: "27 September", he: "27 בספטמבר" }, "1.7965", "18.0"],
+        [{ en: "15 October", he: "15 באוקטובר" }, "1.7860", "17.9"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/bub_gb_umSxR8jDKvUC",
+        label: { en: "Gauss's Werke, volume 5: the papers on attraction, magnetism and the telegraph", he: "Werke של גאוס, כרך 5: המאמרים על משיכה, על מגנטיות ועל הטלגרף" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/bub_gb_h_Q5AAAAcAAJ",
+        label: { en: "Gauss zum Gedächtniss (1856), the memoir by Sartorius von Waltershausen", he: "Gauss zum Gedächtniss (1856), ספר הזיכרון של סרטוריוס פון ולטרסהאוזן" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.americanscientist.org/article/gausss-day-of-reckoning",
+        label: { en: "Gauss's Day of Reckoning: Brian Hayes on the schoolroom story", he: "Gauss's Day of Reckoning: בריאן הייז על הסיפור מהכיתה" },
+        publisher: "American Scientist",
+      },
+      {
+        url: "https://en.wikisource.org/wiki/Popular_Science_Monthly/Volume_34/January_1889/Gauss_and_the_Electric_Telegraph",
+        label: { en: "Gauss's letter to Olbers about the telegraph, 20 November 1833, in English", he: "המכתב של גאוס לאולברס על הטלגרף, 20 בנובמבר 1833, באנגלית" },
+        publisher: "Popular Science Monthly, on Wikisource",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/DSB/Gauss.pdf",
+        label: { en: "Gauss, from the Dictionary of Scientific Biography", he: "גאוס, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["flux", "gaussian-surface", "divergence", "symmetry", "inverse-square-law", "electric-field", "charge-density", "electric-potential-term", "magnetic-field"],
+  },
+  "simeon-denis-poisson": {
+    figures: [
+      figure("simeon-denis-poisson/bright-spot.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The bright spot", he: "הנקודה הבהירה" },
+        caption: {
+          en: "The shadow of a round obstacle 5.8 mm wide, in sunlight. The light comes from an opening about 0.5 mm across, 153 cm before the obstacle; the screen is 183 cm behind it. Light that bends around the edge travels equally far from every side to the middle, so there the waves add up. The spot is faint here because the opening is not a perfect point.",
+          he: "הצל של מכשול עגול שרוחבו ⁦5.8 mm⁩, באור שמש. האור בא מפתח של כ־⁦0.5 mm⁩, במרחק ⁦153 cm⁩ לפני המכשול; המסך נמצא ⁦183 cm⁩ מאחוריו. אור שמתעקל סביב השפה עובר אל האמצע אותה דרך מכל צד, ולכן שם הגלים מתחברים. הנקודה כאן חלשה מפני שהפתח אינו נקודה מושלמת.",
+        },
+        alt: {
+          en: "A photograph of a dark round shadow with a small point of light at its exact centre and thin rings around its edge.",
+          he: "תצלום של צל עגול וכהה, ובמרכזו נקודת אור קטנה, ומסביב לשפתו טבעות דקות.",
+        },
+        term: "diffraction-em",
+      }),
+      figure("simeon-denis-poisson/recherches-1837.avif", {
+        beside: "formulas",
+        at: 3,
+        title: { en: "The Poisson distribution in print, 1837", he: "התפלגות פואסון בדפוס, 1837" },
+        caption: {
+          en: "Page 206 of the book on verdicts. The formula that begins with P gives the probability that an event with a very small chance ω/μ at each trial happens no more than n times in a very large number μ of trials. Below, his example: when one event is expected, more than ten are almost out of the question, about one chance in a hundred million.",
+          he: "עמוד 206 בספר על פסקי הדין. הנוסחה שמתחילה ב־P נותנת את ההסתברות שמאורע שסיכויו קטן מאוד בכל ניסיון, ⁦ω/μ⁩, יקרה לא יותר מ־n פעמים במספר גדול מאוד μ של ניסיונות. מתחתיה הדוגמה שלו: כשמצפים למאורע אחד, יותר מעשרה כמעט לא באים בחשבון, בערך סיכוי אחד למאה מיליון.",
+        },
+        alt: {
+          en: "A printed page numbered 206, headed Recherches, with French text and five displayed formulas containing the letter omega.",
+          he: "עמוד מודפס שמספרו 206 בכותרת Recherches, עם טקסט בצרפתית וחמש נוסחאות שבהן האות אומגה.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}",
+        text: {
+          en: "Poisson's equation for the electric potential V. The first side says how V at a point differs from its average close around it. Positive charge of density ρ makes V stand higher than its surroundings. Where ρ = 0 it becomes Laplace's equation. In 1813 Poisson wrote it for gravity, with −4πρ on the other side.",
+          he: "משוואת פואסון לפוטנציאל החשמלי V. האגף הראשון אומר במה שונה V בנקודה מן הממוצע שלו קרוב סביבה. מטען חיובי בצפיפות ρ מעלה את V מעל סביבתו. כאשר ⁦ρ = 0⁩ מתקבלת משוואת לפלס. ב־1813 כתב אותה פואסון לכבידה, עם ⁦−4πρ⁩ באגף השני.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "method-of-images" },
+      },
+      {
+        tex: "\\{f,g\\} = \\sum_i\\left(\\frac{\\partial f}{\\partial q_i}\\frac{\\partial g}{\\partial p_i} - \\frac{\\partial f}{\\partial p_i}\\frac{\\partial g}{\\partial q_i}\\right)",
+        text: {
+          en: "The Poisson bracket, in the notation used since Hamilton. qᵢ are positions and pᵢ momenta. The bracket of any quantity f with the energy H gives its rate of change, df/dt = {f, H}, if f does not depend on time directly. If the bracket is zero, f is conserved.",
+          he: "סוגרי פואסון, בכתיב שמקובל מאז המילטון. ⁦qᵢ⁩ הם המקומות ו־⁦pᵢ⁩ התנעים. הסוגריים של גודל f עם האנרגיה H נותנים את קצב השינוי שלו, ⁦df/dt = {f, H}⁩, אם f לא תלוי בזמן ישירות. אם הסוגריים הם אפס, f נשמר.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "the-hamiltonian" },
+      },
+      {
+        tex: "pV^{\\gamma} = \\text{const}",
+        text: {
+          en: "The law for a gas that changes volume without exchanging heat. γ is the ratio of the two heat capacities, about 1.4 for air. Squeeze air to half its volume quickly and the pressure rises 2.64 times, not 2, because the gas also gets hotter.",
+          he: "החוק לגז שמשנה נפח בלי להחליף חום. γ הוא היחס בין שני קיבולי החום, בערך 1.4 באוויר. דחסו אוויר במהירות לחצי נפחו, והלחץ יעלה פי 2.64 ולא פי 2, כי הגז גם מתחמם.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "isothermal-and-adiabatic-processes" },
+      },
+      {
+        tex: "P(n) = \\frac{\\omega^{n}}{n!}\\,e^{-\\omega}",
+        text: {
+          en: "The Poisson distribution: the probability of exactly n events when ω are expected on average. His page adds these terms up from 0 to n. If a detector counts 2 decays a second on average, the chance of a second with none is e⁻² = 0.135, about one second in seven.",
+          he: "התפלגות פואסון: ההסתברות לבדיוק n מאורעות כשמצפים בממוצע ל־ω. בעמוד שלו האיברים האלה מסוכמים מ־0 עד n. אם גלאי סופר בממוצע 2 התפרקויות בשנייה, הסיכוי לשנייה בלי אף אחת הוא ⁦e⁻² = 0.135⁩, בערך שנייה אחת מכל שבע.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Charge on two touching spheres", he: "המטען על שני כדורים נוגעים" },
+      intro: {
+        en: "The thickness of the layer of charge, as a fraction of its value 90° away from the point of contact. Coulomb measured it with a torsion balance; Poisson calculated it in 1812. Biot printed the two side by side in 1816. The last column was calculated again for this page.",
+        he: "עובי שכבת המטען, כחלק מן הערך שלו במרחק ⁦90°⁩ מנקודת המגע. קולון מדד אותו במאזני פיתול; פואסון חישב אותו ב־1812. ביו הדפיס את שניהם זה לצד זה ב־1816. העמודה האחרונה חושבה מחדש לעמוד הזה.",
+      },
+      header: [
+        { en: "Spheres, angle from the contact", he: "הכדורים, זווית מנקודת המגע" },
+        { en: "Coulomb, measured", he: "קולון, מדידה" },
+        { en: "Poisson, calculated", he: "פואסון, חישוב" },
+        { en: "Today, calculated", he: "היום, חישוב" },
+      ],
+      rows: [
+        [{ en: "Equal, 30°", he: "שווים, ⁦30°⁩" }, "0.208", "0.171", "0.163"],
+        [{ en: "Equal, 60°", he: "שווים, ⁦60°⁩" }, "0.799", "0.745", "0.747"],
+        [{ en: "Equal, 180°", he: "שווים, ⁦180°⁩" }, "1.058", "1.140", "1.141"],
+        [{ en: "Smaller of 1 to 2, 60°", he: "הקטן ביחס 1 ל־2, ⁦60°⁩" }, "0.588", "0.556", "0.551"],
+        [{ en: "Smaller of 1 to 2, 180°", he: "הקטן ביחס 1 ל־2, ⁦180°⁩" }, "1.333", "1.354", "1.364"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/recherchessurlap00pois",
+        label: { en: "Recherches sur la probabilité des jugements (Paris, 1837), a scanned copy", he: "Recherches sur la probabilité des jugements (פריז, 1837), עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/traitdephysiquee02biot",
+        label: { en: "Biot's Traité de physique, volume 2 (1816), with the table of the two spheres on pages 297 and 298", he: "Traité de physique של ביו, כרך 2 (1816), ובו טבלת שני הכדורים בעמודים 297 ו־298" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/bub_gb_8oHDalbWMIwC",
+        label: { en: "Fresnel's works, volume 1, with Arago's report of 1819", he: "כתבי פרנל, כרך 1, ובו הדוח של אראגו מ־1819" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/DSB/Poisson.pdf",
+        label: { en: "Poisson, from the Dictionary of Scientific Biography", he: "פואסון, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["laplace-equation", "electric-potential-term", "charge-density", "electrical-conductor", "induced-charge", "poisson-bracket", "adiabatic-process", "adiabatic-exponent", "diffraction-em"],
+  },
+  "pierre-simon-laplace": {
+    figures: [
+      figure("pierre-simon-laplace/ice-calorimeter.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The ice calorimeter", he: "קלורימטר הקרח" },
+        caption: {
+          en: "Heat measured by the ice it melts. The object goes into the wire basket in the middle, with crushed ice around it. An outer layer of ice keeps out the warmth of the room. The water that runs out at the bottom is weighed, and its weight tells how much heat the object gave. An engraving published in London in 1801.",
+          he: "מדידת חום לפי הקרח שהוא מתיך. את הגוף שמים בסל הרשת שבאמצע, וסביבו קרח כתוש. שכבת קרח חיצונית עוצרת את חום החדר. את המים שיוצאים מלמטה שוקלים, ומשקלם אומר כמה חום מסר הגוף. תחריט שפורסם בלונדון ב־1801.",
+        },
+        alt: {
+          en: "An engraved plate titled The Calorimeter of Lavoisier and La Place: a metal vessel on three legs above a jar, the same vessel cut open to show the layers inside, and its separate parts.",
+          he: "לוח חרוט שכותרתו The Calorimeter of Lavoisier and La Place: כלי מתכת על שלוש רגליים מעל צנצנת, אותו כלי בחתך שמראה את השכבות שבתוכו, וחלקיו הנפרדים.",
+        },
+        term: "calorimetry",
+      }),
+      figure("pierre-simon-laplace/mecanique-celeste-1799.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Laplace's equation in his own book", he: "משוואת לפלס בספר שלו" },
+        caption: {
+          en: "Page 137 of the first volume of the Mécanique céleste, 1799. The equation marked (A) is the one now called Laplace's. In his notation each fraction is a second derivative. The text goes on: \"this remarkable equation will be of the greatest use to us in the theory of the figure of the heavenly bodies\".",
+          he: "עמוד 137 בכרך הראשון של Mécanique céleste, ‏1799. המשוואה שמסומנת (A) היא זו שנקראת היום משוואת לפלס. בכתיב שלו כל שבר הוא נגזרת שנייה. הטקסט ממשיך: ״משוואה יוצאת דופן זו תועיל לנו מאוד בתאוריית הצורה של גרמי השמיים״.",
+        },
+        alt: {
+          en: "A printed page numbered 137, headed Première partie, Livre II, with French text and rows of equations; the second, marked A, is a sum of three second derivatives of V set equal to zero.",
+          he: "עמוד מודפס שמספרו 137, בכותרת Première partie, Livre II, עם טקסט בצרפתית ושורות של משוואות; השנייה, המסומנת A, היא סכום של שלוש נגזרות שניות של V השווה לאפס.",
+        },
+        term: "laplace-equation",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\nabla^2 V = \\frac{\\partial^2 V}{\\partial x^2}+\\frac{\\partial^2 V}{\\partial y^2}+\\frac{\\partial^2 V}{\\partial z^2} = 0",
+        text: {
+          en: "Laplace's equation holds wherever there is no charge, and for gravity wherever there is no mass. It says that the potential V at any point equals its average over a small sphere around that point. So V has no peak and no hollow in empty space: the highest and lowest values are always on the boundaries.",
+          he: "משוואת לפלס נכונה בכל מקום שאין בו מטען, ובכבידה בכל מקום שאין בו מסה. היא אומרת שהפוטנציאל V בכל נקודה שווה לממוצע שלו על פני כדור קטן סביבה. לכן במרחב ריק אין ל־V שיא ואין לו שקע: הערכים הגבוהים והנמוכים ביותר נמצאים תמיד על השפות.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "method-of-images" },
+      },
+      {
+        tex: "V = \\frac{1}{4\\pi\\varepsilon_0}\\sum_i \\frac{q_i}{r_i}",
+        text: {
+          en: "The function itself, for electric charges. Add up each charge qᵢ divided by its distance rᵢ. Laplace worked with the same sum for masses. It is a plain number at each point, with no direction, so it is easier to handle than the force, and the force follows from how V changes from place to place.",
+          he: "הפונקציה עצמה, למטענים חשמליים. מחברים כל מטען ⁦qᵢ⁩ חלקי המרחק ⁦rᵢ⁩ ממנו. לפלס עבד עם אותו סכום למסות. בכל נקודה זה מספר פשוט, בלי כיוון, ולכן נוח לעבוד איתו יותר מאשר עם הכוח, והכוח מתקבל מן השינוי של V ממקום למקום.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "electric-potential" },
+      },
+      {
+        tex: "T = \\frac{1}{\\left|\\dfrac{5}{T_S}-\\dfrac{2}{T_J}\\right|}",
+        text: {
+          en: "The period of the great inequality of Jupiter and Saturn. T_J and T_S are the times of one circuit. Five circuits of Jupiter take 59.31 years and two of Saturn 58.91, so the planets meet at almost the same places each time, and those places drift round only once in about nine centuries.",
+          he: "זמן המחזור של התנודה הגדולה של צדק ושבתאי. ⁦T_J⁩ ו־⁦T_S⁩ הם זמני ההקפה. חמש הקפות של צדק נמשכות ⁦59.31⁩ שנים ושתיים של שבתאי ⁦58.91⁩, ולכן כוכבי הלכת נפגשים כל פעם כמעט באותם מקומות, והמקומות האלה משלימים סיבוב רק אחת לתשע מאות שנה בערך.",
+        },
+      },
+      {
+        tex: "c = \\sqrt{\\frac{\\gamma\\,p}{\\rho}}",
+        text: {
+          en: "The speed of sound in a gas of pressure p and density ρ. Newton's formula had no γ and gives 288 m/s in air at 15 °C. Sound squeezes the air too fast for the heat to leave, and that makes it stiffer by the factor γ = 1.4. The result is 340 m/s, the speed that is measured.",
+          he: "מהירות הקול בגז שלחצו p וצפיפותו ρ. בנוסחה של ניוטון לא היה γ, והיא נותנת ⁦288 m/s⁩ באוויר ב־⁦15 °C⁩. הקול דוחס את האוויר מהר מכדי שהחום יצא, ולכן האוויר קשיח יותר פי ⁦γ = 1.4⁩. התוצאה היא ⁦340 m/s⁩, המהירות שמודדים.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "isothermal-and-adiabatic-processes" },
+      },
+      {
+        tex: "v_{\\text{esc}} = \\sqrt{\\frac{2GM}{r}} = r\\sqrt{\\tfrac{8}{3}\\pi G\\rho}",
+        text: {
+          en: "The speed needed to leave a ball of mass M, radius r and density ρ. Take his star of 1796, as dense as the Earth and 250 times as wide as the Sun: the answer is about 3.05 × 10⁸ m/s, just above the speed of light. This is Newton's gravity. A modern black hole needs general relativity.",
+          he: "המהירות הדרושה כדי לעזוב כדור שמסתו M, רדיוסו r וצפיפותו ρ. קחו את הכוכב שלו מ־1796, צפוף כמו כדור הארץ ורחב פי 250 מן השמש: מתקבלות כ־⁦3.05 × 10⁸ m/s⁩, קצת יותר ממהירות האור. זו הכבידה של ניוטון. חור שחור של היום דורש את תורת היחסות הכללית.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "the-event-horizon" },
+      },
+    ],
+    table: {
+      title: { en: "Jupiter and Saturn, then and now", he: "צדק ושבתאי, אז והיום" },
+      intro: {
+        en: "Numbers Laplace used or found in his memoirs of the 1780s, beside modern ones. The modern period comes from the average speeds of the two planets over 6,000 years. It is very sensitive to them: a change of one part in ten thousand in Saturn's speed shifts it by about 13 years.",
+        he: "מספרים שלפלס השתמש בהם או מצא בחיבוריו משנות השמונים של המאה ה־18, לצד אלה של היום. זמן המחזור של היום מחושב מן המהירויות הממוצעות של שני כוכבי הלכת על פני 6,000 שנה. הוא רגיש להן מאוד: שינוי של עשירית האלפית במהירות של שבתאי מזיז אותו בכ־13 שנים.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Laplace", he: "לפלס" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Mass of Jupiter, as a part of the Sun's", he: "מסת צדק, כחלק ממסת השמש" }, "1/1,067", "1/1,047"],
+        [{ en: "Mass of Saturn, as a part of the Sun's", he: "מסת שבתאי, כחלק ממסת השמש" }, "1/3,358", "1/3,498"],
+        [{ en: "Period of the great inequality", he: "זמן המחזור של התנודה הגדולה" }, { en: "929 years", he: "929 שנים" }, { en: "about 880 years", he: "כ־880 שנים" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/gri_33125010894901",
+        label: { en: "Traité de mécanique céleste, volume 1 (Paris, 1799), a scanned copy", he: "Traité de mécanique céleste, כרך 1 (פריז, 1799), עותק סרוק" },
+        publisher: "Getty Research Institute, on the Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/expositiondusyst02lapl",
+        label: { en: "Exposition du système du monde, volume 2 (1796), with the star that lets no light out", he: "Exposition du système du monde, כרך 2 (1796), ובו הכוכב שלא נותן לאור לצאת" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/scientificpapers032804mbp",
+        label: { en: "William Herschel's papers, volume 1, with his diary of the visit to Napoleon in 1802", he: "כתבי ויליאם הרשל, כרך 1, ובו היומן מן הביקור אצל נפוליאון ב־1802" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/DSB/Laplace.pdf",
+        label: { en: "Laplace, from the Dictionary of Scientific Biography", he: "לפלס, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["laplace-equation", "electric-potential-term", "gravitational-field", "shell-theorem", "calorimetry", "adiabatic-exponent", "escape-velocity", "precession-of-equinoxes", "event-horizon"],
+  },
+  "benjamin-franklin": {
+    figures: [
+      figure("benjamin-franklin/plate-1751.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The plate of Franklin's book, 1751", he: "הלוח בספרו של פרנקלין, 1751" },
+        caption: {
+          en: "Franklin's experiments on one sheet, engraved for the 1751 book. Figures I to IV show Leyden jars and how to discharge them, V a jar discharging along the gold line on a book's cover, and IX the sentry box with its pointed rod. In VIII, dots around a pointed body stand for the \"electrical atmosphere\", which reaches farthest at the point.",
+          he: "הניסויים של פרנקלין על גיליון אחד, שנחרט לספר מ־1751. איורים I עד IV מראים צנצנות ליידן ואיך פורקים אותן, V צנצנת שנפרקת לאורך פס הזהב שעל כריכת ספר, ו־IX את ביתן הזקיף ומעליו מוט מחודד. ב־VIII הנקודות סביב גוף מחודד הן ״האטמוספרה החשמלית״, שמגיעה הכי רחוק ליד החוד.",
+        },
+        alt: {
+          en: "Engraved sheet with glass bottles on blocks, a kite-shaped figure, a sentry box holding a man, two hanging balls and a long pointed body surrounded by dots.",
+          he: "גיליון חרוט ובו בקבוקי זכוכית על קוביות, צורה דמוית עפיפון, ביתן זקיף ובתוכו אדם, שני כדורים תלויים וגוף ארוך ומחודד מוקף נקודות.",
+        },
+        term: "leyden-jar",
+      }),
+      figure("benjamin-franklin/petition-1790.avif", {
+        beside: "biography",
+        at: 7,
+        title: { en: "The petition against slavery, 1790", he: "העצומה נגד העבדות, 1790" },
+        caption: {
+          en: "The end of the petition to Congress, with Franklin's signature. He signed as president of the society. The text asks for liberty for people who \"are degraded into perpetual Bondage\" in a land of freedom, and is dated Philadelphia, 3 February 1790. He died ten weeks later.",
+          he: "סוף העצומה לקונגרס, עם חתימתו של פרנקלין. הוא חתם כנשיא האגודה. העצומה מבקשת חירות לאנשים שהושפלו ״לעבדות עולם״ בארץ של חופש, ותאריכה פילדלפיה, 3 בפברואר 1790. הוא מת כעבור עשרה שבועות.",
+        },
+        alt: {
+          en: "Handwritten page with about fifteen lines of text, a place and date below them, and the large signature of B. Franklin.",
+          he: "דף כתוב ביד ובו כחמש־עשרה שורות, מתחתן מקום ותאריך, והחתימה הגדולה של ב׳ פרנקלין.",
+        },
+      }),
+      figure("benjamin-franklin/bottle-count-1751.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "The count of the bottle", he: "חשבון הבקבוק" },
+        caption: {
+          en: "Franklin's count of a bottle being charged, printed in 1751. Each part starts with 20 units. After one stroke of the tube the top has 21 and the bottom 19; after twenty strokes the top has 40 and the bottom none, \"and then the operation ends\". The total never changes.",
+          he: "החשבון של פרנקלין לבקבוק שנטען, כפי שנדפס ב־1751. בכל חלק יש בהתחלה 20 יחידות. אחרי שפשוף אחד של הצינור יש למעלה 21 ולמטה 19; אחרי עשרים יש למעלה 40 ולמטה כלום, ״ואז הפעולה מסתיימת״. הסכום לא משתנה אף פעם.",
+        },
+        alt: {
+          en: "Printed page headed Mr B. Franklin's, with numbered paragraphs about electrical fire in the top and bottom of a bottle.",
+          he: "עמוד מודפס שכותרתו Mr B. Franklin's, ובו פסקאות ממוספרות על האש החשמלית בחלק העליון ובתחתית של בקבוק.",
+        },
+        term: "capacitor",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "q_1 + q_2 + \\cdots + q_n = \\text{constant}",
+        text: {
+          en: "Franklin's idea of 1747 in today's symbols. In a closed system the total charge stays the same; rubbing only moves it. If the person who rubs the tube is left with −1 nC, then +1 nC is somewhere else.",
+          he: "הרעיון של פרנקלין מ־1747 בסימנים של היום. במערכת סגורה סך המטען לא משתנה; שפשוף רק מעביר אותו. אם אצל מי ששפשף את הצינור נשאר ⁦−1 nC⁩, הרי ש־⁦+1 nC⁩ נמצא במקום אחר.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
+      },
+      {
+        tex: "Q_{\\text{top}} + Q_{\\text{bottom}} = 0",
+        text: {
+          en: "A charged Leyden jar, or any capacitor, holds +Q on one side and −Q on the other. Its total charge is zero. What it stores is the separation of the charges, and the energy that took.",
+          he: "בצנצנת ליידן טעונה, כמו בכל קבל, יש ⁦+Q⁩ בצד אחד ו־⁦−Q⁩ בצד השני. המטען הכולל הוא אפס. מה שהיא אוגרת הוא ההפרדה בין המטענים, והאנרגיה שהושקעה בה.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+      },
+      {
+        tex: "C = \\dfrac{\\kappa\\,\\varepsilon_0 A}{d}",
+        text: {
+          en: "The capacitance of a pane with area A of metal on each face and thickness d, a formula from after his time. With plates 20 cm square on glass 2 mm thick and κ = 5 it gives about 0.9 nF. These sizes are our example, not Franklin's.",
+          he: "הקיבול של שמשה בעובי d שעל כל אחד מצידיה מתכת בשטח A, נוסחה מאוחרת לימיו. ללוחות של ⁦20 × 20 cm⁩ על זכוכית בעובי ⁦2 mm⁩, עם ⁦κ = 5⁩, מתקבל בערך ⁦0.9 nF⁩. המידות הן דוגמה שלנו, לא של פרנקלין.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+      },
+      {
+        tex: "\\dfrac{\\sigma_1}{\\sigma_2} = \\dfrac{R_2}{R_1}",
+        text: {
+          en: "Why points work. Two conducting spheres joined by a long wire share one potential, and the smaller one carries the denser charge. A tip with a radius of 0.1 mm, joined in this way to a ball of radius 5 cm, has 500 times the ball's surface charge density, and 500 times the field.",
+          he: "למה חודים פועלים. שני כדורים מוליכים שתיל ארוך מחבר ביניהם נמצאים באותו פוטנציאל, ועל הקטן המטען צפוף יותר. לחוד ברדיוס ⁦0.1 mm⁩, שמחובר כך לכדור ברדיוס ⁦5 cm⁩, יש צפיפות מטען משטחית גדולה פי 500 מזו של הכדור, ושדה חזק פי 500.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "conductors-and-shielding" },
+      },
+    ],
+    table: {
+      title: { en: "Franklin's count of a bottle being charged", he: "החשבון של פרנקלין לבקבוק שנטען" },
+      intro: {
+        en: "From his letter of 28 July 1747. Units of \"electrical fire\" in the two parts of the bottle after a number of strokes of the glass tube. The last column is our sum.",
+        he: "מתוך מכתבו מ־28 ביולי 1747. יחידות של ״אש חשמלית״ בשני חלקי הבקבוק אחרי מספר שפשופים של צינור הזכוכית. העמודה האחרונה היא הסכום שחישבנו.",
+      },
+      header: [
+        { en: "Strokes", he: "שפשופים" },
+        { en: "Wire and top", he: "התיל והחלק העליון" },
+        { en: "Bottom", he: "התחתית" },
+        { en: "Total", he: "סך הכול" },
+      ],
+      rows: [
+        ["0", "20", "20", "40"],
+        ["1", "21", "19", "40"],
+        ["2", "22", "18", "40"],
+        ["20", "40", "0", "40"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/experimentsobser00fran",
+        label: { en: "Experiments and Observations on Electricity (London, 1751), a scanned copy", he: "Experiments and Observations on Electricity (לונדון, 1751), עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.gutenberg.org/ebooks/48136",
+        label: { en: "The electrical letters, in the Complete Works of 1806, volume 1", he: "המכתבים על החשמל, בכרך הראשון של כתביו, 1806" },
+        publisher: "Project Gutenberg",
+      },
+      {
+        url: "https://www.archives.gov/legislative/features/franklin",
+        label: { en: "Franklin's antislavery petition of 1790, with its history", he: "העצומה של פרנקלין נגד העבדות מ־1790, והרקע שלה" },
+        publisher: "U.S. National Archives",
+      },
+      {
+        url: "https://benjaminfranklinhouse.org/education/benjamin-franklin-and-slavery/",
+        label: { en: "Benjamin Franklin and slavery", he: "בנג׳מין פרנקלין והעבדות" },
+        publisher: "Benjamin Franklin House, London",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/franklin-benjamin",
+        label: { en: "Franklin's science, by I. Bernard Cohen, from the Dictionary of Scientific Biography", he: "המדע של פרנקלין, מאת א׳ ברנרד כהן, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "Encyclopedia.com",
+      },
+    ],
+    terms: ["electric-charge", "leyden-jar", "lightning-rod", "capacitor", "charge-density", "dielectric-breakdown", "electrical-conductor", "faraday-cage", "elementary-charge"],
+  },
+  "alessandro-volta": {
+    figures: [
+      figure("alessandro-volta/letter-to-banks-1800.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "The letter that announced the pile", he: "המכתב שהכריז על העמודה" },
+        caption: {
+          en: "The first page of Volta's letter to Joseph Banks, 20 March 1800. It is written in French and headed \"à Côme en Milanois\", at Como in the region of Milan. He sent the first part on that day and the rest on 1 April.",
+          he: "העמוד הראשון במכתבו של וולטה לג׳וזף בנקס, 20 במרץ 1800. הוא כתוב צרפתית, ובראשו ״à Côme en Milanois״, בקומו שבאזור מילאנו. את החלק הראשון שלח באותו יום, ואת השאר ב־1 באפריל.",
+        },
+        alt: {
+          en: "A page densely filled with small sloping handwriting, with a place and date in the top corner.",
+          he: "דף מלא בצפיפות בכתב יד קטן ונטוי, ובפינה העליונה מקום ותאריך.",
+        },
+      }),
+      figure("alessandro-volta/pile-1800.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "The pile and the crown of cups", he: "העמודה וכתר הכוסות" },
+        caption: {
+          en: "The plate printed with Volta's letter in 1800. In Figure 1 metal arcs join cups of salt water, with A for silver and Z for zinc. In Figure 2 rods hold a single pile. In Figures 3 and 4 several columns are joined into one, and strips dip into basins where the hands are placed.",
+          he: "הלוח שנדפס עם המכתב של וולטה ב־1800. באיור 1 קשתות מתכת מחברות כוסות של מי מלח, A לכסף ו־Z לאבץ. באיור 2 מוטות מחזיקים עמודה יחידה. באיורים 3 ו־4 כמה עמודות מחוברות לאחת, ורצועות טובלות בקערות שמכניסים אליהן את הידיים.",
+        },
+        alt: {
+          en: "Engraved plate with a row of cups linked by arcs at the top, and below it one, two and four stacks of discs with strips leading into basins.",
+          he: "לוח חרוט ובו שורת כוסות שקשתות מחברות ביניהן, ומתחתיה ערימה אחת, שתיים וארבע ערימות של דיסקות, עם רצועות שיורדות לקערות.",
+        },
+        term: "volt",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "V = n\\,V_1",
+        text: {
+          en: "Pairs in a pile add up. Volta put the tension of one zinc–silver pair at a value equal to about 0.7 V, so n = 20 pairs give about 14 V. The sum holds when little current is drawn.",
+          he: "הזוגות בעמודה מצטברים. וולטה אמד את המתח של זוג אבץ וכסף בערך ששווה בקירוב ל־⁦0.7 V⁩, ולכן ⁦n = 20⁩ זוגות נותנים בערך ⁦14 V⁩. הסכום נכון כשמושכים מעט זרם.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "dc-circuits-and-kirchhoff" },
+      },
+      {
+        tex: "Q = C\\,V",
+        text: {
+          en: "Volta's rule of 1784: the charge on a conductor is its capacity times its tension. He wrote T for the tension; the unit of V now carries his name.",
+          he: "הכלל של וולטה מ־1784: המטען על מוליך שווה לקיבול שלו כפול המתח. הוא סימן את המתח ב־T; היחידה של V נקראת היום על שמו.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+      },
+      {
+        tex: "V = \\dfrac{Q\\,d}{\\varepsilon_0 A}",
+        text: {
+          en: "Why lifting a plate makes a weak charge visible. The charge Q stays, the gap d grows, and the voltage grows with it: a gap ten times wider gives ten times the voltage. This holds while the gap is small compared with the plate.",
+          he: "למה הרמת לוח מגלה מטען חלש. המטען Q נשאר, המרווח d גדל, והמתח גדל איתו: מרווח גדול פי עשרה נותן מתח גדול פי עשרה. זה נכון כל עוד המרווח קטן ביחס ללוח.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+      },
+      {
+        tex: "F = \\dfrac{\\varepsilon_0 A V^2}{2\\,d^2}",
+        text: {
+          en: "The pull between two parallel plates of area A. Volta found by weighing that the force goes as the square of the tension divided by the distance. The constants in front came later.",
+          he: "המשיכה בין שני לוחות מקבילים בשטח A. וולטה מצא בשקילה שהכוח גדל כמו הריבוע של המתח חלקי המרחק. הקבועים שלפני הביטוי באו מאוחר יותר.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+      },
+    ],
+    table: {
+      title: { en: "What a pile could do, 1800", he: "מה יכלה עמודה לעשות, 1800" },
+      intro: {
+        en: "The effects are the ones Volta reports in his letter to Banks for pairs of silver and zinc. The voltages are our calculation, at 0.7 V for each pair.",
+        he: "את ההשפעות מתאר וולטה במכתבו לבנקס, לזוגות של כסף ואבץ. המתחים הם חישוב שלנו, לפי ⁦0.7 V⁩ לכל זוג.",
+      },
+      header: [
+        { en: "Pairs", he: "זוגות" },
+        { en: "Calculated voltage", he: "מתח מחושב" },
+        { en: "What Volta felt", he: "מה וולטה הרגיש" },
+      ],
+      rows: [
+        ["3–4", "2–3 V", { en: "The first faint prick, with a finger in salt water", he: "הדקירה הקלה הראשונה, כשאצבע טבולה במי מלח" }],
+        ["20", "14 V", { en: "Pain through the finger; with the whole hand in water, a shock as far as the elbow", he: "כאב בכל האצבע; כשכל היד במים, מכה שמגיעה עד המרפק" }],
+        ["40–50", "28–35 V", { en: "Shocks in both arms, also through a chain of several people holding hands", he: "מכות בשתי הזרועות, גם דרך שרשרת של כמה אנשים שאוחזים ידיים" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://zenodo.org/record/1432304",
+        label: { en: "The letter to Banks as printed in 1800, in French", he: "המכתב לבנקס כפי שנדפס ב־1800, בצרפתית" },
+        publisher: "Philosophical Transactions, via Zenodo",
+      },
+      {
+        url: "https://zenodo.org/record/2395798",
+        label: { en: "The same letter in English, Philosophical Magazine, 1800", he: "אותו מכתב באנגלית, Philosophical Magazine, 1800" },
+        publisher: "Philosophical Magazine, via Zenodo",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/volta-alessandro-giuseppe-antonio-anastasio",
+        label: { en: "Volta, by J. L. Heilbron, from the Dictionary of Scientific Biography", he: "וולטה, מאת ג׳ ל׳ היילברון, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "Encyclopedia.com",
+      },
+    ],
+    terms: ["volt", "electric-potential-term", "capacitance-term", "capacitor", "induced-charge", "leyden-jar", "electrical-conductor"],
+  },
+  "pieter-van-musschenbroek": {
+    figures: [
+      figure("pieter-van-musschenbroek/testing-machine-1729.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "A machine for breaking rods, 1729", he: "מכונה לשבירת מוטות, 1729" },
+        caption: {
+          en: "Musschenbroek's machine for pulling a sample until it breaks. The sample is held in the tall frame. The weight C slides along the arm of a steelyard, and its place on the scale gives the pull. Around it are drawings of beams and rods for the calculations.",
+          he: "המכונה של מוסנברוק למתיחת דגימה עד שהיא נקרעת. הדגימה אחוזה במסגרת הגבוהה. המשקולת C מחליקה לאורך הזרוע של מאזני מוט, ומקומה על הסולם נותן את כוח המתיחה. סביב המכונה ציורים של קורות ומוטות לצורך החישובים.",
+        },
+        alt: {
+          en: "Engraving of a wooden frame with a long graduated arm carrying a hanging weight, and small drawings of beams above it.",
+          he: "תחריט של מסגרת עץ עם זרוע ארוכה ומשונתת שמשקולת תלויה עליה, ומעליה ציורים קטנים של קורות.",
+        },
+      }),
+      figure("pieter-van-musschenbroek/leiden-experiment-1746.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The Leiden experiment, as Nollet drew it", he: "ניסוי ליידן, כפי שנולה צייר אותו" },
+        caption: {
+          en: "Nollet's plate of the experiment, printed by the Paris Academy. In Figure 1 an assistant rubs a glass globe turned by a wheel, and the bar AB, hung on lines, takes the charge. The man holds flask D with one hand, F, and brings the other, E, to the bar. That closes the circuit through his body.",
+          he: "הלוח של נולה על הניסוי, בדפוס האקדמיה של פריז. באיור 1 עוזר משפשף כדור זכוכית שגלגל מסובב אותו, והמוט AB, שתלוי על חוטים, מקבל את המטען. האיש אוחז בבקבוק D ביד אחת, F, ומקרב את ידו השנייה, E, אל המוט. כך נסגר המעגל דרך גופו.",
+        },
+        alt: {
+          en: "Engraving of a man holding a flask under a hanging bar while another man presses his hands to a spinning glass globe.",
+          he: "תחריט של אדם שמחזיק בקבוק מתחת למוט תלוי, ולידו אדם אחר שמצמיד את ידיו לכדור זכוכית מסתובב.",
+        },
+        term: "leyden-jar",
+      }),
+      figure("pieter-van-musschenbroek/institutiones-preface-1748.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "A printed thank-you to Cunaeus", he: "תודה לקונאוס בדפוס" },
+        caption: {
+          en: "The preface of Institutiones physicae, 1748. Musschenbroek writes that he corrected the chapter on electricity above all, helped by the advice and work of \"Andreae Cunaei\", who liked to try fine experiments and to repeat them with him.",
+          he: "ההקדמה של Institutiones physicae, 1748. מוסנברוק כותב שתיקן בראש ובראשונה את הפרק על החשמל, בעזרת עצתו ועבודתו של ״Andreae Cunaei״, שאהב לנסות ניסויים יפים ולחזור עליהם איתו.",
+        },
+        alt: {
+          en: "Printed Latin page headed Praefatio, with a large ornamental initial and the name Andreae Cunaei in capitals.",
+          he: "עמוד לטיני מודפס שכותרתו Praefatio, עם אות פתיחה גדולה ומעוטרת והשם Andreae Cunaei באותיות גדולות.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "C = \\dfrac{\\kappa\\,\\varepsilon_0 A}{d}",
+        text: {
+          en: "The capacitance of a jar, a formula from after his time: A is the area that the water and the hand cover on the two sides of the glass, d its thickness. Our example, with 200 cm² of glass 2 mm thick and κ = 5, gives about 0.44 nF. Thinner glass stores more at the same voltage.",
+          he: "הקיבול של צנצנת, נוסחה מאוחרת לימיו: A הוא השטח שהמים והיד מכסים משני צידי הזכוכית, ו־d העובי שלה. בדוגמה שלנו, עם ⁦200 cm²⁩ של זכוכית בעובי ⁦2 mm⁩ ו־⁦κ = 5⁩, מתקבל בערך ⁦0.44 nF⁩. זכוכית דקה יותר אוגרת יותר באותו מתח.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+      },
+      {
+        tex: "U = \\tfrac12\\,C\\,V^2",
+        text: {
+          en: "The energy behind the shock, also in today's terms. If that jar were charged to 20 kV it would release about 0.09 J in a tiny fraction of a second. The voltage is our assumption; no one in 1746 could measure it.",
+          he: "האנרגיה שמאחורי המכה, גם היא במונחים של היום. לו הייתה הצנצנת הזאת נטענת ל־⁦20 kV⁩, היא הייתה משחררת בערך ⁦0.09 J⁩ בשבריר שנייה. המתח הוא הנחה שלנו; ב־1746 לא היה מי שידע למדוד אותו.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+      },
+      {
+        tex: "F_{\\text{max}} \\propto \\dfrac{b\\,h^2}{L^2}",
+        text: {
+          en: "His rule for the greatest load on an upright wooden strut of length L, where h is the thickness of the side that bends and b the other side. Twice the length leaves a quarter of the strength. The modern theory of slender struts agrees about L and b, but has h³ in place of h².",
+          he: "הכלל שלו לעומס הגדול ביותר על עמוד עץ זקוף באורך L, כאשר h הוא עובי הצד שמתכופף ו־b הצד האחר. אורך כפול משאיר רבע מהחוזק. התורה המודרנית של עמודים דקים מסכימה לגבי L ו־b, אבל יש בה ⁦h³⁩ במקום ⁦h²⁩.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "How much an upright strut can carry", he: "כמה יכול עמוד זקוף לשאת" },
+      intro: {
+        en: "From Essai de physique, sections 683 to 685, in inches and feet of the Rhineland and in pounds. The first three rows are his tests. The last two are what he calculated for a house beam, using the rule above.",
+        he: "מתוך Essai de physique, סעיפים 683 עד 685, באינצ׳ים וברגליים של חבל הריין ובליברות. שלוש השורות הראשונות הן ניסויים שלו. שתי האחרונות הן מה שחישב לקורה של בית, לפי הכלל שלמעלה.",
+      },
+      header: [
+        { en: "Wood", he: "עץ" },
+        { en: "Length", he: "אורך" },
+        { en: "Thickness", he: "עובי" },
+        { en: "Load", he: "עומס" },
+      ],
+      rows: [
+        [{ en: "Oak, tested", he: "אלון, נבדק" }, { en: "18 inches", he: "18 אינץ׳" }, { en: "0.23 inch", he: "0.23 אינץ׳" }, { en: "23 pounds, held", he: "23 ליברות, החזיק" }],
+        [{ en: "Oak, tested", he: "אלון, נבדק" }, { en: "12 inches", he: "12 אינץ׳" }, { en: "0.35 inch", he: "0.35 אינץ׳" }, { en: "185 pounds, broke", he: "185 ליברות, נשבר" }],
+        [{ en: "Fir, tested", he: "אשוח, נבדק" }, { en: "12 inches", he: "12 אינץ׳" }, { en: "0.25 × 0.42 inch", he: "0.25 × 0.42 אינץ׳" }, { en: "79 pounds, broke", he: "79 ליברות, נשבר" }],
+        [{ en: "Oak, calculated", he: "אלון, חושב" }, { en: "30 feet", he: "30 רגל" }, { en: "12 inches", he: "12 אינץ׳" }, { en: "8,284 pounds", he: "8,284 ליברות" }],
+        [{ en: "Oak, calculated", he: "אלון, חושב" }, { en: "15 feet", he: "15 רגל" }, { en: "12 inches", he: "12 אינץ׳" }, { en: "33,136 pounds", he: "33,136 ליברות" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/musschenbroek-petrus-van",
+        label: { en: "Musschenbroek, by D. J. Struik, from the Dictionary of Scientific Biography", he: "מוסנברוק, מאת ד׳ י׳ סטרויק, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "Encyclopedia.com",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/kleist-ewald-georg-von",
+        label: { en: "Von Kleist and the earlier jar, by J. L. Heilbron", he: "פון קלייסט והצנצנת המוקדמת יותר, מאת ג׳ ל׳ היילברון" },
+        publisher: "Encyclopedia.com",
+      },
+      {
+        url: "https://archive.org/details/b30416012_0001",
+        label: { en: "Essai de physique, volume 1, a scanned copy; the struts are on pages 356–358", he: "Essai de physique, כרך ראשון, עותק סרוק; העמודים הזקופים בעמודים 356–358" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.lindahall.org/about/news/scientist-of-the-day/pieter-van-musschenbroek/",
+        label: { en: "Pieter van Musschenbroek, scientist of the day", he: "פיטר ואן מוסנברוק, מדען היום" },
+        publisher: "Linda Hall Library",
+      },
+    ],
+    terms: ["leyden-jar", "capacitor", "capacitance-term", "dielectric-term", "electrical-conductor", "field-energy-density", "capacitor-charging"],
+  },
+  "henri-poincare": {
+    figures: [
+      figure("henri-poincare/methodes-nouvelles-389.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The figure he would not draw", he: "הציור שהוא לא ניסה לשרטט" },
+        caption: {
+          en: "Page 389 of the Méthodes nouvelles, volume III, 1899. In section 397 Poincaré asks the reader to picture two curves that cross infinitely often. He calls the result a sort of lattice with infinitely fine meshes and says he will not even try to draw it. Nothing, he adds, gives a better idea of how complicated the three-body problem is.",
+          he: "עמוד 389 בכרך השלישי של ״השיטות החדשות״, 1899. בסעיף 397 פואנקרה מבקש מהקורא לדמיין שתי עקומות שחותכות זו את זו אינסוף פעמים. הוא קורא לתוצאה מעין סבכה שעיניה צפופות עד אינסוף, ואומר שאפילו לא ינסה לשרטט אותה. שום דבר, הוא מוסיף, לא ממחיש טוב יותר עד כמה בעיית שלושת הגופים מסובכת.",
+        },
+        alt: {
+          en: "A printed page in French with a small table of symbols near the top and paragraphs of text below, numbered 397.",
+          he: "עמוד מודפס בצרפתית, ובו טבלה קטנה של סימנים בחלק העליון ומתחתיה פסקאות טקסט שמספרן 397.",
+        },
+        term: "chaos",
+      }),
+      figure("henri-poincare/comptes-rendus-1905.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "Where the Lorentz transformation got its name", he: "כאן קיבלה טרנספורמציית לורנץ את שמה" },
+        caption: {
+          en: "The second page of the note of 5 June 1905. Equation (1) is the transformation, \"which I will call by the name of Lorentz\". Poincaré measures speeds in units of the speed of light, writes ε for the speed and k for the factor now called γ. Further down he says that the transformations and the rotations must form a group, and that l must then equal 1.",
+          he: "העמוד השני של הרשימה מ־5 ביוני 1905. משוואה (1) היא הטרנספורמציה, שאותה הוא מודיע שיקרא על שם לורנץ. פואנקרה מודד מהירויות ביחידות של מהירות האור, מסמן ב־ε את המהירות וב־k את הגורם שנקרא היום γ. בהמשך הוא אומר שהטרנספורמציות יחד עם הסיבובים חייבות ליצור חבורה, ולכן l חייב להיות שווה ל־1.",
+        },
+        alt: {
+          en: "A printed page headed \"Séance du 5 juin 1905\", with French text and two numbered rows of equations.",
+          he: "עמוד מודפס שכותרתו ״Séance du 5 juin 1905״, ובו טקסט בצרפתית ושתי שורות ממוספרות של משוואות.",
+        },
+        term: "lorentz-transformation",
+      }),
+      figure("henri-poincare/palermo-1906-p168.avif", {
+        beside: "formulas",
+        at: 3,
+        title: { en: "A rotation in four dimensions", he: "סיבוב בארבעה ממדים" },
+        caption: {
+          en: "Page 168 of the long paper, published in January 1906. In the middle stands the expression that the transformations leave unchanged. Below it Poincaré takes x, y, z and t√−1 as the coordinates of a point in a space of four dimensions, and notes that the Lorentz transformation is only a rotation of that space.",
+          he: "עמוד 168 של המאמר הארוך, שהתפרסם בינואר 1906. באמצע נמצא הביטוי שהטרנספורמציות אינן משנות. מתחתיו פואנקרה לוקח את x, y, z ו־⁦t√−1⁩ כקואורדינטות של נקודה במרחב של ארבעה ממדים, ומעיר שטרנספורמציית לורנץ היא רק סיבוב של המרחב הזה.",
+        },
+        alt: {
+          en: "A printed page headed \"H. Poincaré\", number 168, with several groups of equations and French text between them.",
+          he: "עמוד מודפס שכותרתו ״H. Poincaré״ ומספרו 168, ובו כמה קבוצות של משוואות וביניהן טקסט בצרפתית.",
+        },
+        term: "invariant-interval",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "t' = t - \\frac{vx}{c^2}",
+        text: {
+          en: "Lorentz's local time, as Poincaré explained it in 1900. Two clocks move together at speed v and are set by light signals, on the assumption that light needs the same time both ways. A clock at distance x along the motion is then set behind by vx/c². For clocks 300 km apart that move with the Earth, at about 30 km/s, this is a tenth of a microsecond.",
+          he: "הזמן המקומי של לורנץ, כפי שהסביר אותו פואנקרה ב־1900. שני שעונים נעים יחד במהירות v, ומכוונים אותם באותות אור בהנחה שהאור צריך אותו זמן הלוך וחזור. שעון במרחק x לאורך כיוון התנועה יכוון אז בפיגור של ⁦vx/c²⁩. לשעונים במרחק ⁦300 km⁩ זה מזה, שנעים עם כדור הארץ במהירות של כ־⁦30 km/s⁩, זו עשירית המיקרו־שנייה.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "relative-simultaneity" },
+      },
+      {
+        tex: "x' = \\gamma\\,(x - vt), \\qquad t' = \\gamma\\left(t - \\frac{vx}{c^2}\\right)",
+        text: {
+          en: "The Lorentz transformation in today's notation, with γ = 1/√(1 − v²/c²). In the note of 1905 Poincaré showed that these changes of coordinates and the rotations together form a group: doing one and then another gives a third of the same kind. That is the condition for the principle of relativity to hold for every pair of observers.",
+          he: "טרנספורמציית לורנץ בסימון של היום, כאשר ⁦γ = 1/√(1 − v²/c²)⁩. ברשימה מ־1905 הראה פואנקרה שהחלפות הקואורדינטות האלה יוצרות חבורה יחד עם הסיבובים: אם מבצעים אחת ואחריה עוד אחת, מקבלים שלישית מאותו סוג. זה התנאי לכך שעקרון היחסות יתקיים בין כל שני צופים.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "the-lorentz-transformation" },
+      },
+      {
+        tex: "u' = \\frac{u - v}{1 - \\dfrac{uv}{c^2}}",
+        text: {
+          en: "The rule for speeds along one line, which is in the long paper of 1906 and also in Einstein's of 1905. An object with speed u has speed u′ for an observer who moves at v. If u is the speed of light, u′ is the speed of light too, whatever v is.",
+          he: "הכלל למהירויות לאורך קו אחד, שמופיע במאמר הארוך מ־1906 וגם במאמר של איינשטיין מ־1905. לגוף שמהירותו u יש מהירות ⁦u′⁩ בעיני צופה שנע במהירות v. אם u היא מהירות האור, גם ⁦u′⁩ היא מהירות האור, לכל v.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "velocity-addition" },
+      },
+      {
+        tex: "x^2 + y^2 + z^2 - c^2 t^2 = x'^2 + y'^2 + z'^2 - c^2 t'^2",
+        text: {
+          en: "The quantity that all observers agree on. Poincaré used it in 1906 to look for laws of gravity that keep the principle of relativity. Two years later it became the centre of Minkowski's spacetime.",
+          he: "הגודל שכל הצופים מסכימים עליו. פואנקרה השתמש בו ב־1906 כדי לחפש חוקי כבידה שמקיימים את עקרון היחסות. שנתיים אחר כך הוא נעשה מרכז המרחב־זמן של מינקובסקי.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "the-invariant-interval" },
+      },
+    ],
+    table: {
+      title: { en: "What he published on relativity, and when", he: "מה פרסם על יחסות, ומתי" },
+      intro: {
+        en: "Lorentz's paper with the transformations is dated 27 May 1904. Einstein's was received on 30 June 1905, 25 days after Poincaré's note, and published on 26 September.",
+        he: "המאמר של לורנץ עם הטרנספורמציות נושא את התאריך 27 במאי 1904. המאמר של איינשטיין התקבל ב־30 ביוני 1905, 25 ימים אחרי הרשימה של פואנקרה, והתפרסם ב־26 בספטמבר.",
+      },
+      header: [
+        { en: "Date", he: "תאריך" },
+        { en: "Work", he: "העבודה" },
+        { en: "What is new in it", he: "מה חדש בה" },
+      ],
+      rows: [
+        ["1898", { en: "The Measure of Time", he: "מדידת הזמן" }, { en: "Simultaneity at a distance is fixed by a rule; the rule assumes that light has the same speed in all directions", he: "בו־זמניות במרחק נקבעת לפי כלל; הכלל מניח שמהירות האור שווה בכל הכיוונים" }],
+        ["1900", { en: "Lorentz's Theory and the Principle of Reaction", he: "התורה של לורנץ ועקרון התגובה" }, { en: "Moving clocks set by light signals show local time, to first order in v/c", he: "שעונים נעים שמכוונים באותות אור מראים זמן מקומי, בסדר ראשון של ⁦v/c⁩" }],
+        [{ en: "24 September 1904", he: "24 בספטמבר 1904" }, { en: "Lecture in St. Louis", he: "הרצאה בסנט לואיס" }, { en: "The principle of relativity as a general principle of physics", he: "עקרון היחסות כעיקרון כללי של הפיזיקה" }],
+        [{ en: "5 June 1905", he: "5 ביוני 1905" }, { en: "Note in the Comptes rendus", he: "רשימה ב־Comptes rendus" }, { en: "The name Lorentz transformation, and the group", he: "השם טרנספורמציית לורנץ, והחבורה" }],
+        [{ en: "January 1906 (sent July 1905)", he: "ינואר 1906 (נשלח ביולי 1905)" }, { en: "Long paper in the Palermo Rendiconti", he: "המאמר הארוך ב־Rendiconti של פלרמו" }, { en: "Velocity addition, the invariant, four dimensions, a law of gravity", he: "חיבור מהירויות, האינווריאנט, ארבעה ממדים, חוק כבידה" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://en.wikisource.org/wiki/Translation:On_the_Dynamics_of_the_Electron_(June)",
+        label: { en: "The note of 5 June 1905, in English", he: "הרשימה מ־5 ביוני 1905, באנגלית" },
+        publisher: "Wikisource",
+      },
+      {
+        url: "https://en.wikisource.org/wiki/Translation:On_the_Dynamics_of_the_Electron_(July)",
+        label: { en: "The long paper of 1906, in English", he: "המאמר הארוך מ־1906, באנגלית" },
+        publisher: "Wikisource",
+      },
+      {
+        url: "https://archive.org/details/lesmthodesnouv003poin",
+        label: { en: "Les méthodes nouvelles de la mécanique céleste, volume III, a scanned copy", he: "״השיטות החדשות של מכניקת השמיים״, כרך שלישי, עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://plato.stanford.edu/entries/poincare/",
+        label: { en: "Henri Poincaré, on his philosophy of science", he: "אנרי פואנקרה, על הפילוסופיה של המדע שלו" },
+        publisher: "Stanford Encyclopedia of Philosophy",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Poincare/",
+        label: { en: "A biography of Poincaré", he: "ביוגרפיה של פואנקרה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://arxiv.org/abs/1710.00706",
+        label: { en: "Poincaré, the dynamics of the electron, and relativity, by Thibault Damour", he: "פואנקרה, הדינמיקה של האלקטרון ותורת היחסות, מאת טיבו דאמור" },
+        publisher: "arXiv",
+      },
+    ],
+    terms: ["lorentz-transformation", "chaos", "poincare-recurrence", "phase-portrait", "simultaneity-relative", "invariant-interval", "velocity-addition-relativistic", "spacetime"],
+  },
+  "george-francis-fitzgerald": {
+    figures: [
+      figure("george-francis-fitzgerald/letter-to-science-1889.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The whole letter, 1889", he: "המכתב כולו, 1889" },
+        caption: {
+          en: "The letter in Science of 17 May 1889, page 390. This single paragraph is all that FitzGerald published on the contraction. It says that lengths change by an amount that depends on the square of the speed compared with that of light. At the end it asks for tests with a delicate electrometer near the equator, to look for changes by day and by season.",
+          he: "המכתב ב־Science מ־17 במאי 1889, עמוד 390. הפסקה היחידה הזאת היא כל מה שפיצג׳רלד פרסם על ההתכווצות. נאמר בה שהאורך משתנה בשיעור שתלוי בריבוע היחס בין המהירות למהירות האור. בסוף הוא מבקש בדיקות באלקטרומטר עדין ליד קו המשווה, כדי לחפש שינויים לפי שעות היום ועונות השנה.",
+        },
+        alt: {
+          en: "Part of a printed column headed \"Letters to the Editor\", with one paragraph titled \"The Ether and the Earth's Atmosphere\" and signed Geo. Fras. Fitz Gerald.",
+          he: "קטע מטור מודפס שכותרתו ״Letters to the Editor״, ובו פסקה אחת בשם ״The Ether and the Earth's Atmosphere״ וחתימה Geo. Fras. Fitz Gerald.",
+        },
+        term: "length-contraction",
+      }),
+      figure("george-francis-fitzgerald/glider-1895.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "FitzGerald in his glider, 1895", he: "פיצג׳רלד בדאון שלו, 1895" },
+        caption: {
+          en: "FitzGerald tries his glider in College Park, Dublin, in 1895. It was built by Otto Lilienthal, who steered such gliders by shifting his body below the wings. The trials earned the professor the nickname \"Flightless FitzGerald\".",
+          he: "פיצג׳רלד מנסה את הדאון שלו בקולג׳ פארק בדבלין, 1895. את הדאון בנה אוטו ליליינטל, שהיה מנווט דאונים כאלה בהזזת גופו מתחת לכנפיים. הניסיונות זיכו את הפרופסור בכינוי ״פיצג׳רלד שאינו עף״.",
+        },
+        alt: {
+          en: "An old photograph of a park: a man stands inside a wide glider with ribbed cloth wings just above the grass, and another man runs beside it.",
+          he: "תצלום ישן של פארק: אדם עומד בתוך דאון רחב שכנפיו עשויות בד וצלעות, ממש מעל הדשא, ואדם אחר רץ לצידו.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "L = L_0\\sqrt{1 - \\frac{v^2}{c^2}}",
+        text: {
+          en: "The contraction as it is written today. L₀ is the length of a body at rest and L its length along the motion when it moves at speed v. The letter of 1889 gives no formula, only the statement that the change depends on v²/c². In relativity L is what an observer measures as the body goes by; in the body's own frame nothing has changed.",
+          he: "ההתכווצות כפי שכותבים אותה היום. L₀ הוא אורכו של גוף במנוחה, ו־L אורכו לאורך כיוון התנועה כשהוא נע במהירות v. במכתב מ־1889 אין נוסחה, רק האמירה שהשינוי תלוי ב־⁦v²/c²⁩. בתורת היחסות L הוא מה שצופה מודד כשהגוף חולף על פניו; במערכת הייחוס של הגוף עצמו לא השתנה דבר.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "length-contraction" },
+      },
+      {
+        tex: "\\frac{L_0 - L}{L_0} \\approx \\frac{v^2}{2c^2} \\approx 5\\times10^{-9}",
+        text: {
+          en: "How small the effect is. The Earth moves round the Sun at about 30 km/s, so v/c is close to 1/10,000, and a body carried along is shorter by five parts in a thousand million. For the whole diameter of the Earth that is about 6 cm. It is just enough to cancel the fringe shift that Michelson and Morley expected.",
+          he: "עד כמה ההשפעה קטנה. כדור הארץ מקיף את השמש במהירות של כ־⁦30 km/s⁩, ולכן ⁦v/c⁩ קרוב ל־⁦1/10,000⁩, וגוף שנישא איתו קצר יותר בחמישה חלקים למיליארד. בקוטר כולו של כדור הארץ אלה כ־⁦6 cm⁩. זה בדיוק מה שדרוש כדי לבטל את הסטת הפסים שמייקלסון ומורלי ציפו לה.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "michelson-morley" },
+      },
+      {
+        tex: "P = \\frac{\\mu_0\\,(\\pi a^2 I_0)^2\\,\\omega^4}{12\\pi c^3}",
+        text: {
+          en: "The power lost as waves by a small circular current of radius a, in today's units. The current swings between +I₀ and −I₀ with angular frequency ω. FitzGerald worked out this case in 1883. Because of the fourth power, a slow alternating current radiates almost nothing, and a current that oscillates twice as fast radiates 16 times as much.",
+          he: "ההספק שזרם מעגלי קטן ברדיוס a מאבד בצורת גלים, ביחידות של היום. הזרם מתנודד בין ⁦+I₀⁩ ל־⁦−I₀⁩ בתדירות זוויתית ω. פיצג׳רלד חישב את המקרה הזה ב־1883. בגלל החזקה הרביעית, זרם חילופין איטי כמעט אינו קורן, וזרם שמתנודד מהר פי שניים קורן פי 16.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "antennas-and-radio" },
+      },
+    ],
+    table: {
+      title: { en: "How the letter was lost and found", he: "איך המכתב נעלם ונמצא" },
+      intro: {
+        en: "FitzGerald died without knowing that it had been printed.",
+        he: "פיצג׳רלד מת בלי לדעת שהמכתב הודפס.",
+      },
+      header: [
+        { en: "Date", he: "תאריך" },
+        { en: "What happened", he: "מה קרה" },
+      ],
+      rows: [
+        [{ en: "17 May 1889", he: "17 במאי 1889" }, { en: "Science prints the letter", he: "Science מדפיס את המכתב" }],
+        [{ en: "1892", he: "1892" }, { en: "Lorentz publishes the same hypothesis on his own; Lodge mentions FitzGerald's idea", he: "לורנץ מפרסם באופן עצמאי את אותה השערה; לודג׳ מזכיר את הרעיון של פיצג׳רלד" }],
+        [{ en: "November 1894", he: "נובמבר 1894" }, { en: "Lorentz asks for a reference; FitzGerald does not know if the letter was printed", he: "לורנץ מבקש מקור; פיצג׳רלד אינו יודע אם המכתב הודפס" }],
+        [{ en: "1902", he: "1902" }, { en: "The collected papers appear without it", he: "כתביו המקובצים יוצאים בלעדיו" }],
+        [{ en: "1916", he: "1916" }, { en: "The Royal Society's Catalogue of Scientific Papers lists it", he: "הקטלוג של מאמרים מדעיים של החברה המלכותית רושם אותו" }],
+        [{ en: "1966–1967", he: "1966–1967" }, { en: "Bork writes about it, and Brush reprints it in the journal Isis", he: "בורק כותב עליו, וברש מדפיס אותו מחדש בכתב העת Isis" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/jstor-1764802",
+        label: { en: "The Ether and the Earth's Atmosphere (1889), the printed page", he: "האתר והאטמוספרה של כדור הארץ (1889), העמוד המודפס" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/scientificwriti00fitzgoog",
+        label: { en: "The Scientific Writings of the Late George Francis FitzGerald (1902), a scanned copy", he: "כתביו המדעיים של פיצג׳רלד (1902), עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/FitzGerald/",
+        label: { en: "A biography of FitzGerald", he: "ביוגרפיה של פיצג׳רלד" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://www.lindahall.org/about/news/scientist-of-the-day/george-francis-fitzgerald/",
+        label: { en: "Scientist of the Day: George Francis FitzGerald", he: "מדען היום: ג׳ורג׳ פרנסיס פיצג׳רלד" },
+        publisher: "Linda Hall Library",
+      },
+    ],
+    terms: ["length-contraction", "michelson-morley-experiment", "aether-luminiferous", "maxwell-equations-term", "em-wave-equation-term", "hertzian-dipole"],
+  },
+  "ernst-mach": {
+    figures: [
+      figure("ernst-mach/view-from-one-eye.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "What one eye sees", he: "מה שרואה עין אחת" },
+        caption: {
+          en: "The view from Mach's own eye, drawn for The Analysis of Sensations. He lies on a couch with the other eye closed. The picture is framed by his eyebrow, nose and moustache, and his body has no head. With it he asked where the observer ends and the world begins.",
+          he: "המראה מתוך עינו של מאך עצמו, איור לספר ״ניתוח התחושות״. הוא שוכב על ספה והעין השנייה עצומה. את התמונה ממסגרים הגבה, האף והשפם שלו, ולגוף אין ראש. בעזרתה שאל היכן נגמר הצופה והיכן מתחיל העולם.",
+        },
+        alt: {
+          en: "A drawing of a room seen from a reclining position: legs stretched towards a window, a hand with a pencil, bookshelves, and around them the curve of an eye socket, a nose and a moustache.",
+          he: "ציור של חדר כפי שהוא נראה בשכיבה: רגליים מתוחות לעבר חלון, יד עם עיפרון, מדפי ספרים, וסביבם קשת הגבה, אף ושפם.",
+        },
+      }),
+      figure("ernst-mach/bullet-1888.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "A brass bullet and its shock waves, 1888", he: "קליע פליז וגלי ההלם שלו, 1888" },
+        caption: {
+          en: "Mach's photograph of a brass bullet flying faster than sound. A bow wave curves round its front, a second wave leaves its tail, and behind it the air is churned into small eddies. The two straight upright lines are wires of the apparatus, not waves. The original negative is only 5 mm across.",
+          he: "תצלום של מאך: קליע פליז שטס מהר מהקול. גל חזית מתעקל סביב קדמת הקליע, גל שני יוצא מזנבו, ומאחוריו האוויר מתערבל למערבולות קטנות. שני הקווים הישרים הזקופים הם תילים של המתקן ולא גלים. קוטרו של התשליל המקורי הוא 5 מ״מ בלבד.",
+        },
+        alt: {
+          en: "A round photograph: a small bright bullet with a curved line around its front and straight lines spreading from it at an angle, crossed by two upright lines.",
+          he: "תצלום עגול: קליע קטן ובהיר, קו מעוקל סביב קדמתו וקווים ישרים שמתפשטים ממנו בזווית, ושני קווים זקופים חוצים את התמונה.",
+        },
+        term: "mach-number",
+      }),
+      figure("ernst-mach/blunt-projectile-1890.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "A blunt projectile at 940 m/s, 1890", he: "קליע קהה במהירות ⁦940 m/s⁩, 1890" },
+        caption: {
+          en: "An aluminium cylinder with two flat ends, photographed on 12 September 1890. Mach's label gives its speed as 940 metres per second, almost three times that of sound. In front of the flat face the wave stands a little ahead of the projectile and is thick and round; further out it straightens and leans back at a sharper angle.",
+          he: "גליל אלומיניום ששני קצותיו שטוחים, צולם ב־12 בספטמבר 1890. לפי התווית של מאך, מהירותו 940 מטר בשנייה, כמעט פי שלושה ממהירות הקול. מול הפאה השטוחה הגל נמצא מעט לפני הקליע, והוא עבה ומעוגל; רחוק יותר הוא מתיישר ונוטה לאחור בזווית חדה יותר.",
+        },
+        alt: {
+          en: "An oval photograph of a dark, square-ended projectile with a thick bright curved wave in front of it, thinner slanting lines beside it and a turbulent wake behind.",
+          he: "תצלום סגלגל של קליע כהה בעל קצוות ישרים, גל בהיר עבה ומעוקל לפניו, קווים אלכסוניים דקים יותר לצידו ושובל סוער מאחוריו.",
+        },
+        term: "sonic-boom",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\sin\\alpha = \\frac{v_s}{v} = \\frac{1}{M}",
+        text: {
+          en: "The rule of the paper of 1887. A body moves at speed v, faster than the speed of sound v_s, and its wave makes the angle α with the line of flight. The faster the body, the narrower the cone. The ratio M = v/v_s was named the Mach number in 1929. If M is below 1 the rule gives no angle, and no such wave forms.",
+          he: "הכלל מהמאמר של 1887. גוף נע במהירות v, גדולה ממהירות הקול ⁦v_s⁩, והגל שלו יוצר זווית α עם קו המעוף. ככל שהגוף מהיר יותר, החרוט צר יותר. היחס ⁦M = v/v_s⁩ קיבל ב־1929 את השם מספר מאך. אם M קטן מ־1, הכלל אינו נותן זווית, וגל כזה אינו נוצר.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "doppler-and-shock-waves" },
+      },
+      {
+        tex: "\\frac{m_B}{m_A} = \\frac{a_A}{a_B}",
+        text: {
+          en: "Mach's definition of mass. Let two bodies act on each other and compare the sizes of their accelerations. If A gets three times the acceleration of B, then B has three times the mass of A. Nothing has to be said about a \"quantity of matter\", which Mach thought explained nothing.",
+          he: "הגדרת המסה של מאך. נותנים לשני גופים לפעול זה על זה ומשווים את גודל התאוצות שלהם. אם התאוצה של A גדולה פי שלושה מזו של B, המסה של B גדולה פי שלושה מזו של A. אין צורך לדבר על ״כמות החומר״, שלדעת מאך אינה מסבירה דבר.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "newtons-three-laws" },
+      },
+      {
+        tex: "z(r) = \\frac{\\omega^2 r^2}{2g}",
+        text: {
+          en: "The shape of the water in Newton's bucket. At distance r from the axis the surface stands higher by z when the water turns with angular speed ω. The formula works, but it does not say what ω is measured against. Newton's answer was absolute space. Mach's was the Earth and the other celestial bodies.",
+          he: "צורת המים בדלי של ניוטון. במרחק r מהציר פני המים גבוהים ב־z כשהמים מסתובבים במהירות זוויתית ω. הנוסחה עובדת, אבל היא אינה אומרת ביחס למה נמדדת ω. התשובה של ניוטון הייתה המרחב המוחלט. התשובה של מאך הייתה כדור הארץ ושאר גרמי השמיים.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "non-inertial-frames" },
+      },
+    ],
+    table: {
+      title: { en: "Which shots make a shock wave", he: "אילו יריות יוצרות גל הלם" },
+      intro: {
+        en: "Speeds from the experiments of 1884 to 1890. The last two columns are worked out here from sin α = v_s/v, with 340 m/s for sound, the value Mach used.",
+        he: "מהירויות מהניסויים של 1884 עד 1890. שתי העמודות האחרונות חושבו כאן לפי ⁦sin α = v_s/v⁩, עם ⁦340 m/s⁩ למהירות הקול, הערך שמאך השתמש בו.",
+      },
+      header: [
+        { en: "Shot", he: "ירייה" },
+        { en: "Speed, m/s", he: "מהירות, ⁦m/s⁩" },
+        { en: "Mach number", he: "מספר מאך" },
+        { en: "Angle α", he: "הזווית α" },
+      ],
+      rows: [
+        [{ en: "Mach's pistol, 1884", he: "האקדח של מאך, 1884" }, "240", "0.71", { en: "no wave", he: "אין גל" }],
+        [{ en: "Werndl infantry rifle, 1886", he: "רובה חי״ר ורנדל, 1886" }, "438", "1.29", "51°"],
+        [{ en: "Guedes rifle, 1886", he: "רובה גדש, 1886" }, "522", "1.54", "41°"],
+        [{ en: "Aluminium cylinder, 1890", he: "גליל אלומיניום, 1890" }, "940", "2.76", "21°"],
+      ],
+    },
+    links: [
+      {
+        url: "https://plato.stanford.edu/entries/ernst-mach/",
+        label: { en: "Ernst Mach, on his physics and philosophy", he: "ארנסט מאך, על הפיזיקה והפילוסופיה שלו" },
+        publisher: "Stanford Encyclopedia of Philosophy",
+      },
+      {
+        url: "https://digital.deutsches-museum.de/item/NL-174-3304",
+        label: { en: "The photograph of the 940 m/s projectile, in Mach's papers", he: "תצלום הקליע במהירות ⁦940 m/s⁩, מתוך עיזבונו של מאך" },
+        publisher: "Deutsches Museum",
+      },
+      {
+        url: "https://archive.org/details/scienceofmechani00machuoft",
+        label: { en: "The Science of Mechanics, in English, a scanned copy", he: "״המכניקה בהתפתחותה״ באנגלית, עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/popularscientifi00machiala",
+        label: { en: "Popular Scientific Lectures, with the lecture on flying projectiles", he: "״הרצאות מדעיות לקהל הרחב״ באנגלית, ובהן ההרצאה על קליעים במעופם" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://arxiv.org/abs/2003.04764",
+        label: { en: "On Mach, Einstein and the disputed preface", he: "על מאך, איינשטיין וההקדמה השנויה במחלוקת" },
+        publisher: "arXiv",
+      },
+    ],
+    terms: ["mach-number", "sonic-boom", "doppler-effect", "inertia", "inertial-frame", "absolute-time", "centrifugal-force", "fictitious-force"],
+  },
+
+  "albert-michelson": {
+    figures: [
+      figure("albert-michelson/velocity-of-light-manuscript.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The first page of his 1879 report", he: "העמוד הראשון של הדוח מ־1879" },
+        caption: {
+          en: "Michelson's own hand, signed \"Master, U.S. Navy\". In the drawing, light from a slit falls on the turning mirror R, passes the lens and is returned by a fixed flat mirror M. The lens is what allowed him to put M hundreds of metres away.",
+          he: "כתב ידו של מייקלסון, בחתימת ״Master, U.S. Navy״. בציור, אור מסדק פוגע במראה המסתובבת R, עובר בעדשה, ומראה שטוחה וקבועה M מחזירה אותו. בזכות העדשה יכול היה להציב את M במרחק מאות מטרים.",
+        },
+        alt: {
+          en: "A page of a lined notebook with a handwritten title, a small ink diagram of light paths and a paragraph of handwriting.",
+          he: "עמוד של מחברת שורות ובו כותרת בכתב יד, תרשים דיו קטן של מסלולי אור ופסקה בכתב יד.",
+        },
+        term: "rotating-mirror",
+      }),
+      figure("albert-michelson/interferometer-1887.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The stone that floated in mercury", he: "האבן שצפה בכספית" },
+        caption: {
+          en: "The interferometer of 1887, drawn in the paper of that year. Mirrors stand at the corners of a sandstone slab 1.5 metres square. The slab rests on a ring of wood that floats in mercury, so it turns slowly without shaking.",
+          he: "האינטרפרומטר מ־1887, כפי שצויר במאמר מאותה שנה. מראות עומדות בפינות של לוח אבן חול שצלעו 1.5 מטרים. הלוח מונח על טבעת עץ שצפה בכספית, ולכן הוא מסתובב לאט ובלי זעזועים.",
+        },
+        alt: {
+          en: "A line drawing of a thick square slab with small mirrors on stands at its corners, resting on a round base with numbered marks and brickwork below.",
+          he: "ציור קווי של לוח ריבועי עבה, ובפינותיו מראות קטנות על מעמדים. הלוח מונח על בסיס עגול עם סימנים ממוספרים, ומתחתיו קיר לבנים.",
+        },
+        term: "michelson-morley-experiment",
+      }),
+      figure("albert-michelson/stellar-interferometer.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "The beam that measured a star", he: "הקורה שמדדה כוכב" },
+        caption: {
+          en: "Michelson's stellar interferometer, on show at Mount Wilson. The steel beam lay across the open end of the 100-inch telescope. Mirrors on it caught the light of one star at two places and sent both parts down to the same image.",
+          he: "האינטרפרומטר הכוכבי של מייקלסון, בתצוגה בהר וילסון. קורת הפלדה הונחה על הקצה הפתוח של טלסקופ 100 האינץ׳. מראות שעליה קלטו אור של כוכב אחד בשני מקומות, ושלחו את שני החלקים אל אותה דמות.",
+        },
+        alt: {
+          en: "A long steel beam with round holes, carrying mirrors and a motor, on a black metal frame in a museum room.",
+          he: "קורת פלדה ארוכה עם חורים עגולים, ועליה מראות ומנוע, על מסגרת מתכת שחורה בחדר תצוגה.",
+        },
+        term: "interferometer",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\Delta N = \\frac{2 L v^{2}}{\\lambda c^{2}}",
+        text: {
+          en: "How far the fringes should move when the interferometer is turned by 90°, if the aether stands still. L is the length of one arm, one way, and v the speed of the Earth. With L = 11 m, λ = 550 nm and v = 30 km/s it gives 0.4 of a fringe. They saw less than a twentieth of that.",
+          he: "בכמה אמורים הפסים לזוז כשמסובבים את האינטרפרומטר ב־90°, אם האתר נח. L הוא אורך הזרוע בכיוון אחד, ו־v היא מהירות כדור הארץ. עבור ⁦L = 11 m⁩, ⁦λ = 550 nm⁩ ו־⁦v = 30 km/s⁩ מתקבל 0.4 פס. הם ראו פחות מהחלק העשרים של זה.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "michelson-morley" },
+      },
+      {
+        tex: "c = \\frac{8\\pi\\, n L r}{d}",
+        text: {
+          en: "The rotating mirror. While the light runs to the far mirror and back, a distance 2L, the mirror turning n times a second moves on a little, and the image lands a distance d beside the slit; r is the distance from the slit to the turning mirror. In 1879 n was about 257, L 605 m, r 8.6 m and d about 112 mm.",
+          he: "המראה המסתובבת. בזמן שהאור עובר אל המראה הרחוקה ובחזרה, מרחק 2L, המראה שמסתובבת n פעמים בשנייה מתקדמת מעט, והדמות נופלת במרחק d מהסדק; r הוא המרחק מהסדק למראה המסתובבת. ב־1879 היה n בערך 257, L היה ⁦605 m⁩, r היה ⁦8.6 m⁩ ו־d בערך ⁦112 mm⁩.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "maxwell-and-the-speed-of-light" },
+      },
+      {
+        tex: "\\theta = 1.22\\,\\frac{\\lambda}{b}",
+        text: {
+          en: "The angle a star covers in the sky, from the mirror distance b at which its fringes first vanish, if its disc is evenly bright. For Betelgeuse λ = 575 nm and b = 3.07 m give 0.047 of a second of arc.",
+          he: "הזווית שכוכב תופס בשמיים, לפי המרחק b בין המראות שבו הפסים נעלמים לראשונה, אם הדסקה שלו בהירה באופן אחיד. עבור ביטלג׳וז, ⁦λ = 575 nm⁩ ו־⁦b = 3.07 m⁩ נותנים 0.047 שניית קשת.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Michelson's speeds of light", he: "מדידות מהירות האור של מייקלסון" },
+      intro: {
+        en: "All with a rotating mirror, from his own papers; from 1879 on, the speed is that in a vacuum. The 1879 result was first printed as 299,940 km/s. In his next report he found two errors in it and corrected it to the value given here. Since 1983 the speed is fixed at exactly 299,792.458 km/s, because the metre is now defined by it.",
+        he: "כולן במראה מסתובבת, לפי המאמרים שלו; מ־1879 והלאה זו המהירות בריק. התוצאה מ־1879 נדפסה תחילה כ־⁦299,940 km/s⁩. בדוח הבא שלו מצא בה שתי טעויות ותיקן אותה לערך שמופיע כאן. מאז 1983 נקבעה המהירות ל־⁦299,792.458 km/s⁩ בדיוק, כי המטר מוגדר היום לפיה.",
+      },
+      header: [
+        { en: "When", he: "מתי" },
+        { en: "Where", he: "איפה" },
+        { en: "Result, km/s", he: "תוצאה, ק״מ לשנייה" },
+      ],
+      rows: [
+        ["1878", { en: "Annapolis, first trial", he: "אנאפוליס, ניסיון ראשון" }, "300,140"],
+        ["1879", { en: "Annapolis, 605 m", he: "אנאפוליס, 605 מ׳" }, "299,910 ± 50"],
+        ["1882", { en: "Cleveland, 625 m", he: "קליבלנד, 625 מ׳" }, "299,853 ± 60"],
+        ["1924", { en: "Mount Wilson to Mount San Antonio, preliminary", he: "הר וילסון להר סן אנטוניו, תוצאה ראשונית" }, "299,802"],
+        ["1926", { en: "The same path, 35 km", he: "אותו מסלול, 35 ק״מ" }, "299,796 ± 4"],
+        ["1931–33", { en: "Evacuated pipe near Santa Ana, finished by Pease and Pearson", he: "צינור שרוב האוויר נשאב ממנו ליד סנטה אנה; פיז ופירסון השלימו" }, "299,774"],
+      ],
+    },
+    links: [
+      {
+        url: "https://www.gutenberg.org/ebooks/11753",
+        label: { en: "Experimental Determination of the Velocity of Light (1880), full text", he: "קביעה ניסויית של מהירות האור (1880), הטקסט המלא" },
+        publisher: "Project Gutenberg",
+      },
+      {
+        url: "https://en.wikisource.org/wiki/The_Relative_Motion_of_the_Earth_and_the_Luminiferous_Ether",
+        label: { en: "The Relative Motion of the Earth and the Luminiferous Ether (1881), full text", he: "המאמר מ־1881 על התנועה היחסית של כדור הארץ והאתר, הטקסט המלא" },
+        publisher: "Wikisource",
+      },
+      {
+        url: "https://archive.org/details/lightwavestheiru00michrich",
+        label: { en: "Light Waves and Their Uses (Chicago, 1903), a scanned copy", he: "גלי אור ושימושיהם (שיקגו, 1903), עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.nobelprize.org/prizes/physics/1907/michelson/biographical/",
+        label: { en: "Albert A. Michelson: biography", he: "אלברט א׳ מייקלסון: ביוגרפיה" },
+        publisher: "The Nobel Foundation",
+      },
+      {
+        url: "https://www.ligo.caltech.edu/page/ligos-ifo",
+        label: { en: "LIGO's interferometer and how it differs from Michelson's", he: "האינטרפרומטר של LIGO, ובמה הוא שונה מזה של מייקלסון" },
+        publisher: "LIGO Laboratory, Caltech",
+      },
+    ],
+    terms: ["interferometer", "michelson-morley-experiment", "aether-luminiferous", "speed-of-light", "rotating-mirror", "fringe-visibility", "length-contraction", "coherence-length", "gravitational-wave"],
+  },
+
+  "edward-morley": {
+    figures: [
+      figure("edward-morley/balance-1895.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "A balance worked from a distance", he: "מאזניים שמופעלים מרחוק" },
+        caption: {
+          en: "The balance in his laboratory, from his book of 1895. The things to be weighed hang in the brick closet below it. Cranks on the outside move them from one pan to the other, so the closet stays shut during a weighing.",
+          he: "המאזניים במעבדה שלו, מתוך ספרו מ־1895. הכלים שנשקלים תלויים בארון הלבנים שמתחת. ידיות מבחוץ מעבירות אותם מכף לכף, כך שהארון נשאר סגור בזמן השקילה.",
+        },
+        alt: {
+          en: "An engraving of a balance in a glass case on top of a low brick closet with a stone lid, with rods, handles and hanging bulbs beside it.",
+          he: "תחריט של מאזניים בארגז זכוכית על ארון לבנים נמוך עם מכסה אבן, ולידם מוטות, ידיות וכלי זכוכית תלויים.",
+        },
+      }),
+      figure("edward-morley/interferometer-1905.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "The search on a cross of steel", he: "החיפוש על צלב פלדה" },
+        caption: {
+          en: "The light paths in Morley and Miller's interferometer of 1905. Light from S is split at D, runs back and forth along the arms I and II between the numbered mirrors, and meets again in the telescope T. The expected shift was 1.5 fringes.",
+          he: "מסלולי האור באינטרפרומטר של מורלי ומילר מ־1905. האור מ־S מתפצל ב־D, רץ הלוך ושוב לאורך הזרועות I ו־II בין המראות הממוספרות, ונפגש שוב בטלסקופ T. ההסטה הצפויה הייתה 1.5 פסים.",
+        },
+        alt: {
+          en: "A line diagram of a cross with bundles of light paths running along both beams between groups of numbered mirrors at the four ends.",
+          he: "תרשים קווי של צלב, ולאורך שתי קורותיו צרורות של מסלולי אור בין קבוצות של מראות ממוספרות בארבעת הקצוות.",
+        },
+        term: "interferometer",
+      }),
+      figure("edward-morley/water-synthesis-1895.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Where the water was made", he: "הכלי שבו נוצרו המים" },
+        caption: {
+          en: "The glass vessel (his Fig. 36) and the stand that held it (Fig. 37). Hydrogen and oxygen meet at two platinum jets, a, and a spark between the wires f lights them. The tubes b hold phosphorus pentoxide, which catches water vapour.",
+          he: "כלי הזכוכית (איור 36 שלו) והמתקן שהחזיק אותו (איור 37). המימן והחמצן נפגשים בשתי פיות פלטינה, a, וניצוץ בין התילים f מצית אותם. בצינורות b יש זרחן חמצני, שלוכד אדי מים.",
+        },
+        alt: {
+          en: "Two engravings: a long closed glass tube between two narrower ones, and a tall frame of pipes, valves and gauges with the same vessel in its middle.",
+          he: "שני תחריטים: צינור זכוכית ארוך וסגור בין שני צינורות צרים יותר, ומסגרת גבוהה של צינורות, ברזים ומדי לחץ שבמרכזה אותו כלי.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "2\\,\\mathrm{H_2} + \\mathrm{O_2} \\to 2\\,\\mathrm{H_2O}",
+        text: {
+          en: "The burning of hydrogen in oxygen. Two atoms of hydrogen go with each atom of oxygen, so the weights that combine give the ratio of the atoms' weights. Morley weighed all three substances, and the water served as a check on the gases.",
+          he: "בעירה של מימן בחמצן. לכל אטום חמצן יש שני אטומי מימן, ולכן המשקלים שמתרכבים נותנים את היחס בין משקלי האטומים. מורלי שקל את שלושת החומרים, והמים שימשו בקרה על הגזים.",
+        },
+      },
+      {
+        tex: "A_{\\mathrm O} = \\frac{2\\, m_{\\mathrm O}}{m_{\\mathrm H}} = \\frac{2\\,\\rho_{\\mathrm O}}{r\\,\\rho_{\\mathrm H}}",
+        text: {
+          en: "His two routes to the atomic weight of oxygen, with hydrogen as 1. The first uses the masses m that combine. The second uses the densities ρ, 1.42900 and 0.089873 grams per litre, and the ratio r = 2.00269 of the volumes that combine. Both give 15.879.",
+          he: "שתי הדרכים שלו אל המשקל האטומי של החמצן, כשהמימן הוא 1. הראשונה משתמשת במסות m שמתרכבות. השנייה משתמשת בצפיפויות ρ, ‏1.42900 ו־0.089873 גרם לליטר, וביחס ⁦r = 2.00269⁩ בין הנפחים שמתרכבים. שתיהן נותנות 15.879.",
+        },
+      },
+      {
+        tex: "\\Delta N = \\frac{2 L v^{2}}{\\lambda c^{2}}",
+        text: {
+          en: "The shift of the fringes expected in the search for the aether wind. It grows with the length L of the arms. In 1887 it came to 0.4 of a fringe; with Miller's help the arms became three times as long, and the expected shift 1.5 fringes.",
+          he: "הסטת הפסים הצפויה בחיפוש אחר רוח האתר. היא גדלה עם אורך הזרועות L. ב־1887 היא הייתה 0.4 פס; יחד עם מילר התארכו הזרועות פי שלושה, וההסטה הצפויה הייתה 1.5 פסים.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "michelson-morley" },
+      },
+    ],
+    table: {
+      title: { en: "How heavy is an oxygen atom?", he: "כמה כבד אטום חמצן?" },
+      intro: {
+        en: "Results from the comparison that Morley printed in 1895, with hydrogen as 1, and his own beside them. The number after ± is the probable error. On the same scale today's standard atomic weights give about 15.87.",
+        he: "תוצאות מתוך ההשוואה שמורלי הדפיס ב־1895, כשהמימן הוא 1, ולצידן שלו. המספר שאחרי ± הוא השגיאה המסתברת. באותו סולם, המשקלים האטומיים התקניים של היום נותנים בערך 15.87.",
+      },
+      header: [
+        { en: "Measured by", he: "מי מדד" },
+        { en: "Atomic weight of oxygen", he: "המשקל האטומי של החמצן" },
+      ],
+      rows: [
+        [{ en: "Berzelius and Dulong", he: "ברצליוס ודולון" }, "15.894 ± 0.031"],
+        [{ en: "Dumas", he: "דימה" }, "15.961 ± 0.007"],
+        [{ en: "Erdmann and Marchand", he: "ארדמן ומרשאן" }, "15.975 ± 0.011"],
+        [{ en: "Cooke and Richards", he: "קוק וריצ׳רדס" }, "15.869 ± 0.0017"],
+        [{ en: "Rayleigh", he: "ריילי" }, "15.89 ± 0.009"],
+        [{ en: "Noyes", he: "נויס" }, "15.897 ± 0.0017"],
+        [{ en: "Morley", he: "מורלי" }, "15.879 ± 0.0003"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/smithsoniancontr291903smit",
+        label: { en: "On the Densities of Oxygen and Hydrogen (1895), in a scanned volume of the Smithsonian Contributions", he: "על הצפיפויות של החמצן והמימן (1895), בכרך סרוק של פרסומי מכון סמית׳סוניאן" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://en.wikisource.org/wiki/Detect_the_Fitzgerald-Lorentz_Effect",
+        label: { en: "Morley and Miller's report of 1905, full text", he: "הדוח של מורלי ומילר מ־1905, הטקסט המלא" },
+        publisher: "Wikisource",
+      },
+      {
+        url: "https://case.edu/ech/articles/m/morley-edward-williams",
+        label: { en: "Morley, Edward Williams", he: "מורלי, אדוארד ויליאמס" },
+        publisher: "Encyclopedia of Cleveland History, Case Western Reserve University",
+      },
+      {
+        url: "https://www.ciaaw.org/oxygen.htm",
+        label: { en: "The standard atomic weight of oxygen today", he: "המשקל האטומי התקני של החמצן היום" },
+        publisher: "IUPAC Commission on Isotopic Abundances and Atomic Weights",
+      },
+    ],
+    terms: ["michelson-morley-experiment", "aether-luminiferous", "interferometer", "length-contraction", "speed-of-light", "refractive-index", "avogadro-number"],
+  },
+
+  "hippolyte-fizeau": {
+    figures: [
+      figure("hippolyte-fizeau/sun-1845.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "The Sun on 2 April 1845", he: "השמש ב־2 באפריל 1845" },
+        caption: {
+          en: "An engraving made after the daguerreotype by Fizeau and Foucault. The exposure lasted one sixtieth of a second. Two groups of sunspots are visible, and the disc is darker near its edge. It was printed in François Arago's Astronomie populaire.",
+          he: "תחריט שנעשה לפי הדאגרוטיפ של פיזו ופוקו. החשיפה נמשכה אחד חלקי שישים של שנייה. נראות שתי קבוצות של כתמי שמש, והדסקה כהה יותר ליד השוליים. הוא נדפס בספרו של פרנסואה אראגו ״אסטרונומיה לעם״.",
+        },
+        alt: {
+          en: "A bright disc on a black ground, shaded toward its edge, with two small groups of dark spots.",
+          he: "דסקה בהירה על רקע שחור, כהה יותר לקראת השוליים, ועליה שתי קבוצות קטנות של כתמים כהים.",
+        },
+      }),
+      figure("hippolyte-fizeau/toothed-wheel-1868.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The toothed wheel and its telescope", he: "גלגל השיניים והטלסקופ שלו" },
+        caption: {
+          en: "Fizeau's apparatus, from a textbook of 1868. Light from the lamp is turned by the slanted glass M and leaves through the teeth of the wheel R. At the far station a mirror sends it back, and the eye sees it through the same gap or not at all.",
+          he: "המכשיר של פיזו, מתוך ספר לימוד מ־1868. הזכוכית הנטויה M מפנה את אור המנורה, והוא יוצא בין השיניים של הגלגל R. בתחנה הרחוקה מראה מחזירה אותו, והעין רואה אותו דרך אותו מרווח, או לא רואה דבר.",
+        },
+        alt: {
+          en: "An engraving on black: two long tubes facing each other across a gap, a light source above one of them, a toothed wheel with clockwork below it, and an eye at its end.",
+          he: "תחריט על רקע שחור: שני צינורות ארוכים זה מול זה ורווח ביניהם, מקור אור מעל אחד מהם, גלגל שיניים עם מנגנון שעון מתחתיו, ועין בקצהו.",
+        },
+        term: "speed-of-light",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "c = \\frac{4 N L n}{2k - 1}",
+        text: {
+          en: "The toothed wheel. N is the number of teeth, L the distance to the mirror and n the turns per second at which the light goes out for the k-th time. His rounded figures, N = 720, L = 8,633 m and n = 12.6 for the first eclipse, give 313,000 km/s. The mean of all his trials was about 315,000.",
+          he: "גלגל השיניים. N הוא מספר השיניים, L המרחק אל המראה ו־n מספר הסיבובים בשנייה שבו האור כבה בפעם ה־k. הערכים המעוגלים שלו, ⁦N = 720⁩, ⁦L = 8,633 m⁩ ו־⁦n = 12.6⁩ לכיבוי הראשון, נותנים ⁦313,000 km/s⁩. הממוצע של כל המדידות שלו היה בערך 315,000.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "maxwell-and-the-speed-of-light" },
+      },
+      {
+        tex: "u = \\frac{c}{n} + v\\left(1 - \\frac{1}{n^{2}}\\right)",
+        text: {
+          en: "Light in a medium of refractive index n that flows at speed v. Fresnel proposed the rule in 1818. For water, n = 1.33, the light gains 0.44 of the water's speed. Fizeau's 0.46 of a fringe was half of the 0.92 that a full drag would give, a little more than the rule's 0.40.",
+          he: "אור בתווך שמקדם השבירה שלו n והוא זורם במהירות v. את הכלל הציע פרנל ב־1818. במים, ⁦n = 1.33⁩, האור מרוויח 0.44 ממהירות המים. 0.46 הפס שמדד פיזו הם מחצית מ־0.92 שהייתה נותנת סחיפה מלאה, מעט יותר מ־0.40 שנותן הכלל.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "velocity-addition" },
+      },
+      {
+        tex: "\\frac{\\Delta\\lambda}{\\lambda} \\approx \\frac{v}{c}",
+        text: {
+          en: "The shift of a spectral line of a source that moves away at speed v, much smaller than c. When the source comes nearer the wavelength shrinks by the same share. At 30 km/s a line moves by one part in ten thousand.",
+          he: "ההיסט של קו ספקטרלי כשהמקור מתרחק במהירות v, קטנה בהרבה מ־c. כשהמקור מתקרב, אורך הגל מתקצר באותו חלק. במהירות ⁦30 km/s⁩ קו זז בחלק אחד מעשרת אלפים.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "relativistic-doppler" },
+      },
+    ],
+    table: {
+      title: { en: "Does moving matter carry light along?", he: "האם חומר נע סוחף איתו אור?" },
+      intro: {
+        en: "Fizeau's experiment of 1851: the shift of the fringes, in fringe widths, when the flow is reversed. The water ran at 7 m/s and the air at 25 m/s.",
+        he: "הניסוי של פיזו מ־1851: הסטת הפסים, ביחידות של רוחב פס, כשהופכים את כיוון הזרימה. המים זרמו במהירות ⁦7 m/s⁩ והאוויר במהירות ⁦25 m/s⁩.",
+      },
+      header: [
+        { en: "Shift of the fringes", he: "הסטת הפסים" },
+        { en: "Water", he: "מים" },
+        { en: "Air", he: "אוויר" },
+      ],
+      rows: [
+        [{ en: "If nothing is carried along", he: "אם שום דבר אינו נסחף" }, "0", "0"],
+        [{ en: "If light is carried along in full", he: "אם האור נסחף במלואו" }, "0.92", "0.82"],
+        [{ en: "By Fresnel's rule", he: "לפי הכלל של פרנל" }, "0.40", "0.0005"],
+        [{ en: "Measured by Fizeau", he: "מה שמדד פיזו" }, "0.46", { en: "none seen", he: "לא נראתה" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/comptesrendusheb29acad",
+        label: { en: "Comptes rendus, vol. 29 (1849), a scanned copy; the toothed wheel is on pages 90–92", he: "דוחות האקדמיה, כרך 29 (1849), עותק סרוק; גלגל השיניים בעמודים 90–92" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://en.wikisource.org/wiki/The_Hypotheses_Relating_to_the_Luminous_Aether",
+        label: { en: "The paper on moving water in English (1851), full text", he: "המאמר על המים הזורמים בתרגום לאנגלית (1851), הטקסט המלא" },
+        publisher: "Wikisource",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Fizeau/",
+        label: { en: "Armand Hippolyte Louis Fizeau", he: "ארמן איפוליט לואי פיזו" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://archive.org/details/b21496651",
+        label: { en: "Amédée Guillemin, Les phénomènes de la physique (1868), a scanned copy with the drawing of the wheel", he: "אמדה גיימן, ״תופעות הפיזיקה״ (1868), עותק סרוק ובו ציור הגלגל" },
+        publisher: "Internet Archive",
+      },
+    ],
+    terms: ["speed-of-light", "velocity-addition-relativistic", "aether-luminiferous", "refractive-index", "doppler-effect", "spectral-line", "rotating-mirror", "interferometer", "coherence-length"],
+  },
+  "heinrich-hertz": {
+    figures: [
+      figure("heinrich-hertz/spiral-resonator.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "A detector Hertz made", he: "גלאי שהרץ בנה" },
+        caption: {
+          en: "One of the loops with which Hertz detected the waves. A spiral of brass wire is bent into a ring on a wooden cross, and its two ends almost meet at an adjustable gap. A faint spark in the gap showed that a wave was passing. Made between 1886 and 1888, probably in Karlsruhe; it is 38 cm tall and is kept in the Deutsches Museum, Munich.",
+          he: "אחת הלולאות שבהן גילה הרץ את הגלים. סליל של תיל פליז מכופף לטבעת על צלב עץ, ושני קצותיו כמעט נפגשים במרווח שאפשר לכוון. ניצוץ חלש במרווח הראה שגל עובר. נבנתה בין 1886 ל־1888, כנראה בקרלסרוהה; גובהה ⁦38 cm⁩, והיא שמורה במוזיאון הגרמני במינכן.",
+        },
+        alt: {
+          en: "A ring of tightly coiled wire on a wooden cross with a long handle, open at the bottom, where two metal tips face each other.",
+          he: "טבעת של תיל מלופף בצפיפות על צלב עץ עם ידית ארוכה, פתוחה בתחתיתה, ושם שני חודי מתכת זה מול זה.",
+        },
+        term: "resonance",
+      }),
+      figure("heinrich-hertz/parabolic-mirror.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "The beam transmitter of December 1888", he: "המשדר המכוון מדצמבר 1888" },
+        caption: {
+          en: "A short oscillator stands in the focus of a hollow zinc mirror. The mirror is a sheet 2 m by 2 m bent into a parabola on a wooden frame. The detail shows the two spheres of the spark gap, and the plan shows the coil and its batteries behind the mirror. The waves were 66 cm long, a frequency of about 450 MHz.",
+          he: "מתנד קצר עומד במוקד של מראת אבץ קעורה. המראה היא לוח של ⁦2 m⁩ על ⁦2 m⁩ המכופף לפרבולה על מסגרת עץ. בפרט המוגדל נראים שני הכדורים של מרווח הניצוץ, ובמבט מלמעלה נראים הסליל והסוללות מאחורי המראה. אורך הגלים היה ⁦66 cm⁩, תדירות של כ־⁦450 MHz⁩.",
+        },
+        alt: {
+          en: "Engraving in three parts: two metal spheres facing each other on rods, a tall curved sheet beside a table with a coil, and the same seen from above.",
+          he: "תחריט בשלושה חלקים: שני כדורי מתכת זה מול זה על מוטות, לוח גבוה ומעוקל ליד שולחן ועליו סליל, ואותו מכשיר במבט מלמעלה.",
+        },
+        term: "hertzian-dipole",
+      }),
+      figure("heinrich-hertz/karlsruhe-memorial.avif", {
+        beside: "biography",
+        at: 7,
+        title: { en: "The memorial in Karlsruhe, 1925", he: "האנדרטה בקרלסרוהה, 1925" },
+        caption: {
+          en: "The bust of Hertz is the work of his daughter Mathilde. It stands in the courtyard of the university where he worked, by the entrance to his lecture hall. The inscription says that he discovered electromagnetic waves at this place in the years 1885–1889.",
+          he: "את הפסל של הרץ יצרה בתו מתילדה. הוא עומד בחצר האוניברסיטה שבה עבד, ליד הכניסה לאולם ההרצאות שלו. הכתובת אומרת שבמקום הזה גילה את הגלים האלקטרומגנטיים בשנים 1885–1889.",
+        },
+        alt: {
+          en: "A stone niche between two columns against a brick building, with a bronze bust of a bearded man above a German inscription.",
+          he: "גומחת אבן בין שני עמודים, צמודה לבניין לבנים, ובה פסל ראש מברונזה של גבר מזוקן מעל כתובת בגרמנית.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "v = \\lambda f = 2af",
+        text: {
+          en: "The speed of a wave from its length and frequency. In a standing wave the nodes lie half a wavelength apart, so the distance a between two of them gives the length. Hertz could measure a; the frequency f he had to calculate.",
+          he: "מהירות הגל מתוך האורך והתדירות שלו. בגל עומד המרחק בין צומת לצומת הוא חצי אורך גל, ולכן המרחק a ביניהם נותן את האורך. את a יכול היה הרץ למדוד; את התדירות f היה עליו לחשב.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "maxwell-and-the-speed-of-light" },
+      },
+      {
+        tex: "E = \\dfrac{\\mu_0\\,p_0\\,\\omega^2}{4\\pi}\\,\\dfrac{\\sin\\theta}{r}",
+        text: {
+          en: "The size of the electric field far from a small oscillating dipole, in modern symbols. Hertz worked it out in 1889. Nothing is sent out along the axis of the dipole, and the most goes out at right angles to it.",
+          he: "עוצמת השדה החשמלי הרחק מדיפול קטן מתנודד, בסימונים של היום. הרץ חישב אותה ב־1889. לאורך ציר הדיפול לא נשלח דבר, ובניצב לו נשלח הרוב.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "electric-dipole-radiation" },
+      },
+      {
+        tex: "n = \\dfrac{\\sin\\tfrac12(A + D)}{\\sin\\tfrac12 A} = \\dfrac{\\sin 26^\\circ}{\\sin 15^\\circ} \\approx 1.69",
+        text: {
+          en: "The index of refraction of pitch for waves of 66 cm. His prism had an angle A of 30° and bent the beam by D = 22°. For light, he noted, such materials have an index between 1.5 and 1.6.",
+          he: "מקדם השבירה של זפת לגלים של ⁦66 cm⁩. זווית המנסרה A הייתה ⁦30°⁩, והיא הסיטה את האלומה ב־⁦D = 22°⁩. לאור, כך ציין, יש לחומרים כאלה מקדם שבין ⁦1.5⁩ ל־⁦1.6⁩.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "index-of-refraction" },
+      },
+      {
+        tex: "K_{\\max} = h\\nu - \\phi",
+        text: {
+          en: "Einstein's equation of 1905 for the effect Hertz found in 1887. An electron leaves the metal with at most the energy hν of one quantum less the work φ needed to get out. This is why glass, which stops the ultraviolet, stopped the effect.",
+          he: "המשוואה של איינשטיין מ־1905 לאפקט שהרץ מצא ב־1887. אלקטרון יוצא מהמתכת לכל היותר עם האנרגיה ⁦hν⁩ של קוונט אחד, פחות העבודה φ הנדרשת ליציאה. לכן זכוכית, שעוצרת את האור העל־סגול, עצרה את האפקט.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+      },
+      {
+        tex: "a^3 = \\dfrac{3FR}{4E^{*}}",
+        text: {
+          en: "The radius a of the circle over which a ball of radius R touches a flat plate, pressed by a force F. E* combines the stiffness of the two materials. Eight times the force only doubles the radius.",
+          he: "הרדיוס a של העיגול שבו כדור ברדיוס R נוגע בלוח שטוח, כשכוח F לוחץ אותו. ⁦E*⁩ משלב את הקשיחות של שני החומרים. כוח גדול פי שמונה רק מכפיל את הרדיוס.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "The waves Hertz measured", he: "הגלים שהרץ מדד" },
+      intro: {
+        en: "Distances between nodes from his papers of 1888. Hertz called this distance the wavelength; today the wavelength is twice as long. The frequencies are ours, the speed of light divided by the wavelength. The first three rows come from the same oscillator and ought to agree. Reflections in the room made the waves in air look too long.",
+        he: "המרחקים בין הצמתים, מתוך מאמריו מ־1888. הרץ קרא למרחק הזה אורך הגל; היום אורך הגל הוא כפול. התדירויות הן חישוב שלנו, מהירות האור חלקי אורך הגל. שלוש השורות הראשונות באות מאותו מתנד והיו אמורות להסכים. ההחזרות בחדר גרמו לגלים באוויר להיראות ארוכים מדי.",
+      },
+      header: [
+        { en: "Experiment", he: "ניסוי" },
+        { en: "Between nodes", he: "בין צומת לצומת" },
+        { en: "Wavelength", he: "אורך הגל" },
+        { en: "Frequency", he: "תדירות" },
+      ],
+      rows: [
+        [{ en: "Along a straight wire", he: "לאורך תיל ישר" }, "2.8 m", "5.6 m", "54 MHz"],
+        [{ en: "In air, compared with the wire", he: "באוויר, בהשוואה לתיל" }, "4.5 m", "9.0 m", "33 MHz"],
+        [{ en: "In air, before a zinc wall", he: "באוויר, לפני קיר אבץ" }, "4.8 m", "9.6 m", "31 MHz"],
+        [{ en: "With hollow mirrors, December", he: "במראות קעורות, דצמבר" }, "33 cm", "66 cm", "450 MHz"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/b2172457x",
+        label: { en: "Electric Waves, 1893, the collected papers in English, scanned", he: "Electric Waves, ‏1893, אוסף המאמרים באנגלית, סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/miscellaneouspap00hertuoft",
+        label: { en: "Miscellaneous Papers, 1896, with the papers on contact and cathode rays", he: "Miscellaneous Papers, ‏1896, ובו המאמרים על מגע ועל קרניים קתודיות" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://digital.deutsches-museum.de/de/digital-catalogue/collection-object/40060/",
+        label: { en: "The spiral resonator in the museum's catalogue (in German)", he: "הגלאי הסלילי בקטלוג המוזיאון (בגרמנית)" },
+        publisher: "Deutsches Museum",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Hertz_Heinrich/",
+        label: { en: "Heinrich Rudolf Hertz, a biography", he: "היינריך רודולף הרץ, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://pubmed.ncbi.nlm.nih.gov/15940574/",
+        label: { en: "The 2005 study of his last illness (summary)", he: "המחקר מ־2005 על מחלתו האחרונה (תקציר)" },
+        publisher: "PubMed",
+      },
+    ],
+    terms: ["hertzian-dipole", "standing-wave", "wavelength", "frequency", "resonance", "photoelectric-effect", "speed-of-light", "em-spectrum", "light-polarization"],
+  },
+  "christian-doppler": {
+    figures: [
+      figure("christian-doppler/title-page-1842.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The paper of 1842", he: "המאמר מ־1842" },
+        caption: {
+          en: "The title page speaks of double stars, not of a general law of waves. The subtitle promises a theory that contains Bradley's aberration of starlight as one part. This copy, printed in Prague in 1842, bears the stamp of the Royal Observatory in Bonn.",
+          he: "בשער מדובר בכוכבים כפולים, לא בחוק כללי של גלים. כותרת המשנה מבטיחה תורה שאברציית הכוכבים של ברדלי היא חלק ממנה. העותק הזה, שנדפס בפראג ב־1842, נושא חותמת של מצפה הכוכבים המלכותי בבון.",
+        },
+        alt: {
+          en: "Title page in German, Ueber das farbige Licht der Doppelsterne, by Christian Doppler, Prag, 1842, with a library stamp.",
+          he: "עמוד שער בגרמנית, Ueber das farbige Licht der Doppelsterne, מאת כריסטיאן דופלר, פראג, 1842, ועליו חותמת ספרייה.",
+        },
+        term: "doppler-effect",
+      }),
+      figure("christian-doppler/colour-page-1842.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The page with the mistake", he: "העמוד עם הטעות" },
+        caption: {
+          en: "Page 9 calculates how fast a white star must move to look coloured. Doppler finds 33 miles a second for a colour one can just notice and 187 miles a second for a strong one. The German mile was about 7.4 km long, so these are about 245 and 1,390 km/s. The Earth moves round the Sun at 30 km/s.",
+          he: "עמוד 9 מחשב כמה מהר צריך כוכב לבן לנוע כדי להיראות צבעוני. דופלר מוצא 33 מיל בשנייה לצבע שבקושי מבחינים בו, ו־187 מיל בשנייה לצבע חזק. המיל הגרמני היה באורך של כ־⁦7.4 km⁩, ולכן אלה בערך ⁦245 km/s⁩ ו־⁦1,390 km/s⁩. כדור הארץ נע סביב השמש ב־⁦30 km/s⁩.",
+        },
+        alt: {
+          en: "A printed page of German text with two short lines of fractions, headed by the page number 9.",
+          he: "עמוד מודפס בגרמנית ובו שתי שורות קצרות עם שברים, ובראשו מספר העמוד 9.",
+        },
+      }),
+      figure("christian-doppler/utrecht-mural.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The train of 1845 on a wall in Utrecht", he: "הרכבת מ־1845 על קיר באוטרכט" },
+        caption: {
+          en: "A modern mural in Utrecht of Buys Ballot's test on the railway. A musician plays on the open wagon while listeners stand beside the track. Below them is the formula for a moving source and a moving observer. It was painted by the group De Strakke Hand and photographed in 2019.",
+          he: "ציור קיר מודרני באוטרכט של הניסוי של בויס בלוט ברכבת. נגן מנגן על הקרון הפתוח, והמאזינים עומדים ליד המסילה. מתחתם הנוסחה למקור נע ולצופה נע. ציירה אותו קבוצת De Strakke Hand, והוא צולם ב־2019.",
+        },
+        alt: {
+          en: "Painted gable wall: a steam locomotive with an open wagon passes three men beside the track, under the words Prof. Buys Ballot onderzoekt het Dopplereffect.",
+          he: "קיר בית מצויר: קטר קיטור עם קרון פתוח חולף על פני שלושה גברים ליד המסילה, תחת הכיתוב Prof. Buys Ballot onderzoekt het Dopplereffect.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "f_{\\text{obs}} = f_{\\text{src}}\\,\\dfrac{c}{c - v_s}",
+        text: {
+          en: "The source moves toward the observer at speed vₛ; c is the speed of the wave in its medium. Each crest starts closer to the observer than the last one, so the crests arrive bunched together. For a source that moves away, vₛ is negative.",
+          he: "המקור נע אל הצופה במהירות ⁦vₛ⁩; ‏c היא מהירות הגל בתווך. כל פסגה יוצאת מנקודה קרובה יותר לצופה מקודמתה, ולכן הפסגות מגיעות צפופות. כשהמקור מתרחק, ⁦vₛ⁩ שלילית.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "doppler-and-shock-waves" },
+      },
+      {
+        tex: "f_{\\text{obs}} = f_{\\text{src}}\\,\\dfrac{c + v_o}{c}",
+        text: {
+          en: "The observer moves toward the source at speed vₒ, like the ship that sails against the waves. The crests have their usual spacing, but the observer meets more of them each second. At the same speed the two formulas give different answers, because the medium matters.",
+          he: "הצופה נע אל המקור במהירות ⁦vₒ⁩, כמו האונייה ששטה מול הגלים. המרווח בין הפסגות רגיל, אבל הצופה פוגש יותר פסגות בכל שנייה. באותה מהירות שתי הנוסחאות נותנות תשובות שונות, כי יש חשיבות לתווך.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "doppler-and-shock-waves" },
+      },
+      {
+        tex: "f_{\\text{obs}} = f_{\\text{src}}\\,\\dfrac{c + v_o}{c - v_s}",
+        text: {
+          en: "Both at once, the case he added in 1846. This is the formula on the wall in Utrecht.",
+          he: "שניהם יחד, המקרה שהוסיף ב־1846. זו הנוסחה שעל הקיר באוטרכט.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "doppler-and-shock-waves" },
+      },
+      {
+        tex: "f_{\\text{obs}} = f_{\\text{emit}}\\sqrt{\\dfrac{1 - \\beta}{1 + \\beta}},\\qquad \\beta = \\dfrac{v}{c}",
+        text: {
+          en: "For light in empty space, from Einstein's theory of 1905. Source and observer move apart at speed v. Nothing is left that says which of them moves. At everyday speeds it agrees with Doppler's formulas.",
+          he: "לאור בריק, מתוך התורה של איינשטיין מ־1905. המקור והצופה מתרחקים זה מזה במהירות v. לא נשאר בה דבר שאומר מי מהם נע. במהירויות של יום־יום היא מסכימה עם הנוסחאות של דופלר.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "relativistic-doppler" },
+      },
+    ],
+    table: {
+      title: { en: "What the musicians beside the track heard", he: "מה שמעו הנגנים ליד המסילה" },
+      intro: {
+        en: "Six of the passes in Buys Ballot's paper of 1845. The musicians judged how far the note fell as the train went by, in sixteenths of a tone. We give it in semitones, next to the fall that the formula predicts at his speed of sound, about 345 m/s. The last row is one of the poor ones. He put such errors down to the noise and to the way the ear compares two notes.",
+        he: "שישה מהמעברים במאמר של בויס בלוט מ־1845. הנגנים העריכו בכמה ירד הצליל כשהרכבת חלפה, בחלקי שישה־עשר של טון. כאן זה מופיע בחצאי טון, לצד הירידה שהנוסחה חוזה לפי מהירות הקול שלו, בערך ⁦345 m/s⁩. השורה האחרונה היא אחת מהפחות מוצלחות. הוא ייחס טעויות כאלה לרעש ולאופן שבו האוזן משווה שני צלילים.",
+      },
+      header: [
+        { en: "Day", he: "יום" },
+        { en: "Speed", he: "מהירות" },
+        { en: "Fall heard", he: "הירידה שנשמעה" },
+        { en: "Fall by the formula", he: "הירידה לפי הנוסחה" },
+      ],
+      rows: [
+        [{ en: "3 June", he: "3 ביוני" }, "12.5 m/s", "1.25", "1.25"],
+        [{ en: "3 June", he: "3 ביוני" }, "14.3 m/s", "1.25", "1.43"],
+        [{ en: "3 June", he: "3 ביוני" }, "15.4 m/s", "1.5", "1.54"],
+        [{ en: "5 June", he: "5 ביוני" }, "10.1 m/s", "1.0", "1.01"],
+        [{ en: "5 June", he: "5 ביוני" }, "10.8 m/s", "1.38", "1.09"],
+        [{ en: "5 June", he: "5 ביוני" }, "10.7 m/s", "2.0", "1.08"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/ueberdasfarbigel00doppuoft",
+        label: { en: "Doppler's paper of 1842 in the reprint of 1903, scanned (in German)", he: "המאמר של דופלר מ־1842 בהדפסה החוזרת מ־1903, סרוק (בגרמנית)" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/annalenderphysi216unkngoog",
+        label: { en: "Buys Ballot's report of the railway test, from page 321 (in German)", he: "הדוח של בויס בלוט על הניסוי ברכבת, מעמוד 321 (בגרמנית)" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.christian-doppler.net/en/resume/",
+        label: { en: "The life of Christian Andreas Doppler, year by year", he: "חייו של כריסטיאן אנדראס דופלר, שנה אחר שנה" },
+        publisher: "Christian Doppler Knowledge Platform",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Doppler/",
+        label: { en: "Christian Andreas Doppler, a biography", he: "כריסטיאן אנדראס דופלר, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect",
+        label: { en: "The fall and rise of the Doppler effect, by David D. Nolte, 2020", he: "הנפילה והעלייה של אפקט דופלר, מאת דייוויד נולטה, 2020" },
+        publisher: "Physics Today",
+      },
+    ],
+    terms: ["doppler-effect", "redshift", "blueshift", "relativistic-doppler", "transverse-doppler", "sonic-boom", "cosmological-redshift", "spectral-line", "stellar-aberration"],
+  },
 };

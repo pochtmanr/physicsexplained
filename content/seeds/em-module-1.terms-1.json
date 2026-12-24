@@ -1,0 +1,129 @@
+{
+  "glossary": [
+    {
+      "slug": "electric-charge",
+      "title": "Electric charge",
+      "subtitle": "The property of matter behind electric and magnetic forces. It has two signs, comes in fixed steps and is never lost.",
+      "definition": [
+        "Electric charge is the property of matter that makes it exert and feel electric and magnetic forces. It comes in two kinds, called positive and negative: like charges repel, unlike charges attract. It is measured in coulombs. A proton carries +e and an electron −e, with e = 1.602 × 10⁻¹⁹ C, and a body with as many electrons as protons is neutral.",
+        "Rubbing or touching moves electrons from one body to another and makes no charge. The total charge of a system that nothing enters or leaves never changes. Every free charge that has been measured is a whole number of elementary charges, and it is the same for every observer, however fast the charge moves.",
+        "The charges in ordinary matter are huge and almost perfectly balanced: 3 g of copper contain about −130,000 C in electrons and as much positive charge in the nuclei. A person who gets a shock from a door handle carried an excess of about half a millionth of a coulomb. A charged body also attracts neutral ones, because it shifts the charges inside them."
+      ],
+      "history": "Charles Du Fay reported two kinds of electricity in 1733 and called them vitreous and resinous. In 1747 Benjamin Franklin described them as too much or too little of one electric fluid, plus and minus, with rubbed glass as plus. Charles-Augustin de Coulomb measured the law of the force in 1785. The electron, found by J. J. Thomson in 1897, turned out to be negative by Franklin's rule. The sign is a convention and has no effect on any result.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "benjamin-franklin",
+        "charles-augustin-de-coulomb",
+        "robert-millikan"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "coulombs-law"
+        }
+      ]
+    },
+    {
+      "slug": "elementary-charge",
+      "title": "Elementary charge",
+      "subtitle": "The size of the charge of one proton or electron, exactly 1.602176634 × 10⁻¹⁹ C. Every free charge is a whole number of it.",
+      "definition": [
+        "The elementary charge e is the size of the charge on one proton or one electron. The proton has +e and the electron −e. Its value is exactly 1.602176634 × 10⁻¹⁹ coulomb, and every free body ever measured carries a whole number of these charges.",
+        "Robert Millikan found it by timing single oil drops between two charged plates. The fall of a drop without a field gives its weight, and its climb with the field gives the electric pull and so the charge. The charges on one drop are all multiples of one unit, and e is the largest unit that fits them all.",
+        "Quarks have charges of +2/3 e and −1/3 e, but they are never found alone, and the particles they make have whole charges. In thin layers of very cold electrons in a strong magnetic field, a joint disturbance of many electrons can carry a third of e, while each electron keeps its full charge."
+      ],
+      "history": "George Johnstone Stoney estimated the unit of charge in 1874, about sixteen times too small, and named it the electron in 1891. Millikan and his student Harvey Fletcher turned to oil drops in 1909. The paper of 1913 gave 1.592 × 10⁻¹⁹ C, 0.6% low, mainly because of the value used for the viscosity of air. Millikan received the Nobel Prize for 1923. On 20 May 2019 the value of e was fixed, and the ampere and the coulomb now follow from it.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "robert-millikan"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "coulombs-law"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "electric-potential"
+        }
+      ]
+    },
+    {
+      "slug": "coulomb-unit",
+      "title": "Coulomb (unit)",
+      "subtitle": "The unit of electric charge: one ampere for one second, or about 6.24 × 10¹⁸ elementary charges.",
+      "definition": [
+        "The coulomb (C) is the unit of electric charge. One coulomb passes a point in one second when the current is one ampere. It equals about 6.24 × 10¹⁸ elementary charges, because the charge of one proton is exactly 1.602176634 × 10⁻¹⁹ C.",
+        "As a net charge on a body, a coulomb is gigantic: two such charges a metre apart would push each other with 8.99 × 10⁹ N, and air would break down long before. Static charges are measured in microcoulombs and nanocoulombs. A person who gets a shock carried about 0.5 µC.",
+        "As charge that flows, a coulomb is ordinary, because a wire stays neutral while its electrons move. A typical lightning flash brings down about 20 C. A phone battery of 3692 mAh delivers 13,291 C, since one milliampere-hour is 3.6 C."
+      ],
+      "history": "The unit is named after Charles-Augustin de Coulomb, who measured the force between charges in 1785. The International Electrical Congress in Paris adopted it in 1881 together with the ampere and the farad. For a long time it was derived from the ampere. Since 20 May 2019 the elementary charge has an exact value, and the coulomb follows from it.",
+      "category": "unit",
+      "relatedPhysicists": [
+        "charles-augustin-de-coulomb"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "coulombs-law"
+        }
+      ]
+    },
+    {
+      "slug": "torsion-balance",
+      "title": "Torsion balance",
+      "subtitle": "An instrument that measures tiny forces by the twist of a thin wire. Coulomb used it for charge and Cavendish for gravity.",
+      "definition": [
+        "A torsion balance measures very small forces by the twist of a thin wire. A light rod hangs level from the wire. A sideways force on its end turns it until the twisted wire pushes back just as hard. The torque of the wire is proportional to the angle, τ = κθ, so the angle gives the force. The weight of the rod acts along the wire and does not disturb the reading.",
+        "Coulomb's balance of 1785 had a silver wire 76 cm long and a needle with a small pith ball. Two balls with the same kind of charge rested 36° apart. To bring them to 18° and 8.5° the total twist had to be 144° and 575.5°: half the distance needs about four times the force.",
+        "Cavendish's balance of 1798 was a rod about 1.9 m long with a small lead ball at each end. Lead weights of 158 kg pulled each ball with about 1.5 × 10⁻⁷ N, a 47-millionth of its weight. The time of the swing gave the stiffness of the wire, and the shift gave the pull."
+      ],
+      "history": "John Michell planned the gravity experiment and built the first apparatus. After his death it came to Henry Cavendish, who rebuilt most of it and in 1798 reported a density of the Earth of 5.48 times that of water. He did not speak of a gravitational constant. Charles-Augustin de Coulomb published the law of torsion in 1784 and the electric balance in 1785. Torsion pendulums are still used for the gravitational constant and for tests of gravity down to 52 micrometres.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "charles-augustin-de-coulomb",
+        "henry-cavendish"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "coulombs-law"
+        }
+      ]
+    },
+    {
+      "slug": "superposition-principle",
+      "title": "Superposition principle",
+      "subtitle": "When several causes act at once, the result is the sum of what each would do alone. It holds for waves and for electric forces.",
+      "definition": [
+        "The superposition principle says that when several causes act at once, the result is the sum of what each would do alone. Two waves that meet on a string add their heights, pass through each other and go on unchanged. A system that behaves like this is called linear.",
+        "For electric forces the sum is a vector sum. Each charge acts on a test charge with the force of Coulomb's law, as if it were alone, and the total is found by laying the arrows head to tail. This is an experimental fact. A piece of metal nearby changes the total only because charges inside it move and act as well.",
+        "Superposition gives interference, beats and standing waves, and it lets a complicated vibration be taken apart into simple ones. It fails where the equations are not linear: for steep water waves, shock waves, intense light in glass and strong gravity. Energy does not add in this way, because it depends on the square of the height or of the field."
+      ],
+      "history": "Jean d'Alembert showed in 1747 that the motion of a string is a sum of two waves running in opposite directions. In 1753 Daniel Bernoulli argued that every motion of a string is a sum of simple vibrations, which d'Alembert and Euler doubted. Fourier's work on trigonometric series began to settle the dispute in the nineteenth century. Thomas Young applied the adding of waves to light in 1801.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "jean-d-alembert",
+        "daniel-bernoulli"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "the-wave-equation"
+        },
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "standing-waves-and-modes"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "coulombs-law"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "the-electric-field"
+        }
+      ]
+    }
+  ]
+}

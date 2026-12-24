@@ -1,0 +1,15 @@
+{
+  "name": "Foucault's Rotating Mirror",
+  "whatItSolves": "Gives the speed of light from the shift of an image. Light goes from a turning mirror to a fixed one and back; meanwhile the mirror turns, and the returning ray is deflected by twice that angle.",
+  "whenToUse": "When the speed of the mirror, the path to the fixed mirror, the distance to the slit and the shift of the image are known. It also shows how large a shift to expect from a planned apparatus.",
+  "whenNotTo": "When the shift is not small compared with r. Then use the angle itself: the mirror turns by 4πnL/c radians and the ray by twice as much.",
+  "commonMistakes": "Forgetting that the ray turns by twice the angle of the mirror. Forgetting that the light travels L twice. Mixing up L, the path the light is timed on, and r, the arm on which the shift is seen.",
+  "validity": "Small angles, and a mirror that turns steadily. The relative error of c equals the relative error of d, so the shift has to be read very finely.",
+  "symbols": {
+    "c": "Speed of light along the path.",
+    "n": "Turns of the mirror per second.",
+    "L": "Path from the turning mirror to the last fixed mirror, one way.",
+    "r": "Distance from the turning mirror to the slit, where the image is seen.",
+    "d": "Shift of the image from the slit."
+  }
+}

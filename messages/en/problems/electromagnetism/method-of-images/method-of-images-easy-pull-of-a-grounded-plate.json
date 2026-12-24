@@ -6,8 +6,8 @@
       "choices": [
         {
           "id": "a",
-          "text": "The plate is neutral, so it exerts no force on the bead.",
-          "why": "The plate is neutral overall, but the bead draws negative charge to the spot right under it, and that charge attracts it."
+          "text": "The plate was not charged beforehand, so it exerts no force on the bead.",
+          "why": "Because the plate is grounded, the bead draws negative charge up from the ground. That charge gathers under the bead and attracts it."
         },
         {
           "id": "b",
@@ -35,5 +35,5 @@
     }
   },
   "finalAnswerProse": "The plate pulls the bead toward itself with about 8.99 mN.",
-  "walkthrough": "A grounded plate holds its whole surface at zero potential. A +q charge at height d and a −q charge at the mirror point, d below the surface, together do exactly that: every point of the plane is the same distance from both, so their potentials cancel. Above the plate, the field of the bead plus this image is the true field, including the pull of the real negative charge drawn up under the bead.\n\nSo the force on the bead is the Coulomb attraction to its image, 2d away: F = k·q²/(2d)² = 8.99 × 10⁹ × (2.0 × 10⁻⁸)² / (0.020)² = 8.99 × 10⁹ × 4.0 × 10⁻¹⁶ / 4.0 × 10⁻⁴ ≈ 8.99 × 10⁻³ N, or about 8.99 mN.\n\nThat is roughly the weight of a 0.9 g mass. For a small bead it is enough to snap it onto the plate. Charged dust sticks to grounded metal surfaces for exactly this reason."
+  "walkthrough": "A grounded plate holds its whole surface at zero potential. A +q charge at height d and a −q charge at the mirror point, d below the surface, together do exactly that: every point of the plane is the same distance from both, so their potentials cancel. Above the plate, the field of the bead plus this image is the true field, including the pull of the real negative charge drawn up under the bead.\n\nSo the force on the bead is the Coulomb attraction to its image, 2d away: F = k·q²/(2d)² = 8.99 × 10⁹ × (2.0 × 10⁻⁸)² / (0.020)² = 8.99 × 10⁹ × 4.0 × 10⁻¹⁶ / 4.0 × 10⁻⁴ ≈ 8.99 × 10⁻³ N, or about 8.99 mN.\n\nThat is roughly the weight of a 0.9 g mass. For a small bead it is enough to snap it onto the plate. The same pull helps charged dust and powder to stick to grounded metal."
 }

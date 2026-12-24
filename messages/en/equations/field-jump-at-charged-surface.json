@@ -1,0 +1,14 @@
+{
+  "name": "Jump of the Field at a Charged Surface",
+  "whatItSolves": "Gives the step in the electric field from one side of a charged surface to the other. Only the part of the field along the normal jumps; the part along the surface is the same on both sides.",
+  "whenToUse": "Shells, sheets and the surfaces of conductors: finding the field on one side from the other, or the surface charge from the fields on both sides.",
+  "whenNotTo": "Charge spread through a volume, where the field changes smoothly.",
+  "commonMistakes": "Taking the jump for the field itself: the two are equal only when the field on one side is zero, as in a conductor or an evenly charged shell. Losing a sign by using a different normal on each side.",
+  "validity": "Exact at any surface with a thin layer of charge, whatever its shape and whatever other charges are near. σ is the charge density at that spot.",
+  "symbols": {
+    "E_out": "The field just outside, along the outward normal, positive when it points outward.",
+    "E_in": "The field just inside, along the same outward normal.",
+    "sigma": "The charge per square metre at that spot of the surface, with its sign.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m."
+  }
+}

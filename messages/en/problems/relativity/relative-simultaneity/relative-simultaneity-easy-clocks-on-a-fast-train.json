@@ -1,0 +1,47 @@
+{
+  "statement": "A TGV Duplex is 200 m long and runs at 320 km/h. Two clocks, one at the front and one at the rear, have been synchronised by the crew. How far do they disagree when somebody on the platform compares them at one moment? Use c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "What does the platform find?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The two clocks agree, because the crew synchronised them.",
+          "why": "They agree in the train's frame. Two clocks at different places along the motion that agree in one frame do not agree in another."
+        },
+        {
+          "id": "b",
+          "text": "The front clock is ahead, because it is further along.",
+          "why": "It is the other way round. On the platform a flash from the middle reaches the rear first, since the rear comes to meet it, so the rear clock is started earlier and is ahead."
+        },
+        {
+          "id": "c",
+          "text": "The rear clock is ahead by v·L₀/c²."
+        },
+        {
+          "id": "d",
+          "text": "They differ by L₀/c, the time light needs from one to the other.",
+          "why": "That is the delay in seeing the far clock. The platform has corrected for it already. What remains is smaller by the factor v/c."
+        }
+      ]
+    },
+    "v": {
+      "prompt": "Convert the speed to metres per second.",
+      "hint": "Divide km/h by 3.6.",
+      "commonMistakes": [
+        "multiplied by 3.6",
+        "left the speed in km/h"
+      ]
+    },
+    "offset": {
+      "prompt": "Find how far the rear clock is ahead, in picoseconds (10⁻¹² s).",
+      "hint": "v·L₀/c², then multiply by 10¹².",
+      "commonMistakes": [
+        "divided by c and not by c²",
+        "put in a factor γ, which cancels here"
+      ]
+    }
+  },
+  "finalAnswerProse": "The rear clock is ahead by about 0.198 ps. Light travels 0.06 mm in that time.",
+  "walkthrough": "The speed is 320/3.6 = 88.9 m/s.\n\nClocks that are synchronised in the train differ for the platform by v·L₀/c² = 88.9 × 200 / (2.998 × 10⁸)² = 1.98 × 10⁻¹³ s, or 0.198 ps, with the rear clock ahead.\n\nThis is why nobody had noticed. The effect carries c² in the denominator, and everyday speeds and lengths cannot make up for that. At 0.6c the same train would have clocks 0.40 µs apart."
+}

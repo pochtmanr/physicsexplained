@@ -1,0 +1,68 @@
+{
+  "statement": "Thirty-six clocks stand on the equator, evenly spaced. Each is synchronised by light signals with its neighbour to the east, treating the two as clocks at rest, until the chain comes back to the first clock. By how much does the chain fail to close? Take ω = 7.292 × 10⁻⁵ rad/s for the Earth's rotation, R = 6.378 × 10⁶ m for the radius of the equator and c = 2.998 × 10⁸ m/s. What error in distance would this cause in a system that times light signals?",
+  "steps": {
+    "approach": {
+      "prompt": "Why does the chain fail to close?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Seen from a frame that does not rotate, each pair of clocks moves along its own line and is out of step by v·d/c²; all the steps have the same sign and add up."
+        },
+        {
+          "id": "b",
+          "text": "The clocks run slow by γ because they move, and the errors add up.",
+          "why": "All the clocks have the same speed, so they all run slow by the same factor and stay in step with one another. The error comes from the setting of the clocks, not from their rate."
+        },
+        {
+          "id": "c",
+          "text": "Light needs 134 ms to go round the equator, and that delay is left out.",
+          "why": "The travel time is allowed for at every step; that is what synchronising with light signals means."
+        },
+        {
+          "id": "d",
+          "text": "It does close: neighbours agree, so the first and the last must agree too.",
+          "why": "That holds for clocks at rest in one inertial frame. The Earth rotates, and no single inertial frame has all these clocks at rest."
+        }
+      ]
+    },
+    "v": {
+      "prompt": "Find the speed of a clock on the equator, in m/s.",
+      "hint": "v = ω·R.",
+      "commonMistakes": [
+        "used the Earth's orbital speed"
+      ]
+    },
+    "d": {
+      "prompt": "Find the distance between neighbouring clocks along the equator, in km.",
+      "hint": "The equator is 2πR long. Divide it by 36.",
+      "commonMistakes": [
+        "used the diameter and not the circumference",
+        "forgot to convert to km"
+      ]
+    },
+    "step": {
+      "prompt": "By how much are two neighbouring clocks out of step in the non-rotating frame, in ns?",
+      "hint": "v·d/c².",
+      "commonMistakes": [
+        "left d in km",
+        "divided by c and not by c²"
+      ]
+    },
+    "total": {
+      "prompt": "Add the 36 steps. By how much does the chain fail to close, in ns?",
+      "hint": "36 × v·d/c² = 2πωR²/c². The number of clocks drops out.",
+      "commonMistakes": [
+        "took the steps to cancel over the full circle: v and d turn together, so each step has the same sign"
+      ]
+    },
+    "error": {
+      "prompt": "What distance does light cover in that time, in metres?",
+      "hint": "Multiply by c.",
+      "commonMistakes": [
+        "divided by c"
+      ]
+    }
+  },
+  "finalAnswerProse": "The chain fails to close by 207 ns, in which light covers about 62 m.",
+  "walkthrough": "A clock on the equator moves at v = 7.292 × 10⁻⁵ × 6.378 × 10⁶ = 465 m/s. Neighbours are 2πR/36 = 1113 km apart.\n\nIn the frame that does not rotate, two neighbours synchronised as if at rest differ by v·d/c² = 465.1 × 1.113 × 10⁶ / (2.998 × 10⁸)² = 5.76 ns, the western one ahead, because the Earth turns eastward and it is the rear one.\n\nEvery step has the same sign, so the total is 36 × 5.76 = 207 ns. The general result, 2πωR²/c², does not contain the number of clocks. The factor γ differs from 1 by only about 10⁻¹² and has been left out.\n\nIn 207 ns light travels 62 m. Satellite navigation therefore defines its time in the frame that does not rotate and corrects the signals for the rotation. The effect is named after Georges Sagnac."
+}

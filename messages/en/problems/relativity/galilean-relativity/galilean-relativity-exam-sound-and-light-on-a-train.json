@@ -1,0 +1,68 @@
+{
+  "statement": "An open flat wagon moves at 80 m/s through still air. A loudspeaker at its rear end sends a click to a panel at the front end, 100 m ahead, and the echo comes back to the loudspeaker. Sound travels at 343 m/s in still air. Find how long the click is on its way, and by what percentage the current of air past the wagon lengthens the trip. Then suppose that light needed a medium at rest in the same way, with c = 2.998 × 10⁸ m/s: how large would the excess be for a flash of light sent over the same path?",
+  "steps": {
+    "approach": {
+      "prompt": "Which speed does the click have relative to the wagon on its way to the front?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "343 − 80 m/s: the sound moves at 343 m/s through the air, and the panel runs away from it."
+        },
+        {
+          "id": "b",
+          "text": "343 + 80 m/s: the moving loudspeaker throws the sound forwards.",
+          "why": "A loudspeaker does not throw sound. Once it is made, the wave travels at the speed the air gives it, whatever its source does."
+        },
+        {
+          "id": "c",
+          "text": "343 m/s, because the laws of physics are the same on the wagon.",
+          "why": "They are, but the air is not: it streams past the wagon. The rule for sound names the air, and in the wagon's frame the air moves."
+        },
+        {
+          "id": "d",
+          "text": "80 m/s, the speed of the wagon.",
+          "why": "That is the speed of the wagon through the air. The speed of the click relative to the wagon is the difference between its own speed and this one."
+        }
+      ]
+    },
+    "s_along": {
+      "prompt": "Find the speed of the click relative to the wagon on the way to the front, in m/s.",
+      "hint": "Subtract the velocity of the wagon from that of the sound.",
+      "commonMistakes": [
+        "added the two speeds"
+      ]
+    },
+    "t_out": {
+      "prompt": "Find the time from the loudspeaker to the panel, in s.",
+      "hint": "The path is 100 m long in the wagon's frame, so divide by the speed in that frame.",
+      "commonMistakes": [
+        "divided by 343 m/s"
+      ]
+    },
+    "t_total": {
+      "prompt": "Find the time there and back, in s.",
+      "hint": "On the way back the loudspeaker comes to meet the sound: the speed is 343 + 80 m/s.",
+      "commonMistakes": [
+        "doubled the time of the first leg",
+        "used 343 m/s on the way back"
+      ]
+    },
+    "excess_sound": {
+      "prompt": "By how many per cent is this longer than the 200 m at 343 m/s?",
+      "hint": "The ratio of the times is 1/(1 − v²/c_s²). Subtract 1.",
+      "commonMistakes": [
+        "expected the gain on one leg to cancel the loss on the other",
+        "gave v/c_s, 23%, which is not squared"
+      ]
+    },
+    "excess_light": {
+      "prompt": "Find the same excess for light, as a fraction, in units of 10⁻¹⁴.",
+      "hint": "For v far below c the excess is (v/c)².",
+      "commonMistakes": [
+        "gave v/c, about 2.7 × 10⁻⁷, instead of its square"
+      ]
+    }
+  },
+  "finalAnswerProse": "The click needs 0.380 s to the panel and 0.617 s there and back, 5.75% longer than on a wagon at rest. For light the excess would be only 7.1 × 10⁻¹⁴.",
+  "walkthrough": "In the frame of the wagon the click moves at 343 − 80 = 263 m/s towards the front and at 343 + 80 = 423 m/s back.\n\nIt needs 100/263 = 0.380 s for the first leg and 100/423 = 0.236 s for the second, 0.617 s together. On a wagon at rest it would need 200/343 = 0.583 s. The ratio is 1/(1 − (80/343)²) = 1.0575, so the trip is 5.75% longer.\n\nFor light on the same wagon v/c is 2.7 × 10⁻⁷ and its square 7.1 × 10⁻¹⁴. No clock of the nineteenth century could show that. The Earth moves round the Sun at 29.8 km/s, which brings the square up to 10⁻⁸. That is small as well, but an interferometer can see it. Michelson and Morley tried in 1887 and did not find it."
+}

@@ -21,14 +21,14 @@ export const faradayCage: TermArticle = {
       he: "הוא עובד כי חלק מהאלקטרונים במתכת חופשיים לנוע. [[term:electric-field|שדה חשמלי]] מבחוץ דוחף אותם לאורך הדפנות עד שהשדה שלהם מבטל אותו בחלל הפנימי. לא צריך להפעיל שום דבר.",
     },
     {
-      en: "The figure shows this for a metal tube seen end-on, slowed down so that it can be followed. Electrons gather on the left side and leave the right side short of them. As the [[term:induced-charge|charge on the walls]] grows, the lines inside thin out and disappear.",
-      he: "האיור מראה זאת בצינור מתכת שרואים מהקצה, בהאטה שמאפשרת לעקוב. אלקטרונים מצטברים בצד שמאל וחסרים בצד ימין. ככל [[term:induced-charge|שהמטען על הדפנות]] גדל, הקווים בפנים מידלדלים ונעלמים.",
+      en: "The figure shows this for a metal tube seen end-on, slowed down so that it can be followed. Electrons gather on one side and leave the other side short of them. As the [[term:induced-charge|charge on the walls]] grows, the lines inside thin out and disappear.",
+      he: "האיור מראה זאת בצינור מתכת שרואים מהקצה, בהאטה שמאפשרת לעקוב. אלקטרונים מצטברים בצד אחד וחסרים בצד השני. ככל [[term:induced-charge|שהמטען על הדפנות]] גדל, הקווים בפנים מידלדלים ונעלמים.",
     },
     {
       scene: "FaradayCageScene",
       caption: {
-        en: "A metal tube cancels the field inside it. Play it and watch the blue lines vanish while charge gathers on the walls. The graph follows the field along the middle line. It falls to zero between the walls and rises to twice its first value just outside them.",
-        he: "צינור מתכת מבטל את השדה שבתוכו. הריצו וראו איך הקווים הכחולים נעלמים בזמן שמטען מצטבר על הדפנות. הגרף עוקב אחר השדה לאורך הקו האמצעי. הוא יורד לאפס בין הדפנות ועולה לפי שניים מערכו הראשון ממש מחוץ להן.",
+        en: "A metal tube cancels the field inside it. Play it and watch the field lines vanish while charge gathers on the walls. The graph follows the field along the middle line. It falls to zero between the walls and rises to twice its first value just outside them.",
+        he: "צינור מתכת מבטל את השדה שבתוכו. הריצו וראו איך קווי השדה נעלמים בזמן שמטען מצטבר על הדפנות. הגרף עוקב אחר השדה לאורך הקו האמצעי. הוא יורד לאפס בין הדפנות ועולה לפי שניים מערכו הראשון ממש מחוץ להן.",
       },
     },
     {
@@ -51,8 +51,8 @@ export const faradayCage: TermArticle = {
         {
           scene: "ConductorChargeDistributionScene",
           caption: {
-            en: "Charge rearranges itself on a piece of metal. A positive charge stands on the right. Bars on the rim show the negative charge it draws to the near side and the positive charge left on the far side. Bring it closer and the near side becomes much denser, while the total stays zero.",
-            he: "המטען מסתדר מחדש על חתיכת מתכת. מטען חיובי עומד מימין. עמודות על השפה מראות את המטען השלילי שהוא מושך לצד הקרוב ואת המטען החיובי שנשאר בצד הרחוק. קרבו אותו, והצד הקרוב ייעשה צפוף בהרבה, והסכום יישאר אפס.",
+            en: "Charge rearranges itself on a piece of metal. A positive charge stands beside it. Bars on the rim show the negative charge it draws to the near side and the positive charge left on the far side. Bring it closer and the near side becomes much denser, while the total stays zero.",
+            he: "המטען מסתדר מחדש על חתיכת מתכת. מטען חיובי עומד לידה. עמודות על השפה מראות את המטען השלילי שהוא מושך לצד הקרוב ואת המטען החיובי שנשאר בצד הרחוק. קרבו אותו, והצד הקרוב ייעשה צפוף בהרבה, והסכום יישאר אפס.",
           },
         },
         {
@@ -103,8 +103,8 @@ export const faradayCage: TermArticle = {
         {
           scene: "MeshLeakageScene",
           caption: {
-            en: "How much of a wave gets through a sheet with holes. Choose a wave and the width of the holes. The sheet and the wave are drawn to the same scale. On the graph every step of 20 dB means a hundred times less power, and no simple rule covers the grey band, where wave and hole are alike in size.",
-            he: "כמה מהגל עובר דרך לוח עם חורים. בחרו גל ואת רוחב החורים. הלוח והגל מצוירים באותו קנה מידה. בגרף כל צעד של ⁦20 dB⁩ פירושו הספק קטן פי מאה, ואין כלל פשוט לפס האפור, שבו הגל והחור דומים בגודלם.",
+            en: "How much of a wave gets through a sheet with holes. Choose a wave and the width of the holes. The sheet and the wave are drawn to the same scale. On the graph every step of 20 dB means a hundred times less power, and no simple rule covers the shaded band, where wave and hole are alike in size.",
+            he: "כמה מהגל עובר דרך לוח עם חורים. בחרו גל ואת רוחב החורים. הלוח והגל מצוירים באותו קנה מידה. בגרף כל צעד של ⁦20 dB⁩ פירושו הספק קטן פי מאה, ואין כלל פשוט לפס המוצלל, שבו הגל והחור דומים בגודלם.",
           },
         },
         {
@@ -222,7 +222,7 @@ export const faradayCage: TermArticle = {
   ],
   formulas: [
     {
-      tex: "\\vec E_{\\text{inside}} = \\vec E_{\\text{outside}} + \\vec E_{\\text{walls}} = 0",
+      tex: "\\mathbf E_{\\text{inside}} = \\mathbf E_{\\text{outside}} + \\mathbf E_{\\text{walls}} = 0",
       text: {
         en: "What the cage does. The charges that gather on the walls make a field equal and opposite to the one from outside, everywhere in the space within. It is exact for a closed metal shell and charges at rest.",
         he: "מה שהכלוב עושה. המטענים שמצטברים על הדפנות יוצרים שדה שווה והפוך לשדה שמבחוץ, בכל מקום בחלל הפנימי. זה מדויק למעטפת מתכת סגורה ולמטענים במנוחה.",

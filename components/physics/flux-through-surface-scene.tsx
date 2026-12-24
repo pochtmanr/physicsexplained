@@ -17,6 +17,7 @@ import {
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
+import { fluxThroughFlatSurface } from "@/lib/physics/gauss";
 
 /** Inline height cap; the drawing grows past it in full view. */
 const MAX_HEIGHT = 340;
@@ -66,7 +67,14 @@ export function FluxThroughSurfaceScene() {
   const threads = (y: number) => reachY > 1 && Math.abs(y - cy) <= reachY;
   const threading = Array.from({ length: ROWS }, (_, i) => rowY(i)).filter(threads).length;
   const cos = Math.cos(rad);
-  const flux = E * AREA * cos;
+  const flux = fluxThroughFlatSurface(E, AREA, rad);
+  // θ stands clear of the normal and of the patch: below the field direction
+  // for small angles, half-way between, then half-way from normal to patch.
+  const thetaDir = ((angle > 110 ? angle - 45 : angle / 2) * Math.PI) / 180;
+  const thetaAt =
+    angle < 40
+      ? { x: cx + u(42), y: cy + u(16) }
+      : { x: cx + u(36) * Math.cos(thetaDir), y: cy - u(36) * Math.sin(thetaDir) };
 
   const { activeKey } = useSceneHover(canvasRef, (px, py) => {
     const near = u(10);
@@ -89,7 +97,7 @@ export function FluxThroughSurfaceScene() {
     const on = (k: string) => activeKey === k;
     const bounds = { width, height };
 
-    // Uniform field, left to right; the lines that thread the patch are brighter.
+    // Uniform field along +x; the lines that thread the patch are brighter.
     for (let i = 0; i < ROWS; i++) {
       const y = rowY(i);
       const through = threads(y);
@@ -125,7 +133,7 @@ export function FluxThroughSurfaceScene() {
     ctx.beginPath();
     ctx.arc(cx, cy, u(26), Math.min(0, -rad), Math.max(0, -rad));
     ctx.stroke();
-    drawLabel(ctx, "θ", cx + u(34) * Math.cos(-rad / 2), cy + u(34) * Math.sin(-rad / 2), {
+    drawLabel(ctx, "θ", thetaAt.x, thetaAt.y, {
       bounds, color: tokens.amber, font: tokens.fontLabel, align: "center", plate: tokens.bg1, scale,
     });
 
@@ -141,8 +149,8 @@ export function FluxThroughSurfaceScene() {
 
     // Its normal
     drawArrow(ctx, cx, cy, cx + nx * normalLen, cy + ny * normalLen, tokens.magenta, on("normal") ? u(3) : u(2), u(10));
-    drawLabel(ctx, "n̂", cx + nx * (normalLen + u(14)), cy + ny * (normalLen + u(14)), {
-      bounds, color: tokens.magenta, font: tokens.fontHudLarge, align: "center", scale,
+    drawLabel(ctx, "n̂", cx + nx * (normalLen + u(16)), cy + ny * (normalLen + u(16)), {
+      bounds, color: tokens.magenta, font: tokens.fontHudLarge, align: "center", plate: tokens.bg1, scale,
     });
   });
 

@@ -1,0 +1,13 @@
+{
+  "name": "Lorentz Factor",
+  "whatItSolves": "Gives, from a speed, the number that measures how far the results of relativity depart from the older ones. It stretches the time of moving clocks and divides the length of moving bodies.",
+  "whenToUse": "In every formula that compares two inertial frames: time dilation, length contraction, the Lorentz transformation, momentum and energy of fast particles.",
+  "whenNotTo": "For light itself, which has no rest frame. At very low speed a calculator loses the digits; use γ − 1 ≈ v²/2c² there.",
+  "commonMistakes": "Leaving out the square or the square root. Expecting a value below 1. Rounding v/c to 1 for a fast particle, which makes γ infinite.",
+  "validity": "Defined for speeds below the speed of light. It is 1 at rest and grows without limit as the speed approaches c.",
+  "symbols": {
+    "gamma": "The Lorentz factor, a pure number, never below 1.",
+    "v": "The speed of the clock in the frame where it moves, or of one inertial frame relative to the other.",
+    "c": "The speed of light in empty space, the same in every inertial frame."
+  }
+}

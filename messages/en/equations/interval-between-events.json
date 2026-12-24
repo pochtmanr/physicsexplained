@@ -1,0 +1,14 @@
+{
+  "name": "Interval Between Two Events",
+  "whatItSolves": "Combines the time and the distance between two events into a number that is the same in every inertial frame. Its sign tells whether one event could have caused the other.",
+  "whenToUse": "To check a calculation in two frames, to find the time between two events on a clock present at both (s/c when s² is positive), or their distance in the frame where they are simultaneous (√(−s²) when s² is negative).",
+  "whenNotTo": "Strong gravity and accelerating frames need the interval of general relativity. With separation in more than one direction, subtract Δy² and Δz² as well.",
+  "commonMistakes": "Adding the two squares as in Pythagoras' theorem. Forgetting the factor c with the time. Mixing sign conventions: many books define s² with the opposite sign.",
+  "validity": "Exact in special relativity. Here the time part counts as positive: positive s² means that something slower than light can go from one event to the other, zero that only light can, negative that nothing can. Written for events along one line.",
+  "symbols": {
+    "s2": "The interval squared, the same number in every inertial frame. It can be negative.",
+    "c": "Speed of light in vacuum, the same in every inertial frame.",
+    "dt": "Time between the events in the chosen frame.",
+    "dx": "Distance between the events in the same frame."
+  }
+}

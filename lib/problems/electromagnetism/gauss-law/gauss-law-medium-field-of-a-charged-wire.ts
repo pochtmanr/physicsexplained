@@ -8,14 +8,14 @@
  * Steps:
  *   1. Q_enc = λ·L
  *   2. Φ = Q_enc / ε₀           (all of it through the curved side)
- *   3. E = Φ / (2π·s·L) = λ / (2π·ε₀·s)
+ *   3. E = Φ / (2π·r·L) = λ / (2π·ε₀·r)
  */
 
 import { enclosedFlux, fieldFromLineSymmetry } from "@/lib/physics/gauss";
 
 export const inputs: Record<string, { value: number; units: string }> = {
   lambda: { value: 3, units: "nC/m" },
-  s: { value: 0.05, units: "m" },
+  r: { value: 0.05, units: "m" },
   L: { value: 0.2, units: "m" },
   eps_0: { value: 8.85e-12, units: "F/m" },
 };
@@ -25,6 +25,6 @@ export function solve(): Record<string, number> {
   const lambda = inputs.lambda.value * 1e-9;
   const Q_enc = inputs.lambda.value * inputs.L.value; // nC
   const Phi = enclosedFlux(Q_enc * 1e-9, eps0);
-  const E = fieldFromLineSymmetry(lambda, inputs.s.value, eps0);
+  const E = fieldFromLineSymmetry(lambda, inputs.r.value, eps0);
   return { Q_enc, Phi, E };
 }

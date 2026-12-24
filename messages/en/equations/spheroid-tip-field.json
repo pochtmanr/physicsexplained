@@ -1,0 +1,14 @@
+{
+  "name": "Tip Field of a Stretched Sphere",
+  "whatItSolves": "Compares the field at the tip of a charged metal body with the field at its waist, for a sphere stretched along one axis. The tip field is stronger by the ratio of the half-length to the half-width.",
+  "whenToUse": "As an exact example of how the field gathers at a sharp end, and for a first idea of the field along a long rounded body such as a rod.",
+  "whenNotTo": "Other shapes: a cone, a rod with a flat end, or a needle fixed to a large body. A body in an outside field, where the charge is spread in another way.",
+  "commonMistakes": "Expecting the ratio to follow the radius of the tip alone. Swapping a and b. Concluding that the tip is at a higher potential than the waist.",
+  "validity": "Exact for a charged conductor in the shape of a sphere stretched along one axis, alone in space with its charges at rest. Real air breaks down once the tip field passes about 3 MV/m.",
+  "symbols": {
+    "Etip": "Field just outside the tip.",
+    "Ewaist": "Field just outside the widest part.",
+    "a": "Half the length of the body, from its middle to the tip.",
+    "b": "Half the width of the body at its waist."
+  }
+}

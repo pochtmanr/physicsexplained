@@ -8,6 +8,7 @@ import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import type { AsideLink } from "@/components/layout/aside-links";
 import { makeTopicMetadata } from "@/lib/seo/topic-metadata";
 import { TopicPageSeo } from "@/components/seo/topic-page-seo";
+import { PlaygroundLink } from "@/components/content/playground-link";
 import { ProblemsSection } from "@/components/problems/problems-section";
 
 const SLUG = "electromagnetism/the-electric-field";
@@ -50,6 +51,7 @@ export default async function Page({
       ) : null}
       <ProblemsSection topicSlug="the-electric-field" branchSlug="electromagnetism" locale={locale} />
       <ContentBlocks blocks={entry.blocks} />
+      <PlaygroundLink slug="electric-field-lab" locale={locale} />
     </TopicPageLayout>
   );
 }

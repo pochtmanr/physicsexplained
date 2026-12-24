@@ -18,7 +18,7 @@ import {
   useSceneTokens,
   type SceneTokens,
 } from "@/components/physics/_shared";
-import { superpose, type Charge } from "@/lib/physics/coulomb";
+import { coulombMagnitude, superpose, type Charge } from "@/lib/physics/coulomb";
 import { formatSi } from "@/lib/physics/format-si";
 
 /** Inline height cap; the view grows past it in full view. */
@@ -61,9 +61,10 @@ function drawCharge(
 }
 
 /**
- * FIG.01c — the force a small positive test charge would feel at each point
+ * FIG.01d — the force a small positive test charge would feel at each point
  * near a dipole (+1 µC and −1 µC). Arrow length is compressed
- * logarithmically so the weak far field still shows. A probe, moved by tap
+ * logarithmically, on a scale that does not change with the separation, so
+ * the weak far field still shows and can be compared between settings. A probe, moved by tap
  * or drag, reports the exact force at one point, and how it falls off.
  */
 export function DipoleFieldScene() {
@@ -127,7 +128,8 @@ export function DipoleFieldScene() {
     const y0 = (height - rows * cell) / 2 + cell / 2;
     const keepOut = Math.max(chargeR * 1.4, cell * 0.6);
     const samples: { x: number; y: number; fx: number; fy: number; mag: number }[] = [];
-    let maxMag = 0;
+    // Full length: the push of one charge alone at the edge of the kept-out disc.
+    const maxMag = coulombMagnitude(Q, TEST_Q, keepOut / pxPerM);
     for (let i = 0; i < cols; i++) {
       for (let j = 0; j < rows; j++) {
         const sx = x0 + i * cell;
@@ -137,15 +139,14 @@ export function DipoleFieldScene() {
         }
         const f = superpose(sources, { q: TEST_Q, x: (sx - cx) / pxPerM, y: (cy - sy) / pxPerM });
         const mag = Math.hypot(f.x, f.y);
-        maxMag = Math.max(maxMag, mag);
         samples.push({ x: sx, y: sy, fx: f.x, fy: f.y, mag });
       }
     }
-    const minMag = Math.max(maxMag * 1e-3, 1e-30);
+    const minMag = maxMag * 1e-3;
     const fieldAlpha = on("field") ? 1 : on("probe") ? 0.45 : 0.85;
     for (const s of samples) {
       if (s.mag === 0) continue;
-      const share = Math.max(0, Math.log10(s.mag / minMag) / Math.log10(maxMag / minMag));
+      const share = Math.min(1, Math.max(0, Math.log10(s.mag / minMag) / Math.log10(maxMag / minMag)));
       const len = Math.max(u(4), share * cell * 0.7);
       const alpha = (0.3 + 0.6 * share) * fieldAlpha;
       // Canvas y runs down; the force's y runs up.

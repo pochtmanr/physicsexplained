@@ -1,7 +1,13 @@
 {
   "name": "Energy Density of an Electric Field",
-  "whatItSolves": "Gives the energy stored per cubic metre of space where the electric field is E. The energy is in the field itself.",
-  "whenToUse": "Finding the energy in a region of field, such as the gap of a capacitor (u times the gap's volume gives ½·C·V²), and comparing how much energy different fields hold.",
-  "whenNotTo": "Inside a dielectric, where it becomes ½·κ·ε₀·E². Fields that vary across the region, unless you integrate u over the volume.",
-  "commonMistakes": "Forgetting to square E. Multiplying by the plate area alone instead of the volume A·d. Leaving out the ½."
+  "whatItSolves": "Gives the energy stored in each cubic metre of empty space where the electric field is E.",
+  "whenToUse": "The energy in a region of field, such as the gap of a capacitor, where u times the volume gives ½·C·V². The electric part of the energy of a light or radio wave.",
+  "whenNotTo": "Inside a dielectric, where it becomes ½·κ·ε₀·E². In a wave this is only the electric half: the magnetic field carries as much again.",
+  "commonMistakes": "Forgetting to square E. Multiplying by the area of the plates instead of the volume of the gap. Adding the energies of two overlapping fields: add the fields first, then square.",
+  "validity": "Holds at every point of any electric field in empty space, steady or changing. Where E varies from place to place, the total energy is the integral of u over the volume.",
+  "symbols": {
+    "u": "Energy per unit volume.",
+    "eps_0": "Vacuum permittivity, the constant that sets the strength of electric fields. Measured, not exact, since 2019.",
+    "E": "Strength of the electric field at that point."
+  }
 }

@@ -1,0 +1,54 @@
+{
+  "statement": "A boat moves through still water at 5.0 m/s. On a river that flows at 3.0 m/s it goes 1600 m downstream along the bank, turns at once and comes back to where it started. How long does the whole trip take?",
+  "steps": {
+    "approach": {
+      "prompt": "Does the current make any difference to the time of the whole trip?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, the trip takes longer than on a lake: the boat spends more time against the current than with it."
+        },
+        {
+          "id": "b",
+          "text": "No. What the current gives on the way down it takes back on the way up.",
+          "why": "The speeds change by equal amounts, but the times do not. The slow leg lasts longer, so the current holds the boat back for more time than it helps."
+        },
+        {
+          "id": "c",
+          "text": "Yes, the trip is shorter, because the way down is so fast.",
+          "why": "The fast leg saves less time than the slow leg costs."
+        },
+        {
+          "id": "d",
+          "text": "No, because the boat's speed through the water is the same both ways.",
+          "why": "It is, but the 1600 m are measured along the bank, so the speed over the bank is the one that counts."
+        }
+      ]
+    },
+    "u_down": {
+      "prompt": "Find the speed over the bank on the way downstream, in m/s.",
+      "hint": "The Galilean rule: u = u′ + v, with both velocities in the same direction.",
+      "commonMistakes": [
+        "used the speed through the water without the current"
+      ]
+    },
+    "u_up": {
+      "prompt": "Find the speed over the bank on the way upstream, in m/s.",
+      "hint": "Now u′ points against the current, so the current is subtracted.",
+      "commonMistakes": [
+        "added the current again",
+        "subtracted the wrong way round and got a negative speed"
+      ]
+    },
+    "t_total": {
+      "prompt": "Find the time of the whole trip, in s.",
+      "hint": "Work out the time of each leg, 1600 m divided by its speed, and add.",
+      "commonMistakes": [
+        "divided 3200 m by the average of the two speeds, 5 m/s",
+        "took the time of one leg only"
+      ]
+    }
+  },
+  "finalAnswerProse": "The trip takes 200 s down and 800 s back, 1000 s in all. On a lake it would take 640 s.",
+  "walkthrough": "Over the bank the boat makes 5.0 + 3.0 = 8.0 m/s downstream and 5.0 − 3.0 = 2.0 m/s upstream.\n\nThe legs take 1600/8.0 = 200 s and 1600/2.0 = 800 s, together 1000 s. The mean speed is 3200/1000 = 3.2 m/s, below the 5.0 m/s of still water, because the boat spends four fifths of the time on the slow leg.\n\nThe trip is longer than on a lake by the factor 1/(1 − v²/w²) = 1/(1 − 0.36) = 1.56, where w is the speed through the water. The factor holds the square of v/w. If light were carried by a medium as the boat is by the river, a beam sent there and back would be late by the same factor. Michelson and Morley looked for that delay."
+}

@@ -1,7 +1,13 @@
 {
   "name": "Energy Stored in a Capacitor",
-  "whatItSolves": "Gives the energy stored in a capacitor C charged to voltage V. Equivalent forms are Q²/(2C) and ½·Q·V.",
-  "whenToUse": "Camera flashes, defibrillators, power-supply smoothing, and any question about the work needed to charge a capacitor or the energy it can release.",
-  "whenNotTo": "The battery's own energy output, which is Q·V: twice what ends up stored, the rest lost as heat while charging.",
-  "commonMistakes": "Forgetting the ½. Forgetting to square V. Using ½·C·V² with the old V after the capacitor has been disconnected and changed; with Q fixed, Q²/(2C) is safer."
+  "whatItSolves": "Gives the energy stored in a capacitor C charged to a voltage V. With Q = C·V it can also be written Q²/(2C) or ½·Q·V.",
+  "whenToUse": "Camera flashes, defibrillators, power supplies, and any question about the work needed to charge a capacitor or the energy it can release.",
+  "whenNotTo": "The work done by the source. A battery at a fixed voltage does Q·V, twice the stored energy, when it charges an empty capacitor in one step.",
+  "commonMistakes": "Forgetting the ½ or the square. Keeping the old V after a disconnected capacitor has been changed: then Q is what stays the same, and Q²/(2C) is the safe form.",
+  "validity": "Holds for a capacitor of any shape whose capacitance does not change with the voltage. V is the voltage across the capacitor itself, which is that of the source only once charging has finished.",
+  "symbols": {
+    "U": "Energy stored, counted from the uncharged state.",
+    "C": "Capacitance.",
+    "V": "Voltage across the capacitor."
+  }
 }

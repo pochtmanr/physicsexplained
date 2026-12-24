@@ -1,0 +1,13 @@
+{
+  "name": "Capacitance of a Lone Sphere",
+  "whatItSolves": "Gives the capacitance of a single conducting sphere, far from everything else: the charge it takes for each volt of its potential. It depends on the radius alone.",
+  "whenToUse": "The dome of a Van de Graaff generator, a charged ball on a thread, or a rough estimate for any compact body, with half its width in place of R.",
+  "whenNotTo": "A sphere close to other conductors, which raise its capacitance, or a sphere inside a shell, which has its own formula.",
+  "commonMistakes": "Using the diameter for the radius. Expecting a large value: a sphere of one metre radius has only 111 pF. Thinking a solid ball holds more than a hollow one; the charge sits on the surface, so they are equal.",
+  "validity": "Exact for an isolated conducting sphere in empty space, with zero potential taken very far away. In air the difference is less than a tenth of a percent.",
+  "symbols": {
+    "C": "Capacitance of the sphere: its charge divided by its potential.",
+    "eps_0": "Vacuum permittivity, the constant that sets the strength of electric fields. Measured, not exact, since 2019.",
+    "R": "Radius of the sphere."
+  }
+}

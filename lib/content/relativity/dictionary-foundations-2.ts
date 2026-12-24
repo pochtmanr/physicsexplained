@@ -1,0 +1,140 @@
+// Relativity § 04 · guides for the dictionary-only figures of Module 1, part 2:
+// luminiferous aether, Michelson–Morley experiment, interferometer, stellar aberration, length contraction.
+import type { FigureGuide } from "../figure-guides";
+
+const CYAN = "var(--color-cyan)";
+const AMBER = "var(--color-amber)";
+const MINT = "var(--color-mint)";
+const around = { before: 1, after: 1 } as const;
+
+export const guides: Readonly<Record<string, FigureGuide>> = {
+  AetherModelsScene: {
+    namespace: "aetherModels",
+    prose: around,
+    readouts: [{ key: "aberration", color: AMBER }, { key: "water", color: AMBER }, { key: "fringe", color: AMBER }],
+    controls: [{ key: "model" }],
+    formulas: [
+      { key: "drag", tex: "f = 1 - \\frac{1}{n^2}" },
+      { key: "shift", tex: "\\Delta N = \\frac{2L v^2}{\\lambda c^2}" },
+    ],
+    trySteps: 4,
+    terms: ["aether-luminiferous", "stellar-aberration", "michelson-morley-experiment"],
+    physicists: ["augustin-fresnel", "george-gabriel-stokes", "hippolyte-fizeau"],
+    equations: ["fresnel-drag", "fringe-shift-on-turning"],
+    problems: [],
+  },
+  LightInWindScene: {
+    namespace: "lightInWind",
+    prose: around,
+    readouts: [{ key: "oneWay", color: AMBER }, { key: "roundTrip", color: MINT }, { key: "flash", color: AMBER }],
+    controls: [{ key: "wind" }, { key: "direction" }],
+    formulas: [
+      { key: "ahead", tex: "c_{\\text{ahead}} = c - v, \\qquad c_{\\text{back}} = c + v" },
+      { key: "mean", tex: "\\bar c_{\\parallel} = c\\,(1 - \\beta^2), \\qquad \\bar c_{\\perp} = c\\,\\sqrt{1 - \\beta^2}" },
+    ],
+    trySteps: 3,
+    terms: ["aether-luminiferous", "galilean-transformation", "speed-of-light"],
+    physicists: ["albert-michelson", "james-clerk-maxwell"],
+    equations: ["galilean-velocity-addition", "round-trip-along-motion", "round-trip-across-motion"],
+    problems: [],
+  },
+  AetherSearchesScene: {
+    namespace: "aetherSearches",
+    prose: around,
+    readouts: [{ key: "arm" }, { key: "expected", color: AMBER }, { key: "limit", color: MINT }, { key: "wind" }],
+    controls: [{ key: "run" }],
+    formulas: [{ key: "wind", tex: "v_{\\max} = 30\\ \\text{km/s} \\cdot \\sqrt{\\frac{\\Delta N_{\\text{found}}}{\\Delta N_{\\text{expected}}}}" }],
+    trySteps: 4,
+    terms: ["michelson-morley-experiment", "interferometer", "aether-luminiferous"],
+    physicists: ["albert-michelson", "edward-morley"],
+    equations: ["fringe-shift-on-turning"],
+    problems: [],
+  },
+  MovingMirrorScene: {
+    namespace: "movingMirror",
+    prose: around,
+    readouts: [{ key: "path" }, { key: "fringes" }, { key: "brightness", color: AMBER }, { key: "rings" }, { key: "splitter" }],
+    controls: [{ key: "move", color: CYAN }, { key: "laser" }],
+    formulas: [
+      { key: "fringes", tex: "N = \\frac{2d}{\\lambda}" },
+      { key: "brightness", tex: "\\frac{I}{I_{\\max}} = \\cos^2\\!\\left(\\frac{2\\pi d}{\\lambda}\\right)" },
+    ],
+    trySteps: 3,
+    terms: ["interferometer", "constructive-interference", "destructive-interference", "coherence-length"],
+    physicists: ["albert-michelson"],
+    equations: [],
+    problems: [],
+  },
+  EtalonPeaksScene: {
+    namespace: "etalonPeaks",
+    prose: around,
+    readouts: [{ key: "through", color: MINT }, { key: "width" }, { key: "finesse" }, { key: "bounces", color: AMBER }, { key: "twoBeam" }],
+    controls: [{ key: "mirrors", color: CYAN }, { key: "move" }],
+    formulas: [
+      { key: "airy", tex: "T = \\frac{1}{1 + \\dfrac{4R}{(1-R)^2}\\,\\sin^2\\!\\left(\\dfrac{2\\pi d}{\\lambda}\\right)}" },
+      { key: "finesse", tex: "\\mathcal F = \\frac{\\pi\\sqrt R}{1 - R}" },
+    ],
+    trySteps: 3,
+    terms: ["interferometer", "resonance", "standing-wave"],
+    physicists: ["albert-michelson"],
+    equations: [],
+    problems: [],
+  },
+  TiltedTelescopeScene: {
+    namespace: "tiltedTelescope",
+    prose: around,
+    readouts: [{ key: "needed", color: CYAN }, { key: "earth" }, { key: "light", color: AMBER }],
+    controls: [{ key: "speed" }, { key: "tilt", color: CYAN }, { key: "frame" }, { key: "scrub" }],
+    formulas: [
+      { key: "tilt", tex: "\\sin\\alpha = \\frac{v}{c}" },
+      { key: "small", tex: "\\alpha \\approx \\frac{v}{c} \\qquad (v \\ll c)" },
+    ],
+    trySteps: 4,
+    terms: ["stellar-aberration", "telescope", "speed-of-light"],
+    physicists: ["albert-einstein"],
+    equations: [],
+    problems: [],
+  },
+  AberrationYearScene: {
+    namespace: "aberrationYear",
+    prose: around,
+    readouts: [{ key: "shift", color: AMBER }, { key: "ellipse", color: AMBER }, { key: "parallax", color: MINT }],
+    controls: [{ key: "star" }, { key: "scrub" }],
+    formulas: [
+      { key: "ellipse", tex: "\\kappa = \\frac{v}{c} = 20.5'', \\qquad \\kappa\\,\\sin b" },
+      { key: "parallax", tex: "p = \\frac{1''}{D/\\text{pc}}" },
+    ],
+    trySteps: 3,
+    terms: ["stellar-aberration", "speed-of-light"],
+    physicists: ["robert-hooke", "nicolaus-copernicus"],
+    equations: [],
+    problems: [],
+  },
+  TrainAndPlatformLengthScene: {
+    namespace: "trainAndPlatformLength",
+    prose: around,
+    readouts: [{ key: "rest" }, { key: "moving", color: AMBER }, { key: "gamma" }, { key: "graph", color: AMBER }],
+    controls: [{ key: "speed" }, { key: "frame" }],
+    formulas: [{ key: "length", tex: "L = \\frac{L_0}{\\gamma} = L_0\\,\\sqrt{1 - \\frac{v^2}{c^2}}" }],
+    trySteps: 4,
+    terms: ["length-contraction", "simultaneity-relative", "lorentz-transformation"],
+    physicists: ["hendrik-antoon-lorentz", "george-francis-fitzgerald", "albert-einstein"],
+    equations: ["fitzgerald-lorentz-contraction", "lorentz-factor"],
+    problems: [],
+  },
+  PassingCubePhotoScene: {
+    namespace: "passingCubePhoto",
+    prose: around,
+    readouts: [{ key: "measured", color: CYAN }, { key: "photo" }, { key: "side", color: AMBER }, { key: "delay" }],
+    controls: [{ key: "speed" }, { key: "body" }],
+    formulas: [
+      { key: "photo", tex: "x_{\\text{photo}} = \\frac{x}{\\gamma} - \\beta\\,z" },
+      { key: "angle", tex: "\\sin\\theta = \\frac{v}{c}" },
+    ],
+    trySteps: 3,
+    terms: ["length-contraction", "speed-of-light"],
+    physicists: ["roger-penrose"],
+    equations: ["lorentz-factor"],
+    problems: [],
+  },
+};

@@ -1,24 +1,15 @@
 /**
- * Galilean relativity — the kinematic framework Newton inherited from Galileo.
+ * Galilean relativity: how one motion is described from two inertial frames.
  *
- *   t' = t,   x' = x − v t,   y' = y,   z' = z.
+ *   x' = x − v t,   y' = y,   z' = z,   t' = t     (S' moves at +v along x of S)
  *
- * Velocities add by simple subtraction, accelerations are invariant, forces
- * are invariant — and Newton's second law has the same form in every inertial
- * frame. This is the "principle of Galilean relativity": laws of mechanics
- * look identical in any frame that moves at constant velocity relative to
- * another.
- *
- * The same algebra applied to a wave equation gives a frame-dependent wave
- * speed `c − v`, which is precisely where Galilean relativity falls off the
- * cliff Maxwell put under it. {@link galileanWaveSpeed} encodes that
- * (incorrect-by-postulate-2) prediction so the §01.4 scenes can show it
- * fail visually next to the Einstein answer.
- *
- * No React. Pure numerics. Imports from `@/lib/physics/relativity/types`
- * for the 4-vector type only.
+ * Velocities differ by the constant v, accelerations are equal, so F = m a
+ * keeps its form. The rule is the limit of the Lorentz transformation for
+ * speeds far below c. Applied to a wave of speed c it gives c − v along the
+ * motion of the frame and c + v against it: right for sound in air, wrong for
+ * light in empty space.
  */
-
+import { SPEED_OF_LIGHT, g_SI } from "@/lib/physics/constants";
 import type { Vec4 } from "@/lib/physics/relativity/types";
 
 /**
@@ -51,41 +42,28 @@ export function galileanBoost4(event: Vec4, v: number, c: number): Vec4 {
 }
 
 /**
- * Galilean velocity addition: u_lab = u_frame + v_frame.
+ * Galilean velocity addition: u = u′ + v.
  *
- * If you stand on a flatbed truck moving at `vFrame` and roll a ball forward
- * at `uFrame` in the truck frame, the ball moves at `uFrame + vFrame` in the
- * road frame. This works for matter to all measured precision at everyday
- * speeds — Galilean addition is the v ≪ c limit of the relativistic rule
- * encoded in §02.4.
+ * `uFrame` is the velocity of a body inside a frame that itself moves at
+ * `vFrame`; the sum is its velocity in the other frame. Both carry a sign.
  */
 export function galileanVelocityAdd(uFrame: number, vFrame: number): number {
   return uFrame + vFrame;
 }
 
 /**
- * The wave-speed prediction of a Galilean transform applied to a wave
- * equation that propagates at speed `c` in the lab frame.
- *
- * If you boost into a frame moving at +v alongside the lab, naive Galilean
- * kinematics says the wave should appear to recede at `c − v`. Maxwell's
- * equations, applied in the same boosted frame, do NOT give a wave equation
- * with this speed — they keep `c`. That mismatch is the whole engine of
- * §01: either Galilean transforms are wrong, or Maxwell is wrong, or there
- * is a privileged aether frame. Einstein chose the first.
+ * Speed of a wave in a frame that moves at +v along the direction in which
+ * the wave travels, by the Galilean rule, if the wave has speed `c` in the
+ * other frame. True for a wave in a medium at rest there (v ≪ speed of
+ * light). For light in empty space experiment gives `c` instead.
  */
 export function galileanWaveSpeed(c: number, v: number): number {
   return c - v;
 }
 
 /**
- * Predicted observed velocity in the boat-on-river thought experiment.
- *
- * Boat moves at `boatSpeed` (positive = downstream) relative to the water.
- * Water flows at `currentSpeed` (positive = downstream) relative to the
- * shore. The shore observer sees the boat at `boatSpeed + currentSpeed`.
- * Pass a negative `boatSpeed` to model upstream motion (`+5 + (−3) = +2`,
- * i.e. the boat still wins against a 3 m/s current at 5 m/s engine speed).
+ * Velocity of a boat over the bank. Both velocities are positive downstream:
+ * a boat that heads upstream has a negative `boatSpeed` (−5 + 3 = −2 m/s).
  */
 export function boatOnRiverShoreSpeed(
   boatSpeed: number,
@@ -95,9 +73,8 @@ export function boatOnRiverShoreSpeed(
 }
 
 /**
- * Inverse Galilean boost — from (t, x') in a moving frame back to the lab
- * frame moving at +v relative to the moving frame, equivalently a boost of
- * −v on the moving-frame coordinates.
+ * Back from the moving frame: x = x′ + v t, t = t′, where the primed frame
+ * moves at +v. The same as a boost by −v.
  */
 export function galileanBoostInverse(
   t: number,
@@ -107,24 +84,108 @@ export function galileanBoostInverse(
   return { t, x: xPrimed + v * t };
 }
 
-/**
- * Compose two successive Galilean boosts: a boost of v1 followed by a boost
- * of v2 is identical to a single boost of v1 + v2. (Galilean velocities form
- * an additive abelian group; that is precisely the property the relativistic
- * generalisation §02.4 has to break.)
- */
+/** Two boosts along one line, by v1 and then by v2, equal a single boost by v1 + v2. */
 export function galileanBoostCompose(v1: number, v2: number): number {
   return v1 + v2;
 }
 
-/**
- * Acceleration is invariant under Galilean boosts.
- *
- * If a body has acceleration `aLab` in the lab frame, every other inertial
- * observer also measures acceleration `aLab`. This is why F = m a holds
- * across frames, and why Newtonian dynamics is "Galilean-invariant" — it is
- * the fact this helper encodes by simply returning its input.
- */
+/** The acceleration measured in any inertial frame is the same, whatever its velocity. */
 export function galileanAccelerationTransform(aLab: number): number {
   return aLab;
+}
+
+/** Speeds of a wave sent along and against the motion of the frame, by the Galilean rule. */
+export function galileanWaveSpeeds(c: number, v: number): { along: number; against: number } {
+  return { along: galileanWaveSpeed(c, v), against: galileanWaveSpeed(c, -v) };
+}
+
+/**
+ * Share by which the Galilean sum u′ + v is too large: the exact sum is
+ * (u′ + v)/(1 + u′v/c²), so the excess is u′v/c² of it.
+ */
+export function galileanSumExcess(uFrame: number, vFrame: number): number {
+  return (uFrame * vFrame) / (SPEED_OF_LIGHT * SPEED_OF_LIGHT);
+}
+
+// ── A stone dropped in the cabin of a ship ─────────────────────────────────
+
+export interface CabinDrop {
+  /** Height of the stone above the floor when it is let go, m. */
+  height: number;
+  /** Speed of the ship at that moment, m/s. */
+  speed: number;
+  /** Steady acceleration of the ship, m/s²; negative when it slows down. */
+  acceleration: number;
+}
+
+/** Time the stone takes to reach the floor, s. The motion of the ship does not enter. */
+export function cabinFallTime(d: CabinDrop, g = g_SI): number {
+  return Math.sqrt((2 * d.height) / g);
+}
+
+/** Height of the stone above the floor after `t` seconds, m: the same in both frames. */
+export function cabinStoneHeight(d: CabinDrop, t: number, g = g_SI): number {
+  return Math.max(0, d.height - 0.5 * g * t * t);
+}
+
+/** Distance the ship has covered along the shore, m. */
+export function cabinShipTravel(d: CabinDrop, t: number): number {
+  return d.speed * t + 0.5 * d.acceleration * t * t;
+}
+
+/** Distance the stone has covered along the shore, m: nothing pushes it sideways, so it keeps the speed it had. */
+export function cabinStoneTravel(d: CabinDrop, t: number): number {
+  return d.speed * t;
+}
+
+/** Place of the stone in the cabin, m from the point under the hand; positive towards the bow. */
+export function cabinStoneOffset(d: CabinDrop, t: number): number {
+  return cabinStoneTravel(d, t) - cabinShipTravel(d, t);
+}
+
+/** Where the stone lands in the cabin, m from the point under the hand: −(a/g)h. */
+export function cabinMiss(d: CabinDrop, g = g_SI): number {
+  return -(d.acceleration / g) * d.height;
+}
+
+/** Angle between the vertical and a plumb line at rest in the cabin, degrees; positive when the bob hangs towards the stern. */
+export function cabinPlumbTilt(d: CabinDrop, g = g_SI): number {
+  return (Math.atan2(d.acceleration, g) * 180) / Math.PI;
+}
+
+// ── Momentum and collisions ────────────────────────────────────────────────
+
+/** Total momentum in a frame moving at `v`, along one line: P′ = P − M v. */
+export function momentumInMovingFrame(p: number, totalMass: number, v: number): number {
+  return p - totalMass * v;
+}
+
+/**
+ * Elastic collision along one line, by Huygens's method: step into the frame
+ * in which the total momentum is zero, turn both velocities round, step back.
+ */
+export function elasticCollisionByFrame(
+  m1: number,
+  m2: number,
+  u1: number,
+  u2: number,
+): { frame: number; v1: number; v2: number } {
+  const frame = (m1 * u1 + m2 * u2) / (m1 + m2);
+  return {
+    frame,
+    v1: galileanVelocityAdd(-(u1 - frame), frame),
+    v2: galileanVelocityAdd(-(u2 - frame), frame),
+  };
+}
+
+// ── A pendulum in a carriage ───────────────────────────────────────────────
+
+/** Angle of a pendulum of `length` metres let go at `amplitude`, `t` seconds later. Small swings; same unit as `amplitude`. */
+export function carriagePendulumAngle(amplitude: number, length: number, t: number, g = g_SI): number {
+  return amplitude * Math.cos(Math.sqrt(g / length) * t);
+}
+
+/** Period of a small swing, s. */
+export function carriagePendulumPeriod(length: number, g = g_SI): number {
+  return 2 * Math.PI * Math.sqrt(length / g);
 }

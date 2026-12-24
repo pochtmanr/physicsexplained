@@ -1,0 +1,14 @@
+{
+  "name": "Greatest Energy Density in an Insulator",
+  "whatItSolves": "Gives the most energy a cubic metre of insulator can hold before its field reaches breakdown. Multiply by the volume of the insulator for the most a capacitor can store.",
+  "whenToUse": "Comparing materials for capacitors, and estimating the smallest volume that can store a given energy.",
+  "whenNotTo": "Real components, which are run well below breakdown and also contain foils, leads and a case. Materials whose dielectric constant falls in a strong field.",
+  "commonMistakes": "Comparing materials by κ alone: the breakdown field counts squared. Expecting a thinner gap to store more energy at the limit: it raises C but lowers the greatest voltage, and only the volume counts.",
+  "validity": "An estimate. The breakdown field depends on thickness, purity, temperature and how long the voltage is applied, so expect the right order of magnitude rather than an exact value. The field must be uniform.",
+  "symbols": {
+    "u_max": "Energy per unit volume when the field is at the breakdown value.",
+    "kappa": "Dielectric constant of the insulator.",
+    "eps_0": "Vacuum permittivity, the constant that sets the strength of electric fields. Measured, not exact, since 2019.",
+    "E_max": "Breakdown field of the insulator, about 3 MV/m for dry air in a gap of about 1 cm, and more in a narrower gap."
+  }
+}

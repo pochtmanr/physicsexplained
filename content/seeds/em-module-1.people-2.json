@@ -1,0 +1,141 @@
+{
+  "glossary": [],
+  "physicists": [
+    {
+      "slug": "alessandro-volta",
+      "name": "Alessandro Volta",
+      "subtitle": "The Italian physicist who built the electrophorus, gave capacity and tension their meaning, and made the first battery.",
+      "born": "1745",
+      "died": "1827",
+      "nationality": "Italian",
+      "bio": [
+        "Alessandro Volta was born in Como on 18 February 1745, the youngest of seven surviving children in a family that had given most of its men to the church. His father died when he was about seven, and his uncles saw to his education. He went to the Jesuit college in Como from 1757, until one of the uncles, afraid that the Jesuits would keep him, took him out in 1761. A friend, Giulio Cesare Gattoni, had set up a laboratory in a tower, and Volta learned to experiment there. He wrote to the leading electricians of the day, Jean-Antoine Nollet and Giambatista Beccaria, from about the age of eighteen. His first book, De vi attractiva ignis electrici, of 1769, tried to derive all electrical effects from a single attractive force.",
+        "In 1774 he became head of the state school in Como, and the next year its professor of physics. In June 1775 he wrote to Joseph Priestley about an elettroforo perpetuo, a perpetual carrier of electricity. A cake of turpentine, resin and wax is charged once by rubbing. A plate covered with tin foil, held by an insulating handle, is set on it, touched with a finger, and lifted away charged. The cake loses nothing, so the plate can be charged again and again. The energy comes from the hand that lifts the plate against the attraction of the cake. Others claimed the idea. Volta granted that Gianfrancesco Cigna had described the principle before him, and Johan Carl Wilcke had understood it too; the practical instrument was Volta's.",
+        "In November 1776 he collected gas that bubbled up in Lago Maggiore. It burned, but not like the inflammable air made from metals. It was the gas now called methane. He had gone looking for it after reading a report by Franklin and hearing of a find by a friend near Pavia. Testing it with sparks led him to a pistol fired by exploding gas, and then to an instrument, the eudiometer, that burned hydrogen in a sample of air and measured how much of the air was used up. He found that about a fifth of ordinary air can support burning, close to the share of oxygen accepted today. In 1778 he was made professor of experimental physics at Pavia, and he kept the post for almost forty years.",
+        "A letter to Horace Bénédict de Saussure in 1778 set out two quantities: the capacity of a conductor, and the tension of its charge. By 1784 he had joined them in one rule, that charge equals capacity times tension, and today we write it as Q = CV. When a charged plate is lifted from its cake the charge stays the same and the capacity falls, so the tension rises. In 1780 he turned this into a detector, the condensatore. A metal plate resting on a slab of poor insulator such as marble collects charge from a very weak source; when it is lifted, the tension grows until an electrometer can show it. The Royal Society printed his account in 1782. He also made straw electrometers whose readings could be compared with one another, and in 1793 found that dry air expands by the same fraction, 1/216, for every degree of the Réaumur scale.",
+        "In 1791 Luigi Galvani of Bologna reported that a dead frog's leg jerks when a metal arc joins its nerve to its muscle, and he explained it by an animal electricity stored in the muscle. Volta did not believe it, tried it, and by 1 April 1792 had seen it for himself. In early May he praised a great and stupendous discovery. Within days he began to doubt the explanation. The effect was strongest when the arc was made of two different metals, and two metals placed on the tongue gave a taste with no frog at all. He concluded that the contact of unlike conductors sets electricity in motion, and that the leg is only a very sensitive detector. Galvani and his nephew Giovanni Aldini answered in 1794 with convulsions produced without any metal. Each side had part of the truth: nerves and muscles do produce electricity of their own, and two metals with a moist conductor between them do drive a current.",
+        "The force of one pair of metals is tiny. In 1796 Volta managed to show it without a frog, on electrometers, and he later built a condensing electroscope for it by joining his condensatore to a straw electrometer. Stacking metals alone adds nothing. Volta's solution, reached probably in December 1799, was to put something wet between the pairs. On 20 March 1800 he wrote from Como to Joseph Banks, president of the Royal Society. His letter describes a column of discs: silver, zinc, a piece of card or leather soaked in salt water, then silver, zinc and card again, in the same order all the way up. Twenty pairs gave shocks that hurt a finger, and forty or fifty reached both shoulders. Unlike a Leyden jar, the column recharged itself after every touch. A second version, the crown of cups, joined tumblers of salt water by arcs of two metals. The letter was read in London on 26 June 1800 and printed in French in the Philosophical Transactions.",
+        "Volta thought that contact between the metals did all the work and that the wet card only conducted. He called the pile an artificial electric organ, after the organ of the torpedo fish. The energy is now traced to the chemical reactions in the cell, which use up the zinc. What mattered at once was that the pile gave a steady current, and with it chemists soon isolated sodium and potassium. In November 1801 he showed it in Paris in three sessions attended by Napoleon, who gave him a gold medal, then a pension, and later made him a count and a senator of the Kingdom of Italy.",
+        "Volta had joined the Royal Society in 1791 and received its Copley Medal in 1794, the year he married Teresa Peregrini. They had three sons. He retired to Como in 1819 and died there on 5 March 1827. His name became a unit by way of the telegraph. In 1861 the cable engineer Latimer Clark proposed naming electrical units after scientists and shortened Volta to volt. An international congress in Paris adopted it in 1881."
+      ],
+      "contributions": [
+        "Invented the electrophorus as a working instrument (1775), a source of charge that is rubbed once and used many times",
+        "Collected and described methane, the inflammable air of marshes (1776)",
+        "Built a hydrogen eudiometer and found that about a fifth of air supports burning",
+        "Separated capacity from tension and joined them in the rule now written Q = CV (1778 to 1784)",
+        "Made the condensatore, which reveals very weak charges by lowering the capacity (1780)",
+        "Showed that two unlike metals with a moist conductor between them drive electricity, against Galvani's explanation (from 1792)",
+        "Built the pile and the crown of cups, the first sources of steady current (made public in 1800)"
+      ],
+      "majorWorks": [
+        {
+          "title": "De vi attractiva ignis electrici",
+          "year": "1769",
+          "description": "On the attractive force of electric fire. His first book, an attempt to explain electricity by one force."
+        },
+        {
+          "title": "Lettera al dott. Giuseppe Priestley sull'elettroforo perpetuo",
+          "year": "1775",
+          "description": "Letter to Dr Joseph Priestley on the perpetual electrophorus: how to build it and use it."
+        },
+        {
+          "title": "Lettere sull'aria infiammabile nativa delle paludi",
+          "year": "1777",
+          "description": "Letters on the inflammable air native to marshes, the gas now called methane."
+        },
+        {
+          "title": "Osservazioni sulla capacità de' conduttori elettrici",
+          "year": "1778",
+          "description": "Observations on the capacity of electrical conductors, in a letter to Saussure."
+        },
+        {
+          "title": "Del modo di render sensibilissima la più debole elettricità",
+          "year": "1782",
+          "description": "On the way to make the weakest electricity very easy to detect: the condensatore, in the Philosophical Transactions."
+        },
+        {
+          "title": "Della uniforme dilatazione dell'aria per ogni grado di calore",
+          "year": "1793",
+          "description": "On the uniform expansion of air for every degree of heat. It came nine years before Gay-Lussac's paper on the same question."
+        },
+        {
+          "title": "On the Electricity Excited by the Mere Contact of Conducting Substances of Different Kinds",
+          "year": "1800",
+          "description": "The letter to Banks that announced the pile, in French, in the Philosophical Transactions."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "electric-potential"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "capacitance-and-field-energy"
+        }
+      ]
+    },
+    {
+      "slug": "pieter-van-musschenbroek",
+      "name": "Pieter van Musschenbroek",
+      "subtitle": "The Leiden professor whose letter about a shock from a flask of water made the first capacitor known to Europe.",
+      "born": "1692",
+      "died": "1761",
+      "nationality": "Dutch",
+      "bio": [
+        "Pieter van Musschenbroek was born in Leiden on 14 March 1692 into a family of brass founders who had turned to making scientific instruments. Their workshop, under the sign of an oriental lamp, sold air pumps and microscopes. His father died when he was fourteen, and his elder brother Jan, who took over the shop, saw to his studies. Pieter took a medical degree at Leiden in 1715, visited London, where he met the lecturer John Theophilus Desaguliers, and came home to practise medicine. The brothers were close to Willem 's Gravesande, who taught Newton's physics at Leiden through demonstrations and had many of his instruments built by Jan.",
+        "In 1719 he became professor of mathematics and philosophy at Duisburg, and in 1723 he moved to Utrecht, where he taught natural philosophy for 17 years and later astronomy as well. He turned down Copenhagen in 1731 and Göttingen in 1737. In 1740 he took a chair in his home town, and after 's Gravesande died in 1742 the teaching of experimental physics there passed to him. Students came from all over Europe. One visitor, in 1736, was Jean-Antoine Nollet, who went on to teach experimental physics in Paris in the same way.",
+        "His rule was that we know bodies only by observation and experiment, repeated until the results agree. In 1729 he published measurements of the load it takes to pull apart, bend or crush beams and rods, made on machines built for the purpose, together with a study of magnets. For an upright strut loaded from above he found that the strength falls as the square of the length. Engineers now connect this law with the name of Leonhard Euler. In 1731 he put out the records of the Accademia del Cimento in Latin with experiments of his own, among them the pyrometer, a word he coined: a metal bar is heated, and gears turn its tiny expansion into the motion of a pointer.",
+        "In January 1746 the Leiden laboratory was trying to store electricity in water, because a charged body in open air loses its charge quickly. A gun barrel hung on silk lines and took its charge from a spinning glass globe rubbed by hand. A brass wire led from the barrel into a flask of water. Andreas Cunaeus, a lawyer who came to the laboratory to experiment, held the flask in one hand and touched the wire with the other, and was hit by a shock no one expected. Accounts differ on whether he or Musschenbroek felt it first. Jean Allamand repeated it with a beer glass, and Musschenbroek with a glass bowl. The hand was the unnoticed part of the apparatus. Water inside, glass between, hand outside: that is a capacitor. The coatings of metal foil came later.",
+        "On 20 January 1746 Musschenbroek wrote to René Antoine Ferchault de Réaumur in Paris about \"a new but terrible experiment, which I advise you never to try yourself\", and said that he would not take the shock again for all the kingdom of France. Nollet read the letter to the Academy of Sciences in April and repeated the experiment. At Versailles he sent the shock through 180 guards holding hands. He named it the Leiden experiment, and during 1746 it became known across Europe, and in 1747 Benjamin Franklin began to explain it: the two sides of the glass hold equal and opposite charges.",
+        "Leiden was not first. In October 1745 Ewald Georg von Kleist, dean of the cathedral at Cammin in Pomerania, had held a medicine bottle with a nail in its neck, charged the nail, touched it, and received a severe shock. He wrote to several German scholars and even noted that the effect came only when the bottle was in the hand, but he did not make clear that it must be held while it is charged, and at first none of them could repeat it. The Leiden letter described the experiment more exactly, and its city gave the jar its name. Nollet, who chose that name, was told of von Kleist and went on leaving him out.",
+        "Most of Musschenbroek's readers knew him through his textbooks. They began as notes for his lectures and grew from the Epitome of 1726 to two large volumes, translated into Dutch, French, English and German. In the preface of 1748 he thanked Cunaeus for his help with the chapter on electricity. He married twice, to Adriana van de Water in 1724 and, after her death, to Helena Alstorphius in 1738; his son Jan Willem wrote the family's history. Franklin visited him in Leiden in 1761. He died there on 19 September of that year, and a colleague, Johan Lulofs, saw his last book through the press."
+      ],
+      "contributions": [
+        "Made the Leiden experiment of January 1746 known, the first capacitor that others could repeat",
+        "Measured the strength of beams and rods on testing machines (1729)",
+        "Found by experiment that the strength of a loaded strut falls as the square of its length",
+        "Built and named the pyrometer, which shows how much a metal bar expands when heated (1731)",
+        "Wrote textbooks that carried Newtonian, experimental physics through Europe in several languages"
+      ],
+      "majorWorks": [
+        {
+          "title": "Physicae experimentales et geometricae … dissertationes",
+          "year": "1729",
+          "description": "Essays on experimental and geometrical physics: magnets, capillary tubes, the size of the Earth and the strength of solid bodies."
+        },
+        {
+          "title": "Tentamina experimentorum naturalium captorum in Accademia del Cimento",
+          "year": "1731",
+          "description": "The experiments of the Accademia del Cimento in Latin, with his additions. The pyrometer first appears here."
+        },
+        {
+          "title": "Elementa physicae",
+          "year": "1734",
+          "description": "Elements of physics, his lecture course as a book. An English translation by John Colson came out in 1744."
+        },
+        {
+          "title": "Essai de physique",
+          "year": "1736–1739",
+          "description": "An essay on physics, the French version, with a description of his brother's air pumps."
+        },
+        {
+          "title": "Institutiones physicae",
+          "year": "1748",
+          "description": "Principles of physics. The first of his books to describe the Leiden experiment."
+        },
+        {
+          "title": "Introductio ad philosophiam naturalem",
+          "year": "1762",
+          "description": "Introduction to natural philosophy, two volumes published after his death by Johan Lulofs."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "capacitance-and-field-energy"
+        }
+      ]
+    }
+  ]
+}

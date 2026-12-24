@@ -57,7 +57,7 @@ function LinkedRow({ guideKey, children }: { guideKey: string; children: React.R
 }
 
 /**
- * FIG.01b — superposition. A 1 nC test charge sits in the middle; each
+ * FIG.01c — superposition. A 1 nC test charge sits in the middle; each
  * source pushes or pulls it with its own Coulomb force (thin arrows), and the
  * force it feels is their vector sum (amber). All arrows share one linear
  * scale, set so the longest fits, so the sum can be read off as a sum.

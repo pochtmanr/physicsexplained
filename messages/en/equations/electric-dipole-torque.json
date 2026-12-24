@@ -1,0 +1,14 @@
+{
+  "name": "Torque on an Electric Dipole",
+  "whatItSolves": "Gives the turning effect of a uniform electric field on a dipole. It turns the dipole moment toward the direction of the field and vanishes when the two are parallel.",
+  "whenToUse": "For a polar molecule or a pair of charges on a rod, in a field that is even across its length.",
+  "whenNotTo": "For the net force: in a uniform field that is zero, whatever the angle. If the field changes noticeably across the dipole, there is a force as well as a torque.",
+  "commonMistakes": "Using the cosine instead of the sine. Expecting a net force in a uniform field. Forgetting that zero torque also occurs when the moment points against the field, a balance that the slightest push upsets.",
+  "validity": "Exact for a uniform field, about any point, because the two forces are equal and opposite. A good approximation for a small dipole in a field that varies slowly.",
+  "symbols": {
+    "tau": "Size of the torque on the dipole.",
+    "p": "Size of the dipole moment.",
+    "E": "Size of the electric field.",
+    "theta": "Angle between the dipole moment and the field."
+  }
+}

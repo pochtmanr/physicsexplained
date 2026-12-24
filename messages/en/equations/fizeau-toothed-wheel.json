@@ -1,0 +1,15 @@
+{
+  "name": "Fizeau's Toothed Wheel",
+  "whatItSolves": "Gives the speed of light from a wheel with N teeth that cuts a beam sent to a mirror at distance L and back. At an eclipse the light that left through a gap comes back to a tooth.",
+  "whenToUse": "When the light vanishes at n turns a second and you know which eclipse it is: k = 1 for the first, 2 for the second. It also tells how fast a wheel must turn for a given distance.",
+  "whenNotTo": "At the speeds where the light is brightest. There the rim has moved by a whole tooth and gap, and c = 2NLn/m for the m-th return of the light.",
+  "commonMistakes": "Using L in place of the double path 2L. Counting a tooth and a gap as one step: at the first eclipse the rim has moved by half of that. Using turns per minute.",
+  "validity": "Teeth and gaps of equal width, and a wheel that turns steadily. The light fades gradually near an eclipse, so the speed of darkest view is uncertain by a few percent.",
+  "symbols": {
+    "c": "Speed of light along the path. In air it is 0.03 percent less than in vacuum.",
+    "N": "Number of teeth on the wheel. Fizeau's had 720.",
+    "L": "Distance from the wheel to the mirror, one way.",
+    "n": "Turns of the wheel per second at the eclipse.",
+    "k": "Number of the eclipse, counted from rest: 1, 2, 3 and so on."
+  }
+}

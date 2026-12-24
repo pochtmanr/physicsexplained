@@ -1,0 +1,15 @@
+{
+  "name": "Force Between Capacitor Plates",
+  "whatItSolves": "Gives the pull of each plate of a charged capacitor on the other. The force on each square metre equals the energy in each cubic metre of the field.",
+  "whenToUse": "The work of separating the plates, electrostatic loudspeakers and voltmeters, and small devices moved by the pull of charged plates.",
+  "whenNotTo": "A gap filled with a dielectric, where the force depends on how the filling is held, and plates far apart compared with their width.",
+  "commonMistakes": "Writing F = Q·E, twice the true value: half of E is the plate's own field, which does not push the plate that makes it. Taking the force as constant with the battery connected: then E falls as the gap grows, and F falls as 1/d².",
+  "validity": "Flat plates with an empty or air-filled gap much smaller than their width, so that the field is uniform and the fringing at the edges can be ignored.",
+  "symbols": {
+    "F": "Size of the attraction on either plate.",
+    "Q": "Size of the charge on one plate.",
+    "E": "Field in the gap, made by both plates together.",
+    "eps_0": "Vacuum permittivity, the constant that sets the strength of electric fields. Measured, not exact, since 2019.",
+    "A": "Area of one plate."
+  }
+}

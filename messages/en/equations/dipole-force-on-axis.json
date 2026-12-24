@@ -1,0 +1,16 @@
+{
+  "name": "Force of a Dipole on Its Axis",
+  "whatItSolves": "Gives the force that two opposite charges, a small distance apart, exert on a third charge far away on the line through them. It falls as the cube of the distance.",
+  "whenToUse": "A charge or an ion on the axis of a small dipole, such as a polar molecule, at a distance many times the separation of the dipole's charges.",
+  "whenNotTo": "Close to the dipole, where the two forces must be added separately. Off the axis the size and direction differ: at right angles to the axis, across the middle, the force is half as large.",
+  "commonMistakes": "Using r² instead of r³. Measuring r from one of the charges instead of from the middle. Concluding that a neutral pair exerts no force at all.",
+  "validity": "An approximation for r much larger than d. The relative error is about d²/(2r²): one half of a percent at ten separations.",
+  "symbols": {
+    "F": "Size of the force on the charge q.",
+    "k": "Coulomb's constant, 8.99 × 10⁹ N·m²/C² in a vacuum.",
+    "Q": "Size of each of the dipole's two charges, +Q and −Q.",
+    "q": "Size of the charge the force acts on.",
+    "d": "Distance between the dipole's charges.",
+    "r": "Distance from the middle of the dipole to q."
+  }
+}

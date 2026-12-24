@@ -1,0 +1,14 @@
+{
+  "name": "Speed of Light from a Moving Source",
+  "whatItSolves": "Gives the speed of light c′ that would be measured from a source moving toward the observer at speed v, if a share k of the source's speed were added. Einstein's second postulate says that k is zero, so c′ = c.",
+  "whenToUse": "To test the second postulate: measure c′ for a source of known speed and work out k. The simple emission theory, in which light is thrown like a ball, has k = 1.",
+  "whenNotTo": "Do not use it for an observer who moves: k describes the motion of the source only. It is not a rule for adding velocities.",
+  "commonMistakes": "Taking k = 0 to mean that the colour is unchanged too: the frequency does shift. Reading the postulate as a statement about the observer. Using light that has passed through much matter, which takes a new speed from the matter and hides the source's motion.",
+  "validity": "k = 0 within all measurements. In 1964 gamma rays from pions at 0.99975 c gave k = (−3 ± 13) × 10⁻⁵, and in 1977 X-rays from stars in binary systems gave a k smaller than 2 × 10⁻⁹. It holds in empty space and in an inertial frame.",
+  "symbols": {
+    "c_prime": "The speed of the light that the observer measures.",
+    "c": "The speed of light from a source at rest.",
+    "k": "The share of the source's speed that the light takes over: 1 in the simple emission theory, 0 in relativity.",
+    "v": "The speed of the source toward the observer."
+  }
+}

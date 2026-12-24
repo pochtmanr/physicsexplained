@@ -1,0 +1,12 @@
+{
+  "name": "Coulomb's Constant",
+  "whatItSolves": "Links the two ways of writing the strength of the electric force: the single constant k, handy for numbers, and the vacuum permittivity ε₀, used in Gauss's law and for capacitors.",
+  "whenToUse": "To switch a formula between its k form and its ε₀ form, or to put a number on 1/(4πε₀).",
+  "whenNotTo": "Inside an insulating material, where ε₀ is multiplied by the dielectric constant. Not in systems of units other than SI: in Gaussian units the constant in Coulomb's law is 1.",
+  "commonMistakes": "Leaving out the 4π. Confusing this k with Boltzmann's constant or a spring constant. Using it with charges in microcoulombs or distances in centimetres.",
+  "validity": "SI units, vacuum. Since 2019 both constants are measured values and not exact, with a relative uncertainty of a few parts in 10¹⁰ or less.",
+  "symbols": {
+    "k": "Coulomb's constant: the force in newtons between two charges of one coulomb, one metre apart.",
+    "epsilon_0": "Vacuum permittivity, also called the electric constant."
+  }
+}

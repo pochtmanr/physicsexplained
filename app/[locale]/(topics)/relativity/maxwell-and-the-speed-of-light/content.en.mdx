@@ -4,17 +4,22 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
-import { CFromMuEpsilonScene } from "@/components/physics/maxwell-and-the-speed-of-light/c-from-mu-epsilon-scene";
+import { FizeauWheelScene } from "@/components/physics/maxwell-and-the-speed-of-light/fizeau-wheel-scene";
 import { FoucaultRotatingMirrorScene } from "@/components/physics/maxwell-and-the-speed-of-light/foucault-rotating-mirror-scene";
+import { CFromMuEpsilonScene } from "@/components/physics/maxwell-and-the-speed-of-light/c-from-mu-epsilon-scene";
 import { HertzSparkGapScene } from "@/components/physics/maxwell-and-the-speed-of-light/hertz-spark-gap-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "James Clerk Maxwell", href: "/physicists/james-clerk-maxwell" },
+  { type: "physicist", label: "Hippolyte Fizeau", href: "/physicists/hippolyte-fizeau" },
   { type: "physicist", label: "Léon Foucault", href: "/physicists/leon-foucault" },
   { type: "physicist", label: "Heinrich Hertz", href: "/physicists/heinrich-hertz" },
-  { type: "term", label: "Aether (luminiferous)", href: "/dictionary/aether-luminiferous" },
-  { type: "term", label: "Two postulates", href: "/dictionary/two-postulates" },
   { type: "term", label: "Speed of light", href: "/dictionary/speed-of-light" },
+  { type: "term", label: "Rotating mirror", href: "/dictionary/rotating-mirror" },
+  { type: "term", label: "Permittivity", href: "/dictionary/permittivity" },
+  { type: "term", label: "Magnetic permeability", href: "/dictionary/magnetic-permeability" },
+  { type: "term", label: "Standing wave", href: "/dictionary/standing-wave" },
+  { type: "term", label: "Luminiferous aether", href: "/dictionary/aether-luminiferous" },
 ]}>
 
 
@@ -24,87 +29,163 @@ import { HertzSparkGapScene } from "@/components/physics/maxwell-and-the-speed-o
   subtitle="The constant hiding in two SI numbers, and what it didn't depend on."
 />
 
-<Section index={1} title="The constant lurking in two SI numbers">
+<Section index={1} title="A lamp in Suresnes">
 
-In 1856, six years before Maxwell wrote down his unification of electricity and magnetism, two German physicists named Wilhelm Weber and Rudolf Kohlrausch performed a careful capacitor-discharge experiment in Göttingen. They were measuring the ratio between the electrostatic and electromagnetic units of charge — a number with no obvious connection to optics. The ratio they reported was approximately $3.107 \times 10^{8}$ metres per second. Weber, working in the deep tradition of action-at-a-distance Continental physics, did not know what to make of it. The number meant nothing to him. It would mean everything to <PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink>.
+In the summer of 1849 <PhysicistLink slug="hippolyte-fizeau">Hippolyte Fizeau</PhysicistLink> set a telescope in the belvedere of a house in Suresnes, west of Paris, and aimed it at a second telescope on the hill of Montmartre, 8633 metres away. A mirror there sent the light of his lamp straight back, and through the eyepiece he saw it as a point like a star. Then he let the teeth of a spinning wheel cut across that point.
 
-By 1862 Maxwell had completed the equations that bear his name, and from them the wave equation for the electric field falls out in three lines:
+People already knew that light takes time. In 1676 Ole Rømer, at the Paris Observatory, explained why the eclipses of Jupiter's moon Io fall behind schedule while the Earth moves away from Jupiter: the news has farther to travel. In 1729 James Bradley found that the stars shift slightly through the year because the Earth moves under the arriving light, the effect called <Term slug="stellar-aberration">aberration</Term>, and concluded that light is 10 210 times faster than the Earth in its orbit. Both men measured light against the size of the solar system. Fizeau measured it against a distance between two hills.
+
+His wheel had 720 teeth, with gaps as wide as the teeth. Light leaves through a gap and returns after a time $2L/c$. If the wheel turns fast enough, a tooth has moved into the place of the gap by then, and the star goes out. With $N$ teeth and $n$ turns a second, a tooth replaces a gap in a time $1/(2Nn)$. At the first eclipse the two times are equal, so
 
 <EquationBlock id="EQ.01">
-$$ \frac{\partial^{2}\mathbf{E}}{\partial t^{2}} \;=\; \frac{1}{\mu_{0}\varepsilon_{0}}\,\nabla^{2}\mathbf{E}. $$
+$$ \frac{2L}{c} = \frac{1}{2Nn} \qquad\Rightarrow\qquad c = 4NLn. $$
 </EquationBlock>
 
-The propagation speed of the wave is whatever sits in the coefficient of the Laplacian, square-rooted:
-
-<EquationBlock id="EQ.02">
-$$ c \;=\; \frac{1}{\sqrt{\mu_{0}\,\varepsilon_{0}}}. $$
-</EquationBlock>
-
-Plug in the modern SI values $\mu_{0} = 1.25663706212 \times 10^{-6}$ N/A² and $\varepsilon_{0} = 8.8541878128 \times 10^{-12}$ F/m and you get exactly the Weber-Kohlrausch ratio: $c = 299{,}792{,}458$ m/s. Maxwell's reaction in *On Physical Lines of Force* is now famous: "We can scarcely avoid the inference that light consists in the transverse undulations of the same medium which is the cause of electric and magnetic phenomena." Light, electricity, and magnetism: one phenomenon.
-
-<SceneCard caption="FIG.02a — Sliders for μ₀ and ε₀. At unit multipliers the readout locks to c = 299,792,458 m/s. Scale either constant and the predicted speed shifts as 1/√(μ₀ε₀).">
-  <CFromMuEpsilonScene />
+<SceneCard caption="FIG.02a — Fizeau's toothed wheel times light between two hills. Raise the speed of the wheel until the returning light goes out; the wheel speed at that moment gives the speed of light.">
+  <FizeauWheelScene />
 </SceneCard>
+
+The first eclipse came near 12.6 turns a second. At twice that speed the light shone again, through the next gap, and at three times it went out again. The rounded numbers in his report give 313 000 km/s; his own average of 28 observations comes to about 315 000 km/s. The figure uses today's value, for which the first eclipse is at 12.06 turns a second. The light fades and returns gradually, so the darkest moment is hard to judge, and Fizeau's result was five percent high.
 
 </Section>
 
-<Section index={2} title="Foucault nails it on the bench">
+<Section index={2} title="A speed from a jar of electricity">
 
-Maxwell's number was a derivation, not yet a measurement. The independent experimental anchor came that same year from <PhysicistLink slug="leon-foucault">Léon Foucault</PhysicistLink>, working in a laboratory in Paris with an apparatus that fit on two long tables. A pulse of light leaves a fast-rotating mirror $R$, travels a known distance $L$ to a fixed mirror $M$, and returns. By the time it gets back, $R$ has turned through a small angle $\Delta\theta$, and the returning beam is deflected. The geometry gives
+In 1856 a second number appeared, from an experiment that had nothing to do with light. Wilhelm Weber of Göttingen and Rudolf Kohlrausch of Marburg wanted to know how much electricity an electric current carries. The question was real, because there were two ways to measure a charge. One uses the force between charges at rest, the other the magnetic effect of charge in motion. Each gives its own unit.
 
-<EquationBlock id="EQ.03">
-$$ \Delta\theta \;=\; \omega\,\frac{2L}{c}, $$
+They charged a <Term slug="leyden-jar">Leyden jar</Term>, found its charge from the electrostatic force, and discharged it through a galvanometer to measure the same charge by its magnetism. The ratio of the two units is a speed: divide a charge measured the first way by the same charge measured the second way, and metres per second are left over. Weber's own constant, defined by his force law, came out as 439 450 km/s. It is $\sqrt{2}$ times the ratio used today, which is therefore about 310 700 km/s.
+
+That is close to Fizeau's number, and the same speed soon turned up again. In 1857 Gustav Kirchhoff worked out from Weber's theory how a disturbance runs along a wire of negligible resistance, and found that it moves at this speed. But a signal in a wire is not light, and Weber's theory had forces acting directly between distant charges, with nothing in the space between. No one had yet given a reason why the two numbers should agree.
+
+</Section>
+
+<Section index={3} title="1862: a number from a model">
+
+<PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink> put something in the space between. In "On Physical Lines of Force", published in parts in 1861 and 1862, he filled space with a mechanical medium of spinning cells, with small particles rolling between them, and showed that such a machine could reproduce the known laws of electricity and magnetism. If the cells were elastic, the medium could also carry waves from side to side, as a solid does. Their speed followed from its stiffness and its density, and both of these were fixed by electrical measurements.
+
+With Weber and Kohlrausch's ratio the waves should travel at 310 740 km/s. For Fizeau's light Maxwell had 314 858 km/s. He drew the conclusion in italics: "we can scarcely avoid the inference that *light consists in the transverse undulations of the same medium which is the cause of electric and magnetic phenomena*."
+
+This was an inference from a model, and Maxwell did not claim that space is really full of rolling particles. The two numbers differed by little more than one percent. The agreement was partly luck, because Fizeau's value was too high, and so was the electrical one.
+
+</Section>
+
+<Section index={4} title="Foucault's mirror">
+
+The better value arrived in the same year. On 22 September 1862 <PhysicistLink slug="leon-foucault">Léon Foucault</PhysicistLink> reported to the Academy of Sciences in Paris that he had measured the speed of light over a path of only 20 metres. He did it with a small mirror, driven like a turbine by a jet of air at 400 turns a second and checked against a clock.
+
+Light from a slit strikes the <Term slug="rotating-mirror">rotating mirror</Term>, travels a distance $L$ by way of several fixed mirrors, and comes back the same way. Meanwhile the rotating mirror has turned through an angle $\Delta\theta = 2\pi n \cdot 2L/c$. A mirror that turns by $\Delta\theta$ turns the reflected ray by $2\Delta\theta$, so at a distance $r$ the image of the slit is shifted by $d = 2\Delta\theta\, r$. Solve for the speed:
+
+<EquationBlock id="EQ.02">
+$$ c = \frac{8\pi\, n L r}{d}. $$
 </EquationBlock>
 
-so a measurement of $\Delta\theta$ at known $\omega$ and $L$ determines $c$ directly. Foucault's 1862 figure — using $L \approx 20$ m and a mirror spinning at about 800 rev/s — was $c = 2.98 \times 10^{8}$ m/s, accurate to better than one percent. The same number Maxwell had pulled out of two electrostatic constants. Two completely different lines of evidence, the same answer.
-
-<SceneCard caption="FIG.02b — Foucault's rotating-mirror geometry. A pulse leaves S, reflects off the spinning mirror R toward the fixed mirror M, and returns. R has turned during the round-trip; the deflection angle gives c.">
+<SceneCard caption="FIG.02b — a turning mirror shifts the image of a slit. Light goes to the fixed mirror and back while the mirror turns. The angles are drawn 200 times larger than they are.">
   <FoucaultRotatingMirrorScene />
 </SceneCard>
 
-The deflection at Foucault's screen was less than a millimetre, which is why the experiment had to wait for Foucault: he was the same man who had built ultra-stable rotating mirrors for his earlier Earth-rotation pendulum. The measurement was small but unambiguous. By 1862 the speed of light was known to a percent, and that number agreed with what Maxwell's equations said it had to be.
+The path $L$ was folded between five concave mirrors. With $L = 20.24$ m and $r = 1.026$ m, as in one of his runs, the light is away for 135 billionths of a second and the image moves by 0.7 mm. Foucault found 298 000 km/s and thought it safe to within 500 km/s. The true value lies 1800 km/s higher, so he was too confident, but his error was only 0.6 percent. He had a purpose beyond optics: joined to Bradley's aberration, a smaller speed of light means a smaller distance from the Earth to the Sun.
 
 </Section>
 
-<Section index={3} title="Hertz produces and detects the wave">
+<Section index={5} title="1865: the wave without the machine">
 
-Maxwell died in 1879, sixteen years before the experiment that would have closed his loop. The man who closed it was <PhysicistLink slug="heinrich-hertz">Heinrich Hertz</PhysicistLink>, working in Karlsruhe in 1887–1888 with apparatus that any modern radio amateur would recognise. A Ruhmkorff induction coil drove an oscillating current across the gap of a dipole transmitter; a few metres away, a small loop of wire with its own micro-gap acted as receiver. When the transmitter sparked, a sympathetic spark fired across the receiver gap. The wave was real, and it travelled at the same speed Maxwell predicted.
+In "A Dynamical Theory of the Electromagnetic Field" (1865) Maxwell dropped the spinning cells. He wrote twenty equations for the field itself, which Oliver Heaviside later condensed into the four now taught, and obtained the wave from them alone. The speed can be found with school algebra.
 
-<SceneCard caption="FIG.02c — Hertz's 1887 apparatus. A dipole transmitter (TX) launches an electromagnetic wave; the loop receiver (RX) fires a sympathetic spark when the wave arrives. λ = c / f; sliding the frequency stretches and compresses the wavelength while c stays fixed.">
+Let a flat front sweep into empty space at speed $v$. Behind it there is a uniform electric field $E$ and a uniform magnetic field $B$, at right angles to each other and to the motion. Ahead of it there is nothing yet. Fix a rectangle of height $h$ in space, with one side parallel to $E$ behind the front and the opposite side ahead of it. In each second the front brings a new area $hv$ of the rectangle into the magnetic field. By [Faraday's law](/electromagnetism/faradays-law) the growth of the magnetic flux, $Bhv$, equals the electric field summed around the edge, which is $Eh$. So
+
+<EquationBlock id="EQ.03">
+$$ E = vB. $$
+</EquationBlock>
+
+Now turn the rectangle so that its side is parallel to $B$. The electric flux through it grows by $Ehv$ a second. Maxwell's [displacement current](/electromagnetism/displacement-current) says that this creates a magnetic field around the edge, $Bh = \mu_0\varepsilon_0\, Ehv$:
+
+<EquationBlock id="EQ.04">
+$$ B = \mu_0\varepsilon_0\, v E. $$
+</EquationBlock>
+
+Each field keeps the other going. Put the first relation into the second, and both fields cancel:
+
+<EquationBlock id="EQ.05">
+$$ v = \frac{1}{\sqrt{\mu_0\varepsilon_0}}. $$
+</EquationBlock>
+
+The front can move at this speed and at no other, whatever its strength. The <Term slug="permittivity">permittivity</Term> $\varepsilon_0$ belongs to the force between charges, and the <Term slug="magnetic-permeability">permeability</Term> $\mu_0$ to the force between currents. In a material at least one of them is replaced by a larger value, and the wave is slower.
+
+<SceneCard caption="FIG.02c — two constants set the speed of a wave. The same source starts a wave in empty space and in a material with larger constants, where the wave is slower and shorter.">
+  <CFromMuEpsilonScene />
+</SceneCard>
+
+A wave of any shape is a stack of such fronts, and it obeys the wave equation:
+
+<EquationBlock id="EQ.06">
+$$ \frac{\partial^2 E}{\partial x^2} = \mu_0\varepsilon_0\, \frac{\partial^2 E}{\partial t^2}. $$
+</EquationBlock>
+
+The full derivation, with vectors, is in [the wave equation of light](/electromagnetism/deriving-the-em-wave-equation).
+
+Maxwell set the measured speeds side by side:
+
+<table>
+  <thead>
+    <tr><th>Source, as quoted in 1865</th><th>Speed, km/s</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Weber and Kohlrausch, electricity</td><td>310 740</td></tr>
+    <tr><td>Fizeau, toothed wheel</td><td>314 858</td></tr>
+    <tr><td>Foucault, rotating mirror</td><td>298 000</td></tr>
+    <tr><td>Aberration of the stars</td><td>308 000</td></tr>
+  </tbody>
+</table>
+
+In the electrical measurement, he remarked, "the only use made of light in the experiment was to see the instruments"; in Foucault's, no use at all was made of electricity or magnetism. The agreement seemed to him to show "that light is an electromagnetic disturbance propagated through the field according to electromagnetic laws."
+
+<Callout variant="note">
+Today this comparison can no longer be made in the same way. In 1983 the metre was redefined as the distance light travels in vacuum in 1/299 792 458 of a second, so the speed of light is exact by definition. Since 2019 the two electric and magnetic constants are measured values, tied to each other by that fixed speed. Multiplying them out returns the speed of light because the units are built that way.
+</Callout>
+
+</Section>
+
+<Section index={6} title="Karlsruhe, 1888: waves on a bench">
+
+Maxwell died in 1879, before anyone had made such a wave with electrical apparatus. <PhysicistLink slug="heinrich-hertz">Heinrich Hertz</PhysicistLink> did it at the technical university in Karlsruhe. An induction coil charged a straight conductor cut by a small gap. When a spark jumped the gap, charge rushed back and forth and sent out waves. A second conductor with a tiny gap of its own served as detector: a faint spark showed that a wave was passing.
+
+To measure a <Term slug="wavelength">wavelength</Term> Hertz made the waves stand still. By March 1888 he had covered part of a sandstone wall of the lecture room with a sheet of zinc and set the oscillator 13 metres away. The reflected wave met the arriving one, and their sum was a <Term slug="standing-wave">standing wave</Term>. At a <Term slug="node">node</Term> the electric field always cancels. Neighbouring nodes lie half a wavelength apart, so their spacing $a$ and the frequency $f$ give the speed:
+
+<EquationBlock id="EQ.07">
+$$ v = \lambda f = 2af. $$
+</EquationBlock>
+
+<SceneCard caption="FIG.02d — Hertz finds the nodes of a wave in front of a metal wall. Move the detector to look for places without sparks, and change the frequency until the computed nodes meet the ones he measured.">
   <HertzSparkGapScene />
 </SceneCard>
 
-Hertz worked at frequencies near 50 MHz (wavelength about 6 m), well below visible light but obeying the same equation. He confirmed reflection, refraction, interference, and polarisation — every property optics had catalogued for two centuries. The phenomenon Maxwell had derived from $\mu_{0}$ and $\varepsilon_{0}$ now had bench experiments at radio wavelengths, optical bench experiments at visible wavelengths, and a single equation tying them together.
+The first waves had about 4.8 m between nodes, a length of nearly ten metres, and barely fitted the room. In December 1888 he reported waves of 66 cm, with nodes at the wall and at 33, 65 and 98 cm from it. Hollow zinc mirrors gathered them into a beam. The beam was reflected by metal, bent by a prism of pitch weighing over half a ton, and blocked or passed by a grid of parallel wires, which showed that it was polarised. These were the standard experiments of optics.
+
+The speed itself was his weakest result. He could not measure the frequency; he calculated it, and <PhysicistLink slug="henri-poincare">Henri Poincaré</PhysicistLink> later found an error of $\sqrt{2}$ in the calculation. Hertz claimed only the right order of magnitude for his first value, 320 000 km/s. What he proved was that the action travels as a wave, at a finite speed, and does with metal and pitch what light does with mirrors and glass.
 
 </Section>
 
-<Section index={4} title="The question Maxwell never asked">
+<Section index={7} title="Relative to what?">
 
-Here is the unsettling part, and the reason this topic belongs to the special-relativity branch and not just the electromagnetism one. The wave equation EQ.01 has a propagation speed $c$ baked into it. But a propagation speed is always measured *with respect to some frame*. <Term slug="galilean-invariance">Galilean invariance</Term> would say that if light travels at $c$ in one inertial frame, it travels at $c - v$ in a frame moving with velocity $v$ in the same direction — exactly the way water waves on a pond appear slower if you walk after them. So which frame is Maxwell's $c$?
+A speed needs a frame. Sound moves at about 343 m/s relative to the air, and a listener who runs with it measures less. By the <Term slug="galilean-transformation">Galilean rule</Term> of [the previous page](/relativity/galilean-relativity), a wave that moves at $c$ in one frame moves at $c - u$ in a frame that follows it at speed $u$. Yet the speed of EQ.05 is built from two constants of empty space. It contains no speed of the source and none of the observer. If Maxwell's equations hold in every <Term slug="inertial-frame">inertial frame</Term>, the Galilean rule cannot be right for light. If the rule is right, the equations hold in one frame only.
 
-<Callout variant="warning">
-For two centuries the Newtonian answer was: the frame at rest with respect to the medium. Sound waves travel at a fixed speed relative to the air; water waves travel at a fixed speed relative to the water. By the same logic, light should travel at $c$ relative to whatever medium fills empty space — the <Term slug="aether-luminiferous">luminiferous aether</Term>. Maxwell, writing in 1865, shared this intuition. Lorentz, FitzGerald, Larmor, and most of the late-nineteenth-century physics establishment did too.
-</Callout>
+Maxwell took the second view. Light was a wave in the <Term slug="aether-luminiferous">luminiferous aether</Term>, and $c$ was its speed relative to that medium. He also saw what followed. In his article "Ether" for the *Encyclopaedia Britannica* (1878) he asked how one could detect the aether streaming past the Earth. Time the light between two stations in both directions, he wrote, and the difference would show it. But every method in use, the wheel and the mirror included, times the double journey. Against the stream light would go at $c - u$, and back at $c + u$, so
 
-The aether hypothesis was natural, but it had a testable consequence: the Earth orbits the Sun at about $30$ km/s, so a year-long experiment should detect Earth's motion through this stationary medium as a directional dependence in the measured speed of light. The arms of an interferometer pointing along Earth's velocity should give a different round-trip time than arms pointing perpendicular to it. The fringe-shift prediction was
-
-<EquationBlock id="EQ.04">
-$$ \Delta n \;\approx\; \frac{2L}{\lambda}\,\frac{v^{2}}{c^{2}}, $$
+<EquationBlock id="EQ.08">
+$$ T = \frac{L}{c-u} + \frac{L}{c+u} = \frac{2L}{c}\,\frac{1}{1 - u^2/c^2}. $$
 </EquationBlock>
 
-with $L$ the arm length, $\lambda$ the wavelength of the source, and $v$ Earth's orbital speed. For a $11$-m arm at $\lambda = 590$ nm, the predicted shift is about $0.4$ fringes — entirely measurable.
+What is lost one way is almost regained on the other. For the Earth's 29.8 km/s, $u/c$ is about $10^{-4}$, and the double journey grows by only $u^2/c^2 \approx 10^{-8}$. On Fizeau's path that is less than a millionth of a millionth of a second. Maxwell called it "about one hundred millionth part of the whole time of transmission", and "quite insensible".
 
-That is the experiment Albert Michelson and Edward Morley designed and ran in 1887. The next topic is what they found.
+<Callout variant="intuition">
+The question of the frame was not overlooked. Maxwell asked it in print and worked out the size of the answer. What was missing was an instrument that could see one part in a hundred million.
+</Callout>
 
 </Section>
 
-<Section index={5} title="What §01 does next">
+<Section index={8} title="What's next — an instrument for one part in a hundred million">
 
-Three threads are now in tension. First: $c$ is a real, measured number that falls out of two electromagnetic constants having nothing to do with optics. Second: Maxwell's equations are not Galilean-invariant — they pick out a special frame, the way the wave equation for sound picks out the rest frame of the air. Third: nobody, including Maxwell himself, asked which frame they were referring to. The aether hypothesis answered that question by fiat, and it predicted a consequence: the Earth's motion through the aether should be detectable.
-
-The next four sections of §01 follow the wreckage. §01.3 watches Michelson and Morley get a null result they cannot explain. §01.4 watches Einstein, in 1905, take the null result as a *postulate* — light has the same speed in every inertial frame, regardless of source or observer — and let everything else fall out from there. §01.5 watches Newtonian time die on the page when two postulates collide.
-
-For now, hold the picture clean: $c = 1/\sqrt{\mu_{0}\varepsilon_{0}}$ is a fact about vacuum electromagnetism. The frame in which it is true is the question that breaks classical physics open.
+No clock of the 1880s could time light to that precision, but light can time itself. Send two halves of one beam on two round trips at right angles, bring them together, and a delay of a fraction of one oscillation moves the pattern of bright and dark bands. The delay depends on the direction of the stream, so turning the apparatus should make the bands move. Albert Michelson built such an instrument, and in July 1887 he and Edward Morley looked for the motion of the Earth with it. Next: [the Michelson–Morley experiment](/relativity/michelson-morley).
 
 </Section>
 

@@ -1,0 +1,54 @@
+{
+  "statement": "Two swimmers both swim at 2.0 m/s through the water of a river that flows at 1.2 m/s. One swims 80 m upstream and back. The other swims to the point straight across, 80 m away, and back. Who wins, and by how many seconds?",
+  "steps": {
+    "approach": {
+      "prompt": "What does the current do to the two journeys?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Upstream and downstream cancel, so the first swimmer needs the same time as in still water.",
+          "why": "The speeds average out, but the times do not: more time is spent at the lower speed than at the higher one."
+        },
+        {
+          "id": "b",
+          "text": "Both take longer than in still water, and the one along the stream loses more."
+        },
+        {
+          "id": "c",
+          "text": "The one who crosses is not affected, because the current is at right angles to the way.",
+          "why": "To land straight across, the swimmer must aim upstream. Part of the 2.0 m/s goes into holding against the current."
+        },
+        {
+          "id": "d",
+          "text": "The one who crosses is faster, because the two speeds add by Pythagoras to 2.3 m/s.",
+          "why": "That is the speed along a line slanting downstream, which misses the point straight across. The 2.0 m/s is the longest side of the triangle, not a short one."
+        }
+      ]
+    },
+    "along": {
+      "prompt": "Find the time for the journey along the stream and back, in seconds.",
+      "hint": "Add the time at s − v and the time at s + v.",
+      "commonMistakes": [
+        "divided 160 m by the average of the two speeds",
+        "gave the time of one leg only"
+      ]
+    },
+    "across": {
+      "prompt": "Find the time for the journey across and back, in seconds.",
+      "hint": "The speed straight across is √(s² − v²).",
+      "commonMistakes": [
+        "used the full 2.0 m/s across",
+        "used √(s² + v²)"
+      ]
+    },
+    "lead": {
+      "prompt": "By how many seconds does the second swimmer win?",
+      "hint": "Subtract the shorter time from the longer.",
+      "commonMistakes": [
+        "compared with the time in still water instead of with the other swimmer"
+      ]
+    }
+  },
+  "finalAnswerProse": "The swimmer who crosses wins by 25 seconds: 100 s against 125 s.",
+  "walkthrough": "Along the stream the speeds over the ground are 2.0 − 1.2 = 0.8 m/s and 2.0 + 1.2 = 3.2 m/s. The time is 80/0.8 + 80/3.2 = 100 + 25 = 125 s.\n\nAcross the stream the swimmer aims upstream so that 1.2 m/s of the 2.0 m/s cancels the current. What is left is √(2.0² − 1.2²) = 1.6 m/s, and the time is 160/1.6 = 100 s.\n\nThe lead is 25 s. In still water both would take 80 s.\n\nFor light, put c for the swimming speed and the aether wind for the current. The ratio of the two times is always 1/√(1 − v²/s²), here 1.25. For the Earth it differs from 1 by only five parts in a thousand million, which is why the race has to be judged by interference and not by a clock."
+}

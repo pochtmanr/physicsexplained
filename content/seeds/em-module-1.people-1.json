@@ -1,0 +1,69 @@
+{
+  "glossary": [],
+  "physicists": [
+    {
+      "slug": "joseph-priestley",
+      "name": "Joseph Priestley",
+      "subtitle": "Minister and chemist who read the inverse-square law of electricity out of an empty charged cup, and later made oxygen.",
+      "born": "1733",
+      "died": "1804",
+      "nationality": "British",
+      "bio": [
+        "Joseph Priestley was born on 13 March 1733 by the old calendar, 24 March by ours, at Fieldhead near Leeds in Yorkshire, the eldest of six children of a cloth dresser. His mother died when he was a small boy, and from 1742 he grew up with his aunt, Sarah Keighley, in a strict Calvinist house that was open to ministers of every opinion. Because the family did not belong to the Church of England, the English universities were closed to him. At nineteen he went to the dissenters' academy at Daventry, where students were taught to argue both sides of a question. He became a minister, although he had a stammer all his life and his views grew steadily less orthodox.",
+        "After small congregations in Suffolk and Cheshire he became a tutor at the academy in Warrington in 1761, teaching languages, history and law. The next year he married Mary Wilkinson, whose father and brothers were ironmasters. In London, at the end of 1765, he met Benjamin Franklin and other experimenters and offered to write the story of their subject. The History and Present State of Electricity came out in 1767, after less than a year of work, and went through five English editions in his lifetime. To settle points on which his sources disagreed he had begun to experiment himself. He found that charcoal conducts, ranked the metals by how well they conduct, and was elected to the Royal Society in 1766, before the book was printed.",
+        "One experiment in it came from Franklin, who had noticed that cork balls hung inside a charged metal cup are not affected by it, and asked Priestley to check. On 21 December 1766 Priestley charged a tin vessel that held a quart, standing on a stool of baked wood, and lowered into it a pair of pith balls on a glass rod. They stayed exactly where they were. He then asked: \"May we not infer from this experiment, that the attraction of electricity is subject to the same laws with that of gravitation, and is therefore according to the squares of the distances?\" The comparison is with a result of Newton's: a hollow shell of matter does not pull a body inside it, because gravity falls as the square of the distance.",
+        "How much credit does this deserve? It was printed 18 years before Coulomb's measurements, and the reasoning is sound: the same idea, carried out with a closed shell, gives the most precise tests of the law today. But Priestley wrote it as a question, an open cup is not a closed shell, and he measured nothing. Daniel Bernoulli had also proposed the inverse square, in 1760. Both suggestions passed almost unnoticed at the time. Historians think that Priestley's may have started Henry Cavendish on the experiment of 1772 that put a number on it.",
+        "In 1767 he moved to Mill Hill Chapel in Leeds, next door to a brewery. Above the vats lay a layer of \"fixed air\", carbon dioxide, and Priestley learned to dissolve it in water. He published the method in 1772, and the Royal Society gave him its Copley Medal the next year. The Earl of Shelburne then employed him as librarian at £250 a year and left him time for research. By collecting gases over mercury instead of water he caught some that nobody had been able to keep, among them ammonia, hydrogen chloride and sulphur dioxide. He also found that a green plant revives air in which a candle has gone out.",
+        "On 1 August 1774 he pointed a large burning lens at the red powder now called mercuric oxide. It gave off a gas in which a candle burned with surprising force. That October he told Antoine Lavoisier about it in Paris, and in 1775 he reported that a mouse lives in it longer than in ordinary air. Carl Wilhelm Scheele in Sweden had made the same gas earlier, but his book appeared only in 1777. Priestley called it dephlogisticated air: in the theory he had learned, burning bodies give off a substance, phlogiston, and this air could take up more of it than any other. Lavoisier turned the picture round. Burning takes something in, and he named it oxygen. Priestley never accepted this and defended phlogiston to the end of his life. He said that he would drop it if the evidence required, but it never convinced him.",
+        "In 1780 he came to Birmingham as minister of the New Meeting and joined the Lunar Society, with Matthew Boulton, James Watt, Josiah Wedgwood and Erasmus Darwin. He also wrote for the rights of dissenters and in favour of the French Revolution, and had compared his arguments to gunpowder laid under old errors. On 14 July 1791 some townsmen held a dinner for the anniversary of the fall of the Bastille. Priestley, by his own account, had little to do with it. A crowd shouting for Church and King burned his meeting house and another, and then his home at Fair Hill, with the library, the manuscripts and one of the best laboratories in the country. The family had fled in time. The riots went on for days, until soldiers arrived. Priestley accused magistrates and clergy of encouraging the crowd. Historians still weigh the evidence: magistrates were seen among the rioters, which can be read as leading them or as trying to calm them. He was paid part of his losses in 1793.",
+        "He moved to Hackney, near London, but was avoided even by Fellows of the Royal Society. In April 1794 he sailed to America with his wife, following their sons, and settled at Northumberland in Pennsylvania. His youngest son died in 1795 and his wife in 1796. He built a laboratory, described the gas now called carbon monoxide, and was befriended by Thomas Jefferson. He died at Northumberland on 6 February 1804. His house there is a museum."
+      ],
+      "contributions": [
+        "Inferred the inverse-square law of electricity from the lack of force inside a charged cup (published 1767)",
+        "Wrote the first full history of electricity and added his own experiments, among them the finding that charcoal conducts (1767)",
+        "Made oxygen from mercuric oxide and showed that it supports flame and breathing better than common air (1774–1775)",
+        "Isolated a series of gases, among them ammonia, hydrogen chloride and sulphur dioxide, by collecting them over mercury",
+        "Showed that green plants restore air spoiled by a flame",
+        "Published the method for making soda water (1772)"
+      ],
+      "majorWorks": [
+        {
+          "title": "The History and Present State of Electricity, with Original Experiments",
+          "year": "1767",
+          "description": "The story of electricity up to 1766, followed by his own experiments. The charged cup is near the end."
+        },
+        {
+          "title": "Directions for Impregnating Water with Fixed Air",
+          "year": "1772",
+          "description": "A short pamphlet that explains how to make soda water."
+        },
+        {
+          "title": "Observations on Different Kinds of Air",
+          "year": "1772",
+          "description": "Philosophical Transactions. Nitric oxide, hydrogen chloride, and plants that restore spoiled air."
+        },
+        {
+          "title": "The History and Present State of Discoveries Relating to Vision, Light, and Colours",
+          "year": "1772",
+          "description": "A history of optics on the plan of the book on electricity."
+        },
+        {
+          "title": "Experiments and Observations on Different Kinds of Air",
+          "year": "1774",
+          "description": "Six volumes, 1774–1786, the last three under another title. The second volume, 1775, holds the account of oxygen."
+        },
+        {
+          "title": "An Appeal to the Public, on the Subject of the Riots in Birmingham",
+          "year": "1791",
+          "description": "His own account of the riots and of who, in his view, was to blame. A second part followed."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "coulombs-law"
+        }
+      ]
+    }
+  ]
+}

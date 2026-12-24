@@ -1,262 +1,297 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { boatOnRiverShoreSpeed } from "@/lib/physics/relativity/galilean";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  applyDpr,
-  hexToRgba,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_SHORT,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawArrow,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+  type ScenePlayback,
+} from "@/components/physics/_shared";
+import { boatOnRiverShoreSpeed } from "@/lib/physics/relativity/galilean";
 
-/**
- * FIG.01a — Boat on a river.
- *
- *   Boat moves at u′ relative to the water (cyan boat in cyan band).
- *   Current carries the water at v relative to the shore (cyan band drifts).
- *   The shore observer measures the boat at u = u′ + v (magenta marker).
- *
- *   Two sliders: boat speed (engine, in water frame) and current speed.
- *   HUD reads u′, v, and the predicted shore-frame speed u live.
- *
- *   Color convention: cyan = water/boat (the "moving frame"),
- *                     magenta = shore-frame measurement,
- *                     amber = numerical readout.
- */
+/** Length of the run, s. */
+const RUN = 3;
+const BOAT_MAX = 5;
+const CURRENT_MAX = 5;
+/** Boat length, m. */
+const BOAT = 5;
+/** Stretch of river shown, m from the start: every run stays inside it. */
+const VIEW = { from: -18, to: 33 };
+/** Posts on the bank, m apart. */
+const POST = 5;
+/** Range of the velocity axis, m/s. */
+const AXIS = { from: -6, to: 11 };
 
-const SCENE_LENGTH_M = 40; // shore-x range visible
+const signed = (n: number, digits = 1) =>
+  `${n < -0.5 * 10 ** -digits ? "−" : ""}${Math.abs(n).toFixed(digits)}`;
 
+/** FIG.01c — a boat on a river, drawn in the bank's frame and in the water's, with the velocities added below. */
 export function GalileanBoatScene() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const t = useTranslations("scenes.galileanBoat");
   const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-
-  const [boatSpeed, setBoatSpeed] = useState(5); // m/s, in water frame
-  const [currentSpeed, setCurrentSpeed] = useState(3); // m/s, water vs shore
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.5,
-    maxHeight: SCENE_HEIGHT_SHORT,
+    ratio: 0.6,
+    maxHeight: 420,
+    minHeight: 304,
+    initialWidth: 700,
+    fullView: "fill",
+  });
+  const [boat, setBoat] = useState(5);
+  const [current, setCurrent] = useState(3);
+  const shore = boatOnRiverShoreSpeed(boat, current);
+
+  // ---- Layout ---- two strips of river, then the three velocity arrows.
+  const u = (n: number) => n * tokens.scale;
+  const side = u(6);
+  const px = (width - 2 * side) / (VIEW.to - VIEW.from);
+  const start = side - VIEW.from * px;
+  const line = u(24);
+  const sumH = 3 * line + u(30);
+  const rowH = (height - sumH) / 2;
+  const bandTop = (row: 0 | 1) => row * rowH + u(24);
+  const bandH = rowH - u(28);
+  const boatY = (row: 0 | 1) => bandTop(row) + bandH * 0.42;
+  const logY = (row: 0 | 1) => bandTop(row) + bandH * 0.84;
+  const boatW = Math.min(BOAT * px * 0.36, bandH * 0.42);
+  const axisY = height - u(18);
+  const unit = (width - u(24)) / (AXIS.to - AXIS.from);
+  const vx = (v: number) => u(12) + (v - AXIS.from) * unit;
+  const arrowY = (i: number) => axisY - u(8) - (2 - i) * line;
+  const arrows = [
+    { key: "current", name: "v", from: 0, to: current, color: tokens.blue },
+    { key: "boat", name: "u′", from: current, to: current + boat, color: tokens.magenta },
+    { key: "shore", name: "u", from: 0, to: shore, color: tokens.cyan },
+  ];
+  /** Velocity of the boat and of the drifting log in each picture. */
+  const inRow = [
+    { boat: shore, log: current, bank: 0 },
+    { boat, log: 0, bank: -current },
+  ] as const;
+
+  const playbackRef = useRef<ScenePlayback | null>(null);
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    const time = playbackRef.current?.getTime() ?? 0;
+    if (y > 2 * rowH) {
+      for (let i = 0; i < arrows.length; i++) {
+        if (Math.abs(y - arrowY(i)) <= line / 2) return arrows[i].key;
+      }
+      return null;
+    }
+    const row = y < rowH ? 0 : 1;
+    if (Math.abs(x - (start + inRow[row].log * time * px)) <= u(12) && Math.abs(y - logY(row)) <= u(9)) {
+      return "current";
+    }
+    if (y >= bandTop(row)) return row === 0 ? "bankDistance" : "waterDistance";
+    return null;
   });
 
-  const boatSpeedRef = useRef(boatSpeed);
-  const currentSpeedRef = useRef(currentSpeed);
-  useEffect(() => {
-    boatSpeedRef.current = boatSpeed;
-  }, [boatSpeed]);
-  useEffect(() => {
-    currentSpeedRef.current = currentSpeed;
-  }, [currentSpeed]);
-
-  useAnimationFrame({
+  const playback = useScenePlayback({
     elementRef: containerRef,
-    onFrame: (t) => {
+    duration: RUN,
+    draw: (time) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const ctx = applyDpr(canvas, width, height);
+      const ctx = syncCanvas(canvas, width, height);
       if (!ctx) return;
+      const bounds = { width, height };
 
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = tokens.bg;
-      ctx.fillRect(0, 0, width, height);
-
-      const u = boatSpeedRef.current;
-      const v = currentSpeedRef.current;
-      const shoreSpeed = boatOnRiverShoreSpeed(u, v);
-
-      const margin = 24;
-      const plotW = width - 2 * margin;
-      const pxPerMeter = plotW / SCENE_LENGTH_M;
-      // Periodic horizontal track — boat wraps at SCENE_LENGTH_M.
-      const wrap = (xMeter: number) => ((xMeter % SCENE_LENGTH_M) + SCENE_LENGTH_M) % SCENE_LENGTH_M;
-
-      // Shore (top) and water (bottom) lanes.
-      const laneH = (height - 60) / 2;
-      const shoreY = 28;
-      const waterY = shoreY + laneH + 8;
-
-      // Shore lane label
-      ctx.fillStyle = tokens.textMute;
-      ctx.font = tokens.fontHudSmall;
-      ctx.textAlign = "left";
-      ctx.fillText("SHORE FRAME (lab)", margin, shoreY - 6);
-
-      // Shore lane background
-      ctx.fillStyle = hexToRgba(tokens.textBright, 0.02);
-      ctx.fillRect(margin, shoreY, plotW, laneH);
-      ctx.strokeStyle = tokens.panelBorder;
-      ctx.lineWidth = 0.7;
-      ctx.strokeRect(margin + 0.5, shoreY + 0.5, plotW - 1, laneH - 1);
-
-      // Water lane label
-      ctx.fillStyle = tokens.textMute;
-      ctx.fillText("WATER FRAME (boat's frame is here, drifting at v)", margin, waterY - 6);
-
-      // Water lane background — cyan-tinted, scrolling stripes for the current.
-      ctx.fillStyle = hexToRgba(tokens.cyan, 0.05);
-      ctx.fillRect(margin, waterY, plotW, laneH);
-      // current stripes
-      ctx.strokeStyle = hexToRgba(tokens.cyan, 0.35);
-      ctx.lineWidth = 1;
-      const stripeSpacing = 4; // metres
-      const stripeOffset = wrap(v * t);
-      for (let m = -stripeSpacing; m < SCENE_LENGTH_M + stripeSpacing; m += stripeSpacing) {
-        const xx = margin + wrap(m + stripeOffset) * pxPerMeter;
+      for (const row of [0, 1] as const) {
+        const motion = inRow[row];
+        const top = bandTop(row);
+        const color = row === 0 ? tokens.cyan : tokens.magenta;
+        const focus = activeKey === (row === 0 ? "bankDistance" : "waterDistance") ||
+          activeKey === (row === 0 ? "shore" : "boat");
+        drawLabel(ctx, t(row === 0 ? "bankTitle" : "waterTitle"), width / 2, top - u(15), {
+          bounds,
+          color: tokens.textDim,
+          font: tokens.fontLabel,
+          align: "center",
+          direction: "inherit",
+        });
+        ctx.fillStyle = hexToRgba(tokens.blue, 0.1);
+        ctx.fillRect(0, top, width, bandH);
+        // The bank, with posts
+        ctx.strokeStyle = tokens.axes;
+        ctx.lineWidth = u(1.5);
         ctx.beginPath();
-        ctx.moveTo(xx, waterY + 4);
-        ctx.lineTo(xx + 8, waterY + laneH - 4);
+        ctx.moveTo(0, top);
+        ctx.lineTo(width, top);
+        const step = POST * px;
+        for (let x = (((start + motion.bank * time * px) % step) + step) % step; x <= width; x += step) {
+          ctx.moveTo(x, top);
+          ctx.lineTo(x, top - u(5));
+        }
         ctx.stroke();
+        // Where the run began, in this frame
+        ctx.strokeStyle = tokens.gridHeavy;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([u(3), u(3)]);
+        ctx.beginPath();
+        ctx.moveTo(start, top);
+        ctx.lineTo(start, top + bandH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // A log that drifts with the water
+        const logX = start + motion.log * time * px;
+        const logOn = activeKey === "current";
+        ctx.strokeStyle = logOn ? tokens.textBright : tokens.blue;
+        ctx.lineWidth = u(logOn ? 6 : 4);
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(logX - u(6), logY(row));
+        ctx.lineTo(logX + u(6), logY(row));
+        ctx.stroke();
+        ctx.lineCap = "butt";
+
+        // The boat from above, bow towards where it steers, and its track
+        const x = start + motion.boat * time * px;
+        const y = boatY(row);
+        ctx.strokeStyle = hexToRgba(color, focus ? 1 : 0.6);
+        ctx.lineWidth = u(focus ? 3 : 2);
+        ctx.beginPath();
+        ctx.moveTo(start, y);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        const dir = boat < 0 ? -1 : 1;
+        const half = (BOAT / 2) * px;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x - dir * half, y - boatW / 2);
+        ctx.lineTo(x + dir * half * 0.35, y - boatW / 2);
+        ctx.quadraticCurveTo(x + dir * half * 0.8, y - boatW / 2, x + dir * half, y);
+        ctx.quadraticCurveTo(x + dir * half * 0.8, y + boatW / 2, x + dir * half * 0.35, y + boatW / 2);
+        ctx.lineTo(x - dir * half, y + boatW / 2);
+        ctx.closePath();
+        ctx.fill();
+        if (focus) drawFocusRing(ctx, x, y, half + u(4), color, tokens.scale);
       }
-      ctx.strokeStyle = tokens.panelBorder;
-      ctx.lineWidth = 0.7;
-      ctx.strokeRect(margin + 0.5, waterY + 0.5, plotW - 1, laneH - 1);
 
-      // Boat in shore frame: position drifts at u = u' + v
-      const boatShoreX = wrap(shoreSpeed * t);
-      const boatShorePx = margin + boatShoreX * pxPerMeter;
-
-      // Boat in water frame: position drifts at u' (as seen by water-frame observer)
-      const boatWaterX = wrap(u * t);
-      const boatWaterPx = margin + boatWaterX * pxPerMeter;
-
-      // Draw the cyan boat in the water lane
-      drawBoat(ctx, boatWaterPx, waterY + laneH / 2, tokens.cyan);
-      // Draw the magenta marker in the shore lane (shore-frame projection)
-      drawBoat(ctx, boatShorePx, shoreY + laneH / 2, tokens.magenta);
-
-      // Velocity arrow — shore frame
-      drawArrow(
-        ctx,
-        margin + 4,
-        shoreY + laneH - 8,
-        margin + 4 + Math.min(plotW - 16, shoreSpeed * 8),
-        shoreY + laneH - 8,
-        tokens.magenta,
-        `u = ${shoreSpeed.toFixed(2)} m/s`,
-      );
-      // Velocity arrow — water frame (boat's engine)
-      drawArrow(
-        ctx,
-        margin + 4,
-        waterY + laneH - 8,
-        margin + 4 + Math.min(plotW - 16, u * 8),
-        waterY + laneH - 8,
-        tokens.cyan,
-        `u′ = ${u.toFixed(2)} m/s`,
-      );
-
-      // HUD bar at bottom — the addition statement
-      ctx.fillStyle = tokens.textDim;
-      ctx.font = tokens.fontHudLarge;
-      ctx.textAlign = "center";
-      ctx.fillText(
-        `u  =  u′ + v   ⇒   ${u.toFixed(2)} + ${v.toFixed(2)} = ${shoreSpeed.toFixed(2)} m/s`,
-        width / 2,
-        height - 10,
-      );
+      // ---- The sum: v, then u′ from its tip, and u ----
+      ctx.strokeStyle = tokens.axes;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(vx(AXIS.from), axisY);
+      ctx.lineTo(vx(AXIS.to), axisY);
+      for (const tick of [-5, 0, 5, 10]) {
+        ctx.moveTo(vx(tick), axisY);
+        ctx.lineTo(vx(tick), axisY + u(4));
+      }
+      ctx.stroke();
+      for (const tick of [-5, 0, 5, 10]) {
+        drawLabel(ctx, tick === 10 ? "10 m/s" : signed(tick, 0), vx(tick), axisY + u(11), {
+          bounds,
+          color: tokens.textLabel,
+          font: tokens.fontHudSmall,
+          align: "center",
+          margin: 1,
+        });
+      }
+      ctx.strokeStyle = tokens.gridHeavy;
+      ctx.setLineDash([u(2), u(3)]);
+      ctx.beginPath();
+      ctx.moveTo(vx(0), arrowY(0) - u(6));
+      ctx.lineTo(vx(0), axisY);
+      ctx.moveTo(vx(current), arrowY(0));
+      ctx.lineTo(vx(current), arrowY(1));
+      ctx.moveTo(vx(shore), arrowY(1));
+      ctx.lineTo(vx(shore), arrowY(2));
+      ctx.stroke();
+      ctx.setLineDash([]);
+      arrows.forEach(({ key, name, from, to, color }, i) => {
+        const y = arrowY(i);
+        if (Math.abs(to - from) * unit > u(3)) {
+          drawArrow(ctx, vx(from), y, vx(to), y, color, u(activeKey === key ? 3.5 : 2), u(Math.min(7, Math.abs(to - from) * unit)));
+        } else {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(vx(to), y, u(3), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        drawLabel(ctx, name, (vx(from) + vx(to)) / 2, y - u(10), {
+          bounds,
+          color,
+          font: tokens.fontLabel,
+          align: "center",
+          plate: tokens.bg,
+          scale: tokens.scale,
+        });
+      });
     },
   });
+  playbackRef.current = playback;
 
   return (
-    <div ref={containerRef} className="w-full pb-3">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-      />
-      <div className="mt-3 grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2 px-3 text-xs">
-        <label className="font-mono text-[var(--color-fg-3)]">u′ (boat in water)</label>
-        <input
-          type="range"
-          min={-8}
-          max={8}
-          step={0.1}
-          value={boatSpeed}
-          onChange={(e) => setBoatSpeed(parseFloat(e.target.value))}
-          style={{ accentColor: "var(--color-cyan)" }}
-        />
-        <span className="w-20 text-right font-mono text-[var(--color-fg-1)]">{boatSpeed.toFixed(2)} m/s</span>
-
-        <label className="font-mono text-[var(--color-fg-3)]">v (current)</label>
-        <input
-          type="range"
-          min={-6}
-          max={6}
-          step={0.1}
-          value={currentSpeed}
-          onChange={(e) => setCurrentSpeed(parseFloat(e.target.value))}
-          style={{ accentColor: "var(--color-cyan)" }}
-        />
-        <span className="w-20 text-right font-mono text-[var(--color-fg-1)]">{currentSpeed.toFixed(2)} m/s</span>
-      </div>
-      <div className="mt-1 px-3 font-mono text-[10px] text-[var(--color-fg-3)]">
-        Cyan boat = water frame (boat at u′). Magenta marker = shore-frame projection at u = u′ + v.
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" />
+          <SceneReadout
+            items={[
+              { label: t("shore"), value: `${signed(shore)} m/s`, color: "var(--color-cyan)", guideKey: "shore" },
+              {
+                label: t("bankDistance"),
+                value: `${signed(shore * playback.time)} m`,
+                color: "var(--color-cyan)",
+                guideKey: "bankDistance",
+              },
+              {
+                label: t("waterDistance"),
+                value: `${signed(boat * playback.time)} m`,
+                color: "var(--color-magenta)",
+                guideKey: "waterDistance",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("boat")}
+            guideKey="boat"
+            value={boat}
+            min={-BOAT_MAX}
+            max={BOAT_MAX}
+            step={0.5}
+            onChange={setBoat}
+            display={`${signed(boat)} m/s`}
+          />
+          <SceneSlider
+            label={t("current")}
+            guideKey="current"
+            value={current}
+            min={0}
+            max={CURRENT_MAX}
+            step={0.5}
+            onChange={setCurrent}
+            display={`${signed(current)} m/s`}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function drawBoat(ctx: CanvasRenderingContext2D, x: number, y: number, color: string) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.fillStyle = color;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 1.4;
-  // hull
-  ctx.beginPath();
-  ctx.moveTo(-12, 4);
-  ctx.lineTo(12, 4);
-  ctx.lineTo(8, 10);
-  ctx.lineTo(-8, 10);
-  ctx.closePath();
-  ctx.fill();
-  // mast
-  ctx.beginPath();
-  ctx.moveTo(0, 4);
-  ctx.lineTo(0, -10);
-  ctx.stroke();
-  // sail
-  ctx.beginPath();
-  ctx.moveTo(0, -10);
-  ctx.lineTo(8, 4);
-  ctx.lineTo(0, 4);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
-
-function drawArrow(
-  ctx: CanvasRenderingContext2D,
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-  color: string,
-  label?: string,
-) {
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.moveTo(x1, y1);
-  ctx.lineTo(x2, y2);
-  ctx.stroke();
-  // arrowhead
-  const ang = Math.atan2(y2 - y1, x2 - x1);
-  const ah = 5;
-  ctx.beginPath();
-  ctx.moveTo(x2, y2);
-  ctx.lineTo(x2 - ah * Math.cos(ang - Math.PI / 6), y2 - ah * Math.sin(ang - Math.PI / 6));
-  ctx.lineTo(x2 - ah * Math.cos(ang + Math.PI / 6), y2 - ah * Math.sin(ang + Math.PI / 6));
-  ctx.closePath();
-  ctx.fill();
-  if (label) {
-    ctx.font = "11px monospace";
-    ctx.textAlign = "left";
-    ctx.fillText(label, x2 + 6, y2 + 4);
-  }
-  ctx.restore();
 }

@@ -26,9 +26,10 @@ export function parallelPlateCapacitance(
  *
  *   U = ½ C V²
  *
- * Equivalently U = Q²/(2C) = ½ Q V. The factor of ½ is the give-away that
- * something interesting happened during charging — only half the work done by
- * the battery ends up on the plates; the other half is dissipated.
+ * Equivalently U = Q²/(2C) = ½ Q V. The ½ is there because the voltage rises
+ * from 0 to V while the charge goes on, so an average bit of charge is moved
+ * through ½V. How much energy the source spends on top of this depends on how
+ * the capacitor is charged: see `capacitor-charging.ts`.
  */
 export function energyStored(C: number, V: number): number {
   return 0.5 * C * V * V;
@@ -45,4 +46,25 @@ export function energyStored(C: number, V: number): number {
  */
 export function energyDensity(E: number, kappa: number = 1, eps0: number = EPSILON_0): number {
   return 0.5 * eps0 * kappa * E * E;
+}
+
+/**
+ * Capacitance of a lone sphere of radius `R` (m), measured against infinity.
+ *
+ *   C = 4π ε₀ R
+ */
+export function sphereCapacitance(R: number, eps0: number = EPSILON_0): number {
+  return 4 * Math.PI * eps0 * R;
+}
+
+/**
+ * Pull between two charged plates of area `A` with a field `E` in the empty
+ * gap, in newtons.
+ *
+ *   F = ½ ε₀ E² A = Q² / (2 ε₀ A)
+ *
+ * Each plate sits in the other plate's field alone, which is E/2.
+ */
+export function plateForce(E: number, A: number, eps0: number = EPSILON_0): number {
+  return energyDensity(E, 1, eps0) * A;
 }

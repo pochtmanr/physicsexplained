@@ -1,0 +1,16 @@
+{
+  "name": "Wave Equation for the Electric Field in One Dimension",
+  "whatItSolves": "Says how the electric field of a wave that travels along x changes in space and time. Any shape that moves along x at the speed c = 1/√(μ₀ε₀) without changing satisfies it. The magnetic field obeys the same equation, and so does any other plain wave, with its own speed in place of c.",
+  "whenToUse": "To check whether a given field can be a wave in empty space, and to read off its speed: compare with the general wave equation, where the factor in front of the time derivative is one over the speed squared.",
+  "whenNotTo": "Where there are charges or currents, which add terms of their own. If the field varies in all three directions, use the full equation with three space derivatives.",
+  "commonMistakes": "Reading the product of the constants as the speed itself; it is one over the speed squared. Thinking that the equation fixes the shape or the frequency of the wave: it fixes only the speed. Changing to a moving frame by the Galilean rule and expecting the same form: extra terms with the speed of the frame appear.",
+  "validity": "Empty space, with a field that depends on x and t only and points across x. In a uniform insulator the constants of the material take the place of the two constants.",
+  "symbols": {
+    "E": "Electric field, across the direction of travel.",
+    "x": "Distance along the direction of travel.",
+    "t": "Time.",
+    "mu0": "Permeability of empty space.",
+    "eps0": "Permittivity of empty space.",
+    "c": "Speed of light in vacuum, equal to 1/√(μ₀ε₀)."
+  }
+}

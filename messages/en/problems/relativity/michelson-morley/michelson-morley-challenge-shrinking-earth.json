@@ -1,0 +1,54 @@
+{
+  "statement": "FitzGerald in 1889 and Lorentz in 1892 proposed that bodies shorten along their motion through the aether by just enough to hide the wind. With the Earth's speed of 29.8 km/s, by what fraction must a body shorten? How much is that for an 11 m arm, and how much for the Earth's diameter of 12 742 km? Use c = 2.998 × 10⁸ m/s and keep only the leading term.",
+  "steps": {
+    "approach": {
+      "prompt": "What must the shortened arm L∥ satisfy?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The round trip along the motion with L∥ takes as long as the round trip across it with L."
+        },
+        {
+          "id": "b",
+          "text": "The light must cover the same distance in the aether on the way out as on the way back.",
+          "why": "Out and back along the motion are always unequal in the aether's frame. Only the total time matters to the fringes."
+        },
+        {
+          "id": "c",
+          "text": "Both arms shorten by the same factor.",
+          "why": "Then both times shrink alike and their difference stays. Only a change of the ratio of the two arms can cancel it."
+        },
+        {
+          "id": "d",
+          "text": "The arm shortens by v/c, one part in ten thousand.",
+          "why": "The delay to be cancelled is of second order. A shortening by v/c would be ten thousand times too much and would itself move the fringes."
+        }
+      ]
+    },
+    "part": {
+      "prompt": "Find the fraction by which the length must shrink, in units of 10⁻⁹.",
+      "hint": "L∥/L = √(1 − v²/c²), which is close to 1 − v²/2c².",
+      "commonMistakes": [
+        "forgot the factor ½ from the root",
+        "used v/c instead of its square"
+      ]
+    },
+    "arm": {
+      "prompt": "By how much does an 11 m arm shorten, in nanometres?",
+      "hint": "Multiply the length by the fraction.",
+      "commonMistakes": [
+        "used 22 m, the way there and back"
+      ]
+    },
+    "earth": {
+      "prompt": "By how much would the Earth's diameter shorten, in centimetres?",
+      "hint": "Turn 12 742 km into metres, multiply by the same fraction, and convert to centimetres.",
+      "commonMistakes": [
+        "used the radius instead of the diameter",
+        "slipped by a factor of 1000 between km and m"
+      ]
+    }
+  },
+  "finalAnswerProse": "A shortening by five parts in a thousand million is enough: 54 nm for the arm, a tenth of a wavelength, and about 6.3 cm for the whole Earth.",
+  "walkthrough": "Set the two round trips equal: (2L∥/c)/(1 − v²/c²) = (2L/c)/√(1 − v²/c²). This gives L∥ = L √(1 − v²/c²) ≈ L (1 − v²/2c²).\n\nWith v/c = 9.94 × 10⁻⁵ the fraction is v²/2c² = 4.94 × 10⁻⁹.\n\nThe arm: 11 m × 4.94 × 10⁻⁹ = 5.4 × 10⁻⁸ m = 54 nm, about a tenth of the wavelength of yellow light. Out and back that makes a fifth of a wavelength, and turning doubles it to the 0.4 fringe that has to be hidden.\n\nThe Earth: 1.2742 × 10⁷ m × 4.94 × 10⁻⁹ = 0.063 m, about 6.3 cm. Lorentz gave this example himself in 1892."
+}

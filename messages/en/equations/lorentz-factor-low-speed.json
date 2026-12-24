@@ -1,0 +1,13 @@
+{
+  "name": "Lorentz Factor at Low Speed",
+  "whatItSolves": "Gives the small amount by which the Lorentz factor exceeds 1 when the speed is far below that of light. It is also the fraction of its time that a slow-moving clock loses.",
+  "whenToUse": "For aircraft, satellites, planets and spacecraft, where the difference from 1 is lost in the rounding of a calculator.",
+  "whenNotTo": "Above about a tenth of the speed of light, when the exact Lorentz factor is needed.",
+  "commonMistakes": "Forgetting the factor one half. Taking v/c instead of its square. Adding the result to a clock's reading instead of taking it off.",
+  "validity": "The error is below 1 per cent of γ − 1 for speeds up to a tenth of the speed of light, and grows as the square of the speed.",
+  "symbols": {
+    "gamma": "The Lorentz factor, just above 1.",
+    "v": "The speed of the clock, far below the speed of light.",
+    "c": "The speed of light in empty space, the same in every inertial frame."
+  }
+}

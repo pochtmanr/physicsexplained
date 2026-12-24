@@ -1,0 +1,14 @@
+{
+  "name": "Work to Pull a Charge off a Grounded Plane",
+  "whatItSolves": "Gives the work needed to take a charge slowly from a distance d in front of a grounded plane to a great distance. It is half the work for two real charges q and −q that start 2d apart.",
+  "whenToUse": "The binding of a charge to a metal surface: beads and dust on a plate, ions at an electrode, and the outer part of the barrier an electron meets when it leaves a metal.",
+  "whenNotTo": "Distances within a few tenths of a nanometre of a metal surface. It is not the whole work function of a metal, which also has to bring the electron out through the surface itself.",
+  "commonMistakes": "Using the energy of a real pair, q²/(8πε₀d), which is twice too large. The image moves as the charge moves, so its pull fades faster.",
+  "validity": "Point charge moved slowly, plane infinite, grounded and perfectly conducting. The potential energy of the charge at distance d is minus this work, with zero far away.",
+  "symbols": {
+    "W": "Work done by the outside force.",
+    "q": "The real charge. Its sign does not affect the size of the result.",
+    "d": "Distance from the plane at the start.",
+    "epsilon_0": "Vacuum permittivity."
+  }
+}

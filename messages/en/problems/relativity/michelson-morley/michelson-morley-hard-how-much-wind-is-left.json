@@ -1,0 +1,53 @@
+{
+  "statement": "In 1887 Michelson and Morley expected 0.4 fringe and concluded that the real shift was certainly less than 0.02 and probably less than 0.01. Each arm was 11 m long, and they reckoned with light of 550 nm. What limits does this set on the speed of an aether wind, and what part of the Earth's 29.8 km/s is the first one? Use c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "The shift is at least twenty times smaller than expected. What does that say about the wind?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It is at least twenty times slower than the Earth's orbital speed.",
+          "why": "That would hold if the shift were proportional to v. It is proportional to v², so the speed falls only by the square root of twenty."
+        },
+        {
+          "id": "b",
+          "text": "It is zero, since a null result means no wind.",
+          "why": "A measurement gives a limit, not an exact zero. A slow enough wind would have been hidden in the scatter of the readings."
+        },
+        {
+          "id": "c",
+          "text": "Nothing, unless we know the direction of the wind.",
+          "why": "The stone was turned through all directions in the plane of the floor, so any steady wind along the floor would have shown up."
+        },
+        {
+          "id": "d",
+          "text": "It is slower than the orbital speed by at least a factor √20, about 4.5."
+        }
+      ]
+    },
+    "v1": {
+      "prompt": "Find the highest wind that would keep the shift below 0.02 fringe, in km/s.",
+      "hint": "Solve ΔN = (2L/λ)(v²/c²) for v.",
+      "commonMistakes": [
+        "forgot the square root",
+        "used 22 m as L and doubled it again"
+      ]
+    },
+    "part": {
+      "prompt": "What part of the Earth's orbital speed is that?",
+      "hint": "Divide by 29.8 km/s.",
+      "commonMistakes": [
+        "compared the shifts instead of the speeds"
+      ]
+    },
+    "v2": {
+      "prompt": "Now find the highest wind for a shift below 0.01 fringe, in km/s.",
+      "hint": "Half the shift means a speed smaller by √2.",
+      "commonMistakes": [
+        "halved the speed because the shift was halved"
+      ]
+    }
+  },
+  "finalAnswerProse": "The wind was certainly below 6.7 km/s, less than a quarter of the Earth's orbital speed, and probably below 4.7 km/s, less than a sixth.",
+  "walkthrough": "Solve for the speed: v = c √(λ ΔN / 2L).\n\nFor ΔN = 0.02: λ ΔN / 2L = 5.5 × 10⁻⁷ × 0.02 / 22 = 5.0 × 10⁻¹⁰. The root is 2.24 × 10⁻⁵, and v = 6.7 km/s.\n\nThat is 6.7/29.8 = 0.225 of the orbital speed, just under a quarter.\n\nFor ΔN = 0.01 the speed is smaller by √2: 4.7 km/s, or 0.16 of the orbital speed, just under a sixth.\n\nThese are the authors' own words: the relative velocity is \"probably less than one sixth the earth's orbital velocity, and certainly less than one-fourth\". The square makes such an experiment a weak judge of slow winds: a limit ten times better on the speed needs a hundred times better on the fringes."
+}

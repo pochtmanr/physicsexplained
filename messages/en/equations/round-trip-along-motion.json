@@ -1,0 +1,14 @@
+{
+  "name": "Light's Round Trip Along the Motion",
+  "whatItSolves": "Time for light to go out to a mirror and back when the instrument moves along the arm, seen from the frame in which light moves at c and the arm at v. It is the sum of L/(c − v) out and L/(c + v) back.",
+  "whenToUse": "An interferometer or light clock whose arm points along its motion, described from outside. L is the arm's length in the frame of the description.",
+  "whenNotTo": "In the instrument's own frame: there the arm is at rest and the time is 2L/c. In relativity L must be the shortened length, or the result is too long by the factor γ.",
+  "commonMistakes": "Expecting the gain on the way back to make up for the loss on the way out. Using c − v as the speed of light: it is the rate at which the gap to the mirror closes. Putting in the length at rest and forgetting the contraction.",
+  "validity": "Exact kinematics in one inertial frame for v below c, in the aether theory and in relativity alike. The two differ only over the length L and over what a moving clock shows.",
+  "symbols": {
+    "t": "Time from the splitter to the mirror and back.",
+    "L": "Length of the arm along the motion, in the frame in which it moves.",
+    "v": "Speed of the instrument in that frame.",
+    "c": "Speed of light, 299 792 458 m/s."
+  }
+}

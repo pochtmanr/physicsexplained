@@ -1170,5 +1170,530 @@
         "b": "Reverse the turning and the curve bends the other way"
       }
     }
+  },
+  "relativity-lab": {
+    "title": "Relativity Lab",
+    "subtitle": "One set of events in two frames, and two light clocks passing each other",
+    "indexCardDescription": "Let lightning strike twice and watch the same light from the platform and from the train, with a spacetime diagram running beside them. Then send one light clock past another, and see why moving clocks tick slowly and moving lengths shrink.",
+    "aiPrompt": "I'm using a relativity lab simulation. On one bench two lightning strikes are shown at once in the platform's frame and in the train's frame, with a spacetime diagram; I set the speed of the train as a fraction of the speed of light, the distance and the time between the strikes, and whether Einstein's or Galileo's rules hold. On the other two light clocks pass each other; I choose which one is at rest, whether each has a second arm along the motion, and whether that arm is contracted. Explain what I'm seeing with my settings, why the two frames can disagree about the order of the strikes, and what I should change next to test the idea.",
+    "modeLabel": "Bench",
+    "modes": {
+      "frames": "Frames",
+      "clock": "Clock"
+    },
+    "theories": {
+      "einstein": "Einstein",
+      "galileo": "Galileo"
+    },
+    "clocks": {
+      "a": "Clock A",
+      "b": "Clock B"
+    },
+    "controls": {
+      "time": "Time",
+      "beta": "Speed v/c",
+      "clockBeta": "Speed v/c",
+      "separation": "Distance A to B",
+      "delay": "Time A to B",
+      "theory": "Rules",
+      "rest": "Seen from",
+      "lying": "Second arm along the motion",
+      "contracted": "Moving arm contracted"
+    },
+    "controlsLong": {
+      "time": "Moment of the run that is shown",
+      "beta": "Speed of the train as a fraction of the speed of light",
+      "clockBeta": "Speed of the moving clock as a fraction of the speed of light",
+      "separation": "Distance between the two strikes, measured on the platform",
+      "delay": "Time from strike A to strike B on the platform's clocks; negative when B comes first"
+    },
+    "intro": {
+      "frames": {
+        "title": "Two strikes, two frames",
+        "text": "Lightning strikes twice: at A, towards the rear of the train, and at B, towards the front. One picture is drawn in the platform's frame, the other in the train's. Under Einstein's rules light spreads at c in both, from the place where it started. Each observer stands midway between the two places in their own frame, so each can work out the order of the strikes from the order of the flashes. The two of them do not always agree."
+      },
+      "clock": {
+        "title": "Two clocks, each slow for the other",
+        "text": "In a light clock a flash runs between two mirrors, and each return is one tick. When the clock moves, the flash has to follow a slanted, longer path. Its speed is still c, so a tick takes longer. Choose the clock you watch from: whichever one you choose, it is the other that runs slowly."
+      }
+    },
+    "theoryTitle": "Which rules hold",
+    "theoryHint": {
+      "einstein": "Light moves at c in both frames. The price is that time is no longer common to them.",
+      "galileo": "One time for everybody. Then light can have the speed c in one frame only: here it is the platform's, and on the train it runs at c − v one way and c + v the other. Experiments do not find this."
+    },
+    "viewTitle": "What is set up",
+    "viewHint": "With a second arm along the motion each clock is a small Michelson–Morley interferometer. Switch the contraction off and the two arms of the moving clock no longer tick together. An observer riding with the clock would then find out that it moves, which no experiment has done.",
+    "presetsTitle": "Real cases",
+    "presets": {
+      "train": {
+        "name": "Einstein's train",
+        "meta": "His book of 1917",
+        "story": "Einstein's own example: lightning strikes the embankment at two places, at one time in the embankment's frame. For the passenger the strike at the front came first. He names no numbers. Here the train runs at 0.6c and the marks are 480 m apart on the platform. On the train they are 600 m apart, and strike B comes 1.20 µs before strike A.",
+        "source": "A. Einstein, Relativity: The Special and General Theory, section 9, translated by R. W. Lawson."
+      },
+      "orbit": {
+        "name": "Earth in orbit",
+        "meta": "29.8 km/s",
+        "story": "Let the platform stand still relative to the Sun and let the Earth be the train. The strikes, 480 m apart and simultaneous for the Sun, are 159 picoseconds apart for the Earth. Now choose Galileo: light on the Earth should then run at c plus or minus 29.8 km/s, depending on its direction. That is the kind of difference Michelson and Morley looked for in 1887 and did not find.",
+        "source": "NASA Space Science Data Coordinated Archive, Earth Fact Sheet (mean orbital velocity)."
+      },
+      "muons": {
+        "name": "Muons",
+        "meta": "Mount Washington, 0.9952c",
+        "story": "David Frisch and James Smith counted muons that came down at 0.9952c on average. In one hour high on Mount Washington 568 stopped in their detector. In an hour near sea level, 1907 m lower, they expected about 27 if muons aged at our rate, and counted 412. From all their data the muons' clocks ran slow by a factor of 8.8 ± 0.8. The factor here is 10.2; muons lose speed in the air on the way down, and the 8.4 ± 2 the authors expected allows for that.",
+        "source": "D. H. Frisch and J. H. Smith, American Journal of Physics 31, 342 (1963)."
+      },
+      "protons": {
+        "name": "LHC protons",
+        "meta": "6.8 TeV each",
+        "story": "At an energy of 6.8 TeV a proton in the Large Hadron Collider is only 2.9 m/s slower than light. A clock carried along would tick once while ours ticks 7247 times. The picture cannot show that: in this run its light barely leaves the lower mirror.",
+        "source": "Energy: CERN, The Large Hadron Collider. The speed is worked out from it and from the mass of the proton."
+      },
+      "station": {
+        "name": "Space Station",
+        "meta": "7.66 km/s",
+        "story": "Because of its speed a clock on the International Space Station falls 28.2 µs behind in a day. Gravity, which this lab leaves out, works the other way: clocks run faster higher up, and that gives back nearly 4 µs. After half a year in orbit an astronaut has aged about 4 or 5 milliseconds less than people on the ground.",
+        "source": "Speed: NASA NTRS 20160012062. The time differences are worked out here."
+      },
+      "airliner": {
+        "name": "Airliner",
+        "meta": "903 km/h",
+        "story": "A clock carried at the cruising speed of a Boeing 787 falls 30 billionths of a second behind in a day. In October 1971 Joseph Hafele and Richard Keating flew four caesium clocks round the world on ordinary airline flights. There the turning of the Earth and its gravity matter as much as the speed. With all three counted they expected a loss of 40 ± 23 ns eastward and a gain of 275 ± 21 ns westward. They measured a loss of 59 ± 10 ns and a gain of 273 ± 7 ns.",
+        "source": "J. C. Hafele and R. E. Keating, Science 177, 166 and 168 (1972); cruising speed Mach 0.85 from Qantas."
+      }
+    },
+    "eventsTitle": "The two strikes",
+    "status": {
+      "galileo": "One time for all: both frames give the strikes the same times, whatever the speed.",
+      "same": "Both strikes are one event: one place, one time. Every frame agrees on that.",
+      "spacelike": "The two frames disagree about the order. No signal could go from one strike to the other, so neither can have caused the other.",
+      "spacelikeSame": "At this speed both frames give the same order. A train at another speed, or running the other way, could give a different one, because no signal can link the strikes.",
+      "lightlike": "Light from one strike arrives exactly at the other. That is so in every frame, and so is the order.",
+      "timelike": "One strike could have caused the other. Every frame agrees on their order, whatever its speed.",
+      "bothRest": "Neither clock moves: they tick together.",
+      "inStep": "The moving clock ticks more slowly than the one at rest.",
+      "outOfStep": "The two arms of the moving clock have fallen out of step: without contraction the light takes longer along the motion than across it."
+    },
+    "orders": {
+      "together": "both at once",
+      "aFirst": "A first",
+      "bFirst": "B first"
+    },
+    "kinds": {
+      "same": "none",
+      "timelike": "timelike",
+      "lightlike": "lightlike",
+      "spacelike": "spacelike"
+    },
+    "read": {
+      "beta": "β = v/c",
+      "gamma": "γ",
+      "speed": "Speed",
+      "aPlatform": "Strike A, platform",
+      "aTrain": "Strike A, train",
+      "bPlatform": "Strike B, platform",
+      "bTrain": "Strike B, train",
+      "orderPlatform": "Order, platform",
+      "orderTrain": "Order, train",
+      "s2Platform": "Interval, platform",
+      "s2Train": "Interval, train",
+      "kind": "Kind",
+      "properTime": "Proper time between",
+      "properDistance": "Proper distance",
+      "platformSeesA": "Platform sees A",
+      "platformSeesB": "Platform sees B",
+      "passengerSeesA": "Passenger sees A",
+      "passengerSeesB": "Passenger sees B",
+      "tickRest": "Tick, at rest",
+      "tickMoving": "Tick, moving",
+      "lossPerDay": "Behind after a day",
+      "arm": "Moving arm",
+      "lyingTick": "Tick along the motion",
+      "out": "Leg with the motion",
+      "back": "Leg against it",
+      "time": "Time",
+      "ticks": {
+        "a": "Ticks of A",
+        "b": "Ticks of B"
+      },
+      "lyingTicks": {
+        "a": "A, along the motion",
+        "b": "B, along the motion"
+      }
+    },
+    "intervalTitle": "The interval",
+    "intervalHint": {
+      "einstein": "The interval is (cΔt)² − Δx². Distance and time differ from frame to frame, this combination does not. When it is positive, a clock could travel from one event to the other; at a steady speed it would count the square root of the interval, divided by c. When it is zero, only light can. When it is negative, nothing can, and the square root of its size is the distance in the frame where the events are simultaneous.",
+      "galileo": "The interval is (cΔt)² − Δx². Under Galileo's rules the two frames in general get different values for it, unless the strikes are simultaneous. The kind is the one the platform would give."
+    },
+    "sightTitle": "What each observer sees",
+    "sightHint": {
+      "einstein": "Each time is read on the clock standing beside the observer. Both observers are midway between the strikes in their own frame, so the light travels equally far to them from A and from B. The gap between the two flashes is therefore the gap between the strikes themselves in that frame, and not an effect of light arriving late.",
+      "galileo": "Each time is read on the one clock common to all. The passenger is still midway between the strikes, but by these rules light runs at c − v from A and at c + v from B. The gap between the flashes the passenger sees is therefore not the gap between the strikes."
+    },
+    "small": {
+      "zero": "The train stands still, so the two frames are one.",
+      "frames": "At this speed no picture can show the difference. In full, γ = {gamma}, and the train's clocks change the time from A to B by {gap}.",
+      "clock": "At this speed no picture can show the difference. In full, γ = {gamma}: in a day the moving clock falls {loss} behind.",
+      "fast": "One tick of the moving clock lasts {ticks} ticks of the clock at rest. The whole run is only {run}, so its light does not come back before the end.",
+      "galileo": "At this speed no picture can show the difference. By Galileo's rules light on the train would run at c − {speed} towards the front and at c + {speed} towards the rear, which would change the time between the two flashes the passenger sees by {gap}."
+    },
+    "clockTitle": "The moving clock",
+    "nowTitle": "At the time cursor",
+    "seeTitle": "What you see",
+    "see": {
+      "platform": {
+        "term": "Lower body.",
+        "text": "The platform, with its observer in the middle. In the train's picture it moves the other way, and by Einstein's rules it is the platform that is shorter."
+      },
+      "train": {
+        "term": "Upper body.",
+        "text": "The train, with the passenger in the middle. The short lines are the marks that the lightning left on both bodies. Both pictures have the same scale, so lengths can be compared."
+      },
+      "light": {
+        "term": "Circles.",
+        "text": "The light of the strikes: a full line for A, a dashed one for B. A circle stays centred on the place where the strike happened in that frame. Under Galileo's rules the circles in the train's picture are carried back with the platform. In the diagram the same light runs along the lines at 45°."
+      },
+      "seen": {
+        "term": "Letters beside an observer.",
+        "text": "The flashes that have reached them, in the order of arrival. The small circles in the diagram are the same arrivals, filled once they have happened; at high speeds the last of them lie beyond its edge."
+      },
+      "axes": {
+        "term": "Axes x′ and ct′.",
+        "text": "The train's axes, drawn in the platform's diagram. They lean towards the light by equal angles. Under Galileo's rules only ct′ leans."
+      },
+      "now": {
+        "term": "Two wide lines.",
+        "text": "Everything that happens now: the level line in the platform's frame, the other in the train's. Under Galileo's rules the two are one line. Both frames are shown at the same reading of their own clocks. A strike happens in a frame when that frame's line reaches it."
+      },
+      "upright": {
+        "term": "Path between the mirrors.",
+        "text": "The way of the light so far: straight up and down in the clock at rest, slanted in the one that moves."
+      },
+      "legs": {
+        "term": "Lines under the second arm.",
+        "text": "The present round trip along the motion: a full line for the leg out, a dashed one for the leg back. In the moving clock one leg chases a mirror that runs away and is long, the other meets one that comes closer and is short."
+      },
+      "ticks": {
+        "term": "Numbers.",
+        "text": "Whole ticks so far. Both clocks start together when they pass each other."
+      },
+      "graph": {
+        "term": "Graph.",
+        "text": "The factor γ by which a moving clock is slow, against β. The filled point is your setting, the rings are real cases. Up to a tenth of the speed of light the curve hardly leaves 1."
+      }
+    },
+    "readMore": "Read more",
+    "topics": {
+      "simultaneity": "Relative simultaneity",
+      "galilean": "Galilean relativity",
+      "postulates": "Einstein's two postulates",
+      "maxwell": "Maxwell and the speed of light",
+      "michelson": "The Michelson–Morley experiment"
+    },
+    "modelTitle": "About the model",
+    "modelNote": {
+      "frames": "The two origins meet at time zero, and the strikes lie symmetrically about them. If the strikes are close in place and far apart in time, A can hit the train ahead of the passenger and B behind. The strikes are points on the track, and the bodies reach 45 m beyond their marks. The observers are drawn much larger than they are. The bodies are drawn where they are at one moment of the picture's frame, which is not what a camera would record.",
+      "framesMethod": "Events are carried over with x′ = γ(x − vt) and t′ = γ(t − vx/c²), or with x′ = x − vt and t′ = t under Galileo's rules. The arrivals are found where the light meets the observer on the platform's side, and then carried over in the same way.",
+      "clock": "The mirrors are 1.5 m apart, so a clock at rest ticks every 10 ns. Nothing but uniform speed is counted: no gravity, no turning, no starting or stopping. In the real cases the speed is taken relative to the ground for the airliner and the muons, to the centre of the Earth for the Station and to the ring for the protons.",
+      "clockMethod": "Across the motion the light climbs at √(c² − v²), which gives a tick of 2L/√(c² − v²). Along it the legs take L/(c − v) and L/(c + v), where L is the length of the moving arm. The two agree only if L is shorter by the factor γ."
+    },
+    "canvas": {
+      "pace": "slowed {factor} times",
+      "platformFrame": "platform's frame",
+      "trainFrame": "train's frame",
+      "nowPlatform": "now, platform",
+      "nowTrain": "now, train",
+      "clockA": "clock A",
+      "clockB": "clock B",
+      "atRest": "at rest",
+      "moving": "moving",
+      "upright": "up",
+      "lying": "along",
+      "slowCases": "Earth, ISS, jet",
+      "muons": "muons",
+      "protons": "LHC protons"
+    },
+    "canvasLabel": {
+      "einstein": "Two pictures of the same two lightning strikes, in the platform's frame and in the train's, and a spacetime diagram with the axes of both. The train moves at {beta} of the speed of light. Order of the strikes on the platform: {platform}. On the train: {train}.",
+      "galileo": "Two pictures of the same two lightning strikes under Galileo's rules, with one time for both frames, and a spacetime diagram. The train moves at {beta} of the speed of light, and on it light does not run equally fast both ways. Order of the strikes in both frames: {platform}.",
+      "clock": "Two light clocks passing each other at {beta} of the speed of light, seen from {rest}, and a graph of the factor gamma against the speed. The moving clock is slow by the factor {gamma}."
+    },
+    "hint": {
+      "frames": {
+        "a": "Drag a strike in the diagram, or drag elsewhere in it to move time",
+        "b": "Switch to Galileo and watch the train's light"
+      },
+      "clock": {
+        "a": "Watch from the other clock: now the first one is slow",
+        "b": "Switch the contraction off and count the ticks"
+      }
+    }
+  },
+  "electric-field-lab": {
+    "title": "Electric Field Lab",
+    "subtitle": "Place charges, read their field and potential, and send a particle through",
+    "indexCardDescription": "Place up to eight charges and drag them about: field lines, equipotentials, a potential map, two probes and a Gaussian sphere follow. Add a grounded plane. Then release an electron, a proton or an alpha particle in the same field and watch its energy.",
+    "aiPrompt": "I'm using an electric field lab. In one mode I place up to eight point charges, with or without a grounded conducting plane, and see field lines, equipotentials at even voltage steps, arrows and a potential map; two probes give field, potential, the voltage between them and the work to carry a test charge, and a Gaussian sphere gives the flux. In the other an electron, proton, alpha particle or dust grain is released in that field and its kinetic, potential and total energy are plotted against time. Explain what I'm seeing with my settings and what I should change next to test the idea.",
+    "modeLabel": "Mode",
+    "modes": {
+      "charges": "Charges",
+      "path": "Path"
+    },
+    "add": "Add a charge",
+    "remove": "Remove the charge",
+    "full": "Eight charges is the most the lab holds. Remove one to add another.",
+    "slowed": "slowed {times} times",
+    "controls": {
+      "time": "Time",
+      "charge": "Charge {n}",
+      "radius": "Radius",
+      "test": "Test charge",
+      "launch": "Start speed",
+      "heading": "Direction",
+      "plane": "Grounded plane",
+      "step": "Voltage step"
+    },
+    "controlsLong": {
+      "time": "Position of the time cursor",
+      "charge": "Size and sign of charge {n}",
+      "radius": "Radius of the Gaussian sphere",
+      "test": "Test charge at the probes",
+      "launch": "Start speed of the particle",
+      "heading": "Start direction, in degrees anticlockwise from the x axis",
+      "x": "Position along x",
+      "y": "Position along y"
+    },
+    "intro": {
+      "charges": {
+        "title": "One field, many ways to see it",
+        "text": "Drag the charges and the picture is worked out again. Field lines show which way a positive charge is pushed. Equipotentials join points at the same voltage and cross the lines at right angles. The probes A and B read the numbers."
+      },
+      "path": {
+        "title": "Let a particle go",
+        "text": "A test particle moves through the field of the same charges. The lab opens with a proton let go at rest at equal distances from two opposite charges: it swings to and fro, and it does not keep to a field line, because its speed carries it on. The graph shows kinetic energy turning into potential energy and back."
+      }
+    },
+    "presetsTitle": "Cases",
+    "presets": {
+      "dipole": {
+        "name": "Dipole",
+        "meta": "+3 and −3 nC",
+        "story": "Two equal and opposite charges, 6 cm apart. Every point at equal distance from both, like A, is at 0 V, yet the field there is 12.9 kV/m: a potential of zero does not mean no field.",
+        "source": "OpenStax, University Physics, Vol. 2, sections 5.6 and 7.5."
+      },
+      "one": {
+        "name": "One charge",
+        "meta": "+3 nC",
+        "story": "B is twice as far from the charge as A. The potential falls to a half, from 899 to 449 V, and the field to a quarter, from 30.0 to 7.49 kV/m. The equipotentials are cuts through spheres; equal voltage steps lie farther and farther apart.",
+        "source": "OpenStax, University Physics, Vol. 2, sections 5.6 and 7.5."
+      },
+      "equal": {
+        "name": "Equal charges",
+        "meta": "+3 and +3 nC",
+        "story": "Midway between two equal charges the two fields cancel, so probe A reads no field. The potential there is 1.80 kV, because potentials of one sign add. Seen from far away the pair acts like one charge of 6 nC.",
+        "source": "OpenStax, University Physics, Vol. 2, section 5.6."
+      },
+      "quadrupole": {
+        "name": "Quadrupole",
+        "meta": "Four in a square",
+        "story": "Charges of equal size and alternating sign on the corners of a square. In the middle both field and potential are zero, and both axes through it are at 0 V. The field dies away faster than that of a dipole.",
+        "source": "Oregon State University, Paradigms in Physics, Drawing Equipotential Surfaces."
+      },
+      "plates": {
+        "name": "Two rows",
+        "meta": "Towards a capacitor",
+        "story": "Two rows of four charges stand in for a pair of charged plates. Between the rows the equipotentials run nearly parallel and evenly spaced: A and B, 2 cm apart, both read 100 kV/m. Next to a charge that breaks down, as it would not beside a smooth plate.",
+        "source": "OpenStax, University Physics, Vol. 2, section 7.5, for real plates; the rows are our own."
+      },
+      "plane": {
+        "name": "Over a plane",
+        "meta": "Charge and ground",
+        "story": "A charge of +3 nC, 4 cm above a grounded metal plane. The lab finds the field with an image charge of −3 nC, 4 cm below the surface. Field lines meet the plane at right angles, and it pulls the charge with 12.6 µN, the force between the charge and its image.",
+        "source": "R. Fitzpatrick, Classical Electromagnetism, University of Texas at Austin, The method of images."
+      },
+      "deflection": {
+        "name": "Deflection",
+        "meta": "Thomson's tube, 1897",
+        "story": "The numbers are those of the tube in which J. J. Thomson bent cathode rays in 1897: a field of 15 kV/m between two metal plates in most of his runs, and rays at 2.2 to 2.8 × 10⁷ m/s. Here an electron at 2.8 × 10⁷ m/s crosses between two rows of charges whose field is 15.2 kV/m in the middle. Our rows are farther apart than his plates, which were 5 cm long and 1.5 cm apart.",
+        "source": "J. J. Thomson, Cathode Rays, Philosophical Magazine 44 (1897) 293."
+      },
+      "alpha": {
+        "name": "Gold nucleus",
+        "meta": "Alpha, 7.7 MeV",
+        "story": "An alpha particle that left its source with 7.7 MeV heads straight for a gold nucleus of charge 79 e. At 100 fm, where the picture begins, 2.28 MeV is already potential energy. It stops 29.6 fm from the centre and goes back. Move the start up by 10 fm and it turns through 120° instead.",
+        "source": "Institute of Physics, TAP episode 522, The size of the nucleus."
+      }
+    },
+    "thingsTitle": "Charges and places",
+    "things": {
+      "charge": "No. {n}",
+      "a": "Probe A",
+      "b": "Probe B",
+      "ring": "Sphere",
+      "start": "Start"
+    },
+    "thingsHint": {
+      "bench": "Drag things on the picture, or choose one here and set its place with the sliders. x and y are counted from the middle of the picture; x runs along the length bar, y is up.",
+      "nucleus": "Here a charge is a nucleus, counted in elementary charges e; gold has 79. Lengths are in femtometres: 1 fm is 10⁻¹⁵ m. x runs along the length bar, y is up."
+    },
+    "particleTitle": "Test particle",
+    "particles": {
+      "electron": "Electron",
+      "proton": "Proton",
+      "alpha": "Alpha particle",
+      "dust": "Dust grain"
+    },
+    "particleMeta": {
+      "electron": "−e",
+      "proton": "+e",
+      "alpha": "+2e",
+      "dust": "+10 000 e"
+    },
+    "particleHint": "Change the particle and the lab keeps the voltage that would have given it its start speed. Proton, alpha particle and dust grain then follow one and the same path, only at different speeds: in an electric field that stands still, mass changes the timing and not the track.",
+    "probesTitle": "At the probes",
+    "ringTitle": "Gaussian sphere",
+    "runTitle": "The whole run",
+    "nowTitle": "At the time cursor",
+    "status": {
+      "charge": "The particle reaches a charge, and the run stops there.",
+      "plane": "The particle reaches the plane, and the run stops there.",
+      "edge": "The particle leaves the picture.",
+      "long": "Still on its way when the run is stopped.",
+      "still": "No force and no speed: the particle stays where it is.",
+      "blocked": "The start is on a charge or on the plane. Move it away."
+    },
+    "read": {
+      "field": "Field",
+      "direction": "Its direction",
+      "potential": "Potential",
+      "force": "Force",
+      "onCharge": "The probe is on a charge. The formulas for a point charge give no finite value there.",
+      "voltage": "Voltage, A minus B",
+      "work": "Work from A to B",
+      "workHint": "The force is the one on the test charge. The work is what you must do to carry it slowly from A to B; it is the same along every way. Below zero, the field does the work. Directions are in degrees, anticlockwise from the x axis.",
+      "inside": "Charge inside",
+      "flux": "Flux out",
+      "onRing": "Field on the circle",
+      "ringHint": "The circle is the cut through a sphere. The flux through the whole sphere is the charge inside divided by ε₀, wherever that charge sits. Charges outside change the field on the sphere, but not the flux.",
+      "duration": "Duration",
+      "topSpeed": "Greatest speed",
+      "closest": "Nearest to a charge",
+      "startEnergy": "Kinetic energy at the start",
+      "time": "Time",
+      "speed": "Speed",
+      "kinetic": "Kinetic energy K",
+      "potentialEnergy": "Potential energy U",
+      "total": "Total K + U",
+      "energyHint": "Potential energy is counted from zero far away from all charges. One electronvolt, eV, is what one elementary charge gains across one volt: 1.602 × 10⁻¹⁹ J."
+    },
+    "fast": {
+      "near": "The particle reaches {share} of the speed of light. The lab uses Newton's mechanics, whose kinetic energy is {error} too small at that speed, so the result is no longer exact.",
+      "beyond": "By Newton's mechanics the particle would pass the speed of light. No particle can, so this result does not hold."
+    },
+    "viewTitle": "What is shown",
+    "layers": {
+      "lines": "Field lines",
+      "levels": "Equipotentials",
+      "arrows": "Field arrows",
+      "map": "Potential map",
+      "probes": "Probes A and B",
+      "cut": "Graph from A to B",
+      "loop": "Gaussian sphere"
+    },
+    "planeCharge": "Charge drawn from the ground onto the plane: {charge}, equal and opposite to all the charge above it.",
+    "seeTitle": "What you see",
+    "see": {
+      "charges": {
+        "term": "Charges.",
+        "text": "The sign inside tells + from −; the value stands below. A broken ring marks the one you have chosen."
+      },
+      "lines": {
+        "term": "Field lines.",
+        "text": "They run from + to −, to the plane, or out of the picture. A charge gets lines in proportion to its size, as far as a flat picture allows: four for each nC, or one for each 5 e at a nucleus. Beside stronger charges a weak one can receive too many, and among many charges some get a few more or fewer than their share."
+      },
+      "levels": {
+        "term": "Equipotentials.",
+        "text": "Neighbours differ by the voltage step. Those below zero are dashed, and 0 V is the heavier line. Very close to a charge they are left out."
+      },
+      "arrows": {
+        "term": "Field arrows.",
+        "text": "All have one length and show direction only. A heavier arrow stands for a stronger field."
+      },
+      "map": {
+        "term": "Potential map.",
+        "text": "The tint deepens with distance from 0 V, in one tint above it and another below. The numbers on the equipotentials give the sign."
+      },
+      "probes": {
+        "term": "Probes.",
+        "text": "The arrow at A and B gives the direction of the field. The graph follows the dotted line from A to B: the potential, and the part of the field along the line, which is minus the slope of the potential. Drag across the graph to find the place."
+      },
+      "loop": {
+        "term": "Dashed circle.",
+        "text": "The Gaussian sphere, cut through its middle. Drag the circle to move it and the dot on it to resize it."
+      },
+      "trail": {
+        "term": "Path.",
+        "text": "The full line is the way covered, the faint one the way ahead. The arm at the start sets the direction."
+      },
+      "velocity": {
+        "term": "Arrow along the path.",
+        "text": "The velocity. The faster, the longer."
+      },
+      "force": {
+        "term": "Arrow of fixed length.",
+        "text": "The direction of the force. Its size is among the readings, because near a charge it grows too fast to draw."
+      },
+      "energy": {
+        "term": "Graph.",
+        "text": "Kinetic energy K as a full line, potential energy U dashed, and their sum as a heavy line that stays level. Drag across the graph to move through time."
+      }
+    },
+    "readMore": "Read more",
+    "topics": {
+      "coulomb": "Coulomb's law",
+      "field": "The electric field",
+      "gauss": "Gauss's law",
+      "potential": "Electric potential",
+      "capacitance": "Capacitance and field energy",
+      "conductors": "Conductors and shielding",
+      "images": "The method of images"
+    },
+    "modelTitle": "About the model",
+    "modelNote": {
+      "cut": "The picture is a flat cut through three-dimensional space, and all charges lie in it. The numbers are those of real point charges, with a field that falls as 1/r². The spacing of the lines is not: on a flat drawing it opens as r, so read the strength from a probe and not from the gaps.",
+      "charges": "Charges stay where you put them; in reality something has to hold them. Each stands for a ball 3 mm across, or 14 fm at a nucleus, and nothing is read inside it. The plane is a perfect conductor without end. In dry air the field cannot go much above 3 MV/m before a spark; the lab does not stop there.",
+      "chargesMethod": "Fields and potentials are sums of Coulomb's law, with image charges for the plane. Field lines are followed with fourth-order Runge–Kutta steps, a fifth of the way to the nearest charge at a time. Every point of an equipotential is corrected with the potential itself.",
+      "path": "Left out: gravity, air, the magnetic field, radiation, and the pull of a particle on its own image in the plane. The other charges do not move, so a nucleus does not recoil. The dust grain is our own choice: 10 µm across, 1.3 × 10⁻¹² kg, short of 10 000 electrons. Its weight, left out here, equals the electric force in a field of 8 kV/m, and in a real room air drag would rule its motion.",
+      "pathMethod": "Newton's second law is solved with adaptive fifth-order Runge–Kutta steps (Dormand–Prince), which keep the total energy to about a millionth of the greatest kinetic energy. The run stops at a charge, at the plane, beyond the edge of the picture, or after a path of 80 cm (800 fm at a nucleus)."
+    },
+    "canvas": {
+      "steps": "steps of",
+      "ground": "grounded plane, 0 V",
+      "start": "start",
+      "distance": "distance from A",
+      "time": "time",
+      "voltage": "potential",
+      "along": "field along the cut",
+      "energy": "energy",
+      "kinetic": "kinetic",
+      "potential": "potential",
+      "total": "total"
+    },
+    "canvasLabel": {
+      "charges": "{count, plural, =0 {A plane without charges} one {The electric field of one charge} other {The electric field of # charges}}{count, plural, =0 {} other {: {list}}}. {plane, select, yes {There is a grounded conducting plane below.} other {There is no conductor.}}",
+      "path": "{particle} released in the field of {count, plural, =0 {no charges} one {one charge} other {# charges}}, with a graph of its kinetic, potential and total energy over {time}. {end}"
+    },
+    "hint": {
+      "charges": {
+        "a": "Drag a charge, a probe or the sphere",
+        "b": "Turn on the graph from A to B"
+      },
+      "path": {
+        "a": "Drag the start, or its arm to aim",
+        "b": "Drag across the graph to move through time"
+      }
+    }
   }
 }

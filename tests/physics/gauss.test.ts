@@ -4,6 +4,11 @@ import {
   fieldFromSphericalSymmetry,
   fieldFromLineSymmetry,
   fieldFromPlaneSymmetry,
+  fluxThroughFlatSurface,
+  enclosedCharge,
+  chargedSphereField,
+  shellSurfaceDensity,
+  fieldJump,
 } from "@/lib/physics/gauss";
 import { EPSILON_0, K_COULOMB } from "@/lib/physics/constants";
 
@@ -18,6 +23,14 @@ describe("fluxThroughSphere", () => {
     expect(fluxThroughSphere(q, 0.5)).toBeCloseTo(expected, 8);
     expect(fluxThroughSphere(q, 2)).toBeCloseTo(expected, 8);
     expect(fluxThroughSphere(q, 100)).toBeCloseTo(expected, 8);
+  });
+
+  it("is the field on the sphere times its area", () => {
+    for (const r of [0.1, 1, 7]) {
+      const byHand = fieldFromSphericalSymmetry(1e-9, r) * 4 * Math.PI * r * r;
+      expect(fluxThroughSphere(1e-9, r)).toBeCloseTo(byHand, 9);
+    }
+    expect(fluxThroughSphere(1e-9, 1)).toBeCloseTo(112.94, 2);
   });
 
   it("flips sign with the charge", () => {
@@ -74,5 +87,53 @@ describe("fieldFromPlaneSymmetry", () => {
 
   it("flips sign with σ", () => {
     expect(fieldFromPlaneSymmetry(-1)).toBeCloseTo(-1 / (2 * EPSILON_0), 5);
+  });
+});
+
+describe("fluxThroughFlatSurface", () => {
+  it("is E·A face-on, half at 60°, zero edge-on and negative from behind", () => {
+    const at = (deg: number) => fluxThroughFlatSurface(200, 0.5, (deg * Math.PI) / 180);
+    expect(at(0)).toBe(100);
+    expect(at(60)).toBeCloseTo(50, 9);
+    expect(at(90)).toBeCloseTo(0, 9);
+    expect(at(120)).toBeCloseTo(-50, 9);
+  });
+});
+
+describe("charged ball and shell (0.80 µC, R = 0.10 m)", () => {
+  const Q = 0.8e-6;
+  const R = 0.1;
+
+  it("holds an eighth of a ball's charge at half its radius, and none of a shell's", () => {
+    expect(enclosedCharge("ball", Q, R, 0.05)).toBeCloseTo(1e-7, 15);
+    expect(enclosedCharge("shell", Q, R, 0.0999)).toBe(0);
+    for (const kind of ["ball", "shell"] as const) {
+      expect(enclosedCharge(kind, Q, R, R)).toBe(Q);
+      expect(enclosedCharge(kind, Q, R, 0.3)).toBe(Q);
+      expect(enclosedCharge(kind, Q, R, 0)).toBe(0);
+    }
+    expect(() => enclosedCharge("ball", Q, R, -1)).toThrow();
+    expect(() => enclosedCharge("ball", Q, 0, 1)).toThrow();
+  });
+
+  it("grows in proportion to r inside the ball and is continuous at its edge", () => {
+    expect(chargedSphereField("ball", Q, R, 0)).toBe(0);
+    expect(chargedSphereField("ball", Q, R, 0.05) / 3.595e5).toBeCloseTo(1, 3);
+    expect(chargedSphereField("ball", Q, R, 0.1) / 7.19e5).toBeCloseTo(1, 3);
+    expect(chargedSphereField("ball", Q, R, 0.08) / chargedSphereField("ball", Q, R, 0.04)).toBeCloseTo(2, 9);
+    expect(chargedSphereField("ball", Q, R, R * (1 - 1e-9)) / chargedSphereField("ball", Q, R, R)).toBeCloseTo(1, 6);
+  });
+
+  it("is a point charge's field outside, for both", () => {
+    const point = (K_COULOMB * Q) / 0.04;
+    expect(chargedSphereField("ball", Q, R, 0.2)).toBeCloseTo(point, 4);
+    expect(chargedSphereField("shell", Q, R, 0.2)).toBeCloseTo(point, 4);
+  });
+
+  it("jumps by σ/ε₀ at the shell", () => {
+    const sigma = shellSurfaceDensity(Q, R);
+    expect(sigma * 1e6).toBeCloseTo(6.366, 3);
+    const step = chargedSphereField("shell", Q, R, R) - chargedSphereField("shell", Q, R, R * (1 - 1e-12));
+    expect(fieldJump(sigma) / step).toBeCloseTo(1, 9);
   });
 });

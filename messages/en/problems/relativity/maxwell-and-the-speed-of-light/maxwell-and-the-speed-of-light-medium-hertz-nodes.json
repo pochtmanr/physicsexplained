@@ -1,0 +1,31 @@
+{
+  "statement": "In December 1888 Heinrich Hertz reported a standing wave in front of a metal wall with nodes at the wall and at 33, 65 and 98 cm from it. Take the last node as the most precise. Find the wavelength, the frequency if the waves travel at 299 792 km/s, and the wavelength inside a prism of pitch with refractive index 1.69.",
+  "steps": {
+    "approach": {
+      "prompt": "How is the wavelength found from the four nodes?",
+      "choices": [
+        { "id": "a", "text": "The last node is three half wavelengths from the wall, so λ = 2 × 98 cm / 3." },
+        { "id": "b", "text": "Neighbouring nodes are one wavelength apart, so λ = 98 cm / 3.", "why": "The wave passes through zero twice in every wavelength, so nodes are half a wavelength apart." },
+        { "id": "c", "text": "There are four nodes, so λ = 2 × 98 cm / 4.", "why": "Four nodes have three spaces between them. The one at the wall is the start of the count." },
+        { "id": "d", "text": "The last node is a whole wavelength away, so λ = 98 cm.", "why": "A whole wavelength from the wall is the second node after it, not the third." }
+      ]
+    },
+    "lambda": {
+      "prompt": "Find the wavelength in air, in cm.",
+      "hint": "Three spaces make 98 cm. One space is half a wavelength.",
+      "commonMistakes": ["gave the distance between nodes as the wavelength"]
+    },
+    "f": {
+      "prompt": "Find the frequency, in MHz.",
+      "hint": "f = c/λ. Put both in metres first; 1 MHz is a million oscillations per second.",
+      "commonMistakes": ["left the wavelength in centimetres", "used the node spacing for λ, which doubles the frequency"]
+    },
+    "lambda_p": {
+      "prompt": "Find the wavelength inside the pitch, in cm.",
+      "hint": "The wave is 1.69 times slower in the pitch, and its frequency stays the same.",
+      "commonMistakes": ["multiplied by the index", "changed the frequency as well"]
+    }
+  },
+  "finalAnswerProse": "The wavelength is 65.3 cm in air, the frequency about 459 MHz, and the wavelength in the pitch 38.7 cm.",
+  "walkthrough": "Neighbouring nodes are half a wavelength apart, and the node at 98 cm is the third after the one at the wall. So 3λ/2 = 98 cm and λ = 65.3 cm. Hertz himself gave 66 cm.\n\nThe frequency is f = c/λ = 2.998 × 10⁸ m/s / 0.653 m ≈ 4.59 × 10⁸ Hz = 459 MHz.\n\nIn the pitch the speed is c/1.69. The source sets the frequency, which does not change, so the wavelength shrinks by the same factor: 65.3 cm / 1.69 = 38.7 cm. A prism bends waves cleanly only if it is larger than their wavelength, and Hertz's prism of pitch weighed over half a ton.\n\nHertz could not measure the frequency. He took it from the speed of light, as here, so these nodes are not an independent measurement of the speed."
+}

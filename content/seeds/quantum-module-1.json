@@ -542,30 +542,58 @@
     {
       "slug": "robert-millikan",
       "name": "Robert Millikan",
-      "subtitle": "The American experimentalist who measured the electron's charge and confirmed Einstein's photoelectric equation while doubting the idea behind it.",
+      "subtitle": "Measured the charge of the electron with drops of oil, and confirmed Einstein's photoelectric equation while rejecting the idea behind it.",
       "born": "1868",
       "died": "1953",
       "nationality": "American",
       "bio": [
-        "Robert Andrews Millikan was born on 22 March 1868 in Morrison, Illinois, the son of a Congregational minister. He studied classics at Oberlin College, began teaching physics there almost by chance, and in 1895 received the first doctorate in physics awarded by Columbia University. After a year in Berlin and Göttingen he joined the new University of Chicago in 1896, where he stayed for twenty-five years and wrote widely used physics textbooks.",
-        "Millikan's most famous experiment measured the charge of the electron. From 1909, with his graduate student Harvey Fletcher, he observed tiny charged oil drops suspended between charged plates and showed that their charges were always whole multiples of a single unit, which he measured as e ≈ 1.59 × 10⁻¹⁹ C in 1913; the small error came from a wrong value for the viscosity of air. Historians have since examined his notebooks, which show that he selected which drops to publish; whether this went beyond the judgement of an experienced experimenter remains debated.",
-        "Millikan then spent a decade testing Einstein's photoelectric equation, expecting to refute it. Working with alkali metals in a vacuum apparatus in which fresh surfaces could be cut by a remotely operated knife, he showed in 1916 (Phys. Rev. 7, 355) that the stopping voltage rises exactly linearly with frequency and obtained from the slope a value of h agreeing with Planck's to within the accuracy of the measurement. In the same paper he described the light-quantum theory behind the equation as untenable, and he remained sceptical of it for years. He received the 1923 Nobel Prize in Physics for his work on the elementary charge and on the photoelectric effect.",
-        "In 1921 Millikan moved to Pasadena to lead the California Institute of Technology, which he built into a leading research university over the next two decades. He studied the penetrating radiation from space and popularised the name cosmic rays. He was also a public advocate of eugenics and served on the board of the Human Betterment Foundation, which promoted forced sterilisation; in 2021 Caltech removed his name from campus buildings for this reason. He died in San Marino, California, on 19 December 1953."
+        "Robert Andrews Millikan was born in Morrison, Illinois, on 22 March 1868, the second son of a Congregational minister, and grew up in Maquoketa, Iowa. At Oberlin College he studied the classics and did well in Greek, and because of that he was asked at the end of his second year to teach a class in elementary physics. He took it for the pay, learned the subject as he taught it, and stayed with it. In 1895 he received a doctorate from Columbia University, where he was the only graduate student in physics, for a study of polarised light from glowing surfaces. After a year in Berlin and Göttingen, Albert Michelson invited him to the University of Chicago in 1896. For more than ten years he was known mainly as a teacher and an author of textbooks.",
+        "In 1909 he turned to the charge of the electron. J. J. Thomson and Harold Wilson had already measured it, on whole clouds of water droplets. With Louis Begeman Millikan held single drops of water still between charged plates and got a value that is within about three per cent of today's, but the water evaporated while they watched. That December Harvey Fletcher, a graduate student looking for a thesis, was given the task of finding a better liquid. By his own account he bought an atomizer and some watch oil, built a rough apparatus, and saw at once drops that hung in the light like small stars. A drop falls slowly through the air when the plates are off, and its speed gives its size and weight. With the plates on it rises, and the new speed gives the electric force. When the drop catches or loses an ion the speed jumps, always by a multiple of the same step. That step is one elementary charge.",
+        "Fletcher's share was hidden for a long time. The two worked together for about two years and wrote five papers. In June 1910 Millikan came to Fletcher's flat and said that a published paper could serve as a thesis only if the student was its sole author. The outcome was that Millikan signed the first paper on the charge alone, and Fletcher signed the one on Brownian motion. The paper itself does say that the two worked together, and Millikan's book of 1917 names Fletcher. Fletcher admitted that he had been disappointed, spoke warmly of Millikan's help to him, and asked for his account to be published only after his death. It appeared in 1982. They also remembered the idea of using oil differently: each believed that it was his.",
+        "The paper of 1913 gave e = 4.774 × 10⁻¹⁰ electrostatic units, or 1.592 × 10⁻¹⁹ C, with a claimed error of 0.2 per cent. It is 0.6 per cent too small, because the value he used for the viscosity of air was wrong, and that was found only in the 1930s. The paper lists 58 drops and says that they are \"not a selected group of drops\" but all the drops studied in 60 consecutive days. His notebooks show otherwise: about a hundred drops in those weeks, some 25 broken off and about 75 complete, of which 58 were printed. The historian Gerald Holton described the notebooks in 1978, and in the 1980s other writers called it misconduct. David Goodstein of Caltech agreed that the sentence is false but found no sign that drops were left out to improve the answer, and when Allan Franklin put the missing drops back, the value hardly moved. The number stands; the sentence does not.",
+        "His second great measurement was aimed at an idea he did not believe. In 1905 Albert Einstein had predicted that the energy of electrons knocked out of a metal rises in a straight line with the frequency of the light. Millikan spent years on it, with sodium and other alkali metals that were shaved clean by a knife inside a vacuum. In 1916 he reported that the equation held in every detail and that the slope gave Planck's constant, 6.56 × 10⁻²⁷ erg-seconds, about one per cent below today's value. In the same years he called the theory of light quanta behind it untenable. In 1949 he said that the result had come out contrary to all his expectations. The Nobel Prize for 1923 was given for both works, the elementary charge and the photoelectric effect.",
+        "In 1921 he moved to Pasadena to lead the new California Institute of Technology, and in 24 years at its head he made it one of the strongest research schools in the country. There he measured the radiation that reaches the ground from above and named it cosmic rays. He took them for very energetic light. Arthur Compton's survey of 1932 found fewer of them near the equator, which means that most are charged particles steered by the Earth's magnetism, and Millikan gave way only slowly. His assistant Carl Anderson, whom he had set to photograph the rays in a cloud chamber, found the positron in them in 1932.",
+        "Part of his record weighs against him. In the late 1930s Millikan became a trustee of the Human Betterment Foundation in Pasadena, which campaigned for the compulsory sterilisation of people it judged unfit, and in 1940 he wrote to its founder that it was doing \"a magnificent job\". A Caltech committee also cited letters and an article of his with racist statements, and a letter in which he advised against hiring a woman as a physicist. It found that he had neither led the foundation nor shaped its policy, but had lent it his name at a time when many scientists already rejected its claims. In January 2021 Caltech took his name off its buildings and honours. Thomas Hales, a mathematician who examined the case, disagrees with that decision: he argues that Millikan never attended a board meeting, helped to turn the foundation's money to other uses after its founder died in 1942, and in the war stood up for the rights of Japanese Americans. The membership and the letter are not in dispute.",
+        "Millikan retired in 1946 and died in San Marino, California, on 19 December 1953. Since 2019 the elementary charge has not been measured at all: it is fixed at exactly 1.602176634 × 10⁻¹⁹ C, and the ampere is defined from it. The oil drop is still a standard experiment in student laboratories, and the argument about the 58 drops is a standard case in courses on honesty in research."
       ],
       "contributions": [
-        "Measured the elementary charge with the oil-drop experiment (1909–1913), showing that charge is quantised",
-        "Confirmed Einstein's photoelectric equation and measured h from the slope of stopping voltage against frequency (1916)",
-        "Built the California Institute of Technology into a major research institution (from 1921)",
-        "Investigated cosmic rays and popularised the name",
-        "Received the 1923 Nobel Prize in Physics"
+        "Measured the elementary charge on single oil drops, with Harvey Fletcher, and showed that charge comes in whole multiples of it (1909–1913)",
+        "Confirmed Einstein's photoelectric equation and took Planck's constant from its slope (1916)",
+        "Worked out, with Fletcher, how Stokes's law must be corrected for drops small enough to feel the gaps between air molecules",
+        "Named cosmic rays and measured how deep they reach, although he was wrong about what they are",
+        "Led the California Institute of Technology from 1921 to 1945",
+        "Received the Nobel Prize in Physics for 1923"
       ],
       "majorWorks": [
-        "On the Elementary Electrical Charge and the Avogadro Constant (Physical Review 2, 109, 1913)",
-        "A Direct Photoelectric Determination of Planck's 'h' (Physical Review 7, 355, 1916)",
-        "The Electron (1917)"
+        {
+          "title": "The Isolation of an Ion, a Precision Measurement of its Charge, and the Correction of Stokes's Law",
+          "year": "1910",
+          "description": "Science, 30 September 1910. The first account of the oil drops, signed by Millikan alone."
+        },
+        {
+          "title": "On the Elementary Electrical Charge and the Avogadro Constant",
+          "year": "1913",
+          "description": "Physical Review 2, 109. The 58 drops and the value 4.774 × 10⁻¹⁰ electrostatic units."
+        },
+        {
+          "title": "A Direct Photoelectric Determination of Planck's \"h\"",
+          "year": "1916",
+          "description": "Physical Review 7, 355. The straight line that Einstein had predicted."
+        },
+        {
+          "title": "The Electron: Its Isolation and Measurement and the Determination of Some of Its Properties",
+          "year": "1917",
+          "description": "A book for general readers, with the full story of the oil-drop experiment."
+        },
+        {
+          "title": "The Autobiography of Robert A. Millikan",
+          "year": "1950",
+          "description": "His own account of his life."
+        }
       ],
       "relatedTopics": [
-        { "branchSlug": "quantum", "topicSlug": "the-photoelectric-effect" }
+        { "branchSlug": "quantum", "topicSlug": "the-photoelectric-effect" },
+        { "branchSlug": "electromagnetism", "topicSlug": "electric-potential" }
       ]
     },
     {

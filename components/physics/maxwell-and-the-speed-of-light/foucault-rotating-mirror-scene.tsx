@@ -1,311 +1,281 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
-import { SPEED_OF_LIGHT } from "@/lib/physics/constants";
-import {
-  cFromFoucault,
-  foucaultRotation,
-} from "@/lib/physics/relativity/maxwell-c";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
+import {
+  FOUCAULT_1862,
+  cFromImageShift,
+  foucaultImageShift,
+  foucaultRotation,
+  roundTripTime,
+} from "@/lib/physics/relativity/maxwell-c";
+
+const SLIT = FOUCAULT_1862.slitDistance;
+const TURNS_MAX = 600;
+const DISTANCE_MIN = 4;
+const DISTANCE_MAX = 30;
+/** Every angle is drawn this many times larger than it is. */
+const EXAGGERATION = 200;
+/** Drawn slope of the most deflected beam: sets how much room it needs. */
+const SLOPE_MAX = (foucaultImageShift(TURNS_MAX, DISTANCE_MAX, SLIT) / SLIT) * EXAGGERATION;
+
+/** Scene times: the light reaches the mirror, comes back to it, reaches the slit; end of the run. */
+const T_OUT = 0.7;
+const T_BACK = 3.5;
+const T_SLIT = 4.2;
+const DURATION = 4.6;
+
+/** Direction from the turning mirror to the fixed one, rad above the horizontal. */
+const FIXED_AT = (75 * Math.PI) / 180;
+/** The turning mirror's face at the moment the light first meets it. */
+const FACE = (Math.PI + FIXED_AT) / 2 - Math.PI / 2;
+
+const thousands = (v: number) => `${Math.round(v / 1e6)} 000 km/s`;
 
 /**
- * FIG.02b — Foucault's 1862 rotating-mirror measurement of c.
- *
- * A monochromatic source S sends a pulse to a rotating mirror R; the
- * pulse bounces to a distant fixed mirror M, returns to R, and is
- * deflected by an angle Δθ relative to its outgoing direction because R
- * has rotated during the round-trip.
- *
- *   Δθ = ω · (2L / c)
- *
- * Sliders control L (round-trip half-distance, in meters) and the
- * mirror's rotation rate (rpm). The HUD shows Δθ and the deduced c.
- *
- * Palette (theme-aware via `useSceneTokens()`):
- *   amber   — the laser pulse / light path
- *   cyan    — stationary apparatus (source S, fixed mirror M)
- *   magenta — the rotating mirror R
+ * FIG.02b — Foucault's rotating mirror, 1862. Light from the slit goes by the
+ * turning mirror to a fixed one and back. The mirror has turned by Δθ
+ * meanwhile, so the beam comes back turned by 2Δθ and the slit's image is
+ * shifted by d = 8π n L r / c.
  */
-
 export function FoucaultRotatingMirrorScene() {
+  const t = useTranslations("scenes.foucaultMirror");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-
-  const [distance, setDistance] = useState(20); // L in metres
-  const [rpm, setRpm] = useState(48000);
-  const distRef = useRef(distance);
-  const rpmRef = useRef(rpm);
-  useEffect(() => {
-    distRef.current = distance;
-  }, [distance]);
-  useEffect(() => {
-    rpmRef.current = rpm;
-  }, [rpm]);
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.55,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 280,
+    ratio: 0.62,
+    maxHeight: 420,
+    minHeight: 330,
+    initialWidth: 640,
+    fullView: "fill",
+  });
+  const [turns, setTurns] = useState<number>(FOUCAULT_1862.turns);
+  const [distance, setDistance] = useState<number>(FOUCAULT_1862.distance);
+
+  const turned = foucaultRotation(distance, turns * 60);
+  const shift = foucaultImageShift(turns, distance, SLIT);
+  // The reader's micrometer: the shift to a hundredth of a millimetre.
+  const readMm = Math.round(shift * 1e5) / 100;
+  const measured = readMm >= 0.05 ? cFromImageShift(turns, distance, SLIT, readMm / 1e3) : null;
+
+  const u = (n: number) => n * tokens.scale;
+  const o = (n: number) => n * Math.min(2.6, Math.max(tokens.scale, height / 420));
+  const mirrorY = height * 0.56;
+  const room = height - mirrorY - u(18);
+  const armPx = mirrorY - u(44);
+  const sideL = u(58);
+  const sideR = Math.max(u(64), armPx * Math.cos(FIXED_AT) + u(30));
+  const slitToMirror = Math.min(width - sideL - sideR, room / SLOPE_MAX);
+  const slitX = sideL + (width - sideL - sideR - slitToMirror) / 2;
+  const mirrorX = slitX + slitToMirror;
+  const fixed = { x: mirrorX + armPx * Math.cos(FIXED_AT), y: mirrorY - armPx * Math.sin(FIXED_AT) };
+  /** Height on the drawing of an image shifted by d metres. */
+  const imageY = (d: number) => mirrorY + (d / SLIT) * EXAGGERATION * slitToMirror;
+
+  const segment = (x: number, y: number, ax: number, ay: number, bx: number, by: number) => {
+    const len2 = (bx - ax) ** 2 + (by - ay) ** 2;
+    const k = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / len2));
+    return Math.hypot(x - ax - k * (bx - ax), y - ay - k * (by - ay));
+  };
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    if (Math.hypot(x - mirrorX, y - mirrorY) < o(22)) return "turned";
+    if (Math.abs(x - slitX) < u(14) && y > mirrorY - u(10) && y < imageY(shift) + u(12)) return "shift";
+    if (segment(x, y, mirrorX, mirrorY, fixed.x, fixed.y) < u(12)) return "away";
+    if (segment(x, y, slitX, imageY(shift), mirrorX, mirrorY) < u(9)) return "shift";
+    if (segment(x, y, slitX, mirrorY, mirrorX, mirrorY) < u(9)) return "slit";
+    return null;
   });
 
-  useAnimationFrame({
+  const playback = useScenePlayback({
     elementRef: containerRef,
-    onFrame: (t) => {
+    duration: DURATION,
+    draw: (time) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const ctx = applyDpr(canvas, width, height);
+      const ctx = syncCanvas(canvas, width, height);
       if (!ctx) return;
-      ctx.clearRect(0, 0, width, height);
-
-      // Background
-      ctx.fillStyle = tokens.bg;
-      ctx.fillRect(0, 0, width, height);
-
-      const L = distRef.current;
-      const rpmNow = rpmRef.current;
-      const omega = (2 * Math.PI * rpmNow) / 60; // rad/s
-
-      // Geometry: source on the left, rotating mirror near centre, fixed mirror right.
-      const padX = Math.max(40, width * 0.08);
-      const cy = height * 0.55;
-      const sourceX = padX;
-      const rotX = width * 0.32;
-      const fixedX = width - padX;
-
-      const period = 2.4; // total round trip in stage seconds
-      const stage = ((t / 1000) % period) / period; // 0 → 1
-
-      // Visual mirror angle — animated for clarity, not physically scaled
-      const visualMirrorAngle = ((omega * t) / 1000) * 0.005;
-      const mirrorLen = Math.min(28, height * 0.075);
-
-      // Predicted angular shift at this rpm + L (real physics)
-      const dtheta = foucaultRotation(L, rpmNow, SPEED_OF_LIGHT);
-      const recoveredC =
-        dtheta > 0 ? cFromFoucault(L, rpmNow, dtheta) : SPEED_OF_LIGHT;
-
-      // ── Light path: outbound (S → R → M)
-      ctx.strokeStyle = tokens.amber;
-      ctx.lineWidth = 1.25;
-      ctx.setLineDash([3, 3]);
-      ctx.beginPath();
-      ctx.moveTo(sourceX, cy);
-      ctx.lineTo(rotX, cy);
-      ctx.lineTo(fixedX, cy);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // ── Inbound — return arrives deflected (visualised, not literal)
-      const visualReturnAngle = Math.min(0.18, dtheta * 4000);
-      const returnYAtSource = cy + Math.tan(visualReturnAngle) * (rotX - sourceX);
-      ctx.strokeStyle = tokens.amber;
-      ctx.lineWidth = 1.25;
-      ctx.setLineDash([3, 3]);
-      ctx.beginPath();
-      ctx.moveTo(fixedX, cy);
-      ctx.lineTo(rotX, cy);
-      ctx.lineTo(sourceX + 30, returnYAtSource);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Animated pulse along the active phase
-      const pulseRadius = 4;
-      let px = 0;
-      let py = 0;
-      if (stage < 0.5) {
-        const u = stage / 0.5;
-        if (u < 0.5) {
-          const v = u / 0.5;
-          px = sourceX + (rotX - sourceX) * v;
-          py = cy;
-        } else {
-          const v = (u - 0.5) / 0.5;
-          px = rotX + (fixedX - rotX) * v;
-          py = cy;
-        }
-      } else {
-        const u = (stage - 0.5) / 0.5;
-        if (u < 0.5) {
-          const v = u / 0.5;
-          px = fixedX + (rotX - fixedX) * v;
-          py = cy;
-        } else {
-          const v = (u - 0.5) / 0.5;
-          px = rotX + (sourceX + 30 - rotX) * v;
-          py = cy + (returnYAtSource - cy) * v;
-        }
-      }
-      ctx.fillStyle = tokens.amber;
-      ctx.beginPath();
-      ctx.arc(px, py, pulseRadius, 0, Math.PI * 2);
-      ctx.fill();
-
-      // ── Source S
-      ctx.fillStyle = tokens.cyan;
-      ctx.fillRect(sourceX - 12, cy - 16, 8, 32);
-      ctx.fillStyle = tokens.textMute;
-      ctx.font = tokens.fontHud;
-      ctx.fillText("S (source)", sourceX - 16, cy + 32);
-
-      // ── Fixed mirror M
-      ctx.fillStyle = tokens.cyan;
-      ctx.fillRect(fixedX, cy - 24, 4, 48);
-      ctx.fillText("M (fixed)", fixedX - 24, cy + 38);
-
-      // ── Rotating mirror R (magenta)
-      ctx.save();
-      ctx.translate(rotX, cy);
-      ctx.rotate(visualMirrorAngle);
-      ctx.strokeStyle = tokens.magenta;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(0, -mirrorLen);
-      ctx.lineTo(0, mirrorLen);
-      ctx.stroke();
-      ctx.strokeStyle = tokens.magenta;
-      ctx.lineWidth = 1;
-      for (let i = -2; i <= 2; i++) {
+      const bounds = { width, height };
+      const small = { bounds, font: tokens.fontHudSmall, color: tokens.textLabel };
+      const words = { ...small, direction: "inherit" as const };
+      const line = (x0: number, y0: number, x1: number, y1: number) => {
         ctx.beginPath();
-        ctx.moveTo(0, i * (mirrorLen / 2));
-        ctx.lineTo(6, i * (mirrorLen / 2));
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
         ctx.stroke();
-      }
-      ctx.restore();
-      ctx.fillStyle = tokens.textMute;
-      ctx.fillText("R (rotating)", rotX - 32, cy - mirrorLen - 8);
+      };
+      const image = imageY(shift);
 
-      // ── Distance label
-      ctx.strokeStyle = tokens.panelBorder;
+      // ── Scale at the slit: the image's shift, in millimetres.
+      ctx.strokeStyle = activeKey === "shift" ? tokens.textBright : tokens.axes;
       ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(rotX, cy + mirrorLen + 18);
-      ctx.lineTo(fixedX, cy + mirrorLen + 18);
-      ctx.stroke();
-      ctx.fillStyle = tokens.textMute;
-      const Llabel = `L = ${L.toFixed(1)} m`;
-      ctx.fillText(
-        Llabel,
-        (rotX + fixedX) / 2 - ctx.measureText(Llabel).width / 2,
-        cy + mirrorLen + 32,
-      );
+      line(slitX, mirrorY, slitX, imageY(1.5e-3));
+      for (let half = 0; half <= 3; half++) {
+        const y = imageY(half * 0.5e-3);
+        line(slitX - u(half % 2 ? 4 : 7), y, slitX, y);
+        if (half === 2) drawLabel(ctx, "1 mm", slitX - u(11), y, { ...small, align: "right" });
+        if (half === 0) drawLabel(ctx, "0", slitX - u(11), y, { ...small, align: "right" });
+      }
 
-      // ── HUD readout (top-left)
-      ctx.fillStyle = tokens.textMute;
-      ctx.textAlign = "left";
-      let yh = 22;
-      const hx = padX;
-      ctx.font = tokens.fontHud;
-      ctx.fillText(
-        `ω = ${omega.toFixed(1)} rad/s   (${rpmNow.toLocaleString()} rpm)`,
-        hx,
-        yh,
-      );
-      yh += 16;
-      ctx.fillText(
-        `Δθ = ω · 2L/c = ${(dtheta * 1e6).toFixed(2)} μrad`,
-        hx,
-        yh,
-      );
-      yh += 16;
+      // ── The path at rest, dashed.
+      ctx.strokeStyle = hexToRgba(tokens.amber, activeKey === "slit" || activeKey === "away" ? 0.9 : 0.45);
+      ctx.lineWidth = u(1);
+      ctx.setLineDash([u(4), u(4)]);
+      line(slitX, mirrorY, mirrorX, mirrorY);
+      line(mirrorX, mirrorY, fixed.x, fixed.y);
+      ctx.setLineDash([]);
+
+      // ── The light: where it has been, and where it is.
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = u(2);
+      let at = { x: slitX, y: mirrorY };
+      const go = (from: { x: number; y: number }, to: { x: number; y: number }, k: number) => {
+        const share = Math.min(1, Math.max(0, k));
+        at = { x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share };
+        line(from.x, from.y, at.x, at.y);
+      };
+      const slit = { x: slitX, y: mirrorY };
+      const turning = { x: mirrorX, y: mirrorY };
+      const half = (T_OUT + T_BACK) / 2;
+      go(slit, turning, time / T_OUT);
+      if (time > T_OUT) go(turning, fixed, (time - T_OUT) / (half - T_OUT));
+      if (time > half) go(fixed, turning, (time - half) / (T_BACK - half));
+      if (time > T_BACK) {
+        ctx.lineWidth = u(activeKey === "shift" ? 3.5 : 2.5);
+        go(turning, { x: slitX, y: image }, (time - T_BACK) / (T_SLIT - T_BACK));
+      }
       ctx.fillStyle = tokens.amber;
-      ctx.fillText(
-        `c (recovered) = ${recoveredC.toExponential(6)} m/s`,
-        hx,
-        yh,
-      );
+      ctx.shadowColor = hexToRgba(tokens.amber, 0.7);
+      ctx.shadowBlur = u(8);
+      ctx.beginPath();
+      ctx.arc(at.x, at.y, u(4.5), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
 
-      // soft amber glow under the HUD c readout
-      const glowGrad = ctx.createRadialGradient(hx, yh - 6, 0, hx, yh - 6, 80);
-      glowGrad.addColorStop(0, hexToRgba(tokens.amber, 0.06));
-      glowGrad.addColorStop(1, hexToRgba(tokens.amber, 0));
-      ctx.fillStyle = glowGrad;
-      ctx.fillRect(hx - 10, yh - 30, 280, 40);
+      // ── The turning mirror, and dashed where it stood when the light left and returned.
+      const face = (progress: number) => FACE + turned * EXAGGERATION * progress;
+      const drawFace = (angle: number) => {
+        const dx = Math.cos(angle) * o(20);
+        const dy = -Math.sin(angle) * o(20);
+        line(mirrorX - dx, mirrorY - dy, mirrorX + dx, mirrorY + dy);
+      };
+      ctx.strokeStyle = hexToRgba(tokens.magenta, activeKey === "turned" ? 1 : 0.55);
+      ctx.lineWidth = u(1.5);
+      ctx.setLineDash([u(3), u(3)]);
+      if (time > T_OUT) drawFace(face(0));
+      if (time > T_BACK) drawFace(face(1));
+      ctx.setLineDash([]);
+      ctx.strokeStyle = tokens.magenta;
+      ctx.lineWidth = o(3.5);
+      drawFace(face((time - T_OUT) / (T_BACK - T_OUT)));
+      if (activeKey === "turned" || activeKey === "turns") {
+        drawFocusRing(ctx, mirrorX, mirrorY, o(26), tokens.magenta, tokens.scale);
+      }
+
+      // ── The fixed mirror: hollow, centred on the turning one.
+      ctx.strokeStyle = tokens.cyan;
+      ctx.lineWidth = o(3.5);
+      ctx.beginPath();
+      ctx.arc(mirrorX, mirrorY, armPx + o(2), -FIXED_AT - 0.14, -FIXED_AT + 0.14);
+      ctx.stroke();
+
+      drawLabel(ctx, t("slit"), slitX, mirrorY - u(14), { ...words, align: "center" });
+      drawLabel(ctx, t("turning"), mirrorX, mirrorY + o(20) + u(12), { ...words, align: "center" });
+      drawLabel(ctx, t("fixed"), fixed.x, u(14), { ...words, align: "center" });
+      drawLabel(ctx, "L", (mirrorX + fixed.x) / 2 + u(10), (mirrorY + fixed.y) / 2, {
+        ...small,
+        color: activeKey === "distance" ? tokens.textBright : tokens.textLabel,
+      });
+      drawLabel(ctx, "r", (slitX + mirrorX) / 2, mirrorY - u(12), { ...small, align: "center" });
     },
   });
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="Foucault's rotating-mirror geometry: a pulse leaves S, reflects off the spinning mirror R toward the fixed mirror M, and returns. R has turned during the round-trip; the deflection angle gives c."
-      />
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <SliderRow
-          label="L (m)"
-          accentVar="--color-cyan"
-          min={1}
-          max={50}
-          step={0.5}
-          value={distance}
-          onChange={setDistance}
-          formatter={(v) => `${v.toFixed(1)} m`}
-        />
-        <SliderRow
-          label="rotation (rpm)"
-          accentVar="--color-magenta"
-          min={1000}
-          max={120000}
-          step={1000}
-          value={rpm}
-          onChange={setRpm}
-          formatter={(v) => v.toLocaleString()}
-        />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} note={t("note")} noteKey="enlarged" />
+          <SceneReadout
+            items={[
+              { label: t("away"), value: `${(roundTripTime(distance) * 1e9).toFixed(0)} ns`, guideKey: "away" },
+              {
+                label: t("turned"),
+                value: `${((turned * 180) / Math.PI).toFixed(4)}°`,
+                color: "var(--color-magenta)",
+                guideKey: "turned",
+              },
+              {
+                label: t("shift"),
+                value: `${readMm.toFixed(2)} mm`,
+                color: "var(--color-amber)",
+                guideKey: "shift",
+              },
+              { label: "r", value: `${SLIT.toFixed(3)} m`, guideKey: "slit" },
+              { label: t("speed"), value: measured === null ? "—" : thousands(measured), guideKey: "speed" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("turns")}
+            guideKey="turns"
+            value={turns}
+            min={0}
+            max={TURNS_MAX}
+            step={10}
+            onChange={setTurns}
+            display={`${turns} /s`}
+          />
+          <SceneSlider
+            label={t("distance")}
+            guideKey="distance"
+            value={distance}
+            min={DISTANCE_MIN}
+            max={DISTANCE_MAX}
+            step={0.04}
+            onChange={(v) => setDistance(Math.round(v * 100) / 100)}
+            display={`${distance.toFixed(2)} m`}
+          />
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              active={turns === FOUCAULT_1862.turns && distance === FOUCAULT_1862.distance}
+              onClick={() => {
+                setTurns(FOUCAULT_1862.turns);
+                setDistance(FOUCAULT_1862.distance);
+              }}
+            >
+              {t("foucault")}
+            </Button>
+          </div>
+        </SceneControlGroup>
       </div>
-      <p className="mt-2 font-mono text-[11px] text-[var(--color-fg-3)]">
-        Foucault's 1862 apparatus used L ≈ 20 m and ω ≈ 800 rev/s. The deflection at
-        the return screen was a fraction of a millimetre — measurable, and gave c
-        to better than 1%.
-      </p>
     </div>
-  );
-}
-
-function SliderRow({
-  label,
-  accentVar,
-  min,
-  max,
-  step,
-  value,
-  onChange,
-  formatter,
-}: {
-  label: string;
-  accentVar: string;
-  min: number;
-  max: number;
-  step: number;
-  value: number;
-  onChange: (v: number) => void;
-  formatter: (v: number) => string;
-}) {
-  return (
-    <label className="block font-mono text-xs text-[var(--color-fg-3)]">
-      <div className="mb-1 flex items-center justify-between">
-        <span>{label}</span>
-        <span className="text-[var(--color-fg-2)]">{formatter(value)}</span>
-      </div>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="w-full"
-        style={{ accentColor: `var(${accentVar})` }}
-      />
-    </label>
   );
 }

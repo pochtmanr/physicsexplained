@@ -1,0 +1,14 @@
+{
+  "name": "Electric Flux",
+  "whatItSolves": "Measures how much electric field goes through a surface. For a flat surface in a uniform field it is the field times the area times the cosine of the angle between the field and the normal. For any other surface, small patches are added up.",
+  "whenToUse": "Working out what one surface intercepts, or setting up Gauss's law for a closed surface.",
+  "whenNotTo": "Flux is one number for a whole surface, so it does not tell you the field at a point of it. Nothing is flowing: the field of charges at rest does not move through the surface.",
+  "commonMistakes": "Taking the angle from the surface instead of from its normal, which swaps sine and cosine. Dropping the sign when the field goes through against the normal. Multiplying field by area when the field is not the same all over the surface.",
+  "validity": "A definition, so it holds for any field and any surface. The short form E·A·cos θ needs a flat surface and a uniform field.",
+  "symbols": {
+    "Phi_E": "The electric flux: positive when the field goes through the way the normal points, negative the other way.",
+    "S": "The surface the sum runs over. For a closed surface the normal points outward.",
+    "E": "The electric field at each patch of the surface.",
+    "dA": "A small patch of the surface, as an arrow along its normal whose length is the area of the patch."
+  }
+}

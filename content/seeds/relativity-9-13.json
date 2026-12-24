@@ -789,15 +789,16 @@
     {
       "slug": "interferometer",
       "title": "Interferometer",
-      "subtitle": "An instrument that measures tiny length or phase changes by recombining split beams of light and reading their interference.",
+      "subtitle": "An instrument that splits a wave, sends the parts along different paths and compares the paths by the way the parts strengthen or cancel each other.",
       "definition": [
-        "An interferometer splits a single beam of light into two paths, sends them along separate arms, and recombines them. Because light is a wave, the recombined beam shows constructive or destructive interference depending on the difference in path length between the two arms — measured in fractions of a wavelength. A change in either arm's length by a fraction of the laser wavelength shifts the interference pattern, so the device converts a minuscule length change into a measurable change in brightness at the output.",
-        "The configuration used in gravitational-wave detection is the Michelson interferometer: a beam splitter divides the laser into two perpendicular arms, each terminated by a mirror, and the returning beams recombine at a 'dark port' photodetector tuned to see blackness when the arms are balanced. A passing gravitational wave stretches one arm and squeezes the other, unbalancing the arms and lighting the dark port. LIGO's 4-kilometer arms, Fabry–Pérot cavities that fold the light hundreds of times, and exquisite isolation from seismic and thermal noise let it resolve a differential arm change of about 10⁻¹⁸ meters — roughly a thousandth of a proton's diameter.",
-        "The same instrument has a long pedigree in physics: the 1887 Michelson–Morley experiment used a tabletop Michelson interferometer to search for the luminiferous aether and found none, a null result that helped clear the ground for special relativity. The gravitational-wave detectors are the same idea scaled up by roughly a billion in sensitivity."
+        "An interferometer is an instrument that splits a wave into two or more parts, sends them along different paths and brings them together again. Where they meet they strengthen or cancel each other, and the pattern of bright and dark fringes shows how the paths differ, down to a small part of a wavelength. If one path grows by one wave, the pattern goes once from bright through dark to bright.",
+        "In the Michelson interferometer a half-silvered plate sends light into two arms at right angles, and mirrors send it back. In the Fabry–Pérot light bounces many times between two facing mirrors, and only exact half waves in the gap let it through. The Michelson–Morley experiment of 1887 used the first kind to look for the Earth's motion through the aether. LIGO, the detector of gravitational waves, joins the two: its arms are 4 km long, stored light makes the effective path about 1200 km, and it senses changes of length far smaller than a proton.",
+        "Interferometers test lenses, measure lengths and the refractive index of gases, record infrared spectra, guide airliners as ring laser gyroscopes and show the layers of the retina. From 1960 to 1983 the metre was defined as a number of waves of light. Radio telescopes, atoms and electrons can be used in the same way."
       ],
-      "history": "Albert A. Michelson built the first such device in the 1880s; his and Edward Morley's 1887 aether experiment is the canonical example. Rainer Weiss adapted the Michelson layout for gravitational-wave detection in his 1972 MIT progress report, leading eventually to LIGO and the 2015 detection of GW150914.",
+      "history": "François Arago built the first interferometer in Paris between 1816 and 1818. Albert Michelson invented the form with two arms in 1881 to search for the aether, and Charles Fabry and Alfred Perot described theirs in 1899. In 1920 an interferometer gave the first diameter of a star, Betelgeuse. Rainer Weiss designed a laser interferometer for gravitational waves in the 1970s, and LIGO recorded the first signal on 14 September 2015.",
       "category": "instrument",
       "relatedPhysicists": [
+        "albert-michelson",
         "rainer-weiss",
         "kip-thorne"
       ],
@@ -813,6 +814,10 @@
         {
           "branchSlug": "relativity",
           "topicSlug": "polarization-modes"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "michelson-morley"
         }
       ]
     },

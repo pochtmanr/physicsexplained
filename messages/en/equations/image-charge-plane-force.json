@@ -1,7 +1,14 @@
 {
   "name": "Force from a Grounded Plane",
-  "whatItSolves": "Gives the size of the attractive force on a charge q a distance d from a large grounded conducting plane. The plane's induced charge pulls as an image charge −q would, a distance 2d away.",
-  "whenToUse": "A point charge near a large flat grounded conductor: a charged bead near a metal plate, an ion near an electrode, the leading estimate for a probe tip above a surface.",
-  "whenNotTo": "Conductors that are not flat and large compared with d, or that are not grounded and carry their own charge. Charges so close that the atomic structure of the surface matters.",
-  "commonMistakes": "Using d instead of 2d. Treating the image as a real charge when working out energy: the work to pull the charge away is k·q²/(4d), half of k·q²/(2d)."
+  "whatItSolves": "Gives the size of the attractive force on a charge q at a distance d from a large grounded conducting plane. The plane's induced charge pulls exactly as an image charge −q would, a distance 2d away.",
+  "whenToUse": "A point charge near a large flat grounded conductor: a charged bead near a metal plate, an ion near an electrode, an electron a nanometre or more outside a metal.",
+  "whenNotTo": "Conductors that are not flat and large compared with d. Charges within a few tenths of a nanometre of a metal, where its atoms matter.",
+  "commonMistakes": "Using d instead of 2d, which gives four times the true force. Multiplying the force by the distance to get the energy of a pair: the work to pull the charge away is q²/(16πε₀d), half of what two real charges would need.",
+  "validity": "Point charge at rest in vacuum or air, plane infinite, perfectly conducting and at zero potential. The force is always towards the plane, whatever the sign of q.",
+  "symbols": {
+    "F": "Size of the force on the real charge, towards the plane.",
+    "q": "The real charge. Its sign does not affect the size of the result.",
+    "d": "Distance of the charge from the surface of the plane.",
+    "epsilon_0": "Vacuum permittivity."
+  }
 }

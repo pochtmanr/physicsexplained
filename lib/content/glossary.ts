@@ -125,9 +125,10 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     slug: "inverse-square-law",
     category: "concept",
     visualization: "inverse-square",
-    relatedPhysicists: ["isaac-newton", "johannes-kepler"],
+    relatedPhysicists: ["isaac-newton", "johannes-kepler", "charles-augustin-de-coulomb"],
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "kepler" },
+      { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
     ],
   },
   {
@@ -390,6 +391,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedPhysicists: ["isaac-newton", "galileo-galilei"],
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "newtons-three-laws" },
+      { branchSlug: "relativity", topicSlug: "galilean-relativity" },
     ],
   },
   {
@@ -827,6 +829,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "the-wave-equation" },
       { branchSlug: "classical-mechanics", topicSlug: "standing-waves-and-modes" },
+      { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
+      { branchSlug: "electromagnetism", topicSlug: "the-electric-field" },
     ],
   },
   {
@@ -1429,6 +1433,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "electric-charge",
     category: "concept",
+    relatedPhysicists: ["benjamin-franklin", "charles-augustin-de-coulomb", "robert-millikan"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
     ],
@@ -1444,6 +1449,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "electric-field",
     category: "concept",
+    relatedPhysicists: ["michael-faraday", "james-clerk-maxwell"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "the-electric-field" },
     ],
@@ -1470,6 +1476,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedPhysicists: ["carl-friedrich-gauss"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "gauss-law" },
+      { branchSlug: "electromagnetism", topicSlug: "conductors-and-shielding" },
     ],
   },
   {
@@ -1496,6 +1503,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "electric-potential-term",
     category: "concept",
+    relatedPhysicists: ["alessandro-volta", "simeon-denis-poisson"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "electric-potential" },
     ],
@@ -1503,6 +1511,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "volt",
     category: "unit",
+    relatedPhysicists: ["alessandro-volta"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "electric-potential" },
     ],
@@ -1512,11 +1521,13 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     category: "concept",
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "electric-potential" },
+      { branchSlug: "electromagnetism", topicSlug: "conductors-and-shielding" },
     ],
   },
   {
     slug: "capacitance-term",
     category: "concept",
+    relatedPhysicists: ["alessandro-volta", "henry-cavendish"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
     ],
@@ -1547,14 +1558,16 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "induced-charge",
     category: "concept",
+    relatedPhysicists: ["michael-faraday"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "conductors-and-shielding" },
+      { branchSlug: "electromagnetism", topicSlug: "method-of-images" },
     ],
   },
   {
     slug: "image-charge",
     category: "concept",
-    relatedPhysicists: ["simeon-denis-poisson"],
+    relatedPhysicists: ["lord-kelvin"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "method-of-images" },
     ],
@@ -1599,13 +1612,17 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     category: "concept",
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "dielectrics-and-the-d-field" },
+      { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
+      { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
     ],
   },
   {
     slug: "dielectric-constant",
     category: "concept",
+    relatedPhysicists: ["michael-faraday", "henry-cavendish"],
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "dielectrics-and-the-d-field" },
+      { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
     ],
   },
   {
@@ -2006,6 +2023,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     category: "phenomenon",
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "rc-circuits" },
+      { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
     ],
   },
   {
@@ -2182,6 +2200,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "deriving-the-em-wave-equation" },
       { branchSlug: "electromagnetism", topicSlug: "the-electromagnetic-spectrum" },
+      { branchSlug: "relativity", topicSlug: "maxwell-and-the-speed-of-light" },
+      { branchSlug: "relativity", topicSlug: "einsteins-two-postulates" },
     ],
   },
   {
@@ -2785,7 +2805,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "aether-luminiferous",
     category: "concept",
-    relatedPhysicists: ["albert-michelson", "james-clerk-maxwell", "hendrik-antoon-lorentz"],
+    relatedPhysicists: ["albert-michelson", "edward-morley", "james-clerk-maxwell", "hendrik-antoon-lorentz"],
     relatedTopics: [
       { branchSlug: "relativity", topicSlug: "michelson-morley" },
       { branchSlug: "relativity", topicSlug: "maxwell-and-the-speed-of-light" },
@@ -2817,15 +2837,17 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedTopics: [
       { branchSlug: "relativity", topicSlug: "time-dilation" },
       { branchSlug: "relativity", topicSlug: "the-lorentz-transformation" },
+      { branchSlug: "relativity", topicSlug: "einsteins-two-postulates" },
     ],
   },
   {
     slug: "length-contraction",
     category: "concept",
-    relatedPhysicists: ["albert-einstein", "hendrik-antoon-lorentz"],
+    relatedPhysicists: ["albert-einstein", "hendrik-antoon-lorentz", "george-francis-fitzgerald"],
     relatedTopics: [
       { branchSlug: "relativity", topicSlug: "length-contraction" },
       { branchSlug: "relativity", topicSlug: "the-lorentz-transformation" },
+      { branchSlug: "relativity", topicSlug: "michelson-morley" },
     ],
   },
   {
@@ -3532,11 +3554,12 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "interferometer",
     category: "instrument",
-    relatedPhysicists: ["rainer-weiss", "kip-thorne"],
+    relatedPhysicists: ["albert-michelson", "rainer-weiss", "kip-thorne"],
     relatedTopics: [
       { branchSlug: "relativity", topicSlug: "ligo-and-multi-messenger" },
       { branchSlug: "relativity", topicSlug: "linearized-gravity" },
       { branchSlug: "relativity", topicSlug: "polarization-modes" },
+      { branchSlug: "relativity", topicSlug: "michelson-morley" },
     ],
   },
   {
@@ -5001,6 +5024,142 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     relatedPhysicists: ["louis-de-broglie"],
     relatedTopics: [
       { branchSlug: "quantum", topicSlug: "wave-packets-and-group-velocity" },
+    ],
+  },
+  {
+    slug: "elementary-charge",
+    category: "concept",
+    relatedPhysicists: ["robert-millikan"],
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
+      { branchSlug: "electromagnetism", topicSlug: "electric-potential" },
+    ],
+  },
+  {
+    slug: "electric-dipole",
+    category: "concept",
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
+      { branchSlug: "electromagnetism", topicSlug: "the-electric-field" },
+    ],
+  },
+  {
+    slug: "torsion-balance",
+    category: "instrument",
+    relatedPhysicists: ["charles-augustin-de-coulomb", "henry-cavendish"],
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
+    ],
+  },
+  {
+    slug: "charge-density",
+    category: "concept",
+    relatedPhysicists: ["carl-friedrich-gauss", "simeon-denis-poisson"],
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "gauss-law" },
+      { branchSlug: "electromagnetism", topicSlug: "conductors-and-shielding" },
+    ],
+  },
+  {
+    slug: "laplace-equation",
+    category: "concept",
+    relatedPhysicists: ["pierre-simon-laplace", "simeon-denis-poisson"],
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "method-of-images" },
+      { branchSlug: "electromagnetism", topicSlug: "conductors-and-shielding" },
+    ],
+  },
+  {
+    slug: "electrical-conductor",
+    category: "concept",
+    relatedPhysicists: ["michael-faraday"],
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "conductors-and-shielding" },
+    ],
+  },
+  {
+    slug: "capacitor",
+    category: "instrument",
+    relatedPhysicists: ["alessandro-volta", "michael-faraday"],
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+    ],
+  },
+  {
+    slug: "leyden-jar",
+    category: "instrument",
+    images: [{ src: "/images/dictionary/leyden-jar.avif" }],
+    relatedPhysicists: ["pieter-van-musschenbroek", "benjamin-franklin"],
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+    ],
+  },
+  {
+    slug: "dielectric-breakdown",
+    category: "phenomenon",
+    relatedPhysicists: ["benjamin-franklin"],
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+      { branchSlug: "electromagnetism", topicSlug: "conductors-and-shielding" },
+    ],
+  },
+  {
+    slug: "lightning-rod",
+    category: "instrument",
+    relatedPhysicists: ["benjamin-franklin"],
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "conductors-and-shielding" },
+    ],
+  },
+  {
+    slug: "galilean-transformation",
+    category: "concept",
+    relatedPhysicists: ["galileo-galilei", "isaac-newton"],
+    relatedTopics: [
+      { branchSlug: "relativity", topicSlug: "galilean-relativity" },
+      { branchSlug: "relativity", topicSlug: "the-lorentz-transformation" },
+    ],
+  },
+  {
+    slug: "absolute-time",
+    category: "concept",
+    relatedPhysicists: ["isaac-newton", "ernst-mach", "albert-einstein"],
+    relatedTopics: [
+      { branchSlug: "relativity", topicSlug: "galilean-relativity" },
+      { branchSlug: "relativity", topicSlug: "relative-simultaneity" },
+    ],
+  },
+  {
+    slug: "rotating-mirror",
+    category: "instrument",
+    relatedPhysicists: ["leon-foucault", "albert-michelson", "hippolyte-fizeau"],
+    relatedTopics: [
+      { branchSlug: "relativity", topicSlug: "maxwell-and-the-speed-of-light" },
+    ],
+  },
+  {
+    slug: "michelson-morley-experiment",
+    category: "phenomenon",
+    relatedPhysicists: ["albert-michelson", "edward-morley"],
+    relatedTopics: [
+      { branchSlug: "relativity", topicSlug: "michelson-morley" },
+    ],
+  },
+  {
+    slug: "stellar-aberration",
+    category: "phenomenon",
+    relatedPhysicists: ["albert-einstein"],
+    relatedTopics: [
+      { branchSlug: "relativity", topicSlug: "michelson-morley" },
+    ],
+  },
+  {
+    slug: "light-clock",
+    category: "concept",
+    relatedPhysicists: ["albert-einstein"],
+    relatedTopics: [
+      { branchSlug: "relativity", topicSlug: "einsteins-two-postulates" },
+      { branchSlug: "relativity", topicSlug: "time-dilation" },
     ],
   },
 ];

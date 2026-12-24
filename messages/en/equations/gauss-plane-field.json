@@ -1,7 +1,13 @@
 {
-  "name": "Field of an Infinite Sheet",
-  "whatItSolves": "Gives the field next to a large flat sheet with charge σ per square metre. The field is the same at every distance and points away from the sheet on both sides (toward it for negative σ).",
-  "whenToUse": "Large charged plates and sheets, close to them compared with their size. With several parallel sheets, add each sheet's field with its direction, region by region.",
-  "whenNotTo": "A conductor's surface, where the field is σ/ε₀ on the outside and zero inside the metal. Small plates seen from far away.",
-  "commonMistakes": "Using σ/ε₀, the conductor result, for an isolated sheet. Forgetting that the field points opposite ways on the two sides of the sheet when adding sheets. Expecting the field to weaken with distance."
+  "name": "Field of a Wide Charged Sheet",
+  "whatItSolves": "Gives the field beside a large flat sheet with charge σ per square metre. It is the same at every distance and points away from the sheet on both sides (toward it for negative σ).",
+  "whenToUse": "Large charged sheets, close to them compared with their size. With several parallel sheets, add each sheet's field with its direction, region by region.",
+  "whenNotTo": "The surface of a conductor, where all the field is on the outside and its size is σ/ε₀. Small sheets seen from far away.",
+  "commonMistakes": "Using σ/ε₀, the conductor result, for a single sheet. Forgetting that the field points opposite ways on the two sides when adding sheets. Expecting the field to weaken with distance.",
+  "validity": "Exact for an endless sheet. Above the middle of a round sheet, at a height of a tenth of its radius, the true field is 10 percent lower.",
+  "symbols": {
+    "E": "The size of the field on either side of the sheet, at right angles to it.",
+    "sigma": "The charge per square metre of the sheet, counting both of its faces, with its sign.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m."
+  }
 }

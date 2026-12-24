@@ -1,0 +1,78 @@
+{
+  "glossary": [],
+  "physicists": [
+    {
+      "slug": "george-francis-fitzgerald",
+      "name": "George Francis FitzGerald",
+      "subtitle": "Irish physicist who worked out how a changing current sends out electromagnetic waves, and suggested in 1889 that bodies shorten as they move.",
+      "born": "1851",
+      "died": "1901",
+      "nationality": "Irish",
+      "bio": [
+        "George Francis FitzGerald was born in Dublin on 3 August 1851. His father William was a clergyman and professor of moral philosophy at Trinity College, and later a bishop of Cork and then of Killaloe. His mother, Anne Frances Stoney, died when he was eight; the physicist George Johnstone Stoney, who gave the electron its name, was her brother. The children were taught at home, and one of their tutors was Mary Ann Boole, sister of the mathematician George Boole. FitzGerald entered Trinity College at sixteen, came out first in mathematics and experimental science in 1871, and then read for six years for the college's fellowship examination, which he passed at the second attempt in 1877.",
+        "His first large paper joined two theories of light. James MacCullagh, a Dublin mathematician, had described light in 1839 as a twisting of an elastic ether. FitzGerald showed that MacCullagh's equations, translated into the terms of James Clerk Maxwell, give the laws by which light is reflected and refracted, which Maxwell had left aside in his own theory. He sent the paper to the Royal Society in October 1878. Maxwell was one of the referees, and wrote his report shortly before he died in 1879.",
+        "At first FitzGerald was wrong about the most important consequence of the theory. In 1879 his friend Oliver Lodge asked whether electrical circuits could be made to send out waves like light, and FitzGerald told him that they could not. He then found his own mistake. In 1882 and 1883 he showed that a current that changes direction again and again must lose energy as waves, and that the loss grows as the fourth power of the number of oscillations per second. At the British Association in 1883 he suggested discharging a capacitor through a small resistance, which could give waves of ten metres or less. What he lacked was a detector. Heinrich Hertz found one, and in September 1888, at Bath, FitzGerald presented Hertz's result to the British Association as proof of Maxwell's theory. With his assistant Frederick Trouton he repeated the experiments, and showed them in public in January 1889.",
+        "In the spring of 1889 FitzGerald was visiting Lodge in Liverpool, and they talked about the experiment of Albert Michelson and Edward Morley. Two years earlier the pair had looked for the effect of the Earth's motion on the time that light takes along two crossed paths, and had found almost nothing. FitzGerald's answer was that the apparatus itself changes length as it moves. He had a reason for it. Oliver Heaviside had just worked out that the electric field of a moving charge is squeezed along its motion, and if the forces that hold matter together change in the same way, a body should change its shape too. On 2 May he wrote a short letter to the American journal Science, which printed it on 17 May. \"Almost the only hypothesis that can reconcile this opposition\", it says, is that the length of bodies changes \"by an amount depending on the square of the ratio of their velocity to that of light\". It gives no formula.",
+        "Then the letter was lost from sight. FitzGerald never learned whether it had been printed. Lodge mentioned the idea in papers of 1892 and 1893, and there Hendrik Lorentz, who had reached the same hypothesis by himself in 1892, read about it. In November 1894 Lorentz wrote to ask where it had been published. FitzGerald answered that he had written to Science but did not know if the letter had come out, that he was sure Lorentz had been first in print, and that he had been \"rather laughed at\" for his view. From then on Lorentz named him whenever he wrote about the contraction. When Joseph Larmor collected FitzGerald's papers in 1902, the letter was not among them. It was listed in a catalogue of scientific papers in 1916, but historians took notice only when Alfred Bork wrote about it in 1966 and Stephen Brush reprinted it in 1967. It had come out three years before Lorentz's paper.",
+        "What the hypothesis explains, and what it does not, needs care. It accounts for the result of 1887 while keeping the ether, in which FitzGerald believed all his life. In Einstein's theory of 1905 the same factor appears for another reason: two observers in relative motion disagree about which events are simultaneous, and so about length. No force squeezes the moving body, and each observer finds the other's rulers short. How much the experiment of Michelson and Morley itself mattered to Einstein is disputed. The shortening is called the FitzGerald–Lorentz or Lorentz–FitzGerald contraction.",
+        "FitzGerald wrote no book, and much of his influence went through other people. He helped to make Heaviside's work known, and he pressed Larmor to put separate electric charges into his theory of matter. In 1885 he built a model of the ether from brass wheels joined by rubber bands, to show how energy moves through a field. In 1895 he bought a glider made by Otto Lilienthal and tried to fly it in the college park. Heaviside said of him: \"He saw too many openings. His brain was too fertile and inventive.\" FitzGerald saw it in the same way. He wrote to Heaviside in 1889 that he rushed out with all sorts of crude notions, in the hope that they might set others thinking.",
+        "He was professor of natural and experimental philosophy at Trinity from 1881 until his death. He turned an unused chemical laboratory into a place where students could do experiments themselves, and he worked to bring practical science into Irish schools. The Royal Society elected him in 1883 and gave him a Royal Medal in 1899. In December 1885 he married Harriette Jellett, daughter of the provost of Trinity; they had five daughters and three sons. For years he suffered from a stomach illness. It grew worse in the autumn of 1900, and he died at home in Dublin on 22 February 1901, a few hours after an operation. He was 49."
+      ],
+      "contributions": [
+        "gave Maxwell's theory of light its laws of reflection and refraction, by way of MacCullagh's ether (1878–1880)",
+        "showed that an alternating current loses energy as electromagnetic waves, in proportion to the fourth power of the frequency (1883)",
+        "proposed discharging a capacitor to produce waves ten metres long or shorter, five years before Hertz's experiments were known (1883)",
+        "built a mechanical model of the ether from wheels and rubber bands (1885)",
+        "brought Hertz's discovery to British physicists and repeated his experiments with Trouton (1888–1889)",
+        "was the first to suggest in print that moving bodies change length, to explain the Michelson–Morley result (1889)"
+      ],
+      "majorWorks": [
+        {
+          "title": "On the Electromagnetic Theory of the Reflection and Refraction of Light",
+          "year": "1880",
+          "description": "Philosophical Transactions of the Royal Society. Received October 1878, read January 1879."
+        },
+        {
+          "title": "On the Quantity of Energy Transferred to the Ether by a Variable Current",
+          "year": "1883",
+          "description": "Transactions of the Royal Dublin Society, read 19 November 1883. The energy that a changing current radiates."
+        },
+        {
+          "title": "On a Method of Producing Electromagnetic Disturbances of Comparatively Short Wave-Lengths",
+          "year": "1883",
+          "description": "British Association Report. A few lines that propose the discharge of a capacitor as a source of waves."
+        },
+        {
+          "title": "On a Model Illustrating Some Properties of the Ether",
+          "year": "1885",
+          "description": "Proceedings of the Royal Dublin Society. The wheels and rubber bands."
+        },
+        {
+          "title": "Address to the Mathematical and Physical Section of the British Association",
+          "year": "1888",
+          "description": "Bath, September 1888. Presents Hertz's experiments as the proof of Maxwell's theory."
+        },
+        {
+          "title": "The Ether and the Earth's Atmosphere",
+          "year": "1889",
+          "description": "Science 13, p. 390, 17 May 1889. The letter with the contraction hypothesis."
+        },
+        {
+          "title": "The Scientific Writings of the Late George Francis FitzGerald",
+          "year": "1902",
+          "description": "Dublin and London. His collected papers, edited by Joseph Larmor; the letter to Science is not in it."
+        }
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "michelson-morley"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "length-contraction"
+        }
+      ]
+    }
+  ]
+}

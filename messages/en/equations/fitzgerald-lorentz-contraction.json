@@ -1,0 +1,14 @@
+{
+  "name": "FitzGerald–Lorentz Contraction",
+  "whatItSolves": "How much a body that moves through the aether would have to shorten along its motion for the Michelson–Morley experiment to show nothing. It follows from setting the two round-trip times equal.",
+  "whenToUse": "In the history of the aether, and as the size of the contraction in relativity, where the same formula gives the length of a moving body in the frame in which it moves.",
+  "whenNotTo": "Lengths across the motion, which do not change. Not to compute what a moving object looks like: the light from its parts takes different times to reach the eye.",
+  "commonMistakes": "Thinking that someone who travels with the body could measure the shortening. Treating FitzGerald's and Lorentz's idea as Einstein's: for them forces in the aether squeeze the body, for him the two frames measure length differently.",
+  "validity": "Lorentz gave the leading term, a shortening by v²/2c², in 1892. The formula with the root is exact in special relativity for any v below c. The experiment of 1887 alone fixes only the ratio of the two arms.",
+  "symbols": {
+    "L_par": "Length along the motion of the moving body.",
+    "L": "Length of the same body at rest.",
+    "v": "Speed of the body: through the aether for Lorentz, relative to the observer in relativity.",
+    "c": "Speed of light, 299 792 458 m/s."
+  }
+}

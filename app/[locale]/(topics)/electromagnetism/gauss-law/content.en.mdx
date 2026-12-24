@@ -4,17 +4,21 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { FluxThroughSurfaceScene } from "@/components/physics/flux-through-surface-scene";
 import { GaussianSurfacesScene } from "@/components/physics/gaussian-surfaces-scene";
 import { GaussSymmetryScene } from "@/components/physics/gauss-symmetry-scene";
-import { FluxThroughSurfaceScene } from "@/components/physics/flux-through-surface-scene";
+import { ChargedBallFieldScene } from "@/components/physics/charged-ball-field-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Carl Friedrich Gauss", href: "/physicists/carl-friedrich-gauss" },
-  { type: "physicist", label: "Michael Faraday", href: "/physicists/michael-faraday" },
+  { type: "physicist", label: "Isaac Newton", href: "/physicists/isaac-newton" },
+  { type: "physicist", label: "Henry Cavendish", href: "/physicists/henry-cavendish" },
   { type: "term", label: "Flux", href: "/dictionary/flux" },
   { type: "term", label: "Gaussian surface", href: "/dictionary/gaussian-surface" },
+  { type: "term", label: "Inverse-square law", href: "/dictionary/inverse-square-law" },
+  { type: "term", label: "Shell theorem", href: "/dictionary/shell-theorem" },
+  { type: "term", label: "Charge density", href: "/dictionary/charge-density" },
   { type: "term", label: "Divergence", href: "/dictionary/divergence" },
-  { type: "term", label: "Permittivity", href: "/dictionary/permittivity" },
   { type: "term", label: "Symmetry", href: "/dictionary/symmetry" },
 ]}>
 
@@ -22,128 +26,160 @@ import { FluxThroughSurfaceScene } from "@/components/physics/flux-through-surfa
 <TopicHeader
   eyebrow="FIG.03 · ELECTROSTATICS"
   title="GAUSS'S LAW"
-  subtitle="Why the field around any closed surface depends only on the charge inside — and how that single fact replaces a page of integrals."
+  subtitle="The equation that turns symmetry into an answer."
 />
 
-<Section index={1} title="The problem Coulomb leaves behind">
+<Section index={1} title="One theorem for three forces">
 
-Coulomb's law answers a single question: what force does one point charge exert on another? Add a third and you sum the forces — the <Term slug="superposition-principle">superposition principle</Term>. Add a fourth and you sum again. The recipe is exact and — past about three charges — completely impractical.
+On 9 March 1840 <PhysicistLink slug="carl-friedrich-gauss">Carl Friedrich Gauss</PhysicistLink>, sixty-two years old and director of the observatory in Göttingen, handed the city's Royal Society of Sciences a memoir with a long title: *General Theorems on the Forces of Attraction and Repulsion that Act in Inverse Proportion to the Square of the Distance*. He had come to it through the Earth's magnetism. But he pointed out on the first pages that gravitation, magnetism and electricity all obey the same <Term slug="inverse-square-law">inverse square</Term>, so a theorem proved for one holds for all three.
 
-Drop a test charge near a uniformly charged ball. To use Coulomb you treat the ball as a sea of infinitesimal charges and integrate over its volume. Doable. Now make the ball a hollow shell. Harder. Now make the shell oblong. The integral is now the kind of thing you write a paper about.
+Article 22 is the one that matters here. Take any closed surface. At each small patch of it, find the part of the force that points straight through the patch, and multiply by the patch's area. Add this up over the whole surface. The total is $4\pi$ times the amount of matter, or charge, inside. The shape of the surface is not in the answer. Neither is anything outside it.
 
-There is a way out. <PhysicistLink slug="joseph-louis-lagrange">Lagrange</PhysicistLink> had a version of it for gravity in 1773; <PhysicistLink slug="carl-friedrich-gauss">Gauss</PhysicistLink> wrote it down for electricity and magnetism in 1835, and it carries his name. It is not a new force law — it is a new *bookkeeping trick*. When the geometry has any <Term slug="symmetry">symmetry</Term> — spherical, cylindrical, planar — the bookkeeping collapses the whole integral to one line of algebra. When the geometry has no symmetry it still holds, but it stops being useful for finding the field. We will be honest about both.
+The proof leaned on a lemma Gauss had published twenty-seven years earlier, in a paper of 1813 on the gravity of ellipsoids, and he proved the lemma by cutting space into thin cones that meet at one point. <PhysicistLink slug="joseph-louis-lagrange">Lagrange</PhysicistLink> had cut space the same way in 1773, for the same problem. So the law has older roots than its name suggests. What it says is still easiest to see with Gauss's cones, and this page uses them.
 
 </Section>
 
-<Section index={2} title="Flux">
+<Section index={2} title="What flux counts">
 
-Before the law, the word. **Flux** answers a single question: *how much of a field passes through a surface?* Picture the <Term slug="electric-field">electric field</Term> as a forest of arrows filling space. Hold up a hoop. The flux through the hoop is the count of arrows that thread through it.
+The sum Gauss described is called <Term slug="flux">flux</Term>. For a flat surface of area $A$ in a uniform <Term slug="electric-field">electric field</Term> of strength $E$, it is
 
-Two things change the count. The *strength* of the field — denser arrows, more through any given hoop. And the *orientation* of the hoop. Face-on to the arrows it catches the maximum; tilted edge-on the arrows skim past and the count drops to zero.
+<EquationBlock id="EQ.01">
+$$\Phi_E = E\,A\cos\theta$$
+</EquationBlock>
 
-The full definition keeps both. For each tiny patch of the surface, multiply the local field strength, the patch's area, and the *cosine of the angle* between the field and the patch's outward-facing normal — the arrow standing at right angles to it. Sum over the whole surface.
+where $\theta$ is the angle between the field and the normal, the direction at right angles to the surface. Only the part of the field along the normal, $E\cos\theta$, goes through; the rest runs along the surface.
 
-<SceneCard caption="FIG.03a — flux through a tilted surface" className="w-full">
+<SceneCard caption="FIG.03a — flux through a tilted surface. A flat patch in a uniform field, seen edge-on. Turning its normal away from the field cuts the flux as the cosine of the angle; past 90° the field enters by the back and the flux is negative." className="w-full">
   <FluxThroughSurfaceScene />
 </SceneCard>
 
-Turn the normal with the slider, or drag it. When it points along the field every line in reach goes straight through; the flux is `E·A`, here 100 N·m²/C. As you tilt, the count of lines through falls off as the cosine of the angle. At ninety degrees the surface is parallel to the field and the flux is zero; past ninety the field goes in through the back face and the flux turns negative. Same area, different count. That is the entire content of <Term slug="flux">flux</Term>.
-
-Physicists write the sum-over-patches as a surface integral with a tiny <Term slug="vector">vector</Term> dA at each point — its length is the patch area, its direction is the outward normal. The dot product with the field does the cosine for you.
-
-<EquationBlock id="EQ.01">
-  $$ \Phi_E \;=\; \int_S \mathbf{E} \cdot d\mathbf{A} $$
-</EquationBlock>
-
-Read it left to right: the flux ΦE is what you get when you walk over every patch of the surface S, dot the local field E with the patch's outward area-vector dA, and sum. Nothing more.
-
-</Section>
-
-<Section index={3} title="Gauss's law">
-
-Now make the surface *closed* — a balloon, a box, a soda can with both ends capped. Anything with a clear inside and outside. The integral becomes the **net** flux: outgoing minus incoming. Lines that punch in one side and out the other contribute zero (they cross twice, with opposite signs). Lines that *originate* inside and escape contribute positively. Lines that terminate inside contribute negatively.
-
-Gauss's claim: the only thing this net flux depends on is the total charge enclosed, and the proportionality is fixed by a single constant of nature.
+In the figure $E = 200\ \text{N/C}$ and $A = 0.50\ \text{m}^2$. Face-on, the flux is $100\ \text{N·m}^2/\text{C}$; at $60°$ it is half of that; edge-on it is zero. Turn further and the sign changes, because a surface has two sides and the normal says which one counts as "out". If the surface is curved, or the field changes from place to place, cut the surface into patches small enough to be flat and add them up:
 
 <EquationBlock id="EQ.02">
-  $$ \oint_{S} \mathbf{E} \cdot d\mathbf{A} \;=\; \frac{Q_{\text{enc}}}{\varepsilon_0} $$
+$$\Phi_E = \int_S \mathbf E\cdot d\mathbf A$$
 </EquationBlock>
 
-The circle on the integral sign is the only new mark — it signals a closed surface. Q_enc is the algebraic sum of every charge inside (positive counts positive, negative counts negative, outside charges contribute zero). The constant ε₀ is the **vacuum <Term slug="permittivity">permittivity</Term>**, a single number measured in the lab that fixes the conversion rate between charge and flux.
-
-Two things to notice. The shape of the surface is missing from the right-hand side: stretch the balloon, dent it, fold it into a star — as long as you do not cross any charge, the flux is unchanged. And outside charges contribute exactly zero, because every line entering also leaves; they cancel in the sum. This is what we mean when we say <Term slug="field-line">field lines</Term> "start on positive charges and end on negative charges." Gauss's law is that picture, made into an equation.
-
-An equivalent local form — the **<Term slug="divergence">divergence</Term>** of E equals ρ/ε₀ — says the same thing for an infinitesimal box. The integral form is what does the work here.
+Here $d\mathbf A$ is a <Term slug="vector">vector</Term> along the normal whose length is the area of the patch, and the dot product supplies the cosine. The word flux comes from flow, but nothing flows here. The field of a charge at rest is not moving through the surface. Flux only measures how much field, of which sign, a surface intercepts.
 
 </Section>
 
-<Section index={4} title="The spherical case">
+<Section index={3} title="Why the inverse square makes it work">
 
-Here is what symmetry buys you. Put a point charge q at the origin and wrap it in a sphere of radius r — your **<Term slug="gaussian-surface">Gaussian surface</Term>**, chosen by you, not by the physics.
+Put a point charge $q$ somewhere inside a closed surface of any shape. From the charge, draw a very narrow cone. It cuts a small patch $dA$ out of the surface at a distance $r$, and the patch may be tilted, with its outward normal at an angle $\theta$ to the cone. How wide the cone is can be stated without mentioning the surface: it is the area the cone cuts out of a sphere of radius $1$ around its tip, called its solid angle $d\Omega$. All directions together make up the whole unit sphere, whose area is $4\pi$.
 
-By symmetry the field on this sphere has the same magnitude everywhere and points radially outward. The dot product E · dA is just `E · dA` everywhere, and the integral is `E` times the sphere's area `4π·r²`. Plug into Gauss:
+At distance $r$ the cone has spread to an area $r^2\,d\Omega$ at right angles to its axis. A tilted patch has to be larger to fill the same cone, so $dA\cos\theta = r^2\,d\Omega$. Now multiply by the field, $E = \dfrac{q}{4\pi\varepsilon_0 r^2}$, to get the flux through the patch:
 
 <EquationBlock id="EQ.03">
-  $$ E \cdot 4\pi r^{2} \;=\; \frac{q}{\varepsilon_0} \quad\Longrightarrow\quad E \;=\; \frac{q}{4\pi\varepsilon_0\, r^{2}} $$
+$$d\Phi_E = E\,dA\cos\theta = \frac{q}{4\pi\varepsilon_0 r^2}\;r^2\,d\Omega = \frac{q}{4\pi\varepsilon_0}\,d\Omega$$
 </EquationBlock>
 
-<SceneCard caption="FIG.03b — three symmetry pictures" className="w-full">
-  <GaussSymmetryScene />
-</SceneCard>
+The distance has cancelled, and so has the tilt. A near patch meets a strong field over a small area, a far one a weak field over a large area, and the product is the same. Add up all directions: $\int d\Omega = 4\pi$, and the total flux is $q/\varepsilon_0$.
 
-Coulomb's law, recovered in two lines instead of two pages — <Term slug="inverse-square-law">inverse square</Term> and all. The figure sets the three symmetric cases side by side, with one slider for the size of all three Gaussian surfaces; the line and plane cases are worked out in the next section. The same argument works for any spherically symmetric distribution — ball, hollow shell, layered onion. From outside, all of them look like a point charge at the centre. From inside, only the charge enclosed by your Gaussian sphere matters; outer shells contribute nothing.
-
-</Section>
-
-<Section index={5} title="Line and plane symmetries">
-
-Symmetry does not have to be spherical. Two other geometries collapse Gauss to one-line algebra.
-
-A long straight line of charge with linear density λ (charge per metre) has cylindrical symmetry. Wrap it in a Gaussian cylinder of radius `s` and length `L`. The field is radial, perpendicular to the line, so the cylinder's two flat ends catch zero flux and only the curved side contributes. That side has area `2π·s·L`; inside is a charge `λ·L`. The L cancels:
+If the surface is folded, a cone from an inside charge may leave, come back in and leave again. Each crossing gives the same amount, with a plus sign on the way out and a minus sign on the way in, so one exit is left over. A cone from a charge outside enters as often as it leaves, and nothing is left. Finally, the fields of several charges <Term slug="superposition-principle">add</Term>, so their fluxes add too. That proves <PhysicistLink slug="carl-friedrich-gauss">Gauss</PhysicistLink>'s law for any charges and any closed surface:
 
 <EquationBlock id="EQ.04">
-  $$ E \;=\; \frac{\lambda}{2\pi\varepsilon_0\, s} $$
+$$\oint_S \mathbf E\cdot d\mathbf A = \frac{Q_{\text{enc}}}{\varepsilon_0}$$
 </EquationBlock>
 
-The field falls as `1/s`, slower than the `1/r²` of a point charge — the line keeps contributing as you slide along it.
+The circle on the integral sign says that the surface is closed, and $Q_{\text{enc}}$ is the sum of the charges inside, each with its sign. The $4\pi$ in Gauss's own version was swallowed by the $4\pi$ in <Term slug="permittivity">Coulomb's constant</Term>. A charge of $1\ \text{nC}$ sends a flux of $113\ \text{N·m}^2/\text{C}$ out through any surface that encloses it.
 
-An infinite flat sheet with surface density σ has planar symmetry. Wrap a small Gaussian pillbox straddling the sheet, each face of area A. The field points perpendicularly away from the sheet on both sides, so only the two flat faces catch flux (total area `2A`); inside is charge `σ·A`. The A cancels:
-
-<EquationBlock id="EQ.05">
-  $$ E \;=\; \frac{\sigma}{2\varepsilon_0} $$
-</EquationBlock>
-
-Distance does not appear. Walk away from an infinite sheet and the field is constant. This is why the inside of a parallel-plate capacitor is so well-behaved: each plate gives a uniform field, and they add. The simplest non-trivial geometry in all of electromagnetism falls out of one Gaussian pillbox.
+The step that did all the work was $r^2$ cancelling $r^2$. If the force fell as $1/r^{2.1}$, a sphere twice as large would catch $7$ percent less flux, and there would be no law. That gives a way of testing the exponent far better than measuring forces at different distances, which <PhysicistLink slug="henry-cavendish">Henry Cavendish</PhysicistLink> saw in the 1770s: look for a charge on a globe inside a charged metal sphere. With an exact inverse square there is none. He put the exponent within $1/50$ of $2$. In 1971 Williams, Faller and Hill, with the same idea and modern electronics, found it equal to $2$ to within a few parts in $10^{16}$.
 
 </Section>
 
-<Section index={6} title="Flux is surface-independent">
+<Section index={4} title="Any surface, the same total">
 
-We have been taking the choice of <Term slug="gaussian-surface">Gaussian surface</Term> for granted. This is the section where that choice stops being a tool and becomes the whole point.
+The proof can be checked by plain addition. The next figure does not use the law at all: it cuts the surface into 1440 strips, works out the field at each strip from the charge's position, and adds the pieces.
 
-<SceneCard caption="FIG.03c — same charge, different surfaces, same flux" className="w-full">
+<SceneCard caption="FIG.03b — four surfaces around one charge, and one total. A line of charge runs into the page inside a long closed surface. Small arrows show where the field leaves the surface and where it enters; thicker outline means more field crossing." className="w-full">
   <GaussianSurfacesScene />
 </SceneCard>
 
-The figure shows a cross-section: a long line of charge running into the page, and around it a closed surface — a long tube, also running into the page — seen as an outline. The outline glows amber where the field leaves and blue where it enters, brighter where more field crosses. Switch the outline between a circle, a square, a tall box and a star; the readout adds up the flux, piece by piece, and the number does not move. Drag the charge off-centre and still it does not move. Drag it outside, and it drops to exactly zero.
+A circle centred on the charge is crossed evenly. On a square the crossing is strong at the middle of each side and half as strong at the corners. On the star it is strongest in the notches, which are close to the charge, and weak along the slanted flanks. The total is the same for all of them, and it stays the same when you drag the charge off-centre. Drag it out of the surface and the total drops to zero: field enters on the near side and leaves on the far side in equal amounts.
 
-Pause and let that land. The circle has the same field all the way round. The square has corners where the field is weaker and faces where it is stronger. The star has points that the field crosses almost sideways. Each surface gathers its flux in a completely different way — and yet the totals all agree, exactly, with the enclosed charge over ε₀. With the charge outside, the blue inflow on the near side cancels the amber outflow on the far side, line for line.
+This is the exact statement behind the picture of <Term slug="field-line">field lines</Term> that begin on positive charges and end on negative ones. A line that starts inside must cross the surface to get away. A line from outside that enters must leave again, unless it ends on a charge in there.
 
-This is what "field lines start on charges" *means*, made into mathematics. Every line that leaves the central charge has to escape your surface eventually, no matter what shape you draw, because the surface encloses the charge. The lines do not care about your geometry; they only care about being counted once each. Gauss's law is the conservation law of field-line departures.
-
-The payoff in the two sections before was small change. *This* is the insight. Charges are sources. Surfaces are accountants. The accounting always balances.
+<Callout variant="note">
+Flux is not field. The flux through a closed surface depends only on the charge inside. The field at a point of that surface depends on every charge, inside and out. Bring a second charge up to the outside of the surface and the field changes at every point of it; the total flux does not. For the same reason zero flux does not mean zero field.
+</Callout>
 
 </Section>
 
-<Section index={7} title="Where it fails without symmetry">
+<Section index={5} title="From flux to field">
 
-Honesty matters here. Gauss's law is *always true*. It is not always *useful*.
+One number for a whole surface is less than we usually want, which is the field at each point. The law gives it when <Term slug="symmetry">symmetry</Term> has already told us everything about the field except its size. The trick is to pick a <Term slug="gaussian-surface">Gaussian surface</Term>, an imaginary one, on which the field is constant and straight through, or else runs along the surface and gives no flux. Then the integral is just field times area. Three shapes allow it.
 
-Take a lopsided lump of charge — a bent wire, an irregular blob, two charges placed at random. Wrap a Gaussian surface around it and the law still tells you, exactly, that the flux equals the enclosed charge over ε₀. But to extract the field at a point you need to pull `E` out of the integral, and you can only do that when `E` is constant in magnitude and along the normal everywhere on the surface. Symmetry is what buys you that. Without it the integral cannot be inverted.
+**A sphere.** If a charge looks the same however you turn it about its centre, the field can only point along the radius, and can only depend on the distance. (A sideways field would single out a direction that the charge does not have.) A concentric sphere of radius $r$ has area $4\pi r^2$, so
 
-When symmetry fails we fall back on Coulomb plus computer time, or on the local form — the <Term slug="divergence">divergence</Term> equation — with a numerical solver. The flux figure above is a small example of the computer-time route: it never pulls `E` out of the integral, it simply adds up a thousand pieces.
+<EquationBlock id="EQ.05">
+$$E\cdot 4\pi r^2 = \frac{Q_{\text{enc}}}{\varepsilon_0}\quad\Rightarrow\quad E = \frac{Q_{\text{enc}}}{4\pi\varepsilon_0 r^2}$$
+</EquationBlock>
 
-The deep value of Gauss's law is not the algebra of the symmetric cases. It is the previous section: that closed surfaces and enclosed charges are in a one-to-one bookkeeping relationship no geometric trickery can disturb. <PhysicistLink slug="michael-faraday">Faraday</PhysicistLink>, who first drew field lines, was right to insist the field was real. Gauss made the picture into an equation. In [the next topic](/electromagnetism/electric-potential) we give that field a partner: a potential, measured in <Term slug="volt">volts</Term>.
+**A long wire.** Take a straight line with charge $\lambda$ per metre and wrap a cylinder of radius $r$ and length $L$ around it. The field points straight away from the wire, so the flat ends catch nothing and the curved side, of area $2\pi r L$, catches everything. The charge inside is $\lambda L$, and $L$ cancels:
+
+<EquationBlock id="EQ.06">
+$$E = \frac{\lambda}{2\pi\varepsilon_0 r}$$
+</EquationBlock>
+
+**A wide sheet.** With charge $\sigma$ per square metre, the field points straight away from the sheet on both sides. A flat box that straddles the sheet catches flux on its two faces, $2A$ in all, and holds a charge $\sigma A$:
+
+<EquationBlock id="EQ.07">
+$$E = \frac{\sigma}{2\varepsilon_0}$$
+</EquationBlock>
+
+<SceneCard caption="FIG.03c — a sphere, a cylinder and a box, one for each symmetry. The arrows are to scale within each panel: the field falls as 1/r² around a point, as 1/r around a line, and not at all beside a sheet." className="w-full">
+  <GaussSymmetryScene />
+</SceneCard>
+
+The three answers fall off differently because the Gaussian surfaces grow differently: as $r^2$, as $r$, and not at all. The wire and the sheet have to be endless for this to be exact. Above the middle of a round sheet, at a height of a tenth of its radius, the true field is already $10$ percent below $\sigma/2\varepsilon_0$.
+
+The law also runs backwards, from a field to the charge that makes it. In fair weather the electric field at the ground is about $120\ \text{V/m}$ and points down. Wrap the Earth in a sphere just above the ground, of area $5.1\times10^{14}\ \text{m}^2$, and $Q = \varepsilon_0 E A$ gives a charge of about $-5\times10^{5}\ \text{C}$ on the ground below it.
+
+</Section>
+
+<Section index={6} title="Inside a charged ball">
+
+Coulomb's law would make this a hard integral. Spread a charge $Q$ evenly through a ball of radius $R$ and ask for the field at a distance $r$ from the centre. Outside, a concentric sphere encloses all of $Q$, so EQ.05 gives exactly the field of a point charge at the centre. Inside, the sphere encloses only the charge within $r$. Charge goes as volume, so $Q_{\text{enc}} = Q\,r^3/R^3$, and
+
+<EquationBlock id="EQ.08">
+$$E = \frac{Q\,r}{4\pi\varepsilon_0 R^3}\qquad (r\le R)$$
+</EquationBlock>
+
+The field is zero at the centre, grows in proportion to $r$, is largest at the surface, and falls as $1/r^2$ from there.
+
+<SceneCard caption="FIG.03d — the field inside and outside a charged ball. A Gaussian sphere of adjustable radius around a ball charged all through, or a shell charged only on its surface, beside the graph of the field against distance from the centre. Both bodies carry 0.80 µC and have a radius of 0.10 m." className="w-full">
+  <ChargedBallFieldScene />
+</SceneCard>
+
+Now put all the charge on the surface, as on a hollow shell. Outside, nothing changes. Inside, a Gaussian sphere encloses no charge, and symmetry says the field on it has one size everywhere, so that size is zero. Crossing the shell, the field jumps from nothing to $\sigma/\varepsilon_0$. A small flat box across the charged surface shows that this step is not special to spheres. At any surface with charge $\sigma$ per square metre, the part of the field along the normal changes by
+
+<EquationBlock id="EQ.09">
+$$E_{\text{out}} - E_{\text{in}} = \frac{\sigma}{\varepsilon_0}$$
+</EquationBlock>
+
+The zero inside does not mean that the shell's charges have no effect there. Every one of them acts on a charge placed inside, and the forces cancel. <PhysicistLink slug="isaac-newton">Newton</PhysicistLink> proved the same for gravity in the *Principia*, with a pair of narrow cones opening in opposite directions from the inside point. The far patch of shell is larger and the near one closer, by just the amounts that balance if the force is an inverse square. Together with the result for the outside this is the <Term slug="shell-theorem">shell theorem</Term>. It lets the Earth be treated as a point in [universal gravitation](/classical-mechanics/universal-gravitation), and a charged ball be treated as one here. Gravity obeys a Gauss's law of its own, with mass in place of charge and only one sign.
+
+</Section>
+
+<Section index={7} title="When the law is no use">
+
+Gauss's law holds for every arrangement of charge. It hands over the field in very few of them. Three cases show where it stops.
+
+- **No symmetry.** Surround an <Term slug="electric-dipole">electric dipole</Term> with any closed surface. The charge inside is zero and so is the flux, yet there is a field at every point of the surface. The law is satisfied and says nothing about that field.
+- **Symmetry that helps only halfway.** Put a charge $q$ at the centre of a cube. The six faces are alike, so each gets a flux of $q/6\varepsilon_0$. But the field is three times stronger at the middle of a face than at a corner, and the law cannot tell you that.
+- **A symmetric surface around a lopsided charge.** Drawing a sphere does not make the field spherical. The symmetry has to be in the charge; the surface only makes use of it.
+
+In such cases you return to <PhysicistLink slug="charles-augustin-de-coulomb">Coulomb</PhysicistLink>'s law and add up the fields of the pieces, by hand or by computer. Or you apply Gauss's law to a box around each point and let the box shrink. Flux per volume becomes the <Term slug="divergence">divergence</Term> of the field, charge per volume becomes the <Term slug="charge-density">charge density</Term> $\rho$, and the law turns into $\nabla\cdot\mathbf E = \rho/\varepsilon_0$, true at each point separately.
+
+Even that is one equation for a field with three components, so something must be missing. What symmetry supplied for the sphere, the wire and the sheet has to come from a second fact about the field of charges at rest: it never runs round in a closed loop.
+
+</Section>
+
+<Section index={8} title="What's next — a number for every point">
+
+A field that never closes on itself can be described by a single number at each point instead of a vector, and the field is then the slope of that number. This is the potential, and its differences are what a voltmeter reads. Next: [electric potential and voltage](/electromagnetism/electric-potential).
+
+Gauss's law itself goes further than this page. It is used on metal in [conductors and shielding](/electromagnetism/conductors-and-shielding), where it shows that the charge must sit on the surface. And it outlives electrostatics. Coulomb's law is for charges at rest, but the flux out of a closed surface still equals the charge inside over $\varepsilon_0$ when the charges move, and in that form it is the first of [Maxwell's four equations](/electromagnetism/the-four-equations).
 
 </Section>
 

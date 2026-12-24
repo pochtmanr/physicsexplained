@@ -1,0 +1,13 @@
+{
+  "name": "Speed of Light from the Electric and Magnetic Constants",
+  "whatItSolves": "Gives the speed of an electromagnetic wave in empty space from the constant of the force between charges and the constant of the force between currents.",
+  "whenToUse": "To pass between the three constants. In a uniform insulating material put its own permittivity and permeability in place of those of empty space, and the formula gives the speed of the wave there.",
+  "whenNotTo": "As a measurement of the speed of light. In the SI units of today that speed is fixed by definition, and the two constants are tied to it. In a metal the wave is damped and the formula does not apply.",
+  "commonMistakes": "Leaving out the square root or the reciprocal. Expecting the speed to halve when one constant doubles: it falls by the square root of two, and only the product of the constants counts.",
+  "validity": "Exact in empty space. In a material the constants depend on frequency, so their values for steady fields do not give the speed of visible light.",
+  "symbols": {
+    "c": "Speed of light in vacuum, exact by the definition of the metre since 1983.",
+    "mu0": "Permeability of empty space, a measured value since 2019.",
+    "eps0": "Permittivity of empty space, a measured value since 2019."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Galilean Addition of Velocities",
+  "whatItSolves": "Gives the velocity of a body in one frame from its velocity in a second frame and the velocity of that second frame in the first.",
+  "whenToUse": "A boat on a moving river, a walker in a train, an aircraft in a wind. For motion in a plane, add the velocities as vectors.",
+  "whenNotTo": "For light in empty space, or for bodies whose speeds come near that of light. The exact rule divides the sum by 1 + u′v/c².",
+  "commonMistakes": "Adding speeds without their signs: a boat that heads upstream has a negative velocity. Adding velocities measured in frames that do not fit together: u′ must be measured in the frame that moves at v.",
+  "validity": "Speeds far below that of light. The sum is too large by the fraction u′v/c², which is one part in a hundred million million for two cars at 30 m/s.",
+  "symbols": {
+    "u": "Velocity of the body in the first frame, for example over the river bank.",
+    "up": "Velocity of the body in the second frame, for example through the water.",
+    "v": "Velocity of the second frame in the first, for example that of the water over the ground."
+  }
+}

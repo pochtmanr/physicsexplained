@@ -1,0 +1,14 @@
+{
+  "name": "Drop in an Accelerating Cabin",
+  "whatItSolves": "Gives the distance by which a dropped object misses the point under the hand when the cabin speeds up or slows down steadily. It lands on the side opposite to the acceleration.",
+  "whenToUse": "A stone, a coin or a ball let go in a ship, train or car whose acceleration is level and steady. Turned round, it measures the acceleration from inside: a = gd/h.",
+  "whenNotTo": "If the object is thrown sideways, if the cabin turns, or if air resistance matters. At a steady speed the miss is zero.",
+  "commonMistakes": "Bringing in the speed of the cabin: it cancels. Expecting a curve in the cabin: the path is straight, only tilted. Using the angle of the path as the miss.",
+  "validity": "Free fall from rest in the cabin, with a level acceleration that stays constant during the fall.",
+  "symbols": {
+    "d": "Distance on the floor between the landing point and the point under the hand.",
+    "a": "Acceleration of the cabin along its direction of motion.",
+    "g": "Acceleration of free fall.",
+    "h": "Height of the fall."
+  }
+}

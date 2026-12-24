@@ -1,0 +1,141 @@
+{
+  "glossary": [
+    {
+      "slug": "galilean-invariance",
+      "title": "Galilean invariance",
+      "subtitle": "The laws of motion are the same for every observer who moves at a constant velocity.",
+      "definition": [
+        "Galilean invariance is the statement that the laws of motion are the same in every inertial frame. An experiment in mechanics done on a train that runs smoothly at a constant velocity follows the same rules as one done on the ground, so it cannot tell how fast the train is going.",
+        "The measured numbers may differ. Velocity, momentum and kinetic energy depend on the observer; mass, acceleration, force and the heat produced in a collision do not. If momentum is conserved for one observer, it is conserved for every other one in steady motion. Acceleration is not relative: braking is felt at once.",
+        "The principle is a claim about nature. The rule that turns the positions, times and velocities of one observer into those of another is the Galilean transformation. For light and for speeds close to that of light the rule has to be replaced by the Lorentz transformation, while the principle itself stays, extended to all of physics."
+      ],
+      "history": "Galileo described the closed cabin of a ship, in which nothing betrays a steady motion, in his Dialogue of 1632. The first exact wording is credited to Christiaan Huygens, who used it in 1656 to derive the rules of collisions. Isaac Newton derived it from his laws as Corollary V in 1687. In 1905 Albert Einstein extended the principle to electricity and light.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "galileo-galilei",
+        "isaac-newton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "galilean-relativity"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "einsteins-two-postulates"
+        }
+      ]
+    },
+    {
+      "slug": "galilean-transformation",
+      "title": "Galilean transformation",
+      "subtitle": "The rule x′ = x − vt, t′ = t, which turns one observer's places and times into those of another who moves past.",
+      "definition": [
+        "The Galilean transformation turns the place and time of an event, as measured by one observer, into those measured by another who moves past at a constant velocity v along x: x′ = x − vt, y′ = y, z′ = z and t′ = t. The zero marks of the two observers are side by side at time zero.",
+        "It follows that velocities differ by a constant, u′ = u − v, and that accelerations are equal. A lamp 90 m along the track that flashes after 2 seconds is 50 m ahead of the zero mark of a train at 20 m/s. To go back, change the sign of v: x = x′ + vt.",
+        "The rule assumes that time and lengths are the same for both observers. At the speed of an airliner the error is a few parts in ten trillion. For light it fails: an observer's own speed cannot be subtracted from the speed of light in this way. The Lorentz transformation replaces it and turns into it when v is small compared with c."
+      ],
+      "history": "Galileo argued in words and never wrote the equations. Hendrik Lorentz used x − vt as a first step in his theory of moving bodies in the 1890s, and Albert Einstein derived the rule that replaces it in 1905. The name was proposed by Philipp Frank in Vienna in 1908, in memory of Galileo's law of inertia.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "galileo-galilei",
+        "isaac-newton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "galilean-relativity"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "the-lorentz-transformation"
+        }
+      ]
+    },
+    {
+      "slug": "absolute-time",
+      "title": "Absolute time",
+      "subtitle": "Newton's idea of a single time that passes at the same rate everywhere and for every observer.",
+      "definition": [
+        "Absolute time is the idea that there is one time for the whole universe, which passes at the same rate everywhere, whether or not anything happens. If two events happen together for one observer, they happen together for all. In formulas it is the line t′ = t of the Galilean transformation.",
+        "Newton built his mechanics on it, but it does not hold. Because the speed of light is the same for every observer, two observers in relative motion who set their clocks by light disagree about which distant events are simultaneous, and each finds the other's clocks slow. A clock in an airliner loses about 30 billionths of a second a day by its speed.",
+        "What remains the same for everyone is the order of events that can be cause and effect, and the time that one clock shows between two events at which it is present. In place of a single time there is a time for each clock along its own path."
+      ],
+      "history": "Isaac Newton set absolute, true and mathematical time apart from the time shown by clocks in the Principia of 1687. Gottfried Wilhelm Leibniz objected that time is only the order of events, and Ernst Mach called absolute time an idle metaphysical conception. Henri Poincaré questioned the simultaneity of distant events in 1898, and Albert Einstein made it relative in 1905. In 1971 Joseph Hafele and Richard Keating measured the difference with caesium clocks on airliners.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "isaac-newton",
+        "ernst-mach",
+        "albert-einstein"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "galilean-relativity"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "relative-simultaneity"
+        }
+      ]
+    },
+    {
+      "slug": "speed-of-light",
+      "title": "Speed of light (c)",
+      "subtitle": "The speed of light in a vacuum, exactly 299,792,458 metres per second, the same for every observer in steady motion.",
+      "definition": [
+        "The speed of light in a vacuum, written c, is exactly 299,792,458 metres per second. Radio waves, X-rays and all other electromagnetic waves travel at the same speed in empty space. Light needs 1.28 seconds from the Moon and 8 minutes 19 seconds from the Sun.",
+        "It does not depend on the motion of the source, and every observer in steady motion finds the same value. It is also a limit: no body with mass can reach it, and no signal can go faster. In a material the wave crests move at c/n, where n is the refractive index; in water that is about 225,000 km/s.",
+        "The value is exact because the metre is defined by it: since 1983 the metre is the length of the path that light travels in a vacuum in 1/299,792,458 of a second. For the same reason the relation c = 1/√(μ₀ε₀) is used today to find the constants of electricity and magnetism, not to measure c."
+      ],
+      "history": "Ole Rømer showed in 1676, from the eclipses of Io, that light takes time to travel. James Bradley confirmed it in 1729 by the aberration of starlight. Hippolyte Fizeau measured the speed on the ground in 1849, about 5% too high, and Léon Foucault obtained 298,000 km/s in 1862, 0.6% too low. Albert Michelson, Simon Newcomb and others narrowed the error to a few kilometres per second by 1926. In 1972 Kenneth Evenson's group in Boulder reached 1.1 m/s with a laser, and in 1983 the value was fixed by definition.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "james-clerk-maxwell",
+        "hippolyte-fizeau",
+        "leon-foucault"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "deriving-the-em-wave-equation"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "the-electromagnetic-spectrum"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "maxwell-and-the-speed-of-light"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "einsteins-two-postulates"
+        }
+      ]
+    },
+    {
+      "slug": "rotating-mirror",
+      "title": "Rotating mirror",
+      "subtitle": "A fast-spinning mirror that turns the travel time of light into an angle, used to measure the speed of light.",
+      "definition": [
+        "A rotating mirror is an instrument that measures very short times. A small mirror spins hundreds of times a second and throws a flash of light towards a fixed mirror. When the flash comes back, the spinning mirror has turned a little further and reflects the light in a slightly different direction. The angle gives the time the light was away.",
+        "The mirror turns by 2πN · 2L/c while the light covers the distance L twice, and the returning ray turns by twice that angle. At the distance r the image is shifted by d = 8πNLr/c. With 400 turns a second, 20.24 m and r = 1.026 m the shift is 0.7 mm. The image stands still, because every flash comes back after the same delay.",
+        "Fizeau's toothed wheel measures the same delay by cutting the light off, and needs a path of several kilometres. The rotating mirror fits into one room, and it can compare two paths side by side. In this way it showed that light is slower in water than in air."
+      ],
+      "history": "Charles Wheatstone used a rotating mirror in 1834 to study electric sparks. François Arago proposed in 1838 to compare light in air and in water with it. Léon Foucault did so in 1850, and Hippolyte Fizeau and Louis Breguet reported the same result six weeks later. In 1862 Foucault measured 298,000 km/s in one room. Albert Michelson in 1879 and Simon Newcomb in 1880 to 1882 used much longer paths, and in 1926 Michelson timed light between two mountains with rotating prisms.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "leon-foucault",
+        "albert-michelson",
+        "hippolyte-fizeau"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "maxwell-and-the-speed-of-light"
+        }
+      ]
+    }
+  ]
+}

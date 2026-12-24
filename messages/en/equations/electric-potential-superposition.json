@@ -1,0 +1,14 @@
+{
+  "name": "Potential of Several Charges",
+  "whatItSolves": "Gives the potential at a point near any number of point charges: add the potential of each, as signed numbers.",
+  "whenToUse": "When the places and sizes of the charges are known. It is usually the easiest way to the field too: add the potentials first, then take the slope.",
+  "whenNotTo": "When the charges lie on conductors and are free to move, unless you know where they have settled. For an endless line or plane of charge, where the sum has no finite value with zero at infinity.",
+  "commonMistakes": "Leaving out the minus sign of a negative charge. Splitting potentials into components, as if they were vectors. Using distances from the origin instead of from each charge.",
+  "validity": "For point charges at rest in vacuum, with V = 0 at infinity. It follows from the superposition of fields.",
+  "symbols": {
+    "V": "The total potential at the point.",
+    "qi": "One of the charges, with its sign.",
+    "ri": "The distance from that charge to the point.",
+    "eps0": "The vacuum permittivity, a measured constant."
+  }
+}

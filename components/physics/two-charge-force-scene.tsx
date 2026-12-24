@@ -75,7 +75,7 @@ function drawCharge(
 }
 
 /**
- * FIG.01a — two point charges on an axis. The arrows are the forces each
+ * FIG.01b — two point charges on an axis. The arrows are the forces each
  * charge feels: equal in size, opposite in direction, outward for like signs
  * and inward for unlike ones. Arrow length follows the force on a
  * logarithmic scale, because the force spans five powers of ten over the

@@ -1,5 +1,5 @@
 {
-  "statement": "A small metal sphere carries +5.0 nC. Find the size of the electric field at a point 0.30 m from its centre. Use k = 8.99 × 10⁹ N·m²/C².",
+  "statement": "A small metal sphere, far from everything else, carries +5.0 nC. Find the size of the electric field at a point 0.30 m from its centre. Use k = 8.99 × 10⁹ N·m²/C².",
   "steps": {
     "approach": {
       "prompt": "Which expression gives the field at that point?",

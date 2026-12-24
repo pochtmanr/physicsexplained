@@ -1,0 +1,47 @@
+{
+  "statement": "A galley is rowed at a steady 5.0 m/s on calm water. A stone is let go from the mast, 20 m above the deck. Ignore the air. How long does the stone fall, and how far does it move along the shore while it falls? Use g = 9.81 m/s².",
+  "steps": {
+    "approach": {
+      "prompt": "Where on the deck does the stone land?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "About 10 m behind the mast: the ship moves on while the stone falls.",
+          "why": "The ship does move on, but so does the stone. It had the speed of the ship when it was let go, and nothing takes that speed away."
+        },
+        {
+          "id": "b",
+          "text": "A little ahead of the mast, because the falling stone picks up speed.",
+          "why": "The speed it picks up is downwards. Along the deck it neither gains nor loses."
+        },
+        {
+          "id": "c",
+          "text": "At the foot of the mast: the stone keeps the forward speed it shared with the ship."
+        },
+        {
+          "id": "d",
+          "text": "That depends on how fast the ship is rowed.",
+          "why": "The speed cancels: ship and stone cover the same distance along the shore at any steady speed."
+        }
+      ]
+    },
+    "T": {
+      "prompt": "Find the time of the fall, in s.",
+      "hint": "Only the downward motion counts: h = ½gT².",
+      "commonMistakes": [
+        "used the speed of the ship in the time of the fall",
+        "left out the factor 2 under the root"
+      ]
+    },
+    "x": {
+      "prompt": "Find the distance the stone moves along the shore during the fall, in m.",
+      "hint": "Along the shore the stone keeps the speed it had: x = vT.",
+      "commonMistakes": [
+        "answered 0, which is the distance along the deck and not along the shore",
+        "used the speed of the fall instead of the speed of the ship"
+      ]
+    }
+  },
+  "finalAnswerProse": "The stone falls for 2.02 s and moves 10.1 m along the shore, exactly as far as the ship. It lands at the foot of the mast.",
+  "walkthrough": "In the frame of the ship the stone starts from rest and falls straight down. The time follows from h = ½gT²: T = √(2 × 20 / 9.81) = 2.02 s.\n\nFrom the shore the stone starts with the ship's 5.0 m/s and keeps it, so it covers x = 5.0 × 2.02 = 10.1 m. The ship covers the same 10.1 m, and the foot of the mast is there to meet the stone.\n\nThe numbers are close to those of the trial Pierre Gassendi arranged on a galley in 1640: a modern reconstruction gives a fall of about 20 m and a speed of about 5 m/s. The stone landed at the foot of the mast."
+}

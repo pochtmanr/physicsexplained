@@ -1,0 +1,17 @@
+{
+  "name": "Galilean Transformation",
+  "whatItSolves": "Turns the place and time of an event in one inertial frame S into its place and time in another, S′, that moves at the constant speed v along the x axis of S. The origins of the two frames meet at time zero.",
+  "whenToUse": "When two observers in steady relative motion describe the same event or the same motion: a cabin and the shore, a train and the track, a river and its bank. The way back is x = x′ + vt.",
+  "whenNotTo": "At speeds that are not small compared with that of light, use the Lorentz transformation. If one frame speeds up, slows down or turns, x′ = x − vt no longer holds as it stands.",
+  "commonMistakes": "Taking the wrong sign: something at rest in S′ moves forwards in S, so x = x′ + vt. Using it when the origins did not meet at time zero. Applying the shift to the directions across the motion.",
+  "validity": "The limit of the Lorentz transformation for speeds far below that of light. Its last line, one time for everybody, is an assumption, and it is the one that relativity drops.",
+  "symbols": {
+    "x": "Place of the event along the direction of motion, measured in S.",
+    "xp": "Place of the same event along the same direction, measured in S′.",
+    "y": "Place across the motion, in S. The same goes for the third direction, z.",
+    "yp": "The same place across the motion, in S′.",
+    "t": "Time of the event, counted from the moment the two origins meet.",
+    "tp": "Time of the same event in S′. In Newton's mechanics it is the same time.",
+    "v": "Speed of S′ in S. Positive along x."
+  }
+}

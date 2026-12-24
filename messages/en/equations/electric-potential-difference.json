@@ -1,0 +1,14 @@
+{
+  "name": "Potential Difference (Voltage)",
+  "whatItSolves": "Gives the voltage between two points as the work the electric field does on each coulomb that goes from A to B.",
+  "whenToUse": "To find a voltage from a known field, or to define the potential in the first place. Choose the easiest path, since every path gives the same answer.",
+  "whenNotTo": "Where a magnetic field changes in time. The work then depends on the path, and there is no single potential difference between two points.",
+  "commonMistakes": "Losing the sign: the potential falls along the field. Speaking of the voltage at one point without saying where zero is. Adding the size of the field along the path instead of its part along each step.",
+  "validity": "For the field of charges at rest, along any path between A and B.",
+  "symbols": {
+    "VA": "The potential at the starting point A.",
+    "VB": "The potential at the end point B.",
+    "E": "The electric field at each point of the path.",
+    "dl": "A short step along the path, with its direction."
+  }
+}

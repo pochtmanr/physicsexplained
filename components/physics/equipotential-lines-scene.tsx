@@ -37,6 +37,8 @@ const X = 0.45;
 const STEP = 25;
 const MAX = 250;
 const N_LINES = 16;
+/** Distance of an arrowhead from the end of a long line, m. */
+const ARROW_AT = 0.7;
 
 function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
   const { props } = useFigureLinkTarget(guideKey, "scene");
@@ -53,7 +55,7 @@ const SOURCES: Charge[] = [
 ];
 
 /**
- * FIG.04b — a dipole's equipotentials, evenly spaced in voltage, and its
+ * FIG.04d — a dipole's equipotentials, evenly spaced in voltage, and its
  * field lines. Where they meet they cross at right angles, and where the
  * equipotentials crowd together the field is strong. A probe reads V and |E|,
  * and the distance to the next equipotential along the field.
@@ -77,7 +79,7 @@ export function EquipotentialLinesScene() {
 
   const lines = useMemo(() => {
     const seed = 0.06;
-    return Array.from({ length: N_LINES }, (_, i) => {
+    const traced = Array.from({ length: N_LINES }, (_, i) => {
       const a = ((i + 0.5) / N_LINES) * 2 * Math.PI;
       return traceFieldLine(
         (p) => electricFieldAtPoint(SOURCES, p),
@@ -90,6 +92,16 @@ export function EquipotentialLinesScene() {
         },
       );
     });
+    // A line that leaves the traced region returns to the negative charge from
+    // far away. The field is its own mirror image, so its last stretch is the
+    // first one reflected and run backwards; both charges then carry N_LINES.
+    const returning = traced
+      .filter((line) => {
+        const end = line[line.length - 1];
+        return Math.hypot(end.x - X, end.y) > 2 * seed;
+      })
+      .map((line) => line.map((p) => ({ x: -p.x, y: p.y })).reverse());
+    return [...traced, ...returning];
   }, []);
 
   // ---- Layout ----
@@ -168,8 +180,13 @@ export function EquipotentialLinesScene() {
           else ctx.lineTo(q.x, q.y);
         });
         ctx.stroke();
-        const mid = alongPolyline(line, 0.5);
-        if (mid) {
+        // One arrow in the middle of a short line; on a long one, an arrow near
+        // each end, where the drawing still shows it.
+        const length = line.reduce(
+          (sum, p, i) => (i === 0 ? 0 : sum + Math.hypot(p.x - line[i - 1].x, p.y - line[i - 1].y)), 0);
+        const f = Math.min(0.5, ARROW_AT / length);
+        for (const mid of (f === 0.5 ? [f] : [f, 1 - f]).map((at) => alongPolyline(line, at))) {
+          if (!mid) continue;
           const a = toPx(mid.at);
           const head = u(7);
           drawArrow(ctx, a.x - (mid.dir.x * head) / 2, a.y + (mid.dir.y * head) / 2,

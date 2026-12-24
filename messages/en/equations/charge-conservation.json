@@ -1,0 +1,12 @@
+{
+  "name": "Conservation of Electric Charge",
+  "whatItSolves": "Says that the total charge of an isolated system, counted with signs, never changes. What one body gains, others lose.",
+  "whenToUse": "Charging by rubbing or by contact, charge shared between conductors, currents meeting at a junction, and checking a nuclear or particle reaction.",
+  "whenNotTo": "To one part of a system that is connected to something else. A grounded conductor can gain or lose charge, because the ground is part of the system.",
+  "commonMistakes": "Adding sizes instead of signed charges. Thinking that conservation forbids new charged particles: they can appear, but only with a total charge of zero. Forgetting that the ground can supply charge.",
+  "validity": "No violation has ever been seen. An experiment published in 2015 puts the electron's mean life against decay into a photon and a neutrino above 6.6 × 10²⁸ years.",
+  "symbols": {
+    "Delta": "Change between any two moments.",
+    "q_i": "Charge of body or particle i, with its sign."
+  }
+}

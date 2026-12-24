@@ -1,0 +1,16 @@
+{
+  "name": "Energy of a Set of Charges",
+  "whatItSolves": "Gives the energy stored in an arrangement of point charges: the work needed to bring them together slowly from far apart.",
+  "whenToUse": "For three or more charges, such as the ions of a small cluster. Use the first form with distances, or the second when the potential at each charge is known.",
+  "whenNotTo": "For one charge in the field of fixed charges, where the energy is simply qV with no half. For charge spread over a body, the sum becomes an integral.",
+  "commonMistakes": "Counting each pair twice. Leaving out the half in the second form. Including a charge's own potential at its own place, which is infinite.",
+  "validity": "For point charges at rest in vacuum. The energy needed to make each charge is not included.",
+  "symbols": {
+    "U": "The energy of the whole set, compared with all the charges far apart.",
+    "qi": "One charge of the set, with its sign.",
+    "qj": "Another charge of the set, with its sign.",
+    "rij": "The distance between those two charges.",
+    "Vi": "The potential at the place of charge i, made by all the other charges.",
+    "eps0": "The vacuum permittivity, a measured constant."
+  }
+}

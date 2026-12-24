@@ -4,17 +4,21 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { Einstein1905PaperScene } from "@/components/physics/einsteins-two-postulates/einstein-1905-paper-scene";
 import { PostulateComparisonScene } from "@/components/physics/einsteins-two-postulates/postulate-comparison-scene";
 import { LightClockScene } from "@/components/physics/einsteins-two-postulates/light-clock-scene";
-import { Einstein1905PaperScene } from "@/components/physics/einsteins-two-postulates/einstein-1905-paper-scene";
+import { PostulatesToGammaScene } from "@/components/physics/einsteins-two-postulates/postulates-to-gamma-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Albert Einstein", href: "/physicists/albert-einstein" },
   { type: "physicist", label: "Hendrik Antoon Lorentz", href: "/physicists/hendrik-antoon-lorentz" },
   { type: "physicist", label: "Henri Poincaré", href: "/physicists/henri-poincare" },
   { type: "term", label: "Two postulates", href: "/dictionary/two-postulates" },
-  { type: "term", label: "Aether (luminiferous)", href: "/dictionary/aether-luminiferous" },
   { type: "term", label: "Inertial frame", href: "/dictionary/inertial-frame" },
+  { type: "term", label: "Light clock", href: "/dictionary/light-clock" },
+  { type: "term", label: "Time dilation", href: "/dictionary/time-dilation" },
+  { type: "term", label: "Proper time", href: "/dictionary/proper-time" },
+  { type: "term", label: "Luminiferous aether", href: "/dictionary/aether-luminiferous" },
 ]}>
 
 
@@ -24,95 +28,143 @@ import { Einstein1905PaperScene } from "@/components/physics/einsteins-two-postu
   subtitle="Drop one assumption, take one fact at face value, get a new universe."
 />
 
-<Section index={1} title="What was on the desk in 1905">
+<Section index={1} title="A manuscript from the patent office">
 
-By the spring of 1905 the situation was this. <PhysicistLink slug="james-clerk-maxwell" />'s equations predicted electromagnetic waves moving at $c = 1/\sqrt{\mu_0 \varepsilon_0}$ but said nothing about which frame to measure $c$ in. <PhysicistLink slug="albert-michelson" /> and Edward Morley had spent eighteen years failing to detect the aether wind that classical kinematics demanded. <PhysicistLink slug="hendrik-antoon-lorentz" /> had, by 1904, written down the algebra that explained the null result &mdash; the contraction $L_0 / \gamma$, the local time $t' = \gamma(t - vx/c^2)$, the coordinate transformation that bears his name &mdash; but he believed it was a *physical* contraction of bodies plowing through a real material aether. The algebra was right; the picture behind it was a workshop full of mechanical excuses. <PhysicistLink slug="henri-poincare" /> in Paris was within months of pointing out that the boosts form a group and that the aether might be unobservable in principle. The pieces were all on the table.
+On 30 June 1905 the *Annalen der Physik* received a manuscript from Bern. Its author, <PhysicistLink slug="albert-einstein">Albert Einstein</PhysicistLink>, was 26 and had spent three years as a technical expert, third class, at the Swiss patent office. The paper was called "Zur Elektrodynamik bewegter Körper", on the electrodynamics of moving bodies, and it filled pages 891 to 921 of volume 17. It cites no other publication. The only person it thanks is a friend from the same office, Michele Besso.
 
-A 26-year-old patent clerk in Bern, working in the Swiss Patent Office (Third Class), didn't pick up the pieces and rearrange them. He swept them off the table and replaced everything with two sentences.
+The title promises electrodynamics, but Maxwell's equations do not appear until page 907. The first half is about rods, clocks and light signals. Before any of that, in the opening two pages, the author names a complaint, turns it into two assumptions, and says that they will be enough.
 
-<SceneCard caption="FIG.04a — the opening of Annalen der Physik 17 (1905), p. 891, with the two postulates pulled out of the prose. Translation after Stachel, COLLECTED PAPERS vol. 2 (Princeton, 1989).">
+<SceneCard caption="FIG.04a — where the argument stands in the 1905 paper. Seven passages on their pages, in the translation of W. Perrett and G. B. Jeffery (1923). Choose a passage to read it.">
   <Einstein1905PaperScene />
 </SceneCard>
 
-</Section>
-
-<Section index={2} title="The two sentences">
-
-Einstein's paper opens with an irritation. Take a magnet near a wire loop. If the magnet moves, you compute an induced electric field; if the wire loop moves, you compute a magnetic Lorentz force. Different mathematics, identical experimental result. The asymmetry, Einstein wrote, "does not appear to be inherent in the phenomena." The phenomenon is one thing. The split into "electric" and "magnetic" depends on who is moving relative to whom. The aether is the cause of the asymmetry, and the aether is what he is about to remove.
-
-He states the postulates &mdash; numbered, declarative, two sentences &mdash; on the second page.
-
-<EquationBlock id="EQ.01">
-$$ \text{Postulate 1: \quad The laws of physics take the same form in every inertial frame.} $$
-</EquationBlock>
-
-<EquationBlock id="EQ.02">
-$$ \text{Postulate 2: \quad Light propagates in vacuum with speed } c \text{ independent of the motion of source or observer.} $$
-</EquationBlock>
-
-That is the entire foundation. <Term slug="two-postulates" /> Postulate 1 is a generalised <PhysicistLink slug="galileo-galilei" />: not just mechanics, but *all* physical laws &mdash; Maxwell's equations included &mdash; look the same in every <Term slug="inertial-frame" />. Postulate 2 is the empirical fact Michelson and Morley failed to refute, elevated by Einstein from a stubborn experimental result to a *premise* of the theory.
-
-The phrase that decides everything follows a few lines later: "The introduction of a 'luminiferous <Term slug="aether-luminiferous">aether</Term>' will prove to be superfluous." Einstein is not arguing for the aether's non-existence. He is observing that nothing in the rest of the paper requires it. He removes it the way you remove an unused appendix of a book.
+The translation used on this page is that of Perrett and Jeffery, published in London in 1923. It changes one symbol: Einstein wrote $V$ for the speed of light, and his translators wrote $c$.
 
 </Section>
 
-<Section index={3} title="Why the two postulates do not coexist with Galilean kinematics">
+<Section index={2} title="One current, two explanations">
 
-Take a flashlight in the lab. The pulse travels at $c$. By <PhysicistLink slug="galileo-galilei" />'s rule for adding velocities &mdash; the same rule that lets you compute a thrown ball's speed from a moving train &mdash; an observer running alongside the pulse at speed $v$ should measure the pulse's speed as
+The complaint is about a magnet and a loop of wire. Push the magnet toward the loop and a current flows. Now hold the magnet still and move the loop toward it at the same speed: the same current flows. All that counts is how magnet and loop move relative to each other.
 
-<EquationBlock id="EQ.03">
-$$ c_{\text{observer}} = c - v. $$
-</EquationBlock>
+The theory of the day told two different stories. If the magnet moves, its changing magnetic field makes an electric field in the space around it, and that field drives the charges in the wire. If the loop moves, there is no electric field at all; the charges in the wire are carried through a magnetic field and feel a magnetic force. Which story is true depended on which of the two was really moving, and "really" meant relative to the <Term slug="aether-luminiferous">aether</Term>, the supposed medium of light. The theory drew a line where nature shows none. These asymmetries, Einstein wrote, "do not appear to be inherent in the phenomena".
 
-Postulate 2 says that observer measures $c_{\text{observer}} = c$ regardless of $v$. The two predictions agree only at $v = 0$. Everywhere else they fork.
+To this he added, in half a sentence, "the unsuccessful attempts to discover any motion of the earth" relative to the medium of light. He gave no names. The best known attempt was the [Michelson–Morley experiment](/relativity/michelson-morley), but whether it guided him is disputed. Late in life he said that aberration and Fizeau's measurement of light in moving water had counted for more, and he gave differing accounts of when he had first heard of the Cleveland result. The magnet and the loop are the example he chose to print.
 
-<SceneCard caption="FIG.04b — observer speed β = v/c on the x-axis; measured speed of light on the y-axis. The dashed amber line is Galileo's prediction (it crashes through zero at β = 1). The solid cyan line is Einstein's postulate, encoded literally as a constant. They meet only at the origin.">
+</Section>
+
+<Section index={3} title="Two postulates, one speed of light">
+
+From the complaint he drew a conjecture: nothing in electrodynamics, just as nothing in mechanics, corresponds to absolute rest. He raised it to a postulate and set a second one beside it. Both are announced on pages 891 and 892 and stated again, numbered, on page 895.
+
+<Callout variant="note">
+  1. The laws of physics are the same in every <Term slug="inertial-frame">inertial frame</Term>. This is Galileo's principle, extended from mechanics to everything, light included.
+
+  2. In the words of the translation, light "is always propagated in empty space with a definite velocity c which is independent of the state of motion of the emitting body".
+</Callout>
+
+The second postulate says less than is usually claimed. It speaks of the *source*: a lamp that rushes toward you does not throw its light at you any faster. It is silent about a moving observer. Alone it is what any believer in the aether would expect, since a wave in a medium also forgets how fast its source was moving.
+
+Put the two together and more follows. Let light have the speed $c$ in one frame, whatever its source does. That is a law of physics, so by the first postulate it holds in every inertial frame. Therefore every inertial observer who measures the speed of the same flash finds $c$. The <Term slug="speed-of-light">constant speed of light</Term> for all observers is the first theorem of the <Term slug="two-postulates">two postulates</Term>, not one of them.
+
+Now run after the flash at speed $v$. By the rule that [Galileo's relativity](/relativity/galilean-relativity) uses for ships and rivers, you should measure $c - v$. The postulates say $c$. Einstein called them "only apparently irreconcilable": they contradict each other only as long as one takes for granted that a second and a metre are the same for the runner as for the ground.
+
+<SceneCard caption="FIG.04b — what each theory says about the speed of light. An aether keeps the second postulate and loses the first; light thrown by its source keeps the first and loses the second. Switch between a moving observer and a moving source.">
   <PostulateComparisonScene />
 </SceneCard>
 
-There is no mathematical fudge that reconciles these two graphs. One of them is wrong. Einstein commits, on page two, to the cyan line. He spends the rest of the paper deriving what kinematics has to look like if you take that line at face value.
+Each older theory saves Galileo's rule and pays with one postulate. In the aether picture the source does not matter, but an observer in motion could find out that he is moving. If light is thrown like a ball, no observer can find out, but the speed of light depends on the lamp. Only Einstein's line is flat in both positions of the switch, and it gives up Galileo's rule.
 
 </Section>
 
-<Section index={4} title="The first thing that breaks: time">
+<Section index={4} title="If light were thrown like a ball">
 
-Build a clock from two parallel mirrors a height $L$ apart and a photon bouncing between them. In the clock's rest frame the round trip takes $\tau_0 = 2L/c$. Now look at the same clock as it sails past you with velocity $v$. The photon still goes up to the top mirror and back &mdash; but in your frame it traces a longer diagonal zig-zag, because the clock has moved sideways while the photon was in flight.
+The second road was a serious one. A theory in which light leaves its source at $c$ *relative to the source* has no aether and no special frame, and it explains the Michelson–Morley result at once, because there the lamp travelled with the instrument. Walther Ritz worked out such an emission theory in 1908. Einstein had been there before him. In 1912 he wrote to Paul Ehrenfest that Ritz's conception "was also mine before rel. theory", and that he gave it up because he was convinced that light "should be defined by frequency and intensity alone", whether it comes from a moving or a resting source.
 
-<SceneCard caption="FIG.04c — left: the clock at rest. Right: the clock moving at v. Postulate 2 demands the photon moves at c in BOTH panels. The right-hand path is geometrically longer. Either c gives — or time does.">
+What do experiments say? Write the speed of light from a source that approaches at $v$ with an unknown share $k$ of the source's speed:
+
+<EquationBlock id="EQ.01">
+$$c' = c + k\,v, \qquad k = 0$$
+</EquationBlock>
+
+A simple emission theory has $k = 1$, the second postulate $k = 0$. In 1913 Willem de Sitter pointed to double stars. A star on its orbit approaches us and recedes in turn; if its light were faster on approach, the fast light would overtake the slow on its way of many years, and the orbits would look distorted. They look regular. The argument has a gap: thin gas between the stars absorbs and re-emits visible light, which may wipe out the memory of the source. X-rays pass through the gas far better, and with pulsing X-ray stars Kenneth Brecher closed the gap in 1977, with $k$ below $2 \times 10^{-9}$.
+
+The most direct test used no stars. In 1964 Torsten Alväger and his colleagues at CERN timed gamma rays from neutral pions that flew at $0.99975\,c$ or faster. Thrown light would have come at almost $2c$. They measured $(2.9977 \pm 0.0004) \times 10^8$ m/s, which makes $k = (-3 \pm 13) \times 10^{-5}$. It is the square in the figure above.
+
+</Section>
+
+<Section index={5} title="A clock made of light">
+
+If every observer finds $c$, something else must differ between them. In a <Term slug="light-clock">light clock</Term> a flash runs back and forth between two mirrors a distance $L$ apart, and each return is a tick. Einstein's paper does not have it; he obtained his result from the full transformation of coordinates. Gilbert Lewis and Richard Tolman used such a pair of mirrors in 1909, and it is still the shortest road.
+
+Beside the clock, light goes up and back, a path $2L$, and the tick lasts $\Delta\tau = 2L/c$. This is the clock's <Term slug="proper-time">proper time</Term>, the time between two events read from one clock that is present at both. Now let the clock ride on a train at speed $v$, with the mirrors one above the other. Seen from the platform, the mirrors move on while the light is under way, and its path is a slant up and a slant down.
+
+First a question that is easily skipped: is $L$ the same for the platform? Suppose that motion shortened lengths across it. Stand two equal poles upright, one on the platform and one on the train, each with a brush at its top. As they pass, the brush of the shorter one would mark the other below its tip. For the platform the train's pole moves and is the shorter; for the train the platform's pole is. But paint is on one pole or on the other, and both sides can go and look. The two frames would contradict each other about a fact, and the first postulate forbids that either of them is special. So a length across the motion does not change.
+
+Now the light. In the time $\Delta t$ of one tick on the platform, the clock moves $v\,\Delta t$, and by the postulates the light covers $c\,\Delta t$. Half of each, with $L$, makes a right triangle:
+
+<EquationBlock id="EQ.02">
+$$\left(\frac{c\,\Delta t}{2}\right)^{2} = L^2 + \left(\frac{v\,\Delta t}{2}\right)^{2}$$
+</EquationBlock>
+
+Collect the terms with $\Delta t$ on one side: $\Delta t^2\,(c^2 - v^2) = 4L^2$. Take the root and put $\Delta\tau$ for $2L/c$:
+
+<EquationBlock id="EQ.03">
+$$\Delta t = \gamma\,\Delta\tau$$
+</EquationBlock>
+
+The factor is called the Lorentz factor. It is 1 at rest and larger at every other speed:
+
+<EquationBlock id="EQ.04">
+$$\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}$$
+</EquationBlock>
+
+At $0.6\,c$ it is exactly 1.25. With mirrors 0.30 m apart, the clock ticks every 2.0 ns for its owner and every 2.5 ns for the platform. This is <Term slug="time-dilation">time dilation</Term>.
+
+<SceneCard caption="FIG.04c — two equal light clocks, one of them moving. In the frame of the drawing both lights run at c, and the slanted path is longer. Switch the frame, and the clocks change parts.">
   <LightClockScene />
 </SceneCard>
 
-By postulate 2 the photon moves at $c$ in your frame too. A longer path covered at the same speed takes longer:
+It is not a defect of clocks made of light. Put a wristwatch beside the light clock on the train. If the two drifted apart, a passenger could learn from it, with the blinds down, that the train is moving, and the first postulate would be broken. So the watch, the pulse and every other process on the train slow down with the light clock, and nobody on board can notice.
 
-$$ \Delta t = \frac{2}{c}\sqrt{L^2 + (v\,\Delta t / 2)^2}. $$
+</Section>
 
-Solve for $\Delta t$ and you get $\Delta t = \gamma\, \tau_0$ with $\gamma = 1/\sqrt{1 - v^2/c^2}$. **Time itself dilates.** §02.1 derives this carefully. What matters here is the structure of the move: postulate 2 is not negotiable, the photon's path geometry is not negotiable, so $\tau$ has to give. The Newtonian assumption that time flows uniformly for everyone has just lost its first piece.
+<Section index={6} title="Each finds the other slow, and by how much">
+
+Switch the frame in the figure and the platform's clock is the slow one. That is not a contradiction, because the two statements compare different things. A moving clock passes one spot at the start of its tick and another at the end, so the frame that judges it needs two clocks of its own, set to the same time. The platform sets its row of clocks and the passenger sets another row. Each finds that the other's row has been set wrongly. The [next page](/relativity/relative-simultaneity) shows how that comes about. To disagree in earnest, two clocks must meet twice, and then at least one of them has changed its motion; that is the [twin paradox](/relativity/the-twin-paradox).
+
+At everyday speeds $\gamma$ is so close to 1 that it is better to look at the difference. For $v$ far below $c$ the root can be expanded, and only the first term counts:
+
+<EquationBlock id="EQ.05">
+$$\gamma - 1 \approx \frac{v^2}{2c^2}$$
+</EquationBlock>
+
+An airliner at 250 m/s has $\gamma - 1 = 3.5 \times 10^{-13}$, and a clock on board loses 13 ns on a flight of ten hours. A GPS satellite at 3.874 km/s loses 7.2 µs a day. A proton in the Large Hadron Collider has a $\gamma$ of about 7250.
+
+<SceneCard caption="FIG.04d — the Lorentz factor from an airliner to an LHC proton. The scales go in powers of ten. Below a tenth of the speed of light the curve is a straight line, the square of the speed; near the speed of light it climbs without end.">
+  <PostulatesToGammaScene />
+</SceneCard>
+
+These numbers have been tested over the whole range. In 2010 a group at NIST made the ion of one optical clock swing at a few metres per second and saw it fall behind its twin in another laboratory. In the 1970s muons with a $\gamma$ of 29.3 circled in a ring at CERN and lived 64.4 µs on average, against 2.2 µs at rest, in agreement with EQ.03 to about one part in a thousand. For clocks in the sky there is a second effect: height speeds them up, by gravity. For GPS it is the stronger one, and it belongs to [general relativity](/relativity/gps-as-relativity).
+
+</Section>
+
+<Section index={7} title="What Lorentz and Poincaré had">
+
+Little of the algebra was new. In May 1904 <PhysicistLink slug="hendrik-antoon-lorentz">Hendrik Antoon Lorentz</PhysicistLink> published a change of variables that carries the equations of the field, apart from an error in the terms for moving charges, from a frame at rest to a moving one. It contains the factor $\gamma$, a contraction of bodies along their motion, and a "local time" $t'$ that varies from place to place. For him the aether was at rest, $t$ was the time, and $t'$ was a mathematical aid. He later named "the chief cause of my failure": the idea that only $t$ "can be considered as the true time".
+
+<PhysicistLink slug="henri-poincare">Henri Poincaré</PhysicistLink> went further. In 1898 he pointed out that to call the speed of light the same in every direction is a postulate, without which that speed could not be measured. In 1904, in St. Louis, he listed the principle of relativity among the principles of physics, and explained local time as what two moving stations read from clocks that they set by exchanging light signals. On 5 June 1905, 25 days before Einstein's manuscript arrived, he presented a note to the Academy in Paris. It called the impossibility of showing absolute motion "a general law of nature", corrected Lorentz's equations, named the transformation after him, and noted that such transformations form a group. But in the St. Louis lecture, clocks set in this way on moving stations "will not mark, therefore, the true time".
+
+Einstein's step was to strike out the word "true". The aether, he wrote, "will prove to be superfluous": not disproved, but without work to do. There is no frame in which time is the real one, so local time is time, and what had been a property of matter pushing through a medium became a property of lengths and durations themselves. Lorentz had to assume the contraction, and then assume that all forces in matter follow suit. From two sentences Einstein derived it.
 
 <Callout variant="intuition">
-  The postulates do not say that clocks run slow because something *physically* slows them down. There is no aether viscosity, no mechanical drag. The light clock is a stand-in for *any* clock — atomic, biological, gravitational. If you accept postulate 2, every clock in the universe must behave this way. The clock isn't the cause. The clock is the witness.
+  The older theory and the new one predict the same results for all these experiments. They differ in what has to be assumed: a medium that hides itself perfectly, or two principles and no medium.
 </Callout>
 
 </Section>
 
-<Section index={5} title="What else has to give">
+<Section index={8} title="What's next: the end of a common now">
 
-Once $\Delta t = \gamma \tau_0$ is on the page, the rest of special relativity unrolls in five paragraphs. **Length** &mdash; if you measure a moving rod by sending light pulses to its endpoints and timing the round trip, time-dilation forces $L = L_0/\gamma$. §02.2 turns the screw. **Simultaneity** &mdash; two events at different spatial locations that strike at the same lab-frame time do *not* strike at the same time in a moving observer's frame. §01.5 uses a train and two lightning bolts to make this gut-felt. **Velocity addition** &mdash; the Galilean rule $u' = u + v$ has to be replaced with $u' = (u + v)/(1 + uv/c^2)$, which keeps light at $c$ in every frame by construction. §02.4 does the algebra. **Frequency** shifts under boost in a way <PhysicistLink slug="christian-doppler" /> in 1842 could not have anticipated, with a $\sqrt{(1+\beta)/(1-\beta)}$ factor that contains both the kinematic Doppler shift and the time-dilation correction. §02.5 closes §02.
-
-The Lorentz transformation &mdash; the algebra Lorentz wrote down in 1904 &mdash; falls out of the postulates in §02.3 as a *theorem*, not a fudge. Same equations, completely different ontology.
-
-</Section>
-
-<Section index={6} title="What dies on this page">
-
-Newtonian time dies in §01.5 when simultaneity goes. The aether dies right here, in §01.4, when the second postulate makes it superfluous. Lorentz's mechanical contraction dies a little more slowly, surviving in textbooks as "Lorentz-FitzGerald contraction" until <PhysicistLink slug="hermann-minkowski" /> in 1908 reframed everything as the geometry of a four-dimensional spacetime &mdash; at which point the contraction stopped being a thing that happens to bodies and started being a fact about how observers slice the same 4D object differently.
-
-What Einstein did in 1905 is not algebraic. The algebra was largely there. What Einstein did was *permit himself* to take the cyan line at face value &mdash; to insist that the constancy of $c$ is the foundation, and that the rest of physics must be rebuilt around it whatever the cost. The cost turned out to be Newtonian absolute time, the universal "now," and the aether. In exchange physics got a four-dimensional geometry, an invariant interval, $E = mc^2$, and a century of confirmations from particle accelerators to GPS satellites.
-
-The next four sections cash this out. §01.5 watches simultaneity disappear. §02.1 derives the dilation factor we just sketched. §02.2 contracts the rod. §02.3 writes the Lorentz transformation as the *consequence* of the two postulates rather than the cause.
-
-<Callout variant="warning">
-  Two sentences on page two of a 1905 paper. Read them once more, slowly. Most of what physics did between 1905 and now is consequence.
-</Callout>
+One loose thread is left. If each side finds the other's clocks slow, and nobody has made a mistake, then the two must disagree about something more basic than the rate of a clock: which clocks show the same time at two different places. Einstein cleared this up before anything else, in section 2 of his paper. The usual way to tell it needs a train, a platform and two strokes of lightning. Next: [the relativity of simultaneity](/relativity/relative-simultaneity).
 
 </Section>
 

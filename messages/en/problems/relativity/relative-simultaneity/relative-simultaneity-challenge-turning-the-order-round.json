@@ -1,0 +1,54 @@
+{
+  "statement": "On a platform, event B happens 2.00 µs after event A and 900 m further along the track. At what speed must a train run from A towards B for the two events to be simultaneous in it? What is the time from A to B in a train at 0.80c? How far apart are the events in the frame where they are simultaneous? Use c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "Can the order of A and B depend on the frame?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "No. A came first, and that is a fact.",
+          "why": "It is a fact only if A could have influenced B. Light needs 3.00 µs for 900 m and B came after 2.00 µs, so nothing links them, and the order depends on the frame."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because c·Δt = 600 m is less than the 900 m between them."
+        },
+        {
+          "id": "c",
+          "text": "Yes. In relativity the order of any two events can be reversed.",
+          "why": "Only when light could not get from one to the other. If it could, every frame has the same order."
+        },
+        {
+          "id": "d",
+          "text": "Only in a frame faster than light, since the order is reversed.",
+          "why": "The speed needed is c²Δt/Δx. Here it comes out as 0.67c, which a real frame can have."
+        }
+      ]
+    },
+    "beta_s": {
+      "prompt": "Find the speed of the frame in which A and B are simultaneous, as a fraction of c.",
+      "hint": "Set Δt′ = 0: β = c·Δt/Δx.",
+      "commonMistakes": [
+        "used Δx/(c·Δt), which is above 1"
+      ]
+    },
+    "dt_prime": {
+      "prompt": "Find the time from A to B in a train at 0.80c, in microseconds. Mind the sign.",
+      "hint": "Δt′ = γ·(Δt − β·Δx/c), with γ = 1.667 and Δx/c = 3.00 µs.",
+      "commonMistakes": [
+        "left out γ",
+        "dropped the minus sign, which says that B comes first"
+      ]
+    },
+    "distance": {
+      "prompt": "Find the distance between the events in the frame where they are simultaneous, in metres.",
+      "hint": "The interval is the same in every frame. With Δt′ = 0 it gives Δx′² = Δx² − (c·Δt)².",
+      "commonMistakes": [
+        "added the squares",
+        "took the contracted length 900/γ: 900 m is not the length of a body here, since the events are not at one time on the platform"
+      ]
+    }
+  },
+  "finalAnswerProse": "The events are simultaneous at 0.666c. At 0.80c the time from A to B is −0.669 µs: B comes first. In the frame where they are simultaneous they are 671 m apart.",
+  "walkthrough": "Setting Δt′ = 0 in Δt′ = γ(Δt − vΔx/c²) gives β = c·Δt/Δx = 599.6/900 = 0.666.\n\nAt β = 0.80, γ = 1.667 and β·Δx/c = 0.80 × 3.002 = 2.402 µs, so Δt′ = 1.667 × (2.000 − 2.402) = −0.669 µs. The train is faster than 0.666c, so it finds B first.\n\nThe interval is (c·Δt)² − Δx² = 599.6² − 900² = −4.505 × 10⁵ m². It is negative: the pair is spacelike. In the frame where Δt′ = 0 it equals −Δx′², so Δx′ = 671 m. No frame finds the events closer together than that."
+}

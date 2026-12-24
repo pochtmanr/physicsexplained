@@ -1,0 +1,13 @@
+{
+  "name": "Electronvolt",
+  "whatItSolves": "Gives the size in joules of the electronvolt, the energy that one elementary charge gains or loses when it crosses one volt.",
+  "whenToUse": "To convert between joules and the energies of single electrons, atoms, photons and particles. A charge e that crosses a number of volts gains that number of electronvolts.",
+  "whenNotTo": "As a unit of voltage: the electronvolt is an energy. For an ion with two or three elementary charges, multiply the voltage by that number.",
+  "commonMistakes": "Writing eV where V is meant. Dividing by e when changing electronvolts to joules, instead of multiplying.",
+  "validity": "Exact, because the elementary charge has had a fixed value in the SI since 2019.",
+  "symbols": {
+    "eV": "One electronvolt, a unit of energy.",
+    "e": "The elementary charge, the size of the charge of one electron or proton.",
+    "V": "One volt, which is one joule per coulomb."
+  }
+}

@@ -12,7 +12,7 @@
         {
           "id": "b",
           "text": "U = Q·V = C·V².",
-          "why": "That is the work the battery does. Only half of it ends up stored; the other half is lost as heat while charging."
+          "why": "That is the work of a source that stays at the full voltage throughout. The capacitor's own voltage rises from 0 to V, so only half as much is stored."
         },
         {
           "id": "c",
@@ -36,5 +36,5 @@
     }
   },
   "finalAnswerProse": "The capacitor stores about 6.75 J.",
-  "walkthrough": "Charging a capacitor means moving charge from one plate to the other against the voltage that charge has already built up. The first bit crosses for free; the last bit crosses the full V. On average the charge crosses ½·V, so the energy stored is ½·Q·V = ½·C·V².\n\nWith C = 150 × 10⁻⁶ F and V = 300 V: U = 0.5 × 150 × 10⁻⁶ × 300² = 0.5 × 150 × 10⁻⁶ × 90 000 = 6.75 J.\n\nThat is about the energy needed to lift a 1 kg book 0.7 m. It is not much energy, but the capacitor can release it in about a millisecond, a power of several kilowatts, far more than the camera's battery could deliver directly. The battery charges the capacitor slowly over a few seconds, and the capacitor delivers it all at once: that is what it is for."
+  "walkthrough": "Charging a capacitor means moving charge from one plate to the other against the voltage that charge has already built up. The first bit crosses for free; the last bit crosses the full V. On average the charge crosses ½·V, so the energy stored is ½·Q·V = ½·C·V².\n\nWith C = 150 × 10⁻⁶ F and V = 300 V: U = 0.5 × 150 × 10⁻⁶ × 300² = 0.5 × 150 × 10⁻⁶ × 90 000 = 6.75 J.\n\nThat is about the energy needed to lift a 1 kg book 0.7 m. It is not much energy, but if the capacitor releases it in a millisecond the power is 6.75 kW, far more than the camera's battery could deliver directly. The battery fills the capacitor slowly, and the capacitor empties all at once: that is what it is for."
 }

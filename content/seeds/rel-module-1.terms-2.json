@@ -1,0 +1,145 @@
+{
+  "glossary": [
+    {
+      "slug": "aether-luminiferous",
+      "title": "Luminiferous aether",
+      "subtitle": "The medium that light waves were once thought to need. No experiment ever found it, and physics has done without it since 1905.",
+      "definition": [
+        "The luminiferous aether was the medium that nineteenth-century physics supposed light to travel in, as sound travels in air. It was thought to fill all of space and to pass through solid bodies. To carry the transverse waves of light it had to be stiff like a solid, yet the planets move through it without being slowed.",
+        "The aether also gave the speed of light in Maxwell's equations a meaning: it was the speed relative to the aether. The Earth moves at 29.8 km/s, so an aether at rest should blow through every laboratory as a wind and change the round-trip time of light by about one part in two hundred million. In 1887 the Michelson–Morley experiment found less than a twentieth of the expected shift. An aether carried along by the Earth would explain that, but it contradicts the yearly tilt of starlight known as stellar aberration.",
+        "Einstein's special relativity of 1905 starts from two postulates and needs neither an aether nor a space at rest. Light is a wave of electric and magnetic fields, and these need no carrier. Relativity does not prove that there is no aether; it shows that nothing in physics depends on one."
+      ],
+      "history": "Christiaan Huygens described light as a wave in an aether in 1690. Augustin Fresnel in 1818 let moving glass carry part of it, and George Gabriel Stokes in 1845 let the Earth carry it fully. Fizeau's experiment with flowing water in 1851 agreed with Fresnel's rule. After 1887 FitzGerald and Lorentz saved the aether by supposing that moving bodies contract. Einstein called it superfluous in 1905.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "albert-michelson",
+        "edward-morley",
+        "james-clerk-maxwell",
+        "hendrik-antoon-lorentz"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "michelson-morley"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "maxwell-and-the-speed-of-light"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "einsteins-two-postulates"
+        }
+      ]
+    },
+    {
+      "slug": "michelson-morley-experiment",
+      "title": "Michelson–Morley experiment",
+      "subtitle": "The search of 1887 for the Earth's motion through the aether with two beams of light at right angles. It found no such motion.",
+      "definition": [
+        "The Michelson–Morley experiment was a search, in July 1887, for the Earth's motion through the aether, the medium that light was thought to need. It compared the travel time of light along two paths at right angles. No difference that fitted the motion was found, and none has been found since.",
+        "The instrument was an interferometer on a block of stone that floated on mercury and turned once in six minutes. Mirrors folded each path to about 11 m, one way. Turning it by 90° should have moved the fringes by 0.4 of their spacing for the Earth's speed of 30 km/s. The displacement seen was certainly less than a twentieth of this and probably less than a fortieth. The effect grows with the square of the speed, so a wind of about a sixth of the expected speed was still possible.",
+        "The experiment ruled out an aether at rest in which velocities add in the ordinary way. It did not by itself show that there is no aether, or that light has the same speed for observers in different motion. Later repeats, with other seasons, longer arms and finally crossed resonators, confirmed it; by 2015 the speed of light was known to be the same in all directions to about one part in 10¹⁸."
+      ],
+      "history": "Albert Michelson made a first attempt in Potsdam in 1881, with an effect no larger than his errors. With Edward Morley he took the readings in Cleveland on 8, 9, 11 and 12 July 1887. FitzGerald in 1889 and Lorentz in 1892 explained the result by a contraction of moving bodies. How much it influenced Einstein in 1905 is disputed; his paper mentions only “unsuccessful attempts” to detect the Earth's motion.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "albert-michelson",
+        "edward-morley"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "michelson-morley"
+        }
+      ]
+    },
+    {
+      "slug": "interferometer",
+      "title": "Interferometer",
+      "subtitle": "An instrument that splits a wave, sends the parts along different paths and compares the paths by the way the parts strengthen or cancel each other.",
+      "definition": [
+        "An interferometer is an instrument that splits a wave into two or more parts, sends them along different paths and brings them together again. Where they meet they strengthen or cancel each other, and the pattern of bright and dark fringes shows how the paths differ, down to a small part of a wavelength. If one path grows by one wave, the pattern goes once from bright through dark to bright.",
+        "In the Michelson interferometer a half-silvered plate sends light into two arms at right angles, and mirrors send it back. In the Fabry–Pérot light bounces many times between two facing mirrors, and only exact half waves in the gap let it through. The Michelson–Morley experiment of 1887 used the first kind to look for the Earth's motion through the aether. LIGO, the detector of gravitational waves, joins the two: its arms are 4 km long, stored light makes the effective path about 1200 km, and it senses changes of length far smaller than a proton.",
+        "Interferometers test lenses, measure lengths and the refractive index of gases, record infrared spectra, guide airliners as ring laser gyroscopes and show the layers of the retina. From 1960 to 1983 the metre was defined as a number of waves of light. Radio telescopes, atoms and electrons can be used in the same way."
+      ],
+      "history": "François Arago built the first interferometer in Paris between 1816 and 1818. Albert Michelson invented the form with two arms in 1881 to search for the aether, and Charles Fabry and Alfred Perot described theirs in 1899. In 1920 an interferometer gave the first diameter of a star, Betelgeuse. Rainer Weiss designed a laser interferometer for gravitational waves in the 1970s, and LIGO recorded the first signal on 14 September 2015.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "albert-michelson",
+        "rainer-weiss",
+        "kip-thorne"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "ligo-and-multi-messenger"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "linearized-gravity"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "polarization-modes"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "michelson-morley"
+        }
+      ]
+    },
+    {
+      "slug": "stellar-aberration",
+      "title": "Stellar aberration",
+      "subtitle": "The shift of a star towards the direction in which the observer moves. For the Earth it is at most 20.5 seconds of arc.",
+      "definition": [
+        "Stellar aberration is a small shift in the direction in which a star is seen, caused by the motion of the observer. A star always appears displaced towards the point the observer is moving to, as rain seems to come from the front when one runs. The size depends on the speed of the observer divided by the speed of light. For the Earth on its orbit it is at most 20.5 seconds of arc.",
+        "Because the Earth's direction of motion turns in the course of a year, each star draws a small ellipse on the sky: a circle near the pole of the ecliptic, a line in the plane of the Earth's orbit. Aberration is not parallax. Parallax comes from the change of the Earth's place, shrinks with distance, is below 0.8 seconds of arc for every star beyond the Sun, and is a quarter of a year out of step.",
+        "In the nineteenth century aberration was the main argument against an aether carried along by the Earth. In special relativity only the relative motion of two observers counts, and no medium is needed. For a star square to the motion the sine of the tilt is v/c, and at high speeds the whole sky crowds towards the front."
+      ],
+      "history": "Samuel Molyneux and James Bradley began to watch the star Eltanin at Kew in December 1725, in search of parallax. Bradley continued at Wanstead from August 1727, explained the shift in 1728 by the speed of light and the motion of the Earth, and his account was read to the Royal Society in January 1729. It was the first direct evidence that the Earth moves. Einstein gave the exact law in 1905.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "albert-einstein"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "michelson-morley"
+        }
+      ]
+    },
+    {
+      "slug": "length-contraction",
+      "title": "Length contraction",
+      "subtitle": "A body in motion is shorter, along its motion, than the same body at rest: its proper length divided by the Lorentz factor γ.",
+      "definition": [
+        "Length contraction means that a body in motion is shorter, along the direction of its motion, than the same body at rest: L = L₀/γ, where L₀ is the proper length, measured where the body is at rest, and γ = 1/√(1 − v²/c²). At 60 % of the speed of light 100 m become 80 m. Height and width do not change. The Earth is 6 cm shorter along its path in the frame of the Sun.",
+        "The effect is mutual: each of two observers finds the other's rulers short. There is no contradiction, because the length of a moving body is the distance between its ends at one moment, and observers in relative motion do not agree on what happens at one moment. Nothing squeezes the body, and in its own frame its length is unchanged.",
+        "A photograph shows something else. Light from the far parts of a body must start earlier to arrive with the rest, so a distant body that passes looks turned, by an angle whose sine is v/c, and not flattened. A sphere keeps a round outline."
+      ],
+      "history": "George Francis FitzGerald suggested in 1889 and Hendrik Lorentz in 1892 that bodies change their length as they move through the aether, to explain the Michelson–Morley experiment. Einstein derived the effect from his two postulates in 1905, without an aether. Anton Lampa in 1924 studied how a moving rod would look; James Terrell and Roger Penrose explained the turned appearance in 1959.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "albert-einstein",
+        "hendrik-antoon-lorentz",
+        "george-francis-fitzgerald"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "length-contraction"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "the-lorentz-transformation"
+        },
+        {
+          "branchSlug": "relativity",
+          "topicSlug": "michelson-morley"
+        }
+      ]
+    }
+  ]
+}

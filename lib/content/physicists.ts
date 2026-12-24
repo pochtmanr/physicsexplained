@@ -169,6 +169,8 @@ export const PHYSICISTS: readonly Physicist[] = [
     image: storageUrl("physicists/henry-cavendish.avif"),
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "universal-gravitation" },
+      { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
+      { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
     ],
   },
   {
@@ -194,6 +196,7 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "classical-mechanics", topicSlug: "tides-and-three-body" },
       { branchSlug: "relativity", topicSlug: "the-lorentz-transformation" },
       { branchSlug: "relativity", topicSlug: "the-invariant-interval" },
+      { branchSlug: "relativity", topicSlug: "einsteins-two-postulates" },
     ],
   },
   {
@@ -574,6 +577,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "Austrian",
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "doppler-and-shock-waves" },
+      { branchSlug: "relativity", topicSlug: "galilean-relativity" },
     ],
   },
   {
@@ -622,6 +626,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "gyroscopes-and-precession" },
       { branchSlug: "classical-mechanics", topicSlug: "the-wobbling-earth" },
+      { branchSlug: "electromagnetism", topicSlug: "method-of-images" },
     ],
   },
   {
@@ -792,6 +797,35 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
       { branchSlug: "electromagnetism", topicSlug: "electric-potential" },
+      { branchSlug: "electromagnetism", topicSlug: "conductors-and-shielding" },
+    ],
+  },
+  {
+    slug: "alessandro-volta",
+    born: "1745",
+    died: "1827",
+    nationality: "Italian",
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "electric-potential" },
+      { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+    ],
+  },
+  {
+    slug: "pieter-van-musschenbroek",
+    born: "1692",
+    died: "1761",
+    nationality: "Dutch",
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "capacitance-and-field-energy" },
+    ],
+  },
+  {
+    slug: "joseph-priestley",
+    born: "1733",
+    died: "1804",
+    nationality: "British",
+    relatedTopics: [
+      { branchSlug: "electromagnetism", topicSlug: "coulombs-law" },
     ],
   },
   {
@@ -1057,6 +1091,8 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "electromagnetism", topicSlug: "the-electromagnetic-spectrum" },
       { branchSlug: "electromagnetism", topicSlug: "optical-dispersion" },
       { branchSlug: "relativity", topicSlug: "velocity-addition" },
+      { branchSlug: "relativity", topicSlug: "maxwell-and-the-speed-of-light" },
+      { branchSlug: "relativity", topicSlug: "michelson-morley" },
     ],
   },
   {
@@ -1082,6 +1118,7 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "electromagnetism", topicSlug: "deriving-the-em-wave-equation" },
       { branchSlug: "electromagnetism", topicSlug: "the-electromagnetic-spectrum" },
       { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+      { branchSlug: "relativity", topicSlug: "maxwell-and-the-speed-of-light" },
     ],
   },
   {
@@ -1179,6 +1216,25 @@ export const PHYSICISTS: readonly Physicist[] = [
     ],
   },
   {
+    slug: "edward-morley",
+    born: "1838",
+    died: "1923",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "relativity", topicSlug: "michelson-morley" },
+    ],
+  },
+  {
+    slug: "george-francis-fitzgerald",
+    born: "1851",
+    died: "1901",
+    nationality: "Irish",
+    relatedTopics: [
+      { branchSlug: "relativity", topicSlug: "michelson-morley" },
+      { branchSlug: "relativity", topicSlug: "length-contraction" },
+    ],
+  },
+  {
     slug: "albert-michelson",
     born: "1852",
     died: "1931",
@@ -1186,6 +1242,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "relativity", topicSlug: "michelson-morley" },
       { branchSlug: "relativity", topicSlug: "einsteins-two-postulates" },
+      { branchSlug: "relativity", topicSlug: "maxwell-and-the-speed-of-light" },
     ],
   },
   {
@@ -1890,6 +1947,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "American",
     relatedTopics: [
       { branchSlug: "quantum", topicSlug: "the-photoelectric-effect" },
+      { branchSlug: "electromagnetism", topicSlug: "electric-potential" },
     ],
   },
   {

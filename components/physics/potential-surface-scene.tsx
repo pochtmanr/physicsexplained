@@ -53,7 +53,7 @@ function LinkedRow({ guideKey, children }: { guideKey: string; children: React.R
 const fmtV = (v: number) => `${Math.abs(v) < 0.5 ? "0" : v.toFixed(0).replace("-", "−")} V`;
 
 /**
- * FIG.04a — the potential of two charges, drawn twice: as a coloured map with
+ * FIG.04b — the potential of two charges, drawn twice: as a coloured map with
  * contour lines, and as a landscape whose height is V. A probe on the map
  * reads V there, and the two terms k·q/r that add up to it.
  */
@@ -143,7 +143,7 @@ export function PotentialSurfaceScene() {
   }, [sources]);
 
   const yaw = (turn * Math.PI) / 180;
-  const landScale = Math.min(land.w, land.h) * 0.36;
+  const landScale = Math.min(land.w, land.h) * 0.34;
   const project = (x: number, y: number, h: number) => {
     const xr = x * Math.cos(yaw) - y * Math.sin(yaw);
     const yr = x * Math.sin(yaw) + y * Math.cos(yaw);
@@ -201,9 +201,13 @@ export function PotentialSurfaceScene() {
     ctx.strokeStyle = tokens.grid;
     ctx.lineWidth = 1;
     ctx.strokeRect(map.x + 0.5, map.y + 0.5, map.size - 1, map.size - 1);
-    for (const s of sources) {
+    for (const [i, s] of sources.entries()) {
       const p = mToMap(s);
       drawChargeGlyph(ctx, tokens, p.x, p.y, chargeR, s.q, u(1.5));
+      // The number the readouts use; below the charge, clear of its ring
+      drawLabel(ctx, String(i + 1), p.x, p.y + chargeR + u(13), {
+        bounds, color: tokens.textBright, font: tokens.fontHudSmall, align: "center", plate: tokens.bg1, scale,
+      });
       const lit = s.q > 0 ? on("hill") : on("well");
       if (lit) drawFocusRing(ctx, p.x, p.y, chargeR + u(5), tokens.cyan, scale);
     }

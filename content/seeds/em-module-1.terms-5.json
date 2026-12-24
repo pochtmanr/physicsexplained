@@ -1,0 +1,133 @@
+{
+  "glossary": [
+    {
+      "slug": "capacitance-term",
+      "title": "Capacitance",
+      "subtitle": "The charge a conductor, or a pair of conductors, takes for each volt.",
+      "definition": [
+        "Capacitance is the amount of electric charge that raises the voltage of a conductor, or between a pair of conductors, by one volt. It is charge divided by voltage, C = Q/V, and its unit is the farad. If 9 volts put 18 microcoulombs on one plate and take the same from the other, the capacitance is 2 microfarads.",
+        "It is set by size, shape, distance and the insulator, not by how much charge is there now. For two parallel plates it is κε₀A/d: more area, a smaller gap or a higher dielectric constant all raise it. Two plates of 10 cm by 10 cm, one millimetre apart in air, have 88.5 picofarads. A single ball has 4πε₀R, about 1.1 picofarads for each centimetre of radius.",
+        "Capacitors side by side add their capacitances. One after another they carry the same charge and their voltages add, so the total is smaller than either one. Any two conductors near each other have some capacitance, wanted or not. In fast circuits this stray capacitance limits the speed."
+      ],
+      "history": "Henry Cavendish compared the capacities of bodies in the 1770s; Maxwell published this work in 1879. Alessandro Volta told the Royal Society in 1782 that the tension, for a given charge, is in inverse ratio to the capacity. In 1837 Michael Faraday showed that the insulator between the conductors matters too.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "alessandro-volta",
+        "henry-cavendish"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "capacitance-and-field-energy"
+        }
+      ]
+    },
+    {
+      "slug": "capacitor",
+      "title": "Capacitor",
+      "subtitle": "A circuit part that stores energy by holding opposite charges on two conductors with an insulator between them.",
+      "definition": [
+        "A capacitor is a part of an electric circuit that stores energy by holding equal and opposite charges on two conductors, called plates, with an insulator between them. As a whole it stays neutral: while it charges, as many electrons leave one plate as arrive on the other.",
+        "Its voltage cannot jump, because charge needs time to flow in or out. That makes it useful for smoothing a supply, for blocking a steady current while changes pass, for timing, and for releasing energy quickly, as in a camera flash or a defibrillator.",
+        "Ceramic and film capacitors are small and can be connected either way round. Electrolytic ones use a very thin film of oxide and reach thousands of microfarads, but have a plus and a minus side. Supercapacitors reach thousands of farads at under three volts. A charged capacitor can hold a dangerous voltage after the power is switched off."
+      ],
+      "history": "The first was the Leyden jar of 1745 and 1746. Alessandro Volta described his condenser to the Royal Society in 1782, and that name lasted until British engineers recommended the word capacitor in 1926. General Electric patented a capacitor with porous carbon electrodes, the ancestor of the supercapacitor, in 1957.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "alessandro-volta",
+        "michael-faraday"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "capacitance-and-field-energy"
+        }
+      ]
+    },
+    {
+      "slug": "leyden-jar",
+      "title": "Leyden jar",
+      "subtitle": "A glass jar with a conductor inside and outside that stores charge at high voltage: the first capacitor.",
+      "definition": [
+        "A Leyden jar is a glass jar with a conductor inside and another outside, which stores electric charge at high voltage. It was the first capacitor. In its later form metal foil covers both sides of the glass, and a rod with a ball on top leads to the inner foil.",
+        "To charge it, the ball is held to an electrical machine while the outside is joined to the ground. As positive charge gathers inside, an equal amount leaves the outer coating, and the two opposite charges hold each other across the glass. If the jar stands on an insulator, the outer charge cannot leave and the jar takes almost nothing.",
+        "A jar of about a pint has roughly one nanofarad. At 20,000 volts it holds 0.2 joules, released in a flash. Jars joined side by side add their energy; such a set was called a battery long before the batteries of today. Large jars can give a deadly shock."
+      ],
+      "history": "Ewald Georg von Kleist in Pomerania found the effect in October 1745, and Pieter van Musschenbroek and his circle in Leiden independently soon after; his letter to Paris is from January 1746. John Bevis and William Watson replaced the water by foil. In 1749 Benjamin Franklin reported that as much charge leaves the outside as enters the inside.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "pieter-van-musschenbroek",
+        "benjamin-franklin"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "capacitance-and-field-energy"
+        }
+      ]
+    },
+    {
+      "slug": "farad",
+      "title": "Farad",
+      "subtitle": "The SI unit of capacitance: one coulomb of charge per volt.",
+      "definition": [
+        "The farad, symbol F, is the SI unit of capacitance. A capacitor has one farad if a charge of one coulomb raises the voltage between its plates by one volt. Fed with one ampere, it gains one volt every second.",
+        "One farad is very large. Two flat plates with a millimetre of air between them would have to be 10.6 kilometres on a side. Electronics therefore uses microfarads (a millionth), nanofarads (a thousandth of that) and picofarads (a thousandth again).",
+        "Very thin insulating layers bring the farad within reach. The oxide film in an electrolytic capacitor is some tens of nanometres thick, and in a supercapacitor the two layers of charge are less than a nanometre apart. Such cells reach 3000 farads, at under three volts."
+      ],
+      "history": "Latimer Clark and Charles Bright proposed the name in 1861, in honour of Michael Faraday, but for a unit of charge. By 1873 it had become a unit of capacitance, and the electrical congress in Paris adopted it in 1881: one coulomb in a farad gives one volt.",
+      "category": "unit",
+      "relatedPhysicists": [
+        "michael-faraday"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "capacitance-and-field-energy"
+        }
+      ]
+    },
+    {
+      "slug": "field-energy-density",
+      "title": "Field energy density",
+      "subtitle": "The energy an electric field holds in each cubic metre of space.",
+      "definition": [
+        "Field energy density is the energy that an electric field holds in each cubic metre. In empty space it is u = ½ε₀E², in joules per cubic metre. Twice the field holds four times the energy. Inside an insulator the value is multiplied by its dielectric constant.",
+        "The formula says where the energy of a charged capacitor is: in the field between the plates. Density times the volume of the gap gives the same number as ½CV². Around a charged ball the density falls as one over the fourth power of the distance, and half of all the energy lies within one radius of the surface.",
+        "Ordinary fields hold little. Air breaks down near 3 million volts per metre, and at that field a cubic metre holds only 40 joules. A magnetic field has an energy density of its own, B²/2μ₀, and in a light wave the two are equal."
+      ],
+      "history": "James Clerk Maxwell wrote in 1865 that the energy resides in the field, in the space around the charged bodies, and that he wished to be understood literally. In 1884 John Henry Poynting showed how to calculate its flow.",
+      "category": "concept",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "capacitance-and-field-energy"
+        }
+      ]
+    },
+    {
+      "slug": "capacitor-charging",
+      "title": "Capacitor charging",
+      "subtitle": "The build-up of charge on a capacitor joined to a source, fast at first and then ever slower.",
+      "definition": [
+        "Capacitor charging is the build-up of charge and voltage on a capacitor that is joined to a source. Through a resistor the voltage rises quickly at first and then flattens out, because the voltage left over to drive the current shrinks as the capacitor fills.",
+        "The pace is set by the time constant RC, ohms times farads, which is a time in seconds. After one time constant the voltage has reached 63% of its final value, after five 99.3%. Discharging mirrors this: 37% is left after one time constant.",
+        "An empty capacitor joined in one step to a source of fixed voltage stores only half of the energy the source gives. The other half becomes heat, whatever the resistance. If the voltage is raised in N equal steps, with time to settle after each, the loss falls to one part in N of that."
+      ],
+      "history": "Félix Savary suspected in 1826 that the discharge of a Leyden jar can swing back and forth. William Thomson, later Lord Kelvin, calculated this in 1853, and Berend Wilhelm Feddersen photographed the swinging spark in 1857.",
+      "category": "phenomenon",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "rc-circuits"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "capacitance-and-field-energy"
+        }
+      ]
+    }
+  ]
+}

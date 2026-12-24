@@ -1,7 +1,17 @@
 {
   "name": "Electric Potential Energy",
-  "whatItSolves": "Gives the potential energy of a charge q at a point where the potential is V; for two point charges a distance r apart it is k·q·Q/r. Differences in U give the work done by the field and the change in kinetic energy.",
-  "whenToUse": "Energy conservation with charges: closest approach, speed after moving through a voltage, work to bring charges together or move them apart.",
-  "whenNotTo": "When forces other than electric ones do work, such as friction, unless you include them. It gives energies, not directions; for those use the force.",
-  "commonMistakes": "Dropping the signs of the charges, which decide whether U is positive (repulsion) or negative (attraction). Using r² instead of r. Getting the sign of the work wrong: the field does work q·(V_start − V_end)."
+  "whatItSolves": "Gives the potential energy of a charge q at a point where the potential is V, and that of two point charges a distance r apart. Differences in U give the work done by the field and the change in kinetic energy.",
+  "whenToUse": "For energy conservation with charges: closest approach, speed after crossing a voltage, work to bring charges together or separate them.",
+  "whenNotTo": "When other forces, such as friction, do work, unless you include them. For more than two charges, add the energy of every pair once.",
+  "commonMistakes": "Dropping the signs of the charges, which decide whether U is positive (they repel) or negative (they attract). Using r² instead of r. Counting the energy twice, once for each charge: it belongs to the pair.",
+  "validity": "For charges at rest or moving slowly compared with light, with U = 0 when the charges are far apart. The form qV assumes that q does not disturb the charges that make V.",
+  "symbols": {
+    "U": "The electric potential energy, compared with the charges being far apart.",
+    "q": "A charge placed at a point of the field.",
+    "V": "The potential at that point, made by all the other charges.",
+    "q1": "The first charge of the pair, with its sign.",
+    "q2": "The second charge of the pair, with its sign.",
+    "r": "The distance between the two charges.",
+    "eps0": "The vacuum permittivity, a measured constant."
+  }
 }

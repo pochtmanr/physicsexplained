@@ -1,0 +1,16 @@
+{
+  "name": "Field Inside a Uniformly Charged Ball",
+  "whatItSolves": "Gives the field inside a ball whose charge is spread evenly through its volume. It is zero at the centre and grows in proportion to the distance from it, up to the surface.",
+  "whenToUse": "Points inside an evenly charged ball. The same formula, with mass in place of charge, gives gravity inside a ball of even density.",
+  "whenNotTo": "Outside the ball, where the field falls as 1/r². A metal ball or a hollow shell, whose charge is on the surface and whose inside has no field.",
+  "commonMistakes": "Using R² or r² in place of R³. Using this formula outside the ball. Taking the field to be largest at the centre, where it is zero.",
+  "validity": "From the centre to the surface, r ≤ R, for an even charge density, with the polarisation of the ball's own material left out.",
+  "symbols": {
+    "E": "The size of the field at distance r from the centre, pointing outward for positive charge.",
+    "Q": "The whole charge of the ball.",
+    "r": "The distance from the centre, at most R.",
+    "R": "The radius of the ball.",
+    "rho": "The charge density: charge per cubic metre, the same everywhere in the ball.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m."
+  }
+}

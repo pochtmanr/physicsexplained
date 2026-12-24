@@ -1,0 +1,54 @@
+{
+  "statement": "A GPS satellite moves at 3874 m/s relative to the Earth's centre. Counting only the effect of its speed, find γ − 1 for its clock, how much the clock loses in a day of 86 400 s, and the distance that light covers in the lost time. Use c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "A calculator that shows ten digits gives γ = 1 for this speed. How do you find γ − 1?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It is zero: relativity does not act at this speed.",
+          "why": "The effect is small, not zero. A satellite clock keeps time well enough to show it."
+        },
+        {
+          "id": "b",
+          "text": "Use γ − 1 = v/c.",
+          "why": "That is far too large. The effect depends on the square of v/c."
+        },
+        {
+          "id": "c",
+          "text": "Use γ − 1 = v²/c².",
+          "why": "The square is right, but the factor ½ is missing: 1/√(1 − x) is close to 1 + x/2."
+        },
+        {
+          "id": "d",
+          "text": "Use the low-speed form γ − 1 ≈ v²/2c²."
+        }
+      ]
+    },
+    "excess": {
+      "prompt": "Find γ − 1, in units of 10⁻¹¹.",
+      "hint": "v/c is about 1.292 × 10⁻⁵. Square it and halve it.",
+      "commonMistakes": [
+        "forgot to halve",
+        "squared the speed but not c"
+      ]
+    },
+    "loss": {
+      "prompt": "Find the time the clock loses in one day, in µs.",
+      "hint": "The clock loses the fraction γ − 1 of the day. The difference between 1 − 1/γ and γ − 1 is far too small to matter here.",
+      "commonMistakes": [
+        "left the answer in seconds",
+        "used 24 in place of 86 400"
+      ]
+    },
+    "range": {
+      "prompt": "Find how far light goes in the lost time, in km.",
+      "hint": "Multiply the lost time in seconds by c.",
+      "commonMistakes": [
+        "divided by the speed of light"
+      ]
+    }
+  },
+  "finalAnswerProse": "γ − 1 is 8.35 × 10⁻¹¹. The clock loses 7.21 µs a day, in which light covers 2.16 km.",
+  "walkthrough": "v/c = 3874 / 2.998 × 10⁸ = 1.292 × 10⁻⁵, so γ − 1 ≈ (1.292 × 10⁻⁵)²/2 = 8.35 × 10⁻¹¹.\n\nIn a day the clock loses 8.35 × 10⁻¹¹ × 86 400 s = 7.21 × 10⁻⁶ s = 7.21 µs.\n\nLight covers 2.998 × 10⁸ × 7.21 × 10⁻⁶ m ≈ 2160 m in that time. A receiver finds its distance from a satellite by timing radio waves, so an error of this size in the clock would matter.\n\nThe satellite's height acts the other way and is stronger: weaker gravity makes the clock gain. That part belongs to general relativity and is not counted here."
+}

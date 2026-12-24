@@ -1,5 +1,5 @@
 {
-  "statement": "In a Millikan oil-drop experiment, a drop of mass 2.0 × 10⁻¹⁵ kg carries three extra electrons. It floats motionless between two horizontal plates 1.0 cm apart. Find the size of the electric field that holds it up, and the voltage across the plates. Use e = 1.6 × 10⁻¹⁹ C and g = 9.81 m/s².",
+  "statement": "In an oil-drop experiment of Millikan's kind, a drop of mass 2.0 × 10⁻¹⁵ kg carries three extra electrons. It floats motionless between two horizontal plates 1.0 cm apart. Find the size of the electric field that holds it up, and the voltage across the plates. Use e = 1.6 × 10⁻¹⁹ C and g = 9.81 m/s².",
   "steps": {
     "approach": {
       "prompt": "What condition fixes the voltage?",
@@ -17,7 +17,7 @@
         {
           "id": "c",
           "text": "No voltage is needed, since the charge is tiny and the drop floats on air.",
-          "why": "A drop this heavy would fall. Millikan saw drops sink with the plates off and hang still only at the right voltage."
+          "why": "With the plates off the drop sinks through the air: air slows its fall but does not hold it up. It hangs still only at the right voltage."
         },
         {
           "id": "d",
@@ -43,5 +43,5 @@
     }
   },
   "finalAnswerProse": "The field must be about 4.09 × 10⁴ V/m, which takes about 409 V across the plates, with the upper plate positive.",
-  "walkthrough": "A drop hangs still when the forces on it cancel. Gravity pulls down with m·g = 2.0 × 10⁻¹⁵ × 9.81 ≈ 1.96 × 10⁻¹⁴ N. The electric force q·E must push up just as hard.\n\nThe drop's charge is three electrons: q = 3 × 1.6 × 10⁻¹⁹ = 4.8 × 10⁻¹⁹ C. So E = m·g/q = 1.96 × 10⁻¹⁴ / 4.8 × 10⁻¹⁹ ≈ 4.09 × 10⁴ N/C, which is the same as V/m.\n\nBetween parallel plates the field is uniform, and the voltage is the field times the distance across it: V = E·d = 4.09 × 10⁴ × 0.010 ≈ 409 V.\n\nThe drop is negative, so the force on it points against the field. For the force to point up, the field must point down: the upper plate is the positive one.\n\nMillikan turned this around. He measured the voltage that held each drop still, and worked out its charge. Every charge he found was a whole number times 1.6 × 10⁻¹⁹ C: the first measurement of the charge of a single electron."
+  "walkthrough": "A drop hangs still when the forces on it cancel. Gravity pulls down with m·g = 2.0 × 10⁻¹⁵ × 9.81 = 1.962 × 10⁻¹⁴ N. The electric force q·E must push up just as hard.\n\nThe drop's charge is three electrons: q = 3 × 1.6 × 10⁻¹⁹ = 4.8 × 10⁻¹⁹ C. So E = m·g/q = 1.962 × 10⁻¹⁴ / (4.8 × 10⁻¹⁹) ≈ 4.09 × 10⁴ N/C, which is the same as V/m.\n\nBetween parallel plates the field is uniform, and the voltage is the field times the distance across it: V = E·d = 4.09 × 10⁴ × 0.010 ≈ 409 V.\n\nThe drop is negative, so the force on it points against the field. For the force to point up, the field must point down: the upper plate is the positive one.\n\nRobert Millikan turned this around: he used the field to find the charge. In 1909 he balanced single water drops in this way. In his later work with oil drops, published in 1913, he timed each drop as it fell with the field off and rose with it on. The charges came out as whole multiples of one amount, about 1.59 × 10⁻¹⁹ C, close to today's 1.602 × 10⁻¹⁹ C."
 }

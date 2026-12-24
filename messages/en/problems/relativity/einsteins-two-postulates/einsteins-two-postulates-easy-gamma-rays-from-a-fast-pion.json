@@ -1,0 +1,47 @@
+{
+  "statement": "In 1964 neutral pions moving at v = 0.99975 c at CERN sent gamma rays, a form of light, forward along their path. The gamma rays were timed between two detector positions 31.45 m apart. Find the time that Einstein's second postulate predicts, and the time that follows if light keeps the velocity of its source. Use c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "At what speed do the gamma rays move in the laboratory, according to the second postulate?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1.99975 c: the speed of the pion is added to the speed of light.",
+          "why": "That is the emission theory. The second postulate says that light does not take over the motion of the body that emits it."
+        },
+        {
+          "id": "b",
+          "text": "0.00025 c: the pion almost keeps up with its own light.",
+          "why": "That is the difference of the two speeds, both measured in the laboratory. It tells how fast the light draws ahead of the pion there, not how fast the light moves."
+        },
+        {
+          "id": "c",
+          "text": "c, the same as for a source at rest."
+        },
+        {
+          "id": "d",
+          "text": "c in the pion's frame only; in the laboratory the speed cannot be known.",
+          "why": "The postulate speaks about any one inertial frame, the laboratory included, and says what the speed is there: c."
+        }
+      ]
+    },
+    "t_light": {
+      "prompt": "Find the time between the two positions if the gamma rays move at c, in ns.",
+      "hint": "t = d/c. Multiply seconds by 10⁹ to get nanoseconds.",
+      "commonMistakes": [
+        "divided the speed by the distance",
+        "used the speed of the pion in place of the speed of light"
+      ]
+    },
+    "t_thrown": {
+      "prompt": "Find the time if the speed of the source were added, in ns.",
+      "hint": "The speed would be c + v = c(1 + 0.99975).",
+      "commonMistakes": [
+        "subtracted v, which describes light sent backward",
+        "took 2c without noting that it is only close"
+      ]
+    }
+  },
+  "finalAnswerProse": "The second postulate gives 104.9 ns. Adding the speed of the source would give 52.5 ns, half as long.",
+  "walkthrough": "The gamma rays are light, so the second postulate gives them the speed c in the laboratory, however fast the pion moved: t = d/c = 31.45 m / 2.998 × 10⁸ m/s = 1.049 × 10⁻⁷ s = 104.9 ns.\n\nIf light kept the velocity of its source, the speed would be c + v = 1.99975 c and the time 31.45 / (1.99975 × 2.998 × 10⁸) s = 52.5 ns.\n\nThe experiment by Alväger, Farley, Kjellman and Wallin found (2.9977 ± 0.0004) × 10⁸ m/s. That is c within the error, and nowhere near 2c."
+}

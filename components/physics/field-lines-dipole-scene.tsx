@@ -19,7 +19,7 @@ import {
   useSceneTokens,
 } from "@/components/physics/_shared";
 import { electricFieldAtPoint, type Charge } from "@/lib/physics/electric-field";
-import { alongPolyline, traceFieldLine } from "@/lib/physics/field-lines";
+import { alongPolyline, traceFieldLine, visiblePrefix } from "@/lib/physics/field-lines";
 import { formatSi } from "@/lib/physics/format-si";
 
 /** Inline height cap; the drawing grows past it in full view. */
@@ -29,12 +29,16 @@ const VIEW_W = 6.4;
 const VIEW_H = 4;
 /** Each charge, C. */
 const Q = 1e-9;
-/** Lines leaving the positive charge. */
+/** Lines leaving the positive charge, and as many arriving at the negative one. */
 const N_LINES = 16;
+/** Metres from a charge where its lines start or end, and from the centre where tracing stops. */
+const SEED = 0.1;
+const FAR = 12;
 
 /**
  * FIG.02b — the field lines of a dipole: every line that leaves the positive
- * charge lands on the negative one. A probe, moved by tap or drag, reads the
+ * charge returns to the negative one, some of them far outside the view, except
+ * the line along the axis, which never comes back. A probe, moved by tap or drag, reads the
  * field at one point; |E|·r³ settles far away, where the field falls as 1/r³.
  */
 export function FieldLinesDipoleScene() {
@@ -61,20 +65,27 @@ export function FieldLinesDipoleScene() {
     [separation],
   );
   const lines = useMemo(() => {
-    const seed = 0.1;
     const minus = sources[1];
     return Array.from({ length: N_LINES }, (_, i) => {
-      const a = ((i + 0.5) / N_LINES) * 2 * Math.PI;
-      return traceFieldLine(
+      const a = (i / N_LINES) * 2 * Math.PI;
+      const points = traceFieldLine(
         (p) => electricFieldAtPoint(sources, p),
-        { x: sources[0].x + seed * Math.cos(a), y: seed * Math.sin(a) },
+        { x: sources[0].x + SEED * Math.cos(a), y: SEED * Math.sin(a) },
         1,
         {
           step: 0.03,
           maxSteps: 1500,
-          stop: (p) => Math.hypot(p.x - minus.x, p.y - minus.y) < seed || Math.abs(p.x) > 12 || Math.abs(p.y) > 12,
+          stop: (p) => Math.hypot(p.x - minus.x, p.y - minus.y) < SEED || Math.hypot(p.x, p.y) > FAR,
         },
       );
+      const prefix = visiblePrefix(points, VIEW_W / 2, VIEW_H / 2);
+      const end = points[points.length - 1];
+      return {
+        points,
+        prefix,
+        leaves: prefix.length < points.length,
+        returns: Math.hypot(end.x - minus.x, end.y - minus.y) < SEED,
+      };
     });
   }, [sources]);
 
@@ -112,23 +123,34 @@ export function FieldLinesDipoleScene() {
     const on = (k: string) => activeKey === k;
     const color = hexToRgba(tokens.cyan, on("lines") ? 0.95 : on("probe") || on("field") ? 0.4 : 0.6);
 
-    for (const line of lines) {
+    const stroke = (points: readonly { x: number; y: number }[], mirror: 1 | -1) => {
       ctx.strokeStyle = color;
       ctx.lineWidth = on("lines") ? u(1.8) : u(1.2);
       ctx.beginPath();
-      line.forEach((p, i) => {
-        const q = toPx(p.x, p.y);
+      points.forEach((p, i) => {
+        const q = toPx(mirror * p.x, p.y);
         if (i === 0) ctx.moveTo(q.x, q.y);
         else ctx.lineTo(q.x, q.y);
       });
       ctx.stroke();
-      const mid = alongPolyline(line, 0.5);
-      if (mid) {
-        const a = toPx(mid.at.x, mid.at.y);
-        const head = u(7);
-        drawArrow(ctx, a.x - (mid.dir.x * head) / 2, a.y + (mid.dir.y * head) / 2,
-          a.x + (mid.dir.x * head) / 2, a.y - (mid.dir.y * head) / 2, color, u(1.2), head);
-      }
+    };
+    /** Arrowhead halfway along `points`; on the mirrored half the field runs the other way along the line. */
+    const head = (points: readonly { x: number; y: number }[], mirror: 1 | -1) => {
+      const mid = alongPolyline(points, 0.5);
+      if (!mid) return;
+      const a = toPx(mirror * mid.at.x, mid.at.y);
+      const size = u(7);
+      const dx = (mid.dir.x * size) / 2;
+      const dy = (-mirror * mid.dir.y * size) / 2;
+      drawArrow(ctx, a.x - dx, a.y - dy, a.x + dx, a.y + dy, color, u(1.2), size);
+    };
+    for (const { points, prefix, leaves, returns } of lines) {
+      stroke(points, 1);
+      head(prefix, 1);
+      // The picture is its own mirror image: a line that leaves the view on
+      // one side comes back in on the other, toward the negative charge.
+      if (!returns) stroke(points, -1);
+      if (leaves) head(prefix, -1);
     }
 
     // The separation d, when its slider or the moment is pointed at.

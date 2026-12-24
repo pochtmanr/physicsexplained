@@ -1,7 +1,10 @@
 import { describe, it, expect } from "vitest";
+import { electricFieldAtPoint } from "@/lib/physics/electric-field";
 import {
+  assemblyEnergy,
   potentialAtPoint,
   potentialDifference,
+  potentialSlopeX,
 } from "@/lib/physics/electric-potential";
 import { K_COULOMB } from "@/lib/physics/constants";
 
@@ -90,5 +93,53 @@ describe("potentialDifference", () => {
     const ab = potentialDifference(sources, a, b);
     const ba = potentialDifference(sources, b, a);
     expect(ab).toBeCloseTo(-ba, 12);
+  });
+});
+
+describe("potentialSlopeX", () => {
+  const like = [{ q: 5e-9, x: -0.5, y: 0 }, { q: 5e-9, x: 0.5, y: 0 }];
+  const opposite = [{ q: 5e-9, x: -0.5, y: 0 }, { q: -5e-9, x: 0.5, y: 0 }];
+
+  it("is the numerical derivative of V, and minus the field", () => {
+    const h = 1e-5;
+    for (const sources of [like, opposite, [like[0]]]) {
+      for (const p of [{ x: -0.9, y: 0 }, { x: 0.13, y: 0 }, { x: 0.7, y: 0.2 }]) {
+        const numeric =
+          (potentialAtPoint(sources, { x: p.x + h, y: p.y }) - potentialAtPoint(sources, { x: p.x - h, y: p.y })) / (2 * h);
+        expect(potentialSlopeX(sources, p) / numeric).toBeCloseTo(1, 6);
+        expect(potentialSlopeX(sources, p)).toBeCloseTo(-electricFieldAtPoint(sources, p).x, 8);
+      }
+    }
+  });
+
+  it("vanishes between like charges where V does not, and the reverse between opposite ones", () => {
+    const mid = { x: 0, y: 0 };
+    expect(potentialSlopeX(like, mid)).toBeCloseTo(0, 9);
+    expect(potentialAtPoint(like, mid)).toBeCloseTo(179.75, 2);
+    expect(potentialAtPoint(opposite, mid)).toBeCloseTo(0, 9);
+    expect(potentialSlopeX(opposite, mid)).toBeCloseTo(-359.5, 1);
+  });
+});
+
+describe("assemblyEnergy", () => {
+  it("counts each pair once, which equals half the sum of q·V", () => {
+    const side = 0.1;
+    const triangle = [
+      { q: 1e-9, x: 0, y: 0 },
+      { q: 1e-9, x: side, y: 0 },
+      { q: 1e-9, x: side / 2, y: (side * Math.sqrt(3)) / 2 },
+    ];
+    const u = assemblyEnergy(triangle);
+    expect(u * 1e9).toBeCloseTo(269.6, 1);
+    const half = triangle.reduce(
+      (sum, c, i) => sum + 0.5 * c.q * potentialAtPoint(triangle.filter((_, j) => j !== i), c),
+      0,
+    );
+    expect(half / u).toBeCloseTo(1, 12);
+  });
+
+  it("is negative for opposite charges and zero for one charge alone", () => {
+    expect(assemblyEnergy([{ q: 1e-9, x: 0, y: 0 }, { q: -1e-9, x: 1, y: 0 }])).toBeLessThan(0);
+    expect(assemblyEnergy([{ q: 1e-9, x: 0, y: 0 }])).toBe(0);
   });
 });

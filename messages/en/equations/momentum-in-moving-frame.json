@@ -1,0 +1,14 @@
+{
+  "name": "Total Momentum in a Moving Frame",
+  "whatItSolves": "Gives the total momentum of a system as measured in a frame that moves at constant velocity v, from the total measured in the first frame. The two differ by a constant, so if one is conserved, the other is too.",
+  "whenToUse": "To move a collision into a simpler frame, above all the one in which the total momentum is zero, and to move the answer back.",
+  "whenNotTo": "Near the speed of light, where momentum is no longer mass times velocity.",
+  "commonMistakes": "Subtracting v from the momentum instead of the mass times v. Leaving one of the bodies out of the total mass. Expecting the momentum itself to be the same in both frames: what is shared is that it does not change.",
+  "validity": "Newtonian mechanics. The total mass and the velocity of the frame must stay constant.",
+  "symbols": {
+    "P": "Total momentum in the first frame, a vector.",
+    "Pp": "Total momentum of the same bodies in the moving frame, a vector.",
+    "M": "Total mass of the system.",
+    "v": "Velocity of the second frame in the first, a vector."
+  }
+}

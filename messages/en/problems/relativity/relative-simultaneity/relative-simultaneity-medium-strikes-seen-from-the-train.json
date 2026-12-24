@@ -1,0 +1,54 @@
+{
+  "statement": "Lightning strikes both ends of a train that passes a platform at 0.80c. On the platform the two strikes are simultaneous and the marks are 450 m apart. Which end was struck first in the train's frame, how much earlier, and how long is the train when measured by its passengers? Use c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "What do the passengers conclude?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The front was struck first, by γ·v·Δx/c²."
+        },
+        {
+          "id": "b",
+          "text": "The strikes were simultaneous; only the flashes arrived at different times.",
+          "why": "The passenger in the middle sits still, equally far from both ends, and light moves at c in the train. Equal trips that end one after the other began one after the other."
+        },
+        {
+          "id": "c",
+          "text": "The rear was struck first, because the rear clock is ahead.",
+          "why": "The rear clock shows a later time when it is struck, so in the train's frame the rear strike is the later one."
+        },
+        {
+          "id": "d",
+          "text": "The front was struck first, by Δx/c, the time light takes over the distance.",
+          "why": "That is a travel time. The difference in the time of the strikes has the extra factor γ·v/c."
+        }
+      ]
+    },
+    "gamma": {
+      "prompt": "Find the Lorentz factor γ.",
+      "hint": "γ = 1/√(1 − 0.80²).",
+      "commonMistakes": [
+        "forgot the square root",
+        "used 1 − β and not 1 − β²"
+      ]
+    },
+    "gap": {
+      "prompt": "Find how much earlier the front was struck in the train's frame, in microseconds.",
+      "hint": "γ·v·Δx/c² = γ·β·Δx/c with Δx = 450 m.",
+      "commonMistakes": [
+        "left out γ",
+        "used the rest length together with γ, which counts γ twice"
+      ]
+    },
+    "L_0": {
+      "prompt": "Find the length of the train in its own frame, in metres.",
+      "hint": "On the platform both ends were marked at one time, so 450 m is the contracted length L₀/γ.",
+      "commonMistakes": [
+        "divided by γ and not multiplied"
+      ]
+    }
+  },
+  "finalAnswerProse": "The front was struck first, 2.00 µs before the rear. The train is 750 m long in its own frame.",
+  "walkthrough": "γ = 1/√(1 − 0.64) = 1/0.6 = 1.667.\n\nThe strikes are simultaneous on the platform and Δx = 450 m apart, so in the train they are γ·β·Δx/c = 1.667 × 0.80 × 450 / 2.998 × 10⁸ = 2.00 × 10⁻⁶ s apart, the front one first.\n\nThe platform measured the moving train between marks made at one time, so 450 m is the contracted length. The rest length is γ × 450 = 750 m.\n\nCheck: with the rest length the difference is β·L₀/c = 0.80 × 750 / 2.998 × 10⁸ = 2.00 µs, the same, without a factor γ."
+}

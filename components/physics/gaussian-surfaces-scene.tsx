@@ -9,6 +9,7 @@ import {
   ScenePanel,
   SceneReadout,
   SceneStage,
+  drawArrow,
   drawChargeGlyph,
   drawFocusRing,
   hexToRgba,
@@ -18,7 +19,7 @@ import {
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
-import { EPSILON_0, K_COULOMB } from "@/lib/physics/constants";
+import { enclosedFlux, fieldFromLineSymmetry } from "@/lib/physics/gauss";
 import type { Vec2 } from "@/lib/physics/coulomb";
 
 /** Inline height cap; the drawing grows past it in full view. */
@@ -30,6 +31,9 @@ const VIEW_H = 3;
 const LAMBDA = 1e-9;
 /** Points on each outline. */
 const N = 1440;
+/** Arrows across the outline, and the least share of the strongest crossing that gets one. */
+const ARROWS = 24;
+const FAINT = 0.02;
 
 const SHAPES = ["circle", "square", "tall", "star"] as const;
 type Shape = (typeof SHAPES)[number];
@@ -80,10 +84,10 @@ function LinkedRow({ guideKey, children }: { guideKey: string; children: React.R
 }
 
 /**
- * FIG.03c — Gauss's law checked by adding up. In cross-section: a line of
+ * FIG.03b — Gauss's law checked by adding up. In cross-section: a line of
  * charge running into the page, and a closed surface (also running into the
- * page) seen as an outline. The outline is coloured by how much field
- * crosses it at each place, outward or inward; the readout adds it all up.
+ * page) seen as an outline. The outline is thicker where more field crosses
+ * it, with small arrows for the way it crosses; the readout adds it all up.
  * Every shape gives λ/ε₀ while the charge is inside, and zero once it is out.
  */
 export function GaussianSurfacesScene() {
@@ -113,12 +117,12 @@ export function GaussianSurfacesScene() {
       const b = poly[(i + 1) % N];
       const mx = (a.x + b.x) / 2 - charge.x;
       const my = (a.y + b.y) / 2 - charge.y;
-      const r2 = mx * mx + my * my;
       // Outward normal of a counter-clockwise outline, times the segment length.
       const nx = b.y - a.y;
       const ny = -(b.x - a.x);
       const len = Math.hypot(nx, ny);
-      const e = (2 * K_COULOMB * LAMBDA) / r2; // |E|/r, so E = e·(mx, my)
+      const r = Math.max(1e-6, Math.hypot(mx, my));
+      const e = fieldFromLineSymmetry(LAMBDA, r) / r; // |E|/r, so E = e·(mx, my)
       const en = (e * (mx * nx + my * ny)) / len;
       values.push(en);
       total += en * len;
@@ -127,7 +131,7 @@ export function GaussianSurfacesScene() {
     return { crossing: values, flux: total, peak: max };
   }, [poly, charge]);
   const enclosed = inside(poly, charge);
-  const predicted = enclosed ? LAMBDA / EPSILON_0 : 0;
+  const predicted = enclosed ? enclosedFlux(LAMBDA) : 0;
 
   // ---- Layout ----
   const scale = tokens.scale;
@@ -189,6 +193,23 @@ export function GaussianSurfacesScene() {
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
+    }
+
+    // Which way the field crosses, along the normal; all arrows the same length.
+    for (let k = 0; k < ARROWS; k++) {
+      const i = Math.round(((k + 0.5) * N) / ARROWS);
+      const v = crossing[i];
+      if (Math.abs(v) < FAINT * peak) continue;
+      const a = toPx(poly[i]);
+      const b = toPx(poly[(i + 1) % N]);
+      const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      // Outward normal of the counter-clockwise outline, with the canvas's y running down.
+      const way = v >= 0 ? 1 : -1;
+      const ox = ((a.y - b.y) / len) * way;
+      const oy = ((b.x - a.x) / len) * way;
+      const lit = !focus || on("flux") || on(v >= 0 ? "outward" : "inward");
+      const color = hexToRgba(v >= 0 ? tokens.amber : tokens.blue, lit ? 1 : 0.3);
+      drawArrow(ctx, a.x + ox * u(4), a.y + oy * u(4), a.x + ox * u(17), a.y + oy * u(17), color, u(1.5), u(6));
     }
 
     drawChargeGlyph(ctx, tokens, chargePx.x, chargePx.y, chargeR, 1, u(1.5));

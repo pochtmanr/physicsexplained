@@ -7,6 +7,8 @@ import { blackHoleSchema } from "@/components/playgrounds/black-hole/schema";
 import { quantumLightLabSchema } from "@/components/playgrounds/quantum-light-lab/schema";
 import { matterWaveLabSchema } from "@/components/playgrounds/matter-wave-lab/schema";
 import { motionLabSchema } from "@/components/playgrounds/motion-lab/schema";
+import { electricFieldLabSchema } from "@/components/playgrounds/electric-field-lab/schema";
+import { relativityLabSchema } from "@/components/playgrounds/relativity-lab/schema";
 
 export interface PlaygroundMeta<S extends z.ZodTypeAny = z.ZodTypeAny> {
   slug: string;
@@ -102,6 +104,30 @@ export const PLAYGROUNDS: Record<string, PlaygroundMeta> = {
     loader: () =>
       import("@/components/playgrounds/motion-lab").then((m) => ({
         default: m.MotionLabPlayground,
+      })),
+  },
+  "electric-field-lab": {
+    slug: "electric-field-lab",
+    titleKey: "play.electric-field-lab.title",
+    aiPromptKey: "play.electric-field-lab.aiPrompt",
+    sceneId: "ElectricFieldLabPlayground",
+    schema: electricFieldLabSchema,
+    urlMode: "blob",
+    loader: () =>
+      import("@/components/playgrounds/electric-field-lab").then((m) => ({
+        default: m.ElectricFieldLabPlayground,
+      })),
+  },
+  "relativity-lab": {
+    slug: "relativity-lab",
+    titleKey: "play.relativity-lab.title",
+    aiPromptKey: "play.relativity-lab.aiPrompt",
+    sceneId: "RelativityLabPlayground",
+    schema: relativityLabSchema,
+    urlMode: "blob",
+    loader: () =>
+      import("@/components/playgrounds/relativity-lab").then((m) => ({
+        default: m.RelativityLabPlayground,
       })),
   },
 };

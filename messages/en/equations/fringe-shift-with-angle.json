@@ -1,0 +1,16 @@
+{
+  "name": "Expected Fringe Shift Against Angle",
+  "whatItSolves": "How far the fringes should stand from their mean position when one arm makes the angle θ with the aether wind. The curve has two crests in every full turn.",
+  "whenToUse": "To compare a series of readings taken round the turntable with the prediction, or to separate a wind from a steady drift, which does not repeat twice a turn.",
+  "whenNotTo": "Shifts that repeat once a turn: those come from the instrument, for example from a slope or a warm wall. Not when the arms differ much in length.",
+  "commonMistakes": "Taking the amplitude for the whole change: the pattern goes from plus the amplitude to minus the amplitude in a quarter turn, which is twice as much. Drawing one crest in a turn instead of two.",
+  "validity": "Second order in v/c, for equal arms at right angles and a wind in their plane. It is the aether theory's prediction; no such wave has been found.",
+  "symbols": {
+    "N": "Shift of the fringes from their mean position, in fringes.",
+    "theta": "Angle between one arm and the wind.",
+    "L": "Length of one arm, one way, after folding.",
+    "lambda": "Wavelength of the light.",
+    "v": "Speed of the instrument through the aether, in the old theory.",
+    "c": "Speed of light, 299 792 458 m/s."
+  }
+}

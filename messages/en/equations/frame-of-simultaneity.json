@@ -1,0 +1,14 @@
+{
+  "name": "The Frame in Which Two Events Are Simultaneous",
+  "whatItSolves": "Gives the speed of the frame that finds two events simultaneous. In a faster frame their order is reversed.",
+  "whenToUse": "To decide whether the order of two events can depend on the observer: it can if the speed that comes out is below c.",
+  "whenNotTo": "Events at one place (Δx = 0): no frame makes them simultaneous unless they are the same event.",
+  "commonMistakes": "Taking v for the speed of something that goes from one event to the other; that would be Δx/Δt. The two are related: v = c²/(Δx/Δt), so one is below c exactly when the other is above. Accepting a result above c as a real frame.",
+  "validity": "Exact in special relativity. Meaningful only if c·Δt is less than Δx, that is if light could not get from one event to the other. Then cause and effect are not involved.",
+  "symbols": {
+    "v": "Speed of the frame in which both events have the same time, along the line from the earlier to the later event.",
+    "c": "Speed of light in vacuum, the same in every inertial frame.",
+    "dt": "Time between the events in the original frame.",
+    "dx": "Distance between the events in the original frame."
+  }
+}

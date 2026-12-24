@@ -1,0 +1,46 @@
+{
+  "statement": "How fast would a clock have to move, in a straight line at constant speed, to record only 23 hours while 24 hours pass in your frame? Find γ and then v/c.",
+  "steps": {
+    "approach": {
+      "prompt": "Which of the two times is the proper time Δτ?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The 23 hours: one clock is present at both the start and the end."
+        },
+        {
+          "id": "b",
+          "text": "The 24 hours: they are measured in the frame that is really at rest.",
+          "why": "No frame is really at rest. In your frame the start and the end happen at two places, so two clocks are needed; the proper time comes from one clock that is present at both."
+        },
+        {
+          "id": "c",
+          "text": "The mean of the two, 23.5 hours.",
+          "why": "A mean of the readings of two frames is the time of no clock."
+        },
+        {
+          "id": "d",
+          "text": "Either; the formula is symmetric.",
+          "why": "The dilation is mutual, but for one given pair of events only one clock is present at both. Its time is the shorter one."
+        }
+      ]
+    },
+    "gamma": {
+      "prompt": "Find the Lorentz factor γ of the clock.",
+      "hint": "γ = Δt/Δτ.",
+      "commonMistakes": [
+        "turned the fraction over, which gives a γ below 1"
+      ]
+    },
+    "beta": {
+      "prompt": "Find the speed of the clock as a fraction v/c.",
+      "hint": "From γ = 1/√(1 − β²): β = √(1 − 1/γ²).",
+      "commonMistakes": [
+        "forgot the square root",
+        "used 1 − 1/γ, which gives 0.0417"
+      ]
+    }
+  },
+  "finalAnswerProse": "γ = 24/23 = 1.043, and the clock has to move at 0.286 c.",
+  "walkthrough": "The moving clock is present at both events, so Δτ = 23 h, and Δt = 24 h in your frame. Then γ = Δt/Δτ = 24/23 = 1.0435.\n\nSolve the Lorentz factor for the speed: β = √(1 − 1/γ²) = √(1 − (23/24)²) = √(1 − 0.91840) = 0.286.\n\nThat is about 86 000 km/s. The fastest spacecraft so far, at 192 km/s, is more than 400 times slower and loses 18 ms a day. An hour a day needs more than a quarter of the speed of light."
+}

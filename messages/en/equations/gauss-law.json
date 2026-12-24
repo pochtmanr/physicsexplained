@@ -1,7 +1,15 @@
 {
   "name": "Gauss's Law",
-  "whatItSolves": "Relates the net electric flux out of any closed surface to the charge inside it. The shape and size of the surface do not matter, and charges outside contribute nothing.",
-  "whenToUse": "Finding the flux through a closed surface from the enclosed charge, or, when the charge has spherical, cylindrical or planar symmetry, finding the field itself by choosing a surface on which E is constant.",
-  "whenNotTo": "It always holds, but it gives the field only when symmetry lets you pull E out of the integral. For a lopsided charge distribution, use Coulomb's law and superposition instead.",
-  "commonMistakes": "Counting charges that sit outside the surface. Forgetting that negative charge inside reduces the flux. Using the flux through only part of a surface as if it were the whole. Mixing up the Gaussian surface, which you choose, with a physical surface."
+  "whatItSolves": "Relates the net electric flux out of any closed surface to the charge inside it. The shape and size of the surface do not matter, and charges outside add nothing to the total.",
+  "whenToUse": "Finding the flux through a closed surface from the enclosed charge, the enclosed charge from a known field, or, when the charge has the symmetry of a sphere, a long line or a wide sheet, the field itself.",
+  "whenNotTo": "It always holds, but it gives the field only when symmetry makes the field constant over the surface. For a lopsided charge, add up the fields of the pieces with Coulomb's law.",
+  "commonMistakes": "Counting charges that sit outside the surface. Forgetting that negative charge inside reduces the flux. Taking zero flux to mean zero field. Thinking that only the enclosed charge makes the field on the surface: every charge does, but the outside ones cancel in the total.",
+  "validity": "Exact, for any closed surface and any charges, moving ones included. It rests on the force falling exactly as 1/r²; experiments find the exponent equal to 2 within a few parts in 10¹⁶.",
+  "symbols": {
+    "S": "Any closed surface, real or imagined, with its normal pointing outward.",
+    "E": "The electric field at each patch of the surface, made by all charges, inside and out.",
+    "dA": "A small patch of the surface, as an arrow along its outward normal whose length is the area of the patch.",
+    "Q_enc": "The sum of all charges inside the surface, each with its sign.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m."
+  }
 }

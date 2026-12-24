@@ -1,0 +1,163 @@
+// Relativity § 04 · guides for the dictionary-only figures of Module 1, part 3:
+// two postulates, light clock, time dilation, simultaneity, Lorentz transformation.
+import type { FigureGuide } from "../figure-guides";
+
+const CYAN = "var(--color-cyan)";
+const AMBER = "var(--color-amber)";
+const MAGENTA = "var(--color-magenta)";
+
+export const guides: Readonly<Record<string, FigureGuide>> = {
+  MovingLampScene: {
+    namespace: "movingLamp",
+    prose: { before: 1, after: 1 },
+    readouts: [{ key: "fromRest", color: AMBER }, { key: "fromMoving", color: CYAN }],
+    controls: [{ key: "time" }, { key: "sent" }, { key: "source", color: MAGENTA }],
+    formulas: [
+      { key: "puck", tex: "w = u + v" },
+      { key: "light", tex: "w = c" },
+    ],
+    trySteps: 3,
+    terms: ["two-postulates", "speed-of-light", "galilean-invariance"],
+    physicists: ["albert-einstein"],
+    equations: ["light-speed-moving-source", "galilean-velocity-addition"],
+    problems: [],
+  },
+  DoubleStarLightScene: {
+    namespace: "doubleStarLight",
+    prose: { before: 2, after: 1 },
+    readouts: [{ key: "seen", color: AMBER }, { key: "steady" }, { key: "delay" }, { key: "images" }],
+    controls: [{ key: "rule" }, { key: "distance" }],
+    formulas: [
+      { key: "arrival", tex: "t_{\\text{arr}} = t + \\dfrac{D}{c + u(t)}" },
+      { key: "fold", tex: "\\Delta t \\approx \\dfrac{2\\,u\\,D}{c^2}" },
+    ],
+    trySteps: 3,
+    terms: ["two-postulates", "speed-of-light"],
+    physicists: ["albert-einstein"],
+    equations: ["light-speed-moving-source"],
+    problems: [],
+  },
+  LyingLightClockScene: {
+    namespace: "lyingLightClock",
+    prose: { before: 2, after: 1 },
+    readouts: [
+      { key: "length", color: CYAN },
+      { key: "out", color: AMBER },
+      { key: "back", color: AMBER },
+      { key: "lying" },
+      { key: "standing", color: MAGENTA },
+    ],
+    controls: [{ key: "mirrors" }, { key: "speed" }],
+    formulas: [
+      { key: "tick", tex: "\\Delta t = \\dfrac{L}{c - v} + \\dfrac{L}{c + v} = \\dfrac{2L}{c}\\,\\gamma^2" },
+      { key: "length", tex: "L = \\dfrac{L_0}{\\gamma}" },
+    ],
+    trySteps: 3,
+    terms: ["light-clock", "length-contraction", "two-postulates"],
+    physicists: ["albert-einstein"],
+    equations: ["lorentz-factor", "light-clock-triangle"],
+    problems: [],
+  },
+  GammaCurveScene: {
+    namespace: "gammaCurve",
+    prose: { before: 2, after: 1 },
+    readouts: [
+      { key: "gamma", color: CYAN },
+      { key: "shown", color: MAGENTA },
+      { key: "behind" },
+      { key: "approximation" },
+      { key: "ions", color: AMBER },
+      { key: "muons", color: AMBER },
+    ],
+    controls: [{ key: "speed" }],
+    formulas: [
+      { key: "gamma", tex: "\\gamma = \\dfrac{1}{\\sqrt{1 - v^2/c^2}}" },
+      { key: "dilation", tex: "\\Delta t = \\gamma\\,\\Delta\\tau" },
+    ],
+    trySteps: 3,
+    terms: ["time-dilation", "lorentz-transformation", "light-clock"],
+    physicists: ["albert-einstein", "hendrik-antoon-lorentz"],
+    equations: ["lorentz-factor", "time-dilation", "lorentz-factor-low-speed"],
+    problems: [],
+  },
+  MuonMountainScene: {
+    namespace: "muonMountain",
+    prose: { before: 2, after: 1 },
+    readouts: [{ key: "measured" }, { key: "slowed", color: CYAN }, { key: "plain", color: AMBER }],
+    controls: [{ key: "time" }, { key: "slowing" }],
+    formulas: [
+      { key: "left", tex: "N = N_0\\,e^{-t/(\\gamma\\tau)}" },
+      { key: "gamma", tex: "\\gamma = \\dfrac{1}{\\sqrt{1 - v^2/c^2}}" },
+    ],
+    trySteps: 3,
+    terms: ["time-dilation", "length-contraction"],
+    physicists: ["albert-einstein"],
+    equations: ["time-dilation", "lorentz-factor"],
+    problems: [],
+  },
+  EventOrderScene: {
+    namespace: "eventOrder",
+    prose: { before: 2, after: 1 },
+    readouts: [
+      { key: "inRest", color: CYAN },
+      { key: "inMoving", color: MAGENTA },
+      { key: "now", color: MAGENTA },
+      { key: "axes", color: MAGENTA },
+      { key: "kind", color: AMBER },
+      { key: "same" },
+    ],
+    controls: [{ key: "speed" }, { key: "event" }],
+    formulas: [
+      { key: "difference", tex: "\\Delta t' = \\gamma\\left(\\Delta t - \\dfrac{v\\,\\Delta x}{c^2}\\right)" },
+      { key: "order", tex: "|\\Delta x| > c\\,|\\Delta t|" },
+    ],
+    trySteps: 3,
+    terms: ["simultaneity-relative", "lorentz-transformation"],
+    physicists: ["albert-einstein", "hermann-minkowski"],
+    equations: ["time-interval-between-frames", "frame-of-simultaneity", "interval-between-events"],
+    problems: [],
+  },
+  BoostGridScene: {
+    namespace: "boostGrid",
+    prose: { before: 2, after: 1 },
+    readouts: [
+      { key: "inRest", color: CYAN },
+      { key: "inMoving", color: MAGENTA },
+      { key: "interval" },
+      { key: "samePlace", color: MAGENTA },
+      { key: "sameTime", color: MAGENTA },
+      { key: "light", color: AMBER },
+    ],
+    controls: [{ key: "rule" }, { key: "speed" }, { key: "event" }],
+    formulas: [
+      { key: "lorentz", tex: "x' = \\gamma\\,(x - \\beta\\,ct), \\qquad ct' = \\gamma\\,(ct - \\beta x)" },
+      { key: "galileo", tex: "x' = x - \\beta\\,ct, \\qquad ct' = ct" },
+    ],
+    trySteps: 3,
+    terms: ["lorentz-transformation", "galilean-invariance", "simultaneity-relative"],
+    physicists: ["hendrik-antoon-lorentz", "henri-poincare", "albert-einstein"],
+    equations: ["galilean-transformation", "time-interval-between-frames", "interval-between-events"],
+    problems: [],
+  },
+  GalileanLimitScene: {
+    namespace: "galileanLimit",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "share", color: MAGENTA },
+      { key: "excess", color: CYAN },
+      { key: "slow", color: AMBER },
+      { key: "year" },
+      { key: "clock", color: "var(--color-mint)" },
+    ],
+    controls: [{ key: "examples" }, { key: "speed" }],
+    formulas: [
+      { key: "slow", tex: "\\gamma - 1 \\approx \\dfrac{v^2}{2c^2}" },
+      { key: "limit", tex: "x' \\to x - vt, \\qquad t' \\to t" },
+    ],
+    trySteps: 3,
+    terms: ["lorentz-transformation", "galilean-invariance", "time-dilation"],
+    physicists: ["hendrik-antoon-lorentz"],
+    equations: ["lorentz-factor-low-speed", "galilean-transformation"],
+    problems: [],
+  },
+};

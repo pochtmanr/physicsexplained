@@ -4,16 +4,21 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { ShipCabinDropScene } from "@/components/physics/galilean-relativity/ship-cabin-drop-scene";
+import { InertialFramesScene } from "@/components/physics/galilean-relativity/inertial-frames-scene";
 import { GalileanBoatScene } from "@/components/physics/galilean-relativity/galilean-boat-scene";
 import { MaxwellNotGalileanScene } from "@/components/physics/galilean-relativity/maxwell-not-galilean-scene";
-import { InertialFramesScene } from "@/components/physics/galilean-relativity/inertial-frames-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Galileo Galilei", href: "/physicists/galileo-galilei" },
+  { type: "physicist", label: "Christiaan Huygens", href: "/physicists/christiaan-huygens" },
   { type: "physicist", label: "Isaac Newton", href: "/physicists/isaac-newton" },
+  { type: "physicist", label: "Ernst Mach", href: "/physicists/ernst-mach" },
   { type: "physicist", label: "James Clerk Maxwell", href: "/physicists/james-clerk-maxwell" },
   { type: "term", label: "Galilean invariance", href: "/dictionary/galilean-invariance" },
+  { type: "term", label: "Galilean transformation", href: "/dictionary/galilean-transformation" },
   { type: "term", label: "Inertial frame", href: "/dictionary/inertial-frame" },
+  { type: "term", label: "Absolute time", href: "/dictionary/absolute-time" },
   { type: "term", label: "Luminiferous aether", href: "/dictionary/aether-luminiferous" },
 ]}>
 
@@ -24,91 +29,143 @@ import { InertialFramesScene } from "@/components/physics/galilean-relativity/in
   subtitle="Why Newton's universe needed an observer who never moved."
 />
 
-<Section index={1} title="The principle that worked for two centuries">
+<Section index={1} title="Below decks">
 
-In 1632 <PhysicistLink slug="galileo-galilei" /> wrote a thought experiment that is still the cleanest statement of relative motion ever published. Take a man, lock him in a windowless cabin below the deck of a ship, give him butterflies, a goldfish, a basin of water that he can let drip into a second basin, and a few balls he can throw to a friend. Sail the ship at any constant speed across a glassy harbour. The butterflies fly, the fish swim, the water drips, the balls follow the parabolas they always do, and — this is the punchline — none of these experiments tell the man whether the ship is moving or anchored. The friend who throws the ball harder forward than backward when the ship is moving, never has to. The water that "should" pile up at the back of its basin, never does.
+In 1632 <PhysicistLink slug="galileo-galilei">Galileo</PhysicistLink> published a book in Florence that would bring him before the Inquisition. The *Dialogue Concerning the Two Chief World Systems* defends the idea that the Earth moves, and so it has to deal with an old objection. If the ground is rushing along, why does a dropped stone not fall behind? Galileo's answer is a room. "Shut yourself up with some friend in the main cabin below decks on some large ship," says his spokesman Salviati, "and have with you there some flies, butterflies, and other small flying animals." There is a bowl with fish in it, and a bottle that drips into a vessel below.
 
-Galileo's claim, transposed into modern language, is the principle of <Term slug="galilean-invariance" />: the laws of mechanics take the same form in every <Term slug="inertial-frame" />, and an inertial frame is any frame that moves at constant velocity relative to another. There is no preferred state of rest hiding inside Newton's laws. The man in the cabin can confirm his velocity is *zero* relative to the ship, but never zero relative to the universe — because there is no universe-rest-frame to be at rest with respect to.
+Watch it all while the ship lies still. Then let it sail as fast as you like, as long as the motion is steady. "You will discover not the least change in all the effects named, nor could you tell from any of them whether the ship was moving or standing still." The drops still fall into the vessel, "although while the drops are in the air the ship runs many spans." (The translation is Stillman Drake's, 1953.)
 
-For two centuries this was the architecture of physics. <PhysicistLink slug="isaac-newton" /> wrote his three laws in this language and they obey it exactly. Throw a stone, fire a cannon, swing a pendulum — the equations of motion are identical in every uniformly moving lab.
+In 1640 the philosopher Pierre Gassendi had the outdoor version tried on a galley of the French fleet at Marseille: a stone was let go from the mast while the crew rowed. By a modern reconstruction the fall was about 20 m and the speed about 5 m/s, so the ship covered some 10 m while the stone was in the air. Gassendi reported that it landed at the foot of the mast.
 
-<SceneCard caption="FIG.01a — three identical pendulums in three frames moving at different constant velocities. The swings line up phase-for-phase. An observer locked inside any one car cannot tell which one she is in.">
+</Section>
+
+<Section index={2} title="One fall, two descriptions">
+
+Take a stone let go at a height $h$ in the cabin of a ship that moves at a steady speed $v$. Someone on the shore says: when the hand opened, the stone was moving at $v$ like everything on board. Nothing pushes it forwards or back, so it keeps that speed while it falls, $x = vt$ and $y = h - \tfrac12 gt^2$. That is a <Term slug="parabola">parabola</Term>. The person in the cabin subtracts the motion of the ship, which is also $vt$, and is left with a straight vertical line. A fall of 2 m takes 0.64 s in both descriptions. At 4 m/s the stone moves 2.55 m along the shore and lands exactly on the mark below the hand.
+
+<SceneCard caption="FIG.01a — one fall, seen in the cabin and from the shore. At a steady speed the cabin sees a straight drop and the shore a parabola. If the ship speeds up during the fall, the stone lands short of the mark, and a plumb line shows the same tilt as its path." className="w-full">
+  <ShipCabinDropScene />
+</SceneCard>
+
+Now let the ship gain speed at a rate $a$. From the shore nothing about the stone changes. The ship, however, runs ahead of it by $\tfrac12 at^2$ while the stone falls $\tfrac12 gt^2$. The two distances keep the ratio $a/g$ all the way, so in the cabin the path is straight but tilted, and the stone misses the mark by
+
+<EquationBlock id="EQ.01">
+$$d = \frac{a}{g}\,h$$
+</EquationBlock>
+
+At $1\ \text{m/s}^2$ and 2 m this is 20 cm, towards the stern. The speed $v$ is not in the formula. A cabin hides its speed and gives away its acceleration. The page on [non-inertial frames](/classical-mechanics/non-inertial-frames) reaches the same tilt from inside, with a <Term slug="fictitious-force">fictitious force</Term>: there it is a lamp in a train that hangs at the angle whose tangent is $a/g$.
+
+</Section>
+
+<Section index={3} title="Which frames count">
+
+A frame of reference is a set of rulers and clocks at rest relative to one another. The cabin is one, the shore is another. Galileo's claim holds for a special class of them, the <Term slug="inertial-frame">inertial frames</Term>: those in which a body that nothing pushes moves in a straight line at constant speed, or stays at rest. "Moving at constant velocity" would not do as a definition, because it leaves open relative to what. The test with free bodies is made inside the frame. Once you have one such frame, every other that moves steadily relative to it, without turning, passes the test too.
+
+The principle then reads: **the laws of mechanics are the same in all inertial frames**. This is <Term slug="galilean-invariance">Galilean invariance</Term>. It does not say that there is no such thing as motion. It says that velocity is always velocity relative to something, and that no mechanical experiment inside a room can find the velocity of the room. A pendulum is a good example, because it could serve as a clock. If its rate depended on the speed of the carriage in which it hangs, it would also be a speedometer.
+
+<SceneCard caption="FIG.01b — the same pendulum in three carriages at different speeds. From the track the bobs draw three different lines. From inside, the three pictures are the same, and the swings stay in step." className="w-full">
   <InertialFramesScene />
 </SceneCard>
 
+The three carriages in the figure differ only in what lies outside them. Real frames come close to being inertial and are never quite so. The ground turns with the Earth, which a <Term slug="foucault-pendulum">Foucault pendulum</Term> shows within the hour, but a stone that falls for half a second has no time to notice.
+
 </Section>
 
-<Section index={2} title="The boat on a river">
+<Section index={4} title="The rule in symbols">
 
-The simplest way to feel Galilean kinematics is to count up velocities. A boat moves at $u'$ relative to the water it floats in. The water flows at $v$ relative to the shore. The shore observer measures the boat moving at
+Galileo wrote no formula for this. In today's notation, let the frame $S'$ move at speed $v$ along the $x$ axis of $S$, with the origins together at time zero. After a time $t$ the origin of $S'$ is at $vt$, so an event at $x$ in $S$ has the place $x - vt$ in $S'$:
 
-<EquationBlock id="EQ.01">
-$$ u = u' + v. $$
+<EquationBlock id="EQ.02">
+$$x' = x - vt, \qquad y' = y, \qquad z' = z, \qquad t' = t$$
 </EquationBlock>
 
-Numbers add. A boat doing 5 m/s downstream in a 3 m/s current passes the riverbank at 8 m/s; the same boat heading upstream at 5 m/s in the same current crawls past the bank at 2 m/s. This is true to the precision of every ship-and-river measurement ever made — and to far better than that for cars, planes, baseballs, and projectiles.
+This is the <Term slug="galilean-transformation">Galilean transformation</Term>. The last part looks too obvious to write down. It says that one clock will do for everybody, and it will turn out to be the weak point. For a body that moves at $u$ in $S$ and at $u'$ in $S'$, divide the change of place by the time:
 
-<SceneCard caption="FIG.01b — boat in the water frame (cyan, drifting at u′) and the same boat seen from the shore frame (magenta, drifting at u = u′ + v). Slide the engine speed and the current; the bottom HUD reads u out live.">
+<EquationBlock id="EQ.03">
+$$u = u' + v$$
+</EquationBlock>
+
+A boat that makes 5 m/s through the water, on a river that flows at 3 m/s, passes the bank at 8 m/s going downstream. Going upstream $u'$ is −5 m/s, and the bank sees −2 m/s. The water is one frame, the bank is the other, and a log that drifts with the current marks the frame of the water.
+
+<SceneCard caption="FIG.01c — a boat on a river, seen from the bank and from the water. The velocity over the bank is the velocity through the water plus that of the current. Each velocity counts as positive downstream." className="w-full">
   <GalileanBoatScene />
 </SceneCard>
 
+Neither picture is the true one. A helmsman steering round the log uses the frame of the water, and one who has to reach a jetty uses that of the bank. Both are right about where the boat meets the jetty and when.
+
 </Section>
 
-<Section index={3} title="The math is a coordinate transform">
+<Section index={5} title="What both observers agree on">
 
-What Galileo was doing, written in coordinates, is a passive transformation between two frames in uniform relative motion. If the primed frame moves at $+v$ along $x$ relative to the lab,
+Apply the subtraction once more, this time to velocities. Since $v$ is constant, it drops out of every change of velocity:
 
-<EquationBlock id="EQ.02">
-$$ t' = t, \quad x' = x - v\,t, \quad y' = y, \quad z' = z. $$
+<EquationBlock id="EQ.04">
+$$\mathbf a' = \mathbf a$$
 </EquationBlock>
 
-Time is universal — every observer reads the same clock face at the same instant. Position drifts: a body at rest in the primed frame ($x' = 0$) is at $x = v\,t$ in the lab frame, exactly as expected. Differentiating once gives the velocity-addition rule of EQ.01; differentiating twice gives $a' = a$, so accelerations are invariant; multiplying by mass gives $F' = F$, so forces are invariant; and the form of $F = m\,a$ comes out the same in every inertial frame. **Newtonian mechanics is Galilean-invariant by construction.**
+The <Term slug="acceleration">acceleration</Term> is the same in both frames. So is the distance between two bodies at one moment, because both positions are shifted by the same $vt$, and so is the time between two events. Springs, strings and gravity pull with forces that depend on distances, and mass is a property of the body, so the two sides of $\mathbf F = m\mathbf a$ agree as well. That is why Newton's law keeps its form, and why the cabin can hide its speed: $v$ appears nowhere in the equations that govern what happens there.
 
-<Callout variant="intuition">
-The two-centuries-of-success story is not a coincidence. The objects Newton's laws were written about — projectiles, planets, pendulums — are matter, and matter at the speeds Newton could probe is firmly in the domain where Galilean transforms are correct to many decimal places. The trouble starts when you try to apply this same algebra to something that is not made of matter.
+Other quantities do differ. A ball at rest on the table has <Term slug="momentum">momentum</Term> and kinetic energy as seen from the shore. But the *laws* about them survive. For a system of total mass $M$ the total momentum in $S'$ is
+
+<EquationBlock id="EQ.05">
+$$\mathbf P' = \mathbf P - M\mathbf v$$
+</EquationBlock>
+
+The last term is a constant. If $\mathbf P$ does not change in a collision, $\mathbf P'$ does not change either. <PhysicistLink slug="christiaan-huygens">Christiaan Huygens</PhysicistLink> turned this freedom into a method. In work he had finished by 1656, printed only after his death, he has a man in a gliding boat strike two equal balls together, each at the same speed relative to the boat. By symmetry each bounces back as fast as it came. A boat that glides at that same speed has one ball at rest relative to the bank and the other coming at twice the speed. On the bank, then, the collision ends with the two having exchanged their motions. A harder problem has been solved by looking at an easy one from somewhere else.
+
+</Section>
+
+<Section index={6} title="The room Newton could not find">
+
+<PhysicistLink slug="isaac-newton">Newton</PhysicistLink> knew all this. Corollary V to his laws, in the *Principia* of 1687, says that the motions of bodies in a given space are the same among themselves "whether that space is at rest, or moves uniformly forwards in a right line without any circular motion" (Andrew Motte's translation, 1729). As evidence he offers a ship. Yet he also wrote that there is an *absolute* space, which "remains always similar and immovable", and an <Term slug="absolute-time">absolute time</Term> that "flows equably without relation to anything external".
+
+He had a reason, and it hung on a cord. Twist the cord of a bucket of water and let it unwind. At first the bucket turns and the water does not, and the surface is flat, although water and bucket move relative to each other as fast as they ever will. Later the water turns with the bucket. Now there is no relative motion between them, and the surface is hollow. So the hollow does not show motion relative to the bucket. Newton concluded that it shows motion relative to space itself.
+
+The bucket makes a sound case that rotation, like every acceleration, can be detected from inside. It says nothing about steady motion. By Corollary V nothing in mechanics can say which of all the inertial frames is the one at rest. Newton settled it by decree. Hypothesis I in Book III of the *Principia* reads: "That the centre of the system of the world is immovable." His universe needed an observer who never moved, and his own laws could not point to one. In 1883 <PhysicistLink slug="ernst-mach">Ernst Mach</PhysicistLink> argued that absolute space should be dropped: what we call unchanged motion in space is an abbreviated way of referring to all the other masses in the universe.
+
+<Callout variant="note">
+Two questions are easily run together here. Which inertial frame is at rest? Mechanics cannot say, and needs no answer. Why are some frames inertial and others not? That is the harder one, and it led Einstein on to general relativity.
 </Callout>
 
 </Section>
 
-<Section index={4} title="The cliff: Maxwell's equations">
+<Section index={7} title="A wave with a speed of its own">
 
-Then 1865 happens. <PhysicistLink slug="james-clerk-maxwell" /> writes down four equations that bind electricity, magnetism, charge, and current into a single field theory. From those equations falls a wave equation whose solutions travel at a single, hard-coded speed:
+A thrown ball has whatever speed the throw gives it. A wave does not: sound crosses still air at about 343 m/s whoever makes it. Its <Term slug="wave-equation">wave equation</Term> has that speed $c$ built in:
 
-<EquationBlock id="EQ.03">
-$$ c = \frac{1}{\sqrt{\mu_0\,\varepsilon_0}}. $$
+<EquationBlock id="EQ.06">
+$$\frac{\partial^2 \psi}{\partial x^2} - \frac{1}{c^2}\frac{\partial^2 \psi}{\partial t^2} = 0$$
 </EquationBlock>
 
-That number is determined by two laboratory constants — the permeability of free space $\mu_0$ and the permittivity of free space $\varepsilon_0$ — neither of which has anything to do with optics. Plug them in and out drops 299,792,458 m/s. Maxwell saw the number, compared it to the contemporary measurements of the speed of light, and wrote that the agreement was "scarcely possible to avoid the inference that *light is an electromagnetic disturbance*". He was right. The wave equation he had built was the equation for light.
+Now go over to $S'$ with the Galilean rule. A rate of change with time at a fixed place in $S$ becomes the rate in $S'$ minus $v$ times the slope, $\partial/\partial t = \partial/\partial t' - v\,\partial/\partial x'$, and the equation turns into
 
-But now apply the Galilean transform of EQ.02 to that same wave equation. The chain rule grinds through, and the wave speed in the boosted frame comes out as $c - v$. A frame moving at $+v$ alongside a light pulse should see the pulse receding at less than $c$. A frame moving at $v = c$ should see the pulse standing still — a frozen sinusoidal field, a static-electromagnetic-wave object that Maxwell's equations themselves do not admit as a solution.
+<EquationBlock id="EQ.07">
+$$\left(1 - \frac{v^2}{c^2}\right)\frac{\partial^2 \psi}{\partial x'^2} + \frac{2v}{c^2}\frac{\partial^2 \psi}{\partial x'\,\partial t'} - \frac{1}{c^2}\frac{\partial^2 \psi}{\partial t'^2} = 0$$
+</EquationBlock>
 
-<SceneCard caption="FIG.01c — top row: lab-frame light wave at speed c. Middle row: what the Galilean transform predicts in a boosted frame, c − v. Bottom row: what Maxwell's equations and every measurement actually give, c. The middle row is the prediction the next four sections demolish.">
+Its form has changed. Two new terms have appeared, and both contain $v$. The solutions are waves with different speeds along the motion of $S'$ and against it:
+
+<EquationBlock id="EQ.08">
+$$c'_{\text{along}} = c - v, \qquad c'_{\text{against}} = c + v$$
+</EquationBlock>
+
+For sound this is correct, and no threat to Galileo: the equation holds in the frame of the air, and a listener who moves through the air can tell. The air is there to be found.
+
+In 1865 <PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink> published a theory of electricity and magnetism with the same kind of equation in it. Its speed came out as that of light, and it held for empty space. [The next page](/relativity/maxwell-and-the-speed-of-light) tells how. So here was a law of nature with a speed in it, and no word about whose speed it is.
+
+<SceneCard caption="FIG.01d — two pulses and an observer who runs after one of them. For sound, experiment agrees with the Galilean rule. For light in empty space it does not: both pulses are measured at the same speed." className="w-full">
   <MaxwellNotGalileanScene />
 </SceneCard>
 
-The contradiction admits exactly three resolutions:
+There were three ways out. First: Maxwell's equations are wrong and must be changed. Second: they hold in one frame only, that of a medium which fills space, the <Term slug="aether-luminiferous">luminiferous aether</Term>. Then Newton's room at rest has been found after all, and a moving Earth should feel the aether stream past. Third: the equations hold in every inertial frame, and the Galilean transformation is wrong. Maxwell himself took the second, and experimenters set out to find the stream. In 1905 <PhysicistLink slug="albert-einstein">Albert Einstein</PhysicistLink> took the third.
 
-(a) **Galileo is right and Maxwell is wrong.** Maxwell's equations would need a $v$-dependent correction in any moving frame. No experiment ever found one.
-
-(b) **Maxwell is right but only in one privileged frame** — the rest frame of a luminiferous medium called the <Term slug="aether-luminiferous" /> that fills all of space. In any other frame, an "aether wind" should be detectable.
-
-(c) **Maxwell is right in every inertial frame, and the Galilean transform itself is wrong** for the speeds where this matters. Time and space coordinates must mix under boosts in a way Galileo's algebra forbids.
-
-Three options. <PhysicistLink slug="albert-einstein" />, in 1905, chose the third — not because (b) had been ruled out (the Michelson-Morley result was suggestive, not yet decisive), but because he found (b) philosophically intolerable. The next four topics walk through the rupture.
+Giving up a rule that had worked so well was less reckless than it sounds. The exact rule for adding velocities differs from $u' + v$ by the fraction $u'v/c^2$. For two cars at 30 m/s, each at $10^{-7}$ of the speed of light, that is one part in $10^{14}$. Galileo's ship is safe. What falls is the belief that $t' = t$ holds at every speed.
 
 </Section>
 
-<Section index={5} title="What §01 does next">
+<Section index={8} title="What's next — whose speed is it?">
 
-§01.2 takes c apart in two SI numbers and traces the historical chain — Weber-Kohlrausch 1856, Maxwell 1862, <PhysicistLink slug="leon-foucault" /> 1862, Hertz 1888 — that nailed down c without ever asking which frame to measure it in. §01.3 watches Michelson and Morley point an interferometer at the hypothesised aether wind and find nothing, in 1887 and again, more precisely, every decade since. §01.4 follows Einstein as he drops option (b) and elevates the constancy of c to a postulate. §01.5 — the apex of this module — shows that once you take that postulate seriously, two observers cannot agree on whether two events happened at the same time. Newtonian time dies on the page.
-
-</Section>
-
-<Section index={6} title="Why Galileo wasn't wrong, just incomplete">
-
-It is worth noting before §01.2 that Galilean relativity is not "obsolete". It is the $v \ll c$ limit of the Lorentz transformation we will derive in §02.3. A car on a highway moves at roughly $v / c \approx 3 \times 10^{-8}$; the deviation between the Galilean prediction and the relativistic answer is of order $(v/c)^2 \approx 10^{-15}$. No automotive engineer has ever needed to correct for it. A passenger jet is at $v / c \approx 8 \times 10^{-7}$, deviation $\sim 10^{-13}$. Galileo's algebra is right almost everywhere, and the cabin-on-a-ship thought experiment is still — for matter, at human speeds — exactly the right picture.
-
-What changes is light. The wave equation Maxwell wrote down has $c$ baked into it as a structural constant, not as a property of any particular source or any particular frame. That is the cliff. The next four topics tumble down it.
+The whole argument now rests on one number and on where it comes from. How can measurements with charged jars and magnets give a speed, how was it compared with that of light, and what does the theory say about the frame? That is the subject of [Maxwell and the speed of light](/relativity/maxwell-and-the-speed-of-light). After it comes the attempt to feel the aether go by, [the experiment of Michelson and Morley](/relativity/michelson-morley).
 
 </Section>
 

@@ -5,115 +5,172 @@ import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { ImageChargePlaneScene } from "@/components/physics/image-charge-plane-scene";
-import { ImageChargeSphereScene } from "@/components/physics/image-charge-sphere-scene";
 import { InducedChargeScene } from "@/components/physics/induced-charge-scene";
+import { ImageEnergyScene } from "@/components/physics/image-energy-scene";
+import { ImageChargeSphereScene } from "@/components/physics/image-charge-sphere-scene";
 
 <TopicPageLayout aside={[
-  { type: "physicist", label: "Siméon Denis Poisson", href: "/physicists/simeon-denis-poisson" },
-  { type: "term", label: "Image charge", href: "/dictionary/image-charge" },
   { type: "physicist", label: "Lord Kelvin", href: "/physicists/lord-kelvin" },
+  { type: "physicist", label: "Joseph Liouville", href: "/physicists/joseph-liouville" },
+  { type: "physicist", label: "Siméon Denis Poisson", href: "/physicists/simeon-denis-poisson" },
+  { type: "physicist", label: "David Brewster", href: "/physicists/david-brewster" },
+  { type: "term", label: "Image charge", href: "/dictionary/image-charge" },
   { type: "term", label: "Induced charge", href: "/dictionary/induced-charge" },
   { type: "term", label: "Equipotential", href: "/dictionary/equipotential" },
+  { type: "term", label: "Laplace's equation", href: "/dictionary/laplace-equation" },
+  { type: "term", label: "Work function", href: "/dictionary/work-function" },
 ]}>
 
 
 <TopicHeader
   eyebrow="FIG.07 · ELECTROSTATICS"
   title="THE METHOD OF IMAGES"
-  subtitle="A single beautiful trick that turns a hard boundary-condition problem into an easy symmetry."
+  subtitle="A trick that turns a hard problem into a symmetry."
 />
 
-<Section index={1} title="The problem">
+<Section index={1} title="A diary entry in Paris">
 
-A point charge hovers a centimetre above a grounded sheet of metal. What is the electric field everywhere above the sheet? It sounds like the easiest possible question. It is not.
+In March 1845 William Thomson, later <PhysicistLink slug="lord-kelvin">Lord Kelvin</PhysicistLink>, was twenty and working in Victor Regnault's laboratory at the Collège de France in Paris, where his chief duty was to pump the air out of glass globes on command. In spare moments he read <PhysicistLink slug="simeon-denis-poisson">Poisson</PhysicistLink>'s memoirs on electricity, which he found on Regnault's shelves. On 15 March he wrote in his diary that he had a very simple solution of a problem Poisson had solved with heavy analysis, the charge on two metal spheres near each other. The key was one remark: a conducting sphere has an *image* of any point outside it, and the image is a point inside, with the opposite electricity.
 
-The trouble is that the metal is a conductor, and a conductor cannot tolerate an <Term slug="electric-field">electric field</Term> along its surface. Free electrons inside it would slide until that field vanished. They do exactly that — billions of them rearrange themselves on the upper surface, leaving an <Term slug="induced-charge">induced charge</Term> distribution that, together with the original point charge, holds the surface at a single potential — makes it an <Term slug="equipotential">equipotential</Term>. Because the sheet is grounded, that potential is zero. The boundary condition is `V = 0` on the entire plane.
+He told <PhysicistLink slug="joseph-liouville">Joseph Liouville</PhysicistLink> about it in Paris, and on 8 October 1845 set it out in a letter from Cambridge, which Liouville printed in his *Journal de Mathématiques* the same year. Longer papers followed from 1848.
 
-Solving the field above the plane therefore means solving Laplace's equation — the statement that, in vacuum, the potential averages out: at every empty point, V equals the mean of V on any small sphere around it — subject to that boundary condition plus the singular point charge. In symbols Laplace's equation is `∇²V = 0`, and it belongs to the tradition begun by <PhysicistLink slug="simeon-denis-poisson">Poisson</PhysicistLink> and <PhysicistLink slug="pierre-simon-laplace">Laplace</PhysicistLink> at the start of the nineteenth century. There is no Gauss's law trick available — the geometry has no useful symmetry. Solving such a problem from scratch, with the induced charge as an unknown, is genuinely hard.
+The simplest problem of this kind has a point charge $q$ at a height $d$ above a large flat sheet of metal, joined by a wire to the ground. What is the <Term slug="electric-field">field</Term> above the sheet? Coulomb's law seems to be all we need, but it asks for the position of every charge, and we do not know them. The charge $q$ draws opposite charge towards itself through the metal, that <Term slug="induced-charge">induced charge</Term> adds to the field, and the field decides where the induced charge sits. Each depends on the other.
 
 </Section>
 
-<Section index={2} title="The trick">
+<Section index={2} title="Why a guess can be a proof">
 
-In 1848 William Thomson — later <PhysicistLink slug="lord-kelvin">Lord Kelvin</PhysicistLink>, then twenty-four — noticed something extraordinary. *Throw the conductor away.* In its place, drop a phantom charge of opposite sign at the mirror-reflected position behind where the plane used to be. A real `+q` at height `d` above the plane, a phantom `-q` at depth `d` below it.
+Two things are known without any calculation. The metal is a [conductor in equilibrium](/electromagnetism/conductors-and-shielding), so its surface is an <Term slug="equipotential">equipotential</Term>; and because it is grounded, that potential is the ground's, which we call $V = 0$. Far away in every direction above the sheet, $V$ also goes to zero.
 
-The two together produce a potential that is exactly zero on the entire plane `z = 0`. (At every point on the plane, you are equidistant from `+q` and `-q`. The contributions cancel.) That is the same boundary condition the grounded conductor was enforcing. By the *uniqueness theorem* — Laplace's equation has a single solution for given boundary data — the field of the real charge plus its <Term slug="image-charge">image charge</Term>, in the region above the plane, IS the field of the real charge plus the conductor.
+These facts are enough to fix the field completely. Suppose two different potentials, $V_1$ and $V_2$, both fit: the same charge $q$ above the sheet, zero on the metal, zero far away. Take the difference $V_1 - V_2$. The charge $q$ cancels out of it, so the difference is the potential of a space with no charge in it at all, and it is zero on the whole boundary. In empty space a potential obeys <Term slug="laplace-equation">Laplace's equation</Term>, which means that its value at any point is the average of its values on a small sphere around that point. An average cannot be larger than everything it is made from, so the difference can have no highest and no lowest point inside the region. If it is zero all round the edge, it is zero everywhere. So $V_1 = V_2$.
 
-<SceneCard caption="FIG.07a — real-world view vs image-world view" className="w-full">
+This is the *uniqueness theorem*, and it changes how one may work. There is only one potential that puts the right charges in the space above the sheet and the right value on its surface. If you find one, by any means at all, a lucky guess included, you have found the true one.
+
+</Section>
+
+<Section index={3} title="A mirror for charge">
+
+Now guess. Take the metal away and put a charge $-q$ at the mirror point, a depth $d$ below where the surface was. Every point of the old surface is equally far from $q$ and from $-q$, so their potentials cancel there, and $V = 0$ on the whole plane. Above the plane the only charge is still $q$. Both conditions are met, so above the plane the field of this pair *is* the field of the charge and the metal.
+
+<SceneCard caption="FIG.07a — a charge above grounded metal, and its image. With the metal, the field lines end on the induced charge. With the image in its place the lines above the plane are the same curves. The drawing is a flat slice; the arrow on the charge gives direction only." className="w-full">
   <ImageChargePlaneScene />
 </SceneCard>
 
-Switch between the two views. In the real-world view, <Term slug="field-line">field lines</Term> from the `+` charge curve down and slam into the conductor at right angles, terminating on the induced surface charge — the blue dots, crowded right under the charge. In the image-world view, the lines pass straight through the (now-absent) plane to a phantom `-` charge below — and above the plane, they trace exactly the same curves. The induced surface charge has been replaced, conceptually, by a single point charge living in a region we never look at. A messy boundary-value problem has become a two-charge problem.
+Switch between the two views and watch the <Term slug="field-line">field lines</Term> above the plane: nothing moves. Below it the two views have nothing in common. Inside the real metal the field is zero, and the <Term slug="image-charge">image charge</Term> describes nothing there. It is a stand-in, valid only on the side where it is not.
 
-The image charge is not real. It does not exist. There is no physical charge below the plane. The trick works because the mathematics of Laplace's equation cannot tell the difference between two different sources that produce the same boundary data — and we are free to choose whichever source makes the calculation easy.
-
-</Section>
-
-<Section index={3} title="The force on the real charge">
-
-The real charge is attracted to the conductor — the induced negative charge below it pulls it down. How hard? With the image-charge picture, the answer falls out in one line. The real `+q` feels the Coulomb force of its phantom `-q` partner at a distance of `2d` (the real charge sits at `+d`, the image at `-d`, so they are `2d` apart).
+The force follows at once. The charge $q$ is pulled by the induced charge, whose field above the plane is the field of $-q$ at the mirror point, a distance $2d$ away:
 
 <EquationBlock id="EQ.01">
-  <span className="font-mono text-lg">F = -k · q² / (2d)²</span>
+$$F = \frac{1}{4\pi\varepsilon_0}\,\frac{q^2}{(2d)^2} = \frac{q^2}{16\pi\varepsilon_0\,d^2}$$
 </EquationBlock>
 
-The minus sign means the force pulls the real charge toward the plane. The factor of `(2d)²` — not `d²` — is the subtle bit, and the one students get wrong. The relevant separation in Coulomb's law is between the real charge and its image, not between the real charge and the surface, so the pull is a quarter of what `kq²/d²` would suggest. The inverse square survives: halve the height in the figure and the force readout quadruples, because halving `d` halves `2d` too.
+The pull is towards the metal whatever the sign of $q$. For 15 nC held 2.0 cm above a plate it is 1.26 mN. The distance in the formula is the one to the image, not the one to the surface; using $d$ in place of $2d$ gives four times too much.
 
 </Section>
 
-<Section index={4} title="The induced surface charge">
+<Section index={4} title="The charge that is really there">
 
-The image trick gives the field above the plane for free, but it also tells us what the conductor is actually doing. Just outside any conductor, the electric field is perpendicular to the surface, with magnitude `σ/ε₀` where `σ` is the local surface charge density. Compute the field at the plane using the two-charge picture, divide by `ε₀`, and you have `σ(x)`.
+The image does not exist, but the induced charge does, and the image tells us where it sits. Just outside a conductor [Gauss's law](/electromagnetism/gauss-law) gives a field $E = \sigma/\varepsilon_0$ along the outward normal, where $\sigma$ is the charge per square metre. Turned round, that is $\sigma = \varepsilon_0 E$: find the field at the surface, then *multiply* by $\varepsilon_0$.
 
-For a real charge `+q` at height `d`, the answer is
+At a distance $x$ along the plane from the point under the charge, both $q$ and $-q$ are $r = \sqrt{x^2 + d^2}$ away. Their fields have equal size. The parts along the plane cancel; the parts into the plane add, each a share $d/r$ of the whole. So $E = -2 \cdot \dfrac{q}{4\pi\varepsilon_0 r^2} \cdot \dfrac{d}{r}$, with the minus sign because the field points into the metal, and
 
 <EquationBlock id="EQ.02">
-  <span className="font-mono text-lg">σ(x) = -q · d / [2π · (x² + d²)^(3/2)]</span>
+$$\sigma(x) = -\frac{q\,d}{2\pi\,(x^2 + d^2)^{3/2}}$$
 </EquationBlock>
 
-a smooth negative bump centred directly under the real charge, falling off with distance. The dip directly below the charge is where the conductor's electrons piled up most densely.
+The charge is densest right under $q$ and thins out quickly to the sides. To count it, add up rings of radius $x$ and area $2\pi x\,dx$ out to a radius $w$:
 
-<SceneCard caption="FIG.07b — induced σ(x) and its integral" className="w-full">
+<EquationBlock id="EQ.03">
+$$Q(w) = \int_0^w \sigma(x)\,2\pi x\,dx = -q\left(1 - \frac{d}{\sqrt{w^2 + d^2}}\right)$$
+</EquationBlock>
+
+<SceneCard caption="FIG.07b — the induced charge, and how much a disc holds. Above: the charge and the plane, to one scale. Below: the charge density along the plane. The disc of radius w gathers more and more of −q as it grows." className="w-full">
   <InducedChargeScene />
 </SceneCard>
 
-Now integrate `σ` over the entire plane — sum the surface charge in every infinitesimal patch and add them all up. The total comes out to *exactly* `-q`. Widen the disc in the figure: the induced charge inside it creeps toward `-q` as you take in more of the plane — but slowly, because the far tail of `σ` is thin and very wide. A disc as wide as the charge is high holds only 29% of it, whatever the height. Every electron has to be accounted for: the conductor is electrically neutral overall, but it has shunted exactly enough negative charge to the upper surface to terminate every field line that the real `+q` casts on it.
+As the disc grows, $Q(w)$ tends to $-q$, the size of the image. It gets there slowly: a disc whose radius equals the height of the charge, $w = d$, holds 29% of it, and one with ten times that radius holds 90%. That is also a guide to how large a real plate must be before it counts as infinite.
+
+Where did this charge come from? The sheet was neutral before $q$ arrived, and it is not neutral now. It carries a total of $-q$, which came up the wire from the ground: electrons if $q$ is positive, or electrons leaving if $q$ is negative. Cut the wire first and the sheet has to stay neutral; then the $+q$ left behind spreads away over the far parts of the metal. On a very large sheet it is spread so thinly that the field near the charge hardly notices.
 
 </Section>
 
-<Section index={5} title="The sphere case">
+<Section index={5} title="Half the energy">
 
-Kelvin's bigger gift was the same trick for a *sphere*. Take a grounded conducting sphere of radius `R`, drop a real `+q` outside it at distance `a` from the centre. Where, and how big, is the image charge?
+How much <Term slug="work">work</Term> does it take to pull the charge free? A tempting answer is the energy needed to separate two charges $q$ and $-q$ that start $2d$ apart, which is $\dfrac{q^2}{4\pi\varepsilon_0\,(2d)}$. It is wrong by a factor of two. The image is not a charge that stays behind. When $q$ is at height $z$ its image is at depth $z$, so the force is always that of a distance $2z$, and the work is
 
-The plane was a special case where the answer was a perfect mirror — same magnitude, mirror position. The sphere does not preserve magnitudes. Kelvin's result is
-
-<EquationBlock id="EQ.03">
-  <span className="font-mono text-lg">q′ = -q · R/a    at    d′ = R²/a</span>
+<EquationBlock id="EQ.04">
+$$W = \int_d^{\infty} \frac{q^2}{16\pi\varepsilon_0\,z^2}\,dz = \frac{q^2}{16\pi\varepsilon_0\,d}$$
 </EquationBlock>
 
-The image sits inside the sphere at distance `R²/a` from the centre — the *inverse point* of the real charge with respect to the sphere — with magnitude reduced by the factor `R/a`. As `a → R⁺`, the image approaches `-q` sitting just inside the surface, and the force on the real charge diverges. As `a → ∞`, the image shrinks to nothing and slides toward the centre.
+The figure sets the two cases side by side. Both start with the same force. After that the image backs away while a real $-q$ would stand still, so the pull of the metal fades faster and the area under it is smaller.
 
-<SceneCard caption="FIG.07c — Kelvin's image charge for the sphere" className="w-full">
+<SceneCard caption="FIG.07c — pulling a charge off metal takes half the work. The area under each force curve is the work done. Solid: a charge above a grounded plane, whose image moves too. Dashed: the same charge pulled from a real opposite charge that stays put." className="w-full">
+  <ImageEnergyScene />
+</SceneCard>
+
+For 15 nC at 2.0 cm the work is 25.3 µJ; for the real pair it would be 50.6 µJ. There is a second way to see the half. The <Term slug="potential-energy">energy</Term> of a pair is stored in [the field filling all space](/electromagnetism/capacitance-and-field-energy), equally on both sides of the middle plane. With the metal in place, only the upper half of that field exists.
+
+An electron just outside a metal is held the same way. For $q = e$ the energy is $-0.36$ eV at a distance of 1 nm and $-0.72$ eV at 0.5 nm. It cannot be followed all the way in: within a few tenths of a nanometre there is no flat surface, only atoms and a blurred edge of electrons, and the formula, which would run to infinity, stops being true. It gives the outer part of the barrier that makes up a metal's <Term slug="work-function">work function</Term>, which for copper is 4.65 eV in all.
+
+That missing half has been measured. The pull can hold an electron in front of a metal, in a ladder of levels like those of [hydrogen](/quantum/the-bohr-atom). Because the energy is a quarter of what a proton at the same distance would give, the lowest level should be bound by $13.6/4^2 = 0.85$ eV; with the energy of a real pair it would be 3.4 eV. In 1986 D. Straub and F. J. Himpsel reported levels on copper, silver, gold and other surfaces that cluster around 0.7 eV.
+
+</Section>
+
+<Section index={6} title="The image in a sphere">
+
+Next, a grounded metal sphere of radius $R$, with $q$ at a distance $a$ from its centre. By symmetry an image must lie on the line from the centre to $q$. Let it be $q'$ at a distance $b$ from the centre. We have two unknowns, so ask for $V = 0$ at two points: the ends of the diameter that points at $q$.
+
+<EquationBlock id="EQ.05">
+$$\frac{q}{a - R} + \frac{q'}{R - b} = 0, \qquad \frac{q}{a + R} + \frac{q'}{R + b} = 0$$
+</EquationBlock>
+
+Eliminating $q'$ gives $(R - b)(a + R) = (R + b)(a - R)$, which simplifies to $ab = R^2$. Put $b$ back into the first equation, and
+
+<EquationBlock id="EQ.06">
+$$q' = -q\,\frac{R}{a}, \qquad b = \frac{R^2}{a}$$
+</EquationBlock>
+
+Two points are not a sphere, so this must be checked. For a point of the surface at an angle $\theta$ from the line, the squared distance to $q$ is $a^2 + R^2 - 2aR\cos\theta$, and the squared distance to the image is $b^2 + R^2 - 2bR\cos\theta$. With $b = R^2/a$ the second is exactly $R^2/a^2$ times the first, at every angle. The image is always nearer in the ratio $R/a$, and smaller in the same ratio, so the potentials cancel over the whole sphere. Uniqueness does the rest.
+
+<SceneCard caption="FIG.07d — a charge outside a metal sphere, and its image. The image is smaller than the charge and lies nearer the centre than the surface. Insulate the sphere and a second image appears at the centre, while lines leave the far side." className="w-full">
   <ImageChargeSphereScene />
 </SceneCard>
 
-Slide `a` and watch the image track the formula: the readouts give `q′` and its distance `R²/a` from the centre, and the pull on the real charge. Notice that some field lines now miss the sphere altogether — it catches only a share `R/a` of them, the same share as the image's size. The same uniqueness argument as before guarantees that the field outside the sphere — where the real charge actually lives — is exactly that of the real charge plus this phantom partner. Inside the sphere, where the real conductor sits, the picture is a fiction; we never go there.
+The sphere collects only $-qR/a$ from the ground, because only that share of the charge's lines lands on it. Its pull is Coulomb's law at the distance $a - b$:
+
+<EquationBlock id="EQ.07">
+$$F = \frac{1}{4\pi\varepsilon_0}\,\frac{q\,\lvert q'\rvert}{(a - b)^2} = \frac{1}{4\pi\varepsilon_0}\,\frac{q^2 R\,a}{(a^2 - R^2)^2}$$
+</EquationBlock>
+
+Close to the surface this becomes the force of the plane; far away it falls as $1/a^3$.
+
+If the sphere is insulated and carries a net charge $Q$, the total has to be $Q$ and the potential is no longer zero. Both are put right by a second image at the centre, the one place where a charge raises the whole surface equally:
+
+<EquationBlock id="EQ.08">
+$$q'' = Q + q\,\frac{R}{a}$$
+</EquationBlock>
+
+For a neutral sphere $Q = 0$, and the two images are equal and opposite. The nearer one wins, so a neutral ball still attracts the charge, though weakly. Give the ball a charge of the same sign as $q$, and the two repel at a distance but attract close up. When $Q = q$ the change comes at $a = 1.62\,R$, the golden ratio times the radius.
 
 </Section>
 
-<Section index={6} title="Where the trick breaks">
+<Section index={7} title="Corners, uses and limits">
 
-The method of images is wonderful when it works and silent when it doesn't. The plane and the sphere are essentially the only conductor geometries for which a single image charge does the job, along with a few relatives such as a line charge beside a grounded cylinder. Two parallel planes need an infinite series of mirror images, bouncing back and forth (the same geometry as a hall of mirrors). A right-angled corner between two grounded planes needs three. Most other shapes — a cube, an ellipsoid, a real laboratory electrode — admit no closed-form image at all.
+Put the charge between two grounded planes that meet at a right angle. An image $-q$ behind each plane is not enough, since each spoils the zero on the other plane. A third image, $+q$ behind the corner, repairs both: now each plane is a mirror for all four charges. Thomson had this in the letter of October 1845, where he compared it with <PhysicistLink slug="david-brewster">Brewster</PhysicistLink>'s kaleidoscope. The scheme closes when the angle divides $180^\circ$ into a whole number $n$ of parts, and then takes $2n - 1$ images. Two parallel planes need an endless row of them, like a hall of mirrors.
 
-For those, you have to solve Laplace's equation directly: numerically, by relaxation or finite-element methods, or by expansion in the geometry's natural basis (spherical harmonics for a sphere, Bessel functions for a cylinder, and so on). The image trick is a special gift of simple geometry — a reminder that physics rewards symmetry beyond all reason. When the symmetry is there, the answer falls out in a line. When it isn't, you reach for a computer.
+Images are in daily use. The capacitance of an overhead power line is worked out by replacing the earth with a set of image wires, as far below the ground as the real ones are above. The force between the tip of a scanning tunnelling microscope and its sample has been estimated by treating the tip as a sphere over a plane: each image in the one calls for a smaller one in the other, and some forty pairs are enough.
+
+<Callout variant="note">
+An insulator makes an image too, but a weaker one. In front of a flat surface with dielectric constant $\kappa$ the image is smaller than the real charge by the factor $(\kappa - 1)/(\kappa + 1)$. Metal is the limit in which that factor is 1.
+</Callout>
+
+What the method cannot do is treat a shape at will. A cube or a real electrode has no small set of images, and then the equation has to be solved by series or by computer. The uniqueness theorem still helps, because it guarantees that a numerical answer that fits the boundary is the only one.
 
 </Section>
 
-<Section index={7} title="Why it matters">
+<Section index={8} title="What's next — charges that cannot leave">
 
-The method of images is not just a pedagogical trick. It is the working tool of a real subfield. Scanning probe microscopes — atomic force, scanning tunnelling — need the field between a sharp metal tip and a flat conducting sample, and a standard first estimate treats the tip as a sphere and fills the sample with images. Ions and polar molecules near a metal surface feel the image-charge attraction; it is part of how they bind to electrodes and catalysts. An electron leaving a metal feels it too: the image pull is part of the work function, the energy needed to drag an electron out of the surface.
-
-A trick that started as a young Kelvin showing off in 1848 turned into a calculation tool that nobody serious does without. That is what beautiful physics looks like.
+In every problem here the charge in the metal was free to go wherever the field sent it, and it went on until the field inside was gone. In glass, water or plastic the electrons are tied to their molecules. They can lean towards an outside charge, but not leave. That is enough to put charge on the surface and weaken the field inside, though not to remove it. Next: [polarization and bound charges](/electromagnetism/polarization-and-bound-charges).
 
 </Section>
 

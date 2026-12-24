@@ -6,7 +6,7 @@
       "choices": [
         {
           "id": "a",
-          "text": "Both toward +x: the +3.0 µC charge pushes it away (to the right), and the −2.0 µC charge pulls it toward itself (also to the right). The forces add."
+          "text": "Both toward +x: the +3.0 µC charge pushes it away, toward +x, and the −2.0 µC charge pulls it toward itself, also toward +x. The forces add."
         },
         {
           "id": "b",
@@ -15,8 +15,8 @@
         },
         {
           "id": "c",
-          "text": "Both toward −x, because the larger charge is on the left.",
-          "why": "A positive charge pushes a positive charge away from itself, so the +3.0 µC charge on the left pushes it to the right, not toward itself."
+          "text": "Both toward −x, because the larger charge is at x = 0.",
+          "why": "A positive charge pushes a positive charge away from itself, so the +3.0 µC charge at x = 0 pushes it toward +x, not toward itself."
         },
         {
           "id": "d",
@@ -52,5 +52,5 @@
     }
   },
   "finalAnswerProse": "The net force is about 1.12 N, pointing toward +x (toward the −2.0 µC charge).",
-  "walkthrough": "Superposition says the force from each fixed charge can be worked out as if the other were not there, and the results add as vectors.\n\nDirections first. The middle charge is positive. The +3.0 µC charge on the left repels it, pushing it to the right. The −2.0 µC charge on the right attracts it, pulling it to the right as well. Both forces point toward +x, so their sizes add.\n\nEach fixed charge is 0.20 m from the middle, so r² = 0.040 m². From the +3.0 µC charge: F₁ = 8.99 × 10⁹ × 3.0 × 10⁻⁶ × 1.0 × 10⁻⁶ / 0.040 ≈ 0.674 N. From the −2.0 µC charge: F₂ = 8.99 × 10⁹ × 2.0 × 10⁻⁶ × 1.0 × 10⁻⁶ / 0.040 ≈ 0.450 N.\n\nThe net force is F₁ + F₂ ≈ 1.12 N toward +x. The tempting mistake is to see a negative charge and subtract; the sign of a charge tells you the direction of its force, and here both directions agree."
+  "walkthrough": "Superposition says the force from each fixed charge can be worked out as if the other were not there, and the results add as vectors.\n\nDirections first. The middle charge is positive. The +3.0 µC charge at x = 0 repels it, pushing it toward +x. The −2.0 µC charge at x = 0.40 m attracts it, pulling it toward +x as well. The two forces point the same way, so their sizes add.\n\nEach fixed charge is 0.20 m from the middle, so r² = 0.040 m². From the +3.0 µC charge: F₁ = 8.99 × 10⁹ × 3.0 × 10⁻⁶ × 1.0 × 10⁻⁶ / 0.040 ≈ 0.674 N. From the −2.0 µC charge: F₂ = 8.99 × 10⁹ × 2.0 × 10⁻⁶ × 1.0 × 10⁻⁶ / 0.040 ≈ 0.450 N.\n\nThe net force is F₁ + F₂ ≈ 1.12 N toward +x. The tempting mistake is to see a negative charge and subtract; the sign of a charge tells you the direction of its force, and here both directions agree."
 }

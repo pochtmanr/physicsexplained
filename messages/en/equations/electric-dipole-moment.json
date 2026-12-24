@@ -1,0 +1,13 @@
+{
+  "name": "Electric Dipole Moment",
+  "whatItSolves": "Gives the strength and direction of a pair of equal and opposite charges as one vector: the charge times the separation, pointing from the negative charge to the positive one.",
+  "whenToUse": "For two opposite charges, for a molecule whose centres of positive and negative charge do not coincide, or for any neutral body seen from far away. The moment sets its far field and the torque on it.",
+  "whenNotTo": "When the total charge is not zero: the moment then depends on the point you measure from. Close to the pair, where the two charges must be treated one by one.",
+  "commonMistakes": "Drawing the vector from plus to minus; chemists often do, physicists do not. Using twice the charge because there are two of them. Using half the separation.",
+  "validity": "Exact as a definition for two charges +q and −q. For several charges with zero total, add each charge times its position vector.",
+  "symbols": {
+    "p": "Dipole moment, a vector from the negative to the positive charge.",
+    "q": "Size of either charge.",
+    "d": "Vector from the negative charge to the positive one."
+  }
+}

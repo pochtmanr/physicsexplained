@@ -1,0 +1,14 @@
+{
+  "name": "Wave Speed in a Moving Frame, by the Galilean Rule",
+  "whatItSolves": "Gives the speeds that an observer moving at v finds for waves sent along the motion and against it, if the waves travel at c in the frame of their medium.",
+  "whenToUse": "Sound for a listener moving through still air, or ripples seen from a boat, at speeds below that of the wave.",
+  "whenNotTo": "For light in empty space. Experiment gives the same speed c in both directions in every inertial frame.",
+  "commonMistakes": "Swapping the two cases: a wave you run after gains on you slowly, a wave that comes from ahead passes quickly. Adding the speed of the source: for sound only the air and the observer count.",
+  "validity": "A wave in a medium that is at rest in the first frame, with all speeds far below that of light.",
+  "symbols": {
+    "c_along": "Speed, in the moving frame, of a wave that travels in the direction of its motion.",
+    "c_against": "Speed, in the moving frame, of a wave that travels in the opposite direction.",
+    "c": "Speed of the wave in the first frame, where its medium is at rest.",
+    "v": "Speed of the moving frame in the first."
+  }
+}

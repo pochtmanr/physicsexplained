@@ -1,0 +1,31 @@
+{
+  "statement": "A plane radio wave with a frequency of 100 MHz travels through polyethylene, which has a relative permittivity of 2.25 and is not magnetic. The amplitude of its electric field is 3.00 V/m. Find the speed of the wave, its wavelength and the amplitude of its magnetic field. Use c = 299 792 458 m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "What does the material change?",
+      "choices": [
+        { "id": "a", "text": "The speed becomes c/2.25, and the frequency stays the same.", "why": "The speed is one over the square root of με, so it falls by √2.25 = 1.5." },
+        { "id": "b", "text": "The speed and the frequency both fall by a factor 1.5.", "why": "The source sets the frequency. As many waves enter the material each second as arrive at it." },
+        { "id": "c", "text": "The speed and the wavelength both fall by a factor 1.5, and the frequency stays the same." },
+        { "id": "d", "text": "Nothing: the speed of light is a universal constant.", "why": "The constant is the speed in empty space. In a material the wave drives the charges there, and it travels more slowly." }
+      ]
+    },
+    "v": {
+      "prompt": "Find the speed of the wave in polyethylene, in km/s.",
+      "hint": "v = 1/√(με) with μ = μ₀ and ε = 2.25 ε₀, so v = c/√2.25.",
+      "commonMistakes": ["divided by 2.25 instead of its square root"]
+    },
+    "lambda": {
+      "prompt": "Find the wavelength in polyethylene, in m.",
+      "hint": "λ = v/f, with the speed in the material.",
+      "commonMistakes": ["used c and got 3.00 m, the wavelength in empty space"]
+    },
+    "B": {
+      "prompt": "Find the amplitude of the magnetic field, in nT.",
+      "hint": "In a travelling plane wave E = vB, with the speed in the material.",
+      "commonMistakes": ["used E = cB, which gives 10.0 nT", "multiplied by the speed"]
+    }
+  },
+  "finalAnswerProse": "The wave travels at about 200 000 km/s, its wavelength is 2.00 m, and its magnetic field has an amplitude of 15.0 nT.",
+  "walkthrough": "The speed is v = 1/√(με) = c/√2.25 = c/1.5 = 1.999 × 10⁸ m/s, about 200 000 km/s. Signals in cables insulated with solid polyethylene travel at about this speed.\n\nThe frequency is that of the source, so λ = v/f = 1.999 × 10⁸ / 10⁸ m = 2.00 m, against 3.00 m in empty space.\n\nThe front of a wave can keep itself going only if E = vB. So B = 3.00 / (1.999 × 10⁸) T = 15.0 nT. In empty space the same electric field goes with 10.0 nT."
+}

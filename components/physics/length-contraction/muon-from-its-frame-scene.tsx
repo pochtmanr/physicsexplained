@@ -24,8 +24,8 @@ import {
  *    §02.1 explains the survival via time dilation.
  *  • In the muon's frame: the muon stands still. The atmosphere — and
  *    Earth — rush up at 0.995c, contracted to ~1 km. The traversal takes
- *    ~3.35 μs of the muon's proper time, which is ~1.5 half-lives.
- *    Survival ≈ 0.348. Same answer, different bookkeeping.
+ *    ~3.35 μs of the muon's proper time, which is ~1.5 mean lives.
+ *    Survival ≈ 0.218. Same answer, different bookkeeping.
  *
  * Visual: the muon (cyan dot, fixed at canvas centre) waits while a marked
  * "atmosphere bar" of contracted length L₀/γ slides DOWN past it at βc.
@@ -42,7 +42,7 @@ const RATIO = 0.6;
 const MAX_HEIGHT = 460;
 
 const ATMOSPHERE_HEIGHT_M = 10_000; // proper (Earth-frame) height
-const HALF_LIFE_S = 2.2e-6;
+const MEAN_LIFE_S = 2.2e-6;
 
 export function MuonFromItsFrameScene() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -85,7 +85,7 @@ export function MuonFromItsFrameScene() {
       const survival = muonSurvivalFromMuonFrame(
         ATMOSPHERE_HEIGHT_M,
         b,
-        HALF_LIFE_S,
+        MEAN_LIFE_S,
         SPEED_OF_LIGHT,
       );
 
@@ -201,7 +201,7 @@ export function MuonFromItsFrameScene() {
         `L₀ atmosphere = 10 000 m  (Earth frame)`,
         `L  contracted = ${Lcontracted.toFixed(0)} m  (= L₀/γ)`,
         `traversal     = ${(tProper * 1e6).toFixed(2)} μs  (= L/βc)`,
-        `half-lives    = ${(tProper / HALF_LIFE_S).toFixed(2)}`,
+        `mean lives    = ${(tProper / MEAN_LIFE_S).toFixed(2)}`,
         `survival      = ${(survival * 100).toFixed(1)} %`,
       ];
       ctx.fillStyle = colors.fg1;

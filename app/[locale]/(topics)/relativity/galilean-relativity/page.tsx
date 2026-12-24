@@ -8,6 +8,8 @@ import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import type { AsideLink } from "@/components/layout/aside-links";
 import { makeTopicMetadata } from "@/lib/seo/topic-metadata";
 import { TopicPageSeo } from "@/components/seo/topic-page-seo";
+import { ProblemsSection } from "@/components/problems/problems-section";
+import { PlaygroundLink } from "@/components/content/playground-link";
 
 const SLUG = "relativity/galilean-relativity";
 
@@ -47,7 +49,9 @@ export default async function Page({
           Translation pending. Showing English.
         </p>
       ) : null}
+      <ProblemsSection topicSlug="galilean-relativity" branchSlug="relativity" locale={locale} />
       <ContentBlocks blocks={entry.blocks} />
+      <PlaygroundLink slug="relativity-lab" locale={locale} />
     </TopicPageLayout>
   );
 }

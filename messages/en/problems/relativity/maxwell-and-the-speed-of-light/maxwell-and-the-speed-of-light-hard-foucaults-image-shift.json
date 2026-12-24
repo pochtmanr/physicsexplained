@@ -1,0 +1,31 @@
+{
+  "statement": "In Léon Foucault's experiment of 1862 a mirror turned 400 times a second. Light went from it along a folded path of 20.24 m to a fixed mirror and back. On the slit, 1.026 m from the turning mirror, the image was shifted by 0.70 mm. Through what angle did the mirror turn, what speed of light follows, and how far does the result move if the shift is misread by 0.01 mm?",
+  "steps": {
+    "approach": {
+      "prompt": "How is the shift of the image related to the angle Δθ that the mirror turns while the light is away?",
+      "choices": [
+        { "id": "a", "text": "d = Δθ · r, because the ray turns with the mirror.", "why": "When a mirror turns by an angle, the angles of incidence and of reflection both change by it. The reflected ray turns twice as far." },
+        { "id": "b", "text": "d = 2Δθ · L, because the light travels the long path.", "why": "The ray gets its new direction only when it meets the turning mirror again. After that it has the distance r to go, not L." },
+        { "id": "c", "text": "d = 2Δθ · (L + r), over the whole path.", "why": "On the long path the light still travels in its old direction. Only the last stretch r is covered at the new angle." },
+        { "id": "d", "text": "d = 2Δθ · r: the ray turns by twice the angle and then travels the distance r." }
+      ]
+    },
+    "dtheta": {
+      "prompt": "Find the angle Δθ from the shift, in mrad.",
+      "hint": "Millimetres divided by metres give thousandths of a radian.",
+      "commonMistakes": ["forgot the factor 2", "used L instead of r"]
+    },
+    "c": {
+      "prompt": "Find the speed of light, in km/s.",
+      "hint": "The mirror turns through 2πn radians a second, so the light is away for Δθ/(2πn). In that time it covers 2L.",
+      "commonMistakes": ["took 400 turns a second as 400 radians a second", "used L once instead of twice"]
+    },
+    "dc": {
+      "prompt": "By how much does the speed change if the shift is misread by 0.01 mm? Give the size, in km/s.",
+      "hint": "c is inversely proportional to d, so a small relative error of d gives the same relative error of c.",
+      "commonMistakes": ["took 0.01 mm as one percent of the shift"]
+    }
+  },
+  "finalAnswerProse": "The mirror turned by 0.341 mrad, the speed is about 298 000 km/s, and an error of 0.01 mm changes it by about 4300 km/s.",
+  "walkthrough": "The returning ray is turned by 2Δθ and shifted by d = 2Δθ · r. So Δθ = 0.70 mm / (2 × 1.026 m) = 0.341 mrad, about a fiftieth of a degree.\n\nThe mirror turns 2π × 400 = 2513 radians a second, so the light was away for 0.341 × 10⁻³ / 2513 s = 136 ns. It covered 2 × 20.24 m = 40.48 m, and c = 40.48 m / 136 ns ≈ 2.98 × 10⁸ m/s. In one formula, c = 8πnLr/d.\n\nSince c goes as 1/d, the relative errors are equal: 0.01/0.70 = 1.4 %, or 4300 km/s. The true value lies 1600 km/s above this result, so the shift was right to about 0.004 mm. Foucault did not read a varying shift: he fixed it at 0.7 mm and adjusted the distance until the image agreed."
+}

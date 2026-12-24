@@ -1,7 +1,13 @@
 {
   "name": "Force from an Electric Field",
   "whatItSolves": "Gives the force on a charge q placed where the electric field is E. A positive charge is pushed along the field, a negative one against it.",
-  "whenToUse": "Whenever the field at a point is known, from a calculation, a measurement or a pair of charged plates, and you want the force on a charge there. Read the other way, E = F/q measures a field with a test charge.",
-  "whenNotTo": "When the charge you place is large enough to move the charges that make the field: then the field you measured is no longer the field it feels. In a magnetic field a moving charge also feels q·v × B.",
-  "commonMistakes": "Forgetting that a negative charge feels a force opposite to the field. Using the charge that makes the field instead of the charge that feels it. Mixing up nC and C."
+  "whenToUse": "Whenever the field at a point is known, from a calculation, a measurement or a pair of charged plates, and you want the force on a charge there. Read the other way, E = F/q, it defines the field and measures it with a test charge.",
+  "whenNotTo": "When the charge you place is large enough to move the charges that make the field: then the field you measured is no longer the field it feels. In a magnetic field a moving charge feels a further force, q·v × B.",
+  "commonMistakes": "Forgetting that a negative charge feels a force opposite to the field. Using the charge that makes the field instead of the charge that feels it. Mixing up nC and C.",
+  "validity": "Exact, with E the field of all the other charges at the place and moment of the charge q. A charge does not push itself.",
+  "symbols": {
+    "F": "Force on the charge q, a vector.",
+    "q": "The charge that feels the force, with its sign: a negative charge is pushed against the field.",
+    "E": "Electric field at the place of the charge, made by all the other charges."
+  }
 }

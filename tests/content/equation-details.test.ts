@@ -2,11 +2,13 @@ import { existsSync, readFileSync } from "node:fs";
 import katex from "katex";
 import { describe, expect, it } from "vitest";
 import * as mechanics from "@/lib/content/classical-mechanics";
+import * as electromagnetism from "@/lib/content/electromagnetism";
+import * as relativity from "@/lib/content/relativity";
 import { EQUATIONS } from "@/lib/content/equations";
 import { GLOSSARY } from "@/lib/content/glossary";
 import type { Equation } from "@/lib/content/types";
 
-/** Topics whose formulas must stand on their own (docs/classical-mechanics/charter.md §6). */
+/** Topics whose formulas must stand on their own (charter.md §6 of docs/classical-mechanics, docs/electromagnetism and docs/relativity). */
 const COMPLETE: readonly Equation[] = [
   mechanics.straightLine,
   mechanics.projectiles,
@@ -14,6 +16,18 @@ const COMPLETE: readonly Equation[] = [
   mechanics.circularMotion,
   mechanics.frictionAndDrag,
   mechanics.rotatingFrames,
+  electromagnetism.coulombsLaw,
+  electromagnetism.electricField,
+  electromagnetism.gaussLaw,
+  electromagnetism.electricPotential,
+  electromagnetism.capacitance,
+  electromagnetism.conductors,
+  electromagnetism.methodOfImages,
+  relativity.galileanRelativity,
+  relativity.maxwellAndLight,
+  relativity.michelsonMorley,
+  relativity.twoPostulates,
+  relativity.relativeSimultaneity,
 ].flatMap((topic) => topic.equations);
 
 const LOCALES = ["en", "he"] as const;

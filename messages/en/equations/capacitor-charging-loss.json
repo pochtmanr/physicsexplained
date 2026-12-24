@@ -1,0 +1,14 @@
+{
+  "name": "Energy Lost in Charging a Capacitor",
+  "whatItSolves": "Gives the energy lost, mostly as heat in the wires, when an empty capacitor is charged to a voltage V in N equal voltage steps. In one step it is ½·C·V², as much as is stored.",
+  "whenToUse": "Judging how wasteful a way of charging is, and why slow or stepped charging saves energy.",
+  "whenNotTo": "Charging through a coil, which passes the surplus on instead of losing it. Steps that follow each other before the current has died away.",
+  "commonMistakes": "Thinking that a smaller resistance cuts the loss: it only makes the charging faster. Taking the lost half for a law that holds for every way of charging. Adding N losses of ½·C·V²: each step loses only ½·C·(V/N)².",
+  "validity": "The capacitor starts empty, every step is V/N high, and each is left to settle, for five time constants or more. The value of the resistance does not matter.",
+  "symbols": {
+    "W_heat": "Energy that leaves the circuit during the charging.",
+    "C": "Capacitance.",
+    "V": "Final voltage.",
+    "N": "Number of equal voltage steps. N = 1 is a direct connection to a battery."
+  }
+}

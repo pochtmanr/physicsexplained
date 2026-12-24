@@ -11,6 +11,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albert_Abraham_Michelson2.jpg",
     "modified": null
   },
+  "alessandro-volta": {
+    "width": 980,
+    "height": 990,
+    "focusX": 54,
+    "focusY": 28,
+    "note": null,
+    "credit": "Gaetano Bonatti after Giovita Garavaglia, line engraving from a drawing made from life; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Count_Alessandro_Giuseppe_Antonio_Anastasio_Volta._Line_engr_Wellcome_V0006099.jpg",
+    "modified": "Cropped"
+  },
   "alexander-friedmann": {
     "width": 1240,
     "height": 1600,
@@ -107,6 +119,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fresnel_-_%C5%92uvres_compl%C3%A8tes_d%27Augustin_Fresnel_tome_1_(page_6_crop).jpg",
     "modified": null
   },
+  "benjamin-franklin": {
+    "width": 975,
+    "height": 1200,
+    "focusX": 52,
+    "focusY": 32,
+    "note": null,
+    "credit": "Joseph-Siffred Duplessis, oil on canvas, about 1785; Google Art Project",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg",
+    "modified": null
+  },
   "benoit-clapeyron": {
     "width": 176,
     "height": 246,
@@ -153,6 +177,18 @@
     "license": "Public domain",
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yang.jpg",
+    "modified": null
+  },
+  "carl-friedrich-gauss": {
+    "width": 1000,
+    "height": 1274,
+    "focusX": 51,
+    "focusY": 30,
+    "note": null,
+    "credit": "Christian Albrecht Jensen, 1840",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg",
     "modified": null
   },
   "christophe-buys-ballot": {
@@ -226,6 +262,18 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edward_Mills_Purcell.jpg",
     "modified": null
+  },
+  "edward-morley": {
+    "width": 1206,
+    "height": 1600,
+    "focusX": 55,
+    "focusY": 30,
+    "note": null,
+    "credit": "Unknown photographer, about 1885",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morley,_Edward_1885_-_DPLA_-_14e3c8f7e1c1b3728376637d7c07405e.jpg",
+    "modified": "Resized"
   },
   "edwin-hubble": {
     "width": 846,
@@ -372,16 +420,16 @@
     "modified": null
   },
   "hippolyte-fizeau": {
-    "width": 400,
-    "height": 470,
-    "focusX": 47,
-    "focusY": 32,
+    "width": 1012,
+    "height": 1600,
+    "focusX": 33,
+    "focusY": 33,
     "note": null,
-    "credit": "Charles Reutlinger, before 1896",
+    "credit": "Eugène Pirou, 1883",
     "license": "Public domain",
     "licenseUrl": null,
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hippolyte_Fizeau.jpg",
-    "modified": null
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Armand_Hippolyte_Louis_Fizeau_by_Eugène_Pirou_-_Original.jpg",
+    "modified": "Cropped"
   },
   "humphry-davy": {
     "width": 960,
@@ -646,6 +694,18 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Louis_Lagrange,_1736-1813,_head-and-shoulders_portrait_LCCN2005691518.jpg",
     "modified": "Cropped"
+  },
+  "joseph-priestley": {
+    "width": 1101,
+    "height": 1500,
+    "focusX": 52,
+    "focusY": 31,
+    "note": null,
+    "credit": "James Sharples, 1797; National Portrait Gallery, Smithsonian Institution",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Priestley_(NPG).jpg",
+    "modified": null
   },
   "joseph-taylor": {
     "width": 777,
@@ -1007,6 +1067,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Weiss,_Pierre_(1865-1940)-Portrait-Portr_01257.tif_(cropped).jpg",
     "modified": null
   },
+  "pieter-van-musschenbroek": {
+    "width": 908,
+    "height": 1176,
+    "focusX": 48,
+    "focusY": 27,
+    "note": null,
+    "credit": "Hieronymus van der Mij, 1741; Leiden University, Icones 147",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:P_v_Musschenbroek_t-E.jpg",
+    "modified": null
+  },
   "richard-feynman": {
     "width": 470,
     "height": 541,
@@ -1294,5 +1366,53 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prof._Dr._Claus_J%C3%B6nsson.jpg",
     "modified": null
+  },
+  "ernst-mach": {
+    "width": 1319,
+    "height": 1600,
+    "focusX": 45,
+    "focusY": 24,
+    "note": null,
+    "credit": "Charles Scolik, Vienna, 1905",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mach,_Ernst_(1905).jpg",
+    "modified": null
+  },
+  "george-francis-fitzgerald": {
+    "width": 1055,
+    "height": 1600,
+    "focusX": 55,
+    "focusY": 32,
+    "note": null,
+    "credit": "Unknown photographer; Popular Science Monthly 63 (1903)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PSM_V63_D476_George_Francis_FitzGerald.png",
+    "modified": null
+  },
+  "heinrich-hertz": {
+    "width": 1169,
+    "height": 1575,
+    "focusX": 56,
+    "focusY": 34,
+    "note": null,
+    "credit": "Unknown photographer, c. 1890; ETH-Bibliothek Zürich, Portr_08117",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Hertz,_Heinrich_(1857-1894)-Portrait-Portr_08117.tif",
+    "modified": null
+  },
+  "christian-doppler": {
+    "width": 830,
+    "height": 900,
+    "focusX": 48,
+    "focusY": 24,
+    "note": null,
+    "credit": "Unknown artist, reproduced in Abhandlungen von Christian Doppler, Leipzig, 1907; Niels Bohr Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doppler-1.png",
+    "modified": "Cropped"
   }
 }

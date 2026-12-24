@@ -1,0 +1,13 @@
+{
+  "name": "Electric and Magnetic Field of a Plane Wave",
+  "whatItSolves": "Gives one field of a plane electromagnetic wave in empty space from the other, at the same place and moment. The two rise and fall together.",
+  "whenToUse": "To find the magnetic field of a light or radio wave whose electric field is known, or the other way round. In a material use the speed of the wave there in place of c.",
+  "whenNotTo": "Close to an antenna or a charge, or in a standing wave, where the two fields are not in step. For fields that do not change in time the two have no fixed ratio.",
+  "commonMistakes": "Concluding that the magnetic field is unimportant because its number is small: tesla and volt per metre are different units, and both fields carry the same energy. Multiplying by c where one should divide.",
+  "validity": "Plane waves in empty space, or far from the source, where a wave is nearly plane. The two fields are at right angles to each other and to the direction of travel.",
+  "symbols": {
+    "E": "Size of the electric field at a point of the wave.",
+    "c": "Speed of light in vacuum.",
+    "B": "Size of the magnetic field at the same point and moment."
+  }
+}

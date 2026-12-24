@@ -58,3 +58,12 @@ export function alongPolyline(points: readonly Vec2[], f: number): { at: Vec2; d
   const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
   return { at: { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }, dir: { x: (b.x - a.x) / len, y: (b.y - a.y) / len } };
 }
+
+/**
+ * The part of a line, from its start, up to where it first leaves the box
+ * |x| ≤ halfW, |y| ≤ halfH. The whole line when it never does.
+ */
+export function visiblePrefix(points: readonly Vec2[], halfW: number, halfH: number): readonly Vec2[] {
+  const out = points.findIndex((p) => Math.abs(p.x) > halfW || Math.abs(p.y) > halfH);
+  return out < 0 ? points : points.slice(0, out);
+}

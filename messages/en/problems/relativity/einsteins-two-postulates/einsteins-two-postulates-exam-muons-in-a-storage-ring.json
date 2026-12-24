@@ -1,0 +1,61 @@
+{
+  "statement": "In the 1970s muons circled in a storage ring at CERN on a circle of radius 7.00 m with γ = 29.3. A muon at rest lives 2.197 µs on average. Find the speed of the muons, their mean life in the laboratory, the number of turns they make in that time, and the number they would make if moving clocks were not slow. Use c = 2.998 × 10⁸ m/s.",
+  "steps": {
+    "approach": {
+      "prompt": "Each muon carries a clock: its own decay. Which statement is right?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The muon feels itself living longer, because its processes are slowed.",
+          "why": "In its own frame the muon lives 2.197 µs as always. Nothing about it is slowed there."
+        },
+        {
+          "id": "b",
+          "text": "The mean life in the laboratory is 2.197 µs divided by γ.",
+          "why": "The proper time is the shortest. The laboratory time between the same two events is longer, not shorter."
+        },
+        {
+          "id": "c",
+          "text": "The mean life in the laboratory is γ times 2.197 µs."
+        },
+        {
+          "id": "d",
+          "text": "The formula cannot be used, because a circular path is not uniform motion.",
+          "why": "The laboratory is an inertial frame, and in it the rate of a moving clock depends on its speed at each moment. The speed is constant here. This ring confirmed it to about one part in a thousand."
+        }
+      ]
+    },
+    "beta": {
+      "prompt": "Find v/c, to four significant figures.",
+      "hint": "β = √(1 − 1/γ²).",
+      "commonMistakes": [
+        "rounded to 1, which hides the difference from c",
+        "left out the square root"
+      ]
+    },
+    "t_lab": {
+      "prompt": "Find the mean life in the laboratory, in µs.",
+      "hint": "Δt = γΔτ.",
+      "commonMistakes": [
+        "divided by γ"
+      ]
+    },
+    "turns": {
+      "prompt": "Find the mean number of turns.",
+      "hint": "Distance = v Δt; one turn is 2πR.",
+      "commonMistakes": [
+        "used the diameter or πR for one turn",
+        "used the life at rest with the laboratory speed"
+      ]
+    },
+    "turns_newton": {
+      "prompt": "Find the number of turns if the mean life were 2.197 µs in the laboratory too.",
+      "hint": "The same calculation without γ.",
+      "commonMistakes": [
+        "changed the speed as well"
+      ]
+    }
+  },
+  "finalAnswerProse": "The muons move at 0.9994 c, live 64.4 µs in the laboratory and make about 439 turns. Without time dilation it would be 15.",
+  "walkthrough": "β = √(1 − 1/29.3²) = 0.99942.\n\nThe mean life in the laboratory is Δt = 29.3 × 2.197 µs = 64.4 µs.\n\nIn that time a muon covers 0.99942 × 2.998 × 10⁸ × 64.4 × 10⁻⁶ m ≈ 19 300 m. One turn is 2π × 7.00 m = 43.98 m, which makes about 439 turns.\n\nWith 2.197 µs the path would be 658 m, or 15 turns. Bailey and his colleagues measured (64.42 ± 0.06) µs for positive and (64.37 ± 0.03) µs for negative muons in this ring."
+}

@@ -2,131 +2,177 @@ import { TopicHeader } from "@/components/layout/topic-header";
 import { Section } from "@/components/layout/section";
 import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { TorsionBalanceScene } from "@/components/physics/torsion-balance-scene";
 import { TwoChargeForceScene } from "@/components/physics/two-charge-force-scene";
-import { DipoleFieldScene } from "@/components/physics/dipole-field-scene";
 import { ChargeSuperpositionScene } from "@/components/physics/charge-superposition-scene";
+import { DipoleFieldScene } from "@/components/physics/dipole-field-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Charles Coulomb", href: "/physicists/charles-augustin-de-coulomb" },
   { type: "physicist", label: "Benjamin Franklin", href: "/physicists/benjamin-franklin" },
-  { type: "term", label: "Electric charge", href: "/dictionary/electric-charge" },
   { type: "physicist", label: "Henry Cavendish", href: "/physicists/henry-cavendish" },
+  { type: "term", label: "Electric charge", href: "/dictionary/electric-charge" },
+  { type: "term", label: "Elementary charge", href: "/dictionary/elementary-charge" },
   { type: "term", label: "Coulomb (unit)", href: "/dictionary/coulomb-unit" },
+  { type: "term", label: "Torsion balance", href: "/dictionary/torsion-balance" },
   { type: "term", label: "Inverse-square law", href: "/dictionary/inverse-square-law" },
   { type: "term", label: "Superposition principle", href: "/dictionary/superposition-principle" },
+  { type: "term", label: "Electric dipole", href: "/dictionary/electric-dipole" },
   { type: "term", label: "Permittivity", href: "/dictionary/permittivity" },
-  { type: "term", label: "Electric field", href: "/dictionary/electric-field" },
 ]}>
 
 
 <TopicHeader
   eyebrow="FIG.01 · ELECTROSTATICS"
-  title="COULOMB'S LAW"
-  subtitle="Two charges, one force, an inverse square — the equation that opens electromagnetism."
+  title="ELECTRIC CHARGE AND COULOMB'S LAW"
+  subtitle="The force between two charges — and why it looks so much like gravity."
 />
 
-<Section index={1} title="Two kinds of charge">
+<Section index={1} title="A quantity that is moved, not made">
 
-Rub a glass rod with silk and it picks up bits of paper. Rub two glass rods the same way and they push apart. Rub one with silk and one with fur, and they pull together. By the middle of the eighteenth century, the experiment was a parlour trick. Nobody knew what to make of it.
+On 25 May 1747 <PhysicistLink slug="benjamin-franklin">Benjamin Franklin</PhysicistLink> wrote from Philadelphia to Peter Collinson in London about an experiment for three people. One stands on wax, which insulates him, and rubs a glass tube. A second, also on wax, draws the electricity off the tube with his knuckle. A third stands on the floor. The third person gets a spark from either of the others. If those two touch each other instead, the spark is stronger, and after it neither shows any electricity at all.
 
-<PhysicistLink slug="benjamin-franklin">Benjamin Franklin</PhysicistLink> made the guess that stuck. Working in Philadelphia in the 1740s, he proposed a single fluid — *electric fire* — that flowed from one body to another when they were rubbed. The body that gained fluid was *positive*; the body that lost it was *negative*. Like accumulations repelled. Opposite ones attracted. Franklin guessed wrong about which way the fluid actually flows in a wire, a mistake we are still living with, but the bookkeeping was right.
+Franklin concluded that rubbing does not create electricity. It takes some from one body and gives it to another. The one who gained he called *plus*, the one who lost *minus*, and the two amounts are equal, which is why they cancel completely. What he was counting is now called <Term slug="electric-charge">electric charge</Term>. Bodies charged alike repel each other, and bodies charged oppositely attract.
 
-What Franklin called electric fire we now call <Term slug="electric-charge">electric charge</Term>. It is a property of matter, like mass, that comes in two signs. Protons carry one sign; electrons the other. A neutral object has equal numbers of each. Charge it by rubbing — by stripping electrons off one body and depositing them on another — and you tip the balance. The spark you feel across a doorknob in winter is hundreds of billions of electrons hopping back where they came from.
+He could not tell which way the electricity went, and his choice of sign was a guess. What crosses from one rubbed body to the other is electrons, and by his convention they are negative: a rod that becomes positive has lost electrons. No calculation suffers from this, because only the bookkeeping matters:
 
-The same Franklin who set the convention also reported, in 1752, flying a kite under a thunderstorm and drawing sparks from a key on its wet string: lightning is electrical. The kite was never struck, or he would not have survived. The next summer, in St Petersburg, Georg Wilhelm Richmann was measuring a storm with an insulated iron rod when lightning reached it. He was killed instantly, the first person known to die in an electrical experiment.
+<EquationBlock id="EQ.01">
+$$\Delta\Bigl(\sum_i q_i\Bigr) = 0$$
+</EquationBlock>
+
+The total charge of an isolated system does not change. It holds even where particles are created or destroyed, since they always appear and vanish with a total charge of zero. One sharp test looks for an electron that decays into lighter, neutral particles, taking its charge out of the world. The Borexino detector, deep under the Gran Sasso in Italy, saw none, and in 2015 put the electron's mean life against one such decay above 6.6 × 10²⁸ years.
 
 </Section>
 
-<Section index={2} title="The law itself">
+<Section index={2} title="Charge comes in grains">
 
-Charge has a sign. The next question is quantitative: how strong is the push or pull, and how does it depend on distance?
+Franklin's fluid could be divided without limit. Real charge cannot. Every free particle ever measured carries a whole number of <Term slug="elementary-charge">elementary charges</Term>, so the charge on any body is
 
-<PhysicistLink slug="charles-augustin-de-coulomb">Charles-Augustin de Coulomb</PhysicistLink>, a French military engineer, answered it in 1785. He built a *torsion balance* — a thin silver wire suspending a horizontal rod with a small charged ball at one end — and measured how much the wire twisted when a second charged ball was brought near. The twist gave him the force directly. Vary the charges, vary the distance, read off the law.
-
-He was not quite the first. <PhysicistLink slug="henry-cavendish">Henry Cavendish</PhysicistLink> had found the same law around 1773, with a cleverer experiment — two nested metal shells, and no charge at all on the inner one — and told nobody. His notes surfaced only in 1879, when <PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink> edited them. The law kept Coulomb's name.
-
-What Coulomb found looks exactly like <PhysicistLink slug="isaac-newton">Newton</PhysicistLink>'s gravity, with two changes.
-
-<EquationBlock id="EQ.01">
-  <span className="font-mono text-lg">F = k · q₁ · q₂ / r²</span>
+<EquationBlock id="EQ.02">
+$$Q = N e, \qquad e = 1.602\,176\,634\times 10^{-19}\ \mathrm{C}$$
 </EquationBlock>
 
-The force between two point charges is proportional to the product of the charges and <Term slug="inverse-square-law">inversely proportional to the square of the distance</Term> between them. Double the distance, quarter the force. Halve it, quadruple the force. The exponent is two — Coulomb pinned it to within a few percent, and modern experiments show it differs from two by less than a few parts in 10¹⁶.
+where $N$ is the number of protons minus the number of electrons. The <Term slug="coulomb-unit">coulomb</Term> has been defined by this value of $e$ since 2019, so the number is exact: one coulomb is 6.24 × 10¹⁸ elementary charges. <PhysicistLink slug="robert-millikan">Robert Millikan</PhysicistLink> saw the grains on single oil drops, a story told with [the electric potential](/electromagnetism/electric-potential). Quarks carry thirds of $e$, but they have been found only inside particles whose total is a whole number.
 
-Two changes from gravity. First, charges can be *negative*, so the force can flip sign — like charges repel, opposite charges attract. Second, the constant `k` is enormous. The electric pull between the proton and the electron in a hydrogen atom is about 10³⁹ times stronger than their gravitational attraction. Gravity is by far the weakest of the known forces; we notice it only because it never cancels, while charge cancels almost perfectly.
+The electron's charge and the proton's are equal in size as far as anyone can tell. A 2011 experiment with a gas shaken by an oscillating field found no difference down to about one part in 10²¹. This is why matter in bulk is so nearly neutral, and why nobody noticed for so long what it is made of. No accepted theory explains why the two sizes are the same.
 
-<SceneCard caption="FIG.01a — two point charges on an axis" className="w-full">
+</Section>
+
+<Section index={3} title="Paris, 1785: force read as an angle">
+
+In June 1785 <PhysicistLink slug="charles-augustin-de-coulomb">Charles-Augustin de Coulomb</PhysicistLink>, a military engineer, showed the Academy of Sciences in Paris an instrument for forces far too small for any ordinary scale. A year before, he had shown that a metal wire resists twisting in exact proportion to the angle. In his <Term slug="torsion-balance">torsion balance</Term> a silver wire 76 cm long hung inside a glass cylinder and held a light horizontal needle, a waxed silk thread or straw. The needle carried a ball of elder pith a few millimetres wide. A second pith ball, fixed, touched the first. When both were charged from the head of a pin, the needle swung away until the twisted wire balanced the push. A graduated knob at the top, the micrometer, could twist the wire further and force the balls together.
+
+If the total twist of the wire is $\alpha$, the balance of <Term slug="torque">torques</Term> gives the force:
+
+<EquationBlock id="EQ.03">
+$$F\,L\cos\frac{\theta}{2} = D\,\alpha, \qquad d = 2L\sin\frac{\theta}{2}$$
+</EquationBlock>
+
+Here $D$ is the stiffness of the wire, $L$ the distance from the wire to the moving ball, $\theta$ the angle between the balls and $d$ their distance. Coulomb published three readings. With the micrometer at 0° the balls stood 36° apart. At 126° they closed to 18°, so the wire was twisted by 144°, four times as much. At 567° they closed to 8.5°, a total of 575.5°, sixteen times the first. Half the distance, four times the force; about a quarter of the distance, sixteen times.
+
+<SceneCard caption="FIG.01a — Coulomb's torsion balance and his three readings. The balance is seen from above. Turning the micrometer pushes the balls together; the graph shows the total twist of the wire against the angle between the balls, with an inverse-square curve through the first reading and Coulomb's published readings as rings." className="w-full">
+  <TorsionBalanceScene />
+</SceneCard>
+
+That simple reading treats the angle as if it were the distance. Coulomb knew it was not. The distance is the chord, which is shorter than the arc, and the force pushes along the chord, so its lever arm is shorter than the needle too. The two errors nearly cancel, as he pointed out himself: below 36° they change the expected twist by less than 2 percent. Done properly, his first two readings give a force falling as $1/d^{1.98}$, and the first and third as $1/d^{1.91}$.
+
+The third reading is the weak one. An exact inverse square asks for 656° of twist at 8.5°, and he had 12 percent less. His own remarks explain most of that. The charge was leaking away, fast enough to cost about 6 percent of the force in the two minutes the trials took. The rest position of so fine a wire was uncertain by two or three degrees out of the first 36°. And balls that close disturb each other's charge, which a later section comes back to. This memoir measured repulsion only. For attraction, where the balls tend to snap together, Coulomb's second memoir let a small charged disc swing in front of a large charged globe and timed the oscillations, as one times a pendulum to find gravity. The inverse square came out again, to about a tenth.
+
+</Section>
+
+<Section index={4} title="The law">
+
+Distance is half of the law. For the other half Coulomb touched one charged ball with an identical uncharged one, which must take half the charge, and found that the twist needed at the same distance fell to half. The force is proportional to each charge. Together:
+
+<EquationBlock id="EQ.04">
+$$F = k\,\frac{\lvert q_1 q_2\rvert}{r^2}$$
+</EquationBlock>
+
+The force acts along the line joining the charges, outward for like signs and inward for opposite ones, and by <Term slug="newtons-laws-of-motion">Newton's third law</Term> each charge feels the same size. The constant can be written in two ways:
+
+<EquationBlock id="EQ.05">
+$$k = \frac{1}{4\pi\varepsilon_0} \approx 8.99\times 10^{9}\ \mathrm{N\,m^2/C^2}$$
+</EquationBlock>
+
+The <Term slug="permittivity">permittivity</Term> of the vacuum, $\varepsilon_0 \approx 8.854\times 10^{-12}\ \mathrm{F/m}$, looks like a complication here. The $4\pi$ is the area of a sphere of unit radius, and it is placed here so that it drops out of [Gauss's law](/electromagnetism/gauss-law).
+
+<SceneCard caption="FIG.01b — two point charges and the force on each. The arrows are equal and opposite for every setting, outward for like signs and inward for opposite ones. Their length follows the logarithm of the force." className="w-full">
   <TwoChargeForceScene />
 </SceneCard>
 
-Slide the charges through their signs and watch the arrows flip: outward for like signs, inward for unlike ones, always equal in size, as <Term slug="newtons-laws-of-motion">Newton's third law</Term> demands. Pull the charges apart and the force collapses; push them together and it grows fast. Change only `r` and watch the last readout, `|F|·r²`: it does not move. That is what inverse-square means. At the sliders' extreme, 3 µC each at 10 cm, the force is about 8 N, close to the weight of a litre of water, from a speck of charge you could not see.
+Change only $r$ and watch $F r^2$: it does not move. That is the <Term slug="inverse-square-law">inverse square</Term>, and it is the form of <PhysicistLink slug="isaac-newton">Newton</PhysicistLink>'s gravity, with charge in place of mass. Both spread evenly from a point over spheres whose area grows as $r^2$. Two things differ. Charge has two signs, so electric forces can cancel. And they are enormous: between the electron and the proton in a hydrogen atom the electric pull is 2.27 × 10³⁹ times the gravitational one. Gravity rules planets only because their charges cancel almost perfectly and their masses cannot.
 
 </Section>
 
-<Section index={3} title="Superposition">
+<Section index={5} title="Cavendish's empty globe">
 
-A single pair of charges is the easy case. The world is full of charges. What happens when a third one enters the picture?
+Coulomb was not the first to find the law, only the first to publish measurements that settled it. In 1767 Joseph Priestley had suggested an inverse square from the fact that there is no electricity to be found inside a charged metal cup. In December 1772 <PhysicistLink slug="henry-cavendish">Henry Cavendish</PhysicistLink> turned that hint into a measurement, and never published it. <PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink> edited the notes in 1879.
 
-The answer is the most useful single fact in electromagnetism: forces add. Each pair contributes its own Coulomb force, computed as if the others were not there, and you sum the <Term slug="vector">vectors</Term>. Nothing screens, nothing interferes. The force on a test charge from many sources is the sum of the forces it would feel from each source on its own.
+Cavendish hung a globe 12.1 inches across inside two pasteboard hemispheres 13.3 inches across, all covered with tinfoil. A wire joined the globe to the shell. He charged the shell, pulled the wire out with a silk string, opened the hemispheres, and tested the globe with a pair of pith balls. He found nothing.
 
-<EquationBlock id="EQ.02">
-  <span className="font-mono text-lg">F_total = F₁ + F₂ + F₃ + … = Σᵢ Fᵢ</span>
+The result needs an exact inverse square. Stand at any point inside an evenly charged shell and look both ways along a narrow double cone. It cuts out two patches of shell. The farther patch is larger, in proportion to the square of its distance, and so carries more charge in the same proportion. If the force falls as the square of the distance, the two pushes cancel exactly, in every direction, and nothing drives charge along the wire. If the force fell a little faster, the nearer patches would win and push charge inward.
+
+So the globe is a detector of the error itself. Write the law as $F \propto 1/r^{2+\delta}$. For Cavendish's sizes the globe would take a share of the charge almost equal to $\delta$. He could have noticed one sixtieth of the shell's charge, and concluded that the exponent is 2 to within one part in fifty.
+
+<Callout variant="intuition">
+Coulomb had to compare two forces, each known to a few percent, and the exponent inherits those errors. Cavendish compared something with nothing. To sharpen a null experiment one only has to charge the shell harder and use a finer detector.
+</Callout>
+
+That is why the sharpest later tests copy Cavendish and not Coulomb. In 1936 Plimpton and Lawton reached one part in 10⁹. In 1971 Williams, Faller and Hill found $\delta = (2.7 \pm 3.1)\times 10^{-16}$, which is zero within its error.
+
+</Section>
+
+<Section index={6} title="Forces add">
+
+With three charges a new question arises: does the presence of the third change the force between the first two? Experiment says no. Each source acts as if it were alone, and the forces add as <Term slug="vector">vectors</Term>:
+
+<EquationBlock id="EQ.06">
+$$\mathbf F = \sum_i \mathbf F_i = k\,q \sum_i \frac{q_i}{r_i^2}\,\hat{\mathbf r}_i$$
 </EquationBlock>
 
-This is <Term slug="superposition-principle">superposition</Term>, and it is what physicists mean when they call electrostatics *linear*. Scale the input, scale the output; double the source charges, double the force; add two configurations, add their forces. The whole mathematics that follows — fields, potentials, capacitors, <Term slug="maxwell-equations-term">Maxwell's equations</Term> — is built on the floor superposition gives us.
+Each unit vector $\hat{\mathbf r}_i$ points from source $i$ to the charge $q$, and the signs of the charges do the rest. This is the <Term slug="superposition-principle">superposition principle</Term>. It is a fact about nature, not a rule of logic, and all of electrostatics is built on it. In the figure, two equal charges on opposite sides of the test charge cancel each other. Drag one of them round and the sum swings after it.
 
-It is not a logical necessity. It happens to be true for electric forces in vacuum. The strong nuclear force does not superpose simply; even electromagnetism in some materials gets subtle. But the bare Coulomb force between point charges sums cleanly, and that fact is why an undergraduate can solve real problems by hand.
-
-<SceneCard caption="FIG.01b — add and drag charges, watch the sum" className="w-full">
+<SceneCard caption="FIG.01c — several charges and the sum of their forces. Add and drag charges around a test charge. Each thin arrow is the force of one source alone; the thick arrow is their vector sum. All arrows share one scale." className="w-full">
   <ChargeSuperpositionScene />
 </SceneCard>
 
-Tap to drop charges around the test charge at the centre, and drag them around. Each thin arrow is the force from one source alone; the amber arrow is their vector sum, the force the test charge actually feels. All arrows share one scale, so the amber one is the thin ones laid head to tail. Place two equal charges on opposite sides and the sum vanishes. Place them lopsidedly and it tilts. This is what *every* electrostatics calculation is doing under the hood.
+The most useful sum has two terms: a charge $Q$ and a charge $-Q$ a distance $d$ apart, an <Term slug="electric-dipole">electric dipole</Term>. Its total charge is zero, yet it still acts on a charge $q$ nearby, because one end is closer. On the line through both, at a distance $r$ from the middle, the force is
 
-</Section>
+<EquationBlock id="EQ.07">
+$$F = kQq\left[\frac{1}{(r-d/2)^2} - \frac{1}{(r+d/2)^2}\right] \approx \frac{2kQq\,d}{r^3} \qquad (r \gg d)$$
+</EquationBlock>
 
-<Section index={4} title="Dipoles, the simplest interesting case">
+Two nearly equal forces cancel and leave a remainder one power of $r$ weaker.
 
-Two equal and opposite charges held a small distance apart make a **dipole**. It is the simplest configuration more interesting than a single charge, and it shows up everywhere — in water molecules, in radio antennas, in every insulator placed in an electric field.
-
-The dipole is interesting because, from far away, it looks neutral. Add up the two charges: zero. But the cancellation is never perfect. One charge is always slightly closer to the test charge than the other, so its push or pull wins by a little. The net force is small, and it falls off faster than 1/r² — like 1/r³ — because two nearly cancelling 1/r² forces leave a residue one power of r smaller.
-
-<SceneCard caption="FIG.01c — sampled force on a + test charge near a dipole" className="w-full">
+<SceneCard caption="FIG.01d — the force on a test charge near a dipole. Arrows show the direction of the force on a small positive charge; their length follows its logarithm. Move the probe to read the exact force and see how it falls with distance." className="w-full">
   <DipoleFieldScene />
 </SceneCard>
 
-The arrows show the direction of the force a small positive test charge would feel at each grid point. They stream out of the positive charge and arc round into the negative one. That pattern is the *dipole field*, and we will meet it again in [the next topic](/electromagnetism/the-electric-field), when we trade "force on a test charge" for the cleaner concept of an <Term slug="electric-field">electric field</Term>. Drag the amber probe outward along any straight line from the centre: once it is a few separations away, the readout `|F|·r³` settles to a constant. That is the 1/r³ law.
-
-Dipoles matter because matter is mostly made of them. A water molecule has its oxygen end slightly negative and its hydrogen ends slightly positive. That tiny separation is why water dissolves salt, why ice floats, and why your microwave heats your coffee. Coulomb's law, applied to a dipole, is half of chemistry.
+Move the probe away along any straight line from the centre, and $F r^3$ settles to a constant. Water molecules are small permanent dipoles, with the oxygen side negative and the hydrogen side positive. They gather round an ion with the matching side inward, which is a large part of why water dissolves salt.
 
 </Section>
 
-<Section index={5} title="Units and the constant">
+<Section index={7} title="Where the law stops">
 
-The SI unit of charge is the <Term slug="coulomb-unit">coulomb</Term>, abbreviated C. One coulomb is a *lot* — about 6.24 × 10¹⁸ elementary charges, or the charge that flows through a 1-amp circuit in one second. Real laboratory electrostatics deals in microcoulombs (10⁻⁶ C) at most.
+Coulomb's law is about point charges at rest. Each condition can fail.
 
-Coulomb's constant `k` in SI units is
+**Bodies with size.** An evenly charged ball acts on things outside it as if its charge sat at the centre. But charge on metal is free to move. Two metal balls charged alike push each other's charge to their far sides, and the force between them is weaker than the law gives for their centres. For equal balls of radius $a$ with equal charges the first correction is a factor $1 - 4(a/r)^3$. With ten radii between centres it takes off 0.4 percent. For Coulomb's pith balls at 8.5° it is somewhere between 1 and 4 percent, depending on their exact size. Real charged bodies are handled piece by piece, with superposition.
 
-<EquationBlock id="EQ.03">
-  <span className="font-mono text-lg">k = 8.988 × 10⁹ N·m²/C²</span>
-</EquationBlock>
+**Moving charges.** A moving charge makes a magnetic force as well, and news of its motion spreads at the speed of light, not at once. Two equal charges flying side by side at speed $v$ repel each other less than the same two at rest, by the factor $\sqrt{1 - v^2/c^2}$. At a tenth of the speed of light that is half a percent. In a wire the electrons drift far more slowly, but there the electric forces cancel, and what remains is [magnetism](/electromagnetism/the-lorentz-force).
 
-That huge number is why a microcoulomb feels like anything at all. Since 2019 the charge of a single proton has been fixed exactly, at 1.602176634 × 10⁻¹⁹ C, and the constants below are measured against it. Physicists almost never write `k` directly, though. They write it as
+**Matter in between.** The law with $k$ is for a vacuum. In an insulator the molecules respond to the charges and weaken the force: by a factor of about 80 in water, by less than a tenth of a percent in air.
 
-<EquationBlock id="EQ.04">
-  <span className="font-mono text-lg">k = 1 / (4π ε₀)</span>
-</EquationBlock>
-
-where `ε₀ ≈ 8.854 × 10⁻¹² F/m` is the <Term slug="permittivity">permittivity</Term> of free space. The 4π looks ugly until you meet <PhysicistLink slug="carl-friedrich-gauss">Gauss</PhysicistLink>'s law, [two topics from now](/electromagnetism/gauss-law), where the 4π *cancels* a 4π that comes from integrating over the surface of a sphere. SI was set up to make Gauss's law clean at the cost of making Coulomb's law slightly cluttered. It was the right trade.
+<Callout variant="warning">
+Superposition does not fail near a conductor. The charges in the metal have moved, so the sum has different terms. Each term is still Coulomb's law.
+</Callout>
 
 </Section>
 
-<Section index={6} title="Where it shows up">
+<Section index={8} title="What's next — the space between">
 
-Coulomb's law is the engine room of every static electrical phenomenon you've met. Static cling on a sweater out of the dryer: charges separated by friction. Lightning: a slow build-up between cloud and ground, released when the air can no longer insulate the difference. The toner in a laser printer: charged particles steered onto a charged drum, fixed to paper by heat. A capacitor: two metal plates holding equal and opposite charge, storing energy in the field between them — [a topic later in this module](/electromagnetism/capacitance-and-field-energy).
-
-Everything that follows in electromagnetism — fields, potentials, currents, magnetism, light itself — is built on the floor Coulomb laid in 1785 with a piece of silver wire.
+The law says how hard two charges push each other. It does not say what happens in the gap between them, or what a lone charge does when nothing is there to push. If one charge shifts, how does the other find out? The answer was to give the empty space a property of its own, one value and one direction at every point, whether or not a second charge is there to feel it. Next: [the electric field](/electromagnetism/the-electric-field).
 
 </Section>
 

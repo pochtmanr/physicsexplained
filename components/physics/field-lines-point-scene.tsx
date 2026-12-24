@@ -21,7 +21,7 @@ import {
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
-import { K_COULOMB } from "@/lib/physics/constants";
+import { pointChargeField } from "@/lib/physics/electric-field";
 import { formatSi } from "@/lib/physics/format-si";
 
 /** Inline height cap; the drawing grows past it in full view. */
@@ -44,7 +44,9 @@ function LinkedRow({ guideKey, children }: { guideKey: string; children: React.R
  * FIG.02a — the field lines of a point charge: straight, evenly spread,
  * outward from a positive charge and inward to a negative one. Their number
  * follows the charge. A dashed circle of radius r is crossed by every line
- * whatever its size, while the field on it falls as 1/r².
+ * whatever its size, while the field on it falls as 1/r². The gap between
+ * neighbouring lines on the circle grows only as r: a flat drawing thins out
+ * as 1/r, not as the field does.
  */
 export function FieldLinesPointScene() {
   const t = useTranslations("scenes.fieldLinesPoint");
@@ -73,7 +75,8 @@ export function FieldLinesPointScene() {
   const lineCount = Math.round(LINES_PER_NC * charge);
   const reach = Math.hypot(width, height) / 2;
   const circlePx = radius * pxPerM;
-  const field = (K_COULOMB * charge * 1e-9) / (radius * radius);
+  const field = pointChargeField(charge * 1e-9, radius);
+  const lineGap = (2 * Math.PI * radius) / lineCount;
 
   const { activeKey } = useSceneHover(canvasRef, (px, py) => {
     const d = Math.hypot(px - cx, py - cy);
@@ -114,7 +117,7 @@ export function FieldLinesPointScene() {
     }
 
     // The circle of radius r, and the crossing marks on it.
-    const rOn = on("radius") || on("field") || on("crossings");
+    const rOn = on("radius") || on("field") || on("product") || on("crossings");
     ctx.strokeStyle = rOn ? tokens.amber : hexToRgba(tokens.amber, 0.7);
     ctx.lineWidth = rOn ? u(2) : u(1.2);
     ctx.setLineDash([u(5), u(5)]);
@@ -131,7 +134,15 @@ export function FieldLinesPointScene() {
         ctx.fill();
       }
     }
-    // Radius marker, pointing to the lower right
+    // The gap between two neighbouring lines, measured along the circle
+    if (on("gap")) {
+      ctx.strokeStyle = tokens.amber;
+      ctx.lineWidth = u(4);
+      ctx.beginPath();
+      ctx.arc(cx, cy, circlePx, -Math.PI / lineCount, Math.PI / lineCount);
+      ctx.stroke();
+    }
+    // Radius marker, running between two lines
     const ra = Math.PI / 4 + Math.PI / lineCount / 2;
     ctx.strokeStyle = hexToRgba(tokens.amber, rOn ? 1 : 0.7);
     ctx.lineWidth = 1;
@@ -139,7 +150,8 @@ export function FieldLinesPointScene() {
     ctx.moveTo(cx, cy);
     ctx.lineTo(cx + Math.cos(ra) * circlePx, cy + Math.sin(ra) * circlePx);
     ctx.stroke();
-    drawLabel(ctx, "r", cx + Math.cos(ra) * circlePx * 0.55, cy + Math.sin(ra) * circlePx * 0.55 - u(10), {
+    // Named just outside the circle, where even the smallest one leaves room.
+    drawLabel(ctx, "r", cx + Math.cos(ra) * (circlePx + u(13)), cy + Math.sin(ra) * (circlePx + u(13)), {
       bounds: { width, height },
       color: tokens.amber,
       font: tokens.fontLabel,
@@ -170,6 +182,7 @@ export function FieldLinesPointScene() {
               { label: t("fieldAtR"), value: formatSi(field, "N/C"), color: "var(--color-amber)", guideKey: "field" },
               { label: "E·r²", value: formatSi(field * radius * radius, "N·m²/C"), guideKey: "product" },
               { label: t("crossings"), value: String(lineCount), guideKey: "crossings" },
+              { label: t("gap"), value: `${(lineGap * 100).toFixed(1)} cm`, guideKey: "gap" },
             ]}
           />
         </ScenePanel>

@@ -1,201 +1,240 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  applyDpr,
-  hexToRgba,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
+  hexToRgba,
+  syncCanvas,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { Button } from "@/components/ui/button";
+  type ScenePlayback,
+} from "@/components/physics/_shared";
+import { ModeRow } from "@/components/physics/capacitor-mode-row";
+import { carriagePendulumAngle, carriagePendulumPeriod } from "@/lib/physics/relativity/galilean";
 
-/**
- * FIG.01c — Three inertial frames; identical pendulum experiments.
- *
- * Three rail cars stacked vertically, each moving horizontally at a
- * different constant velocity (top: still; middle: slow; bottom: fast).
- * Inside each rail car, a pendulum swings with the same period — one of
- * the few experiments a Galilean observer can actually run inside a
- * sealed box. The shapes of the swings are identical; only the trains
- * themselves are at different x-positions.
- *
- * The point: an observer locked inside any one of these cars cannot
- * tell which one she's in. Newtonian mechanics is Galilean-invariant.
- *
- * Color convention: cyan stationary frame, magenta boosted, orange
- * for the fastest (visually distinct, NOT "accelerated" in the SR sense
- * — these are still inertial frames, just clearly labelled).
- */
+/** Length of each pendulum, m, and the angle it is let go at, degrees. */
+const PENDULUM = 1;
+const AMPLITUDE = 20;
+const PERIOD = carriagePendulumPeriod(PENDULUM);
+/** Two swings there and back. */
+const RUN = 2 * PERIOD;
+/** Carriage: length and height, m; the pendulum hangs from the middle of the roof. */
+const CAR = { length: 2.2, height: 1.3 };
+/** Stretch of track shown, m: the fastest carriage ends inside it. */
+const TRACK = 8.6;
+const SPEED_B = 0.75;
+const SPEED_MAX = 1.5;
 
-interface FrameSpec {
-  vMps: number;
-  colorKey: "cyan" | "magenta" | "orange";
-  label: string;
-}
+type View = "track" | "inside";
 
-const FRAMES: readonly FrameSpec[] = [
-  { vMps: 0, colorKey: "cyan", label: "FRAME A — at rest (v = 0)" },
-  { vMps: 6, colorKey: "magenta", label: "FRAME B — drifts at v = +6 m/s" },
-  { vMps: 14, colorKey: "orange", label: "FRAME C — drifts at v = +14 m/s" },
-];
-
+/** FIG.01b — the same pendulum in three carriages at different steady speeds. */
 export function InertialFramesScene() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const t = useTranslations("scenes.inertialFrames");
   const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.55,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
+    ratio: 0.62,
+    maxHeight: 440,
+    minHeight: 252,
+    initialWidth: 700,
+    fullView: "fill",
   });
-  const [paused, setPaused] = useState(false);
-  const freezeTRef = useRef(0);
+  const [view, setView] = useState<View>("track");
+  const [speedC, setSpeedC] = useState(1.5);
+  const rows = [
+    { name: "A", v: 0, color: tokens.cyan },
+    { name: "B", v: SPEED_B, color: tokens.magenta },
+    { name: "C", v: speedC, color: tokens.amber },
+  ];
 
-  useAnimationFrame({
+  // ---- Layout ---- three rows: a line of text, the carriage, the rail.
+  const u = (n: number) => n * tokens.scale;
+  const rowH = height / rows.length;
+  const titleH = u(18);
+  const railH = u(14);
+  const px = Math.min((width - u(12)) / TRACK, (rowH - titleH - railH) / CAR.height);
+  const contentH = titleH + railH + CAR.height * px;
+  const floorOf = (i: number) => i * rowH + (rowH - contentH) / 2 + titleH + CAR.height * px;
+  const x0 = (width - TRACK * px) / 2 + 0.2 * px;
+  const middle = (width - CAR.length * px) / 2;
+  const o = (n: number) => n * Math.min(2.4, Math.max(tokens.scale, px / 48));
+  const rearOf = (v: number, time: number) => (view === "track" ? x0 + v * time * px : middle);
+  const bobOf = (i: number, time: number) => {
+    const angle = (carriagePendulumAngle(AMPLITUDE, PENDULUM, time) * Math.PI) / 180;
+    return {
+      x: rearOf(rows[i].v, time) + (CAR.length / 2 + PENDULUM * Math.sin(angle)) * px,
+      y: floorOf(i) - (CAR.height - PENDULUM * Math.cos(angle)) * px,
+    };
+  };
+
+  const playbackRef = useRef<ScenePlayback | null>(null);
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    const time = playbackRef.current?.getTime() ?? 0;
+    const i = Math.min(rows.length - 1, Math.max(0, Math.floor(y / rowH)));
+    const bob = bobOf(i, time);
+    if (Math.hypot(x - bob.x, y - bob.y) <= u(12)) return "angle";
+    const rear = rearOf(rows[i].v, time);
+    if (y <= floorOf(i) && x >= rear && x <= rear + CAR.length * px) return i === 2 ? "speed" : "period";
+    if (y > floorOf(i)) return "distance";
+    return null;
+  });
+
+  const playback = useScenePlayback({
     elementRef: containerRef,
-    onFrame: (tLive) => {
+    duration: RUN,
+    draw: (time) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
-      const ctx = applyDpr(canvas, width, height);
+      const ctx = syncCanvas(canvas, width, height);
       if (!ctx) return;
+      const bounds = { width, height };
 
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = tokens.bg;
-      ctx.fillRect(0, 0, width, height);
+      rows.forEach(({ name, v, color }, i) => {
+        const floor = floorOf(i);
+        const rear = rearOf(v, time);
+        const roof = floor - CAR.height * px;
+        const speedOn = i === 2 && activeKey === "speed";
 
-      const t = paused ? freezeTRef.current : tLive;
-      if (!paused) freezeTRef.current = tLive;
+        drawLabel(ctx, `${name}: v = ${v.toFixed(2)} m/s`, Math.max(u(6), x0), roof - u(9), {
+          bounds,
+          color,
+          font: tokens.fontHudSmall,
+        });
 
-      const margin = 20;
-      const plotW = width - 2 * margin;
-      const sceneLengthM = 60;
-      const pxPerMeter = plotW / sceneLengthM;
-      const wrap = (xMeter: number) =>
-        ((xMeter % sceneLengthM) + sceneLengthM) % sceneLengthM;
-
-      const rowH = (height - 24) / FRAMES.length;
-      // Pendulum parameters — chosen so the period is visible.
-      const pendulumPeriod = 1.6; // seconds (independent of frame)
-      const pendulumAmplitude = 0.45; // radians
-
-      FRAMES.forEach((frame, idx) => {
-        const yTop = 12 + idx * rowH;
-        const yBase = yTop + rowH - 14; // ground line for the train
-        const frameColor = colorFor(tokens, frame.colorKey);
-
-        // ground line
-        ctx.strokeStyle = tokens.panelBorder;
-        ctx.lineWidth = 0.6;
-        ctx.setLineDash([4, 4]);
+        // Rail with a post every metre
+        const railY = floor + u(6);
+        ctx.strokeStyle = activeKey === "distance" ? tokens.textBright : tokens.axes;
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(margin, yBase);
-        ctx.lineTo(margin + plotW, yBase);
+        ctx.moveTo(0, railY);
+        ctx.lineTo(width, railY);
+        const shift = view === "track" ? 0 : v * time * px;
+        for (let x = (((x0 - shift) % px) + px) % px; x <= width; x += px) {
+          ctx.moveTo(x, railY);
+          ctx.lineTo(x, railY + u(5));
+        }
         ctx.stroke();
-        ctx.setLineDash([]);
 
-        // frame label
-        ctx.fillStyle = frameColor;
-        ctx.font = tokens.fontHudSmall;
-        ctx.textAlign = "left";
-        ctx.fillText(frame.label, margin + 4, yTop + 10);
+        ctx.fillStyle = tokens.bg1;
+        ctx.strokeStyle = speedOn ? tokens.textBright : tokens.axes;
+        ctx.lineWidth = u(speedOn ? 2.5 : 1.5);
+        ctx.beginPath();
+        ctx.rect(rear, roof, CAR.length * px, CAR.height * px);
+        ctx.fill();
+        ctx.stroke();
+        for (const f of [0.18, 0.82]) {
+          ctx.beginPath();
+          ctx.arc(rear + CAR.length * px * f, floor + u(2.5), u(3), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
 
-        // train car position — wrapped
-        const carX = wrap(frame.vMps * t);
-        const carPx = margin + carX * pxPerMeter;
-        const carW = 110;
-        const carH = rowH - 28;
-        const carY = yBase - carH;
+        // The line the bob has drawn in this picture
+        ctx.strokeStyle = hexToRgba(color, 0.55);
+        ctx.lineWidth = u(1.5);
+        ctx.beginPath();
+        for (let k = 0; k <= 96; k++) {
+          const p = bobOf(i, (time * k) / 96);
+          if (k === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
 
-        // Draw two copies if wrapping near edge
-        const carPositions = [carPx, carPx - sceneLengthM * pxPerMeter];
-        for (const cx of carPositions) {
-          if (cx > -carW && cx < margin + plotW) {
-            // body
-            ctx.strokeStyle = frameColor;
-            ctx.fillStyle = hexToRgba(tokens.bg, 0.45);
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            ctx.rect(cx, carY, carW, carH);
-            ctx.fill();
-            ctx.stroke();
-            // wheels
-            ctx.fillStyle = frameColor;
-            ctx.beginPath();
-            ctx.arc(cx + 16, yBase, 4, 0, Math.PI * 2);
-            ctx.arc(cx + carW - 16, yBase, 4, 0, Math.PI * 2);
-            ctx.fill();
-
-            // pendulum INSIDE the car — phase tied to time, NOT to frame.
-            // Same equation in every frame: that's Galilean invariance.
-            const pivotX = cx + carW / 2;
-            const pivotY = carY + 8;
-            const L = carH - 18; // pendulum length
-            const theta = pendulumAmplitude * Math.sin((2 * Math.PI * t) / pendulumPeriod);
-            const bobX = pivotX + L * Math.sin(theta);
-            const bobY = pivotY + L * Math.cos(theta);
-            // pivot dot
-            ctx.fillStyle = tokens.textDim;
-            ctx.beginPath();
-            ctx.arc(pivotX, pivotY, 1.5, 0, Math.PI * 2);
-            ctx.fill();
-            // string
-            ctx.strokeStyle = tokens.textMute;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(pivotX, pivotY);
-            ctx.lineTo(bobX, bobY);
-            ctx.stroke();
-            // bob
-            ctx.fillStyle = frameColor;
-            ctx.beginPath();
-            ctx.arc(bobX, bobY, 4.5, 0, Math.PI * 2);
-            ctx.fill();
-          }
+        const nail = { x: rear + (CAR.length / 2) * px, y: roof };
+        const bob = bobOf(i, time);
+        if (activeKey === "angle") {
+          ctx.strokeStyle = tokens.gridHeavy;
+          ctx.setLineDash([u(3), u(3)]);
+          ctx.beginPath();
+          ctx.moveTo(nail.x, nail.y);
+          ctx.lineTo(nail.x, nail.y + PENDULUM * px);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.strokeStyle = tokens.textDim;
+        ctx.lineWidth = u(activeKey === "angle" ? 2 : 1.2);
+        ctx.beginPath();
+        ctx.moveTo(nail.x, nail.y);
+        ctx.lineTo(bob.x, bob.y);
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(bob.x, bob.y, o(5), 0, Math.PI * 2);
+        ctx.fill();
+        if (activeKey === "angle" || activeKey === "period") {
+          drawFocusRing(ctx, bob.x, bob.y, o(5) + u(5), color, tokens.scale);
         }
       });
-
-      // Bottom HUD — emphasise the principle
-      ctx.fillStyle = tokens.textDim;
-      ctx.font = tokens.fontHud;
-      ctx.textAlign = "center";
-      ctx.fillText(
-        "Identical pendulums, three frames. Pause to verify the swings line up exactly.",
-        width / 2,
-        height - 4,
-      );
     },
   });
+  playbackRef.current = playback;
 
+  const angle = carriagePendulumAngle(AMPLITUDE, PENDULUM, playback.time);
   return (
-    <div ref={containerRef} className="w-full pb-3">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-      />
-      <div className="mt-3 flex items-center gap-3 px-3 text-xs">
-        <Button variant="ghost" size="sm" onClick={() => setPaused((p) => !p)}>
-          {paused ? "▶ resume" : "❚❚ freeze"}
-        </Button>
-        <span className="font-mono text-[10px] text-[var(--color-fg-3)]">
-          Frame A = stationary (cyan). Frame B = +6 m/s (magenta). Frame C = +14 m/s (orange). Pendulum periods: identical.
-        </span>
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="scrub" />
+          <SceneReadout
+            items={[
+              {
+                label: t("angle"),
+                value: `${angle < -0.05 ? "−" : ""}${Math.abs(angle).toFixed(1)}°`,
+                guideKey: "angle",
+              },
+              { label: t("period"), value: `${PERIOD.toFixed(2)} s`, guideKey: "period" },
+              {
+                label: t("distance"),
+                value: rows.map(({ v }) => (v * playback.time).toFixed(1)).join(" / ") + " m",
+                guideKey: "distance",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <ModeRow
+            guideKey="view"
+            label={t("view")}
+            value={view}
+            options={[
+              { value: "track", label: t("track") },
+              { value: "inside", label: t("inside") },
+            ]}
+            onChange={setView}
+          />
+          <SceneSlider
+            label={t("speed")}
+            guideKey="speed"
+            value={speedC}
+            min={0}
+            max={SPEED_MAX}
+            step={0.25}
+            onChange={setSpeedC}
+            display={`${speedC.toFixed(2)} m/s`}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function colorFor(tokens: SceneTokens, key: "cyan" | "magenta" | "orange"): string {
-  switch (key) {
-    case "cyan":
-      return tokens.cyan;
-    case "magenta":
-      return tokens.magenta;
-    case "orange":
-      return tokens.orange;
-  }
 }

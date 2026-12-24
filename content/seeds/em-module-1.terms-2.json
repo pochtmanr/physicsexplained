@@ -1,0 +1,118 @@
+{
+  "glossary": [
+    {
+      "slug": "electric-field",
+      "title": "Electric field",
+      "subtitle": "What a charge creates in the space around it: at each point, the force on every coulomb of charge placed there.",
+      "definition": [
+        "An electric field is what electric charge creates in the space around it. At every point it tells how hard, and in which direction, a charge would be pushed there. It is the force on a small test charge divided by that charge, E = F/q, and it is measured in newtons per coulomb, which is the same as volts per metre. It points the way a positive charge would be pushed: away from positive charges and towards negative ones.",
+        "The field does not depend on the test charge. It is there even when nothing is placed in it. Around a small charge Q it falls with the square of the distance, E = Q/(4πε₀r²). Beside a long charged line it falls more slowly, as 1/r, and beside a wide sheet it hardly falls at all. The fields of several charges add as arrows. A changing magnetic field also makes an electric field, with no charge needed.",
+        "In fine weather the air near the ground has a field of about 120 V/m. Dry air breaks down and sparks at about 3 million V/m. Changes in a field travel at the speed of light, and a field holds energy, ½ε₀E² in each cubic metre. This is why physicists treat it as something real and not only as a way of working out forces."
+      ],
+      "history": "Michael Faraday showed in 1837 that electric action passes through insulators along curved lines. James Clerk Maxwell put the electromagnetic field into the title of his paper of 1865, and in his Treatise of 1873 he defined the electric field as “the portion of space in the neighbourhood of electrified bodies, considered with reference to electric phenomena”.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "michael-faraday",
+        "james-clerk-maxwell"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "the-electric-field"
+        }
+      ]
+    },
+    {
+      "slug": "field-line",
+      "title": "Field line",
+      "subtitle": "A curve that points along a field at every place it passes through, drawn to show the field's direction.",
+      "definition": [
+        "A field line is a curve that points along the field at every point it passes through. An arrowhead shows the direction. Lines of the electric field of charges at rest start on positive charges and end on negative ones, or run away to great distances and come in from there. They never cross, because the field at a point has only one direction.",
+        "The number of lines on a charge is chosen in step with its size. In space the lines then stand closest where the field is strongest, and around one charge they thin out as 1/r², like the field. On a flat page they thin out only as 1/r, so a drawing shows directions well and strengths badly. The field is just as present between the lines as on them.",
+        "A field line is not the path of a charge. It gives the direction of the force, and a charge that has gathered speed cannot follow a bend. A charge released at rest keeps to the line only if the line is straight, or if strong drag takes away its speed as fast as it gains it. Magnetic field lines have no ends, because no magnetic charge has been found."
+      ],
+      "history": "Michael Faraday used the curves shown by iron filings round a magnet in 1831 and lines of electric force in 1837, when he wrote: “The lines are imaginary”. In 1852 he argued that magnetic lines were physical. James Clerk Maxwell gave them a mathematical form in a paper read in 1855 and 1856.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "michael-faraday"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "the-electric-field"
+        }
+      ]
+    },
+    {
+      "slug": "electric-dipole",
+      "title": "Electric dipole",
+      "subtitle": "Two equal and opposite charges a small distance apart; its strength is the dipole moment, charge times distance.",
+      "definition": [
+        "An electric dipole is a pair of equal and opposite charges a small distance apart. Its strength is the dipole moment p = qd, the charge times the distance, with a direction from the negative charge to the positive one. The total charge is zero, but the two fields do not quite cancel. Far away the field that is left falls as 1/r³, and on the axis it is twice as strong as straight out to the side.",
+        "Many molecules are dipoles, because their electrons are shared unequally. The moments of the bonds add as arrows. In bent water they add up to 1.855 debye, or 6.19 × 10⁻³⁰ C·m; in straight carbon dioxide they cancel. A molecule without a moment of its own, or a single atom, becomes a small dipole while it is in a field.",
+        "An even field turns a dipole towards its own direction with the torque pE sin θ, but does not carry it away. The energy is −pE cos θ, lowest when the dipole points along the field. At room temperature heat keeps the molecules pointing almost every way at random. In an uneven field a dipole is also pulled along, which is how a charged comb picks up neutral scraps of paper."
+      ],
+      "history": "In 1912 Peter Debye proposed that some molecules have lasting dipole moments, and used this to explain how the electric behaviour of substances changes with temperature. The unit for molecular moments bears his name, and in 1936 he received the Nobel Prize in Chemistry.",
+      "category": "concept",
+      "relatedPhysicists": [],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "coulombs-law"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "the-electric-field"
+        }
+      ]
+    },
+    {
+      "slug": "charge-density",
+      "title": "Charge density",
+      "subtitle": "How closely charge is packed: charge per length (λ), per area (σ) or per volume (ρ).",
+      "definition": [
+        "Charge density says how closely electric charge is packed. There are three kinds: the linear density λ, charge per metre of a line, in C/m; the surface density σ, charge per square metre, in C/m²; and the volume density ρ, charge per cubic metre, in C/m³. It is negative where negative charge is in excess.",
+        "If the charge is spread evenly, the density is the total divided by the size. If not, it changes from point to point, and the total is found by adding up density times size over small pieces, which is an integral. Because charge comes in grains of 1.6 × 10⁻¹⁹ C, a smooth density is an average over a region that holds many of them.",
+        "In a conductor whose charges are at rest, ρ is zero inside and all extra charge is on the surface, most densely at corners and points. The field just outside is E = σ/ε₀. Since air breaks down at about 3 million V/m, a metal surface in air holds at most about 27 µC/m². Gauss's law at a point, div E = ρ/ε₀, says that charge density is what makes field lines begin and end."
+      ],
+      "history": "Between 1787 and 1790 Charles-Augustin de Coulomb presented papers on how charge spreads over conductors, which he measured by touching them with a small insulated disc. Siméon Denis Poisson submitted his calculation of such distributions in 1812.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "carl-friedrich-gauss",
+        "simeon-denis-poisson"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "gauss-law"
+        },
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "conductors-and-shielding"
+        }
+      ]
+    },
+    {
+      "slug": "flux",
+      "title": "Flux",
+      "subtitle": "How much of a flow or a field goes through a surface: strength times area, counted straight through.",
+      "definition": [
+        "Flux is how much of a flow or a field goes through a surface. For a flat surface in an even field it is the strength times the area times the cosine of the angle between the field and the normal, the arrow at right angles to the surface: Φ = EA cos θ. It is largest face on and zero edge on. For other surfaces small patches are added up. The sign tells which way the field goes through.",
+        "The word is used for several things. The flux of water, heat or light is an amount that really passes each second, in litres per second or in watts. Electric flux, in V·m, and magnetic flux, in webers, are the same sum for a field, though nothing moves through the surface. In the study of heat and light many books call the amount per second and per square metre the flux; the unit shows which is meant.",
+        "The electric flux out of a closed surface is the charge inside divided by ε₀, whatever the shape: this is Gauss's law. Charges outside add nothing to the total, although they change the field. The magnetic flux through a closed surface is always zero. When the magnetic flux through a loop of wire changes, it drives a current, and generators work this way."
+      ],
+      "history": "The word comes from the Latin fluxus, flow. Joseph Fourier made the flow of heat through a surface a central quantity in his book of 1822. In 1873 James Clerk Maxwell sorted electrical quantities into “Forces”, which belong to lines, and “Fluxes”, which belong to areas. The name weber for the unit of magnetic flux was recommended in 1935.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "carl-friedrich-gauss",
+        "michael-faraday"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "electromagnetism",
+          "topicSlug": "gauss-law"
+        }
+      ]
+    }
+  ]
+}

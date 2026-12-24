@@ -19,10 +19,9 @@
  * The energy bookkeeping is the final twist. When a capacitor is charged
  * from 0 to V₀ through any resistor R, the energy stored on the cap is
  * ½·C·V₀². The energy dissipated as heat in R during that same charge is
- * *also* ½·C·V₀², independent of the value of R itself. Half the battery's
- * output always becomes heat on the way in — a result first pinned down by
- * <PhysicistLink slug="james-prescott-joule">Joule</PhysicistLink> and the
- * reason every real capacitor-charging circuit gets warm.
+ * *also* ½·C·V₀², independent of the value of R itself. So half the output of
+ * a fixed-voltage battery becomes heat. Raising the voltage in N equal steps
+ * instead cuts that heat to ½·C·V₀²/N.
  */
 
 /**

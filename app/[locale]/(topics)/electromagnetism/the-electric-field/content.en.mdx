@@ -7,98 +7,181 @@ import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { FieldLinesPointScene } from "@/components/physics/field-lines-point-scene";
 import { FieldLinesDipoleScene } from "@/components/physics/field-lines-dipole-scene";
 import { FieldLinesParallelPlatesScene } from "@/components/physics/field-lines-parallel-plates-scene";
+import { ElectronDeflectionScene } from "@/components/physics/electron-deflection-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Michael Faraday", href: "/physicists/michael-faraday" },
-  { type: "physicist", label: "Charles Coulomb", href: "/physicists/charles-augustin-de-coulomb" },
-  { type: "term", label: "Electric field", href: "/dictionary/electric-field" },
   { type: "physicist", label: "James Clerk Maxwell", href: "/physicists/james-clerk-maxwell" },
+  { type: "physicist", label: "Charles Coulomb", href: "/physicists/charles-augustin-de-coulomb" },
+  { type: "physicist", label: "Heinrich Hertz", href: "/physicists/heinrich-hertz" },
+  { type: "term", label: "Electric field", href: "/dictionary/electric-field" },
   { type: "term", label: "Field line", href: "/dictionary/field-line" },
   { type: "term", label: "Superposition principle", href: "/dictionary/superposition-principle" },
-  { type: "term", label: "Inverse-square law", href: "/dictionary/inverse-square-law" },
-  { type: "term", label: "Field energy density", href: "/dictionary/field-energy-density" },
+  { type: "term", label: "Electric dipole", href: "/dictionary/electric-dipole" },
+  { type: "term", label: "Retarded time", href: "/dictionary/retarded-time" },
+  { type: "term", label: "Projectile motion", href: "/dictionary/projectile-motion" },
 ]}>
 
 
 <TopicHeader
   eyebrow="FIG.02 · ELECTROSTATICS"
   title="THE ELECTRIC FIELD"
-  subtitle="What charges leave behind in the empty space around them."
+  subtitle="When a force has a place of its own."
 />
 
-<Section index={1} title="From force to field">
+<Section index={1} title="A letter from the Royal Institution">
 
-<PhysicistLink slug="michael-faraday">Michael Faraday</PhysicistLink> was a bookbinder's apprentice. He had no university education, almost no mathematics, and no business reaching the conclusion he reached. In the 1830s, working at the Royal Institution in London, he stared at iron filings sprinkled around a magnet and saw something his contemporaries refused to see: the empty space between the filings was not empty. Something filled it. Something stretched from one pole to the other and pulled the filings into curves. He called the curves *lines of force*, and he insisted — to a community of mathematicians who thought him a brilliant experimentalist with peculiar metaphysics — that those lines were physically real.
+On a Friday evening in April 1846, <PhysicistLink slug="michael-faraday">Michael Faraday</PhysicistLink> stood in for another speaker at the Royal Institution in London. He described an instrument by Charles Wheatstone for timing very short intervals, and at the end he added a few thoughts of his own that he had not planned to speak about. Richard Phillips asked for them in writing. The reply, dated 15 April, was printed in the May number of the *Philosophical Magazine* under the title "Thoughts on Ray-vibrations".
 
-This is the move. <PhysicistLink slug="charles-augustin-de-coulomb">Coulomb</PhysicistLink>'s law tells you the force one charge exerts on another. But it never tells you what is happening in the space between them. Faraday's answer was that the space itself is the medium. A charge changes its surroundings. Place a second charge anywhere nearby and it feels what the first charge has already done to that location. The field is the bookkeeping for "what the first charge did," and it exists whether or not a second charge is ever there to feel it.
+Faraday had long described magnets and charges by the lines of force around them, the curves that iron filings make visible. Now he asked what happens to such a line when one end of it is disturbed. "The occurrence of a change at one end of a line of force easily suggests a consequent change at the other," he wrote. Light takes time to travel; perhaps a disturbance of the lines does too, and perhaps light is such a disturbance. He called the idea "the shadow of a speculation".
 
-The mathematical move is one division. Take Coulomb's law for the force on a small test charge `q` placed at a point, and divide both sides by `q`:
-
-<EquationBlock id="EQ.01">
-  <span className="font-mono text-lg">E = F / q = k · Q / r²</span>
-</EquationBlock>
-
-The result is the <Term slug="electric-field">electric field</Term>: force per unit charge, in newtons per <Term slug="coulomb-unit">coulomb</Term>. It is the property of the *point in space*, not of any particular test charge you might happen to put there. Drop the test charge and the field stays. Drop in a different test charge and you predict the force on it by multiplying — `F = q·E` — and you are done. Two charges become one charge plus one field. Then *n* charges become one shared field. The whole rest of electromagnetism is what you learn to do once you start thinking about fields instead of pairs.
+[Coulomb's law](/electromagnetism/coulombs-law) has no room for the question. It gives the force between two charges from the distance between them, and says nothing about the space in between or about time. To ask Faraday's question at all, you need something that exists in that space. <PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink>, who turned Faraday's lines into equations, defined it in 1865: "The electromagnetic field is that part of space which contains and surrounds bodies in electric or magnetic conditions." This page is about its electric half.
 
 </Section>
 
-<Section index={2} title="Field lines">
+<Section index={2} title="Force per coulomb">
 
-Faraday's other gift was the picture. To make a field visible, draw lines that everywhere point along E. Each <Term slug="field-line">field line</Term> is a curve a tiny positive test charge would trace if you let it go and let the field push it. Where the lines are dense, the field is strong; where they spread out, the field weakens. That convention — density equals strength — is not a coincidence. It falls out of geometry. As you move farther from a point charge, a fixed number of lines fan out across larger and larger spheres. The number of lines per unit area drops as 1/r², which is exactly how E itself drops — the <Term slug="inverse-square-law">inverse-square law</Term>, read off a picture.
+Put a small charge $q$ at some point near other charges and measure the force $\mathbf F$ on it. Replace it by a charge twice as large, and the force doubles. Change its sign, and the force turns round. So the ratio of force to charge does not depend on the charge you brought. It belongs to the point, and it is called the <Term slug="electric-field">electric field</Term> there:
 
-<SceneCard caption="FIG.02a — radial lines from a point charge" className="w-full">
+<EquationBlock id="EQ.01">
+$$\mathbf E = \frac{\mathbf F}{q} \quad\Rightarrow\quad \mathbf F = q\,\mathbf E$$
+</EquationBlock>
+
+The field is a <Term slug="vector">vector</Term>, measured in newtons per <Term slug="coulomb-unit">coulomb</Term>. The same unit is also written as volts per metre, for a reason that comes with [potential](/electromagnetism/electric-potential). It points the way a positive charge is pushed; a negative charge is pushed the other way. One condition is hidden in the word "small": the test charge must be too weak to move the charges that make the field, or it would change what it is there to measure.
+
+For a single point charge $Q$, divide Coulomb's force $kqQ/r^2$ by $q$. With $\hat{\mathbf r}$ pointing from $Q$ to the point where the field is wanted, what remains is
+
+<EquationBlock id="EQ.02">
+$$\mathbf E = \frac{1}{4\pi\varepsilon_0}\,\frac{Q}{r^2}\,\hat{\mathbf r}, \qquad k = \frac{1}{4\pi\varepsilon_0} \approx 8.99\times10^{9}\ \text{N·m}^2/\text{C}^2$$
+</EquationBlock>
+
+A ball with 5 nC on it, a charge you could make by rubbing, has a field of about 500 N/C at a distance of 30 cm. That sentence is complete. It does not say what is standing 30 cm away, because it does not have to. An electron placed there feels $8\times10^{-17}$ N toward the ball, a proton the same force away from it, and an empty point simply has the field.
+
+</Section>
+
+<Section index={3} title="What the field knows and the force does not">
+
+As long as every charge stays put, the field looks like bookkeeping: Coulomb's force in two steps instead of one. The difference shows when a charge moves. Take a charge at rest, and at some moment shift it quickly to a new place. Coulomb's law, read literally, says that the force on every other charge in the universe changes at that same moment. It does not. The news spreads at the speed of light, $c$, and reaches a distance $r$ after a time $r/c$.
+
+Across a room of 3 m the delay is ten nanoseconds. Until then, a charge at the far wall is pushed exactly as before, by a field centred on a place the source has already left. What acts on it is the field where it is, not the distant charge. Inside the growing sphere of radius $ct$ the field has been rearranged; outside, it has not heard. The moment in the past that a distant observer is still seeing is called the <Term slug="retarded-time">retarded time</Term>.
+
+The field therefore carries the influence, and more than that. While the news is on its way, the pushes that two charges give each other need not be equal and opposite. Momentum is still conserved, because the field itself holds some. It holds energy too: [the page on capacitors](/electromagnetism/capacitance-and-field-energy) counts it. In the paper of 1865 Maxwell also calculated how fast a disturbance of the field should travel, and the answer agreed with the measured speed of light to within a few percent. Faraday's speculation had been right.
+
+<Callout variant="intuition">
+Coulomb's law is a law for charges at rest. The two-step version is the one that survives motion: charges make the field, and the field at a place acts on the charge at that place.
+</Callout>
+
+</Section>
+
+<Section index={4} title="How to draw a field, and what the drawing hides">
+
+Faraday defined his curves in 1831 by a test anyone can repeat: they are the lines iron filings would show, "or those to which a very small magnetic needle would form a tangent". An electric <Term slug="field-line">field line</Term> follows the same rule with the electric field. At each of its points, $\mathbf E$ runs along it. Two lines never cross, since the field cannot point two ways at once. Lines start on positive charges and end on negative ones, or run to infinity. If you draw a number of lines in proportion to each charge, the drawing also counts charge.
+
+It can also seem to show strength, and here care is needed. In space, $N$ lines from a point charge spread over a sphere of area $4\pi r^2$, so the number per square metre falls as $1/r^2$, exactly like the field. That match is special to an <Term slug="inverse-square-law">inverse-square law</Term>. On paper the same lines cross a circle of length $2\pi r$, and their number per metre falls only as $1/r$. A flat drawing makes the far field look stronger than it is.
+
+<SceneCard caption="FIG.02a — field lines of a point charge. The number of lines follows the charge, and every one crosses the dashed circle. Compare how the field on the circle changes with how the gap between the lines does." className="w-full">
   <FieldLinesPointScene />
 </SceneCard>
 
-The rules are simple. Lines start on positive charges. Lines end on negative charges, or run out to infinity. Lines never cross — if they did, the field at the crossing would have two different directions, which is incoherent. Switch the sign in the figure and the arrowheads reverse: the field points away from a positive charge and toward a negative one. Double the charge and the lines double with it. Then grow the dashed circle: every line still crosses it once, while the field on it, in the readout, falls as 1/r². That observation — the count of lines through a closed curve depends only on the charge inside — is Gauss's law in embryo.
+Halve the radius in the figure. The field on the circle becomes four times as strong, while the gap between the lines only halves. What does not change is the number of lines that cross: that depends on the charge inside and on nothing else. [Gauss's law](/electromagnetism/gauss-law) makes an equation of it.
+
+One more thing a line is not: the track of a released charge. The field gives the direction of the force, so of the acceleration, not of the velocity. Released from rest, a charge sets off along the line through its starting point. If the line bends, the charge, once moving, swings wide of it.
 
 </Section>
 
-<Section index={3} title="Superposition of fields">
+<Section index={5} title="Two charges make a dipole">
 
-When you have many charges, you do not multiply or convolve or do anything clever. You add the field <Term slug="vector">vectors</Term>, one source at a time. This is the <Term slug="superposition-principle">principle of superposition</Term>, the same principle that worked for forces in Coulomb's law — once you divide forces by the test charge, the principle survives the division.
+With several charges, each makes its field as if the others were not there, and the fields add as vectors. This is <Term slug="superposition-principle">superposition</Term>, and it is a fact of experiment. With $r_i$ the distance from charge $q_i$ to the point, and $\hat{\mathbf r}_i$ the direction from the one to the other,
 
-<EquationBlock id="EQ.02">
-  <span className="font-mono text-lg">E_total(r) = Σ_i  k · q_i · (r − r_i) / |r − r_i|³</span>
+<EquationBlock id="EQ.03">
+$$\mathbf E = \sum_i k\,\frac{q_i}{r_i^2}\,\hat{\mathbf r}_i$$
 </EquationBlock>
 
-The Σ symbol is "sum over": for every source charge `q_i` sitting at position `r_i`, compute its contribution to the field at the point `r`, then add them all up as vectors. The factor `(r − r_i) / |r − r_i|³` packages two things at once — direction (the unit vector from source to field point) and magnitude (1/r²). Superposition is the linchpin. It is what makes a field calculation tractable in the first place.
+The first use of it is the <Term slug="electric-dipole">dipole</Term>: charges $+q$ and $-q$, a distance $d$ apart. Its strength is the dipole moment, a vector from the negative charge to the positive one.
 
-</Section>
+<EquationBlock id="EQ.04">
+$$\mathbf p = q\,\mathbf d$$
+</EquationBlock>
 
-<Section index={4} title="Dipole field">
+Go out along the axis, to a distance $r$ from the centre on the positive side. One charge is at $r - d/2$ and pushes away; the other is at $r + d/2$ and pulls back:
 
-The simplest non-trivial arrangement is a **dipole**: a positive charge and an equal negative charge separated by a small distance. Atoms behave like dipoles when you push their electron clouds slightly off-centre. Water molecules are permanent dipoles. Antennas radiate as dipoles. The picture is everywhere.
+$$E_{\text{axis}} = kq\left[\frac{1}{(r-\frac d2)^2} - \frac{1}{(r+\frac d2)^2}\right] = \frac{2kq\,d\,r}{\left(r^2-\frac{d^2}{4}\right)^2}$$
 
-<SceneCard caption="FIG.02b — field lines of a dipole" className="w-full">
+Now stand on the perpendicular bisector instead, at a distance $r$ from the centre. Both charges are $\sqrt{r^2+d^2/4}$ away and their fields are equally strong. The parts along the bisector cancel. The parts along the axis add, each a fraction $(d/2)/\sqrt{r^2+d^2/4}$ of the whole:
+
+$$E_\perp = \frac{kq\,d}{\left(r^2+\frac{d^2}{4}\right)^{3/2}}$$
+
+This field points against $\mathbf p$. Far away, $d^2/4$ is negligible beside $r^2$, and both results become simple:
+
+<EquationBlock id="EQ.05">
+$$E_{\text{axis}} \approx \frac{2kp}{r^3}, \qquad E_\perp \approx \frac{kp}{r^3}$$
+</EquationBlock>
+
+Each charge alone falls as $1/r^2$. Together they nearly cancel, and what is left falls one power faster. Only the product $qd$ survives: from far away, a large charge with a small separation looks the same as a small charge with a large one.
+
+<SceneCard caption="FIG.02b — field lines of a dipole, with a probe. The probe reads the field at one point. Far from the pair, the field times r³ settles to a constant: 2kp along the axis, kp across the middle." className="w-full">
   <FieldLinesDipoleScene />
 </SceneCard>
 
-Lines leave the positive charge in every direction, but they cannot escape — every one of them eventually curves back and lands on the negative charge. Drag the probe through the figure: the amber arrow always runs along the line through it. Far from the pair, the two contributions almost cancel. What survives is a residual field that falls off as 1/r³ instead of 1/r². The intuition: from far away, you cannot resolve the two charges as separate, so the leading 1/r² piece subtracts itself, and the next-order correction takes over. The rate is set by the **dipole moment** `p = q · d`, where `d` is the separation vector pointing from − to +. The readout `|E|·r³` makes it visible: move the probe outward and the product levels off, at `2kp` along the axis and half that across the middle.
+Drag the probe outward and watch $|E|\,r^3$ settle. Follow the lines as well. Those that leave the positive charge arrive at the negative one, some after a long way round outside the picture. One does not: the line that leaves along the axis runs off to infinity.
 
 </Section>
 
-<Section index={5} title="Parallel plates">
+<Section index={6} title="A field that is the same everywhere">
 
-Take a positive sheet of charge and a negative sheet of charge and hold them parallel a small distance apart. The field of an infinite sheet is constant — it does not weaken with distance at all. Its field lines leave the sheet straight and parallel, and parallel lines never spread out, so their density never drops. Gauss's law, in the next topic, gives the value: `σ/(2ε₀)` on each side, where σ is the charge per square metre. Stack two such sheets with opposite signs and the fields cancel outside, while inside they add to `σ/ε₀`. The result is a region of nearly uniform field running straight from + to −.
+Between two large parallel plates, one charged with $+\sigma$ coulombs per square metre and the other with $-\sigma$, the field is nearly uniform. Each plate alone would give $\sigma/2\varepsilon_0$ on both of its sides, a result [the next page](/electromagnetism/gauss-law) derives. Between the plates the two fields point the same way and add; outside they oppose and cancel:
 
-<SceneCard caption="FIG.02c — parallel plates with edge fringing" className="w-full">
+<EquationBlock id="EQ.06">
+$$E = \frac{\sigma}{\varepsilon_0}$$
+</EquationBlock>
+
+That is exact for endless plates. Real ones have edges, where the field bows out and leaks round the back.
+
+<SceneCard caption="FIG.02c — parallel plates and the fringe at their edges. The field is computed for plates 4 m wide and endless into the page. Close the gap, and the middle approaches the ideal value." className="w-full">
   <FieldLinesParallelPlatesScene />
 </SceneCard>
 
-In the middle of the plates the lines are evenly spaced and parallel — a textbook uniform field. Out at the edges they bow outward in graceful arcs. That bowing is called **fringing**, and it is what real capacitors look like once you stop pretending the plates are infinite. The figure computes it exactly for plates 4 m wide: close the gap and the field in the middle approaches the ideal `σ/ε₀`, while the field leaking outside shrinks; open it and both effects reverse. FIG.05, on <Term slug="capacitance-term">capacitance</Term>, picks this geometry up and gives it a number: the energy stored in a field is `½·ε₀·E²` per unit volume — the <Term slug="field-energy-density">field energy density</Term> — and a parallel-plate capacitor is the cleanest place to see that formula at work.
+This drawing, unlike the first, can be trusted for strength. The plates are endless into the page, the field has no part in that direction, and lines that spread on paper are spreading as much as they do in space. With a gap a tenth of the width, the field in the middle is within 7 percent of $\sigma/\varepsilon_0$.
+
+Put a dipole into a uniform field. The field pushes $+q$ one way with $qE$ and $-q$ the other way with the same force, so the net force is zero. But the two forces act on different lines, a distance $d\sin\theta$ apart, where $\theta$ is the angle between $\mathbf p$ and $\mathbf E$. They make a <Term slug="torque">torque</Term> $qE\,d\sin\theta$ that turns the dipole toward the field:
+
+<EquationBlock id="EQ.07">
+$$\boldsymbol\tau = \mathbf p\times\mathbf E, \qquad \tau = p\,E\,\sin\theta$$
+</EquationBlock>
+
+A water molecule has $p \approx 6.2\times10^{-30}$ C·m. In a strong laboratory field of $10^6$ V/m the torque on it is at most $6.2\times10^{-24}$ N·m. The energy of turning it is some 650 times smaller than the thermal energy $k_BT$ at room temperature (here $k_B$ is Boltzmann's constant), so the molecules are knocked about almost at random and lean toward the field only slightly on average. That slight lean is the usual explanation of why water is such a strong [dielectric](/electromagnetism/polarization-and-bound-charges).
 
 </Section>
 
-<Section index={6} title="Where it matters">
+<Section index={7} title="An electron crosses the gap">
 
-A century-and-a-half after Faraday, the field is no longer a metaphysical luxury. It is the explanation. The cathode-ray oscilloscope, the instrument on every electronics bench of the twentieth century, steered its electron beam across the screen by passing it between two pairs of charged plates — the parallel-plate figure above, with the voltage swept thousands of times a second. (Television tubes did the same job with magnetic coils.) Industrial inkjet printers, the kind that stamp dates on cans and bottles, use the same trick: each ink droplet picks up a charge as it leaves the nozzle, falls between charged plates, and lands where the field sends it. Atomic physics is electric fields all the way down — the electrons in every atom you have ever touched are bound by the field of the nucleus, and the chemistry of every reaction is the rearrangement of those bound configurations under the influence of neighbouring fields.
+In 1883 <PhysicistLink slug="heinrich-hertz">Heinrich Hertz</PhysicistLink> sent cathode rays between two charged plates and saw no deflection, which seemed to say that the rays carried no charge. In 1897 J. J. Thomson, in Cambridge, repeated the test and at first saw none either. Then he pumped the tube to a better vacuum. The rays, he found, had been making the leftover gas conduct, and its charges had screened the field. With the gas mostly gone, plates 5 cm long and 1.5 cm apart bent the beam, and he could detect the effect with as little as two volts between them. The beam moved toward the positive plate. Cathode rays were negative particles: electrons.
 
-<Callout variant="intuition">
-The hardest mental switch in the whole module is this one. Stop thinking "charges pull on charges across empty space." Start thinking "charges source a field, and the field pushes the charges that sit in it." Faraday made the switch in the 1830s by looking at iron filings. <PhysicistLink slug="james-clerk-maxwell">Maxwell</PhysicistLink>, thirty years later, would write the equations that prove it.
-</Callout>
+The motion is one you already know from [projectiles](/classical-mechanics/vectors-and-projectile-motion). Along the beam there is no force, so the speed $v_0$ stays the same. Across it there is a constant acceleration $eE/m$ toward the positive plate. The path is a <Term slug="parabola">parabola</Term>, with $eE/m$ in the place of $g$. In a time $t = L/v_0$ between plates of length $L$ the electron moves sideways by
 
-The field as a real, independent thing is the foundation everything that follows is built on. <PhysicistLink slug="carl-friedrich-gauss">Gauss</PhysicistLink>'s law, [the next topic](/electromagnetism/gauss-law), is what happens when you ask how much of the field is poking through a closed surface — its <Term slug="flux">flux</Term>. <Term slug="maxwell-equations-term">Maxwell's equations</Term>, six modules from now, are what happens when you let the field move.
+$$y = \frac12\,\frac{eE}{m}\left(\frac{L}{v_0}\right)^2$$
+
+Take plates 4.0 cm long and 2.0 cm apart with 300 V across them, so that $E = 1.5\times10^4$ N/C, and an electron at $2.0\times10^7$ m/s. It crosses in 2 ns, with an acceleration of $2.6\times10^{15}$ m/s², and comes out 5.3 mm off the middle. From there no force acts. It flies straight on, and 10 cm further it strikes the screen 3.2 cm from where it was aimed.
+
+<SceneCard caption="FIG.02d — an electron between deflection plates. A parabola inside the field, a straight line after it. The voltages and the plate length decide where the electron lands." className="w-full">
+  <ElectronDeflectionScene />
+</SceneCard>
+
+The speed came from an accelerating voltage $V_a$ in the electron gun, with $eV_a = \frac12 mv_0^2$. Put that in, write $V_d$ for the plate voltage, so that $E = V_d/d$ across the gap $d$, and add the straight flight over the distance $D$ to the screen:
+
+<EquationBlock id="EQ.08">
+$$Y = \frac{V_d\,L}{2\,d\,V_a}\left(\frac L2 + D\right)$$
+</EquationBlock>
+
+Charge and mass have gone. This is why Thomson could not find $e/m$ from this deflection and the voltages alone; he used a magnetic field as well, to measure the speed. It is also what makes the oscilloscope work: the spot on its screen moves in exact proportion to the voltage on the plates. Most television tubes steered their beams with magnetic coils instead. Printers that put dates on packaging still use plates: they charge each droplet of ink and let the field aim it.
+
+And gravity? In the 7 ns of its flight the electron falls $\frac12 gt^2 \approx 2\times10^{-16}$ m, less than the size of a proton. The electric acceleration is about $3\times10^{14}$ times $g$.
+
+</Section>
+
+<Section index={8} title="What's next — counting the lines">
+
+A fixed number of lines leaves a charge, and every closed surface around it catches them all, near or far, round or crooked. Made exact, that remark finds in one line the fields that were quoted here without proof: $\sigma/2\varepsilon_0$ for a charged sheet, and $kQ/r^2$ outside a charged ball. Next: [Gauss's law](/electromagnetism/gauss-law).
 
 </Section>
 

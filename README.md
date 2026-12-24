@@ -10,7 +10,7 @@ A visual-first physics site, live at [physics.it.com](https://physics.it.com). E
 | Dictionary | About 570 terms; 36 have full articles with figures, tables and sources | `app/[locale]/dictionary/`, `lib/content/term-articles/` |
 | Physicists | About 190 profiles | `app/[locale]/physicists/` |
 | Figures | About 500 interactive scenes | `components/physics/` |
-| Playgrounds | Orbital mechanics, black hole, spacecraft globe | `app/[locale]/play/`, `components/playgrounds/` |
+| Playgrounds | Orbital mechanics, spacecraft globe, black hole, quantum light lab, matter wave lab, motion lab, electric field lab, relativity lab | `app/[locale]/play/`, `components/playgrounds/` |
 | Ask | AI tutor with streaming answers, plots and scene embeds | `app/[locale]/(app)/ask/`, `lib/ask/` |
 | Train | Step-by-step problems with answer checking and photo upload | `app/[locale]/train/`, `lib/problems/` |
 | Teaching exports | Handouts and presentation mode for teachers | `app/[locale]/teach/`, `handout/`, `present/` |

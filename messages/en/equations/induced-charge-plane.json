@@ -1,7 +1,14 @@
 {
   "name": "Induced Charge on a Grounded Plane",
-  "whatItSolves": "Gives the surface charge density induced on a large grounded plane by a charge q at height d, at a distance x along the plane from the point directly below the charge. In total it adds up to exactly −q.",
-  "whenToUse": "Working out where the induced charge on a grounded plate sits and how dense it is, and checking that the field at the surface equals σ/ε₀.",
-  "whenNotTo": "Plates that are small compared with d, or not grounded. Points that are not on the conductor's surface.",
-  "commonMistakes": "Forgetting the sign: the induced charge is opposite to q. Using (x² + d²) without the 3/2 power. Leaving d in centimetres."
+  "whatItSolves": "Gives the surface charge density induced on a large grounded plane by a charge q at height d, at a distance x along the plane from the point directly below the charge. It is ε₀ times the field at the surface, and over the whole plane it adds up to −q.",
+  "whenToUse": "Finding where the induced charge on a grounded plate sits and how dense it is, or the field at the surface, which is σ/ε₀.",
+  "whenNotTo": "Plates that are not large compared with d, or curved. Points that are not on the conductor's surface.",
+  "commonMistakes": "Dividing the field by ε₀ instead of multiplying. Using the field of the real charge alone, which gives half the answer below the charge. Forgetting that the induced charge is opposite to q, or the power 3/2.",
+  "validity": "Point charge at rest, plane infinite, perfectly conducting and grounded, so that charge can come from the ground.",
+  "symbols": {
+    "sigma": "Induced charge per square metre at distance x, opposite in sign to q.",
+    "q": "The real charge, with its sign.",
+    "d": "Height of the charge above the plane.",
+    "x": "Distance along the plane from the foot of the charge."
+  }
 }

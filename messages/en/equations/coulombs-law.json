@@ -2,6 +2,14 @@
   "name": "Coulomb's Law",
   "whatItSolves": "Gives the size of the electric force between two point charges from the charges and the distance between them. Like charges repel and unlike charges attract, along the line joining them.",
   "whenToUse": "Two small charged objects, or charges far enough apart that their sizes do not matter: charged spheres, ions, an electron and a nucleus. With several charges, apply it to each pair and add the forces as vectors.",
-  "whenNotTo": "Extended charge distributions such as a charged plate or rod, unless you integrate over them, and charges moving fast enough that magnetic forces matter. Inside a material, the force is weakened by the material's permittivity.",
-  "commonMistakes": "Leaving charges in microcoulombs or distances in centimetres while k is in SI units. Forgetting to square r. Adding the charges instead of multiplying them. Treating the sign of the result as part of the size rather than as the direction: attractive or repulsive."
+  "whenNotTo": "Charged bodies whose size matters, such as a plate, a rod or two metal balls close together: add up the forces from their small parts, with the charge where it really sits. Charges moving at a good fraction of the speed of light, which also act on each other magnetically. Charges in an insulator, where the force is weaker by its dielectric constant.",
+  "commonMistakes": "Leaving charges in microcoulombs or distances in centimetres while k is in SI units. Forgetting to square r. Adding the charges instead of multiplying them. Treating the sign of the result as part of the size rather than as the direction: attractive or repulsive.",
+  "validity": "Point charges at rest in a vacuum. It also holds outside a ball whose charge is spread evenly, with r measured from its centre. Experiment puts the exponent of r at 2 to within a few parts in 10¹⁶.",
+  "symbols": {
+    "F": "Size of the force on each charge; the same for both.",
+    "k": "Coulomb's constant, 8.99 × 10⁹ N·m²/C² in a vacuum.",
+    "q_1": "First charge, with its sign.",
+    "q_2": "Second charge, with its sign.",
+    "r": "Distance between the charges, or between the centres of evenly charged balls."
+  }
 }

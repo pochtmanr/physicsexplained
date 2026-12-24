@@ -1,7 +1,15 @@
 {
   "name": "Image Charge for a Grounded Sphere",
-  "whatItSolves": "Gives the image charge q′ and its distance b from the centre for a charge q at distance a from the centre of a grounded conducting sphere of radius R. The real charge and the image together hold the whole sphere at zero potential.",
-  "whenToUse": "Point charges outside a grounded metal sphere: the force on the charge, the field outside the sphere, and the charge induced on it (equal to q′).",
-  "whenNotTo": "Points inside the sphere, where the image does not describe anything real. An isolated (ungrounded) sphere, which needs a second image at the centre to keep its net charge.",
-  "commonMistakes": "Taking the image to be −q, as for a plane. Measuring b from the surface instead of from the centre. Using a instead of a − b as the distance between the real charge and its image."
+  "whatItSolves": "Gives the image charge q′ and its distance b from the centre for a charge q at distance a from the centre of a grounded conducting sphere of radius R. The two together hold the whole sphere at zero potential.",
+  "whenToUse": "Point charges outside a grounded metal sphere: the force on the charge, the field outside the sphere, and the total charge induced on it, which equals q′.",
+  "whenNotTo": "Points inside the sphere, where the image describes nothing real. An insulated sphere, which needs a second image at the centre to keep its own charge.",
+  "commonMistakes": "Taking the image to be −q, as for a plane. Measuring b from the surface instead of from the centre. Using a instead of a − b as the distance between the charge and its image.",
+  "validity": "Point charge at rest outside a perfectly conducting sphere at zero potential, a greater than R. Close to the surface the result goes over into the plane mirror image.",
+  "symbols": {
+    "q_prime": "Image charge, opposite in sign to q and smaller.",
+    "b": "Distance of the image from the centre, towards the real charge.",
+    "q": "The real charge, with its sign.",
+    "R": "Radius of the sphere.",
+    "a": "Distance of the real charge from the centre."
+  }
 }

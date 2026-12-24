@@ -1,0 +1,13 @@
+{
+  "name": "Quantisation of Charge",
+  "whatItSolves": "Says that the charge of any body is a whole number of elementary charges, and gives that number.",
+  "whenToUse": "To count how many electrons were moved, to find the charge of an ion or a nucleus, or to see why everyday charge looks continuous: a nanocoulomb is six billion elementary charges.",
+  "whenNotTo": "To quarks inside protons and neutrons, which carry thirds of e but are never found alone. Not needed for ordinary circuits and charged bodies, where the grains are far too small to notice.",
+  "commonMistakes": "Giving the electron the charge +e: e is positive and the electron has −e. Taking N as the number of electrons in the body instead of the surplus or shortage. Accepting a fraction for N.",
+  "validity": "Holds for every free particle and body measured. The value of e is exact, because the coulomb has been defined by it since 2019.",
+  "symbols": {
+    "Q": "Net charge of the body, with its sign.",
+    "N": "Number of protons minus number of electrons: a whole number, positive, negative or zero.",
+    "e": "Elementary charge: the charge of a proton."
+  }
+}

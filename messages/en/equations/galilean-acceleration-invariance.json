@@ -1,0 +1,12 @@
+{
+  "name": "Acceleration Is the Same in Every Inertial Frame",
+  "whatItSolves": "Says that two inertial observers find different velocities for the same body and the same acceleration. Mass and force are the same for both, so Newton's second law has the same form for both.",
+  "whenToUse": "To choose the easiest inertial frame for a problem: the forces and accelerations found there hold in every other one.",
+  "whenNotTo": "If one of the frames accelerates. Then its acceleration has to be subtracted, and a fictitious force appears.",
+  "commonMistakes": "Expecting other quantities to be shared as well: velocity, momentum and kinetic energy differ from frame to frame. Reading it as saying that motion does not matter: only steady motion in a straight line drops out.",
+  "validity": "Newtonian mechanics, for speeds far below that of light, between two frames whose relative velocity is constant.",
+  "symbols": {
+    "a": "Acceleration of the body in the first frame, a vector.",
+    "ap": "Acceleration of the same body in the second frame, a vector."
+  }
+}

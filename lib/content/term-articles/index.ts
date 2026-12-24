@@ -1,4 +1,9 @@
 import { abbeNumber } from "./abbe-number";
+import { luminiferousAether } from "./aether-luminiferous";
+import { michelsonMorleyExperiment } from "./michelson-morley-experiment";
+import { interferometer } from "./interferometer";
+import { stellarAberration } from "./stellar-aberration";
+import { lengthContraction } from "./length-contraction";
 import { anomalousMagneticMoment } from "./anomalous-magnetic-moment";
 import { anomalousDispersion } from "./anomalous-dispersion";
 import { abrahamLorentzEquation } from "./abraham-lorentz-equation";
@@ -61,6 +66,22 @@ import { entropy } from "./entropy";
 import { epicycle } from "./epicycle";
 import { escapeVelocity } from "./escape-velocity";
 import { faradayCage } from "./faraday-cage";
+import { lightningRod } from "./lightning-rod";
+import { dielectricBreakdown } from "./dielectric-breakdown";
+import { electricPotentialTerm } from "./electric-potential-term";
+import { volt } from "./volt";
+import { equipotential } from "./equipotential";
+import { permittivity } from "./permittivity";
+import { dielectricConstant } from "./dielectric-constant";
+import { imageCharge } from "./image-charge";
+import { capacitanceTerm } from "./capacitance-term";
+import { capacitor } from "./capacitor";
+import { leydenJar } from "./leyden-jar";
+import { farad } from "./farad";
+import { fieldEnergyDensity } from "./field-energy-density";
+import { capacitorCharging } from "./capacitor-charging";
+import { inducedCharge } from "./induced-charge";
+import { electricalConductor } from "./electrical-conductor";
 import { focus } from "./focus";
 import { force } from "./force";
 import { mass } from "./mass";
@@ -117,6 +138,16 @@ import { probabilityAmplitude } from "./probability-amplitude";
 import { complementarity } from "./complementarity";
 import { quantumEraser } from "./quantum-eraser";
 import { inertialFrame } from "./inertial-frame";
+import { galileanInvariance } from "./galilean-invariance";
+import { galileanTransformation } from "./galilean-transformation";
+import { absoluteTime } from "./absolute-time";
+import { speedOfLight } from "./speed-of-light";
+import { rotatingMirror } from "./rotating-mirror";
+import { lorentzTransformation } from "./lorentz-transformation";
+import { simultaneityRelative } from "./simultaneity-relative";
+import { timeDilation } from "./time-dilation";
+import { lightClock } from "./light-clock";
+import { twoPostulates } from "./two-postulates";
 import { fictitiousForce } from "./fictitious-force";
 import { centrifugalForce } from "./centrifugal-force";
 import { foucaultPendulum } from "./foucault-pendulum";
@@ -131,9 +162,34 @@ import { parabola } from "./parabola";
 import { range } from "./range";
 import { monkeyAndHunter } from "./monkey-and-hunter";
 import { weight } from "./weight";
+import { gaussianSurface } from "./gaussian-surface";
+import { gradient } from "./gradient";
+import { lineIntegral } from "./line-integral";
+import { divergence } from "./divergence";
+import { laplaceEquation } from "./laplace-equation";
 import type { TermArticle } from "./types";
+import { electricCharge } from "./electric-charge";
+import { elementaryCharge } from "./elementary-charge";
+import { coulombUnit } from "./coulomb-unit";
+import { torsionBalance } from "./torsion-balance";
+import { superpositionPrinciple } from "./superposition-principle";
+import { electricField } from "./electric-field";
+import { fieldLine } from "./field-line";
+import { electricDipole } from "./electric-dipole";
+import { chargeDensity } from "./charge-density";
+import { flux } from "./flux";
 
 const ARTICLES: Readonly<Record<string, TermArticle>> = {
+  "aether-luminiferous": luminiferousAether,
+  "michelson-morley-experiment": michelsonMorleyExperiment,
+  interferometer,
+  "stellar-aberration": stellarAberration,
+  "length-contraction": lengthContraction,
+  "electric-charge": electricCharge,
+  "elementary-charge": elementaryCharge,
+  "coulomb-unit": coulombUnit,
+  "torsion-balance": torsionBalance,
+  "superposition-principle": superpositionPrinciple,
   velocity,
   derivative,
   "free-fall": freeFall,
@@ -216,6 +272,22 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   epicycle,
   "escape-velocity": escapeVelocity,
   "faraday-cage": faradayCage,
+  "lightning-rod": lightningRod,
+  "dielectric-breakdown": dielectricBreakdown,
+  "electric-potential-term": electricPotentialTerm,
+  volt,
+  equipotential,
+  permittivity,
+  "dielectric-constant": dielectricConstant,
+  "image-charge": imageCharge,
+  "capacitance-term": capacitanceTerm,
+  capacitor,
+  "leyden-jar": leydenJar,
+  farad,
+  "field-energy-density": fieldEnergyDensity,
+  "capacitor-charging": capacitorCharging,
+  "induced-charge": inducedCharge,
+  "electrical-conductor": electricalConductor,
   focus,
   "inverse-square-law": inverseSquareLaw,
   isochronism,
@@ -264,9 +336,29 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "newtons-laws-of-motion": newtonsLawsOfMotion,
   "normal-force": normalForce,
   "inertial-frame": inertialFrame,
+  "galilean-invariance": galileanInvariance,
+  "galilean-transformation": galileanTransformation,
+  "absolute-time": absoluteTime,
+  "speed-of-light": speedOfLight,
+  "rotating-mirror": rotatingMirror,
+  "lorentz-transformation": lorentzTransformation,
+  "simultaneity-relative": simultaneityRelative,
+  "time-dilation": timeDilation,
+  "light-clock": lightClock,
+  "two-postulates": twoPostulates,
   "fictitious-force": fictitiousForce,
   "centrifugal-force": centrifugalForce,
   "foucault-pendulum": foucaultPendulum,
+  "gaussian-surface": gaussianSurface,
+  gradient,
+  "line-integral": lineIntegral,
+  divergence,
+  "laplace-equation": laplaceEquation,
+  "electric-field": electricField,
+  "field-line": fieldLine,
+  "electric-dipole": electricDipole,
+  "charge-density": chargeDensity,
+  flux,
 };
 
 /** The full article about a term; undefined if it has only its stored text. */

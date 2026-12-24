@@ -979,5 +979,428 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coriolis_-_Th%C3%A9orie_math%C3%A9matique_des_effets_du_jeu_de_billard,_1835.djvu",
     "modified": "Rotated and cropped"
+  },
+  "charles-augustin-de-coulomb/torsion-balance-1785.avif": {
+    "width": 1277,
+    "height": 1600,
+    "credit": "Fossier (drawing) and Y. Le Gouaz (engraving), Mémoires de l'Académie royale des sciences, 1785, plate XIII",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Balance_de_Charles_Augustin_de_Coulomb.png",
+    "modified": null
+  },
+  "charles-augustin-de-coulomb/friction-bench-1821.avif": {
+    "width": 741,
+    "height": 600,
+    "credit": "Charles-Augustin Coulomb, Théorie des machines simples, Paris edition of 1821, plate 1",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Appareil_de_Coulomb.jpg",
+    "modified": null
+  },
+  "henry-cavendish/globe-and-hemispheres.avif": {
+    "width": 1600,
+    "height": 1161,
+    "credit": "The Electrical Researches of the Honourable Henry Cavendish, edited by James Clerk Maxwell, Cambridge, 1879, page 106, fig. 12; scan by the University of Toronto, Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/electricalresear00caveuoft",
+    "modified": "Cropped"
+  },
+  "henry-cavendish/density-of-the-earth-1798.avif": {
+    "width": 699,
+    "height": 524,
+    "credit": "Henry Cavendish, 1798, fig. 1; from the 1900 reprint edited by A. S. Mackenzie",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cavendish_Experiment.png",
+    "modified": null
+  },
+  "joseph-priestley/electrical-machine.avif": {
+    "width": 1279,
+    "height": 1600,
+    "credit": "Joseph Priestley (drawing), The History and Present State of Electricity, plate VII; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Electrostatic_machine;_Joseph_Priestley_Wellcome_M0012615.jpg",
+    "modified": null
+  },
+  "joseph-priestley/battery-of-jars.avif": {
+    "width": 1600,
+    "height": 1000,
+    "credit": "Joseph Priestley's battery of sixty-four Leyden jars; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Battery_of_sixty-four_Leiden_jars_used_by_Joseph_Priestley._Wellcome_M0012616.jpg",
+    "modified": null
+  },
+  "joseph-priestley/pneumatic-trough-1775.avif": {
+    "width": 1063,
+    "height": 875,
+    "credit": "Joseph Priestley, Experiments and Observations on Different Kinds of Air, frontispiece",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Priestley_Joseph_pneumatic_trough.jpg",
+    "modified": null
+  },
+  "robert-millikan/oil-drop-scheme-1917.avif": {
+    "width": 1600,
+    "height": 1224,
+    "credit": "Robert Andrews Millikan, The Electron, Chicago, 1917",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scheme_of_Millikan%27s_apparatus.jpg",
+    "modified": null
+  },
+  "robert-millikan/oil-drop-vessel.avif": {
+    "width": 1137,
+    "height": 1600,
+    "credit": "Daderot, 2014; Museum of Science and Industry, Chicago",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Millikan%27s_Oil_Drop_apparatus,_c._1916,_used_by_Robert_Millikan_and_Harvey_Fletcher_in_several_experiments_to_measure_an_electron%27s_charge_-_Museum_of_Science_and_Industry_(Chicago)_-_DSC06505.JPG",
+    "modified": null
+  },
+  "robert-millikan/stopping-voltage-1916.avif": {
+    "width": 1420,
+    "height": 810,
+    "credit": "Robert Andrews Millikan, A Direct Photoelectric Determination of Planck's \"h\", Physical Review 7, 355 (1916)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Millikan_photoelectric_experiment_1906.jpg",
+    "modified": null
+  },
+  "carl-friedrich-gauss/heliotrope.avif": {
+    "width": 1600,
+    "height": 1200,
+    "credit": "Rendor Thuces Al'Nachkar, 2024",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moritz_Meyerstein,_Heliotrop_zweiter_Bauart_(Sammlung_des_Astrophysikalischen_Instituts_der_Univ._G%C3%B6ttingen).jpg",
+    "modified": "Resized"
+  },
+  "carl-friedrich-gauss/magnetometer.avif": {
+    "width": 1578,
+    "height": 1015,
+    "credit": "From Ernst Gerland and Friedrich Traumüller, Geschichte der physikalischen Experimentierkunst, Leipzig, 1899, fig. 403",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_magnetometer_used_by_Carl_Friedrich_Gauss,_from_Gerlach_und_F._Traum%C3%BCller,_1899.png",
+    "modified": null
+  },
+  "carl-friedrich-gauss/telegraph-reconstruction.avif": {
+    "width": 1037,
+    "height": 1600,
+    "credit": "Andrzej Otrębski, 2018",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gottingen_telegraf_cropped.jpg",
+    "modified": "Resized"
+  },
+  "simeon-denis-poisson/bright-spot.avif": {
+    "width": 1300,
+    "height": 1300,
+    "credit": "Aleksandr Berdnikov, 2016",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_photograph_of_the_Arago_spot.png",
+    "modified": "Cropped"
+  },
+  "simeon-denis-poisson/recherches-1837.avif": {
+    "width": 1131,
+    "height": 1600,
+    "credit": "Siméon Denis Poisson, Recherches sur la probabilité des jugements en matière criminelle et en matière civile, Paris, 1837, p. 206",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/recherchessurlap00pois",
+    "modified": "Cropped"
+  },
+  "pierre-simon-laplace/ice-calorimeter.avif": {
+    "width": 1269,
+    "height": 1600,
+    "credit": "Drawn by Henry Lascelles, engraved by J. Pass, Encyclopaedia Londinensis, vol. 4, London, 1801",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calorimeter_of_Lavoisier_and_La_Place_plate_xi_the_s1784m49j_3f462600t_dl_full_size.jpg",
+    "modified": "Cropped"
+  },
+  "pierre-simon-laplace/mecanique-celeste-1799.avif": {
+    "width": 1054,
+    "height": 1600,
+    "credit": "Pierre-Simon Laplace, Traité de mécanique céleste, vol. 1, Paris, 1799, p. 137; scan by the Getty Research Institute",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/gri_33125010894901",
+    "modified": "Cropped"
+  },
+  "benjamin-franklin/plate-1751.avif": {
+    "width": 1182,
+    "height": 1600,
+    "credit": "Benjamin Franklin, Experiments and Observations on Electricity, London, 1751; engraved by T. Jefferys; Dibner Library, Smithsonian, via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/experimentsobser00fran",
+    "modified": null
+  },
+  "benjamin-franklin/petition-1790.avif": {
+    "width": 1600,
+    "height": 1151,
+    "credit": "Petition of the Pennsylvania Society for Promoting the Abolition of Slavery, 3 February 1790; Records of the U.S. Senate, RG 46, U.S. National Archives",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://www.archives.gov/legislative/features/franklin",
+    "modified": "Cropped"
+  },
+  "benjamin-franklin/bottle-count-1751.avif": {
+    "width": 979,
+    "height": 1600,
+    "credit": "Benjamin Franklin, Experiments and Observations on Electricity, London, 1751, p. 2; Wellcome Library, via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/b30783471",
+    "modified": "Cropped"
+  },
+  "alessandro-volta/letter-to-banks-1800.avif": {
+    "width": 1190,
+    "height": 1600,
+    "credit": "Alessandro Volta, letter to Joseph Banks, 20 March 1800; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Letter_from_Volta_to_Joseph_Banks,_1800_Wellcome_M0018847.jpg",
+    "modified": null
+  },
+  "alessandro-volta/pile-1800.avif": {
+    "width": 1299,
+    "height": 1600,
+    "credit": "Philosophical Transactions of the Royal Society 90 (1800), plate XVII; engraved by J. Basire; scan via Zenodo",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://zenodo.org/record/1432304",
+    "modified": null
+  },
+  "pieter-van-musschenbroek/testing-machine-1729.avif": {
+    "width": 1446,
+    "height": 1335,
+    "credit": "Pieter van Musschenbroek, Physicae experimentales et geometricae dissertationes, Leiden, 1729",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Musschenbroek_traction.jpg",
+    "modified": null
+  },
+  "pieter-van-musschenbroek/leiden-experiment-1746.avif": {
+    "width": 1200,
+    "height": 1578,
+    "credit": "Jean-Antoine Nollet, Mémoires de l'Académie Royale des Sciences for 1746, plate 1; engraved by J. Ingram; Wellcome Collection",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_first_French_experiments_with_the_Leyden_Jar._Wellcome_L0002756.jpg",
+    "modified": null
+  },
+  "pieter-van-musschenbroek/institutiones-preface-1748.avif": {
+    "width": 960,
+    "height": 1598,
+    "credit": "Pieter van Musschenbroek, Institutiones physicae, Leiden, 1748; copy at the Niels Bohr Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van_Musschenbroek-3.jpg",
+    "modified": null
+  },
+  "henri-poincare/methodes-nouvelles-389.avif": {
+    "width": 995,
+    "height": 1600,
+    "credit": "Henri Poincaré, Les méthodes nouvelles de la mécanique céleste, vol. III (Paris: Gauthier-Villars, 1899), p. 389; Boston Public Library, Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/lesmthodesnouv003poin",
+    "modified": "Cropped"
+  },
+  "henri-poincare/comptes-rendus-1905.avif": {
+    "width": 1410,
+    "height": 1600,
+    "credit": "Henri Poincaré, Sur la dynamique de l'électron, Comptes rendus de l'Académie des sciences 140 (1905), p. 1505",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PoincareDynamiqueJuin.djvu",
+    "modified": "Cropped"
+  },
+  "henri-poincare/palermo-1906-p168.avif": {
+    "width": 1181,
+    "height": 1600,
+    "credit": "Henri Poincaré, Sur la dynamique de l'électron, Rendiconti del Circolo matematico di Palermo 21 (1906), p. 168",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poincar%C3%A9_-_Sur_la_dynamique_de_l%E2%80%99%C3%A9lectron.djvu",
+    "modified": "Cropped"
+  },
+  "george-francis-fitzgerald/letter-to-science-1889.avif": {
+    "width": 1097,
+    "height": 1150,
+    "credit": "G. F. FitzGerald, The Ether and the Earth's Atmosphere, Science 13, 390 (17 May 1889); JSTOR Early Journal Content, Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/jstor-1764802",
+    "modified": "Cropped"
+  },
+  "george-francis-fitzgerald/glider-1895.avif": {
+    "width": 950,
+    "height": 719,
+    "credit": "Photographer unknown, 1895; uploaded by Nesbit1973, Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fitzgerald_flying.jpg",
+    "modified": null
+  },
+  "ernst-mach/view-from-one-eye.avif": {
+    "width": 1176,
+    "height": 1364,
+    "credit": "Ernst Mach, The Analysis of Sensations; Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ernst_Mach_Inner_perspective.jpg",
+    "modified": null
+  },
+  "ernst-mach/bullet-1888.avif": {
+    "width": 1600,
+    "height": 1600,
+    "credit": "Ernst Mach, Prague, 1888; Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photography_of_bow_shock_waves_around_a_brass_bullet,_1888.jpg",
+    "modified": null
+  },
+  "ernst-mach/blunt-projectile-1890.avif": {
+    "width": 1292,
+    "height": 1600,
+    "credit": "Ernst Mach, 12 September 1890; Deutsches Museum, Munich, Archive, NL 174/3304",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schie%C3%9Fversuch_Beschriftet_mit_Doppelt_stumpfes_A.jpg",
+    "modified": null
+  },
+  "albert-michelson/velocity-of-light-manuscript.avif": {
+    "width": 1097,
+    "height": 1600,
+    "credit": "Albert A. Michelson, about 1879; Physics Department, Case Western Reserve University",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelson_-_Experimental_Determination_of_the_Speed_of_Light,_p_1.jpg",
+    "modified": "Resized"
+  },
+  "albert-michelson/interferometer-1887.avif": {
+    "width": 1600,
+    "height": 1049,
+    "credit": "A. A. Michelson and E. W. Morley, 1887",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:On_the_Relative_Motion_of_the_Earth_and_the_Luminiferous_Ether_-_Fig_3.png",
+    "modified": "Resized"
+  },
+  "albert-michelson/stellar-interferometer.avif": {
+    "width": 1600,
+    "height": 872,
+    "credit": "Eric Polk, 2023",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michelson_stellar_interferometer_oblique.jpg",
+    "modified": "Resized"
+  },
+  "edward-morley/balance-1895.avif": {
+    "width": 1400,
+    "height": 1045,
+    "credit": "Edward W. Morley, On the Densities of Oxygen and Hydrogen, Smithsonian Contributions to Knowledge 29, 1895, p. 38",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/smithsoniancontr291903smit",
+    "modified": "Cropped"
+  },
+  "edward-morley/interferometer-1905.avif": {
+    "width": 1280,
+    "height": 872,
+    "credit": "E. W. Morley and D. C. Miller, 1905",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MorleyMiller1905.png",
+    "modified": null
+  },
+  "edward-morley/water-synthesis-1895.avif": {
+    "width": 1500,
+    "height": 1381,
+    "credit": "Edward W. Morley, On the Densities of Oxygen and Hydrogen, Smithsonian Contributions to Knowledge 29, 1895, p. 100",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/smithsoniancontr291903smit",
+    "modified": "Cropped"
+  },
+  "hippolyte-fizeau/sun-1845.avif": {
+    "width": 1400,
+    "height": 1094,
+    "credit": "François Arago, Astronomie populaire, vol. 2; engraved by Guiguet fils after the daguerreotype by Fizeau and Foucault, 1845",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ARAGO_Francois_Astronomie_Populaire_T2_djvu_0201_Fig163.png",
+    "modified": "Cropped"
+  },
+  "hippolyte-fizeau/toothed-wheel-1868.avif": {
+    "width": 1470,
+    "height": 740,
+    "credit": "Amédée Guillemin, Les phénomènes de la physique, Paris, 1868, p. 267",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/b21496651",
+    "modified": "Cropped"
+  },
+  "heinrich-hertz/spiral-resonator.avif": {
+    "width": 966,
+    "height": 1400,
+    "credit": "Deutsches Museum, Munich, inv. no. 40060",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kreisf%C3%B6rmiger_Resonator_mit_Messingspirale_von_H._Herz.jpg",
+    "modified": null
+  },
+  "heinrich-hertz/parabolic-mirror.avif": {
+    "width": 816,
+    "height": 926,
+    "credit": "Heinrich Hertz, Electric Waves, London, 1893, figs. 35 and 36",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hertz_spark_gap_transmitter_and_parabolic_antenna.png",
+    "modified": null
+  },
+  "heinrich-hertz/karlsruhe-memorial.avif": {
+    "width": 1129,
+    "height": 1500,
+    "credit": "Markscheider, 2013; Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heinrich-Hertz-B%C3%BCste_Karlsruhe_2.jpg",
+    "modified": null
+  },
+  "christian-doppler/title-page-1842.avif": {
+    "width": 1200,
+    "height": 1500,
+    "credit": "Christian Doppler, Ueber das farbige Licht der Doppelsterne, Prague, 1842",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doppler_(1842)_001.jpg",
+    "modified": "Cropped"
+  },
+  "christian-doppler/colour-page-1842.avif": {
+    "width": 1101,
+    "height": 832,
+    "credit": "Christian Doppler, Ueber das farbige Licht der Doppelsterne, Prague, 1842, p. 9",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doppler_(1842)_009.jpg",
+    "modified": "Cropped"
+  },
+  "christian-doppler/utrecht-mural.avif": {
+    "width": 940,
+    "height": 700,
+    "credit": "Mural by De Strakke Hand; photograph by Sense Jan van der Molen, 2019; Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Picture_of_the_first_%27wall_formula%27_in_the_city_of_Utrecht_01.jpg",
+    "modified": "Cropped"
   }
 }

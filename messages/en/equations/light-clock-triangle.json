@@ -1,0 +1,14 @@
+{
+  "name": "Path of Light in a Moving Light Clock",
+  "whatItSolves": "Links the time of one tick of a moving light clock to the distance between its mirrors and its speed. Half the light's path, half the clock's path and the distance between the mirrors form a right triangle.",
+  "whenToUse": "To derive time dilation from the two postulates, or to find the tick of a light clock that moves at right angles to its light.",
+  "whenNotTo": "When the clock moves along its light instead of across it: the two halves of the tick are then unequal and the length between the mirrors is contracted. In the clock's own frame, where the light goes straight up and down.",
+  "commonMistakes": "Giving the slanted light a speed above c. Using the clock's own time for the time in the triangle. Letting the distance between the mirrors shrink, although it lies across the motion.",
+  "validity": "Holds for a clock in uniform motion at right angles to the line between its mirrors, in empty space.",
+  "symbols": {
+    "c": "The speed of light in empty space, the same in every inertial frame.",
+    "dt": "The time of one tick, up and back, in the frame where the clock moves.",
+    "L": "The distance between the mirrors, across the motion. It is the same in both frames.",
+    "v": "The speed of the clock."
+  }
+}

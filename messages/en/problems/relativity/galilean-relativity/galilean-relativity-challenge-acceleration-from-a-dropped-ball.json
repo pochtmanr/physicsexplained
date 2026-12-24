@@ -1,0 +1,54 @@
+{
+  "statement": "In a train without windows a passenger holds a ball 1.80 m above the floor and lets go. It lands 0.220 m from the point under the hand, towards the rear of the train. The track is straight and level, and the acceleration is steady. The driver notes that the train was moving at 12.0 m/s at the moment of release. Find the acceleration, and the distance the train covers during the fall. Use g = 9.81 m/s².",
+  "steps": {
+    "approach": {
+      "prompt": "What can the passenger find from the landing point alone?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The speed of the train.",
+          "why": "The ball shares that speed when it is let go, so it leaves no trace in the cabin. A ball in a train at a steady 12 m/s or 80 m/s lands on the mark."
+        },
+        {
+          "id": "b",
+          "text": "The acceleration of the train, but not its speed."
+        },
+        {
+          "id": "c",
+          "text": "Neither: no experiment inside a closed cabin says anything about its motion.",
+          "why": "That is true of a steady speed only. A change of speed shows at once, and here it moves the landing point by 22 cm."
+        },
+        {
+          "id": "d",
+          "text": "Both the speed and the acceleration.",
+          "why": "Only the acceleration enters d = (a/g)h. To find the speed someone has to look outside."
+        }
+      ]
+    },
+    "T": {
+      "prompt": "Find the time of the fall, in s.",
+      "hint": "The downward motion is the same in every frame: h = ½gT².",
+      "commonMistakes": [
+        "added the acceleration of the train to g"
+      ]
+    },
+    "a": {
+      "prompt": "Find the acceleration of the train, in m/s².",
+      "hint": "In the carriage the ball lags by d = ½aT² while it falls h = ½gT². Divide one by the other.",
+      "commonMistakes": [
+        "left out the factor ½ and got half the value",
+        "divided h by d instead of d by h"
+      ]
+    },
+    "s": {
+      "prompt": "Find the distance the train covers during the fall, in m.",
+      "hint": "The ball moves vT along the track, and the train moves d further than the ball.",
+      "commonMistakes": [
+        "left out the acceleration and took vT",
+        "subtracted d instead of adding it"
+      ]
+    }
+  },
+  "finalAnswerProse": "The train accelerates at 1.20 m/s² and covers 7.49 m during the fall, 22 cm more than the ball.",
+  "walkthrough": "The fall takes T = √(2 × 1.80 / 9.81) = 0.606 s.\n\nMeasured from the track the ball keeps its 12.0 m/s, and the train gains on it by ½aT². That is the distance on the floor: d = ½aT². With h = ½gT² the time drops out: d/h = a/g, so a = 9.81 × 0.220/1.80 = 1.20 m/s².\n\nDuring the fall the ball moves 12.0 × 0.606 = 7.27 m along the track. The train moves 7.27 + 0.22 = 7.49 m.\n\nThe passenger could have found the acceleration with a weight on a string as well: it hangs at the angle whose tangent is a/g, here 7.0° from the vertical, and the ball falls parallel to it."
+}

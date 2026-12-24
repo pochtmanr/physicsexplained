@@ -5,17 +5,22 @@ import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { InterferometerApparatusScene } from "@/components/physics/michelson-morley/interferometer-apparatus-scene";
+import { InterferometerArmsScene } from "@/components/physics/michelson-morley/interferometer-arms-scene";
 import { FringePredictionVsDataScene } from "@/components/physics/michelson-morley/fringe-prediction-vs-data-scene";
 import { AetherWindAttemptScene } from "@/components/physics/michelson-morley/aether-wind-attempt-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Albert Michelson", href: "/physicists/albert-michelson" },
+  { type: "physicist", label: "Edward Morley", href: "/physicists/edward-morley" },
   { type: "physicist", label: "Hendrik Antoon Lorentz", href: "/physicists/hendrik-antoon-lorentz" },
-  { type: "physicist", label: "James Clerk Maxwell", href: "/physicists/james-clerk-maxwell" },
+  { type: "physicist", label: "George Francis FitzGerald", href: "/physicists/george-francis-fitzgerald" },
+  { type: "physicist", label: "Hippolyte Fizeau", href: "/physicists/hippolyte-fizeau" },
+  { type: "term", label: "Michelson–Morley experiment", href: "/dictionary/michelson-morley-experiment" },
+  { type: "term", label: "Interferometer", href: "/dictionary/interferometer" },
   { type: "term", label: "Luminiferous aether", href: "/dictionary/aether-luminiferous" },
-  { type: "term", label: "Galilean invariance", href: "/dictionary/galilean-invariance" },
-  { type: "term", label: "Lorentz transformation", href: "/dictionary/lorentz-transformation" },
+  { type: "term", label: "Stellar aberration", href: "/dictionary/stellar-aberration" },
   { type: "term", label: "Length contraction", href: "/dictionary/length-contraction" },
+  { type: "term", label: "Lorentz transformation", href: "/dictionary/lorentz-transformation" },
 ]}>
 
 
@@ -25,83 +30,144 @@ import { AetherWindAttemptScene } from "@/components/physics/michelson-morley/ae
   subtitle="An interferometer asks the wind which way it blows, and gets no answer."
 />
 
-<Section index={1} title="The wind that ought to be there">
+<Section index={1} title="A stone turning in a cellar">
 
-By the late 1880s the question was no longer whether light was a wave — Maxwell's equations had decided that — but what it was a wave *in*. Sound waves are oscillations of air. Water waves are oscillations of water. Light waves were assumed to be oscillations of the <Term slug="aether-luminiferous">luminiferous aether</Term>, a medium so subtle it pervaded all space and yet so rigid that transverse oscillations could rip through it at three hundred million metres a second. Maxwell's 1865 wave equation contains a constant $c = 1/\sqrt{\mu_0 \varepsilon_0}$ but says nothing about which frame to measure that $c$ in. The natural answer, compatible with Galilean intuition, was a privileged frame — the rest-frame of the aether — in which Maxwell's equations held cleanly. In every other frame, Galilean velocity addition should kick in and a moving observer should see light at $c \pm v$ depending on direction.
+Near noon on 8 July 1887, in the basement of a student dormitory in Cleveland, Ohio, a block of stone a metre and a half square was turning on a ring of mercury, once in six minutes. A lamp, sixteen metal mirrors and a small telescope turned with it. An observer walked round with the stone, one eye at the telescope, and at each of sixteen marks read off the position of a dark line in a striped patch of light.
 
-If that picture is right, the Earth — orbiting the Sun at about thirty kilometres per second — must be sailing through an aether wind. A laboratory bolted to the spinning rock should feel that wind the way a cyclist feels still air on a fast road. The wind is real, the prediction goes, so the wind is measurable. The instrument that measures it is the interferometer, and the man who built the most sensitive one of his century was <PhysicistLink slug="albert-michelson" />.
+The stone belonged to <PhysicistLink slug="albert-michelson">Albert Michelson</PhysicistLink>, professor of physics at the Case School of Applied Science, and <PhysicistLink slug="edward-morley">Edward Morley</PhysicistLink>, who taught chemistry next door at Western Reserve University. They were looking for a wind. If light is a wave in a medium, the <Term slug="aether-luminiferous">luminiferous aether</Term>, and if that medium stands still while the Earth circles the Sun, then the aether streams through every laboratory at the Earth's own speed, $29.8\ \text{km/s}$. [Maxwell's equations](/relativity/maxwell-and-the-speed-of-light) give light one speed, $c$. In the wind, the [Galilean rule](/relativity/galilean-relativity) says, it should be a little faster one way than another.
+
+The stone found nothing of the size expected. This page works out what it should have found, shows the numbers they published, and asks what those numbers did and did not rule out.
 
 </Section>
 
-<Section index={2} title="The instrument">
+<Section index={2} title="A race between two journeys">
 
-The trick, in one sentence: split a beam of monochromatic light into two perpendicular paths of equal length, bounce each half off an end-mirror, recombine them, and look at the interference fringes. If both paths take the same time, the fringes sit still; if one path takes longer than the other by even a small fraction of a wavelength, the fringes shift by a corresponding fraction of a fringe-width.
+Timing light in one direction needs two clocks set to the same time, and nobody could set clocks that well. So the light has to come back, and then most of the wind's effect cancels: what the light loses on the way out it nearly regains on the way home. Michelson's idea was to look at the part that does not cancel, by racing two beams against each other.
 
-<SceneCard caption="FIG.03a — the Michelson interferometer schematic. Sodium-D-line source feeds a 45° beam splitter; two perpendicular arms fold the light to end mirrors and back; recombined output forms the fringe pattern on the right. The whole optical bench rotates on a mercury-floated granite slab — slow in the original 1887 protocol (one full turn in roughly six minutes), sped up here for visibility.">
+A swimmer shows why anything is left. She swims at $2\ \text{m/s}$ in a river that flows at $1.2\ \text{m/s}$. To go $80\ \text{m}$ upstream and back takes her $100 + 25 = 125$ seconds. To go $80\ \text{m}$ straight across and back she must aim a little upstream. Her speed across is then $\sqrt{2^2 - 1.2^2} = 1.6\ \text{m/s}$, and she needs $100$ seconds. Both journeys lose against still water, where she would take $80$, but the one along the stream loses more. She spends longer fighting the current than riding it.
+
+In an <Term slug="interferometer">interferometer</Term> light swims both ways at once. A half-silvered glass splits one beam into two at right angles. Each runs along its arm to a mirror, comes back, and the two are laid on top of each other again in the telescope. Where crests meet crests the patch is bright, where crests meet troughs it is dark. If one beam falls behind by a single wavelength, the whole pattern of stripes moves along by one stripe.
+
+<SceneCard caption="FIG.03a — the instrument of 1887, seen from above, in the wind. One arm lies along the wind, the other across it, and every quarter turn they change places. The upper strip shows how the fringes should move in a wind of 29.8 km/s, the lower one how they were seen to stay. The turn took six minutes; the arms can be exchanged for those of 1881 and 1904." className="w-full">
   <InterferometerApparatusScene />
 </SceneCard>
 
-The aether-wind prediction is straightforward. Let arm length be $L$, source wavelength be $\lambda$, apparatus speed through the aether be $v$. The arm pointing along the wind sees light fight upstream then sail downstream; the arm perpendicular to the wind sees light traverse a slight diagonal in both directions. Working out the round-trip times to first order in $\beta = v/c$ and converting the time difference into a fringe count gives
-
-<EquationBlock id="EQ.01">
-$$ \Delta n = \frac{2L}{\lambda}\,\frac{v^2}{c^2}. $$
-</EquationBlock>
-
-That is the *peak* shift, achieved when the apparatus is aligned with the wind. As the bench rotates by an angle $\theta$, the two arms exchange roles, and the shift relative to the $\theta = 0$ orientation traces a $\cos 2\theta$ — a $\pi$-periodic curve, two full peaks per rotation:
-
-<EquationBlock id="EQ.02">
-$$ \Delta n(\theta) = \frac{2L}{\lambda}\,\frac{v^2}{c^2}\,\cos 2\theta. $$
-</EquationBlock>
-
-For the apparatus Michelson and Edward Morley assembled in the basement of Adelbert Hall at Case Western Reserve University in 1887 — a granite slab floating on a one-and-a-half-tonne pool of mercury, with mirrors folding the round-trip optical path eight times to give an effective $L \approx 11~\text{m}$, illuminated by a sodium D-line lamp at $\lambda = 589~\text{nm}$, riding the Earth's $v \approx 30~\text{km/s}$ orbital motion — the formula returns
-
-$$ \Delta n \approx 0.37 \text{ fringes}. $$
-
-A third of a fringe-width. The eye can resolve a hundredth of a fringe-width on the same plate. The signal sits more than thirty times above the noise. If the aether is there, this experiment cannot miss.
+Nobody knows beforehand where the fringes would stand without a wind, so one look tells nothing. That is what the turning is for. After a quarter turn the arm that lay along the wind lies across it, the late beam becomes the early one, and the stripes should slide over. A wind shows itself as a wave with two crests in every turn of the stone.
 
 </Section>
 
-<Section index={3} title="The graph">
+<Section index={3} title="The two round trips">
 
-What follows is the most famous null result in physics — and the cleanest way to see it is to plot prediction and observation on the same axes.
+Now for light. Look at the instrument from the aether, where light moves at $c$ in every direction and the instrument slides past at $v$. Each arm has length $L$. Take the arm along the motion first. On the way out the light chases a mirror that runs away from it and gains only $c - v$, so it needs $L/(c-v)$. On the way back the splitter comes to meet it, and it needs $L/(c+v)$. Together:
 
-<SceneCard caption="FIG.03b — prediction vs observation, the 1887 result. Dashed amber: the classical-aether formula (2L/λ)(v²/c²)·cos 2θ for the as-built apparatus. Solid cyan: the fringe shift Michelson and Morley actually measured, with the experimental noise floor at ±0.01 fringes shaded in grey. The curves never meet. The aether is gone.">
+<EquationBlock id="EQ.01">
+$$t_\parallel = \frac{L}{c-v} + \frac{L}{c+v} = \frac{2L}{c}\,\frac{1}{1 - v^2/c^2}$$
+</EquationBlock>
+
+In the arm across the motion the mirror moves sideways while the light is on its way, so the light has to run along a slanted line. Let the way out take a time $t$. The light covers $ct$, the hypotenuse of a triangle whose sides are $L$ and $vt$. Pythagoras gives $(ct)^2 = L^2 + (vt)^2$, hence $t = L/\sqrt{c^2 - v^2}$. The way back is the same, and
+
+<EquationBlock id="EQ.02">
+$$t_\perp = \frac{2L}{\sqrt{c^2 - v^2}} = \frac{2L}{c}\,\frac{1}{\sqrt{1 - v^2/c^2}}$$
+</EquationBlock>
+
+<SceneCard caption="FIG.03b — the two light paths, drawn at rest in the aether. Light moves at c in both arms while the instrument slides past at v. The beam along the motion comes home last. The switch shortens the arm that points along the motion just enough, and the two arrive together. The speed is hugely exaggerated, except at the button for the Earth." className="w-full">
+  <InterferometerArmsScene />
+</SceneCard>
+
+With $\gamma = 1/\sqrt{1 - v^2/c^2}$ the two times are $\gamma^2$ and $\gamma$ times the time at rest, $2L/c$. Both beams are late, and the one along the motion is late by an extra factor $\gamma$. At $v = 0.6c$ that means $1.56$ against $1.25$. Note what has gone into this: light at $c$ in one frame only, and arms that keep their length whatever they do. Both sounded harmless.
+
+</Section>
+
+<Section index={4} title="One part in a hundred million">
+
+The Earth's speed is about a ten-thousandth of $c$, and it enters both times only as a square. For small $v/c$ the first time is $\frac{2L}{c}(1 + v^2/c^2)$ and the second $\frac{2L}{c}\bigl(1 + \tfrac12 v^2/c^2\bigr)$. The terms with the first power of $v/c$ have cancelled between the way out and the way back. What remains is an effect of *second order*: the beam along the motion is late by $Lv^2/c^3$, a distance of $Lv^2/c^2$, and $v^2/c^2$ is about $10^{-8}$.
+
+A quarter turn puts the other beam behind by the same amount, so the change is twice as large. Counted in wavelengths $\lambda$, that is the number of fringes the pattern should move:
+
+<EquationBlock id="EQ.03">
+$$\Delta N = \frac{2L}{\lambda}\,\frac{v^2}{c^2}$$
+</EquationBlock>
+
+Michelson first tried this in 1881, during his years of study in Europe, with money provided by Alexander Graham Bell. The brass arms were $1.2\ \text{m}$ long. Berlin shook too much even at night, so he moved to a cellar of the observatory at Potsdam, where footsteps on a pavement a hundred metres away still wiped the fringes out. He looked for a change of about a tenth of a fringe, saw none, and declared the stationary aether wrong. But he had taken the time across the wind to be just $2L/c$. The swimmer's slanted course was missing. Alfred Potier in Paris pointed this out the next winter, and in 1886 <PhysicistLink slug="hendrik-antoon-lorentz">Hendrik Lorentz</PhysicistLink> took the whole experiment apart. For the Earth's motion alone the right number was $0.04$, half of Michelson's, and that was too close to the errors to settle anything.
+
+So the light path had to grow. In Cleveland four mirrors at each corner of the stone sent the beams to and fro along its diagonals until each arm was $11\ \text{m}$ long. In yellow light that is $2 \times 10^7$ wavelengths, and EQ.03 gives $0.4$ fringe. The mercury let the stone turn without strain, and a wooden cover kept off draughts. The readings were made in white light, whose few coloured fringes cannot be miscounted.
+
+</Section>
+
+<Section index={5} title="What the fringes did">
+
+As the stone turns, the prediction is a smooth wave. The angle $\theta$ is measured from the position with one arm along the wind:
+
+<EquationBlock id="EQ.04">
+$$\Delta N(\theta) = \frac{L}{\lambda}\,\frac{v^2}{c^2}\,\cos 2\theta$$
+</EquationBlock>
+
+It swings from $+0.2$ to $-0.2$ fringe, and the whole swing is the $0.4$ of EQ.03. The paper prints the readings themselves: three runs near noon, on 8, 9 and 11 July, and three near six in the evening, on 8, 9 and 12 July, each the mean of six turns. That makes thirty-six turns, under four hours of watching.
+
+<SceneCard caption="FIG.03c — the readings of July 1887 and the wave that was expected. Points: the authors' own table, averaged over the two halves of a turn, with the steady creep of the fringes taken out as they did. Bars: the scatter of the three days. Dashed: the aether wave for the chosen wind. Lower the wind to see how slow it must be to hide among the points." className="w-full">
   <FringePredictionVsDataScene />
 </SceneCard>
 
-Read that figure carefully, because every word in §01.4 follows from it. The dashed curve is what nineteenth-century physics expected. It is not subtle. It oscillates between $+0.37$ and $-0.37$ fringes as the apparatus rotates, and at every angle except the four nodes its absolute value is more than ten times the noise floor. The solid curve is what the apparatus actually delivered. It hugs zero. It dips into the grey strip occasionally, the way any real instrument's output does, but it never climbs out of it. The two curves are not within the noise of each other. They are different by an order of magnitude.
+The points are not zero, and the authors did not say they were. The fringes crept steadily as the room warmed or cooled, by between a tenth and a third of a fringe in half a turn, and this has to be subtracted first. What is left, averaged over three days, wanders by up to $0.02$ fringe with no steady pattern. Their conclusion was a limit. The displacement was "certainly less than the twentieth part" of the $0.4$ expected, "and probably less than the fortieth part". Because the shift goes as the square of the speed, a twentieth of the shift still allows more than a fifth of the speed. The wind on the stone was "probably less than one sixth" of the Earth's orbital speed "and certainly less than one-fourth", which is $7\ \text{km/s}$.
 
-Michelson and Morley repeated the experiment at midnight and noon, in spring and in autumn — different orientations of Earth's velocity vector — and got the same null. They published in the *American Journal of Science*, **34**, 333 (1887), as "On the Relative Motion of the Earth and the Luminiferous Aether," and concluded that "the relative velocity of the Earth and the aether is probably less than one sixth" of the orbital speed. Subsequent repeats — Morley and Miller 1904, Joos 1930, modern laser-stabilised cavity tests — pushed the upper bound on the wind speed below $10^{-17}$. The wind is not slow. It is not there.
+There was a gap in the argument, and they named it. The Sun may drift through the aether too. If its drift happened to cancel the Earth's motion in July, there would have been no wind to find on those days. They thought this unlikely and promised to repeat the experiment every three months. They never did.
 
-</Section>
-
-<Section index={4} title="The wind that is not there">
-
-The cleanest way to internalise the result is to picture the apparatus moving through the wind it is supposed to be measuring.
-
-<SceneCard caption="FIG.03c — Earth orbiting the Sun at 30 km/s. If the aether sits still in the Sun's frame, the lab on Earth should ride a 30 km/s aether wind anti-parallel to its instantaneous velocity. The HUD shows the predicted fringe shift (≈ 0.37) versus the observed shift (≈ 0). The wind that should be there, isn't.">
+<SceneCard caption="FIG.03d — a year in the wind, if the Sun drifts as well. The Earth circles the Sun, and the thick arrow is the aether wind it meets. Without a drift the wind is the same all year. A drift of 30 km/s in the worst direction stills it in July and doubles it in January. The graph shows the change of the fringes each month should have brought." className="w-full">
   <AetherWindAttemptScene />
 </SceneCard>
 
-Two escape routes from the null were tried. The first was an aether dragged along by the Earth, leaving the lab momentarily at rest in it; this was killed by Joos's 1929 repeat at different orbital phases and by Fizeau's 1851 experiment on light through moving water, which had already shown the aether is *not* substantially dragged by matter. The second — and the one that took root for nearly two decades — was material contraction.
+</Section>
 
-In 1889 George FitzGerald proposed, and in 1892 <PhysicistLink slug="hendrik-antoon-lorentz" /> independently and more rigorously argued, that an arm of the interferometer aligned with the aether wind *physically shrinks* by a factor of $\sqrt{1 - v^2/c^2}$ — a real material shortening, caused by molecular forces being electromagnetic in origin and therefore subject to the wind. A shrinkage of exactly that magnitude cancels the longer round-trip time and produces zero fringe shift. Lorentz developed the algebra into what we now call the <Term slug="lorentz-transformation">Lorentz transformation</Term>, complete with a "local time" that ran differently in the moving frame. He believed the contraction was real. He believed the local time was a calculational fiction. He kept the aether.
+<Section index={6} title="Which aether was ruled out">
 
-The contraction hypothesis was not crazy. It saved the aether, predicted the null result, and matched every electromagnetic measurement of the 1890s. Lorentz's 1904 paper — eighteen years after Cleveland, one year before Einstein — contained the full Lorentz transformation, derived from the assumption of real material contraction in a real aether. The algebra was complete. What was missing was the geometry.
+It is tempting to say that the experiment killed the aether. It killed one kind. Everything hangs on what the aether does when matter moves through it, and there were two other experiments to satisfy.
 
-<Callout variant="warning">
-The negative result Michelson and Morley could not explain becomes, in §01.4, Einstein's positive postulate. Lorentz had the equations. Einstein gave them a different reason for being true.
+One was the <Term slug="stellar-aberration">aberration of starlight</Term>, explained by James Bradley in the late 1720s: a telescope on the moving Earth must be tilted by about $20$ seconds of arc, as an umbrella is tilted by someone walking through rain. If the Earth carried the aether along, the light would be carried too and no tilt would be needed. The other was <PhysicistLink slug="hippolyte-fizeau">Fizeau's</PhysicistLink> experiment of 1851. He sent light with and against a stream of water running at $7\ \text{m/s}$. When he reversed the stream, water that dragged its aether along completely would have moved his fringes by $0.92$. He measured $0.46$. That agreed with a rule <PhysicistLink slug="augustin-fresnel">Augustin Fresnel</PhysicistLink> had proposed in 1818, by which a transparent body of <Term slug="refractive-index">refractive index</Term> $n$ passes on only a part of its speed to the light inside it:
+
+<EquationBlock id="EQ.05">
+$$u = \frac{c}{n} + v\left(1 - \frac{1}{n^2}\right)$$
+</EquationBlock>
+
+<table>
+  <thead>
+    <tr><th>The aether is</th><th>Aberration</th><th>Fizeau's water</th><th>Cleveland 1887</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>at rest everywhere</td><td>agrees</td><td>fails</td><td>fails</td></tr>
+    <tr><td>carried along by matter</td><td>fails</td><td>fails</td><td>agrees</td></tr>
+    <tr><td>partly carried, inside transparent bodies only</td><td>agrees</td><td>agrees</td><td>fails</td></tr>
+  </tbody>
+</table>
+
+No row passes all three. Michelson and Morley saw it that way. Their result, they wrote, was enough "entirely to refute Fresnel's explanation of aberration". <PhysicistLink slug="george-gabriel-stokes">George Gabriel Stokes</PhysicistLink> had tried to rescue the second row with an aether that rests on the ground and flows smoothly higher up, but they added that Lorentz had shown his conditions to contradict each other.
+
+One way out was to give up the other harmless assumption. In May 1889 <PhysicistLink slug="george-francis-fitzgerald">George Francis FitzGerald</PhysicistLink> sent a short letter to the journal *Science*. "Almost the only hypothesis" that could save the day, he suggested, was that bodies change their length as they move through the aether, by an amount depending on the square of $v/c$. Lorentz arrived at the same idea independently in 1892 and gave the amount. Divide EQ.01 by EQ.02 and you see what is needed:
+
+<EquationBlock id="EQ.06">
+$$L_\parallel = L\,\sqrt{1 - \frac{v^2}{c^2}}$$
+</EquationBlock>
+
+Then the two times are equal at any speed and the fringes never move. The shrinkage is tiny. Lorentz worked out that it would shorten the Earth's diameter by about $6\ \text{cm}$. He gave a reason as well: if the forces that hold a solid together behave like electric forces, motion through the aether should change them in just this way. No ruler could show it, since the ruler would shrink too.
+
+<Callout variant="note">
+The contraction explains Cleveland, but it is not the only thing that would. Only the ratio of the two arms matters, and Lorentz remarked that a body might as well grow sideways. In 1932 Roy Kennedy and Edward Thorndike tested what was still open. They made the two arms unequal and watched for months whether the fringes moved as the Earth changed its speed. They did not, and for that the clocks of a moving laboratory must run slow as well.
 </Callout>
 
 </Section>
 
-<Section index={5} title="What dies, and what survives">
+<Section index={7} title="A hundred and thirty years of looking again">
 
-By the close of 1887 the experiment had killed three things and surfaced one. Killed: the dragged aether, the wind detectable to first order in $v/c$, and the privileged frame in which Maxwell's equations were supposed to hold. Surfaced: a mismatch between Maxwell's electromagnetism, which is not <Term slug="galilean-invariance">Galilean invariant</Term>, and the Galilean kinematics every nineteenth-century laboratory assumed. If light has a single speed and Galileo's transformation says it can't, one of the two is wrong.
+Morley and Dayton Miller went back with arms three times as long, and with pine rods in place of the stone in case wood shrank differently. In 1905 they reported at most a hundredth of the effect they had calculated, and a wind below $3.5\ \text{km/s}$. Miller carried on. In the 1920s, high up on Mount Wilson in California, he found a small regular shift and read it as a wind of about $10\ \text{km/s}$. Others could not repeat it. In Jena, Georg Joos had his fringes photographed by an instrument built with the Zeiss works, saw no shift as large as a thousandth of a fringe, and in 1930 put the limit at $1.5\ \text{km/s}$. In 1955 Robert Shankland and three colleagues went through Miller's original data sheets. The shifts, they concluded, came from chance scatter and from uneven temperature around the instrument.
 
-The reader who has come this far through §01.1–§01.3 already has the assembly. Galileo gave us inertial frames and a velocity-addition rule. Maxwell gave us a wave equation with a fixed $c$. Michelson and Morley showed that no inertial frame moves with respect to the aether the way the Galilean rule says it must. Three propositions; at most two can be true. The next two topics — §01.4 *einsteins-two-postulates* and §01.5 *relative-simultaneity* — are about which two Einstein kept and what he was forced to give up. The price was Newtonian time.
+Modern versions replace the arms by two resonators whose frequencies depend on the speed of light inside them. In Berlin a pair of cold sapphire cylinders turned on a table for a year, once every $100$ seconds. In 2015 the group reported that the frequencies stay equal, whichever way the pair points, to about one part in $10^{18}$. This is a limit on how much the round-trip speed of light depends on direction. By the same measure Cleveland had reached a few parts in $10^{10}$.
 
-Lorentz spent fifteen years saving the aether by adding contractions to it. Einstein, in 1905, looked at the same equations and asked a different question: what if there is no aether, and the contraction is not a property of matter but of how lengths transform between frames in spacetime? The algebra is identical. The physics is not. For this topic the clean takeaway is the figure above. Dashed amber, solid cyan, never meeting. An interferometer asked the wind which way it was blowing, and the answer came back: there is no wind.
+Did all this lead <PhysicistLink slug="albert-einstein">Einstein</PhysicistLink> to relativity? Historians disagree, because he did. His paper of 1905 speaks only of "the unsuccessful attempts to discover any motion of the earth" relative to the light medium. It names no experiment, and it starts from a magnet and a coil. In 1954 he wrote that Michelson's result had played "no role or at least no decisive role" in his own struggle. Yet in a talk in Chicago in 1921 he said that he had met Michelson's experiment as a student. A letter of 1899 shows that he had read a review in which it is described. The safest summary is that he knew such searches had failed, was convinced for other reasons that they had to, and did not build his theory on this one.
+
+</Section>
+
+<Section index={8} title="What's next — one principle instead of a patch">
+
+By 1904 Lorentz had a complete set of equations, the <Term slug="lorentz-transformation">Lorentz transformation</Term>, with an aether at rest, a contraction, and a "local time" for moving bodies. It said that the wind blows and that nothing can ever show it. The [next page](/relativity/einsteins-two-postulates) starts from the other end. Suppose the laws of physics, light included, are the same in every uniformly moving laboratory. Then the stone in the cellar is simply at rest, its two arms are alike, and there is nothing to explain. What has to be explained is time.
 
 </Section>
 

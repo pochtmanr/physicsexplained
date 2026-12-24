@@ -1,0 +1,26 @@
+{
+  "statement": "In 1849 Hippolyte Fizeau sent light through the gaps of a turning wheel with 720 teeth to a mirror 8633 m away. The teeth and the gaps were equally wide. The returning light first disappeared at 12.6 turns per second. How long was the light away, and what speed does this give?",
+  "steps": {
+    "approach": {
+      "prompt": "What happens to the light at the first eclipse?",
+      "choices": [
+        { "id": "a", "text": "The wheel makes one full turn while the light is away.", "why": "A full turn takes 0.08 s. In that time light covers more than 20 000 km, not 17 km." },
+        { "id": "b", "text": "The rim moves by one tooth and one gap while the light is away.", "why": "Then the next gap stands in the light's way, and it shines at full strength. That is the first return of the light, not the first eclipse." },
+        { "id": "c", "text": "The rim moves by the width of one tooth while the light goes to the mirror and back." },
+        { "id": "d", "text": "The rim moves by the width of one tooth while the light goes to the mirror.", "why": "The light has to pass the wheel again on its return, so the time that counts is the time for both ways, 2L." }
+      ]
+    },
+    "t": {
+      "prompt": "Find the time in which a tooth takes the place of a gap, in µs.",
+      "hint": "The rim has 720 teeth and 720 gaps, so one turn is 1440 equal steps, and there are 12.6 turns in a second.",
+      "commonMistakes": ["divided the turn into 720 steps and got twice the time", "used the time of one full turn"]
+    },
+    "c": {
+      "prompt": "Find the speed of light that follows, in km/s.",
+      "hint": "In that time the light covers 2L = 17 266 m.",
+      "commonMistakes": ["used the distance one way", "rounded the time to 55 µs before dividing"]
+    }
+  },
+  "finalAnswerProse": "The light was away for 55.1 µs, which gives about 313 000 km/s.",
+  "walkthrough": "One turn of the wheel is 2 × 720 = 1440 steps, each the width of a tooth or a gap. At 12.6 turns per second one step takes 1/(1440 × 12.6) s = 55.1 µs.\n\nAt the first eclipse the light is away for exactly this time. It covers 2 × 8633 m = 17 266 m, so c = 17 266 m / 55.1 µs ≈ 3.13 × 10⁸ m/s, or 313 000 km/s. In one formula, c = 4NLn.\n\nToday's value is 299 792 km/s, so the result is 4.5 % too high. The first eclipse should have come at 12.06 turns per second. The light fades gradually, and the darkest moment is hard to pick out by eye."
+}

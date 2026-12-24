@@ -1,0 +1,89 @@
+{
+  "glossary": [
+    {
+      "slug": "two-postulates",
+      "title": "The two postulates",
+      "subtitle": "The two assumptions of special relativity: the laws of physics are the same in every inertial frame, and light in empty space has a speed that does not depend on its source.",
+      "definition": [
+        "The two postulates are the assumptions on which Einstein built special relativity in 1905. The first, the principle of relativity, says that the laws of physics are the same in every inertial frame, so no experiment inside a smoothly moving room can show that it moves. The second says that light in empty space travels at a definite speed c that does not depend on the motion of the body that sent it.",
+        "The second postulate speaks of the source. That every inertial observer measures the same speed for light follows only when the first is added. This cannot be fitted together with the everyday rule that speeds add, as long as time is taken to be the same for everybody. Einstein gave up that belief, and the two postulates then agree.",
+        "The relativity of simultaneity, time dilation, length contraction, the Lorentz transformation and the relativistic addition of velocities all follow from the pair by school algebra. A postulate is not proved but judged by its consequences. Pulsing X-ray sources in double stars show that light takes on less than two billionths of the speed of its source."
+      ],
+      "history": "Galileo described the principle of relativity for mechanics in 1632, and Henri Poincaré named it as a general principle of physics in 1904. Albert Einstein made it a postulate in the paper that reached the journal on 30 June 1905 and added the one about light. Walther Ritz proposed in 1908 that light takes on the speed of its source; Willem de Sitter argued against this from double stars in 1913, and Kenneth Brecher tested it with X-ray stars in 1977.",
+      "category": "concept",
+      "relatedPhysicists": ["albert-einstein"],
+      "relatedTopics": [{ "branchSlug": "relativity", "topicSlug": "einsteins-two-postulates" }]
+    },
+    {
+      "slug": "simultaneity-relative",
+      "title": "Relativity of simultaneity",
+      "subtitle": "Two events in different places that happen at the same time in one inertial frame happen at different times in a frame that moves along the line between them.",
+      "definition": [
+        "The relativity of simultaneity means that two events in different places which happen at the same time in one inertial frame happen at different times in another frame that moves along the line between them. No frame is the right one. The effect is not about when the events are seen: every observer first allows for the travel time of light, and they still disagree.",
+        "If lightning strikes both ends of a train at one moment for people on the platform, then in the frame of the train the front was struck first. In that frame the passenger in the middle is at rest, both flashes cover equal distances at the speed c, and yet they arrive one after the other. For events simultaneous in the first frame, the time between them in the second is Δt′ = −γvΔx/c².",
+        "The order of two events can be reversed only when light could not get from one to the other. Such events cannot affect each other, so causes come before their effects in every frame. On a spacetime diagram each frame has its own lines of equal time, tilted by its speed. The disagreement is less than a trillionth of a second along a fast train and grows with distance."
+      ],
+      "history": "Hendrik Antoon Lorentz used a local time that depends on place in 1895, as a tool of calculation. Henri Poincaré discussed the setting of distant clocks in 1898 and linked it to the local time in 1900. Albert Einstein drew the conclusion that simultaneity has no absolute meaning in 1905, and gave the example of the train and the lightning in his popular book of 1917. Hermann Minkowski turned it into geometry in 1908.",
+      "category": "concept",
+      "relatedPhysicists": ["albert-einstein", "hermann-minkowski"],
+      "relatedTopics": [
+        { "branchSlug": "relativity", "topicSlug": "relative-simultaneity" },
+        { "branchSlug": "relativity", "topicSlug": "the-lorentz-transformation" }
+      ]
+    },
+    {
+      "slug": "time-dilation",
+      "title": "Time dilation",
+      "subtitle": "The slowing of a moving clock by the factor γ = 1/√(1 − v²/c²), as measured in a frame in which it moves.",
+      "definition": [
+        "Time dilation is the slowing of a moving clock, as measured in a frame in which it moves. Its ticks last longer by the factor γ = 1/√(1 − v²/c²). It holds for every process and is not an illusion caused by the travel time of light. Someone who moves with the clock notices nothing.",
+        "The time shown by one clock that is present at two events is the proper time Δτ. In a frame where that clock moves, the time between the events is Δt = γΔτ. The effect is mutual: of two clocks in steady relative motion, each is slow in the frame of the other. This is no contradiction, because the two frames disagree about simultaneity. A clock that goes away and comes back does show less time than one that stayed in one inertial frame.",
+        "At the speed of an airliner the effect is a few parts in ten trillion. At 0.6 of the speed of light a clock shows 48 minutes for each hour. It has been measured with muons in the air and in storage rings, with atomic clocks on aircraft and with fast ions. Gravity also changes the rate of clocks. That is a separate effect, and for GPS satellites it is the larger of the two."
+      ],
+      "history": "Joseph Larmor found in 1897 that electrons in a moving system would circle more slowly. Albert Einstein derived the slowing of all moving clocks in 1905. Herbert Ives and G. R. Stilwell measured it in light from fast hydrogen atoms in 1938, Bruno Rossi and D. B. Hall in muons in 1941. Joseph Hafele and Richard Keating flew caesium clocks round the world in 1971, and muons in a ring at CERN lived 29 times longer than at rest in a measurement published in 1977.",
+      "category": "concept",
+      "relatedPhysicists": ["albert-einstein"],
+      "relatedTopics": [
+        { "branchSlug": "relativity", "topicSlug": "time-dilation" },
+        { "branchSlug": "relativity", "topicSlug": "the-lorentz-transformation" },
+        { "branchSlug": "relativity", "topicSlug": "einsteins-two-postulates" }
+      ]
+    },
+    {
+      "slug": "lorentz-transformation",
+      "title": "Lorentz transformation",
+      "subtitle": "The rule that turns the place and time of an event in one inertial frame into its place and time in another, and keeps the speed of light the same in both.",
+      "definition": [
+        "The Lorentz transformation is the rule that turns the place and time of an event in one inertial frame into its place and time in another. For a frame that moves at speed v along x, with the origins together at time zero, it reads x′ = γ(x − vt), t′ = γ(t − vx/c²), y′ = y, z′ = z, where γ = 1/√(1 − v²/c²).",
+        "In the rule of Galileo time is the same for everybody. Here the time in one frame depends on the place in the other as well, so clocks that are in step in one frame are out of step in the other. Time dilation, length contraction and the relativistic addition of velocities are all contained in the formulas. The combination (ct)² − x² − y² − z² has the same value in both frames, and light has the speed c in both.",
+        "When v is small compared with c, and the distances are not enormous, the rule turns into that of Galileo. The difference between γ and 1 falls with the square of the speed and is five parts in a thousand trillion for a car. The transformation connects inertial frames only."
+      ],
+      "history": "Woldemar Voigt used a closely related change of variables in 1887. Hendrik Antoon Lorentz reached the rule in steps between 1892 and 1904, and Joseph Larmor published it in full in 1900; both assumed an aether at rest. Henri Poincaré gave it the modern form and its name in June 1905 and noted that it forms a group. Albert Einstein derived it from two postulates in the same month, as a relation between real clocks and rods.",
+      "category": "concept",
+      "relatedPhysicists": ["hendrik-antoon-lorentz", "henri-poincare", "albert-einstein"],
+      "relatedTopics": [
+        { "branchSlug": "relativity", "topicSlug": "the-lorentz-transformation" },
+        { "branchSlug": "relativity", "topicSlug": "time-dilation" },
+        { "branchSlug": "relativity", "topicSlug": "length-contraction" },
+        { "branchSlug": "electromagnetism", "topicSlug": "e-and-b-under-lorentz" }
+      ]
+    },
+    {
+      "slug": "light-clock",
+      "title": "Light clock",
+      "subtitle": "An imagined clock in which a flash of light bounces between two mirrors. It shows most simply why moving clocks run slow.",
+      "definition": [
+        "A light clock is an imagined clock in which a flash of light bounces between two parallel mirrors, and each return counts as one tick. At rest, with mirrors a distance L apart, it ticks once every 2L/c.",
+        "When the clock moves sideways to its light, the light follows a slanted and therefore longer way in the frame of someone who watches it pass. The speed of light is the same in that frame, so the tick lasts longer, by the factor γ = 1/√(1 − v²/c²). This is time dilation. Every other clock must slow by the same factor, because otherwise a passenger could tell from comparing two clocks that the carriage is moving.",
+        "Turned to lie along its motion, the clock must still tick in step with an upright one. That is possible only if the distance between its mirrors is shorter by the factor γ, so the light clock gives length contraction as well. The nearest thing to a real one is a laser pulse sent to a reflector on the Moon, which is back after about 2.5 seconds."
+      ],
+      "history": "Albert Einstein derived the slowing of moving clocks in 1905 without a light clock. Gilbert Lewis and Richard Tolman published the argument with two mirrors in 1909. The interferometer of Albert Michelson and Edward Morley, with its two arms at right angles, had compared two such to-and-fro paths of light in 1887.",
+      "category": "concept",
+      "relatedPhysicists": ["albert-einstein"],
+      "relatedTopics": [
+        { "branchSlug": "relativity", "topicSlug": "einsteins-two-postulates" },
+        { "branchSlug": "relativity", "topicSlug": "time-dilation" }
+      ]
+    }
+  ]
+}
