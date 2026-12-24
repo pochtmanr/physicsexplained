@@ -19,7 +19,7 @@ Legend: ✅ done · 🔶 in progress · — not started. Rules: [`charter.md`](c
 | Scientists: Oresme, Torricelli, Hooke, Amontons, Stokes, d'Alembert, Coriolis | ✅ written; text goes live when `.claude/physicist-rows-mechanics-m1.sql` is run |
 | Formulas: 61 entries with symbols, units, solved forms, validity (`lib/content/classical-mechanics/`) | ✅ EN + HE |
 | Motion Lab, `/play/motion-lab`, `components/playgrounds/motion-lab/` | ✅ web, EN + HE; no card picture yet |
-| iOS: 27 topic figures, 39 dictionary figures (31 terms), Motion Lab | ✅ committed 2026-12-24 (`6217400`), not yet looked at on a phone |
+| iOS: 27 topic figures, 39 dictionary figures (31 terms), Motion Lab | ✅ committed 2026-12-24 (`6217400`), checked by the owner and pushed |
 
 Problems are English only, like every other problem on the site.
 
