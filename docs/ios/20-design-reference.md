@@ -107,8 +107,8 @@ or a `HomeActionLabel`.
 
 | Card | File | Shows | Settings | Scope |
 |---|---|---|---|---|
-| BranchesCard | `App/Home/BranchesCard.swift` | brand mark, "Branches", counts, white arrow disc; drawn formulas behind | `counts: Counts?` (nil = loading), `zoom`, `open` | Home band. On `accentFill`, text `onAccent`, min height 120. |
-| TrainCard | `App/Home/TrainCard.swift` | "Train", "12 of 55 solved", progress ring, graph paper | `progress: Progress?`, `zoom`, `open` | Home square, `trainFill`. |
+| BranchesCard | `App/Home/BranchesCard.swift` | brand mark, "Branches", counts, white arrow disc; animated spacetime grid behind (`SpacetimeSheetView`) | `counts: Counts?` (nil = loading), `zoom`, `open` | Home band. On `accentFill`, text `onAccent`, min height 120. |
+| TrainCard | `App/Home/TrainCard.swift` | "Train", "12 of 55 solved", progress ring, graph paper laid out from the launch point | `progress: Progress?`, `zoom`, `open` | Home square, `trainFill`. |
 | PlayCard | `App/Home/PlayCard.swift` | spacecraft photo, gamepad tile, "Playgrounds", scene count | `zoom`, `tile: true`, `open` | Home square. Always `tile: true`. |
 | AskSquare | `App/Home/AskCard.swift` | sparkles tile, "Physics.Ask", animated network | `ask` | Home square; the model for a call-to-action card. |
 | LibraryCards | `App/Home/LibraryList.swift` | Dictionary square + AskSquare | `ask` | Home. Squares capped at 200 pt. |
@@ -187,8 +187,9 @@ The ad-hoc capsules (recent search in `App/Search/SearchLanding.swift`, formula 
   cached; a header the route already knows (a topic's title, an exercise's level) stays real.
   `BrandSpinner` remains for screens with no layout to stand in for. Gallery `section/loading` swaps
   each skeleton with its loaded view in place.
-  A figure opening its full view is the one drawn stand-in: `PXFigureSkeleton(height:)`, in the card
-  while the sheet is up and in the sheet until the figure is built (`SceneCardFrame`, about 0.45 s).
+  A figure opening its full view shows the Dictionary's loading rows at the drawing's height
+  (`PXFigureSkeleton(height:)`, no drawn curve): in the card while the sheet is up and in the sheet until
+  the figure is built (`SceneCardFrame`, about 0.45 s).
 - **Sheets:** `.pxSheetChrome(.adaptive / .full)`, `PXSheetCloseButton` (the round X),
   `PXSheetHeader(eyebrow:title:subtitle:eyebrowColor:art:)` with `PXSheetArt` (200 pt),
   `PXSheetTabs` for an entry sheet's tabs.

@@ -259,3 +259,9 @@ With the iPad sidebar closed, the squares (at most 200 pt) stood in columns of a
 - `LibraryCards` (Dictionary + Ask) is one section spanning two columns; `LibraryPair` fills a given height and draws squares without one.
 - Home's cap is `PXLayoutWidths.home` (1240). A failed topics read shows above the cards.
 - Under 700 pt, and from `xxLarge` type, the arrangement is unchanged.
+
+
+## Changed 2026-12-24: space behind the Branches card, Train's paper lined up
+
+- **Branches card:** the drawn formulas and figures are gone. Behind the text is space as a grid in perspective, sinking under a star at the trailing side, with a planet on a slowly turning ellipse, its trail, and faint ripples running outward. The first time it is shown in a launch the sheet is flat and the star settles into it. Geometry: `PXMath/Relativity/SpacetimeSheet.swift` (tested); drawing: `PXScenes/SpacetimeSheet/SpacetimeSheetView.swift`, a 30 fps `Canvas`. It pauses off screen and in the background, and is a still picture under Reduce Motion, in Low Power Mode and on a hot device. A mask leaves only a trace of the grid under the text. The precession and ripples are exaggerated: it is a picture, not a simulation.
+- **Train card:** the squared paper is laid out from the point the ball is thrown from, so (0, 0), the ground, the ticks and the ball at the top of its flight all sit on the paper's lines, and the angle arc follows the real launch slope. The progress ring is drawn inside its frame, level with the text's edge, and has no arc at zero solved.
