@@ -46,10 +46,23 @@ FIG.01 in `branches.ts`, module `kinematics-newton`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 01a | `InclinedPlaneScene` | current | done | yes | duration (roll time) | yes | web | none needed | no | ball keeps its place on the ramp when θ changes |
-| 01b | `TangentZoomScene` | current | done | yes | static | yes | web | `SceneTicksTests` | no | no pointer guidelines (touch) |
-| 01c | `FreeFallScene` | current | done | yes | simulation, rate 0.5 | yes | web | `FreeFallDragTests` (golden) | no | bar note and slider `onCommit` added to the kit |
-| 01d | `KinematicsGraphScene` | current | done | yes | duration 5 s, scrub | yes | web | `SceneTicksTests`, `ScenePlaybackBarTests` | no | scrubber added to the kit; no pointer guidelines (touch) |
+| 01a | `InclinedPlaneScene` | current | done | yes | duration (roll time) | yes | web | `MechanicsModule1GoldenTests` (golden) | no | brought to the new web version 2026-12-24; ball or block a menu |
+| 01b | `TangentZoomScene` | current | done | yes | static | yes | web | `MechanicsModule1GoldenTests` (golden), `SceneTicksTests` | no | brought to the new web version 2026-12-24; no pointer guidelines (touch) |
+| 01c | `OresmeAreaScene` | current | done | yes | static | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24 |
+| 01d | `FreeFallScene` | current | done | yes | simulation, rate 0.5 | yes | web | `FreeFallDragTests` (golden) | no | brought to the new web version 2026-12-24 |
+| 01e | `KinematicsGraphScene` | current | done | yes | duration 5 s, scrub | yes | web | `MechanicsModule1GoldenTests` (golden), `SceneTicksTests`, `ScenePlaybackBarTests` | no | brought to the new web version 2026-12-24; no pointer guidelines (touch) |
+
+### classical-mechanics/vectors-and-projectile-motion
+
+FIG.02 in `branches.ts`, module `kinematics-newton`. Hebrew article: yes. Registered in
+`SceneRegistry+MechanicsModule1Topics.swift`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 02a | `VectorAdditionScene` | current | done | yes | static | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24; names on the clearest side (`LabelClearance.swift`) |
+| 02b | `ProjectileScene` | current | done | yes | duration (the flight) | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24 |
+| 02c | `MonkeyHunterScene` | current | done | yes | duration (the flight) | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24 |
+| 02d | `ProjectileDragScene` | current | done | yes | duration (the flight) | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24; balls a menu |
 
 ### classical-mechanics/newtons-three-laws
 
@@ -57,9 +70,10 @@ FIG.03 in `branches.ts`, module `kinematics-newton`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 03a | `FirstLawScene` | current | todo | no | simulation | no | web | to check | no | group A+C+E; `SceneTicker`; 1 formatted numbers |
-| 03b | `FMaScene` | current | todo | no | simulation | no | web | to check | no | group A+C+E; `SceneTicker`; 5 formatted numbers |
-| 03c | `ActionReactionScene` | current | todo | no | duration | no | web | to check | no | group A+C+E; `SceneTicker`; 4 formatted numbers |
+| 03a | `FirstLawScene` | current | done | yes | simulation | yes | web | `MechanicsModule1GoldenTests` (golden) | no | brought to the new web version 2026-12-24 |
+| 03b | `FMaScene` | current | done | yes | simulation | yes | web | `MechanicsModule1GoldenTests` (golden) | no | brought to the new web version 2026-12-24 |
+| 03c | `ActionReactionScene` | current | done | yes | duration | yes | web | `MechanicsModule1GoldenTests` (golden) | no | brought to the new web version 2026-12-24 |
+| 03d | `FreeBodyDiagramScene` | current | done | yes | static | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24; situations a menu |
 
 ### classical-mechanics/circular-motion
 
@@ -67,10 +81,11 @@ FIG.04 in `branches.ts`, module `kinematics-newton`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 04a | `VelocityTriangleScene` | current | done | yes | cycle 4 s | yes | web | `CircularMotionTests`, `CircularMotionGoldenTests` | no | |
-| 04b | `CentripetalForceScene` | current | done | yes | duration 3 laps | yes | web | `CircularMotionGoldenTests` (`BendGrip`) | no | |
-| 04c | `AngularVelocityScene` | current | done | yes | cycle 4 s, simulation | yes | web | `CircularMotionTests`, `CircularMotionGoldenTests` | no | |
-| 04d | `NewtonsCannonScene` | current | done | yes | cycle 6 s | yes | web | `CircularMotionTests`, `CircularMotionGoldenTests` | no | |
+| 04a | `VelocityTriangleScene` | current | done | yes | cycle 4 s | yes | web | `CircularMotionTests`, `MechanicsModule1GoldenTests` (golden) | no | brought to the new web version 2026-12-24 |
+| 04b | `CentripetalForceScene` | current | done | yes | duration 3 laps | yes | web | `CircularMotionGoldenTests` (`BendGrip`), `MechanicsModule1GoldenTests` (golden) | no | brought to the new web version 2026-12-24 |
+| 04c | `AngularVelocityScene` | current | done | yes | cycle 4 s, simulation | yes | web | `CircularMotionTests`, `CircularMotionGoldenTests` | no | brought to the new web version 2026-12-24 |
+| 04d | `BankedCurveScene` | current | done | yes | static | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24 |
+| 04e | `NewtonsCannonScene` | current | done | yes | duration, scrub | yes | web | `MechanicsModule1GoldenTests` (golden) | no | rebuilt 2026-12-24 after the web scene, in km and km/s; the old integrator and its goldens are gone |
 
 ### classical-mechanics/friction-and-drag
 
@@ -78,9 +93,23 @@ FIG.05 in `branches.ts`, module `kinematics-newton`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 04a | `FrictionRampScene` | current | todo | no | simulation | no | web | to check | no | group A+C+E; `SceneTicker`; 4 formatted numbers |
-| 04b | `TerminalVelocityScene` | current | todo | no | duration | no | web | to check | no | group A+C+E; `SceneTicker`; 2 formatted numbers |
-| 04c | `DragRegimesScene` | current | todo | no | static | no | web | to check | no | group A+E; 1 formatted numbers |
+| 05a | `StaticKineticScene` | current | done | yes | duration, scrub | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24; surfaces a menu |
+| 05b | `FrictionRampScene` | current | done | yes | simulation | yes | web | `MechanicsModule1GoldenTests` (golden) | no | brought to the new web version 2026-12-24 |
+| 05c | `DragRegimesScene` | current | done | yes | static | yes | web | `MechanicsModule1GoldenTests` (golden) | no | brought to the new web version 2026-12-24 |
+| 05d | `TerminalVelocityScene` | current | done | yes | duration, scrub | yes | web | `MechanicsModule1GoldenTests` (golden) | no | brought to the new web version 2026-12-24; drag law a menu |
+
+### classical-mechanics/non-inertial-frames
+
+FIG.06 in `branches.ts`, module `kinematics-newton`. Hebrew article: yes. Registered in
+`SceneRegistry+MechanicsModule1Topics.swift`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 06a | `CarouselScene` | current | done | yes | duration, rate 0.5, scrub | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24; point of view a menu linked to `frame` |
+| 06b | `CoriolisTurntableScene` | current | done | yes | duration 2 s, scrub | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24 |
+| 06c | `RotatingProjectileScene` | current | done | yes | duration (the throw), rate 0.5, scrub | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24 |
+| 06d | `CoriolisGlobeScene` | current | done | yes | static | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24 |
+| 06e | `FoucaultPendulumScene` | current | done | yes | duration 12 s (one day), scrub | yes | web | `MechanicsModule1GoldenTests` (golden) | no | new port 2026-12-24; no pointer measurement (touch) |
 
 ### classical-mechanics/energy-and-work
 
@@ -875,3 +904,51 @@ Four more from the same web folder, registered in `SceneRegistry+QuantumDualityW
 | `group-velocity` | `WaterWaveGroupScene` | current | done | yes | duration 12 s, scrub; the remark on its own line under the bar | yes | web | `QuantumDualityWavesGoldenTests` (golden) | no | new port 2026-12-23; pointer guidelines left out |
 | `quantum-eraser` | `QuantumEraserScene` | current | done | yes | static | yes | web | `QuantumDualityWavesGoldenTests` (golden: the same 6000 hits, answers and bars) | no | new port 2026-12-23; web seeds 1982/2208/25; the question a menu ("Markers") linked to `ask`; pointer probe left out; one stack below 560 pt |
 | `fringe-visibility` | `StarVisibilityScene` | current | done | yes | static | yes | web | `QuantumDualityWavesGoldenTests` (golden) | no | new port 2026-12-23; pointer probe left out; curve under the fringes below 560 pt; fewer numbers under a narrow fringe graph |
+
+## § 01 Classical mechanics — Module 1
+
+### Dictionary figures of Mechanics Module 1
+
+Web `components/physics/dictionary-motion/`; each belongs to one term article, none to a topic page. Registered in `SceneRegistry+MechanicsModule1Dictionary.swift`; Swift files in `PXScenes/Scenes/dictionary/`, shared drawing (picture beside graph) in `MotionFigure.swift` on `TermPlot.swift`; maths in `PXMath/ClassicalMechanics/EarthGravity.swift`, `DictionaryMotion.swift`, `DictionaryThrows.swift`, `WeightReadings.swift`, `DictionaryForces.swift`, `DryFriction.swift`, `FluidDrag.swift`, `MovingFrames.swift`, `LevelThrow.swift`, `ProjectileRange.swift` and `TerminalFall+Size.swift`.
+
+| Term | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `velocity` | `LapVelocityScene` | current | done | yes | duration, one lap at 8×, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `velocity` | `RelativeVelocityScene` | current | done | yes | duration 12 s, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; observers a menu ("Observer") linked to `frame`; pointer reading left out |
+| `derivative` | `DerivativeCurveScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; curves a menu ("Curve") linked to `curve`; pointer reading left out |
+| `free-fall` | `FallWorldsScene` | current | done | yes | duration (the fall), scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; worlds a menu ("World") linked to `world`; a name is drawn only where it fits; pointer reading left out |
+| `gravitational-acceleration` | `GravityLatitudeScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `gravitational-acceleration` | `GravityDepthScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; "mantle" stands upright where its band is narrow; pointer reading left out |
+| `kinematic-equations` | `BrakingGraphsScene` | current | done | yes | duration (the stop), scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `vector` | `VectorAngleScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `parabola` | `ParabolaFocusScene` | current | done | yes | duration, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; a new focal length keeps the pulses at the same share of their way |
+| `parabola` | `ThrowEllipseScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; views a menu ("View") linked to `view`; pointer reading left out |
+| `range` | `RangeSpeedScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; balls a menu ("Ball") linked to `ball`; pointer reading left out |
+| `monkey-and-hunter` | `MonkeyHeightsScene` | current | done | yes | duration (the flight), scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; places a menu ("Gravity") linked to `gravity`; pointer reading left out |
+| `weight` | `LiftScaleScene` | current | done | yes | duration (the ride), scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; rides a menu ("Ride") linked to `ride`; pointer reading left out |
+| `weight` | `WeightHeightScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; menus "Standing" (`support`) and "Places" (`places`); pointer reading left out |
+| `force` | `ForceLawsScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; forces a menu ("Law") linked to `law`; stacked below 500 pt; pointer reading left out |
+| `normal-force` | `NormalForceScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; cases a menu ("Case") linked to `kind`; stacked below 500 pt; pointer reading left out |
+| `mass` | `InertialBalanceScene` | current | done | yes | simulation, 12 s | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; ground or orbit a menu ("Place") linked to `place`; stacked below 500 pt; pointer reading left out |
+| `inertia` | `TwoSlopesScene` | current | done | yes | duration (the run), scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `newtons-laws-of-motion` | `CollisionLawsScene` | current | done | yes | duration 2 s at 0.4×, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; stacked below 520 pt; pointer reading left out |
+| `friction` | `FrictionContactScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; faces a menu ("Face") linked to `face`; pointer reading left out |
+| `static-friction` | `StaticRestScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; pairs a menu ("Materials") linked to `pair`; pointer reading left out |
+| `kinetic-friction` | `SlidingStopScene` | current | done | yes | duration (the slide), scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `kinetic-friction` | `BrakeFrictionScene` | current | done | yes | duration (the stop) at 5×, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `drag` | `CyclistDragScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; riders a menu ("Rider") linked to `rider`; pointer reading left out |
+| `drag-coefficient` | `SphereDragScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; balls a menu ("Ball", "Custom" once the slider moves) linked to `ball`; pointer reading left out |
+| `drag-coefficient` | `DragShapesScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; shapes a menu ("Shape") linked to `shape` |
+| `stokes-law` | `FallingBallScene` | current | done | yes | duration (the fall) in 5 s, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; liquids a menu ("Liquid") linked to `liquid`; pointer reading left out |
+| `stokes-law` | `OilDropScene` | current | done | yes | duration (down and up) in 8 s, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `inertial-frame` | `FreeBallFramesScene` | current | done | yes | duration 4 s, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `fictitious-force` | `HangingLampScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; observers a menu ("Seen from") linked to `frame`; pointer reading left out |
+| `centrifugal-force` | `SpinningWaterScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; pointer reading left out |
+| `foucault-pendulum` | `LatitudeConeScene` | current | done | yes | duration, one turn of the Earth at 2 h/s, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24 |
+| `projectile-motion` | `ProjectileDropScene` | current | done | yes | duration (the fall) at ¼×, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; web in `components/physics/`; pointer reading left out |
+| `projectile-motion` | `ProjectileRangeScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; web in `components/physics/`; balls a menu ("Ball") linked to `air`; pointer reading left out |
+| `coriolis-force` | `CoriolisLatitudeScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; web in `components/physics/`; pointer reading left out |
+| `coriolis-force` | `CoriolisTwoViewsScene` | current | done | yes | duration (the roll) at 0.4×, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; web in `components/physics/` |
+| `centripetal-force` | `BendGripScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; web in `components/physics/`; road and graph axis are menus; pointer reading left out |
+| `terminal-velocity` | `SkydiverSpeedScene` | current | done | yes | duration 20 s, scrub | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; web in `components/physics/`; pointer reading left out |
+| `terminal-velocity` | `TerminalSpeedSizeScene` | current | done | yes | static | yes | web | `MechanicsModule1DictionaryGoldenTests` (golden) | no | new port 2026-12-24; web in `components/physics/`; pointer reading left out |

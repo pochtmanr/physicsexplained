@@ -123,7 +123,7 @@ export function FallingBallScene() {
         <SceneControls playback={playback} scrub scrubKey="scrub" />
         <SceneReadout
           items={[
-            { label: t("time"), value: `${time.toPrecision(3)} s`, color: "var(--color-mint)", guideKey: "time" },
+            { label: t("time"), value: `${formatPow(time, 3)} s`, color: "var(--color-mint)", guideKey: "time" },
             { label: t("speed"), value: `${formatPow(speed * 1e3, 3)} mm/s`, color: "var(--color-cyan)", guideKey: "speed" },
             { label: t("computed"), value: `${read.toPrecision(3)} Pa·s`, color: "var(--color-amber)", guideKey: "computed" },
             { label: t("true"), value: `${LIQUIDS[liquid].viscosity.toPrecision(3)} Pa·s`, guideKey: "computed" },
