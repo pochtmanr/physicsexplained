@@ -154,3 +154,11 @@ On iPad the shell had three leading surfaces at once: the system sidebar of the 
 - **Figures** open in their own sheet at every width again; the side panel holds links, highlights and contents. It opens unasked only where the article keeps its full column (712 pt).
 - **Entry:** `OnboardingGate` shows the introduction, then `WelcomeSignIn` in the same presentation: Apple, Google, "Continue without an account". The rule is `EntryStep`. It is answered once (`signInOfferSeen`), by skipping or by any session; a new intro version offers it again when signed out. Reading, figures, playgrounds and Train need no account; Ask, saving and explanations still ask when used.
 - **To check on a device:** reinstall (introduction, offer, skip, relaunch); update over a signed-out install (offer once); a signed-in install (never).
+
+## Changed 2026-12-24: the launch cover
+
+- iOS's launch screen is a still picture and cannot show live text. `LaunchGate` (`App/Shell/LaunchCover.swift`), around `RootView` inside `OnboardingGate`, starts as the same picture (`LaunchBackground`, `LaunchMark`, 96 pt, centred in the whole screen) and follows what Home loads. Change the launch screen and this together.
+- **Rule** (`PXModel/LaunchProgress.swift`): it leaves once the topics and the dictionary have both answered, errors included, and after 4 s whatever happened. Only after 0.4 s does the mark turn, over "Loading topics" / "Loading the dictionary" and a bar. A fast launch shows no words.
+- The app is live underneath, so links and the session work as before; a link lifts the cover at once. Home's entrance waits for it (`\.launchCoverIsUp`).
+- Service start-up still runs before the first frame: moved after it, `RootView` would mount late and miss the link that opened the app.
+- **To check on a device:** a cold launch, one in airplane mode, one after a reinstall (the introduction opens over the cover), one from a `physicsexplained://` link.

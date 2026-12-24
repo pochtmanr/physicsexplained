@@ -30,6 +30,8 @@ Way in: Home → Playgrounds → Black Hole, or `physicsexplained://play/black-h
   Mode or when hot, none when nothing changes, the panel covers the scene or the app is in the background.
 - Shaders compile from source at run time: there are no `.metal` files, because the Mac that builds the app has no
   Metal Toolchain. `BlackHolePreload.warm()` compiles them while the index card is on screen.
+- `BlackHoleLoading` reports the real steps (shaders, the 10 pipelines, the first picture) to `PlaygroundLoadingView`,
+  which stays until the first picture is drawn. A playground opened during the preload joins it at the right point.
 
 ## Differences from the web
 

@@ -103,8 +103,8 @@ pass, merge the three atmosphere shells, ship ASTC textures.
 - `SpacecraftPreload.warm()` (called by Home's Playground card and the playground index when the Spacecraft
   card appears, after 0.8 s) compiles the shaders and pipelines off the main thread and decodes the textures
   and the star catalogue (`GlobeResources`, once per process).
-- `SpacecraftLoadingView` shows only after 150 ms (no flash on a warm open): a small Earth with a craft
-  going round, the name, a bar over the three steps.
+- `PlaygroundLoadingView` (shared with the Black Hole) shows only after 150 ms (no flash on a warm open): a small Earth with a craft
+  going round, the name, a status line, a bar over the two steps.
 - The real Earth needs only the textures; the dot globe's geometry (~1.5 s in a debug build) is built only
   when the Dots style is chosen.
 - Reveal: the globe fades in from black while the view eases in from 0.82 zoom to rest, then the panel

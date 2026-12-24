@@ -44,8 +44,9 @@ no borders. Inside a card, a darker well (`cardWell`) holds a picture, a formula
 Sentence-case Inter for anything on a card (`groupTitle`, `cardTitle`, `cardDetail`, `cardLabel`);
 uppercase only for article headings, eyebrows and meta. One accent, cyan, for links, numbers and
 the primary action; the other colours carry meaning (amber intuition, magenta caution, the
-difficulty and term colours). Liquid Glass is for system chrome and round controls only, never
-for content cards. The three pages at this standard are **black-body radiation** (topic),
+difficulty and term colours). Liquid Glass is for system chrome and round controls, never
+for content cards, with one exception: a card that is a photograph carries its words and controls on one
+glass panel at its foot (§4, Photo cards). The three pages at this standard are **black-body radiation** (topic),
 **astrolabe** (term) and **Galileo Galilei** (physicist). Open them from `section/reference`.
 
 ## 2. Tokens
@@ -123,6 +124,19 @@ or a `HomeActionLabel`.
 | TermHeaderCard | `App/Reader/TermSections.swift` | category `PXChip`, name `h2`, one-line definition `bodySmall` | `title, category, definition, isLoading` | Head of a term page (2026-12-23). |
 | TermPictureCard | `App/Reader/EntryScreen.swift` | picture aspect-fit on a well, title, text, cyan "works" line | picture | Term page. |
 
+**Photo cards** (2026-12-24): Profile, signed in and out, and the playground index. The photo fills the card
+and shows clear at the top; everything else sits on one `pxGlassPanel` at the foot, inset sm: text leading,
+the one icon trailing. White type and dark glass over a photo (`.environment(\.colorScheme, .dark)`). A
+button on the panel is a flat disc (`ink` at 18 %, or solid white with a coloured glyph), never glass on
+glass. Give the card a minimum height, not a fixed one, and turn hit testing off on the photo. Home's
+PlayCard tile keeps its own layout, to match Train beside it.
+
+| Card | File | Panel holds | Text limits |
+|---|---|---|---|
+| ProfileCard | `App/You/Components/ProfileCard.swift` | avatar 56 / 72, name, sign-in line, pencil (absent in the editor); at most 420 pt wide from medium | name 2 lines, cut in the middle; line 1 |
+| ProfileSignedOutCard | `App/You/Components/ProfileSignedOutCard.swift` | mark, name, sentence, sign-in buttons | grows |
+| PlaygroundPictureCard | `App/Play/PlaygroundPictureCard.swift` | title, `cardLine`, white disc with rose `play.fill` | title 1 line, `cardLine` 2 lines, 40 characters at most (tested) |
+
 **Home layout** (`HomeLayout`): from 700 pt of content, tiles on four columns that always fill the row
 (`Line.tiles`, 180–220 pt tall, gap 12, page cap `PXLayoutWidths.home` 1240). Narrower, brickwork; a square is half a column, at most 200 pt
 (`widgetCap`), gap 12 (`widgetGap`), sections 24 apart. Order: Branches band → Resume + Term →
@@ -190,6 +204,11 @@ The ad-hoc capsules (recent search in `App/Search/SearchLanding.swift`, formula 
   A figure opening its full view shows the Dictionary's loading rows at the drawing's height
   (`PXFigureSkeleton(height:)`, no drawn curve): in the card while the sheet is up and in the sheet until
   the figure is built (`SceneCardFrame`, about 0.45 s).
+- **Loading with steps** (2026-12-24): `PXStatusLine` (what is being waited for, shimmering; also the chat's
+  status) and `PXLoadingBar(progress:next:)` (3 pt; creeps toward the next real step and stops short of it), both in
+  `PXLoadingProgress.swift`. Used by `PlaygroundLoadingView` (Spacecraft, Black Hole: mark, name, status, bar)
+  and `LaunchCover` (`15-shell-design.md`). The Canvas playgrounds show `PXFigureSkeleton` for 0.45 s while
+  their cover opens. Gallery `section/loading` steps through them.
 - **Sheets:** `.pxSheetChrome(.adaptive / .full)`, `PXSheetCloseButton` (the round X),
   `PXSheetHeader(eyebrow:title:subtitle:eyebrowColor:art:)` with `PXSheetArt` (200 pt),
   `PXSheetTabs` for an entry sheet's tabs.
@@ -208,8 +227,8 @@ The ad-hoc capsules (recent search in `App/Search/SearchLanding.swift`, formula 
 - **Sign-in after the introduction** (`App/Onboarding/WelcomeSignIn.swift`, 2026-12-22): the same content with
   `onSkip`, a full-width "Continue without an account" under the buttons and no X. Shown once, by
   `EntryStep` (PXModel): after the introduction, or on the first launch of an update over a signed-out install.
-- **Profile** (`App/You/`): `ProfileCard` (name in Inter, "Signed in with Google" under it; no plan chip, no
-  email), then plain list rows Saved, Account and Plan (`PXPlanChip` `.small` as the value), About, Legal,
+- **Profile** (`App/You/`): `ProfileCard` (one glass panel on the cover: picture, name in Inter, "Signed in with Google", pencil; no plan
+  chip, no email), then plain list rows Saved, Account and Plan (`PXPlanChip` `.small` as the value), About, Legal,
   then Sign out last (`SignOutSection`; its confirmation opens at the button).
 - **Account** (`AccountView.swift`): cards You, Sign-in, Support, Delete account, Sign out. Each field is an
   icon tile, label, value and one line saying what it is for; User ID has a Copy button.
