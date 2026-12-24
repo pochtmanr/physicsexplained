@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef, useState, type RefObject } from "react";
 import { Paperclip, X, FileText, ArrowRight } from "@/components/ui/icons";
 import clsx from "clsx";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,8 @@ interface ComposerProps {
   onChange: (v: string) => void;
   onSubmit: () => void;
   disabled?: boolean;
+  /** The message box, for a caller that puts text in it and moves the cursor there. */
+  inputRef?: RefObject<HTMLTextAreaElement | null>;
 }
 
 type AttachKind = "image" | "pdf";
@@ -27,7 +29,7 @@ function detectKind(f: File): AttachKind | null {
 }
 
 export function Composer({
-  value, onChange, onSubmit, disabled = false,
+  value, onChange, onSubmit, disabled = false, inputRef,
 }: ComposerProps) {
   const [attachment, setAttachment] = useState<Attachment | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -110,6 +112,7 @@ export function Composer({
       )}
 
       <textarea
+        ref={inputRef}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={onKey}

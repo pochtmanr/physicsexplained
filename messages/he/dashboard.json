@@ -286,6 +286,20 @@
       }
     }
   },
+  "ask": {
+    "status": {
+      "thinking": "חושבים על זה",
+      "searching": "מחפשים באתר",
+      "reading": "קוראים מאמר",
+      "findingFigure": "מחפשים איור מתאים",
+      "openingFigure": "מכינים את האיור",
+      "plotting": "משרטטים את הגרף",
+      "web": "בודקים ברשת",
+      "working": "עובדים על זה",
+      "writing": "כותבים את התשובה"
+    },
+    "steps": "{count, plural, one {שלב אחד} two {שני שלבים} other {# שלבים}}"
+  },
   "chatList": {
     "title": "שיחות",
     "new": "שיחה חדשה",

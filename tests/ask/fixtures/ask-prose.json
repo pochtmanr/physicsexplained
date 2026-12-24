@@ -1,0 +1,817 @@
+[
+ {
+  "name": "plain text",
+  "input": "no math here",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "no math here"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "inline formula",
+  "input": "period is $T = 2\\pi$ exactly",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "period is "
+     ],
+     [
+      "math",
+      "T = 2\\pi"
+     ],
+     [
+      "text",
+      " exactly"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "display formula",
+  "input": "before\n\n$$x$$\n\nafter $y$ end",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "before"
+     ]
+    ]
+   },
+   {
+    "kind": "display",
+    "tex": "x"
+   },
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "after "
+     ],
+     [
+      "math",
+      "y"
+     ],
+     [
+      "text",
+      " end"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "display formula over several lines",
+  "input": "$$\na = b\n$$",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "display",
+    "tex": "a = b"
+   }
+  ]
+ },
+ {
+  "name": "LaTeX delimiters",
+  "input": "so \\(a+b\\) and\n\\[c = d\\]",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "so "
+     ],
+     [
+      "math",
+      "a+b"
+     ],
+     [
+      "text",
+      " and"
+     ]
+    ]
+   },
+   {
+    "kind": "display",
+    "tex": "c = d"
+   }
+  ]
+ },
+ {
+  "name": "row spacing inside display is not a delimiter",
+  "input": "$$a \\\\[4pt] b$$",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "display",
+    "tex": "a \\\\[4pt] b"
+   }
+  ]
+ },
+ {
+  "name": "full stop after a display formula is dropped",
+  "input": "so $$x$$.\nNext",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "so"
+     ]
+    ]
+   },
+   {
+    "kind": "display",
+    "tex": "x"
+   },
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "Next"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "empty delimiters stay",
+  "input": "$$ $$",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "$$ $$"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "two prices are not a formula",
+  "input": "costs $5 and $6",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "costs $5 and $6"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "inline formula does not cross a line",
+  "input": "costs $5\nand $6",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "costs $5\nand $6"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "escaped dollar",
+  "input": "costs \\$5 for $m$",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "costs $5 for "
+     ],
+     [
+      "math",
+      "m"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "blank lines split paragraphs",
+  "input": "one\ntwo\n\nthree",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "one\ntwo"
+     ]
+    ]
+   },
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "three"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "bold",
+  "input": "**Energy** is **kept**.",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "strong",
+      "Energy"
+     ],
+     [
+      "text",
+      " is "
+     ],
+     [
+      "strong",
+      "kept"
+     ],
+     [
+      "text",
+      "."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "bold around a formula",
+  "input": "**The mass $m$ stays**",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "strong",
+      "The mass "
+     ],
+     [
+      "math",
+      "m"
+     ],
+     [
+      "strong",
+      " stays"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "stars as multiplication stay",
+  "input": "a * b and 2**3**4 and a ** b ** c",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "a * b and 2**3**4 and a ** b ** c"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "single stars and underscores stay",
+  "input": "*word* v_0 and x_1_2",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "*word* v_0 and x_1_2"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "unclosed bold stays when settled",
+  "input": "**oops",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "**oops"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "heading",
+  "input": "## The **idea**\nText",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "heading",
+    "runs": [
+     [
+      "text",
+      "The idea"
+     ]
+    ]
+   },
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "Text"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "hash without a space stays",
+  "input": "#1 rule",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "#1 rule"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "bullets",
+  "input": "Two parts:\n- mass $m$\n* **speed** v\n\nDone",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "Two parts:"
+     ]
+    ]
+   },
+   {
+    "kind": "item",
+    "marker": "•",
+    "runs": [
+     [
+      "text",
+      "mass "
+     ],
+     [
+      "math",
+      "m"
+     ]
+    ]
+   },
+   {
+    "kind": "item",
+    "marker": "•",
+    "runs": [
+     [
+      "strong",
+      "speed"
+     ],
+     [
+      "text",
+      " v"
+     ]
+    ]
+   },
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "Done"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "numbered steps with a formula",
+  "input": "1. Start\n$$E = K$$\n2) End",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "item",
+    "marker": "1.",
+    "runs": [
+     [
+      "text",
+      "Start"
+     ]
+    ]
+   },
+   {
+    "kind": "display",
+    "tex": "E = K"
+   },
+   {
+    "kind": "item",
+    "marker": "2.",
+    "runs": [
+     [
+      "text",
+      "End"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "indented line continues an item",
+  "input": "- one\n  more\nnew",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "item",
+    "marker": "•",
+    "runs": [
+     [
+      "text",
+      "one more"
+     ]
+    ]
+   },
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "new"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "decimal is not a step",
+  "input": "3.5 metres",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "3.5 metres"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "minus after a display formula is not a bullet",
+  "input": "$$x$$ - y",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "display",
+    "tex": "x"
+   },
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "- y"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "rule line is dropped",
+  "input": "a\n---\nb",
+  "live": false,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "a"
+     ]
+    ]
+   },
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "b"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "nothing",
+  "input": "\n\n",
+  "live": false,
+  "blocks": []
+ },
+ {
+  "name": "live: open inline formula is held back",
+  "input": "period is $T = 2\\p",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "period is"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: open display formula is held back",
+  "input": "so\n\n$$E = \\frac{1}",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "so"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: display formula with one closing dollar",
+  "input": "so\n\n$$E$",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "so"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: open LaTeX delimiters are held back",
+  "input": "so \\(a+",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "so"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: open LaTeX display is held back",
+  "input": "so \\[a+",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "so"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: lone backslash is held back",
+  "input": "so \\",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "so"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: a price shows",
+  "input": "it costs $5 million now",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "it costs $5 million now"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: open bold is already bold",
+  "input": "an **impor",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "an "
+     ],
+     [
+      "strong",
+      "impor"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: bold half closed",
+  "input": "an **idea*",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "an "
+     ],
+     [
+      "strong",
+      "idea"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: lone stars are held back",
+  "input": "an **",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "an"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: marker without its line",
+  "input": "one\n-",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "one"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: open figure fence is held back",
+  "input": "See this.\n\n:::scene{id=\"Pend",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "See this."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: figure fence before its last line",
+  "input": "See this.\n:::scene{id=\"P\"}\n::",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "See this."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: colons of a fence",
+  "input": "See this.\n::",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "See this."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "live: a sentence ending in a colon shows",
+  "input": "See this:",
+  "live": true,
+  "blocks": [
+   {
+    "kind": "paragraph",
+    "runs": [
+     [
+      "text",
+      "See this:"
+     ]
+    ]
+   }
+  ]
+ }
+]

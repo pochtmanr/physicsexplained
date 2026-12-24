@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { RotateCcw, X } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { MessageBubble } from "./message-bubble";
-import { ProgressTree, ThinkingChip, type ProgressStep } from "./progress-tree";
+import { hasVisibleAnswer } from "@/lib/ask/loading-status";
+import { AnswerLoading } from "./answer-loading";
+import { ProgressTree, type ProgressStep } from "./progress-tree";
 
 interface StreamError {
   message: string;
@@ -32,7 +34,10 @@ export function StreamingMessage({
   const [tools, setTools] = useState<ProgressStep[]>([]);
   const [err, setErr] = useState<StreamError | null>(null);
   const abortRef = useRef<AbortController | null>(null);
-  const startedAtRef = useRef<number>(Date.now());
+  // How much text there was when the last tool started: none since then means
+  // the answer is waiting again.
+  const textLengthRef = useRef(0);
+  const [textLengthAtTool, setTextLengthAtTool] = useState(-1);
   const resolvedIdRef = useRef<string>(conversationId ?? "");
   // The SSE loop is a closure — it needs the live error state to decide
   // whether "done" may settle (unmount) this component.
@@ -106,11 +111,16 @@ export function StreamingMessage({
               const id = (d.conversationId as string) || resolvedIdRef.current;
               resolvedIdRef.current = id;
               if (id) onConversationResolvedRef.current?.(id);
-            } else if (name === "text") setText((t) => t + String(d.delta ?? ""));
+            } else if (name === "text") {
+              const delta = String(d.delta ?? "");
+              textLengthRef.current += delta.length;
+              setText((t) => t + delta);
+            }
             else if (name === "tool-start") {
               const id = String(d.id ?? ""); const n = String(d.name ?? "");
               const args = (d.args as Record<string, unknown> | undefined) ?? undefined;
               const now = Date.now();
+              setTextLengthAtTool(textLengthRef.current);
               setTools((ts) => ts.some((t) => t.id === id) ? ts : [...ts, { id, name: n, status: "running", args, startedAt: now }]);
             } else if (name === "tool-args") {
               const id = String(d.id ?? "");
@@ -140,7 +150,7 @@ export function StreamingMessage({
                 : reason === "empty-completion"
                   ? ""
                   : `Model flagged: ${reason}`;
-              if (msg) setText((t) => t ? `${t}\n\n_${msg}_` : msg);
+              if (msg) setText((t) => t ? `${t}\n\n${msg}` : msg);
             } else if (name === "error") {
               fail({
                 message: String(d.message ?? "Unknown streaming error."),
@@ -163,16 +173,18 @@ export function StreamingMessage({
     return () => ac.abort();
   }, [conversationId, message, locale, modelId]);
 
-  // Label the thinking chip with the last active tool when we have one, so
-  // users see "searching site …" rather than a generic "Streaming…" that
-  // doesn't move for >10s on complex turns.
-  const lastRunning = [...tools].reverse().find((t) => t.status === "running");
-  const chipLabel = lastRunning ? "Working" : tools.length > 0 ? "Finishing" : "Thinking";
+  const visible = hasVisibleAnswer(text);
+  // Mid-answer, a tool can hold up the next sentence.
+  const waiting = visible && tools.length > 0 && text.length === textLengthAtTool;
 
   return (
     <div className="me-auto w-full">
-      {tools.length > 0 && <ProgressTree steps={tools} />}
-      {text && <MessageBubble role="assistant" text={text} locale={locale} />}
+      {visible && tools.length > 0 && <ProgressTree steps={tools} />}
+      {visible && (
+        <div className="animate-[fadeIn_320ms_ease-out] motion-reduce:animate-none">
+          <MessageBubble role="assistant" text={text} locale={locale} live={!err} />
+        </div>
+      )}
       {err && (
         <ErrorCard
           error={err}
@@ -181,9 +193,7 @@ export function StreamingMessage({
           onDismiss={() => onSettledRef.current(resolvedIdRef.current)}
         />
       )}
-      {!text && !err && (
-        <ThinkingChip startedAt={startedAtRef.current} label={chipLabel} />
-      )}
+      {!err && (!visible || waiting) && <AnswerLoading steps={tools} compact={visible} />}
     </div>
   );
 }

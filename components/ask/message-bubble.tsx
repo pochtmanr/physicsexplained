@@ -2,6 +2,7 @@
 import katex from "katex";
 import { lazy, Suspense, type JSX } from "react";
 import { parseFences, type FencePart } from "@/lib/ask/render";
+import { parseProse, type ProseRun } from "@/lib/ask/prose";
 import { FurtherReading } from "./further-reading";
 // Only pages that show maths load KaTeX's stylesheet.
 import "katex/dist/katex.min.css";
@@ -25,15 +26,21 @@ function PlotPlaceholder() {
 }
 
 export function MessageBubble({
-  role, text, locale,
-}: { role: "user" | "assistant"; text: string; locale: string }) {
+  role, text, locale, live = false,
+}: {
+  role: "user" | "assistant";
+  text: string;
+  locale: string;
+  /** True while the answer is still being written: its unfinished end is held back. */
+  live?: boolean;
+}) {
   const parts = parseFences(text);
   const isUser = role === "user";
 
   if (isUser) {
     return (
       <div className="my-3 ms-auto w-fit max-w-xl rounded-[var(--radius-tray)] rounded-se-[6px] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] px-4 py-3">
-        {parts.map((p, i) => renderPart(p, i, locale))}
+        {parts.map((p, i) => renderPart(p, i, locale, false))}
       </div>
     );
   }
@@ -55,7 +62,7 @@ export function MessageBubble({
         Physics.AI
       </div>
       <div className="text-[var(--color-fg-0)]">
-        {parts.map((p, i) => renderPart(p, i, locale))}
+        {parts.map((p, i) => renderPart(p, i, locale, live && i === parts.length - 1))}
       </div>
       {hasSources && (
         <div className="max-w-2xl">
@@ -75,8 +82,8 @@ function dedupe(items: string[]): string[] {
   return Array.from(new Set(items));
 }
 
-function renderPart(p: FencePart, key: number, locale: string): JSX.Element {
-  if (p.kind === "text") return <Prose key={key} text={p.text} />;
+function renderPart(p: FencePart, key: number, locale: string, live: boolean): JSX.Element {
+  if (p.kind === "text") return <Prose key={key} text={p.text} live={live} />;
   if (p.kind === "scene") {
     return (
       <Suspense key={key} fallback={<ScenePlaceholder />}>
@@ -100,22 +107,55 @@ function renderPart(p: FencePart, key: number, locale: string): JSX.Element {
   return <span key={key} />;
 }
 
-function Prose({ text }: { text: string }) {
-  const nodes: React.ReactNode[] = [];
-  const re = /(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g;
-  let last = 0; let m: RegExpExecArray | null; let i = 0;
-  while ((m = re.exec(text)) !== null) {
-    if (m.index > last) nodes.push(<span key={`t${i++}`}>{text.slice(last, m.index)}</span>);
-    const display = m[0].startsWith("$$");
-    const tex = m[0].replace(/^\$+|\$+$/g, "");
-    const html = katex.renderToString(tex, { displayMode: display, throwOnError: false });
-    nodes.push(<span key={`m${i++}`} dangerouslySetInnerHTML={{ __html: html }} />);
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) nodes.push(<span key={`t${i++}`}>{text.slice(last)}</span>);
+function Prose({ text, live }: { text: string; live: boolean }) {
   return (
-    <div className="max-w-2xl whitespace-pre-wrap leading-relaxed text-[var(--color-fg-0)] text-[15px]">
-      {nodes}
+    <div className="max-w-2xl space-y-3 text-[15px] leading-relaxed text-[var(--color-fg-0)]">
+      {parseProse(text, live).map((block, i) => {
+        switch (block.kind) {
+          case "display":
+            return (
+              <div
+                key={i}
+                dir="ltr"
+                className="overflow-x-auto overflow-y-hidden"
+                dangerouslySetInnerHTML={{ __html: typeset(block.tex, true) }}
+              />
+            );
+          case "heading":
+            return (
+              <p key={i} className="pt-1 text-[17px] font-semibold leading-snug">
+                <Runs runs={block.runs} />
+              </p>
+            );
+          case "item":
+            return (
+              <div key={i} className="flex gap-2.5">
+                <span className="min-w-4 shrink-0 tabular-nums text-[var(--color-fg-3)]">{block.marker}</span>
+                <div className="min-w-0 flex-1">
+                  <Runs runs={block.runs} />
+                </div>
+              </div>
+            );
+          case "paragraph":
+            return (
+              <p key={i} className="whitespace-pre-wrap">
+                <Runs runs={block.runs} />
+              </p>
+            );
+        }
+      })}
     </div>
   );
+}
+
+function Runs({ runs }: { runs: ProseRun[] }) {
+  return runs.map((run, i) => {
+    if (run.kind === "math") return <span key={i} dir="ltr" dangerouslySetInnerHTML={{ __html: typeset(run.value, false) }} />;
+    if (run.kind === "strong") return <strong key={i} className="font-semibold">{run.value}</strong>;
+    return <span key={i}>{run.value}</span>;
+  });
+}
+
+function typeset(tex: string, displayMode: boolean): string {
+  return katex.renderToString(tex, { displayMode, throwOnError: false });
 }

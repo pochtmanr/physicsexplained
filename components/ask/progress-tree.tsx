@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { BookOpen, ChartSpline, Globe, Search } from "@/components/ui/icons";
 
 export interface ProgressStep {
@@ -53,35 +54,34 @@ function shortUrl(u: string): string {
   }
 }
 
+/**
+ * The tool calls behind an answer, closed under a "3 steps" line. While they
+ * run, the loading line says what is happening (answer-loading.tsx).
+ */
 export function ProgressTree({ steps }: { steps: ProgressStep[] }) {
+  const t = useTranslations("dashboard.ask");
+  const [open, setOpen] = useState(false);
   if (steps.length === 0) return null;
   return (
-    <div className="my-3 w-fit max-w-full space-y-0.5 rounded-[var(--radius-tile)] border border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] bg-[var(--color-surface-2)] px-3.5 py-2.5">
-      {steps.map((s) => (
-        <ProgressRow key={s.id} step={s} />
-      ))}
-    </div>
-  );
-}
-
-/**
- * Live "Thinking…" chip shown before the first text_delta lands. Ticks the
- * elapsed counter so users always see progress — replaces the old silent
- * "Streaming…" spinner that could sit idle for >10s when the model was
- * reasoning hard or waiting on a slow tool.
- */
-export function ThinkingChip({ startedAt, label = "Thinking" }: { startedAt: number; label?: string }) {
-  useTick(true, 500);
-  const elapsed = Date.now() - startedAt;
-  return (
-    <div className="my-3 inline-flex h-8 items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--color-cyan)_35%,transparent)] bg-[color-mix(in_srgb,var(--color-cyan)_8%,transparent)] px-3.5 ui-label text-[12px] text-[var(--color-cyan-dim)]">
-      <span>{label}</span>
-      <span className="inline-flex gap-0.5">
-        <span className="w-1 h-1 rounded-full bg-[var(--color-cyan-dim)] animate-pulse [animation-delay:-0.3s]" />
-        <span className="w-1 h-1 rounded-full bg-[var(--color-cyan-dim)] animate-pulse [animation-delay:-0.15s]" />
-        <span className="w-1 h-1 rounded-full bg-[var(--color-cyan-dim)] animate-pulse" />
-      </span>
-      <span className="opacity-60 lowercase tracking-normal">{formatElapsed(elapsed)}</span>
+    <div className="my-2">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="inline-flex min-h-8 items-center gap-1.5 rounded-md text-[13px] text-[var(--color-fg-3)] transition-colors hover:text-[var(--color-fg-1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
+      >
+        <span aria-hidden="true" className={open ? "rotate-90" : "rtl:-scale-x-100"}>
+          ›
+        </span>
+        {t("steps", { count: steps.length })}
+      </button>
+      {open && (
+        <div className="mt-1 w-fit max-w-full space-y-0.5 rounded-[var(--radius-tile)] border border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] bg-[var(--color-surface-2)] px-3.5 py-2.5">
+          {steps.map((s) => (
+            <ProgressRow key={s.id} step={s} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -25,6 +25,7 @@ export function EmptyState({
   onPick,
   userName,
 }: {
+  /** Puts the question in the message box; the reader sends it. */
   onPick: (q: string) => void;
   userName: string | null;
 }) {

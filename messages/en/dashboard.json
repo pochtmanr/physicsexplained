@@ -286,6 +286,20 @@
       }
     }
   },
+  "ask": {
+    "status": {
+      "thinking": "Thinking",
+      "searching": "Searching the site",
+      "reading": "Reading an article",
+      "findingFigure": "Looking for a figure",
+      "openingFigure": "Preparing the figure",
+      "plotting": "Drawing the plot",
+      "web": "Checking the web",
+      "working": "Working on it",
+      "writing": "Writing the answer"
+    },
+    "steps": "{count, plural, one {# step} other {# steps}}"
+  },
   "chatList": {
     "title": "Chats",
     "new": "New chat",

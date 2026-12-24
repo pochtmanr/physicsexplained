@@ -47,8 +47,23 @@ export function ChatScreen({ conversationId, variant, userName, children, deepli
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deeplink?.sceneId]);
 
-  const submit = (override?: string) => {
-    const v = (override ?? text).trim();
+  // A suggestion fills the message box, in place of what is there, and leaves
+  // the sending to the reader.
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const [picked, setPicked] = useState(0);
+  const pick = (prompt: string) => {
+    setText(prompt);
+    setPicked((n) => n + 1);
+  };
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!picked || !input) return;
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }, [picked]);
+
+  const submit = () => {
+    const v = text.trim();
     if (!v || pending) return;
     setAttempt(0);
     setPending({ user: v });
@@ -118,7 +133,7 @@ export function ChatScreen({ conversationId, variant, userName, children, deepli
       {showEmpty ? (
         <div className="relative flex min-h-0 flex-1 overflow-y-auto">
           <div className="m-auto w-full px-2 py-6 md:px-4">
-            <EmptyState onPick={(p) => submit(p)} userName={userName ?? null} />
+            <EmptyState onPick={pick} userName={userName ?? null} />
           </div>
         </div>
       ) : (
@@ -152,7 +167,8 @@ export function ChatScreen({ conversationId, variant, userName, children, deepli
           <Composer
             value={text}
             onChange={setText}
-            onSubmit={() => submit()}
+            onSubmit={submit}
+            inputRef={inputRef}
             disabled={!!pending}
           />
         </div>
