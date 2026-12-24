@@ -2626,6 +2626,32 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   RodTipFieldScene: lazyScene(() =>
     import("@/components/physics/dictionary-electrostatics/rod-tip-field-scene").then((m) => ({ default: m.RodTipFieldScene })),
   ),
+
+  // Thermodynamics, merged from feat/thermo-s7-phase
+  ClausiusClapeyronScene: lazyScene(() =>
+    import("@/components/physics/the-clausius-clapeyron-relation/clausius-clapeyron-scene").then((m) => ({ default: m.ClausiusClapeyronScene })),
+  ),
+  BoilingAltitudeScene: lazyScene(() =>
+    import("@/components/physics/the-clausius-clapeyron-relation/boiling-altitude-scene").then((m) => ({ default: m.BoilingAltitudeScene })),
+  ),
+  CriticalOpalescenceScene: lazyScene(() =>
+    import("@/components/physics/critical-phenomena-and-universality/critical-opalescence-scene").then((m) => ({ default: m.CriticalOpalescenceScene })),
+  ),
+  CriticalExponentScene: lazyScene(() =>
+    import("@/components/physics/critical-phenomena-and-universality/critical-exponent-scene").then((m) => ({ default: m.CriticalExponentScene })),
+  ),
+  RgFlowScene: lazyScene(() =>
+    import("@/components/physics/critical-phenomena-and-universality/rg-flow-scene").then((m) => ({ default: m.RgFlowScene })),
+  ),
+  Ising1dScene: lazyScene(() =>
+    import("@/components/physics/the-ising-model/ising-1d-scene").then((m) => ({ default: m.Ising1dScene })),
+  ),
+  Ising2dScene: lazyScene(() =>
+    import("@/components/physics/the-ising-model/ising-2d-scene").then((m) => ({ default: m.Ising2dScene })),
+  ),
+  IsingPhaseScene: lazyScene(() =>
+    import("@/components/physics/the-ising-model/ising-phase-scene").then((m) => ({ default: m.IsingPhaseScene })),
+  ),
 };
 
 export type SimulationName = keyof typeof SIMULATION_REGISTRY;

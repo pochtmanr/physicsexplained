@@ -1,0 +1,404 @@
+{
+  "glossary": [
+    {
+      "slug": "clausius-clapeyron-relation",
+      "title": "Clausius–Clapeyron relation",
+      "subtitle": "dP/dT = L/(TΔV): the slope of any coexistence curve, fixed entirely by a latent heat and a volume change.",
+      "definition": [
+        "The Clausius–Clapeyron relation gives the slope of a phase-coexistence curve on the pressure–temperature plane: dP/dT = L/(TΔV), where L is the latent heat absorbed in crossing the boundary and ΔV the volume change across it. It follows from a single requirement — that two phases in equilibrium have equal molar Gibbs free energies, so that stepping along the coexistence curve changes both by the same amount. Substituting dG = −S dT + V dP for each phase and equating gives dP/dT = ΔS/ΔV, which becomes L/(TΔV) once the latent heat is written as L = TΔS.",
+        "Its power lies in what it does not assume. The derivation never refers to what the phases are, what the substance is made of, or how its molecules interact; it applies to melting, boiling, sublimation, one crystal structure transforming into another, and to transitions well outside conventional chemistry. The shape of every line on a phase diagram is therefore fixed by two quantities a laboratory can measure with a calorimeter and a balance.",
+        "The relation's most celebrated consequence is the sign of water's melting line. Because ice is less dense than liquid water, melting has ΔV < 0 and so dP/dT < 0: pressure lowers the melting point, a behaviour almost unique among common substances. Applied to liquid–vapour coexistence, where ΔV is dominated by the gas volume RT/P, the relation integrates to ln P ≈ const − L/RT — the exponential rise of vapour pressure with temperature that governs boiling points on mountains, pressure cookers and evaporation rates."
+      ],
+      "history": "Written down by Benoît Clapeyron in 1834 as a practical formula in his memoir reviving Carnot's work, and re-derived from the second law by Rudolf Clausius around 1850, once entropy gave the argument a foundation Clapeyron did not have.",
+      "category": "concept",
+      "relatedPhysicists": ["benoit-clapeyron", "rudolf-clausius"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-clausius-clapeyron-relation" },
+        { "branchSlug": "thermodynamics", "topicSlug": "phase-changes-and-latent-heat" }
+      ]
+    },
+    {
+      "slug": "coexistence-curve",
+      "title": "Coexistence curve",
+      "subtitle": "A line on the phase diagram along which two phases sit in equilibrium, neither one winning.",
+      "definition": [
+        "A coexistence curve is the set of pressure–temperature states at which two phases of a substance exist together in stable equilibrium. Almost everywhere on the P–T plane a substance has one answer — solid, liquid, or vapour — and only on these curves does the answer become two. The physical condition defining them is the equality of the two phases' molar Gibbs free energies: if one phase were cheaper, matter would flow into it until the other disappeared.",
+        "A simple substance has three such curves, and they are not independent. The sublimation curve separates solid from vapour, the fusion (melting) curve separates solid from liquid, and the vaporisation curve separates liquid from vapour; all three meet at the triple point. Crossing a coexistence curve requires the absorption or release of a latent heat at constant temperature, which is what produces the flat plateaus of a heating curve.",
+        "The vaporisation curve alone does something the others do not: it terminates, at the critical point, ending in the middle of the plane rather than running to infinity. Because the line simply stops, a liquid can be carried around its endpoint and returned as a gas without ever crossing a boundary — which is why liquid and vapour are not fundamentally distinct states of matter, while solid and liquid, whose melting line has no known end, are."
+      ],
+      "history": "The modern P–T diagram with its three intersecting curves emerged from the work of Clapeyron, Clausius, Andrews and Gibbs during the nineteenth century, with Gibbs's phase rule (1876) explaining why a two-phase equilibrium in a one-component system must be a line rather than an area.",
+      "category": "concept",
+      "relatedPhysicists": ["benoit-clapeyron", "rudolf-clausius"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-clausius-clapeyron-relation" },
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" }
+      ]
+    },
+    {
+      "slug": "phase-diagram",
+      "title": "Phase diagram",
+      "subtitle": "A map of which state of matter a substance takes at each pressure and temperature.",
+      "definition": [
+        "A phase diagram is a chart of a substance's equilibrium state as a function of thermodynamic variables, most commonly pressure and temperature. Its regions are the single-phase fields — solid, liquid, vapour, and beyond the critical point the supercritical fluid — and its lines are the coexistence curves separating them. Two landmarks organise the picture: the triple point, where all three ordinary phases meet, and the critical point, where the liquid–vapour boundary ends.",
+        "Reading a phase diagram along a horizontal line at constant pressure recovers everyday experience: at one atmosphere, water crosses the melting line at 0 °C and the boiling line at 100 °C. Reading it for carbon dioxide explains why dry ice does not melt — CO₂'s triple point sits at 5.2 atmospheres, above room pressure, so a 1 atm isobar never enters the liquid field and the solid sublimes directly at −78.5 °C.",
+        "The slopes of the lines are not free: each is fixed by the Clausius–Clapeyron relation from the latent heat and volume change of the transition. The most visible consequence is the tilt of the solid–liquid line, which leans right for almost every substance and left for water, whose solid is less dense than its liquid. Diagrams in other variables — pressure–volume, temperature–composition for alloys and mixtures — follow the same logic with different axes."
+      ],
+      "history": "Grew out of Andrews's 1869 isotherms of carbon dioxide and Gibbs's phase rule of 1876, which established how many phases can coexist in how many dimensions; James Clerk Maxwell built a plaster model of Gibbs's thermodynamic surface and sent it to him.",
+      "category": "concept",
+      "relatedPhysicists": ["thomas-andrews", "benoit-clapeyron"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-clausius-clapeyron-relation" },
+        { "branchSlug": "thermodynamics", "topicSlug": "phase-changes-and-latent-heat" }
+      ]
+    },
+    {
+      "slug": "critical-exponent",
+      "title": "Critical exponent",
+      "subtitle": "The power in a power law near a critical point — a number that depends on dimension and symmetry, and on nothing else.",
+      "definition": [
+        "Near a critical point, thermodynamic quantities do not vary smoothly; they follow power laws in the reduced temperature t = (T − T_c)/T_c. The exponents in those laws are the critical exponents, and each has a conventional name: the order parameter vanishes as (−t)^β, the susceptibility or compressibility diverges as |t|^(−γ), the specific heat as |t|^(−α), the correlation length as |t|^(−ν), and the critical isotherm follows m ~ h^(1/δ).",
+        "They are not independent. Scaling relations — Rushbrooke's α + 2β + γ = 2, Widom's γ = β(δ − 1), Fisher's γ = ν(2 − η), and the hyperscaling relation 2 − α = dν — leave only two of them free. That the relations hold at all was strong evidence, before anyone could explain it, that some rigid structure was generating the numbers; the renormalisation group later showed the structure was the flow of theories under coarse-graining, with the exponents as its eigenvalues.",
+        "The remarkable property is what the exponents do not depend on. Water, argon and xenon share one set; a 3D Ising ferromagnet and a demixing binary alloy share the same set again. Only the dimensionality of space and the symmetry of the order parameter matter — every microscopic detail drops out. Mean-field theory predicts β = 1/2 and is wrong; the measured value for three-dimensional systems is 0.326, and Onsager's exactly-solved 2D Ising model gives 1/8."
+      ],
+      "history": "Guggenheim's 1945 collapse of eight fluid coexistence curves onto one line gave the first clear measurement of β ≈ 1/3 rather than the mean-field 1/2; Onsager's 1944 solution had already produced the first exact exponent, 1/8 in two dimensions. Wilson's renormalisation group explained where they come from in 1971–1974.",
+      "category": "concept",
+      "relatedPhysicists": ["kenneth-wilson", "lev-landau"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" }
+      ]
+    },
+    {
+      "slug": "universality",
+      "title": "Universality",
+      "subtitle": "The principle that critical behaviour depends only on dimensionality and symmetry — never on what the system is made of.",
+      "definition": [
+        "Universality is the observation, and then the theorem, that systems with utterly different microscopic physics share identical critical behaviour. A fluid at its liquid–vapour critical point, a three-dimensional Ising ferromagnet at its Curie temperature, and a binary alloy at its demixing point have the same critical exponents to several decimal places. Systems are sorted into universality classes, and membership is determined by just two things: the dimensionality of space and the symmetry of the order parameter.",
+        "The empirical discovery came first. Guggenheim showed in 1945 that eight fluids — neon through methane, with critical temperatures spanning 44 K to 290 K and critical densities differing sevenfold — collapse onto a single coexistence curve when each is measured in units of its own critical point. Van der Waals had anticipated a version of this in 1873 with the law of corresponding states, though his mean-field theory produced the wrong exponent.",
+        "The explanation is the renormalisation group. Coarse-graining a system repeatedly makes it flow through the space of possible theories, and directions in that space corresponding to microscopic detail shrink away — they are irrelevant. What survives the flow to the fixed point is only what dimension and symmetry dictate, so systems that begin at opposite ends of theory-space arrive at the same place and inherit the same exponents. Universality is thus not a coincidence but a consequence of the fact that coarse-graining destroys detail while preserving symmetry."
+      ],
+      "history": "Named and systematised in the 1960s by Leo Kadanoff and others building on Guggenheim's 1945 data and Onsager's 1944 exact solution; explained by Kenneth Wilson's renormalisation group between 1971 and 1974, for which he received the 1982 Nobel Prize.",
+      "category": "concept",
+      "relatedPhysicists": ["kenneth-wilson", "lars-onsager"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" }
+      ]
+    },
+    {
+      "slug": "renormalisation-group",
+      "title": "Renormalisation group",
+      "subtitle": "Wilson's method of coarse-graining a system repeatedly and watching the theory itself flow.",
+      "definition": [
+        "The renormalisation group is a procedure for handling physics in which fluctuations occur on every length scale at once — the situation at a critical point, where the correlation length has diverged and no single scale dominates. Rather than treating all scales together, one integrates out the shortest-wavelength fluctuations, replacing blocks of degrees of freedom by effective single ones, and asks what theory describes the coarser system that remains. The result has the same form with different couplings, and repeating the step traces a flow — not of a particle through space, but of a theory through the space of all theories.",
+        "The structure of that flow explains criticality. A system exactly at its critical point has no characteristic length, so coarse-graining leaves it unchanged: it sits at a fixed point. Directions that shrink under the flow are irrelevant, and nearly all microscopic detail turns out to be irrelevant, which is why different systems flow to the same fixed point and share critical behaviour. The few directions that grow are relevant, and in a simple fluid or magnet there is essentially one — temperature — which is why criticality must be tuned to rather than found over a range.",
+        "The critical exponents are the eigenvalues of the flow linearised about the fixed point; the correlation-length exponent, for instance, is ν = ln b / ln λ₁ for a rescaling factor b and relevant eigenvalue λ₁. A number measured with a densitometer in a laboratory is thus an eigenvalue of a map on the space of theories. The same machinery, applied to quantum field theory, explains how running couplings work and why effective theories are predictive despite ignoring unknown short-distance physics."
+      ],
+      "history": "Renormalisation grew out of 1940s quantum electrodynamics; the group structure was noted by Gell-Mann and Low in 1954. Its use for critical phenomena is due to Kenneth Wilson, 1971–1974, building on Leo Kadanoff's block-spin picture of 1966. Wilson received the 1982 Nobel Prize in Physics for it.",
+      "category": "concept",
+      "relatedPhysicists": ["kenneth-wilson"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" }
+      ]
+    },
+    {
+      "slug": "order-parameter",
+      "title": "Order parameter",
+      "subtitle": "The quantity that is non-zero in the ordered phase and zero in the disordered one — whose vanishing is the transition.",
+      "definition": [
+        "An order parameter is a quantity chosen to measure how much order a system has: zero in the symmetric, disordered phase and non-zero in the ordered phase. Its appearance is the phase transition. For a ferromagnet it is the magnetisation m; for a liquid–vapour system it is the density difference ρ_liq − ρ_gas; for a binary alloy it is the excess of one species on a sublattice; for a superfluid or superconductor it is a complex-valued wavefunction whose phase matters as well as its magnitude.",
+        "The concept is due to Landau, and its power is that it lets a transition be described without describing the substance. Writing the free energy as an expansion in the order parameter, keeping only terms the symmetry permits — F = F₀ + a t m² + b m⁴ for a system symmetric under m → −m — reproduces the transition mechanically: above T_c the minimum sits at m = 0, and below it the coefficient of m² turns negative and the minimum splits into two symmetric wells. The system must fall into one, breaking the symmetry the rule itself possessed.",
+        "The symmetry of the order parameter — whether it is a single real number, a two-component vector, or something larger — is one of the two things that determine a system's universality class, the other being spatial dimension. This is why an Ising magnet and a fluid, whose order parameters are both single real scalars, share critical exponents despite having nothing else in common."
+      ],
+      "history": "Introduced by Lev Landau in his 1937 theory of phase transitions, which reframed the subject around symmetry rather than substance. The framework was extended to superconductivity by Ginzburg and Landau in 1950 and underlies the modern treatment of spontaneous symmetry breaking throughout physics.",
+      "category": "concept",
+      "relatedPhysicists": ["lev-landau"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" }
+      ]
+    },
+    {
+      "slug": "mean-field-theory",
+      "title": "Mean-field theory",
+      "subtitle": "The approximation that each part of a system feels the average of the others — right above four dimensions, wrong in three.",
+      "definition": [
+        "Mean-field theory replaces the fluctuating influence of a system's many components on any one of them by a single averaged, effective field. The interacting many-body problem then collapses into a solvable one-body problem, usually closed by requiring self-consistency: the average that each component responds to must equal the average that all of them produce. Van der Waals's 1873 equation of state, the Weiss theory of ferromagnetism, and Landau's 1937 expansion of the free energy in an order parameter are all mean-field theories.",
+        "It is a superb approximation over most of a phase diagram and a systematically wrong one near a critical point. Its predicted exponents — β = 1/2, γ = 1, ν = 1/2, δ = 3 — are internally consistent, satisfying the Rushbrooke and Widom relations exactly, but they do not match measurement: the real value of β for three-dimensional systems is 0.326. The failure is diagnosable. Mean-field theory assumes fluctuations are small corrections about an average, whereas criticality consists precisely of fluctuations on every length scale at once; the approximation averages away the only thing that matters.",
+        "The theory even signals the dimension in which it is correct. Its exponents violate the hyperscaling relation 2 − α = dν except at d = 4, the upper critical dimension: above four dimensions each component has enough neighbours for averaging to work, and mean-field theory becomes exact. Below it — including the three dimensions of the world — fluctuations dominate and the renormalisation group is required. The framework nonetheless survived its own numbers, since Landau's free-energy expansion remains the standard language of spontaneous symmetry breaking."
+      ],
+      "history": "Originates with van der Waals's 1873 doctoral thesis and Pierre Weiss's 1907 molecular-field theory of ferromagnetism; generalised into a universal framework by Lev Landau in 1937. Its breakdown near criticality was quantified by the Ginzburg criterion in 1960 and explained by Wilson's renormalisation group in the 1970s.",
+      "category": "concept",
+      "relatedPhysicists": ["lev-landau", "johannes-van-der-waals"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" }
+      ]
+    },
+    {
+      "slug": "ising-model",
+      "title": "Ising model",
+      "subtitle": "A lattice of ±1 spins that agree with their neighbours — the simplest model with a phase transition, and the most studied in physics.",
+      "definition": [
+        "The Ising model places a variable on each site of a lattice that takes only the values +1 or −1, and lets each interact solely with its nearest neighbours through the energy H = −J Σ σ_i σ_j − h Σ σ_i. With J > 0 neighbours prefer to agree, and the model is ferromagnetic; h is an external field. That is the entire specification: no molecules, no positions, no dynamics. The behaviour comes from the competition in the free energy F = E − TS between an energy that wants order and an entropy that wants disorder, with temperature setting the exchange rate.",
+        "Its dimensional dependence is the model's most famous feature. In one dimension Ising solved it exactly in 1924 and found no ordered phase at any temperature above zero: a domain wall costs a fixed energy 2J but gains entropy k_B ln N, so order never pays. In two dimensions Onsager solved it exactly in 1944 and found a transition at k_BT_c = 2J/ln(1 + √2) ≈ 2.269J, with a magnetisation vanishing as (T_c − T)^(1/8) — the first exact critical exponent ever obtained. In three dimensions no exact solution is known, but Monte Carlo and the conformal bootstrap agree that β = 0.326419.",
+        "The model matters far beyond magnetism, and universality is why: its 3D exponents are exactly those measured in the liquid–vapour transition of real fluids and in binary-mixture demixing, because it shares their dimension and order-parameter symmetry while differing in every microscopic respect. Reinterpreting the two states as occupied/empty, copper/zinc, firing/quiet or infected/susceptible yields the lattice gas, the binary alloy, the Hopfield network and epidemic models on networks."
+      ],
+      "history": "Posed by Wilhelm Lenz to his student Ernst Ising in 1920 and solved by Ising in one dimension in his 1924 Hamburg thesis; he concluded the model failed to explain ferromagnetism and left research. Lars Onsager's exact two-dimensional solution in 1944 found the transition Ising had ruled out, and the model has been central to statistical physics ever since.",
+      "category": "concept",
+      "relatedPhysicists": ["ernst-ising", "wilhelm-lenz", "lars-onsager"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" },
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" }
+      ]
+    },
+    {
+      "slug": "ferromagnet",
+      "title": "Ferromagnet",
+      "subtitle": "A material that holds a magnetisation with no external field, up to a sharp critical temperature at which it loses it.",
+      "definition": [
+        "A ferromagnet is a material in which atomic magnetic moments spontaneously align with one another, producing a net magnetisation that persists after any applied field is removed. Iron, nickel, cobalt and various alloys are the familiar examples. The alignment is not caused by the moments' magnetic attraction, which is far too weak at the relevant temperatures; it is caused by the quantum-mechanical exchange interaction, which arises from the Pauli exclusion principle acting on overlapping electron orbitals and energetically favours parallel spins.",
+        "Heating destroys the order at a sharp temperature — the Curie temperature, 1043 K for iron — above which the material becomes paramagnetic and retains no magnetisation of its own. This is a continuous phase transition, and the magnetisation is its order parameter: it falls to zero at T_c not abruptly but as a power law, (T_c − T)^β. In three dimensions β ≈ 0.326, the same exponent that governs the liquid–vapour critical point of a fluid, which is universality at its most striking.",
+        "A bulk piece of iron is usually unmagnetised despite being a ferromagnet, because it breaks into domains — regions individually aligned but pointing in different directions, an arrangement that lowers the energy stored in the external field. Applying a field grows the favourably oriented domains at the expense of the others, and the irreversibility of that process produces the hysteresis loop on which magnetic recording depends."
+      ],
+      "history": "Known since antiquity through lodestone; explained qualitatively by Pierre Weiss's molecular-field theory of 1907, which introduced domains and the Curie temperature. The exchange origin of the alignment was identified by Heisenberg and Dirac in 1926–1928, and the Lenz–Ising model was proposed in 1920 as the simplest possible description of the transition.",
+      "category": "phenomenon",
+      "relatedPhysicists": ["ernst-ising", "wilhelm-lenz"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" }
+      ]
+    },
+    {
+      "slug": "spin",
+      "title": "Spin",
+      "subtitle": "The intrinsic angular momentum of a particle — and, in statistical physics, the two-valued variable that stands in for it.",
+      "definition": [
+        "Spin is an intrinsic form of angular momentum carried by elementary particles, with no classical counterpart: it is not a rotation of anything, and it cannot be spun up or slowed down. It is quantised, taking values in half-integer multiples of ħ, and an electron's spin of 1/2 means a measurement along any axis returns one of exactly two outcomes, conventionally called up and down. Because a charged particle with angular momentum carries a magnetic moment, spin is the origin of most magnetism in matter.",
+        "In thermodynamics and statistical physics, 'spin' is most often used in a narrower and cruder sense: the two-valued variable σ = ±1 sitting on each site of a lattice model. The Ising model's spins are these — bare labels retaining nothing of the quantum object except that they have two states and that neighbours have an energetic preference about whether they match. The interaction between real spins that drives ferromagnetism is the exchange interaction, a consequence of the Pauli exclusion principle rather than of magnetic forces, which are far too weak to hold order together at hundreds of kelvin.",
+        "The crudeness is deliberate and, near a critical point, harmless. Universality guarantees that critical exponents depend only on dimensionality and the symmetry of the order parameter, so a lattice of abstract ±1 labels reproduces the exponents of a real ferromagnet — and of a fluid — exactly, despite discarding all the quantum mechanics. The full treatment of spin as angular momentum, with its half-integer quantisation and its role in the exclusion principle, belongs to quantum mechanics."
+      ],
+      "history": "Proposed by Goudsmit and Uhlenbeck in 1925 to explain atomic spectra, and grounded by Dirac's relativistic electron equation of 1928. The Stern–Gerlach experiment of 1922 had already demonstrated the two-valued measurement outcome before anyone knew what it meant. Lenz and Ising's use of a two-state variable on a lattice dates from 1920, predating the discovery of spin itself.",
+      "category": "concept",
+      "relatedPhysicists": ["ernst-ising", "wilhelm-lenz"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" }
+      ]
+    },
+    {
+      "slug": "monte-carlo-method",
+      "title": "Monte Carlo method",
+      "subtitle": "Computing a thermodynamic average by taking a random walk through configuration space, weighted by the Boltzmann factor.",
+      "definition": [
+        "The Monte Carlo method computes averages by random sampling rather than exhaustive summation. In statistical physics the problem it solves is stark: a 32×32 Ising lattice has 2^1024 configurations, more than there are atoms in any universe, so summing over them is not merely slow but impossible. The Boltzmann factor rescues the situation, because almost all of those configurations have negligible weight; only states near the typical energy contribute. Importance sampling exploits this by visiting states with probability proportional to exp(−E/k_BT), after which a plain unweighted average over the visited states is the thermodynamic average.",
+        "The standard implementation is a Markov chain. Propose a small change — flipping one spin — compute the energy cost ΔE, which is local and therefore cheap, and accept with a probability chosen so that the chain's equilibrium distribution is the Boltzmann one. The Metropolis rule accepts with min(1, exp(−ΔE/k_BT)); the Glauber rule uses 1/(1 + exp(ΔE/k_BT)). Both satisfy detailed balance and so sample the same ensemble, differing only in how quickly they equilibrate. Occasional uphill moves are essential: they are what keeps the walk exploring rather than freezing into the first local minimum it meets.",
+        "Monte Carlo is the principal tool for systems with no exact solution, the three-dimensional Ising model among them, where it gives critical exponents to several decimal places. Its limitations are equally characteristic: statistical error falls only as 1/√(samples), and near a critical point the correlation time diverges — critical slowing down — so the very region of most interest is the most expensive to sample. Cluster algorithms, which flip whole correlated regions at once, were invented to defeat exactly that problem."
+      ],
+      "history": "Devised at Los Alamos in the 1940s by Stanisław Ulam and John von Neumann, and named by Nicholas Metropolis after the casino where Ulam's uncle gambled. The Metropolis algorithm was published in 1953 with Rosenbluth and Teller; Roy Glauber's dynamics followed in 1963. It is routinely listed among the most influential algorithms of the twentieth century.",
+      "category": "concept",
+      "relatedPhysicists": ["lars-onsager"],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" },
+        { "branchSlug": "thermodynamics", "topicSlug": "brownian-motion" }
+      ]
+    }
+  ],
+  "physicists": [
+    {
+      "slug": "thomas-andrews",
+      "name": "Thomas Andrews",
+      "subtitle": "Belfast chemist who watched the boundary between liquid and gas dissolve, and named the critical point.",
+      "born": "1813",
+      "died": "1885",
+      "nationality": "Irish",
+      "bio": [
+        "Thomas Andrews was born in Belfast in 1813, the son of a linen merchant. He studied chemistry in Glasgow, then medicine in Paris and Edinburgh, taking his MD in 1835, and practised medicine in Belfast while pursuing chemical research in his own time. In 1849 he was appointed vice-president and professor of chemistry at the newly founded Queen's College, Belfast, where he remained for the rest of his career.",
+        "His early work established the heat evolved in chemical combinations with an accuracy that made him one of the founders of thermochemistry, and he settled a long-running dispute by demonstrating in 1856 that ozone is an allotrope of oxygen rather than a compound. But his enduring work began in the 1860s, when he took up the behaviour of carbon dioxide under pressure — a substance chosen because its interesting region lay conveniently near room temperature.",
+        "In his 1869 Bakerian Lecture, 'On the Continuity of the Gaseous and Liquid States of Matter', Andrews reported that above 31 °C no amount of pressure would liquefy carbon dioxide. Below that temperature a meniscus separated liquid from vapour; above it, the distinction simply ceased to exist. He named the temperature the critical point and drew the conclusion in his title: liquid and gas are not two states but one continuum, and a substance can be carried from one to the other without ever crossing a boundary. He also recorded the milky glow now called critical opalescence.",
+        "The result reoriented the subject. It explained decades of failure to liquefy the 'permanent' gases — nobody had gone below their critical temperatures — and pointed directly to the work that made the cold frontier possible. Van der Waals credited Andrews's isotherms as the stimulus for his 1873 equation of state, the first theory to predict a critical point rather than merely observe one."
+      ],
+      "contributions": [
+        "Discovered and named the critical point of carbon dioxide (1869), showing the liquid–vapour distinction vanishes above 31 °C",
+        "Established the continuity of the gaseous and liquid states — that they are one phase, not two",
+        "Observed critical opalescence",
+        "Proved ozone is an allotrope of oxygen (1856)",
+        "Pioneering thermochemical measurements of heats of combination"
+      ],
+      "majorWorks": [
+        "On the Continuity of the Gaseous and Liquid States of Matter (Bakerian Lecture, 1869)",
+        "The Scientific Papers of the Late Thomas Andrews (1889, posthumous)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-clausius-clapeyron-relation" }
+      ]
+    },
+    {
+      "slug": "johannes-van-der-waals",
+      "name": "Johannes Diderik van der Waals",
+      "subtitle": "Self-taught Dutch physicist whose thesis gave gases a size and an attraction, and predicted the critical point.",
+      "born": "1837",
+      "died": "1923",
+      "nationality": "Dutch",
+      "bio": [
+        "Johannes Diderik van der Waals was born in Leiden in 1837, the eldest of ten children of a carpenter. His schooling ended at the elementary level and he became a schoolteacher, studying at Leiden University in his spare time without the classical languages then required for a degree. Legislative changes eventually let him qualify, and he took his doctorate in 1873 at the age of thirty-six.",
+        "That thesis, 'Over de Continuïteit van den Gas- en Vloeistoftoestand' — on the continuity of the gaseous and liquid states, a title borrowed in tribute from Andrews — is one of the most consequential doctoral dissertations ever written. Maxwell learned Dutch in order to read it, and remarked that van der Waals's name would soon be among the foremost in molecular science. It made two corrections to the ideal gas law: molecules occupy volume, so the available space is V − nb, and they attract one another, reducing the pressure by an amount proportional to n²/V².",
+        "The patched equation produced something nobody had derived before: an isotherm with an inflection point, a genuine critical point falling out of theory rather than observation, with T_c = 8a/27Rb. It also yielded, unbidden, the law of corresponding states — rewrite the equation in units of each fluid's own critical point and the parameters vanish, so every fluid becomes the same fluid. That was universality glimpsed a century early, and it had immediate practical force: it told experimentalists where to look, and guided Kamerlingh Onnes to the liquefaction of helium in 1908.",
+        "Van der Waals became the first professor of physics at the University of Amsterdam in 1877 and received the Nobel Prize in 1910. His theory is a mean-field theory, and in the modern reckoning it gets the critical exponents wrong — it predicts β = 1/2 where measurement gives 0.326. It remains right about everything else, and the weak intermolecular attraction it identified is universally called the van der Waals force."
+      ],
+      "contributions": [
+        "The van der Waals equation of state (1873), correcting the ideal gas law for molecular volume and attraction",
+        "First theoretical prediction of the critical point, with T_c = 8a/27Rb and a universal Z_c = 3/8",
+        "The law of corresponding states — the first appearance of universality in physics",
+        "Identified the intermolecular attraction now named for him",
+        "Nobel Prize in Physics, 1910"
+      ],
+      "majorWorks": [
+        "Over de Continuïteit van den Gas- en Vloeistoftoestand (doctoral thesis, 1873)",
+        "Théorie moléculaire d'une substance composée de deux matières différentes (1890)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ideal-gas-law" }
+      ]
+    },
+    {
+      "slug": "lev-landau",
+      "name": "Lev Landau",
+      "subtitle": "Soviet theorist who reframed phase transitions around symmetry, and wrote the course every physicist owns.",
+      "born": "1908",
+      "died": "1968",
+      "nationality": "Soviet",
+      "bio": [
+        "Lev Davidovich Landau was born in Baku in 1908 and was a prodigy by any standard: he entered university at thirteen and had published on quantum mechanics before he was twenty. A Rockefeller Fellowship took him to Copenhagen in 1930, where he worked under Niels Bohr, whom he regarded for the rest of his life as his only teacher. He returned to the Soviet Union and by 1932 was head of theory at the Ukrainian Physico-Technical Institute in Kharkov, where he established the notorious 'theoretical minimum' — a sequence of examinations across all of theoretical physics that fewer than half a hundred people ever passed.",
+        "In 1937 he moved to Moscow, and in April 1938 he was arrested on a charge of comparing Stalinism to fascism in a leaflet. He spent a year in the Lubyanka prison and by his own account was close to death when Pyotr Kapitza wrote personally to Molotov and Stalin, staking his own standing on Landau's release and arguing that only Landau could explain Kapitza's newly discovered superfluidity. The gamble worked on both counts: Landau was freed in April 1939, and in 1941 he produced the theory of superfluidity that would win him the 1962 Nobel Prize.",
+        "His 1937 theory of phase transitions is his contribution to this branch, and it changed the subject's language. Instead of modelling a substance, Landau proposed writing the free energy as an expansion in an order parameter, keeping only terms permitted by symmetry. Minimising it reproduces a transition mechanically, and shows the ordered state breaking a symmetry the equations themselves possess. As a quantitative theory of critical exponents it is a mean-field theory and fails in three dimensions; as a framework it proved indispensable, extending through Ginzburg–Landau theory of superconductivity to the Higgs mechanism of particle physics.",
+        "With Evgeny Lifshitz he wrote the Course of Theoretical Physics, ten volumes covering the whole of the subject and still in use worldwide. In January 1962 he was catastrophically injured in a car crash on the road to Dubna; he survived, after Soviet physicists mobilised to fly in specialists and drugs from across Europe, but never did physics again. He received the Nobel Prize that year in a Moscow hospital, and died in 1968 from complications of the injuries."
+      ],
+      "contributions": [
+        "Landau theory of phase transitions (1937): the free-energy expansion in an order parameter, organised by symmetry",
+        "Theory of superfluidity in helium-II, with the phonon–roton spectrum (1941) — Nobel Prize 1962",
+        "Ginzburg–Landau theory of superconductivity (1950)",
+        "Landau damping, Landau levels, Fermi-liquid theory, the Landau pole",
+        "The Course of Theoretical Physics, with Evgeny Lifshitz"
+      ],
+      "majorWorks": [
+        "On the Theory of Phase Transitions (1937)",
+        "The Theory of Superfluidity of Helium II (1941)",
+        "Course of Theoretical Physics, 10 vols (with E. M. Lifshitz, from 1938)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" }
+      ]
+    },
+    {
+      "slug": "kenneth-wilson",
+      "name": "Kenneth Wilson",
+      "subtitle": "American physicist who explained universality by making theories themselves flow under coarse-graining.",
+      "born": "1936",
+      "died": "2013",
+      "nationality": "American",
+      "bio": [
+        "Kenneth Geddes Wilson was born in 1936 in Waltham, Massachusetts, the son of a Harvard chemistry professor. He entered Harvard at sixteen, took his doctorate at Caltech under Murray Gell-Mann, and joined Cornell in 1963, where he spent most of his career. He was known for working slowly and publishing little — an approach that would be difficult to survive today, and which Cornell's willingness to tolerate is a standing argument for tenure.",
+        "The problem Wilson attacked was the one everybody had failed at: a critical point has fluctuations on every length scale simultaneously, and no method existed to handle them all at once. Building on Leo Kadanoff's block-spin picture, Wilson's answer between 1971 and 1974 was to stop trying. Handle the scales one at a time: integrate out the shortest-wavelength fluctuations, ask what theory describes what remains, and repeat. The successive steps trace a flow — not of a system through space, but of a theory through the space of all theories.",
+        "Everything falls out of that flow's structure. A critical system looks the same at every magnification, so coarse-graining leaves it unchanged: it sits at a fixed point. Directions that shrink under the flow are irrelevant, and nearly all microscopic detail is irrelevant — which is precisely why systems with nothing in common share critical exponents. Universality stopped being a mystery and became a consequence. The exponents themselves are eigenvalues of the flow linearised about the fixed point: a number measured with laboratory instruments turned out to be a property of a map on theory-space. With Michael Fisher he developed the ε-expansion, which made the exponents calculable.",
+        "Wilson received the 1982 Nobel Prize, unshared. He went on to invent lattice gauge theory, which put quantum chromodynamics on a computable footing and remains how the strong interaction is calculated, and became a champion of computational science as a third mode of research alongside theory and experiment. In later life he turned to science education reform. He died in 2013."
+      ],
+      "contributions": [
+        "The renormalisation group for critical phenomena (1971–1974), explaining universality and critical exponents — Nobel Prize 1982",
+        "The ε-expansion, with Michael Fisher, making critical exponents calculable",
+        "Lattice gauge theory (1974), the foundation of computational QCD",
+        "The Wilson loop and the operator product expansion",
+        "Advocacy of computational science as a mode of research in its own right"
+      ],
+      "majorWorks": [
+        "Renormalization Group and Critical Phenomena, I and II (1971)",
+        "Critical Exponents in 3.99 Dimensions (with Michael Fisher, 1972)",
+        "Confinement of Quarks (1974)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" },
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" }
+      ]
+    },
+    {
+      "slug": "wilhelm-lenz",
+      "name": "Wilhelm Lenz",
+      "subtitle": "Hamburg physicist who posed the model that carries his student's name.",
+      "born": "1888",
+      "died": "1957",
+      "nationality": "German",
+      "bio": [
+        "Wilhelm Lenz was born in Frankfurt in 1888 and took his doctorate under Arnold Sommerfeld in Munich in 1911. After service in the First World War he worked in Munich and Rostock before being appointed professor of theoretical physics at the University of Hamburg in 1921, where he built one of Germany's strongest theory groups and remained until his retirement.",
+        "In 1920 Lenz proposed a model of ferromagnetism stripped to its essentials: a lattice of elements each able to point one of two ways, interacting only with their nearest neighbours, with agreement energetically favoured. The question was whether so simple a rule could produce the sharp Curie transition that real magnets show. He handed the one-dimensional case to his doctoral student Ernst Ising, who solved it in 1924 and found no transition at all — an answer that led both men to set the model aside.",
+        "The judgement was premature by two decades. Onsager's exact solution of the two-dimensional case in 1944 found the transition Lenz had been looking for, and the model became the most-studied in statistical physics. It is now universally called the Ising model, though Lenz-Ising model is occasionally used and is arguably the fairer name: the formulation was Lenz's, the solution Ising's.",
+        "Lenz's own career centred on quantum mechanics — the Laplace–Runge–Lenz vector, which he applied to the old quantum theory of the hydrogen atom, still bears his name — and on his role as a teacher and department builder. Wolfgang Pauli was his assistant in Hamburg, as were Hans Jensen and Ernst Ising. He died in Hamburg in 1957, by which time the model he had discarded was being worked on around the world."
+      ],
+      "contributions": [
+        "Proposed the Ising (Lenz–Ising) model of ferromagnetism in 1920",
+        "Work on the Laplace–Runge–Lenz vector in the old quantum theory of hydrogen",
+        "Built the Hamburg theoretical physics institute; supervised Ernst Ising and employed Wolfgang Pauli and Hans Jensen"
+      ],
+      "majorWorks": [
+        "Beitrag zum Verständnis der magnetischen Erscheinungen in festen Körpern (1920)",
+        "Über den Bewegungsverlauf und die Quantenzustände der gestörten Keplerbewegung (1924)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" }
+      ]
+    },
+    {
+      "slug": "ernst-ising",
+      "name": "Ernst Ising",
+      "subtitle": "Solved a model in one dimension, concluded it had failed, and learned decades later that it had made him famous.",
+      "born": "1900",
+      "died": "1998",
+      "nationality": "German-American",
+      "bio": [
+        "Ernst Ising was born in Cologne in 1900 and studied physics at Göttingen and Hamburg, where Wilhelm Lenz gave him a thesis problem: determine whether a chain of two-state elements favouring agreement with their neighbours could produce ferromagnetism. Ising solved the one-dimensional case exactly and published the result in 1925. The answer was no. The chain has no spontaneous magnetisation at any temperature above absolute zero — a domain wall costs a fixed energy but can sit anywhere, so entropy always wins and order never survives.",
+        "His result was correct, and his extrapolation was not. Ising reasoned that higher dimensions would behave similarly, concluded the model failed to describe ferromagnetism, and left the subject. He was right about the chain: the argument turns on a domain wall in one dimension costing a fixed energy, whereas in two dimensions the wall is a closed loop whose cost grows with the domain it encloses, which changes the verdict entirely. Onsager showed this exactly in 1944.",
+        "Ising taught in Germany until the Nazi racial laws cost him his position in 1933; he then taught at a Jewish school in Caputh until Kristallnacht, when it was destroyed. He and his wife Johanna fled to Luxembourg in 1939, where he survived the occupation working as a forced labourer on the railways. They emigrated to the United States in 1947.",
+        "He became a professor of physics at Bradley University in Peoria, Illinois, in 1948, where he taught for two decades and was by all accounts a devoted teacher. Only after arriving did he discover that in the years he had spent surviving, his name had become attached to what was by then among the most-studied models in physics; he had published nothing further in the field and never did. He died in 1998 at the age of ninety-eight."
+      ],
+      "contributions": [
+        "Exact solution of the one-dimensional Ising model (1924 thesis, published 1925), proving no phase transition occurs at any T > 0",
+        "The free-energy argument for why one-dimensional systems cannot sustain long-range order"
+      ],
+      "majorWorks": [
+        "Beitrag zur Theorie des Ferromagnetismus (Zeitschrift für Physik, 1925)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" }
+      ]
+    },
+    {
+      "slug": "lars-onsager",
+      "name": "Lars Onsager",
+      "subtitle": "Norwegian chemist who solved the 2D Ising model exactly — and won his Nobel for something else entirely.",
+      "born": "1903",
+      "died": "1976",
+      "nationality": "Norwegian-American",
+      "bio": [
+        "Lars Onsager was born in Oslo in 1903 and trained as a chemical engineer at the Norwegian Institute of Technology. In 1925, aged twenty-two, he travelled to Zurich and informed Peter Debye that his celebrated theory of electrolytes was wrong. Debye, to his credit, hired him. Onsager's correction became the Debye–Hückel–Onsager equation, and he moved to the United States in 1928, joining Yale in 1933 — where the faculty discovered he had no doctorate and, after his submitted dissertation proved too difficult for the chemistry department to evaluate, awarded him one anyway.",
+        "His reciprocal relations, published in 1931, extended thermodynamics into the irreversible regime for the first time, showing that the cross-coefficients linking coupled flows — heat driving diffusion, a temperature gradient driving an electric current — must be symmetric. The result was so far ahead of its field that it was largely ignored for two decades, until the rise of non-equilibrium thermodynamics made it foundational. It won him the 1968 Nobel Prize in Chemistry.",
+        "In 1944 he published the achievement he is best remembered for among physicists: the exact solution of the two-dimensional Ising model at zero field. It is one of the hardest calculations ever completed in the subject — an interacting many-body system above one dimension, solved in closed form with no approximation anywhere — and it found the phase transition Ising had concluded did not exist, at k_BT_c = 2J/ln(1 + √2). More consequentially, its magnetisation vanishes as (T_c − T)^(1/8), the first exact critical exponent ever obtained. The value 1/8, so far from the 1/2 that every mean-field theory predicted, was hard proof that the accepted framework was not merely imprecise but wrong about the shape of a transition; Onsager announced the magnetisation result on a conference blackboard in 1948 and left others to publish the derivation.",
+        "Onsager was a famously impenetrable lecturer — his Yale courses were nicknamed 'Sadistical Mechanics' and 'Advanced Norwegian I and II' — and his papers were dense to the point of obstruction. He also predicted quantised vortices in superfluid helium and worked on liquid crystals and colloids. He died in 1976."
+      ],
+      "contributions": [
+        "Exact solution of the two-dimensional Ising model (1944), establishing T_c = 2J/k_B ln(1+√2) and the exponent β = 1/8",
+        "The Onsager reciprocal relations (1931), founding irreversible thermodynamics — Nobel Prize in Chemistry, 1968",
+        "The Debye–Hückel–Onsager theory of electrolyte conductivity",
+        "Predicted quantised vortices in superfluid helium",
+        "Work on liquid crystals and the statistical mechanics of colloids"
+      ],
+      "majorWorks": [
+        "Reciprocal Relations in Irreversible Processes, I and II (1931)",
+        "Crystal Statistics I: A Two-Dimensional Model with an Order-Disorder Transition (Physical Review, 1944)"
+      ],
+      "relatedTopics": [
+        { "branchSlug": "thermodynamics", "topicSlug": "the-ising-model" },
+        { "branchSlug": "thermodynamics", "topicSlug": "critical-phenomena-and-universality" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+import { TopicHeader } from "@/components/layout/topic-header";
+import { Section } from "@/components/layout/section";
+import { SceneCard } from "@/components/layout/scene-card";
+import { EquationBlock } from "@/components/math/equation-block";
+import { Callout } from "@/components/layout/callout";
+import { TopicPageLayout } from "@/components/layout/topic-page-layout";
+import { CriticalOpalescenceScene } from "@/components/physics/critical-phenomena-and-universality/critical-opalescence-scene";
+import { CriticalExponentScene } from "@/components/physics/critical-phenomena-and-universality/critical-exponent-scene";
+import { RgFlowScene } from "@/components/physics/critical-phenomena-and-universality/rg-flow-scene";
+
+<TopicPageLayout aside={[
+  { type: "physicist", label: "Thomas Andrews", href: "/physicists/thomas-andrews" },
+  { type: "physicist", label: "Johannes van der Waals", href: "/physicists/johannes-van-der-waals" },
+  { type: "physicist", label: "Lev Landau", href: "/physicists/lev-landau" },
+  { type: "physicist", label: "Kenneth Wilson", href: "/physicists/kenneth-wilson" },
+  { type: "term", label: "Critical point", href: "/dictionary/critical-point" },
+  { type: "term", label: "Critical exponent", href: "/dictionary/critical-exponent" },
+  { type: "term", label: "Universality", href: "/dictionary/universality" },
+  { type: "term", label: "Order parameter", href: "/dictionary/order-parameter" },
+  { type: "term", label: "Mean-field theory", href: "/dictionary/mean-field-theory" },
+  { type: "term", label: "Renormalisation group", href: "/dictionary/renormalisation-group" },
+]}>
+
+<TopicHeader
+  eyebrow="FIG.23 · PHASE TRANSITIONS"
+  title="CRITICAL PHENOMENA AND UNIVERSALITY"
+  subtitle="Why magnets, fluids, and alloys all obey the same handful of numbers."
+/>
+
+<Section index={1} title="The meniscus that vanished">
+
+Belfast, 1869. <PhysicistLink slug="thomas-andrews" /> has spent years compressing carbon dioxide in sealed glass tubes, and he is watching something no theory of his day predicts. Below about 31 °C the tube behaves: squeeze it and the gas condenses, liquid pools at the bottom, and a clean curved surface — a meniscus — separates the two. Warm it past 31 °C and the surface *fades*. It does not rise, or fall, or boil away. It becomes indistinct, then faint, then simply is not there, and what remains is one substance filling the tube uniformly, neither liquid nor gas. Cool it back and the meniscus reappears out of nowhere.
+
+Just before it goes, the contents of the tube turn milky white — a dense, glowing haze in a fluid that was perfectly transparent a moment earlier and will be transparent again a moment later. Andrews named the temperature where all this happens the **critical point**, and he had found the end of a line: the place where [the Clausius–Clapeyron relation's](/thermodynamics/the-clausius-clapeyron-relation) liquid–vapour curve stops.
+
+It took a century to understand what he had seen. The answer, when it came, was worth the wait — because the milkiness in Andrews's tube turns out to be governed by the same numbers as a magnet losing its magnetism, and understanding why won <PhysicistLink slug="kenneth-wilson" /> the 1982 Nobel Prize and changed how physicists think about theories themselves.
+
+</Section>
+
+<Section index={2} title="What a critical point is">
+
+Start with what the endpoint means. Along a coexistence curve, liquid and vapour differ — chiefly in **density**. Liquid water is roughly 1600 times denser than steam at 1 atm. Follow the curve up in temperature, though, and the two close on each other: the liquid expands, the vapour is compressed, and the difference between them narrows. At the critical point, it reaches zero. There is no longer any distinction to maintain, and so the boundary has nothing left to separate. It stops.
+
+That difference is the **order parameter** of the transition — the quantity that is non-zero on one side and zero on the other, and whose vanishing *is* the transition. For a fluid it is $\rho_{\text{liq}} - \rho_{\text{gas}}$; for a magnet it is the magnetisation $m$; for a binary alloy it is the excess of one species over the other. Each of these vanishes at its own critical temperature. Hold that thought — the fact that they all *have* one is the first hint that they might have more in common than they should.
+
+For water the critical point sits at 647 K and 22 MPa, a serious piece of engineering. For CO₂ it is 304 K and 7.4 MPa — 31 °C, barely a warm day, which is why Andrews found it with Victorian glassware and why supercritical CO₂ is now an industrial solvent that decaffeinates coffee.
+
+<Callout variant="intuition">
+The critical point is also why "liquid" and "gas" are not fundamentally different states of matter. Because the coexistence line *ends*, you can take a liquid, walk it around the endpoint through the supercritical region, and bring it back as a gas — without ever crossing a boundary, without ever boiling, with every property changing smoothly the whole way. Solid and liquid are genuinely distinct: the melting line, so far as anyone knows, never ends, and a crystal either has long-range order or it does not. Liquid and gas are just two ends of one continuum with a bump in the middle.
+</Callout>
+
+</Section>
+
+<Section index={3} title="Critical opalescence">
+
+Now the milkiness, because it is the physical key to everything that follows.
+
+[Fluctuations and dissipation](/thermodynamics/fluctuations-and-dissipation) left us with a rule: the size of a system's spontaneous fluctuations is set by how strongly it responds when pushed. For density, the response is the compressibility — and at the critical point the compressibility **diverges**. The fluid becomes infinitely soft: the liquid and gas states cost the same free energy there, so it costs essentially nothing to convert a patch from one to the other. The fluid stops having a definite density and starts having *all of them*, in patches, everywhere, at once.
+
+The patches have a size, the **correlation length** $\xi$ — the distance over which one region's density knows about another's — and approaching the critical point it grows without bound. That is the whole show. When $\xi$ is a nanometre the fluid is clear, because nothing in it is big enough to interact with light. When $\xi$ reaches a few hundred nanometres, the patches are the size of the *wavelength of visible light*, and they scatter it — every wavelength, in every direction. The fluid glows white. <PhysicistLink slug="albert-einstein" /> and <PhysicistLink slug="marian-smoluchowski" /> worked out the theory of it between 1908 and 1910; it is the same calculation that explains why the sky is blue, run in a regime where the scatterers have grown enormous.
+
+<SceneCard caption="FIG.23a — a CO₂ cell approaching T_c = 304 K. Below it, liquid sits under vapour with a sharp meniscus. Push the slider toward T_c and three things happen together, all driven by ξ: the density gap closes as (−t)^β and the meniscus fades; the fluctuation blobs swell until they reach the wavelength of light and the cell turns milky; and the shimmer slows to a crawl. That last one is critical slowing down — big blobs are slow blobs, so the fluctuations that scatter the light take seconds, not microseconds, to rearrange.">
+  <CriticalOpalescenceScene />
+</SceneCard>
+
+Opalescence is worth pausing on because it is a rare thing: a *thermodynamic divergence you can see with your eyes*. Everywhere else in this branch, fluctuations are the small print, suppressed by $1/\sqrt{N}$ into invisibility. Here they escape that suppression and take over the system completely — visibly, in a glass tube, on a bench.
+
+</Section>
+
+<Section index={4} title="Power laws, and the exponents in them">
+
+Near the critical point, quantities do not vary smoothly — they follow power laws in the **reduced temperature** $t = (T - T_c)/T_c$, the fractional distance from criticality:
+
+<EquationBlock id="EQ.01">$$\rho_{\text{liq}} - \rho_{\text{gas}} \sim (-t)^{\beta}, \qquad \chi \sim |t|^{-\gamma}, \qquad \xi \sim |t|^{-\nu}$$</EquationBlock>
+
+The order parameter vanishes as a power $\beta$; the compressibility diverges as a power $-\gamma$; the correlation length diverges as a power $-\nu$. Those exponents are the fingerprints of the transition, and the fact that they are *not integers* is the tell — no ordinary smooth theory produces $|t|^{0.326}$. Something singular is happening.
+
+Now the astonishing part, and it arrived as raw data long before anyone could explain it. In 1945 Edward Guggenheim plotted the coexistence curves of eight utterly different fluids — neon, argon, krypton, xenon, nitrogen, oxygen, carbon monoxide, methane — with critical temperatures spanning 44 K to 290 K and critical densities differing sevenfold. He plotted each in units of its own critical point. They fell on **one curve**.
+
+<SceneCard caption="FIG.23b — Guggenheim's collapse, in log-log. Eight fluids sharing no microscopic physics; T_c spanning 44 K to 290 K; ρ_c spanning 162 to 1110 kg/m³. Reduce each by its own critical point and every measurement lands on a single straight line. Straight on log-log means a power law, and the slope is the exponent β ≈ 0.326. Toggle the guides: the mean-field prediction of 1/2 is the dashed red line, and it plainly misses. Click a fluid to isolate it.">
+  <CriticalExponentScene />
+</SceneCard>
+
+This is **universality**. The exponent $\beta$ does not care what the fluid is made of, how heavy its molecules are, or how they attract each other. Neither do $\gamma$ or $\nu$. And it reaches further than fluids: the very same exponents describe a 3D Ising ferromagnet losing its magnetisation and a binary alloy unmixing. Only two things turn out to matter — the **dimensionality** of space and the **symmetry** of the order parameter. Everything else about a system, all the detail that makes it the substance it is, drops out.
+
+The exponents are not even independent of each other. They satisfy relations — Rushbrooke's $\alpha + 2\beta + \gamma = 2$, Widom's $\gamma = \beta(\delta-1)$ — so that fixing any two fixes the rest. That is a strong hint. Something with very little freedom in it is generating these numbers.
+
+</Section>
+
+<Section index={5} title="Mean-field theory, and why it fails">
+
+The first theory to predict a critical point at all was <PhysicistLink slug="johannes-van-der-waals" />'s, in his 1873 thesis. He patched the ideal gas law with two corrections — molecules take up room, and molecules attract — and out of the patched equation fell an isotherm with an inflection point: a critical point, derived rather than observed. It also produced, unbidden, the **law of corresponding states**: rewrite the equation in units of each fluid's own critical point and the parameters vanish entirely, leaving one equation obeyed by every van der Waals fluid. Argon and water become the same substance. That is Guggenheim's collapse, predicted seventy years early, and it earned van der Waals the 1910 Nobel.
+
+<PhysicistLink slug="lev-landau" /> generalised the move in 1937 into something far more powerful than an equation for gases. Forget the substance, he said; write the free energy as a Taylor expansion in the order parameter $m$, keeping only what symmetry allows:
+
+<EquationBlock id="EQ.02">$$F(m) = F_0 + a\,t\,m^2 + b\,m^4 + \dots$$</EquationBlock>
+
+Only even powers survive if flipping $m \to -m$ is a symmetry of the system. Minimise $F$ and everything follows: above $T_c$ (where $t > 0$) the minimum sits at $m = 0$ — disordered. Below it ($t < 0$) the $m^2$ term turns negative, $m = 0$ becomes a local *maximum*, and the minimum splits into two symmetric wells at $m = \pm\sqrt{-at/2b}$. The system must fall into one of them. That is spontaneous symmetry breaking, and Landau's expansion is where physics learned to write it down — a piece of machinery that went on to become central to superconductivity and the Higgs mechanism.
+
+But look at what EQ.02 predicts for the exponent: $m \sim (-t)^{1/2}$, so $\beta = 1/2$. Guggenheim measured 0.326. That is not a small discrepancy to be blamed on impure samples; it is a different curve, and no adjustment of $a$ or $b$ can fix it — the exponent is the *shape* of the theory, not a knob in it.
+
+The error is identifiable. Both van der Waals and Landau are **mean-field theories**: each molecule is assumed to feel the *average* of the others, so fluctuations are treated as small corrections. That is exactly, precisely, catastrophically the wrong assumption near a critical point, because criticality *is* fluctuations of every size at once. Mean-field theory is a theory that averages away the only thing that matters. It is right above four dimensions — where there are so many neighbours that averaging works — and wrong in the three we live in.
+
+<Callout variant="math">
+The exponents are not merely wrong in mean-field theory; they are wrong in a *structured* way. Its predictions ($\beta = 1/2$, $\gamma = 1$, $\nu = 1/2$) satisfy Rushbrooke and Widom perfectly — the theory is internally consistent. What it violates is hyperscaling, $2 - \alpha = d\nu$, which holds only at $d = 4$. The theory is telling you the dimension it is right in, if you know to ask.
+</Callout>
+
+</Section>
+
+<Section index={6} title="Wilson, and the flow of theories">
+
+The resolution came from <PhysicistLink slug="kenneth-wilson" /> between 1971 and 1974, and it required a change in what a physicist thinks a theory *is*.
+
+The problem near $T_c$ is that fluctuations exist on every length scale simultaneously, from the molecular up to $\xi$ — and you cannot handle them all at once. Wilson's move, building on ideas from Leo Kadanoff, was to handle them a little at a time. Take the system and **average it over small blocks**: replace each block of spins by a single effective spin, then ask what theory describes the coarser system you are left with. You get back a system of the same *form* but with different couplings. Do it again. And again.
+
+Each coarse-graining is a step, and the steps trace out a **flow** — not of a particle through space, but of a *theory* through the space of all possible theories. And this is where everything falls out.
+
+<SceneCard caption="FIG.23c — the renormalisation group, as a cartoon you can watch run. The plane is the space of theories; each arrow is one coarse-graining. Horizontal is the relevant direction (temperature), vertical an irrelevant one (all the microscopic detail). Tuned to T_c, seven wildly different bare theories flow to ONE fixed point — the details wash out, which is universality. Hit 'detuned' and a 0.4% error in temperature sweeps every trajectory away to a sink: criticality has to be tuned to.">
+  <RgFlowScene />
+</SceneCard>
+
+A system exactly at its critical point has no characteristic length — $\xi$ is infinite, so it looks the same at every magnification. Coarse-graining such a system leaves it unchanged: it sits at a **fixed point** of the flow. Now watch what the flow does to everything else. Directions in theory-space that *shrink* under coarse-graining are **irrelevant** — and nearly every microscopic detail turns out to be one of them. The shape of the molecules, the exact form of their attraction, whether you are a fluid at all rather than a lattice of spins: all of it decays away under repeated blocking, leaving no trace in the final theory. Two systems that start at opposite ends of theory-space flow to the same fixed point, and therefore share the same critical behaviour.
+
+**That is universality, and that is the explanation.** Not a coincidence, not an approximation — a consequence of the fact that coarse-graining destroys detail while preserving symmetry and dimension. What survives the flow is exactly what the exponents depend on. The handful of directions that *grow* are the **relevant** ones, and in a simple fluid or magnet there is essentially one: temperature. Which is why criticality must be tuned to, why there is a $T_c$ rather than a critical range.
+
+And the exponents themselves? They are the eigenvalues of the flow, linearised about the fixed point. A number you measure with a densitometer in a laboratory in Belfast is an eigenvalue of a map on the space of theories. Wilson got the 1982 Nobel for that sentence, and the machinery he built to say it — the renormalisation group — is now how particle physicists understand why quantum field theories make sense at all.
+
+</Section>
+
+<Section index={7} title="Forward — the simplest thing that does this">
+
+There is a loose end, and it is the good kind. Universality says the critical exponents depend on nothing but dimensionality and symmetry. If that is true, then to compute them you do not need a realistic model of argon, with its electron clouds and its van der Waals forces and its 40 nucleons. You need *any* model with the right dimension and the right symmetry — and you may as well pick the crudest one that qualifies.
+
+So pick a lattice. Put a variable on each site that can only be $+1$ or $-1$. Let each one care only about its nearest neighbours, and only about whether they agree. That is the entire model: no molecules, no forces, no dynamics, nothing you could call realistic. And by the logic of the renormalisation group, its critical exponents in three dimensions must be *exactly* the exponents Guggenheim measured in liquid xenon.
+
+That is [the Ising model](/thermodynamics/the-ising-model) — handed to a student in 1920 as a thesis problem, solved in one dimension, and dismissed by him as uninteresting. It is now the most-studied model in all of physics, and its 2D solution is one of the great feats of mathematical physics. It is where the abstractions of this topic — the order parameter, the exponent $\beta$, the diverging correlation length, the fractal clusters at every scale — stop being abstractions and become something you can watch happen on a grid.
+
+</Section>
+
+</TopicPageLayout>
