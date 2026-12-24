@@ -10,6 +10,7 @@ import {
   SceneReadout,
   SceneSlider,
   SceneStage,
+  drawArrow,
   drawFocusRing,
   drawLabel,
   hexToRgba,
@@ -20,113 +21,44 @@ import {
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
+import {
+  cannonShot,
+  shotAngle,
+  shotPoint,
+  shotVelocity,
+  type Shot,
+} from "@/lib/physics/circular-dynamics";
 import { orbitalVelocity } from "@/lib/physics/circular-motion";
+import { EARTH_RADIUS_M, GM_EARTH_SI } from "@/lib/physics/constants";
 
-/** Drawing size at which the figure has its reference proportions. */
-const REF_W = 480;
+/** Inline canvas height at which the figure has its reference proportions. */
 const REF_H = 360;
+/** Height of the imaginary mountain, m. */
+const MOUNTAIN_M = 250e3;
+/** Muzzle speed: slider range and start, km/s. */
+const SPEED_MIN = 5;
+const SPEED_MAX = 9;
+const SPEED_START = 7;
+/** Slower and faster shots drawn faintly for comparison, km/s. */
+const OTHER_SHOTS = [5, 6, 7, 7.5].map((v) => cannonShot(v * 1000, MOUNTAIN_M));
+/** Minutes of flight shown per second of animation. */
+const MINUTES_PER_SECOND = 12;
+/** A short flight is slowed down so that it still lasts this long, seconds. */
+const RUN_MIN = 2;
 
-// Toy units: pick GM and Earth radius so that v_orb ≈ 1.0 in scene units.
-// That keeps the slider intuitive and the integration well-conditioned.
-const EARTH_R = 1.0;        // scene units
-const GM = 1.0;             // scene units (so v_orb = √(GM/R) = 1.0)
-const PIXELS_PER_UNIT = 80; // EARTH_R = 80 px on screen at the reference size
-const CANNON_HEIGHT = 0.04; // small ledge above the surface to launch from
-const DT = 0.005;           // integration step (scene-time)
-const N_STEPS = 4000;       // max integration steps per trajectory
-const REAL_V_ORBITAL_KMS = 7.9; // for the displayed real-world readout
-/** Seconds for the cannonball to walk the whole trajectory once. */
-const CYCLE = 6;
+const V_CIRCLE = orbitalVelocity(EARTH_RADIUS_M + MOUNTAIN_M, GM_EARTH_SI);
 
-// RK4 step for r̈ = -GM r / |r|³
-function rk4Step(
-  x: number,
-  y: number,
-  vx: number,
-  vy: number,
-  dt: number,
-): { x: number; y: number; vx: number; vy: number } {
-  const accel = (px: number, py: number) => {
-    const r = Math.hypot(px, py);
-    const r3 = r * r * r;
-    return { ax: (-GM * px) / r3, ay: (-GM * py) / r3 };
-  };
-  const a1 = accel(x, y);
-  const k1x = vx,
-    k1y = vy,
-    k1vx = a1.ax,
-    k1vy = a1.ay;
-  const a2 = accel(x + 0.5 * dt * k1x, y + 0.5 * dt * k1y);
-  const k2x = vx + 0.5 * dt * k1vx,
-    k2y = vy + 0.5 * dt * k1vy,
-    k2vx = a2.ax,
-    k2vy = a2.ay;
-  const a3 = accel(x + 0.5 * dt * k2x, y + 0.5 * dt * k2y);
-  const k3x = vx + 0.5 * dt * k2vx,
-    k3y = vy + 0.5 * dt * k2vy,
-    k3vx = a3.ax,
-    k3vy = a3.ay;
-  const a4 = accel(x + dt * k3x, y + dt * k3y);
-  const k4x = vx + dt * k3vx,
-    k4y = vy + dt * k3vy,
-    k4vx = a4.ax,
-    k4vy = a4.ay;
-
-  return {
-    x: x + (dt / 6) * (k1x + 2 * k2x + 2 * k3x + k4x),
-    y: y + (dt / 6) * (k1y + 2 * k2y + 2 * k3y + k4y),
-    vx: vx + (dt / 6) * (k1vx + 2 * k2vx + 2 * k3vx + k4vx),
-    vy: vy + (dt / 6) * (k1vy + 2 * k2vy + 2 * k3vy + k4vy),
-  };
+/** Points along the whole path of a shot, metres from the Earth's centre. */
+function pathOf(shot: Shot) {
+  const n = 240;
+  return Array.from({ length: n + 1 }, (_, i) => shotPoint(shot, (shot.sweep * i) / n));
 }
-
-interface IntegrationResult {
-  pts: Array<{ x: number; y: number }>;
-  hitGround: boolean;
-}
-
-function integrateTrajectory(v0: number): IntegrationResult {
-  // Cannon mounted on top of the disk (north pole), launches horizontally to +x
-  const x0 = 0;
-  const y0 = EARTH_R + CANNON_HEIGHT;
-  let x = x0,
-    y = y0,
-    vx = v0,
-    vy = 0;
-  const pts: Array<{ x: number; y: number }> = [{ x, y }];
-  let hitGround = false;
-  for (let i = 0; i < N_STEPS; i++) {
-    const next = rk4Step(x, y, vx, vy, DT);
-    x = next.x;
-    y = next.y;
-    vx = next.vx;
-    vy = next.vy;
-    pts.push({ x, y });
-    if (Math.hypot(x, y) <= EARTH_R) {
-      hitGround = true;
-      break;
-    }
-    // Stop once we've come back near the launch point — closes the orbit cleanly
-    if (i > 200 && Math.hypot(x - x0, y - y0) < 0.03) break;
-    // Bail out if it escapes far away
-    if (Math.hypot(x, y) > 6 * EARTH_R) break;
-  }
-  return { pts, hitGround };
-}
-
-type Regime = "suborbital" | "circular" | "elliptical";
-
-function regimeOf(v0: number, vOrb: number): Regime {
-  const ratio = v0 / vOrb;
-  if (ratio < 0.985) return "suborbital";
-  if (ratio < 1.015) return "circular";
-  return "elliptical";
-}
+const OTHER_PATHS = OTHER_SHOTS.map(pathOf);
 
 /**
- * FIG.04d — Newton's cannon. A ball fired horizontally from a mountain top
- * falls back to the ground below orbital speed, circles the Earth at it, and
- * swings out on an ellipse above it.
+ * FIG.04e — Newton's cannon. A ball fired horizontally from a mountain top 250 km
+ * high, real sizes and speeds, no air: it lands farther and farther away, then
+ * goes round, then swings out on an ellipse. The drawing zooms out to hold it.
  */
 export function NewtonsCannonScene() {
   const t = useTranslations("scenes.newtonsCannon");
@@ -134,147 +66,182 @@ export function NewtonsCannonScene() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
   const { width, height } = useSceneSize(containerRef, {
-    ratio: REF_H / REF_W,
+    ratio: 0.75,
     maxHeight: REF_H,
-    minHeight: 240,
-    initialWidth: REF_W,
-    // The Earth stays centred and is sized from both directions.
+    minHeight: 260,
+    initialWidth: 480,
     fullView: "fill",
   });
   const playbackRef = useRef<ScenePlayback | null>(null);
 
-  const vOrbScene = useMemo(() => orbitalVelocity(EARTH_R, GM), []);
-  // Slider in units of v_orb — range [0.6, 1.25] covers all three regimes.
-  const [vRatio, setVRatio] = useState(0.85);
-  const v0 = vRatio * vOrbScene;
-  const trajectory = useMemo(() => integrateTrajectory(v0), [v0]);
-  const regime = regimeOf(v0, vOrbScene);
+  const [speed, setSpeed] = useState(SPEED_START);
+  const shot = useMemo(() => cannonShot(speed * 1000, MOUNTAIN_M), [speed]);
+  const path = useMemo(() => pathOf(shot), [shot]);
+  const minutes = shot.time / 60;
+  const run = Math.max(RUN_MIN, minutes / MINUTES_PER_SECOND);
 
   const scale = tokens.scale;
   const u = (n: number) => n * scale;
-  // The Earth keeps its 480 × 360 proportions and grows with a larger canvas
-  // in full view. Inline this is at most 1.
-  const objectScale = Math.min(2.6, width / REF_W, height / REF_H);
+  const objectScale = Math.min(2.6, Math.max(scale, height / REF_H));
   const o = (n: number) => n * objectScale;
-  const ppu = PIXELS_PER_UNIT * objectScale;
 
+  // The scale is set by the path: the gun near the top, the far end of the
+  // path (or the far side of the Earth) near the bottom, and room at the sides.
+  const top = u(30);
+  const bottom = u(16);
+  const far = Math.max(EARTH_RADIUS_M, shot.kind === "lands" ? 0 : (shot.r0 * (1 + shot.e)) / (1 - shot.e));
+  const halfWidth = Math.max(EARTH_RADIUS_M + MOUNTAIN_M, ...path.map((p) => Math.abs(p.x)));
+  const ppm = Math.min((height - top - bottom) / (shot.r0 + far), (width / 2 - u(16)) / halfWidth);
   const cx = width / 2;
-  // Earth slightly below the middle, so the cannon fits above it.
-  const cy = height / 2 + o(20);
-  const toPx = (p: { x: number; y: number }) => ({ x: cx + p.x * ppu, y: cy - p.y * ppu });
-  const cannon = toPx({ x: 0, y: EARTH_R + CANNON_HEIGHT });
-  const ballAt = (time: number) => {
-    const pts = trajectory.pts;
-    const frac = (time % CYCLE) / CYCLE;
-    return toPx(pts[Math.min(pts.length - 1, Math.floor(frac * pts.length))]!);
-  };
+  const cy = top + shot.r0 * ppm + (height - top - bottom - (shot.r0 + far) * ppm) / 2;
+  const earthR = EARTH_RADIUS_M * ppm;
+  const toPx = (p: { x: number; y: number }) => ({ x: cx + p.x * ppm, y: cy - p.y * ppm });
+  const gun = toPx({ x: 0, y: shot.r0 });
 
-  // The ball or the cannon (the muzzle speed), the path (which regime), the
-  // Earth (the speed of a circular orbit at its surface).
-  const hover = useSceneHover(canvasRef, (x, y) => {
-    const ball = ballAt(playbackRef.current?.getTime() ?? 0);
-    if (Math.hypot(x - ball.x, y - ball.y) <= o(4) + u(9)) return "muzzle";
-    if (Math.hypot(x - cannon.x, y - cannon.y) <= o(12) + u(6)) return "muzzle";
-    const reach2 = u(9) * u(9);
-    for (const p of trajectory.pts) {
-      const q = toPx(p);
-      const dx = q.x - x;
-      const dy = q.y - y;
-      if (dx * dx + dy * dy <= reach2) return "regime";
-    }
-    if (Math.hypot(x - cx, y - cy) <= EARTH_R * ppu) return "vOrb";
-    return null;
+  const phaseAt = (time: number) => shotAngle(shot, shot.time * Math.min(1, time / run));
+
+  // The ball or the gun (the muzzle speed), the landing point, the path, the
+  // comparison shots, the Earth (the speed of the circular orbit).
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    const near = (p: { x: number; y: number }, reach: number) => Math.hypot(x - p.x, y - p.y) <= reach;
+    if (near(toPx(shotPoint(shot, phaseAt(playbackRef.current?.getTime() ?? 0))), o(4) + u(7))) return "gravity";
+    if (near(gun, u(12))) return "muzzle";
+    if (shot.range !== null && near(toPx(path[path.length - 1]!), u(10))) return "range";
+    if (path.some((p) => near(toPx(p), u(7)))) return "regime";
+    if (OTHER_PATHS.some((other) => other.some((p) => near(toPx(p), u(5))))) return "others";
+    return Math.hypot(x - cx, y - cy) <= earthR ? "circle" : null;
   });
-  const { activeKey } = hover;
 
   const playback = useScenePlayback({
     elementRef: containerRef,
+    duration: run,
     draw: (time) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
       const ctx = syncCanvas(canvas, width, height);
       if (!ctx) return;
       const bounds = { width, height };
+      const trace = (points: readonly { x: number; y: number }[]) => {
+        ctx.beginPath();
+        points.forEach((p, i) => {
+          const q = toPx(p);
+          if (i === 0) ctx.moveTo(q.x, q.y);
+          else ctx.lineTo(q.x, q.y);
+        });
+        ctx.stroke();
+      };
 
-      // Earth disk (outline and faint fill)
-      const earthFocused = activeKey === "vOrb";
-      ctx.fillStyle = hexToRgba(tokens.cyan, 0.1);
+      // The Earth
+      ctx.fillStyle = hexToRgba(tokens.blue, 0.12);
       ctx.beginPath();
-      ctx.arc(cx, cy, EARTH_R * ppu, 0, Math.PI * 2);
+      ctx.arc(cx, cy, earthR, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = tokens.cyan;
+      ctx.strokeStyle = tokens.blue;
       ctx.lineWidth = u(1.5);
       ctx.stroke();
 
+      // The mountain, as high as it is meant to be
+      const foot = toPx({ x: 0, y: EARTH_RADIUS_M });
+      const half = Math.max(u(5), foot.y - gun.y);
+      ctx.fillStyle = hexToRgba(tokens.axes, 0.6);
+      ctx.beginPath();
+      ctx.moveTo(gun.x, gun.y);
+      ctx.lineTo(gun.x + half, foot.y + (half * half) / (2 * earthR) + 1);
+      ctx.lineTo(gun.x - half, foot.y + (half * half) / (2 * earthR) + 1);
+      ctx.closePath();
+      ctx.fill();
+
+      // Comparison shots, slower and faster
+      const othersOn = activeKey === "others";
+      ctx.strokeStyle = hexToRgba(tokens.axes, othersOn ? 1 : 0.4);
+      ctx.lineWidth = othersOn ? u(1.5) : 1;
+      ctx.setLineDash([u(3), u(3)]);
+      OTHER_PATHS.forEach(trace);
+      ctx.setLineDash([]);
+
+      // The circular orbit from the same mountain, while it is pointed at
+      const circleOn = activeKey === "circle";
+      if (circleOn) {
+        ctx.strokeStyle = tokens.mint;
+        ctx.lineWidth = u(2);
+        ctx.setLineDash([u(5), u(4)]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, shot.r0 * ppm, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // This shot
+      const stroke = shot.kind === "lands" ? tokens.amber : tokens.mint;
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = u(activeKey === "regime" ? 3.5 : 2);
+      trace(path);
+      ctx.lineWidth = 1;
+      if (shot.range !== null) {
+        const end = toPx(path[path.length - 1]!);
+        ctx.fillStyle = stroke;
+        ctx.beginPath();
+        ctx.arc(end.x, end.y, u(3), 0, Math.PI * 2);
+        ctx.fill();
+        if (activeKey === "range") {
+          drawFocusRing(ctx, end.x, end.y, u(9), stroke, scale);
+          // The distance is measured along the ground
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = u(4);
+          ctx.beginPath();
+          ctx.arc(cx, cy, earthR, -Math.PI / 2, -Math.PI / 2 + shot.sweep);
+          ctx.stroke();
+          ctx.lineWidth = 1;
+        }
+      }
+
+      // The barrel, level, at the top of the mountain
+      ctx.fillStyle = activeKey === "muzzle" ? tokens.textBright : tokens.textDim;
+      ctx.fillRect(gun.x - u(6), gun.y - u(5), u(14), u(5));
+      if (activeKey === "muzzle") drawFocusRing(ctx, gun.x, gun.y - u(2), u(13), tokens.textBright, scale);
+
+      // The ball, with its velocity and the pull of the Earth
+      const phi = phaseAt(time);
+      const ball = toPx(shotPoint(shot, phi));
+      const w = shotVelocity(shot, phi);
+      const vPx = o(5.5) / 1000;
+      drawArrow(ctx, ball.x, ball.y, ball.x + w.x * vPx, ball.y - w.y * vPx, tokens.cyan, u(2), u(6));
+      const gLen = o(26);
+      const gx = -Math.sin(phi);
+      const gy = Math.cos(phi);
+      const gOn = activeKey === "gravity";
+      drawArrow(ctx, ball.x, ball.y, ball.x + gx * gLen, ball.y + gy * gLen, tokens.magenta, u(gOn ? 3.5 : 2), u(6));
+      ctx.fillStyle = tokens.textBright;
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, o(4), 0, Math.PI * 2);
+      ctx.fill();
+      if (gOn) drawFocusRing(ctx, ball.x, ball.y, o(4) + u(6), tokens.magenta, scale);
+
+      const symbol = { bounds, align: "center", font: tokens.fontHud, plate: tokens.bg1, scale } as const;
+      const vLen = Math.hypot(w.x, w.y);
+      const vGap = vLen * vPx + u(11);
+      drawLabel(ctx, "v", ball.x + (w.x / vLen) * vGap, ball.y - (w.y / vLen) * vGap, {
+        ...symbol,
+        color: tokens.cyan,
+      });
+      drawLabel(ctx, "g", ball.x + gx * (gLen + u(11)), ball.y + gy * (gLen + u(11)), {
+        ...symbol,
+        color: tokens.magenta,
+      });
       drawLabel(ctx, t("earth"), cx, cy, {
         bounds,
-        color: earthFocused ? tokens.textBright : tokens.textLabel,
+        color: circleOn ? tokens.textBright : tokens.textLabel,
         align: "center",
         direction: "inherit",
         font: tokens.fontHudSmall,
       });
-
-      // The circular orbit at launch height, shown with v_orb.
-      if (earthFocused) {
-        ctx.strokeStyle = tokens.cyan;
-        ctx.lineWidth = u(1.5);
-        ctx.setLineDash([u(4), u(3)]);
-        ctx.beginPath();
-        ctx.arc(cx, cy, (EARTH_R + CANNON_HEIGHT) * ppu, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        drawLabel(ctx, `v_orb = √(GM/R)`, cx, cy + EARTH_R * ppu * 0.45, {
-          bounds,
-          color: tokens.cyan,
-          align: "center",
-          font: tokens.fontLabel,
-          plate: tokens.bg1,
-          scale,
-        });
-      }
-
-      // Cannon at the top of the Earth, pointing right
-      ctx.fillStyle = tokens.textDim;
-      ctx.beginPath();
-      ctx.moveTo(cannon.x - o(8), cannon.y + o(2));
-      ctx.lineTo(cannon.x + o(12), cannon.y - o(4));
-      ctx.lineTo(cannon.x + o(12), cannon.y + o(4));
-      ctx.lineTo(cannon.x - o(8), cannon.y + o(8));
-      ctx.closePath();
-      ctx.fill();
-
-      // Trajectory (magenta if it hits the ground, cyan if it orbits)
-      const stroke = trajectory.hitGround ? tokens.magenta : tokens.cyan;
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = activeKey === "regime" ? u(3) : u(1.5);
-      ctx.beginPath();
-      trajectory.pts.forEach((p, i) => {
-        const q = toPx(p);
-        if (i === 0) ctx.moveTo(q.x, q.y);
-        else ctx.lineTo(q.x, q.y);
-      });
-      ctx.stroke();
-      ctx.lineWidth = 1;
-
-      // Cannonball, walking the path once per cycle
-      const ball = ballAt(time);
-      ctx.fillStyle = stroke;
-      ctx.shadowColor = stroke;
-      ctx.shadowBlur = u(10);
-      ctx.beginPath();
-      ctx.arc(ball.x, ball.y, o(4), 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      if (activeKey === "muzzle") {
-        drawFocusRing(ctx, ball.x, ball.y, o(4) + u(7), stroke, scale);
-        drawFocusRing(ctx, cannon.x + o(2), cannon.y + o(2), o(12) + u(4), tokens.textBright, scale);
-      }
     },
   });
   // The hit test runs between renders and needs the live clock.
   playbackRef.current = playback;
 
-  const regimeColor = regime === "suborbital" ? "var(--color-magenta)" : "var(--color-cyan)";
+  const pathColor = shot.kind === "lands" ? "var(--color-amber)" : "var(--color-mint)";
+  const compression = Math.round(shot.time / run / 10) * 10;
 
   return (
     <div ref={containerRef} className="scene-root w-full pb-4">
@@ -289,13 +256,29 @@ export function NewtonsCannonScene() {
           />
         </SceneStage>
         <ScenePanel>
-          <SceneControls playback={playback} />
+          <SceneControls
+            playback={playback}
+            scrub
+            scrubKey="scrub"
+            noteKey="scrub"
+            note={t("fast", { n: compression })}
+          />
           <SceneReadout
             items={[
-              { label: "v₀ / v_orb", value: vRatio.toFixed(3), guideKey: "muzzle" },
-              { label: "v_orb = √(GM/R)", value: vOrbScene.toFixed(3), guideKey: "vOrb" },
-              { label: t("realEarth"), value: `≈ ${REAL_V_ORBITAL_KMS} km/s`, guideKey: "real" },
-              { label: t("path"), value: t(regime), color: regimeColor, guideKey: "regime" },
+              { label: t("path"), value: t(shot.kind), color: pathColor, guideKey: "regime" },
+              shot.range === null
+                ? { label: t("oneTurn"), value: `${minutes.toFixed(0)} min`, guideKey: "range" }
+                : {
+                    label: t("range"),
+                    value: `${Math.round(shot.range / 1e4) * 10} km, ${minutes.toFixed(1)} min`,
+                    color: pathColor,
+                    guideKey: "range",
+                  },
+              {
+                label: t("circleSpeed"),
+                value: `${(V_CIRCLE / 1000).toFixed(2)} km/s`,
+                guideKey: "circle",
+              },
             ]}
           />
         </ScenePanel>
@@ -303,12 +286,12 @@ export function NewtonsCannonScene() {
           <SceneSlider
             label={t("muzzle")}
             guideKey="muzzle"
-            value={vRatio}
-            min={0.6}
-            max={1.25}
-            step={0.005}
-            onChange={setVRatio}
-            display={`${vRatio.toFixed(3)} v_orb`}
+            value={speed}
+            min={SPEED_MIN}
+            max={SPEED_MAX}
+            step={0.01}
+            onChange={setSpeed}
+            display={`${speed.toFixed(2)} km/s`}
           />
         </SceneControlGroup>
       </div>

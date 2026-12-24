@@ -20,6 +20,7 @@ import {
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
+import { positionAt, velocityAt } from "@/lib/physics/straight-line";
 
 /** Length of the sweep, in seconds. */
 const T_MAX = 5;
@@ -52,8 +53,8 @@ export function KinematicsGraphScene() {
   const [v0, setV0] = useState(2);
   const [a, setA] = useState(1);
 
-  const xAt = (tt: number) => x0 + v0 * tt + 0.5 * a * tt * tt;
-  const vAt = (tt: number) => v0 + a * tt;
+  const xAt = (tt: number) => positionAt(x0, v0, a, tt);
+  const vAt = (tt: number) => velocityAt(v0, a, tt);
 
   // Every pixel size goes through `u`, so text and marks grow together in
   // full view on a large screen (docs/figure-full-view.md).

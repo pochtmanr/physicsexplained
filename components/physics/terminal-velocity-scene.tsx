@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
   SCENE_CANVAS_CLASS,
   SceneControlGroup,
@@ -21,32 +22,61 @@ import {
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
+import { useFigureLinkTarget } from "@/components/physics/_shared/figure-link";
 import {
   G,
   positionLinearDrag,
   terminalVelocityLinear,
   velocityLinearDrag,
 } from "@/lib/physics/friction";
+import { terminalSpeedQuadratic } from "@/lib/physics/static-kinetic";
+import { fallDistanceSquareLaw, fallSpeedSquareLaw } from "@/lib/physics/terminal-fall";
 
 /** Inline height cap; the sphere and arrows grow past it in full view. */
 const MAX_HEIGHT = 380;
-/**
- * Fixed sphere mass; the slider sets the drag coefficient b, which in Stokes'
- * law is proportional to viscosity × radius (a dust mote in air vs a
- * ball-bearing in honey).
- */
+/** Fixed sphere mass; the slider sets the coefficient of the chosen drag law. */
 const SPHERE_MASS = 0.02; // kg
+type DragLaw = "linear" | "quadratic";
+/** Share of the terminal speed reached after one time constant: 1 − 1/e and tanh 1. */
+const AFTER_ONE_TAU: Record<DragLaw, string> = { linear: "0.63", quadratic: "0.76" };
+
+/** Terminal speed for a law and its coefficient (b in N·s/m, k in kg/m). */
+const terminalFor = (law: DragLaw, coefficient: number): number =>
+  law === "linear"
+    ? terminalVelocityLinear(SPHERE_MASS, coefficient, G)
+    : terminalSpeedQuadratic(SPHERE_MASS, coefficient);
+/** Speed and distance after `time` from rest, by law, for one terminal speed. */
+const speedAt = (law: DragLaw, time: number, vt: number): number =>
+  law === "linear"
+    ? velocityLinearDrag(time, SPHERE_MASS, (SPHERE_MASS * G) / vt, G)
+    : fallSpeedSquareLaw(time, vt);
+const distanceAt = (law: DragLaw, time: number, vt: number): number =>
+  law === "linear"
+    ? positionLinearDrag(time, SPHERE_MASS, (SPHERE_MASS * G) / vt, G)
+    : fallDistanceSquareLaw(time, vt);
+
 /** Keys whose guide entry is about the falling sphere. */
 const SPHERE_KEYS = ["speed"];
 
-/** Length of the run for drag coefficient b: four time constants, or 1.5 s if that is longer. */
-function runTime(b: number): number {
-  return Math.max(4 * (SPHERE_MASS / b), 1.5);
+/** Length of the run: four time constants v_t/g, or 1.5 s if that is longer. */
+function runTime(vt: number): number {
+  return Math.max((4 * vt) / G, 1.5);
+}
+
+function LawRow({ children }: { children: ReactNode }) {
+  const { props } = useFigureLinkTarget("law", "scene");
+  return (
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
+    </div>
+  );
 }
 
 /**
- * FIG.04b — a sphere sinking through a fluid with linear drag, beside its
- * v(t) trace, which rises along v_t(1 − e^(−t/τ)) towards terminal velocity.
+ * FIG.05d — a sphere sinking from rest, beside its v(t) trace, with drag
+ * either proportional to the speed (v_t(1 − e^(−t/τ))) or to its square
+ * (v_t·tanh(t/τ)). Both have τ = v_t/g, so the other law's curve for the same
+ * terminal speed can be drawn beside the trace for comparison.
  * The motion is a function of time, so it can be scrubbed.
  */
 export function TerminalVelocityScene() {
@@ -63,12 +93,17 @@ export function TerminalVelocityScene() {
   });
   const [dragB, setDragB] = useState(0.08);
 
-  const vt = terminalVelocityLinear(SPHERE_MASS, dragB, G);
-  const tau = SPHERE_MASS / dragB;
-  const tMax = runTime(dragB);
-  const vAt = (time: number) => velocityLinearDrag(time, SPHERE_MASS, dragB, G);
-  const fallAt = (time: number) =>
-    positionLinearDrag(time, SPHERE_MASS, dragB, G) / positionLinearDrag(tMax, SPHERE_MASS, dragB, G);
+  const [dragK, setDragK] = useState(0.002);
+  const [law, setLaw] = useState<DragLaw>("linear");
+  const other: DragLaw = law === "linear" ? "quadratic" : "linear";
+
+  const vt = terminalFor(law, law === "linear" ? dragB : dragK);
+  const tau = vt / G;
+  const tMax = runTime(vt);
+  const vAt = (time: number) => speedAt(law, time, vt);
+  const fallAt = (time: number) => distanceAt(law, time, vt) / distanceAt(law, tMax, vt);
+  /** Drag as a share of the weight. */
+  const dragShareAt = (time: number) => (vAt(time) / vt) ** (law === "linear" ? 1 : 2);
 
   // Every pixel size goes through `u`, so text and objects grow together in
   // full view on a large screen (docs/figure-full-view.md).
@@ -89,7 +124,7 @@ export function TerminalVelocityScene() {
   const maxArrow = o(44);
   /** The sphere's centre at scene time `time`: distance fallen, to scale. */
   const sphereYAt = (time: number) => columnTop + o(20) + fallAt(time) * (columnH - o(40));
-  const dragLenAt = (time: number) => Math.min(maxArrow, ((dragB * vAt(time)) / (SPHERE_MASS * G)) * maxArrow);
+  const dragLenAt = (time: number) => Math.min(maxArrow, dragShareAt(time) * maxArrow);
 
   // Right: the v(t) trace.
   const plotL = colPad + colW + u(48);
@@ -117,6 +152,9 @@ export function TerminalVelocityScene() {
     }
     if (px >= colPad && px <= colPad + colW && py >= columnTop && py <= columnBottom) return "drag";
     if (px >= plotL && px <= plotR) {
+      const at = ((px - plotL) / plotW) * tMax;
+      const gap = Math.abs(py - toPx(at, speedAt(other, at, vt)).py);
+      if (gap <= u(6) && gap < Math.abs(py - toPx(at, vAt(at)).py) && Math.abs(py - vtY) > u(9)) return "other";
       if (Math.abs(py - vtY) <= u(9)) return "terminal";
       if (py >= plotT && py <= plotB) return "speed";
     }
@@ -179,7 +217,7 @@ export function TerminalVelocityScene() {
       arrow(sphereY + maxArrow, tokens.axes);
       const arrowText = forcesFocused ? tokens.textBright : tokens.textLabel;
       if (dragLen > o(4)) {
-        drawLabel(ctx, t("dragArrow"), sphereX + u(8), sphereY - dragLen + u(4), {
+        drawLabel(ctx, t("dragArrow"), sphereX + sphereR + u(4), sphereY - dragLen + u(4), {
           bounds,
           color: forcesFocused ? tokens.amber : arrowText,
           direction: "inherit",
@@ -248,29 +286,31 @@ export function TerminalVelocityScene() {
         ctx.lineTo(plotL, at.py);
         ctx.stroke();
         ctx.setLineDash([]);
-        drawLabel(ctx, "τ", at.px, plotB - u(10), {
-          bounds,
-          color: tokens.cyan,
-          align: "center",
-          font: tokens.fontLabel,
-          plate: tokens.bg1,
-          scale,
-        });
-        drawLabel(ctx, "0.63 vₜ", plotL + u(6), at.py - u(10), {
-          bounds,
-          color: tokens.cyan,
-          font: tokens.fontHudSmall,
-          plate: tokens.bg1,
-          scale,
-        });
       }
+
+      // The other law with the same terminal speed, for comparison.
+      const samples = 200;
+      const otherFocused = activeKey === "other";
+      ctx.strokeStyle = tokens.magenta;
+      ctx.globalAlpha = otherFocused ? 1 : 0.5;
+      ctx.lineWidth = u(otherFocused ? 2.5 : 1.25);
+      ctx.setLineDash([u(6), u(4)]);
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const tt = (i / samples) * tMax;
+        const { px, py } = toPx(tt, speedAt(other, tt, vt));
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
 
       // The trace so far
       const speedFocused = activeKey === "speed";
       ctx.strokeStyle = tokens.cyan;
       ctx.lineWidth = u(speedFocused ? 3 : 2);
       ctx.beginPath();
-      const samples = 200;
       for (let i = 0; i <= samples; i++) {
         const tt = (i / samples) * tMax;
         if (tt > time) break;
@@ -281,6 +321,26 @@ export function TerminalVelocityScene() {
       const head = toPx(time, v);
       ctx.lineTo(head.px, head.py);
       ctx.stroke();
+
+      // Its names go over the curves, so that no line runs through them.
+      if (activeKey === "tau" && tau <= tMax) {
+        const at = toPx(tau, vAt(tau));
+        drawLabel(ctx, "τ", at.px, plotB - u(10), {
+          bounds,
+          color: tokens.cyan,
+          align: "center",
+          font: tokens.fontLabel,
+          plate: tokens.bg1,
+          scale,
+        });
+        drawLabel(ctx, `${AFTER_ONE_TAU[law]} vₜ`, plotL + u(6), at.py - u(10), {
+          bounds,
+          color: tokens.cyan,
+          font: tokens.fontHudSmall,
+          plate: tokens.bg1,
+          scale,
+        });
+      }
 
       // Cursor: picked out while the scrubber's guide entry is pointed at.
       if (activeKey === "scrub") {
@@ -359,11 +419,18 @@ export function TerminalVelocityScene() {
     },
   });
 
-  // Keep the sphere at the same fraction of its run while b is dragged; the
-  // run length changes with b.
+  // Keep the sphere at the same fraction of its run when the law or its
+  // coefficient changes; the run length changes with them.
+  const keepPlace = (nextVt: number) => playback.seek((playback.getTime() / tMax) * runTime(nextVt));
   const changeDrag = (next: number) => {
-    playback.seek((playback.getTime() / tMax) * runTime(next));
-    setDragB(next);
+    keepPlace(terminalFor(law, next));
+    if (law === "linear") setDragB(next);
+    else setDragK(next);
+  };
+  const changeLaw = (next: DragLaw) => {
+    if (next === law) return;
+    keepPlace(terminalFor(next, next === "linear" ? dragB : dragK));
+    setLaw(next);
   };
 
   const now = playback.time;
@@ -404,16 +471,38 @@ export function TerminalVelocityScene() {
           />
         </ScenePanel>
         <SceneControlGroup>
-          <SceneSlider
-            label={t("drag")}
-            guideKey="drag"
-            value={dragB}
-            min={0.01}
-            max={0.5}
-            step={0.005}
-            onChange={changeDrag}
-            display={`${dragB.toFixed(3)} N·s/m`}
-          />
+          <LawRow>
+            {(["linear", "quadratic"] as const).map((id) => (
+              <Button key={id} active={law === id} aria-pressed={law === id} onClick={() => changeLaw(id)}>
+                {t(id)}
+              </Button>
+            ))}
+          </LawRow>
+          {law === "linear" ? (
+            <SceneSlider
+              key="b"
+              label={t("drag")}
+              guideKey="drag"
+              value={dragB}
+              min={0.01}
+              max={0.5}
+              step={0.005}
+              onChange={changeDrag}
+              display={`${dragB.toFixed(3)} N·s/m`}
+            />
+          ) : (
+            <SceneSlider
+              key="k"
+              label={t("dragQuadratic")}
+              guideKey="drag"
+              value={dragK}
+              min={0.0005}
+              max={0.05}
+              step={0.0005}
+              onChange={changeDrag}
+              display={`${dragK.toFixed(4)} kg/m`}
+            />
+          )}
           <p className="text-xs text-[var(--color-fg-2)]">{t("note")}</p>
         </SceneControlGroup>
       </div>

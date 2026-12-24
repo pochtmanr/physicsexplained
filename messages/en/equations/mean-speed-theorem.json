@@ -1,0 +1,14 @@
+{
+  "name": "Mean Speed Theorem",
+  "whatItSolves": "Gives the displacement when the velocity changes at a constant rate: it is the same as if the body had moved at the average of its first and last velocities for the whole time. The rule was stated at Merton College, Oxford, in the 1330s and proved with a figure by Nicole Oresme in the 1350s.",
+  "whenToUse": "Use it for constant acceleration when both velocities and the time are known and the acceleration is not, or to find any one of the four.",
+  "whenNotTo": "The simple average of the first and last velocities is the true average only if the acceleration is constant. For any other motion use the area under the velocity–time graph.",
+  "commonMistakes": "Averaging two speeds that were each held over equal distances instead of equal times. Using the final velocity for the whole trip, which gives too much. Forgetting the ½.",
+  "validity": "Constant acceleration along a straight line, at speeds far below that of light.",
+  "symbols": {
+    "d": "displacement",
+    "v0": "velocity at the start",
+    "v": "velocity at the end",
+    "t": "time elapsed"
+  }
+}

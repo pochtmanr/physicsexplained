@@ -1,0 +1,14 @@
+{
+  "name": "Apparent Weight in a Lift",
+  "whatItSolves": "Gives the push of the floor on a person or an object in a lift that accelerates vertically. A scale on the floor shows this force.",
+  "whenToUse": "For lifts, rockets at launch and the lowest point of a bounce on a trampoline: any case with only gravity and a supporting surface, and a vertical acceleration.",
+  "whenNotTo": "When other vertical forces act, such as a hand on a rail: add them to the equation first. When the result is negative: a floor cannot pull, so the body leaves it and the force is zero.",
+  "commonMistakes": "Using the direction of motion instead of the direction of the acceleration. A lift that moves up and brakes has a negative acceleration, so the scale shows less. Thinking that the weight itself changes.",
+  "validity": "Holds for vertical acceleration near the surface of a planet, with upwards taken as positive, as long as the result is not negative.",
+  "symbols": {
+    "N": "The normal force of the floor, which is also the reading of a scale in newtons.",
+    "m": "The mass of the person or object.",
+    "g": "The acceleration of free fall, a positive number.",
+    "a": "The acceleration of the lift, positive upwards."
+  }
+}

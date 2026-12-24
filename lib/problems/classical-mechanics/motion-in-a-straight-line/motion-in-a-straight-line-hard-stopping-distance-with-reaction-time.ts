@@ -12,11 +12,11 @@
  * Uses coastWithFriction from newton.ts for the braking phase.
  */
 
+import { g_SI } from "@/lib/physics/constants";
 import { coastWithFriction } from "@/lib/physics/newton";
 
-// g used internally by coastWithFriction; we parameterise mu so that
-// mu * g = deceleration magnitude.
-const G = 9.80665;
+// coastWithFriction takes a friction coefficient: mu is chosen so that
+// mu * g = deceleration magnitude, and g cancels.
 
 export const inputs: Record<string, { value: number; units: string }> = {
   v_0: { value: 30, units: "m/s" },
@@ -39,8 +39,8 @@ export function solve(): Record<string, number> {
 
   // Step 3: braking distance — use coastWithFriction
   // mu = a_brake / g
-  const mu = a_brake / G;
-  const stopped = coastWithFriction(t_brake, v_0, mu, G);
+  const mu = a_brake / g_SI;
+  const stopped = coastWithFriction(t_brake, v_0, mu, g_SI);
   const d_brake = stopped.x;
 
   // Step 4: total distance

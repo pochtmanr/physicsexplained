@@ -127,10 +127,39 @@ export interface Problem {
   solverPath: string;
 }
 
+/** What sort of statement a formula is. */
+export type EquationKind = "definition" | "law" | "derived" | "approximation";
+
+/** One symbol of a formula. Its meaning, in words, is in the equation's strings under the same key. */
+export interface EquationSymbol {
+  key: string;
+  /** LaTeX. Not translated. */
+  tex: string;
+  /** SI unit as plain text, e.g. "m/s²"; "1" for a pure number. */
+  unit: string;
+  /** The value of a constant, as LaTeX without its unit, e.g. "9.80665". */
+  value?: string;
+}
+
+/** The formula rearranged to give another of its symbols. */
+export interface EquationForm {
+  /** Key of the symbol it gives. */
+  solvesFor: string;
+  tex: string;
+}
+
 export interface Equation {
   slug: string;
   latex: string;
   relatedTopicSlugs: readonly string[];
+  /** The fields below make the formula usable on its own, by a reader or the tutor. */
+  kind?: EquationKind;
+  symbols?: readonly EquationSymbol[];
+  forms?: readonly EquationForm[];
+  /** Slugs of equations it comes from or is used with. */
+  relatedEquations?: readonly string[];
+  /** Slugs of dictionary entries. */
+  terms?: readonly string[];
 }
 
 // ────────────────────────────────────────────────────────────────────────────

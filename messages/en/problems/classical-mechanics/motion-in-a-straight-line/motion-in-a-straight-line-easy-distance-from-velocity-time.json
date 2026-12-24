@@ -27,14 +27,14 @@
     },
     "d": {
       "prompt": "Compute the distance d the car travels at constant velocity v = 25 m/s over time t = 8 s.",
-      "hint": "When velocity is constant, distance is simply the product of speed and time.",
+      "hint": "When velocity is constant, distance is velocity times time.",
       "commonMistakes": [
         "Dividing velocity by time instead of multiplying",
-        "Forgetting that the formula only applies when acceleration is zero",
-        "Confusing displacement with distance when direction matters"
+        "Adding a ½·a·t² term although the acceleration is zero",
+        "Converting 25 m/s to km/h and then multiplying by seconds"
       ]
     }
   },
   "finalAnswerProse": "The car travels 200 m in 8 seconds.",
-  "walkthrough": "When an object moves at constant velocity — meaning no speeding up, no slowing down — the three kinematic quantities (position, velocity, acceleration) simplify dramatically. Acceleration is zero, and velocity is the fixed rate at which position changes with time. That gives us the simplest possible relationship: d = v · t. Here, v = 25 m/s and t = 8 s. Multiplying gives d = 25 × 8 = 200 m. There is no need for any other equation; the whole problem collapses to a single multiplication. The trap students fall into is reaching for a more complicated formula — adding a ½at² term, for example — when there is no acceleration to account for. Galileo's odd-number rule and all of the kinematic equations reduce to this single line the moment a = 0. The answer, 200 m, is exact given the inputs."
+  "walkthrough": "At a constant velocity the car covers the same distance in every second, so the distance is velocity times time: d = v · t = 25 × 8 = 200 m. The units agree: metres per second times seconds gives metres. This is the position–time relation d = v₀·t + ½·a·t² with a = 0, so there is no second term to add. On a graph of velocity against time it is the area of a rectangle 8 s wide and 25 m/s high. Check: 25 m/s is 90 km/h, and at that speed a car covers 200 m in 8 s."
 }

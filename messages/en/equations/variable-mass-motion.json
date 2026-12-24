@@ -1,0 +1,15 @@
+{
+  "name": "Motion With Changing Mass",
+  "whatItSolves": "Gives the acceleration of a body that takes in or throws out matter. The last term is the push of that matter on the body; for a rocket it is the thrust.",
+  "whenToUse": "For a rocket burning fuel, a raindrop collecting mist, a wagon being loaded with sand from above, or a chain being lifted link by link.",
+  "whenNotTo": "When the mass of the body is constant: the last term is then zero and the ordinary second law is enough.",
+  "commonMistakes": "Using the velocity of the exhaust relative to the ground instead of relative to the rocket. Losing a sign: a rocket loses mass, so the rate of change of mass is negative, and the exhaust velocity points backwards, which makes the thrust point forwards. Differentiating mass times velocity instead.",
+  "validity": "Follows from the conservation of momentum when the matter joins or leaves with one common velocity relative to the body, at speeds far below the speed of light.",
+  "symbols": {
+    "m": "The mass of the body at this moment. Its rate of change is positive when matter is taken in and negative when it is thrown out.",
+    "v": "The velocity of the body.",
+    "F": "The net outside force on the body, for example gravity and drag.",
+    "u": "The velocity of the matter that joins or leaves, relative to the body.",
+    "t": "Time."
+  }
+}

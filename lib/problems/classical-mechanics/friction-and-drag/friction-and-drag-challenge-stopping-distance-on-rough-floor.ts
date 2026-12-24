@@ -1,11 +1,11 @@
 /**
  * CHALLENGE — Stopping distance of a sliding block with kinetic friction.
  *
- * A hockey puck is shot across ice with initial speed v_0 = 20 m/s.
- * The kinetic friction coefficient between puck and ice is μk = 0.5.
+ * A car skids with locked wheels on a wet, level road from v_0 = 20 m/s.
+ * The kinetic friction coefficient between tyres and road is μk = 0.5.
  * Find:
  *   1. a_decel  — deceleration magnitude due to friction  (μk · g)
- *   2. t_stop   — time for the puck to come to rest       (v_0 / a_decel)
+ *   2. t_stop   — time for the car to come to rest        (v_0 / a_decel)
  *   3. d_stop   — total sliding distance                  (v_0² / (2 · a_decel))
  *
  * coastWithFriction() from newton.ts is used to extract d_stop via kinematics,

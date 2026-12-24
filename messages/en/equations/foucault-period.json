@@ -1,7 +1,13 @@
 {
   "name": "Foucault Pendulum Period",
-  "whatItSolves": "Gives the time a Foucault pendulum's plane of swing takes to turn through a full circle, as seen from the ground at latitude λ.",
-  "whenToUse": "A long, freely hung pendulum anywhere on Earth. Also a quick way to get the local vertical part of the Earth's rotation, Ω·sin λ, which sets the Coriolis effect on horizontal motion at that latitude.",
-  "whenNotTo": "At the equator sin λ = 0 and the plane does not turn. A short pendulum, or one with a stiff or uneven support, is disturbed by other effects that hide the turning.",
-  "commonMistakes": "Multiplying the day by sin λ instead of dividing. Using the cosine of the latitude. Confusing this period with the pendulum's own swing period 2π·√(L/g). Taking the sine of an angle in degrees with a calculator set to radians."
+  "whatItSolves": "Gives the time the swing of a Foucault pendulum takes to turn once round, as seen from the floor at latitude φ.",
+  "whenToUse": "A long pendulum hung so that it can swing freely in any direction. Turned round, it gives the latitude from the observed time of a full turn.",
+  "whenNotTo": "At the equator sin φ is zero and the swing does not turn. A short pendulum, a wide swing or an uneven support adds a turning of its own that hides the effect.",
+  "commonMistakes": "Multiplying the day by sin φ instead of dividing. Using the cosine of the latitude. Using 24 hours in place of the sidereal day of 23.93 hours. Confusing this time with the time of one swing, 2π·√(L/g).",
+  "validity": "Holds for small swings in a straight line, with the swing much faster than the turning of the Earth. South of the equator take the size of the latitude; the swing then turns anticlockwise.",
+  "symbols": {
+    "T_F": "Time for the line of swing to turn through a full circle over the floor.",
+    "T_sid": "Sidereal day, the time in which the Earth turns once relative to the stars.",
+    "phi": "Latitude of the place."
+  }
 }

@@ -1,0 +1,14 @@
+{
+  "name": "Falling from Rest with Quadratic Drag",
+  "whatItSolves": "Gives the speed at every moment of a fall from rest when drag grows as the square of the speed. The speed follows a hyperbolic tangent and levels off at the terminal speed.",
+  "whenToUse": "The first seconds of a skydive, a ball dropped from a tower, a large hailstone: anything heavy and fast enough for quadratic drag from almost the start of the fall.",
+  "whenNotTo": "Not for bodies whose drag is linear, not for a jump with a starting speed downwards, and not over heights where the air density changes much.",
+  "commonMistakes": "Using the exponential of the linear case. Pressing tan instead of tanh on a calculator. Expecting the terminal speed to be reached: after vt/g the speed is 76 percent of it, after twice that 96 percent.",
+  "validity": "Starts from rest at t = 0, with constant g, air density, drag coefficient and frontal area. For times much shorter than vt/g it becomes v = gt.",
+  "symbols": {
+    "v": "Speed at time t.",
+    "v_t": "Terminal speed, from the balance of weight and quadratic drag.",
+    "g": "Acceleration of free fall.",
+    "t": "Time since the body was released from rest."
+  }
+}

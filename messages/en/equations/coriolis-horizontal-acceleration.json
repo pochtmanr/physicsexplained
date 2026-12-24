@@ -1,0 +1,14 @@
+{
+  "name": "Coriolis Acceleration of Level Motion on the Earth",
+  "whatItSolves": "Gives the sideways acceleration, as seen from the ground, of anything that moves level over the Earth at speed v. It is to the right of the motion in the northern hemisphere and to the left in the southern.",
+  "whenToUse": "Winds, ocean currents, long shots and aircraft. While the bend is small, the sideways drift after a time t is half this acceleration times t squared: the distance covered times the angle Ω·t·sin φ by which the ground has turned.",
+  "whenNotTo": "For motion straight up or down, or for the small change in weight of something that moves east or west: those need the other part of the rotation, Ω·cos φ. For small and brief motions other effects are far larger.",
+  "commonMistakes": "Leaving out the sine of the latitude or using the cosine. Expecting it to be weaker for motion east or west: it is the same in every direction. Taking the length of the day as 24 hours when four figures matter.",
+  "validity": "Holds for level motion at a latitude that hardly changes along the way. Southern latitudes count as negative, which turns right into left. At the equator it is zero.",
+  "symbols": {
+    "a": "Size of the sideways acceleration.",
+    "Omega": "Rate at which the Earth turns, one turn in a sidereal day of 86 164 s.",
+    "v": "Speed over the ground.",
+    "phi": "Latitude of the place."
+  }
+}

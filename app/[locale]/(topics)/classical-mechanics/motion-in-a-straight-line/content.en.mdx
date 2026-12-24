@@ -5,19 +5,21 @@ import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { InclinedPlaneScene } from "@/components/physics/inclined-plane-scene";
 import { TangentZoomScene } from "@/components/physics/tangent-zoom-scene";
+import { OresmeAreaScene } from "@/components/physics/oresme-area-scene";
 import { FreeFallScene } from "@/components/physics/free-fall-scene";
 import { KinematicsGraphScene } from "@/components/physics/kinematics-graph-scene";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Galileo Galilei", href: "/physicists/galileo-galilei" },
-  { type: "physicist", label: "Isaac Newton", href: "/physicists/isaac-newton" },
   { type: "physicist", label: "Nicole Oresme", href: "/physicists/nicole-oresme" },
+  { type: "physicist", label: "Isaac Newton", href: "/physicists/isaac-newton" },
   { type: "term", label: "Velocity", href: "/dictionary/velocity" },
   { type: "term", label: "Acceleration", href: "/dictionary/acceleration" },
-  { type: "term", label: "Free Fall", href: "/dictionary/free-fall" },
-  { type: "term", label: "Kinematic Equations", href: "/dictionary/kinematic-equations" },
   { type: "term", label: "Derivative", href: "/dictionary/derivative" },
+  { type: "term", label: "Kinematic Equations", href: "/dictionary/kinematic-equations" },
+  { type: "term", label: "Free Fall", href: "/dictionary/free-fall" },
+  { type: "term", label: "Mass", href: "/dictionary/mass" },
 ]}>
 
 
@@ -27,115 +29,145 @@ import { TopicPageLayout } from "@/components/layout/topic-page-layout";
   subtitle="Position, velocity, acceleration — the three questions that gave physics its language."
 />
 
-<Section index={1} title="The ramp">
+<Section index={1} title="Padua, 1604: slowing down a fall">
 
-In the summer of 1604, <PhysicistLink slug="galileo-galilei">Galileo</PhysicistLink> had a problem. He wanted to know how a falling body moves — not philosophically, but precisely. How far does it drop in the first second? The second? The third? The question sounds simple. In 1604, no instrument in Europe could answer it. Water clocks drifted by the minute. Pendulums had not yet been built into clocks. A stone dropped from a tower hits the ground in under two seconds, and nobody could time two seconds to anything better than a good guess.
+On 16 October 1604 <PhysicistLink slug="galileo-galilei">Galileo Galilei</PhysicistLink>, professor of mathematics at Padua, wrote to his friend Paolo Sarpi about the motion of falling bodies. The distances fallen, he said, grow as the square of the times, so the distances covered in equal times are "as the odd numbers from one". That is the law of falling bodies, and the letter shows that he had it by then.
 
-So Galileo tilted the problem. Instead of dropping a ball, he rolled one down a long, grooved inclined plane. A gentle tilt of the board diluted gravity enough that the ball took whole seconds to reach the bottom — slow enough that a careful experimenter could track it by singing, or by counting heartbeats, or by catching the weight of water flowing from a vessel into a pan. He marked where the ball was at equal time intervals and measured the distances.
+How he found it is less certain. A fall is too quick to time by hand: a stone dropped from a 20 m tower lands after two seconds. A ball on a gentle slope is much slower, and Galileo's working notes from Padua contain a page, folio 107v, with eight numbers close to 1, 4, 9, 16 and so on, times a constant. The historian Stillman Drake read them as positions of a rolling ball at equal beats of a tune. Others, at the Max Planck Institute in Berlin, read the same page as measurements of a hanging chain. It carries no caption to decide between them.
 
-What he found, after years of careful trials, was beautiful. In the first interval the ball covered some unit of distance. In the second, three units. In the third, five. Then seven, then nine — the odd numbers, exactly. Added up, the total distance after n intervals was n² units: 1, 4, 9, 16, 25. Distance grows as the square of time.
+The experiment he described in print is clear. In *Two New Sciences* (1638) a bronze ball rolls down a groove, lined with parchment, in a board about 12 cubits long, some 7 m. One end is raised by one or two cubits. A thin jet of water runs into a glass during each descent, and the glass is weighed: twice the water means twice the time. The runs were "repeated a full hundred times", and the distances always came out as the squares of the times.
 
-<SceneCard caption="FIG.01a — Galileo's ramp and the odd-number rule" className="w-full">
+<SceneCard caption="FIG.01a — Equal times, distances 1 : 3 : 5 : 7 : 9. A ball rolls down a 7 m ramp from rest, and a mark is left after each fifth of the run. Swap the ball for a sliding block: the times change, the pattern does not." className="w-full">
   <InclinedPlaneScene />
 </SceneCard>
 
-This was the first quantitative law of motion. Aristotle had taught for two thousand years that heavier bodies fall faster than lighter ones, and that a body in motion slows down unless pushed. Both claims are false, and Galileo's ramp was the first experiment precise enough to show it. The ball did not settle into a steady speed. It was still speeding up at the bottom of the ramp, exactly as much as at the top. Something about motion was constant — but it wasn't the speed.
+Add up the odd numbers one at a time and you get 1, 4, 9, 16, 25: distance goes as time squared. The ball gains the same amount of speed in every second, from the top of the ramp to the bottom. The slope of the board changes how much it gains, but not the pattern.
 
 </Section>
 
 <Section index={2} title="Position, velocity, acceleration">
 
-To describe how something moves along a line, you need three numbers. The first is **position**: where is it right now? Call it x(t). The second is **<Term slug="velocity">velocity</Term>**: how fast is the position changing? The third is **<Term slug="acceleration">acceleration</Term>**: how fast is the velocity changing?
+Three numbers describe a body on a line. **Position** $x$ says where it is, measured from a chosen origin, with one direction counted as positive. **<Term slug="velocity">Velocity</Term>** $v$ says how fast the position changes, and its sign gives the direction. **<Term slug="acceleration">Acceleration</Term>** $a$ says how fast the velocity changes. If the velocity goes from 5 m/s to 11 m/s in 3 s, the average acceleration is 2 m/s²: two metres per second gained in each second.
 
-Put more sharply: velocity is the rate of change of position, and acceleration is the rate of change of velocity.
+Velocity and acceleration are easily confused, and the ramp shows why the difference matters. The velocity of the ball is never the same twice. Its acceleration is the same all the way down. Galileo himself stumbled here. In 1604 he believed that speed grows in proportion to the *distance* fallen, and tried to derive his correct law from that wrong principle. Only later did he settle on the definition we use: in uniformly accelerated motion, equal amounts of speed are gained in equal *times*.
 
-<EquationBlock id="EQ.01">
-  <span className="font-mono text-lg">v = dx/dt</span>
-</EquationBlock>
-
-<EquationBlock id="EQ.02">
-  <span className="font-mono text-lg">a = dv/dt</span>
-</EquationBlock>
-
-That notation — the <Term slug="derivative">derivative</Term> — was still sixty years away when Galileo did his experiments. He had to say the same thing in words and pictures, and it took him a lifetime. <PhysicistLink slug="isaac-newton">Newton</PhysicistLink> and Leibniz would later invent the mathematics that lets us write it in two lines.
-
-On the ramp, Galileo had discovered that acceleration — not velocity — was constant. A ball rolling down a plane has its velocity going up steadily, second after second. The acceleration is the same number at every moment. That single fact, that the second thing in the chain is what's fixed when gravity pulls, is the whole point of his experiment.
+An acceleration can point against the motion. A braking car moving in the positive direction has a positive velocity and a negative acceleration. A ball thrown straight up has a velocity of zero at the top, for an instant, while its acceleration is the same as before and after. If the acceleration were zero there too, the ball would stay where it is.
 
 </Section>
 
-<Section index={3} title="What a slope really means">
+<Section index={3} title="Velocity at an instant">
 
-If `v = dx/dt`, then velocity is the slope of a position-versus-time graph at a given instant. But an instant has no duration. How do you take the slope of a curve at a single point?
+Average velocity is easy: divide the distance covered by the time it took. But the ball on the ramp has a velocity at each *instant*, and in an instant it covers no distance in no time. Dividing zero by zero says nothing.
 
-The trick is to take the slope of a line through two nearby points — a **secant** — and then slide the two points together. Imagine a curve. Pick any point on it. Pick a second point a little further along. Draw the straight line through both. That line's slope is the average rate of change between them. Now slide the second point closer to the first. The secant rotates. Closer still. Closer. In the limit, the two points merge and the secant becomes the **tangent** — a single line that just kisses the curve at one point, without crossing it. The slope of that tangent is the instantaneous velocity.
+The way out is to use short intervals and see where the answer goes. Take the motion $x = 0.3\,t + 0.5\,t^2$, in metres and seconds, and ask how fast the body moves at $t = 1$ s. Between 1 s and 2 s its average velocity is 1.8 m/s. Between 1 s and 1.1 s it is 1.35 m/s, between 1 s and 1.01 s it is 1.305 m/s. The averages close in on 1.3 m/s, and we can see why: over an interval $\Delta t$ the average is exactly $1.3 + 0.5\,\Delta t$, so the extra piece can be made as small as we like. The number that is left is the velocity at 1 s.
 
-<SceneCard caption="FIG.01b — from secant to tangent" className="w-full">
+<EquationBlock id="EQ.01">
+$$v = \lim_{\Delta t \to 0} \frac{\Delta x}{\Delta t} = \frac{dx}{dt}$$
+</EquationBlock>
+
+This limit is the <Term slug="derivative">derivative</Term> of position with respect to time. On a graph it is a slope. A straight line through two points of the curve, a *secant*, has the average velocity as its slope. As the second point slides towards the first, the secant turns into the *tangent*, whose slope is the velocity at that instant.
+
+<SceneCard caption="FIG.01b — From the average to the instant. The dashed line joins two points of the curve and its slope is the average velocity between them. Shorten the interval, and it turns onto the solid tangent, whose slope is the velocity at the first point." className="w-full">
   <TangentZoomScene />
 </SceneCard>
 
-Shrink Δt toward zero. Watch the secant line swing, closer and closer, until it lines up with the curve at the chosen point. That rotation, that convergence, is the physical content of a <Term slug="derivative">derivative</Term>. The number it lands on is the velocity at that instant.
+Acceleration is made in the same way, one step further along: it is the limit of the average acceleration, the derivative of the velocity, and so the second derivative of the position.
 
-Nicole <PhysicistLink slug="nicole-oresme">Oresme</PhysicistLink>, a French bishop writing in the 1350s — three hundred years before Newton — had already sketched this idea on parchment. He drew the first graphs of motion in history: time on the horizontal axis, velocity on the vertical, the shape of the curve telling the whole story. He could not do calculus, but he did something nearly as powerful — he computed areas.
+<EquationBlock id="EQ.02">
+$$a = \lim_{\Delta t \to 0} \frac{\Delta v}{\Delta t} = \frac{dv}{dt} = \frac{d^2x}{dt^2}$$
+</EquationBlock>
+
+Galileo had none of this. The general method came with <PhysicistLink slug="isaac-newton">Newton</PhysicistLink> and Leibniz, a generation after his death. He reasoned with ratios and with drawings, and one of those drawings was already nearly three centuries old.
 
 </Section>
 
-<Section index={4} title="Uniform acceleration">
+<Section index={4} title="Distance is an area">
 
-Suppose acceleration is constant — the ramp case, or any body in <Term slug="free-fall">free fall</Term> near the Earth's surface. Then velocity grows linearly with time, and position grows quadratically. Three algebraic relations — the **<Term slug="kinematic-equations">kinematic equations</Term>** — tie everything together.
+Now run the question backwards. If you know the velocity at every instant, how far does the body go? At a constant velocity the answer is velocity times time. On a graph of velocity against time that product is the area of a rectangle. When the velocity changes, cut the time into slices so thin that it hardly changes within any one of them. Each slice is a narrow rectangle, its area is the distance covered in that slice, and together the slices fill the region under the line. The distance is the area under $v(t)$.
 
-<Callout variant="math">
-<div>v = v₀ + a·t</div>
-<div>x = x₀ + v₀·t + ½·a·t²</div>
-<div>v² = v₀² + 2·a·(x − x₀)</div>
+In the 1330s scholars at Merton College, Oxford, William Heytesbury among them, stated a rule for a speed that grows uniformly: the body goes as far as it would have gone in the same time at the speed it has at the middle instant. In the 1350s <PhysicistLink slug="nicole-oresme">Nicole Oresme</PhysicistLink>, then at the College of Navarre in Paris, proved it with a picture. He drew time along a base line and set up the speed at each instant as a perpendicular. A uniformly growing speed then makes a triangle. Cut off its top corner at half height, turn it over, and it fills the gap beside it: the triangle has the same area as a rectangle of half its height.
+
+<SceneCard caption="FIG.01c — The distance is the area under the velocity line. The rectangle is what the starting speed alone would give, the triangle is what speeding up adds. Cut the same area another way and it becomes a single rectangle at the mean speed." className="w-full">
+  <OresmeAreaScene />
+</SceneCard>
+
+Oresme did not apply the rule to falling bodies. Galileo did. The first theorem on accelerated motion in *Two New Sciences* is this rule, proved with nearly the same figure. The odd numbers come out of it too: divide the time into equal steps, and the triangle divides into equal small triangles, one in the first step, three in the second, five in the third.
+
+</Section>
+
+<Section index={5} title="The equations of constant acceleration">
+
+Let a body start at position $x_0$ with velocity $v_0$ and keep a constant acceleration $a$. After a time $t$ it has gained the velocity $at$:
+
+<EquationBlock id="EQ.03">
+$$v = v_0 + at$$
+</EquationBlock>
+
+The area under this line is a rectangle of base $t$ and height $v_0$, with a triangle of base $t$ and height $at$ on top. The rectangle is $v_0 t$, the triangle is half of $t \times at$, and their sum is the distance from the starting point:
+
+<EquationBlock id="EQ.04">
+$$x = x_0 + v_0 t + \tfrac{1}{2}at^2$$
+</EquationBlock>
+
+So the ½ is the half in the area of a triangle. Oresme's rectangle gives the same distance as mean speed times time, $x - x_0 = \tfrac{1}{2}(v_0 + v)\,t$. Put $t = (v - v_0)/a$ from the first equation into it, and the time drops out:
+
+<EquationBlock id="EQ.05">
+$$v^2 = v_0^2 + 2a\,(x - x_0)$$
+</EquationBlock>
+
+These are the <Term slug="kinematic-equations">kinematic equations</Term>. The third is the one to use when nobody asks about time. A car that brakes at 6 m/s² from 30 m/s stops after $30^2/(2 \times 6) = 75$ m, and from twice the speed it would need four times the distance. Multiplied by half the mass, the same equation becomes a statement about [energy and work](/classical-mechanics/energy-and-work).
+
+<Callout variant="warning">
+All three hold only while the acceleration stays constant. A real journey is usually cut into stretches with one acceleration each, and the end of one stretch is the start of the next. Where the acceleration changes all the time, as in a fall through air, the slope and the area still work but these equations do not.
 </Callout>
 
-The first is obvious: start at v₀, add `a` per second, after t seconds you're going `v₀ + at`.
-
-The second is where the mysterious `½` shows up. Where does it come from? Draw the v(t) graph. It's a straight line starting at v₀ and climbing with slope a. The distance covered in time t is the area under that line — and that area is a trapezoid, or equivalently a rectangle plus a triangle. The rectangle has area `v₀·t` (the constant-velocity part). The triangle has base t and height `a·t`, so its area is `½·a·t²`. Add them and you get the full formula. The ½ is the area of a triangle, not some arbitrary calculus constant. This was Oresme's insight in the fourteenth century, and it is exactly right.
-
-The third equation has no time in it at all. It says: given where you started, where you are now, and the acceleration, you know the final speed directly. This is the work-energy theorem in algebraic disguise — we will meet it again in FIG.05.
-
 </Section>
 
-<Section index={5} title="Everything falls the same">
+<Section index={6} title="Everything falls alike">
 
-Near the surface of the Earth, every object in free fall has the same acceleration downward: g ≈ 9.81 m/s². A bowling ball and a marble. A hammer and a feather. Mass does not appear in the kinematic equations for a falling body — not because we rounded it off, but because it literally cancels.
+Aristotle, as Galileo reports him, held that a body ten times as heavy falls ten times as fast. Galileo's spokesman in *Two New Sciences* answers with a thought experiment. Tie a small stone to a large one. If the small one is slower by nature it should hold the large one back, so the pair should fall more slowly than the large stone alone. But the pair is heavier than the large stone, so it should fall faster. The assumption contradicts itself. Then he looks at evidence: the thinner the medium, the smaller the differences between gold, lead and lighter stuff. Without any medium, he concludes, all bodies would fall at the same speed.
 
-The reason is subtle and deep. Gravity pulls on an object with a force proportional to its mass: `F = m·g`. Newton's second law says the acceleration is the force divided by the mass: `a = F/m = m·g/m = g`. The two masses are the same number, and they cancel. This is the equivalence principle, and Einstein would later build general relativity on top of it.
+Newton's laws say why. The pull of gravity on a body near the ground is $mg$, proportional to its <Term slug="mass">mass</Term>, and the acceleration a force gives is the force divided by the mass:
 
-On Earth, air resistance hides the truth. A feather drifts, a parachute glides, a piece of paper flutters sideways. That is not gravity disagreeing with itself — it is the air pushing back. Strip the air away and the physics becomes visible. In the experiment below, toggle the air on and off and watch what happens.
+<EquationBlock id="EQ.06">
+$$a = \frac{mg}{m} = g \approx 9.81\ \text{m/s}^2$$
+</EquationBlock>
 
-<SceneCard caption="FIG.01c — feather and hammer" className="w-full">
+A body with twice the mass is pulled twice as hard and is twice as hard to accelerate. Nothing in Newton's theory explains why the $m$ that gravity pulls on and the $m$ that resists acceleration are the same number. It is a fact of experiment: the MICROSCOPE satellite, whose final results appeared in 2022, compared titanium and platinum in orbit and found no difference in their fall at the level of a few parts in $10^{15}$. Einstein made that fact the starting point of general relativity. The value of $g$ itself varies a little with place, from 9.780 m/s² at the equator to 9.832 m/s² at the poles.
+
+Motion under gravity alone is <Term slug="free-fall">free fall</Term>. Air spoils it, and it spoils it most for light, wide bodies.
+
+<SceneCard caption="FIG.01d — A hammer and a feather, with air and without. The drop is 2.2 m and is played at half speed. In air the feather soon stops speeding up; in a vacuum the two land together after 0.67 s." className="w-full">
   <FreeFallScene />
 </SceneCard>
 
-On August 2, 1971, astronaut David Scott stood on the surface of the Moon near the end of the Apollo 15 mission. He held a geologist's hammer in one gloved hand and a falcon feather in the other. He released them at the same instant, on live television, in front of an audience of half a billion people. They hit the lunar dust at the same moment. "How about that?" Scott said. "Mr. Galileo was correct in his findings."
+On 2 August 1971, at the end of the last Moon walk of Apollo 15, David Scott held out a 1.32 kg hammer and a falcon's feather in front of the television camera and let them go from about 1.6 m. With the Moon's 1.62 m/s² the fall takes $\sqrt{2 \times 1.6/1.62} \approx 1.4$ s. They landed together. "Which proves that Mr. Galileo was correct in his findings," Scott told Houston.
 
-The Moon has essentially no atmosphere. Free fall, stripped of everything but gravity, is the same for everything. Galileo had been right for 367 years, and it took a Saturn V rocket to prove him right on camera.
+What the ramp could not give Galileo was the right value of $g$. A block sliding without friction down a slope of angle $\theta$ has the acceleration $g\sin\theta$. A rolling ball must also be set spinning. For a solid ball the spin always carries 2/5 as much energy as the forward motion, so the same drop buys only 5/7 of the acceleration:
+
+<EquationBlock id="EQ.07">
+$$a_{\text{ball}} = \tfrac{5}{7}\,g\sin\theta$$
+</EquationBlock>
+
+Galileo did not know this correction. In his *Dialogue* (1632) he has a body fall 100 cubits in 5 s, less than half the true acceleration, since the real time in a vacuum is about 3.4 s. One modern reconstruction traces the figure to a ball rolling in a groove, where the loss is larger still. The squares and the odd numbers were safe all along: the spin changes the acceleration, but keeps it constant.
 
 </Section>
 
-<Section index={6} title="The graph is the physics">
+<Section index={7} title="Reading a graph">
 
-Here is the compact claim: a single x(t) graph tells you everything about one-dimensional motion. Height is position. Slope is velocity. Curvature is acceleration. If you can read the graph, you know the motion.
+Slope and area work for any motion on a line, whatever the acceleration does. From a graph of $x(t)$ you can read the position as the height, the velocity as the slope, and the sign of the acceleration from the way the curve bends: up like a cup when it is positive, down like a cap when it is negative. From a graph of $v(t)$ you can read the acceleration as the slope and the change of position as the area. Area below the time axis counts as negative, because there the body is moving backwards.
 
-<SceneCard caption="FIG.01d — position, velocity, acceleration from one motion" className="w-full">
+<SceneCard caption="FIG.01e — One motion, three graphs. The slope of the first graph is the height of the second, and the slope of the second is the height of the third. Drag the time bar and read all three at the same instant." className="w-full">
   <KinematicsGraphScene />
 </SceneCard>
 
-Move the sliders. The top graph is x(t) — a parabola when acceleration is non-zero, a straight line when it is zero. Below it, v(t) is the slope of x(t) at every point. Below that, a(t) is the slope of v(t), which is constant because we chose a constant acceleration. The ball at the top moves in real time along a 1D track, its position synchronised to x(t). Every fact about this motion is encoded in the top panel; the two panels below are just the first and second derivatives, stacked for inspection.
-
-Oresme was the first person to draw a graph of a moving thing. He used it to prove what we now call the mean-speed theorem: a body accelerating uniformly from rest covers the same distance in a given time as a body moving at the average of its initial and final speeds. The proof is a diagram. A triangle and a rectangle of the same area. No symbols. That is what a graph is — a geometric instrument for seeing the integral. Galileo, three centuries later, used the same kind of reasoning to derive `x = ½·a·t²` for a ball rolling from rest. The graph came first. The algebra came later.
+Try a starting velocity of 2 m/s and an acceleration of −1 m/s². The ball goes forward, stops for an instant after 2 s, and comes back. On the first graph that instant is the top of the curve, where the tangent is level. On the second it is the crossing of the axis. On the third nothing happens at all. After 4 s the ball is back at its start: the area above the axis and the area below it cancel, so its *displacement* is zero, although it has travelled 4 m. A graph keeps those two things apart; a single number for "how far" does not.
 
 </Section>
 
-<Section index={7} title="The straight line was a lie">
+<Section index={8} title="What's next — a second direction">
 
-Everything we have done so far lives on a single number line. Position is one number. Velocity is one number. Acceleration is one number. Real motion is not like this. A ball thrown across a field has a horizontal position and a vertical position. A planet orbiting the Sun traces a curve that bends back on itself. A bullet tumbles through the air in three dimensions, spinning, rising, falling, drifting sideways with the wind.
-
-The one-dimensional case is the skeleton. It is where we learn to see position, velocity, and acceleration as three different questions about the same moving thing. The answers, in one dimension, are just signed numbers. In two dimensions, they become vectors — objects with both a magnitude and a direction. The kinematic equations survive almost unchanged, but each one has to be read componentwise.
-
-That is where [vectors and projectile motion](/classical-mechanics/vectors-and-projectile-motion) begins.
+On a line, a direction is only a sign. A thrown ball needs more: it moves forward and upward at once, and gravity acts on one of those motions and not on the other. Galileo treated them as two separate motions on two lines, a steady one and a falling one, and found the curve they make together. Everything on this page can be used again, once for each direction. Next: [vectors and projectile motion](/classical-mechanics/vectors-and-projectile-motion).
 
 </Section>
 

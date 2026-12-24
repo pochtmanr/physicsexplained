@@ -1,7 +1,12 @@
 {
-  "name": "Net Force Summation",
-  "whatItSolves": "States that the net force on an object equals the vector sum of all individual forces acting on it. This net force then determines the acceleration via Newton's second law.",
-  "whenToUse": "Every classical mechanics problem that involves more than one force. Begin by drawing a free-body diagram, then resolve all forces into components and sum each component axis separately.",
-  "whenNotTo": "The principle itself is always valid in an inertial frame. In non-inertial frames (accelerating elevators, rotating reference frames) you must add pseudo-forces. For systems of particles, apply it separately to each body.",
-  "commonMistakes": "Including internal forces between parts of the same object — only external forces appear in ΣF. Forgetting to decompose angled forces into components before summing. Treating friction or normal force as automatically equal to weight without checking the actual geometry."
+  "name": "Net Force",
+  "whatItSolves": "Gives the one force that has the same effect on the motion of a body as all the forces on it together: their vector sum.",
+  "whenToUse": "As the first step in every problem with more than one force. Draw the forces, split each into components along two axes, and add each axis separately.",
+  "whenNotTo": "To combine forces on different bodies. To decide whether a body will turn: for that, where each force acts matters as well, so torques are needed.",
+  "commonMistakes": "Adding the sizes of forces that point in different directions. Including forces that the body exerts on others, or forces between its own parts. Setting the normal force equal to the weight without checking.",
+  "validity": "Found by experiment: each force acts as if the others were absent. It holds throughout classical mechanics.",
+  "symbols": {
+    "F": "The net force: the vector sum of all the forces that act on the body.",
+    "Fi": "The separate forces on the same body, each with its direction."
+  }
 }

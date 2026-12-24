@@ -1,8 +1,8 @@
 /**
  * HARD — Terminal velocity of a small sphere in Stokes (linear) drag.
  *
- * A steel sphere of radius r = 0.003 m and mass m = 1.5 × 10⁻⁴ kg falls
- * through water (dynamic viscosity η = 0.001 Pa·s). Find:
+ * A cloud droplet of radius r = 10 µm and mass m = 4.19 × 10⁻¹² kg falls
+ * through air (dynamic viscosity η = 1.81 × 10⁻⁵ Pa·s; Re ≈ 0.02). Find:
  *   1. The linear drag coefficient b = 6πηr   (Stokes' law)
  *   2. The terminal velocity v_t = mg / b
  *   3. The time constant τ = m / b            (time to reach 63 % of v_t)
@@ -18,9 +18,9 @@
 import { G, stokesDrag, terminalVelocityLinear } from "@/lib/physics/friction";
 
 export const inputs: Record<string, { value: number; units: string }> = {
-  r:   { value: 0.003,  units: "m" },
-  eta: { value: 0.001,  units: "Pa·s" },
-  m:   { value: 1.5e-4, units: "kg" },
+  r:   { value: 1e-5,  units: "m" },
+  eta: { value: 1.81e-5,  units: "Pa·s" },
+  m:   { value: 4.19e-12, units: "kg" },
   g:   { value: G,      units: "m/s²" },
 };
 

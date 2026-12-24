@@ -1,5 +1,5 @@
 {
-  "statement": "A soccer ball is kicked from flat ground at 20 m/s and 30° above horizontal. Find the horizontal and vertical components of the launch velocity, the total time the ball spends in the air, and the horizontal range — the distance from kick to landing.",
+  "statement": "A football is kicked from flat ground at 20 m/s, 30° above the horizontal. Find the horizontal and vertical components of its launch velocity, the time it spends in the air, and its range, the distance from the kick to the landing. Ignore the air.",
   "steps": {
     "approach": {
       "prompt": "The launch angle θ is measured from the horizontal. How does the launch velocity split into components?",
@@ -27,40 +27,39 @@
     },
     "vx": {
       "prompt": "What is the horizontal component of the launch velocity?",
-      "hint": "The horizontal component is the projection of the velocity vector onto the x-axis: v₀ times the cosine of the angle.",
+      "hint": "The horizontal component is the launch speed times the cosine of the angle above the horizontal.",
       "commonMistakes": [
-        "Using sin instead of cos for the horizontal component",
-        "Using the angle in degrees instead of radians in the trig function",
-        "Forgetting to multiply by v₀ and writing just cos(θ)"
+        "Using the sine for the horizontal component",
+        "Leaving the calculator in radians when entering 30",
+        "Giving cos θ alone, without the speed"
       ]
     },
     "vy": {
       "prompt": "What is the vertical component of the launch velocity?",
-      "hint": "The vertical component is the projection onto the y-axis: v₀ times the sine of the angle.",
+      "hint": "The vertical component is the launch speed times the sine of the angle above the horizontal.",
       "commonMistakes": [
-        "Using cos instead of sin for the vertical component",
-        "Confusing which component stays constant during flight (it is the horizontal one)"
+        "Using the cosine for the vertical component",
+        "Finding it by subtracting v_x from v₀; the two components add as the sides of a right triangle, not as numbers"
       ]
     },
     "t_flight": {
       "prompt": "How long is the ball in the air?",
-      "hint": "Set y(t) = 0 and solve. The non-zero solution is T = 2 · v₀ · sin(θ) / g.",
+      "hint": "Set y(t) = v_y·t − ½g·t² equal to zero. The solution that is not the launch is T = 2·v₀·sin θ / g.",
       "commonMistakes": [
-        "Using T = v₀ / g instead of T = 2·v₀·sin(θ) / g",
-        "Forgetting the factor of 2 that comes from the ball rising and then falling",
-        "Dividing by g² instead of g"
+        "Leaving out the factor 2, which gives the time to the top",
+        "Using the full speed v₀ instead of its vertical part"
       ]
     },
     "R": {
       "prompt": "What is the horizontal range — distance from launch to landing?",
-      "hint": "Range = horizontal velocity × time of flight = v₀²·sin(2θ) / g. Remember sin(2θ) = 2·sin(θ)·cos(θ).",
+      "hint": "The ball covers v_x metres every second for the whole time T. That gives R = v₀²·sin(2θ) / g.",
       "commonMistakes": [
-        "Writing v₀·sin(2θ)/g instead of v₀²·sin(2θ)/g (forgetting to square v₀)",
-        "Using sin(θ) instead of sin(2θ) in the range formula",
-        "Multiplying by the full time T when only half of it applies to the horizontal trip — this error disappears once you use the compact formula, but surfaces if the student tries R = vₓ · T manually and makes an arithmetic slip"
+        "Forgetting to square v₀ in the compact formula",
+        "Using sin θ instead of sin 2θ",
+        "Multiplying v_x by half the flight time"
       ]
     }
   },
-  "finalAnswerProse": "The ball lands 35.3 m from the kick point after spending 2.04 s in the air.",
-  "walkthrough": "Start by splitting the initial velocity into components. The horizontal component vₓ = 20·cos(30°) ≈ 17.32 m/s stays constant for the entire flight because no horizontal force acts (air is off). The vertical component vy = 20·sin(30°) = 10 m/s decreases under gravity at a rate of g ≈ 9.807 m/s² per second.\n\nThe ball is in the air until it returns to the same height it left. Setting y(t) = 0 gives two solutions: t = 0 (launch) and t = T = 2·vy/g = 2·10/9.807 ≈ 2.04 s. That is the time of flight.\n\nRange is horizontal velocity times time of flight: R = vₓ · T = 17.32 · 2.04 ≈ 35.3 m. Equivalently, the compact form R = v₀²·sin(2θ)/g = 400·sin(60°)/9.807 ≈ 35.3 m. Both routes give the same answer — use whichever you find more memorable.\n\nNote: 30° is not the optimum. Maximum range occurs at 45°, where sin(2θ) = sin(90°) = 1. Any angle between 0° and 90° gives a shorter range. Complementary angles — 30° and 60° — give exactly the same range, just via different trajectories."
+  "finalAnswerProse": "The ball lands 35.3 m from the kick after 2.04 s in the air.",
+  "walkthrough": "Split the launch velocity: v_x = 20·cos 30° ≈ 17.32 m/s and v_y = 20·sin 30° = 10 m/s. The horizontal part keeps this value for the whole flight, because no horizontal force acts. The vertical part loses 9.807 m/s every second.\n\nThe ball lands when y(t) = v_y·t − ½g·t² is zero again. Apart from t = 0 this happens at T = 2·v_y/g = 20/9.807 ≈ 2.04 s.\n\nIn that time the ball covers R = v_x·T = 17.32 × 2.039 ≈ 35.3 m. The compact formula agrees: R = v₀²·sin 2θ / g = 400·sin 60° / 9.807 ≈ 35.3 m.\n\nA kick at 60° would land on the same spot, because 30° and 60° add up to 90°. The longest range at this speed, at 45°, is 40.8 m."
 }

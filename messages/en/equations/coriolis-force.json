@@ -1,7 +1,14 @@
 {
   "name": "Coriolis Force",
-  "whatItSolves": "Gives the sideways fictitious force on a mass m that moves with velocity v_rot inside a frame rotating with angular velocity Ω. When the velocity is perpendicular to the axis its size is 2·m·Ω·v.",
-  "whenToUse": "Anything that moves across a rotating frame: a puck on a turntable, winds and ocean currents, long-range shells, a ball thrown inside a spinning station. On the Earth's surface the horizontal effect uses the vertical part of the rotation, Ω·sin(latitude).",
-  "whenNotTo": "An object at rest in the rotating frame feels none. It does not exist in an inertial frame. It is too weak to steer anything small and brief, such as water draining from a sink.",
-  "commonMistakes": "Leaving out the factor 2. Pointing it along the velocity: it is always perpendicular to it and does no work. Using the full Ω for horizontal motion on the Earth without the sine of the latitude. Using the velocity measured in the inertial frame."
+  "whatItSolves": "Gives the sideways fictitious force on a mass m that moves with velocity v_rot inside a frame that turns with angular velocity Ω. When the velocity is square to the axis its size is 2·m·Ω·v.",
+  "whenToUse": "Anything that moves across a turning frame: a puck on a turntable, winds and ocean currents, long-range shells, a ball thrown inside a spinning station.",
+  "whenNotTo": "An object at rest in the turning frame feels none, and neither does one that moves parallel to the axis. It does not exist in an inertial frame. It is too weak to set the swirl of water in a sink.",
+  "commonMistakes": "Leaving out the factor 2. Pointing it along the velocity: it is always at a right angle to it and does no work. Using the velocity measured in the inertial frame. Using the full Ω for level motion on the Earth without the sine of the latitude.",
+  "validity": "Exact in Newtonian mechanics in any turning frame. It is the complete correction only together with the centrifugal force and, if the spin changes, the Euler force.",
+  "symbols": {
+    "F_C": "Coriolis force on the object, a vector at a right angle to both the axis and the velocity.",
+    "m": "Mass of the object.",
+    "Omega": "Angular velocity of the frame, a vector along the axis. Seen from its tip, the frame turns anticlockwise.",
+    "v_rot": "Velocity of the object as measured in the turning frame, a vector."
+  }
 }

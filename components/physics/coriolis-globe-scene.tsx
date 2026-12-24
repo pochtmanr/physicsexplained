@@ -9,225 +9,234 @@ import {
   SceneReadout,
   SceneSlider,
   SceneStage,
-  applyDpr,
   drawArrow,
   drawLabel,
+  hexToRgba,
+  syncCanvas,
   useSceneHover,
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
-import { foucaultRotationPeriodHours } from "@/lib/physics/rotating-frame";
+import { freeLevelPath, horizontalCoriolis } from "@/lib/physics/coriolis";
+import { levelSpin, toDegreesPerHour, verticalSpin } from "@/lib/physics/earth-rotation";
+import { EARTH_OMEGA } from "@/lib/physics/rotating-frame";
 
-/** Side of the square drawing at full inline size, in px. */
-const BASE_SIZE = 380;
-/** Radius from the pole (centre) to the equator at full inline size, in px. */
-const GLOBE_R = 160;
-/** Latitudes drawn as faint reference rings. */
-const REFERENCE_LATS = [30, 60];
-/** Wind arrows: latitudes, at each of the four cardinal angles. */
-const ARROW_LATS = [60, 45, 30, 10];
-const ARROW_ANGLES = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2];
-/** Angle around the centre each wind arrow sweeps. */
-const ARROW_ARC = 0.55;
-/** How far outward an arrow travels over its sweep, at full inline size (px). */
-const ARROW_RADIAL_SPAN = 26;
-const ARROW_STEPS = 14;
-/** Degrees per hour of the Earth's turn (360° / 24 h). */
-const EARTH_DEG_PER_HOUR = 15;
+/** Speed of the four winds, m/s. */
+const WIND = 10;
+/** Free motion shown in the view from above, s. */
+const PATH_TIME = 3 * 3600;
+/** Length of the spin arrow, as a share of the globe's radius. */
+const SPIN_LENGTH = 0.55;
+const RAD = Math.PI / 180;
+const HEADINGS = ["N", "E", "S", "W"] as const;
 
 /**
- * Polar projection of one hemisphere, seen from above its pole: the pole at
- * the centre, the equator on the rim, distance from the centre
- * GLOBE_R · (1 − sin |lat|).
+ * FIG.06d — why the deflection depends on latitude. A cut through the globe
+ * splits the Earth's spin at one place into a part along the vertical and a
+ * part along the ground; beside it, winds setting out four ways from there.
  */
-function latitudeToRadius(latDeg: number, globeR: number): number {
-  return globeR * (1 - Math.sin((Math.abs(latDeg) * Math.PI) / 180));
-}
-
-/** FIG.06c — winds on the rotating Earth, and the Foucault period at a latitude. */
 export function CoriolisGlobeScene() {
   const t = useTranslations("scenes.coriolisGlobe");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 1,
-    maxHeight: BASE_SIZE,
-    minHeight: 260,
-    initialWidth: BASE_SIZE,
-    // The globe is centred in whatever shape it gets.
+    ratio: 0.55,
+    maxHeight: 410,
+    minHeight: 410,
+    initialWidth: 700,
     fullView: "fill",
   });
   const [latitude, setLatitude] = useState(45);
 
-  // `u` for text, offsets and hairlines; the globe grows with the canvas
-  // (`k` for positions, `o` for line weights and arrowheads). Inline o = 1.
+  // ---- Layout ---- two pictures, side by side or one above the other.
   const u = (n: number) => n * tokens.scale;
-  const k = Math.min(width, height) / BASE_SIZE;
-  const objectScale = Math.min(2.6, Math.max(tokens.scale, k));
-  const o = (n: number) => n * objectScale;
-  const cx = width / 2;
-  const cy = height / 2;
-  const globeR = GLOBE_R * k;
-  const ringR = latitudeToRadius(latitude, globeR);
-  // The picture shows the hemisphere of the chosen latitude from above its pole.
-  const south = latitude < 0;
-  const latitudeText = `${south ? "−" : ""}${Math.abs(latitude)}°`;
+  const stacked = width < height * 1.25;
+  const panelW = stacked ? width : width / 2;
+  const panelH = stacked ? height / 2 : height;
+  const titleRow = u(24);
+  const globe = {
+    cx: panelW / 2 - u(10),
+    // Room for the spin arrow above the pole.
+    r: Math.min((panelW / 2 - u(56)) / 1.12, (panelH - titleRow - u(22)) / (2 + SPIN_LENGTH)),
+  };
+  const globeCy = panelH - u(10) - globe.r - (panelH - titleRow - u(22) - globe.r * (2 + SPIN_LENGTH)) / 2;
+  const view = {
+    cx: stacked ? width / 2 : panelW * 1.5,
+    top: stacked ? panelH : 0,
+    cy: (stacked ? panelH : 0) + titleRow + (panelH - titleRow) / 2,
+    r: Math.min(panelW / 2, (panelH - titleRow) / 2) - u(17),
+  };
+  const o = (n: number) => n * Math.min(2.4, Math.max(tokens.scale, globe.r / 140));
 
-  // The chosen latitude ring stands for the latitude and the two numbers
-  // that follow from it.
-  const hover = useSceneHover(canvasRef, (px, py) => {
-    const d = Math.hypot(px - cx, py - cy);
-    if (Math.abs(d - ringR) <= u(9)) return "latitude";
+  const sin = Math.sin(latitude * RAD);
+  const cos = Math.cos(latitude * RAD);
+  const south = latitude < 0;
+  const place = { x: globe.cx + globe.r * cos, y: globeCy - globe.r * sin };
+  const perSpin = (SPIN_LENGTH * globe.r) / EARTH_OMEGA;
+  const spinTip = { x: place.x, y: place.y - EARTH_OMEGA * perSpin };
+  // Along the vertical of the place: outwards in the north, into the ground in the south.
+  const up = verticalSpin(latitude) * perSpin;
+  const upTip = { x: place.x + up * cos, y: place.y - up * sin };
+  const level = levelSpin(latitude) * perSpin;
+  const levelTip = { x: place.x - level * sin, y: place.y - level * cos };
+
+  /** A point of the free path of one wind: `ahead` and `side` turned to its heading. */
+  const windAt = (heading: number, f: number) => {
+    const p = freeLevelPath(latitude, WIND, PATH_TIME * f);
+    const perM = (view.r * 0.82) / (WIND * PATH_TIME);
+    const ahead = view.r * 0.12 + p.y * perM;
+    const side = p.x * perM;
+    const a = heading * 90 * RAD;
+    return {
+      x: view.cx + ahead * Math.sin(a) + side * Math.cos(a),
+      y: view.cy - ahead * Math.cos(a) + side * Math.sin(a),
+    };
+  };
+
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    if (Math.hypot(x - view.cx, y - view.cy) <= view.r + u(8)) return "accel";
+    const onLine = (to: { x: number; y: number }) =>
+      [0.3, 0.6, 0.9].some(
+        (f) => Math.hypot(x - place.x - (to.x - place.x) * f, y - place.y - (to.y - place.y) * f) <= u(8),
+      );
+    if (Math.abs(up) > u(6) && onLine(upTip)) return "vertical";
+    if (Math.hypot(x - globe.cx, y - globeCy) <= globe.r + u(8)) return "latitude";
     return null;
   });
-  const { activeKey, pointer } = hover;
-  const ringFocused =
-    activeKey === "latitude" || activeKey === "period" || activeKey === "rate";
 
+  // A static drawing: it repaints whenever the component renders.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
     const bounds = { width, height };
+    const title = {
+      bounds,
+      color: tokens.textDim,
+      font: tokens.fontLabel,
+      align: "center",
+      direction: "inherit",
+    } as const;
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    const line = (a: { x: number; y: number }, b: { x: number; y: number }) => {
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    };
 
-    // Equator (outer circle)
+    // ---- The globe, cut through its axis ----
+    drawLabel(ctx, t("globeTitle"), panelW / 2, titleRow / 2 + u(2), title);
+    ctx.fillStyle = tokens.bg1;
     ctx.strokeStyle = tokens.axes;
     ctx.lineWidth = o(2);
     ctx.beginPath();
-    ctx.arc(cx, cy, globeR, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Reference latitude rings
-    ctx.strokeStyle = tokens.gridHeavy;
-    ctx.lineWidth = 1;
-    ctx.setLineDash([u(2), u(3)]);
-    ctx.beginPath();
-    for (const lat of REFERENCE_LATS) {
-      const r = latitudeToRadius(lat, globeR);
-      ctx.moveTo(cx + r, cy);
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    }
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // The chosen latitude (cyan, dashed); heavier while it is pointed at.
-    ctx.strokeStyle = tokens.cyan;
-    ctx.lineWidth = o(ringFocused ? 2.5 : 1.5);
-    ctx.setLineDash([u(4), u(3)]);
-    ctx.beginPath();
-    ctx.arc(cx, cy, Math.max(ringR, 0.5), 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Pole marker and labels
-    ctx.fillStyle = tokens.textDim;
-    ctx.beginPath();
-    ctx.arc(cx, cy, o(3), 0, Math.PI * 2);
+    ctx.arc(globe.cx, globeCy, globe.r, 0, Math.PI * 2);
     ctx.fill();
-    // On the side the nearest arrow bends away from
-    drawLabel(ctx, t(south ? "southPole" : "northPole"), cx + o(3) + u(3), cy + (south ? u(10) : -u(10)), {
-      bounds,
-      color: tokens.textLabel,
-      font: tokens.fontHudSmall,
-      direction: "inherit",
-    });
-    drawLabel(ctx, t("equator"), cx, cy + globeR + u(14), {
-      bounds,
-      color: tokens.textLabel,
-      align: "center",
-      font: tokens.fontHudSmall,
-      direction: "inherit",
-    });
-
-    // Which way the Earth turns in this view: anticlockwise from above the
-    // North Pole, clockwise from above the South Pole.
-    const spin = south ? 1 : -1;
-    const spinR = globeR + u(9);
-    const spinFrom = -Math.PI / 4 - spin * 0.2;
-    const spinTo = -Math.PI / 4 + spin * 0.2;
-    ctx.strokeStyle = tokens.textDim;
-    ctx.lineWidth = u(1.5);
-    ctx.beginPath();
-    ctx.arc(cx, cy, spinR, spinFrom, spinTo, spin < 0);
     ctx.stroke();
-    const spinX = cx + spinR * Math.cos(spinTo);
-    const spinY = cy + spinR * Math.sin(spinTo);
-    drawArrow(
-      ctx,
-      spinX,
-      spinY,
-      spinX - spin * Math.sin(spinTo) * u(8),
-      spinY + spin * Math.cos(spinTo) * u(8),
-      tokens.textDim,
-      u(1.5),
-      u(8),
-    );
+    ctx.lineWidth = 1;
+    ctx.setLineDash([u(5), u(4)]);
+    line({ x: globe.cx, y: globeCy - globe.r - u(12) }, { x: globe.cx, y: globeCy + globe.r + u(6) });
+    ctx.strokeStyle = hexToRgba(tokens.axes, 0.6);
+    line({ x: globe.cx - globe.r, y: globeCy }, { x: globe.cx + globe.r, y: globeCy });
+    ctx.setLineDash([]);
+    drawLabel(ctx, "N", globe.cx - u(6), globeCy - globe.r + u(11), { ...small, align: "right" });
+    drawLabel(ctx, "S", globe.cx - u(6), globeCy + globe.r - u(11), { ...small, align: "right" });
+    drawLabel(ctx, t("equator"), globe.cx - globe.r * 0.5, globeCy + u(9), {
+      ...small,
+      align: "center",
+      direction: "inherit",
+    });
 
-    // Wind arrows: a short spiral outward (towards the equator), curling
-    // right in the north and left in the south.
-    const arrow = (startAngle: number, latDeg: number, sign: 1 | -1, color: string) => {
-      const r = latitudeToRadius(latDeg, globeR);
-      const span = ARROW_RADIAL_SPAN * k;
-      ctx.strokeStyle = color;
-      ctx.lineWidth = o(1.5);
+    // The latitude: its radius and the angle from the equator
+    const latOn = activeKey === "latitude";
+    ctx.strokeStyle = latOn ? tokens.cyan : tokens.textDim;
+    ctx.lineWidth = u(latOn ? 2 : 1);
+    line({ x: globe.cx, y: globeCy }, place);
+    if (Math.abs(latitude) >= 20) {
+      const arcR = globe.r * 0.3;
       ctx.beginPath();
-      let prevX = 0;
-      let prevY = 0;
-      for (let i = 0; i <= ARROW_STEPS; i++) {
-        const f = i / ARROW_STEPS;
-        const a = startAngle + sign * ARROW_ARC * f;
-        const rr = r + span * f;
-        const x = cx + rr * Math.cos(a);
-        const y = cy + rr * Math.sin(a);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-        if (i === ARROW_STEPS - 1) {
-          prevX = x;
-          prevY = y;
-        }
-      }
+      ctx.arc(globe.cx, globeCy, arcR, 0, -latitude * RAD, !south);
       ctx.stroke();
-      const aTip = startAngle + sign * ARROW_ARC;
-      const tipX = cx + (r + span) * Math.cos(aTip);
-      const tipY = cy + (r + span) * Math.sin(aTip);
-      const tang = Math.atan2(tipY - prevY, tipX - prevX);
-      const head = o(6);
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(tipX, tipY);
-      ctx.lineTo(tipX - head * Math.cos(tang - Math.PI / 6), tipY - head * Math.sin(tang - Math.PI / 6));
-      ctx.lineTo(tipX - head * Math.cos(tang + Math.PI / 6), tipY - head * Math.sin(tang + Math.PI / 6));
-      ctx.closePath();
-      ctx.fill();
-    };
-    for (const lat of ARROW_LATS) {
-      for (const a of ARROW_ANGLES) arrow(a, lat, south ? -1 : 1, south ? tokens.magenta : tokens.cyan);
-    }
-
-    // The chosen latitude names itself on a plate while it is pointed at,
-    // at the pointer if the pointer is on it, else at the top of the ring.
-    if (ringFocused) {
-      const angle = pointer ? Math.atan2(pointer.y - cy, pointer.x - cx) : -Math.PI / 2;
-      const lx = cx + ringR * Math.cos(angle);
-      const ly = cy + ringR * Math.sin(angle);
-      drawLabel(ctx, latitudeText, lx, ly - u(12), {
-        bounds,
-        color: tokens.cyan,
+      const mid = (-latitude * RAD) / 2;
+      drawLabel(ctx, "φ", globe.cx + (arcR + u(9)) * Math.cos(mid), globeCy + (arcR + u(9)) * Math.sin(mid), {
+        ...small,
+        color: latOn ? tokens.cyan : tokens.textLabel,
         align: "center",
-        font: tokens.fontHudSmall,
-        plate: tokens.bg1,
-        scale: tokens.scale,
       });
     }
-    // `o`, `u` and `t` are recomputed every render from the values listed.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tokens, width, height, latitude, ringFocused, pointer]);
 
-  const period = foucaultRotationPeriodHours(latitude);
-  const finite = Number.isFinite(period);
-  const rate = EARTH_DEG_PER_HOUR * Math.sin((Math.abs(latitude) * Math.PI) / 180);
+    // The Earth's spin at the place, and its two parts
+    ctx.strokeStyle = hexToRgba(tokens.axes, 0.7);
+    ctx.lineWidth = 1;
+    ctx.setLineDash([u(3), u(3)]);
+    line(upTip, spinTip);
+    line(levelTip, spinTip);
+    ctx.setLineDash([]);
+    if (level > u(8)) drawArrow(ctx, place.x, place.y, levelTip.x, levelTip.y, tokens.textDim, u(1.5), u(7));
+    drawArrow(ctx, place.x, place.y, spinTip.x, spinTip.y, tokens.textBright, u(2), u(8));
+    const upOn = activeKey === "vertical" || activeKey === "accel";
+    if (Math.abs(up) > u(8)) {
+      drawArrow(ctx, place.x, place.y, upTip.x, upTip.y, tokens.magenta, u(upOn ? 4 : 2.5), u(8));
+    }
+    ctx.fillStyle = tokens.cyan;
+    ctx.beginPath();
+    ctx.arc(place.x, place.y, u(4.5), 0, Math.PI * 2);
+    ctx.fill();
+    // Names on opposite sides of their arrows, so they never meet.
+    const plate = { bounds, font: tokens.fontHudSmall, plate: tokens.bg1, scale: tokens.scale } as const;
+    drawLabel(ctx, "Ω", spinTip.x + (south ? u(6) : -u(6)), spinTip.y, {
+      ...plate,
+      color: tokens.textBright,
+      align: south ? "left" : "right",
+    });
+    if (Math.abs(up) > u(8)) {
+      drawLabel(ctx, "Ω sin φ", upTip.x + (south ? -u(6) : u(6)), upTip.y, {
+        ...plate,
+        color: tokens.magenta,
+        align: south ? "right" : "left",
+      });
+    }
+
+    // ---- Winds that set out from there, seen from above ----
+    drawLabel(ctx, t("viewTitle"), view.cx, view.top + titleRow / 2 + u(2), title);
+    const windOn = activeKey === "accel" || activeKey === "drift";
+    HEADINGS.forEach((name, heading) => {
+      const a = heading * 90 * RAD;
+      const out = (d: number) => ({ x: view.cx + d * Math.sin(a), y: view.cy - d * Math.cos(a) });
+      ctx.strokeStyle = hexToRgba(tokens.axes, 0.7);
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(4), u(4)]);
+      line(out(view.r * 0.12), out(view.r * 0.94));
+      ctx.setLineDash([]);
+      const letter = out(view.r + u(7));
+      drawLabel(ctx, name, letter.x, letter.y, { ...small, align: "center" });
+
+      ctx.strokeStyle = tokens.cyan;
+      ctx.lineWidth = u(windOn ? 3.5 : 2.5);
+      ctx.beginPath();
+      for (let i = 0; i <= 38; i++) {
+        const p = windAt(heading, i / 40);
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+      const before = windAt(heading, 0.94);
+      const tip = windAt(heading, 1);
+      drawArrow(ctx, before.x, before.y, tip.x, tip.y, tokens.cyan, u(windOn ? 3.5 : 2.5), u(9));
+    });
+    ctx.fillStyle = tokens.cyan;
+    ctx.beginPath();
+    ctx.arc(view.cx, view.cy, u(4.5), 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  const turn = Math.abs(toDegreesPerHour(verticalSpin(latitude)));
+  const accel = Math.abs(horizontalCoriolis(latitude, WIND)) * 1000;
+  const drift = Math.abs(freeLevelPath(latitude, WIND, 3600).x) / 1000;
+  const side = latitude > 0 ? t("toRight") : latitude < 0 ? t("toLeft") : "";
 
   return (
     <div ref={containerRef} className="scene-root w-full pb-4">
@@ -245,15 +254,17 @@ export function CoriolisGlobeScene() {
           <SceneReadout
             items={[
               {
-                label: t("period"),
-                value: finite ? `${period.toFixed(2)} h` : t("never"),
-                color: finite ? "var(--color-cyan)" : "var(--color-magenta)",
-                guideKey: "period",
+                label: t("vertical"),
+                value: `${turn.toFixed(1)}°/h`,
+                color: "var(--color-magenta)",
+                guideKey: "vertical",
               },
+              { label: t("accel"), value: `${accel.toFixed(2)} mm/s²`, guideKey: "accel" },
               {
-                label: t("rate"),
-                value: `${rate.toFixed(1)}°/h`,
-                guideKey: "rate",
+                label: t("drift"),
+                value: `${drift.toFixed(1)} km ${side}`.trim(),
+                color: "var(--color-cyan)",
+                guideKey: "drift",
               },
             ]}
           />
@@ -267,9 +278,8 @@ export function CoriolisGlobeScene() {
             max={90}
             step={1}
             onChange={setLatitude}
-            display={latitudeText}
+            display={`${south ? "−" : ""}${Math.abs(latitude)}°`}
           />
-          <span className="text-xs text-[var(--color-fg-2)]">{t("note")}</span>
         </SceneControlGroup>
       </div>
     </div>

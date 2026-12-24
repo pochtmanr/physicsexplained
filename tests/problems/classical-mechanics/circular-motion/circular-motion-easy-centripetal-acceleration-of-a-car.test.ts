@@ -3,6 +3,6 @@ import { solve } from "@/lib/problems/classical-mechanics/circular-motion/circul
 
 describe("circular-motion-easy-centripetal-acceleration-of-a-car", () => {
   it("computes a_c", () => {
-    expect(solve().a_c / 8).toBeCloseTo(1, 4);
+    expect(solve().a_c / 5).toBeCloseTo(1, 4);
   });
 });

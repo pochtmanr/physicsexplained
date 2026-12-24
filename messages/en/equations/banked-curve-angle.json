@@ -1,0 +1,14 @@
+{
+  "name": "Banked Bend Without Friction",
+  "whatItSolves": "Links the angle of a banked bend with the one speed at which a car can take it with no friction at all.",
+  "whenToUse": "To choose the tilt of a road, railway or cycle track for a given speed, or to find the speed a bank was built for. The same relation gives the bank angle of an aircraft in a level turn, and the angle of a conical pendulum.",
+  "whenNotTo": "At any other speed: then friction acts along the slope and must be added to the balance.",
+  "commonMistakes": "Splitting the forces along the slope and writing N = m·g·cos θ, as for a block on a ramp. On the bend N = m·g/cos θ. Using sin θ in place of tan θ. Expecting the answer to depend on the mass.",
+  "validity": "A steady speed on a level circle, no friction and no other sideways force. The angle is measured from the horizontal and must be less than 90 degrees.",
+  "symbols": {
+    "theta": "The bank angle: the tilt of the road from the horizontal, low side towards the centre of the bend.",
+    "v": "The speed at which no friction is needed.",
+    "g": "The acceleration of free fall.",
+    "r": "The radius of the bend, measured horizontally."
+  }
+}

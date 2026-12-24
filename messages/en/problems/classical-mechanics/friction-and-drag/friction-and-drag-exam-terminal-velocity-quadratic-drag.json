@@ -1,5 +1,5 @@
 {
-  "statement": "A skydiver of mass m = 75 kg falls belly-down through air (density ρ = 1.225 kg/m³) with cross-sectional area A = 0.7 m² and drag coefficient C_d = 1.0. Using the Newtonian quadratic drag law F_drag = ½ρC_dAv², find the quadratic drag constant k, the gravitational force, and the terminal velocity the skydiver approaches.",
+  "statement": "A skydiver of mass m = 75 kg falls belly-down through air of density ρ = 1.225 kg/m³. The cross-sectional area is A = 0.7 m² and the drag coefficient is C_d = 1.0. With the quadratic law F_drag = ½ρC_dAv², find the constant k in F_drag = k·v², the skydiver's weight, and the terminal speed. Use g = 9.807 m/s².",
   "steps": {
     "approach": {
       "prompt": "What condition defines terminal velocity?",
@@ -26,33 +26,33 @@
       ]
     },
     "k": {
-      "prompt": "What is the quadratic drag constant k = ½ρC_dA for this skydiver?",
+      "prompt": "What is the constant k = ½ρC_dA for this skydiver, in kg/m?",
       "hint": "k combines all the non-velocity factors in the quadratic drag law: k = ½ · ρ · C_d · A. The drag force is then F = k · v².",
       "commonMistakes": [
         "Forgetting the factor of ½ — the quadratic law is F = ½ρC_dAv², not ρC_dAv².",
-        "Including v² in k — k is the coefficient in front of v², so it contains only ρ, C_d, and A.",
+        "Including v² in k. It is the factor in front of v², so it contains only ρ, C_d and A.",
         "Confusing C_d (dimensionless drag coefficient) with b (linear drag coefficient, units kg/s)."
       ]
     },
     "F_grav": {
-      "prompt": "What is the gravitational force on the skydiver?",
-      "hint": "F_grav = m · g. This is the force that drives the fall and is balanced by drag at terminal velocity.",
+      "prompt": "What is the skydiver's weight?",
+      "hint": "The weight is F_grav = m · g. At terminal speed the drag is equal to it.",
       "commonMistakes": [
-        "Using just m instead of m·g — force requires multiplying mass by gravitational acceleration.",
-        "Using g = 10 m/s² rather than the standard 9.807 m/s² — small difference but matters at 4-decimal precision.",
-        "Confusing weight (in N) with mass (in kg)."
+        "Giving the mass, 75 kg, in place of a force.",
+        "Subtracting the drag. The weight does not change during the fall; the net force does.",
+        "Dividing by g instead of multiplying."
       ]
     },
     "v_t": {
       "prompt": "Write a formula for the terminal velocity v_t in terms of m, g, rho, C_d and A.",
       "hint": "Set ½·ρ·C_d·A·v² equal to m·g and solve for v.",
       "commonMistakes": [
-        "Forgetting the square root — the quadratic drag equation gives v_t² = mg/k, so you must take the square root for v_t.",
-        "Using the Stokes (linear) formula v_t = mg/b — that applies only to slow, viscous flow. At skydiving speeds, drag is quadratic.",
-        "Inverting the fraction: v_t = √(k / mg) gives the wrong units and a much smaller answer."
+        "Forgetting the square root: the balance gives v_t² = m·g/k.",
+        "Using v_t = m·g/b. That belongs to linear drag, for very small or slow bodies.",
+        "Turning the fraction over. A heavier skydiver must come out faster, so m belongs on top."
       ]
     }
   },
-  "finalAnswerProse": "The quadratic drag constant is k ≈ 0.429 kg/m. The skydiver's weight is about 735.5 N. Terminal velocity is approximately 41.4 m/s (≈ 149 km/h) — consistent with observed belly-down free-fall speeds of 53–60 m/s when a more precise C_d ≈ 0.8–1.0 and area are used.",
-  "walkthrough": "Newtonian drag is the dominant regime whenever a body moves fast through a fluid. The drag force F = ½ρC_dAv² depends on the square of speed — doubling speed quadruples drag. Collecting the constant factors: k = ½ × 1.225 × 1.0 × 0.7 = 0.4288 kg/m. This k is the 'drag coefficient per unit speed squared'.\n\nGravity pulls the skydiver down with F_grav = 75 × 9.807 = 735.5 N. As the skydiver accelerates, drag increases as v². Terminal velocity is where the two forces balance: k·v_t² = F_grav, so v_t = √(F_grav/k) = √(735.5/0.4288) ≈ 41.4 m/s.\n\nThe square-root dependence is important: doubling mass increases v_t by only √2 ≈ 1.41. Doubling drag area A halves v_t² and reduces v_t by √2 ≈ 0.71. This is why a skydiver in a head-down dive (smaller A, lower C_d) can reach 90 m/s or more, while a fully spread parachute with enormous A and C_d ≈ 1.5 cuts v_t to around 5 m/s — a safe landing speed.\n\nThe approach to v_t under quadratic drag is not a simple exponential (that was the linear-drag case). It follows a hyperbolic tangent: v(t) = v_t · tanh(t / τ_q) where τ_q = m/(k·v_t). The shape is qualitatively similar — rapid rise then flattening — but the math is richer."
+  "finalAnswerProse": "The constant is k ≈ 0.429 kg/m and the weight is about 735.5 N. The terminal speed is about 41.4 m/s, or 149 km/h.",
+  "walkthrough": "Put the constant factors together: k = ½ × 1.225 × 1.0 × 0.7 = 0.4288 kg/m. The drag is then k·v².\n\nThe weight is F_grav = 75 × 9.807 = 735.5 N. As the skydiver speeds up the drag grows as v², until it equals the weight: k·v_t² = F_grav, so v_t = √(735.5/0.4288) ≈ 41.4 m/s, about 149 km/h.\n\nSkydivers usually fall belly-down at nearer 200 km/h. The estimate is low because the area and C_d taken here are generous and the air is denser at sea level than at jump height; the speed depends on the product ρ·C_d·A.\n\nThe square root makes the result forgiving. Twice the mass gives only √2 ≈ 1.41 times the speed, and twice the area gives 1/√2 ≈ 0.71 of it. That is also why a parachute has to be so large: to fall ten times more slowly takes a hundred times the drag area.\n\nThe approach to v_t is not exponential, as it is with linear drag. It is v(t) = v_t·tanh(g·t/v_t), which reaches 76 % of v_t after v_t/g ≈ 4.2 s."
 }

@@ -4,7 +4,7 @@ How an interactive figure looks and behaves when it is expanded: separate
 cards, text and drawing that grow on large screens, and a hover link between
 the drawing and its guide.
 
-Reference page: `/classical-mechanics/motion-in-a-straight-line` (FIG.01a–d).
+Reference page: `/classical-mechanics/motion-in-a-straight-line` (FIG.01a–e).
 Reference scene to copy: `components/physics/kinematics-graph-scene.tsx`
 (graphs) or `components/physics/free-fall-scene.tsx` (objects).
 
@@ -117,7 +117,7 @@ scale = clamp(1, min(width / 1330, height / 870), 1.5)
   `tokens.scale` (`u`); drawn objects use the object scale (`o`). A gap that
   must clear an object is the sum of both, `u(a) + o(b)`, never one `u(n)`.
 - Detail follows pixel density. Finer ticks and gridlines appear only above a
-  pixels-per-unit threshold higher than the largest inline value (FIG.01c:
+  pixels-per-unit threshold higher than the largest inline value (FIG.01d:
   0.1 m ticks from `u(200)` px per metre), so the inline drawing cannot change.
 - A line that objects rest on (a floor) thickens on the side away from them,
   so the resting position does not move.

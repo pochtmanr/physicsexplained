@@ -1,7 +1,13 @@
 {
   "name": "Kinetic Friction",
-  "whatItSolves": "Gives the friction force on an already-sliding object. Once an object is in motion, kinetic friction F_k = μ_k·N is constant regardless of speed (within the Coulomb model).",
-  "whenToUse": "After an object has started sliding: braking vehicles, blocks pushed across floors, objects sliding down ramps. The kinetic coefficient μ_k is always less than or equal to the static coefficient μ_s.",
-  "whenNotTo": "Do not use μ_k if the object has not yet started moving — use static friction to check whether the applied force exceeds μ_s·N first. The model breaks down for rubberized surfaces, viscous contacts, and high-speed scenarios where frictional heating changes surface properties.",
-  "commonMistakes": "Forgetting that F_k is always directed opposite to the velocity vector, not opposite to the net applied force. Applying the flat-surface formula N = mg on an incline instead of N = mg·cos θ. Confusing μ_k with μ_s — using the static value after sliding has begun overestimates the friction."
+  "whatItSolves": "Gives the friction force on a body that is sliding over a dry surface: μk times the normal force, directed against the sliding.",
+  "whenToUse": "After the body has started to slide: a braking car with locked wheels, a crate pushed across a floor, a block sliding down a ramp, a puck slowing on ice.",
+  "whenNotTo": "Not for a body at rest, and not for a wheel that rolls without slipping: there static friction acts. Not for lubricated surfaces, where the fluid film sets the force, and not for drag in a fluid.",
+  "commonMistakes": "Using μs after sliding has begun. Taking N = mg on a slope, where N = mg·cos θ. Letting the friction grow with the push: once the body slides, the friction stays the same and the extra push goes into acceleration. Pointing it against the push instead of against the sliding.",
+  "validity": "An empirical rule for dry solid surfaces at moderate speeds and loads. In it the force does not depend on the contact area or on the speed; real surfaces show a weak dependence on speed, and heating changes the coefficient at high speed.",
+  "symbols": {
+    "f_k": "Kinetic friction force, against the direction of sliding.",
+    "mu_k": "Coefficient of kinetic friction for the pair of surfaces; usually smaller than the static one.",
+    "N": "Normal force: the push of the surface on the body, perpendicular to the surface."
+  }
 }

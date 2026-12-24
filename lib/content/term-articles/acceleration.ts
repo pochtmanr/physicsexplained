@@ -73,8 +73,8 @@ export const acceleration: TermArticle = {
         {
           scene: "VelocityTriangleScene",
           caption: {
-            en: "The speed stays the same, but the velocity does not. The solid arrow v is the velocity now, the dashed one the velocity a moment later. The arrow dv between their tips is the change, and it points roughly to the centre. The shorter the moment, the closer it comes to pointing exactly there.",
-            he: "גודל המהירות נשאר זהה, אבל המהירות עצמה לא. החץ הרציף v הוא המהירות עכשיו, והמקווקו הוא המהירות כעבור רגע. החץ dv שבין הקצוות שלהם הוא השינוי, והוא פונה בערך אל המרכז. ככל שהרגע קצר יותר, הכיוון מתקרב למרכז בדיוק.",
+            en: "The speed stays the same, but the velocity does not. The solid arrow v is the velocity now, the dashed one the velocity a moment later. The arrow Δv between their tips is the change, and it points roughly to the centre. The shorter the moment, the closer it comes to pointing exactly there.",
+            he: "גודל המהירות נשאר זהה, אבל המהירות עצמה לא. החץ הרציף v הוא המהירות עכשיו, והמקווקו הוא המהירות כעבור רגע. החץ Δv שבין הקצוות שלהם הוא השינוי, והוא פונה בערך אל המרכז. ככל שהרגע קצר יותר, הכיוון מתקרב למרכז בדיוק.",
           },
         },
         {

@@ -1,0 +1,15 @@
+{
+  "name": "Instantaneous Velocity",
+  "whatItSolves": "Gives the velocity at one instant. Divide the change in position by the time it took, over shorter and shorter intervals; the value the ratio settles on is the velocity. It is the derivative of position, and the slope of the position–time graph.",
+  "whenToUse": "Use it whenever the position is known as a function of time and the velocity is wanted at a given moment. For a graph, draw the tangent at that moment and read its slope.",
+  "whenNotTo": "If only two positions and two times are known, the ratio gives the average velocity between them, not the velocity at either one.",
+  "commonMistakes": "Dividing the position by the time (x/t) instead of the change in position by the change in time. Dropping the sign: a negative velocity means motion in the negative direction. Reading the height of a position–time graph as the velocity.",
+  "validity": "Always true: it defines velocity along a line. The position must change smoothly at that instant.",
+  "symbols": {
+    "v": "velocity at the instant t, positive or negative according to direction",
+    "dx": "change in position during the interval",
+    "dt": "length of the interval, made ever shorter",
+    "x": "position along the line",
+    "t": "time"
+  }
+}

@@ -44,5 +44,5 @@
     }
   },
   "finalAnswerProse": "The road can supply up to about 8240 N, so the fastest safe speed is v = √(μ_s·g·r) ≈ 20.3 m/s, about 73 km/h, whatever the mass of the car.",
-  "walkthrough": "On a flat bend the only horizontal force on the car is static friction, so friction has to play the role of the centripetal force.\n\nThe most the road can give is F_max = μ_s·N = μ_s·m·g = 0.70 × 1200 × 9.81 ≈ 8240 N.\n\nThe car needs m·v²/r. At the limit the two are equal: m·v²/r = μ_s·m·g. The mass cancels, leaving v = √(μ_s·g·r) = √(0.70 × 9.81 × 60) ≈ 20.3 m/s.\n\nThe mass dropping out is the point worth noticing: a lorry and a small car have the same limit on the same tyres. On a wet road with μ_s = 0.35 the limit falls by a factor √2, to about 14 m/s."
+  "walkthrough": "On a flat bend the only horizontal force on the car is static friction, so friction has to play the role of the centripetal force.\n\nThe most the road can give is F_max = μ_s·N = μ_s·m·g = 0.70 × 1200 × 9.81 ≈ 8240 N.\n\nThe car needs m·v²/r. At the limit the two are equal: m·v²/r = μ_s·m·g. The mass cancels, leaving v = √(μ_s·g·r) = √(0.70 × 9.81 × 60) ≈ 20.3 m/s.\n\nThe mass dropping out is the point worth noticing: a lorry and a small car have the same limit on the same tyres. On a wet road with μ_s = 0.40 the limit falls to about 15.3 m/s, or 55 km/h."
 }

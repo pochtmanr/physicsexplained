@@ -1,0 +1,15 @@
+{
+  "name": "Projectile Path (Parabola)",
+  "whatItSolves": "Gives the height of a projectile above each point of the ground, without mentioning time. The height is a quadratic in the distance, so the path is a parabola that opens downwards.",
+  "whenToUse": "Checking whether a shot clears a wall or passes through a hoop, or finding the launch speed needed to pass through a known point at a known angle.",
+  "whenNotTo": "For a vertical launch, where the cosine is zero and the path is a line. When air resistance matters: the real path is steeper on the way down than on the way up.",
+  "commonMistakes": "Forgetting to square the cosine or the speed. Reading the coefficient of x squared as an acceleration. Using it to find when the object arrives: it contains no time.",
+  "validity": "No air resistance, constant g, launch at the origin at an angle between −90° and 90°, both excluded.",
+  "symbols": {
+    "x": "Horizontal distance from the launch point.",
+    "y": "Height above the launch point at that distance.",
+    "v0": "Launch speed.",
+    "theta": "Launch angle above the horizontal.",
+    "g": "Acceleration of free fall, as a positive number."
+  }
+}

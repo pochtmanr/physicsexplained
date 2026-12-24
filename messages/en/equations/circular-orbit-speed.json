@@ -1,0 +1,14 @@
+{
+  "name": "Speed of a Circular Orbit",
+  "whatItSolves": "Gives the speed at which a small body circles a much heavier one at distance r. It follows from setting gravity, G·M·m/r², equal to the centripetal force m·v²/r.",
+  "whenToUse": "Satellites, moons and planets on nearly circular orbits. Turned round, it gives the mass of the central body from the speed and distance of anything that circles it.",
+  "whenNotTo": "For a strongly elongated ellipse, where the speed changes along the way. For two bodies of similar mass, which both move about their common centre.",
+  "commonMistakes": "Measuring r from the surface and not from the centre of the central body. Putting in the mass of the satellite: it cancels. Expecting higher orbits to be faster: they are slower.",
+  "validity": "A circular orbit, gravity as the only force, a central body that is spherical and much heavier than the satellite, and speeds far below the speed of light.",
+  "symbols": {
+    "v": "The speed of the orbiting body.",
+    "G": "The gravitational constant.",
+    "M": "The mass of the central body, such as the Earth.",
+    "r": "The radius of the orbit, measured from the centre of the central body."
+  }
+}

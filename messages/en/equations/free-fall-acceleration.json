@@ -1,0 +1,13 @@
+{
+  "name": "Acceleration of Free Fall",
+  "whatItSolves": "Shows why every body falls with the same acceleration when gravity is the only force. The weight is proportional to the mass, the acceleration is the weight divided by the mass, and the mass cancels.",
+  "whenToUse": "Use it for any body on which only gravity acts, whatever its mass and whichever way it is moving: dropped, thrown up or thrown sideways. The acceleration points down.",
+  "whenNotTo": "It does not hold when another force matters, such as air drag on a feather or a parachute, or the push of a floor. Far from the ground g is smaller.",
+  "commonMistakes": "Expecting a heavier body to fall faster in a vacuum. Taking the acceleration to be zero at the top of a throw. Giving g a negative value and then subtracting it as well.",
+  "validity": "Gravity is the only force, and the height is small compared with the Earth's radius. The value given is standard gravity; the real one runs from 9.780 m/s² at the equator to 9.832 m/s² at the poles. On the Moon it is 1.62 m/s².",
+  "symbols": {
+    "a": "acceleration of the falling body, directed downward",
+    "m": "mass of the body; it cancels",
+    "g": "acceleration of free fall, a positive number"
+  }
+}

@@ -174,7 +174,25 @@
       "title": "Equations",
       "subtitle": "Every equation, what it solves, when to use it.",
       "description": "Every equation on the site — what it solves, when to use it, and the mistakes to avoid.",
-      "stats": "{count, plural, one {# equation} other {# equations}}"
+      "stats": "{count, plural, one {# equation} other {# equations}}",
+      "detail": {
+        "eyebrow": "Equation",
+        "equation": "The equation",
+        "symbols": "Symbols",
+        "symbol": "Symbol",
+        "meaning": "Meaning",
+        "unit": "SI unit",
+        "pureNumber": "number",
+        "forms": "Other forms",
+        "validity": "When it holds",
+        "whatItSolves": "What it solves",
+        "whenToUse": "When to use it",
+        "whenNotTo": "When not to use it",
+        "commonMistakes": "Common mistakes",
+        "related": "Related equations",
+        "topics": "Topics that use this equation",
+        "problems": "Problems using this equation"
+      }
     },
     "physicists": {
       "centuriesNav": "Centuries",

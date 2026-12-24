@@ -174,7 +174,25 @@
       "title": "משוואות",
       "subtitle": "כל משוואה: מה היא פותרת ומתי להשתמש בה.",
       "description": "כל המשוואות באתר: מה כל אחת פותרת, מתי להשתמש בה ואילו טעויות כדאי להימנע מהן.",
-      "stats": "{count, plural, one {משוואה אחת} other {# משוואות}}"
+      "stats": "{count, plural, one {משוואה אחת} other {# משוואות}}",
+      "detail": {
+        "eyebrow": "נוסחה",
+        "equation": "הנוסחה",
+        "symbols": "הסימנים",
+        "symbol": "סימן",
+        "meaning": "משמעות",
+        "unit": "יחידת SI",
+        "pureNumber": "מספר טהור",
+        "forms": "צורות נוספות",
+        "validity": "מתי היא תקפה",
+        "whatItSolves": "מה היא פותרת",
+        "whenToUse": "מתי להשתמש בה",
+        "whenNotTo": "מתי לא להשתמש בה",
+        "commonMistakes": "טעויות נפוצות",
+        "related": "נוסחאות קרובות",
+        "topics": "נושאים שמשתמשים בנוסחה",
+        "problems": "תרגילים עם הנוסחה"
+      }
     },
     "physicists": {
       "centuriesNav": "מאות",

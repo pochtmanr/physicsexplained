@@ -31,7 +31,7 @@
       "commonMistakes": [
         "Using v_f = v₀ · a · t (multiplication instead of addition)",
         "Forgetting to include the initial velocity v₀ in the sum",
-        "Squaring the time instead of keeping it linear"
+        "Using t² in the velocity relation, where time enters to the first power"
       ]
     },
     "d": {
@@ -45,5 +45,5 @@
     }
   },
   "finalAnswerProse": "The train reaches a final velocity of 29 m/s and covers 204 m.",
-  "walkthrough": "Constant acceleration means velocity increases at a steady rate every second. Starting at v₀ = 5 m/s with a = 2 m/s², each second adds 2 m/s to the speed. After 12 seconds, the total gain is 2 × 12 = 24 m/s, so v_f = 5 + 24 = 29 m/s. That is the first kinematic equation: v_f = v₀ + a·t. For the distance, we need the second equation: d = v₀·t + ½·a·t². The first term, v₀·t = 5 × 12 = 60 m, is the distance the train would have covered if it had stayed at its initial speed. The second term, ½ × 2 × 144 = 144 m, is the extra distance contributed by the acceleration. Together: d = 60 + 144 = 204 m. A common error is forgetting the ½ factor — which comes from integrating a constant acceleration — and writing a·t² = 288 m instead. The factor of ½ is not optional; it is the direct result of the area under a triangular velocity-time graph."
+  "walkthrough": "The acceleration is constant, so every second adds 2 m/s. In 12 s the train gains 2 × 12 = 24 m/s on top of its 5 m/s: v_f = v₀ + a·t = 5 + 24 = 29 m/s. The distance has two parts, the rectangle and the triangle under the velocity–time line. At the starting speed alone the train would cover v₀·t = 5 × 12 = 60 m. Speeding up adds ½·a·t² = ½ × 2 × 144 = 144 m. Together d = 60 + 144 = 204 m. Check with the mean speed: (5 + 29)/2 = 17 m/s for 12 s is also 204 m. Without the ½ the second part would be 288 m, as if the train had its final extra speed from the first moment."
 }

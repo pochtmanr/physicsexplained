@@ -1,0 +1,14 @@
+{
+  "name": "Safety Parabola",
+  "whatItSolves": "Gives the border between the points a projectile of fixed launch speed can reach and those it cannot. It is the envelope of all its paths: each path touches it and none crosses it.",
+  "whenToUse": "Deciding whether a target is within reach, whatever the angle. Solved for the speed, it gives the smallest launch speed that reaches a given point. It also outlines a fountain whose jets leave in all directions at one speed.",
+  "whenNotTo": "When drag matters, since the reachable region is then smaller and not bounded by a parabola. When the launch speed itself depends on the angle, as it does for a human throw.",
+  "commonMistakes": "Taking it for the path of one projectile; it is the border of all paths together. Using 45° for a target on the curve above the ground: the right direction lies halfway between the vertical and the line to the target.",
+  "validity": "No air resistance, constant g, the same launch speed in every direction. Points below the curve are reached by two angles, points on it by one, points above it by none.",
+  "symbols": {
+    "x": "Horizontal distance from the launch point.",
+    "y": "Greatest height that can be reached at that distance, measured from the launch point.",
+    "v0": "Launch speed, the same for every direction.",
+    "g": "Acceleration of free fall, as a positive number."
+  }
+}

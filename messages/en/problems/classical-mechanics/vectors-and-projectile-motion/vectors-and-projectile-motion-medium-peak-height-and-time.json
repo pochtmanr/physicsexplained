@@ -1,5 +1,5 @@
 {
-  "statement": "A ball is launched at 35 m/s and 50° above horizontal from flat ground. Find the vertical component of the launch velocity, the time it takes to reach maximum height, and the peak height above the ground.",
+  "statement": "A ball is launched from flat ground at 35 m/s, 50° above the horizontal. Find the vertical component of its launch velocity, the time it takes to reach its highest point, and that height above the ground. Ignore the air.",
   "steps": {
     "approach": {
       "prompt": "What is true at the highest point of the flight?",
@@ -7,17 +7,17 @@
         {
           "id": "a",
           "text": "The speed is zero.",
-          "why": "The ball still moves sideways at v₀·cos θ. Only the vertical part of the velocity vanishes."
+          "why": "The ball still moves horizontally at v₀·cos θ. Only the vertical part of its velocity is zero."
         },
         {
           "id": "b",
           "text": "The acceleration is zero.",
-          "why": "Gravity acts all the way through the flight; the acceleration is g downward at the top too."
+          "why": "The acceleration is g, downward, during the whole flight, the top included. If it were zero, the ball would never come down."
         },
         {
           "id": "c",
           "text": "The ball has been in the air for the full time of flight.",
-          "why": "The peak comes halfway through the flight on level ground."
+          "why": "On level ground the top comes halfway through the flight, not at its end."
         },
         {
           "id": "d",
@@ -27,31 +27,31 @@
     },
     "vy": {
       "prompt": "Find the vertical component of the initial velocity.",
-      "hint": "Decompose the velocity vector: the vertical piece is v₀ times sin(θ).",
+      "hint": "The vertical part is v₀ times the sine of the angle above the horizontal.",
       "commonMistakes": [
-        "Swapping sin and cos — cos gives the horizontal component, sin gives the vertical",
-        "Working in degrees and omitting the conversion to radians"
+        "Swapping sine and cosine",
+        "Leaving the calculator in radians when entering 50"
       ]
     },
     "t_peak": {
       "prompt": "How long does it take to reach the highest point?",
-      "hint": "At the peak the vertical velocity is zero. Solve 0 = vy - g·t for t: the time to peak is vy / g.",
+      "hint": "The vertical velocity is v_y − g·t. Set it to zero and solve for t.",
       "commonMistakes": [
-        "Using the full time of flight T instead of T/2 = vy/g",
-        "Dividing g by vy instead of vy by g",
-        "Forgetting that the horizontal velocity plays no role in finding the peak time"
+        "Giving the whole time of flight, which is twice as long",
+        "Dividing g by v_y",
+        "Using the full launch speed: the horizontal part has no say in when the top is reached"
       ]
     },
     "H": {
       "prompt": "What is the maximum height reached?",
-      "hint": "Use H = vy² / (2g), which comes from the kinematic equation v² = v₀² - 2g·y with final v = 0.",
+      "hint": "Use v² = v₀² + 2a(y − y₀) for the vertical motion, with final velocity zero and a = −g: H = v_y² / (2g).",
       "commonMistakes": [
-        "Writing H = vy / (2g) — forgetting to square vy",
-        "Using the total speed v₀ instead of only the vertical component vy",
-        "Dividing by 2g² instead of 2g"
+        "Forgetting to square v_y",
+        "Using the full launch speed instead of v_y",
+        "Leaving out the 2, which doubles the height"
       ]
     }
   },
-  "finalAnswerProse": "The ball reaches a peak height of 36.5 m above the ground, arriving there 2.73 s after launch.",
-  "walkthrough": "Decompose the launch: the vertical component is vy = 35·sin(50°) ≈ 26.81 m/s. This is the only component that gravity can alter — the horizontal part is untouched.\n\nGravity decelerates the ball vertically at g ≈ 9.807 m/s². The vertical velocity starts at 26.81 m/s and drops by 9.807 m/s every second, reaching zero at t_peak = 26.81 / 9.807 ≈ 2.73 s. That is the moment the ball is at its highest point.\n\nPeak height uses the kinematic identity: since the ball starts at vy and arrives at 0 over time t_peak, the average vertical velocity is vy/2, so H = (vy/2)·t_peak = vy²/(2g) ≈ 26.81²/19.614 ≈ 36.5 m.\n\nThe horizontal motion is irrelevant for the peak height calculation — a steeper angle with the same speed gives a higher peak (more of v₀ goes into vy), while a shallower angle keeps the ball lower but carries it further before landing. At 50°, you are tilted toward height over range, which is apparent from the 36.5 m rise versus the total range of about 122 m."
+  "finalAnswerProse": "The ball reaches 36.7 m above the ground, 2.73 s after launch.",
+  "walkthrough": "The vertical part of the launch velocity is v_y = 35·sin 50° ≈ 26.81 m/s.\n\nGravity takes 9.807 m/s off it every second, so it is used up after t = 26.81/9.807 ≈ 2.73 s. At that moment the ball is at its highest point.\n\nOn the way up the vertical velocity falls evenly from 26.81 m/s to zero, so its average is half of that, 13.41 m/s. The height is H = 13.41 × 2.734 ≈ 36.7 m. The formula says the same: H = v_y²/(2g) = 718.9/19.61 ≈ 36.7 m.\n\nThe horizontal velocity, 35·cos 50° ≈ 22.5 m/s, was not needed. The ball still has it at the top, where its speed is 22.5 m/s, not zero."
 }

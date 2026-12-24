@@ -63,7 +63,7 @@ function formatValue(x: number): string {
 }
 
 /**
- * FIG.04c — drag force against speed on log-log axes: the Stokes term b·v
+ * FIG.05c — drag force against speed on log-log axes: the Stokes term b·v
  * (slope 1), the Newton term k·v² (slope 2) and their sum, with the crossover
  * where the two are equal. A static drawing that redraws on input.
  */
@@ -80,7 +80,8 @@ export function DragRegimesScene() {
     fullView: "fill",
   });
   // b: linear (Stokes) coefficient. k: quadratic coefficient. The defaults
-  // put the crossover at v = 1 m/s, a hand-sized object in air.
+  // fit a marble 18 mm across in an oil of 0.3 Pa·s, which puts the
+  // crossover at v = 1 m/s (tests/physics/static-kinetic.test.ts).
   const [b, setB] = useState(0.05);
   const [k, setK] = useState(0.05);
 
@@ -106,12 +107,14 @@ export function DragRegimesScene() {
     total: (v) => b * v + k * v * v,
   };
   const vCross = dragCrossoverVelocity(b, k);
-  const crossShown = vCross > V_MIN && vCross < V_MAX;
+  const crossShown = vCross > V_MIN && vCross < V_MAX && b * vCross > 10 ** LOG_F_MIN;
   const cross = { x: pxV(vCross), y: pxF(b * vCross) };
   // Legend rows, top left inside the plot.
   const legendX = padL + u(12);
   const legendRowY = (i: number) => padT + u(10) + i * u(18);
-  const legendW = u(240);
+  // On a narrow plot the names would run into the curves: formulas only.
+  const shortLegend = width < u(520);
+  const legendW = u(shortLegend ? 130 : 240);
 
   const hover = useSceneHover(canvasRef, (px, py) => {
     if (px < padL || px > padL + plotW || py < padT || py > padT + plotH) return null;
@@ -275,9 +278,9 @@ export function DragRegimesScene() {
     ctx.fillText(t("forceAxis"), 0, 0);
     ctx.restore();
 
-    // Crossover name, above the speed axis.
+    // Crossover speed, above the speed axis.
     if (crossShown) {
-      drawLabel(ctx, "Re ≈ 1", cross.x, padT + plotH - u(8), {
+      drawLabel(ctx, "v×", cross.x, padT + plotH - u(8), {
         bounds,
         color: crossFocused ? tokens.cyan : tokens.textDim,
         align: "center",
@@ -289,9 +292,9 @@ export function DragRegimesScene() {
 
     // Legend
     const legend: [CurveKey, string][] = [
-      ["linear", t("legendLinear")],
-      ["quadratic", t("legendQuadratic")],
-      ["total", t("legendTotal")],
+      ["linear", shortLegend ? "b·v" : t("legendLinear")],
+      ["quadratic", shortLegend ? "k·v²" : t("legendQuadratic")],
+      ["total", shortLegend ? "b·v + k·v²" : t("legendTotal")],
     ];
     legend.forEach(([key, text], i) => {
       const y = legendRowY(i);
@@ -381,7 +384,7 @@ export function DragRegimesScene() {
                     v<sub>×</sub> = b / k
                   </>
                 ),
-                value: crossShown ? `${vCross.toFixed(2)} m/s` : "—",
+                value: `${formatValue(vCross)} m/s`,
                 color: "var(--color-cyan)",
                 guideKey: "crossover",
               },
@@ -391,7 +394,7 @@ export function DragRegimesScene() {
                     F(v<sub>×</sub>)
                   </>
                 ),
-                value: crossShown ? `${formatValue(2 * b * vCross)} N` : "—",
+                value: `${formatValue(2 * b * vCross)} N`,
                 guideKey: "crossover",
               },
             ]}
@@ -406,7 +409,7 @@ export function DragRegimesScene() {
             max={1}
             step={0.001}
             onChange={setB}
-            display={b.toFixed(3)}
+            display={`${b.toFixed(3)} N·s/m`}
           />
           <SceneSlider
             label={t("newton")}
@@ -416,7 +419,7 @@ export function DragRegimesScene() {
             max={1}
             step={0.001}
             onChange={setK}
-            display={k.toFixed(3)}
+            display={`${k.toFixed(3)} kg/m`}
           />
           <p className="text-xs text-[var(--color-fg-2)]">{t("note")}</p>
         </SceneControlGroup>

@@ -1,7 +1,14 @@
 {
   "name": "Centripetal Acceleration",
-  "whatItSolves": "Gives the acceleration of anything moving on a circle of radius r at speed v. It points toward the centre of the circle and changes the direction of the velocity, not its size.",
-  "whenToUse": "A car on a bend, a ball on a string, a satellite in a circular orbit, a point on a spinning wheel. Use v²/r when you know the speed and ω²r when you know the rotation rate.",
-  "whenNotTo": "It is only the inward part of the acceleration. If the speed is also changing there is a second part along the path, dv/dt, and the two add as perpendicular vectors. On a path that is not a circle, r is the local radius of curvature.",
-  "commonMistakes": "Thinking constant speed means no acceleration. Pointing the acceleration outward. Forgetting to square the speed. Using the diameter in place of the radius. Mixing revolutions per minute with radians per second in ω²r."
+  "whatItSolves": "Gives the acceleration of a body that moves on a circle of radius r at speed v. It points to the centre and turns the velocity without changing its size.",
+  "whenToUse": "A car in a bend, a ball on a string, a satellite in a circular orbit, a point on a spinning wheel. Use v²/r when you know the speed and ω²·r when you know the turning rate.",
+  "whenNotTo": "As the whole acceleration when the speed is also changing: then there is a second part along the path, dv/dt. On a curve that is not a circle, r is the radius of curvature at that point.",
+  "commonMistakes": "Thinking that constant speed means no acceleration. Pointing it outward. Forgetting to square the speed. Using the diameter for the radius. Putting revolutions per minute into ω²·r.",
+  "validity": "Exact for the inward part of the acceleration on any circle, whether the speed is steady or not. The turning rate must be in radians per second.",
+  "symbols": {
+    "ac": "The centripetal acceleration: the part of the acceleration that points to the centre of the circle.",
+    "v": "The speed of the body along the circle at that moment.",
+    "r": "The radius of the circle, from its centre to the body.",
+    "omega": "The angular velocity: the angle turned per second, in radians."
+  }
 }

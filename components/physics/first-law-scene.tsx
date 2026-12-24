@@ -18,15 +18,22 @@ import {
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
+import { g_SI } from "@/lib/physics/constants";
 import { coastWithFriction } from "@/lib/physics/newton";
+import { coastDistance } from "@/lib/physics/newtons-laws";
 
-const G = 9.80665;
 /** Initial push, in m/s. */
 const V0 = 3.2;
 /** Length of track shown, in metres; the block wraps round past its end. */
 const TRACK_METRES = 12;
 /** Inline height cap; objects grow past it in full view. */
 const MAX_HEIGHT = 340;
+/** Length of the velocity arrow at the speed of the push, at object scale 1. */
+const VELOCITY_ARROW = 56;
+/** Length of the friction arrow per unit of μ, at object scale 1. */
+const FRICTION_ARROW = 120;
+/** Metres between the numbers under the track. */
+const MARK_METRES = 3;
 
 interface Coast {
   /** Position on the visible track, metres in [0, TRACK_METRES). */
@@ -49,6 +56,10 @@ function arrow(
   headHalf: number,
 ) {
   const dir = Math.sign(x1 - x0) || 1;
+  // A short arrow gets a short head, so its length stays true.
+  const shrink = Math.min(1, Math.abs(x1 - x0) / (1.5 * headLength));
+  headLength *= shrink;
+  headHalf *= shrink;
   ctx.strokeStyle = color;
   ctx.fillStyle = color;
   ctx.lineWidth = lineWidth;
@@ -97,22 +108,25 @@ export function FirstLawScene() {
   const objectScale = Math.min(2.6, Math.max(scale, height / MAX_HEIGHT));
   const o = (n: number) => n * objectScale;
 
-  const padX = u(30);
+  // Half of the velocity arrow, centred over the block, fits in the margin.
+  const padX = Math.max(u(30), o(30));
   const floorY = height - u(30) - o(30);
   const plotLeft = padX;
   const plotRight = width - padX;
-  const trackW = plotRight - plotLeft;
-  const toPx = (metres: number) => plotLeft + (metres / TRACK_METRES) * trackW;
+  // The track starts far enough in for the longest friction arrow behind the block.
+  const startX = plotLeft + o(60);
+  const trackW = plotRight - startX;
+  const toPx = (metres: number) => startX + (metres / TRACK_METRES) * trackW;
   const blockW = o(44);
   const blockH = o(30);
   const blockY = floorY - blockH;
   const hatchLen = o(4 + mu * 18);
   const arrowY = blockY - o(10);
   const frictionY = blockY + blockH / 2;
-  const velocityLen = (v: number) => o((v / V0) * 70 + 10);
-  const frictionLen = o(Math.min(60, mu * 120));
+  const velocityLen = (v: number) => o((v / V0) * VELOCITY_ARROW);
+  const frictionLen = o(mu * FRICTION_ARROW);
   /** How far the push carries the block before friction stops it (m). */
-  const stopDistance = mu > 0 ? (V0 * V0) / (2 * mu * G) : Infinity;
+  const stopDistance = coastDistance(V0, mu);
 
   // The block and its velocity arrow, the friction arrow behind it, or the
   // floor whose roughness the slider sets.
@@ -130,8 +144,7 @@ export function FirstLawScene() {
     }
     if (
       v > 0.01 &&
-      px >= left &&
-      px <= left + blockW / 2 + velocityLen(v) + reach &&
+      Math.abs(px - toPx(x)) <= velocityLen(v) / 2 + reach &&
       Math.abs(py - arrowY) <= reach
     ) {
       return "velocity";
@@ -158,7 +171,7 @@ export function FirstLawScene() {
       step: (dt) => {
         const { x, v } = coastRef.current;
         if (v <= 0) return;
-        const next = coastWithFriction(dt, v, mu, G);
+        const next = coastWithFriction(dt, v, mu, g_SI);
         const moved = (x + next.x) % TRACK_METRES;
         coastRef.current = { x: moved < 0 ? moved + TRACK_METRES : moved, v: next.v };
       },
@@ -187,7 +200,7 @@ export function FirstLawScene() {
       // Hatch marks under the floor: longer the rougher it is.
       const muFocused = activeKey === "mu";
       const hatchCount = 30;
-      const hatchSpacing = trackW / hatchCount;
+      const hatchSpacing = (plotRight - plotLeft) / hatchCount;
       ctx.strokeStyle = muFocused ? tokens.cyan : tokens.gridHeavy;
       ctx.lineWidth = muFocused ? u(1.5) : 1;
       ctx.beginPath();
@@ -197,6 +210,24 @@ export function FirstLawScene() {
         ctx.lineTo(hx - hatchLen * 0.5, floorY + floorWidth - 1 + hatchLen);
       }
       ctx.stroke();
+
+      // Distance from the push, under the roughest hatching.
+      for (let m = 0; m <= TRACK_METRES; m += MARK_METRES) {
+        const stopFocused = activeKey === "stopDistance";
+        const mx = toPx(m);
+        ctx.strokeStyle = tokens.axes;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(mx, floorY);
+        ctx.lineTo(mx, floorY + o(15));
+        ctx.stroke();
+        drawLabel(ctx, m === TRACK_METRES ? `${m} m` : `${m}`, mx, floorY + o(15) + u(9), {
+          bounds,
+          color: stopFocused ? tokens.textBright : tokens.textLabel,
+          align: "center",
+          font: tokens.fontHudSmall,
+        });
+      }
 
       // Where the push runs out, shown while the stopping distance is pointed at.
       if (activeKey === "stopDistance" && stopDistance <= TRACK_METRES) {
@@ -223,9 +254,9 @@ export function FirstLawScene() {
 
       // Velocity arrow: length follows the current speed.
       if (v > 0.01) {
-        const x0 = blockX + blockW / 2;
+        const half = velocityLen(v) / 2;
         const focused = activeKey === "velocity";
-        arrow(ctx, x0, x0 + velocityLen(v), arrowY, tokens.cyan, o(focused ? 3 : 2), o(6), o(4));
+        arrow(ctx, toPx(x) - half, toPx(x) + half, arrowY, tokens.cyan, o(focused ? 3 : 2), o(6), o(4));
       }
 
       // Friction arrow: backwards, longer the rougher the floor.
@@ -294,7 +325,7 @@ export function FirstLawScene() {
               },
               {
                 label: t("friction"),
-                value: `${(mu > 0 ? -mu * G : 0).toFixed(2)} m/s²`,
+                value: `${(mu > 0 && !stopped ? -mu * g_SI : 0).toFixed(2)} m/s²`,
                 color: "var(--color-red)",
                 guideKey: "friction",
               },

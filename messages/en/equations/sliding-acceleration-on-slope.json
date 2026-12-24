@@ -1,0 +1,14 @@
+{
+  "name": "Acceleration of a Body Sliding Down a Slope",
+  "whatItSolves": "Gives the acceleration of a body sliding down a slope with kinetic friction: the part of gravity along the slope less the friction, per unit of mass.",
+  "whenToUse": "A block, a sledge or a skier sliding straight down a slope at speeds low enough for air drag to be small. A negative result means that friction is winning and the body slows down.",
+  "whenNotTo": "Not for a body that rolls: a rolling ball has a different acceleration, because part of the energy goes into rotation. Not before the body slips, and not while it slides up the slope, where friction points down and the sign of its term changes.",
+  "commonMistakes": "Swapping sine and cosine. Using the static coefficient. Leaving friction as μk·g without cos θ. Putting in the mass, which cancels.",
+  "validity": "A straight slope of constant angle, a constant kinetic coefficient, no air drag, and motion down the slope. With μk = 0 it gives g·sin θ; at θ = 90° it gives g.",
+  "symbols": {
+    "a": "Acceleration down the slope.",
+    "g": "Acceleration of free fall, a positive number.",
+    "theta": "Angle of the slope to the horizontal.",
+    "mu_k": "Coefficient of kinetic friction between body and slope."
+  }
+}

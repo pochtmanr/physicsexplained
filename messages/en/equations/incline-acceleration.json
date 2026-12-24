@@ -1,0 +1,14 @@
+{
+  "name": "Acceleration Down a Slope",
+  "whatItSolves": "Gives the acceleration of a body going down a slope, either sliding without friction or rolling without slipping. The number k says how much of the energy goes into spin: 0 for a sliding block, 2/5 for a solid ball, 1/2 for a solid cylinder, 1 for a thin hoop. A solid ball therefore gains speed at 5/7 of the sliding value.",
+  "whenToUse": "Use it with k = 0 for a block on a slope whose friction can be ignored, and with the body's own k for anything round that rolls without slipping.",
+  "whenNotTo": "It does not cover a block that slides with friction, or a ball on a slope so steep that it slips. A ball that runs in a groove, resting on its edges, is slower than the formula says.",
+  "commonMistakes": "Treating a rolling ball as a sliding block, which overstates its acceleration by 40 percent. Using cos θ instead of sin θ: on level ground, θ = 0, the acceleration must be zero. Putting in the mass or the radius, which cancel.",
+  "validity": "No air drag and no rolling resistance. The body either slides with no friction or rolls without slipping.",
+  "symbols": {
+    "a": "acceleration along the slope, directed downhill",
+    "g": "acceleration of free fall, a positive number",
+    "theta": "angle between the slope and the horizontal",
+    "k": "shape factor: moment of inertia divided by mass times radius squared; 0 for sliding"
+  }
+}

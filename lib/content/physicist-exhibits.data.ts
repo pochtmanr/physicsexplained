@@ -181,8 +181,8 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
       {
         tex: "F = m\\,a",
         text: {
-          en: "The second law in its modern form: a force changes how a body moves, and the more mass it has, the less it changes.",
-          he: "החוק השני בניסוחו המודרני: כוח משנה את תנועתו של גוף, וככל שמסתו גדולה יותר, השינוי קטן יותר.",
+          en: "The second law in its modern form: the net force on a body changes its velocity, and the more mass the body has, the smaller the acceleration.",
+          he: "החוק השני בניסוחו המודרני: הכוח השקול משנה את מהירותו של גוף, וככל שמסתו גדולה יותר, התאוצה קטנה יותר.",
         },
         topic: { branchSlug: "classical-mechanics", topicSlug: "newtons-three-laws" },
       },
@@ -1534,6 +1534,7 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
           en: "A printed page in French with the page number 135 at the top, a heading in italics about the rotation of the Earth shown by a pendulum, signed L. Foucault, followed by dense text.",
           he: "עמוד מודפס בצרפתית ובראשו מספר העמוד 135, כותרת באותיות נטויות על סיבוב כדור הארץ שמודגם במטוטלת, בחתימת L. Foucault, ומתחתיה טקסט צפוף.",
         },
+        term: "foucault-pendulum",
       }),
       figure("leon-foucault/gyroscope.avif", {
         beside: "biography",
@@ -1670,7 +1671,7 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
         publisher: "MacTutor, University of St Andrews",
       },
     ],
-    terms: ["gyroscope", "coriolis-force", "speed-of-light", "eddy-current", "refractive-index", "telescope", "inertial-frame", "angular-momentum", "inertial-navigation"],
+    terms: ["foucault-pendulum", "gyroscope", "coriolis-force", "speed-of-light", "eddy-current", "refractive-index", "telescope", "inertial-frame", "angular-momentum"],
   },
 
   "hermann-minkowski": {
@@ -4438,5 +4439,880 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
       },
     ],
     terms: ["double-slit-diffraction", "matter-wave", "de-broglie-wavelength", "electron-biprism", "electron-microscope", "constructive-interference", "single-slit-diffraction", "wave-particle-duality"],
+  },
+  "nicole-oresme": {
+    figures: [
+      figure("nicole-oresme/latitudes-of-forms-1505.avif", {
+        beside: "biography",
+        at: 7,
+        title: { en: "Changing qualities drawn as figures", he: "תכונות משתנות מצוירות כצורות" },
+        caption: {
+          en: "First page of De latitudinibus formarum in a Venice edition of 1505. Upright lines stand for the strength of a quality along a base. Equal lines make a rectangle, evenly growing ones a triangle, and other changes make curved or stepped figures. The heading names Oresme (\"Nicholai Horen\"), but historians now think that another author wrote this short book on a theme close to his.",
+          he: "העמוד הראשון של De latitudinibus formarum במהדורה מוונציה מ־1505. קווים זקופים מייצגים את עוצמת התכונה לאורך הבסיס. קווים שווים יוצרים מלבן, קווים שגדלים בקצב אחיד יוצרים משולש, ושינויים אחרים יוצרים צורות עקומות או מדורגות. הכותרת נוקבת בשמו של אורם (Nicholai Horen), אבל היסטוריונים סבורים היום שאת הספר הקצר הזה, שנושאו קרוב לשלו, כתב אדם אחר.",
+        },
+        alt: {
+          en: "A printed Latin page in two columns, with small diagrams beside the text: rectangles, triangles, quarter circles and stepped shapes filled with parallel lines.",
+          he: "עמוד מודפס בלטינית בשני טורים, ולצד הטקסט תרשימים קטנים: מלבנים, משולשים, רבעי עיגול וצורות מדורגות, מלאים בקווים מקבילים.",
+        },
+      }),
+      figure("nicole-oresme/livre-du-ciel-spheres.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "The heavens in the Livre du ciel et du monde", he: "השמיים ב־Livre du ciel et du monde" },
+        caption: {
+          en: "The spheres of the sky in a manuscript of Oresme's French On the Heavens. From the top down: a sphere of stars, Saturn, Jupiter, Mars, the Sun, Venus, Mercury and the Moon, with the Earth below. The painter curved the spheres around God and not around the Earth. In the text of this work Oresme argues that nobody can prove by experience that these spheres turn and the Earth does not. Paris, Bibliothèque nationale de France, MS français 565, folio 69.",
+          he: "גלגלי השמיים בכתב יד של ״על השמיים״ בצרפתית של אורם. מלמעלה למטה: גלגל של כוכבים, שבתאי, צדק, מאדים, השמש, נוגה, כוכב חמה והירח, ומתחתיהם כדור הארץ. הצייר עיקל את הגלגלים סביב אלוהים ולא סביב כדור הארץ. בטקסט של החיבור הזה טוען אורם שאיש אינו יכול להוכיח מן הניסיון שהגלגלים האלה מסתובבים וכדור הארץ לא. פריז, הספרייה הלאומית של צרפת, כתב יד français 565, דף 69.",
+        },
+        alt: {
+          en: "An illuminated manuscript page: nested curved bands filled with gold stars and labelled with the names of the planets, a bearded figure in rays of light above them, and a grassy strip of ground below, over two columns of handwritten French.",
+          he: "עמוד מאויר בכתב יד: רצועות מעוקלות זו בתוך זו, מלאות בכוכבים מוזהבים ועליהן שמות כוכבי הלכת, מעליהן דמות מזוקנת בתוך קרני אור, מתחתיהן רצועת קרקע מכוסה עשב, ומתחת לציור שני טורים של כתב בצרפתית.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "x - x_0 = \\tfrac{1}{2}\\,(v_0 + v)\\,t",
+        text: {
+          en: "The rule of the middle instant. When speed changes evenly from v₀ to v, the distance covered is the average of the two speeds times the time. A car that goes evenly from rest to 20 m/s in 10 s covers ½ × 20 × 10 = 100 m, as far as a steady 10 m/s would take it. Scholars at Merton College stated the rule in the 1330s; Oresme proved it by turning the triangle of growing speed into a rectangle of half its height.",
+          he: "הכלל של הרגע האמצעי. כשהמהירות משתנה בקצב אחיד מ־v₀ ל־v, הדרך היא הממוצע של שתי המהירויות כפול הזמן. מכונית שמאיצה בקצב אחיד ממנוחה עד ⁦20 m/s⁩ בתוך ⁦10 s⁩ עוברת ⁦½ × 20 × 10 = 100 m⁩, בדיוק כמו במהירות קבועה של ⁦10 m/s⁩. מלומדים במרטון קולג׳ ניסחו את הכלל בשנות ה־30 של המאה ה־14; אורם הוכיח אותו כשהפך את המשולש של המהירות הגדלה למלבן שגובהו חצי.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "motion-in-a-straight-line" },
+      },
+      {
+        tex: "s_1 : s_2 : s_3 : \\dots = 1 : 3 : 5 : \\dots",
+        text: {
+          en: "Cut the triangle of evenly growing speed into equal steps of time. The first step holds one small triangle, the second three, the third five, so the distances covered in equal times go as the odd numbers. The result is already close at hand in Oresme's questions on Euclid, as a statement about uniform change. Galileo later used it for falling bodies.",
+          he: "חתכו את המשולש של מהירות שגדלה בקצב אחיד לפרקי זמן שווים. בפרק הראשון יש משולש קטן אחד, בשני שלושה ובשלישי חמישה, ולכן הדרכים שנעברות בזמנים שווים מתייחסות זו לזו כמו המספרים האי־זוגיים. התוצאה כבר קרובה מאוד בשאלות של אורם על אוקלידס, כטענה על שינוי אחיד. גלילאו השתמש בה אחר כך לגופים נופלים.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "motion-in-a-straight-line" },
+      },
+      {
+        tex: "1 + \\tfrac12 + \\left(\\tfrac13 + \\tfrac14\\right) + \\left(\\tfrac15 + \\dots + \\tfrac18\\right) + \\dots \\;>\\; 1 + \\tfrac12 + \\tfrac12 + \\tfrac12 + \\dots",
+        text: {
+          en: "Why the harmonic series has no limit. Group the terms in twos, fours, eights and so on. Each group is worth more than one half, and there is always another group, so the sum passes any number you name. This is Oresme's own argument, from his questions on Euclid.",
+          he: "למה לטור ההרמוני אין גבול. מקבצים את האיברים בזוגות, ברביעיות, בשמיניות וכן הלאה. כל קבוצה שווה יותר מחצי, ותמיד יש עוד קבוצה, ולכן הסכום עובר כל מספר שתבחרו. זה הטיעון של אורם עצמו, מתוך השאלות שלו על אוקלידס.",
+        },
+      },
+      {
+        tex: "\\tfrac12 + \\tfrac24 + \\tfrac38 + \\tfrac4{16} + \\tfrac5{32} + \\dots = 2",
+        text: {
+          en: "An endless sum that does have a limit. Each numerator grows by one while each denominator doubles, and the doubling wins. Oresme proved it with areas in his treatise on configurations: a figure can be infinitely long or tall and still have a finite area.",
+          he: "סכום אינסופי שיש לו גבול. כל מונה גדל באחד בזמן שכל מכנה מוכפל, וההכפלה מנצחת. אורם הוכיח זאת בעזרת שטחים בחיבור על התצורות: צורה יכולה להיות ארוכה או גבוהה עד אינסוף, ובכל זאת שטחה סופי.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "How slowly the harmonic series grows", he: "כמה לאט גדל הטור ההרמוני" },
+      intro: {
+        en: "Oresme's grouping, with the sums worked out in modern decimals. Every new group adds more than one half, but it needs twice as many terms as the one before. After a million terms the total is still only about 14.4.",
+        he: "הקיבוץ של אורם, עם סכומים שחושבו היום בשברים עשרוניים. כל קבוצה חדשה מוסיפה יותר מחצי, אבל דרושים לה פי שניים איברים מאשר לקבוצה שלפניה. אחרי מיליון איברים הסכום הוא עדיין רק 14.4 בערך.",
+      },
+      header: [
+        { en: "Terms in the group", he: "האיברים בקבוצה" },
+        { en: "Sum of the group", he: "סכום הקבוצה" },
+        { en: "Total so far", he: "הסכום עד כאן" },
+      ],
+      rows: [
+        ["1", "1", "1"],
+        ["1/2", "0.500", "1.500"],
+        ["1/3 + 1/4", "0.583", "2.083"],
+        ["1/5 + … + 1/8", "0.635", "2.718"],
+        ["1/9 + … + 1/16", "0.663", "3.381"],
+        ["1/17 + … + 1/32", "0.678", "4.058"],
+      ],
+    },
+    links: [
+      {
+        url: "https://people.clas.ufl.edu/ufhatch/2022/07/28/nicole-oresme-on-the-book-of-the-heavens-and-the-world-of-aristotle",
+        label: { en: "Oresme on the turning Earth, from the Livre du ciel et du monde, in English", he: "אורם על כדור הארץ המסתובב, מתוך Livre du ciel et du monde, באנגלית" },
+        publisher: "Robert Hatch, University of Florida",
+      },
+      {
+        url: "https://plato.stanford.edu/entries/nicole-oresme/",
+        label: { en: "Nicole Oresme, his life and his thought", he: "ניקול אורם, חייו ומחשבתו" },
+        publisher: "Stanford Encyclopedia of Philosophy",
+      },
+      {
+        url: "https://doi.org/10.1017/tdo.2022.6",
+        label: { en: "The Writings of Nicole Oresme: a systematic inventory, by Di Liscia and Panzica", he: "כתביו של ניקול אורם: רשימה שיטתית, מאת די לישיה ופנציקה" },
+        publisher: "Traditio",
+      },
+      {
+        url: "https://archive.org/details/bub_gb_A_wa-fKNyG0C",
+        label: { en: "The 1505 book with De latitudinibus formarum, a scanned copy", he: "הספר מ־1505 ובו De latitudinibus formarum, עותק סרוק" },
+        publisher: "Internet Archive, from the National Central Library of Rome",
+      },
+      {
+        url: "https://www.lindahall.org/about/news/scientist-of-the-day/nicole-oresme/",
+        label: { en: "Oresme and the manuscript of his book on the heavens", he: "אורם וכתב היד של ספרו על השמיים" },
+        publisher: "Linda Hall Library",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/DSB/Oresme.pdf",
+        label: { en: "Oresme, from the Dictionary of Scientific Biography", he: "אורם, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["kinematic-equations", "acceleration", "velocity", "derivative", "free-fall"],
+  },
+  "evangelista-torricelli": {
+    figures: [
+      figure("evangelista-torricelli/mercury-tubes-1715.avif", {
+        beside: "biography",
+        at: 5,
+        title: { en: "Two tubes, one level", he: "שני צינורות, גובה אחד" },
+        caption: {
+          en: "Torricelli's letter of 11 June 1644 as printed in the Lezioni accademiche (Florence, 1715), page xxviii. The mercury stands at the same line AB in a plain tube and in one that ends in a large bulb, E. If the empty space did the pulling, the bigger space should pull harder. So the cause is outside, in the air that weighs on the bowl. The sentence \"We live immersed at the bottom of a sea of elemental air\" is on this page.",
+          he: "המכתב של טוריצ׳לי מ־11 ביוני 1644 כפי שנדפס ב־Lezioni accademiche (פירנצה, 1715), עמוד xxviii. הכספית עומדת באותו קו AB בצינור פשוט ובצינור שמסתיים בכדור גדול, E. אילו החלל הריק היה מושך, החלל הגדול היה אמור למשוך חזק יותר. לכן הסיבה נמצאת בחוץ, באוויר שמכביד על הקערה. המשפט ״אנחנו חיים שקועים בתחתית של ים של אוויר״ מופיע בעמוד הזה.",
+        },
+        alt: {
+          en: "A page of Italian text in italics with an engraving of two upright tubes standing in one bowl, one with a round bulb at its top, and a horizontal line marking the same height in both.",
+          he: "עמוד באיטלקית באותיות נטויות ובו תחריט של שני צינורות זקופים בקערה אחת, בראשו של אחד מהם כדור עגול, וקו אופקי מסמן את אותו גובה בשניהם.",
+        },
+        term: "atmospheric-pressure",
+      }),
+      figure("evangelista-torricelli/safety-parabola-1644.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "The parabola of safety, 1644", he: "פרבולת הביטחון, 1644" },
+        caption: {
+          en: "Proposition XXX in Opera geometrica, page 183. A shot leaves A and follows the parabola through P and E. The curve from B through L to C is the limit for every shot of that speed, and the path touches it at L. B is as high as a shot straight up would rise, and A is the focus of the limiting parabola.",
+          he: "משפט 30 ב־Opera geometrica, עמוד 183. קליע יוצא מ־A ונע בפרבולה דרך P ו־E. העקומה מ־B דרך L אל C היא הגבול לכל ירייה באותה מהירות, והמסלול משיק לה ב־L. הנקודה B נמצאת בגובה שאליו הייתה מגיעה ירייה ישר למעלה, ו־A היא המוקד של הפרבולה הגובלת.",
+        },
+        alt: {
+          en: "A printed Latin page headed Propositio XXX with a geometrical diagram: a half circle on a vertical line AB, a parabola rising from A, and a larger curve falling from B to C on the base line.",
+          he: "עמוד מודפס בלטינית בכותרת Propositio XXX ובו שרטוט גאומטרי: חצי עיגול על קו אנכי AB, פרבולה שעולה מ־A ועקומה גדולה יותר שיורדת מ־B אל C שעל קו הבסיס.",
+        },
+        term: "projectile-motion",
+      }),
+      figure("evangelista-torricelli/water-jet-1644.avif", {
+        beside: "formulas",
+        at: 3,
+        title: { en: "Why the jet falls short", he: "למה הסילון אינו מגיע עד הסוף" },
+        caption: {
+          en: "Page 192 of Opera geometrica. Water from a full vessel A spurts up from the hole B. It ought to reach the level AD of the water surface, but stops lower, at C. Torricelli blames the air and the falling water that gets in the way of the rising water. Cover the hole and uncover it suddenly, he says, and the first drops go higher than the rest.",
+          he: "עמוד 192 ב־Opera geometrica. מים מכלי מלא A פורצים כלפי מעלה מהחור B. הם אמורים להגיע לגובה AD של פני המים, אבל נעצרים נמוך יותר, ב־C. טוריצ׳לי מאשים את האוויר ואת המים הנופלים, שמפריעים למים העולים. סגרו את החור ופתחו אותו בבת אחת, הוא אומר, והטיפות הראשונות יעלו גבוה מהאחרות.",
+        },
+        alt: {
+          en: "Part of a page of Latin text in italics with a small woodcut of a tall square vessel and a jet of water that rises from its foot and falls back, ending below a line at the top of the vessel.",
+          he: "חלק מעמוד בלטינית באותיות נטויות ובו חיתוך עץ קטן של כלי גבוה ומרובע וסילון מים שעולה מתחתיתו ונופל בחזרה, ונעצר מתחת לקו שבראש הכלי.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "y = \\frac{v_0^{2}}{2g} - \\frac{g\\,x^{2}}{2\\,v_0^{2}}",
+        text: {
+          en: "The parabola of safety: the edge of everything a gun can hit with muzzle speed v₀, whatever the angle. Straight above the gun it stands v₀²/2g high, and on level ground it comes down at v₀²/g, the longest range. With v₀ = 20 m/s these are 20.4 m and 40.8 m. Air resistance is left out.",
+          he: "פרבולת הביטחון: הגבול של כל מה שתותח יכול לפגוע בו במהירות לוע v₀, בכל זווית. ישר מעל התותח גובהה ⁦v₀²/2g⁩, ועל קרקע ישרה היא מגיעה לאדמה במרחק ⁦v₀²/g⁩, הטווח הגדול ביותר. כאשר ⁦v₀ = 20 m/s⁩ אלה ⁦20.4 m⁩ ו־⁦40.8 m⁩. התנגדות האוויר לא נכללת.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "vectors-and-projectile-motion" },
+      },
+      {
+        tex: "R = \\frac{v_0^{2}}{g}\\,\\sin 2\\theta",
+        text: {
+          en: "The range on level ground for a launch at angle θ. Torricelli wrote no such formula, but he says that the numbers in his range table are the sines of twice the angle, which is the same thing. Two angles that add up to 90° give the same range, so his table prints them side by side.",
+          he: "הטווח על קרקע ישרה בשיגור בזווית θ. טוריצ׳לי לא כתב נוסחה כזאת, אבל הוא מציין שהמספרים בטבלת הטווחים שלו הם הסינוסים של כפל הזווית, וזה אותו דבר. שתי זוויות שסכומן ⁦90°⁩ נותנות אותו טווח, ולכן הטבלה שלו מדפיסה אותן זו לצד זו.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "vectors-and-projectile-motion" },
+      },
+      {
+        tex: "p = \\rho\\,g\\,h",
+        text: {
+          en: "How the tube weighs the air. The air pushes on the bowl with the pressure p of a mercury column of height h. With ρ = 13,595 kg/m³ and h = 0.760 m this gives about 101,300 Pa, one standard atmosphere. Water is almost 14 times lighter, so the same air holds up about 10 metres of it, which is why suction pumps fail beyond that height.",
+          he: "איך הצינור שוקל את האוויר. האוויר לוחץ על הקערה בלחץ p של עמודת כספית בגובה h. כאשר ⁦ρ = 13,595 kg/m³⁩ ו־⁦h = 0.760 m⁩ מתקבל בערך ⁦101,300 Pa⁩, אטמוספרה תקנית אחת. המים קלים מהכספית כמעט פי 14, ולכן אותו אוויר מחזיק עמודת מים של כ־10 מטרים, וזו הסיבה שמשאבות יניקה נכשלות מעבר לגובה הזה.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "pressure-and-buoyancy" },
+      },
+      {
+        tex: "v = \\sqrt{2\\,g\\,h}",
+        text: {
+          en: "Torricelli's law. Liquid leaves a small hole at depth h below the surface as fast as if it had fallen freely through h. One metre down that is 4.4 m/s. He put it forward as an assumption, supported it with an experiment, and proved the rest from it. Friction makes a real jet a little slower.",
+          he: "חוק טוריצ׳לי. נוזל יוצא מחור קטן בעומק h מתחת לפני הנוזל במהירות שהייתה לו אילו נפל נפילה חופשית לאורך h. בעומק של מטר אחד זה ⁦4.4 m/s⁩. הוא הציג את החוק כהנחה, תמך בה בניסוי והוכיח ממנה את השאר. החיכוך מאט מעט סילון אמיתי.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "motion-in-a-straight-line" },
+      },
+      {
+        tex: "V = \\pi\\int_a^{\\infty}\\frac{dx}{x^{2}} = \\frac{\\pi}{a}",
+        text: {
+          en: "An endless solid with a finite volume, in modern notation. Spin the curve y = 1/x about the x axis and keep the part from x = a onwards. The solid never ends, yet it holds only π/a. Torricelli had no integrals: in 1641 he sliced the solid into nested cylinders and matched them, one by one, to the slices of an ordinary cylinder.",
+          he: "גוף ללא סוף שנפחו סופי, בכתיב של היום. סובבו את העקומה ⁦y = 1/x⁩ סביב ציר x והשאירו את החלק מ־⁦x = a⁩ והלאה. הגוף אינו נגמר, ובכל זאת נפחו רק ⁦π/a⁩. לטוריצ׳לי לא היו אינטגרלים: ב־1641 הוא פרס את הגוף לגלילים זה בתוך זה, והתאים אותם אחד לאחד לפרוסות של גליל רגיל.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "From Torricelli's tables for gunners", he: "מתוך הטבלאות של טוריצ׳לי לתותחנים" },
+      intro: {
+        en: "Numbers printed in Opera geometrica in 1644. The unit is chosen so that a shot straight up rises 10,000 parts. The table gives half the range, from the gun to the point below the top of the path. The last column is a modern check for a launch speed of 20 m/s without air.",
+        he: "מספרים שנדפסו ב־Opera geometrica ב־1644. היחידה נבחרה כך שירייה ישר למעלה עולה 10,000 חלקים. הטבלה נותנת חצי מהטווח, מהתותח עד הנקודה שמתחת לשיא המסלול. העמודה האחרונה היא בדיקה מודרנית למהירות שיגור של ⁦20 m/s⁩ ללא אוויר.",
+      },
+      header: [
+        { en: "Elevation", he: "זווית הירי" },
+        { en: "Half the range (1644)", he: "חצי הטווח (1644)" },
+        { en: "Greatest height (1644)", he: "הגובה המרבי (1644)" },
+        { en: "Full range at 20 m/s", he: "הטווח המלא ב־⁦20 m/s⁩" },
+      ],
+      rows: [
+        ["15°", "5,000", "670", "20.4 m"],
+        ["30°", "8,660", "2,500", "35.3 m"],
+        ["45°", "10,000", "5,000", "40.8 m"],
+        ["60°", "8,660", "7,500", "35.3 m"],
+        ["75°", "5,000", "9,330", "20.4 m"],
+        ["90°", "0", "10,000", "0 m"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/operageometrica00torr",
+        label: { en: "Opera geometrica (Florence, 1644), a scanned copy", he: "Opera geometrica (פירנצה, 1644), עותק סרוק" },
+        publisher: "Smithsonian Libraries, on the Internet Archive",
+      },
+      {
+        url: "https://web.lemoyne.edu/~giunta/torr.html",
+        label: { en: "The letter to Ricci of 11 June 1644, in English", he: "המכתב לריצ׳י מ־11 ביוני 1644, באנגלית" },
+        publisher: "Classic Chemistry, Le Moyne College",
+      },
+      {
+        url: "https://archive.org/details/b31875580",
+        label: { en: "Lezioni accademiche (Florence, 1715), a scanned copy", he: "Lezioni accademiche (פירנצה, 1715), עותק סרוק" },
+        publisher: "Wellcome Library, on the Internet Archive",
+      },
+      {
+        url: "https://catalogue.museogalileo.it/object/ObjectiveLens_n01.html",
+        label: { en: "A telescope lens by Torricelli, 1646 (inv. 2571)", he: "עדשת טלסקופ של טוריצ׳לי, 1646 (פריט 2571)" },
+        publisher: "Museo Galileo, Florence",
+      },
+      {
+        url: "https://catalogue.museogalileo.it/object/TelescopeForTorricellisLens.html",
+        label: { en: "A telescope with his lens of 1647 (inv. 2554)", he: "טלסקופ עם העדשה שלו מ־1647 (פריט 2554)" },
+        publisher: "Museo Galileo, Florence",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/DSB/Torricelli.pdf",
+        label: { en: "Torricelli, from the Dictionary of Scientific Biography", he: "טוריצ׳לי, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["atmospheric-pressure", "projectile-motion", "parabola", "range", "pressure", "pascal-unit", "free-fall", "telescope"],
+  },
+  "robert-hooke": {
+    figures: [
+      figure("robert-hooke/microscope-1665.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Hooke's microscope and its lamp", he: "המיקרוסקופ של הוק והמנורה שלו" },
+        caption: {
+          en: "The microscope of Micrographia, from the first plate of 1665. Under it a specimen is fixed to a small round table. The oil lamp K shines through the glass globe G, which is filled with clear brine, and the lens I gathers the light into a bright spot on the object. With this, Hooke wrote, he had a steady light at any hour of the day or night. The section labelled Fig. 4 is a second microscope, a tapering tube with a lens at each end and the space between them filled with water.",
+          he: "המיקרוסקופ של מיקרוגרפיה, מתוך הלוח הראשון מ־1665. הדגימה מוצמדת לשולחן עגול קטן מתחתיו. מנורת השמן K מאירה דרך כדור הזכוכית G, שמלא במי מלח צלולים, והעדשה I מרכזת את האור לכתם בהיר על העצם. לדברי הוק, כך היה לו אור יציב בכל שעה, ביום ובלילה. החתך שמסומן Fig. 4 מראה מיקרוסקופ שני, צינור שהולך וצר, עם עדשה בכל קצה ומים שממלאים את החלל שביניהן.",
+        },
+        alt: {
+          en: "An engraving of a decorated microscope tube leaning on a stand, beside a second stand that carries an oil lamp and a round glass globe; rays run from the globe through a lens to the foot of the microscope.",
+          he: "תחריט של צינור מיקרוסקופ מעוטר הנשען על מעמד, ולידו מעמד שני שנושא מנורת שמן וכדור זכוכית; קרניים יוצאות מהכדור דרך עדשה אל בסיס המיקרוסקופ.",
+        },
+      }),
+      figure("robert-hooke/cork-1665.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Cork, and the first cells", he: "השעם והתאים הראשונים" },
+        caption: {
+          en: "Two slices of cork as Hooke saw them, Micrographia, plate XI. Piece A is cut across the cells and looks like a honeycomb. Piece B is cut along them and shows that each long pore is divided by thin walls into many little boxes. Water cannot enter a box that is already full of air, and that, he wrote, is why cork floats and stops a bottle.",
+          he: "שתי פרוסות שעם כפי שראה אותן הוק, מיקרוגרפיה, לוח 11. החתיכה A נחתכה לרוחב התאים ונראית כמו חלת דבש. החתיכה B נחתכה לאורכם ומראה שכל נקב ארוך מחולק בדפנות דקות לקופסאות קטנות רבות. מים אינם יכולים להיכנס לקופסה שכבר מלאה אוויר, וזו לדבריו הסיבה שהשעם צף וסוגר בקבוק היטב.",
+        },
+        alt: {
+          en: "An engraving of a dark round field with two pale pieces of tissue: one made of rows of small rectangles, the other of rounded holes like a honeycomb.",
+          he: "תחריט של שדה עגול כהה ובו שתי חתיכות רקמה בהירות: אחת בנויה משורות של מלבנים קטנים, והשנייה מחורים מעוגלים כמו חלת דבש.",
+        },
+      }),
+      figure("robert-hooke/spring-experiments-1678.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Three ways to test the law of springs", he: "שלוש דרכים לבדוק את חוק הקפיץ" },
+        caption: {
+          en: "Hooke's own plate of the experiments, from the book of 1678. In Fig. 1 a coil of wire carries a scale pan. The weights F to N are in the ratio 1 to 8, and the pan sinks to equally spaced marks. In Fig. 2 a watch spring is wound inside a wheel, and each added weight turns the wheel by the same angle. Fig. 3 is a long straight wire, which stretches by the same rule.",
+          he: "לוח הניסויים של הוק עצמו, מהספר של 1678. באיור 1 סליל תיל נושא כף מאזניים. המשקולות F עד N הן ביחס של 1 עד 8, והכף יורדת לסימנים שהמרווחים ביניהם שווים. באיור 2 קפיץ של שעון מלופף בתוך גלגל, וכל משקולת נוספת מסובבת את הגלגל באותה זווית. איור 3 הוא תיל ארוך וישר, שמתארך לפי אותו כלל.",
+        },
+        alt: {
+          en: "A line engraving of a tall coil spring with a pan hanging from it, a wheel with a spiral spring and a second pan on a thread, and a long wire with a weight at its end.",
+          he: "תחריט של קפיץ סלילי גבוה שכף תלויה ממנו, גלגל עם קפיץ ספירלי וכף שנייה על חוט, ותיל ארוך עם משקולת בקצהו.",
+        },
+        term: "restoring-force",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "F = -kx",
+        text: {
+          en: "Hooke's law. A spring stretched by x pulls back with a force proportional to x; the minus sign says the pull is against the stretch, and k, in newtons per metre, says how stiff the spring is. Hooke wrote it in words: one weight stretches the spring by one space, two by two, three by three. It holds as long as the stretch is small enough for the spring to return to its first length.",
+          he: "חוק הוק. קפיץ שנמתח באורך x מושך בחזרה בכוח פרופורציונלי ל־x; סימן המינוס אומר שהמשיכה מנוגדת למתיחה, ו־k, בניוטון למטר, אומר כמה הקפיץ קשיח. הוק כתב את זה במילים: משקולת אחת מותחת את הקפיץ ברווח אחד, שתיים בשניים, שלוש בשלושה. החוק מתקיים כל עוד המתיחה קטנה מספיק כדי שהקפיץ יחזור לאורכו הראשון.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "oscillators-everywhere" },
+      },
+      {
+        tex: "T = 2\\pi\\sqrt{\\frac{m}{k}}",
+        text: {
+          en: "What the law of springs means for clocks. A mass m on a spring takes the same time T for a small swing as for a large one, because a larger stretch also brings a larger force. Hooke argued in the book of 1678 that this must be so. The claim is right, though his proof has a flaw. A watch with a spring in place of a pendulum depends on it.",
+          he: "מה שחוק הקפיץ אומר על שעונים. מסה m על קפיץ משלימה תנודה קטנה ותנודה גדולה באותו זמן T, כי מתיחה גדולה יותר מביאה איתה גם כוח גדול יותר. הוק טען בספר של 1678 שכך חייב להיות. הטענה נכונה, אף שבהוכחה שלו יש פגם. שעון שבו קפיץ במקום מטוטלת נשען על התכונה הזאת.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "oscillators-everywhere" },
+      },
+      {
+        tex: "F \\propto \\frac{1}{r^2}",
+        text: {
+          en: "In his letter to Newton of 6 January 1680 Hooke supposed that the attraction is \"in a duplicate proportion to the distance from the center reciprocall\": twice as far, a quarter of the pull. It was a supposition, not a proof, and Newton had reached the same rule from Kepler's law about ten years earlier. What Hooke gave him was the picture of an orbit as a straight motion bent by a pull towards the centre.",
+          he: "במכתבו לניוטון מ־6 בינואר 1680 שיער הוק שהמשיכה פועלת ביחס הפוך לריבוע המרחק מהמרכז: פי שניים רחוק יותר, רבע מהמשיכה. זו הייתה השערה ולא הוכחה, וניוטון הגיע לאותו כלל מחוק קפלר כעשר שנים קודם לכן. מה שהוק נתן לו הוא התיאור של מסלול כתנועה ישרה שמשיכה אל המרכז מכופפת אותה.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "universal-gravitation" },
+      },
+    ],
+    table: {
+      title: { en: "Counting the cells of cork", he: "סופרים את תאי השעם" },
+      intro: {
+        en: "Hooke counted about 60 cells in an eighteenth of an inch and worked out the rest. The metric column is his count converted. It makes one cell about 0.024 mm across.",
+        he: "הוק ספר כ־60 תאים בחלק השמונה־עשר של אינץ׳ וחישב מזה את השאר. הטור המטרי הוא המרה של הספירה שלו. לפיה רוחבו של תא אחד הוא בערך ⁦0.024 mm⁩.",
+      },
+      header: [
+        { en: "Measured along", he: "נמדד לפי" },
+        { en: "Hooke's number", he: "המספר של הוק" },
+        { en: "In metric units", he: "ביחידות מטריות" },
+      ],
+      rows: [
+        [{ en: "Length", he: "אורך" }, { en: "about 1,080 in an inch", he: "כ־1,080 באינץ׳" }, { en: "43 in a millimetre", he: "43 במילימטר" }],
+        [{ en: "Area", he: "שטח" }, { en: "1,166,400 in a square inch", he: "1,166,400 באינץ׳ רבוע" }, { en: "1,800 in a square millimetre", he: "1,800 במילימטר רבוע" }],
+        [{ en: "Volume", he: "נפח" }, { en: "1,259,712,000 in a cubic inch", he: "1,259,712,000 באינץ׳ מעוקב" }, { en: "77,000 in a cubic millimetre", he: "77,000 במילימטר מעוקב" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://www.gutenberg.org/ebooks/15491",
+        label: { en: "Micrographia, 1665, the full text", he: "מיקרוגרפיה, 1665, הטקסט המלא" },
+        publisher: "Project Gutenberg",
+      },
+      {
+        url: "https://archive.org/details/LectionesCutler00Hook",
+        label: { en: "Lectiones Cutlerianae, 1679, with the lectures on springs and on the motion of the Earth", he: "Lectiones Cutlerianae‏, 1679, עם ההרצאות על הקפיצים ועל תנועת כדור הארץ" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/b30454621_0001",
+        label: { en: "The Posthumous Works, 1705, with Richard Waller's life of Hooke", he: "הכתבים שאחרי מותו, 1705, עם תולדות חייו מאת ריצ׳רד ולר" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://arxiv.org/abs/physics/0504093",
+        label: { en: "Hooke's and Newton's work on orbits (Michael Nauenberg, 2005)", he: "עבודתם של הוק וניוטון על מסלולים (מייקל נאונברג, 2005)" },
+        publisher: "arXiv",
+      },
+      {
+        url: "https://sites.berry.edu/ttimberlake/teaching/newton-hooke/",
+        label: { en: "The letters of 1679–80, step by step", he: "המכתבים מ־1679–1680, צעד אחר צעד" },
+        publisher: "Todd Timberlake, Berry College",
+      },
+      {
+        url: "https://royalsociety.org/blog/2010/12/hooke-newton-and-the-missing-portrait",
+        label: { en: "Hooke, Newton and the missing portrait", he: "הוק, ניוטון והדיוקן החסר" },
+        publisher: "The Royal Society",
+      },
+      {
+        url: "https://arxiv.org/abs/2603.01280",
+        label: { en: "Who is the sitter in Mary Beale's painting?", he: "מי האיש בציור של מרי ביל?" },
+        publisher: "arXiv",
+      },
+      {
+        url: "https://www.themonument.info/history/introduction.html",
+        label: { en: "The Monument to the Great Fire of London", he: "המונומנט לזכר השרפה הגדולה של לונדון" },
+        publisher: "The Monument",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Hooke/",
+        label: { en: "Robert Hooke, a biography", he: "רוברט הוק, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["restoring-force", "simple-harmonic-oscillator", "isochronism", "inverse-square-law", "centripetal-force", "ellipse", "boyles-law", "telescope", "pendulum-clock"],
+  },
+  "guillaume-amontons": {
+    figures: [
+      figure("guillaume-amontons/fire-wheel-1699.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The fire mill of 1699", he: "טחנת האש מ־1699" },
+        caption: {
+          en: "Amontons' wheel driven by hot air, redrawn for a book of 1911. The fire heats the air in the outer cells as they pass it. The air expands, and through the bent pipes it pushes water from the inner cells up into higher ones on one side of the wheel. That side becomes heavier and the wheel turns, bringing the next cell to the fire. Further round, the heated cells dip into cold water and are ready again.",
+          he: "הגלגל של אמונטון, שאוויר חם מניע אותו, בציור מספר מ־1911. האש מחממת את האוויר בתאים החיצוניים כשהם עוברים לידה. האוויר מתפשט, ודרך הצינורות הכפופים הוא דוחף מים מהתאים הפנימיים אל תאים גבוהים יותר בצד אחד של הגלגל. הצד הזה נעשה כבד יותר, הגלגל מסתובב ומביא את התא הבא אל האש. בהמשך הסיבוב טובלים התאים שחוממו במים קרים, והם מוכנים שוב.",
+        },
+        alt: {
+          en: "A drawing headed Guillaume Amontons 1699: a large wheel divided into cells, with curved pipes running to its hub, stands beside a brick furnace whose flames touch the rim.",
+          he: "ציור שכותרתו Guillaume Amontons 1699: גלגל גדול מחולק לתאים, צינורות מעוקלים מובילים אל מרכזו, ולצידו תנור לבנים שהלהבות שלו נוגעות בשפת הגלגל.",
+        },
+        term: "heat-engine",
+      }),
+      figure("guillaume-amontons/friction-tables.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Amontons' rules on an engineer's wall", he: "הכללים של אמונטון על קיר של מהנדס" },
+        caption: {
+          en: "A German sheet that taught builders to calculate friction. It was printed in Nuremberg in the eighteenth century, from the writings of Amontons and of Bernard Forest de Bélidor. In the first figure a block of 30 pounds is pulled by a cord over a pulley, and 10 pounds are allowed for friction: one third of the load. In the second the block stands on a smaller side, and the allowance is still 10 pounds. The sheet also hangs 30 pounds to match the block. On a level table those are not needed, and the 10 pounds alone would move it.",
+          he: "גיליון גרמני שלימד בנאים לחשב חיכוך. הוא נדפס בנירנברג במאה ה־18, לפי כתביהם של אמונטון ושל ברנאר פורסט דה בלידור. באיור הראשון נמשך גוש של 30 ליטראות בחבל שעובר על גלגלת, ובשביל החיכוך מוקצות 10 ליטראות: שליש מהעומס. באיור השני הגוש עומד על צד קטן יותר, וההקצאה נשארת 10 ליטראות. בגיליון תלויות גם 30 ליטראות כנגד הגוש עצמו. על שולחן אופקי אין בהן צורך, ו־10 הליטראות לבדן היו מזיזות אותו.",
+        },
+        alt: {
+          en: "A large engraved sheet with more than twenty small drawings of blocks, rollers, axles and balances, each pulled by hanging weights and surrounded by handwritten-style German text.",
+          he: "גיליון מודפס גדול ובו יותר מעשרים ציורים קטנים של גושים, גלילים, צירים ומאזניים, שמשקולות תלויות מושכות אותם, וסביבם טקסט גרמני בכתב מעוטר.",
+        },
+        term: "friction",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "f = \\mu N",
+        text: {
+          en: "Both rules in one line. The friction f is proportional to the force N that presses the surfaces together, and the area of contact is not in the formula at all. Amontons found μ to be about one third for every pair he tried, all of them greased. Today μ is measured for each pair of materials, with one value for starting to move and usually a smaller one for sliding.",
+          he: "שני הכללים בשורה אחת. החיכוך f פרופורציונלי לכוח N שמצמיד את המשטחים, ושטח המגע בכלל לא מופיע בנוסחה. אמונטון מצא ש־μ הוא בערך שליש בכל הצירופים שניסה, וכולם היו משומנים. היום מודדים את μ לכל צירוף של חומרים בנפרד, עם ערך אחד לתחילת התנועה וערך אחר, בדרך כלל קטן יותר, להחלקה.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "friction-and-drag" },
+      },
+      {
+        tex: "\\frac{p_1}{T_1} = \\frac{p_2}{T_2}",
+        text: {
+          en: "The gas rule he found in 1702, in modern form. Keep the volume of a gas fixed and its pressure p grows in step with its temperature T, counted from absolute zero. Amontons had no such scale. He stated the result as a proportion: the same warming adds the same fraction to the pressure, whether the air was thin or dense at the start.",
+          he: "כלל הגזים שמצא ב־1702, בצורתו של היום. כשהנפח של גז קבוע, הלחץ p שלו גדל ביחס ישר לטמפרטורה T, שנמדדת מהאפס המוחלט. לאמונטון לא היה סולם כזה. הוא ניסח את התוצאה כיחס: אותו חימום מוסיף ללחץ אותו חלק יחסי, בין שהאוויר היה דליל בהתחלה ובין שהיה דחוס.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+      },
+      {
+        tex: "t_0 = -100\\,\\frac{51.5}{73 - 51.5} \\approx -240\\ {}^\\circ\\mathrm{C}",
+        text: {
+          en: "Where his thermometer points. Between melting ice and boiling water, 100 degrees apart, the pressure rose from 51.5 to 73 inches of mercury, or 0.215 inches a degree. Go down from the ice point at that rate and the pressure is used up after 240 degrees. This is a later reading of his numbers in Celsius degrees, a scale that did not exist in his day. The true value is 273.15 degrees below the ice point.",
+          he: "לאן מצביע מד החום שלו. בין קרח נמס למים רותחים, הפרש של 100 מעלות, עלה הלחץ מ־51.5 ל־73 אינץ׳ של כספית, כלומר 0.215 אינץ׳ למעלה. אם יורדים מנקודת הקרח באותו קצב, הלחץ אוזל אחרי 240 מעלות. זו קריאה מאוחרת של המספרים שלו במעלות צלזיוס, סולם שלא היה קיים בימיו. הערך הנכון הוא 273.15 מעלות מתחת לנקודת הקרח.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "what-is-temperature" },
+      },
+    ],
+    table: {
+      title: { en: "The thermometer of 1703", he: "מד החום מ־1703" },
+      intro: {
+        en: "Amontons read temperature from the pressure of enclosed air, in Paris inches of mercury. The middle column is his. The last one puts a straight line through his two points.",
+        he: "אמונטון קרא את הטמפרטורה מהלחץ של אוויר כלוא, באינצ׳ים פריזאיים של כספית. הטור האמצעי הוא שלו. הטור האחרון מעביר קו ישר דרך שתי הנקודות שלו.",
+      },
+      header: [
+        { en: "State", he: "מצב" },
+        { en: "Pressure", he: "לחץ" },
+        { en: "Temperature", he: "טמפרטורה" },
+      ],
+      rows: [
+        [{ en: "Boiling water", he: "מים רותחים" }, { en: "73 inches", he: "73 אינץ׳" }, "100 °C"],
+        [{ en: "Melting ice", he: "קרח נמס" }, { en: "51½ inches", he: "51½ אינץ׳" }, "0 °C"],
+        [{ en: "No pressure left, by the line", he: "לא נשאר לחץ, לפי הקו" }, "0", "−240 °C"],
+        [{ en: "Absolute zero, value today", he: "האפס המוחלט, הערך של היום" }, "0", "−273.15 °C"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/logesavecunein00fontuoft",
+        label: { en: "Fontenelle's Éloges, with the life of Amontons, in French", he: "ההספדים של פונטנל, ובהם תולדות אמונטון, בצרפתית" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/amontons-guillaume",
+        label: { en: "Guillaume Amontons, with a list of his papers", he: "גיום אמונטון, עם רשימת מאמריו" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+      {
+        url: "https://dbc.wroc.pl//Content/1564/PDF/001333.pdf",
+        label: { en: "Coulomb on Amontons' experiments, Théorie des machines simples, 1821 edition, in French", he: "קולון על הניסויים של אמונטון, Théorie des machines simples‏, מהדורת 1821, בצרפתית" },
+        publisher: "Dolnośląska Biblioteka Cyfrowa",
+      },
+      {
+        url: "https://www.ifm.eng.cam.ac.uk/uploads/Hutchings_Leonardo_Friction_2016_v2.pdf",
+        label: { en: "Leonardo da Vinci's studies of friction (Ian Hutchings, 2016)", he: "מחקרי החיכוך של לאונרדו דה וינצ׳י (איאן האצ׳ינגס, 2016)" },
+        publisher: "University of Cambridge",
+      },
+      {
+        url: "http://hotairengines.org/primitive-air-engine/amontons-1699",
+        label: { en: "The fire mill, with the engraving of 1699", he: "טחנת האש, עם התחריט מ־1699" },
+        publisher: "hotairengines.org",
+      },
+      {
+        url: "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Cold",
+        label: { en: "Cold: Amontons' numbers and the search for absolute zero", he: "קור: המספרים של אמונטון והחיפוש אחר האפס המוחלט" },
+        publisher: "Encyclopædia Britannica, 1911, on Wikisource",
+      },
+      {
+        url: "https://www.lindahall.org/about/news/scientist-of-the-day/guillaume-amontons",
+        label: { en: "Scientist of the day: Guillaume Amontons", he: "מדען היום: גיום אמונטון" },
+        publisher: "Linda Hall Library",
+      },
+    ],
+    terms: ["friction", "static-friction", "kinetic-friction", "normal-force", "thermometer", "absolute-zero", "ideal-gas-law", "heat-engine", "atmospheric-pressure"],
+  },
+  "george-gabriel-stokes": {
+    figures: [
+      figure("george-gabriel-stokes/chestnut-bark-fluorescence.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Horse-chestnut bark in water", he: "קליפת ערמון הסוסים במים" },
+        caption: {
+          en: "A substance from horse-chestnut bark glows as it dissolves. The beaker is lit with violet light of 403 nanometres, at the edge of what the eye can see. The esculin that seeps from the bark takes this light in and gives out light of a longer wavelength, so its currents shine in the dark water. Stokes used solutions of this bark in his experiments on fluorescence.",
+          he: "חומר מקליפת ערמון הסוסים זוהר כשהוא נמס. הכוס מוארת באור סגול של 403 ננומטר, בקצה התחום שהעין רואה. האסקולין שיוצא מהקליפה בולע את האור הזה ופולט אור באורך גל ארוך יותר, ולכן הזרמים שלו מאירים במים החשוכים. סטוקס השתמש בתמיסות של הקליפה הזאת בניסויי הפלואורסצנציה שלו.",
+        },
+        alt: {
+          en: "A photograph of a glass beaker in a dark room: bright swirls and curls of glowing liquid spread through the water.",
+          he: "צילום של כוס זכוכית בחדר חשוך: מערבולות וסלסולים של נוזל זוהר מתפשטים במים.",
+        },
+      }),
+      figure("george-gabriel-stokes/jubilee-1899.avif", {
+        beside: "biography",
+        at: 7,
+        title: { en: "Fifty years a professor, 2 June 1899", he: "חמישים שנה כפרופסור, 2 ביוני 1899" },
+        caption: {
+          en: "Stokes among his guests at Pembroke College, Cambridge. He sits in the middle of the front row of chairs with his hat in his lap. At this celebration the university gave him a gold medal struck for the occasion, and Alfred Cornu brought him the Arago medal from the Academy of Sciences in Paris. In his reply Stokes said that he ought to have worked a good deal harder.",
+          he: "סטוקס בין אורחיו בפמברוק קולג׳, קיימברידג׳. הוא יושב באמצע שורת הכיסאות הקדמית והכובע על ברכיו. בחגיגה הזאת העניקה לו האוניברסיטה מדליית זהב שהוטבעה לכבודו, ואלפרד קורני הביא לו את מדליית אראגו מהאקדמיה למדעים בפריז. בתשובתו אמר סטוקס שהיה צריך לעבוד הרבה יותר קשה.",
+        },
+        alt: {
+          en: "An old group photograph of several dozen men, many in academic gowns, seated and standing before an ivy-covered college building with tall Gothic windows.",
+          he: "תצלום קבוצתי ישן של כמה עשרות גברים, רבים מהם בגלימות אקדמיות, יושבים ועומדים לפני בניין קולג׳ מכוסה קיסוס עם חלונות גותיים גבוהים.",
+        },
+      }),
+      figure("george-gabriel-stokes/flow-past-a-sphere.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Slow flow around a sphere", he: "זרימה איטית סביב כדור" },
+        caption: {
+          en: "The flow that Stokes solved, seen by someone falling with the sphere. The fluid comes from below, parts smoothly and closes again behind, with no eddies, so the picture is the same above and below. The drag F_d points up and the pull of gravity F_g, less the buoyancy, points down. When the two are equal the sphere falls at a steady speed.",
+          he: "הזרימה שסטוקס פתר, כפי שרואה אותה מי שנופל עם הכדור. הזורם מגיע מלמטה, נפתח בצורה חלקה ונסגר שוב מאחור, בלי מערבולות, ולכן התמונה זהה מעל הכדור ומתחתיו. הגרר F_d מצביע למעלה, ומשיכת הכובד F_g, פחות כוח העילוי, מצביעה למטה. כששניהם שווים, הכדור נופל במהירות קבועה.",
+        },
+        alt: {
+          en: "A diagram of a ball with smooth lines of flow bending around it; an arrow marked F d points up from the ball and an arrow marked F g points down.",
+          he: "תרשים של כדור שקווי זרימה חלקים מתעקלים סביבו; חץ שמסומן F d מצביע מהכדור למעלה וחץ שמסומן F g מצביע למטה.",
+        },
+        term: "stokes-law",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "F_d = 6\\pi\\eta r v",
+        text: {
+          en: "Stokes' law: the drag on a sphere of radius r moving at speed v through a fluid of viscosity η. The density of the fluid does not appear, because at such small speeds its inertia does not matter. The law is good when the Reynolds number is well below 1: for cloud droplets, dust in air, or a steel ball in honey. Raindrops and footballs are far outside it.",
+          he: "חוק סטוקס: הגרר על כדור ברדיוס r שנע במהירות v בזורם שצמיגותו η. צפיפות הזורם אינה מופיעה, כי במהירויות קטנות כאלה האינרציה שלו אינה חשובה. החוק טוב כשמספר ריינולדס קטן בהרבה מ־1: לטיפות ענן, לאבק באוויר או לכדור פלדה בדבש. טיפות גשם וכדורי רגל נמצאים הרחק מחוץ לתחום שלו.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "friction-and-drag" },
+      },
+      {
+        tex: "v_t = \\frac{2\\,(\\rho_s - \\rho)\\,g\\,r^2}{9\\,\\eta}",
+        text: {
+          en: "The steady speed of a small falling sphere, where the drag equals the weight less the buoyancy. ρₛ is the density of the sphere and ρ that of the fluid. The speed grows with the square of the radius, so a droplet ten times smaller falls a hundred times more slowly. Read the other way, a timed fall gives the viscosity of the fluid or the size of the sphere.",
+          he: "המהירות הקבועה של כדור קטן נופל, כשהגרר שווה למשקל פחות כוח העילוי. ρₛ היא צפיפות הכדור ו־ρ צפיפות הזורם. המהירות גדלה לפי ריבוע הרדיוס, ולכן טיפה קטנה פי עשרה נופלת לאט יותר פי מאה. בכיוון ההפוך, מדידת זמן הנפילה נותנת את צמיגות הזורם או את גודל הכדור.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "viscosity-and-reynolds-number" },
+      },
+      {
+        tex: "\\rho\\left(\\frac{\\partial \\mathbf v}{\\partial t} + (\\mathbf v\\cdot\\nabla)\\mathbf v\\right) = -\\nabla p + \\eta\\,\\nabla^2\\mathbf v + \\rho\\,\\mathbf g",
+        text: {
+          en: "Newton's second law for a small piece of a fluid of constant density. The mass times the acceleration is on one side; on the other are the push of the pressure, the internal friction and gravity. For slow, small motions the second term in the brackets can be dropped. That is what Stokes did to find the flow around a sphere.",
+          he: "החוק השני של ניוטון לחלק קטן של זורם בצפיפות קבועה. באגף אחד המסה כפול התאוצה; באגף השני דחיפת הלחץ, החיכוך הפנימי והכבידה. בתנועות איטיות וקטנות אפשר להשמיט את האיבר השני שבסוגריים. כך עשה סטוקס כדי למצוא את הזרימה סביב כדור.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "viscosity-and-reynolds-number" },
+      },
+      {
+        tex: "\\oint_C \\mathbf F\\cdot d\\boldsymbol{\\ell} = \\iint_S (\\nabla\\times\\mathbf F)\\cdot d\\mathbf A",
+        text: {
+          en: "Stokes' theorem. Add up a field F along a closed loop C and you get the same number as when you add up its curl over any surface S that the loop bounds. Thomson sent it to Stokes in a letter of 1850, and Stokes asked for the proof in the examination that Maxwell sat in 1854. It turns the laws of electricity and magnetism from statements about loops into statements about points.",
+          he: "משפט סטוקס. מחברים את השדה F לאורך לולאה סגורה C ומקבלים אותו מספר כמו בחיבור הרוטור שלו על פני כל משטח S שהלולאה היא השפה שלו. תומסון שלח אותו לסטוקס במכתב מ־1850, וסטוקס ביקש את ההוכחה בבחינה שבה נבחן מקסוול ב־1854. בעזרתו חוקי החשמל והמגנטיות עוברים מטענות על לולאות לטענות על נקודות.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "the-four-equations" },
+      },
+    ],
+    table: {
+      title: { en: "How fast does a cloud droplet fall?", he: "באיזו מהירות נופלת טיפת ענן?" },
+      intro: {
+        en: "Stokes compared his law with the older one, in which drag grows as the square of the speed. His figures are converted from inches. His value for the viscosity of air was too low, so the speeds from his law with today's viscosity are about half of his own.",
+        he: "סטוקס השווה את החוק שלו לחוק הישן, שבו הגרר גדל לפי ריבוע המהירות. המספרים שלו הומרו מאינצ׳ים. הערך שהיה לו לצמיגות האוויר היה נמוך מדי, ולכן המהירויות לפי החוק שלו עם הצמיגות של היום הן בערך חצי מאלה שמצא.",
+      },
+      header: [
+        { en: "Way of calculating", he: "דרך החישוב" },
+        { en: "Droplet of 0.025 mm", he: "טיפה של ⁦0.025 mm⁩" },
+        { en: "Droplet of 0.0025 mm", he: "טיפה של ⁦0.0025 mm⁩" },
+      ],
+      rows: [
+        [{ en: "The old square law", he: "החוק הריבועי הישן" }, "81 cm/s", "26 cm/s"],
+        [{ en: "Stokes in 1850", he: "סטוקס ב־1850" }, "4.0 cm/s", "0.040 cm/s"],
+        [{ en: "Stokes' law, viscosity of today", he: "חוק סטוקס, הצמיגות של היום" }, "1.9 cm/s", "0.019 cm/s"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/b22464074",
+        label: { en: "On the effect of the internal friction of fluids on the motion of pendulums, 1851", he: "על השפעת החיכוך הפנימי של זורמים על תנועת מטוטלות, 1851" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/MathematicalAndPhysicalPapersIii",
+        label: { en: "Mathematical and Physical Papers, volume 3, with the papers on pendulums and fluorescence", he: "המאמרים המקובצים, כרך 3, עם המאמרים על המטוטלות ועל הפלואורסצנציה" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/memoirscientific01stokuoft",
+        label: { en: "Memoir and Scientific Correspondence, 1907, with his daughter's recollections", he: "זיכרונות והתכתבות מדעית, 1907, עם זיכרונותיה של בתו" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://ClerkMaxwellFoundation.org/SmithsPrizeExam_Stokes.pdf",
+        label: { en: "The Smith's Prize paper of 1854; question 8 is Stokes' theorem", he: "בחינת פרס סמית מ־1854; שאלה 8 היא משפט סטוקס" },
+        publisher: "James Clerk Maxwell Foundation",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/DSB/Stokes.pdf",
+        label: { en: "Stokes in the Dictionary of Scientific Biography", he: "סטוקס במילון הביוגרפי למדענים" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+      {
+        url: "https://cdn.ima.org.uk/wp/wp-content/uploads/2019/08/Fluids-Fluorescence-and-a-Hat-Full-of-Beetles-from-MT-August-2019.pdf",
+        label: { en: "Fluids, fluorescence and a hat full of beetles (2019)", he: "זורמים, פלואורסצנציה וכובע מלא חיפושיות (2019)" },
+        publisher: "Institute of Mathematics and its Applications",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Stokes/",
+        label: { en: "George Gabriel Stokes, a biography", he: "ג׳ורג׳ גבריאל סטוקס, ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["stokes-law", "drag", "viscosity", "terminal-velocity", "reynolds-number", "navier-stokes-equations", "curl", "light-polarization", "brownian-motion"],
+  },
+  "jean-d-alembert": {
+    figures: [
+      figure("jean-d-alembert/principle-1743.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The principle in his own words, 1743", he: "העיקרון במילותיו שלו, 1743" },
+        caption: {
+          en: "Page 51 of the Traité de dynamique. The passage in italics is the principle: split the motions a, b, c given to the bodies each into two others, so that with one set alone the bodies would keep their motions undisturbed, and with the other set alone \"the system would have remained at rest\". The page speaks of motions, not of a force of inertia.",
+          he: "עמוד 51 ב־Traité de dynamique. הקטע באותיות נטויות הוא העיקרון: מפרקים כל אחת מן התנועות a, b, c שניתנו לגופים לשתי תנועות, כך שעם הקבוצה האחת לבדה היו הגופים שומרים על תנועתם בלי הפרעה, ועם הקבוצה השנייה לבדה ״המערכת הייתה נשארת במנוחה״. העמוד מדבר על תנועות, לא על כוח אינרציה.",
+        },
+        alt: {
+          en: "A printed page headed De Dynamique, numbered 51, with two paragraphs of French text, part of the second in italics, and a small ornament below.",
+          he: "עמוד מודפס בכותרת De Dynamique ומספרו 51, ובו שתי פסקאות בצרפתית, חלק מן השנייה באותיות נטויות, ומתחתן עיטור קטן.",
+        },
+        term: "fictitious-force",
+      }),
+      figure("jean-d-alembert/encyclopedie-1751.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "The Encyclopédie, volume 1, 1751", he: "האנציקלופדיה, כרך 1, 1751" },
+        caption: {
+          en: "The title page names both editors: Diderot put the work in order and published it, \"and as to the mathematical part\" it was d'Alembert, of the academies of Paris and Berlin and the Royal Society of London.",
+          he: "בשער מופיעים שני העורכים: דידרו סידר את החיבור והוציא אותו לאור, ״ובאשר לחלק המתמטי״ עשה זאת ד׳אלמבר, חבר האקדמיות של פריז ושל ברלין והחברה המלכותית בלונדון.",
+        },
+        alt: {
+          en: "A title page in French, Encyclopédie, ou Dictionnaire raisonné des sciences, des arts et des métiers, Tome premier, with an engraved vignette and the date M. DCC. LI.",
+          he: "שער בצרפתית: Encyclopédie, ou Dictionnaire raisonné des sciences, des arts et des métiers, Tome premier, עם תחריט קטן והתאריך M. DCC. LI.",
+        },
+      }),
+      figure("jean-d-alembert/vibrating-string-1747.avif", {
+        beside: "formulas",
+        at: 2,
+        title: { en: "The solution in print", he: "הפתרון בדפוס" },
+        caption: {
+          en: "Page 216 of the Berlin Academy's volume for 1747. The last line gives the general equation of the curve: y = Ψ(t + s) + Γ(t − s), where s is the position along the string and t stands for the time. The units are chosen so that the wave speed is 1.",
+          he: "עמוד 216 בכרך של האקדמיה בברלין לשנת 1747. בשורה האחרונה המשוואה הכללית של העקומה: ⁦y = Ψ(t + s) + Γ(t − s)⁩, כאשר s הוא המקום לאורך המיתר ו־t מייצג את הזמן. היחידות נבחרו כך שמהירות הגל היא 1.",
+        },
+        alt: {
+          en: "A printed page numbered 216 with French text and rows of equations in Greek and Latin letters, the last one reading y equals psi of t plus s, plus gamma of t minus s.",
+          he: "עמוד מודפס שמספרו 216, ובו טקסט בצרפתית ושורות של משוואות באותיות יווניות ולטיניות. האחרונה אומרת ש־y שווה לפסי של t ועוד s, ועוד גמא של t פחות s.",
+        },
+        term: "wave-equation",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\sum_i \\left(\\mathbf F_i - m_i\\,\\mathbf a_i\\right)\\cdot\\delta\\mathbf r_i = 0",
+        text: {
+          en: "D'Alembert's principle as textbooks print it. Fᵢ are the applied forces, mᵢaᵢ the mass times acceleration of each body, and δrᵢ any small shift that the rods and strings allow. The forces that hold the system together do no work in such a shift and drop out. His own statement of 1743 has no such formula: it is about lost motions that balance.",
+          he: "עקרון ד׳אלמבר כפי שהוא נדפס בספרי הלימוד. ⁦Fᵢ⁩ הם הכוחות שמופעלים, ⁦mᵢaᵢ⁩ הוא המסה כפול התאוצה של כל גוף, ו־⁦δrᵢ⁩ הוא כל הזזה קטנה שהמוטות והחוטים מתירים. הכוחות שמחזיקים את המערכת יחד לא עושים עבודה בהזזה כזאת ונעלמים מן המשוואה. בניסוח שלו מ־1743 אין נוסחה כזאת: הוא מדבר על תנועות אבודות שמאזנות זו את זו.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "non-inertial-frames" },
+      },
+      {
+        tex: "\\frac{\\partial^2 y}{\\partial t^2} = c^2\\,\\frac{\\partial^2 y}{\\partial x^2}",
+        text: {
+          en: "The wave equation. y is how far the string is pushed aside at position x and time t. The more sharply the string is bent at a point, the faster that point accelerates back. For a string with tension T and mass μ per metre, the wave speed is c = √(T/μ).",
+          he: "משוואת הגלים. y הוא ההסטה של המיתר הצידה במקום x ובזמן t. ככל שהמיתר מכופף יותר בנקודה, כך גדולה תאוצתה חזרה. במיתר שמתיחותו T ומסתו μ לכל מטר, מהירות הגל היא ⁦c = √(T/μ)⁩.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "the-wave-equation" },
+      },
+      {
+        tex: "y(x,t) = \\Psi(ct + x) + \\Gamma(ct - x)",
+        text: {
+          en: "Every solution is two shapes that travel in opposite directions at speed c without changing. Where they meet they simply add. If the string is held still at x = 0, the two cancel there at every moment, so Γ = −Ψ: a wave that reaches the end comes back upside down.",
+          he: "כל פתרון הוא שתי צורות שנעות בכיוונים מנוגדים במהירות c בלי להשתנות. במקום שבו הן נפגשות הן פשוט מתחברות. אם המיתר קבוע ב־⁦x = 0⁩, השתיים מבטלות שם זו את זו בכל רגע, ולכן ⁦Γ = −Ψ⁩: גל שמגיע לקצה חוזר הפוך.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "the-wave-equation" },
+      },
+      {
+        tex: "F_{D} = 0 \\qquad (\\eta = 0)",
+        text: {
+          en: "His paradox of 1752. In a steady stream of a fluid with no viscosity η, the pressure on the front of a body is balanced by the pressure on the back, and the drag is zero. Real drag exists because every fluid has some viscosity, however small.",
+          he: "הפרדוקס שלו מ־1752. בזרימה קבועה של נוזל בלי צמיגות η, הלחץ על חזית הגוף מתאזן עם הלחץ מאחוריו, וההתנגדות היא אפס. ההתנגדות האמיתית קיימת מפני שלכל נוזל יש צמיגות, קטנה ככל שתהיה.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "friction-and-drag" },
+      },
+      {
+        tex: "L = \\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|",
+        text: {
+          en: "The ratio test, from volume 5 of the Opuscules, in modern notation. Compare each term of an endless sum with the one before it. If the ratio settles at an L below 1, the sum is finite; above 1 it is not; at exactly 1 the test says nothing.",
+          he: "מבחן המנה, מתוך כרך 5 של ה־Opuscules, בכתיב של היום. משווים כל איבר בסכום אינסופי לאיבר שלפניו. אם היחס מתייצב על L קטן מ־1, הסכום סופי; אם הוא גדול מ־1, לא; אם הוא 1 בדיוק, המבחן לא אומר דבר.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "The Earth's axis in 1749 and today", he: "ציר כדור הארץ ב־1749 והיום" },
+      intro: {
+        en: "Numbers from his book on precession and nutation beside modern ones. The size of the nutation he took from Bradley's observations; the shape of the ellipse he calculated. The modern nutation values are those of the largest term, which follows the Moon's nodes.",
+        he: "מספרים מספרו על הנקיפה והנוטציה לצד הערכים של היום. את גודל הנוטציה לקח מן התצפיות של ברדלי; את צורת האליפסה חישב בעצמו. ערכי הנוטציה של היום הם של הרכיב הגדול ביותר, שעוקב אחרי נקודות החיתוך של מסלול הירח.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "In his book", he: "בספרו" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Precession of the equinoxes in a year", he: "נקיפת נקודות השוויון בשנה" }, "50″", "50.3″"],
+        [{ en: "Tilt of the axis, from least to greatest", he: "נטיית הציר, מן הקטנה לגדולה ביותר" }, "18″", "18.4″"],
+        [{ en: "Axes of the pole's ellipse", he: "צירי האליפסה של הקוטב" }, { en: "about 3 to 4 (0.75)", he: "בערך 3 ל־4 (0.75)" }, { en: "6.8″ to 9.2″ (0.74)", he: "⁦6.8″⁩ ל־⁦9.2″⁩ (0.74)" }],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/b30530593",
+        label: { en: "Traité de dynamique (Paris, 1743), a scanned copy", he: "Traité de dynamique (פריז, 1743), עותק סרוק" },
+        publisher: "Wellcome Library, on the Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/berlin-histoire-1747-pub1749_images",
+        label: { en: "The Berlin volume for 1747, with the vibrating string on page 214", he: "הכרך של ברלין לשנת 1747, ובו המיתר הרוטט בעמוד 214" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/bub_gb_82xlL0ilO7UC",
+        label: { en: "Recherches sur la précession des équinoxes (1749), a scanned copy", he: "Recherches sur la précession des équinoxes (1749), עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/b30524271",
+        label: { en: "His book on the resistance of fluids (1752), a scanned copy", he: "ספרו על התנגדות הנוזלים (1752), עותק סרוק" },
+        publisher: "Wellcome Library, on the Internet Archive",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/DSB/DAlembert.pdf",
+        label: { en: "D'Alembert, from the Dictionary of Scientific Biography", he: "ד׳אלמבר, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["wave-equation", "fictitious-force", "drag", "inertia", "superposition-principle", "precession-of-equinoxes", "nutation", "viscosity", "derivative"],
+  },
+  "gaspard-gustave-de-coriolis": {
+    figures: [
+      figure("gaspard-gustave-de-coriolis/travail-1829.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "\"I use the name travail\"", he: "״אני מכנה בשם travail״" },
+        caption: {
+          en: "Page iii of the preface to Du calcul de l'effet des machines, 1829. Coriolis names work, proposes the dynamode as its unit and halves the living force. The second footnote says that Navier and Prony had already used the word travail in passing.",
+          he: "עמוד iii בהקדמה ל־Du calcul de l'effet des machines, ‏1829. קוריוליס נותן שם לעבודה, מציע לה את היחידה ״דינמוד״ וחוצה את הכוח החי. הערת השוליים השנייה מציינת שנאוויה ופרוני כבר השתמשו במילה travail בדרך אגב.",
+        },
+        alt: {
+          en: "A printed page of French text with the words travail, dynamode and force vive in italics, and two footnotes under a rule.",
+          he: "עמוד מודפס בצרפתית ובו המילים travail, dynamode ו־force vive באותיות נטויות, ושתי הערות שוליים מתחת לקו.",
+        },
+        term: "work",
+      }),
+      figure("gaspard-gustave-de-coriolis/billiard-paths-1835.avif", {
+        beside: "formulas",
+        at: 3,
+        title: { en: "Paths of a ball after a collision", he: "מסלולי כדור אחרי התנגשות" },
+        caption: {
+          en: "Plate 10 of the billiards book, 1835. Each line is the path of a ball after it hits another. The curved parts are parabolas, drawn while the ball still slides; the straight parts are where it rolls. In Fig. 60 the ball was already rolling when it hit. The friction between the balls is exaggerated so that its effect can be seen.",
+          he: "לוח 10 בספר הביליארד, 1835. כל קו הוא מסלול של כדור אחרי שפגע בכדור אחר. הקטעים המעוקלים הם פרבולות, כל עוד הכדור מחליק; בקטעים הישרים הוא מתגלגל. ב־Fig. 60 הכדור כבר התגלגל כשפגע. החיכוך בין הכדורים הוגזם כדי שיראו את השפעתו.",
+        },
+        alt: {
+          en: "An engraved plate with two fans of thin lines, each spreading from one point: some lines run straight, others curve first and then straighten.",
+          he: "לוח חרוט ובו שתי מניפות של קווים דקים שיוצאים כל אחת מנקודה אחת: חלק מהקווים ישרים, ואחרים מתעקלים ואז מתיישרים.",
+        },
+        term: "kinetic-friction",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\mathbf F_{C} = -2m\\,\\boldsymbol\\Omega\\times\\mathbf v_{\\text{rot}}",
+        text: {
+          en: "The Coriolis force. Ω is the angular velocity of the turning frame and v_rot the velocity measured in it. The force is perpendicular to both, so it turns the path and does no work. On the Earth it is small: at 45° latitude a 1 kg body moving at 10 m/s feels a sideways force of 0.001 N, a ten-thousandth of its weight.",
+          he: "כוח קוריוליס. Ω היא המהירות הזוויתית של המערכת המסתובבת, ו־⁦v_rot⁩ היא המהירות שנמדדת בה. הכוח מאונך לשתיהן, ולכן הוא מסובב את המסלול ולא עושה עבודה. על כדור הארץ הוא קטן: בקו רוחב ⁦45°⁩ פועל על גוף של ⁦1 kg⁩ שנע ב־⁦10 m/s⁩ כוח הצידה של ⁦0.001 N⁩, עשירית האלפית ממשקלו.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "non-inertial-frames" },
+      },
+      {
+        tex: "W = \\int \\mathbf F\\cdot d\\mathbf r",
+        text: {
+          en: "Work, travail in his book: at each step, the force times the distance moved along it, added up over the path. A force square to the motion does none. The unit today is the joule. His dynamode, 1,000 kg raised by 1 m, is about 9,807 J.",
+          he: "עבודה, travail בספרו: בכל צעד הכוח כפול הדרך שנעשתה לאורכו, מסוכם על פני המסלול. כוח שמאונך לתנועה לא עושה עבודה. היחידה היום היא ג׳ול. הדינמוד שלו, ⁦1,000 kg⁩ שמורמים ב־⁦1 m⁩, הוא בערך ⁦9,807 J⁩.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "energy-and-work" },
+      },
+      {
+        tex: "W_{\\text{net}} = \\Delta\\!\\left(\\tfrac12 m v^2\\right)",
+        text: {
+          en: "Why he halved the living force. With ½mv² the net work equals the change exactly; with the old mv² every calculation carried a factor of 2. The quantity is now called kinetic energy.",
+          he: "למה הוא חצה את הכוח החי. עם ⁦½mv²⁩ העבודה הכוללת שווה בדיוק לשינוי; עם ⁦mv²⁩ הישן נגרר בכל חישוב גורם 2. הגודל הזה נקרא היום אנרגיה קינטית.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "energy-and-work" },
+      },
+      {
+        tex: "v_{\\text{f}} = \\tfrac57\\left(v + \\tfrac25\\,R\\,\\omega\\right)",
+        text: {
+          en: "The speed of a billiard ball once it rolls, if it starts with speed v and forward spin ω and its radius is R. A ball struck through its centre has no spin at first and ends with 5/7 of its speed: 2 m/s becomes 1.43 m/s. How strong the friction is does not matter; it only decides how soon the rolling starts.",
+          he: "מהירותו של כדור ביליארד מרגע שהוא מתגלגל, אם התחיל במהירות v ובסיבוב קדימה ω, ורדיוסו R. כדור שמכים בו דרך מרכזו מתחיל בלי סיבוב ומסיים עם ⁦5/7⁩ ממהירותו: ⁦2 m/s⁩ נעשים ⁦1.43 m/s⁩. עוצמת החיכוך לא משנה את התוצאה; היא רק קובעת מתי יתחיל הגלגול.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "rolling-motion" },
+      },
+    ],
+    table: {
+      title: { en: "Work from one kilogram of coal, 1829", he: "עבודה מקילוגרם פחם אחד, 1829" },
+      intro: {
+        en: "One unit of work lets very different engines be compared. These are the figures Coriolis collected on page 209 of his book, in dynamodes, with the same values in joules (1 dynamode = 9,807 J). The last row is his own calculation, for a case in which all the heat of the coal goes into steam.",
+        he: "יחידת עבודה אחת מאפשרת להשוות בין מנועים שונים מאוד. אלה המספרים שקוריוליס אסף בעמוד 209 בספרו, בדינמודים, ולצידם אותם ערכים בג׳ול (דינמוד אחד הוא ⁦9,807 J⁩). השורה האחרונה היא חישוב שלו, למקרה שבו כל החום של הפחם עובר לקיטור.",
+      },
+      header: [
+        { en: "Engine", he: "מנוע" },
+        { en: "Dynamodes", he: "דינמודים" },
+        { en: "Megajoules", he: "מגה־ג׳ול" },
+      ],
+      rows: [
+        [{ en: "Woolf engines at the Anzin mines", he: "מנועי וולף במכרות אנזן" }, "22–32", "0.22–0.31"],
+        [{ en: "Best high-pressure engines in France", he: "מנועי הלחץ הגבוה הטובים בצרפת" }, "115", "1.13"],
+        [{ en: "Engines at the Cornish mines, after Tredgold", he: "מנועים במכרות קורנוול, לפי טרדגולד" }, "137–170", "1.34–1.67"],
+        [{ en: "Coriolis's theory, with no heat lost", he: "התאוריה של קוריוליס, בלי אובדן חום" }, "753", "7.38"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/ducalculdeleffe00corigoog",
+        label: { en: "Du calcul de l'effet des machines (Paris, 1829), a scanned copy", he: "Du calcul de l'effet des machines (פריז, 1829), עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/theoriemathmati00corigoog",
+        label: { en: "The billiards book (Paris, 1835), a scanned copy", he: "ספר הביליארד (פריז, 1835), עותק סרוק" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://journals.openedition.org/bibnum/1100",
+        label: { en: "The papers of 1831 and 1835, with a commentary by Alexandre Moatti", he: "המאמרים מ־1831 ומ־1835, עם פירוש של אלכסנדר מואטי" },
+        publisher: "BibNum, OpenEdition Journals",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/DSB/Coriolis.pdf",
+        label: { en: "Coriolis, from the Dictionary of Scientific Biography", he: "קוריוליס, מתוך המילון לביוגרפיה מדעית" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["coriolis-force", "centrifugal-force", "fictitious-force", "work", "kinetic-energy", "angular-velocity", "foucault-pendulum", "kinetic-friction", "rolling-without-slipping"],
   },
 };

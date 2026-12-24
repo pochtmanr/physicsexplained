@@ -1,0 +1,12 @@
+{
+  "name": "Angle of Repose",
+  "whatItSolves": "Gives the steepest slope on which a body at rest stays at rest under friction alone. It follows from setting the pull of gravity along the slope equal to the static friction limit.",
+  "whenToUse": "To measure a static coefficient with nothing but a tilting board, or to find whether a block, a parked car or a crate on a ramp will slip. The same idea, with the friction between grains, gives the slope of a heap of dry sand.",
+  "whenNotTo": "Not when another force acts along or into the slope, such as a rope, a push or glue. It does not say how a body moves once it slides; that takes the kinetic coefficient.",
+  "commonMistakes": "Including the mass: it cancels, so a heavier block slips at the same angle. Using μk instead of μs. Confusing the angle with the coefficient: μs = 0.5 means 26.6°, not 0.5 rad.",
+  "validity": "Holds as well as the static friction rule does: dry surfaces, no adhesion, and a body that slips before it topples over.",
+  "symbols": {
+    "theta_c": "Critical angle of the slope to the horizontal, at which slipping starts.",
+    "mu_s": "Coefficient of static friction between body and slope."
+  }
+}

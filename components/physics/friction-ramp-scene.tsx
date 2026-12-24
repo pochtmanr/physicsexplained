@@ -11,6 +11,7 @@ import {
   SceneReadout,
   SceneSlider,
   SceneStage,
+  drawArrow,
   drawFocusRing,
   drawLabel,
   hexToRgba,
@@ -32,6 +33,8 @@ const RAMP_METRES = 6;
 const RAMP_MAX_PX = 640;
 /** Side of the block at scale 1. */
 const BLOCK_SIZE = 26;
+/** Length of an arrow as long as the whole weight, at scale 1. */
+const WEIGHT_ARROW = 48;
 /** Keys whose guide entry is about the block, the critical line and the angle. */
 const BLOCK_KEYS = ["speed", "acceleration"];
 const CRITICAL_KEYS = ["critical", "muStatic"];
@@ -53,7 +56,7 @@ function distanceToSegment(px: number, py: number, ax: number, ay: number, bx: n
 }
 
 /**
- * FIG.04a — a block on a ramp with friction. It stays put while tan θ ≤ μ_s
+ * FIG.05b — a block on a ramp with friction. It stays put while tan θ ≤ μ_s
  * and slides once the angle passes the critical angle arctan μ_s, then
  * accelerates at g(sin θ − μ_k cos θ).
  *
@@ -83,6 +86,9 @@ export function FrictionRampScene() {
   const staticHolds = isBlockStatic(angle, muStatic);
   /** Acceleration along the slope while sliding (negative: friction is braking it). */
   const slideAccel = G * (Math.sin(angle) - muKinetic * Math.cos(angle));
+  /** Forces along the slope, as fractions of the weight. */
+  const pull = Math.sin(angle);
+  const frictionNow = () => (isHeld() ? pull : muKinetic * Math.cos(angle));
   const isHeld = () => slideRef.current.v === 0 && staticHolds;
   const atBottom = () => slideRef.current.s >= RAMP_METRES;
 
@@ -124,10 +130,18 @@ export function FrictionRampScene() {
       y: endY + along * Math.sin(angle) + ny * blockSize * 0.5,
     };
   };
-  const badgeY = pad + u(4);
+  // The state is written on the ground row, opposite the angle, where the
+  // ramp and the block never reach.
+  const badgeY = originY + u(14);
 
   const hover = useSceneHover(canvasRef, (px, py) => {
     const block = blockAt(slideRef.current.s);
+    const along = (px - block.x) * Math.cos(angle) - (py - block.y) * Math.sin(angle);
+    const off = Math.abs((px - block.x) * Math.sin(angle) + (py - block.y) * Math.cos(angle));
+    if (off <= u(7) && along < -blockSize / 2 && -along <= blockSize / 2 + o(WEIGHT_ARROW) * pull + u(6)) return "pull";
+    if (off <= u(7) && along > blockSize / 2 && along <= blockSize / 2 + o(WEIGHT_ARROW) * frictionNow() + u(6)) {
+      return "friction";
+    }
     if (Math.hypot(px - block.x, py - block.y) <= blockSize * 0.75 + u(6)) return "speed";
     if (px >= width * 0.5 && Math.abs(py - badgeY) <= u(10)) return "speed";
     if (distanceToSegment(px, py, originX, originY, critEndX, critEndY) <= u(9)) return "critical";
@@ -211,15 +225,6 @@ export function FrictionRampScene() {
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
-      if (criticalFocused) {
-        drawLabel(
-          ctx,
-          `θc = ${((thetaCrit * 180) / Math.PI).toFixed(1)}°`,
-          critEndX,
-          critEndY - u(12),
-          { bounds, color: tokens.cyan, align: "center", font: tokens.fontLabel, plate: tokens.bg1, scale },
-        );
-      }
 
       // Angle at the foot of the ramp: an arc while it is pointed at, and the
       // value under the ground line, clear of the ramp at every angle.
@@ -230,7 +235,7 @@ export function FrictionRampScene() {
         ctx.arc(originX, originY, u(30), -angle, 0);
         ctx.stroke();
       }
-      drawLabel(ctx, `θ = ${angleDeg.toFixed(1)}°`, originX, originY + u(14), {
+      drawLabel(ctx, `θ = ${angleDeg.toFixed(1)}°`, pad - u(10), originY + u(14), {
         bounds,
         color: angleFocused ? tokens.cyan : tokens.textDim,
         font: tokens.fontHud,
@@ -247,9 +252,31 @@ export function FrictionRampScene() {
         ctx.shadowBlur = u(10);
       }
       ctx.fillRect(-blockSize / 2, -blockSize / 2, blockSize, blockSize);
+      ctx.shadowBlur = 0;
+      // The two forces along the slope, to one scale: the pull of gravity
+      // down it, friction up it. While the block is held they are equal.
+      const force = (dir: 1 | -1, share: number, color: string, on: boolean) => {
+        const len = o(WEIGHT_ARROW) * share;
+        if (len < 1) return;
+        const from = (dir * blockSize) / 2;
+        drawArrow(ctx, from, 0, from + dir * len, 0, color, o(on ? 3 : 2), Math.min(o(7), len));
+      };
+      force(-1, pull, tokens.amber, activeKey === "pull");
+      force(1, frictionNow(), tokens.magenta, activeKey === "friction");
       ctx.restore();
       if (blockFocused) {
         drawFocusRing(ctx, block.x, block.y, blockSize * 0.75 + u(4), free ? tokens.cyan : tokens.textBright, scale);
+      }
+
+      // Over the block and its arrows, so that none of them hides it.
+      if (criticalFocused) {
+        drawLabel(
+          ctx,
+          `θc = ${((thetaCrit * 180) / Math.PI).toFixed(1)}°`,
+          critEndX,
+          critEndY - u(12),
+          { bounds, color: tokens.cyan, align: "center", font: tokens.fontLabel, plate: tokens.bg1, scale },
+        );
       }
 
       // State, top right.
@@ -277,7 +304,7 @@ export function FrictionRampScene() {
   };
 
   const { v } = slideRef.current;
-  const accelNow = isHeld() ? 0 : atBottom() ? 0 : slideAccel;
+  const accelNow = isHeld() ? 0 : slideAccel;
 
   return (
     <div ref={containerRef} className="scene-root w-full pb-4">
@@ -300,6 +327,18 @@ export function FrictionRampScene() {
                 value: `${((thetaCrit * 180) / Math.PI).toFixed(1)}°`,
                 color: "var(--color-cyan)",
                 guideKey: "critical",
+              },
+              {
+                label: t("pull"),
+                value: `${pull.toFixed(2)} mg`,
+                color: "var(--color-amber)",
+                guideKey: "pull",
+              },
+              {
+                label: t("friction"),
+                value: `${frictionNow().toFixed(2)} mg`,
+                color: "var(--color-magenta)",
+                guideKey: "friction",
               },
               { label: "μk", value: muKinetic.toFixed(2), guideKey: "muKinetic" },
               { label: "a", value: `${accelNow.toFixed(2)} m/s²`, guideKey: "acceleration" },

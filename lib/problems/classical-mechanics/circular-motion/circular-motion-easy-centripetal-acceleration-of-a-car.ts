@@ -9,7 +9,7 @@ import { centripetalAccel } from "@/lib/physics/circular-motion";
 
 export const inputs: Record<string, { value: number; units: string }> = {
   v: { value: 20, units: "m/s" },
-  r: { value: 50, units: "m" },
+  r: { value: 80, units: "m" },
 };
 
 export function solve(): Record<string, number> {

@@ -8,28 +8,32 @@ export interface EquationStrings {
   whenToUse: string;
   whenNotTo: string;
   commonMistakes: string;
+  /** When the formula holds, in one or two sentences. */
+  validity?: string;
+  /** What each symbol means, by the key of `Equation.symbols`. */
+  symbols?: Record<string, string>;
 }
 
 /** Cached per request/build pass: guides on one page often cite the same equation. */
 export const getEquationStringsForLocale = cache(loadEquationStrings);
 
 async function loadEquationStrings(slug: string, locale: string): Promise<EquationStrings | null> {
+  // Local preview of unpublished equations: the files win, so that edited text
+  // can be seen before it is published; see lib/problems/strings.ts.
+  if (
+    process.env.NODE_ENV === "development" &&
+    process.env.NEXT_RUNTIME !== "edge" &&
+    process.env.CONTENT_FROM_MDX === "1"
+  ) {
+    const { loadEquationStringsPreview } = await import("./strings-preview");
+    const preview = await loadEquationStringsPreview(slug, locale);
+    if (preview) return preview;
+  }
   const db = getServiceClient();
   const { data } = await db.from("equation_strings")
     .select("name, what_it_solves, when_to_use, when_not_to, common_mistakes")
     .eq("slug", slug).eq("locale", locale).maybeSingle();
-  if (!data) {
-    // Local preview of unpublished equations; see lib/problems/strings.ts.
-    if (
-      process.env.NODE_ENV === "development" &&
-      process.env.NEXT_RUNTIME !== "edge" &&
-      process.env.CONTENT_FROM_MDX === "1"
-    ) {
-      const { loadEquationStringsPreview } = await import("./strings-preview");
-      return loadEquationStringsPreview(slug, locale);
-    }
-    return null;
-  }
+  if (!data) return null;
   return {
     name: data.name,
     whatItSolves: data.what_it_solves,
@@ -37,6 +41,24 @@ async function loadEquationStrings(slug: string, locale: string): Promise<Equati
     whenNotTo: data.when_not_to,
     commonMistakes: data.common_mistakes,
   };
+}
+
+/**
+ * The parts of an equation's strings added by migration 0030. Asked for
+ * separately: the page must still open where that migration is not applied,
+ * and most callers need only the name.
+ */
+export async function getEquationDetails(
+  slug: string,
+  locale: string,
+): Promise<Pick<EquationStrings, "validity" | "symbols">> {
+  const strings = await getEquationStringsForLocale(slug, locale);
+  if (strings?.symbols || strings?.validity) return { validity: strings.validity, symbols: strings.symbols };
+  const { data, error } = await getServiceClient().from("equation_strings")
+    .select("validity, symbols")
+    .eq("slug", slug).eq("locale", locale).maybeSingle();
+  if (error || !data) return {};
+  return { validity: data.validity ?? undefined, symbols: data.symbols ?? undefined };
 }
 
 /** An equation's strings in the reader's language, or in English when it has not been translated. */

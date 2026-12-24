@@ -1,7 +1,15 @@
 {
   "name": "Centripetal Force",
   "whatItSolves": "Gives the net inward force needed to keep a mass m on a circle of radius r at speed v. It is a requirement, not a new kind of force: tension, gravity, friction or a normal force has to supply it.",
-  "whenToUse": "Finding the tension in a string, the friction a bend demands, the speed of an orbit or the limit at which something leaves its circle. Add up the real forces along the line to the centre and set the total equal to m·v²/r.",
-  "whenNotTo": "Do not add it to a free-body diagram as an extra force next to the real ones. In a rotating frame the same term appears with the opposite sign as the centrifugal force; do not use both at once.",
-  "commonMistakes": "Drawing the centripetal force as a separate arrow in addition to the tension or friction that supplies it. Forgetting the weight on a vertical circle. Giving the force an outward direction. Using the speed without squaring it."
+  "whenToUse": "To find the tension in a string, the friction a bend demands, the speed of an orbit, or the point at which something leaves its circle. Add up the parts of the real forces along the line to the centre and set the total equal to m·v²/r.",
+  "whenNotTo": "Never add it to a force diagram as an extra arrow beside the real forces. In a frame that turns with the body, the centrifugal force takes its place in the balance; do not use both ways of counting at once.",
+  "commonMistakes": "Drawing it as one more force besides the tension or friction that supplies it. Forgetting the weight on a vertical circle. Pointing it outward. Not squaring the speed.",
+  "validity": "Holds in an inertial frame at speeds far below the speed of light. If the speed also changes, it is the inward part of the net force only.",
+  "symbols": {
+    "Fc": "The net force towards the centre of the circle: the sum of the inward parts of all real forces on the body.",
+    "m": "The mass of the body.",
+    "v": "The speed of the body along the circle.",
+    "r": "The radius of the circle.",
+    "omega": "The angular velocity of the body about the centre, in radians per second."
+  }
 }

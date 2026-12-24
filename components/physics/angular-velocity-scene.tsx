@@ -24,15 +24,22 @@ import { angularFromPeriod, linearFromAngular } from "@/lib/physics/circular-mot
 
 /** Wheel radius in metres: what v = ωR refers to in the readout. */
 const WHEEL_R_PHYS = 1.0;
-/** Drawing size at which the wheel has its reference proportions (radius 100 px). */
+/** The second marked point sits at this fraction of the radius. */
+const INNER = 0.5;
+/** Drawing size at which the wheel has its reference proportions. */
 const REF_W = 360;
 const REF_H = 280;
-const WHEEL_R = 100;
-const DOT_R = 7;
-const ARROW_LEN = 38;
+const WHEEL_R = 84;
+const DOT_R = 6;
+/** Both velocity arrows share one scale: pixels per m/s at the reference size. */
+const ARROW_PX_PER_MS = 13;
+/** Shortest and longest period, seconds. */
+const PERIOD_MIN = 1;
+const PERIOD_MAX = 6;
 
 /**
- * FIG.04c — a wheel turning at ω = 2π/T, with the velocity of one rim point.
+ * FIG.04c — a wheel turning at ω = 2π/T, with the velocities of a point on the
+ * rim and of one halfway out, drawn to one scale: same ω, half the speed.
  *
  * The period can be changed while the wheel turns, so the angle is stepped
  * from where it is (`simulation`) instead of being read off ω·t, which would
@@ -58,6 +65,7 @@ export function AngularVelocityScene() {
 
   const omega = angularFromPeriod(period);
   const v = linearFromAngular(omega, WHEEL_R_PHYS);
+  const vInner = linearFromAngular(omega, WHEEL_R_PHYS * INNER);
 
   const scale = tokens.scale;
   const u = (n: number) => n * scale;
@@ -70,34 +78,31 @@ export function AngularVelocityScene() {
   const cy = height / 2;
   const wheelR = o(WHEEL_R);
   const dotR = o(DOT_R);
-  const arrowLen = o(ARROW_LEN);
-  const rimPoint = (phase: number) => ({
-    x: cx + wheelR * Math.cos(phase),
-    y: cy + wheelR * Math.sin(phase),
+  const arrowLen = o(ARROW_PX_PER_MS * v);
+  /** Point at a fraction of the radius, turning counter-clockwise. */
+  const pointAt = (phase: number, fraction: number) => ({
+    x: cx + wheelR * fraction * Math.cos(phase),
+    y: cy - wheelR * fraction * Math.sin(phase),
   });
 
-  // The rim point (its speed), the radius line to it, the rim (one lap: the
-  // period) or the inside of the wheel (how fast it turns).
+  // A marked point or its arrow (its speed), the radius line, the rim (one lap:
+  // the period) or the inside of the wheel (how fast it turns).
   const hover = useSceneHover(canvasRef, (px, py) => {
     const phase = phaseRef.current;
-    const dot = rimPoint(phase);
-    const tx = -Math.sin(phase);
-    const ty = Math.cos(phase);
-    if (Math.hypot(px - dot.x, py - dot.y) <= dotR + u(9)) return "speed";
-    // Along the velocity arrow.
-    const along = (px - dot.x) * tx + (py - dot.y) * ty;
-    const across = Math.abs((px - dot.x) * -ty + (py - dot.y) * tx);
-    if (along >= 0 && along <= arrowLen + u(6) && across <= u(9)) return "speed";
+    const way = { x: -Math.sin(phase), y: -Math.cos(phase) };
+    for (const [key, fraction] of [["speed", 1], ["inner", INNER]] as const) {
+      const dot = pointAt(phase, fraction);
+      if (Math.hypot(px - dot.x, py - dot.y) <= dotR + u(9)) return key;
+      const along = (px - dot.x) * way.x + (py - dot.y) * way.y;
+      const across = Math.abs((px - dot.x) * -way.y + (py - dot.y) * way.x);
+      if (along >= 0 && along <= arrowLen * fraction + u(6) && across <= u(9)) return key;
+    }
     const r = Math.hypot(px - cx, py - cy);
     if (Math.abs(r - wheelR) <= u(9)) return "period";
     if (r < wheelR) {
-      // Distance from the radius line to the rim point.
-      const rx = Math.cos(phase);
-      const ry = Math.sin(phase);
-      const s = (px - cx) * rx + (py - cy) * ry;
-      const d = Math.abs((px - cx) * -ry + (py - cy) * rx);
-      if (s >= 0 && d <= u(9)) return "radius";
-      return "omega";
+      const s = (px - cx) * Math.cos(phase) - (py - cy) * Math.sin(phase);
+      const d = Math.abs((px - cx) * Math.sin(phase) + (py - cy) * Math.cos(phase));
+      return s >= 0 && d <= u(9) ? "radius" : "omega";
     }
     return null;
   });
@@ -138,7 +143,7 @@ export function AngularVelocityScene() {
         const ang = phase + (k * Math.PI) / 2;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + wheelR * Math.cos(ang), cy + wheelR * Math.sin(ang));
+        ctx.lineTo(cx + wheelR * Math.cos(ang), cy - wheelR * Math.sin(ang));
         ctx.stroke();
       }
       ctx.lineWidth = 1;
@@ -149,7 +154,7 @@ export function AngularVelocityScene() {
       ctx.arc(cx, cy, o(4), 0, Math.PI * 2);
       ctx.fill();
 
-      const dot = rimPoint(phase);
+      const dot = pointAt(phase, 1);
 
       // Radius to the tracked point, named while it is pointed at.
       if (activeKey === "radius") {
@@ -162,35 +167,48 @@ export function AngularVelocityScene() {
         ctx.lineWidth = 1;
       }
 
-      // Rim dot (the tracked particle)
-      ctx.shadowColor = hexToRgba(tokens.magenta, 0.55);
-      ctx.shadowBlur = u(10);
-      ctx.fillStyle = tokens.magenta;
+      // The circle of the inner point
+      ctx.strokeStyle = activeKey === "inner" ? tokens.amber : tokens.textFaint;
+      ctx.setLineDash([u(3), u(3)]);
       ctx.beginPath();
-      ctx.arc(dot.x, dot.y, dotR, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
+      ctx.arc(cx, cy, wheelR * INNER, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
 
-      // Tangent velocity arrow on the rim dot
-      const speedFocused = activeKey === "speed";
-      const tx = -Math.sin(phase);
-      const ty = Math.cos(phase);
-      const tipX = dot.x + arrowLen * tx;
-      const tipY = dot.y + arrowLen * ty;
-      drawArrow(ctx, dot.x, dot.y, tipX, tipY, tokens.cyan, speedFocused ? u(3) : u(2), o(7));
-      if (speedFocused) drawFocusRing(ctx, dot.x, dot.y, dotR + u(6), tokens.magenta, scale);
-
-      drawLabel(ctx, "v = ωR", tipX + u(6), tipY + u(4), {
-        bounds,
-        color: tokens.cyan,
-        font: tokens.fontHudSmall,
-        plate: speedFocused ? tokens.bg1 : undefined,
-        scale,
-      });
+      // The two marked points with their velocities, to one scale. A label
+      // sits past the tip, and past the dot when the arrow is short.
+      const way = { x: -Math.sin(phase), y: -Math.cos(phase) };
+      const points = [
+        { key: "speed", fraction: 1, name: "v", color: tokens.cyan },
+        { key: "inner", fraction: INNER, name: "v/2", color: tokens.amber },
+      ] as const;
+      for (const { key, fraction, name, color } of points) {
+        const on = activeKey === key;
+        const at = pointAt(phase, fraction);
+        const len = arrowLen * fraction;
+        drawArrow(ctx, at.x, at.y, at.x + len * way.x, at.y + len * way.y, color, u(on ? 3 : 2), Math.min(o(7), len));
+        ctx.shadowColor = hexToRgba(color, 0.55);
+        ctx.shadowBlur = u(8);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(at.x, at.y, dotR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        if (on) drawFocusRing(ctx, at.x, at.y, dotR + u(6), color, scale);
+        const gap = Math.max(len, dotR) + u(15);
+        drawLabel(ctx, name, at.x + gap * way.x, at.y + gap * way.y, {
+          bounds,
+          color,
+          align: "center",
+          font: tokens.fontHudSmall,
+          plate: on ? tokens.bg1 : undefined,
+          scale,
+        });
+      }
 
       // Names of the emphasised quantity, on plates.
       if (activeKey === "radius") {
-        drawLabel(ctx, `R = ${WHEEL_R_PHYS.toFixed(1)} m`, (cx + dot.x) / 2, (cy + dot.y) / 2, {
+        drawLabel(ctx, `R = ${WHEEL_R_PHYS.toFixed(1)} m`, cx - (dot.x - cx) * 0.4, cy - (dot.y - cy) * 0.4, {
           bounds,
           color: tokens.cyan,
           align: "center",
@@ -246,6 +264,12 @@ export function AngularVelocityScene() {
                 color: "var(--color-cyan)",
                 guideKey: "speed",
               },
+              {
+                label: "v (R/2)",
+                value: `${vInner.toFixed(2)} m/s`,
+                color: "var(--color-amber)",
+                guideKey: "inner",
+              },
               { label: "R", value: `${WHEEL_R_PHYS.toFixed(1)} m`, guideKey: "radius" },
             ]}
           />
@@ -255,8 +279,8 @@ export function AngularVelocityScene() {
             label={t("period")}
             guideKey="period"
             value={period}
-            min={0.5}
-            max={5}
+            min={PERIOD_MIN}
+            max={PERIOD_MAX}
             step={0.05}
             onChange={setPeriod}
             display={`${period.toFixed(2)} s`}

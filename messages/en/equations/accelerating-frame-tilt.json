@@ -1,0 +1,13 @@
+{
+  "name": "Tilt of a Hanging Bob in an Accelerating Frame",
+  "whatItSolves": "Gives the angle from the vertical at which a hanging weight settles in a vehicle that speeds up or slows down on a level track.",
+  "whenToUse": "A lamp, a strap or a plumb line in a train, car or aircraft with steady acceleration along the level. Read the other way round, it turns a hanging weight into an accelerometer. The surface of a liquid tilts from the level by the same angle.",
+  "whenNotTo": "While the bob still swings, or while the acceleration changes. On a slope or in a lift the acceleration is not level, and g and a must be added as vectors first.",
+  "commonMistakes": "Using the sine in place of the tangent. Turning the ratio over to g/a. Tilting the bob the wrong way: it hangs back when the vehicle speeds up and swings forward when it brakes.",
+  "validity": "Holds for a steady level acceleration once the bob has come to rest in the vehicle. The mass and the length of the string do not matter.",
+  "symbols": {
+    "theta": "Angle between the string and the true vertical.",
+    "a": "Size of the vehicle's level acceleration.",
+    "g": "Acceleration of free fall, a positive number."
+  }
+}

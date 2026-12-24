@@ -1,0 +1,13 @@
+{
+  "name": "Static Friction Limit",
+  "whatItSolves": "Gives the largest friction force a surface can exert on a body that is not sliding over it: μs times the normal force. Below that limit the friction is whatever is needed to keep the body at rest.",
+  "whenToUse": "To decide whether something will slip: a crate that is pushed, a block on a slope, a foot on the floor, a tyre in a bend, a ladder against a wall. Find the friction needed for no slipping, then compare it with μs·N.",
+  "whenNotTo": "Do not use it to find the friction on a body at rest that is not about to slip; that comes from the balance of the other forces. Once the body slides, use kinetic friction. It does not describe lubricated surfaces, or adhesive ones such as sticky tape.",
+  "commonMistakes": "Writing fs = μs·N for every body at rest: a book on a level table with nothing pushing it has no friction at all. Taking N = mg on a slope or when the applied force has a vertical part. Thinking static friction always opposes motion; it drives a walker forward.",
+  "validity": "An empirical rule for dry solid surfaces. The coefficient depends on both materials, their finish and cleanliness, and rises slowly with the time the surfaces have been at rest. Tabulated values are typical, not exact.",
+  "symbols": {
+    "f_s": "Static friction force, along the surface.",
+    "mu_s": "Coefficient of static friction for the pair of surfaces.",
+    "N": "Normal force: the push of the surface on the body, perpendicular to the surface."
+  }
+}

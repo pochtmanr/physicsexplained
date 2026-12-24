@@ -1,7 +1,14 @@
 {
   "name": "Position–Time Relation",
-  "whatItSolves": "Gives the displacement of an object under constant acceleration after a time t. Use it when you need distance traveled and do not know — or want to avoid finding — the final velocity.",
-  "whenToUse": "Constant-acceleration rectilinear motion. Applies equally to vertical free-fall (a = g downward) and horizontal braking problems.",
-  "whenNotTo": "Breaks down when acceleration changes with time. Gives displacement, not total path length, so it can mislead if the object reverses direction.",
-  "commonMistakes": "Using total time T instead of the sub-interval time t. Forgetting the ½ factor, which doubles the answer. Substituting distance for displacement — if the object turns around, the equation still gives the net displacement, not the odometer reading."
+  "whatItSolves": "Gives the change in position of a body that moves with constant acceleration for a time t. The first term is the distance at the starting velocity, the second is what the change of velocity adds. Together they are the area under the velocity–time graph.",
+  "whenToUse": "Use it for constant acceleration along a line when the final velocity is neither known nor wanted. With zero acceleration it becomes distance = velocity × time. The position itself is the starting position plus d.",
+  "whenNotTo": "It fails when the acceleration changes with time. If the body turns round on the way, d is the displacement, not the length of the path.",
+  "commonMistakes": "Forgetting the ½, which comes from the area of a triangle. Squaring only the number and not the unit of time. Mixing signs, for example taking upward as positive for the velocity and downward as positive for g. Reporting d as the distance travelled after the body has turned back.",
+  "validity": "Constant acceleration along a straight line, at speeds far below that of light. The form solved for t gives the first arrival at d when d and v_0 are not negative; it needs a nonzero acceleration.",
+  "symbols": {
+    "d": "displacement: final position minus starting position",
+    "v0": "velocity at the start",
+    "a": "constant acceleration",
+    "t": "time elapsed since the start"
+  }
 }

@@ -1,0 +1,14 @@
+{
+  "name": "Top Speed on a Level Bend",
+  "whatItSolves": "Gives the highest speed at which a car can follow a level bend of radius r before its tyres slide.",
+  "whenToUse": "An unbanked bend on which friction alone supplies the inward force: cars, bicycles, runners on a level track. Turned round, it gives the tightest bend for a given speed.",
+  "whenNotTo": "On a banked road, where the normal force helps. While braking or speeding up in the bend, which uses part of the grip. When the tyres are already sliding: then kinetic friction acts.",
+  "commonMistakes": "Keeping the mass in the formula: it cancels. Using the coefficient of kinetic friction although the tyres are not sliding. Forgetting the square root. Leaving the speed in km/h.",
+  "validity": "A level road, steady speed, and friction that is at most a fixed fraction of the normal force. Real tyres follow that rule only roughly, and downforce or aerodynamic lift changes the limit.",
+  "symbols": {
+    "vmax": "The highest speed at which the bend can be taken without sliding.",
+    "mus": "The coefficient of static friction between tyres and road: about 0.7 on a dry road and 0.4 on a wet one, as cautious typical values. Clean dry concrete can reach about 1.0.",
+    "g": "The acceleration of free fall.",
+    "r": "The radius of the bend."
+  }
+}

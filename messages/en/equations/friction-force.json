@@ -1,7 +1,15 @@
 {
-  "name": "Friction Force",
-  "whatItSolves": "Gives the maximum static friction or the kinetic friction force on an object in contact with a surface. F_f = μN, where N is the normal force and μ is the relevant friction coefficient.",
-  "whenToUse": "Any problem involving surfaces in contact: blocks on floors or ramps, braking vehicles, objects being pushed or pulled. Use μ_s for the threshold of motion and μ_k once sliding begins.",
-  "whenNotTo": "The Coulomb friction model is an approximation. It fails for very high normal forces (cold welding), for lubricated or rolling contacts, and for very soft materials. It also does not apply to fluid drag.",
-  "commonMistakes": "Using μ_s (static) instead of μ_k (kinetic) after motion has started, or vice versa. Computing N as simply mg when the surface is inclined — on an incline N = mg·cos θ. Treating friction as always opposing motion when the object is stationary: static friction opposes the tendency, not necessarily actual motion."
+  "name": "Friction Between Solids",
+  "whatItSolves": "Gives the friction between two dry surfaces from the force that presses them together. While they do not slide, friction takes any value up to a limit; while they slide, it has one value.",
+  "whenToUse": "For blocks on floors and slopes, brakes, tyres and shoes. Use the first part to test whether something starts to slide, and the second once it is sliding.",
+  "whenNotTo": "For lubricated surfaces, for wheels that roll, and for motion through air or water. It is also poor for very soft or sticky materials such as rubber or tape.",
+  "commonMistakes": "Setting static friction equal to its limit when less is needed. Using the weight in place of the normal force on a slope or under an angled pull. Taking friction to be always against the motion: on a shoe or a driven wheel, static friction points forwards.",
+  "validity": "An empirical rule for dry solids. The coefficients depend on both surfaces and are known to perhaps ten percent; that friction does not depend on contact area or speed is only approximately true.",
+  "symbols": {
+    "fs": "The force of static friction, between surfaces that do not slide over each other.",
+    "fk": "The force of kinetic friction, between surfaces that do.",
+    "mus": "The coefficient of static friction, a number that depends on the two materials.",
+    "muk": "The coefficient of kinetic friction, usually smaller than the static one.",
+    "N": "The normal force that presses the surfaces together."
+  }
 }

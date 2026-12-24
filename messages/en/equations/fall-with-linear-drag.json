@@ -1,0 +1,17 @@
+{
+  "name": "Falling from Rest with Linear Drag",
+  "whatItSolves": "Gives the speed at every moment of a fall from rest when drag is proportional to the speed. The gap to the terminal speed shrinks exponentially, with one time constant.",
+  "whenToUse": "Small bodies sinking in a viscous fluid, to find how fast they settle and whether the settling time can be ignored. The same equation describes a charging capacitor and a warming thermometer.",
+  "whenNotTo": "Not for skydivers, balls or raindrops, whose drag is quadratic. Not for a body with a starting speed; then the exponential multiplies the difference between the starting and the terminal speed.",
+  "commonMistakes": "Taking τ for the time to reach terminal speed: after one τ the speed is 63 percent of it, after three 95 percent. Using it beside a terminal speed found from the quadratic law.",
+  "validity": "Starts from rest at t = 0. Linear drag must hold at every speed up to the terminal one, so the Reynolds number at the terminal speed must be well below 1. For times much shorter than τ it becomes v = gt.",
+  "symbols": {
+    "v": "Speed at time t.",
+    "v_t": "Terminal speed.",
+    "t": "Time since the body was released from rest.",
+    "tau": "Time constant: the time to reach 63 percent of the terminal speed.",
+    "m": "Mass of the falling body.",
+    "b": "Linear drag coefficient.",
+    "g": "Acceleration of free fall."
+  }
+}

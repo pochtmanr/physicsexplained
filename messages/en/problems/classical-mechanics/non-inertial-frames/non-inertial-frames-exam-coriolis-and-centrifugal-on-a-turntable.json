@@ -16,18 +16,18 @@
         },
         {
           "id": "c",
-          "text": "Coriolis 2·m·ω·v and centrifugal m·ω·r, both outward.",
-          "why": "The centrifugal force has ω squared, m·ω²·r. And the Coriolis force is sideways, not outward."
+          "text": "Coriolis 2·m·Ω·v and centrifugal m·Ω·r, both outward.",
+          "why": "The centrifugal force has Ω squared, m·Ω²·r. And the Coriolis force is sideways, not outward."
         },
         {
           "id": "d",
-          "text": "Centrifugal m·ω²·r, outward from the axis, and Coriolis 2·m·ω·v, perpendicular to the velocity."
+          "text": "Centrifugal m·Ω²·r, outward from the axis, and Coriolis 2·m·Ω·v, perpendicular to the velocity."
         }
       ]
     },
     "F_cor": {
       "prompt": "Find the size of the Coriolis force on the puck.",
-      "hint": "The velocity is perpendicular to the rotation axis, so F = 2·m·ω·v.",
+      "hint": "The velocity is perpendicular to the rotation axis, so F = 2·m·Ω·v.",
       "commonMistakes": [
         "left out the factor 2",
         "used the puck's distance r in place of its speed v"
@@ -35,15 +35,15 @@
     },
     "F_cf": {
       "prompt": "Find the size of the centrifugal force on the puck.",
-      "hint": "F = m·ω²·r, with r = 0.50 m.",
+      "hint": "F = m·Ω²·r, with r = 0.50 m.",
       "commonMistakes": [
-        "forgot to square ω",
+        "forgot to square Ω",
         "used the speed v in place of the distance r"
       ]
     },
     "a_cor": {
       "prompt": "Find the sideways acceleration that the Coriolis force gives the puck.",
-      "hint": "a = F/m = 2·ω·v. It does not depend on the mass.",
+      "hint": "a = F/m = 2·Ω·v. It does not depend on the mass.",
       "commonMistakes": [
         "divided by the mass twice",
         "left out the factor 2"
@@ -51,5 +51,5 @@
     }
   },
   "finalAnswerProse": "The Coriolis force is 1.2 N, sideways to the motion, and the centrifugal force is 0.45 N, outward. The puck's path bends with a sideways acceleration of 12 m/s².",
-  "walkthrough": "In the frame of the turntable two fictitious forces act on a moving object.\n\nThe Coriolis force is −2m·(Ω × v). The puck's velocity lies in the plane of the table and the rotation axis is perpendicular to it, so the size is simply 2·m·ω·v = 2 × 0.10 × 3.0 × 2.0 = 1.2 N. It is perpendicular to the velocity, so it bends the path sideways and leaves the speed alone.\n\nThe centrifugal force is m·ω²·r = 0.10 × 3.0² × 0.50 = 0.45 N, pointing away from the axis.\n\nThe sideways acceleration is a = 2·ω·v = 12 m/s², more than g. That is why the path curves so sharply when watched from the table.\n\nSeen from the ground, neither force exists. No horizontal force acts on the puck at all, and it moves in a straight line at constant velocity while the table turns underneath it."
+  "walkthrough": "In the frame of the turntable two fictitious forces act on a moving object.\n\nThe Coriolis force is −2m·(Ω × v). The puck's velocity lies in the plane of the table and the rotation axis is perpendicular to it, so the size is simply 2·m·Ω·v = 2 × 0.10 × 3.0 × 2.0 = 1.2 N. It is perpendicular to the velocity, so on its own it bends the path sideways and leaves the speed alone.\n\nThe centrifugal force is m·Ω²·r = 0.10 × 3.0² × 0.50 = 0.45 N, pointing away from the axis.\n\nThe sideways acceleration is a = 2·Ω·v = 12 m/s², more than g. That is why the path curves so sharply when watched from the table.\n\nSeen from the ground, neither force exists. No horizontal force acts on the puck at all, and it moves in a straight line at constant velocity while the table turns underneath it."
 }

@@ -7,146 +7,179 @@ import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { FirstLawScene } from "@/components/physics/first-law-scene";
 import { FMaScene } from "@/components/physics/f-ma-scene";
 import { ActionReactionScene } from "@/components/physics/action-reaction-scene";
+import { FreeBodyDiagramScene } from "@/components/physics/free-body-diagram-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Isaac Newton", href: "/physicists/isaac-newton" },
   { type: "physicist", label: "Galileo Galilei", href: "/physicists/galileo-galilei" },
   { type: "physicist", label: "Robert Hooke", href: "/physicists/robert-hooke" },
-  { type: "term", label: "Inertia", href: "/dictionary/inertia" },
-  { type: "term", label: "Mass", href: "/dictionary/mass" },
+  { type: "term", label: "Newton's laws of motion", href: "/dictionary/newtons-laws-of-motion" },
   { type: "term", label: "Force", href: "/dictionary/force" },
-  { type: "term", label: "Newton's Laws of Motion", href: "/dictionary/newtons-laws-of-motion" },
-  { type: "term", label: "Inertial Frame", href: "/dictionary/inertial-frame" },
+  { type: "term", label: "Mass", href: "/dictionary/mass" },
+  { type: "term", label: "Weight", href: "/dictionary/weight" },
+  { type: "term", label: "Normal force", href: "/dictionary/normal-force" },
+  { type: "term", label: "Inertia", href: "/dictionary/inertia" },
+  { type: "term", label: "Inertial frame", href: "/dictionary/inertial-frame" },
 ]}>
 
 
 <TopicHeader
   eyebrow="FIG.03 · MOTION AND NEWTON'S LAWS"
   title="NEWTON'S THREE LAWS"
-  subtitle="Inertia, force, and reaction — the three sentences that still run the world."
+  subtitle="The three sentences that still run the world."
 />
 
-<Section index={1} title="The first law">
+<Section index={1} title="A question in Cambridge">
 
-In the summer of 1665 the plague reached Cambridge. The university closed. <PhysicistLink slug="isaac-newton">Isaac Newton</PhysicistLink>, twenty-two years old and a year out of his bachelor's degree, rode home to his mother's farm at Woolsthorpe in Lincolnshire and stayed there for most of the next two years. In that quiet, empty house he invented the calculus, worked out the composition of white light with a prism, and began the chain of reasoning that would become universal gravitation. He told almost no one. When he wrote it up twenty-two years later in the *Philosophiæ Naturalis Principia Mathematica* — the *Principia* — the book opened with three sentences that replaced two thousand years of physics.
+In August 1684 the astronomer Edmond Halley travelled to Cambridge to put a question to <PhysicistLink slug="isaac-newton">Isaac Newton</PhysicistLink>. In January he had discussed it in London with Christopher Wren and <PhysicistLink slug="robert-hooke">Robert Hooke</PhysicistLink>. If the Sun pulls on a planet with a force that weakens as the square of the distance, what curve does the planet follow? Hooke said that he could prove the answer, but he did not produce the proof.
 
-The first of them is a statement about what happens when nothing happens.
+The visit is known only from recollections written down decades later. In the version that Abraham de Moivre told in 1727, Newton answered at once that the curve would be an ellipse. Asked how he knew, he said that he had calculated it. Then he could not find the calculation among his papers, and promised to do it again and send it.
 
-<Callout variant="math">
-Every body continues in its state of rest, or of uniform motion in a straight line, unless acted upon by a force.
-</Callout>
+In November Halley received nine pages, now known as *De motu corporum in gyrum*, "On the motion of bodies in an orbit". He went straight back to ask for more. Newton worked on little else for the next year and a half, and the nine pages grew into the *Philosophiæ Naturalis Principia Mathematica*. It appeared in July 1687, and Halley carried the financial risk himself.
 
-A body at rest stays at rest. A body in motion keeps moving — in a straight line, at constant speed — forever, unless something pushes on it. This sounds obvious now. It was not obvious. Aristotle had taught for two thousand years that motion required a continuous cause: a cart needs horses, an arrow needs the air pushing it from behind, a stone falls because it seeks its natural place at the centre of the world. Stop pushing, and the cart stops. The intuition was excellent for carts; it was wrong about everything else.
+Before the planets, before gravity, the book sets down eight definitions and then three "Axioms, or Laws of Motion". Everything after them is argued from those three sentences. This page asks of each what it says, how it is known, and where it stops.
 
-<PhysicistLink slug="galileo-galilei">Galileo</PhysicistLink> was the first to see past it. He rolled balls along polished planes and noticed that the smoother the surface, the further they rolled. Extrapolate to perfect smoothness — no friction at all — and the ball would never stop. Motion is not what needs explaining. The *slowing down* is. It took Newton to turn that observation into a first principle.
+</Section>
 
-<SceneCard caption="FIG.03a — a block coasting with friction" className="w-full">
+<Section index={2} title="Motion needs no cause">
+
+The first law, in Andrew Motte's English translation, reads: "Every body perseveres in its state of rest, or of uniform motion in a right line, unless it is compelled to change that state by forces impressed thereon." A right line is a straight line. The everyday view, and Aristotle's, is that a moving thing needs something to keep it moving. The cart stops when the horse stops. Newton's law says that the cart stops because the road and the axles push back on it. What needs a cause is a *change* of velocity, in size or in direction. This tendency to keep the velocity it has is a body's <Term slug="inertia">inertia</Term>.
+
+No body on Earth is free of resistance, so the law is checked by a trend. Reduce the friction, and the same push carries a body further, with no sign of a limit.
+
+<SceneCard caption="FIG.03a — One push, and then only friction. A block leaves with a speed of 3.2 m/s and slides until friction has stopped it. Lower the friction and it goes further; without friction it never stops." className="w-full">
   <FirstLawScene />
 </SceneCard>
 
-Push the friction slider to zero. The block, once moving, carries on forever. Every tick of friction you add is a force on the block, and the block decelerates exactly as much as that force dictates. The universe has no preference for rest — only for uniform motion in a straight line.
+The friction arrow points against the motion: it changes the velocity, it does not keep it. At zero friction nothing pushes the block at all, yet it moves. The law speaks of the *net* force: a parachutist who falls at a steady speed is pulled down by gravity and held back by the air just as strongly, and the two together count as no force.
+
+The first law also carries a hidden condition. Uniform motion relative to what? In a braking bus a ball on the floor rolls forward although nothing pushes it. Seen from the road, the ball only keeps its velocity while the bus loses its own. A frame of reference in which free bodies do move uniformly is called an <Term slug="inertial-frame">inertial frame</Term>, and the first law claims that such frames exist. The other two laws are written for them.
+
+If one frame is inertial, so is every frame that moves at a constant velocity relative to it. <PhysicistLink slug="galileo-galilei">Galileo</PhysicistLink> made the point in his *Dialogue* of 1632. Shut yourself in the cabin below decks of a large ship, he wrote, with butterflies, a bowl of fish and a bottle that drips into a vessel. While the ship moves steadily, all of them behave as they did when it stood still, and nothing in the cabin can tell you whether it is moving. Newton proved the same as a corollary of his laws. The ground under us is a very good inertial frame but not a perfect one, because the Earth turns; what that does is the subject of [non-inertial frames](/classical-mechanics/non-inertial-frames).
 
 </Section>
 
-<Section index={2} title="The second law">
+<Section index={3} title="Force, mass and acceleration">
 
-The first law says what happens without force. The second says what happens with it.
+The second law says what a net force does. In modern form, for a body of constant mass,
 
 <EquationBlock id="EQ.01">
-  <span className="font-mono text-lg">F = m·a</span>
+$$\sum \mathbf F = m\,\mathbf a$$
 </EquationBlock>
 
-The force on a body equals the body's <Term slug="mass">mass</Term> times the <Term slug="acceleration">acceleration</Term> it produces. Push something, and it accelerates. Push harder, it accelerates harder. Push the same way on something heavier, it accelerates less. Three letters, one equals sign, and a book of the rest of physics flows out.
+The left side is the vector sum of every <Term slug="force">force</Term> on the body. The right side is its <Term slug="mass">mass</Term> times its <Term slug="acceleration">acceleration</Term>. The acceleration points where the net force points, which need not be where the body is going: a ball thrown upwards moves up while its acceleration points down.
 
-What *is* mass? The second law is also its definition. Mass is the number that tells you how stubborn a body is — how much push you need to get a given change in velocity. A bowling ball and a tennis ball feel the same in your hand while they are still. Push them, and you discover the difference. Mass is the resistance to acceleration. It is the quantitative measure of <Term slug="inertia">inertia</Term>.
-
-What is force? Anything that pushes or pulls. Gravity is a <Term slug="force">force</Term>. The normal force from the ground is a force. Friction is a force. Tension in a rope is a force. The second law does not care where the force comes from; it only tells you what the force does once it is there. In Newton's original wording the equation read `F = dp/dt` — force is the rate of change of momentum, where momentum `p = m·v`. For constant mass the two forms are identical. For a rocket burning off fuel, or a raindrop accumulating water, the momentum form is the correct one.
-
-<SceneCard caption="FIG.03b — F = ma in real time" className="w-full">
+<SceneCard caption="FIG.03b — The same force gives a heavier body less acceleration. A constant net force acts on a ball that starts from rest. Change the force or the mass while it moves and see how fast it gains speed." className="w-full">
   <FMaScene />
 </SceneCard>
 
-Move the force slider. The acceleration is exactly F/m — you can read it off the screen. Move the mass slider. Heavier means slower. The arrow at the ball's right is the force; the length of its motion over time is the integral of that force divided by the mass. The physics really does fit on a single line.
+Double the force and the acceleration doubles. Double the mass and it halves. The unit of force follows: one newton, a name adopted in 1948, gives one kilogram an acceleration of 1 m/s².
 
-Newton's second law is the most reused equation in the history of science. Drop a ball: `a = g`. Stretch a spring by x: `a = −(k/m)·x`, the simple harmonic oscillator. Fire a rocket: `a = F_thrust / m_remaining`. Every differential equation of motion in classical mechanics starts here.
+Is this a law of nature, or only a definition of force? Part of it is a definition. Take two bodies that push on each other, measure both accelerations, and *call* the inverse of their ratio the ratio of the masses. What no definition can guarantee is what experiment then finds. The ratio is the same whether the bodies push through a spring, a collision or a magnet. Two bodies fastened together have the sum of their masses. Two forces acting together give the vector sum of the accelerations that each would give alone. Those are facts, and they make mass a property of the body.
+
+One force needs a name of its own. A body in free fall has the acceleration $g$, so the Earth must be pulling on it with
+
+<EquationBlock id="EQ.02">
+$$W = m g$$
+</EquationBlock>
+
+This is its <Term slug="weight">weight</Term>, a force in newtons; mass is in kilograms and stays the same on the Moon. That $g$ is the same for all bodies means that the pull of gravity is exactly proportional to inertia, and nothing in the three laws requires it. Newton therefore tested it. He hung two equal wooden boxes on threads eleven feet long, filled one with wood, put an equal weight of gold in the other, and watched them swing together. Then he did the same with silver, lead, glass, sand, salt, water and wheat. A difference of one part in a thousand would have shown, he wrote, and there was none. In 2022 the team of the MICROSCOPE satellite reported that titanium and platinum fall alike to a few parts in $10^{15}$.
 
 </Section>
 
-<Section index={3} title="The third law">
+<Section index={4} title="Newton's own wording, and what it covers">
 
-The third law is the quietest and the strangest.
+The formula $F = ma$ is not in the *Principia*. Law II says: "The alteration of motion is ever proportional to the motive force impressed; and is made in the direction of the right line in which that force is impressed." By "motion" Newton meant a quantity he had defined a few pages earlier, the mass multiplied by the velocity. We call it <Term slug="momentum">momentum</Term>, $\mathbf p = m\mathbf v$. The step from this sentence to an equation between force and acceleration, valid at every instant, was made by others. Jacob Hermann wrote the law in the notation of calculus in 1716, and Leonhard Euler presented it as a general principle of mechanics in a paper written in 1750.
 
-<Callout variant="math">
-For every action there is an equal and opposite reaction.
-</Callout>
+In Newton's quantity the law reads
 
-Forces always come in pairs. If A pushes on B, then B pushes back on A with a force exactly equal in magnitude and exactly opposite in direction. There is no such thing as a solitary force. A hand pressing on a wall feels the wall pressing on it. A rocket engine throws hot gas downward and the gas throws the rocket upward. A swimmer pushes water backward; the water pushes the swimmer forward. A bird's wing pushes air down; the air pushes the bird up. Walking is a third-law phenomenon: your foot pushes the ground backward, and the ground pushes you forward. Without that reaction, your feet would spin in place — as they do on ice.
+<EquationBlock id="EQ.03">
+$$\sum \mathbf F = \frac{d\mathbf p}{dt}$$
+</EquationBlock>
 
-<SceneCard caption="FIG.03c — two skaters pushing off" className="w-full">
+For a body of constant mass this is EQ.01 again, since then $d(m\mathbf v)/dt = m\,\mathbf a$. It says more for a *system*: if $\mathbf p$ is the total momentum of a fixed collection of matter, only forces from outside can change it.
+
+It is often said that this form also handles a rocket, whose mass changes, if one simply differentiates $m\mathbf v$ with $m$ varying. That is wrong. The result would contain the term $\mathbf v\,dm/dt$, and $\mathbf v$ depends on who is watching, while the force does not. EQ.03 holds when no matter crosses the boundary of the system. For a body that takes in or throws out matter, count the momentum of that matter too, and the law becomes
+
+<EquationBlock id="EQ.04">
+$$m\,\frac{d\mathbf v}{dt} = \sum \mathbf F + \mathbf u\,\frac{dm}{dt}$$
+</EquationBlock>
+
+where $\mathbf u$ is the velocity of the arriving or departing matter relative to the body. A rocket loses mass, so $dm/dt$ is negative, and its exhaust leaves backwards, so the last term points forwards. That term is the thrust.
+
+</Section>
+
+<Section index={5} title="Forces come in pairs">
+
+"To every action there is always opposed an equal reaction: or the mutual actions of two bodies upon each other are always equal, and directed to contrary parts." The second half is the clearer one. A force is always one body acting on another, and the other always acts back:
+
+<EquationBlock id="EQ.05">
+$$\mathbf F_{AB} = -\,\mathbf F_{BA}$$
+</EquationBlock>
+
+Here $\mathbf F_{AB}$ is the force of $A$ on $B$. Neither force comes first. They are one interaction, seen from its two ends.
+
+<SceneCard caption="FIG.03c — Equal forces, unequal speeds. Two skaters at rest push off each other. The forces are equal at every moment of the push; the lighter skater ends up faster." className="w-full">
   <ActionReactionScene />
 </SceneCard>
 
-Two ice skaters at rest on a frictionless pond. They plant hands and push. The force the left skater exerts on the right is exactly equal in magnitude to the force the right exerts on the left. But their masses may differ. The second law then demands that after the push, the velocities are inversely proportional to the masses: `m_A · v_A = −m_B · v_B`. A heavy skater barely moves; a light one flies off. This is momentum conservation, falling out of the third law before Module 2 has formally named it.
+Equal forces do not mean equal effects. Both forces last equally long, so by EQ.03 the two skaters receive equal and opposite momenta: $m_A \mathbf v_A = -\,m_B \mathbf v_B$. The speeds are in inverse proportion to the masses, and the total momentum stays at zero. That is the conservation of momentum for two bodies, and it follows from the second and third laws together.
 
-A common confusion is worth killing now. The "equal and opposite" pair of the third law acts on two *different* bodies — one force on A, one on B. The Earth pulls on a falling apple; the apple pulls back on the Earth. Both forces are real. The apple accelerates toward the Earth at 9.8 m/s²; the Earth accelerates toward the apple at an unimaginably tiny rate, because its mass is astronomical. Neither force cancels the other, because they act on different things.
+The common mistake is to let the two forces of a pair cancel. They cannot, because they act on *different* bodies. An apple of 0.1 kg is pulled by the Earth with about 1 N, and it pulls the Earth with the same 1 N. The apple gains 9.81 m/s every second; the Earth, with its $6 \times 10^{24}$ kg, accelerates at about $1.6 \times 10^{-25}$ m/s². Now lay the apple on a table. Its weight and the push of the table are equal and opposite too, but they are *not* a pair. Both act on the apple, one is gravity and the other is contact, and they balance only while the apple is at rest or moving steadily. The partner of the weight is the pull of the apple on the Earth. The partner of the table's push is the push of the apple on the table.
 
-</Section>
-
-<Section index={4} title="Inertial frames">
-
-Newton's laws do not hold in every frame of reference. They hold in frames that are not themselves accelerating.
-
-Stand in a train that moves at a steady hundred kilometres per hour along a perfectly straight track. Pour coffee. The coffee goes into the cup the same way it does in your kitchen. Juggle tennis balls. They arc and return the same way they do on a lawn. From inside, there is no experiment you can do with balls or coffee or pendulums that will tell you whether the train is moving at all. This is the **principle of Galilean relativity**, and it is a direct consequence of the first law: if uniform motion feels like rest, then the laws of physics cannot depend on how fast the frame is moving, as long as it is moving uniformly.
-
-Now let the train brake sharply. Your coffee lurches forward. A ball on the floor rolls. You, and the coffee, feel a force pulling you toward the front of the car, even though nothing is pushing you. That pseudo-force is the signature of a non-<Term slug="inertial-frame">inertial frame</Term> — a frame that is accelerating. Newton's laws, applied naively inside such a frame, would make you conclude that phantoms were pulling on things. The repair is easy: the laws only hold in frames that move uniformly. Call those frames *inertial*. Any frame moving at constant velocity relative to an inertial frame is also inertial. Frames that are rotating or accelerating are not.
-
-The surface of the Earth is approximately inertial for most experiments, but not exactly — it rotates once a day. Careful experiments reveal the Coriolis and centrifugal pseudo-forces that come from treating the rotating Earth as if it were inertial. Foucault's pendulum, swinging in the Panthéon in 1851, made the rotation directly visible: the plane of its swing rotates with the sky because the ground underneath rotates with the Earth.
-
-Einstein would later push this idea to its limit. Special relativity, in 1905, kept Galileo's observation — that the laws of physics are the same in every inertial frame — and added the insistence that the speed of light is the same in every inertial frame. General relativity, in 1915, went further still: gravity itself becomes the curvature of spacetime, and a freely falling body is in an inertial frame. Newton's first law, in its modern form, says that a body left alone follows a straight line in spacetime.
+Newton tested this law as well. He let hanging balls collide, corrected for the resistance of the air, and found that the momentum one lost was the momentum the other gained, within his accuracy. He also floated a magnet and a piece of iron side by side on water. If one had pulled harder than the other, the two together would have driven themselves along. They stayed at rest.
 
 </Section>
 
-<Section index={5} title="Woolsthorpe, 1666">
+<Section index={6} title="How to use the laws">
 
-The apple story is half-myth. Newton told it himself, late in life, to William Stukeley in the garden at Woolsthorpe in 1726. He said he had been sitting under an apple tree when one fell, and he began to wonder why the apple fell straight down toward the centre of the Earth rather than sideways. That wondering — so the story goes — led to universal gravitation. There probably was an apple. There was no apple-on-the-head. And the real insight was subtler.
+Most mistakes in mechanics are made before any algebra, by forgetting a force or adding one that is not there. The remedy is a drawing of one body and the forces on it, the *free-body diagram*:
 
-What Newton grasped in the plague years was that the same force that pulls the apple down also holds the Moon in its orbit. The Moon is falling — continuously, toward the Earth — but its sideways motion is fast enough that the Earth curves away underneath it at the same rate. It falls and never lands. The brilliant move was quantitative: if you assume gravity weakens as the inverse square of distance, then the acceleration of the Moon at its orbital radius, compared to the acceleration of an apple at the surface of the Earth, should match the ratio you can compute from the Moon's orbital period. Newton did the sum. It worked, roughly — close enough, given his poor value for the Earth's radius, that he knew he was right.
+1. Choose one body, and draw it alone.
+2. Draw every force that acts *on* it. Gravity acts from a distance; every other everyday force needs something that touches the body. If you cannot name the thing that exerts a force, the force is not there.
+3. Choose axes, with one of them along the acceleration if you know its direction.
+4. Add the components along each axis, and set each sum equal to $m a$ along that axis.
+5. Solve, then check the signs, the units and a simple limit.
 
-He did not publish. For twenty years the calculation sat in a drawer. Then in 1684 the astronomer Edmond Halley — the one the comet is named for — rode to Cambridge with a question he had been arguing about with Christopher Wren and <PhysicistLink slug="robert-hooke">Robert Hooke</PhysicistLink>. Assume an inverse-square attraction toward the Sun: what shape would the planets' orbits take? Newton answered, almost offhandedly, *an ellipse, I have calculated it*. Halley pressed him for the proof, returned three months later to find nine pages of *De Motu Corporum in Gyrum*, and spent the next three years coaxing the full *Principia* out of him at his own expense.
+Take a block of mass $m$ that slides down a slope of angle $\theta$. Three forces act on it: its weight, the <Term slug="normal-force">normal force</Term> $N$ of the surface at right angles to the slope, and <Term slug="kinetic-friction">kinetic friction</Term> $\mu N$ up the slope. Neither "the force of motion" nor $m a$ belongs in the drawing. Across the slope there is no acceleration, so $N = m g\cos\theta$. Along the slope, $m g\sin\theta - \mu N = m a$. The mass drops out:
 
-Hooke believed he had reached the inverse-square law first, and from 1679 had been writing to Newton claiming it. He may well have glimpsed it — his intuition was extraordinary — but he could not prove the ellipse followed from it. Newton could, and did. The quarrel between them grew bitter, and when the *Principia* appeared in 1687 Hooke's contribution was acknowledged only grudgingly. Newton outlived him by twenty-four years and is said to have had the only portrait of Hooke removed from the Royal Society.
+<EquationBlock id="EQ.06">
+$$a = g\,(\sin\theta - \mu\cos\theta)$$
+</EquationBlock>
 
-The real work of Woolsthorpe, then, was not a moment of insight but two years of patient calculation. Newton at twenty-three already knew more than any living person about how motion worked — he had invented the mathematics he needed to describe it, and he had proved, in private, that a single force law could account for both the Moon and the apple. The *Principia* is the delayed announcement of a discovery made in a quiet farmhouse during a pandemic.
+For $\theta = 30^\circ$ and $\mu = 0.2$ this gives 3.2 m/s². The limits make sense: with $\mu = 0$ and $\theta = 90^\circ$ the block falls freely, and when $\tan\theta = \mu$ it keeps a constant speed.
+
+A person in a lift has only two forces to draw. The lift sets the acceleration $a$, positive upwards, and $N - m g = m a$ tells how hard the floor must push:
+
+<EquationBlock id="EQ.07">
+$$N = m\,(g + a)$$
+</EquationBlock>
+
+A scale under the feet shows $N$, not the weight. At $a = 2.5$ m/s² a person of 70 kg weighs 686.5 N but presses on the scale with 861.5 N. If the cable breaks, $a = -g$ and the scale shows nothing, although the weight is what it was.
+
+<SceneCard caption="FIG.03d — Every force on one body, and their sum. A sliding block, a person in a lift and a block on a rope. The forces are drawn to one scale and then added tip to tail; the net force gives the acceleration." className="w-full">
+  <FreeBodyDiagramScene />
+</SceneCard>
+
+The third case is a block pulled by a rope at an angle. The vertical part of the pull carries some of the weight, so the normal force is less than $m g$, and friction is less with it. In all three cases the normal force is an unknown that the second law supplies.
 
 </Section>
 
-<Section index={6} title="What the laws do not say">
+<Section index={7} title="What the laws leave open, and where they stop">
 
-The three laws tell you what forces *do*. They do not tell you what forces *are*.
+The <Term slug="newtons-laws-of-motion">three laws</Term> say what a force does. They do not say which forces exist or how strong they are. That comes from other laws, each found in its own way: [gravitation](/classical-mechanics/universal-gravitation), the force between [electric charges](/electromagnetism/coulombs-law), the pull of a stretched spring, and the rules for [friction and drag](/classical-mechanics/friction-and-drag). Newton used the second law both ways: from the planets' motions he found the force, and from the force he worked out the motions of the Moon and the comets.
 
-Given a force, Newton's second law lets you compute the motion. Given two bodies moving in certain ways, the second law lets you deduce the force that must have been acting. What the laws never do is specify, ahead of time, which forces exist in the world. That has to come from elsewhere — from direct measurement, from theory, from experiment.
-
-Newton supplied the first great example himself: universal gravitation. Every pair of masses attracts each other with a force proportional to both masses and inversely proportional to the square of the distance between them. This is not a deduction from the <Term slug="newtons-laws-of-motion">three laws</Term>. It is an additional physical law, discovered by Newton, that tells you what specific force to put into `F = m·a` when gravity is acting.
-
-Other force laws came later. [Coulomb's law](/electromagnetism/coulombs-law) for electric charges: inverse-square, like gravity, but signed. Hooke's own law for springs: `F = −k·x`, a restoring force. The friction laws of Amontons: `F_friction = μ · N`, where N is the normal force pressing surfaces together. Stokes' law for viscous drag: `F = −6π·μ·r·v` for a slow sphere in a fluid. Each of these is an empirical discovery that slots into Newton's framework as the right-hand side of the second law for a particular situation. The topic [friction and drag](/classical-mechanics/friction-and-drag) will bring them back, with their full machinery.
-
-<Callout variant="intuition">
-Think of Newton's laws as a calculational scaffold. They tell you how to combine forces into motion. The forces themselves — gravity, electromagnetism, the strong and weak nuclear forces — have to be discovered and written down separately.
+<Callout variant="note">
+The laws also need help inside a solid body. They describe a point, or the motion of a body's centre of mass. How a body spins, bends or flows needs further principles, which were added in the century after Newton.
 </Callout>
 
-This modesty is the laws' greatest strength. They do not pretend to know everything. They tell you *what to do* once you know the force. Over three centuries the list of known forces has been rewritten many times — Maxwell's equations replaced Coulomb's law; general relativity replaced Newton's gravity at extreme energies; the Standard Model added the nuclear forces — but the second law, in its momentum form, survived each upheaval. When quantum mechanics arrived in the 1920s it did not overturn `F = dp/dt`; it turned both sides into operators and kept going.
+The laws have limits that were found only later. At high speed momentum is no longer $m\mathbf v$ but $\gamma m \mathbf v$, with $\gamma = 1/\sqrt{1 - v^2/c^2}$. EQ.03 survives with this momentum, and $\sum\mathbf F = m\mathbf a$ does not. At a tenth of the speed of light the difference is half a percent; for a car or a planet it is far too small to matter. The third law, as a statement about two distant bodies at one instant, fails for moving charges, because their influence takes time to travel. What survives is the conservation of momentum, once the momentum carried by the [electromagnetic field](/electromagnetism/maxwell-stress-tensor) is counted. And in an atom an electron has no path along which to follow its acceleration. There [quantum mechanics](/quantum/de-broglie-matter-waves) takes over, and Newton's law returns as a statement about averages.
 
 </Section>
 
-<Section index={7} title="What comes next">
+<Section index={8} title="What's next — the force that turns">
 
-The three laws, for all their power, work best when you know the forces. There is another way to do mechanics — one that does not require you to enumerate forces at all, and that will dominate Module 2.
-
-Push a ball up a ramp and watch it roll back down. Newton's way: calculate the component of gravity along the ramp, write `F = m·a`, integrate. The other way: notice that the ball's kinetic energy at the bottom equals the gravitational potential energy it had at the top, and read off the speed directly. No forces, no time. Just energy, in and out.
-
-That is the conservation law of energy, and it is Newton's three laws restated without forces. Momentum conservation, which we saw falling out of the third law in the skater scene, is the same trick for a different quantity. Conservation of angular momentum handles rotation. Emmy Noether would prove in 1915 that every conservation law corresponds to a symmetry of the universe — time-translation for energy, space-translation for momentum, rotational symmetry for angular momentum — and that is where Module 2 is headed.
-
-Before that, though, we have a debt to pay. Newton's laws as stated assume you can identify every force acting on a body. In the real world two forces are conspicuously missing from our ideal diagrams: the friction that stopped the block in FIG.03a, and the air resistance that slows falling objects. [Friction and drag](/classical-mechanics/friction-and-drag) puts both of them back.
+A body that moves in a circle at a constant speed keeps changing its direction, so it is accelerating, so some net force must act on it at every moment. Which way does that force point, how large is it, and what supplies it for a stone on a string, a car in a bend and the Moon? Next: [circular motion](/classical-mechanics/circular-motion).
 
 </Section>
 

@@ -1,0 +1,111 @@
+{
+  "glossary": [
+    {
+      "slug": "inertial-frame",
+      "title": "inertial frame",
+      "subtitle": "A frame of reference in which a body with no net force on it stays at rest or moves in a straight line at constant speed.",
+      "definition": [
+        "An inertial frame is a frame of reference in which a body with no net force on it stays at rest or moves in a straight line at constant speed. In such a frame Newton's laws hold as they are written, with real forces only.",
+        "Every frame that moves at a constant velocity relative to an inertial frame is inertial too. Two such observers find different velocities for the same ball and the same acceleration, so they agree about the forces. A frame that speeds up, brakes, bends its path or turns is not inertial. In it, free bodies accelerate without a cause, and fictitious forces have to be added.",
+        "No frame in use is perfectly inertial. The ground turns once in 23.93 hours, which does not matter for a falling stone but shows in a Foucault pendulum. A frame centred on the Earth with axes fixed on distant stars is better. In general relativity the frame that falls freely is the inertial one, in a small region and for a short time."
+      ],
+      "history": "In 1632 Galileo argued that nothing done in a closed cabin can tell a ship in uniform motion from one at rest. Newton proved it from his laws in 1687, as Corollary V. James Thomson wrote of a reference frame in 1884, and in 1885 Ludwig Lange named the inertial system and defined it by the motion of three free bodies. In 1905 Einstein extended the equality of inertial frames to all the laws of physics, the speed of light included.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "isaac-newton",
+        "galileo-galilei"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "newtons-three-laws"
+        }
+      ]
+    },
+    {
+      "slug": "fictitious-force",
+      "title": "Fictitious force",
+      "subtitle": "A force added to Newton's second law when motion is measured from a frame that accelerates or turns. No object exerts it.",
+      "definition": [
+        "A fictitious force is a force that has to be added to Newton's second law when motion is measured from a frame of reference that accelerates or turns. No object exerts it. In a frame that accelerates without turning, it is −ma: the mass of the body times the acceleration of the frame, pointing the other way. It is also called an inertial force or a pseudo-force.",
+        "It differs from a real force in three ways. It has no partner under Newton's third law, it is always proportional to the mass, and it is gone as soon as the motion is described from an inertial frame. A lamp in a train that accelerates at 1 m/s² hangs at 5.8° from the vertical, whatever its mass. A helium balloon leans the other way.",
+        "A frame that turns needs up to three of them: the centrifugal force away from the axis, the Coriolis force on anything that moves in the frame, and the Euler force while the rate of turning changes. In Newton's mechanics gravity is a real force. General relativity treats it as a fictitious one that can be cancelled in any small region by falling freely."
+      ],
+      "history": "Jean d'Alembert published his Traité de dynamique in 1743; the balance of forces with a force of inertia is a later reading of it. In 1746 Daniel Bernoulli showed that the size of the centrifugal force depends on the point from which the motion is described. Gaspard-Gustave de Coriolis found the second force of a turning frame in 1835. In 1907 Albert Einstein assumed that an accelerated frame and a field of gravity are physically equivalent.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "jean-d-alembert",
+        "gaspard-gustave-de-coriolis"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "non-inertial-frames"
+        }
+      ]
+    },
+    {
+      "slug": "centrifugal-force",
+      "title": "Centrifugal force",
+      "subtitle": "The outward fictitious force that appears in a frame that turns. Its size is mΩ²r, and it points away from the axis.",
+      "definition": [
+        "Centrifugal force is the outward force that appears when motion is described from something that turns. For a mass m at the distance r from the axis of a frame that turns at the rate Ω, it is mΩ²r and points straight away from the axis. It is a fictitious force: nothing exerts it, and it is absent when the same motion is described from outside.",
+        "A ball held by a rider on a carousel is pulled inwards by the hand. Seen from the ground, that pull bends its path into a circle. Seen from the seat, the ball is at rest, and the centrifugal force balances the hand. It is not the reaction to the centripetal force, which acts on another body, and the two descriptions must not be mixed.",
+        "Water that turns with its bucket climbs the sides until its surface is square to the sum of gravity and centrifugal force, a parabola. At the Earth's equator the centrifugal acceleration is 0.034 m/s², about a third of a percent of gravity. Over the ages it has given the planet a bulge of 21 km. A space station with a radius of 100 m that turns once in 20 seconds would give normal weight at its floor."
+      ],
+      "history": "Christiaan Huygens coined the term in his manuscript De vi centrifuga of 1659. The main results were printed in 1673 and the treatise in 1703. Newton described the spinning bucket and worked out the flattening of the Earth in 1687, and Maupertuis reported in 1737 that measurements in Lapland confirmed it. In 1746 Daniel Bernoulli showed that the force depends on the point from which the motion is described.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "christiaan-huygens"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "non-inertial-frames"
+        }
+      ]
+    },
+    {
+      "slug": "foucault-pendulum",
+      "title": "Foucault pendulum",
+      "subtitle": "A long, heavy pendulum whose line of swing slowly turns over the floor because the Earth rotates beneath it.",
+      "definition": [
+        "A Foucault pendulum is a heavy bob on a long wire, free to swing in any direction, whose line of swing turns slowly over the floor. It is the floor that turns. The pendulum makes the rotation of the Earth visible inside a closed room.",
+        "A full turn takes 23.93 hours divided by the sine of the latitude: one sidereal day at a pole, 31.8 hours in Paris, 47.9 hours at 30°, and no turning at all at the equator. The length of the wire and the mass of the bob do not matter. Seen from above, the line turns clockwise in the northern hemisphere and anticlockwise in the southern.",
+        "Seen from outside, the forces on the bob lie in the plane of the swing and cannot turn it. For someone on the ground, it is the Coriolis force that shifts the bob by a few millimetres on each swing. The pendulum is hard to build, because a small push at the start or an uneven clamp turns the swing into an ellipse, which turns by itself. Museum pendulums are kept going by an electromagnet that pulls equally in all directions."
+      ],
+      "history": "Léon Foucault built the first one in his cellar in January 1851, with 2 m of wire and a ball of 5 kg. He showed an 11 m pendulum at the Paris Observatory on 3 February and one of 67 m with a ball of 28 kg in the Panthéon from March. Vincenzo Viviani had seen a pendulum drift in 1661 and taken it for a nuisance. Heike Kamerlingh Onnes worked out the theory of the imperfect pendulum in his thesis of 1879.",
+      "category": "instrument",
+      "relatedPhysicists": [
+        "leon-foucault"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "non-inertial-frames"
+        }
+      ]
+    },
+    {
+      "slug": "coriolis-force",
+      "title": "Coriolis force",
+      "subtitle": "The sideways fictitious force on anything that moves in a frame that turns. On the Earth it bends winds and ocean currents.",
+      "definition": [
+        "The Coriolis force is the sideways force that has to be added for a body that moves in a frame of reference that turns. In vectors it is −2mΩ×v, where v is the velocity measured in the turning frame. It always acts at a right angle to the motion, so it changes the direction and never the speed. A body at rest in the frame does not feel it.",
+        "On the Earth, level motion is bent to the right in the northern hemisphere and to the left in the southern. The sideways acceleration is 2Ωv sin φ, with φ the latitude: largest at the poles, zero at the equator and the same for every compass direction. At 45° a wind of 10 m/s drifts 6.6 km aside in an hour, while a hard football shot drifts 1.5 mm in a second.",
+        "The force makes air circle a region of low pressure anticlockwise in the north and clockwise in the south, and it turns the swing of a Foucault pendulum. It does not decide how a bath drains: leftover swirl in the water is far stronger. Only careful experiments with water that had stood for most of a day have shown the effect. In an inertial frame the force is absent, and the moving body simply goes straight while the Earth turns."
+      ],
+      "history": "Giovanni Battista Riccioli argued in 1651 that a cannonball fired north on a turning Earth should land to the east. Laplace had the terms in his equations for the tides in the 1770s. Gaspard-Gustave de Coriolis published the force in 1835 while studying machines with turning parts, and called it the compound centrifugal force. William Ferrel applied it to the winds between 1856 and 1858.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "gaspard-gustave-de-coriolis"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "non-inertial-frames"
+        }
+      ]
+    }
+  ]
+}

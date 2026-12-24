@@ -1,0 +1,16 @@
+{
+  "name": "Acceleration on a Circle at Changing Speed",
+  "whatItSolves": "Gives the part of the acceleration that lies along the circle and changes the speed, and the size of the total acceleration when it is combined with the inward part v²/r.",
+  "whenToUse": "A car that brakes or speeds up in a bend, a wheel that is starting to turn, a pendulum on its way down.",
+  "whenNotTo": "For steady circular motion, where the part along the path is zero and v²/r is all there is.",
+  "commonMistakes": "Adding the two parts as plain numbers: they are at right angles, so their squares add. Leaving out the inward part because the question speaks of braking. Confusing a_t, in m/s², with the angular acceleration dω/dt, in rad/s².",
+  "validity": "Exact at every moment for motion on a circle of fixed radius. The rate of change dω/dt must be in radians per second squared.",
+  "symbols": {
+    "at": "The tangential acceleration: the rate at which the speed changes. Negative when the body slows down.",
+    "a": "The size of the total acceleration.",
+    "v": "The speed at that moment.",
+    "r": "The radius of the circle.",
+    "omega": "The angular velocity, in radians per second.",
+    "t": "Time."
+  }
+}

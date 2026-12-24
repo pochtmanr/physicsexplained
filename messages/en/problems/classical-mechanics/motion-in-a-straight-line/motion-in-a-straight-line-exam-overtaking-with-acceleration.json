@@ -38,16 +38,16 @@
       "prompt": "Solve the quadratic for its positive root, and write t_equal as a formula in v_B, a_A and d_0.",
       "hint": "The equation is ½·a_A·t² − v_B·t − d₀ = 0. Apply the quadratic formula and keep the + root.",
       "commonMistakes": [
-        "Taking the negative root t = (v_B − √Δ)/a_A and reporting a smaller or negative time",
+        "Taking the root t = (v_B − √Δ)/a_A, which is negative: a time before the start",
         "Forgetting to divide the full numerator by a_A (applying it only to the square root term)",
-        "Not recognising that two solutions exist and picking the wrong one"
+        "Dividing by 2·a_A: the coefficient of t² is ½·a_A, so 2a in the formula is just a_A"
       ]
     },
     "x_overtake": {
       "prompt": "Substitute t_equal into x_A = ½·a_A·t² to find the position of the overtake.",
       "hint": "Car A starts from rest, so its position is entirely determined by the acceleration term.",
       "commonMistakes": [
-        "Substituting into x_B = d_0 + v_B·t and reporting that as Car A's position (they are equal, but the step asks for the calculation via A's equation)",
+        "Leaving out the head start d_0 when checking the answer with car B",
         "Using t_equal² correctly but forgetting the ½ factor"
       ]
     },
@@ -61,5 +61,5 @@
     }
   },
   "finalAnswerProse": "Car A overtakes Car B after approximately 12.64 seconds, at which point Car A is moving at approximately 37.91 m/s.",
-  "walkthrough": "This problem requires setting two position functions equal and solving the resulting quadratic. Car A starts from rest: x_A = ½·a_A·t² = 1.5t². Car B has a head start: x_B = d_0 + v_B·t = 50 + 15t. Setting x_A = x_B: 1.5t² = 50 + 15t, rearranged to 1.5t² − 15t − 50 = 0. Apply the quadratic formula with a = 1.5, b = −15, c = −50: discriminant = b² − 4ac = 225 + 300 = 525. The positive root is t = (15 + √525) / 3 ≈ 12.64 s. At that time, x_overtake = 1.5 × (12.64)² ≈ 239.6 m, and Car A's speed is a_A × t_equal = 3 × 12.64 ≈ 37.91 m/s. Notice that Car A is travelling more than twice as fast as Car B at the moment of overtaking — it needed that speed advantage to overcome the 50 m deficit. The cross-check x_B = 50 + 15 × 12.64 ≈ 239.6 m confirms both trains are at the same position, as required."
+  "walkthrough": "Measure positions from where car A starts. Then x_A = ½·a_A·t² = 1.5·t² and x_B = d₀ + v_B·t = 50 + 15·t. A catches B when the positions are equal: 1.5·t² − 15·t − 50 = 0. In the quadratic formula a = 1.5, b = −15 and c = −50, so the discriminant is 225 + 300 = 525. The roots are t = (15 ± √525)/3, about 12.64 s and −2.64 s. The negative one lies before the start, so t = 12.64 s. Car A is then at 1.5 × 12.64² ≈ 239.6 m, moving at a_A·t = 3 × 12.64 ≈ 37.91 m/s. Check with car B: 50 + 15 × 12.64 ≈ 239.6 m. At that moment A is about two and a half times as fast as B. The speeds were equal much earlier, at t = 5 s, and that is when the gap was largest, 87.5 m."
 }

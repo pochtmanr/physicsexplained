@@ -1,0 +1,140 @@
+{
+  "glossary": [
+    {
+      "slug": "vector",
+      "title": "vector",
+      "subtitle": "A quantity with a size and a direction, such as a velocity or a force. Vectors add tip to tail, like arrows.",
+      "definition": [
+        "A vector is a quantity that has a size and a direction and that adds by the parallelogram rule. Velocity, acceleration, force and momentum are vectors. Mass, energy and temperature have only a size and are called scalars. A vector is drawn as an arrow, and it is printed as a bold letter: v is a velocity and its size is the speed.",
+        "To add two vectors, draw the second from the tip of the first; the sum runs from the start of the first to the end of the second. Its size depends on the angle between them. Lengths 3 and 4 add up to 7 in the same direction, to 5 at a right angle and to 1 in opposite directions. In components the rule is simple: add the numbers for each axis separately. The size follows from Pythagoras, |v| = √(vₓ² + v_y²).",
+        "The components depend on the choice of axes, but the vector does not, so laws written with vectors hold whichever way the axes point. An amount with a direction is not always a vector. The current in a wire adds as a plain number where wires join, and large rotations about different axes give different results in a different order."
+      ],
+      "history": "Simon Stevin published the triangle of forces in 1586, and Isaac Newton made the parallelogram the first corollary of his laws of motion in 1687. William Rowan Hamilton introduced the words vector and scalar in a paper read in Dublin in November 1844. Josiah Willard Gibbs separated vectors from Hamilton's quaternions in notes printed for his students in 1881 and 1884, and the textbook by Edwin Wilson, based on his lectures, appeared in 1901.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "isaac-newton",
+        "galileo-galilei"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "vectors-and-projectile-motion"
+        }
+      ]
+    },
+    {
+      "slug": "parabola",
+      "title": "parabola",
+      "subtitle": "The curve of points equally far from a point and a line. A ball thrown without air follows one.",
+      "definition": [
+        "A parabola is the curve of all points that are equally far from one point, the focus, and from one straight line, the directrix. It is the graph of a square, y = ax², and it appears when a cone is cut parallel to its side. All parabolas have the same shape and differ only in size.",
+        "Light that comes in parallel to the axis is reflected by a parabolic mirror to its focus, and every ray has the same way to go. Telescopes and satellite dishes use this. A lamp at the focus sends out a parallel beam. The surface of a liquid that turns at a steady rate is a parabola too, and mirrors for telescopes have been made of spinning mercury.",
+        "A thrown body moves evenly sideways while its fall grows with the square of the time, so without air its path is a parabola. This takes gravity as the same everywhere. In fact the path is one end of a very long ellipse with the centre of the Earth at a focus. For a throw of 41 m the two differ by about a tenth of a millimetre."
+      ],
+      "history": "Menaechmus treated the parabola as a cut through a cone in the 4th century BC. Archimedes found its area, and Diocles proved that a parabolic mirror gathers light at a focus. Bonaventura Cavalieri printed the parabolic path of a projectile in 1632, and Galileo Galilei published his own proof in 1638. In 1687 Isaac Newton noted that the parabola is the limit of an ellipse whose centre has moved off to infinity.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "galileo-galilei",
+        "evangelista-torricelli"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "vectors-and-projectile-motion"
+        }
+      ]
+    },
+    {
+      "slug": "range",
+      "title": "range",
+      "subtitle": "How far a projectile lands from the place where it was launched, measured along the ground.",
+      "definition": [
+        "The range of a projectile is the horizontal distance between the place where it is launched and the place where it lands. Without air and over level ground it is R = v²·sin(2θ)/g, with v the launch speed and θ the angle above the horizontal. The mass does not matter.",
+        "The speed enters as a square: twice the speed gives four times the range. The greatest range, v²/g, belongs to 45°, and angles equally far above and below 45° give the same range. A ball launched at 20 m/s and 45° goes 41 m on Earth and would go 247 m on the Moon.",
+        "Air shortens the range and moves the best angle below 45°. It also makes extra speed less useful: a baseball launched at 30 instead of 15 m/s goes about three times as far and not four. A raised launch point lowers the best angle as well. For ranges of hundreds of kilometres the curve of the Earth adds to the distance."
+      ],
+      "history": "Niccolò Tartaglia argued in 1537 that a gun shoots farthest at 45°. Galileo Galilei derived this from the parabola in 1638, and Evangelista Torricelli extended the theory to every launch angle and added tables for gunners in 1644. In 1742 Benjamin Robins published experiments which showed that for fast bullets the resistance of the air is far too large to ignore.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "galileo-galilei",
+        "evangelista-torricelli"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "vectors-and-projectile-motion"
+        }
+      ]
+    },
+    {
+      "slug": "monkey-and-hunter",
+      "title": "monkey and the hunter",
+      "subtitle": "A dart aimed straight at a monkey that lets go at the instant of the shot still hits it, because both fall equally fast.",
+      "definition": [
+        "The monkey and the hunter is a classic problem about falling bodies. A hunter aims a dart straight at a monkey that hangs from a branch, and the monkey lets go at the instant of the shot. Without air the dart hits it, at any speed that brings the dart there before it lands.",
+        "Without gravity the dart would fly along the line of aim to the branch. Gravity takes the same distance, ½·g·t², off the height of the dart and of the monkey, so they meet lower down. Seen by someone who falls along with them, the monkey hangs still and the dart flies straight at it. Neither the masses nor the strength of gravity matter.",
+        "The two must start together. For a monkey 9 m away and 5 m up and a dart at 16 m/s, a delay of 0.2 s makes the dart pass more than a metre below. If the monkey does not let go at all, a straight aim misses by the full fall, about 2 m. As a demonstration the monkey hangs from an electromagnet that the shot switches off."
+      ],
+      "history": "The idea is that of Galileo Galilei, who wrote in 1609 that shots fired level from the same height take equal times to fall, whatever their distance. The Accademia del Cimento tested it with a cannon at Livorno and printed the result in 1667: four and a half swings of a pendulum for the fired ball and four for a dropped one, a difference they put down to the air.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "galileo-galilei"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "vectors-and-projectile-motion"
+        }
+      ]
+    },
+    {
+      "slug": "weight",
+      "title": "Weight",
+      "subtitle": "The force with which gravity pulls on a body: mass times the local acceleration of free fall, W = mg, in newtons.",
+      "definition": [
+        "Weight is the force with which gravity pulls on a body. It is the mass times the local acceleration of free fall, W = mg, and it is measured in newtons. A person of 70 kg weighs about 687 N on Earth and 113 N on the Moon. The mass is the same in both places.",
+        "A scale does not measure this pull directly. It measures the push it gives to the body, which equals the weight only at rest or in steady motion. In a lift that accelerates upwards the scale shows more, and in free fall it shows nothing. This reading is often called the apparent weight.",
+        "Astronauts on the International Space Station have about 90 percent of their weight on the ground. They float because they fall round the Earth together with the station, so that nothing pushes back on them. On the ground the weight of a body changes by about half a percent between the equator and the poles."
+      ],
+      "history": "Isaac Newton separated the quantity of matter from the weight in the opening definitions of the Principia in 1687. In 1901 the General Conference on Weights and Measures declared that the word weight stands for a force and fixed the standard acceleration of gravity at 9.80665 m/s². In 1948 it named the unit of force the newton.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "isaac-newton",
+        "galileo-galilei"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "newtons-three-laws"
+        },
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "non-inertial-frames"
+        }
+      ]
+    },
+    {
+      "slug": "projectile-motion",
+      "title": "projectile motion",
+      "subtitle": "The motion of anything thrown, kicked or fired and then left to gravity. Without air its path is a parabola.",
+      "definition": [
+        "Projectile motion is the motion of a body that has been thrown, kicked or fired and is then left to gravity. Without air it is two simple motions at once. Sideways the velocity stays the same. Up and down it changes by 9.81 m/s in every second. Together they make a parabola.",
+        "For a launch at speed v and angle θ over level ground, the time in the air is T = 2·v·sin θ/g, the greatest height H = (v·sin θ)²/(2g) and the range R = v²·sin(2θ)/g. The range is greatest at 45°, and angles equally far above and below 45° give the same range. The sideways motion does not change the fall: a ball thrown level and one dropped from the same height land together.",
+        "Real throws seldom do best at 45°. A raised launch point and the air both lower the best angle, and athletes can throw or jump faster at flatter angles. Air also makes the second half of the flight shorter and steeper than the first, so the path is no longer a parabola."
+      ],
+      "history": "Niccolò Tartaglia argued for 45° in 1537 without a correct theory of the path. Bonaventura Cavalieri was the first to print the parabola, in 1632, and Galileo Galilei published his proof in 1638. Evangelista Torricelli extended it to every launch angle in 1644, and Benjamin Robins measured the resistance of the air to bullets in 1742.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "galileo-galilei",
+        "evangelista-torricelli",
+        "isaac-newton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "vectors-and-projectile-motion"
+        }
+      ]
+    }
+  ]
+}

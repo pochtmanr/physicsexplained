@@ -23,7 +23,7 @@ import {
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
-import { releasedOrbit } from "@/lib/physics/bend-grip";
+import { centripetalForce, releasedOrbit } from "@/lib/physics/bend-grip";
 
 /** Animation seconds per lap, and laps per run. */
 const PERIOD = 4;
@@ -41,11 +41,16 @@ type Kind = "string" | "gravity" | "friction";
 /** The symbol of each force, and its size in the case named in the guide. */
 const CASES: readonly { key: Kind; title: string; symbol: string; value: string }[] = [
   // 0.5 kg at 4 m/s on a string of 1 m
-  { key: "string", title: "ballString", symbol: "T", value: "8 N" },
+  { key: "string", title: "ballString", symbol: "T", value: `${centripetalForce(0.5, 4, 1).toFixed(0)} N` },
   // 5.97 × 10²⁴ kg at 29.8 km/s, 149.6 million km from the Sun
-  { key: "gravity", title: "earthSun", symbol: "F_g", value: "3.5 × 10²² N" },
+  {
+    key: "gravity",
+    title: "earthSun",
+    symbol: "F_g",
+    value: `${(centripetalForce(5.97e24, 29.8e3, 149.6e9) / 1e22).toFixed(1)} × 10²² N`,
+  },
   // 1200 kg at 50 km/h on a bend of 50 m
-  { key: "friction", title: "carRoad", symbol: "f_s", value: "4630 N" },
+  { key: "friction", title: "carRoad", symbol: "f_s", value: `${centripetalForce(1200, 50 / 3.6, 50).toFixed(0)} N` },
 ];
 
 interface Cell {

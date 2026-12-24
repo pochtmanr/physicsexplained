@@ -18,14 +18,16 @@ import {
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
+import { averageVelocity, positionAt, velocityAt } from "@/lib/physics/straight-line";
 
 const T_MIN = 0;
-const T_MAX = 3;
+/** Room for the second point at the largest t and Δt (2.4 + 1.5 s). */
+const T_MAX = 4;
 
-// x(t) = 0.5 t² + 0.3 t  →  x'(t) = t + 0.3
-function x(t: number) {
-  return 0.5 * t * t + 0.3 * t;
-}
+/** The plotted motion: starts at 0.3 m/s and gains 1 m/s every second. */
+const V0 = 0.3;
+const A = 1;
+const x = (t: number) => positionAt(0, V0, A, t);
 
 export function TangentZoomScene() {
   const t = useTranslations("scenes.tangentZoom");
@@ -44,11 +46,10 @@ export function TangentZoomScene() {
   const [t0, setT0] = useState(1.4);
   const [dt, setDt] = useState(1.0);
 
-  // Second point, kept inside the plotted range.
   const tA = t0;
-  const tB = Math.min(T_MAX - 0.02, t0 + dt);
-  const secantSlope = (x(tB) - x(tA)) / (tB - tA);
-  const tangentSlope = tA + 0.3;
+  const tB = t0 + dt;
+  const secantSlope = averageVelocity(V0, A, tA, dt);
+  const tangentSlope = velocityAt(V0, A, tA);
 
   // Every pixel size goes through `u`, so text and marks grow together in
   // full view on a large screen (docs/figure-full-view.md).
@@ -69,7 +70,7 @@ export function TangentZoomScene() {
   const toT = (px: number) => T_MIN + ((px - padL) / plotW) * (T_MAX - T_MIN);
 
   // What lies under the pointer, most specific first: the first point (the
-  // time slider), the triangle's legs (the interval), the secant, the curve.
+  // time slider), the triangle's legs (the interval), the secant, the tangent, the curve.
   const hover = useSceneHover(canvasRef, (px, py) => {
     if (px < padL || px > padL + plotW || py < padT || py > padT + plotH) return null;
     const reach = u(9);
@@ -82,6 +83,8 @@ export function TangentZoomScene() {
     const tt = toT(px);
     const secantY = toPx(tt, x(tA) + secantSlope * (tt - tA)).py;
     if (Math.abs(py - secantY) <= reach) return "secant";
+    const tangentY = toPx(tt, x(tA) + tangentSlope * (tt - tA)).py;
+    if (Math.abs(py - tangentY) <= reach) return "tangent";
     if (Math.abs(py - toPx(tt, x(tt)).py) <= reach) return "curve";
     return null;
   });
@@ -140,8 +143,18 @@ export function TangentZoomScene() {
     }
     ctx.stroke();
 
-    // Secant, extended across the plot
+    // The tangent at the first point: the line the secant is closing in on.
     const xA = x(tA);
+    ctx.strokeStyle = tokens.amber;
+    ctx.lineWidth = u(activeKey === "tangent" ? 2.5 : 1.25);
+    const tl = toPx(T_MIN, xA + tangentSlope * (T_MIN - tA));
+    const tr = toPx(T_MAX, xA + tangentSlope * (T_MAX - tA));
+    ctx.beginPath();
+    ctx.moveTo(tl.px, tl.py);
+    ctx.lineTo(tr.px, tr.py);
+    ctx.stroke();
+
+    // Secant, extended across the plot
     ctx.strokeStyle = tokens.cyan;
     ctx.lineWidth = u(activeKey === "secant" ? 2.5 : 1.5);
     ctx.setLineDash([u(5), u(4)]);
@@ -166,19 +179,6 @@ export function TangentZoomScene() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // The tangent at the first point: shown only while its readout or guide
-    // entry is pointed at, as the line the secant is closing in on.
-    if (activeKey === "tangent") {
-      ctx.strokeStyle = tokens.amber;
-      ctx.lineWidth = u(2);
-      const tl = toPx(T_MIN, xA + tangentSlope * (T_MIN - tA));
-      const tr = toPx(T_MAX, xA + tangentSlope * (T_MAX - tA));
-      ctx.beginPath();
-      ctx.moveTo(tl.px, tl.py);
-      ctx.lineTo(tr.px, tr.py);
-      ctx.stroke();
-    }
-
     // The two points
     ctx.fillStyle = tokens.cyan;
     for (const p of [pA, pB]) {
@@ -190,7 +190,11 @@ export function TangentZoomScene() {
 
     // The interval's two sides, named while it is pointed at.
     if (intervalFocused) {
-      drawLabel(ctx, "Δt", (pA.px + pB.px) / 2, pA.py + u(10), {
+      // Below the run, or above it when the run lies on the time axis; beside
+      // the rise on whichever side has room.
+      const runY = pA.py + u(pA.py + u(20) > padT + plotH ? -10 : 10);
+      const riseInside = pB.px + u(40) > padL + plotW;
+      drawLabel(ctx, "Δt", (pA.px + pB.px) / 2, runY, {
         bounds,
         color: tokens.cyan,
         align: "center",
@@ -198,9 +202,10 @@ export function TangentZoomScene() {
         plate: tokens.bg1,
         scale,
       });
-      drawLabel(ctx, "Δx", pB.px + u(8), (pA.py + pB.py) / 2, {
+      drawLabel(ctx, "Δx", pB.px + u(riseInside ? -8 : 8), (pA.py + pB.py) / 2, {
         bounds,
         color: tokens.cyan,
+        align: riseInside ? "right" : "left",
         font: tokens.fontLabel,
         plate: tokens.bg1,
         scale,
@@ -311,6 +316,7 @@ export function TangentZoomScene() {
               {
                 label: t("tangent"),
                 value: `${tangentSlope.toFixed(3)} m/s`,
+                color: "var(--color-amber)",
                 guideKey: "tangent",
               },
             ]}

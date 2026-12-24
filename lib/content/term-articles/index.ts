@@ -6,6 +6,11 @@ import { acFrequency } from "./ac-frequency";
 import { antennaGain } from "./antenna-gain";
 import { absoluteZero } from "./absolute-zero";
 import { acceleration } from "./acceleration";
+import { velocity } from "./velocity";
+import { derivative } from "./derivative";
+import { freeFall } from "./free-fall";
+import { gravitationalAcceleration } from "./gravitational-acceleration";
+import { kinematicEquations } from "./kinematic-equations";
 import { action } from "./action";
 import { adiabaticDemagnetisation } from "./adiabatic-demagnetisation";
 import { adiabaticExponent } from "./adiabatic-exponent";
@@ -57,6 +62,11 @@ import { epicycle } from "./epicycle";
 import { escapeVelocity } from "./escape-velocity";
 import { faradayCage } from "./faraday-cage";
 import { focus } from "./focus";
+import { force } from "./force";
+import { mass } from "./mass";
+import { inertia } from "./inertia";
+import { newtonsLawsOfMotion } from "./newtons-laws-of-motion";
+import { normalForce } from "./normal-force";
 import { inverseSquareLaw } from "./inverse-square-law";
 import { isochronism } from "./isochronism";
 import { kineticEnergy } from "./kinetic-energy";
@@ -106,9 +116,35 @@ import { fringeVisibility } from "./fringe-visibility";
 import { probabilityAmplitude } from "./probability-amplitude";
 import { complementarity } from "./complementarity";
 import { quantumEraser } from "./quantum-eraser";
+import { inertialFrame } from "./inertial-frame";
+import { fictitiousForce } from "./fictitious-force";
+import { centrifugalForce } from "./centrifugal-force";
+import { foucaultPendulum } from "./foucault-pendulum";
+import { friction } from "./friction";
+import { staticFriction } from "./static-friction";
+import { kineticFriction } from "./kinetic-friction";
+import { drag } from "./drag";
+import { dragCoefficient } from "./drag-coefficient";
+import { stokesLaw } from "./stokes-law";
+import { vector } from "./vector";
+import { parabola } from "./parabola";
+import { range } from "./range";
+import { monkeyAndHunter } from "./monkey-and-hunter";
+import { weight } from "./weight";
 import type { TermArticle } from "./types";
 
 const ARTICLES: Readonly<Record<string, TermArticle>> = {
+  velocity,
+  derivative,
+  "free-fall": freeFall,
+  "gravitational-acceleration": gravitationalAcceleration,
+  "kinematic-equations": kinematicEquations,
+  friction,
+  "static-friction": staticFriction,
+  "kinetic-friction": kineticFriction,
+  drag,
+  "drag-coefficient": dragCoefficient,
+  "stokes-law": stokesLaw,
   "atmospheric-pressure": atmosphericPressure,
   "correspondence-principle": correspondencePrinciple,
   "which-path-information": whichPathInformation,
@@ -217,6 +253,20 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "electron-diffraction": electronDiffraction,
   "davisson-germer-experiment": davissonGermerExperiment,
   "electron-microscope": electronMicroscope,
+  vector,
+  parabola,
+  range,
+  "monkey-and-hunter": monkeyAndHunter,
+  weight,
+  force,
+  mass,
+  inertia,
+  "newtons-laws-of-motion": newtonsLawsOfMotion,
+  "normal-force": normalForce,
+  "inertial-frame": inertialFrame,
+  "fictitious-force": fictitiousForce,
+  "centrifugal-force": centrifugalForce,
+  "foucault-pendulum": foucaultPendulum,
 };
 
 /** The full article about a term; undefined if it has only its stored text. */

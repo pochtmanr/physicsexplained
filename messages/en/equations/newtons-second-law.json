@@ -1,7 +1,13 @@
 {
   "name": "Newton's Second Law",
-  "whatItSolves": "Relates net force, mass, and acceleration. Given any two of the three quantities, the equation yields the third. It is the foundation of classical mechanics force analysis.",
-  "whenToUse": "Any low-speed (non-relativistic) problem where you draw a free-body diagram and sum all forces on a single object. Applies to both translational and (in adapted form) rotational dynamics.",
-  "whenNotTo": "Does not apply at speeds approaching c — use relativistic mechanics. Also breaks down for objects of variable mass (rocket equation requires the full momentum form dp/dt = F). Does not directly account for internal stresses; use it only on the system boundary.",
-  "commonMistakes": "Using weight (mg) where mass (m) is required, or vice versa. Applying F = ma to the whole system instead of isolating a single object. Forgetting that F is the net force — omitting friction, tension, or normal force components."
+  "whatItSolves": "Gives the acceleration of a body from the net force on it and its mass, or the net force from the measured acceleration. The acceleration points in the direction of the net force.",
+  "whenToUse": "For one body of constant mass, once you have drawn every force that acts on it. Write one equation for each axis. For several connected bodies, write it for each of them, or for all of them together with outside forces only.",
+  "whenNotTo": "Close to the speed of light, where momentum is no longer mass times velocity. For a body that gains or loses matter, such as a rocket, unless the momentum of that matter is included. In an accelerating frame, unless fictitious forces are added.",
+  "commonMistakes": "Putting a single force in place of the net force. Using the weight in newtons where the mass in kilograms belongs. Drawing 'ma' as one more force. Expecting the acceleration to point where the body moves.",
+  "validity": "Holds for a body of constant mass, in an inertial frame, at speeds far below the speed of light. For an extended body it gives the acceleration of the centre of mass.",
+  "symbols": {
+    "F": "The net force: the vector sum of all the forces that act on the body.",
+    "m": "The mass of the body: its resistance to acceleration.",
+    "a": "The acceleration of the body, or of its centre of mass."
+  }
 }

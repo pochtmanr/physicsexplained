@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   SCENE_CANVAS_CLASS,
+  SceneControlGroup,
   SceneControls,
   ScenePanel,
   SceneReadout,
+  SceneSlider,
   SceneStage,
   drawArrow,
   drawFocusRing,
@@ -19,100 +21,91 @@ import {
   useSceneTokens,
   type ScenePlayback,
 } from "@/components/physics/_shared";
-import { coriolisAccel2D } from "@/lib/physics/rotating-frame";
+import { turntablePosition, turntableVelocity } from "@/lib/physics/coriolis";
+import { centrifugalAccel2D, coriolisAccel2D, type Vec2 } from "@/lib/physics/rotating-frame";
 
-/** Side of the square drawing at full inline size, in px. */
-const BASE_SIZE = 380;
-/** Turntable radius at full inline size, in px. */
-const TURNTABLE_R = 160;
-/** Pixels per metre at full inline size. */
-const PX_PER_M = 100;
-/** Turntable spin rate (rad/s), anticlockwise seen from above. */
-const OMEGA = 1.4;
-/** Outward launch speed in the lab frame (m/s). */
-const V0 = 0.8;
-/** One flight (s): from the centre to the rim. */
-const FLIGHT_TIME = TURNTABLE_R / PX_PER_M / V0;
-/** Trail samples per second of flight. */
-const TRAIL_SAMPLES_PER_S = 90;
+/** Side of the drawing at full inline size, in px. */
+const BASE_SIZE = 400;
+/** Radius of the turntable, m. */
+const RADIUS = 1.6;
+/** Speed of the ball from outside, m/s. */
+const SPEED = 0.8;
+/** One roll, from the centre to the rim, s. */
+const FLIGHT_TIME = RADIUS / SPEED;
+const SPIN_MAX = 2;
+/** The longest arrow of a run, as a share of the turntable's radius. */
+const ARROW_SHARE = 0.45;
 
-type Vec = { x: number; y: number };
+const signed = (n: number) => `${n < 0 ? "−" : ""}${Math.abs(n).toFixed(1)}`;
 
-/**
- * The ball in the turntable's own frame at time `t`. With no real force it
- * moves in a straight line in the lab, so in the rotating frame its position
- * is that line turned back by Ω·t — the exact solution of the motion under
- * the Coriolis and centrifugal terms, with no stepping error.
- */
-function rotatingState(time: number): { r: Vec; v: Vec } {
-  const c = Math.cos(OMEGA * time);
-  const s = Math.sin(OMEGA * time);
-  const d = V0 * time;
-  return {
-    r: { x: d * c, y: -d * s },
-    v: { x: V0 * (c - OMEGA * time * s), y: -V0 * (s + OMEGA * time * c) },
-  };
-}
-
-/** FIG.06b — a ball rolled outward on a turntable, drawn in both frames. */
+/** FIG.06b — a ball rolled outwards on a turntable: both descriptions in one drawing. */
 export function CoriolisTurntableScene() {
   const t = useTranslations("scenes.coriolisTurntable");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 1,
+    ratio: 1.05,
     maxHeight: BASE_SIZE,
-    minHeight: 260,
+    minHeight: 280,
     initialWidth: BASE_SIZE,
-    // The turntable is centred in whatever shape it gets.
     fullView: "fill",
   });
+  const [omega, setOmega] = useState(1.4);
 
-  // `u` for text, offsets and hairlines; the turntable and the balls grow
-  // with the canvas (`k` for positions, `o` for sizes). Inline o = 1.
+  // The turntable above, two legend rows below it.
   const u = (n: number) => n * tokens.scale;
-  const k = Math.min(width, height) / BASE_SIZE;
-  const objectScale = Math.min(2.6, Math.max(tokens.scale, k));
-  const o = (n: number) => n * objectScale;
+  const legendRows = u(38);
   const cx = width / 2;
-  const cy = height / 2;
-  const rimR = TURNTABLE_R * k;
-  const pxPerM = PX_PER_M * k;
-  // Metres, y up, as seen from above: the table turns anticlockwise.
-  const toPx = (p: Vec) => ({ x: cx + p.x * pxPerM, y: cy - p.y * pxPerM });
+  const cy = (height - legendRows) / 2;
+  const rimR = Math.min(width / 2, cy) - u(18);
+  const o = (n: number) => n * Math.min(2.6, Math.max(tokens.scale, rimR / 163));
+  const pxPerM = rimR / RADIUS;
+  /** Metres, y up as seen from above. The ball is rolled straight up the picture. */
+  const place = (p: Vec2) => ({ x: cx + p.x * pxPerM, y: cy - p.y * pxPerM });
+  const legendX = Math.max(u(10), cx - rimR);
+  const legendLabY = height - u(28);
+  const legendRotY = height - u(12);
 
-  // Legend under the turntable's left edge, where it sat on the old 380 px
-  // canvas; it moves with the drawing as the canvas grows.
-  const legendX = cx - (BASE_SIZE / 2) * k + u(12);
-  const legendRotY = cy + (BASE_SIZE / 2) * k - u(14);
-  const legendLabY = legendRotY - u(14);
+  const at = (time: number) => {
+    const r = turntablePosition(omega, SPEED, time);
+    const v = turntableVelocity(omega, SPEED, time);
+    return {
+      r,
+      coriolis: coriolisAccel2D({ omegaZ: omega }, v),
+      centrifugal: centrifugalAccel2D({ omegaZ: omega }, r),
+    };
+  };
+  // Both arrows on one scale, set by the largest value of the run.
+  const last = at(FLIGHT_TIME).coriolis;
+  const largest = Math.hypot(last.x, last.y);
+  const arrowTip = (from: { x: number; y: number }, a: Vec2) => {
+    const s = largest > 0 ? (ARROW_SHARE * rimR) / largest : 0;
+    return { x: from.x + a.x * s, y: from.y - a.y * s };
+  };
 
   const playbackRef = useRef<ScenePlayback | null>(null);
-  const hover = useSceneHover(canvasRef, (px, py) => {
+  const { activeKey } = useSceneHover(canvasRef, (px, py) => {
     const time = playbackRef.current?.getTime() ?? 0;
-    const rot = toPx(rotatingState(time).r);
-    const lab = toPx({ x: V0 * time, y: 0 });
-    const reach = o(5) + u(9);
-    if (Math.hypot(px - rot.x, py - rot.y) <= reach) return "coriolis";
-    if (Math.hypot(px - lab.x, py - lab.y) <= reach) return "v0";
-    // The legend lines name the two paths.
-    if (px >= legendX - u(4) && px <= legendX + u(260)) {
-      if (Math.abs(py - legendLabY) <= u(7)) return "v0";
-      if (Math.abs(py - legendRotY) <= u(7)) return "coriolis";
+    const near = (p: { x: number; y: number }, reach: number) =>
+      Math.hypot(px - p.x, py - p.y) <= reach;
+    const now = at(time);
+    const ball = place(now.r);
+    for (const key of ["centrifugal", "coriolis"] as const) {
+      const tip = arrowTip(ball, now[key]);
+      if (near(tip, u(9)) || near({ x: (ball.x + tip.x) / 2, y: (ball.y + tip.y) / 2 }, u(9))) return key;
     }
-    // Near either path.
+    if (py > height - legendRows) {
+      if (Math.abs(py - legendLabY) <= u(8)) return "v0";
+      if (Math.abs(py - legendRotY) <= u(8)) return "path";
+    }
+    if (Math.abs(px - cx) <= u(9) && py <= cy && py >= place({ x: 0, y: SPEED * time }).y - u(9)) return "v0";
     for (let i = 0; i <= 60; i++) {
-      const tau = (i / 60) * time;
-      const p = toPx(rotatingState(tau).r);
-      if (Math.hypot(px - p.x, py - p.y) <= u(9)) return "coriolis";
+      if (near(place(turntablePosition(omega, SPEED, (time * i) / 60)), u(9))) return "path";
     }
-    if (time > 0 && Math.abs(py - cy) <= u(9) && px >= cx && px <= lab.x) return "v0";
-    const d = Math.hypot(px - cx, py - cy);
-    if (Math.abs(d - rimR) <= u(9)) return "omega";
+    if (Math.abs(Math.hypot(px - cx, py - cy) - rimR) <= u(9)) return "omega";
     return null;
   });
-  const { activeKey } = hover;
 
   const playback = useScenePlayback({
     elementRef: containerRef,
@@ -124,7 +117,6 @@ export function CoriolisTurntableScene() {
       if (!ctx) return;
       const bounds = { width, height };
 
-      // Turntable rim; heavier while its spin rate is pointed at.
       const rimFocused = activeKey === "omega";
       ctx.strokeStyle = rimFocused ? tokens.textBright : tokens.axes;
       ctx.lineWidth = o(rimFocused ? 3 : 2);
@@ -132,28 +124,32 @@ export function CoriolisTurntableScene() {
       ctx.arc(cx, cy, rimR, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Which way the table turns: a short arrow outside the rim, upper left.
-      const spinR = rimR + u(9);
-      const spinColor = rimFocused ? tokens.textBright : tokens.textDim;
-      const [from, to] = [-2.2, -2.6];
-      ctx.strokeStyle = spinColor;
-      ctx.lineWidth = u(1.5);
-      ctx.beginPath();
-      ctx.arc(cx, cy, spinR, from, to, true);
-      ctx.stroke();
-      const spinTip = { x: cx + spinR * Math.cos(to), y: cy + spinR * Math.sin(to) };
-      drawArrow(
-        ctx,
-        spinTip.x,
-        spinTip.y,
-        spinTip.x + Math.sin(to) * u(8),
-        spinTip.y - Math.cos(to) * u(8),
-        spinColor,
-        u(1.5),
-        u(8),
-      );
+      // Which way the table turns: a short arrow outside the rim.
+      if (omega !== 0) {
+        const dir = Math.sign(omega);
+        const spinR = rimR + u(9);
+        const middle = -2.4;
+        const [from, to] = [middle + dir * 0.2, middle - dir * 0.2];
+        const color = rimFocused ? tokens.textBright : tokens.textDim;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = u(1.5);
+        ctx.beginPath();
+        ctx.arc(cx, cy, spinR, from, to, dir > 0);
+        ctx.stroke();
+        const tip = { x: cx + spinR * Math.cos(to), y: cy + spinR * Math.sin(to) };
+        drawArrow(
+          ctx,
+          tip.x,
+          tip.y,
+          tip.x + dir * Math.sin(to) * u(8),
+          tip.y - dir * Math.cos(to) * u(8),
+          color,
+          u(1.5),
+          u(8),
+        );
+      }
 
-      // Faint cross-axes
+      // Lines painted on the table
       ctx.strokeStyle = tokens.gridHeavy;
       ctx.lineWidth = 1;
       ctx.setLineDash([u(3), u(3)]);
@@ -165,40 +161,37 @@ export function CoriolisTurntableScene() {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // One path pointed at: it is drawn heavier, the other steps back.
-      const focus = activeKey === "v0" ? "lab" : activeKey === "coriolis" ? "rot" : null;
+      const focus = activeKey === "v0" ? "lab" : activeKey === "path" ? "rot" : null;
       const pathStyle = (which: "lab" | "rot", color: string) => {
         ctx.strokeStyle = color;
         ctx.lineWidth = o(focus === which ? 3 : 2);
         ctx.globalAlpha = focus !== null && focus !== which ? 0.35 : 1;
       };
+      const now = at(time);
+      const lab = place({ x: 0, y: SPEED * time });
+      const rot = place(now.r);
 
-      const lab = toPx({ x: V0 * time, y: 0 });
-      const state = rotatingState(time);
-      const rot = toPx(state.r);
-
-      // Lab-frame path: straight out along the launch line.
-      if (time > 0) {
-        pathStyle("lab", tokens.cyan);
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(lab.x, lab.y);
-        ctx.stroke();
-
-        // Rotating-frame path: the same line, curled by the turning frame.
-        pathStyle("rot", tokens.magenta);
-        const n = Math.max(2, Math.ceil(time * TRAIL_SAMPLES_PER_S));
-        ctx.beginPath();
-        for (let i = 0; i <= n; i++) {
-          const p = toPx(rotatingState((i / n) * time).r);
-          if (i === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        }
-        ctx.stroke();
-        ctx.globalAlpha = 1;
+      pathStyle("lab", tokens.cyan);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(lab.x, lab.y);
+      ctx.stroke();
+      pathStyle("rot", tokens.textBright);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      for (let i = 1; i <= 120; i++) {
+        const p = place(turntablePosition(omega, SPEED, (time * i) / 120));
+        ctx.lineTo(p.x, p.y);
       }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
 
-      const ball = (p: Vec, color: string) => {
+      ctx.fillStyle = tokens.textDim;
+      ctx.beginPath();
+      ctx.arc(cx, cy, o(3), 0, Math.PI * 2);
+      ctx.fill();
+
+      const ball = (p: { x: number; y: number }, color: string) => {
         ctx.fillStyle = color;
         ctx.shadowColor = hexToRgba(color, 0.55);
         ctx.shadowBlur = o(8);
@@ -208,74 +201,44 @@ export function CoriolisTurntableScene() {
         ctx.shadowBlur = 0;
       };
       ball(lab, tokens.cyan);
-      ball(rot, tokens.magenta);
+      for (const [key, color] of [
+        ["centrifugal", tokens.amber],
+        ["coriolis", tokens.magenta],
+      ] as const) {
+        const tip = arrowTip(rot, now[key]);
+        if (Math.hypot(tip.x - rot.x, tip.y - rot.y) < u(7)) continue;
+        drawArrow(ctx, rot.x, rot.y, tip.x, tip.y, color, u(activeKey === key ? 3.5 : 2), u(8));
+      }
+      ball(rot, tokens.textBright);
 
-      // Centre marker
-      ctx.fillStyle = tokens.textDim;
-      ctx.beginPath();
-      ctx.arc(cx, cy, o(3), 0, Math.PI * 2);
-      ctx.fill();
-
-      // While the Coriolis acceleration is pointed at, show its direction on
-      // the ball: always square to the ball's velocity in the rotating frame.
-      if (activeKey === "coriolis") {
-        const a = coriolisAccel2D({ omegaZ: OMEGA }, state.v);
-        const mag = Math.hypot(a.x, a.y);
-        if (mag > 0) {
-          const len = o(5) + u(30);
-          drawArrow(
-            ctx,
-            rot.x,
-            rot.y,
-            rot.x + (a.x / mag) * len,
-            rot.y - (a.y / mag) * len,
-            tokens.magenta,
-            u(2),
-            u(8),
-          );
-          drawLabel(ctx, "a_C", rot.x + (a.x / mag) * (len + u(14)), rot.y - (a.y / mag) * (len + u(14)), {
-            bounds,
-            color: tokens.magenta,
-            align: "center",
-            font: tokens.fontHudSmall,
-            plate: tokens.bg1,
-            scale: tokens.scale,
-          });
-        }
-        drawFocusRing(ctx, rot.x, rot.y, o(5) + u(6), tokens.magenta, tokens.scale);
+      if (activeKey === "coriolis" || activeKey === "centrifugal" || activeKey === "path") {
+        drawFocusRing(ctx, rot.x, rot.y, o(5) + u(6), tokens.textBright, tokens.scale);
       }
       if (activeKey === "v0") {
         drawFocusRing(ctx, lab.x, lab.y, o(5) + u(6), tokens.cyan, tokens.scale);
       }
-      if (rimFocused) {
-        drawLabel(ctx, `Ω = ${OMEGA.toFixed(2)} rad/s`, cx, cy - rimR - u(12), {
+
+      for (const [text, y, color] of [
+        [t("legendLab"), legendLabY, tokens.cyan],
+        [t("legendRotating"), legendRotY, tokens.textBright],
+      ] as const) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(legendX + u(4), y, u(4), 0, Math.PI * 2);
+        ctx.fill();
+        drawLabel(ctx, text, legendX + u(14), y, {
           bounds,
-          color: tokens.textBright,
-          align: "center",
+          color: tokens.textLabel,
           font: tokens.fontHudSmall,
-          plate: tokens.bg1,
-          scale: tokens.scale,
+          direction: "inherit",
         });
       }
-
-      // Legend
-      drawLabel(ctx, t("legendLab"), legendX, legendLabY, {
-        bounds,
-        color: tokens.cyan,
-        font: tokens.fontHudSmall,
-        direction: "inherit",
-      });
-      drawLabel(ctx, t("legendRotating"), legendX, legendRotY, {
-        bounds,
-        color: tokens.magenta,
-        font: tokens.fontHudSmall,
-        direction: "inherit",
-      });
     },
   });
   playbackRef.current = playback;
 
-  const aC = coriolisAccel2D({ omegaZ: OMEGA }, rotatingState(playback.time).v);
+  const now = at(playback.time);
+  const size = (a: Vec2) => `${Math.hypot(a.x, a.y).toFixed(2)} m/s²`;
 
   return (
     <div ref={containerRef} className="scene-root w-full pb-4">
@@ -293,22 +256,39 @@ export function CoriolisTurntableScene() {
           <SceneControls playback={playback} scrub scrubKey="scrub" />
           <SceneReadout
             items={[
-              { label: "Ω", value: `${OMEGA.toFixed(2)} rad/s`, guideKey: "omega" },
               {
                 label: "v₀",
-                value: `${V0.toFixed(2)} m/s`,
+                value: `${SPEED.toFixed(1)} m/s`,
                 color: "var(--color-cyan)",
                 guideKey: "v0",
               },
               {
-                label: "|a_C|",
-                value: `${Math.hypot(aC.x, aC.y).toFixed(2)} m/s²`,
+                label: t("coriolis"),
+                value: size(now.coriolis),
                 color: "var(--color-magenta)",
                 guideKey: "coriolis",
+              },
+              {
+                label: t("centrifugal"),
+                value: size(now.centrifugal),
+                color: "var(--color-amber)",
+                guideKey: "centrifugal",
               },
             ]}
           />
         </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("omega")}
+            guideKey="omega"
+            value={omega}
+            min={-SPIN_MAX}
+            max={SPIN_MAX}
+            step={0.1}
+            onChange={(v) => setOmega(Math.round(v * 10) / 10)}
+            display={`${signed(omega)} rad/s`}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );

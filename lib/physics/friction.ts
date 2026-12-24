@@ -1,5 +1,5 @@
 /**
- * Friction and drag — pure helper functions for the FIG.04 scenes.
+ * Friction and drag — pure helper functions for the FIG.05 scenes.
  *
  * Three regimes show up in this topic:
  *   - Static / kinetic friction on solid contact (Amontons).
@@ -9,7 +9,9 @@
  * Nothing in this file touches the DOM. The scene components call into it.
  */
 
-export const G = 9.80665;
+import { g_SI } from "@/lib/physics/constants";
+
+export const G = g_SI;
 
 // ---------------------------------------------------------------------------
 // Static / kinetic friction on an inclined plane
@@ -192,9 +194,8 @@ export function sampleDragRegimes(opts: DragSamplingOptions): DragSample[] {
 
 /**
  * Crossover velocity — where the linear and quadratic contributions are
- * equal. Setting b·v = k·v² gives v = b / k. This is where the regime switch
- * happens in the log-log plot, and it is what the Reynolds-number marker
- * hints at on the axis.
+ * equal. Setting b·v = k·v² gives v = b / k. For a sphere this speed has a
+ * Reynolds number of 24/C_d, about 50 (see `sphereCrossoverReynolds`).
  */
 export function dragCrossoverVelocity(
   linearCoefficient: number,

@@ -1,0 +1,16 @@
+{
+  "name": "Instantaneous Acceleration",
+  "whatItSolves": "Gives how fast the velocity is changing at one instant. It is the derivative of velocity, the second derivative of position, and the slope of the velocity–time graph.",
+  "whenToUse": "Use it when the velocity or the position is known as a function of time. When the acceleration is constant, the ratio of any change in velocity to the time it took gives the same number.",
+  "whenNotTo": "Over a long interval the ratio gives only the average acceleration, which can hide a much higher peak. On a curved path use the vector form, because a change of direction is an acceleration too.",
+  "commonMistakes": "Taking a negative acceleration to mean slowing down: a body slows only when acceleration and velocity have opposite signs. Assuming that zero velocity means zero acceleration, as at the top of a throw.",
+  "validity": "Always true: it defines acceleration along a line. The velocity must change smoothly at that instant.",
+  "symbols": {
+    "a": "acceleration at the instant t, positive or negative",
+    "dv": "change in velocity during the interval",
+    "dt": "length of the interval, made ever shorter",
+    "v": "velocity",
+    "x": "position along the line",
+    "t": "time"
+  }
+}

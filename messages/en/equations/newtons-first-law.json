@@ -1,0 +1,12 @@
+{
+  "name": "Newton's First Law",
+  "whatItSolves": "Links two statements: the forces on a body add up to zero, and its velocity does not change. If you know one, you know the other. A body at rest is the special case of zero velocity.",
+  "whenToUse": "For anything at rest or moving steadily in a straight line: a lamp on a cable, a car at constant speed, a parachutist at terminal speed. Set the sum of the forces along each axis to zero and solve for the unknown force.",
+  "whenNotTo": "In a frame that itself accelerates or turns, such as a braking bus or a carousel. There, free bodies seem to change their velocity with no force on them.",
+  "commonMistakes": "Thinking that a moving body needs a force to keep it moving. Reading the law as 'no forces act': it is their sum that is zero. Calling motion in a circle at constant speed uniform: its direction changes, so its velocity does too.",
+  "validity": "Exact in classical mechanics, in an inertial frame. The law can also be read as the statement that such frames exist.",
+  "symbols": {
+    "F": "The net force: the vector sum of all the forces that act on the body.",
+    "v": "The velocity of the body, with its direction, measured in an inertial frame."
+  }
+}

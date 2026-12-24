@@ -1,0 +1,117 @@
+{
+  "glossary": [
+    {
+      "slug": "force",
+      "title": "force",
+      "subtitle": "A push or a pull that one body exerts on another; a net force changes a body's velocity.",
+      "definition": [
+        "A force is a push or a pull that one body exerts on another. It has a size and a direction and is measured in newtons. One newton gives a mass of one kilogram an acceleration of one metre per second squared; an apple of about 100 grams weighs roughly that much.",
+        "Forces on one body add up as vectors. Their sum, the net force, equals the mass of the body times its acceleration, ΣF = ma. If the sum is zero, the body stays at rest or keeps a constant velocity. A steady motion therefore needs no net force, and a moving body carries no force with it.",
+        "Newton's laws say what a force does, but not which forces exist. The size of each force comes from a law of its own: gravity weakens with the square of the distance, a spring pulls in proportion to its stretch, and air drag on a fast ball grows with the square of its speed. Apart from gravity, nearly all everyday forces are electromagnetic forces between atoms."
+      ],
+      "history": "Simon Stevin published the triangle of forces in 1586 and Robert Hooke the law of the spring in 1678. Isaac Newton defined force in the Principia of 1687 as an action that changes a body's state of rest or uniform motion. Leonhard Euler made force equal to mass times acceleration the general principle of mechanics in a paper written in 1750. The unit was defined in 1946, and the name newton was listed by the General Conference on Weights and Measures in 1948.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "isaac-newton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "newtons-three-laws"
+        }
+      ]
+    },
+    {
+      "slug": "mass",
+      "title": "mass",
+      "subtitle": "The measure of how strongly a body resists being accelerated, in kilograms; it is the same everywhere, unlike weight.",
+      "definition": [
+        "Mass is the measure of how strongly a body resists a change of its velocity. The same net force gives a body of twice the mass half the acceleration. The unit is the kilogram.",
+        "Mass is not weight. Weight is the pull of gravity on a body, mass times g, and is measured in newtons. A person of 70 kg has the same mass on the Moon as on the Earth, but weighs 113 N there instead of 687 N. In orbit, where a scale reads zero, mass can still be measured from the period of a seat that swings between springs.",
+        "Two properties share the name. Inertial mass is the resistance to acceleration; gravitational mass decides how strongly gravity acts. Experiments find them equal: the satellite MICROSCOPE saw no difference between titanium and platinum within a few parts in 10¹⁵. Newton's mechanics takes this as a fact, and Einstein built general relativity on it."
+      ],
+      "history": "Isaac Newton defined mass as the quantity of matter in the Principia of 1687 and found it proportional to weight with pendulums. From 1889 the kilogram was the mass of a platinum-iridium cylinder kept near Paris, and in 1901 the General Conference on Weights and Measures declared that weight is a force and not a mass. Since 20 May 2019 the kilogram has been defined by a fixed value of the Planck constant. MICROSCOPE published its final result in 2022.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "isaac-newton",
+        "galileo-galilei"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "newtons-three-laws"
+        }
+      ]
+    },
+    {
+      "slug": "inertia",
+      "title": "inertia",
+      "subtitle": "The tendency of a body to keep its velocity unless a net force acts on it; mass is its measure.",
+      "definition": [
+        "Inertia is the tendency of every body to keep the velocity it has. A body at rest stays at rest, and a moving body goes on in a straight line at the same speed, unless a net force acts on it. This is the content of Newton's first law.",
+        "Inertia is a property and not a force. A passenger in a braking bus is not thrown forward: the body keeps its speed while the bus loses its own. The measure of inertia is the mass. It does not depend on speed. A fast ball is harder to stop because it has more momentum, not more inertia.",
+        "Everyday motion hides inertia because friction and air drag slow things down. Galileo argued with two slopes: a ball that rolls down one climbs the other to its starting height, so the gentler the second slope, the further it goes, and on a level track nothing stops it. For a spinning body the corresponding quantity is the moment of inertia, which depends on how far the mass lies from the axis."
+      ],
+      "history": "Johannes Kepler used the word inertia for the tendency of matter to rest, in a textbook printed up to 1621. Galileo wrote in 1638 that motion along a horizontal plane is perpetual, though his horizontal surface followed the round Earth. René Descartes stated in 1644 that a body by itself moves along a straight line. Isaac Newton made this his first law in 1687, and Ludwig Lange defined the inertial system in 1885.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "isaac-newton",
+        "galileo-galilei"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "newtons-three-laws"
+        }
+      ]
+    },
+    {
+      "slug": "newtons-laws-of-motion",
+      "title": "Newton's laws of motion",
+      "subtitle": "Three laws: a body keeps its velocity, net force equals mass times acceleration, and forces come in equal and opposite pairs.",
+      "definition": [
+        "Newton's laws of motion are three statements that connect the motion of bodies with the forces on them. First: without a net force a body stays at rest or moves on in a straight line at a constant speed. Second: the net force equals mass times acceleration, ΣF = ma. Third: when one body acts on another, the other acts back equally strongly in the opposite direction.",
+        "The first law says that motion needs no cause, only a change of motion does, and that there are frames of reference, called inertial, in which this is so. The second is Newton's own statement about momentum in modern form; it holds for a body of constant mass. The two forces of the third law act on different bodies and never cancel each other. Together the second and third laws keep the total momentum of two bodies constant.",
+        "The laws do not say which forces exist; that comes from other laws such as gravitation. They hold with great accuracy for slow and large bodies. Near the speed of light special relativity is needed, and inside atoms quantum mechanics. In an accelerating frame fictitious forces have to be added."
+      ],
+      "history": "Isaac Newton published the laws in the Principia of 1687, which grew out of a short treatise he sent to Edmond Halley in November 1684. He built on Galileo and on the rules of collision found by John Wallis, Christopher Wren and Christiaan Huygens. The formula F = ma is not in the book; Leonhard Euler made it the general principle of mechanics in a paper written in 1750.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "isaac-newton",
+        "galileo-galilei",
+        "robert-hooke"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "newtons-three-laws"
+        }
+      ]
+    },
+    {
+      "slug": "normal-force",
+      "title": "Normal force",
+      "subtitle": "The push of a surface on a body that touches it, at right angles to the surface; it equals mg only in special cases.",
+      "definition": [
+        "The normal force is the push of a surface on a body that touches it, at right angles to the surface. In geometry normal means perpendicular. It is written N and measured in newtons.",
+        "The surface pushes as hard as it must to keep the body out, so N follows from the other forces and from the acceleration. On level ground at rest it equals the weight mg. On a slope of angle θ it is mg cos θ, and on the floor of a lift with an upward acceleration a it is m(g + a). It is never negative: when it reaches zero, contact is lost. A bathroom scale shows the normal force and not the weight.",
+        "The normal force is not the third-law partner of the weight. Both act on the same body, and they are equal only when nothing else acts and the body does not accelerate. The partner of the normal force is the push of the body on the surface. Its origin is the resistance of the electrons in the two surfaces to being pressed together. Dry friction is proportional to it."
+      ],
+      "history": "Simon Stevin found the balance of weights on two slopes in 1586. Isaac Newton explained his third law in 1687 with a finger that presses a stone and is pressed by it. Guillaume Amontons reported in 1699 that friction is proportional to the force that presses two surfaces together, and Charles-Augustin de Coulomb studied this further in a memoir that won a prize in 1781. In 1967 Freeman Dyson and Andrew Lenard proved that the Pauli principle is essential for matter to be stable.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "isaac-newton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "newtons-three-laws"
+        },
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "friction-and-drag"
+        }
+      ]
+    }
+  ]
+}

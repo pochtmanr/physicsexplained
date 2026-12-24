@@ -23,8 +23,8 @@ export const projectileMotion: TermArticle = {
     {
       scene: "ProjectileScene",
       caption: {
-        en: "A ball in flight, with its velocity split into two parts. The sideways arrow keeps its length from launch to landing, while the vertical one shrinks to nothing at the top and then grows downwards. Change the angle and the speed.",
-        he: "כדור במעוף, כשהמהירות שלו מפורקת לשני חלקים. החץ האופקי שומר על אורכו מהשיגור ועד הנחיתה, ואילו האנכי מתקצר עד שנעלם בשיא, ואז גדל כלפי מטה. שנו את הזווית ואת המהירות.",
+        en: "A ball in flight, with its velocity split into two parts. The sideways arrow keeps its length from launch to landing, while the vertical one shrinks to nothing at the top and then grows downwards. Change the angle and the speed, or press All angles to draw six launches at once.",
+        he: "כדור במעוף, כשהמהירות שלו מפורקת לשני חלקים. החץ האופקי שומר על אורכו מהשיגור ועד הנחיתה, ואילו האנכי מתקצר עד שנעלם בשיא, ואז גדל כלפי מטה. שנו את הזווית ואת המהירות, או לחצו על ״כל הזוויות״ כדי לצייר שישה שיגורים בבת אחת.",
       },
     },
     {

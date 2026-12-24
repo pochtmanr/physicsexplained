@@ -412,7 +412,7 @@ export const coriolisForce: TermArticle = {
     },
     {
       url: "https://mathshistory.st-andrews.ac.uk/Biographies/Coriolis/",
-      label: { en: "Gaspard Gustave de Coriolis, biography", he: "גספר גוסטב דה קוריוליס, ביוגרפיה" },
+      label: { en: "Gaspard Gustave de Coriolis, biography", he: "גספר־גוסטב דה קוריוליס, ביוגרפיה" },
       publisher: "University of St Andrews",
     },
     {

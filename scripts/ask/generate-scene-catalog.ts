@@ -12,6 +12,7 @@
 //   pnpm ask:sync-scenes            # regenerate module + sync DB
 //   pnpm ask:sync-scenes --check    # exit 1 if the committed module is stale (no writes)
 //   pnpm ask:sync-scenes --dry-run  # report counts, no writes
+//   pnpm ask:sync-scenes --module-only  # regenerate the module, leave the DB alone
 import "dotenv/config";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -234,6 +235,7 @@ async function main() {
 
   writeFileSync(GENERATED_MODULE, moduleText);
   console.log(`wrote ${path.relative(ROOT, GENERATED_MODULE)}`);
+  if (args.has("--module-only")) return;
   await syncDb(rows);
   console.log(`synced ${rows.length} scenes to scene_catalog`);
 }

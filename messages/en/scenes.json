@@ -296,37 +296,51 @@
     }
   },
   "velocityTriangle": {
-    "aria": "A particle moving round a circle, with its velocity now and a moment later drawn tail to tail",
+    "aria": "A particle moving round a circle, with its velocity now and a moment later drawn from one point, and the change between them",
     "constantSpeed": "The speed stays the same; only the direction of v turns.",
+    "angle": "Angle turned, Δθ",
     "guide": {
       "items": {
         "speed": {
           "label": "Speed |v|",
-          "text": "The length of the velocity arrow. It never changes: the particle goes round at a steady 1.5 m/s. The dashed arrow is the velocity a moment later: the same length, turned through dθ."
+          "text": "The length of the velocity arrow. It never changes: the particle goes round at a steady 1.5 m/s on a circle of 1 m. The hollow point shows where it will be a moment later, with its velocity there. The dashed arrow is that later velocity again, carried back to the same tail."
         },
         "dv": {
-          "label": "Change dv",
-          "text": "The arrow that takes v to v + dv: the third side of the thin triangle. Its length is v·dθ. Here dθ = 0.45 rad, exaggerated so the triangle can be seen; as dθ shrinks, dv turns to point straight at the centre."
+          "label": "Change Δv",
+          "text": "The arrow that takes v to v + Δv, the third side of the triangle. Its length is 2v·sin(Δθ/2). For a small angle that is almost exactly v·Δθ."
+        },
+        "time": {
+          "label": "Time Δt",
+          "text": "How long the turn takes: the arc r·Δθ divided by the speed."
+        },
+        "mean": {
+          "label": "Average |Δv|/Δt",
+          "text": "The average acceleration during the turn. It is always a little less than v²/r and comes closer as the angle shrinks."
         },
         "accel": {
-          "label": "Acceleration a_c",
-          "text": "The change dv divided by the time it took. Since dθ = v·dt/r, this gives v²/r: 2.25 m/s² for 1.5 m/s on a 1 m circle. It points toward the centre."
+          "label": "Acceleration v²/r",
+          "text": "The acceleration at the moment itself: 2.25 m/s² for 1.5 m/s on a circle of 1 m. It lies along the dashed radius and points to the centre."
+        },
+        "angle": {
+          "label": "Angle Δθ",
+          "text": "How far the particle goes round between the two velocities. The velocity turns through the same angle, because it is always at right angles to the radius."
         }
       },
       "formulas": {
-        "triangle": "The short side of the thin triangle: the speed times the angle it turned through.",
-        "accel": "With Δθ = v·Δt / r, the change per unit time is v²/r, directed inward."
+        "triangle": "The short side of a triangle with two equal sides v and the angle Δθ between them.",
+        "time": "Arc divided by speed.",
+        "accel": "Divide the first by the second and let the angle shrink: the angle cancels."
       },
       "try": {
-        "1": "Pause the figure at a few places round the circle. The dv arrow always points roughly toward the centre, wherever the particle is.",
-        "2": "Compare the readouts: |v| stays 1.50 m/s while dv is not zero. The velocity changes even though the speed does not.",
-        "3": "Point at the dashed radius. The acceleration v²/r lies along it, the direction dv approaches as dθ shrinks."
+        "1": "Set Δθ to 60°. The triangle has three equal sides, so |Δv| is 1.500 m/s, the same as the speed. The average acceleration is 2.149 m/s².",
+        "2": "Bring Δθ down to 5°. The average rises to 2.249 m/s², and Δv points almost exactly to the centre.",
+        "3": "Pause at a few places round the circle. Wherever the particle is, Δv leans towards the centre."
       },
-      "limits": "The angle dθ is drawn large (0.45 rad, about 26°) so the triangle can be seen; the formula holds in the limit dθ → 0. The speed is constant: a particle speeding up along the circle would also have an acceleration along the tangent."
+      "limits": "The speed is constant. If the particle also sped up, the later arrow would be longer and the acceleration would have a second part along the path. The velocity arrows and the circle have separate scales."
     }
   },
   "centripetalForce": {
-    "aria": "Three bodies going round in circles, a ball on a string, the Earth round the Sun and a car on a curve, each pulled towards the centre. Without the force, each leaves along the tangent",
+    "aria": "Three bodies going round in circles, a ball on a string, the Earth round the Sun and a car on a bend, each pulled towards the centre. Without the force, each leaves along the tangent",
     "ballString": "ball + string",
     "earthSun": "Earth + Sun",
     "carRoad": "car + road",
@@ -337,11 +351,11 @@
       "items": {
         "force": {
           "label": "Force F",
-          "text": "The magenta arrow. It always points to the centre, so it turns with the body. Its size is m·v²/r, whatever supplies it."
+          "text": "The arrow towards the centre. It turns with the body, so it always points inward. Its size is m·v²/r, whatever supplies it."
         },
         "velocity": {
           "label": "Velocity v",
-          "text": "The green arrow points along the tangent, the way the body is moving at that moment. The force keeps turning it and leaves its length alone."
+          "text": "The arrow along the tangent, the way the body is moving at that moment. The force keeps turning it and leaves its length alone."
         },
         "string": {
           "label": "Ball on a string",
@@ -369,7 +383,7 @@
         "2": "Take the force away when the car is at the top of its circle, then put it back and try at the side. It always leaves along the tangent, never straight out from the centre.",
         "3": "Work out the force on the ball if its speed doubled to 8 m/s: four times as much, 32 N."
       },
-      "limits": "The three circles are drawn at the same size and speed to show what they share; the real ones differ enormously, as the numbers show. The bodies move at constant speed, the Earth's orbit is drawn as a circle, and the bend is level. On a banked road part of the push of the road also points inward. After the release only the straight path is shown: the ball's fall to the ground and the car's skid marks are left out."
+      "limits": "The three circles are drawn at the same size and speed to show what they share; the real ones differ enormously, as the numbers show. The force arrows are drawn alike too, not to scale. The bodies move at constant speed, the Earth's orbit is drawn as a circle, and the bend is level. The ball goes round on a level circle, and its weight, held up separately, is left out. After the release only the straight path is shown: the ball's fall to the ground and the car's skid are left out."
     }
   },
   "passingPuck": {
@@ -1170,25 +1184,29 @@
     }
   },
   "angularVelocity": {
-    "aria": "A wheel turning, with the velocity of one point on its rim",
+    "aria": "A wheel turning, with the velocities of a point on its rim and of a point halfway out",
     "period": "Period T",
     "guide": {
       "items": {
         "period": {
           "label": "Period T",
-          "text": "Time for one full turn. A shorter period means a faster wheel."
+          "text": "The time of one full turn. A shorter period means a faster wheel."
         },
         "omega": {
           "label": "Angular velocity ω",
-          "text": "Angle swept per second, in radians: ω = 2π/T. Every point of the wheel, near the hub as much as on the rim, turns at this same rate."
+          "text": "The angle swept per second, in radians: ω = 2π/T. Every point of the wheel, near the hub as much as on the rim, turns at this same rate."
         },
         "speed": {
           "label": "Rim speed v",
-          "text": "How fast the rim point moves along its circle: v = ωR. Its direction is along the tangent, as the arrow shows."
+          "text": "How fast the rim point moves along its circle: v = ωR. The arrow lies along the tangent, and its length is to scale."
+        },
+        "inner": {
+          "label": "Speed at half the radius",
+          "text": "The second point sits halfway out on the same spoke. It makes each turn in the same time over half the distance, so it moves at half the speed. Both arrows have one scale."
         },
         "radius": {
           "label": "Radius R",
-          "text": "Distance of the tracked point from the axis, 1 m. A point twice as far out moves twice as fast at the same ω."
+          "text": "The distance of the rim point from the axis, 1 m."
         }
       },
       "formulas": {
@@ -1196,208 +1214,263 @@
         "speed": "The farther a point is from the axis, the faster it moves."
       },
       "try": {
-        "1": "Set T to 1.00 s. ω becomes 2π ≈ 6.28 rad/s and the rim point moves at 6.28 m/s.",
-        "2": "Double the period from 1 s to 2 s. Both ω and v halve.",
-        "3": "Change T while the wheel turns. It speeds up or slows down from where it is, with no jump."
+        "1": "Set T to 1.00 s. ω becomes 2π ≈ 6.28 rad/s, the rim point moves at 6.28 m/s and the inner one at 3.14 m/s.",
+        "2": "Double the period from 1 s to 2 s. ω and both speeds halve, and both arrows shrink to half.",
+        "3": "Change T while the wheel turns. The two points stay on one spoke at every speed."
       },
-      "limits": "The wheel is rigid and turns at a steady rate; a real wheel speeding up would also have an angular acceleration. Only the rim point is tracked: a point nearer the hub shares ω but moves more slowly, in proportion to its distance."
+      "limits": "The wheel is rigid and turns steadily between your changes. When you move the slider the rate jumps to its new value; a real wheel would need a torque and some time."
     }
   },
   "newtonsCannon": {
-    "aria": "Newton's cannon on a mountain top, firing a ball horizontally round the Earth",
+    "aria": "A cannon on an imaginary mountain 250 km high fires a ball level round the Earth. Slow shots land, one speed gives a circle, faster ones an ellipse",
     "earth": "Earth",
-    "muzzle": "Muzzle v₀",
-    "realEarth": "real Earth v_orb",
-    "path": "path",
-    "suborbital": "sub-orbital — falls to ground",
-    "circular": "circular orbit",
-    "elliptical": "elliptical orbit",
+    "muzzle": "Muzzle speed",
+    "path": "Path",
+    "range": "Lands after",
+    "oneTurn": "One turn",
+    "circleSpeed": "Speed for a circle",
+    "lands": "falls to the ground",
+    "circle": "circle",
+    "ellipse": "ellipse",
+    "escapes": "never returns",
+    "fast": "{n}× faster than life",
     "guide": {
       "items": {
-        "muzzle": {
-          "label": "Muzzle speed v₀",
-          "text": "Launch speed of the ball, in units of the circular-orbit speed. Below 1 the ball comes down; at 1 it goes round; above 1 it swings out on an ellipse."
-        },
-        "vOrb": {
-          "label": "Orbital speed v_orb",
-          "text": "The speed at which the fall and the curve of the Earth match: v_orb = √(GM/R). The figure uses units in which it is 1."
-        },
-        "real": {
-          "label": "Real Earth",
-          "text": "The same speed for the real Earth near its surface: about 7.9 km/s, ignoring the air."
-        },
         "regime": {
           "label": "Path",
-          "text": "What the ball does at this speed: falls back to the ground (magenta), circles at launch height, or follows an ellipse that comes back to the cannon."
+          "text": "What the ball does at this speed: it falls to the ground, goes round in a circle, or follows an ellipse that brings it back to the gun."
+        },
+        "range": {
+          "label": "Where and when it lands",
+          "text": "The distance along the ground from below the gun to the landing point, and the real time of flight. For a path that never lands, the time of one turn."
+        },
+        "circle": {
+          "label": "Speed for a circle",
+          "text": "√(GM/r) at the top of the mountain, 6621 km from the Earth's centre: 7.76 km/s. At the ground it would be 7.91 km/s."
+        },
+        "gravity": {
+          "label": "Pull of the Earth g",
+          "text": "The arrow from the ball to the Earth's centre. It acts at every point of the flight, so the ball is falling all the time. The other arrow is the velocity v."
+        },
+        "others": {
+          "label": "Other shots",
+          "text": "The faint lines are shots at 5, 6, 7 and 7.5 km/s, for comparison, as in the drawing of 1728."
+        },
+        "muzzle": {
+          "label": "Muzzle speed",
+          "text": "The speed at which the ball leaves the gun, level with the ground below."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Drag to follow the ball. The film runs much faster than life; the note says how many times."
         }
       },
       "formulas": {
-        "balance": "Gravity supplies exactly the centripetal force of a circle.",
-        "orbit": "Solved for the speed, it does not depend on the ball's mass."
+        "balance": "Gravity does the whole job of the centripetal force.",
+        "orbit": "Solved for the speed. The mass of the ball has cancelled."
       },
       "try": {
-        "1": "Raise v₀ slowly from 0.60. The landing point moves round the Earth, farther with every step.",
-        "2": "Set v₀ to 1.000. The ball circles at the height it was fired from and never lands.",
-        "3": "Set v₀ to 1.20. The path is an ellipse: the ball climbs away from the Earth and comes back to the cannon."
+        "1": "Fire at 5.00 km/s and then at 7.00. The ball lands about 1510 km away, then 3790 km.",
+        "2": "Set 7.76 km/s. The path is a circle, and one turn takes 89 minutes.",
+        "3": "Set 7.60 km/s, a little too slow for a circle. The ball flies far round the Earth before it lands.",
+        "4": "Set 9.00 km/s. The ball climbs to 7240 km above the ground on the far side and comes back to the gun after 169 minutes."
       },
-      "limits": "No air, and the Earth's gravity is that of a point mass, GM/r²; the mountain top is just above the surface. The units are scaled so that v_orb = 1; the real value is in the readout. Above √2 ≈ 1.41 v_orb the ball would escape, beyond the slider's range."
+      "limits": "No air, a round Earth that does not turn, and a mountain nearly thirty times as high as Everest: a real shot at these speeds would burn up. Gravity weakens with the square of the distance from the centre. The gun and the ball are drawn far too large. The drawing zooms out for the wide ellipses. From 10.97 km/s, beyond this slider, the ball would never come back."
     }
   },
   "carousel": {
-    "aria": "A ball rolled outward across a spinning carousel, seen from the ground or from a rider's seat",
-    "omega": "spin Ω",
-    "riderRadius": "rider radius",
-    "ballDistance": "ball distance",
-    "frame": "Frame",
+    "aria": "A rider on a turning carousel holds a ball and lets it go. From outside the ball leaves in a straight line; from the seat it starts straight outwards and then bends away against the spin",
+    "pull": "hand pulls in",
+    "centrifugal": "centrifugal",
+    "coriolis": "Coriolis",
+    "none": "none",
+    "omega": "Spin Ω",
+    "slow": "half speed",
+    "frame": "Seen from",
     "outside": "Outside",
-    "rider": "Rider",
-    "noteOutside": "From the ground the ball goes straight; the carousel turns under it.",
-    "noteRider": "From the seat the carousel stands still and the ball curves away.",
+    "rider": "The seat",
+    "noteOutside": "Once released, nothing pushes the ball: it goes straight.",
+    "noteRider": "The carousel stands still, and the freed ball sets off by itself.",
     "guide": {
       "items": {
-        "omega": {
-          "label": "Spin Ω",
-          "text": "How fast the carousel turns: 0.90 radians per second, about one turn every 7 s. In the outside view the spokes and the rider go round at this rate."
+        "pull": {
+          "label": "Hand pulls in",
+          "text": "While the rider holds the ball, the hand pulls it towards the centre with Ω²r for each kilogram. Both observers agree about this force, because it is a real one. After the release it is gone."
         },
-        "riderRadius": {
-          "label": "Rider radius",
-          "text": "How far the rider (cyan) sits from the centre. To stay on that circle the rider needs an inward pull of Ω²r ≈ 0.73 m/s², which the seat supplies; from the seat it feels like an outward push of the same size."
+        "centrifugal": {
+          "label": "Centrifugal",
+          "text": "Needed only from the seat. It points away from the centre and has the size Ω²r, so it grows as the ball moves out. While the ball is held it balances the hand exactly. From outside it is not there."
         },
-        "ballDistance": {
-          "label": "Ball distance",
-          "text": "How far the ball (magenta) has rolled from the centre. It grows steadily, at 0.60 m/s, in both views: the two frames disagree about the shape of the path, not about how far out the ball is."
+        "coriolis": {
+          "label": "Coriolis",
+          "text": "Also needed only from the seat, and only while the ball moves there. It starts at zero, because the ball is at rest on the carousel when it is let go, and grows with its speed."
         },
         "frame": {
-          "label": "Frame",
-          "text": "Whose picture you see. Outside: the ground, an inertial frame. Rider: the carousel itself, turned back so that it stands still."
+          "label": "Seen from",
+          "text": "Outside is the ground, an inertial frame for this purpose. The seat is the carousel's own frame, in which the carousel stands still. You can change the view in the middle of a run."
+        },
+        "omega": {
+          "label": "Spin Ω",
+          "text": "How fast the carousel turns, anticlockwise seen from above. At 0.9 rad/s one turn takes 7 seconds."
         },
         "scrub": {
           "label": "Time bar",
-          "text": "Drag it to stop the flight at any instant, then switch frames to compare the same moment from both points of view."
+          "text": "Drag it to stop at any moment and compare the two views of it."
         }
       },
       "formulas": {
-        "centrifugal": "The outward acceleration a rider seems to feel at distance r from the axis.",
-        "angle": "The angle the carousel has turned by time t. The rider's view undoes exactly this turn."
+        "centrifugal": "Outward acceleration, seen from the seat, of anything at distance r from the axis.",
+        "balance": "While the ball is held it does not move in the rider's frame, so the hand's pull P towards the centre and the centrifugal force add up to zero."
       },
       "try": {
-        "1": "Watch the outside view: the ball runs along a straight line while the cyan radius sweeps round. Switch to the rider's view: the same ball now curls away to one side.",
-        "2": "Drag the time bar to 2.5 s, when the ball reaches the rim, and switch frames. Its distance from the centre is 1.50 m in both.",
-        "3": "In the rider's view, notice that the ball starts out along the cyan radius and then falls behind it, against the direction the carousel turns."
+        "1": "Stay outside and let it run. The ball leaves along the tangent, not outwards from the centre, and no arrow acts on it any more.",
+        "2": "Switch to the seat and stop just after the release. The ball first moves straight outwards along the rider's own radius. That start is the centrifugal force alone; the bend comes later, with the speed.",
+        "3": "Change the spin. The path from the seat keeps exactly the same shape and only runs faster or slower, while the accelerations grow with the square of Ω: 0.73 m/s² in the hand at 0.9 rad/s and 2.92 m/s² at 1.8."
       },
-      "limits": "No friction and no real force act on the ball, so its path from the ground is exactly straight. A real ball rolling on a carousel is dragged along by friction and curves less in the rider's view."
+      "limits": "The rider sits 0.9 m from the centre of a carousel 1.5 m in radius. After the release the ball slides without friction or air. The arrows of one picture share one scale, but that scale is reset for each spin. The run is shown at half speed."
     }
   },
   "coriolisTurntable": {
-    "aria": "A ball rolled outward from the centre of a turntable: a straight path in the lab and a curved path in the turntable's frame",
-    "legendLab": "lab frame (straight)",
-    "legendRotating": "rotating frame (curved by Coriolis)",
+    "aria": "A ball rolled from the centre of a turntable: a straight path seen from outside, and a curved path on the table with arrows for the centrifugal and Coriolis accelerations",
+    "legendLab": "seen from outside",
+    "legendRotating": "seen on the table",
+    "coriolis": "Coriolis",
+    "centrifugal": "centrifugal",
+    "omega": "Spin Ω",
     "guide": {
       "items": {
-        "omega": {
-          "label": "Ω",
-          "text": "The turntable's spin rate, 1.40 rad/s: one turn in about 4.5 s. The faster the spin, the tighter the path in the rotating frame curls."
-        },
         "v0": {
           "label": "v₀",
-          "text": "The launch speed, 0.80 m/s straight out from the centre. In the lab (cyan) the ball keeps this velocity, because no force acts on it."
+          "text": "The speed of the ball, 0.8 m/s straight out from the centre. Seen from outside it keeps this velocity all the way to the rim, 1.6 m away, because no horizontal force acts on it."
+        },
+        "path": {
+          "label": "Path on the table",
+          "text": "The line the ball would draw on the turning table. It is the straight path turned back by the angle the table has turned."
         },
         "coriolis": {
-          "label": "|a_C|",
-          "text": "Size of the Coriolis acceleration: 2Ω times the ball's speed in the turntable's frame. It starts at 2.24 m/s² and grows, because the farther out the ball is, the faster the table moves under it."
+          "label": "Coriolis",
+          "text": "Twice the spin times the speed of the ball on the table, always square to that velocity. At the start it is 2Ωv₀. It grows because the ball crosses parts of the table that move faster and faster under it."
+        },
+        "centrifugal": {
+          "label": "Centrifugal",
+          "text": "Ω²r, away from the centre. It is zero at the centre and grows in step with the distance."
+        },
+        "omega": {
+          "label": "Spin Ω",
+          "text": "Above zero the table turns anticlockwise seen from above, like the Earth seen from above the North Pole; below zero it turns clockwise. The mark outside the rim shows the sense."
         },
         "scrub": {
           "label": "Time bar",
-          "text": "Drag it to any instant and compare where the two descriptions have put the ball."
+          "text": "Drag it to any moment. The ball is equally far from the centre in both descriptions."
         }
       },
       "formulas": {
-        "coriolis": "Square to the velocity in the rotating frame, so on its own it only bends the path.",
-        "path": "The turntable's view is the straight lab path turned back by the angle the table has turned."
+        "coriolis": "Coriolis acceleration of a ball that moves with velocity v, measured on the table.",
+        "path": "Newton's second law on the table when no real force acts along it: the two fictitious terms are all there is."
       },
       "try": {
-        "1": "Watch the magenta path bend against the direction of spin while the cyan path stays straight. Both leave the centre with the same velocity.",
-        "2": "Drag the time bar back to the start: |a_C| reads 2.24 m/s², which is 2Ωv₀. Drag it forward and watch it grow.",
-        "3": "Stop at 2 s. The cyan ball is 1.6 m out, at the rim; the magenta ball is just as far from the centre, only in another direction."
+        "1": "Drag the time bar to the start. The Coriolis acceleration is 2.24 m/s², which is 2 × 1.4 × 0.8, and the centrifugal one is zero.",
+        "2": "Drag it to the end. The Coriolis arrow, 6.66 m/s², is about twice the centrifugal one, 3.14 m/s², and points back over the table. That is why the path curls round instead of being thrown straight out.",
+        "3": "Reverse the spin. The path becomes its mirror image. Set the spin to zero, and the two paths and the two observers agree."
       },
-      "limits": "The turntable is frictionless, so nothing in the lab pushes the ball. The curved path includes the centrifugal term as well as the Coriolis one; near the centre the Coriolis part dominates."
+      "limits": "The table has no friction, so it cannot drag the ball along. The two arrows share one scale, reset for each spin so that the longest one fits."
     }
   },
   "coriolisGlobe": {
-    "aria": "One hemisphere seen from above its pole, with winds curling to the right in the north and to the left in the south, and a ring at the chosen latitude",
-    "northPole": "N pole",
-    "southPole": "S pole",
+    "aria": "Two pictures. A cut through the Earth with the spin arrow at one latitude split into a part along the vertical and a part along the ground. Beside it, winds that set out north, east, south and west from that place and all bend to the same side",
+    "globeTitle": "The spin at your latitude",
+    "viewTitle": "3 hours of wind, from above",
     "equator": "equator",
-    "latitude": "Latitude",
-    "period": "Foucault period",
-    "rate": "precession",
-    "never": "∞ (no precession)",
-    "note": "Cyan: northern winds curl right. Magenta: southern winds curl left.",
+    "latitude": "Latitude φ",
+    "vertical": "ground turns",
+    "accel": "Coriolis at 10 m/s",
+    "drift": "drift in 1 hour",
+    "toRight": "to the right",
+    "toLeft": "to the left",
     "guide": {
       "items": {
+        "vertical": {
+          "label": "Ground turns",
+          "text": "How fast the ground turns about its own vertical: the part Ω sin φ of the Earth's spin, 15.0° an hour at the poles and nothing at the equator. Seen from above, the ground turns anticlockwise in the north and clockwise in the south."
+        },
+        "accel": {
+          "label": "Coriolis at 10 m/s",
+          "text": "Sideways acceleration of a wind of 10 m/s, in thousandths of a metre per second squared. It is the same for all four directions."
+        },
+        "drift": {
+          "label": "Drift in 1 hour",
+          "text": "How far the wind has moved to the side of its first direction after an hour, if nothing else acts on it. Right and left are those of someone who faces the way the wind goes."
+        },
         "latitude": {
-          "label": "Latitude",
-          "text": "Where on Earth you stand, from −90° at the South Pole through 0° at the equator to 90° at the North Pole. Below zero the picture switches to the southern hemisphere. The dashed cyan ring marks the latitude; the period and the precession rate both follow from it."
-        },
-        "period": {
-          "label": "Foucault period",
-          "text": "How long a Foucault pendulum takes to turn its plane of swing a full circle: one sidereal day (23.93 h) divided by sin(latitude). About 32 h in Paris; at the equator it never turns."
-        },
-        "rate": {
-          "label": "Precession",
-          "text": "How many degrees the plane of swing turns each hour: 15° × sin(latitude), clockwise in the north and anticlockwise in the south. About 11°/h in Paris, 15°/h at the poles."
+          "label": "Latitude φ",
+          "text": "From −90° at the South Pole, through 0° at the equator, to 90° at the North Pole. Above zero is north."
         }
       },
       "formulas": {
-        "foucault": "Only the part of the Earth's spin about the local vertical turns the pendulum.",
-        "vertical": "That part of the rotation: zero at the equator, all of it at the pole."
+        "vertical": "The part of the Earth's rotation about the local vertical.",
+        "accel": "Sideways acceleration of level motion at speed v. The part of the rotation along the ground pushes only up or down."
       },
       "try": {
-        "1": "Set the latitude to 90°: the period is one sidereal day, 23.93 h, and the plane turns 15° per hour.",
-        "2": "Set it to 49°, about the latitude of Paris, where Foucault hung his pendulum: roughly 32 h for a full turn, 11° per hour.",
-        "3": "Slide the latitude down to 0°. The period goes to infinity: at the equator the plane of swing does not turn at all."
+        "1": "At 45° the ground turns 10.6° an hour, the Coriolis acceleration is 1.03 mm/s² and the wind drifts 6.6 km in the first hour.",
+        "2": "Slide to 0°. The spin arrow now lies along the ground, nothing is left of it along the vertical, and all four paths are straight.",
+        "3": "Go on to −45°. The vertical part points into the ground and every path bends to the other side by the same amount."
       },
-      "limits": "A schematic map: the arrows show which way motion is deflected, not real winds. The period is for an ideal pendulum, with no elliptical swing."
+      "limits": "The winds move freely: no pressure, no friction, and the latitude is taken as fixed along the way. Real winds are steered by pressure as well. The globe is drawn as a sphere, and the length of the paths does not show their distance."
     }
   },
   "rotatingProjectile": {
-    "aria": "The same launch drawn twice: a parabola in an inertial frame and a curling path in a rotating frame",
-    "inertialTitle": "inertial · parabola",
-    "rotatingTitle": "rotating · spiral",
-    "omega": "Rotation rate Ω",
+    "aria": "A ball thrown straight up in a ring-shaped space station that spins for artificial gravity. From outside it flies along a straight chord; inside it curves and lands away from the thrower",
+    "outside": "From outside",
+    "inside": "In the station",
+    "earthKey": "dashed: the same throw on Earth",
+    "slow": "half speed",
+    "spin": "one turn",
+    "miss": "lands away by",
+    "centrifugal": "centrifugal",
+    "coriolis": "Coriolis",
+    "radius": "Radius",
+    "speed": "Throw",
     "guide": {
       "items": {
-        "v0": {
-          "label": "Launch velocity v₀",
-          "text": "The same in both panels: 6.0 m/s across and 8.5 m/s up. The two flights start identically and then part."
+        "spin": {
+          "label": "One turn",
+          "text": "Time for one turn of the station. It is chosen so that Ω²r at the floor equals the g of the Earth, 9.81 m/s²: the smaller the station, the faster it must turn."
         },
-        "g": {
-          "label": "Gravity g",
-          "text": "The only force in the inertial panel (cyan), so the path there is a parabola. It acts in the rotating panel too."
+        "miss": {
+          "label": "Lands away by",
+          "text": "Distance along the floor from the thrower's feet to where the ball lands, always ahead, in the direction the floor moves."
+        },
+        "centrifugal": {
+          "label": "Centrifugal",
+          "text": "Ω²r, away from the axis, which people in the station call down. It is weaker higher up, nearer the axis."
         },
         "coriolis": {
-          "label": "|a_C|",
-          "text": "Size of the Coriolis acceleration in the rotating panel (magenta): 2|Ω| times the ball's speed. It turns the velocity without changing its size, so the path curls."
+          "label": "Coriolis",
+          "text": "Twice the spin times the speed of the ball in the station, square to its velocity. The Earth has it too, but in a station it is thousands of times larger."
         },
-        "omega": {
-          "label": "Rotation rate Ω",
-          "text": "How fast the frame turns. Its sign is the sense of rotation: reversing it mirrors the curl. At Ω = 0 both panels draw the same parabola."
+        "radius": {
+          "label": "Radius",
+          "text": "Distance from the axis to the floor, from 5 m to 250 m. The spin changes with it, so that the weight at the floor stays the same."
+        },
+        "speed": {
+          "label": "Throw",
+          "text": "Speed at which the ball leaves the floor, straight up, as measured by the thrower."
         },
         "scrub": {
           "label": "Time bar",
-          "text": "Drag it to stop both flights at the same instant and compare them."
+          "text": "Drag it to stop both views at the same moment."
         }
       },
       "formulas": {
-        "rotating": "Newton's second law in the rotating panel: gravity plus the Coriolis term. The centrifugal term is left out here.",
-        "coriolis": "Faster balls, and faster-turning frames, are bent harder."
+        "spin": "The spin that gives the weight of the Earth at the floor of a station of radius r.",
+        "motion": "In the station no real force acts on the ball once it is thrown. The two fictitious terms do all the bending."
       },
       "try": {
-        "1": "Set Ω to 0 and replay: both panels draw the same parabola.",
-        "2": "Set Ω to 3 rad/s, then to −3 rad/s. The path curls one way, then its mirror image the other way.",
-        "3": "Pause mid-flight and drag Ω slowly: the whole magenta path reshapes, while the cyan one does not move."
+        "1": "In a station of 20 m, a throw at 5 m/s lands 1.05 m away. Follow it from outside as well: the ball flies along a straight chord while the floor carries the thrower round.",
+        "2": "Raise the radius to 250 m. The turn slows to 31.7 s and the miss shrinks to 0.34 m, close to the dashed line of a throw on Earth.",
+        "3": "Set 5 m and 8 m/s. The ball lands 3.56 m away. A room like this has the right weight and is still hard to live in."
       },
-      "limits": "A model in one plane: the frame turns about an axis square to the picture, gravity keeps a fixed direction in the rotating frame, and the centrifugal term is left out. On the real Earth the effect over a shell's flight is far smaller: metres of deflection over many kilometres."
+      "limits": "The ball leaves from floor level and there is no air drag; in a real station the air turns with the station and would carry the ball a little. The inside picture is enlarged: the two pictures do not share a scale. Shown at half speed."
     }
   },
   "card": {
@@ -1416,7 +1489,15 @@
       "items": {
         "critical": {
           "label": "Critical angle θc",
-          "text": "The steepest angle at which static friction can still hold the block: tan θc = μs. It is drawn as the dashed line from the foot of the ramp. Tilt the ramp past it and the block breaks loose."
+          "text": "The steepest angle at which static friction can still hold the block: tan θc = μs. It is the dashed line from the foot of the ramp. For a real pair of surfaces this is the angle of repose."
+        },
+        "pull": {
+          "label": "Pull along the slope",
+          "text": "The part of the weight that acts down the slope, mg sin θ, given as a fraction of the weight. It is the arrow pointing down the ramp."
+        },
+        "friction": {
+          "label": "Friction",
+          "text": "The force of the ramp on the block, up the slope, on the same scale. It equals the pull while the block is held and is μk·mg·cos θ once it slides."
         },
         "muKinetic": {
           "label": "Kinetic coefficient μk",
@@ -1424,7 +1505,7 @@
         },
         "acceleration": {
           "label": "Acceleration a",
-          "text": "How quickly the block gains speed down the slope: the pull of gravity along it, g·sin θ, minus kinetic friction, μk·g·cos θ. It is zero while the block is held. The mass cancels, so it does not matter how heavy the block is."
+          "text": "How quickly the block gains speed down the slope: the pull minus the friction, divided by the mass. It is zero while the block is held. The mass cancels, so a heavy block and a light one behave alike."
         },
         "speed": {
           "label": "Speed v",
@@ -1432,7 +1513,7 @@
         },
         "angle": {
           "label": "Angle θ",
-          "text": "The tilt of the ramp. Below the critical angle nothing happens; above it the block slides. You can change it while the block is moving."
+          "text": "The tilt of the ramp. Below the critical angle the block stays put; above it the block slides. You can change it while the block is moving."
         },
         "muStatic": {
           "label": "Static coefficient μs",
@@ -1444,18 +1525,20 @@
         "slide": "Once sliding, the block accelerates with what is left of gravity after kinetic friction."
       },
       "try": {
-        "1": "Keep μs at 0.40 and raise the angle slowly. The block holds until 21.8°, the critical angle, and slides as soon as you let go above it.",
+        "1": "Keep μs at 0.40 and raise the angle slowly. The two arrows grow together until 21.8°, the critical angle. Let go of the slider above it and the block slides.",
         "2": "Set the angle to 30° so the block slides, then raise μs above 0.58. The dashed line passes the ramp; replay, and the block now stays put.",
         "3": "While a block is sliding, lower the angle to 15°. Kinetic friction now outweighs the pull along the slope and the block brakes to a stop."
       },
-      "limits": "Friction is taken to be exactly μ times the normal force, with μk fixed at three quarters of μs and independent of speed. Real surfaces stick and slip, and their coefficients change with speed, temperature and wear."
-    }
+      "limits": "Both arrows share one scale. Friction is taken to be exactly μ times the normal force, with μk fixed at three quarters of μs and independent of speed. Real surfaces stick and slip, and their coefficients change with speed, temperature and wear."
+    },
+    "pull": "pull",
+    "friction": "friction"
   },
   "terminalVelocity": {
-    "aria": "A sphere sinking through a fluid beside a graph of its speed against time, which levels off at terminal velocity",
+    "aria": "A sphere sinking through a fluid beside a graph of its speed against time, which levels off at the terminal speed; a dashed curve shows the other drag law",
     "drag": "Drag b",
     "dragArrow": "drag",
-    "note": "Thicker fluid, larger b, lower terminal velocity. The curve approaches vt exponentially with time constant τ = m / b.",
+    "note": "The dashed curve is the other law with the same terminal speed. Both start as free fall.",
     "guide": {
       "items": {
         "speed": {
@@ -1463,20 +1546,28 @@
           "text": "How fast the sphere is sinking right now: the height of the trace at the moving dot. It rises quickly at first and then levels off."
         },
         "terminal": {
-          "label": "Terminal velocity vt",
-          "text": "The speed at which drag balances weight, vt = mg/b, drawn as the dashed line at the top of the graph. The sphere approaches it but, in this model, never quite reaches it."
+          "label": "Terminal speed vt",
+          "text": "The speed at which drag balances weight: mg/b for linear drag, √(mg/k) for quadratic drag. It is the dashed level at the top of the graph. In both models the sphere approaches it and never quite reaches it."
         },
         "tau": {
           "label": "Time constant τ",
-          "text": "τ = m/b sets how quickly the speed levels off: after one τ the sphere is at 63% of vt, after three at 95%. The run shown lasts four time constants, or 1.5 seconds if that is longer."
+          "text": "τ = vt/g sets how quickly the speed levels off; for linear drag it equals m/b. After one τ the sphere has 63% of vt with linear drag and 76% with quadratic drag."
         },
         "forces": {
           "label": "Drag and weight",
           "text": "The two forces on the sphere, to one scale. Weight mg pulls down and does not change; drag pushes up and grows with speed until the two arrows are equal."
         },
+        "other": {
+          "label": "The other law",
+          "text": "The dashed curve: the speed under the other drag law, for the same terminal speed. The two leave zero with the same slope, g. Quadratic drag is weaker at first and lets the sphere come close to vt sooner."
+        },
+        "law": {
+          "label": "Drag law",
+          "text": "Drag in proportion to the speed, as for slow motion in a viscous fluid, or to its square, as for a large or fast body."
+        },
         "drag": {
-          "label": "Drag coefficient b",
-          "text": "How strongly the fluid resists motion, in N·s/m: larger for a thicker fluid or a bigger sphere. The sphere's mass is fixed at 20 g."
+          "label": "Drag coefficient",
+          "text": "How strongly the fluid resists: b in N·s/m for linear drag, k in kg/m for quadratic drag, where k = ½ρC_dA. The sphere's mass is fixed at 20 g."
         },
         "scrub": {
           "label": "Time slider",
@@ -1485,63 +1576,67 @@
       },
       "formulas": {
         "motion": "Weight pulls down; drag pushes back in proportion to the speed.",
-        "solution": "Starting from rest, the speed climbs exponentially towards vt."
+        "solution": "Linear drag, from rest: the gap to vt shrinks exponentially.",
+        "quadratic": "Quadratic drag, from rest: the speed follows a hyperbolic tangent."
       },
       "try": {
-        "1": "Point at the τ readout, then follow the curve to the dashed line. At one τ the speed is 63% of vt.",
-        "2": "Set b to 0.5. The sphere reaches its terminal velocity of 0.39 m/s in a fraction of a second.",
+        "1": "Point at the τ readout. The guide lines meet the curve at 63% of vt. Switch to drag ∝ v² and the same point is at 76%.",
+        "2": "With drag ∝ v, set b to 0.5. The sphere comes within 2% of its terminal speed of 0.39 m/s in a sixth of a second.",
         "3": "Set b to 0.01. The early part of the curve is almost a straight line, free fall at v = g·t, before the drag catches up."
       },
-      "limits": "Drag is taken as proportional to speed, which holds for slow motion in a viscous fluid. Buoyancy is left out, and the sphere's position in the column is drawn to scale with the distance fallen, not in metres."
-    }
+      "limits": "The coefficients are chosen so that the approach can be seen. A real sphere slow enough for the linear law, such as a cloud droplet, settles in about a thousandth of a second. Buoyancy is left out, and the sphere's place in the column shows the fraction of the run's distance, not metres."
+    },
+    "dragQuadratic": "Drag k",
+    "linear": "Drag ∝ v",
+    "quadratic": "Drag ∝ v²"
   },
   "dragRegimes": {
     "aria": "Drag force against speed on log-log axes: the linear Stokes term, the quadratic Newton term and their sum",
-    "stokes": "Stokes b",
-    "newton": "Newton k",
-    "speedAxis": "velocity  v  (m/s)",
+    "stokes": "Linear b",
+    "newton": "Quadratic k",
+    "speedAxis": "speed  v  (m/s)",
     "forceAxis": "drag force  F  (N)",
-    "legendLinear": "F_lin = b·v   (Stokes)",
-    "legendQuadratic": "F_quad = k·v²   (Newton)",
-    "legendTotal": "F_total = b·v + k·v²",
-    "note": "Low v: the Stokes line dominates (slope 1). High v: the Newton line takes over (slope 2). The cyan total follows whichever term is larger. Reynolds number ≈ 1 marks the knee.",
+    "legendLinear": "b·v   (viscous)",
+    "legendQuadratic": "k·v²   (inertial)",
+    "legendTotal": "b·v + k·v²   (total)",
+    "note": "Slow: the viscous line, slope 1, makes up almost all the drag. Fast: the inertial line, slope 2. The total is their sum at every speed.",
     "guide": {
       "items": {
         "crossover": {
-          "label": "Crossover v×",
-          "text": "The speed at which the two terms are equal, b·v = k·v², so v× = b/k. At that point each term is half the total. It stands in for a Reynolds number of about 1, where viscosity stops being the main cause of drag."
+          "label": "Crossover speed v×",
+          "text": "The speed at which the two terms are equal, b·v = k·v², so v× = b/k. There each term is half of the total. For a sphere this happens at a Reynolds number of about 50, whatever its size and the fluid."
         },
         "linear": {
-          "label": "Stokes term b·v",
-          "text": "Drag from viscosity, the dashed amber line. On log-log axes it is a straight line of slope 1: ten times the speed, ten times the force."
+          "label": "Viscous term b·v",
+          "text": "Drag from the fluid's internal friction. For a sphere b = 6πηr. On logarithmic axes it is a straight line of slope 1: ten times the speed, ten times the force."
         },
         "quadratic": {
-          "label": "Newton term k·v²",
-          "text": "Drag from pushing fluid out of the way, the dashed magenta line. Slope 2: ten times the speed, a hundred times the force."
+          "label": "Inertial term k·v²",
+          "text": "Drag from pushing fluid out of the way, with k = ½ρC_dA. Slope 2: ten times the speed, a hundred times the force."
         },
         "total": {
           "label": "Total drag",
-          "text": "What the object actually feels, the solid cyan curve: the sum of the two terms. It follows the Stokes line at low speed and the Newton line at high speed, with a bend between."
+          "text": "The force on the body: the sum of the two terms, drawn as the solid curve. It lies above both lines everywhere, and most clearly near the crossover, where it is twice either one."
         },
         "b": {
-          "label": "Stokes b",
-          "text": "The linear coefficient, larger for a more viscous fluid. Raising it lifts the slope-1 line and moves the crossover to higher speed."
+          "label": "Linear coefficient b",
+          "text": "In N·s/m: larger for a more viscous fluid or a bigger body. Raising it lifts the slope-1 line and moves the crossover to a higher speed."
         },
         "k": {
-          "label": "Newton k",
-          "text": "The quadratic coefficient, ½ρC_dA, larger for a denser fluid or a bigger, blunter object. Raising it lifts the slope-2 line and moves the crossover to lower speed."
+          "label": "Quadratic coefficient k",
+          "text": "In kg/m: larger for a denser fluid or a bigger, blunter body. Raising it lifts the slope-2 line and moves the crossover to a lower speed."
         }
       },
       "formulas": {
-        "total": "The two kinds of drag add.",
+        "total": "The two parts add at every speed.",
         "crossover": "They are equal at one speed, set by the ratio of the coefficients."
       },
       "try": {
-        "1": "Point at the total curve far to the left and far to the right. It lies on the Stokes line at one end and on the Newton line at the other.",
-        "2": "Raise b to 1.000 with k at 0.050. The crossover moves to 20 m/s: a viscous fluid keeps the Stokes regime going to higher speeds.",
-        "3": "Set b and k equal. The crossover sits at exactly 1 m/s whatever their common value."
+        "1": "Point at the solid curve at the slow end and at the fast end. At 0.01 m/s the viscous term is 99% of it; at 100 m/s the inertial term is.",
+        "2": "Raise b to 1.000 with k at 0.050. The crossover moves to 20 m/s: a viscous fluid keeps the linear law going to higher speeds.",
+        "3": "Set b and k to the same number. The crossover sits at 1 m/s whatever that number is."
       },
-      "limits": "The total is the plain sum of a linear and a quadratic term with fixed coefficients. In a real fluid the drag coefficient itself changes with the Reynolds number, and the change between regimes is not this smooth."
+      "limits": "The starting values fit a marble 18 mm across in an oil 300 times as viscous as water. The sum with a fixed C_d is a model: at intermediate Reynolds numbers the measured drag on a sphere is higher, by up to about 60%, and at very high ones C_d changes again."
     }
   },
   "controls": {
@@ -1563,15 +1658,15 @@
       "items": {
         "velocity": {
           "label": "Velocity v",
-          "text": "The block's speed, shown by the cyan arrow above it. It was pushed off at 3.2 m/s; with no friction the arrow keeps its length forever. Past 12 m the block comes round to the start of the track again."
+          "text": "The block's speed, drawn as the arrow above it, with a length in proportion. The push gives it 3.2 m/s. Without friction the arrow keeps its length for good. A block that passes the 12 m mark comes round to the start of the track again."
         },
         "friction": {
           "label": "Friction deceleration −μg",
-          "text": "How fast friction takes speed away, the red arrow behind the block: μ times g, with g about 9.8 m/s². It is the same at every speed and points against the motion; once the block stops, it vanishes."
+          "text": "The acceleration that friction causes, drawn as the arrow behind the block: μ times g, with g = 9.81 m/s². It points against the motion, has the same size at every speed, and is gone once the block has stopped."
         },
         "stopDistance": {
           "label": "Stops after",
-          "text": "How far the 3.2 m/s push carries the block before friction stops it: v₀²/(2μg). Halve μ and the distance doubles; at μ = 0 there is no stop."
+          "text": "How far the push carries the block before friction stops it: v₀²/(2μg). Halve μ and the distance doubles. At μ = 0 the block never stops."
         },
         "mu": {
           "label": "Friction μ",
@@ -1579,19 +1674,19 @@
         }
       },
       "formulas": {
-        "decel": "Friction is the only horizontal force, so it alone sets the acceleration: against the motion, the same at every speed.",
+        "decel": "Friction is the only horizontal force on the block, so it alone sets the acceleration: against the motion, and the same at every speed.",
         "stop": "The distance a push of speed v₀ carries the block before it comes to rest."
       },
       "try": {
-        "1": "Drag μ to 0 and replay. The arrow never shrinks and the block goes round and round: motion at constant velocity needs no force.",
+        "1": "Drag μ to 0 and replay. The velocity arrow never shrinks and the block goes round again and again: motion at constant velocity needs no force.",
         "2": "Set μ = 0.1, then 0.2. The block stops after 5.22 m, then after 2.61 m: twice the friction, half the distance.",
         "3": "Replay, and while the block slides drag μ down to 0. It stops slowing and keeps whatever speed it had at that moment."
       },
-      "limits": "Friction is taken as constant once the block moves; real surfaces grip harder just before sliding starts (static friction), and air drag is left out. The block slides without tipping or spinning."
+      "limits": "Kinetic friction is taken as constant, which is a good approximation for dry surfaces at moderate speeds, and air drag is left out. The velocity arrow and the friction arrow show different quantities, so their lengths cannot be compared."
     }
   },
   "fMa": {
-    "aria": "A ball pushed by a constant force along a 10 m track",
+    "aria": "A ball pulled by a constant force along a 10 m track",
     "force": "Force F",
     "mass": "Mass m",
     "guide": {
@@ -1602,7 +1697,7 @@
         },
         "velocity": {
           "label": "Velocity v",
-          "text": "The ball's speed right now. It starts at zero and grows by a every second, so it rises in a straight line with time."
+          "text": "The ball's speed right now. It starts at zero and grows by a every second, in proportion to the time."
         },
         "position": {
           "label": "Position x",
@@ -1610,11 +1705,11 @@
         },
         "force": {
           "label": "Force F",
-          "text": "The constant push on the ball, shown by the arrow at its right; the arrow's length follows F. You can change it while the ball moves."
+          "text": "The net force on the ball, drawn as the arrow in front of it. Its length is in proportion to F at every setting. You can change it while the ball moves."
         },
         "mass": {
           "label": "Mass m",
-          "text": "How much the ball resists being accelerated; the drawn ball grows with it. The same force on twice the mass gives half the acceleration."
+          "text": "How strongly the ball resists being accelerated. The drawn ball grows with it, but not in proportion. The same force on twice the mass gives half the acceleration."
         }
       },
       "formulas": {
@@ -1623,10 +1718,10 @@
       },
       "try": {
         "1": "Set F = 4 N and m = 2 kg: a = 2.00 m/s². Now double both. The acceleration does not change.",
-        "2": "Halve the mass and replay. The ball reaches 10 m in 1/√2 of the time, about 0.71 of it.",
-        "3": "Mid-run, drag the force down to 0.5 N. The ball keeps moving but gains speed far more slowly: a force changes velocity, it is not needed to keep it."
+        "2": "Put F back to 4 N and halve the mass to 1 kg. The ball reaches 10 m in 2.24 s where it took 3.16 s before: the time shrinks by the square root of two, not by two.",
+        "3": "Replay with m = 2 kg, and in the middle of the run drag the force down to 0.5 N. The ball does not slow down. It gains speed more slowly: a force changes velocity, it is not needed to keep it."
       },
-      "limits": "One force only, constant and horizontal. The ball moves without friction, drag or rolling, so all of F goes into speeding it up."
+      "limits": "One constant horizontal force, with no friction and no drag, so F is the net force. The ball slides without turning: a rolling ball would share the work of the force between moving and spinning, and gain speed more slowly."
     }
   },
   "actionReaction": {
@@ -1636,11 +1731,11 @@
       "items": {
         "vA": {
           "label": "Velocity of A",
-          "text": "Skater A (60 kg, amber) moves left, so the velocity is negative. It is set by the push alone: v_A = −J/m_A, with the push impulse J = 60 kg·m/s, so A always leaves at 1 m/s."
+          "text": "Skater A has a mass of 60 kg. Its velocity is negative because it moves in the negative direction. The push gives it an impulse J = 60 kg·m/s, so it always leaves at J/m_A = 1 m/s."
         },
         "vB": {
           "label": "Velocity of B",
-          "text": "Skater B (cyan) moves right at J/m_B. Make B heavier and it leaves more slowly; make it lighter and it flies off."
+          "text": "Skater B gets the same impulse in the positive direction and leaves at J/m_B. Make B heavier and it leaves more slowly; make it lighter and it leaves faster."
         },
         "momentum": {
           "label": "Total momentum",
@@ -1648,7 +1743,7 @@
         },
         "forces": {
           "label": "The force pair",
-          "text": "The red arrows during the push: B pushes A to the left, A pushes B to the right. They are equal in size and act on different bodies, so they never cancel each other."
+          "text": "The two arrows seen during the push: the force of B on A and the force of A on B, 171 N each. They have the same size and opposite directions, and act on different bodies, so they never cancel each other. When the hands part, both vanish together."
         },
         "ratio": {
           "label": "Mass ratio m_B / m_A",
@@ -1661,11 +1756,12 @@
       },
       "try": {
         "1": "Leave the ratio at 1. The two skaters glide apart at the same speed, mirror images of each other.",
-        "2": "Set the ratio to 4. B, four times heavier, leaves at a quarter of A's speed: 0.25 m/s against 1 m/s.",
-        "3": "Try any ratio and watch the last readout. The total momentum stays at zero throughout."
+        "2": "Set the ratio to 4. B, four times heavier, leaves at a quarter of A's speed: 0.25 m/s against 1 m/s. The force on each during the push is still 171 N.",
+        "3": "Set the ratio to 0.25. Now B leaves at 4 m/s. Watch the last readout: the total momentum stays at zero at every ratio."
       },
-      "limits": "The push is a constant force for 0.35 s with the same impulse every time, and the ice is frictionless. Real skaters push with a force that rises and falls, and friction with the ice slowly brakes them."
-    }
+      "limits": "The push is a constant force for 0.35 s with the same impulse at every ratio, and the ice has no friction. Real skaters push with a force that rises and falls. The marks on the ice are 1 m apart, and the run stops when the faster skater has gone 3.4 m."
+    },
+    "force": "force on each"
   },
   "freeFall": {
     "aria": "A hammer and a feather dropped side by side from the same height",
@@ -1684,7 +1780,7 @@
       "items": {
         "air": {
           "label": "Air resistance",
-          "text": "Strength of the drag, from none (vacuum) to normal sea-level air. You can change it while the objects are falling."
+          "text": "Strength of the drag, from none (vacuum) to normal air at sea level. You can change it while the objects are falling."
         },
         "hammerLands": {
           "label": "Hammer lands",
@@ -1710,9 +1806,9 @@
       "try": {
         "1": "Press Vacuum and replay. Hammer and feather land together, after 0.67 s.",
         "2": "Press Vacuum, replay, and pause mid-fall. Press Air and play again. The feather brakes towards its terminal speed; the hammer barely changes.",
-        "3": "Find the air setting at which the feather takes about twice as long as the hammer."
+        "3": "Find the air setting at which the feather takes about twice as long as the hammer. It is near 75 %."
       },
-      "limits": "Drag is taken as proportional to speed. On a real feather or hammer in air it grows faster than that, closer to speed squared, and a feather also flutters."
+      "limits": "Drag is taken as proportional to speed, which keeps the sums simple. For a real hammer or feather in air it grows closer to the square of the speed, and a real feather also flutters. The feather's terminal speed is a typical value, not a measured one."
     }
   },
   "guide": {
@@ -1733,20 +1829,20 @@
     "aria": "Two vectors a and b drawn from the same origin, with their sum a + b as the diagonal of the parallelogram they span",
     "direction": "direction",
     "reset": "Reset",
-    "hint": "Drag the green or purple tip; the cyan sum follows.",
+    "hint": "Drag the round tip of a or b; the sum follows.",
     "guide": {
       "items": {
         "a": {
           "label": "Vector a",
-          "text": "The green arrow, written as its two components (aₓ, a_y), followed by its length |a|. The length comes from Pythagoras: √(aₓ² + a_y²)."
+          "text": "The first arrow, written as its two components (aₓ, a_y) and followed by its length |a|, which comes from Pythagoras."
         },
         "b": {
           "label": "Vector b",
-          "text": "The purple arrow, in the same form. Both arrows start at the origin, so each one is fixed by where its tip is."
+          "text": "The second arrow, in the same form. Both start at the origin, so each is fixed by where its tip is."
         },
         "sum": {
           "label": "Sum a + b",
-          "text": "The cyan arrow. Its components are the components of a and b added one by one. Its length is usually less than |a| + |b|; it equals that only when the two point the same way."
+          "text": "The diagonal. Its components are those of a and b added one by one; point at the sum to see them as dotted lines. Its length is at most |a| + |b|, and equals that only when the two point the same way."
         },
         "direction": {
           "label": "Direction",
@@ -1754,11 +1850,11 @@
         },
         "parallelogram": {
           "label": "Parallelogram",
-          "text": "The dashed sides are copies of a and b moved to the other's tip. Going along a and then b, or b and then a, ends at the same point: the tip of the sum."
+          "text": "The dashed sides are copies of a and b moved to each other's tip. Going along a and then b, or along b and then a, ends at the same point."
         },
         "drag": {
           "label": "Drag the tips",
-          "text": "Drag the round handle at the end of a or b anywhere in the square from −6 to 6 on each axis. Reset puts both back to (4, 2) and (2, 3)."
+          "text": "Each tip moves in steps of half a unit and stays between −4 and 4 on both axes. Reset puts a back to (4, 2) and b to (2, 3)."
         }
       },
       "formulas": {
@@ -1766,65 +1862,72 @@
         "magnitude": "The length of a vector from its components."
       },
       "try": {
-        "1": "Drag b to (−4, −2). The sum shrinks to nothing: b is a reversed.",
-        "2": "Point a and b the same way. Only then is |a + b| equal to |a| + |b|.",
-        "3": "Make a and b perpendicular, for example (3, 0) and (0, 4). The sum has length 5, the hypotenuse of a 3-4-5 triangle."
+        "1": "Drag b to (−4, −2). The sum vanishes, because b is now a reversed.",
+        "2": "Set a to (4, 2) and b to (2, 1). They point the same way, so |a + b| = |a| + |b| = 6.71.",
+        "3": "Set a to (3, 0) and b to (0, 4). They are perpendicular and the sum has length 5, as in a 3-4-5 triangle."
       },
-      "limits": "Only vectors in a plane, both drawn from the origin. In the article the grid is stretched sideways, so the drawn angle can differ from the direction shown; in full view one unit has the same length on both axes."
+      "limits": "Vectors in a plane only, both drawn from the origin. One unit has the same length on both axes, so the angles are true."
     }
   },
   "projectile": {
     "aria": "A ball launched at an angle follows a parabola; arrows show its constant horizontal and changing vertical velocity",
     "angle": "Angle (θ)",
-    "speed": "Speed (v)",
+    "speed": "Launch speed (v₀)",
     "range": "range",
     "peak": "peak",
     "flightTime": "time of flight",
+    "envelope": "All angles",
     "guide": {
       "items": {
         "vx": {
           "label": "Horizontal velocity vₓ",
-          "text": "The green arrow at the ball. No force acts sideways, so it keeps the value it had at launch for the whole flight."
+          "text": "The level arrow at the ball. No horizontal force acts, so it keeps its launch value for the whole flight."
         },
         "vy": {
           "label": "Vertical velocity v_y",
-          "text": "The purple arrow. Gravity takes 9.81 m/s off it every second: it is positive on the way up, zero at the top and negative on the way down."
+          "text": "The upright arrow at the ball. Gravity takes 9.81 m/s off it every second, so it is positive on the way up, zero at the top and negative on the way down."
         },
         "range": {
           "label": "Range R",
-          "text": "How far the ball lands from where it was launched, at the same height. It is largest at 45°."
+          "text": "How far away the ball lands, at the height it was launched from. It is largest at 45°."
         },
         "peak": {
           "label": "Peak height H",
-          "text": "The highest point of the arc, reached halfway through the flight, when the vertical velocity is zero."
+          "text": "The highest point of the path, reached halfway through the flight, when the vertical velocity is zero."
         },
         "flightTime": {
           "label": "Time of flight T",
-          "text": "How long the ball is in the air. It depends only on the vertical part of the launch velocity, v·sin θ."
+          "text": "How long the ball is in the air. Only the vertical part of the launch velocity matters."
         },
         "g": {
           "label": "g",
-          "text": "The acceleration of gravity near the Earth's surface. It pulls straight down and is the same for every ball."
+          "text": "The acceleration of free fall near the Earth's surface. It points straight down and is the same for every ball."
         },
         "angle": {
           "label": "Angle θ",
-          "text": "The launch angle above the horizontal, shown by the cyan arrow at the origin. You can change it during the flight; the ball keeps its place along the new arc."
+          "text": "The launch angle above the horizontal, shown by the arrow at the origin. If you change it during a flight, the ball keeps its share of the new path."
         },
         "speed": {
-          "label": "Speed v",
-          "text": "The launch speed, the length of the cyan arrow. Range and height grow with its square."
+          "label": "Launch speed v₀",
+          "text": "Range and height grow with its square. All arrows show velocity as a fraction of v₀, so they do not grow when you raise it; the readouts give the values."
+        },
+        "envelope": {
+          "label": "All angles",
+          "text": "Draws the paths for 15°, 30°, 45°, 60°, 75° and 90° at this speed, under the curve that bounds them all, the safety parabola."
         }
       },
       "formulas": {
         "path": "Eliminating t from x(t) and y(t) leaves a quadratic in x: a parabola that opens downward.",
-        "range": "Horizontal speed times time of flight, folded into one sine."
+        "range": "Horizontal velocity times time of flight, folded into one sine.",
+        "envelope": "The safety parabola. No shot at launch speed v₀ passes above it."
       },
       "try": {
-        "1": "Set the angle to 45°. At 18 m/s the range is 33.04 m; no other angle goes as far.",
+        "1": "Set the angle to 45° at 18 m/s. The range is 33.04 m, and no other angle goes as far.",
         "2": "Try 30° and then 60°. The range is 28.61 m both times, but the 60° shot climbs three times as high.",
-        "3": "Watch the green arrow during a flight. It never changes length, while the purple one shrinks, flips and grows."
+        "3": "Watch the two arrows at the ball. The level one never changes, while the upright one shrinks, flips and grows.",
+        "4": "Turn on All angles and move the angle from 45° to 90°. Each path touches the bounding curve once and never crosses it."
       },
-      "limits": "No air, flat ground, and launch and landing at the same height. A real ball loses speed to drag and comes down steeper than it went up."
+      "limits": "No air, flat ground, constant g, and landing at launch height. The two axes have the same scale."
     }
   },
   "monkeyHunter": {
@@ -1838,25 +1941,25 @@
     "statusReady": "Ready: the monkey lets go at the shot.",
     "statusFlight": "Dart in flight, monkey in free fall.",
     "statusHit": "Hit: the dart meets the monkey.",
-    "statusMiss": "Too slow: the monkey reaches the ground before the dart arrives.",
+    "statusMiss": "Too slow: the dart comes down before it reaches the monkey.",
     "hint": "The cannon always aims straight at the monkey; change the speed and fire again.",
     "guide": {
       "items": {
         "aim": {
           "label": "Aim angle",
-          "text": "The dashed line from the cannon to the monkey. The monkey hangs 9 m away and 5 m up, so the aim is 29.1° above the horizontal, whatever the speed."
+          "text": "The dashed line from the cannon to the monkey. The monkey hangs 9 m away and 5 m up, so the aim is 29.1° above the horizontal at any speed."
         },
         "meetTime": {
           "label": "Meet after",
-          "text": "When the dart reaches the monkey's side of the scene: the distance 9 m divided by the horizontal part of the dart's velocity. A faster dart gets there sooner."
+          "text": "The distance of 9 m divided by the horizontal part of the dart's velocity. A faster dart gets there sooner."
         },
         "drop": {
           "label": "Fallen",
-          "text": "How far each has fallen since the shot, ½gt². The dart falls this far below its aim line, and the monkey this far below the branch: the same distance, so they stay level."
+          "text": "How far each has fallen since the shot, ½gt². The dart is this far below its aim line and the monkey this far below its branch, so they meet."
         },
         "speed": {
           "label": "Dart speed",
-          "text": "Changes when they meet, not whether. Below about 10.2 m/s the monkey reaches the ground first."
+          "text": "Changes when they meet, not whether they do, as long as the dart gets there. Below about 10.2 m/s it lands short of the tree."
         }
       },
       "formulas": {
@@ -1866,47 +1969,61 @@
       "try": {
         "1": "Fire at 16 m/s. They meet after 0.64 s, about 2 m below the branch.",
         "2": "Fire at 28 m/s. They meet sooner and higher, only 0.66 m below the branch.",
-        "3": "Lower the speed until the shot misses. Above about 10.2 m/s the dart always hits."
+        "3": "Lower the speed until the shot misses. From about 10.2 m/s upwards the dart always hits."
       },
-      "limits": "No air, and both treated as points. The scene stops when they meet or when one of them reaches the ground."
+      "limits": "No air, and both treated as points. The scene stops when they meet or when the dart reaches the ground."
     }
   },
   "inclinedPlane": {
-    "aria": "A ball rolling down a ramp, with marks at equal time intervals",
+    "aria": "A ball or a block going down a ramp, with marks at equal time intervals",
     "angle": "Angle (θ)",
     "intervals": "distances 1 : 3 : 5 : 7 : 9",
-    "acceleration": "a = g·sin θ",
-    "rollTime": "roll time",
+    "acceleration": "acceleration",
+    "rollTime": "time to the bottom",
     "guide": {
       "items": {
         "angle": {
           "label": "Angle θ",
-          "text": "The tilt of the ramp. The steeper the ramp, the larger the part of gravity that acts along it: the acceleration along the slope is g·sin θ."
+          "text": "The tilt of the ramp. The steeper it is, the larger the part of gravity that acts along the slope. Galileo's own ramp was gentle: raising one end of a 12-cubit board by one or two cubits gives about 5° to 10°."
+        },
+        "body": {
+          "label": "Ball or block",
+          "text": "A solid ball that rolls, or a block that slides with no friction at all. The ball gains speed at 5/7 of the block's rate, because part of the energy it gets from gravity goes into spinning it."
         },
         "acceleration": {
-          "label": "Acceleration a",
-          "text": "How quickly the ball gains speed along the ramp. The figure uses the ideal value g·sin θ, that of a body sliding without friction; a real rolling ball gains speed at 5/7 of that. Either way it depends on the angle only, not on the ball's mass."
+          "label": "Acceleration",
+          "text": "How quickly the speed along the ramp grows: g·sin θ for the sliding block, 5/7 of that for the rolling ball. It depends on the angle, not on the mass or the size."
         },
         "rollTime": {
-          "label": "Roll time",
-          "text": "Time to reach the bottom of the ramp, whose length is fixed. Quadruple the acceleration and the time halves."
+          "label": "Time to the bottom",
+          "text": "From release to the end of the ramp, in real seconds. The ramp is always 7 m long, so an acceleration four times larger halves the time."
+        },
+        "length": {
+          "label": "Ramp length",
+          "text": "Fixed at 7 m, about the 12 cubits of Galileo's board. The drawing is resized to fit the screen; the length it stands for does not change."
         },
         "marks": {
           "label": "1 : 3 : 5 : 7 : 9",
-          "text": "Distance covered in each equal slice of time, counted in units of the first one. The pattern is the same at every angle."
+          "text": "Distance covered in each fifth of the run, counted in units of the first one. The pattern is the same for every angle, and for the ball and the block alike."
         }
       },
       "formulas": {
-        "distance": "Distance from rest grows as the square of the time.",
-        "slope": "Only the part of gravity along the slope speeds the ball up."
+        "distance": "From rest, distance grows as the square of the time.",
+        "slope": "The block feels only the part of gravity that points along the slope.",
+        "rolling": "A solid ball that rolls without slipping gains speed at 5/7 of that rate."
       },
       "try": {
         "1": "Set the angle to 5°, then to 45°. The ball gets quicker, but the marks keep the 1 : 3 : 5 : 7 : 9 pattern.",
         "2": "Keep a running total of the numbers as they appear: 1, 4, 9, 16, 25. Total distance is the square of the number of intervals.",
-        "3": "Compare the roll time at 10° and at 44°. The acceleration is four times larger, and the time is half."
+        "3": "At 10°, switch from the ball to the block. The acceleration rises from 1.22 to 1.70 m/s² and the time falls from 3.39 to 2.87 s. The marks stay where they are.",
+        "4": "Compare the ball's time at 10° and at 44°. The acceleration is four times larger, and the time is half."
       },
-      "limits": "The ball is treated as a body sliding without friction. Rolling inertia, friction and air drag are left out."
-    }
+      "limits": "The ball is a uniform solid sphere that rolls on its lowest point and never slips, and it is drawn far too large. In a groove, as in Galileo's board, it rests on the two edges and gains speed more slowly still. Rolling resistance and air drag are left out."
+    },
+    "length": "ramp length",
+    "body": "What goes down the ramp",
+    "ball": "Rolling ball",
+    "block": "Sliding block"
   },
   "kinematicsGraph": {
     "aria": "A ball moving along a track, with graphs of position, velocity and acceleration against time",
@@ -1917,7 +2034,7 @@
       "items": {
         "position": {
           "label": "Initial position x₀",
-          "text": "Where the ball is at t = 0. Changing it slides the whole x(t) curve up or down."
+          "text": "Where the ball is at t = 0. Changing it shifts the whole x(t) curve up or down against its scale."
         },
         "velocity": {
           "label": "Initial velocity v₀",
@@ -1929,11 +2046,11 @@
         },
         "x": {
           "label": "x",
-          "text": "Position now: the height of the top curve at the cursor."
+          "text": "Position now: the height of the top curve at the cursor. Below zero, the ball is on the other side of the origin."
         },
         "v": {
           "label": "v",
-          "text": "Velocity now: the slope of x(t) at the cursor, and the height of the middle graph."
+          "text": "Velocity now: the slope of x(t) at the cursor, and the height of the middle graph. Its sign gives the direction of motion."
         },
         "a": {
           "label": "a",
@@ -1950,8 +2067,8 @@
       },
       "try": {
         "1": "Set a = 0. The x(t) curve becomes a straight line and v(t) goes flat.",
-        "2": "Set v₀ = 2 and a = −1. The ball stops for an instant at t = 2 s, where v(t) crosses zero and x(t) peaks, then comes back.",
-        "3": "Change x₀ only. The top curve slides up or down; v(t) and a(t) do not move at all."
+        "2": "Set v₀ = 2 and a = −1. The ball stops for an instant at t = 2 s, where v(t) crosses zero and x(t) peaks 2 m from its start. At t = 4 s it is back where it began.",
+        "3": "Change x₀ only. The top curve shifts against its scale; v(t) and a(t) do not change at all."
       },
       "limits": "The acceleration never changes. If it did, a(t) would not be flat and x(t) would not be a parabola."
     }
@@ -1978,7 +2095,7 @@
         },
         "tangent": {
           "label": "Tangent slope at t",
-          "text": "Instantaneous velocity at t: the value the secant slope closes in on as Δt shrinks. For this curve v = t + 0.3, with t in seconds and v in m/s."
+          "text": "Instantaneous velocity at t: the value the secant slope closes in on as Δt shrinks, and the slope of the solid straight line. For this curve v = t + 0.3, with t in seconds and v in m/s."
         },
         "curve": {
           "label": "The curve",
@@ -1990,7 +2107,7 @@
         "instant": "Velocity at an instant: the limit of that slope, the derivative."
       },
       "try": {
-        "1": "Set t to 1.4 s or less and drag Δt down to 0.01 s. The secant slope closes in on the tangent slope; the gap between them is always half of Δt.",
+        "1": "Drag Δt down to 0.01 s. The dashed line swings onto the solid one, and the secant slope closes in on the tangent slope. For this curve the gap between them is always half of Δt.",
         "2": "Keep Δt small and sweep t. The slope rises steadily: the body is accelerating.",
         "3": "Set t = 1 s and Δt = 1 s. The average over that second, 1.8 m/s, is exactly the velocity at its midpoint, t = 1.5 s. That holds whenever the acceleration is constant."
       },
@@ -12335,6 +12452,2074 @@
         "4": "Go through the experiments in order of mass and read the wavelength: from the sodium atom on it is far smaller than the particle itself."
       },
       "limits": "Sources: Tonomura 1989 (electron, 50 kV); Zeilinger 1988 (neutron, 1.845 nm); Carnal and Mlynek 1991 (helium, about 100 pm); Keith 1991 (sodium, 16 pm); Arndt 1999 (C₆₀, 2.5 pm); Fein 2019 (molecules beyond 25,000 u, down to 53 fm); Pedalino 2026 (sodium clusters, mean mass 172,000 u at about 160 m/s). Each beam holds a range of speeds and so of wavelengths; one value stands for all. The point for the large molecules sits at 25,000 u, the round figure in the paper."
+    }
+  },
+  "oresmeArea": {
+    "aria": "Graph of velocity against time, with the area under the line cut into a rectangle and a triangle",
+    "rectangle": "rectangle",
+    "triangle": "triangle",
+    "total": "distance",
+    "mean": "mean speed",
+    "view": "How the area is cut",
+    "views": {
+      "parts": "Rectangle and triangle",
+      "mean": "Mean speed",
+      "steps": "Equal times"
+    },
+    "speed": "starting speed v₀",
+    "acceleration": "acceleration a",
+    "time": "time t",
+    "guide": {
+      "items": {
+        "rectangle": {
+          "label": "Rectangle",
+          "text": "Starting speed times time, v₀t: the distance the body would cover if it never sped up."
+        },
+        "triangle": {
+          "label": "Triangle",
+          "text": "The distance added by speeding up. Its base is t and its height is the speed gained, at, so its area is ½at². This is where the ½ comes from."
+        },
+        "total": {
+          "label": "Distance",
+          "text": "The two parts together: the whole area under the line v(t) up to time t. A speed times a time is a distance, so the area is counted in metres."
+        },
+        "mean": {
+          "label": "Mean speed",
+          "text": "Halfway between the starting speed and the speed at time t. A body moving steadily at this speed covers the same distance in the same time."
+        },
+        "view": {
+          "label": "Three ways to cut one area",
+          "text": "Rectangle and triangle gives the two terms of the formula. Mean speed trades the area for a single rectangle. Equal times divides the run into five equal steps."
+        },
+        "speed": {
+          "label": "Starting speed v₀",
+          "text": "The height at which the line starts. At zero the rectangle disappears and only the triangle is left: motion from rest."
+        },
+        "acceleration": {
+          "label": "Acceleration a",
+          "text": "The slope of the line: how much speed is added every second. At zero the triangle disappears and the speed is constant."
+        },
+        "time": {
+          "label": "Time t",
+          "text": "How long the body has been moving. It sets the edge at which the area stops."
+        }
+      },
+      "formulas": {
+        "distance": "Distance covered: the rectangle plus the triangle.",
+        "mean": "The same distance as a single rectangle, at the mean speed."
+      },
+      "try": {
+        "1": "Set v₀ = 2 m/s, a = 1.5 m/s² and t = 4 s. The rectangle is 8 m, the triangle 12 m, and the distance 20 m.",
+        "2": "Choose Mean speed. The corner cut off above the mean line fills the gap below it, so the rectangle is also 20 m: 5 m/s for 4 s.",
+        "3": "Set v₀ = 0 and choose Equal times. The small triangles are all equal, and the steps hold 1, 3, 5, 7 and 9 of them: Galileo's odd numbers.",
+        "4": "Still from rest, double t. The distance becomes four times larger, because both the base and the height of the triangle double."
+      },
+      "limits": "The acceleration is constant and never negative, so the line is straight and does not fall. For any other motion the distance is still the area under v(t), but the area is no longer a simple triangle."
+    }
+  },
+  "projectileDrag": {
+    "aria": "The same throw with and without air drag, above a graph of range against launch angle for both, with the best angle in air marked",
+    "flightTitle": "height (m) along the flight",
+    "rangeTitle": "range (m) for each launch angle",
+    "range": "range in air",
+    "freeRange": "range without air",
+    "best": "farthest in air",
+    "descent": "comes down at",
+    "drag": "drag at launch",
+    "timesWeight": "{value} × weight",
+    "angle": "Launch angle",
+    "shot": "Shot",
+    "baseball": "Baseball",
+    "tableTennis": "Table tennis ball",
+    "guide": {
+      "items": {
+        "range": {
+          "label": "Range in air",
+          "text": "The solid path and the solid curve. The filled dots mark this throw on both."
+        },
+        "freeRange": {
+          "label": "Range without air",
+          "text": "The dashed path and the dashed curve, for a ball launched at the same speed and angle in a vacuum. Hollow dots mark this throw."
+        },
+        "best": {
+          "label": "Farthest in air",
+          "text": "The launch angle that carries this ball farthest through air, and that range. The dotted line marks 45°, the best angle without air."
+        },
+        "descent": {
+          "label": "Comes down at",
+          "text": "The angle at which the ball in air meets the ground. Without air it would equal the launch angle; in air it is always steeper."
+        },
+        "drag": {
+          "label": "Drag at launch",
+          "text": "The drag as the ball leaves the hand, compared with its weight. It equals the square of launch speed over terminal speed."
+        },
+        "ball": {
+          "label": "Ball",
+          "text": "A shot at 14 m/s, a baseball at 45 m/s or a table tennis ball at 25 m/s. Their terminal speeds are about 145, 40 and 9 m/s. The axes change with the ball."
+        },
+        "angle": {
+          "label": "Launch angle",
+          "text": "From 5° to 85°, the same for both throws. The arrow at the origin shows the direction."
+        }
+      },
+      "formulas": {
+        "drag": "Quadratic drag, written with the terminal speed: at v = v_t it equals the weight.",
+        "motion": "The equation of motion. Its last term ties the two directions together, so the flight is computed step by step."
+      },
+      "try": {
+        "1": "Choose the baseball at 45°. It flies 110.7 m instead of 206.5 m and comes down at 59°.",
+        "2": "Set the angle to 40°. The baseball now goes 111.9 m, farther than at 45°.",
+        "3": "Choose the shot. Air costs it less than 1% of its range, and its best angle is 44.9°.",
+        "4": "Choose the table tennis ball. Its best angle is 33.6°, and air leaves it a fifth of its range."
+      },
+      "limits": "Still air at sea level, no spin, constant drag coefficients of typical size, and launch from the ground. Spin can carry a real baseball or table tennis ball well away from these paths."
+    }
+  },
+  "freeBodyDiagram": {
+    "aria": {
+      "slope": "A block sliding down a slope with the forces on it, and the same forces added tip to tail",
+      "lift": "A person in a lift with the forces on them, and the same forces side by side with their sum",
+      "rope": "A block pulled along a floor by a rope at an angle with the forces on it, and the same forces added tip to tail"
+    },
+    "titleBody": "Forces on the body",
+    "titleSum": "Added tip to tail",
+    "slope": "Slope",
+    "lift": "Lift",
+    "rope": "Rope",
+    "slopeAngle": "Slope θ",
+    "mu": "Friction μ",
+    "liftAcceleration": "Acceleration (up +)",
+    "pull": "Pull T",
+    "ropeAngle": "Rope angle α",
+    "guide": {
+      "items": {
+        "weight": {
+          "label": "Weight W",
+          "text": "The pull of the Earth, mg, straight down whatever the body does: 98.1 N for the 10 kg block, 686.5 N for the 70 kg person."
+        },
+        "normal": {
+          "label": "Normal force N",
+          "text": "The push of the surface, at right angles to it. It is whatever the situation asks for: mg cos θ on the slope, m(g + a) in the lift, mg − T sin α under the rope. It equals mg only in special cases."
+        },
+        "friction": {
+          "label": "Friction f",
+          "text": "Kinetic friction, μN, along the surface and against the sliding. When N changes, f changes with it."
+        },
+        "tension": {
+          "label": "Tension T",
+          "text": "The pull of the rope on the block, along the rope and away from the block."
+        },
+        "net": {
+          "label": "Net force ΣF",
+          "text": "All the forces added as vectors. In the second drawing it runs from the start of the first arrow to the tip of the last one, and is moved a little to the side so that it hides nothing. The sign is positive down the slope, upwards in the lift, and along the pull of the rope."
+        },
+        "acceleration": {
+          "label": "Acceleration a = ΣF/m",
+          "text": "What the net force does to the body, along the same line. It is dashed because it is not a force: it has a scale of its own. A negative value on the slope or on the floor means that the block is slowing down."
+        },
+        "situation": {
+          "label": "Situation",
+          "text": "Three bodies: a 10 kg block already sliding down a slope, a 70 kg person standing in a lift, and a 10 kg block already sliding along a floor as a rope pulls it."
+        },
+        "slopeAngle": {
+          "label": "Slope θ",
+          "text": "The angle between the slope and the horizontal, from 10° to 60°."
+        },
+        "mu": {
+          "label": "Friction μ",
+          "text": "The coefficient of kinetic friction, from 0 to 0.6, for the slope and for the floor."
+        },
+        "liftAcceleration": {
+          "label": "Acceleration of the lift",
+          "text": "Positive upwards. A lift that starts upwards and one that brakes on its way down both have a positive value. At −9.8 m/s² the lift is falling almost freely."
+        },
+        "pull": {
+          "label": "Pull T",
+          "text": "The tension in the rope, from 20 N to 80 N."
+        },
+        "ropeAngle": {
+          "label": "Rope angle α",
+          "text": "The angle between the rope and the floor. A steeper rope pulls forward less, but lifts part of the weight off the floor and so reduces friction."
+        }
+      },
+      "formulas": {
+        "second": "The forces on one body, added as vectors, give its mass times its acceleration.",
+        "slope": "Across the slope the forces balance; along it, part of the weight works against friction.",
+        "lift": "The floor carries the weight and provides the acceleration as well.",
+        "rope": "The vertical part of the pull relieves the floor."
+      },
+      "try": {
+        "1": "On the slope set θ = 20° and μ = 0.36. The arrows close on themselves, ΣF is almost zero, and the block slides at a steady speed: no net force, no change of velocity. Then set θ = 10°. The net force points up the slope and the block slows down.",
+        "2": "In the lift compare a = 2.5, 0 and −9.8 m/s². The weight stays at 686.5 N, but the floor pushes with 861.5 N, 686.5 N and then almost nothing.",
+        "3": "On the rope set T = 50 N and μ = 0.5, and raise α from 0° to 27°. The acceleration grows from 0.10 to 0.69 m/s²: lifting the block a little helps more than pulling it straight ahead. At 60° the block slows down."
+      },
+      "limits": "Each body is treated as a point, so all forces start from one place and nothing tips over. The blocks are already sliding: whether a resting block would start is a question for static friction. Force arrows share one scale within each situation; the lift uses a tenth of the scale of the others, as the bar shows."
+    }
+  },
+  "staticKinetic": {
+    "aria": "A block on a level floor under a push that grows steadily, above a graph of the friction force against the push: friction equals the push up to a limit, then drops to a lower constant value as the block slips",
+    "pushArrow": "push",
+    "frictionArrow": "friction",
+    "frictionAxis": "friction (N)",
+    "pushAxis": "applied push (N)",
+    "push": "push",
+    "friction": "friction",
+    "mass": "Mass of the block",
+    "wood": "Wood on wood",
+    "steel": "Steel on steel, dry",
+    "rubber": "Rubber on dry concrete",
+    "teflon": "Teflon on steel",
+    "guide": {
+      "items": {
+        "push": {
+          "label": "Push",
+          "text": "The force applied to the block. It starts at zero and grows by 15 N every second. On the graph it is the horizontal axis."
+        },
+        "friction": {
+          "label": "Friction",
+          "text": "The force of the floor on the block, against the push. It equals the push while the block is at rest and has one fixed value while the block slides."
+        },
+        "limit": {
+          "label": "Static limit μsN",
+          "text": "The most that static friction can supply: the static coefficient times the normal force. The block slips when the push passes it."
+        },
+        "kinetic": {
+          "label": "Kinetic friction μkN",
+          "text": "The friction on the sliding block. In this model it does not depend on the speed or on the push."
+        },
+        "acceleration": {
+          "label": "Acceleration a",
+          "text": "The net force, push minus friction, divided by the mass. It is zero until the block slips, jumps because friction drops, and then grows with the push."
+        },
+        "surface": {
+          "label": "Pair of surfaces",
+          "text": "Typical coefficients μs and μk from OpenStax, University Physics, Table 6.1: wood on wood 0.5 and 0.3, dry steel on steel 0.6 and 0.3, rubber on dry concrete 1.0 and 0.7, Teflon on steel 0.04 for both."
+        },
+        "mass": {
+          "label": "Mass",
+          "text": "A heavier block presses harder on the floor, so both the limit and the kinetic value grow in proportion to the mass."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Drag it to stop the push at any value and compare the two arrows."
+        }
+      },
+      "formulas": {
+        "static": "At rest, friction is whatever balances the push, up to a limit.",
+        "kinetic": "While sliding it has one value, set by the normal force."
+      },
+      "try": {
+        "1": "With wood on wood and 10 kg, drag the time slider until the push is just under 49 N. The two arrows are equal and the block has not moved.",
+        "2": "Move on past 49 N. Friction falls from 49 N to 29 N, and the acceleration jumps from zero to about 2 m/s² although the push has hardly changed.",
+        "3": "Choose Teflon on steel. The two coefficients are equal, so there is no drop, and a push of 4 N is enough to start a 10 kg block."
+      },
+      "limits": "Both arrows share one scale. The drop is drawn as instant; in a real contact it is spread over a slip of micrometres or more. Real coefficients vary with the finish and cleanliness of the surfaces, with speed, and with how long they have been at rest. The run ends after 3 m of sliding."
+    }
+  },
+  "foucaultPendulum": {
+    "aria": "The floor under a pendulum seen from above, with the line of its swing turning during one day, beside a graph of the hours a full turn takes at each latitude: about 24 at the poles, growing without limit towards the equator",
+    "floorTitle": "The floor, from above",
+    "graphTitle": "Hours for a full turn",
+    "siderealDay": "sidereal day 23.93 h",
+    "clock": "1 s = 2 hours",
+    "elapsed": "time",
+    "turned": "swing has turned",
+    "rate": "rate",
+    "period": "full turn",
+    "never": "never",
+    "clockwise": "clockwise",
+    "anticlockwise": "anticlockwise",
+    "latitude": "Latitude",
+    "pole": "North Pole",
+    "paris": "Paris",
+    "equator": "Equator",
+    "guide": {
+      "items": {
+        "turned": {
+          "label": "Swing has turned",
+          "text": "Angle between the first swing, the dashed line, and the present one. The faint lines show where the swing was at each full hour."
+        },
+        "rate": {
+          "label": "Rate",
+          "text": "Degrees the line of swing turns over the floor each hour, seen from above: 15.04° times the sine of the latitude."
+        },
+        "period": {
+          "label": "Full turn",
+          "text": "Hours until the line of swing has gone right round. The graph shows it for every latitude. It is never shorter than one sidereal day and has no upper limit near the equator."
+        },
+        "latitude": {
+          "label": "Latitude",
+          "text": "Where the pendulum hangs, from the South Pole at −90° to the North Pole at 90°. The Paris button sets 48.85°, the latitude of the Panthéon."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "One day, run through in 12 seconds. Drag it to any hour."
+        }
+      },
+      "formulas": {
+        "period": "Time for a full turn at latitude φ. The first number is the sidereal day, the time the Earth takes to turn once relative to the stars.",
+        "rate": "Rate at which the line of swing turns: the part of the Earth's rotation about the local vertical."
+      },
+      "try": {
+        "1": "In Paris the swing turns 11.3° in the first hour and 272° in a day. A full turn takes 31.8 hours.",
+        "2": "Go to the North Pole. In 24 hours the swing turns 361°, a little more than once round, because the Earth needs only 23.93 hours to turn relative to the stars.",
+        "3": "Move towards the equator. At 30° a full turn takes twice as long as at the pole, 47.9 hours, and at 0° the swing keeps its line for ever. South of the equator it turns the other way."
+      },
+      "limits": "An ideal pendulum with a small swing. The bob is drawn swinging far too slowly: at the Panthéon it swung once in about 16 seconds, more than five thousand times a day. In a real pendulum the swing slowly turns into a narrow ellipse, which adds a turning of its own, and air resistance makes it die away."
+    }
+  },
+  "bankedCurve": {
+    "aria": "A car on a banked road seen from behind, with its weight, the normal force, the friction and their sum, beside a graph of the friction needed against speed",
+    "centre": "to the centre",
+    "gripAxis": "Friction needed, f/N",
+    "speedAxis": "Speed (km/h)",
+    "wet": "wet road",
+    "dry": "dry road",
+    "downBank": "down the bank",
+    "upBank": "up the bank",
+    "design": "No friction at",
+    "bank": "Bank angle",
+    "speed": "Speed",
+    "holdsBoth": "The car holds its line, even on a wet road.",
+    "holdsDry": "A dry road holds the car; a wet one does not.",
+    "slidesOut": "Too fast, even for a dry road: the car slides up the bank and outward.",
+    "slidesIn": "Too slow for so steep a bank: the car slides down it, even on a dry road.",
+    "guide": {
+      "items": {
+        "weight": {
+          "label": "Weight mg",
+          "text": "Straight down, 9.81 kN for this car of 1000 kg. It never changes, so it gives the scale for the other arrows."
+        },
+        "normal": {
+          "label": "Normal force N",
+          "text": "The push of the road, at right angles to its surface. On a bank it leans towards the centre. It grows with speed and is larger than the weight at the speed that needs no friction."
+        },
+        "friction": {
+          "label": "Friction f",
+          "text": "The grip of the tyres, along the slope. It points up the bank when the car is slow and would slide down, and down the bank when the car is fast and would climb."
+        },
+        "net": {
+          "label": "Net force mv²/r",
+          "text": "The broad pale arrow. It is the sum of the other three, not a fourth force. It is always level and points to the centre of the bend."
+        },
+        "grip": {
+          "label": "Friction needed f/N",
+          "text": "The friction as a share of the normal force. The road must offer a coefficient of static friction at least this large. The curve touches zero at one speed."
+        },
+        "design": {
+          "label": "No friction at",
+          "text": "The speed for which the bank was built: the leaning normal force does the whole job. The ring on the graph marks it. On a level road it is zero."
+        },
+        "surfaces": {
+          "label": "Wet and dry road",
+          "text": "Typical coefficients of static friction between tyres and road, 0.4 when wet and 0.7 when dry. They are cautious values for an ordinary road; clean dry concrete can give about 1.0. Where the curve is above a line, that road cannot hold the car."
+        },
+        "bank": {
+          "label": "Bank angle θ",
+          "text": "The tilt of the road from the horizontal, with the low side towards the centre of the bend."
+        },
+        "speed": {
+          "label": "Speed v",
+          "text": "The speed of the car on a bend with a radius of 120 m. The net force grows with its square."
+        }
+      },
+      "formulas": {
+        "design": "The bank angle at which no friction is needed.",
+        "normal": "The balance at right angles to the road.",
+        "friction": "The balance along the road. Positive means down the bank."
+      },
+      "try": {
+        "1": "Keep the bank at 15° and slow down to 64 km/h. The friction arrow disappears: this is the bend of the challenge problem.",
+        "2": "Go slower still. The friction comes back, pointing up the bank.",
+        "3": "Lay the road flat, 0°, at 90 km/h. Friction alone makes the net force, 5.21 kN, and a wet road is not enough.",
+        "4": "Set 40° and bring the speed down to 0. The needed friction reaches 0.84: on so steep a bank a parked car slides down, even on a dry road."
+      },
+      "limits": "The car is treated as one point with a mass of 1000 kg, so it cannot tip over, and all forces are drawn from that point. The speed is steady, the bend has a radius of 120 m and the car makes a level circle. The arrows show the forces needed to stay on that circle, even where the road could not supply the friction. Real grip varies with tyre, temperature and water. The bank angles of ordinary roads are a few degrees; the steep ones belong to race tracks."
+    }
+  },
+  "forceLaws": {
+    "aria": {
+      "gravity": "A body at a distance from the Earth's centre, with a graph of the Earth's pull on it against that distance",
+      "spring": "A block on a stretched spring, with a graph of the spring's pull against the stretch",
+      "drag": "A baseball flying through air, with a graph of the drag on it against its speed",
+      "friction": "A block pushed along a floor, with a graph of the friction on it against the push"
+    },
+    "gravity": "Gravity",
+    "spring": "Spring",
+    "drag": "Air drag",
+    "friction": "Friction",
+    "quantity": {
+      "gravity": "Distance r",
+      "spring": "Stretch x",
+      "drag": "Speed v",
+      "friction": "Push P"
+    },
+    "axis": {
+      "gravity": "r (Earth radii)",
+      "spring": "x (m)",
+      "drag": "v (m/s)",
+      "friction": "P (N)"
+    },
+    "force": "Force F",
+    "forceAxis": "F (N)",
+    "stays": "at rest",
+    "slides": "slides",
+    "guide": {
+      "items": {
+        "law": {
+          "label": "Which force",
+          "text": "Gravity: the Earth's pull on a body of 1 kg. Spring: the pull of a spring of 40 N/m on a block that a hand holds still. Air drag: the drag on a baseball. Friction: the friction on a 2 kg wooden block that is pushed along a wooden floor."
+        },
+        "quantity": {
+          "label": "What the force depends on",
+          "text": "The distance from the Earth's centre, the stretch of the spring, the speed of the ball, or the push on the block. The slider moves the body in the drawing and the point on the graph together."
+        },
+        "force": {
+          "label": "Force F",
+          "text": "The size of the force on the body, in newtons, drawn as the solid arrow that points where the force acts. The graph shows the same force for every setting of the slider. Each of the four forces has its own scale."
+        }
+      },
+      "formulas": {
+        "gravity": "Gravity weakens with the square of the distance from the centre.",
+        "spring": "A spring pulls back in proportion to its stretch.",
+        "drag": "The drag on a fast ball grows with the square of its speed.",
+        "friction": "Static friction matches the push up to a limit; sliding friction hardly depends on the push."
+      },
+      "try": {
+        "1": "Choose gravity and move r from 1 to 2 Earth radii. The force falls from 9.82 N to 2.46 N, a quarter.",
+        "2": "Choose air drag and go from 20 m/s to 40 m/s. The drag grows from 0.36 N to 1.45 N, four times as much, and that is about the weight of the ball.",
+        "3": "Choose friction and raise the push slowly from 0. The friction equals the push until 9.8 N. Then the block slides and the friction drops to 5.9 N."
+      },
+      "limits": "Only the force named is drawn; other forces act on these bodies too. The Earth is taken as a uniform ball, the spring as ideal, and the drag and friction coefficients are typical values. The body beside the Earth is not to scale."
+    }
+  },
+  "normalForce": {
+    "aria": {
+      "slope": "A block on a plank with its weight and the normal force, and a graph of the normal force against the angle of the plank",
+      "lift": "A person in a lift with their weight and the normal force, and a graph of the normal force against the acceleration of the lift",
+      "hand": "A block on a table that a hand presses or lifts, and a graph of the normal force against the push of the hand"
+    },
+    "slope": "Tilt the surface",
+    "lift": "Ride a lift",
+    "hand": "Press or lift",
+    "amount": {
+      "slope": "Angle θ",
+      "lift": "Acceleration (up +)",
+      "hand": "Push P (down +)"
+    },
+    "axis": {
+      "slope": "θ (degrees)",
+      "lift": "a (m/s²)",
+      "hand": "P (N)"
+    },
+    "normalAxis": "N (N)",
+    "lost": {
+      "lift": "No contact force: the floor falls away as fast as the person, or faster.",
+      "hand": "The block has left the table, so the table no longer pushes on it."
+    },
+    "guide": {
+      "items": {
+        "normal": {
+          "label": "Normal force N",
+          "text": "The push of the surface on the body, at right angles to the surface. The arrow in the drawing and the solid curve in the graph show the same force. It is never negative, because a surface pushes and does not pull."
+        },
+        "weight": {
+          "label": "Weight W = mg",
+          "text": "The pull of the Earth on the body: 98.1 N for the 10 kg block and 686.5 N for the 70 kg person. It stays the same whatever you do. The dashed line in the graph marks it."
+        },
+        "ratio": {
+          "label": "Ratio N / W",
+          "text": "The normal force as a share of the weight. It is 1 only on a level surface that does not accelerate and with nothing else pressing or lifting."
+        },
+        "kind": {
+          "label": "What you change",
+          "text": "The angle of a plank under a 10 kg block, the acceleration of a lift with a 70 kg person in it, or the push of a hand on a 10 kg block that lies on a table."
+        },
+        "amount": {
+          "label": "Angle, acceleration or push",
+          "text": "The angle runs from level to upright. A positive acceleration points up. A positive push presses the block down, and a negative one lifts it."
+        }
+      },
+      "formulas": {
+        "slope": "On a slope the surface carries only the part of the weight at right angles to it.",
+        "lift": "In a lift the floor carries the weight and provides the acceleration too.",
+        "hand": "A hand that presses adds to the load on the table; one that lifts takes some of it away."
+      },
+      "try": {
+        "1": "Tilt the surface to 60°. The normal force is 49.0 N, half the weight. At 90° it is zero: an upright wall carries nothing.",
+        "2": "In the lift compare 2.5, 0 and −9.8 m/s². The floor pushes with 861.5 N, 686.5 N and almost nothing. The weight has not changed.",
+        "3": "Lift the block with a push of −50 N. The table still pushes, with 48.1 N. Pass −98 N and the normal force is gone, because the block is no longer on the table."
+      },
+      "limits": "The body is drawn with all forces starting at its centre, though the surface pushes at its lower face. On the slope the graph holds whether friction keeps the block still or it slides. Within each case the forces share one scale; the acceleration arrow has its own."
+    }
+  },
+  "inertialBalance": {
+    "aria": "A person on a seat that swings between two springs, and a graph of the period against the person's mass",
+    "ground": "On the ground",
+    "orbit": "In orbit",
+    "mass": "Mass m",
+    "period": "Period T",
+    "found": "Mass from T",
+    "scale": "Bathroom scale",
+    "massAxis": "m (kg)",
+    "periodAxis": "T (s)",
+    "guide": {
+      "items": {
+        "period": {
+          "label": "Period T",
+          "text": "The time of one full swing, there and back. The curve gives it for every mass. It does not depend on how far the seat is pulled before it is let go, nor on gravity."
+        },
+        "found": {
+          "label": "Mass from T",
+          "text": "The mass worked out from the period alone, after the 20 kg of the empty seat is taken off. This is how an astronaut's mass is measured in orbit."
+        },
+        "scale": {
+          "label": "Bathroom scale",
+          "text": "What a scale under the person would read. On the ground it shows the weight, mg. In orbit the person and the scale fall together, nothing presses on it, and it reads zero."
+        },
+        "place": {
+          "label": "On the ground or in orbit",
+          "text": "The place changes the reading of the scale and nothing in the swing. The seat runs on a level rail, so on the ground the weight neither helps nor hinders it."
+        },
+        "mass": {
+          "label": "Mass m",
+          "text": "The mass of the person, from 40 to 120 kg. You can change it while the seat swings: a heavier person swings more slowly."
+        }
+      },
+      "formulas": {
+        "period": "The period grows with the square root of the mass that swings: person and seat.",
+        "mass": "The same relation turned round gives the mass."
+      },
+      "try": {
+        "1": "Set 60 kg and read the period: 1.777 s. Go to 100 kg and it is 2.177 s. More mass answers the same springs more slowly.",
+        "2": "Switch between the ground and orbit. The scale goes from 686 N to 0 for a person of 70 kg, and the period stays at 1.885 s.",
+        "3": "Follow the curve down to m = 0. The period is not zero there: the empty seat has a mass of its own and swings in 0.889 s."
+      },
+      "limits": "The springs are ideal, with 1000 N/m together, the rail has no friction and the person is taken as rigid. A real body shifts and breathes, which disturbs the measurement. The swing is drawn larger than its true 10 cm. The seat and the numbers are an example, not a particular instrument."
+    }
+  },
+  "twoSlopes": {
+    "aria": "A ball rolls down a slope and up a second one, with a graph of its speed against time",
+    "startHeight": "starting height",
+    "speed": "Speed v",
+    "height": "Height h",
+    "distance": "Will roll up",
+    "rise": "Second slope",
+    "timeAxis": "t (s)",
+    "speedAxis": "v (m/s)",
+    "guide": {
+      "items": {
+        "speed": {
+          "label": "Speed v",
+          "text": "The speed of the ball's centre. It grows evenly on the first slope to 3.74 m/s and falls evenly on the second. The gentler the second slope, the more slowly it falls."
+        },
+        "height": {
+          "label": "Height h",
+          "text": "The height of the ball above the lowest point. It starts at 1 m, and on every rising slope it returns to 1 m, the dashed line."
+        },
+        "distance": {
+          "label": "Will roll up",
+          "text": "How far the ball travels along the second slope before it stops. The height it regains is fixed, so a gentler slope means a longer way. On the level there is no end."
+        },
+        "rise": {
+          "label": "Second slope",
+          "text": "The angle of the second slope, from 60° down to level. The faint lines show the slopes you have not chosen, in the drawing and in the graph."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Moves the ball to any moment of its run."
+        }
+      },
+      "formulas": {
+        "accel": "A solid ball that rolls gains speed at five sevenths of the rate of a block without friction.",
+        "distance": "The distance along the second slope for a starting height h and an angle β."
+      },
+      "try": {
+        "1": "Run it at 30°. The two slopes match, and so do the two halves of the graph.",
+        "2": "Lower the second slope to 10°. The ball now rolls 5.76 m instead of 2.00 m, and still stops at the starting height.",
+        "3": "Set it to 0°. The graph becomes a level line. Nothing slows the ball, so it keeps its 3.74 m/s and leaves the drawing."
+      },
+      "limits": "The ball rolls without slipping, nothing is lost at the bend, and there is no air drag or rolling friction. A real ball stops a little below its starting height. The ball is drawn larger than its size on this scale. A truly level surface follows the round Earth, but over a few metres the difference does not matter."
+    }
+  },
+  "collisionLaws": {
+    "aria": "A cart runs into a cart at rest through a spring buffer, with graphs of the force on each cart and of their momenta",
+    "timeAxis": "t (s)",
+    "forceAxis": "F (N)",
+    "momentumAxis": "p (kg·m/s)",
+    "onA": "Force on A",
+    "onB": "Force on B",
+    "total": "p_A + p_B",
+    "peak": "Largest force",
+    "massB": "Mass of B",
+    "stiffness": "Buffer",
+    "rate": "0.4× speed",
+    "guide": {
+      "items": {
+        "forceA": {
+          "label": "Force on A",
+          "text": "The push of B on A through the buffer. It is negative because it acts against A's motion. Before and after the contact it is zero."
+        },
+        "forceB": {
+          "label": "Force on B",
+          "text": "The push of A on B. At every moment it has the size of the force on A and the opposite direction, so the two curves are mirror images. That is the third law."
+        },
+        "momentumA": {
+          "label": "Momentum of A",
+          "text": "Mass times velocity of cart A. The line is level while no force acts, which is the first law, and falls while B pushes back."
+        },
+        "momentumB": {
+          "label": "Momentum of B",
+          "text": "Mass times velocity of cart B. Its slope at any moment is the force on B at that moment, which is the second law."
+        },
+        "total": {
+          "label": "Total momentum",
+          "text": "The sum of the two. Equal and opposite forces change the two momenta by equal and opposite amounts, so the sum stays at 1.00 kg·m/s."
+        },
+        "peak": {
+          "label": "Largest force",
+          "text": "The force at the moment when the buffer is squeezed most. A stiffer buffer gives a larger force for a shorter time."
+        },
+        "massB": {
+          "label": "Mass of B",
+          "text": "From half the mass of A to four times as much. A has 1 kg and arrives at 1 m/s."
+        },
+        "stiffness": {
+          "label": "Buffer",
+          "text": "The stiffness of the spring between the carts, from soft (40 N/m) to hard (200 N/m)."
+        },
+        "rate": {
+          "label": "Slow motion",
+          "text": "The collision runs at 0.4 times its real speed. The time axis shows real seconds."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Moves both carts and both graphs to any moment."
+        }
+      },
+      "formulas": {
+        "third": "The two forces are equal and opposite at every moment.",
+        "second": "The area under a cart's force curve is the change of its momentum."
+      },
+      "try": {
+        "1": "Set B to 1 kg. A stops dead and B leaves with all of the momentum, 1.00 kg·m/s.",
+        "2": "With B at 2 kg change the buffer from 50 to 200 N/m. The largest force doubles from 5.77 N to 11.55 N and lasts half as long. The momenta afterwards are the same.",
+        "3": "Set B to 4 kg. The force on each cart is still equal, but A bounces back at 0.60 m/s while B moves off at 0.40 m/s."
+      },
+      "limits": "The spring is ideal, so no energy is lost, and the wheels have no friction. Real buffers and bodies lose some energy, which changes the speeds but not the total momentum or the equality of the two forces."
+    }
+  },
+  "freeBallFrames": {
+    "aria": "A ball rolling freely on the floor of a train, seen from the track and from the carriage, above a graph of the distance it covers in each frame: always a straight line from the track, a curve in the carriage when the train changes speed",
+    "trackTitle": "Seen from the track",
+    "carriageTitle": "Seen from the carriage",
+    "graphTitle": "Distance covered (m)",
+    "track": "from the track",
+    "carriage": "in the carriage",
+    "kind": "the carriage is",
+    "inertial": "an inertial frame",
+    "notInertial": "not an inertial frame",
+    "train": "Train's speed",
+    "acceleration": "Its acceleration",
+    "guide": {
+      "items": {
+        "track": {
+          "label": "From the track",
+          "text": "The ball's speed over the ground. It never changes, whatever the train does, because nothing pushes the ball forwards or back. Its graph is a straight line."
+        },
+        "carriage": {
+          "label": "In the carriage",
+          "text": "The ball's speed over the carriage floor. It starts at 1 m/s. If the train speeds up it falls and can turn negative: the ball rolls back. The faint dots mark the ball at every half second."
+        },
+        "kind": {
+          "label": "The carriage is",
+          "text": "An inertial frame as long as the train keeps its speed. With any acceleration, a free ball no longer moves uniformly over the floor, and the carriage is not inertial."
+        },
+        "train": {
+          "label": "Train's speed",
+          "text": "Speed of the train at the start of the run, 1 to 3 m/s. It changes the line seen from the track. It makes no difference in the carriage."
+        },
+        "acceleration": {
+          "label": "Its acceleration",
+          "text": "How much speed the train gains each second. Below zero it is braking: a train that starts at 1 m/s and loses 0.5 m/s each second stops after 2 seconds and then runs backwards."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "The run lasts 4 seconds. Drag the bar to compare the two views at one moment."
+        }
+      },
+      "formulas": {
+        "velocity": "The ball's velocity over the floor is its velocity over the ground minus that of the train.",
+        "acceleration": "Accelerations subtract in the same way. A free ball has a = 0 on the ground, so in the carriage it seems to accelerate against the train."
+      },
+      "try": {
+        "1": "Set the acceleration to 0. Both graphs are straight lines, with speeds of 3 m/s and 1 m/s for a train at 2 m/s. In both frames the free ball obeys the first law.",
+        "2": "Now change the train's speed from 1 to 3 m/s. The line from the track gets steeper, and the one in the carriage does not move. From inside, a steady speed cannot be noticed.",
+        "3": "Set the acceleration to 0.5 m/s². In the carriage the ball rolls 1 m forwards, stops after 2 seconds and is back where it began after 4. From the track it still moves in a straight line at a steady speed."
+      },
+      "limits": "The ball glides without friction, so the moving floor cannot drag it along or set it spinning. The track counts as an inertial frame here; the turning of the Earth is far too slow to matter in 4 seconds. The two pictures have different scales."
+    }
+  },
+  "hangingLamp": {
+    "aria": "A lamp hanging in an accelerating carriage swings back from the vertical while a helium balloon leans forward by the same angle, beside a graph of the tilt against the acceleration",
+    "trackTitle": "Counted from the track",
+    "carriageTitle": "Counted in the carriage",
+    "graphTitle": "Tilt of the lamp",
+    "tilt": "tilt",
+    "weight": "weight mg",
+    "tension": "tension T",
+    "fictitious": "fictitious force",
+    "none": "none",
+    "frame": "Seen from",
+    "track": "The track",
+    "carriage": "The carriage",
+    "noteTrack": "Two real forces. Together they accelerate the lamp with the train.",
+    "noteCarriage": "The lamp is at rest, so three forces must add up to zero.",
+    "acceleration": "Acceleration a",
+    "guide": {
+      "items": {
+        "tilt": {
+          "label": "Tilt",
+          "text": "Angle between the cord and the vertical, the dashed line. It depends on the acceleration and on g, not on the mass of the lamp or the length of the cord."
+        },
+        "weight": {
+          "label": "Weight mg",
+          "text": "The pull of the Earth on a lamp of 1 kg, 9.81 N. Both observers count it."
+        },
+        "tension": {
+          "label": "Tension T",
+          "text": "The pull of the cord. It grows with the acceleration, because it has to hold up the lamp and take it along as well. Both observers count it."
+        },
+        "fictitious": {
+          "label": "Fictitious force",
+          "text": "Mass times the acceleration of the carriage, pointing the other way. Only the passenger needs it. Nothing in the carriage or outside it exerts it."
+        },
+        "net": {
+          "label": "Net force ma",
+          "text": "Shown in the view from the track. It is the sum of weight and tension, and it accelerates the lamp together with the train."
+        },
+        "balloon": {
+          "label": "Helium balloon",
+          "text": "It leans forwards by the same angle. In the carriage, gravity and the fictitious force together set which way is down, and a balloon that floats points the other way."
+        },
+        "frame": {
+          "label": "Seen from",
+          "text": "Changes who counts the forces. The lamp hangs in the same way for both."
+        },
+        "acceleration": {
+          "label": "Acceleration a",
+          "text": "Steady acceleration of the carriage, from 0 to 8 m/s². A train making an emergency stop reaches about 1.5, a car sliding on dry concrete with its wheels locked about 7."
+        }
+      },
+      "formulas": {
+        "fictitious": "The force to add for everything in a frame that accelerates.",
+        "tilt": "The fictitious force ma pulls sideways and the weight mg pulls down. The cord lies along their sum, and the mass cancels."
+      },
+      "try": {
+        "1": "Set the acceleration to 1 m/s², as in a train. The lamp tilts by 5.8° and the fictitious force is 1.0 N, a tenth of the weight.",
+        "2": "Switch between the two views at 3 m/s². Weight and tension stay as they are. From the track they add up to a net force forwards; in the carriage the fictitious force cancels that sum.",
+        "3": "Go up to 8 m/s². The tilt is 39.2° and the tension 12.66 N: everything in the carriage feels 1.29 times as heavy as at rest."
+      },
+      "limits": "The acceleration has been steady long enough for the lamp and the balloon to stop swinging. The force arrows share one scale. No forces are drawn on the balloon: the air in the carriage pushes it, and its string holds it."
+    }
+  },
+  "spinningWater": {
+    "aria": "A cut through a beaker of spinning water with a hollow surface, with arrows for gravity, the centrifugal acceleration and their sum at one point, beside a graph of how high the water climbs at the wall for each spin",
+    "beakerTitle": "Water that turns with its beaker",
+    "graphTitle": "Rise at the wall (cm) by turns/min",
+    "outward": "centrifugal Ω²r",
+    "slope": "slope there",
+    "rise": "rise at the wall",
+    "spin": "Spin",
+    "rpm": "turns/min",
+    "distance": "Point at",
+    "guide": {
+      "items": {
+        "outward": {
+          "label": "Centrifugal Ω²r",
+          "text": "The outward acceleration at the chosen point, for someone who turns with the beaker. It is zero on the axis and grows with the distance from it."
+        },
+        "slope": {
+          "label": "Slope there",
+          "text": "Angle of the surface against the level at the chosen point. The third arrow is the sum of gravity and the centrifugal acceleration. The surface settles exactly square to it."
+        },
+        "rise": {
+          "label": "Rise at the wall",
+          "text": "How much higher the water stands at the wall than in the middle. It goes with the square of the spin. The dashed level shows the water at rest: the middle sinks below it by as much as the edge climbs above it."
+        },
+        "spin": {
+          "label": "Spin",
+          "text": "Turns per minute of the beaker and the water in it, 0 to 200."
+        },
+        "distance": {
+          "label": "Point at",
+          "text": "Distance from the axis of the point where the arrows are drawn. The wall is at 10 cm."
+        }
+      },
+      "formulas": {
+        "slope": "The surface is square to the sum of gravity and the centrifugal acceleration.",
+        "surface": "Height above the middle at distance r from the axis. A curve that goes with r² is a parabola, the shape of a telescope mirror."
+      },
+      "try": {
+        "1": "At 120 turns a minute the water climbs 8.1 cm at the wall. Halve the spin to 60 and the rise is 2.0 cm, a quarter as much.",
+        "2": "At 120 turns a minute move the point out from the axis. At 6 cm the centrifugal acceleration is 9.5 m/s², nearly as large as gravity, and the surface slopes by 44°.",
+        "3": "Set the spin to 200. The rise is 22.4 cm, and in the middle less than 1 cm of water is left above the bottom."
+      },
+      "limits": "The water has spun long enough to turn like a solid block; just after the start only the layer at the wall moves. Surface tension at the glass is left out. The arrows share one scale, reset for each setting so that the longest one fits."
+    }
+  },
+  "latitudeCone": {
+    "aria": "A globe with a circle of latitude and the cone that touches it there, beside the same cone cut open and laid flat as a sector. The line of a pendulum's swing keeps its direction on the flat sector and so turns against the way north",
+    "globeTitle": "Carried round with the Earth",
+    "flatTitle": "The same ground laid flat",
+    "clock": "1 s = 2 hours",
+    "elapsed": "time",
+    "turned": "swing has turned",
+    "sector": "opening of the sector",
+    "latitude": "Latitude",
+    "guide": {
+      "items": {
+        "turned": {
+          "label": "Swing has turned",
+          "text": "Angle between the way north, the dashed line, and the swing. At the start the swing points north. On the flat sector every swing is parallel to the first, and it is the way north that turns."
+        },
+        "sector": {
+          "label": "Opening of the sector",
+          "text": "The angle at the tip of the opened cone, 360° times the sine of the latitude. It is also the angle by which the swing has turned after one full turn of the Earth."
+        },
+        "latitude": {
+          "label": "Latitude",
+          "text": "Where the pendulum hangs, from 10° to the North Pole at 90°."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "One turn of the Earth relative to the stars, 23.93 hours, run through in 12 seconds."
+        }
+      },
+      "formulas": {
+        "sector": "Length of the circle of latitude divided by the slanted distance from the tip of the cone to that circle: the angle of the flat sector in radians. R is the radius of the Earth.",
+        "period": "One turn of the Earth turns the swing by 360° sin φ, so a full 360° takes 1/sin φ turns of the Earth."
+      },
+      "try": {
+        "1": "Run it at 50°. The sector opens to 276°, and after one turn of the Earth the swing has turned by 276° and not by a full circle.",
+        "2": "Set 30°. The cone opens into a half circle. The swing comes home pointing the opposite way, along the same line on the floor.",
+        "3": "Go to 90°. The cone has become a flat disc round the pole, and the swing turns by the full 360°. Then go down to 10°: the sector shrinks to 63°, and the swing hardly turns."
+      },
+      "limits": "The arrow stands for the line of the swing; a real pendulum swings to and fro along it thousands of times a day. The flat sector is drawn at one size for every latitude, though the real cone gets longer towards the equator. In the southern hemisphere everything is mirrored and the swing turns anticlockwise."
+    }
+  },
+  "lapVelocity": {
+    "aria": "A runner on a round track with an arrow for the velocity and a dashed line back to the start, beside a graph in which the speed stays level and the average velocity falls to zero",
+    "track": "track, 400 m",
+    "timeAxis": "time (s)",
+    "speedAxis": "speed and average velocity (m/s)",
+    "distance": "distance run",
+    "displacement": "displacement",
+    "speed": "speed",
+    "averageVelocity": "average velocity",
+    "pace": "Running speed",
+    "fast": "8× speed",
+    "guide": {
+      "items": {
+        "distance": {
+          "label": "Distance run",
+          "text": "The length of the path along the track since the start. It only grows, and reaches 400 m after one lap."
+        },
+        "displacement": {
+          "label": "Displacement",
+          "text": "The straight dashed line from the start to the runner. It is longest half way round, 127 m, and shrinks to nothing at the end of the lap."
+        },
+        "speed": {
+          "label": "Speed",
+          "text": "How fast the runner goes, the length of the arrow. It never changes here, so its line in the graph is level. The direction of the arrow changes all the time, and with it the velocity."
+        },
+        "averageVelocity": {
+          "label": "Average velocity",
+          "text": "The displacement divided by the time since the start; the figure gives its size. It begins at the running speed and falls, because the runner is bending away from the first direction."
+        },
+        "fast": {
+          "label": "8× speed",
+          "text": "The film runs eight times faster than life. The times shown are real ones."
+        },
+        "pace": {
+          "label": "Running speed",
+          "text": "From 4 m/s, an easy run, to 10 m/s, about the average of a world-class 100 m sprint. A dashed line in the graph marks the end of the lap."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to stop the runner anywhere on the lap."
+        }
+      },
+      "formulas": {
+        "speed": "Length of the path s, divided by the time.",
+        "velocity": "Change of position, an arrow, divided by the time."
+      },
+      "try": {
+        "1": "At 5 m/s, stop near 10 s. The runner has gone 50 m and is 49 m from the start, so speed and average velocity are still nearly the same.",
+        "2": "Stop at 40 s, half way. The distance is 200 m, the displacement 127 m, and the average velocity 3.18 m/s.",
+        "3": "Let the lap finish. The average speed was 5 m/s, and the average velocity is zero."
+      },
+      "limits": "The track is a perfect circle, while a real one has two straights. The runner starts at full speed and keeps it. The arrow and the track have separate scales."
+    }
+  },
+  "relativeVelocity": {
+    "aria": "Two cars on a straight road, and a graph of position against time with a line for each car and one for the road. The lines turn when another observer is chosen",
+    "timeAxis": "time (s)",
+    "positionAxis": "position seen by the observer (m)",
+    "frames": {
+      "road": "Watch from the road",
+      "a": "Ride in car A",
+      "b": "Ride in car B"
+    },
+    "seenA": "car A",
+    "seenB": "car B",
+    "seenRoad": "road",
+    "relative": "A relative to B",
+    "meeting": "A reaches B after",
+    "speedA": "Velocity of A",
+    "speedB": "Velocity of B",
+    "guide": {
+      "items": {
+        "seenA": {
+          "label": "Car A",
+          "text": "The velocity of A for the chosen observer, and the slope of its line in the graph. For somebody riding in A it is zero."
+        },
+        "seenB": {
+          "label": "Car B",
+          "text": "The same for car B, which starts 100 m ahead."
+        },
+        "road": {
+          "label": "Road",
+          "text": "The velocity of the road itself, drawn as the dashed line of one post. From a moving car the road runs backwards."
+        },
+        "relative": {
+          "label": "A relative to B",
+          "text": "The velocity of A minus the velocity of B. It is the same number for every observer."
+        },
+        "meeting": {
+          "label": "A reaches B after",
+          "text": "The moment at which the two lines cross. It depends only on the head start and on the relative velocity, so all observers agree on it. A dash means that A never catches up."
+        },
+        "frame": {
+          "label": "Observer",
+          "text": "Who does the measuring. The chosen observer is at rest in the picture, and everything else moves past. The posts stand 50 m apart, and the tall one is where A starts."
+        },
+        "speedA": {
+          "label": "Velocity of A",
+          "text": "Measured by somebody standing beside the road, from 0 to 40 m/s (144 km/h)."
+        },
+        "speedB": {
+          "label": "Velocity of B",
+          "text": "Also measured from the road. A negative value means that B comes towards A."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to move both cars together."
+        }
+      },
+      "formulas": {
+        "seen": "Velocity v as measured by an observer who moves at u.",
+        "relative": "Velocity of A as seen from B. The observer's own velocity has cancelled."
+      },
+      "try": {
+        "1": "Start with A at 30 m/s and B at 20 m/s, watched from the road. A closes the 100 m gap at 10 m/s and reaches B after 10 s.",
+        "2": "Ride in car B. B stands still, A comes up at 10 m/s, and the road runs backwards at 20 m/s. They still meet after 10 s.",
+        "3": "Set B to −20 m/s. The cars approach head on at 50 m/s and meet after 2 s.",
+        "4": "Set both to 20 m/s. Each is at rest for the other, however fast the road goes by."
+      },
+      "limits": "Straight road, constant velocities, cars drawn far too long for the scale. Velocities are simply added and subtracted, which is right to about one part in 10¹⁴ for cars but fails for speeds near that of light."
+    }
+  },
+  "derivativeCurve": {
+    "aria": "Two graphs, one above the other. The upper shows a curve with a tangent line at one point, the lower the slope of the curve at every point",
+    "height": "height f(x)",
+    "slope": "slope f′(x)",
+    "point": "point x",
+    "none": "no slope here",
+    "guide": {
+      "items": {
+        "height": {
+          "label": "Height f(x)",
+          "text": "The value of the function at the chosen point: how high the upper curve is there."
+        },
+        "slope": {
+          "label": "Slope f′(x)",
+          "text": "How steep the upper curve is at that point. The dashed triangle on the tangent goes one unit across, so its upright side is the slope."
+        },
+        "derivative": {
+          "label": "Lower graph",
+          "text": "The slope found at every point, drawn as a curve of its own. That curve is the derivative."
+        },
+        "curve": {
+          "label": "Function",
+          "text": "x² is the distance curve of a body speeding up steadily. sin x is an oscillation. eˣ grows in proportion to its own size. |x| has a sharp corner."
+        },
+        "point": {
+          "label": "Point x",
+          "text": "Moves the tangent along the curve. The dashed upright line marks the same x in both graphs."
+        }
+      },
+      "formulas": {
+        "definition": "The slope over a step h, and the value it closes in on as h shrinks.",
+        "square": "The definition worked out for x²."
+      },
+      "try": {
+        "1": "Choose x² and go to x = 1.5. The height is 2.25 and the slope 3, twice x. At x = 0 the tangent is level and the slope is zero.",
+        "2": "Choose sin x. Where the wave is at its top, near 1.6, the slope is almost zero. Where it crosses zero going up, at x = 0, the slope is 1, its largest value.",
+        "3": "Choose eˣ. The height and the slope are the same number everywhere: both are 2.72 at x = 1.",
+        "4": "Choose |x| and move to 0. The slope is −1 on one side and 1 on the other, so at the corner itself there is no derivative."
+      },
+      "limits": "The two graphs have different vertical scales, and so do x and y in most of them, so a slope of 1 is not drawn at 45°. Read the slope from the dashed triangle or the numbers."
+    }
+  },
+  "fallWorlds": {
+    "aria": "A ball falling past marks left at equal times, beside a graph of the distance fallen against time on the Moon, Mars, the Earth and Jupiter",
+    "timeAxis": "time (s)",
+    "distanceAxis": "distance fallen (m)",
+    "worlds": {
+      "moon": "Moon",
+      "mars": "Mars",
+      "earth": "Earth",
+      "jupiter": "Jupiter"
+    },
+    "speed": "speed now",
+    "fallTime": "falls for",
+    "impact": "speed at the end",
+    "height": "Height",
+    "guide": {
+      "items": {
+        "gravity": {
+          "label": "g",
+          "text": "The acceleration of free fall on the chosen world: the speed gained in every second. It decides how fast the curve bends down."
+        },
+        "speed": {
+          "label": "Speed now",
+          "text": "g times the time since the release. The distance grows with the square of the time, the speed only in proportion to it."
+        },
+        "fallTime": {
+          "label": "Falls for",
+          "text": "The time to fall the whole height from rest. The open dot marks it at the end of the curve."
+        },
+        "impact": {
+          "label": "Speed at the end",
+          "text": "The speed after the full height, √(2gh)."
+        },
+        "marks": {
+          "label": "Marks",
+          "text": "The ball leaves one every half second. The gaps between them grow as 1, 3, 5, 7 and so on, whatever the world."
+        },
+        "world": {
+          "label": "World",
+          "text": "Moon 1.62 m/s², Mars 3.71, Earth 9.81 and Jupiter 23.1. The other three stay in the graph as faint lines."
+        },
+        "height": {
+          "label": "Height",
+          "text": "The length of the fall, from 5 to 80 m. The axes change with it."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to follow the ball and its point on the curve together."
+        }
+      },
+      "formulas": {
+        "distance": "Distance fallen from rest after time t.",
+        "time": "The same, solved for the time.",
+        "impact": "The speed after falling the height h."
+      },
+      "try": {
+        "1": "Drop from 20 m on the Earth. The fall takes 2.02 s and ends at 19.8 m/s, about 71 km/h.",
+        "2": "Change to the Moon. The same drop takes 4.97 s, and the ball arrives at 8.0 m/s.",
+        "3": "On the Earth, go from 20 m to 80 m. Four times the height takes only twice the time, 4.04 s, and doubles the speed at the end.",
+        "4": "Follow the marks on the Moon. In the first half second the ball falls 0.2 m, in the second one 0.6 m: three times as much."
+      },
+      "limits": "No air anywhere, though Mars has a thin atmosphere and Jupiter a deep one. Jupiter has no ground; its value belongs to the level at which the pressure is 1 bar. g is taken as constant over the fall, which is true to better than 0.02 % for 80 m, even on the Moon. The ball is drawn far too large."
+    }
+  },
+  "gravityLatitude": {
+    "aria": "Graph of the acceleration of free fall against latitude, rising from the equator to the poles, with a second curve for a chosen height",
+    "latitudeAxis": "latitude, north or south",
+    "standard": "compared with standard g",
+    "clock": "Paris clock gains",
+    "perDay": "s a day",
+    "latitude": "Latitude",
+    "height": "Height",
+    "guide": {
+      "items": {
+        "gravity": {
+          "label": "g",
+          "text": "The acceleration of free fall at the chosen latitude and height, from the WGS 84 formula. The axis begins at 9.74, so the differences look larger than they are."
+        },
+        "standard": {
+          "label": "Compared with standard g",
+          "text": "The difference from the agreed value 9.80665 m/s², in per cent. The dotted line marks that value."
+        },
+        "clock": {
+          "label": "Paris clock",
+          "text": "A pendulum clock set right in Paris and then carried here gains this many seconds a day; a minus sign means that it loses. Weaker gravity makes a pendulum swing more slowly."
+        },
+        "seaLevel": {
+          "label": "Sea-level curve",
+          "text": "Once you raise the height, the dashed curve keeps the values at sea level for comparison."
+        },
+        "latitude": {
+          "label": "Latitude",
+          "text": "0° is the equator, 90° a pole. North and south give the same values."
+        },
+        "height": {
+          "label": "Height",
+          "text": "Height above sea level in open air, as in an aircraft. On a mountain the rock below adds a little pull of its own."
+        }
+      },
+      "formulas": {
+        "normal": "The WGS 84 formula at sea level. φ is the latitude, g_e = 9.7803 m/s² the value at the equator, k = 0.0019319 and e² = 0.0066944.",
+        "clock": "Period of a pendulum of length L. A smaller g makes it longer."
+      },
+      "try": {
+        "1": "Leave the latitude at 5°, close to that of Cayenne. The clock from Paris loses 128 s a day. Jean Richer reported 148 s in 1672.",
+        "2": "Go to 90°. g rises to 9.8322 m/s², and the clock gains 99 s a day.",
+        "3": "Go to 45°. The curve crosses the dotted line there: standard gravity was meant as the value at sea level at this latitude.",
+        "4": "At 5°, raise the height to 10.0 km. g falls to 9.7499 m/s², a drop of 0.3 %."
+      },
+      "limits": "The formula describes a smooth ellipsoid that turns once a day. Mountains, valleys and dense or light rock shift the real value, mostly by less than 0.002 m/s². The clock is ideal: only g acts on it, and its rod keeps its length."
+    }
+  },
+  "gravityDepth": {
+    "aria": "Graph of the acceleration of free fall against distance from the Earth's centre. It rises from zero to a peak at the edge of the core, stays nearly level through the mantle and falls off outside",
+    "distanceAxis": "distance from the centre (km)",
+    "core": "core",
+    "mantle": "mantle",
+    "surface": "surface",
+    "mass": "mass nearer the centre",
+    "depth": "depth",
+    "height": "height",
+    "distance": "Distance",
+    "guide": {
+      "items": {
+        "gravity": {
+          "label": "g",
+          "text": "The acceleration of free fall at the chosen distance. Inside the Earth think of a narrow empty shaft: g is what a stone in it would have."
+        },
+        "mass": {
+          "label": "Mass nearer the centre",
+          "text": "The share of the Earth's mass that lies closer to the centre than you do. Only this part pulls; the pulls of the shell outside cancel."
+        },
+        "place": {
+          "label": "Depth or height",
+          "text": "How far below or above the surface the point is. The surface is at 6371 km."
+        },
+        "outside": {
+          "label": "Outside",
+          "text": "Above the surface all the mass is below you, and g falls with the square of the distance from the centre."
+        },
+        "uniform": {
+          "label": "Even density",
+          "text": "The dashed line: an Earth of the same mass with one density throughout. Its g would rise in a straight line from the centre to the surface."
+        },
+        "distance": {
+          "label": "Distance",
+          "text": "From the centre of the Earth to 20,000 km."
+        }
+      },
+      "formulas": {
+        "inside": "M(r) is the mass closer to the centre than r.",
+        "outside": "Outside the Earth M is the whole mass."
+      },
+      "try": {
+        "1": "Leave the point at 3480 km, the edge of the core. g is 10.69 m/s² there, the largest value anywhere, although only a third of the mass is still below.",
+        "2": "Move to 6370 km, the surface: 9.82 m/s².",
+        "3": "Move to 6770 km, the height of a space station at 400 km. g is still 8.69 m/s², 89 % of the value on the ground.",
+        "4": "Move to 12,740 km, twice the Earth's radius. g is a quarter of the surface value, 2.46 m/s²."
+      },
+      "limits": "A round Earth that does not turn, with the densities of the Preliminary Reference Earth Model of 1981, worked out from earthquake waves. The rotation would lower the surface value by up to 0.034 m/s²."
+    }
+  },
+  "brakingGraphs": {
+    "aria": "A braking car above two graphs of its speed. Against time the speed falls in a straight line, against distance it falls slowly at first and steeply at the end",
+    "timeAxis": "time (s)",
+    "distanceAxis": "distance (m)",
+    "speedByTime": "speed against time (m/s)",
+    "speedByDistance": "speed against distance (m/s)",
+    "speed": "speed now",
+    "covered": "distance so far",
+    "time": "stops after",
+    "distance": "braking distance",
+    "start": "Starting speed v₀",
+    "braking": "Braking",
+    "guide": {
+      "items": {
+        "speed": {
+          "label": "Speed now",
+          "text": "The speed at this moment. Both dots are always at the same height, because they show the same car."
+        },
+        "covered": {
+          "label": "Distance so far",
+          "text": "How far the car has gone since the brakes came on. It is the shaded area under the upper line, and the place of the dot in the lower graph."
+        },
+        "time": {
+          "label": "Stops after",
+          "text": "The time to come to rest: starting speed divided by braking."
+        },
+        "distance": {
+          "label": "Braking distance",
+          "text": "The distance to come to rest: the square of the starting speed divided by twice the braking."
+        },
+        "line": {
+          "label": "Upper graph",
+          "text": "Equal times take away equal amounts of speed, so the line is straight. This is v = v₀ + at, with a negative a."
+        },
+        "curve": {
+          "label": "Lower graph",
+          "text": "Equal distances do not. The fast car crosses the first metres in little time and loses little speed on them. This is v² = v₀² + 2a(x − x₀)."
+        },
+        "half": {
+          "label": "Half the speed",
+          "text": "The dashed lines mark where half the starting speed is left: after half the time, but only after three quarters of the distance."
+        },
+        "start": {
+          "label": "Starting speed v₀",
+          "text": "From 10 m/s (36 km/h) to 40 m/s (144 km/h). The axes change with it."
+        },
+        "braking": {
+          "label": "Braking",
+          "text": "How much speed is lost in each second. 6 m/s² is firm braking on a dry road."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to move the car and both dots together."
+        }
+      },
+      "formulas": {
+        "time": "Speed from time. For braking, a is negative.",
+        "distance": "Speed from distance, with no time in it."
+      },
+      "try": {
+        "1": "Start at 30 m/s with 6 m/s². The car stops after 5.00 s and 75.0 m.",
+        "2": "Halve the starting speed to 15 m/s. The time halves to 2.50 s, and the distance falls to a quarter, 18.8 m.",
+        "3": "Go back to 30 m/s and stop the car at half its speed, 2.50 s. It has already used 56.3 of its 75 m."
+      },
+      "limits": "The braking is constant from the first moment to the last. The driver's reaction time is not counted: at 30 m/s each second of it adds 30 m."
+    }
+  },
+  "frictionContact": {
+    "aria": "A smooth block resting on the highest hills of a rough floor, seen in a magnified cross-section, above a graph of the area that really touches against the load. The area grows in proportion to the load",
+    "section": "surfaces in cross-section, magnified",
+    "loadAxis": "load (N)",
+    "areaAxis": "true contact area (mm²)",
+    "area": "true contact",
+    "fraction": "contact : face",
+    "friction": "friction when sliding",
+    "broad": "Broad face down",
+    "narrow": "Narrow face down",
+    "load": "Load",
+    "guide": {
+      "items": {
+        "area": {
+          "label": "True contact area",
+          "text": "The total area of the flattened hilltops that carry the block. It is the load divided by the hardness of the steel, 1.5 GPa here, and it is the same for both faces."
+        },
+        "fraction": {
+          "label": "Contact compared with the face",
+          "text": "How many times larger the face of the block is than the area that touches. The broad face is 10 cm by 10 cm, the narrow one a quarter of that."
+        },
+        "friction": {
+          "label": "Friction when sliding",
+          "text": "The kinetic coefficient of dry steel on steel, 0.3, times the load. The face does not appear in it."
+        },
+        "face": {
+          "label": "Face",
+          "text": "Turns the block onto its broad or its narrow side. The load stays the same."
+        },
+        "load": {
+          "label": "Load",
+          "text": "The force that presses the two surfaces together. It starts at 77 N, the weight of a steel cube with 10 cm sides."
+        }
+      },
+      "formulas": {
+        "area": "Hilltops yield until they are wide enough to carry the load at the hardness H of the metal.",
+        "law": "The welds on that area resist sliding, so friction follows the load too."
+      },
+      "try": {
+        "1": "Keep the load at 300 N and switch between the two faces. Fewer hills touch under the narrow face, but each is flattened more, and the total stays at 0.20 mm².",
+        "2": "Double the load from 300 N to 600 N. The contact area and the friction both double.",
+        "3": "Go down to 77 N. A cube with a face of 10,000 mm² now stands on about 0.05 mm² of steel."
+      },
+      "limits": "The hills are drawn with one fixed pattern, and their height and flattening are exaggerated and not to the scale of the numbers. The model takes every contact as fully yielded and the metal as clean, without oxide or oil. The block's face is drawn perfectly flat."
+    }
+  },
+  "staticRest": {
+    "aria": "A sledge on a bench pulled by a hanging weight over a pulley, above a graph of the static friction coefficient against the time the sledge has been resting. For elm on elm the coefficient climbs within seconds, for iron on oak over days, and for iron on iron not at all",
+    "holds": "at rest",
+    "slips": "slides",
+    "restAxis": "time at rest",
+    "muAxis": "starting pull ÷ load",
+    "needed": "pull that starts it, share of load",
+    "sledge": "sledge",
+    "elm": "Elm on elm",
+    "ironOak": "Iron on oak",
+    "iron": "Iron on iron",
+    "rest": "Time at rest",
+    "pull": "Pull, share of load",
+    "guide": {
+      "items": {
+        "coefficient": {
+          "label": "Static coefficient μs",
+          "text": "The pull that just starts the sledge, divided by its load. Open circles are Coulomb's readings, and the line joins them."
+        },
+        "state": {
+          "label": "Sledge",
+          "text": "It rests while the pull is no larger than the static limit, and friction then equals the pull. A larger pull starts it."
+        },
+        "pair": {
+          "label": "Pair of surfaces",
+          "text": "Three pairs from Coulomb's bench: elm on elm and iron on oak under 1,650 livres, iron on iron under 450 livres. A livre is about half a kilogram."
+        },
+        "rest": {
+          "label": "Time at rest",
+          "text": "How long the loaded sledge has stood before it is pulled, from half a second to four days. Each step along the axis multiplies the time."
+        },
+        "pull": {
+          "label": "Pull",
+          "text": "The hanging weight, as a share of the load on the sledge."
+        }
+      },
+      "formulas": {
+        "limit": "Static friction can take any value up to this limit.",
+        "start": "Coulomb found the coefficient by dividing the smallest pull that started the sledge by the load."
+      },
+      "try": {
+        "1": "With elm on elm, set the pull to 30% and the time to 0.5 s: the sledge slides. Now let it rest for 10 s first, and the same pull no longer moves it.",
+        "2": "Choose iron on oak. The coefficient goes from 0.08 to 0.21, but it needs four days, not ten seconds.",
+        "3": "Choose iron on iron. Coulomb saw no change with time, so the line is flat at 0.28."
+      },
+      "limits": "Between readings the figure draws straight lines on a logarithmic time axis; Coulomb did not measure there. For iron on iron only the starting pull and the statement that rest made no difference are used. The values belong to his seasoned wood and his iron, not to every sample."
+    }
+  },
+  "slidingStop": {
+    "aria": "A block sliding over a level floor and slowing to rest, above a graph of energy against distance: the kinetic energy falls along a straight line to zero while the heat made by friction rises along a straight line to the same height",
+    "distanceAxis": "distance (m)",
+    "energyAxis": "energy (J)",
+    "friction": "friction",
+    "kinetic": "kinetic energy",
+    "heat": "heat made",
+    "distance": "stopping distance",
+    "speed": "Starting speed",
+    "mass": "Mass",
+    "muAria": "Kinetic friction coefficient",
+    "guide": {
+      "items": {
+        "friction": {
+          "label": "Kinetic friction",
+          "text": "The coefficient times the weight of the block. It points against the motion and keeps one value until the block stops."
+        },
+        "kinetic": {
+          "label": "Kinetic energy",
+          "text": "What is left of the energy of motion. It falls by the same number of joules on every metre."
+        },
+        "heat": {
+          "label": "Heat",
+          "text": "Friction times the distance covered: the energy that has gone into warming the block and the floor."
+        },
+        "distance": {
+          "label": "Stopping distance",
+          "text": "Where the kinetic energy runs out. It depends on the starting speed and the coefficient, not on the mass."
+        },
+        "speed": {
+          "label": "Starting speed",
+          "text": "The speed at which the block is let go."
+        },
+        "mu": {
+          "label": "Coefficient μk",
+          "text": "Kinetic friction divided by the normal force: about 0.3 for wood on wood, 0.7 for rubber on dry concrete."
+        },
+        "mass": {
+          "label": "Mass",
+          "text": "A heavier block feels more friction and also needs more to slow it, and the two cancel."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Drag it to stop the block at any moment of the slide."
+        }
+      },
+      "formulas": {
+        "force": "On a level floor the normal force equals the weight.",
+        "distance": "The distance at which friction has used up all the kinetic energy."
+      },
+      "try": {
+        "1": "Set the speed to 3 m/s and then to 6 m/s. The stopping distance goes from 1.53 m to 6.12 m, four times as far.",
+        "2": "Drag the mass from 1 kg to 20 kg. Friction and the energies grow twentyfold, and the block stops at the same place.",
+        "3": "Stop the time slider halfway through. The block has already covered three quarters of the way and lost three quarters of its energy."
+      },
+      "limits": "The coefficient is taken as constant, the floor as level and the air as absent. Real coefficients change with speed and temperature, as the brake trials show. The warm strip only marks where the block has been; it is not a temperature."
+    }
+  },
+  "brakeFriction": {
+    "aria": "Two trains braking on parallel tracks, one with constant friction and one with the friction measured in 1878, above a graph of the kinetic friction coefficient of cast-iron brake blocks against speed. The measured coefficient falls from 0.33 when just moving to about 0.11 at 88 kilometres per hour",
+    "constant": "if friction did not change",
+    "measured": "with the measured friction",
+    "speedAxis": "speed (km/h)",
+    "muAxis": "kinetic coefficient",
+    "rate": "5× speed",
+    "now": "speed",
+    "stopMeasured": "stops after, measured",
+    "stopConstant": "stops after, constant",
+    "speed": "Starting speed",
+    "clamp": "Pressure on the blocks",
+    "guide": {
+      "items": {
+        "measured": {
+          "label": "Measured friction",
+          "text": "The curve fitted to Galton's trials with cast-iron blocks on steel tyres. Open circles are his mean values."
+        },
+        "constant": {
+          "label": "Constant friction",
+          "text": "What Coulomb's rule would give if the blocks kept the coefficient they have at a crawl, 0.326."
+        },
+        "speed": {
+          "label": "Starting speed",
+          "text": "The speed of the train when the brakes go on."
+        },
+        "clamp": {
+          "label": "Pressure on the blocks",
+          "text": "The total force pressing the blocks on the wheels, as a share of the weight of the train."
+        },
+        "scrub": {
+          "label": "Time and speed",
+          "text": "Drag the slider to stop the run. The bright dot on the graph shows the speed and the coefficient at that moment."
+        }
+      },
+      "formulas": {
+        "fit": "The fit printed with the trials; V is the speed in miles per hour.",
+        "slowing": "Braking with blocks pressed by a force c times the weight."
+      },
+      "try": {
+        "1": "Brake from 96 km/h, about 60 miles per hour. With constant friction the train would stop in 222 m. With the measured friction it needs 535 m.",
+        "2": "Brake from 48 km/h. The gap is smaller, 56 m against 95 m, because friction falls less at low speed.",
+        "3": "Watch the dot on the graph during a stop. Friction grows as the train slows, so the braking bites hardest at the very end."
+      },
+      "limits": "The fit is for the first seconds of braking. Galton also found that friction faded the longer the blocks rubbed, which is left out, so real stops were longer still. The point at 60 miles per hour rests on few trials and was left out of the fit. Wheels keep rolling, all of the slowing comes from the blocks, and air drag is ignored."
+    }
+  },
+  "cyclistDrag": {
+    "aria": "A cyclist on a level road with arrows for air drag and rolling resistance, above a graph of the power needed against speed. The part for rolling is a straight line, and the total curves up steeply as air drag takes over",
+    "ahead": "behind another rider",
+    "speedAxis": "road speed (km/h)",
+    "powerAxis": "power (W)",
+    "air": "air drag",
+    "rolling": "rolling",
+    "power": "power needed",
+    "upright": "Upright",
+    "racing": "Racing crouch",
+    "drafting": "Behind another rider",
+    "speed": "Road speed",
+    "wind": "Headwind",
+    "guide": {
+      "items": {
+        "air": {
+          "label": "Air drag",
+          "text": "Grows with the square of the speed through the air. With a tailwind faster than the bicycle it turns negative and pushes."
+        },
+        "rolling": {
+          "label": "Rolling resistance",
+          "text": "The force lost in the tyres, taken as 0.005 of the weight of 85 kg. It does not depend on speed. On the graph its line is the power it costs."
+        },
+        "power": {
+          "label": "Power needed",
+          "text": "Both forces together, times the road speed. Faint lines show the other two riders in the same wind."
+        },
+        "rider": {
+          "label": "Rider",
+          "text": "Sets the drag coefficient times the frontal area: 0.56 m² upright, 0.32 m² in a racing crouch, 0.18 m² close behind another rider."
+        },
+        "speed": {
+          "label": "Road speed",
+          "text": "Speed over the ground."
+        },
+        "wind": {
+          "label": "Headwind",
+          "text": "Wind speed against the rider. Negative values are a tailwind."
+        }
+      },
+      "formulas": {
+        "drag": "Drag depends on the speed through the air: road speed v plus headwind w.",
+        "power": "Power is the total resisting force times the road speed."
+      },
+      "try": {
+        "1": "Upright and without wind, compare 20 km/h with 40 km/h. Air drag goes from 10.4 N to 41.7 N, and the power from 81 W to 510 W.",
+        "2": "At 40 km/h switch from upright to the racing crouch. The power falls from 510 W to 308 W although the road and the speed are the same.",
+        "3": "Go back to upright at 20 km/h and add a headwind of 20 km/h. The power triples to 255 W. With a tailwind of 20 km/h there is no air drag at all."
+      },
+      "limits": "Level road, steady speed, air at 20 °C at sea level, wind straight along the road. Losses in the chain are left out. The drag areas are typical handbook values, and the figure of the rider is a sketch. The arrow for the air stops growing at 48 N; beyond that only its number does. Real values differ by tens of percent between riders."
+    }
+  },
+  "sphereDrag": {
+    "aria": "A graph with logarithmic axes of the drag coefficient of a smooth sphere against Reynolds number. It follows a falling straight line up to about 1, bends into a nearly level stretch between a thousand and three hundred thousand, and then drops sharply",
+    "reynoldsAxis": "Reynolds number",
+    "coefficientAxis": "drag coefficient",
+    "crisisLabel": "drag crisis",
+    "stokes": "Stokes' law would give",
+    "droplet": "Cloud droplet",
+    "drizzle": "Drizzle drop",
+    "tableTennis": "Table tennis ball",
+    "football": "Smooth football",
+    "reynolds": "Reynolds number",
+    "guide": {
+      "items": {
+        "coefficient": {
+          "label": "Drag coefficient",
+          "text": "The solid curve: measured drag of a smooth sphere, divided by half the air density times the area times the speed squared."
+        },
+        "stokes": {
+          "label": "Stokes' law",
+          "text": "The dashed line, 24 divided by the Reynolds number. The curve leaves it near 1."
+        },
+        "crisis": {
+          "label": "Drag crisis",
+          "text": "The band where the coefficient falls about fivefold. The flow next to the ball turns turbulent, clings on further round, and leaves a narrower wake."
+        },
+        "ball": {
+          "label": "Ball in air",
+          "text": "A droplet of 0.02 mm at 1.2 cm/s, a drizzle drop of 0.5 mm at 2 m/s, a table tennis ball of 4 cm at 10 m/s, and a smooth ball of 22 cm at 30 m/s."
+        },
+        "reynolds": {
+          "label": "Reynolds number",
+          "text": "Density times speed times diameter, divided by the viscosity. Every smooth sphere with the same value has the same coefficient, in air, water or oil."
+        }
+      },
+      "formulas": {
+        "definition": "The coefficient is defined from the measured force.",
+        "stokes": "Stokes' law written as a drag coefficient.",
+        "reynolds": "For a sphere the length L is the diameter."
+      },
+      "try": {
+        "1": "Move from 1,000 to 100,000. The Reynolds number grows a hundredfold and the coefficient stays between about 0.39 and 0.50.",
+        "2": "Choose the cloud droplet. The coefficient is about 1,500, yet the drag is tiny: the large number only says that the usual formula suits this flow badly.",
+        "3": "Choose the football, then move back to 300,000. The coefficient jumps from about 0.07 to 0.48. A faster ball can feel less drag than a slower one."
+      },
+      "limits": "The curve is the correlation of Clift, Grace and Weber (1978) for a smooth, fixed sphere in a smooth stream. In the crisis the values depend strongly on roughness, spin and turbulence, and experiments differ. A real football has seams, so its crisis comes earlier. The drops are treated as solid balls."
+    }
+  },
+  "dragShapes": {
+    "aria": "Five round bodies of equal width in the same wind, a cup, a disc, a sphere, a dome and a streamlined body, with a bar below each for its drag. The bar of the cup is the tallest and that of the streamlined body is more than thirty times shorter",
+    "forceAxis": "drag (N)",
+    "force": "drag",
+    "equal": "disc with the same drag",
+    "cup": "Open cup",
+    "disc": "Flat disc",
+    "sphere": "Sphere",
+    "dome": "Dome",
+    "streamlined": "Streamlined",
+    "speed": "Wind speed",
+    "width": "Width",
+    "guide": {
+      "items": {
+        "force": {
+          "label": "Drag",
+          "text": "The force of the wind on the chosen body. All five bars share one scale, which adjusts to the wind and the width."
+        },
+        "disc": {
+          "label": "Disc with the same drag",
+          "text": "The width of a flat disc that would feel the same force, drawn edge-on in front of the body at the same scale."
+        },
+        "shape": {
+          "label": "Shape",
+          "text": "Round bodies seen from the side, with their drag coefficients under the bars. The cup is a hollow half-sphere that opens into the wind, the dome a solid one with its round side to the wind."
+        },
+        "speed": {
+          "label": "Wind speed",
+          "text": "Twice the speed gives four times the drag for every shape."
+        },
+        "width": {
+          "label": "Width",
+          "text": "The width of all five bodies. Twice the width is four times the frontal area, and four times the drag."
+        }
+      },
+      "formulas": {
+        "force": "Same air, same area, same speed: only the coefficient differs.",
+        "disc": "The disc whose frontal area makes up for its larger coefficient of 1.1."
+      },
+      "try": {
+        "1": "At 30 m/s and 10 cm compare the flat disc with the streamlined body: 4.68 N against 0.170 N.",
+        "2": "Look at the small disc in front of the streamlined body. At 1.9 cm across it feels as much drag as the 10 cm body behind it.",
+        "3": "Change the speed and then the width. The forces change a great deal, and the ratios between the bars not at all."
+      },
+      "limits": "Typical handbook coefficients, for air at 20 °C and flow fast enough for the coefficient to be steady; the sphere is taken below its drag crisis. The bodies do not spin or tilt. Skin friction grows with length, so a much longer tail would not go on lowering the drag."
+    }
+  },
+  "fallingBall": {
+    "aria": "A steel ball sinking through a tube of liquid between two marks, beside a graph of its steady speed against its diameter. Stokes' law is a parabola. In honey the measured drag gives the same curve, and in thin oil it gives a much lower one",
+    "sizeAxis": "ball diameter (mm)",
+    "speedAxis": "sinking speed (mm/s)",
+    "time": "time between marks",
+    "speed": "speed",
+    "computed": "viscosity from Stokes' law",
+    "true": "true viscosity",
+    "honey": "Honey",
+    "glycerol": "Glycerol",
+    "oliveOil": "Olive oil",
+    "size": "Ball diameter",
+    "guide": {
+      "items": {
+        "time": {
+          "label": "Time between the marks",
+          "text": "The one thing measured with a clock. The marks are 10 cm apart, and the ball is already at its steady speed when it passes the first."
+        },
+        "speed": {
+          "label": "Speed",
+          "text": "The steady sinking speed, on the solid curve. It comes from the measured drag of a sphere at every Reynolds number."
+        },
+        "stokes": {
+          "label": "Stokes' law",
+          "text": "The dashed curve: speed in proportion to the square of the diameter."
+        },
+        "computed": {
+          "label": "Viscosity",
+          "text": "What Stokes' law gives from the measured speed, next to the true value. They agree only while the Reynolds number is well below 1."
+        },
+        "liquid": {
+          "label": "Liquid",
+          "text": "Typical viscosities near room temperature: honey 10 Pa·s, glycerol 1.41 Pa·s, olive oil 0.08 Pa·s."
+        },
+        "size": {
+          "label": "Ball diameter",
+          "text": "A steel ball of density 7,800 kg/m³."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves the ball between the marks. Every fall is shown in five seconds, however long it really takes."
+        }
+      },
+      "formulas": {
+        "speed": "Weight less buoyancy equals Stokes drag.",
+        "viscosity": "The same balance, solved for the viscosity."
+      },
+      "try": {
+        "1": "In glycerol, time the 2 mm ball: 9.93 s, which gives 1.41 Pa·s, the true value.",
+        "2": "Stay in glycerol and take the 5 mm ball. The two curves separate a little, and the computed viscosity is 4% too high.",
+        "3": "Choose olive oil with the 5 mm ball. Stokes' law now reports 0.202 Pa·s for an oil of 0.08 Pa·s, because most of the drag is no longer viscous."
+      },
+      "limits": "The tube is taken as very wide. In a narrow one the walls slow the ball and a correction is needed. The ball is drawn larger than its scale. Viscosity changes strongly with temperature, so real measurements are made in a bath held at a fixed temperature."
+    }
+  },
+  "oilDrop": {
+    "aria": "An oil drop between two charged plates, sinking with the field off and rising with it on, beside a graph of its rising speed against the number of elementary charges it carries. Millikan's measured points lie on a straight line at whole numbers",
+    "fieldOn": "field on",
+    "fieldOff": "field off",
+    "chargeAxis": "elementary charges on the drop",
+    "riseAxis": "rising speed (mm/s)",
+    "fall": "time to sink",
+    "rise": "time to rise",
+    "weight": "weight in air",
+    "charge": "charge",
+    "charges": "Elementary charges",
+    "guide": {
+      "items": {
+        "fall": {
+          "label": "Time to sink",
+          "text": "With the field off the drop sinks 10.21 mm at a steady speed. From this time Stokes' law gives its radius and weight."
+        },
+        "rise": {
+          "label": "Time to rise",
+          "text": "With the field on it climbs back over the same distance. On the graph the open circles are Millikan's timings and the line is the calculation."
+        },
+        "weight": {
+          "label": "Weight in air",
+          "text": "The weight of the drop less the small buoyancy of the air."
+        },
+        "field": {
+          "label": "Electric field",
+          "text": "About 5,085 volts between plates 16 mm apart. The pull on the drop is its charge times the field."
+        },
+        "charges": {
+          "label": "Charge",
+          "text": "The number of elementary charges on the drop, from 16 to 25. The drop caught or lost charges during the hours it was watched."
+        },
+        "scrub": {
+          "label": "Time slider",
+          "text": "Moves the drop through its fall and its climb. The whole run is always shown in eight seconds."
+        }
+      },
+      "formulas": {
+        "fall": "Stokes' law with Millikan's correction for a drop of radius r not much larger than the free path ℓ of the air molecules. m′ is the mass less that of the displaced air.",
+        "charge": "The charge from the two speeds; d is the distance between the plates and V the voltage."
+      },
+      "try": {
+        "1": "Set the charge to 18. The drop sinks in 11.9 s and needs 76 s to climb back.",
+        "2": "Take off two charges. At 16 the field barely wins against the weight, and the climb takes over seven minutes.",
+        "3": "Go up one charge at a time and watch the dot on the graph. Every step adds the same speed, 0.055 mm/s. Those equal steps are the evidence that charge comes in units."
+      },
+      "limits": "The drop, its weight and the voltage are those of drop No. 6 in Millikan's paper of 1913; the charge unit is the modern value. The drop is drawn thousands of times too large. In the experiment the voltage sagged slightly during the run, and here it stays fixed."
+    }
+  },
+  "vectorAngle": {
+    "aria": "Two arrows a and b laid tip to tail with an angle between them and their sum closing the triangle, above a graph of the length of the sum against that angle",
+    "graphTitle": "length of a + b at each angle",
+    "limits": "shortest … longest",
+    "direction": "sum from a",
+    "angle": "Angle between",
+    "a": "Length of a",
+    "b": "Length of b",
+    "guide": {
+      "items": {
+        "sum": {
+          "label": "Length of the sum",
+          "text": "How long the arrow a + b is. It closes the triangle in the drawing, and it is the height of the dot on the graph."
+        },
+        "limits": {
+          "label": "Shortest and longest",
+          "text": "The difference and the sum of the two lengths. The bright dots on the graph mark them, at 180° and at 0°. Every other angle gives something in between."
+        },
+        "direction": {
+          "label": "Sum from a",
+          "text": "The angle by which the sum is turned away from a, towards b."
+        },
+        "angle": {
+          "label": "Angle between",
+          "text": "How far the direction of b is turned from the direction of a, from 0° for the same direction to 180° for opposite ones."
+        },
+        "a": {
+          "label": "Length of a",
+          "text": "From 1 to 5 units. The first arrow stays level, since only the angle between the two matters here."
+        },
+        "b": {
+          "label": "Length of b",
+          "text": "From 1 to 5 units. The second arrow starts at the tip of the first."
+        }
+      },
+      "formulas": {
+        "length": "Length of the sum of two vectors with an angle φ between them. At 90° the last term is zero and Pythagoras is left.",
+        "limits": "No angle can take the sum outside these two values."
+      },
+      "try": {
+        "1": "Keep the lengths 3 and 4. At 0° the sum is 7, at 90° it is 5 and at 180° it is 1.",
+        "2": "Set both lengths to 3 and the angle to 120°. The sum is 3 as well: two equal pulls at 120° do the work of one.",
+        "3": "With both lengths at 3, go to 180°. The sum vanishes, although neither vector is zero.",
+        "4": "Set a to 5 and b to 1. Whatever the angle, the sum stays between 4 and 6 and is never turned more than about 11.5° from a."
+      },
+      "limits": "Two vectors in one plane, with lengths in units of your choice: metres, metres per second or newtons, as long as both are of the same kind. When the arrows lie along one line they are drawn slightly apart, so that all three can be seen."
+    }
+  },
+  "parabolaFocus": {
+    "aria": "A parabola with its focus F inside and its directrix, a straight line, below. The distances from a point P to the focus and to the line are equal, and pulses falling straight down bounce off the curve and meet at F",
+    "directrix": "directrix",
+    "toFocus": "P to focus",
+    "toLine": "P to directrix",
+    "path": "path of each pulse",
+    "point": "Point P",
+    "focal": "Focal length",
+    "guide": {
+      "items": {
+        "toFocus": {
+          "label": "P to focus",
+          "text": "The straight distance from the point P on the curve to the focus F."
+        },
+        "toLine": {
+          "label": "P to directrix",
+          "text": "The shortest distance from P to the directrix. It is always equal to the other one, and that is what makes the curve a parabola."
+        },
+        "path": {
+          "label": "Path of each pulse",
+          "text": "How far every pulse has gone since the start, and how far it is to the focus. All of them start at the same level, 100 cm above the lowest point of the curve, and all have the same way to go."
+        },
+        "point": {
+          "label": "Point P",
+          "text": "Moves P along the curve, from one end to the other. The pulse above it moves with it."
+        },
+        "focal": {
+          "label": "Focal length",
+          "text": "The distance f from the lowest point of the curve to the focus. The directrix lies just as far below. A short f gives a narrow, deep curve and a long f a wide, shallow one."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to stop the pulses anywhere. They move at 30 cm/s."
+        }
+      },
+      "formulas": {
+        "definition": "The definition: every point P of the curve is as far from the focus F as from the directrix d.",
+        "curve": "The same curve with its lowest point at the origin.",
+        "path": "The whole way of a pulse from a height H to the focus. The place x where it comes down has dropped out."
+      },
+      "try": {
+        "1": "Set P to x = 40 cm. Both distances are 40.0 cm. Move P to 60 cm and both become 65.0 cm.",
+        "2": "Play the pulses. They bounce at different moments, yet all are at the focus together, after 120 cm.",
+        "3": "Set the focal length to 10 cm. The curve is steeper, the focus and the directrix are closer to it, and the pulses now meet after 110 cm.",
+        "4": "Put P at x = 0. The lowest point is halfway between the focus and the directrix."
+      },
+      "limits": "The drawing is a flat cut through a mirror, and the pulses are far slower than light. Rays that come in parallel to the axis meet in one point; rays at an angle to it do not. A real parabola has no ends, and only the part 60 cm to each side is drawn."
+    }
+  },
+  "throwEllipse": {
+    "aria": "A throw at 45 degrees drawn twice, as a parabola over flat ground and as part of an ellipse above the round Earth, with a graph of how much farther the second one goes at each speed",
+    "graphTitle": "extra range of the ellipse (%)",
+    "flat": "parabola",
+    "round": "ellipse",
+    "extra": "difference",
+    "speed": "Launch speed",
+    "flight": "The flight",
+    "whole": "The whole ellipse",
+    "guide": {
+      "items": {
+        "flat": {
+          "label": "Parabola",
+          "text": "The range over flat ground, with gravity the same everywhere and always in one direction. This path is dashed."
+        },
+        "round": {
+          "label": "Ellipse",
+          "text": "The range measured along the surface of a round Earth, where gravity points to the centre and gets weaker with height. This path is solid."
+        },
+        "extra": {
+          "label": "Difference",
+          "text": "How much farther the second throw goes, as a length and as a share of the first range. The graph shows the share at every speed."
+        },
+        "eccentricity": {
+          "label": "Eccentricity e",
+          "text": "The shape of the whole ellipse. The closer to 1, the longer and thinner it is; a parabola has exactly 1. F₁, the centre of the Earth, and F₂ are the two foci."
+        },
+        "speed": {
+          "label": "Launch speed",
+          "text": "From a gentle throw at 20 m/s to 7 km/s, always at 45°. The slider moves in unequal steps, and the drawing changes its scale to fit."
+        },
+        "view": {
+          "label": "The flight, the whole ellipse",
+          "text": "The whole ellipse shows where the path would lead if the Earth were not in the way. It is drawn with dots inside the Earth."
+        }
+      },
+      "formulas": {
+        "flat": "Range at 45° over flat ground.",
+        "eccentricity": "Eccentricity of the path for a launch at 45°, with R the radius of the Earth and GM its mass times the constant of gravitation. A slow throw has e very close to 1."
+      },
+      "try": {
+        "1": "Set the lowest speed, 20 m/s. The two paths cannot be told apart: over 41 m they differ by 0.13 mm.",
+        "2": "Choose the whole ellipse at 20 m/s. It is a needle from the ground almost to the centre of the Earth, with e = 0.9999968.",
+        "3": "Go to 1 km/s. The ellipse reaches 0.8% farther, less than 1 km in 102 km.",
+        "4": "Go to 5 km/s. Now the difference is 22%, and at 7 km/s it is 46%."
+      },
+      "limits": "No air, and an Earth that is a perfect ball and does not turn. Gravity at the ground is 9.82 m/s², from the mass and mean radius of the Earth, so the ranges are a little shorter than with the standard 9.81. Real long flights are also bent by the rotation of the Earth and slowed by the air at both ends."
+    }
+  },
+  "rangeSpeed": {
+    "aria": "A throw and the same throw at twice the speed with their landing points, above a graph of range against launch speed with and without air",
+    "graphTitle": "range (m) at each launch speed",
+    "range": "range",
+    "doubled": "at twice the speed",
+    "free": "without air",
+    "none": "No air",
+    "shot": "Shot",
+    "baseball": "Baseball",
+    "tableTennis": "Table tennis ball",
+    "speed": "Launch speed",
+    "angle": "Launch angle",
+    "guide": {
+      "items": {
+        "range": {
+          "label": "Range",
+          "text": "How far the ball lands from the start, on level ground."
+        },
+        "doubled": {
+          "label": "At twice the speed",
+          "text": "The range of a second throw at the same angle and twice the speed, and how many times farther it goes. It is the longer of the two paths."
+        },
+        "free": {
+          "label": "Without air",
+          "text": "The range of the first throw in a vacuum. With a ball chosen, the dashed lines show both throws and the whole curve without air."
+        },
+        "ball": {
+          "label": "Ball",
+          "text": "No air, or one of three balls in still air: a heavy shot, a baseball or a light table tennis ball, with terminal speeds of about 145, 40 and 9 m/s."
+        },
+        "speed": {
+          "label": "Launch speed",
+          "text": "From 5 to 30 m/s for the first throw. The second one always starts twice as fast."
+        },
+        "angle": {
+          "label": "Launch angle",
+          "text": "The same for both throws, from 15° to 75°."
+        }
+      },
+      "formulas": {
+        "range": "Range on level ground without air. The speed is squared, so twice the speed gives four times the range.",
+        "drag": "In air the drag also grows with the square of the speed. It equals the weight at the terminal speed."
+      },
+      "try": {
+        "1": "With no air, 15 m/s and 45°, the ranges are 22.9 m and 91.8 m, a factor of 4.00. Change the angle: the ranges change, the factor does not.",
+        "2": "Choose the baseball. Twice 15 m/s now gives only 3.14 times the range.",
+        "3": "Raise the baseball's speed to 30 m/s. The factor falls to 2.30: the second throw goes 150 m instead of 367 m.",
+        "4": "Choose the table tennis ball at 30 m/s. Doubling the speed takes it from 13.6 m to 18.5 m, and the curve is almost flat."
+      },
+      "limits": "Level ground, still air at sea level, no spin, and drag coefficients of typical size that do not change with speed. The drawing changes its scale so that the faster throw without air always fits."
+    }
+  },
+  "monkeyHeights": {
+    "aria": "A dart flying straight at a monkey, as seen by someone who falls along with both, above a graph of the heights of dart and monkey against time",
+    "viewTitle": "seen while falling along",
+    "graphTitle": "height above the muzzle (m)",
+    "meet": "dart arrives after",
+    "dart": "dart",
+    "monkey": "monkey",
+    "miss": "apart by",
+    "speed": "Dart speed",
+    "delay": "Lets go late by",
+    "earth": "Earth",
+    "moon": "Moon",
+    "none": "No gravity",
+    "guide": {
+      "items": {
+        "meet": {
+          "label": "Dart arrives after",
+          "text": "The time the dart needs to cross the 9 m to the monkey. It depends on the speed of the dart and not on gravity."
+        },
+        "dart": {
+          "label": "Dart",
+          "text": "Height of the dart, above the muzzle, when it arrives. On the graph its curve starts at zero."
+        },
+        "monkey": {
+          "label": "Monkey",
+          "text": "Height of the monkey at that moment. It hangs at 5 m and stays there until it lets go."
+        },
+        "miss": {
+          "label": "Apart by",
+          "text": "How far above the dart the monkey is when the dart arrives. It is zero if the monkey lets go at the instant of the shot."
+        },
+        "speed": {
+          "label": "Dart speed",
+          "text": "From 11 to 28 m/s, aimed straight at the monkey."
+        },
+        "delay": {
+          "label": "Lets go late by",
+          "text": "The time between the shot and the moment the monkey lets go, up to 0.3 s. A dotted line marks it on the graph."
+        },
+        "gravity": {
+          "label": "Earth, Moon, no gravity",
+          "text": "The strength of gravity: 9.81 m/s², 1.62 m/s² or zero."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to stop the flight at any moment. Playback is in real time."
+        }
+      },
+      "formulas": {
+        "gap": "Monkey above dart at time t, when both start together. The same fall is taken off both heights and cancels.",
+        "late": "The miss when the monkey lets go τ seconds late and the dart needs the time T."
+      },
+      "try": {
+        "1": "Fire at 16 m/s. Seen while falling along, the dart goes straight to a monkey that does not move, and the ground and the branch rush up. They meet after 0.64 s at 2.97 m.",
+        "2": "Change the speed to 28 m/s. They meet higher, at 4.34 m, but they still meet.",
+        "3": "Go back to 16 m/s and let the monkey go 0.20 s late. The dart passes 1.07 m below it.",
+        "4": "Keep that delay and choose the Moon. The miss shrinks to 0.18 m. Without gravity it is zero, and the monkey just hangs there."
+      },
+      "limits": "No air, and a dart and a monkey that are points. In the upper drawing the view falls with the gravity that is set, from the instant of the shot. The muzzle is at height zero, and the ground is drawn at the same level."
+    }
+  },
+  "liftScale": {
+    "aria": "A person of 70 kg on a scale in a lift, with an arrow for the weight and an arrow for the push of the scale, above a graph of the scale's reading during the ride",
+    "graphTitle": "push of the scale (N)",
+    "weight": "weight",
+    "reading": "scale pushes",
+    "kilograms": "scale shows",
+    "acceleration": "acceleration",
+    "velocity": "velocity",
+    "up": "Lift up",
+    "down": "Lift down",
+    "drop": "Drop tower",
+    "push": "Acceleration",
+    "guide": {
+      "items": {
+        "weight": {
+          "label": "Weight W",
+          "text": "The pull of the Earth on the person, 686.5 N for 70 kg. It is the dashed line on the graph and does not change during the ride."
+        },
+        "reading": {
+          "label": "Push of the scale N",
+          "text": "The force with which the scale holds the person up. This is what a scale measures, and it is often called the apparent weight."
+        },
+        "kilograms": {
+          "label": "Scale shows",
+          "text": "The same push, printed in kilograms. The scale divides the force by 9.81 m/s² because it was made for use at rest on Earth."
+        },
+        "acceleration": {
+          "label": "Acceleration",
+          "text": "Of the lift and the person together, positive upwards."
+        },
+        "velocity": {
+          "label": "Velocity",
+          "text": "Positive upwards. Watch the steady part of the ride: the velocity is not zero there, yet the scale shows the true weight."
+        },
+        "ride": {
+          "label": "Ride",
+          "text": "A lift going up, a lift going down, or a drop tower: two seconds of nearly free fall, then a stop that is just as strong."
+        },
+        "push": {
+          "label": "Acceleration of the lift",
+          "text": "How hard the lift speeds up and brakes, from 0.5 to 2.5 m/s²."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Drag it to any moment of the ride. Playback is in real time."
+        }
+      },
+      "formulas": {
+        "weight": "The weight: mass times the acceleration of free fall. Nothing here depends on the motion.",
+        "scale": "The push of the scale when the person accelerates upwards at a. It equals the weight only when a is zero."
+      },
+      "try": {
+        "1": "Go up at 1.5 m/s². The scale shows 80.7 kg while the lift speeds up, 70.0 kg while it moves steadily and 59.3 kg while it brakes.",
+        "2": "Go down with the same acceleration. The light part now comes first and the heavy part at the end.",
+        "3": "Take the drop tower and stop the time bar in the fall. The scale shows zero, and W is as long as ever.",
+        "4": "Look at the end of the drop. The braking is as strong as the fall was, and the scale shows 1373 N, twice the weight."
+      },
+      "limits": "The changes of acceleration take 0.4 s each and are drawn as straight ramps. The person stands still and is treated as one rigid body. Air is left out, so the fall in the drop tower is perfect. The marks beside the cabin are 3 m apart."
+    }
+  },
+  "weightHeight": {
+    "aria": "The Earth with a person at a chosen height, on a tower or in orbit, and an arrow for the weight, above a graph of weight and scale reading against height",
+    "graphTitle": "force on 70 kg (N)",
+    "weight": "weight",
+    "reading": "scale shows",
+    "speed": "speed",
+    "tower": "On a tower",
+    "orbit": "In orbit",
+    "height": "Height",
+    "ground": "Ground",
+    "station": "Space station",
+    "gps": "GPS satellite",
+    "geostationary": "Geostationary",
+    "guide": {
+      "items": {
+        "weight": {
+          "label": "Weight",
+          "text": "The pull of the Earth on a person of 70 kg at this height, and its share of the weight on the ground. It is the same on a tower and in orbit."
+        },
+        "reading": {
+          "label": "Scale shows",
+          "text": "The force with which a scale under the person would have to push. On a tower it is the whole weight, in orbit nothing. On the graph it follows the weight for a tower, and stays at zero in orbit."
+        },
+        "speed": {
+          "label": "Speed",
+          "text": "The speed of a circular orbit at this height. The tower stands still in this model, because the Earth here does not turn."
+        },
+        "support": {
+          "label": "On a tower, in orbit",
+          "text": "On the tower something holds the person up. In orbit nothing does, and the person falls all the time, along a circle."
+        },
+        "height": {
+          "label": "Height",
+          "text": "Above the ground, from 0 to 40,000 km. The drawing changes its scale so that Earth and person both fit."
+        },
+        "places": {
+          "label": "Known heights",
+          "text": "The ground, the International Space Station at about 400 km, GPS satellites at about 20,200 km and geostationary satellites at about 35,800 km."
+        }
+      },
+      "formulas": {
+        "height": "Weight at a height h, with R = 6371 km the radius of the Earth and W₀ the weight on the ground.",
+        "orbit": "In a circular orbit the weight is all used to bend the path, and none is left for the scale to carry."
+      },
+      "try": {
+        "1": "Stay at the space station, 400 km up. The weight is still 607.8 N, 88.5% of what it is on the ground, while the scale shows nothing.",
+        "2": "Switch to a tower of the same height. The scale now shows all 607.8 N. The height is the same; only the falling is gone.",
+        "3": "Set the height to 6400 km, about one Earth radius. The weight is down to a quarter.",
+        "4": "Go to the GPS satellites. The weight is 39.5 N, still not zero."
+      },
+      "limits": "The Earth is a ball that does not turn, and air is left out. The Moon and the Sun are ignored. No such tower could be built. The arrow for the weight has a scale of its own, not that of the Earth."
     }
   }
 }

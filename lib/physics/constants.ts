@@ -82,3 +82,14 @@ export const PROTON_MASS = 1.67262192369e-27;
 
 /** Atomic mass unit u (unified, = m(¹²C)/12), kg (CODATA 2018) */
 export const ATOMIC_MASS_UNIT = 1.66053906660e-27;
+
+// ── Classical mechanics § 01 (docs/classical-mechanics/charter.md §3) ──────
+
+/** The Earth's rotation period relative to the stars (mean sidereal day), s */
+export const SIDEREAL_DAY_S = 86164.0905;
+
+/** The Earth's mean radius, m (IUGG R₁) */
+export const EARTH_RADIUS_M = 6.3710088e6;
+
+/** Standard gravitational parameter of the Earth, m^3/s^2 (WGS 84, atmosphere included) */
+export const GM_EARTH_SI = 3.986004418e14;

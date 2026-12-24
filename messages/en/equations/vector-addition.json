@@ -1,0 +1,16 @@
+{
+  "name": "Vector Addition",
+  "whatItSolves": "Gives the single vector that has the same effect as two vectors together. Each component of the sum is the sum of the matching components. Drawn as arrows, the second starts at the tip of the first, and the sum runs from the first tail to the last tip.",
+  "whenToUse": "Whenever displacements, velocities, accelerations or forces act together: a boat crossing a current, two ropes pulling one crate, the velocity of a projectile built from its horizontal and vertical parts.",
+  "whenNotTo": "Do not add the lengths of vectors unless they point the same way. Do not add vectors of different kinds, such as a force and a velocity. Velocities close to the speed of light combine by the relativistic rule instead.",
+  "commonMistakes": "Adding magnitudes: a walk of 3 m east and 4 m north ends 5 m away, not 7 m. Mixing components measured along different sets of axes. Losing the sign of a component that points along the negative axis.",
+  "validity": "Exact for any two vectors of the same kind, with components taken along the same perpendicular axes. In space a third component is added in the same way.",
+  "symbols": {
+    "a": "The first vector, here a displacement in metres; the rule is the same for any kind of vector.",
+    "b": "The second vector, of the same kind and in the same unit as the first.",
+    "ax": "Component of the first vector along the x axis.",
+    "ay": "Component of the first vector along the y axis.",
+    "bx": "Component of the second vector along the x axis.",
+    "by": "Component of the second vector along the y axis."
+  }
+}

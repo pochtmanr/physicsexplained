@@ -1,0 +1,16 @@
+{
+  "name": "Position of a Projectile",
+  "whatItSolves": "Gives where a projectile is at time t after launch. Horizontally it moves at constant velocity; vertically it is in free fall with an upward start. The two motions share only the clock.",
+  "whenToUse": "Finding the position at a given time, the moment a projectile passes a wall or reaches a height, or the landing point when launch and landing heights differ: set y equal to the landing height and solve for t.",
+  "whenNotTo": "When drag matters, as it does for light or fast objects such as a table tennis ball or a bullet. For flights so long or high that gravity changes direction or strength, such as a long-range rocket.",
+  "commonMistakes": "Putting an acceleration in the horizontal equation. Using the full launch speed in both equations. Using a negative value for g and also the minus sign. Measuring y from the ground when the launch point is above it.",
+  "validity": "No air resistance, constant g, flat ground. The origin is the launch point, with x horizontal and y upwards.",
+  "symbols": {
+    "x": "Horizontal distance from the launch point.",
+    "y": "Height above the launch point; negative below it.",
+    "v0": "Launch speed.",
+    "theta": "Launch angle above the horizontal.",
+    "t": "Time since launch.",
+    "g": "Acceleration of free fall, as a positive number; it points down."
+  }
+}

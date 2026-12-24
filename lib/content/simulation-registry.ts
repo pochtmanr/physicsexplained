@@ -112,6 +112,24 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   FirstLawScene: lazyScene(() =>
     import("@/components/physics/first-law-scene").then((m) => ({ default: m.FirstLawScene })),
   ),
+  ForceLawsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/force-laws-scene").then((m) => ({ default: m.ForceLawsScene })),
+  ),
+  NormalForceScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/normal-force-scene").then((m) => ({ default: m.NormalForceScene })),
+  ),
+  InertialBalanceScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/inertial-balance-scene").then((m) => ({ default: m.InertialBalanceScene })),
+  ),
+  TwoSlopesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/two-slopes-scene").then((m) => ({ default: m.TwoSlopesScene })),
+  ),
+  CollisionLawsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/collision-laws-scene").then((m) => ({ default: m.CollisionLawsScene })),
+  ),
+  FreeBodyDiagramScene: lazyScene(() =>
+    import("@/components/physics/free-body-diagram-scene").then((m) => ({ default: m.FreeBodyDiagramScene })),
+  ),
   FreeFallScene: lazyScene(() =>
     import("@/components/physics/free-fall-scene").then((m) => ({ default: m.FreeFallScene })),
   ),
@@ -156,6 +174,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   LagrangianScene: lazyScene(() =>
     import("@/components/physics/lagrangian-scene").then((m) => ({ default: m.LagrangianScene })),
+  ),
+  OresmeAreaScene: lazyScene(() =>
+    import("@/components/physics/oresme-area-scene").then((m) => ({ default: m.OresmeAreaScene })),
   ),
   MonkeyHunterScene: lazyScene(() =>
     import("@/components/physics/monkey-hunter-scene").then((m) => ({ default: m.MonkeyHunterScene })),
@@ -253,6 +274,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   TaylorExpansionScene: lazyScene(() =>
     import("@/components/physics/taylor-expansion-scene").then((m) => ({ default: m.TaylorExpansionScene })),
   ),
+  StaticKineticScene: lazyScene(() =>
+    import("@/components/physics/static-kinetic-scene").then((m) => ({ default: m.StaticKineticScene })),
+  ),
   TerminalVelocityScene: lazyScene(() =>
     import("@/components/physics/terminal-velocity-scene").then((m) => ({ default: m.TerminalVelocityScene })),
   ),
@@ -330,6 +354,9 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   VelocityTriangleScene: lazyScene(() =>
     import("@/components/physics/velocity-triangle-scene").then((m) => ({ default: m.VelocityTriangleScene })),
+  ),
+  BankedCurveScene: lazyScene(() =>
+    import("@/components/physics/banked-curve-scene").then((m) => ({ default: m.BankedCurveScene })),
   ),
   CentripetalForceScene: lazyScene(() =>
     import("@/components/physics/centripetal-force-scene").then((m) => ({ default: m.CentripetalForceScene })),
@@ -2023,8 +2050,14 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   CoriolisLatitudeScene: lazyScene(() =>
     import("@/components/physics/coriolis-latitude-scene").then((m) => ({ default: m.CoriolisLatitudeScene })),
   ),
+  FoucaultPendulumScene: lazyScene(() =>
+    import("@/components/physics/foucault-pendulum-scene").then((m) => ({ default: m.FoucaultPendulumScene })),
+  ),
   ProjectileDropScene: lazyScene(() =>
     import("@/components/physics/projectile-drop-scene").then((m) => ({ default: m.ProjectileDropScene })),
+  ),
+  ProjectileDragScene: lazyScene(() =>
+    import("@/components/physics/projectile-drag-scene").then((m) => ({ default: m.ProjectileDragScene })),
   ),
   ProjectileRangeScene: lazyScene(() =>
     import("@/components/physics/projectile-range-scene").then((m) => ({ default: m.ProjectileRangeScene })),
@@ -2248,6 +2281,91 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   // Quantum § 05 · dictionary: correspondence-principle
   BohrCorrespondenceScene: lazyScene(() =>
     import("@/components/physics/the-bohr-atom/bohr-correspondence-scene").then((m) => ({ default: m.BohrCorrespondenceScene })),
+  ),
+  // Classical mechanics § 01 · dictionary: friction and drag
+  FrictionContactScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/friction-contact-scene").then((m) => ({ default: m.FrictionContactScene })),
+  ),
+  StaticRestScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/static-rest-scene").then((m) => ({ default: m.StaticRestScene })),
+  ),
+  SlidingStopScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/sliding-stop-scene").then((m) => ({ default: m.SlidingStopScene })),
+  ),
+  BrakeFrictionScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/brake-friction-scene").then((m) => ({ default: m.BrakeFrictionScene })),
+  ),
+  CyclistDragScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/cyclist-drag-scene").then((m) => ({ default: m.CyclistDragScene })),
+  ),
+  SphereDragScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/sphere-drag-scene").then((m) => ({ default: m.SphereDragScene })),
+  ),
+  DragShapesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/drag-shapes-scene").then((m) => ({ default: m.DragShapesScene })),
+  ),
+  FallingBallScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/falling-ball-scene").then((m) => ({ default: m.FallingBallScene })),
+  ),
+  OilDropScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/oil-drop-scene").then((m) => ({ default: m.OilDropScene })),
+  ),
+  // Classical mechanics § 01 · dictionary: frames of reference
+  FreeBallFramesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/free-ball-frames-scene").then((m) => ({ default: m.FreeBallFramesScene })),
+  ),
+  HangingLampScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/hanging-lamp-scene").then((m) => ({ default: m.HangingLampScene })),
+  ),
+  SpinningWaterScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/spinning-water-scene").then((m) => ({ default: m.SpinningWaterScene })),
+  ),
+  LatitudeConeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/latitude-cone-scene").then((m) => ({ default: m.LatitudeConeScene })),
+  ),
+  // Classical mechanics § 01 · dictionary-motion-1
+  LapVelocityScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/lap-velocity-scene").then((m) => ({ default: m.LapVelocityScene })),
+  ),
+  RelativeVelocityScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/relative-velocity-scene").then((m) => ({ default: m.RelativeVelocityScene })),
+  ),
+  DerivativeCurveScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/derivative-curve-scene").then((m) => ({ default: m.DerivativeCurveScene })),
+  ),
+  FallWorldsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/fall-worlds-scene").then((m) => ({ default: m.FallWorldsScene })),
+  ),
+  GravityLatitudeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/gravity-latitude-scene").then((m) => ({ default: m.GravityLatitudeScene })),
+  ),
+  GravityDepthScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/gravity-depth-scene").then((m) => ({ default: m.GravityDepthScene })),
+  ),
+  BrakingGraphsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/braking-graphs-scene").then((m) => ({ default: m.BrakingGraphsScene })),
+  ),
+  // Classical mechanics § 01 · dictionary: vector, parabola, range, monkey-and-hunter, weight
+  VectorAngleScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/vector-angle-scene").then((m) => ({ default: m.VectorAngleScene })),
+  ),
+  ParabolaFocusScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/parabola-focus-scene").then((m) => ({ default: m.ParabolaFocusScene })),
+  ),
+  ThrowEllipseScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/throw-ellipse-scene").then((m) => ({ default: m.ThrowEllipseScene })),
+  ),
+  RangeSpeedScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/range-speed-scene").then((m) => ({ default: m.RangeSpeedScene })),
+  ),
+  MonkeyHeightsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/monkey-heights-scene").then((m) => ({ default: m.MonkeyHeightsScene })),
+  ),
+  LiftScaleScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/lift-scale-scene").then((m) => ({ default: m.LiftScaleScene })),
+  ),
+  WeightHeightScene: lazyScene(() =>
+    import("@/components/physics/dictionary-motion/weight-height-scene").then((m) => ({ default: m.WeightHeightScene })),
   ),
 };
 

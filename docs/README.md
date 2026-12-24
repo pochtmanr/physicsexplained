@@ -11,6 +11,7 @@
 | [`figure-full-view.md`](figure-full-view.md) | You build or change an interactive figure |
 | [`brand-kit.md`](brand-kit.md) | You design or restyle UI (for colours and sizes, `app/globals.css` is the newer source) |
 | [`roadmap/`](roadmap/README.md) | You plan new curriculum content; one file per branch |
+| [`classical-mechanics/`](classical-mechanics/status.md), [`quantum/`](quantum/status.md) | You write or check anything in that branch: `charter.md` has the rules, `status.md` the progress |
 | [`ios/`](ios/README.md) | You work on the iOS app or on a web change the app depends on |
 | [`audits/`](audits/) | You want the findings and status of a past audit |
 

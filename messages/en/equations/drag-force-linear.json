@@ -1,7 +1,15 @@
 {
-  "name": "Linear Drag Force (Stokes)",
-  "whatItSolves": "Gives the viscous drag force on a slowly moving sphere in a fluid (Stokes drag): F = bv, where b = 6πηr for a sphere. It applies in the low-Reynolds-number (creeping flow) regime.",
-  "whenToUse": "Small, slow objects in viscous fluids: pollen settling in water, microspheres in lab experiments, rain drops in air when very small. The drag coefficient b can be measured or derived from Stokes' formula.",
-  "whenNotTo": "Does not apply at high speeds or for large objects — use the quadratic drag law (F = ½ρC_d Av²) when Reynolds number Re ≫ 1. Also invalid for non-spherical geometries without a corrected drag coefficient.",
-  "commonMistakes": "Using the linear drag formula for fast-moving macroscopic objects (cars, skydivers) where drag is actually quadratic. Forgetting that b has units of kg/s, not the dimensionless coefficients used in the quadratic law. Omitting buoyancy when the fluid density is non-negligible compared to the object density."
+  "name": "Linear Drag (Stokes' Law)",
+  "whatItSolves": "Gives the drag on a small or slow body in a viscous fluid, where the force is proportional to the speed. For a sphere the constant is known exactly: b = 6πηr, which is Stokes' law.",
+  "whenToUse": "Cloud droplets, dust and pollen in air, fine sediment in water, small balls in thick oil or glycerine, single-celled organisms. Check that the Reynolds number is well below 1.",
+  "whenNotTo": "Not for anything you can throw, ride or drive: balls, cars and skydivers move at Reynolds numbers of thousands and more, where drag grows as the square of the speed.",
+  "commonMistakes": "Using the diameter instead of the radius in 6πηr. Using it for a raindrop or a ball in air because the formula is simple. Confusing b, which has units, with the drag coefficient of the quadratic law, which has none. Leaving out buoyancy when the fluid is nearly as dense as the body.",
+  "validity": "Reynolds number well below 1: at 0.1 the true drag on a sphere is a few percent higher, at 1 about 15 percent higher. A rigid sphere, far from walls, in a fluid that can be treated as continuous.",
+  "symbols": {
+    "F_d": "Drag force, against the motion through the fluid.",
+    "b": "Linear drag coefficient; for a sphere 6πηr.",
+    "v": "Speed relative to the fluid.",
+    "eta": "Dynamic viscosity of the fluid.",
+    "r": "Radius of the sphere."
+  }
 }

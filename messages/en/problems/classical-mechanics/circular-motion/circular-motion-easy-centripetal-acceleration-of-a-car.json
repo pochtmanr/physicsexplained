@@ -1,5 +1,5 @@
 {
-  "statement": "A car drives around a flat circular bend of radius 50 m at a steady 20 m/s. Find its acceleration.",
+  "statement": "A car drives around a flat circular bend of radius 80 m at a steady 20 m/s. Find its acceleration.",
   "steps": {
     "approach": {
       "prompt": "The car's speed is constant. Does it accelerate, and in which direction?",
@@ -27,7 +27,7 @@
     },
     "a_c": {
       "prompt": "Find the size of the car's centripetal acceleration.",
-      "hint": "a = v²/r, with v = 20 m/s and r = 50 m.",
+      "hint": "a = v²/r, with v = 20 m/s and r = 80 m.",
       "commonMistakes": [
         "divided v by r without squaring the speed",
         "multiplied v² by r instead of dividing",
@@ -35,6 +35,6 @@
       ]
     }
   },
-  "finalAnswerProse": "The car accelerates toward the centre of the bend at 8.0 m/s², a little under one g.",
-  "walkthrough": "The speed is steady, but the direction of the velocity turns all the way round the bend, so the car accelerates. For motion in a circle the acceleration points toward the centre and has size a = v²/r.\n\nWith v = 20 m/s and r = 50 m: a = 20² / 50 = 400 / 50 = 8.0 m/s².\n\nThat is about 0.8 g. The tyres have to supply it through friction with the road, which is why the same bend taken at 30 m/s (a = 18 m/s²) is beyond what dry tyres can do."
+  "finalAnswerProse": "The car accelerates toward the centre of the bend at 5.0 m/s², about half of g.",
+  "walkthrough": "The speed is steady, but the direction of the velocity turns all the way round the bend, so the car accelerates. For motion in a circle the acceleration points toward the centre and has size a = v²/r.\n\nWith v = 20 m/s and r = 80 m: a = 20² / 80 = 400 / 80 = 5.0 m/s².\n\nThat is about 0.5 g. The tyres have to supply it through friction with the road. The same bend at 30 m/s would need 11 m/s², more than ordinary tyres can give even on a dry road."
 }

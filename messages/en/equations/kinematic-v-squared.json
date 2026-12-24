@@ -1,7 +1,14 @@
 {
-  "name": "Kinematic v² Relation",
-  "whatItSolves": "Links initial velocity, final velocity, and displacement without requiring time. The equation is the right choice whenever time is unknown and you are asked for a velocity or a distance.",
-  "whenToUse": "Constant-acceleration straight-line motion where time is either unknown or irrelevant. Classic applications: stopping distance, launch speed from fall height.",
-  "whenNotTo": "Requires constant acceleration; invalid for drag-dominated problems where a changes with speed. Also fails in 2D unless applied component-by-component.",
-  "commonMistakes": "Mixing up v and v_0 — the convention is v_0 initial, v final. Forgetting to take the square root when solving for v. Using total displacement d when the object reverses direction mid-path."
+  "name": "Velocity–Displacement Relation",
+  "whatItSolves": "Links the velocity at the start, the velocity at the end and the displacement, without the time. It follows from the other two relations when time is eliminated.",
+  "whenToUse": "Use it for constant acceleration when the time is neither known nor wanted: braking distance, the speed at the end of a drop, the height of a throw.",
+  "whenNotTo": "It fails when the acceleration changes along the way, as when drag matters. It gives the size of the velocity but not its direction.",
+  "commonMistakes": "Forgetting to take the square root at the end. Using a positive acceleration for braking. Expecting the braking distance to double when the speed doubles: it becomes four times longer.",
+  "validity": "Constant acceleration along a straight line, at speeds far below that of light. In two dimensions it holds for each direction separately.",
+  "symbols": {
+    "v": "velocity after the displacement d",
+    "v0": "velocity at the start",
+    "a": "constant acceleration, with its sign",
+    "d": "displacement, with its sign"
+  }
 }

@@ -225,6 +225,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     image: storageUrl("physicists/evangelista-torricelli.avif"),
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "vectors-and-projectile-motion" },
+      { branchSlug: "classical-mechanics", topicSlug: "pressure-and-buoyancy" },
     ],
   },
   {
@@ -467,6 +468,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "the-wave-equation" },
       { branchSlug: "classical-mechanics", topicSlug: "the-wobbling-earth" },
+      { branchSlug: "classical-mechanics", topicSlug: "non-inertial-frames" },
     ],
   },
   {

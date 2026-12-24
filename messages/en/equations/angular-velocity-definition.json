@@ -1,0 +1,13 @@
+{
+  "name": "Angular Velocity",
+  "whatItSolves": "Says how fast something turns: the angle swept per unit of time at a given moment.",
+  "whenToUse": "For any turning body, whether the rate is steady or not. All points of a rigid body share one angular velocity.",
+  "whenNotTo": "As a measure of how fast a point moves in metres per second: for that, multiply by its distance from the axis. For a steady turn it is simpler to use the period.",
+  "commonMistakes": "Measuring the angle in degrees and then using v = ω·r. Confusing it with the frequency, which counts whole turns per second. Thinking that the rim of a wheel has a larger angular velocity than the hub.",
+  "validity": "True by definition, for a turn about a fixed axis. In general, angular velocity is a vector along the axis of rotation.",
+  "symbols": {
+    "omega": "The angular velocity: radians turned per second.",
+    "theta": "The angle turned through, in radians, measured from a fixed direction.",
+    "t": "Time."
+  }
+}

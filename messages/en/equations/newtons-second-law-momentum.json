@@ -1,0 +1,13 @@
+{
+  "name": "Newton's Second Law in Momentum Form",
+  "whatItSolves": "Gives the rate at which the momentum of a body or a system changes when outside forces act on it. Integrated over time, it gives the change of momentum caused by a force that varies, as in a collision.",
+  "whenToUse": "For collisions, pushes of short duration and systems of several bodies. Forces between the parts of the system cancel in pairs, so only outside forces count. It also holds at high speed, with the relativistic momentum.",
+  "whenNotTo": "For a system that matter enters or leaves, such as a rocket alone or a growing raindrop. Differentiating mass times velocity with a changing mass gives wrong results there; use the equation for variable mass, or include the exhaust in the system.",
+  "commonMistakes": "Presenting it as the correct form for a rocket. Counting internal forces. Treating momentum as a number without a direction.",
+  "validity": "Holds in an inertial frame for a system with a fixed content of matter. With the relativistic momentum it is valid at any speed.",
+  "symbols": {
+    "F": "The net outside force on the system.",
+    "p": "The total momentum of the system: for one slow body, mass times velocity.",
+    "t": "Time."
+  }
+}

@@ -1,7 +1,14 @@
 {
   "name": "Centrifugal Force",
-  "whatItSolves": "Gives the outward fictitious force on a mass m at distance r from the axis, as described in a frame rotating at angular speed ω.",
-  "whenToUse": "Objects at rest in a rotating frame: a rider on a carousel, a sample in a centrifuge, a person on the rim of a spinning station, the slight outward bulge of the Earth's equator.",
-  "whenNotTo": "In an inertial frame it does not exist; the same motion is described there by a real inward force supplying m·ω²·r. For an object that moves within the rotating frame, the Coriolis force must be added too.",
-  "commonMistakes": "Using it together with the centripetal force in one equation, which counts the rotation twice. Forgetting to square ω. Treating it as a real push from some object. Measuring r from the wrong point and not from the axis."
+  "whatItSolves": "Gives the outward fictitious force on a mass m at distance r from the axis, in the description made from a frame that turns at the rate Ω.",
+  "whenToUse": "Objects at rest in a turning frame: a rider on a carousel, a sample in a centrifuge, a person on the floor of a spinning station, a person at the Earth's equator.",
+  "whenNotTo": "In an inertial frame it does not exist; there a real inward force of size m·Ω²·r keeps the object on its circle. An object that moves within the turning frame needs the Coriolis force too.",
+  "commonMistakes": "Using it together with m·a for the circular motion in one equation, which counts the rotation twice. Forgetting to square Ω. Measuring r from the centre of the Earth and not from the axis. Treating it as a push from some object.",
+  "validity": "Exact in Newtonian mechanics in any frame that turns at the rate Ω. It applies to moving objects as well as to objects at rest.",
+  "symbols": {
+    "F_cf": "Size of the centrifugal force. It points straight away from the axis.",
+    "m": "Mass of the object.",
+    "Omega": "Rate at which the frame turns, in radians per second.",
+    "r": "Distance from the axis of rotation, measured at a right angle to it."
+  }
 }

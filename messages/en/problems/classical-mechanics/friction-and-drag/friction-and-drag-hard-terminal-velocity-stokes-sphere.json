@@ -1,8 +1,8 @@
 {
-  "statement": "A steel sphere of radius r = 3 mm and mass m = 0.15 g falls through still water (dynamic viscosity η = 0.001 Pa·s). Using Stokes' law for a sphere, find the linear drag coefficient b, the terminal velocity v_t the sphere reaches, and the time constant τ that describes how quickly it approaches v_t.",
+  "statement": "A cloud droplet is a sphere of water of radius r = 10 µm (1.0 × 10⁻⁵ m) and mass m = 4.19 × 10⁻¹² kg. It falls through still air of dynamic viscosity η = 1.81 × 10⁻⁵ Pa·s. Using Stokes' law, find the linear drag coefficient b, the terminal speed v_t, and the time constant τ that says how quickly the droplet approaches it. The buoyancy of the air can be ignored. Use g = 9.807 m/s².",
   "steps": {
     "approach": {
-      "prompt": "Which drag law applies to a small sphere falling slowly through water?",
+      "prompt": "Which drag law applies to a cloud droplet falling slowly through air?",
       "choices": [
         {
           "id": "a",
@@ -11,7 +11,7 @@
         {
           "id": "b",
           "text": "Quadratic drag: F = ½·ρ·C_d·A·v²",
-          "why": "That law is for fast, turbulent flow. Slow creeping flow round a small sphere follows Stokes' law."
+          "why": "That law is for large or fast bodies, at Reynolds numbers in the hundreds and above. For this droplet the Reynolds number is about 0.02."
         },
         {
           "id": "c",
@@ -26,33 +26,33 @@
       ]
     },
     "b": {
-      "prompt": "What is the Stokes drag coefficient b for this sphere?",
-      "hint": "Stokes' law for a sphere: F_drag = 6πηrv, so b = 6πηr. Units of b are N·s/m (or kg/s).",
+      "prompt": "What is the Stokes drag coefficient b for this droplet, in kg/s?",
+      "hint": "Stokes' law for a sphere is F_drag = 6πηrv, so b = 6πηr. The units N·s/m and kg/s are the same.",
       "commonMistakes": [
-        "Using the formula for a flat disk or cylinder — Stokes' law b = 6πηr applies specifically to a sphere in creeping flow.",
-        "Forgetting π — b = 6πηr, not 6ηr.",
-        "Mixing up r (radius) with d (diameter) — Stokes' law uses the radius."
+        "Leaving the radius in micrometres: 10 µm is 1.0 × 10⁻⁵ m.",
+        "Forgetting π: b = 6πηr, not 6ηr.",
+        "Using the diameter in place of the radius, which doubles b."
       ]
     },
     "v_t": {
       "prompt": "Write a formula for the terminal velocity v_t in terms of m, g, eta and r.",
       "hint": "At terminal velocity the drag 6π·η·r·v equals the weight m·g.",
       "commonMistakes": [
-        "Setting ½ρC_d Av² = mg — that is the quadratic (Newtonian) drag formula; Stokes regime uses F = b·v.",
-        "Forgetting to use g in m·g — v_t = m/b gives the wrong units.",
-        "Using diameter instead of radius in b, leading to a v_t that is π/2 times too large."
+        "Setting ½·ρ·C_d·A·v² equal to m·g. That is the quadratic law, which does not hold for so small and slow a body.",
+        "Leaving out g: m/b is a time, not a speed.",
+        "Using the diameter in Stokes' law, which makes v_t half as large as it should be."
       ]
     },
     "tau": {
       "prompt": "What is the time constant τ for the exponential approach to v_t?",
-      "hint": "The velocity under linear drag grows as v(t) = v_t·(1 − e^(−t/τ)) with τ = m/b. Compute τ from the inputs.",
+      "hint": "With linear drag v(t) = v_t·(1 − e^(−t/τ)), where τ = m/b. It also equals v_t/g.",
       "commonMistakes": [
-        "Confusing τ = m/b with τ = b/m — check units: [kg]/[kg/s] = s, which is correct.",
-        "Treating τ as the time to reach v_t — the sphere only reaches 63 % of v_t after one τ, and 99 % after about 5τ.",
-        "Mixing up the time constant with the terminal velocity formula."
+        "Turning the ratio over: b/m has units of 1/s, not s.",
+        "Treating τ as the time to reach v_t. After one τ the droplet has 63 % of v_t, after five more than 99 %.",
+        "Expecting seconds. The droplet is so light for its size that the approach takes about a thousandth of a second."
       ]
     }
   },
-  "finalAnswerProse": "The Stokes drag coefficient for this sphere is b ≈ 5.65 × 10⁻⁵ kg/s. It reaches a terminal velocity of about 26.0 m/s, with a time constant of roughly 2.65 s — meaning it approaches 63 % of v_t in under 3 seconds.",
-  "walkthrough": "Stokes showed in 1851 that a sphere of radius r moving slowly through a fluid of viscosity η experiences a drag force F = 6πηrv. The drag coefficient b = 6πηr captures all the geometry and fluid properties in a single constant; multiplied by velocity it gives the force.\n\nWith r = 0.003 m and η = 0.001 Pa·s: b = 6π × 0.001 × 0.003 ≈ 5.655 × 10⁻⁵ kg/s. This is a very small number, consistent with the fact that water is not particularly viscous and the sphere is tiny.\n\nTerminal velocity is reached when gravity and drag balance: m·g = b·v_t, giving v_t = m·g/b = 1.5 × 10⁻⁴ × 9.807 / 5.655 × 10⁻⁵ ≈ 26.0 m/s. This is surprisingly large for a 3 mm sphere — a reminder that the Stokes regime (Re ≪ 1) may not actually hold at this speed in water, where the Reynolds number would be Re ≈ ρvr/η ≈ 1000 × 26 × 0.003 / 0.001 ≈ 78 000. In practice the sphere would enter the quadratic regime long before reaching this speed. The Stokes formula is exact for very slow motions; here it sets the scale.\n\nThe time constant τ = m/b = 1.5 × 10⁻⁴ / 5.655 × 10⁻⁵ ≈ 2.65 s. The approach is exponential: v(t) = v_t·(1 − e^(−t/τ)). After 5τ ≈ 13 s the sphere is within 1 % of terminal velocity."
+  "finalAnswerProse": "The drag coefficient is b ≈ 3.41 × 10⁻⁹ kg/s. The terminal speed is about 0.0120 m/s, or 1.2 cm/s, and the time constant is about 1.23 × 10⁻³ s.",
+  "walkthrough": "Stokes showed in 1851 that a sphere of radius r moving slowly through a fluid of viscosity η meets a drag F = 6πηrv. All that does not depend on the speed goes into b = 6πηr = 6π × 1.81 × 10⁻⁵ × 1.0 × 10⁻⁵ ≈ 3.41 × 10⁻⁹ kg/s.\n\nAt the terminal speed drag balances weight, b·v_t = m·g, so v_t = m·g/b = 4.19 × 10⁻¹² × 9.807 / 3.41 × 10⁻⁹ ≈ 0.0120 m/s. That is 1.2 cm/s: a gentle updraught is enough to hold the droplet up, which is why clouds do not fall out of the sky.\n\nThe time constant is τ = m/b ≈ 1.23 × 10⁻³ s. The approach is exponential, v(t) = v_t·(1 − e^(−t/τ)), so within about six thousandths of a second the droplet is at more than 99 % of its terminal speed.\n\nCheck that the law was allowed. With an air density of 1.2 kg/m³ and the droplet's diameter, 2 × 10⁻⁵ m, the Reynolds number is 1.2 × 0.012 × 2 × 10⁻⁵ / 1.81 × 10⁻⁵ ≈ 0.02, far below 1. Stokes' law holds. The same check fails for a raindrop 2 mm across."
 }

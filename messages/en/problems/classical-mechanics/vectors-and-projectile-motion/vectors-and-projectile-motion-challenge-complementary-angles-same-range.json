@@ -1,5 +1,5 @@
 {
-  "statement": "A cannon fires at 50 m/s. The target is 200 m away on flat ground. There are two launch angles that reach exactly that range: a shallow trajectory and a steep one. Find both angles. Then compute the time of flight for each and the difference in hang time between them.",
+  "statement": "A cannon fires at 50 m/s at a target 200 m away on flat ground. Two launch angles reach it, a shallow one and a steep one. Find both angles, the time of flight for each, and the difference between the two times. Ignore the air.",
   "steps": {
     "approach": {
       "prompt": "Which equation links range, launch speed and launch angle on flat ground?",
@@ -7,7 +7,7 @@
         {
           "id": "a",
           "text": "R = v₀²·sin(θ) / g",
-          "why": "The angle inside the sine is doubled. With sin θ the range would be largest at 90°, straight up."
+          "why": "The angle inside the sine is doubled. With sin θ the range would be greatest at 90°, straight up."
         },
         {
           "id": "b",
@@ -16,65 +16,65 @@
         {
           "id": "c",
           "text": "R = v₀·sin(2θ) / g",
-          "why": "The speed must be squared, otherwise the units come out as seconds, not metres."
+          "why": "The speed must be squared; otherwise the units come out as seconds, not metres."
         },
         {
           "id": "d",
           "text": "R = v₀²·cos(2θ) / g",
-          "why": "This would give zero range at 45°, which is where the range is largest."
+          "why": "This would give zero range at 45°, where the range is in fact greatest."
         }
       ]
     },
     "sin2theta": {
       "prompt": "Write a formula for the value sin(2θ) must take, in terms of R_target, g and v_0.",
-      "hint": "Rearrange the range equation R = v₀²·sin(2θ)/g.",
+      "hint": "Rearrange R = v₀²·sin(2θ)/g for the sine.",
       "commonMistakes": [
-        "Writing sin(θ) = R·g/v₀² instead of sin(2θ) — leaving out the factor of 2 inside the sine",
+        "Writing sin θ instead of sin 2θ",
         "Dividing by v₀ instead of v₀²",
-        "Forgetting that sin(2θ) must be ≤ 1; if it exceeds 1, the target is out of range"
+        "Turning the fraction over; a sine can never be larger than 1"
       ]
     },
     "theta_low": {
-      "prompt": "Find the shallow (low) launch angle.",
-      "hint": "You know sin(2θ) = x. So 2θ = asin(x), giving θ_low = asin(x)/2. This is the angle below 45°.",
+      "prompt": "Find the shallow launch angle, in radians.",
+      "hint": "The inverse sine gives 2θ. Halve it to get θ, which should be below 45°, or 0.785 rad.",
       "commonMistakes": [
-        "Forgetting to divide asin(sin2theta) by 2 — getting 2θ instead of θ",
-        "Skipping the inverse sine and directly writing θ = sin(2θ)/2"
+        "Forgetting to halve the result of the inverse sine",
+        "Halving the sine itself instead of the angle"
       ]
     },
     "theta_high": {
-      "prompt": "Find the steep (high) launch angle.",
-      "hint": "The two solutions of sin(2θ) = constant in (0°, 90°) are complementary: they sum to 90°. So θ_high = π/2 - θ_low.",
+      "prompt": "Find the steep launch angle, in radians.",
+      "hint": "The two angles add up to 90°, so θ_high = π/2 − θ_low.",
       "commonMistakes": [
-        "Computing asin(sin2theta)/2 again instead of subtracting from π/2",
-        "Thinking the second angle is 180° - θ_low rather than 90° - θ_low"
+        "Subtracting from 180° instead of 90°",
+        "Doubling the shallow angle"
       ]
     },
     "T_low": {
-      "prompt": "Find the time of flight for the shallow trajectory.",
-      "hint": "T = 2·v₀·sin(θ)/g. Use θ_low here.",
+      "prompt": "Find the time of flight for the shallow shot.",
+      "hint": "T = 2·v₀·sin θ / g with the shallow angle.",
       "commonMistakes": [
-        "Using cos(θ) instead of sin(θ) in the time-of-flight formula",
-        "Plugging in R instead of v₀ in T = 2·v₀·sin(θ)/g"
+        "Using the cosine instead of the sine",
+        "Leaving out the factor 2"
       ]
     },
     "T_high": {
-      "prompt": "Find the time of flight for the steep trajectory.",
-      "hint": "Same formula, T = 2·v₀·sin(θ)/g, now with θ_high.",
+      "prompt": "Find the time of flight for the steep shot.",
+      "hint": "The same formula, now with the steep angle.",
       "commonMistakes": [
-        "Expecting T_high = T_low because the range is the same — range equality does not mean equal time of flight",
-        "Using θ_low by mistake"
+        "Expecting the same time because the range is the same",
+        "Using the shallow angle again"
       ]
     },
     "delta_T": {
-      "prompt": "What is the difference in time of flight between the high arc and the low arc?",
-      "hint": "delta_T = T_high - T_low. The steeper shell is in the air longer even though it lands at the same spot.",
+      "prompt": "How much longer is the steep shot in the air?",
+      "hint": "Subtract the shorter time from the longer one.",
       "commonMistakes": [
-        "Subtracting in the wrong order and getting a negative delta_T",
-        "Thinking delta_T = 0 because both shells land at the same range"
+        "Subtracting in the wrong order",
+        "Answering zero because both shots land on the same spot"
       ]
     }
   },
-  "finalAnswerProse": "The two angles are approximately 11.1° (shallow) and 78.9° (steep), with times of flight 1.97 s and 10.1 s — a difference of about 8.1 s of extra hang time for the high arc.",
-  "walkthrough": "The range formula is R = v₀²·sin(2θ)/g. For R = 200 m, v₀ = 50 m/s, g ≈ 9.807 m/s²: sin(2θ) = 200·9.807/2500 ≈ 0.7846. So 2θ = asin(0.7846) ≈ 51.7°, giving θ_low ≈ 25.8°... let me recheck: 200×9.807 = 1961.4, 1961.4/2500 = 0.7846. asin(0.7846) ≈ 51.7°, θ_low ≈ 25.85° ≈ 0.451 rad. θ_high = 90° - 25.85° = 64.15° ≈ 1.120 rad.\n\nBoth angles share the same sin(2θ) because sin(2θ) = sin(π - 2θ), so one angle gives 2θ and the other gives 180° - 2θ, with the two θ values summing to 90°. The ranges are identical by construction.\n\nTime of flight: T = 2·v₀·sin(θ)/g. For the shallow angle, sin(25.85°) ≈ 0.436, so T_low = 2·50·0.436/9.807 ≈ 4.45 s. For the steep angle, sin(64.15°) ≈ 0.900, so T_high = 2·50·0.900/9.807 ≈ 9.18 s. The high-arc shell hangs in the air roughly twice as long. In real artillery this matters enormously: the low arc is fast and direct; the high arc drops nearly vertically and can clear obstacles but gives defenders more time to react."
+  "finalAnswerProse": "The angles are 0.451 rad (25.8°) and 1.120 rad (64.2°). The flights last 4.44 s and 9.18 s, so the steep shot is in the air 4.73 s longer.",
+  "walkthrough": "From R = v₀²·sin 2θ / g it follows that sin 2θ = R·g/v₀² = 200 × 9.807/2500 ≈ 0.7845. This is below 1, so the target is within reach.\n\nThe inverse sine gives 2θ ≈ 0.902 rad, so the shallow angle is θ ≈ 0.451 rad, or 25.8°. The sine has the same value at π − 0.902, which gives the second angle, π/2 − 0.451 ≈ 1.120 rad, or 64.2°. The two add up to 90°.\n\nThe time of flight is T = 2·v₀·sin θ / g. For the shallow shot sin θ ≈ 0.436 and T ≈ 4.44 s. For the steep one sin θ ≈ 0.900 and T ≈ 9.18 s.\n\nThe steep shot is in the air 4.73 s longer, about twice as long. It covers the same ground with a smaller horizontal velocity: 21.8 m/s instead of 45.0 m/s."
 }

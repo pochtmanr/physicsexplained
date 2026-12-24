@@ -1,0 +1,13 @@
+{
+  "name": "Least Speed at the Top of a Loop",
+  "whatItSolves": "Gives the lowest speed at the highest point of a vertical circle at which a body still stays on the circle.",
+  "whenToUse": "A ball on a string, a car on the inside of a loop, water in a bucket swung overhead. At this speed the string is just slack, or the track just stops pushing, and the weight alone supplies the centripetal force.",
+  "whenNotTo": "For a body on a rigid rod, or a car held to its rail by wheels on both sides: a rod or rail can also push outward, so there the least speed at the top is zero.",
+  "commonMistakes": "Setting the speed at the top to zero. Using the speed at the bottom, which is larger. Taking the diameter for the radius.",
+  "validity": "A string or track that acts on the body from one side only, and no lift or drag. It applies to the top of the circle, not to the lower points.",
+  "symbols": {
+    "vmin": "The least speed at the top of the circle.",
+    "g": "The acceleration of free fall.",
+    "r": "The radius of the circle."
+  }
+}

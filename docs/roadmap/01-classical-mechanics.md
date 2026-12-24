@@ -8,11 +8,16 @@ Voice: Galileo-chandelier. Kurzgesagt meets Stripe docs. Every hook anchors to a
 
 ---
 
+> **Numbers.** This file was written before the branch was finished. The live registry is
+> `lib/content/branches.ts`: 35 topics, FIG.01 to FIG.35, all live. Figure numbers and
+> statuses below Module 1 are the old ones. Standard and progress of the rewrite:
+> [`docs/classical-mechanics/`](../classical-mechanics/status.md).
+
 ## Module map
 
 | # | Module | Figures | Topics | Status |
 |---|---|---|---|---|
-| 1 | Kinematics & Newton | FIG.01–04 | 4 | live |
+| 1 | Motion and Newton's Laws | FIG.01–06 | 6 | live |
 | 2 | Conservation Laws | FIG.05–08 | 4 | to write |
 | 3 | Rotation & Rigid Bodies | FIG.09–12 | 4 | to write |
 | 4 | Oscillations | FIG.13–15 | 3 | live |
@@ -25,7 +30,7 @@ Voice: Galileo-chandelier. Kurzgesagt meets Stripe docs. Every hook anchors to a
 
 ## Module 1 · Kinematics & Newton — LIVE
 
-The module that teaches you how motion is described and why things move the way they do. Galileo set up the questions; Newton answered them. This module is fully shipped — all four topics live on main.
+The module that teaches you how motion is described and why things move the way they do. Galileo set up the questions; Newton answered them. Six topics, all live.
 
 ### FIG.01 — Motion in a Straight Line
 
@@ -49,12 +54,24 @@ Slug: `newtons-three-laws`. Reading: 11 min.
 Scenes: `first-law-scene.tsx`, `f-ma-scene.tsx`, `action-reaction-scene.tsx`.
 Physicists added: Robert Hooke.
 
-### FIG.04 — Friction and Drag
+### FIG.04 — Circular Motion
+
+Slug: `circular-motion`.
+
+Scenes: `velocity-triangle-scene.tsx`, `centripetal-force-scene.tsx`, `angular-velocity-scene.tsx`, `newtons-cannon-scene.tsx`.
+
+### FIG.05 — Friction and Drag
 
 Slug: `friction-and-drag`. Reading: 12 min.
 
 Scenes: `friction-ramp-scene.tsx`, `terminal-velocity-scene.tsx`, `drag-regimes-scene.tsx`.
 Physicists added: Guillaume Amontons, George Gabriel Stokes.
+
+### FIG.06 — Non-Inertial Reference Frames
+
+Slug: `non-inertial-frames`.
+
+Scenes: `carousel-scene.tsx`, `coriolis-turntable-scene.tsx`, `coriolis-globe-scene.tsx`, `rotating-projectile-scene.tsx`.
 
 ---
 

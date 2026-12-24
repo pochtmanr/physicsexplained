@@ -1,4 +1,5 @@
 import type { Equation } from "./types";
+import { circularMotion, frictionAndDrag, newtonsLaws, projectiles, rotatingFrames, straightLine } from "./classical-mechanics";
 import { QUANTUM_EQUATIONS } from "./quantum";
 
 /**
@@ -15,108 +16,12 @@ export const EQUATIONS: readonly Equation[] = [
   // Wave 3 orchestrator appends entries here.
 
   // ── Kinematics ────────────────────────────────────────────────────────────
-  {
-    slug: "velocity-time-relation",
-    latex: "v = v_0 + at",
-    relatedTopicSlugs: ["motion-in-a-straight-line"],
-  },
-  {
-    slug: "position-time-relation",
-    latex: "d = v_0 t + \\tfrac{1}{2}at^2",
-    relatedTopicSlugs: ["motion-in-a-straight-line"],
-  },
-  {
-    slug: "kinematic-v-squared",
-    latex: "v^2 = v_0^2 + 2ad",
-    relatedTopicSlugs: ["motion-in-a-straight-line"],
-  },
-  {
-    slug: "relative-velocity-1d",
-    latex: "v_{close} = v_A + v_B",
-    relatedTopicSlugs: ["motion-in-a-straight-line"],
-  },
-  {
-    slug: "quadratic-formula",
-    latex: "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
-    relatedTopicSlugs: ["motion-in-a-straight-line"],
-  },
-  {
-    slug: "velocity-decomposition",
-    latex: "v_x = v_0\\cos\\theta,\\; v_y = v_0\\sin\\theta",
-    relatedTopicSlugs: ["vectors-and-projectile-motion"],
-  },
-  {
-    slug: "projectile-time-of-flight",
-    latex: "T = \\frac{2v_0\\sin\\theta}{g}",
-    relatedTopicSlugs: ["vectors-and-projectile-motion"],
-  },
-  {
-    slug: "projectile-range",
-    latex: "R = \\frac{v_0^2\\sin 2\\theta}{g}",
-    relatedTopicSlugs: ["vectors-and-projectile-motion"],
-  },
-  {
-    slug: "projectile-peak-height",
-    latex: "H = \\frac{(v_0\\sin\\theta)^2}{2g}",
-    relatedTopicSlugs: ["vectors-and-projectile-motion"],
-  },
-  {
-    slug: "kinematic-equations",
-    latex: "v = v_0 + at,\\; d = v_0 t + \\tfrac{1}{2}at^2,\\; v^2 = v_0^2 + 2ad",
-    relatedTopicSlugs: ["vectors-and-projectile-motion"],
-  },
-  {
-    slug: "complementary-angles",
-    latex: "\\sin 2\\theta = \\sin(\\pi - 2\\theta)",
-    relatedTopicSlugs: ["vectors-and-projectile-motion"],
-  },
+  ...straightLine.equations,
+  ...projectiles.equations,
 
   // ── Forces ────────────────────────────────────────────────────────────────
-  {
-    slug: "newtons-second-law",
-    latex: "F = ma",
-    relatedTopicSlugs: ["newtons-three-laws"],
-  },
-  {
-    slug: "weight-equation",
-    latex: "W = mg",
-    relatedTopicSlugs: ["newtons-three-laws"],
-  },
-  {
-    slug: "friction-force",
-    latex: "F_f = \\mu N",
-    relatedTopicSlugs: ["newtons-three-laws", "friction-and-drag"],
-  },
-  {
-    slug: "kinetic-friction",
-    latex: "F_k = \\mu_k N",
-    relatedTopicSlugs: ["friction-and-drag"],
-  },
-  {
-    slug: "net-force-summation",
-    latex: "\\sum F = F_1 + F_2 + \\cdots",
-    relatedTopicSlugs: ["newtons-three-laws"],
-  },
-  {
-    slug: "newtons-third-law",
-    latex: "F_{12} = -F_{21}",
-    relatedTopicSlugs: ["newtons-three-laws"],
-  },
-  {
-    slug: "drag-force-linear",
-    latex: "F_d = bv",
-    relatedTopicSlugs: ["friction-and-drag"],
-  },
-  {
-    slug: "drag-force-quadratic",
-    latex: "F_d = \\tfrac{1}{2}\\rho C_d A v^2",
-    relatedTopicSlugs: ["friction-and-drag"],
-  },
-  {
-    slug: "terminal-velocity",
-    latex: "v_t = \\frac{mg}{b}\\text{ (linear)},\\quad v_t = \\sqrt{\\frac{2mg}{\\rho C_d A}}\\text{ (quadratic)}",
-    relatedTopicSlugs: ["friction-and-drag"],
-  },
+  ...newtonsLaws.equations,
+  ...frictionAndDrag.equations,
 
   // ── Oscillations ──────────────────────────────────────────────────────────
   {
@@ -320,46 +225,8 @@ export const EQUATIONS: readonly Equation[] = [
     latex: "\\sigma(x) = -\\frac{q\\,d}{2\\pi\\,(x^2 + d^2)^{3/2}}",
     relatedTopicSlugs: ["method-of-images"],
   },
-  {
-    slug: "centripetal-acceleration",
-    latex: "a_c = \\frac{v^2}{r} = \\omega^2 r",
-    relatedTopicSlugs: ["circular-motion"],
-  },
-  {
-    slug: "centripetal-force",
-    latex: "F_c = \\frac{m v^2}{r}",
-    relatedTopicSlugs: ["circular-motion"],
-  },
-  {
-    slug: "angular-speed-from-period",
-    latex: "\\omega = \\frac{2\\pi}{T}",
-    relatedTopicSlugs: ["circular-motion"],
-  },
-  {
-    slug: "tangential-speed",
-    latex: "v = \\omega r",
-    relatedTopicSlugs: ["circular-motion"],
-  },
-  {
-    slug: "fictitious-force-linear",
-    latex: "\\vec F_{\\text{fict}} = -m\\,\\vec a_{\\text{frame}}",
-    relatedTopicSlugs: ["non-inertial-frames"],
-  },
-  {
-    slug: "centrifugal-force",
-    latex: "F_{\\text{cf}} = m\\,\\omega^2 r",
-    relatedTopicSlugs: ["non-inertial-frames"],
-  },
-  {
-    slug: "coriolis-force",
-    latex: "\\vec F_{\\text{C}} = -2m\\,\\vec\\Omega \\times \\vec v_{\\text{rot}}",
-    relatedTopicSlugs: ["non-inertial-frames"],
-  },
-  {
-    slug: "foucault-period",
-    latex: "T_F = \\frac{T_{\\text{day}}}{\\sin\\lambda}",
-    relatedTopicSlugs: ["non-inertial-frames"],
-  },
+  ...circularMotion.equations,
+  ...rotatingFrames.equations,
   {
     slug: "work-constant-force",
     latex: "W = F\\,d\\cos\\theta",

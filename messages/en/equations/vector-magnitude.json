@@ -1,0 +1,14 @@
+{
+  "name": "Magnitude and Direction of a Vector",
+  "whatItSolves": "Turns two perpendicular components back into a length and an angle. The length comes from Pythagoras. The same rule works for any vector; here it is written for a velocity, whose length is the speed.",
+  "whenToUse": "Finding the speed and heading of a projectile at some moment, the size of a net force from its components, or the straight-line distance from two displacements.",
+  "whenNotTo": "The components must be at right angles. For two vectors at another angle use the law of cosines, or first resolve both along perpendicular axes.",
+  "commonMistakes": "Adding the components instead of their squares. Taking the inverse tangent without looking at the signs: a vector with both components negative points the opposite way from the angle the calculator gives. Swapping the two components in the tangent.",
+  "validity": "Exact for perpendicular components. The tangent has no value when the x component is zero; the vector then lies along the y axis.",
+  "symbols": {
+    "v": "Length of the vector; for a velocity, the speed. Never negative.",
+    "vx": "Component along the x axis, with its sign.",
+    "vy": "Component along the y axis, with its sign.",
+    "theta": "Angle of the vector from the positive x axis, positive towards the positive y axis."
+  }
+}

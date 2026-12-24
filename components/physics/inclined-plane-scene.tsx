@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
   SCENE_CANVAS_CLASS,
   SceneControlGroup,
@@ -15,28 +16,35 @@ import {
   hexToRgba,
   syncCanvas,
   type ScenePlayback,
+  useFigureLinkTarget,
   useSceneHover,
   useScenePlayback,
   useSceneSize,
   useSceneTokens,
 } from "@/components/physics/_shared";
+import {
+  RAMP_LENGTH_M,
+  oddNumbers,
+  rampAcceleration,
+  rampTime,
+  type RampBody,
+} from "@/lib/physics/straight-line";
 
-const G = 9.80665;
-const ANGLE_REF_DEG = 18;
-/** Roll time at the reference angle, in seconds. */
-const TMAX_REF = 2.75;
-/** Ball radius at scale 1. */
+/** Equal time steps the run is divided into. */
+const STEPS = 5;
+/** Distance in each step, in units of the first: 1, 3, 5, 7, 9. */
+const RATIOS = oddNumbers(STEPS);
+
+/** Ball radius at scale 1. Far larger than to scale on a 7 m ramp. */
 const BALL_RADIUS = 9;
 
-/**
- * Roll time scales with 1/√(sin θ), matching a = g·sin θ on a ramp of fixed
- * length; at the reference angle it equals TMAX_REF.
- */
-function rollTime(angleDeg: number): number {
-  const ref = Math.sin((ANGLE_REF_DEG * Math.PI) / 180);
-  return TMAX_REF * Math.sqrt(ref / Math.sin((angleDeg * Math.PI) / 180));
-}
+const toRadians = (deg: number) => (deg * Math.PI) / 180;
 
+/**
+ * FIG.01a — Galileo's ramp. A solid ball rolls down at 5/7 of g·sin θ; the
+ * reader can swap it for a block sliding without friction, at the full
+ * g·sin θ. Run times are real seconds on a ramp 7 m long.
+ */
 export function InclinedPlaneScene() {
   const t = useTranslations("scenes.inclinedPlane");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -51,11 +59,13 @@ export function InclinedPlaneScene() {
     // phone this lets the full view use the screen's height.
     fullView: "fill",
   });
-  const [angleDeg, setAngleDeg] = useState(18);
+  const [angleDeg, setAngleDeg] = useState(10);
+  const [body, setBody] = useState<RampBody>("ball");
+  const bodyLink = useFigureLinkTarget("body", "scene");
   const playbackRef = useRef<ScenePlayback | null>(null);
 
-  const angle = (angleDeg * Math.PI) / 180;
-  const tMax = rollTime(angleDeg);
+  const angle = toRadians(angleDeg);
+  const tMax = rampTime(body, angle);
 
   // Every pixel size goes through `u`, so text and objects grow together in
   // full view on a large screen (docs/figure-full-view.md).
@@ -65,7 +75,7 @@ export function InclinedPlaneScene() {
 
   const pad = u(28);
   // Headroom above the ramp top for the ball, its glow and the tick labels.
-  const headroom = u(44);
+  const headroom = u(50);
   const originX = pad + u(10);
   const originY = height - pad;
   // The ramp must fit both ways: across the width and under the top edge.
@@ -83,6 +93,7 @@ export function InclinedPlaneScene() {
     const s = progress * progress * rampLen;
     return {
       progress,
+      s,
       x: endX - s * Math.cos(angle) + nx * ballRadius,
       y: endY + s * Math.sin(angle) + ny * ballRadius,
     };
@@ -159,16 +170,14 @@ export function InclinedPlaneScene() {
         );
       }
 
-      // Stroboscopic marks at equal time steps: positions (n/5)² along the
-      // ramp, revealed as the ball passes them.
+      // Marks at equal time steps: positions (n/5)² along the ramp, revealed
+      // as the ball passes them.
       const marksFocused = activeKey === "marks";
-      const markFractions = [1 / 25, 4 / 25, 9 / 25, 16 / 25, 1];
-      const ratios = [1, 3, 5, 7, 9];
-      const marksCount = Math.min(5, Math.floor(5 * progress + 1e-9));
+      const marksCount = Math.min(STEPS, Math.floor(STEPS * progress + 1e-9));
       let prevX = endX;
       let prevY = endY;
       for (let i = 0; i < marksCount; i++) {
-        const ms = markFractions[i] * rampLen;
+        const ms = ((i + 1) / STEPS) ** 2 * rampLen;
         const mx = endX - ms * Math.cos(angle);
         const my = endY + ms * Math.sin(angle);
         ctx.strokeStyle = marksFocused ? tokens.cyan : tokens.axes;
@@ -181,7 +190,7 @@ export function InclinedPlaneScene() {
         // Interval label, centred on the stretch between two marks.
         drawLabel(
           ctx,
-          String(ratios[i]),
+          String(RATIOS[i]),
           (prevX + mx) / 2 + nx * u(22),
           (prevY + my) / 2 + ny * u(22),
           {
@@ -195,16 +204,33 @@ export function InclinedPlaneScene() {
         prevY = my;
       }
 
-      // Ball, resting on the ramp surface
+      // Ball or block, resting on the ramp surface
       if (playback.status === "playing") {
         ctx.shadowColor = hexToRgba(tokens.cyan, 0.6);
         ctx.shadowBlur = u(14);
       }
       ctx.fillStyle = tokens.cyan;
-      ctx.beginPath();
-      ctx.arc(ball.x, ball.y, ballRadius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
+      ctx.save();
+      ctx.translate(ball.x, ball.y);
+      if (body === "ball") {
+        ctx.beginPath();
+        ctx.arc(0, 0, ballRadius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        // A stripe that turns as the ball rolls: arc length = distance covered.
+        // Down the ramp is counter-clockwise on screen.
+        ctx.rotate(-ball.s / ballRadius);
+        ctx.strokeStyle = tokens.bg;
+        ctx.lineWidth = u(2);
+        ctx.beginPath();
+        ctx.moveTo(-ballRadius * 0.7, 0);
+        ctx.lineTo(ballRadius * 0.7, 0);
+        ctx.stroke();
+      } else {
+        ctx.rotate(-angle);
+        ctx.fillRect(-ballRadius, -ballRadius, ballRadius * 2, ballRadius * 2);
+      }
+      ctx.restore();
       if (activeKey === "acceleration") {
         drawFocusRing(ctx, ball.x, ball.y, ballRadius + u(7), tokens.cyan, scale);
       }
@@ -212,7 +238,7 @@ export function InclinedPlaneScene() {
       // Caption, top-left: the one corner the ramp never reaches.
       drawLabel(ctx, t("intervals"), pad, u(18), {
         bounds,
-        color: marksFocused ? tokens.textBright : tokens.textMute,
+        color: marksFocused ? tokens.textBright : tokens.textLabel,
         direction: "inherit",
         font: tokens.fontLabel,
       });
@@ -221,10 +247,15 @@ export function InclinedPlaneScene() {
   // The hit test above runs between renders and needs the live clock.
   playbackRef.current = playback;
 
-  // Keep the ball at the same place on the ramp while the angle is dragged.
+  // Keep the ball at the same place on the ramp when a parameter changes.
+  const keepPlace = (nextTime: number) => playback.seek((playback.getTime() / tMax) * nextTime);
   const changeAngle = (next: number) => {
-    playback.seek((playback.getTime() / tMax) * rollTime(next));
+    keepPlace(rampTime(body, toRadians(next)));
     setAngleDeg(next);
+  };
+  const changeBody = (next: RampBody) => {
+    keepPlace(rampTime(next, angle));
+    setBody(next);
   };
 
   return (
@@ -246,11 +277,12 @@ export function InclinedPlaneScene() {
               { label: "θ", value: `${angleDeg}°`, guideKey: "angle" },
               {
                 label: t("acceleration"),
-                value: `${(G * Math.sin(angle)).toFixed(2)} m/s²`,
+                value: `${rampAcceleration(body, angle).toFixed(2)} m/s²`,
                 color: "var(--color-cyan)",
                 guideKey: "acceleration",
               },
               { label: t("rollTime"), value: `${tMax.toFixed(2)} s`, guideKey: "rollTime" },
+              { label: t("length"), value: `${RAMP_LENGTH_M} m`, guideKey: "length" },
             ]}
           />
         </ScenePanel>
@@ -265,6 +297,19 @@ export function InclinedPlaneScene() {
             onChange={changeAngle}
             display={`${angleDeg}°`}
           />
+          <div
+            className="figure-link flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label={t("body")}
+            {...bodyLink.props}
+          >
+            <Button active={body === "ball"} onClick={() => changeBody("ball")}>
+              {t("ball")}
+            </Button>
+            <Button active={body === "block"} onClick={() => changeBody("block")}>
+              {t("block")}
+            </Button>
+          </div>
         </SceneControlGroup>
       </div>
     </div>

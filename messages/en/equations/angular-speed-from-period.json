@@ -1,7 +1,13 @@
 {
   "name": "Angular Speed from Period",
-  "whatItSolves": "Turns the time for one revolution, T, into the angular speed ω in radians per second.",
-  "whenToUse": "Anything that turns steadily: a wheel, a carousel, a planet, a rotating frame. Pair it with v = ω·r to get speeds and with ω²·r to get accelerations.",
-  "whenNotTo": "Rotation that speeds up or slows down has no single period. Use the instantaneous rate dθ/dt there.",
-  "commonMistakes": "Writing ω = 1/T, which is revolutions per second. Writing T/2π. Using 360 in place of 2π and then treating the result as radians per second. Leaving the period in minutes or hours."
+  "whatItSolves": "Turns the time of one revolution, or the number of revolutions per second, into the angular speed in radians per second.",
+  "whenToUse": "Anything that turns steadily: a wheel, a carousel, a planet, a rotating frame. Follow it with v = ω·r for speeds and ω²·r for accelerations.",
+  "whenNotTo": "For a rotation that speeds up or slows down. It has no single period; use the rate dθ/dt at the moment in question.",
+  "commonMistakes": "Writing ω = 1/T, which is turns per second. Writing T/(2π). Using 360 in place of 2π. Leaving the period in minutes or hours.",
+  "validity": "Exact for steady rotation. For a rotation at a changing rate it gives only the average over one turn.",
+  "symbols": {
+    "omega": "The angular speed, in radians per second.",
+    "T": "The period: the time of one complete turn.",
+    "f": "The frequency: the number of turns per second, equal to 1/T."
+  }
 }

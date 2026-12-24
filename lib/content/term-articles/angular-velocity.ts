@@ -21,14 +21,14 @@ export const angularVelocity: TermArticle = {
       he: "היא לא אומרת דבר על הגודל. מחוג השניות של שעון יד ומחוג השניות של שעון בתחנת רכבת מסתובבים שניהם ב־⁦0.105 rad/s⁩, אף שהקצה של המחוג הגדול נע הרבה יותר מהר. לתיאור מלא צריך גם את הציר ואת כיוון הסיבוב, ולכן מהירות זוויתית היא וקטור שמכוון לאורך הציר.",
     },
     {
-      en: "The wheel below makes one turn in the time you choose. Compare the two numbers it gives: the turning rate, which belongs to the whole wheel, and the speed in metres per second, which belongs to one point on the rim.",
-      he: "הגלגל שלמטה משלים סיבוב בזמן שתבחרו. השוו בין שני המספרים שהוא מראה: קצב הסיבוב, ששייך לגלגל כולו, והמהירות במטרים לשנייה, ששייכת לנקודה אחת על השפה.",
+      en: "The wheel below makes one turn in the time you choose. Compare the numbers it gives. The turning rate belongs to the whole wheel. The speed in metres per second belongs to one point: the point on the rim moves twice as fast as the one halfway out.",
+      he: "הגלגל שלמטה משלים סיבוב בזמן שתבחרו. השוו בין המספרים שהוא מראה. קצב הסיבוב שייך לגלגל כולו. המהירות במטרים לשנייה שייכת לנקודה אחת: הנקודה שעל השפה נעה במהירות כפולה מזו של הנקודה שבאמצע הדרך.",
     },
     {
       scene: "AngularVelocityScene",
       caption: {
-        en: "A turning wheel and the speed of one point on its rim. The shorter the period T, the larger ω. The arrow is the ordinary velocity of the marked point, along the tangent.",
-        he: "גלגל מסתובב והמהירות של נקודה אחת על השפה שלו. ככל שזמן המחזור T קצר יותר, ω גדולה יותר. החץ הוא המהירות הרגילה של הנקודה המסומנת, לאורך המשיק.",
+        en: "A turning wheel, with one point on its rim and one halfway out. The shorter the period T, the larger ω, and it is the same for both points. The arrows are their ordinary velocities, along the tangent, and the outer one is twice as long.",
+        he: "גלגל מסתובב, עם נקודה אחת על השפה ואחת באמצע הדרך אליה. ככל שזמן המחזור T קצר יותר, ω גדולה יותר, והיא זהה בשתי הנקודות. החצים הם המהירויות הרגילות שלהן, לאורך המשיק, והחץ החיצוני ארוך פי שניים.",
       },
     },
   ],

@@ -1,7 +1,13 @@
 {
-  "name": "Relative Velocity (1D, Head-On)",
-  "whatItSolves": "Gives the closing speed of two objects moving directly toward each other. The time to collision is then the initial gap divided by this combined speed.",
-  "whenToUse": "One-dimensional collisions or meetings where both objects approach each other. Also applies (with subtraction) when one object overtakes another moving in the same direction.",
-  "whenNotTo": "Does not apply to 2D encounters — use vector subtraction there. Fails at relativistic speeds, where velocities add by the Lorentz formula, not simple arithmetic.",
-  "commonMistakes": "Adding velocities for same-direction motion instead of subtracting. Forgetting to define a consistent positive direction before writing signs. Using ground-frame speeds when the problem asks for the speed of A relative to B's reference frame."
+  "name": "Closing Speed (Head-On)",
+  "whatItSolves": "Gives the rate at which the gap between two bodies shrinks when they move straight towards each other. Both speeds are positive numbers, and each one eats into the gap. The gap divided by the closing speed is the time until they meet.",
+  "whenToUse": "Use it only when the two bodies approach each other along one line, from opposite directions, at constant speeds.",
+  "whenNotTo": "If one body follows the other in the same direction, the gap changes at the difference of the speeds, not the sum. If they do not move along one line, subtract the velocity vectors.",
+  "commonMistakes": "Adding the speeds of two bodies that move the same way. Mixing speeds and signed velocities: if B's velocity is written as −10 m/s, the closing speed is v_A minus that, 20 − (−10) = 30 m/s, the same as adding the speeds.",
+  "validity": "The bodies move towards each other along one straight line, at speeds far below that of light.",
+  "symbols": {
+    "vClose": "closing speed: how fast the gap shrinks",
+    "vA": "speed of body A, a positive number",
+    "vB": "speed of body B, moving the opposite way, also a positive number"
+  }
 }

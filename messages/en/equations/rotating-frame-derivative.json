@@ -1,0 +1,14 @@
+{
+  "name": "Rate of Change Seen from a Rotating Frame",
+  "whatItSolves": "Connects how fast a vector changes for an observer who does not turn with how fast it changes for one who turns at Ω. Everything about rotating frames follows from using it twice.",
+  "whenToUse": "Passing from an inertial frame to one that turns: with the position as the vector it gives the velocities, and with the velocity it gives the accelerations.",
+  "whenNotTo": "For plain numbers such as mass, temperature or the length of a vector, on which both observers agree. The extra term belongs to vectors only.",
+  "commonMistakes": "Reversing the order of the cross product, which changes its sign. Forgetting that the velocity too must be differentiated with this rule: that is where the factor 2 of the Coriolis force comes from.",
+  "validity": "Exact for any vector and any rotation about a fixed or moving axis, as long as Ω is the angular velocity of the frame at that moment.",
+  "symbols": {
+    "A": "Any vector: position, velocity, angular momentum and so on.",
+    "dA_in": "Its rate of change for an observer in an inertial frame.",
+    "dA_rot": "Its rate of change for an observer who turns with the frame.",
+    "Omega": "Angular velocity of the frame, a vector along the axis. Seen from its tip, the frame turns anticlockwise."
+  }
+}

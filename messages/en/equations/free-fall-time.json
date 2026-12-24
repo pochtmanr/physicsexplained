@@ -1,0 +1,13 @@
+{
+  "name": "Time of Fall from Rest",
+  "whatItSolves": "Gives the time a body needs to fall a height h when it starts from rest and air drag can be ignored. It is the position–time relation with zero starting velocity, solved for the time.",
+  "whenToUse": "Use it for a body that is dropped, or thrown horizontally: the sideways motion does not change the time of fall. Solved for g, it turns a measured time and height into a measurement of gravity.",
+  "whenNotTo": "It does not apply to a body thrown up or down, which has a starting vertical velocity, or to light and wide bodies, for which drag matters after a short drop.",
+  "commonMistakes": "Expecting twice the height to take twice the time: it takes 1.41 times as long. Forgetting the 2 under the root. Putting in the mass, which plays no part.",
+  "validity": "Start from rest, no air drag, and a height small compared with the Earth's radius.",
+  "symbols": {
+    "t": "time from release to landing",
+    "h": "height fallen",
+    "g": "acceleration of free fall, a positive number"
+  }
+}

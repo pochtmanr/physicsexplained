@@ -817,5 +817,167 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
     "sourceUrl": "https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018",
     "modified": null
+  },
+  "nicole-oresme/latitudes-of-forms-1505.avif": {
+    "width": 1199,
+    "height": 1600,
+    "credit": "Tractatus de latitudinibus formarum, in Bassano Politi, Questio de modalibus, Venice, 1505; copy of the National Central Library of Rome",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bassano_Politi_-_1505_-_Tractatus_de_latitudinibus_formarum_-_Oresme_Diagrams.jpg",
+    "modified": null
+  },
+  "nicole-oresme/livre-du-ciel-spheres.avif": {
+    "width": 1078,
+    "height": 1600,
+    "credit": "Unknown artist; Paris, Bibliothèque nationale de France, MS français 565, fol. 69",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oresme_Spheres.jpg",
+    "modified": null
+  },
+  "evangelista-torricelli/mercury-tubes-1715.avif": {
+    "width": 760,
+    "height": 1220,
+    "credit": "Lezioni accademiche d'Evangelista Torricelli, Florence, 1715, p. xxviii; Library of Congress",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Page_in_Lezioni_accademiche;_with_early_barometer_created_by_Torricelli_LCCN92518515.jpg",
+    "modified": "Cropped"
+  },
+  "evangelista-torricelli/safety-parabola-1644.avif": {
+    "width": 1272,
+    "height": 1600,
+    "credit": "Evangelista Torricelli, Opera geometrica, Florence, 1644, p. 183; scan by Smithsonian Libraries",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Opera_geometrica_Evangelist%C3%A6_Torricellii_.._(IA_operageometrica00torr).pdf",
+    "modified": "Cropped"
+  },
+  "evangelista-torricelli/water-jet-1644.avif": {
+    "width": 1600,
+    "height": 1481,
+    "credit": "Evangelista Torricelli, Opera geometrica, Florence, 1644, p. 192; scan by Smithsonian Libraries",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Opera_geometrica_Evangelist%C3%A6_Torricellii_.._(IA_operageometrica00torr).pdf",
+    "modified": "Cropped"
+  },
+  "robert-hooke/spring-experiments-1678.avif": {
+    "width": 598,
+    "height": 1400,
+    "credit": "Robert Hooke, Lectures de Potentia Restitutiva, London, 1678",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hooke_De_potentia_restitutiva_frontispiece_detail.png",
+    "modified": null
+  },
+  "robert-hooke/microscope-1665.avif": {
+    "width": 1380,
+    "height": 1500,
+    "credit": "Robert Hooke, Micrographia, London, 1665, Schem. I; Biodiversity Heritage Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Micrographia,_or,_Some_physiological_descriptions_of_minute_bodies_made_by_magnifying_glasses_(Tab_I)_BHL786364.jpg",
+    "modified": "Cropped"
+  },
+  "robert-hooke/cork-1665.avif": {
+    "width": 1397,
+    "height": 1500,
+    "credit": "Robert Hooke, Micrographia, London, 1665, Schem. XI; Biodiversity Heritage Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Micrographia,_or,_Some_physiological_descriptions_of_minute_bodies_made_by_magnifying_glasses_(Tab_XI)_BHL786487.jpg",
+    "modified": "Cropped"
+  },
+  "guillaume-amontons/friction-tables.avif": {
+    "width": 1600,
+    "height": 1344,
+    "credit": "Homann Heirs, Nuremberg, 18th century, first table; Bibliothèque nationale de France",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Richtige_Grund-S%C3%A4tze_der_Friction-Berechnung_-_Zu_weit_gewisserer_Beurtheilung_und_Einrichtung_aller_Machinen_%C3%BCberhaupt,_aus_des_Monsr._Amontons_und_Monsr._Belidors_Schrifften,_denen_Liebhabern..._-_btv1b53032692q_(1_of_3).jpg",
+    "modified": null
+  },
+  "guillaume-amontons/fire-wheel-1699.avif": {
+    "width": 1197,
+    "height": 1500,
+    "credit": "H. S. Williams and E. H. Williams, The Conquest of Nature, New York, 1911; Library of Congress, via Internet Archive",
+    "license": "No known copyright restrictions",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_conquest_of_nature_(1911)_(14579892187).jpg",
+    "modified": "Cropped"
+  },
+  "george-gabriel-stokes/chestnut-bark-fluorescence.avif": {
+    "width": 1156,
+    "height": 1300,
+    "credit": "Xcodexif",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esculin-chestnut-bark-fluorescence.jpg",
+    "modified": null
+  },
+  "george-gabriel-stokes/flow-past-a-sphere.avif": {
+    "width": 834,
+    "height": 1200,
+    "credit": "Kraaiennest",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stokes_sphere.svg",
+    "modified": null
+  },
+  "george-gabriel-stokes/jubilee-1899.avif": {
+    "width": 1600,
+    "height": 1124,
+    "credit": "Teresa Stokes",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stokes_Jubilee_group_2_June_1899.jpg",
+    "modified": null
+  },
+  "jean-d-alembert/principle-1743.avif": {
+    "width": 1173,
+    "height": 1600,
+    "credit": "Jean le Rond d'Alembert, Traité de dynamique, Paris, 1743, p. 51; Wellcome Library",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/b30530593",
+    "modified": "Cropped"
+  },
+  "jean-d-alembert/encyclopedie-1751.avif": {
+    "width": 1006,
+    "height": 1600,
+    "credit": "Encyclopédie, volume 1, Paris, 1751, title page",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ENC_1-NA5_600px.jpeg",
+    "modified": null
+  },
+  "jean-d-alembert/vibrating-string-1747.avif": {
+    "width": 1248,
+    "height": 1600,
+    "credit": "Jean le Rond d'Alembert, Recherches sur la courbe que forme une corde tenduë mise en vibration, Berlin Academy volume for 1747 (1749), p. 216",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/berlin-histoire-1747-pub1749_images",
+    "modified": "Cropped"
+  },
+  "gaspard-gustave-de-coriolis/travail-1829.avif": {
+    "width": 1067,
+    "height": 1600,
+    "credit": "Gaspard-Gustave de Coriolis, Du calcul de l'effet des machines, Paris, 1829, p. iii",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coriolis_-_Du_calcul_de_l%E2%80%99effet_des_machines,_1829.djvu",
+    "modified": "Cropped"
+  },
+  "gaspard-gustave-de-coriolis/billiard-paths-1835.avif": {
+    "width": 1600,
+    "height": 1237,
+    "credit": "Gaspard-Gustave de Coriolis, Théorie mathématique des effets du jeu de billard, Paris, 1835, plate 10",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coriolis_-_Th%C3%A9orie_math%C3%A9matique_des_effets_du_jeu_de_billard,_1835.djvu",
+    "modified": "Rotated and cropped"
   }
 }

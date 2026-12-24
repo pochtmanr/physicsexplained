@@ -20,19 +20,20 @@ import {
   useSceneTokens,
 } from "@/components/physics/_shared";
 import { skaterVelocities } from "@/lib/physics/newton";
+import { pushedApart } from "@/lib/physics/newtons-laws";
 
 /** Equal and opposite push impulse, kg·m/s. */
 const IMPULSE = 60;
 /** Seconds over which the push acts. */
 const PUSH_DURATION = 0.35;
-/** Seconds of gliding shown after the push. */
-const GLIDE_DURATION = 3.2;
+/** The size of each force of the pair, N: the impulse shared over the push. */
+const PUSH_FORCE = IMPULSE / PUSH_DURATION;
+/** The run ends when the faster skater has gone this far, m, so both stay in view. */
+const GLIDE_DISTANCE = 3.4;
 /** Mass of skater A, the reference, in kg. */
 const MASS_A = 60;
 /** Inline height cap; objects grow past it in full view. */
 const MAX_HEIGHT = 360;
-/** Drawn pixels per metre of travel, at object scale 1. */
-const PX_PER_METRE = 24;
 
 /** Horizontal arrow from x0 to x1 at height y, head at x1. */
 function arrow(
@@ -124,36 +125,29 @@ export function ActionReactionScene() {
   const iceLineY = iceY + o(28);
   const rA = o(18 + Math.cbrt(MASS_A) * 2);
   const rB = o(18 + Math.cbrt(massB) * 2);
+  // Each stands on the ice, whatever its size.
+  const cyA = iceLineY - rA;
+  const cyB = iceLineY - rB;
   const headGap = o(6);
   const forceLen = o(34);
 
+  // Both skaters are drawn on one length scale, which gives the faster one the
+  // whole way to the edge.
+  const pxPerMetre =
+    Math.max(u(20), width / 2 - padX - 2 * Math.max(rA, rB)) / GLIDE_DISTANCE;
+  const duration = PUSH_DURATION / 2 + GLIDE_DISTANCE / Math.max(Math.abs(vA), Math.abs(vB));
+
   /** Positions (m from the start) and speeds at scene time `time`. */
   const motionAt = (time: number) => {
-    if (time < PUSH_DURATION) {
-      // Constant force during the push: speed grows linearly to its final value.
-      const frac = time / PUSH_DURATION;
-      return {
-        pushing: true,
-        xA: 0.5 * vA * time * frac,
-        xB: 0.5 * vB * time * frac,
-        speedA: vA * frac,
-        speedB: vB * frac,
-      };
-    }
-    const glide = Math.min(time, PUSH_DURATION + GLIDE_DURATION) - PUSH_DURATION;
-    return {
-      pushing: false,
-      xA: 0.5 * vA * PUSH_DURATION + vA * glide,
-      xB: 0.5 * vB * PUSH_DURATION + vB * glide,
-      speedA: vA,
-      speedB: vB,
-    };
+    const a = pushedApart(time, vA, PUSH_DURATION);
+    const b = pushedApart(time, vB, PUSH_DURATION);
+    return { pushing: time < PUSH_DURATION, xA: a.x, xB: b.x, speedA: a.v, speedB: b.v };
   };
-  /** Skater centres on the canvas: hands touching at the start, kept inside the ice. */
+  /** Skater centres on the canvas: hands touching at the start. */
   const centresAt = (time: number) => {
     const m = motionAt(time);
-    const cxA = Math.max(padX + rA + u(10), centreX - rA + m.xA * o(PX_PER_METRE));
-    const cxB = Math.min(width - padX - rB - u(10), centreX + rB + m.xB * o(PX_PER_METRE));
+    const cxA = centreX - rA + m.xA * pxPerMetre;
+    const cxB = centreX + rB + m.xB * pxPerMetre;
     return { ...m, cxA, cxB };
   };
 
@@ -162,21 +156,21 @@ export function ActionReactionScene() {
   const hover = useSceneHover(canvasRef, (px, py) => {
     const { cxA, cxB, pushing } = centresAt(playbackRef.current?.getTime() ?? 0);
     const reach = u(9);
-    const onSkater = (cx: number, r: number) =>
-      Math.hypot(px - cx, py - iceY) <= r + reach ||
-      Math.hypot(px - cx, py - (iceY - r - headGap)) <= r * 0.45 + reach;
+    const onSkater = (cx: number, cy: number, r: number) =>
+      Math.hypot(px - cx, py - cy) <= r + reach ||
+      Math.hypot(px - cx, py - (cy - r - headGap)) <= r * 0.45 + reach;
     if (pushing && Math.abs(px - (cxA + rA + cxB - rB) / 2) <= forceLen + reach && Math.abs(py - iceY) <= o(8) + reach) {
       return "forces";
     }
-    if (onSkater(cxA, rA)) return "vA";
-    if (onSkater(cxB, rB)) return "vB";
+    if (onSkater(cxA, cyA, rA)) return "vA";
+    if (onSkater(cxB, cyB, rB)) return "vB";
     return null;
   });
   const { activeKey } = hover;
 
   const playback = useScenePlayback({
     elementRef: containerRef,
-    duration: PUSH_DURATION + GLIDE_DURATION,
+    duration,
     draw: (time) => {
       const canvas = canvasRef.current;
       if (!canvas) return;
@@ -193,26 +187,24 @@ export function ActionReactionScene() {
       ctx.lineTo(width - padX, iceLineY);
       ctx.stroke();
 
-      // Subtle ice hatching
+      // Marks on the ice, one metre apart, counted from where they push off.
       ctx.strokeStyle = tokens.gridHeavy;
-      ctx.setLineDash([u(2), u(6)]);
       ctx.beginPath();
-      for (let x = padX; x < width - padX; x += u(16)) {
-        ctx.moveTo(x, iceLineY + o(6));
-        ctx.lineTo(x + u(8), iceLineY + o(6));
+      for (let m = -Math.floor((centreX - padX) / pxPerMetre); m <= (width - padX - centreX) / pxPerMetre; m++) {
+        ctx.moveTo(centreX + m * pxPerMetre, iceLineY);
+        ctx.lineTo(centreX + m * pxPerMetre, iceLineY + o(m === 0 ? 10 : 6));
       }
       ctx.stroke();
-      ctx.setLineDash([]);
 
-      drawSkater(ctx, cxA, iceY, rA, headGap, tokens.amber, tokens.textBright);
-      drawSkater(ctx, cxB, iceY, rB, headGap, tokens.cyan, tokens.textBright);
-      if (activeKey === "vA") drawFocusRing(ctx, cxA, iceY, rA + u(6), tokens.amber, scale);
+      drawSkater(ctx, cxA, cyA, rA, headGap, tokens.amber, tokens.textBright);
+      drawSkater(ctx, cxB, cyB, rB, headGap, tokens.cyan, tokens.textBright);
+      if (activeKey === "vA") drawFocusRing(ctx, cxA, cyA, rA + u(6), tokens.amber, scale);
       if (activeKey === "vB" || activeKey === "ratio") {
-        drawFocusRing(ctx, cxB, iceY, rB + u(6), tokens.cyan, scale);
+        drawFocusRing(ctx, cxB, cyB, rB + u(6), tokens.cyan, scale);
       }
 
-      // The force pair, during the push: from the hands, B on A to the left,
-      // A on B to the right, in one colour: two halves of one interaction.
+      // The force pair, during the push: from the hands, each pointing into
+      // the skater it acts on, in one colour: two halves of one interaction.
       // Pointed at, both appear on their skaters even after the push, as the
       // two forces that acted.
       const forcesFocused = activeKey === "forces";
@@ -226,7 +218,7 @@ export function ActionReactionScene() {
       }
 
       // Names and masses under each skater.
-      const nameY = iceY + Math.max(rA, rB) + u(20);
+      const nameY = iceLineY + o(10) + u(12);
       drawLabel(ctx, "A", cxA, nameY, {
         bounds,
         color: activeKey === "vA" ? tokens.textBright : tokens.textDim,
@@ -286,6 +278,12 @@ export function ActionReactionScene() {
                 value: `${now.speedB.toFixed(2)} m/s`,
                 color: "var(--color-cyan)",
                 guideKey: "vB",
+              },
+              {
+                label: t("force"),
+                value: `${(now.pushing ? PUSH_FORCE : 0).toFixed(0)} N`,
+                color: "var(--color-red)",
+                guideKey: "forces",
               },
               {
                 label: "m_A·v_A + m_B·v_B",

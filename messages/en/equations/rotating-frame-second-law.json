@@ -1,0 +1,17 @@
+{
+  "name": "Newton's Second Law in a Rotating Frame",
+  "whatItSolves": "Gives the acceleration of an object as measured inside a turning frame: the real forces, plus the Coriolis, centrifugal and Euler terms.",
+  "whenToUse": "Any motion described from something that turns: a carousel, a centrifuge, a spinning space station, the surface of the Earth. Drop the last term when the spin is steady.",
+  "whenNotTo": "If the question can be answered from an inertial frame, that is often shorter, and none of the three extra terms appears there. On the Earth the centrifugal term is already contained in the measured g, so do not add it again.",
+  "commonMistakes": "Mixing velocities: v_rot is the one measured in the turning frame. Listing a centripetal force beside the centrifugal one as an extra force. Losing the minus signs or the factor 2.",
+  "validity": "Exact in Newtonian mechanics when the origin of the frame lies on the axis and does not accelerate. If the origin accelerates, add −m times its acceleration.",
+  "symbols": {
+    "m": "Mass of the object.",
+    "a_rot": "Acceleration of the object as measured in the turning frame, a vector.",
+    "F": "Sum of the real forces on the object: gravity, contact, friction and so on.",
+    "Omega": "Angular velocity of the frame, a vector along the axis.",
+    "v_rot": "Velocity of the object as measured in the turning frame, a vector.",
+    "r": "Position of the object, measured from a point on the axis.",
+    "dOmega_dt": "Rate at which the angular velocity of the frame changes. Zero for a steady spin."
+  }
+}

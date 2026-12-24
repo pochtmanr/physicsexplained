@@ -1,0 +1,15 @@
+{
+  "name": "Reynolds Number",
+  "whatItSolves": "Compares the inertia of a flow with its viscosity in one pure number. Two flows of the same shape with the same Reynolds number look the same, whatever the size, the speed and the fluid.",
+  "whenToUse": "To choose a drag law before calculating, to tell whether a flow is likely to be smooth or turbulent, and to scale a model in a wind tunnel or water tank to the real thing.",
+  "whenNotTo": "It does not give a force by itself. The number at which a flow changes its character depends on the shape: about 1 is where Stokes' law starts to fail for a sphere, about 2000 is where flow in a pipe can turn turbulent.",
+  "commonMistakes": "Not saying which length was used: for a sphere or a pipe it is usually the diameter, and using the radius halves the number. Using the density of the body instead of the fluid. Mixing up dynamic viscosity with kinematic viscosity, which is already divided by the density.",
+  "validity": "A definition, so always true. It is useful when density, viscosity, speed and one length are enough to describe the flow.",
+  "symbols": {
+    "Re": "Reynolds number.",
+    "rho": "Density of the fluid.",
+    "v": "Speed of the body relative to the fluid, or of the flow.",
+    "L": "A length that sets the size of the flow; for a sphere, its diameter.",
+    "eta": "Dynamic viscosity of the fluid."
+  }
+}

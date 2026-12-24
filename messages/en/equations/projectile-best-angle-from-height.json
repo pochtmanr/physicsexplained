@@ -1,0 +1,14 @@
+{
+  "name": "Best Launch Angle from a Height",
+  "whatItSolves": "Gives the launch angle that carries a projectile farthest when it lands a height h below the launch point. The angle is 45° for h = 0 and falls as h grows compared with v₀²/2g.",
+  "whenToUse": "A stone thrown from a cliff, water from a raised hose, a ball released above the ground, when the launch speed is the same at every angle and drag is small.",
+  "whenNotTo": "As a rule for athletes: a person launches a shot faster at low angles than at high ones, which lowers the best angle further than this formula does. When drag matters.",
+  "commonMistakes": "Using 45° whatever the height. Taking h as the peak height: it is the drop from launch to landing. Expecting a large effect for fast throws from shoulder height, where the angle changes by only a few degrees.",
+  "validity": "No air resistance, constant g, the same launch speed at every angle. For a landing point above the launch h is negative, and v₀² + 2gh must stay positive.",
+  "symbols": {
+    "thetaBest": "Launch angle above the horizontal that gives the greatest range.",
+    "v0": "Launch speed.",
+    "h": "Height of the launch point above the landing point.",
+    "g": "Acceleration of free fall, as a positive number."
+  }
+}

@@ -1,7 +1,16 @@
 {
-  "name": "1D Kinematic Equations (Constant Acceleration)",
-  "whatItSolves": "Three interrelated equations — v = v_0 + at, d = v_0·t + ½at², v² = v_0² + 2ad — collectively cover every constant-acceleration problem. Each equation omits one of the five quantities {v_0, v, a, t, d}, so you pick whichever one does not contain the unknown you are not given.",
-  "whenToUse": "Any straight-line motion with constant acceleration: free fall, braking, conveyor problems, incline problems (before accounting for variable friction).",
-  "whenNotTo": "Do not apply when acceleration changes with velocity or time — e.g., drag-dominated motion or rocket burn with varying thrust. For 2D motion, apply each equation independently per component.",
-  "commonMistakes": "Trying to use all three equations when one suffices. Forgetting that d is net displacement, not total distance, if the object reverses. Choosing the wrong equation and then solving for an unused variable."
+  "name": "Kinematic Equations (Constant Acceleration)",
+  "whatItSolves": "Three relations between position, velocity, acceleration and time for motion with constant acceleration. The first has no position in it, the second no final velocity, the third no time, so one of them usually fits what is given.",
+  "whenToUse": "Free fall, steady braking, a block on a smooth slope. For a projectile, use them separately for each direction: a = 0 horizontally, and a = −g vertically if up is positive.",
+  "whenNotTo": "When the acceleration changes during the motion: strong drag, a spring, a rocket whose mass falls. Split the motion into stages if the acceleration changes in steps.",
+  "commonMistakes": "Mixing horizontal and vertical quantities in one equation. Choosing different positive directions for v and a. Taking x − x₀ for the distance travelled when the object turns back.",
+  "validity": "Constant acceleration along a line, or along each axis of a motion in a plane. Speeds small compared with the speed of light.",
+  "symbols": {
+    "x": "Position at time t.",
+    "x0": "Position at t = 0.",
+    "v": "Velocity at time t.",
+    "v0": "Velocity at t = 0.",
+    "a": "Acceleration, constant during the motion.",
+    "t": "Time since the start."
+  }
 }

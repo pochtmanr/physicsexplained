@@ -1,7 +1,7 @@
 /**
  * EXAM — Block sliding down an incline with kinetic friction.
  *
- * A 15 kg block is released from rest on a 35° ramp. The coefficient of
+ * A 15 kg block is released on a 35° ramp and slides down it. The coefficient of
  * kinetic friction between the block and the ramp is 0.20. Find:
  *   1. The component of gravity along the incline (driving force)
  *   2. The normal force from the ramp surface

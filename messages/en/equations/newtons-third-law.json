@@ -1,7 +1,12 @@
 {
   "name": "Newton's Third Law",
-  "whatItSolves": "States that every force has an equal and opposite reaction force on a different object. It is the reason rockets accelerate: thrust on the rocket equals the backward force on the exhaust gas.",
-  "whenToUse": "Whenever you need to identify reaction forces in a system: tension in a rope between two blocks, normal forces between contact surfaces, magnetic forces between two current-carrying wires.",
-  "whenNotTo": "Action-reaction pairs act on different objects — never use them to cancel forces on the same object. The law applies to contact forces and field forces in Newtonian mechanics; at the quantum level it re-emerges via momentum conservation.",
-  "commonMistakes": "Canceling action-reaction pairs within a single object's free-body diagram — they act on different objects and cannot cancel each other. Confusing Newton's third law with equilibrium (ΣF = 0): a book resting on a table is in equilibrium because the table's normal force and gravity are equal, not because they are a Newton's third law pair."
+  "whatItSolves": "Gives the force of a second body on a first when the force of the first on the second is known: the same size, the opposite direction. With the second law it leads to the conservation of momentum.",
+  "whenToUse": "To pass from one body to another: a rope pulling two blocks, a foot and the ground, a rocket and its exhaust, a planet and its moon.",
+  "whenNotTo": "To cancel two forces on the same body: a pair always acts on two different bodies. It does not apply to fictitious forces, which no body exerts.",
+  "commonMistakes": "Calling the weight of a book and the push of the table on it a pair: both act on the book, and they are of different kinds. The partner of the weight is the pull of the book on the Earth. Thinking that the heavier or the active body pushes harder. Taking equal forces to mean equal accelerations.",
+  "validity": "Holds for contact forces and for gravity in Newtonian mechanics. Between distant moving charges it can fail at a given moment; the conservation of momentum still holds once the momentum of the field is counted.",
+  "symbols": {
+    "FAB": "The force that body A exerts on body B.",
+    "FBA": "The force that body B exerts on body A."
+  }
 }

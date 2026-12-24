@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { G_EARTH } from "@/lib/physics/projectile";
+import { aimedShot, fallenBy } from "@/lib/physics/monkey-hunter";
 import { Button } from "@/components/ui/button";
 import {
   SCENE_CANVAS_CLASS,
@@ -20,7 +20,6 @@ import {
   useScenePlayback,
   useSceneSize,
   useSceneTokens,
-  useSceneView,
 } from "@/components/physics/_shared";
 
 /** Inline height cap; the monkey and cannon grow with the canvas beyond it. */
@@ -38,24 +37,6 @@ const AIM_DEG = (AIM_ANGLE * 180) / Math.PI;
 const WORLD = { xMin: -1, xMax: 13, yMin: -0.5, yMax: 7 };
 /** Height of the branch above the monkey's hanging point. */
 const BRANCH_ABOVE = 0.35;
-/** Time for the monkey to fall from the branch to the ground. */
-const MONKEY_GROUND_T = Math.sqrt((2 * MONKEY.y) / G_EARTH);
-
-/** Everything about one shot that follows from the dart speed. */
-function shot(speed: number) {
-  // dart: x = v·cosθ·t, y = v·sinθ·t − ½gt²
-  const vx = speed * Math.cos(AIM_ANGLE);
-  const vy = speed * Math.sin(AIM_ANGLE);
-  // When the dart crosses x = Dx, and where the monkey is then. The dart is
-  // at the same height, since both have fallen ½gt² below the aim line.
-  const tCross = DX / vx;
-  const interceptY = MONKEY.y - 0.5 * G_EARTH * tCross * tCross;
-  const willHit = tCross > 0 && interceptY > 0;
-  const dartGroundT = (2 * vy) / G_EARTH + 0.001;
-  const endT = willHit ? tCross : Math.min(dartGroundT, MONKEY_GROUND_T);
-  return { vx, vy, tCross, interceptY, willHit, endT };
-}
-
 /**
  * FIG.02c — the monkey and the hunter. The dart is fired straight at the
  * monkey, which lets go at the same instant; both fall ½gt² below where they
@@ -67,19 +48,18 @@ export function MonkeyHunterScene() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const { expanded } = useSceneView();
   const { width, height } = useSceneSize(containerRef, {
     ratio: 0.62,
     maxHeight: MAX_HEIGHT,
     minHeight: 220,
     initialWidth: 640,
-    // In full view the scene keeps true proportions and the extra room
-    // becomes sky and ground, so any shape works.
+    // The scene keeps true proportions and the extra room becomes sky, so any
+    // shape works.
     fullView: "fill",
   });
   const [speed, setSpeed] = useState(16);
   const playbackRef = useRef<ScenePlayback | null>(null);
-  const { vx, vy, tCross, interceptY, willHit, endT } = shot(speed);
+  const { vx, vy, tCross, meetY, meets, endT } = aimedShot(speed, DX, DY);
 
   // Every pixel size goes through `u`; the monkey, cannon and dart through
   // `o`, so they grow with a tall canvas (docs/figure-full-view.md).
@@ -88,9 +68,8 @@ export function MonkeyHunterScene() {
   const objectScale = Math.min(2.6, Math.max(scale, height / MAX_HEIGHT));
   const o = (n: number) => n * objectScale;
 
-  // Layout. Inline the world window is stretched to the plot as it always
-  // was; in full view a metre is the same length both ways, the ground stays
-  // at the same height and the spare room goes to the sides and the sky.
+  // Layout. A metre is the same length both ways, so the aim and the fall are
+  // drawn at their true angles; spare room goes to the sides and the sky.
   const padL = u(30);
   const padR = u(30);
   const padT = u(20);
@@ -99,25 +78,21 @@ export function MonkeyHunterScene() {
   const plotH = height - padT - padB;
   const spanX = WORLD.xMax - WORLD.xMin;
   const spanY = WORLD.yMax - WORLD.yMin;
-  const mx = expanded ? Math.min(plotW / spanX, plotH / spanY) : plotW / spanX;
-  const my = expanded ? mx : plotH / spanY;
-  const left = padL + (plotW - spanX * mx) / 2;
+  const perMetre = Math.min(plotW / spanX, plotH / spanY);
+  const left = padL + (plotW - spanX * perMetre) / 2;
   const bottom = padT + plotH;
   const toPx = (x: number, y: number) => ({
-    px: left + (x - WORLD.xMin) * mx,
-    py: bottom - (y - WORLD.yMin) * my,
+    px: left + (x - WORLD.xMin) * perMetre,
+    py: bottom - (y - WORLD.yMin) * perMetre,
   });
   const cannonPx = toPx(CANNON.x, CANNON.y);
   const monkeyHome = toPx(MONKEY.x, MONKEY.y);
-  // The aim as drawn. Inline a metre is not equally long both ways, so this can
-  // differ a little from the true angle; the barrel has to lie on the aim line.
-  const drawnAim = Math.atan2(cannonPx.py - monkeyHome.py, monkeyHome.px - cannonPx.px);
 
   /** Monkey and dart at scene time `time` (seconds since the trigger). */
   const stateAt = (time: number) => {
     const tr = Math.min(Math.max(time, 0), endT);
-    const monkeyY = time > 0 ? Math.max(0, MONKEY.y - 0.5 * G_EARTH * tr * tr) : MONKEY.y;
-    const dartY = vy * tr - 0.5 * G_EARTH * tr * tr;
+    const monkeyY = time > 0 ? Math.max(0, MONKEY.y - fallenBy(tr)) : MONKEY.y;
+    const dartY = vy * tr - fallenBy(tr);
     return {
       tr,
       fired: time > 0,
@@ -125,7 +100,7 @@ export function MonkeyHunterScene() {
       dart: toPx(vx * tr, Math.max(dartY, 0)),
       /** Where the dart would be without gravity: on the aim line. */
       aimPoint: toPx(vx * tr, vy * tr),
-      drop: 0.5 * G_EARTH * tr * tr,
+      drop: fallenBy(tr),
     };
   };
 
@@ -184,14 +159,14 @@ export function MonkeyHunterScene() {
       ctx.setLineDash([]);
       if (aimFocused) {
         ctx.beginPath();
-        ctx.arc(cannonPx.px, cannonPx.py, o(34) + u(6), -drawnAim, 0);
+        ctx.arc(cannonPx.px, cannonPx.py, o(34) + u(6), -AIM_ANGLE, 0);
         ctx.stroke();
         const r = o(34) + u(18);
         drawLabel(
           ctx,
           `θ = ${AIM_DEG.toFixed(1)}°`,
-          cannonPx.px + r * Math.cos(drawnAim / 2),
-          cannonPx.py - r * Math.sin(drawnAim / 2),
+          cannonPx.px + r * Math.cos(AIM_ANGLE / 2),
+          cannonPx.py - r * Math.sin(AIM_ANGLE / 2),
           { bounds, color: tokens.cyan, font: tokens.fontLabel, plate: tokens.bg1, scale },
         );
       }
@@ -205,7 +180,7 @@ export function MonkeyHunterScene() {
         ctx.beginPath();
         for (let i = 0; i <= 40; i++) {
           const tt = (i / 40) * endT;
-          const p = toPx(vx * tt, Math.max(vy * tt - 0.5 * G_EARTH * tt * tt, 0));
+          const p = toPx(vx * tt, Math.max(vy * tt - fallenBy(tt), 0));
           if (i === 0) ctx.moveTo(p.px, p.py);
           else ctx.lineTo(p.px, p.py);
         }
@@ -227,7 +202,7 @@ export function MonkeyHunterScene() {
       // Cannon: a barrel rotated to the aim angle on a block.
       ctx.save();
       ctx.translate(cannonPx.px, cannonPx.py);
-      ctx.rotate(-drawnAim); // screen y is inverted
+      ctx.rotate(-AIM_ANGLE); // screen y is inverted
       ctx.fillStyle = tokens.axes;
       ctx.fillRect(o(-4), o(-8), o(34), o(16));
       ctx.fillStyle = tokens.gridHeavy;
@@ -243,7 +218,7 @@ export function MonkeyHunterScene() {
         ctx.beginPath();
         for (let i = 0; i <= 30; i++) {
           const tt = (i / 30) * s.tr;
-          const p = toPx(vx * tt, Math.max(vy * tt - 0.5 * G_EARTH * tt * tt, 0));
+          const p = toPx(vx * tt, Math.max(vy * tt - fallenBy(tt), 0));
           if (i === 0) ctx.moveTo(p.px, p.py);
           else ctx.lineTo(p.px, p.py);
         }
@@ -280,8 +255,8 @@ export function MonkeyHunterScene() {
       }
 
       // Where they meet, forecast from the speed.
-      if (activeKey === "meetTime" && willHit) {
-        const meet = toPx(MONKEY.x, interceptY);
+      if (activeKey === "meetTime" && meets) {
+        const meet = toPx(MONKEY.x, meetY);
         drawFocusRing(ctx, meet.px, meet.py, o(14), tokens.cyan, scale);
       }
     },
@@ -292,14 +267,14 @@ export function MonkeyHunterScene() {
   // A new speed keeps the shot at the same fraction of its run, so dragging
   // the slider after a shot shows where each speed meets the monkey.
   const changeSpeed = (next: number) => {
-    playback.seek((playback.getTime() / endT) * shot(next).endT);
+    playback.seek((playback.getTime() / endT) * aimedShot(next, DX, DY).endT);
     setSpeed(next);
   };
 
   const now = playback.time;
   const status = !(now > 0)
     ? t("statusReady")
-    : !willHit
+    : !meets
       ? t("statusMiss")
       : now >= endT
         ? t("statusHit")
@@ -328,7 +303,7 @@ export function MonkeyHunterScene() {
               { label: t("aim"), value: `${AIM_DEG.toFixed(1)}°`, guideKey: "aim" },
               {
                 label: t("meetTime"),
-                value: willHit ? `${tCross.toFixed(2)} s` : t("noMeet"),
+                value: meets ? `${tCross.toFixed(2)} s` : t("noMeet"),
                 color: "var(--color-cyan)",
                 guideKey: "meetTime",
               },

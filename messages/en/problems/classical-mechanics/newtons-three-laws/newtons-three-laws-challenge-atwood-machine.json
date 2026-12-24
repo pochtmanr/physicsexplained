@@ -1,8 +1,8 @@
 {
-  "statement": "Two masses are connected by a light inextensible string over a massless, frictionless pulley (an Atwood machine). Mass m₁ = 4 kg hangs on the left and mass m₂ = 6 kg hangs on the right. Find the acceleration of the system and the tension in the string.",
+  "statement": "Two masses are connected by a light inextensible string over a massless, frictionless pulley (an Atwood machine). Mass m₁ = 4 kg hangs on one side and mass m₂ = 6 kg on the other. Find the acceleration of the system and the tension in the string.",
   "steps": {
     "approach": {
-      "prompt": "What net force drives the two-mass system into motion?",
+      "prompt": "Measured along the string, what net force sets the two masses in motion?",
       "choices": [
         {
           "id": "a",
@@ -63,5 +63,5 @@
     }
   },
   "finalAnswerProse": "The system accelerates at approximately 1.96 m/s² (m₂ downward, m₁ upward), and the string tension is approximately 47.1 N.",
-  "walkthrough": "An Atwood machine requires treating the two masses as a single system connected by a string. The string is inextensible, so both masses have the same magnitude of acceleration a — one moves up while the other moves down.\n\nThe net force driving the system comes from gravity acting on both masses, but acting in opposite directions because the string reverses the direction for one of them. The heavier side wins: F_net = (m₂ − m₁)g = (6 − 4) × 9.807 ≈ 19.61 N.\n\nBoth masses resist the acceleration, so the total inertia is m_total = m₁ + m₂ = 10 kg. Newton's second law for the system gives a = F_net / m_total = 19.61 / 10 ≈ 1.96 m/s².\n\nTo find the string tension, isolate m₁ (the rising mass). Two forces act on it: gravity m₁g downward, and tension T upward. Net force is upward at m₁a: T − m₁g = m₁a, so T = m₁(g + a) = 4 × (9.807 + 1.961) ≈ 47.1 N. Notice the tension is greater than m₁g (which would be 39.2 N) because it must accelerate the mass upward on top of supporting it against gravity. You can verify using m₂: m₂g − T = m₂a gives T = m₂(g − a) = 6 × (9.807 − 1.961) ≈ 47.1 N — identical, confirming the solution."
+  "walkthrough": "An Atwood machine requires treating the two masses as a single system connected by a string. The string is inextensible, so both masses have the same magnitude of acceleration a — one moves up while the other moves down.\n\nThe net force driving the system comes from gravity acting on both masses, but along the string the two weights act against each other, because the pulley turns the string round. The heavier side wins: F_net = (m₂ − m₁)g = (6 − 4) × 9.807 ≈ 19.61 N.\n\nBoth masses resist the acceleration, so the total inertia is m_total = m₁ + m₂ = 10 kg. Newton's second law for the system gives a = F_net / m_total = 19.61 / 10 ≈ 1.96 m/s².\n\nTo find the string tension, isolate m₁ (the rising mass). Two forces act on it: gravity m₁g downward, and tension T upward. Net force is upward at m₁a: T − m₁g = m₁a, so T = m₁(g + a) = 4 × (9.807 + 1.961) ≈ 47.1 N. Notice the tension is greater than m₁g (which would be 39.2 N) because it must accelerate the mass upward on top of supporting it against gravity. You can verify using m₂: m₂g − T = m₂a gives T = m₂(g − a) = 6 × (9.807 − 1.961) ≈ 47.1 N — identical, confirming the solution."
 }

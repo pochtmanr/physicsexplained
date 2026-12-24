@@ -1,7 +1,13 @@
 {
   "name": "Fictitious Force in an Accelerating Frame",
-  "whatItSolves": "Gives the extra force you must add to every object in order to use Newton's second law inside a frame that accelerates in a straight line at a_frame. It points opposite to the frame's acceleration.",
-  "whenToUse": "Working from inside a lift, a braking car, a launching rocket. Add −m·a_frame to the real forces on each object and then treat the frame as if it were inertial.",
-  "whenNotTo": "Never add it in an inertial frame: there the acceleration appears on the other side of F = m·a. It is not an interaction, so it has no third-law partner. A rotating frame needs centrifugal and Coriolis terms as well.",
-  "commonMistakes": "Pointing it along the frame's acceleration. Adding it while also writing m·a for the object, which counts the acceleration twice. Looking for the object that exerts it."
+  "whatItSolves": "Gives the extra force to add to every object when Newton's second law is used inside a frame that accelerates in a straight line. It points opposite to the acceleration of the frame.",
+  "whenToUse": "Working from inside a lift, a braking train or a launching rocket. Add −m·a_frame to the real forces on each object, then treat the frame as if it were inertial. The effect is the same as replacing gravity g by g − a_frame.",
+  "whenNotTo": "Never add it in an inertial frame: there the acceleration already stands on the other side of F = m·a. A frame that turns needs the centrifugal and Coriolis forces instead, and the Euler force if its spin changes.",
+  "commonMistakes": "Pointing it along the acceleration of the frame. Adding it while also writing m·a for the object as seen from the ground, which counts the acceleration twice. Looking for the object that exerts it: there is none, and no third-law partner.",
+  "validity": "Holds exactly in Newtonian mechanics for a frame that accelerates without turning. The acceleration of the frame is measured from an inertial frame.",
+  "symbols": {
+    "F_fict": "Fictitious force on the object, a vector. It exists only in the description made from the accelerating frame.",
+    "m": "Mass of the object.",
+    "a_frame": "Acceleration of the frame relative to an inertial frame, a vector."
+  }
 }

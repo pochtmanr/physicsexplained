@@ -1,0 +1,154 @@
+{
+  "glossary": [
+    {
+      "slug": "friction",
+      "title": "friction",
+      "subtitle": "The force between two touching surfaces that resists their sliding over each other.",
+      "definition": [
+        "Friction is the force between two surfaces that resists their sliding over each other. Static friction holds a resting body in place and grows with the push up to a limit, f_s ≤ μ_s N. Kinetic friction acts while the surfaces slide and has one value, f_k = μ_k N. Here N is the normal force that presses the surfaces together and μ the coefficient of friction, about 0.5 and 0.3 for wood on wood, 1.0 and 0.7 for rubber on dry concrete.",
+        "Hard surfaces meet only on the tops of their microscopic hills. These flatten until they can carry the load, so the area that really touches is the load divided by the hardness of the material. The atoms bond there, and sliding must shear the bonds. This is why friction goes with the load and hardly depends on the size of the faces.",
+        "Friction opposes sliding, not motion: it is the friction of the ground on a shoe that pushes a walker forward. Sliding turns kinetic energy into heat. Oil, wheels and ball bearings reduce the loss. The laws are approximations and fail for soft rubber, sticky surfaces and very clean metals."
+      ],
+      "history": "Leonardo da Vinci noted in about 1493 that friction doubles with the weight, but did not publish it. Guillaume Amontons reported the same to the Paris Academy in 1699, and that the size of the surfaces does not matter. Charles-Augustin de Coulomb's experiments, printed in 1785, separated friction at rest from friction in motion. In 1939 Philip Bowden and David Tabor measured how small the area of real contact is.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "guillaume-amontons",
+        "isaac-newton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "friction-and-drag"
+        }
+      ]
+    },
+    {
+      "slug": "static-friction",
+      "title": "static friction",
+      "subtitle": "The friction that keeps a resting body from sliding; it matches the pull up to a limit.",
+      "definition": [
+        "Static friction is the force that keeps two touching surfaces from starting to slide. It is exactly as large as is needed to hold the body still, from zero up to a limit: f_s ≤ μ_s N, where N is the normal force and μ_s the coefficient of static friction. A 10 kg wooden box on a wooden floor (μ_s = 0.5) stays put until the push passes 49 N.",
+        "On a slope the body holds until the angle reaches the angle of repose, given by tan θ = μ_s: about 27° for wood on wood and 45° for rubber on dry concrete. The mass cancels. For heaps of loose grains the angle also depends on the shape of the grains; dry sand stands at about 34°.",
+        "The limit usually lies above the kinetic friction that acts after the body breaks loose, though for some pairs, such as Teflon on steel, the two are equal. It tends to grow slowly with the time the surfaces have rested on each other. Walking, driving and turning a corner all rely on static friction, because the sole or the tyre does not slide on the ground."
+      ],
+      "history": "Guillaume Amontons reported in 1699 that the force that moves a loaded surface is about a third of the load. In 1779 Charles-Augustin de Coulomb found that a loaded sledge is harder to start the longer it has stood, within seconds for wood on wood and over days for iron on oak. In 1994 James Dieterich and Brian Kilgore watched the touching spots grow with the logarithm of time.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "guillaume-amontons"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "friction-and-drag"
+        }
+      ]
+    },
+    {
+      "slug": "kinetic-friction",
+      "title": "kinetic friction",
+      "subtitle": "The friction between surfaces that are sliding over each other; it turns motion into heat.",
+      "definition": [
+        "Kinetic friction, or sliding friction, acts between two surfaces that slide over each other, against the relative motion. To a good first approximation it is f_k = μ_k N, the normal force times the coefficient of kinetic friction, whatever the speed and the size of the faces. Typical values of μ_k are 0.3 for wood on wood and 0.7 for rubber on dry concrete.",
+        "A body sliding freely on a level floor slows at the rate μ_k g and stops after v²/(2 μ_k g), whatever its mass. Its kinetic energy goes into heat at the rate μ_k N v. At twice the speed it slides four times as far.",
+        "The simple law has limits. Cast-iron brake blocks on steel wheels had a coefficient of 0.33 when just moving and 0.11 at 88 km/h. Heating changes the surfaces. Steel on ice goes from about 0.5 at −100 °C to about 0.01 near −7 °C, and rises again close to melting. With a lubricant, friction depends on speed and viscosity."
+      ],
+      "history": "Coulomb's memoir, printed in 1785, gave separate values for starting a sledge and for keeping it moving, and found the second almost independent of speed. In 1878 Douglas Galton and George Westinghouse measured brake blocks on a moving train and showed that at railway speeds friction falls as speed rises.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "guillaume-amontons"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "friction-and-drag"
+        }
+      ]
+    },
+    {
+      "slug": "drag",
+      "title": "drag",
+      "subtitle": "The force of a liquid or gas on a body moving through it, against the motion.",
+      "definition": [
+        "Drag is the force that a fluid exerts on a body moving through it, against the motion relative to the fluid. Unlike friction between solids it depends strongly on speed and vanishes at rest. It also depends on size, shape, and the density and viscosity of the fluid.",
+        "It has two parts. Viscosity gives a drag proportional to the speed, F = bv, with b = 6πηr for a sphere. Pushing the fluid aside gives a drag proportional to its square, F = ½ρC_dAv², where A is the frontal area and C_d the drag coefficient. The Reynolds number decides which matters: the first part alone is enough well below 1, the second above about 1,000, and in between both count. For a sphere they are equal near 50.",
+        "For almost everything visible in air the square law applies. Twice the speed means four times the force and eight times the power. Drag sets the terminal velocity of falling bodies, shortens the flight of thrown balls, and takes most of the power of a car on a motorway."
+      ],
+      "history": "Isaac Newton treated resistance proportional to the speed and to its square in the Principia of 1687. In 1752 Jean le Rond d'Alembert proved that a fluid without viscosity would give no drag at all. George Gabriel Stokes calculated the viscous drag on a sphere in 1850, and Ludwig Prandtl explained in 1904 how a thin layer at the surface creates the wake behind a body.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "george-gabriel-stokes",
+        "isaac-newton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "friction-and-drag"
+        }
+      ]
+    },
+    {
+      "slug": "drag-coefficient",
+      "title": "drag coefficient",
+      "subtitle": "A number without units that says how strongly a shape resists motion through a fluid.",
+      "definition": [
+        "The drag coefficient C_d compares the drag on a body with the force of the oncoming fluid on its area: C_d = 2F/(ρAv²). It has no units. Size, speed and density are divided out, so what remains belongs mainly to the shape: about 0.04 for a streamlined body, 0.25 to 0.3 for a modern car, 0.45 for a sphere, 1.1 for a flat disc.",
+        "It also depends on the Reynolds number. For a smooth sphere it is 24/Re in slow, viscous flow, which is Stokes' law. From about 1,000 to 300,000 it stays between 0.39 and 0.50, and drag grows with the square of the speed. Near 300,000 it falls about fivefold. This drag crisis comes when the thin layer at the surface turns turbulent and leaves a narrower wake. Roughness brings it on earlier, which is why golf balls have dimples.",
+        "A coefficient means something only together with its reference area. For cars, balls and people that is the frontal area, for wings the area seen from above. The force depends on the product C_dA, the drag area."
+      ],
+      "history": "Isaac Newton's falling globes of 1710 already tested a law with area, density and the square of the speed. Gustave Eiffel found the drag crisis in his wind tunnel in 1912, and Ludwig Prandtl explained it in 1914. The formulas now widely used for the whole curve of a sphere were published by Roland Clift, John Grace and Martin Weber in 1978.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "isaac-newton",
+        "george-gabriel-stokes"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "friction-and-drag"
+        }
+      ]
+    },
+    {
+      "slug": "stokes-law",
+      "title": "Stokes' law",
+      "subtitle": "The drag on a small sphere moving slowly through a viscous fluid: F = 6πηrv.",
+      "definition": [
+        "Stokes' law gives the drag on a sphere that moves slowly through a viscous fluid: F = 6πηrv, where η is the viscosity, r the radius and v the speed. The force grows with the radius and not with the area, and the density of the fluid does not appear.",
+        "A sphere sinking under its weight reaches the steady speed v = 2r²(ρ_s − ρ)g/(9η). Timing a ball between two marks therefore measures the viscosity of the liquid. Because the speed grows with r², fine particles settle very slowly: a grain of silt 0.01 mm across needs about three hours for a metre of water.",
+        "The law holds for a Reynolds number well below 1. At 1 the real drag is already some 15% higher, at 100 more than four times and at 1,000 about twenty times what the law gives. It assumes a smooth, rigid sphere far from any wall. For drops in air of a few micrometres a small correction is needed, because the air is made of separate molecules."
+      ],
+      "history": "George Gabriel Stokes derived the law in a paper on pendulums read in Cambridge in December 1850, and used it to explain why clouds stay up. Robert Millikan and Harvey Fletcher weighed oil drops with it from 1909. Millikan's paper of 1913 corrected the law for very small drops and gave the elementary charge as 1.592 × 10⁻¹⁹ C, within 1% of the present value.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "george-gabriel-stokes"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "friction-and-drag"
+        }
+      ]
+    },
+    {
+      "slug": "terminal-velocity",
+      "title": "terminal velocity",
+      "subtitle": "The steady speed of a falling body once drag has grown to equal its weight.",
+      "definition": [
+        "Terminal velocity is the steady speed that a falling body reaches when the drag of the air or liquid around it equals its weight, less any buoyancy. The forces cancel, so the body goes on falling without speeding up.",
+        "For large, fast bodies, where drag grows with the square of the speed, it is √(2mg/(ρC_dA)): about 55 m/s for a skydiver lying flat, and 240 to 290 km/h head-down. For tiny, slow ones Stokes' law gives 2r²(ρ_s − ρ)g/(9η): about 1.2 cm/s for a cloud droplet 0.02 mm across.",
+        "The speed only approaches this value and never quite reaches it. A flat skydiver has 95% of it after about 10 seconds and 340 metres. Of two bodies with the same size and shape the heavier falls faster, because it needs more drag to balance its weight."
+      ],
+      "history": "Galileo argued in 1638 that a body falling through a medium ends up moving uniformly. Isaac Newton had glass globes dropped inside St Paul's Cathedral in 1710 to test his theory of resistance. In 1850 George Gabriel Stokes calculated the speed of cloud droplets, and Robert Millikan later used the falling speed of oil drops to weigh them.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "george-gabriel-stokes"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "friction-and-drag"
+        }
+      ]
+    }
+  ]
+}

@@ -21,11 +21,18 @@ import {
   useSceneTokens,
 } from "@/components/physics/_shared";
 import { acceleration } from "@/lib/physics/newton";
+import { advanceUniform, speedAfterDistance } from "@/lib/physics/newtons-laws";
 
 /** Length of the track, in metres; the run ends when the ball reaches it. */
 const TRACK_METRES = 10;
 /** Inline height cap; objects grow past it in full view. */
 const MAX_HEIGHT = 340;
+const MAX_FORCE = 10; // N
+const MAX_MASS = 8; // kg
+/** Length of the force arrow per newton, at object scale 1; the same at every force. */
+const PX_PER_NEWTON = 7;
+/** Radius of the drawn ball, at object scale 1. */
+const ballRadius = (mass: number) => 8 + Math.sqrt(mass) * 4;
 /** Pixels per metre (at scale 1) from which the track gains 1 m marks. Never inline. */
 const FINE_TRACK_PX_PER_METRE = 100;
 
@@ -49,6 +56,10 @@ function arrow(
   headLength: number,
   headHalf: number,
 ) {
+  // A short arrow gets a short head, so its length stays true.
+  const shrink = Math.min(1, Math.abs(x1 - x0) / (1.5 * headLength));
+  headLength *= shrink;
+  headHalf *= shrink;
   ctx.strokeStyle = color;
   ctx.fillStyle = color;
   ctx.lineWidth = lineWidth;
@@ -100,16 +111,17 @@ export function FMaScene() {
   const objectScale = Math.min(2.6, Math.max(scale, height / MAX_HEIGHT));
   const o = (n: number) => n * objectScale;
 
-  const padX = u(30);
+  const padX = Math.max(u(30), o(22));
   const floorY = height - u(30) - o(30);
   const plotLeft = padX;
   const plotRight = width - padX;
-  const trackW = plotRight - plotLeft;
+  // Room past the 10 m mark for the largest ball and the longest arrow.
+  const trackW = plotRight - plotLeft - o(ballRadius(MAX_MASS) + 2 + MAX_FORCE * PX_PER_NEWTON) + padX - u(6);
   const pxPerMetre = trackW / TRACK_METRES;
   const toPx = (metres: number) => plotLeft + Math.min(metres, TRACK_METRES) * pxPerMetre;
-  const ballR = o(8 + Math.sqrt(mass) * 4);
+  const ballR = o(ballRadius(mass));
   const ballY = floorY - ballR - o(2);
-  const arrowLen = o(Math.min(90, force * 10));
+  const arrowLen = o(force * PX_PER_NEWTON);
   const tickRowBottom = floorY + u(26);
 
   // The ball (its mass), the force arrow, or the track's metre marks.
@@ -119,7 +131,7 @@ export function FMaScene() {
     if (Math.hypot(px - ballX, py - ballY) <= ballR + reach) return "mass";
     const x0 = ballX + ballR + o(2);
     if (px >= x0 && px <= x0 + arrowLen + reach && Math.abs(py - ballY) <= reach) return "force";
-    if (px >= plotLeft - reach && px <= plotRight + reach && py >= floorY - u(4) && py <= tickRowBottom) {
+    if (px >= plotLeft - reach && px <= toPx(TRACK_METRES) + reach && py >= floorY - u(4) && py <= tickRowBottom) {
       return "position";
     }
     return null;
@@ -131,12 +143,12 @@ export function FMaScene() {
     simulation: {
       step: (dt) => {
         const { x, v } = runRef.current;
-        const nextX = x + v * dt + 0.5 * a * dt * dt;
-        if (nextX >= TRACK_METRES) {
+        const next = advanceUniform(runRef.current, a, dt);
+        if (next.x >= TRACK_METRES) {
           // Arrive exactly at the end, with the speed the constant force gives there.
-          runRef.current = { x: TRACK_METRES, v: Math.sqrt(v * v + 2 * a * (TRACK_METRES - x)) };
+          runRef.current = { x: TRACK_METRES, v: speedAfterDistance(v, a, TRACK_METRES - x) };
         } else {
-          runRef.current = { x: nextX, v: v + a * dt };
+          runRef.current = next;
         }
       },
       reset: () => {
@@ -271,7 +283,7 @@ export function FMaScene() {
             guideKey="force"
             value={force}
             min={0.5}
-            max={10}
+            max={MAX_FORCE}
             step={0.1}
             onChange={change(setForce, force)}
             onCommit={commit}
@@ -282,7 +294,7 @@ export function FMaScene() {
             guideKey="mass"
             value={mass}
             min={0.5}
-            max={8}
+            max={MAX_MASS}
             step={0.1}
             onChange={change(setMass, mass)}
             onCommit={commit}

@@ -1,7 +1,15 @@
 {
-  "name": "Quadratic Drag Force (Newtonian)",
-  "whatItSolves": "Gives the aerodynamic drag on a body moving at moderate to high speeds: F = ½ρC_d Av². The drag grows with the square of speed, which is why doubling your speed requires four times the force to maintain constant velocity.",
-  "whenToUse": "High-Reynolds-number flows: cars, cyclists, skydivers, balls in air. C_d (drag coefficient) and A (cross-sectional area) are looked up or given; ρ is the fluid density.",
-  "whenNotTo": "Overestimates drag at very low speeds (Stokes regime, Re ≪ 1). C_d changes with angle of attack and Reynolds number, so the formula is not exact for objects with complex shapes. Compressible flow (near or above Mach 1) requires separate treatment.",
-  "commonMistakes": "Forgetting the ½ factor. Using the wrong area A — it is the frontal (cross-sectional) area, not the surface area. Mixing up C_d (dimensionless drag coefficient) with b (dimensional Stokes drag coefficient)."
+  "name": "Quadratic Drag",
+  "whatItSolves": "Gives the drag on a body that moves fast enough to throw the fluid aside: half the fluid's density times the drag coefficient, the frontal area and the square of the speed.",
+  "whenToUse": "Cars, cyclists, balls, falling people, parachutes, large raindrops: Reynolds numbers from about a thousand up. It also gives the power needed to hold a speed, which grows as the cube of the speed.",
+  "whenNotTo": "Not for tiny or very slow bodies, where viscosity rules and drag is proportional to the speed. Not with a constant Cd near or above the speed of sound.",
+  "commonMistakes": "Leaving out the factor one half. Using the whole surface area instead of the area seen from the front. Forgetting that doubling the speed makes the drag four times as large. Treating Cd as a constant of nature: it depends on shape and on the Reynolds number.",
+  "validity": "Cd is roughly constant only over a range of Reynolds numbers; for a smooth sphere it is between 0.4 and 0.5 from about one thousand to two hundred thousand, and then falls sharply.",
+  "symbols": {
+    "F_d": "Drag force, against the motion through the fluid.",
+    "rho": "Density of the fluid, not of the body.",
+    "C_d": "Drag coefficient, a pure number set by shape and Reynolds number.",
+    "A": "Frontal area: the area of the body seen from the front.",
+    "v": "Speed relative to the fluid."
+  }
 }

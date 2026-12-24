@@ -1,5 +1,5 @@
 {
-  "statement": "A projectile is launched from the origin at 45 m/s and 37° above horizontal. Find the total time of flight, the position (x, y) of the projectile at exactly half the flight time, the vertical velocity at that moment, and the speed at that moment. Explain what is physically special about the mid-flight instant.",
+  "statement": "A projectile is launched from the origin at 45 m/s, 37° above the horizontal, over flat ground. Find its time of flight, its position (x, y) at exactly half that time, and its vertical velocity and speed at that moment. Say what is special about this moment. Ignore the air.",
   "steps": {
     "approach": {
       "prompt": "On flat ground, what is special about the instant t = T/2?",
@@ -16,71 +16,71 @@
         {
           "id": "c",
           "text": "Its speed equals the launch speed.",
-          "why": "That happens at landing. At mid-flight the speed is at its smallest."
+          "why": "The launch speed returns only at landing. At mid-flight the speed is at its smallest."
         },
         {
           "id": "d",
           "text": "Its velocity is zero.",
-          "why": "The horizontal component never changes, so the projectile is still moving sideways."
+          "why": "Only the vertical component is zero. The horizontal one never changes, so the projectile keeps moving."
         }
       ]
     },
     "vx": {
-      "prompt": "Find the horizontal component of the initial velocity.",
-      "hint": "vₓ = v₀·cos(θ). It stays constant for the whole flight.",
+      "prompt": "Find the horizontal component of the launch velocity.",
+      "hint": "v_x = v₀·cos θ. It stays the same for the whole flight.",
       "commonMistakes": [
-        "Using sin instead of cos for the horizontal component",
-        "Recalculating vₓ at t_mid instead of recognising it is constant"
+        "Using the sine instead of the cosine",
+        "Leaving the calculator in radians when entering 37"
       ]
     },
     "vy0": {
-      "prompt": "Find the vertical component of the initial velocity.",
-      "hint": "vy₀ = v₀·sin(θ).",
+      "prompt": "Find the vertical component of the launch velocity.",
+      "hint": "v_y = v₀·sin θ at launch.",
       "commonMistakes": [
-        "Using cos instead of sin"
+        "Using the cosine instead of the sine"
       ]
     },
     "T": {
-      "prompt": "Find the total time of flight.",
-      "hint": "T = 2·v₀·sin(θ)/g — the time for the projectile to rise and return to launch height.",
+      "prompt": "Find the time of flight.",
+      "hint": "The projectile is back at launch height after T = 2·v₀·sin θ / g.",
       "commonMistakes": [
-        "Writing T = v₀/g instead of T = 2·v₀·sin(θ)/g",
-        "Using the full speed v₀ without the sin(θ) factor"
+        "Leaving out the factor 2",
+        "Using the full launch speed instead of its vertical part"
       ]
     },
     "x_mid": {
       "prompt": "Write a formula for the x-coordinate at t = T/2 in terms of v_0, theta and g.",
-      "hint": "x = vₓ·t, with t = T/2 = v₀·sin θ / g.",
+      "hint": "x = v_x·t, with t = T/2 = v₀·sin θ / g.",
       "commonMistakes": [
-        "Substituting T instead of T/2",
-        "Adding a ½g·t² term to the horizontal equation (gravity has no horizontal component)"
+        "Using T instead of T/2",
+        "Adding a ½g·t² term: gravity has no horizontal part"
       ]
     },
     "y_mid": {
-      "prompt": "Find the y-coordinate of the projectile at t = T/2.",
-      "hint": "y(t) = vy₀·t - ½·g·t². Substitute t = T/2. You will find this equals the peak height H.",
+      "prompt": "Find the height of the projectile at t = T/2.",
+      "hint": "y = v_y·t − ½g·t² with t = T/2. This is the greatest height of the flight.",
       "commonMistakes": [
-        "Omitting the ½·g·t² term and getting y = vy₀·(T/2) instead of the correct parabolic value",
-        "Using T instead of T/2 for t (the ball is back at y=0 at t=T, not at its peak)"
+        "Leaving out the ½g·t² term, which doubles the height",
+        "Using T instead of T/2, which gives zero"
       ]
     },
     "vy_mid": {
       "prompt": "What is the vertical velocity at t = T/2?",
-      "hint": "vy(t) = vy₀ - g·t. At t = T/2 = vy₀/g, you get vy(T/2) = vy₀ - g·(vy₀/g) = 0.",
+      "hint": "The vertical velocity at time t is v₀·sin θ − g·t. Put in t = v₀·sin θ / g.",
       "commonMistakes": [
-        "Expecting a non-zero vertical velocity at mid-flight without realising mid-flight IS the peak",
-        "Confusing mid-range (the horizontal midpoint) with mid-flight (the temporal midpoint, which is the peak)"
+        "Giving the vertical velocity at launch",
+        "Concluding that the acceleration is zero as well; it is still g, downward"
       ]
     },
     "speed_mid": {
       "prompt": "What is the speed of the projectile at t = T/2?",
-      "hint": "speed = sqrt(vₓ² + vy_mid²). Since vy_mid = 0 at the peak, speed_mid = vₓ.",
+      "hint": "The speed is √(v_x² + v_y²), and v_y is zero at this moment.",
       "commonMistakes": [
-        "Including vy_mid in the calculation even after finding it equals zero",
-        "Reporting the launch speed v₀ instead of the mid-flight speed vₓ"
+        "Answering zero, as if the projectile stood still at the top",
+        "Giving the launch speed"
       ]
     }
   },
-  "finalAnswerProse": "At mid-flight (t ≈ 2.79 s), the projectile is at x ≈ 100.5 m, y ≈ 37.6 m above the ground, moving purely horizontally at 35.9 m/s — the peak of its arc.",
-  "walkthrough": "Decompose the launch: vₓ = 45·cos(37°) ≈ 35.93 m/s, vy₀ = 45·sin(37°) ≈ 27.08 m/s. The total time of flight is T = 2·vy₀/g = 2·27.08/9.807 ≈ 5.52 s.\n\nAt t_mid = T/2 ≈ 2.76 s the horizontal position is x_mid = vₓ·t_mid ≈ 35.93·2.76 ≈ 99.2 m. The vertical position is y_mid = vy₀·t_mid - ½·g·t_mid² ≈ 27.08·2.76 - ½·9.807·2.76² ≈ 74.74 - 37.36 ≈ 37.4 m.\n\nThe vertical velocity at this moment is vy(t_mid) = vy₀ - g·t_mid = 27.08 - 9.807·2.76 ≈ 0. It is exactly zero — the ball has reached its peak. This is not a coincidence: the ball rises for exactly half the flight time and falls for the other half, by the symmetry of the parabola.\n\nAt the peak the velocity is entirely horizontal: speed_mid = vₓ ≈ 35.93 m/s. This is also the minimum speed during the flight — the ball is moving slowest at the top. After the peak, vy rebuilds in the downward direction, so the speed increases again until landing.\n\nThe y-coordinate at mid-flight equals the peak height: H = vy₀²/(2g) ≈ 27.08²/19.614 ≈ 37.4 m, confirming that mid-flight in time and maximum height are the same event."
+  "finalAnswerProse": "The flight lasts 5.52 s. At half that time, 2.76 s, the projectile is at x ≈ 99.2 m, y ≈ 37.4 m, the top of its path. Its vertical velocity is zero and it moves horizontally at 35.9 m/s.",
+  "walkthrough": "At launch v_x = 45·cos 37° ≈ 35.94 m/s and v_y = 45·sin 37° ≈ 27.08 m/s. The time of flight is T = 2 × 27.08/9.807 ≈ 5.52 s.\n\nHalfway through, at t ≈ 2.762 s, the horizontal distance is x = 35.94 × 2.762 ≈ 99.2 m. The height is y = 27.08 × 2.762 − ½ × 9.807 × 2.762² ≈ 74.79 − 37.39 ≈ 37.4 m.\n\nThe vertical velocity is 27.08 − 9.807 × 2.762 = 0. The projectile is at its highest point: it rises for exactly half of the flight and falls for the other half. The formula for the peak height confirms it: H = v_y²/(2g) = 733.4/19.61 ≈ 37.4 m.\n\nOnly the horizontal velocity is left, so the speed is 35.9 m/s, the smallest of the whole flight. The distance x is also half the range, which is 198.5 m."
 }

@@ -7,16 +7,18 @@ import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { ProjectileScene } from "@/components/physics/projectile-scene";
 import { VectorAdditionScene } from "@/components/physics/vector-addition-scene";
 import { MonkeyHunterScene } from "@/components/physics/monkey-hunter-scene";
+import { ProjectileDragScene } from "@/components/physics/projectile-drag-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Galileo Galilei", href: "/physicists/galileo-galilei" },
-  { type: "physicist", label: "Isaac Newton", href: "/physicists/isaac-newton" },
   { type: "physicist", label: "Evangelista Torricelli", href: "/physicists/evangelista-torricelli" },
   { type: "term", label: "Vector", href: "/dictionary/vector" },
   { type: "term", label: "Projectile Motion", href: "/dictionary/projectile-motion" },
   { type: "term", label: "Parabola", href: "/dictionary/parabola" },
   { type: "term", label: "Range", href: "/dictionary/range" },
   { type: "term", label: "Monkey and the Hunter", href: "/dictionary/monkey-and-hunter" },
+  { type: "term", label: "Drag", href: "/dictionary/drag" },
+  { type: "term", label: "Terminal Velocity", href: "/dictionary/terminal-velocity" },
 ]}>
 
 
@@ -26,140 +28,178 @@ import { MonkeyHunterScene } from "@/components/physics/monkey-hunter-scene";
   subtitle="How Galileo split one hard problem into two easy ones — and why a cannonball traces a parabola."
 />
 
-<Section index={1} title="Two motions at once">
+<Section index={1} title="The gunners' question">
 
-A cannonball leaves a cannon. It arcs up, curves over, falls. Ask any Renaissance gunner what path it draws and you would get a dozen different answers: a straight line that suddenly bends, a triangle, a half-circle tilted on its side. Tartaglia in 1537 drew a diagram showing an uphill segment, then a curved middle, then a downhill plunge — three separate motions stitched together. Nobody could agree on the shape.
+In Venice in 1537 a mathematics teacher named Niccolò Tartaglia published *Nova Scientia*, a "new science" of artillery. One question in it came from the gunners themselves: at what angle does a cannon shoot farthest? Tartaglia's answer was 45°, and it was right.
 
-In his last book, *Two New Sciences* (1638), <PhysicistLink slug="galileo-galilei">Galileo</PhysicistLink> settled it with a single idea. He imagined a ball rolled horizontally off the edge of a table. Another ball, at the same height, dropped straight down at the same instant. The rolling ball moves sideways and also falls; the dropped ball only falls. If you listen for the thud, they land at the same moment.
+His picture of the flight was not. In the physics he had learned, a ball could follow only one kind of motion at a time. First came the "violent" motion of the shot, along a straight line. Last came the "natural" motion of a falling weight, straight down. Between them he drew an arc of a circle to join the two.
 
-The horizontal motion does not slow the vertical motion, and the vertical motion does not slow the horizontal. The two directions ignore each other. A ball falling while also moving sideways is simply a ball falling, plus a ball moving sideways, with the two answers stacked on top of each other.
+About seventy years later, in Padua, <PhysicistLink slug="galileo-galilei">Galileo Galilei</PhysicistLink> let a ball roll down a ramp and off the edge of a table. One sheet of his notes, now called folio 116v, records how far from the table the ball landed. The historian Stillman Drake, who published the sheet in 1973, dated the work to 1608. The ramp set the horizontal speed, which grows as the square root of the height of release. If the fall from the table always takes the same time, however fast the ball is moving sideways, the landing distance must grow as that square root too. Galileo took the first row as given, calculated the others and wrote the measured distances beside them.
 
-That is the whole trick. One hard two-dimensional problem becomes two easy one-dimensional problems. Vertical: free fall, which we already solved in [motion in a straight line](/classical-mechanics/motion-in-a-straight-line). Horizontal: constant velocity, because (in vacuum) no force acts sideways. Solve each separately, then glue them back together, and you have the complete motion.
+<table>
+  <thead>
+    <tr><th>Height on the ramp</th><th>Distance calculated</th><th>Distance measured</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>300</td><td>800</td><td>800</td></tr>
+    <tr><td>600</td><td>1131</td><td>1172</td></tr>
+    <tr><td>800</td><td>1306</td><td>1328</td></tr>
+    <tr><td>828</td><td>1330</td><td>1340</td></tr>
+    <tr><td>1000</td><td>1460</td><td>1500</td></tr>
+  </tbody>
+</table>
 
-Galileo pushed the reasoning to its conclusion: the combined path is an exact parabola. It is the first trajectory in the history of physics that was written down as an equation rather than sketched from guesswork.
+The lengths are in *punti*, a little under a millimetre each. The largest disagreement is below 4%. Galileo left no explanation on the sheet, and historians still argue about the details of the set-up. The numbers fit one idea: the ball does two things at once, and neither disturbs the other.
 
 </Section>
 
-<Section index={2} title="Vectors">
+<Section index={2} title="Arrows that add">
 
-To stack motions in two directions, we need a compact language for quantities that have both a size and a direction. That language is the **<Term slug="vector">vector</Term>**.
+To put two motions together we need quantities that carry a direction as well as a size. Such a quantity is a <Term slug="vector">vector</Term>. <Term slug="velocity">Velocity</Term> is one: "18 metres per second" is a speed, and it becomes a velocity only when we also say which way.
 
-A vector is an arrow. It has a length — its *magnitude* — and it points somewhere. You write it as a pair of numbers, one for each axis: **v** = (vₓ, v_y). The magnitude is the length of the arrow, |**v**| = √(vₓ² + v_y²), recovered from Pythagoras. The direction is whatever angle the arrow makes with the horizontal.
+A vector is drawn as an arrow and written as its **components**, one number for each axis: $\mathbf v = (v_x, v_y)$. To add two vectors, add the components. On paper, draw the second arrow from the tip of the first; the sum runs from the start of the first to the end of the second.
 
-Two operations do almost all the work. The first is **addition**: to add two vectors, place them tip-to-tail. Start at the origin, draw the first arrow, then from its tip draw the second. The resultant is the arrow from the starting point to the final tip. Equivalently, add the components: (aₓ + bₓ, a_y + b_y). Order does not matter. If you drew the parallelogram instead, the resultant is the diagonal.
+<EquationBlock id="EQ.01">
+$$\mathbf a + \mathbf b = (a_x + b_x,\; a_y + b_y)$$
+</EquationBlock>
 
-The second is **projection onto axes** — breaking a single vector into components. An arrow of length v at angle θ above the horizontal has horizontal component v·cosθ and vertical component v·sinθ. Projection is just addition in reverse: any vector is the sum of its horizontal and vertical pieces.
+Lengths do not add this way. Walk 3 m east and then 4 m north, and you are 5 m from where you started, not 7 m. The length comes from Pythagoras, $|\mathbf v| = \sqrt{v_x^2 + v_y^2}$.
 
-<SceneCard caption="FIG.02a — drag the two vectors; watch the resultant" className="w-full">
+<SceneCard caption="FIG.02a — Two vectors and their sum. Drag either tip and compare the three lengths." className="w-full">
   <VectorAdditionScene />
 </SceneCard>
 
-That is most of the notation we need. Velocity is a vector, acceleration is a vector, position is a vector. The kinematic equations from the previous topic survive the move to two dimensions almost unchanged, so long as each equation is read component by component.
+The rule also works backwards. Any vector can be split into a horizontal and a vertical part that add up to it. A ball launched with speed $v_0$ at an angle $\theta$ above the horizontal has the parts
+
+<EquationBlock id="EQ.02">
+$$v_x = v_0\cos\theta, \qquad v_y = v_0\sin\theta$$
+</EquationBlock>
+
+At 18 m/s and 45° each part is 12.7 m/s. They are not halves of 18, because they are the sides of a right triangle and not pieces of a line.
 
 </Section>
 
-<Section index={3} title="The parabola">
+<Section index={3} title="Two motions make a parabola">
 
-Fire a ball from the origin with speed v at angle θ above the horizontal. Decompose the velocity into components once, at the moment of launch: vₓ = v·cosθ, v_y = v·sinθ.
+Now use the independence that the table test points to. After launch, with the air ignored, the only thing acting on the ball is gravity, and gravity points straight down. It has no horizontal part. So the horizontal velocity keeps its launch value, while the vertical velocity loses 9.81 m/s every second. Each direction is a problem already solved in [motion in a straight line](/classical-mechanics/motion-in-a-straight-line): uniform motion in one, <Term slug="free-fall">free fall</Term> with an upward start in the other.
 
-Now solve each axis separately. The horizontal axis has no force acting on it — we are ignoring air for the moment — so the horizontal velocity stays constant. The vertical axis has gravity pulling down at g, so the vertical velocity decreases linearly with time and the vertical position follows the familiar free-fall quadratic.
-
-<EquationBlock id="EQ.01">
-<div className="font-mono text-lg">x(t) = v·cosθ · t</div>
-<div className="font-mono text-lg">y(t) = v·sinθ · t − ½·g·t²</div>
+<EquationBlock id="EQ.03">
+$$x = v_0\cos\theta\; t, \qquad y = v_0\sin\theta\; t - \tfrac12 g t^2$$
 </EquationBlock>
 
-Two equations, one for each axis. Eliminate t from the first (t = x / (v·cosθ)) and substitute into the second:
+The two equations share only the time $t$. To find the shape of the path, remove it. The first gives $t = x/(v_0\cos\theta)$. Put that into the second:
 
-<EquationBlock id="EQ.02">
-<div className="font-mono text-lg">y(x) = x·tanθ − (g / (2·v²·cos²θ)) · x²</div>
+<EquationBlock id="EQ.04">
+$$y = x\tan\theta - \frac{g}{2v_0^2\cos^2\theta}\,x^2$$
 </EquationBlock>
 
-That is quadratic in x. The shape of the trajectory is a <Term slug="parabola">parabola</Term> — the same conic section Apollonius of Perga had studied in the third century BCE for purely geometric reasons, now turning up as the flight path of a cannonball. The coefficient of x² is negative, so the parabola opens downward.
+For a given launch, everything except $x$ is a fixed number. The height is a quadratic in the distance, and its graph is a <Term slug="parabola">parabola</Term>.
 
-<SceneCard caption="FIG.02b — angle, speed, and the arc" className="w-full">
+<SceneCard caption="FIG.02b — A launch without air. Change the angle and the speed, then draw all angles at once." className="w-full">
   <ProjectileScene />
 </SceneCard>
 
-Slide the angle and the speed. The horizontal velocity (green arrow) stays fixed while the ball is in flight. The vertical velocity (purple arrow) starts positive, shrinks to zero at the peak, flips sign, and grows negative. The ball keeps moving sideways the whole time — the horizontal motion is oblivious to what gravity is doing on the other axis.
+Watch the two arrows on the ball. The horizontal one never changes. The vertical one shrinks to nothing at the top, turns over and grows again. At the top the ball is not at rest: it still has its whole horizontal velocity, and its <Term slug="acceleration">acceleration</Term> is still $g$, downward.
+
+Galileo printed the result in 1638, in the Fourth Day of *Two New Sciences*. His first theorem there says that uniform horizontal motion combined with naturally accelerated vertical motion gives a semi-parabola, half of the full curve. He proved it for a horizontal launch only, and took the parabola for other angles without a proof. Bonaventura Cavalieri had already published a derivation of the curve in 1632. In 1644 <PhysicistLink slug="evangelista-torricelli">Evangelista Torricelli</PhysicistLink> extended the theory to every angle of launch.
 
 </Section>
 
-<Section index={4} title="Range, height, time of flight">
+<Section index={4} title="How high, how long, how far">
 
-Three numbers summarise a projectile's flight. How long is it in the air? How high does it get? How far does it travel before landing?
+Three results follow from EQ.03. Take a flight over level ground, landing at the height it started from.
 
-The time of flight is whatever value of t makes y return to zero. From y(t) = v·sinθ·t − ½g·t², the non-trivial solution is:
-
-<EquationBlock id="EQ.03">
-<div className="font-mono text-lg">T = 2·v·sinθ / g</div>
-</EquationBlock>
-
-The peak height is reached halfway through the flight, when the vertical velocity crosses zero:
-
-<EquationBlock id="EQ.04">
-<div className="font-mono text-lg">H = (v·sinθ)² / (2g)</div>
-</EquationBlock>
-
-And the range — the horizontal distance travelled before the ball returns to launch height — is the horizontal velocity times the time of flight:
+**Time.** The ball is back on the ground when $y = 0$. One solution is $t = 0$, the launch. The other is the time of flight:
 
 <EquationBlock id="EQ.05">
-<div className="font-mono text-lg">R = v² · sin(2θ) / g</div>
+$$T = \frac{2v_0\sin\theta}{g}$$
 </EquationBlock>
 
-The trigonometric identity 2·sinθ·cosθ = sin(2θ) folds the answer into a single sine. And sin(2θ) is maximised when 2θ = 90°, so the **<Term slug="range">range</Term>** peaks at **θ = 45°**, with R_max = v²/g. Raise the angle, you trade horizontal speed for airtime; lower it, you trade airtime for speed; at 45° the two effects balance.
+**Height.** The vertical velocity runs out after half that time. On the way up it falls evenly from $v_0\sin\theta$ to zero, so its average is half of the starting value. Average velocity times time gives
 
-<Callout variant="math">
-Two angles give the same range (as long as they are not 45° themselves): θ and 90° − θ. A ball fired at 30° lands at exactly the same spot as one fired at 60° with the same speed. The low shot arrives quickly and flat; the high shot hangs in the air and drops nearly straight down. Artillery manuals from the seventeenth century onward exploited this pair explicitly — choose the flat trajectory to hit a fortification wall, or the high one to drop a shell behind it.
+<EquationBlock id="EQ.06">
+$$H = \frac{v_0^2\sin^2\theta}{2g}$$
+</EquationBlock>
+
+**Distance.** The <Term slug="range">range</Term> is the horizontal velocity times the whole time, $R = v_0\cos\theta \cdot T$. With the identity $2\sin\theta\cos\theta = \sin 2\theta$ this becomes
+
+<EquationBlock id="EQ.07">
+$$R = \frac{v_0^2\sin 2\theta}{g}$$
+</EquationBlock>
+
+Here is the gunners' answer, with a reason. A sine is never larger than 1, and $\sin 2\theta$ reaches 1 when $2\theta = 90°$. The range is greatest at 45°. A steeper shot spends longer in the air but crosses the ground more slowly; a flatter one is faster across but lands sooner. At 18 m/s the best range is 33.0 m.
+
+The formula says something more. The sine has the same value at $2\theta$ and at $180° - 2\theta$, so two launch angles that add up to 90° give the same range. At 18 m/s, 30° and 60° both reach 28.6 m, though the steeper ball climbs three times as high.
+
+<Callout variant="note">
+Galileo was proud of this result. In his book Sagredo has heard from gunners that 45° shoots farthest, but to understand why, he says, "far outweighs the mere information obtained by the testimony of others". Salviati adds that shots which exceed or fall short of 45° by equal amounts have equal ranges, something that "has perhaps never been observed in experience".
 </Callout>
-
-<PhysicistLink slug="evangelista-torricelli">Evangelista Torricelli</PhysicistLink>, Galileo's last student and assistant, compiled the first serious tables of <Term slug="projectile-motion">projectile</Term> ranges in his *Opera Geometrica* (1644). He also noticed something geometrically beautiful: if you fire at every angle with the same speed, the family of parabolas is bounded by another parabola — the *envelope*, or *safety parabola*. Anything outside it cannot be reached; anything inside it can be reached by two different angles; anything exactly on it can be reached only by firing at 45° relative to the line to the target. It was the first enveloping curve anyone had written down.
 
 </Section>
 
-<Section index={5} title="The monkey and the hunter">
+<Section index={5} title="What a cannon can reach">
 
-Here is a demonstration that every physics teacher loves because the answer is almost counterintuitive until you have seen it.
+Keep the speed and try every angle. Which points can be hit at all? Write $1/\cos^2\theta = 1 + \tan^2\theta$ in EQ.04, and the condition for passing through a point $(x, y)$ becomes a quadratic equation for $\tan\theta$. It has two solutions for a point within reach, a low shot and a high one, and none for a point too far away. On the border the two merge into one, where the discriminant is zero. That gives
 
-A monkey hangs from a branch in a tree. A hunter stands some distance away on level ground, raises a dart gun, and aims directly at the monkey — line-of-sight, straight along the arrow from the muzzle to the animal. The monkey, being cleverer than average, watches for the trigger. The moment the hunter fires, the monkey releases its grip and starts to fall.
+<EquationBlock id="EQ.08">
+$$y = \frac{v_0^2}{2g} - \frac{g\,x^2}{2v_0^2}$$
+</EquationBlock>
 
-Does the dart miss high, because it drops under gravity too? Miss low? Hit? And does the answer depend on how hard the hunter fired?
+The border is itself a parabola. Every path touches it and none crosses it. Torricelli published it in 1644, and one biography calls it the first example of an **envelope**, a curve touched by every member of a family of curves. It is also called the safety parabola, since outside it you are safe from that gun. Press "All angles" in the figure above to see it.
 
-The dart leaves with some speed v along the line pointing at the monkey. Decompose into components: the horizontal component carries the dart toward the monkey's x-coordinate at a steady rate, and the vertical component carries it upward at whatever slope the line of sight had. Then gravity pulls the dart down at g.
+EQ.08 also answers a question that 45° does not. Suppose the ball lands a height $h$ *below* the launch point, as a stone thrown from a cliff does. The farthest landing point is where the safety parabola meets the level $y = -h$, and the single angle that reaches it is
 
-But gravity also pulls the monkey down at g. Starting from the same instant, with the same acceleration, they fall together. Whatever vertical distance the dart has dropped below its straight-line aim, the monkey has dropped by exactly the same amount. The two trajectories meet — as long as the dart's horizontal motion reaches the monkey's x-coordinate before either hits the ground.
+<EquationBlock id="EQ.09">
+$$\tan\theta_{\text{best}} = \frac{v_0}{\sqrt{v_0^2 + 2gh}}$$
+</EquationBlock>
 
-<SceneCard caption="FIG.02c — monkey and hunter" className="w-full">
+With $h = 0$ the tangent is 1 and the angle is 45°. For any drop it is less. A shot released at 13 m/s from 2.1 m above the ground goes farthest at about 42°, and there it gains only 9 cm over a throw at 45°. Measurements of top shot-putters give lower angles still, about 37° to 38° on average. The extra few degrees come from the body and not from the parabola: an athlete can give the shot more speed at a lower angle.
+
+</Section>
+
+<Section index={6} title="The monkey and the hunter">
+
+A hunter aims straight at a monkey hanging from a branch. The monkey lets go at the instant of the shot. Should the hunter have aimed lower, to allow for the monkey's fall?
+
+<SceneCard caption="FIG.02c — The dart is aimed at the monkey, and both start falling together." className="w-full">
   <MonkeyHunterScene />
 </SceneCard>
 
-The speed of the dart changes *when* they meet, not whether. A slow dart takes longer, so both of them have fallen further by the time the dart arrives — but they have fallen by the same amount, so they still meet. A fast dart barely has time to fall at all, and they meet near the original branch. Drop the speed too low and the dart just strikes the ground before getting there, and the monkey hits the ground first anyway. The geometry is exact above the ground; below, both simulations end.
+No. Without gravity the dart would fly along the line of aim and the monkey would stay where it was, so they would meet at the branch. Gravity takes the same $\tfrac12 g t^2$ off the height of each. At every moment the dart is as far below the line of aim as the monkey is below the branch, so when the dart has crossed the distance between them, they are at the same height.
 
-The point of the demo is not that it is a good way to hunt monkeys. It is that free fall is shared. Gravity treats the dart and the monkey identically — a consequence of the same equivalence we saw in FIG.01 with the feather and the hammer. Two bodies released into free fall from different heights with different horizontal velocities are, as far as their vertical motion is concerned, in the same boat.
-
-</Section>
-
-<Section index={6} title="Air changes everything">
-
-Real projectiles do not follow parabolas. A baseball thrown hard, a bullet, a ping-pong ball across a room, a javelin, a frisbee — none of them trace the clean conic section the equations promise. The culprit is the air.
-
-Move through air, and the air pushes back. The force is called **drag**, and it grows with speed: slow objects feel a gentle linear resistance, fast ones feel a much harsher quadratic one. For a baseball travelling at forty metres per second the drag force is comparable to gravity, and the trajectory becomes markedly asymmetric — the descent is steeper than the ascent, and the range is slashed by a factor of two or more.
-
-The optimal launch angle also shifts. In a vacuum the best angle is 45°; for a drag-heavy projectile like a baseball, the optimum drops to somewhere around 35°. A shot-putter's "correct" angle sits lower still — closer to 30° — because the release height is already above the landing height, and the geometry rewards a flatter throw.
-
-<PhysicistLink slug="isaac-newton">Newton</PhysicistLink>, writing in Book II of the *Principia* (1687), made the first serious attempt at resisted motion. He tabulated the trajectories of projectiles moving through media of various densities and derived an early form of the quadratic drag law. The results were qualitatively right and numerically crude; a real theory of aerodynamic drag would not appear until the nineteenth century with Stokes, Reynolds, and the invention of fluid mechanics as a quantitative science.
-
-We will revisit all of this in [friction and drag](/classical-mechanics/friction-and-drag). For the rest of this topic, the air is switched off.
+In the figure the monkey is 9 m away and 5 m up. At 16 m/s they meet after 0.64 s, when both have fallen 2.0 m. At 28 m/s it is 0.66 m. The speed decides where they meet, not whether, as long as the dart arrives before it lands. Below about 10.2 m/s it does not. This is the <Term slug="monkey-and-hunter">monkey and hunter</Term> demonstration, and it tests the independence of the two motions directly.
 
 </Section>
 
-<Section index={7} title="What's next">
+<Section index={7} title="What the air does">
 
-We have extended the kinematic language from one axis to two. Position is a vector. Velocity is a vector. Acceleration is a vector. The kinematic equations hold componentwise. And a single clean force — gravity, pulling straight down with the same constant g on everything — produces a parabolic path that can be decomposed, understood, and optimised without any calculus more advanced than the algebra we already had.
+Galileo knew that his parabola left something out. He wrote that the resistance of the air grows with speed, and that the path of a very fast shot must begin flatter and end more steeply curved. A century later, in *New Principles of Gunnery* (1742), Benjamin Robins showed how large the effect could be. For a musket ball at about 1700 feet per second the parabola promises 17 miles. Practical gunners, he noted, put the real range below half a mile.
 
-Notice what we have *not* done. We have not explained why objects accelerate at all. We have described motion — kinematics — without asking about causes. What is it, physically, that makes a ball curve downward instead of shooting off in a straight line? What makes any object's velocity change from one instant to the next?
+The air pushes back with a force called <Term slug="drag">drag</Term>. For a ball at these speeds it is close to $F_d = \tfrac12 \rho C_d A v^2$, as [friction and drag](/classical-mechanics/friction-and-drag) explains. The useful measure is the <Term slug="terminal-velocity">terminal velocity</Term> $v_t$, the speed at which drag equals weight. At any other speed the drag is $(v/v_t)^2$ times the weight.
 
-The answer is **force**, and the rules it obeys are the most reused laws in all of science. A twenty-three-year-old Cambridge student, sent home during a plague year in 1666, worked them out in a farmhouse in Lincolnshire. That is the next topic, [Newton's three laws](/classical-mechanics/newtons-three-laws).
+<EquationBlock id="EQ.10">
+$$\frac{d\mathbf v}{dt} = \mathbf g - g\,\frac{|\mathbf v|}{v_t^2}\,\mathbf v$$
+</EquationBlock>
+
+The factor $|\mathbf v|$ contains both components, so the horizontal and the vertical motion are no longer independent. The trick of this page fails, and with it the simple formulas. A computer takes the flight in small steps instead.
+
+<SceneCard caption="FIG.02d — One throw, with air and without. The lower curve gives the range in air." className="w-full">
+  <ProjectileDragScene />
+</SceneCard>
+
+The result depends on the ball. A 7 kg shot at 14 m/s is far below its terminal speed of about 145 m/s, and air costs it less than 1% of its range. A baseball at 45 m/s leaves the bat with drag already 1.3 times its weight. At 45° it flies 111 m instead of 206 m, comes down at 59°, and would go slightly farther at 40°. A table tennis ball at 25 m/s loses four fifths of its range, and its best angle is 34°. These flights assume typical drag coefficients and no spin.
+
+<Callout variant="intuition">
+Why does the best angle fall? Most of the damage is done late in the flight, when the ball has lost much of its horizontal speed and comes down steeply. Extra time in the air is then worth less distance than it was, so a flatter and shorter flight pays.
+</Callout>
+
+</Section>
+
+<Section index={8} title="What's next">
+
+One idea carried this page: a motion in a plane can be split into two motions along lines, solved separately and put back together. Vectors are the bookkeeping. The parabola, the 45° and the safety parabola all follow from it, for as long as the only acceleration is $g$, straight down.
+
+We have not asked why gravity changes only the vertical velocity, or why the horizontal one lasts without anything to keep it going. Those are questions about causes. The answers are [Newton's three laws](/classical-mechanics/newtons-three-laws).
 
 </Section>
 

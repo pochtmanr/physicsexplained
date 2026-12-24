@@ -1346,6 +1346,57 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     ],
   },
   {
+    slug: "weight",
+    category: "concept",
+    relatedPhysicists: ["isaac-newton", "galileo-galilei"],
+    relatedTopics: [
+      { branchSlug: "classical-mechanics", topicSlug: "newtons-three-laws" },
+      { branchSlug: "classical-mechanics", topicSlug: "non-inertial-frames" },
+    ],
+  },
+  {
+    slug: "normal-force",
+    category: "concept",
+    relatedPhysicists: ["isaac-newton"],
+    relatedTopics: [
+      { branchSlug: "classical-mechanics", topicSlug: "newtons-three-laws" },
+      { branchSlug: "classical-mechanics", topicSlug: "friction-and-drag" },
+    ],
+  },
+  {
+    slug: "gravitational-acceleration",
+    category: "concept",
+    relatedPhysicists: ["galileo-galilei", "christiaan-huygens", "isaac-newton"],
+    relatedTopics: [
+      { branchSlug: "classical-mechanics", topicSlug: "motion-in-a-straight-line" },
+      { branchSlug: "classical-mechanics", topicSlug: "newtons-three-laws" },
+    ],
+  },
+  {
+    slug: "drag-coefficient",
+    category: "concept",
+    relatedPhysicists: ["isaac-newton", "george-gabriel-stokes"],
+    relatedTopics: [
+      { branchSlug: "classical-mechanics", topicSlug: "friction-and-drag" },
+    ],
+  },
+  {
+    slug: "fictitious-force",
+    category: "concept",
+    relatedPhysicists: ["jean-d-alembert", "gaspard-gustave-de-coriolis"],
+    relatedTopics: [
+      { branchSlug: "classical-mechanics", topicSlug: "non-inertial-frames" },
+    ],
+  },
+  {
+    slug: "foucault-pendulum",
+    category: "instrument",
+    relatedPhysicists: ["leon-foucault"],
+    relatedTopics: [
+      { branchSlug: "classical-mechanics", topicSlug: "non-inertial-frames" },
+    ],
+  },
+  {
     slug: "centrifugal-force",
     category: "concept",
     relatedPhysicists: ["christiaan-huygens"],

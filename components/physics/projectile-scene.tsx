@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import {
   G_EARTH,
@@ -11,6 +11,8 @@ import {
   trajectory,
   velocity,
 } from "@/lib/physics/projectile";
+import { heightAt, safetyParabola } from "@/lib/physics/projectile-envelope";
+import { Button } from "@/components/ui/button";
 import {
   SCENE_CANVAS_CLASS,
   SceneControlGroup,
@@ -26,6 +28,7 @@ import {
   niceTicks,
   syncCanvas,
   type ScenePlayback,
+  useFigureLinkTarget,
   useSceneHover,
   useScenePlayback,
   useSceneSize,
@@ -42,6 +45,9 @@ const MIN_DURATION = 0.1;
  * and ignores the angle, so a longer or higher shot also looks longer or higher.
  */
 const WINDOWS = [5, 10, 20, 40, 60, 100];
+
+/** Launch angles of the faint paths under the envelope, in degrees. */
+const FAN = [15, 30, 45, 60, 75, 90];
 
 /** Guide keys that are about the trajectory as a whole. */
 const PATH_KEYS = ["range", "peak", "flightTime"];
@@ -65,6 +71,7 @@ export function ProjectileScene() {
   });
   const [angleDeg, setAngleDeg] = useState(45);
   const [speed, setSpeed] = useState(18);
+  const [showAll, setShowAll] = useState(false);
   const playbackRef = useRef<ScenePlayback | null>(null);
 
   const angle = (angleDeg * Math.PI) / 180;
@@ -85,7 +92,10 @@ export function ProjectileScene() {
   const padL = u(40);
   const padR = u(18);
   const padT = u(18);
-  const padB = u(36);
+  // All velocity arrows share one scale: this long at the launch speed. The
+  // row under the ground holds the downward arrow of a ball that has landed.
+  const vLen = Math.min(0.13 * height, o(56));
+  const padB = Math.max(u(36), vLen + u(8));
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
   // World bounds: a metre is as long upwards as it is sideways, so the arrows
@@ -101,8 +111,6 @@ export function ProjectileScene() {
     py: padT + plotH - y * perMetre,
   });
   const origin = toPx(0, 0);
-  const launchLen = Math.min(0.18 * plotH, o(70));
-  const vLen = Math.min(0.14 * plotH, o(60));
   const ballRadius = o(6);
 
   /** Ball and arrow tips at scene time `time`. */
@@ -122,8 +130,8 @@ export function ProjectileScene() {
     };
   };
   const launchTip = {
-    px: origin.px + launchLen * Math.cos(angle),
-    py: origin.py - launchLen * Math.sin(angle),
+    px: origin.px + vLen * Math.cos(angle),
+    py: origin.py - vLen * Math.sin(angle),
   };
   const apex = toPx(R / 2, H);
   const landing = toPx(R, 0);
@@ -138,6 +146,10 @@ export function ProjectileScene() {
     if (Math.hypot(px - landing.px, py - landing.py) <= u(14)) return "range";
     if (distToSegment(px, py, origin.px, origin.py, launchTip.px, launchTip.py) <= reach) return "speed";
     if (Math.hypot(px - origin.px, py - origin.py) <= u(34)) return "angle";
+    const x = (px - padL) / perMetre;
+    if (showAll && x >= 0 && x <= farthest && Math.abs(py - toPx(x, safetyParabola(x, speed)).py) <= reach) {
+      return "envelope";
+    }
     return null;
   });
   const { activeKey } = hover;
@@ -153,6 +165,8 @@ export function ProjectileScene() {
       if (!ctx) return;
       const bounds = { width, height };
       const s = stateAt(time);
+      /** Labels of what is pointed at, drawn after the arrows and the ball. */
+      const late: (() => void)[] = [];
 
       // Grid at round distances and heights (faint, dashed).
       const { ticks: xTicks, step: xStep } = niceTicks(0, worldXMax, plotW > u(360) ? 5 : 3);
@@ -185,6 +199,31 @@ export function ProjectileScene() {
       ctx.lineTo(padL + plotW, padT + plotH);
       ctx.stroke();
 
+      // Every other angle at this speed, under the curve none of them crosses.
+      if (showAll) {
+        ctx.strokeStyle = hexToRgba(tokens.textLabel, 0.6);
+        ctx.lineWidth = 1;
+        for (const deg of FAN) {
+          ctx.beginPath();
+          trajectory(speed, (deg * Math.PI) / 180, 60).forEach((p, i) => {
+            const { px, py } = toPx(p.x, p.y);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+        }
+        ctx.strokeStyle = tokens.amber;
+        ctx.lineWidth = u(activeKey === "envelope" ? 3 : 2);
+        ctx.beginPath();
+        for (let i = 0; i <= 60; i++) {
+          const x = (farthest * i) / 60;
+          const { px, py } = toPx(x, safetyParabola(x, speed));
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+
       // Trajectory path: heavier while range, peak or flight time is pointed at.
       const path = trajectory(speed, angle, 80);
       ctx.strokeStyle = pathFocused ? tokens.textBright : tokens.textDim;
@@ -208,8 +247,13 @@ export function ProjectileScene() {
         ctx.lineTo(apex.px, origin.py);
         ctx.stroke();
         ctx.setLineDash([]);
-        drawLabel(ctx, `H = ${H.toFixed(2)} m`, apex.px, apex.py - u(12), {
-          bounds, color: tokens.cyan, align: "center", font: tokens.fontLabel, plate: tokens.bg1, scale,
+        // A steep shot peaks beside the height axis: its label starts there,
+        // so that it does not cover the numbers.
+        const steep = apex.px < padL + u(56);
+        late.push(() => {
+          drawLabel(ctx, `H = ${H.toFixed(2)} m`, steep ? padL + u(6) : apex.px, apex.py - u(12), {
+            bounds, color: tokens.cyan, align: steep ? "left" : "center", font: tokens.fontLabel, plate: tokens.bg1, scale,
+          });
         });
       }
       // Range: the stretch of ground from launch to landing.
@@ -224,8 +268,10 @@ export function ProjectileScene() {
         ctx.moveTo(landing.px, landing.py - u(6));
         ctx.lineTo(landing.px, landing.py + u(6));
         ctx.stroke();
-        drawLabel(ctx, `R = ${R.toFixed(2)} m`, (origin.px + landing.px) / 2, origin.py - u(12), {
-          bounds, color: tokens.cyan, align: "center", font: tokens.fontLabel, plate: tokens.bg1, scale,
+        late.push(() => {
+          drawLabel(ctx, `R = ${R.toFixed(2)} m`, (origin.px + landing.px) / 2, origin.py - u(12), {
+            bounds, color: tokens.cyan, align: "center", font: tokens.fontLabel, plate: tokens.bg1, scale,
+          });
         });
       }
 
@@ -238,13 +284,15 @@ export function ProjectileScene() {
         ctx.beginPath();
         ctx.arc(origin.px, origin.py, u(26), -angle, 0);
         ctx.stroke();
-        drawLabel(
-          ctx,
-          `θ = ${angleDeg}°`,
-          origin.px + u(36) * Math.cos(angle / 2),
-          origin.py - u(36) * Math.sin(angle / 2),
-          { bounds, color: tokens.cyan, font: tokens.fontLabel, plate: tokens.bg1, scale },
-        );
+        late.push(() => {
+          drawLabel(
+            ctx,
+            `θ = ${angleDeg}°`,
+            origin.px + u(36) * Math.cos(angle / 2),
+            origin.py - u(36) * Math.sin(angle / 2),
+            { bounds, color: tokens.cyan, font: tokens.fontLabel, plate: tokens.bg1, scale },
+          );
+        });
       }
 
       // Velocity components at the ball. While one is pointed at, it is
@@ -273,13 +321,16 @@ export function ProjectileScene() {
         drawFocusRing(ctx, s.ball.px, s.ball.py, ballRadius + u(6), tokens.cyan, scale);
       }
 
-      // Axis numbers and units, after the curves.
+      for (const label of late) label();
+
+      // Axis numbers and units, after the curves. The distances stand on
+      // plates: the downward arrow of a ball that has landed crosses their row.
       const tickY = padT + plotH + u(18);
       for (const tick of xTicks) {
         const text = formatTick(tick, xStep);
         // The last number carries the unit.
         drawLabel(ctx, tick === xTicks[xTicks.length - 1] ? `${text} m` : text, toPx(tick, 0).px, tickY, {
-          bounds, color: tokens.textLabel, align: "center", font: tokens.fontHudSmall,
+          bounds, color: tokens.textLabel, align: "center", font: tokens.fontHudSmall, plate: tokens.bg1, scale,
         });
       }
       for (const tick of yTicks) {
@@ -288,16 +339,18 @@ export function ProjectileScene() {
           bounds, color: tokens.textLabel, align: "right", font: tokens.fontHudSmall,
         });
       }
-      drawLabel(ctx, "y (m)", padL + u(6), padT + u(4), {
-        bounds, color: tokens.textLabel, font: tokens.fontHudSmall, plate: tokens.bg1, scale,
-      });
+      if (activeKey !== "peak") {
+        drawLabel(ctx, "y (m)", padL + u(6), padT + u(4), {
+          bounds, color: tokens.textLabel, font: tokens.fontHudSmall, plate: tokens.bg1, scale,
+        });
+      }
 
       // Measurement guidelines: while the pointer is over the plot, read the
       // arc at that distance off both axes.
       const p = hover.pointer;
       if (p && p.x >= padL && p.x <= padL + plotW && p.y >= padT && p.y <= padT + plotH && R > 0.01) {
         const x = Math.min(R, Math.max(0, ((p.x - padL) / plotW) * worldXMax));
-        const y = x * Math.tan(angle) - (G_EARTH / (2 * speed * speed * Math.cos(angle) ** 2)) * x * x;
+        const y = heightAt(x, speed, angle);
         const at = toPx(x, Math.max(0, y));
         ctx.strokeStyle = tokens.textDim;
         ctx.lineWidth = 1;
@@ -363,13 +416,13 @@ export function ProjectileScene() {
           <SceneReadout
             items={[
               {
-                label: <>v<sub>x</sub> = v·cos θ</>,
+                label: <>v<sub>x</sub> = v<sub>0</sub>·cos θ</>,
                 value: `${vel.x.toFixed(2)} m/s`,
                 color: "var(--color-mint)",
                 guideKey: "vx",
               },
               {
-                label: <>v<sub>y</sub> = v·sin θ − g·t</>,
+                label: <>v<sub>y</sub> = v<sub>0</sub>·sin θ − g·t</>,
                 value: `${vel.y.toFixed(2)} m/s`,
                 color: "var(--color-purple)",
                 guideKey: "vy",
@@ -401,8 +454,22 @@ export function ProjectileScene() {
             onChange={changeSpeed}
             display={`${speed.toFixed(1)} m/s`}
           />
+          <LinkedRow guideKey="envelope">
+            <Button active={showAll} aria-pressed={showAll} onClick={() => setShowAll(!showAll)}>
+              {t("envelope")}
+            </Button>
+          </LinkedRow>
         </SceneControlGroup>
       </div>
+    </div>
+  );
+}
+
+function LinkedRow({ guideKey, children }: { guideKey: string; children: ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
+  return (
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
     </div>
   );
 }

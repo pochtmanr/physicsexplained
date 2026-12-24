@@ -81,7 +81,7 @@ function advance(body: Faller, dt: number, elapsed: number, tau: number): Faller
 }
 
 /**
- * FIG.01c — hammer and feather. Reference scene for the scene kit: playback
+ * FIG.01d — hammer and feather. Reference scene for the scene kit: playback
  * through `useScenePlayback`, the standard control bar, a parameter slider
  * and HTML readouts. Copy this file when converting another animated scene.
  *
@@ -133,7 +133,8 @@ export function FreeFallScene() {
   const topY = u(23) + o(21);
   const floorY = height - u(16);
   const fallPx = floorY - topY;
-  const hammerX = width * 0.3;
+  // On a narrow canvas the hammer waits clear of the "2.2 m" beside the ruler.
+  const hammerX = Math.max(width * 0.3, padX + u(46) + o(15));
   const featherX = width * 0.7;
   // Objects are drawn standing on the floor, so their centres travel the
   // drop height less their half-height. One scale for both and the ruler.

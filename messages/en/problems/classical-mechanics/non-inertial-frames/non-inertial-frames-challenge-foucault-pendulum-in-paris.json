@@ -1,8 +1,8 @@
 {
-  "statement": "Foucault hung his pendulum in the Panthéon in Paris, at latitude 48.85° (0.8526 rad). The Earth turns once in 23.93 hours. Find how long the pendulum's plane of swing takes to turn through a full circle, as seen from the floor, and how many degrees it turns each hour.",
+  "statement": "Foucault hung his pendulum in the Panthéon in Paris, at latitude 48.85° (0.8526 rad). The Earth turns once in 23.93 hours, measured against the stars. Find how long the pendulum's plane of swing takes to turn through a full circle, as seen from the floor, and how many degrees it turns each hour.",
   "steps": {
     "approach": {
-      "prompt": "Why does the plane of swing take longer than a day to come round in Paris?",
+      "prompt": "Why does the plane of swing in Paris take longer than one turn of the Earth to come round?",
       "choices": [
         {
           "id": "a",
@@ -20,14 +20,14 @@
         },
         {
           "id": "d",
-          "text": "It does not: the plane turns once a day everywhere on Earth.",
+          "text": "It does not: the plane turns once in 23.93 hours everywhere on Earth.",
           "why": "That is true only at the poles. At the equator the plane does not turn at all."
         }
       ]
     },
     "T_F": {
       "prompt": "Give a formula for the time the plane of swing takes to turn once, in terms of T_day and the latitude.",
-      "hint": "The turning rate is Ω·sin(latitude), so the period is the day divided by sin(latitude).",
+      "hint": "The turning rate is Ω·sin(latitude), so the period is T_day divided by sin(latitude).",
       "commonMistakes": [
         "multiplied by the sine: that would make the period shorter than a day",
         "used the cosine of the latitude",
@@ -44,5 +44,5 @@
     }
   },
   "finalAnswerProse": "In Paris the plane of swing turns once in T_day / sin(latitude) ≈ 31.8 hours, about 11.3° each hour.",
-  "walkthrough": "The pendulum keeps swinging in a fixed plane while the building turns underneath it. What matters is how fast the floor turns about the local vertical.\n\nThe Earth's rotation is a vector along its axis, with size Ω = 2π / T_day. At latitude λ the part of that vector along the local vertical is Ω·sin λ. The other part, Ω·cos λ, lies in the plane of the floor and does not turn the floor under the pendulum.\n\nSo the plane of swing turns, seen from the floor, at the rate Ω·sin λ, and takes T_F = T_day / sin λ to come round. In Paris sin(48.85°) ≈ 0.753, so T_F ≈ 23.93 / 0.753 ≈ 31.8 hours.\n\nPer hour that is 360° / 31.8 ≈ 11.3°, which is what Foucault's audience watched in 1851.\n\nCheck the limits. At the pole sin λ = 1 and the plane turns once a day. At the equator sin λ = 0 and it never turns."
+  "walkthrough": "Nothing pushes the pendulum sideways, while the floor turns underneath it. What matters is how fast the floor turns about the local vertical.\n\nThe Earth's rotation is a vector along its axis, with size Ω = 2π / T_day. At latitude φ the part of that vector along the local vertical is Ω·sin φ. The other part, Ω·cos φ, lies in the plane of the floor and does not turn the floor under the pendulum.\n\nSo the plane of swing turns, seen from the floor, at the rate Ω·sin φ, and takes T_F = T_day / sin φ to come round. In Paris sin(48.85°) ≈ 0.753, so T_F ≈ 23.93 / 0.753 ≈ 31.8 hours.\n\nPer hour that is 360° / 31.8 ≈ 11.3°, which is what Foucault's audience watched in 1851.\n\nCheck the limits. At the pole sin φ = 1 and the plane turns once in 23.93 hours. At the equator sin φ = 0 and it never turns."
 }

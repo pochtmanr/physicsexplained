@@ -1,7 +1,14 @@
 {
   "name": "Projectile Range",
-  "whatItSolves": "Gives the horizontal distance a projectile travels before returning to its launch height. Optimal range occurs at θ = 45°; complementary angles (e.g., 30° and 60°) give equal ranges.",
-  "whenToUse": "Level-ground projectile problems with no air resistance and constant g. The sin(2θ) form is compact but requires the angle to be measured from horizontal.",
-  "whenNotTo": "Invalid for uneven terrain (launch ≠ land height). Breaks down with air drag — real maximum-range angles are less than 45°. Do not use on inclined planes without re-deriving the formula.",
-  "commonMistakes": "Using sin θ instead of sin 2θ — a very common algebra slip. Not recognizing that sin 2θ = sin(180° − 2θ), which means two angles give the same range. Plugging in g = 10 when the problem specifies 9.8 m/s² or 9.81 m/s²."
+  "whatItSolves": "Gives the horizontal distance a projectile covers before it is back at launch height. The range grows with the square of the speed and is greatest at 45°, where it is v₀²/g.",
+  "whenToUse": "Level ground, launch and landing at the same height, constant g, no noticeable air resistance.",
+  "whenNotTo": "When the landing point is higher or lower than the launch point. When drag matters: in air the range is shorter and the best angle is below 45°. For ranges that are not small compared with the size of the Earth.",
+  "commonMistakes": "Writing the sine of θ instead of the sine of 2θ. Forgetting to square the speed. Stopping at one angle: every range below the maximum is reached by two angles that add up to 90°.",
+  "validity": "No air resistance, constant g, flat ground, landing at launch height. A solution for θ exists only if gR is not larger than v₀².",
+  "symbols": {
+    "R": "Horizontal distance from launch to landing.",
+    "v0": "Launch speed.",
+    "theta": "Launch angle above the horizontal.",
+    "g": "Acceleration of free fall, as a positive number."
+  }
 }

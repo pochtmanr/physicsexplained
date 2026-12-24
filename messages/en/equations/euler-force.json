@@ -1,0 +1,14 @@
+{
+  "name": "Euler Force",
+  "whatItSolves": "Gives the fictitious force that appears in a turning frame while its spin is changing. When only the rate of spin changes, it points along the circle, against the change.",
+  "whenToUse": "A carousel that is starting or stopping, a centrifuge running up to speed, a playground roundabout given a push.",
+  "whenNotTo": "At a steady spin it is zero. On the Earth it can be left out: the length of the day changes by only thousandths of a second.",
+  "commonMistakes": "Confusing it with the centrifugal force, which points outwards and exists at a steady spin as well. Forgetting that it changes sign when the spin slows down: the riders then lean forward along the circle.",
+  "validity": "Exact in Newtonian mechanics for a frame whose origin lies on the axis. It covers a change in the rate of spin and a change in the direction of the axis.",
+  "symbols": {
+    "F_E": "Euler force on the object, a vector.",
+    "m": "Mass of the object.",
+    "dOmega_dt": "Rate at which the angular velocity of the frame changes, a vector.",
+    "r": "Position of the object, measured from a point on the axis."
+  }
+}

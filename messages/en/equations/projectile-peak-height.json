@@ -1,7 +1,14 @@
 {
   "name": "Projectile Peak Height",
-  "whatItSolves": "Gives the maximum height reached by a projectile above its launch point. At the peak, the vertical velocity component is zero; only v_x remains.",
-  "whenToUse": "Level-ground projectile launch with constant g and no drag. Also valid for off-level launches if H is measured from the launch height, not the ground.",
-  "whenNotTo": "Does not apply when the object is launched from an elevated platform and lands below — the geometric peak may still be the same, but measuring from a reference other than launch height requires care. Drag lowers the peak.",
-  "commonMistakes": "Using v_0 (total speed) instead of v_0·sin θ (vertical component). Forgetting to square the entire vertical component before dividing by 2g. Mixing up H (height above launch) with the height above ground when the launch is elevated."
+  "whatItSolves": "Gives the greatest height a projectile reaches above its launch point. There the vertical velocity is zero, while the horizontal velocity is unchanged.",
+  "whenToUse": "Any launch at or above the horizontal without noticeable drag. It holds whatever the landing height, because it only describes the way up.",
+  "whenNotTo": "When drag matters: a real ball rises less high. For a launch below the horizontal, where the highest point is the launch itself.",
+  "commonMistakes": "Using the full launch speed instead of its vertical part. Forgetting to square the sine. Reporting the height above the ground when the launch point is itself above the ground: add its height.",
+  "validity": "No air resistance, constant g, launch angle between 0° and 90°. The height is measured from the launch point.",
+  "symbols": {
+    "H": "Greatest height above the launch point.",
+    "v0": "Launch speed.",
+    "theta": "Launch angle above the horizontal.",
+    "g": "Acceleration of free fall, as a positive number."
+  }
 }

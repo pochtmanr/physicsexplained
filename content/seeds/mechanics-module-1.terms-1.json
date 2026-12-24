@@ -1,0 +1,141 @@
+{
+  "glossary": [
+    {
+      "slug": "velocity",
+      "title": "velocity",
+      "subtitle": "The rate at which a position changes: a speed together with a direction, measured in metres per second.",
+      "definition": [
+        "Velocity says how fast something moves and which way. It is the change of position divided by the time taken, and its unit is the metre per second. Speed is its size alone. A runner who completes a 400 m lap in 80 seconds has an average speed of 5 m/s, but an average velocity of zero, because the lap ends where it began.",
+        "The velocity at one instant is the value the average closes in on when the time interval is made shorter and shorter. It is the derivative of the position, and the slope of a graph of position against time. Along a line a sign gives the direction, according to which way was chosen as positive. In a plane or in space velocity is a vector and points along the path.",
+        "A velocity always belongs to an observer. To change to another observer, subtract that observer's own velocity: from a car at 20 m/s, a car ahead at 30 m/s in the same direction moves away at 10 m/s. The rule holds very well at everyday speeds and fails near the speed of light, which is the same for everybody, 299,792,458 m/s. A velocity stays constant, in size and direction, as long as no net force acts."
+      ],
+      "history": "Scholars at Merton College, Oxford, reasoned about changing speeds in the 1330s, and Nicole Oresme drew them as a graph. Galileo argued in 1632 that steady motion of a ship cannot be noticed below deck. Isaac Newton used the velocities of moving points to find tangents in 1666, and Pierre Varignon wrote velocity as dx/dt in 1700. Albert Einstein's rule of 1905 for combining velocities never gives more than the speed of light.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "galileo-galilei",
+        "isaac-newton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "motion-in-a-straight-line"
+        }
+      ]
+    },
+    {
+      "slug": "derivative",
+      "title": "derivative",
+      "subtitle": "The rate at which one quantity changes with another at a single point: the slope of the curve there.",
+      "definition": [
+        "The derivative tells how fast a quantity changes at one point. On a graph it is the slope of the curve, which is the slope of its tangent. The derivative of position with respect to time is the velocity, and the derivative of velocity is the acceleration.",
+        "To find it, take the change over a small step and divide by the step. Then see which value the ratio approaches as the step shrinks. For x² the ratio is 2x + h, and as h shrinks it approaches 2x. This limit is written f′(x) or df/dx. At a sharp corner the slopes from the two sides differ, and there is no derivative.",
+        "Most laws of physics are statements about derivatives. Newton's second law gives the rate at which velocity changes, and the motion has to be worked out from it. A derivative can also be taken along a path instead of in time: the force is the downhill slope of the potential energy. The reverse step, from the rate back to the quantity, is integration, the area under the curve."
+      ],
+      "history": "Isaac Newton found tangents from the speeds of moving coordinates in a tract of 1666, which he did not print. Gottfried Wilhelm Leibniz wrote dx and dy in a manuscript of 1675 and published his rules in 1684. A bitter quarrel about priority followed, and both are now credited with independent discoveries. Joseph-Louis Lagrange introduced the notation f′ and the French word behind “derivative”. In 1823 Augustin-Louis Cauchy defined the derivative as a limit.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "isaac-newton",
+        "nicole-oresme"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "motion-in-a-straight-line"
+        }
+      ]
+    },
+    {
+      "slug": "free-fall",
+      "title": "free fall",
+      "subtitle": "Motion in which gravity is the only force. Without air every body falls with the same acceleration.",
+      "definition": [
+        "A body is in free fall when gravity is the only force acting on it. Near the Earth's surface it then gains 9.81 m/s of downward speed every second, whatever its mass. A heavier body is pulled harder, but it is harder to accelerate in the same proportion, and the mass cancels.",
+        "From rest the speed is gt and the distance ½gt². A drop of 20 m takes 2.02 s and ends at 19.8 m/s. On the Moon, where g is 1.62 m/s², it takes 4.97 s. In equal times the distances go as 1, 3, 5, 7. In air a drag force grows with the speed until it balances the weight, and from then on the body falls at a constant terminal velocity.",
+        "The direction of motion does not matter. A ball on its way up is in free fall too, and so is a satellite. The space station, where gravity still has 89 % of its strength on the ground, falls about 4.3 m in each second and moves so fast sideways that the Earth curves away by the same amount. Everything on board falls alike, and that is why it floats."
+      ],
+      "history": "John Philoponus rejected Aristotle's rule that heavier bodies fall faster in the 6th century. Simon Stevin reported in 1586 that lead balls of very different weight fell 30 feet in the same time. Galileo published the law that distances grow as the squares of the times in 1638, and Giovanni Battista Riccioli tested it with drops from a tower in Bologna. In 1907 Albert Einstein realised that a freely falling person feels no weight. David Scott dropped a hammer and a feather on the Moon in 1971.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "galileo-galilei",
+        "isaac-newton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "motion-in-a-straight-line"
+        }
+      ]
+    },
+    {
+      "slug": "gravitational-acceleration",
+      "title": "Gravitational acceleration",
+      "subtitle": "The acceleration of a body on which only gravity acts, written g: about 9.8 m/s² near the Earth's surface.",
+      "definition": [
+        "Gravitational acceleration, g, is the rate at which a body gains speed in free fall. Near the Earth's surface it is about 9.8 m/s², the same for every body at one place. It also links mass and weight: a mass of one kilogram weighs g newtons, 9.8 N on the Earth and 1.6 N on the Moon.",
+        "g is not a constant of nature. At sea level it is 9.780 m/s² at the equator and 9.832 at the poles, because the Earth turns and bulges. It falls by 0.003 m/s² for each kilometre of height, and at 400 km it is still 8.7 m/s². Below the surface it stays near 10 m/s² through the whole mantle, reaches 10.7 at the edge of the core and drops to zero at the centre. For calculations an agreed value is used, standard gravity, 9.80665 m/s².",
+        "On any round body g = GM/r², with its mass M and radius r. Mars has 3.71 m/s², and Jupiter 23.1 at the level where its pressure is 1 bar. g was first measured well with pendulums, whose period depends on it. Today a glass reflector is dropped in a vacuum and followed with a laser, which gives g to about 2 parts in 10⁹."
+      ],
+      "history": "Christiaan Huygens measured g with a pendulum in 1659. In 1672 Jean Richer's pendulum clock lost 2 minutes 28 seconds a day in Cayenne, near the equator, and Isaac Newton explained it in 1687 by the rotation of the Earth and its bulge. Standard gravity was recorded in 1901. The value measured at Potsdam served as the world's reference from 1909 until 1971, when a new network corrected it by 0.00014 m/s².",
+      "category": "concept",
+      "relatedPhysicists": [
+        "galileo-galilei",
+        "christiaan-huygens",
+        "isaac-newton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "motion-in-a-straight-line"
+        },
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "newtons-three-laws"
+        }
+      ]
+    },
+    {
+      "slug": "kinematic-equations",
+      "title": "kinematic equations",
+      "subtitle": "The formulas that link velocity, distance, time and acceleration when the acceleration is constant.",
+      "definition": [
+        "The kinematic equations describe motion with constant acceleration. The two basic ones are v = v₀ + at for the velocity and x = x₀ + v₀t + ½at² for the position. Removing the time from them gives v² = v₀² + 2a(x − x₀). Two more follow in the same way: x − x₀ = ½(v₀ + v)t, and x − x₀ = vt − ½at².",
+        "Five quantities take part: the starting velocity, the final velocity, the acceleration, the time and the distance. Any three of them give the other two. Each equation leaves out one quantity, so take the one without the quantity that is neither known nor asked for. A car that brakes from 30 m/s at 6 m/s² stops after 5 s and 75 m. From twice the speed it needs four times the distance.",
+        "The ½ comes from an area. On a graph of velocity against time the distance is the area under the line, a rectangle v₀t and a triangle ½at². If the acceleration changes, as it does for a mass on a spring or a fall with air drag, the equations fail, and one has to go back to derivatives and integrals."
+      ],
+      "history": "Scholars at Merton College, Oxford, stated in the 1330s that an evenly growing speed covers the same distance as its mean, and Nicole Oresme proved it with a drawing. Domingo de Soto named falling bodies as an example in a book printed from 1551 on. Galileo made the rule the basis of his law of fall in 1638. The formulas with letters came after the invention of calculus. In Britain they are known as the suvat equations.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "galileo-galilei",
+        "nicole-oresme"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "motion-in-a-straight-line"
+        }
+      ]
+    },
+    {
+      "slug": "acceleration",
+      "title": "acceleration",
+      "subtitle": "The rate at which velocity changes, in size or in direction, measured in metres per second squared.",
+      "definition": [
+        "Acceleration is the change of velocity divided by the time it takes. Its unit is m/s², metres per second gained or lost in every second. A car that reaches 100 km/h from rest in 8 seconds has an average acceleration of 3.5 m/s². At one instant the acceleration is the derivative of the velocity.",
+        "Velocity has a direction, so acceleration has one too. Speeding up, braking and turning are all accelerations. Along a line the sign gives only the direction. A body speeds up when acceleration and velocity point the same way and slows down when they are opposite, whichever of the two is negative. On a circle at constant speed v the acceleration v²/r points to the centre.",
+        "Forces cause acceleration: by Newton's second law it is the net force divided by the mass. In free fall it is about 9.8 m/s² for every body. That value is also used as a unit, 1 g, fixed at 9.80665 m/s²."
+      ],
+      "history": "William Heytesbury described motion with evenly growing speed in Oxford in the 1330s. Galileo believed in 1604 that the speed of fall grows with the distance, then saw that it grows with the time, and published the definition and his ramp experiments in 1638. Isaac Newton tied the change of motion to force in 1687.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "galileo-galilei",
+        "isaac-newton"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "motion-in-a-straight-line"
+        }
+      ]
+    }
+  ]
+}

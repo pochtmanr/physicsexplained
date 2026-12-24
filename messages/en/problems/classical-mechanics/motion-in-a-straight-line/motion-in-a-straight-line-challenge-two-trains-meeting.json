@@ -30,7 +30,7 @@
       "hint": "When two objects move directly toward each other, their closing speed is the sum of their individual speeds.",
       "commonMistakes": [
         "Using the difference of speeds (20 − 10 = 10) instead of the sum",
-        "Treating one train's speed as negative and getting 20 − (−10) = 30 correctly by accident, without understanding why",
+        "Writing B's velocity as −10 m/s and then adding it, 20 + (−10) = 10; the relative velocity is a difference, 20 − (−10) = 30",
         "Forgetting that both speeds contribute to gap closure"
       ]
     },
@@ -52,5 +52,5 @@
     }
   },
   "finalAnswerProse": "The trains meet at position x = 800 m after 40 seconds.",
-  "walkthrough": "The key insight here is to work in a frame where the gap is the only moving quantity. The gap starts at 1200 m. Train A eats into it at 20 m/s from one end; Train B eats into it at 10 m/s from the other. Together they close the gap at 20 + 10 = 30 m/s. Time to close: 1200 / 30 = 40 s. Now we know when they meet. To find where, substitute into either train's position equation. Train A: x = 20 × 40 = 800 m. Cross-check with Train B: x = 1200 − 10 × 40 = 800 m. Both agree, confirming the answer. The most common error is using the difference of speeds (10 m/s) instead of the sum. That mistake comes from thinking of one train as stationary — which only works in the reference frame of that train, not in the ground frame where both are moving. Setting the two position equations equal and solving the resulting linear equation is the systematic approach that avoids all sign errors."
+  "walkthrough": "Follow the gap between the trains. It starts at 1200 m. Each second train A takes 20 m from it at one end and train B takes 10 m at the other, so it closes at v_A + v_B = 30 m/s. It reaches zero after t_meet = L/(v_A + v_B) = 1200/30 = 40 s. In that time train A has gone x_meet = 20 × 40 = 800 m. Check with train B: it starts at 1200 m and moves back 10 × 40 = 400 m, which also puts it at 800 m. The same result comes from setting the two positions equal, 20·t = 1200 − 10·t. Adding the speeds is right only because the trains move towards each other. If they moved the same way, the gap would change at the difference of the speeds."
 }

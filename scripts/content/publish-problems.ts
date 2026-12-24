@@ -108,6 +108,12 @@ async function publishEquations(only: string | null, localeFilter: string | null
       slug: e.slug,
       latex: e.latex,
       related_topic_slugs: e.relatedTopicSlugs,
+      // Columns of migration 0030: apply it before publishing equations.
+      kind: e.kind ?? null,
+      symbols: e.symbols ?? [],
+      forms: e.forms ?? [],
+      related_equations: e.relatedEquations ?? [],
+      terms: e.terms ?? [],
       updated_at: new Date().toISOString(),
     });
     if (error) throw error;
@@ -137,6 +143,8 @@ async function publishEquations(only: string | null, localeFilter: string | null
       when_to_use: obj.whenToUse,
       when_not_to: obj.whenNotTo,
       common_mistakes: obj.commonMistakes,
+      validity: obj.validity ?? null,
+      symbols: obj.symbols ?? null,
     });
     if (error) throw error;
     stringRows++;

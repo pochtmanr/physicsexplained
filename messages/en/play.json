@@ -910,5 +910,265 @@
         "b": "Switch the prediction off and find the rings yourself"
       }
     }
+  },
+  "motion-lab": {
+    "title": "Motion Lab",
+    "subtitle": "Throw a body through air or a vacuum, or slide a puck over a turning disc",
+    "indexCardDescription": "Launch a baseball, a shot or a skydiver on Earth, the Moon or Mars, with air or without, and watch the forces, the path and three graphs run together. Then slide a puck over a turning disc and see one motion from outside and from the disc.",
+    "aiPrompt": "I'm using a motion lab simulation. On one bench I throw a body and set its speed, angle, height, mass, diameter and drag coefficient, the gravity (Earth, Moon, Mars or none) and the air (none, thin or sea level); arrows show velocity, weight, drag and net force, and graphs show position, velocity and acceleration against time. On the other a puck slides without friction over a turning disc, seen from outside and from the disc, where a centrifugal and a Coriolis force appear. Explain what I'm seeing with my settings, which forces are real, and what I should change next to test the idea.",
+    "modeLabel": "Bench",
+    "modes": {
+      "launch": "Launch",
+      "turntable": "Disc"
+    },
+    "gravities": {
+      "earth": "Earth",
+      "moon": "Moon",
+      "mars": "Mars",
+      "none": "None"
+    },
+    "airs": {
+      "none": "None",
+      "thin": "Thin",
+      "sea": "Sea level"
+    },
+    "senses": {
+      "ccw": "Anticlockwise",
+      "cw": "Clockwise"
+    },
+    "pace": {
+      "0_1": {
+        "button": "1/10",
+        "canvas": "slowed 10 times"
+      },
+      "0_5": {
+        "button": "1/2",
+        "canvas": "slowed 2 times"
+      },
+      "1": {
+        "button": "Real",
+        "canvas": "in real time"
+      },
+      "4": {
+        "button": "4×",
+        "canvas": "speeded up 4 times"
+      }
+    },
+    "controls": {
+      "time": "Time",
+      "speed": "Speed",
+      "angle": "Angle",
+      "height": "Height",
+      "mass": "Mass",
+      "diameter": "Diameter",
+      "dragCoefficient": "Drag coefficient",
+      "gravity": "Gravity",
+      "air": "Air",
+      "vacuum": "Path without air",
+      "pace": "Time shown",
+      "disc": "Disc radius",
+      "start": "Start distance",
+      "push": "Speed",
+      "heading": "Direction",
+      "spin": "Spin",
+      "sense": "Turns"
+    },
+    "controlsLong": {
+      "time": "Moment of the run that is shown",
+      "speed": "Launch speed",
+      "angle": "Launch angle above the horizontal; negative is downwards",
+      "height": "Launch height above the ground",
+      "mass": "Mass of the body",
+      "diameter": "Diameter of the disc the body shows to the air",
+      "dragCoefficient": "Drag coefficient of the body",
+      "disc": "Radius of the disc",
+      "start": "Distance from the axis at which the puck is let go",
+      "push": "Speed given to the puck, measured on the disc",
+      "heading": "Direction of the push: 0° straight out, 90° anticlockwise, 180° towards the axis",
+      "spin": "How fast the disc turns"
+    },
+    "intro": {
+      "launch": {
+        "title": "Two forces, one path",
+        "text": "Once the body has left the hand, only its weight and the drag of the air act on it. Their sum divided by the mass is the acceleration, at every moment of the flight. Take the air away and the mass stops mattering: bodies thrown alike then follow the same path."
+      },
+      "turntable": {
+        "title": "One motion, two accounts",
+        "text": "A puck slides without friction over a turning disc. Seen from outside, nothing pushes it along the disc, so it goes straight at constant speed. Someone riding the disc sees a curve, and needs two extra forces to explain it: one directed outwards, the centrifugal force, and one at right angles to the motion, the Coriolis force."
+      }
+    },
+    "presetsTitle": "Real cases",
+    "presets": {
+      "baseball": {
+        "name": "Baseball",
+        "meta": "46 m/s at 27°",
+        "story": "A ball struck at 103 mph (46 m/s) and 27° is a long fly ball, often a home run. Without air it would travel 177 m; with drag it comes down after 106 m. The physicist Alan Nathan gives 102 m for such a ball without spin, and 122 m with 2000 turns a minute of backspin, whose lift this lab leaves out.",
+        "source": "A. M. Nathan, Going Deep on Goin' Deep, The Hardball Times (2016); ball from the Official Baseball Rules, 3.01."
+      },
+      "shot": {
+        "name": "Shot put",
+        "meta": "Olympic Games, 1972",
+        "story": "One throw by George Woods left his hand at 13.9 m/s, 2.2 m up, at 40°, and was measured at 21.17 m. The lab gives 21.6 m. Air takes only 15 cm of that, because the shot is so heavy for its size. Calculated and measured distances in the same table differ by 29 to 85 cm: speed and angle at release are hard to measure.",
+        "source": "A. Lenz and F. Rappl, arXiv:1007.3689 (2010), Table I, after Kuhlow."
+      },
+      "skydiver": {
+        "name": "Skydiver",
+        "meta": "85 kg, spread out",
+        "story": "A spread-out diver of 85 kg who shows 0.70 m² to the air stops gaining speed at about 44 m/s, when drag has grown as large as the weight. In a vacuum the same 1000 m would end at 140 m/s. The lab lets the fall run to the ground; a real diver opens a parachute well before that.",
+        "source": "OpenStax, University Physics, Vol. 1, section 6.4."
+      },
+      "apollo": {
+        "name": "Moon hammer",
+        "meta": "Apollo 15, 1971",
+        "story": "On 2 August 1971 David Scott let go of a 1.32 kg hammer and a falcon feather together, about 1.6 m above the lunar surface, and they landed together. Bring the mass down to 3 g, that of a large feather: the fall still takes 1.41 s. Then switch to Earth and sea-level air and try both masses again.",
+        "source": "NASA Space Science Data Coordinated Archive, The Apollo 15 Hammer-Feather Drop."
+      },
+      "carousel": {
+        "name": "Carousel",
+        "meta": "At its speed limit",
+        "story": "The US safety handbook for playgrounds asks that the rim of a merry-go-round move no faster than 13 feet a second, 3.96 m/s. On one 1.5 m in radius that is a turn every 2.4 s. A puck pushed at 3 m/s straight at the axis misses it by 56 cm. The size, the push and the starting place are our choice.",
+        "source": "US Consumer Product Safety Commission, Public Playground Safety Handbook, section 5.3.4."
+      },
+      "centrifuge": {
+        "name": "Centrifuge",
+        "meta": "NASA Ames, 9.4 rpm",
+        "story": "In a NASA study volunteers lived for 22 hours in a centrifuge that turned 9.38 times a minute. At 7.62 m from the axis that adds 7.3 m/s² outwards; together with gravity the load was 1.25 g. Throw something at 5 m/s towards the axis and the Coriolis force is larger still. The throw is our own; the study had none.",
+        "source": "M. M. Cohen et al., Effects of Prolonged Centrifugation on Orthostasis, NASA NTRS 20010106394; arm length from NTRS 19950007676."
+      }
+    },
+    "runTitle": "The whole run",
+    "nowTitle": "At the time cursor",
+    "status": {
+      "lands": "The body comes down to the ground.",
+      "stillUp": "Still off the ground when the run is stopped.",
+      "noFlight": "No flight: the body starts on the ground and is not thrown upwards. Raise the height or the angle.",
+      "leaves": "The puck reaches the rim and leaves the disc.",
+      "staysOn": "Still on the disc when the run is stopped."
+    },
+    "read": {
+      "flightTime": "Flight time",
+      "range": "Range",
+      "peak": "Greatest height",
+      "impact": "Impact speed",
+      "terminal": "Terminal speed",
+      "lost": "Energy lost to the air",
+      "terminalHint": "Terminal speed is the speed at which drag equals the weight. The energy lost is the work done by the drag, also given as a share of the energy at launch, counted from the ground.",
+      "slideTime": "Time on the disc",
+      "turns": "Turns of the disc",
+      "outsideSpeed": "Speed from outside",
+      "endSpeed": "Speed on the disc, at the end",
+      "rimSpeed": "Speed of the rim",
+      "rpm": "Spin",
+      "speedHint": "From outside the speed never changes. On the disc it does, and all of that change is the work of the centrifugal force: the Coriolis force acts at right angles to the motion and does no work.",
+      "time": "Time",
+      "speed": "Speed",
+      "weight": "Weight W",
+      "drag": "Drag",
+      "net": "Net force",
+      "acceleration": "Acceleration",
+      "distance": "Distance from the axis",
+      "centrifugal": "Centrifugal",
+      "coriolis": "Coriolis",
+      "discSpeed": "Speed on the disc",
+      "perKilogram": "The two forces are given for each kilogram of puck, so in m/s². Both are proportional to its mass."
+    },
+    "bodyTitle": "The body",
+    "bodyHint": "The diameter is that of the disc the body shows to the air. For the skydiver it is a disc with the area of the diver.",
+    "placeTitle": "The place",
+    "placeHint": "Gravity is 9.81 m/s² on Earth, 1.62 on the Moon and 3.71 on Mars. Sea-level air has 1.20 kg in each cubic metre; thin air has 0.41, as 10 km up. You can combine them as no planet does.",
+    "discTitle": "The disc",
+    "discHint": "The speed and direction of the push are measured on the disc. From outside, the puck also has the speed of the disc under it. Set the push to zero to simply let the puck go.",
+    "viewTitle": "What is shown",
+    "seeTitle": "What you see",
+    "see": {
+      "path": {
+        "term": "Paths.",
+        "text": "The full line is this throw, the dotted one the same throw without air, with an open ring at the same moment. The faint line is the throw before your last change."
+      },
+      "velocity": {
+        "term": "Arrow v.",
+        "text": "The velocity, always along the path. It has a scale of its own. In a steep fall it is drawn a little to the side, so that the weight does not hide it."
+      },
+      "weight": {
+        "term": "Arrow W.",
+        "text": "The weight: straight down, and the same all the way."
+      },
+      "drag": {
+        "term": "Arrow F with d.",
+        "text": "The drag, against the velocity. At twice the speed it is four times as long."
+      },
+      "net": {
+        "term": "Wide arrow, F net.",
+        "text": "The sum of weight and drag, which sets the acceleration. All forces share one scale, given by the bar in newtons; it is set anew for each throw."
+      },
+      "graphs": {
+        "term": "Graphs.",
+        "text": "Full lines are the horizontal part x, dashed lines the vertical part y. Drag across the graphs to move through time."
+      },
+      "trail": {
+        "term": "Full line.",
+        "text": "The path of the puck: straight from outside, bent on the disc. The dotted line in the outside view is the same bent mark, carried round by the disc. The faint line is the slide before your last change."
+      },
+      "marks": {
+        "term": "Marks around the rim.",
+        "text": "Things on the ground. From the disc they are what turns. The small ring on the disc is where the puck was let go."
+      },
+      "discVelocity": {
+        "term": "Arrow v.",
+        "text": "The velocity as measured in each view. The two differ by the velocity of the disc under the puck."
+      },
+      "centrifugal": {
+        "term": "Arrow a with cf.",
+        "text": "The centrifugal force on each kilogram, Ω²r, straight out from the axis."
+      },
+      "coriolis": {
+        "term": "Arrow a with Cor.",
+        "text": "The Coriolis force on each kilogram, 2Ωv, at right angles to the velocity on the disc. Neither of the two appears from outside."
+      }
+    },
+    "readMore": "Read more",
+    "topics": {
+      "straightLine": "Motion in a straight line",
+      "projectiles": "Vectors and projectile motion",
+      "newton": "Newton's three laws",
+      "drag": "Friction and drag",
+      "rotating": "Rotating frames",
+      "circular": "Circular motion"
+    },
+    "modelTitle": "About the model",
+    "modelNote": {
+      "launch": "Left out: spin and the lift it gives, wind, the thinning of air with height, buoyancy, and the change of the drag coefficient with speed. The ground is flat and gravity the same everywhere. A body too small to see is drawn larger than it is.",
+      "launchMethod": "Drag is ½ρC_dAv². The path is computed in steps of at most 0.01 s with the fourth-order Runge–Kutta method, and the moment of landing is then found inside the last step. A run is stopped after 120 s, or after 10 s without gravity.",
+      "turntable": "The puck is a point, without friction, on a flat disc seen from above; its weight is carried by the disc. It moves freely until the rim, where the run ends. A rolling ball would move differently, because the disc drags its surface along.",
+      "turntableMethod": "The path from outside is an exact straight line, turned back by the angle of the disc to give the view from the disc. A run is stopped after three turns or 30 s. The arrows for the two forces share one scale, set anew for each slide."
+    },
+    "canvas": {
+      "height": "height",
+      "distance": "distance",
+      "position": "position",
+      "velocity": "velocity",
+      "acceleration": "acceleration",
+      "time": "time",
+      "noAir": "without air",
+      "before": "before",
+      "noFlight": "no flight",
+      "outside": "seen from outside",
+      "onDisc": "seen from the disc",
+      "noForce": "nothing pushes it: a straight line"
+    },
+    "canvasLabel": {
+      "launch": "A thrown body with arrows for velocity, weight, drag and net force, and graphs of its position, velocity and acceleration. Gravity: {gravity}. Air: {air}. It flies for {time} seconds, travels {range} and reaches a height of {peak}.",
+      "turntable": "A puck sliding over a disc that turns at {spin} radians a second, for {time} seconds. From outside its path is straight; seen from the disc it is curved, with arrows for the centrifugal and Coriolis forces."
+    },
+    "hint": {
+      "launch": {
+        "a": "Drag across the graphs to move through time",
+        "b": "Change one thing and compare with the faint path"
+      },
+      "turntable": {
+        "a": "Set the spin to zero and the two views agree",
+        "b": "Reverse the turning and the curve bends the other way"
+      }
+    }
   }
 }

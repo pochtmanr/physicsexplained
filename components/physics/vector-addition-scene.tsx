@@ -17,13 +17,18 @@ import {
   useSceneHover,
   useSceneSize,
   useSceneTokens,
-  useSceneView,
 } from "@/components/physics/_shared";
 
 /** Inline height cap; the handles grow with the canvas beyond it. */
 const MAX_HEIGHT = 460;
-/** The tips can be dragged anywhere in this square, in grid units. */
-const WORLD = 6;
+/** Half the side of the square that is always visible, in grid units. */
+const WORLD = 8;
+/** The tips of a and b stay within this square, so their sum never leaves the drawing. */
+const TIP_LIMIT = 4;
+/** Tips settle on multiples of this, so round vectors can be set exactly. */
+const SNAP = 0.5;
+/** Grid lines that carry a number. */
+const NUMBERED = [-8, -4, 4, 8];
 const A0: Vec2 = { x: 4, y: 2 };
 const B0: Vec2 = { x: 2, y: 3 };
 /** Handle radius and grab reach around it, at scale 1. */
@@ -41,13 +46,12 @@ export function VectorAdditionScene() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const { expanded } = useSceneView();
   const { width, height } = useSceneSize(containerRef, {
     ratio: 0.7,
     maxHeight: MAX_HEIGHT,
-    minHeight: 220,
+    minHeight: 300,
     initialWidth: 640,
-    // In full view the grid extends along the longer side, so any shape works.
+    // The grid extends along the longer side, so any shape works.
     fullView: "fill",
   });
 
@@ -65,30 +69,30 @@ export function VectorAdditionScene() {
   const objectScale = Math.min(2.6, Math.max(scale, height / MAX_HEIGHT));
   const o = (n: number) => n * objectScale;
 
-  // Layout. Inline the square −6…6 is stretched to the plot, as it always
-  // was; in full view one grid unit is the same length both ways and the
-  // longer side shows more of the grid.
+  // Layout. One grid unit is the same length both ways, so angles are drawn as
+  // they are; the longer side shows more of the grid.
   const padL = u(40);
   const padR = u(20);
   const padT = u(20);
   const padB = u(30);
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
-  const unitX = expanded ? Math.min(plotW, plotH) / (2 * WORLD) : plotW / (2 * WORLD);
-  const unitY = expanded ? unitX : plotH / (2 * WORLD);
+  const unit = Math.min(plotW, plotH) / (2 * WORLD);
   const originX = padL + plotW / 2;
   const originY = padT + plotH / 2;
-  const spanX = plotW / 2 / unitX;
-  const spanY = plotH / 2 / unitY;
-  const toPx = (v: Vec2) => ({ px: originX + v.x * unitX, py: originY - v.y * unitY });
+  const spanX = plotW / 2 / unit;
+  const spanY = plotH / 2 / unit;
+  const toPx = (v: Vec2) => ({ px: originX + v.x * unit, py: originY - v.y * unit });
   const fromPx = (px: number, py: number): Vec2 => ({
-    x: (px - originX) / unitX,
-    y: (originY - py) / unitY,
+    x: (px - originX) / unit,
+    y: (originY - py) / unit,
   });
   const tipA = toPx(a);
   const tipB = toPx(b);
   const tipS = toPx(sum);
   const arcRadius = u(30);
+  const numberDx = o(HANDLE_RADIUS) + u(2);
+  const numberDy = o(HANDLE_RADIUS) + u(7);
 
   // What lies under the pointer: a tip or arrow (the vector), the arc at the
   // origin (the direction), or a dashed side of the parallelogram.
@@ -135,13 +139,13 @@ export function VectorAdditionScene() {
     ctx.beginPath();
     for (let i = -Math.floor(spanX + 1e-9); i <= spanX + 1e-9; i++) {
       if (i === 0) continue;
-      const gx = originX + i * unitX;
+      const gx = originX + i * unit;
       ctx.moveTo(gx, padT);
       ctx.lineTo(gx, padT + plotH);
     }
     for (let i = -Math.floor(spanY + 1e-9); i <= spanY + 1e-9; i++) {
       if (i === 0) continue;
-      const gy = originY - i * unitY;
+      const gy = originY - i * unit;
       ctx.moveTo(padL, gy);
       ctx.lineTo(padL + plotW, gy);
     }
@@ -158,6 +162,14 @@ export function VectorAdditionScene() {
     ctx.lineTo(originX, padT + plotH);
     ctx.stroke();
 
+    // Numbers on both axes, clear of the lines and of a handle on the axis.
+    const small = { bounds, color: tokens.textLabel, font: tokens.fontHudSmall } as const;
+    for (const n of NUMBERED) {
+      const text = String(n).replace("-", "−");
+      drawLabel(ctx, text, originX + n * unit, originY + numberDy, { ...small, align: "center" });
+      drawLabel(ctx, text, originX - numberDx, originY - n * unit, { ...small, align: "right" });
+    }
+
     // Parallelogram guide: dashed lines a → a+b and b → a+b.
     const sidesFocused = activeKey === "parallelogram";
     ctx.strokeStyle = sidesFocused ? tokens.cyan : tokens.axes;
@@ -171,6 +183,19 @@ export function VectorAdditionScene() {
     ctx.stroke();
     ctx.setLineDash([]);
 
+    // The components of the sum, while it is pointed at.
+    if (activeKey === "sum") {
+      ctx.strokeStyle = tokens.cyan;
+      ctx.lineWidth = u(1.5);
+      ctx.setLineDash([u(2), u(4)]);
+      ctx.beginPath();
+      ctx.moveTo(tipS.px, originY);
+      ctx.lineTo(tipS.px, tipS.py);
+      ctx.lineTo(originX, tipS.py);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
     // Direction of the sum: an arc from the x axis, shown while pointed at.
     if (activeKey === "direction") {
       const angle = angleOf(sum);
@@ -179,13 +204,6 @@ export function VectorAdditionScene() {
       ctx.beginPath();
       ctx.arc(originX, originY, arcRadius, -Math.max(angle, 0), -Math.min(angle, 0));
       ctx.stroke();
-      drawLabel(
-        ctx,
-        `θ = ${direction.toFixed(1)}°`,
-        originX + (arcRadius + u(10)) * Math.cos(angle / 2),
-        originY - (arcRadius + u(10)) * Math.sin(angle / 2),
-        { bounds, color: tokens.cyan, font: tokens.fontLabel, plate: tokens.bg1, scale },
-      );
     }
 
     // Arrows. While one vector is pointed at, it is drawn heavier and the
@@ -212,17 +230,51 @@ export function VectorAdditionScene() {
     }
     if (activeKey === "sum") drawFocusRing(ctx, tipS.px, tipS.py, u(10), tokens.cyan, scale);
 
-    // Names beside the tips, after the arrows so nothing covers them.
-    const nameDx = o(HANDLE_RADIUS) + u(3);
-    const name = (text: string, tip: { px: number; py: number }, color: string) =>
-      drawLabel(ctx, text, tip.px + nameDx, tip.py - u(12), {
-        bounds,
-        color,
-        font: tokens.fontLabel,
-      });
-    name("a", tipA, tokens.mint);
-    name("b", tipB, tokens.purple);
-    name("a + b", tipS, tokens.cyan);
+    // Names beside the tips, after the arrows, each on the side of its tip
+    // that is clearest of the arrows, the dashed sides and the axis numbers.
+    ctx.font = tokens.fontLabel;
+    const halfH = u(6);
+    const lines: Obstacle[] = [
+      { from: { px: originX, py: originY }, to: tipA, reach: u(1) },
+      { from: { px: originX, py: originY }, to: tipB, reach: u(1) },
+      { from: { px: originX, py: originY }, to: tipS, reach: u(1.5) },
+      { from: tipA, to: tipS, reach: 0 },
+      { from: tipB, to: tipS, reach: 0 },
+      { from: tipA, to: tipA, reach: o(HANDLE_RADIUS) },
+      { from: tipB, to: tipB, reach: o(HANDLE_RADIUS) },
+      { from: { px: padL, py: originY }, to: { px: padL + plotW, py: originY }, reach: 0 },
+      { from: { px: originX, py: padT }, to: { px: originX, py: padT + plotH }, reach: 0 },
+      ...NUMBERED.flatMap((n): Obstacle[] => {
+        const below = { px: originX + n * unit, py: originY + numberDy };
+        const beside = { px: originX - numberDx - u(6), py: originY - n * unit };
+        return [
+          { from: below, to: below, reach: u(8) },
+          { from: beside, to: beside, reach: u(8) },
+        ];
+      }),
+    ];
+    const name = (text: string, tip: Point, gap: number, color: string) => {
+      const halfW = ctx.measureText(text).width / 2;
+      const at = clearestSide(tip, { px: originX, py: originY }, halfW, halfH, gap, lines, bounds, u(3));
+      drawLabel(ctx, text, at.px, at.py, { bounds, color, align: "center", font: tokens.fontLabel });
+      // The next name keeps clear of this one.
+      lines.push({ from: { px: at.px - halfW, py: at.py }, to: { px: at.px + halfW, py: at.py }, reach: halfH });
+    };
+    // Outside the rings that mark a tip in full view.
+    const nameGap = o(HANDLE_RADIUS) + u(8);
+    name("a", tipA, nameGap, tokens.mint);
+    name("b", tipB, nameGap, tokens.purple);
+    name("a + b", tipS, u(12), tokens.cyan);
+    if (activeKey === "direction") {
+      const angle = angleOf(sum);
+      drawLabel(
+        ctx,
+        `θ = ${direction.toFixed(1)}°`,
+        originX + (arcRadius + u(10)) * Math.cos(angle / 2),
+        originY - (arcRadius + u(10)) * Math.sin(angle / 2),
+        { bounds, color: tokens.cyan, font: tokens.fontLabel, plate: tokens.bg1, scale },
+      );
+    }
 
     // Measurement guidelines: the grid point under the pointer, read off
     // both axes.
@@ -261,9 +313,9 @@ export function VectorAdditionScene() {
       });
     }
     // Layout values are recomputed from width/height/scale each render.
-  }, [a, b, width, height, tokens, expanded, activeKey, pointer]);
+  }, [a, b, width, height, tokens, activeKey, pointer]);
 
-  // Dragging: grab the nearer tip, then follow the pointer inside the square.
+  // Dragging: grab the nearer tip, then follow the pointer in half-unit steps.
   const pointAt = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     return { px: e.clientX - rect.left, py: e.clientY - rect.top };
@@ -285,10 +337,9 @@ export function VectorAdditionScene() {
     if (!dragRef.current) return;
     const { px, py } = pointAt(e);
     const world = fromPx(px, py);
-    const clamped: Vec2 = {
-      x: Math.max(-WORLD, Math.min(WORLD, world.x)),
-      y: Math.max(-WORLD, Math.min(WORLD, world.y)),
-    };
+    const settle = (n: number) =>
+      Math.max(-TIP_LIMIT, Math.min(TIP_LIMIT, Math.round(n / SNAP) * SNAP)) || 0;
+    const clamped: Vec2 = { x: settle(world.x), y: settle(world.y) };
     if (dragRef.current === "a") setA(clamped);
     else setB(clamped);
   };
@@ -305,7 +356,7 @@ export function VectorAdditionScene() {
     setB(B0);
   };
 
-  const vec = (v: Vec2) => `(${v.x.toFixed(2)}, ${v.y.toFixed(2)})`;
+  const vec = (v: Vec2) => `(${v.x.toFixed(1)}, ${v.y.toFixed(1)})`;
 
   return (
     <div ref={containerRef} className="scene-root w-full pb-4">
@@ -367,6 +418,70 @@ function DragHint({ onReset, reset, hint }: { onReset: () => void; reset: string
       <span className="text-xs text-[var(--color-fg-3)]">{hint}</span>
     </div>
   );
+}
+
+interface Point {
+  px: number;
+  py: number;
+}
+/** A line, or a point when both ends are the same, with a margin around it. */
+interface Obstacle {
+  from: Point;
+  to: Point;
+  reach: number;
+}
+
+/**
+ * Where to centre a name so that it stands beside a tip and off the lines:
+ * the direction nearest to straight on from the arrow in which the box
+ * (half-sizes given) has at least `wanted` pixels of air, or else the one with
+ * the most.
+ */
+function clearestSide(
+  tip: Point,
+  origin: Point,
+  halfW: number,
+  halfH: number,
+  gap: number,
+  obstacles: readonly Obstacle[],
+  bounds: { width: number; height: number },
+  wanted: number,
+): Point {
+  const onward = Math.atan2(tip.py - origin.py, tip.px - origin.px);
+  let best = tip;
+  let bestAir = -Infinity;
+  for (let i = 0; i < 16; i++) {
+    // 0, +1, −1, +2, −2 … sixteenths of a turn from the arrow's own direction.
+    const turn = (i % 2 === 0 ? -1 : 1) * Math.ceil(i / 2) * (Math.PI / 8);
+    const c = Math.cos(onward + turn);
+    const s = Math.sin(onward + turn);
+    const away = gap + Math.min(halfW / Math.max(1e-6, Math.abs(c)), halfH / Math.max(1e-6, Math.abs(s)));
+    const at = { px: tip.px + c * away, py: tip.py + s * away };
+    let air = Math.min(
+      at.px - halfW - 4,
+      bounds.width - 4 - at.px - halfW,
+      at.py - halfH - 4,
+      bounds.height - 4 - at.py - halfH,
+    );
+    // Off the canvas is worse than on a line.
+    if (air < 0) air -= 1000;
+    for (const { from, to, reach } of obstacles) {
+      for (let k = 0; k <= 40; k++) {
+        const x = from.px + ((to.px - from.px) * k) / 40;
+        const y = from.py + ((to.py - from.py) * k) / 40;
+        const dx = Math.max(0, Math.abs(x - at.px) - halfW);
+        const dy = Math.max(0, Math.abs(y - at.py) - halfH);
+        air = Math.min(air, Math.hypot(dx, dy) - reach);
+        if (from === to) break;
+      }
+    }
+    if (air >= wanted) return at;
+    if (air > bestAir) {
+      best = at;
+      bestAir = air;
+    }
+  }
+  return best;
 }
 
 function distToSegment(
