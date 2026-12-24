@@ -5277,6 +5277,121 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
     ],
   },
+  {
+    slug: "refrigerator",
+    category: "instrument",
+    visualization: "VapourCompressionScene",
+    relatedPhysicists: ["jacob-perkins", "albert-einstein", "leo-szilard"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "the-second-law" },
+    ],
+  },
+  {
+    slug: "heat-pump",
+    category: "instrument",
+    visualization: "ReverseCarnotScene",
+    relatedPhysicists: ["jacob-perkins", "sadi-carnot"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+    ],
+  },
+  {
+    slug: "coefficient-of-performance",
+    category: "concept",
+    visualization: "ReverseCarnotScene",
+    relatedPhysicists: ["sadi-carnot"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+    ],
+  },
+  {
+    slug: "reverse-carnot-cycle",
+    category: "concept",
+    visualization: "ReverseCarnotScene",
+    relatedPhysicists: ["sadi-carnot"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+      { branchSlug: "thermodynamics", topicSlug: "the-second-law" },
+    ],
+  },
+  {
+    slug: "vapour-compression-cycle",
+    category: "concept",
+    visualization: "VapourCompressionScene",
+    relatedPhysicists: ["jacob-perkins", "thomas-midgley"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+      { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
+    ],
+  },
+  {
+    slug: "cryogenics",
+    category: "concept",
+    visualization: "CoolingTimelineScene",
+    relatedPhysicists: ["heike-kamerlingh-onnes", "james-dewar"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "joule-thomson-effect",
+    category: "phenomenon",
+    relatedPhysicists: ["james-prescott-joule", "james-dewar"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+    ],
+  },
+  {
+    slug: "dewar-flask",
+    category: "instrument",
+    relatedPhysicists: ["james-dewar", "heike-kamerlingh-onnes"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "laser-cooling",
+    category: "concept",
+    relatedPhysicists: ["steven-chu", "claude-cohen-tannoudji", "william-phillips"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+    ],
+  },
+  {
+    slug: "third-law-of-thermodynamics",
+    category: "concept",
+    visualization: "UnattainabilityScene",
+    relatedPhysicists: ["walther-nernst", "max-planck", "william-giauque"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "nernst-theorem",
+    category: "concept",
+    visualization: "ThirdLawEntropyScene",
+    relatedPhysicists: ["walther-nernst", "max-planck"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+    ],
+  },
+  {
+    slug: "residual-entropy",
+    category: "concept",
+    visualization: "ThirdLawEntropyScene",
+    relatedPhysicists: ["linus-pauling", "william-giauque"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
+      { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
+    ],
+  },
 ];
 
 export function getTerm(slug: string): GlossaryTerm | undefined {

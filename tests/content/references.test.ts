@@ -221,7 +221,6 @@ describe("content gaps", () => {
     "/dictionary/bethe-heitler-formula",
     "/dictionary/capacitance",
     "/dictionary/christiaan-huygens",
-    "/dictionary/critical-exponent",
     "/dictionary/electromagnetic-field",
     "/dictionary/electromagnetic-wave",
     "/dictionary/fresnel-equations",
