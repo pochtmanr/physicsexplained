@@ -39,6 +39,17 @@ export default async function middleware(req: NextRequest) {
 
   const res = intl(req);
 
+  // English has no prefix, so next-intl sends `/en/...` to the bare path. It
+  // does so with a temporary redirect, which leaves both addresses in search
+  // indexes as separate pages; the move is permanent, so say so.
+  if (
+    (p === `/${routing.defaultLocale}` || p.startsWith(`/${routing.defaultLocale}/`)) &&
+    res.status === 307 &&
+    res.headers.has("location")
+  ) {
+    return new NextResponse(null, { status: 308, headers: res.headers });
+  }
+
   if (PROTECTED.test(p) && !hasSupabaseCookie(req)) {
     const locale = /^\/([a-z]{2})\//.exec(p)?.[1] ?? "en";
     const url = req.nextUrl.clone();

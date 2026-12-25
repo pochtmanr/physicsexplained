@@ -15,6 +15,7 @@ import { defaultLocale } from "@/i18n/config";
 import { ContentInline } from "@/components/content/content-inline";
 import { DifficultyChip } from "@/components/problems/difficulty-chip";
 import { FigureGuideItem as LinkedItem } from "@/components/content/figure-guide-item";
+import { localePath } from "@/lib/i18n-path";
 // Only pages that show maths load KaTeX's stylesheet.
 import "katex/dist/katex.min.css";
 
@@ -297,7 +298,7 @@ export async function FigureGuide({ guide, prose }: FigureGuideProps) {
                   item ? (
                     <RowLink
                       key={item.slug}
-                      href={item.hasPage ? `/${locale}/equations/${item.slug}` : undefined}
+                      href={item.hasPage ? localePath(locale, `/equations/${item.slug}`) : undefined}
                       title={<Formula tex={item.equation.latex} />}
                       detail={
                         item.name && item.inEnglish ? (
@@ -318,7 +319,7 @@ export async function FigureGuide({ guide, prose }: FigureGuideProps) {
                 {problems.map((problem) => (
                   <RowLink
                     key={problem.id}
-                    href={`/${locale}${problemPath(problem)}`}
+                    href={localePath(locale, problemPath(problem))}
                     lead={
                       <DifficultyChip
                         difficulty={problem.difficulty}

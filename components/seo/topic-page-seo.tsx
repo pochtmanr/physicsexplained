@@ -2,6 +2,9 @@ import "server-only";
 import { getLocale } from "next-intl/server";
 import { getContentEntry, type ContentKind } from "@/lib/content/fetch";
 import { getTermArticle } from "@/lib/content/term-articles";
+import { getTopicSeo } from "@/lib/content/topic-seo";
+import { getTermSeo } from "@/lib/content/term-seo";
+import { toTitleCase } from "@/lib/seo/title";
 import type { Locale } from "@/i18n/config";
 import { getBranch } from "@/lib/content/branches";
 import { SITE } from "@/lib/seo/config";
@@ -34,16 +37,27 @@ export async function TopicPageSeo({ kind, slug }: Props) {
   if (entry.localeFallback) return <DemandBeacon kind="locale_fallback" locale={locale} />;
 
   const url = SITE.localizedUrl(pathFor(kind, slug), locale);
-  // Dynamic [slug] OG routes (glossary, physicist) serve at the unhashed path.
-  // Static topic routes get a Next-injected hash suffix we can't predict here,
-  // so we omit JSON-LD image for topics and rely on og:image (which Next
-  // auto-emits with the correct hash) for the social preview.
-  const ogImage = kind === "topic" ? undefined : `${url}/opengraph-image`;
+  // Dynamic [slug] OG routes (glossary, physicist) serve at the unhashed path,
+  // always under the locale segment (English included: the prefix-less URL is
+  // a page path, not a file route). Static topic routes get a Next-injected
+  // hash suffix we can't predict here, so topics name the site's card; og:image
+  // (which Next emits with the right hash) still carries the topic's own.
+  const ogImage =
+    kind === "topic"
+      ? SITE.buildUrl(SITE.defaultOgImage)
+      : `${SITE.baseUrl}/${locale}${pathFor(kind, slug)}/opengraph-image`;
+  const topicSeo = kind === "topic" ? getTopicSeo(slug, locale) : {};
+  const handDescription =
+    topicSeo.seoDescription ??
+    (kind === "glossary" ? getTermSeo(slug, locale).seoDescription : undefined);
   const description = extractDescription({
     subtitle: entry.subtitle,
     blocks: entry.blocks as never,
-    meta: entry.meta,
+    meta: { ...entry.meta, ...(handDescription ? { seoDescription: handDescription } : {}) },
   });
+  // Titles are stored in capitals for the page header; search results and
+  // breadcrumbs get them in title case.
+  const name = toTitleCase(entry.title);
 
   const breadcrumb: { name: string; url?: string }[] = [
     { name: SITE.name, url: SITE.baseUrl },
@@ -55,19 +69,19 @@ export async function TopicPageSeo({ kind, slug }: Props) {
     const [branchSlug] = slug.split("/");
     const branch = getBranch(branchSlug);
     if (branch) {
-      breadcrumb.push({ name: branch.title, url: SITE.localizedUrl(`/${branch.slug}`, locale) });
+      breadcrumb.push({ name: toTitleCase(branch.title), url: SITE.localizedUrl(`/${branch.slug}`, locale) });
     }
-    breadcrumb.push({ name: entry.title });
+    breadcrumb.push({ name });
 
     const meta = entry.meta as { relatedTopics?: { topicSlug: string }[]; relatedGlossary?: { slug: string }[] };
     const about = [
-      ...(branch ? [branch.title] : []),
+      ...(branch ? [toTitleCase(branch.title)] : []),
       ...(meta.relatedGlossary?.map((g) => g.slug.replace(/-/g, " ")) ?? []),
     ];
 
     primary = buildArticleJsonLd({
       url,
-      headline: entry.title,
+      headline: topicSeo.seoTitle ?? name,
       description,
       datePublished: typeof entry.meta.createdAt === "string" ? entry.meta.createdAt : undefined,
       dateModified:
@@ -80,7 +94,7 @@ export async function TopicPageSeo({ kind, slug }: Props) {
     });
   } else if (kind === "glossary") {
     breadcrumb.push({ name: "Dictionary", url: SITE.localizedUrl("/dictionary", locale) });
-    breadcrumb.push({ name: entry.title });
+    breadcrumb.push({ name });
     const term = buildDefinedTermJsonLd({
       url,
       name: entry.title,
@@ -104,7 +118,7 @@ export async function TopicPageSeo({ kind, slug }: Props) {
       : term;
   } else {
     breadcrumb.push({ name: "Physicists", url: SITE.localizedUrl("/physicists", locale) });
-    breadcrumb.push({ name: entry.title });
+    breadcrumb.push({ name });
     const meta = entry.meta as {
       born?: string;
       died?: string;

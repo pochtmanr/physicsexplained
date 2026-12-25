@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import surface from "@/components/sections/surface.module.css";
+import { localePath } from "@/lib/i18n-path";
 import type {
   GlossaryCard,
   PhysicistCard,
@@ -78,7 +79,7 @@ export function FurtherReading({
             <TopicOrPhysicistCardView
               key={`t-${t.slug}`}
               card={t}
-              href={`/${locale}/${t.slug}`}
+              href={localePath(locale, `/${t.slug}`)}
               kindLabel="topic"
             />
           ))}
@@ -90,7 +91,7 @@ export function FurtherReading({
             <TopicOrPhysicistCardView
               key={`p-${p.slug}`}
               card={p}
-              href={`/${locale}/physicists/${p.slug}`}
+              href={localePath(locale, `/physicists/${p.slug}`)}
               kindLabel="physicist"
             />
           ))}

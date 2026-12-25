@@ -2,11 +2,14 @@ import "server-only";
 import type { Metadata } from "next";
 import { getContentEntry, type ContentKind } from "@/lib/content/fetch";
 import { getTermArticle } from "@/lib/content/term-articles";
+import { getTopicSeo } from "@/lib/content/topic-seo";
+import { getTermSeo } from "@/lib/content/term-seo";
 import type { Locale } from "@/i18n/config";
 import { getBranch } from "@/lib/content/branches";
 import { defaultLocale, isRtlLocale } from "@/i18n/config";
 import { SITE } from "./config";
-import { buildTitle } from "./title";
+import { buildTitle, buildTermTitle, buildPhysicistTitle, buildBranchTitle, toTitleCase } from "./title";
+import { getPhysicist } from "@/lib/content/physicists";
 import { extractDescription } from "./description";
 import { getRealLocaleSet } from "./locale-alternates";
 import { buildAlternates } from "./alternates";
@@ -18,6 +21,23 @@ function pathFor(kind: ContentKind, slug: string): string {
   return `/physicists/${slug}`;
 }
 
+
+function physicistTitle(slug: string, name: string, locale: string): string {
+  const person = getPhysicist(slug);
+  return buildPhysicistTitle(name, person?.born ?? "", person?.died ?? "", locale);
+}
+
+/** A hand-written search title and description win over what the entry holds. */
+function withSeo<T extends object>(
+  meta: T,
+  { seoTitle, seoDescription }: { seoTitle?: string; seoDescription?: string },
+): T {
+  return {
+    ...meta,
+    ...(seoTitle ? { seoTitle } : {}),
+    ...(seoDescription ? { seoDescription } : {}),
+  };
+}
 
 export function makeTopicMetadata(kind: ContentKind, slug: string) {
   return async function generateMetadata({
@@ -48,7 +68,17 @@ export function makeTopicMetadata(kind: ContentKind, slug: string) {
           seoTitle: seo.title[locale as Locale],
           seoDescription: seo.description[locale as Locale],
         }
-      : entry.meta;
+      : entry.localeFallback
+        ? entry.meta
+        : kind === "topic"
+          ? withSeo(entry.meta, getTopicSeo(slug, locale))
+          : kind === "glossary"
+            ? withSeo(entry.meta, {
+                // A term with no article: hand-written if it has one, else the pattern.
+                seoTitle: getTermSeo(slug, locale).seoTitle ?? buildTermTitle(entry.title, locale),
+                seoDescription: getTermSeo(slug, locale).seoDescription,
+              })
+            : withSeo(entry.meta, { seoTitle: physicistTitle(slug, entry.title, locale) });
 
     const title = buildTitle(
       { title: entry.title, meta: pageMeta },
@@ -120,7 +150,7 @@ export function makeBranchMetadata(branchSlug: string) {
 
     const path = `/${branchSlug}`;
     const localeUrl = SITE.localizedUrl(path, locale);
-    const title = buildTitle({ title: branch.title, meta: {} }, null);
+    const title = buildBranchTitle(toTitleCase(branch.title), locale);
     const description = branch.subtitle;
 
     // Branch index pages don't have a colocated opengraph-image.tsx — fall

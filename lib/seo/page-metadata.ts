@@ -26,6 +26,8 @@ export interface PageMetadataParams {
    */
   defaultImage?: boolean;
   ogType?: "website" | "article";
+  /** Absolute URL of the page's plain-Markdown mirror, advertised to AI agents. */
+  markdownUrl?: string;
 }
 
 /**
@@ -41,7 +43,9 @@ export function buildPageMetadata(p: PageMetadataParams): Metadata {
     metadataBase: new URL(SITE.baseUrl),
     title: { absolute: fullTitle },
     description: p.description,
-    alternates,
+    alternates: p.markdownUrl
+      ? { ...alternates, types: { "text/markdown": p.markdownUrl } }
+      : alternates,
     openGraph: {
       type: p.ogType ?? "website",
       url: alternates.canonical,

@@ -2,6 +2,7 @@
 import dynamic from "next/dynamic";
 import { createElement, type AnimationEvent, type ComponentType } from "react";
 import { SceneSkeleton } from "@/components/layout/scene-skeleton";
+import { SceneText, preloadSceneText } from "@/components/i18n/scene-text";
 
 // `next/dynamic` with `ssr: false` makes each scene ship as its own async chunk
 // instead of being bundled into every topic page. Each entry below must use a
@@ -30,7 +31,11 @@ function withEnter<T extends ComponentType<any>>(Scene: T): ComponentType<any> {
     createElement(
       "div",
       { className: "scene-enter", onAnimationEnd: forgetEnter },
-      createElement(Scene, props),
+      // A figure's text is fetched in the browser, not sent with the page.
+      createElement(SceneText, {
+        fallback: createElement(SceneSkeleton),
+        children: createElement(Scene, props),
+      }),
     );
   Entering.displayName = `Entering(${Scene.displayName ?? Scene.name ?? "Scene"})`;
   return Entering;
@@ -39,10 +44,13 @@ function withEnter<T extends ComponentType<any>>(Scene: T): ComponentType<any> {
 function lazyScene<T extends ComponentType<any>>(
   loader: () => Promise<{ default: T }>,
 ): ComponentType<any> {
-  return dynamic(() => loader().then((m) => ({ default: withEnter(m.default) })), {
-    ssr: false,
-    loading,
-  });
+  return dynamic(
+    () => {
+      preloadSceneText();
+      return loader().then((m) => ({ default: withEnter(m.default) }));
+    },
+    { ssr: false, loading },
+  );
 }
 
 export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {

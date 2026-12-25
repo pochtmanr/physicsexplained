@@ -1,6 +1,12 @@
 import { defaultLocale, type Locale } from "@/i18n/config";
 import { isLocale } from "@/lib/present/locale";
 import { contentMarkdown } from "@/lib/present/markdown";
+import {
+  dictionaryIndexMarkdown,
+  equationMarkdown,
+  equationsIndexMarkdown,
+} from "@/lib/present/equation-markdown";
+import { SITE } from "@/lib/seo/config";
 
 export const revalidate = 86400;
 
@@ -9,23 +15,49 @@ export const revalidate = 86400;
 //   /md/{branch}/{topic}     → topic essay
 //   /md/dictionary/{slug}    → glossary term
 //   /md/physicists/{slug}    → physicist biography
+//   /md/equations/{slug}     → one equation
+//   /md/equations            → the list of equations
+//   /md/dictionary           → the list of dictionary terms
 // A translation is at /md/{locale}/…, i.e. /{locale}/{page-path}.md. English
-// has no prefix, like its pages.
+// has no prefix, like its pages. Equations and the two lists are English only.
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ path: string[] }> },
 ): Promise<Response> {
   const { path } = await params;
-  const translated = path.length === 3;
-  if (translated && (!isLocale(path[0]) || path[0] === defaultLocale)) {
-    return new Response("Not found", { status: 404 });
+
+  if (path.length === 1) {
+    if (path[0] === "equations") return markdown(await equationsIndexMarkdown(), "/equations");
+    if (path[0] === "dictionary") return markdown(await dictionaryIndexMarkdown(), "/dictionary");
+    return notFound();
   }
+  if (path.length === 2 && path[0] === "equations") {
+    const body = await equationMarkdown(path[1]);
+    return body === null ? notFound() : markdown(body, `/equations/${path[1]}`);
+  }
+
+  const translated = path.length === 3;
+  if (translated && (!isLocale(path[0]) || path[0] === defaultLocale)) return notFound();
   const locale: Locale = translated ? (path[0] as Locale) : defaultLocale;
+  const pagePath = translated ? path.slice(1) : path;
 
-  const markdown = await contentMarkdown(translated ? path.slice(1) : path, locale);
-  if (markdown === null) return new Response("Not found", { status: 404 });
+  const body = await contentMarkdown(pagePath, locale);
+  return body === null ? notFound() : markdown(body, `/${pagePath.join("/")}`, locale);
+}
 
-  return new Response(markdown, {
-    headers: { "Content-Type": "text/markdown; charset=utf-8" },
+function notFound(): Response {
+  return new Response("Not found", { status: 404 });
+}
+
+/**
+ * The mirror names the HTML page as its canonical, so a search engine that
+ * finds the `.md` address credits the page and does not index a second copy.
+ */
+function markdown(body: string, pagePath: string, locale: Locale = defaultLocale): Response {
+  return new Response(body, {
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      Link: `<${SITE.localizedUrl(pagePath, locale)}>; rel="canonical"`,
+    },
   });
 }

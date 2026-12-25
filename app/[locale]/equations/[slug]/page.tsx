@@ -13,6 +13,7 @@ import { SITE } from "@/lib/seo/config";
 import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 import { truncateDescription } from "@/lib/seo/description";
+import { buildEquationTitle } from "@/lib/seo/title";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { JsonLd } from "@/components/seo/jsonld";
 import { getTranslations } from "next-intl/server";
@@ -21,6 +22,7 @@ import { DifficultyChip } from "@/components/problems/difficulty-chip";
 // Only pages that show maths load KaTeX's stylesheet.
 import "katex/dist/katex.min.css";
 import { getProblem, problemPath } from "@/lib/content/problems";
+import { localePath } from "@/lib/i18n-path";
 
 /** A problem row from the database, linked under its own branch; null if nothing places it. */
 function problemPathById(id: string, topicSlug: string): string | null {
@@ -61,10 +63,12 @@ export async function generateMetadata({ params }: PageProps) {
   return buildPageMetadata({
     path: `/equations/${slug}`,
     locale: inEnglish ? defaultLocale : (locale as Locale),
-    title: strings.name,
+    title: buildEquationTitle(strings.name, inEnglish ? defaultLocale : locale),
+    absoluteTitle: true,
     description: truncateDescription(strings.whatItSolves),
     realLocales: written.filter((l): l is Locale => l !== null),
     ogType: "article",
+    markdownUrl: `${SITE.buildUrl(`/equations/${slug}`)}.md`,
   });
 }
 
@@ -180,7 +184,7 @@ export default async function EquationPage({ params }: PageProps) {
           <ul className="space-y-1">
             {related.map((e) => (
               <li key={e.slug}>
-                <Link href={`/${locale}/equations/${e.slug}`} className="text-[var(--color-cyan)] hover:underline">
+                <Link href={localePath(locale, `/equations/${e.slug}`)} className="text-[var(--color-cyan)] hover:underline">
                   {e.name}
                 </Link>
               </li>
@@ -195,7 +199,7 @@ export default async function EquationPage({ params }: PageProps) {
             {topics.map((topic) => (
               <li key={topic.slug}>
                 {topic.path ? (
-                  <Link href={`/${locale}${topic.path}`} className="text-[var(--color-cyan)] hover:underline">
+                  <Link href={localePath(locale, topic.path)} className="text-[var(--color-cyan)] hover:underline">
                     {topic.title}
                   </Link>
                 ) : (
@@ -216,7 +220,7 @@ export default async function EquationPage({ params }: PageProps) {
               if (!href) return null;
               return (
                 <li key={p.id}>
-                  <Link href={`/${locale}${href}`}
+                  <Link href={localePath(locale, href)}
                         className="text-[var(--color-cyan)] hover:underline">
                     {isProblemDifficulty(p.difficulty) ? (
                       <DifficultyChip

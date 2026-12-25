@@ -1,4 +1,6 @@
 export const MAX_DESCRIPTION_LENGTH = 155;
+/** A subtitle is cut only when it would be cut in the results anyway. */
+export const MAX_AUTO_DESCRIPTION_LENGTH = 160;
 
 interface DescriptionEntry {
   subtitle: string | null;
@@ -35,7 +37,9 @@ export function extractDescription(entry: DescriptionEntry): string {
     return override.trim();
   }
   if (entry.subtitle && entry.subtitle.trim().length > 0) {
-    return entry.subtitle.trim();
+    // Some one-line definitions run to 300 characters; search engines cut at
+    // about 160 wherever the limit falls, so cut at a word instead.
+    return truncateDescription(entry.subtitle.trim(), MAX_AUTO_DESCRIPTION_LENGTH);
   }
   for (const block of entry.blocks) {
     if (block.type !== "paragraph") continue;

@@ -9,6 +9,7 @@ import { DifficultyChip } from "@/components/problems/difficulty-chip";
 import { compareByDifficulty } from "@/lib/content/difficulty";
 import { getProblemsForTopic, problemPath } from "@/lib/content/problems";
 import { deriveProblemTitle } from "@/lib/content/problem-title";
+import { localePath } from "@/lib/i18n-path";
 
 interface Props {
   topicSlug: string;
@@ -31,7 +32,7 @@ export async function ProblemsSection({ topicSlug, locale }: Props) {
           {t("heading")}
         </h2>
         <Link
-          href={`/${locale}/train`}
+          href={localePath(locale, "/train")}
           className="nav-link inline-flex items-center gap-1.5 ui-label text-[12px] text-[var(--color-fg-2)] outline-none transition-colors hover:text-[var(--color-cyan)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]"
         >
           {t("allTrainings")}
@@ -51,7 +52,7 @@ export async function ProblemsSection({ topicSlug, locale }: Props) {
             return (
               <Reveal key={problem.id} index={i} className="h-full">
                 <Link
-                  href={`/${locale}${problemPath(problem)}`}
+                  href={localePath(locale, problemPath(problem))}
                   className={clsx(
                     surface.card,
                     "group relative grid h-full grid-cols-[6.25rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-3 py-2.5 outline-none",

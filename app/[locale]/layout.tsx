@@ -28,14 +28,17 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as any)) notFound();
   setRequestLocale(locale);
   const all = await getMessages();
-  // Only what client components across the site use. `scenes` (~350 KB) goes
-  // to the routes that render figures, through <SceneMessages>; `about` and
-  // `legal` are read on the server only.
+  // Only what client components across the site use. Of `scenes` (over 1 MB)
+  // the page carries just the two groups that render on the server; figures
+  // fetch the rest in the browser (components/i18n/scene-text.tsx). `about`
+  // and `legal` are read on the server only.
+  const scenes = all.scenes as Record<string, unknown>;
   const messages = {
     common: all.common,
     home: all.home,
     dashboard: all.dashboard,
     play: all.play,
+    scenes: { card: scenes.card, guide: scenes.guide },
   };
 
   return (

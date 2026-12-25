@@ -147,9 +147,9 @@ describe("FigureGuide", () => {
     expect(hrefs).toEqual([
       "/dictionary/derivative", // "velocity" has no row here: dropped
       "/physicists/isaac-newton", // so has "nicole-oresme"
-      "/en/equations/velocity-time-relation",
-      "/en/equations/velocity-definition",
-      "/en/classical-mechanics/motion-in-a-straight-line/problems/motion-in-a-straight-line-easy-distance-from-velocity-time",
+      "/equations/velocity-time-relation",
+      "/equations/velocity-definition",
+      "/classical-mechanics/motion-in-a-straight-line/problems/motion-in-a-straight-line-easy-distance-from-velocity-time",
     ]);
     expect(refs).toHaveTextContent("1643 – 1727 · Laws of motion.");
     expect(refs).toHaveTextContent("Name of velocity-time-relation");

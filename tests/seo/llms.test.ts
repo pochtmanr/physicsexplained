@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { buildLlmsTxt } from "@/lib/seo/llms";
 import { BRANCHES } from "@/lib/content/branches";
 import { SITE } from "@/lib/seo/config";
+import { getTermArticle, termArticleSlugs } from "@/lib/content/term-articles";
 import { SUPPORT_PRODUCTS } from "@/components/support/products";
 
 describe("llms.txt builder", () => {
@@ -68,5 +69,24 @@ describe("llms.txt builder", () => {
     expect(txt).toContain(`${SITE.baseUrl}/present/{page-path}`);
     expect(txt).toContain(`${SITE.baseUrl}/{locale}/{page-path}.md`);
     expect(txt).toContain(`[For teachers](${SITE.baseUrl}/teach)`);
+  });
+
+  it("lists every dictionary term that has a full article", () => {
+    for (const slug of termArticleSlugs()) {
+      if (!getTermArticle(slug)?.seo) continue;
+      expect(txt).toContain(`${SITE.baseUrl}/dictionary/${slug})`);
+    }
+  });
+
+  it("lists the equations it is given, and points to the Markdown lists", () => {
+    const withEquations = buildLlmsTxt({
+      equations: [{ slug: "velocity-definition", name: "Instantaneous Velocity" }],
+    });
+    expect(withEquations).toContain(
+      `- [Instantaneous Velocity](${SITE.baseUrl}/equations/velocity-definition)`,
+    );
+    expect(txt).not.toContain("## Equations\n");
+    expect(txt).toContain(`${SITE.baseUrl}/dictionary.md`);
+    expect(txt).toContain(`${SITE.baseUrl}/equations.md`);
   });
 });

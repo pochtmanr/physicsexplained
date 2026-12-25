@@ -37,6 +37,8 @@ export async function generateMetadata({
     path: "/",
     locale,
     title: t("title"),
+    // Brand first: the commonest way people reach the home page is by name.
+    absoluteTitle: true,
     description: t("description"),
   });
 }

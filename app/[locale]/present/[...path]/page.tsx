@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ContentBlocks } from "@/components/content/content-blocks";
-import { SceneMessages } from "@/components/i18n/scene-messages";
 import { SlideDeck } from "@/components/present/slide-deck";
 import { loadExportable } from "@/lib/present/load";
 import { isLocale } from "@/lib/present/locale";
@@ -48,14 +47,12 @@ export default async function PresentPage({ params }: { params: Params }) {
   }));
 
   return (
-    <SceneMessages>
-      <SlideDeck
-        title={doc.title}
-        articleHref={doc.pagePath}
-        articleUrl={SITE.localizedUrl(doc.pagePath, locale)}
-        notice={doc.localeFallback ? t("translationPending") : undefined}
-        slides={slides}
-      />
-    </SceneMessages>
+    <SlideDeck
+      title={doc.title}
+      articleHref={doc.pagePath}
+      articleUrl={SITE.localizedUrl(doc.pagePath, locale)}
+      notice={doc.localeFallback ? t("translationPending") : undefined}
+      slides={slides}
+    />
   );
 }

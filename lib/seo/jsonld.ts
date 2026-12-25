@@ -194,6 +194,8 @@ export function buildWebSiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE.name,
+    // Helps Google settle on a site name to show above results.
+    alternateName: [...SITE.alternateNames],
     url: SITE.baseUrl,
     description: SITE.tagline,
     potentialAction: {

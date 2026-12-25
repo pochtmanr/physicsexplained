@@ -130,6 +130,8 @@
       "topicSoon": "SOON"
     },
     "dictionary": {
+      "metaTitle": "Physics Dictionary: 600+ Terms Explained in Plain Words",
+      "metaDescription": "A physics dictionary of more than 600 terms: concepts, units, instruments and phenomena, each defined in plain words, with formulas, figures and full lessons.",
       "title": "Dictionary",
       "subtitle": "Instruments, concepts, phenomena and units, explained in plain words.",
       "stats": "{total} terms · {categories} categories",
@@ -171,6 +173,8 @@
       "searchEmpty": "No terms match this search."
     },
     "equations": {
+      "metaTitle": "Physics Equations and Formulas: What Each One Means",
+      "metaDescription": "More than 200 physics equations and formulas, from kinematics to quantum mechanics: what each one solves, when to use it, and the mistakes to avoid.",
       "title": "Equations",
       "subtitle": "Every equation, what it solves, when to use it.",
       "description": "Every equation on the site — what it solves, when to use it, and the mistakes to avoid.",
@@ -195,6 +199,8 @@
       }
     },
     "physicists": {
+      "metaTitle": "Famous Physicists: Biographies, Discoveries and Key Ideas",
+      "metaDescription": "Short biographies of more than 200 physicists, from Galileo and Newton to Einstein and Feynman: who they were, what they discovered and why it matters.",
       "centuriesNav": "Centuries",
       "eyebrowSingular": "PHYSICIST",
       "title": "Physicists",

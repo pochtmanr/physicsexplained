@@ -39,15 +39,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const [tNav, tPage] = await Promise.all([
-    getTranslations({ locale, namespace: "common.footer" }),
-    getTranslations({ locale, namespace: "common.pages.dictionary" }),
-  ]);
+  const tPage = await getTranslations({ locale, namespace: "common.pages.dictionary" });
   return buildPageMetadata({
     path: "/dictionary",
     locale,
-    title: tNav("dictionary"),
-    description: tPage("subtitle"),
+    title: tPage("metaTitle"),
+    absoluteTitle: true,
+    description: tPage("metaDescription"),
   });
 }
 

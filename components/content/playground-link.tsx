@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { ArrowRight, Gamepad2 } from "@/components/ui/icons";
 import surface from "@/components/sections/surface.module.css";
 import { getPlayground } from "@/app/[locale]/play/_components/playground-meta";
+import { localePath } from "@/lib/i18n-path";
 
 interface Props {
   /** Slug of a playground in `PLAYGROUNDS`. */
@@ -23,7 +24,7 @@ export async function PlaygroundLink({ slug, locale, className }: Props) {
 
   return (
     <Link
-      href={`/${locale}/play/${slug}`}
+      href={localePath(locale, `/play/${slug}`)}
       className={clsx(
         surface.card,
         surface.tonePlay,

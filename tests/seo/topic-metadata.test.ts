@@ -26,8 +26,9 @@ describe("makeTopicMetadata", () => {
     const fn = makeTopicMetadata("topic", "classical-mechanics/the-simple-pendulum");
     const meta = await fn({ params: Promise.resolve({ locale: "en" }) });
 
-    expect((meta.title as { absolute: string }).absolute).toContain("The Simple Pendulum");
-    expect(meta.description).toBe("Why every clock ticked.");
+    // The hand-written search title and description win over the entry's own.
+    expect((meta.title as { absolute: string }).absolute).toContain("Simple Pendulum");
+    expect(meta.description).toContain("T = 2π√(L/g)");
     expect(meta.alternates?.canonical).toBe(
       "https://physics.it.com/classical-mechanics/the-simple-pendulum",
     );

@@ -53,6 +53,11 @@ const nextConfig = {
         source: "/:head/:tail\\.md",
         destination: "/md/:head/:tail",
       },
+      // The two lists: /equations.md and /dictionary.md.
+      {
+        source: "/:list(equations|dictionary)\\.md",
+        destination: "/md/:list",
+      },
       // The same in a translation: /{locale}/{page-path}.md.
       {
         source: "/:locale([a-z]{2})/:head/:tail\\.md",

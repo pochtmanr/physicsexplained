@@ -7,6 +7,7 @@ export const SITE = {
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
     "https://physics.it.com",
   name: "Physics.explained",
+  alternateNames: ["Physics Explained", "physics.it.com"] as readonly string[],
   tagline: "Visual-first physics explainers with live, accurate simulations.",
   defaultOgImage: "/og-image.png",
   // Public profiles of the project (emitted as schema.org sameAs).

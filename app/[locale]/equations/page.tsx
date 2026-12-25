@@ -26,9 +26,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     path: "/equations",
     locale: defaultLocale,
-    title: t("title"),
-    description: t("description"),
+    title: t("metaTitle"),
+    absoluteTitle: true,
+    description: t("metaDescription"),
     realLocales: [defaultLocale],
+    markdownUrl: `${SITE.buildUrl("/equations")}.md`,
   });
 }
 

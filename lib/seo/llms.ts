@@ -6,6 +6,7 @@ import { getLiveBranches } from "@/lib/content/branches";
 import { GLOSSARY } from "@/lib/content/glossary";
 import { PHYSICISTS } from "@/lib/content/physicists";
 import { EQUATIONS } from "@/lib/content/equations";
+import { getTermArticle, termArticleSlugs } from "@/lib/content/term-articles";
 import { BOOKS } from "@/lib/content/books";
 import { SITE } from "@/lib/seo/config";
 import { toTitleCase } from "@/lib/seo/title";
@@ -21,7 +22,15 @@ const PRODUCT_SUMMARIES: Record<SupportProduct["key"], string> = {
     "private virtual phone numbers for receiving SMS verification codes, on the web and iOS",
 };
 
-export function buildLlmsTxt(): string {
+export interface LlmsOptions {
+  /**
+   * Names of the equations that have a page. They live in the database, so the
+   * route passes them in; without them the equations are only counted.
+   */
+  equations?: readonly { slug: string; name: string }[];
+}
+
+export function buildLlmsTxt({ equations = [] }: LlmsOptions = {}): string {
   const lines: string[] = [
     `# ${SITE.name}`,
     "",
@@ -29,7 +38,7 @@ export function buildLlmsTxt(): string {
     "",
     `${SITE.name} (${SITE.baseUrl}) is a reader's guide to physics: long-form, visual-first essays organised by branch, with live interactive simulations, a physics dictionary, physicist biographies, and an equation reference. Essays are written and reviewed by the studio — every claim is meant to be quotable as a source of truth.`,
     "",
-    `All pages are server-rendered HTML. Every essay is also available as plain Markdown: append \`.md\` to its path (e.g. ${SITE.baseUrl}/classical-mechanics/the-simple-pendulum.md), or fetch the full corpus at ${SITE.baseUrl}/llms-full.txt. English is the canonical language.`,
+    `All pages are server-rendered HTML. Every essay, dictionary entry, physicist and equation is also available as plain Markdown: append \`.md\` to its path (e.g. ${SITE.baseUrl}/classical-mechanics/the-simple-pendulum.md, ${SITE.baseUrl}/dictionary/entropy.md, ${SITE.baseUrl}/equations/velocity-definition.md), or fetch every essay at ${SITE.baseUrl}/llms-full.txt. English is the canonical language.`,
     "",
     "## Branches",
     "",
@@ -50,11 +59,32 @@ export function buildLlmsTxt(): string {
     }
   }
 
+  // Dictionary terms that have a full article, each with the question it answers.
+  const articles = termArticleSlugs()
+    .map((slug) => ({ slug, seo: getTermArticle(slug)?.seo }))
+    .filter((a) => a.seo)
+    .sort((a, b) => a.slug.localeCompare(b.slug));
+  if (articles.length > 0) {
+    lines.push("", "## Dictionary: full articles", "");
+    for (const { slug, seo } of articles) {
+      lines.push(`- [${seo!.title.en}](${SITE.buildUrl(`/dictionary/${slug}`)}): ${seo!.description.en}`);
+    }
+  }
+
+  if (equations.length > 0) {
+    lines.push("", "## Equations", "");
+    for (const e of equations) {
+      lines.push(`- [${e.name}](${SITE.buildUrl(`/equations/${e.slug}`)})`);
+    }
+  }
+
   lines.push(
     "",
     "## Reference",
     "",
     `- [Dictionary](${SITE.buildUrl("/dictionary")}): ${GLOSSARY.length} physics terms, each with a concise definition page at /dictionary/{term}`,
+    `- [Dictionary as Markdown](${SITE.buildUrl("/dictionary.md")}): every term with its one-line definition, in one file`,
+    `- [Equations as Markdown](${SITE.buildUrl("/equations.md")}): every equation with its formula in LaTeX, in one file`,
     `- [Physicists](${SITE.buildUrl("/physicists")}): ${PHYSICISTS.length} biographies with timelines and major works at /physicists/{name}`,
     `- [Equations](${SITE.buildUrl("/equations")}): ${EQUATIONS.length} canonical equations — what each solves, when to use it, common mistakes`,
     `- [Library](${SITE.buildUrl("/library")}): ${BOOKS.length} recommended physics books in three reading levels, each with a line on why to read it`,

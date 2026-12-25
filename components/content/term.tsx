@@ -4,6 +4,7 @@ import { getLocale } from "next-intl/server";
 import { getContentEntry } from "@/lib/content/fetch";
 import { getEquation } from "@/lib/content/equations";
 import { HoverCard } from "./hover-card";
+import { localePath } from "@/lib/i18n-path";
 
 interface TermProps {
   slug: string;
@@ -52,7 +53,7 @@ export async function Term({ slug, children, preview: showPreview = true }: Term
   const equation = getEquation(slug);
   if (equation) {
     return (
-      <Link href={`/${locale}/equations/${slug}`} className={LINK_CLASS}>
+      <Link href={localePath(locale, `/equations/${slug}`)} className={LINK_CLASS}>
         {children ?? slug}
       </Link>
     );

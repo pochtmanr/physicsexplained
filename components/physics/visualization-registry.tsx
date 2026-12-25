@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { createElement } from "react";
 import { LazyMount } from "@/components/layout/lazy-mount";
 import { SceneSkeleton } from "@/components/layout/scene-skeleton";
+import { SceneText } from "@/components/i18n/scene-text";
 
 // Shown while a scene chunk is in flight — without it the dictionary page
 // renders a blank gap that reads as "broken" (the essay registry in
@@ -685,7 +686,10 @@ export function Visualization({ vizKey }: { vizKey: string }) {
   // Same viewport gate as essay figures (see components/content/figure-inner.tsx).
   return (
     <LazyMount fallback={<SceneSkeleton />}>
-      <Viz />
+      {/* A figure's text is fetched in the browser, not sent with the page. */}
+      <SceneText fallback={<SceneSkeleton />}>
+        <Viz />
+      </SceneText>
     </LazyMount>
   );
 }
