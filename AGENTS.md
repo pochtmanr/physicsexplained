@@ -34,6 +34,7 @@ Next.js 15 App Router site (physics.it.com) with an iOS app in `ios/`. `README.m
 - **Error text.** Log database and provider errors on the server; return fixed codes (`DB_ERR`, `BAD_REQUEST`) to the client.
 - **Translation.** English and Hebrew are written by hand, directly in the files. No translation scripts, services or `pnpm content:translate`. Layout uses logical properties (`ms-`, `pe-`) so Hebrew mirrors correctly; formulas stay left-to-right.
 - **Shared working tree.** Other sessions may be editing this folder. Run `git status` before a commit, stage by path (no `git add -A`), and do not revert changes you did not make.
+- **One branch, one folder.** Work on `main` in `/Volumes/RomanSSD/physics` (and `ios/`). Never create a branch, a git worktree or a second checkout, and never let a subagent do so (no `isolation: "worktree"`), even for parallel work: give each agent its own files instead. An iOS copy costs 3–5 GB, and work left in one never reaches the owner.
 - **Do not commit or push, deploy, or write to the production database unless asked.**
 
 ## Business picture

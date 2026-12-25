@@ -6,21 +6,21 @@ Legend: ✅ done · 🔶 in progress · — not started. Rules: [`charter.md`](c
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems checked | Review | HE | iOS | Published |
 |---|---|---|---|---|---|---|---|---|---|
-| 01 | coulombs-law | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| 02 | the-electric-field | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| 03 | gauss-law | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| 04 | electric-potential | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| 05 | capacitance-and-field-energy | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| 06 | conductors-and-shielding | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| 07 | method-of-images | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| 01 | coulombs-law | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 02 | the-electric-field | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 03 | gauss-law | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 04 | electric-potential | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 05 | capacitance-and-field-energy | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 06 | conductors-and-shielding | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 07 | method-of-images | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 | Also in the module | State |
 |---|---|
-| Dictionary: 31 full articles, new figures in `components/physics/dictionary-electrostatics/` | ✅ web, EN + HE; not published |
-| Scientists: Coulomb, Cavendish, Priestley, Millikan, Franklin, Volta, van Musschenbroek, Gauss, Poisson, Laplace | ✅ web, EN + HE; not published |
-| Formulas with symbols, units, solved forms, validity (`lib/content/electromagnetism/`) | ✅ web, EN + HE; not published |
-| Electric Field Lab, `/play/electric-field-lab`, `components/playgrounds/electric-field-lab/` | ✅ web, EN + HE; not published |
-| iOS: topic figures, dictionary figures, Electric Field Lab | ✅ built, package tests pass; in the checkout `/Volumes/RomanSSD/physics-ios-em4`, uncommitted, not yet in the main iOS folder; no Xcode build or device check yet |
+| Dictionary: 31 full articles, new figures in `components/physics/dictionary-electrostatics/` | ✅ web, EN + HE, published 2026-12-25 |
+| Scientists: Coulomb, Cavendish, Priestley, Millikan, Franklin, Volta, van Musschenbroek, Gauss, Poisson, Laplace | ✅ web, EN + HE, published 2026-12-25 |
+| Formulas with symbols, units, solved forms, validity (`lib/content/electromagnetism/`) | ✅ web, EN + HE, published 2026-12-25 |
+| Electric Field Lab, `/play/electric-field-lab`, `components/playgrounds/electric-field-lab/` | ✅ web, EN + HE, published 2026-12-25 |
+| iOS: topic figures, dictionary figures, Electric Field Lab | ✅ on `main` in the iOS repo since 2026-12-25; app target compiles and package tests pass; no device check yet |
 
 Problems are English only, like every other problem on the site.
 

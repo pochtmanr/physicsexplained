@@ -6,19 +6,19 @@ Legend: ✅ done · 🔶 in progress · — not started. Rules: [`charter.md`](c
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published |
 |---|---|---|---|---|---|---|---|---|---|
-| 01 | galilean-relativity | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| 02 | maxwell-and-the-speed-of-light | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| 03 | michelson-morley | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| 04 | einsteins-two-postulates | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
-| 05 | relative-simultaneity | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+| 01 | galilean-relativity | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 02 | maxwell-and-the-speed-of-light | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 03 | michelson-morley | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 04 | einsteins-two-postulates | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 05 | relative-simultaneity | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 | Also in the module | State |
 |---|---|
-| Dictionary: 15 full articles, new figures in `components/physics/dictionary-foundations/` | ✅ web, EN + HE; not published |
-| Scientists: Michelson, Morley, Fizeau, Poincaré, FitzGerald, Mach, Hertz, Doppler | ✅ web, EN + HE; not published |
-| Formulas (`lib/content/relativity/`) | ✅ web, EN + HE; not published |
-| Relativity Lab, `/play/relativity-lab`, `components/playgrounds/relativity-lab/` | ✅ web, EN + HE; not published |
-| iOS: topic figures, dictionary figures, Relativity Lab | ✅ built, package tests pass; in the checkout `/Volumes/RomanSSD/physics-ios-em4`, uncommitted, not yet in the main iOS folder; no Xcode build or device check yet |
+| Dictionary: 15 full articles, new figures in `components/physics/dictionary-foundations/` | ✅ web, EN + HE, published 2026-12-25 |
+| Scientists: Michelson, Morley, Fizeau, Poincaré, FitzGerald, Mach, Hertz, Doppler | ✅ web, EN + HE, published 2026-12-25 |
+| Formulas (`lib/content/relativity/`) | ✅ web, EN + HE, published 2026-12-25 |
+| Relativity Lab, `/play/relativity-lab`, `components/playgrounds/relativity-lab/` | ✅ web, EN + HE, published 2026-12-25 |
+| iOS: topic figures, dictionary figures, Relativity Lab | ✅ on `main` in the iOS repo since 2026-12-25; app target compiles and package tests pass; no device check yet |
 
 Problems are English only, like every other problem on the site.
 
