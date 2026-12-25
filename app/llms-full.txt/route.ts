@@ -27,7 +27,7 @@ export async function GET(): Promise<Response> {
     }
   }
 
-  const header = `# ${SITE.name} — full corpus\n\n> ${SITE.tagline}\n\nEvery live essay on ${SITE.baseUrl}, as plain Markdown. Canonical HTML pages are linked in each document's Source footer. See ${SITE.baseUrl}/llms.txt for the index.\n`;
+  const header = `# ${SITE.name} — full corpus\n\n> ${SITE.tagline}\n\nEvery live essay on ${SITE.baseUrl}, as plain Markdown. Canonical HTML pages are linked in each document's Source footer. The full dictionary articles are in ${SITE.baseUrl}/llms-dictionary.txt; see ${SITE.baseUrl}/llms.txt for the index.\n`;
 
   return new Response([header, ...documents].join("\n\n---\n\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },

@@ -1,15 +1,14 @@
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
-import katex from "katex";
 import clsx from "clsx";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EQUATIONS } from "@/lib/content/equations";
 import { getEquationStringsForLocale } from "@/lib/problems/equation-strings";
 import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
-import { Sigma, ArrowRight } from "@/components/ui/icons";
+import { Sigma } from "@/components/ui/icons";
+import { EquationGrid } from "@/components/equations/equation-grid";
 import surface from "@/components/sections/surface.module.css";
-import dict from "@/components/dictionary/dictionary.module.css";
 import { SITE } from "@/lib/seo/config";
 import { defaultLocale } from "@/i18n/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
@@ -35,10 +34,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 interface PageProps { params: Promise<{ locale: string }>; }
-
-function renderLatex(tex: string): string {
-  return katex.renderToString(tex, { throwOnError: false, displayMode: false });
-}
 
 export default async function EquationsIndex({ params }: PageProps) {
   const { locale } = await params;
@@ -72,43 +67,14 @@ export default async function EquationsIndex({ params }: PageProps) {
       <section className={`${PAGE_SHELL} mt-2 md:mt-4`}>
         <div className={clsx(surface.shell, "p-2 md:p-4")}>
           <div className={clsx(surface.tray, "p-2 md:p-3")}>
-            <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3 lg:grid-cols-3">
-              {items.map((e, i) => (
-                <li key={e.slug}>
-                  <Link
-                    href={`/equations/${e.slug}`}
-                    className={clsx(surface.card, dict.term)}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="pt-1 ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
-                        EQ.{String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span aria-hidden="true" className={dict.arrow}>
-                        <ArrowRight size={14} />
-                      </span>
-                    </div>
-                    <div
-                      dir="ltr"
-                      className="mt-4 overflow-x-auto text-start text-lg text-[var(--color-fg-0)]"
-                      dangerouslySetInnerHTML={{ __html: renderLatex(e.latex) }}
-                    />
-                    <h2
-                      className={clsx(
-                        dict.title,
-                        "mt-3 text-xl uppercase leading-[1.15] tracking-tight text-[var(--color-fg-0)] break-words md:text-2xl",
-                      )}
-                    >
-                      {e.name}
-                    </h2>
-                    {e.blurb ? (
-                      <p className="mt-3 line-clamp-2 text-sm text-[var(--color-fg-1)]">
-                        {e.blurb}
-                      </p>
-                    ) : null}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <EquationGrid
+              items={items.map((e) => ({
+                slug: e.slug,
+                name: e.name,
+                blurb: e.blurb,
+                latex: e.latex,
+              }))}
+            />
           </div>
         </div>
       </section>

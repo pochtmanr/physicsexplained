@@ -17,6 +17,7 @@ import type { TermPictureSource } from "@/components/dictionary/term-picture";
 import { FigureGuide } from "@/components/content/figure-guide";
 import { getFigureGuide } from "@/lib/content/figure-guides";
 import { getTermArticle } from "@/lib/content/term-articles";
+import { termArticleHasLocale } from "@/lib/seo/term-locales";
 import { guidedScene } from "@/lib/content/visualization-scenes";
 import { Visualization } from "@/components/physics/visualization-registry";
 import { RichText } from "@/components/content/rich-text";
@@ -299,7 +300,7 @@ export default async function DictionaryTermPage({
         subtitle={displayShort}
       />
 
-      {entry.localeFallback ? (
+      {entry.localeFallback && !termArticleHasLocale(slug, locale) ? (
         <p className="mt-2 font-mono text-xs opacity-60">
           Translation pending. Showing English.
         </p>

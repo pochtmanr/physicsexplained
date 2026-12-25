@@ -20,12 +20,18 @@ interface Props {
   footer?: string;
   /** The branch's dot figure. Omit for a branch that has none. */
   figure?: BranchFigureKind;
+  /**
+   * Load the figure's still picture as a file instead of writing it into the
+   * page. For cards below the first screen, where its arriving a moment later
+   * is not seen.
+   */
+  figureFromFile?: boolean;
   /** `play` tints the card magenta, for branches that are not live yet. */
   tone?: "ask" | "play";
 }
 
 /** A branch of physics on the home page. The whole card is the link. */
-export function BranchCard({ href, slug, chip, title, body, footer, figure, tone = "ask" }: Props) {
+export function BranchCard({ href, slug, chip, title, body, footer, figure, figureFromFile = false, tone = "ask" }: Props) {
   const Icon = slug ? branchIcon(slug) : undefined;
   return (
     <Link
@@ -54,7 +60,11 @@ export function BranchCard({ href, slug, chip, title, body, footer, figure, tone
           <span aria-hidden="true" className={styles.arrow}>
             <ArrowRight size={14} />
           </span>
-          {figure ? <BranchFigure kind={figure} className={styles.figure} /> : null}
+          {figure ? <BranchFigure
+              kind={figure}
+              className={styles.figure}
+              still={figureFromFile ? "file" : "inline"}
+            /> : null}
         </div>
       </div>
     </Link>

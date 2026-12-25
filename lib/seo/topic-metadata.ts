@@ -13,6 +13,7 @@ import { getPhysicist } from "@/lib/content/physicists";
 import { extractDescription } from "./description";
 import { getRealLocaleSet } from "./locale-alternates";
 import { buildAlternates } from "./alternates";
+import { termArticleLocales } from "./term-locales";
 import { ogLocale } from "./page-metadata";
 
 function pathFor(kind: ContentKind, slug: string): string {
@@ -49,6 +50,11 @@ export function makeTopicMetadata(kind: ContentKind, slug: string) {
     const entry = await getContentEntry(kind, slug, locale);
     if (!entry) return {};
 
+    // A dictionary term whose full article is written in this language is a
+    // translated page, even while its row here is still the English one.
+    const articleLocales: string[] = kind === "glossary" ? termArticleLocales(slug) : [];
+    const untranslated = entry.localeFallback && !articleLocales.includes(locale);
+
     const path = pathFor(kind, slug);
     const localeUrl = SITE.localizedUrl(path, locale);
 
@@ -68,7 +74,7 @@ export function makeTopicMetadata(kind: ContentKind, slug: string) {
           seoTitle: seo.title[locale as Locale],
           seoDescription: seo.description[locale as Locale],
         }
-      : entry.localeFallback
+      : untranslated
         ? entry.meta
         : kind === "topic"
           ? withSeo(entry.meta, getTopicSeo(slug, locale))
@@ -95,6 +101,7 @@ export function makeTopicMetadata(kind: ContentKind, slug: string) {
     // fallback is not in the real-locale set, so it canonicalises to English.
     const realLocales = new Set(await getRealLocaleSet(kind, slug));
     if (entry.localeFallback) realLocales.delete(locale);
+    for (const l of articleLocales) realLocales.add(l);
     const alternates = buildAlternates(path, locale, realLocales);
 
     // Next.js auto-discovers og:image from the colocated `opengraph-image.tsx`
@@ -129,7 +136,7 @@ export function makeTopicMetadata(kind: ContentKind, slug: string) {
       },
     };
 
-    if (entry.localeFallback) {
+    if (untranslated) {
       meta.robots = { index: false, follow: true };
     }
 

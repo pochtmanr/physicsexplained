@@ -28,7 +28,9 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as any)) notFound();
   setRequestLocale(locale);
   const all = await getMessages();
-  // Only what client components across the site use. Of `scenes` (over 1 MB)
+  // Only what client components across the site use. `play` (about 100 KB) is
+  // added by the layouts of /play and /sandbox, and fetched in the browser by
+  // a playground shown elsewhere (components/i18n/play-text.tsx). Of `scenes` (over 1 MB)
   // the page carries just the two groups that render on the server; figures
   // fetch the rest in the browser (components/i18n/scene-text.tsx). `about`
   // and `legal` are read on the server only.
@@ -37,7 +39,6 @@ export default async function LocaleLayout({
     common: all.common,
     home: all.home,
     dashboard: all.dashboard,
-    play: all.play,
     scenes: { card: scenes.card, guide: scenes.guide },
   };
 

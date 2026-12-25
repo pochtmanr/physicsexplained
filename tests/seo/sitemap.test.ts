@@ -15,7 +15,17 @@ vi.mock("@/lib/supabase", () => ({
   supabase: {
     from: () => ({
       select: () => ({
-        in: async () => ({ data: rows.value, error: null }),
+        in: () => {
+          // Like the real API: at most 1,000 rows a call, whatever is asked.
+          const query = {
+            order: () => query,
+            range: async (from: number, to: number) => ({
+              data: rows.value.slice(from, Math.min(to + 1, from + 1000)),
+              error: null,
+            }),
+          };
+          return query;
+        },
       }),
     }),
   },
@@ -117,5 +127,38 @@ describe("sitemap", () => {
     const entries = await sitemap();
     const home = entries.find((e) => e.url === "https://physics.it.com/")!;
     expect(home.lastModified).toBe("2026-11-22T00:00:00.000Z");
+  });
+
+  it("reads past the API's 1,000-row page", async () => {
+    // 1,200 filler rows sort ahead of the real one, so it is on the second page.
+    rows.value = [
+      ...Array.from({ length: 1200 }, (_, i) => ({
+        kind: "glossary",
+        slug: `filler-${i}`,
+        locale: "en",
+        updated_at: null,
+      })),
+      { kind: "topic", slug: "classical-mechanics/kepler", locale: "en", updated_at: null },
+    ];
+    const urls = (await sitemap()).map((e) => e.url);
+    expect(urls).toContain("https://physics.it.com/classical-mechanics/kepler");
+  });
+
+  it("lists a term in Hebrew when its article has Hebrew, even with no Hebrew row", async () => {
+    rows.value = [{ kind: "glossary", slug: "entropy", locale: "en", updated_at: "2026-12-01T00:00:00.000Z" }];
+    const entries = await sitemap();
+    const he = entries.find((e) => e.url === "https://physics.it.com/he/dictionary/entropy");
+    expect(he).toBeDefined();
+    expect(he!.alternates?.languages).toEqual({
+      en: "https://physics.it.com/dictionary/entropy",
+      he: "https://physics.it.com/he/dictionary/entropy",
+      "x-default": "https://physics.it.com/dictionary/entropy",
+    });
+    const en = entries.find((e) => e.url === "https://physics.it.com/dictionary/entropy")!;
+    expect(en.alternates?.languages).toHaveProperty("he");
+    // Once, not twice, when the Hebrew row does exist.
+    rows.value.push({ kind: "glossary", slug: "entropy", locale: "he", updated_at: null });
+    const again = (await sitemap()).filter((e) => e.url === "https://physics.it.com/he/dictionary/entropy");
+    expect(again).toHaveLength(1);
   });
 });

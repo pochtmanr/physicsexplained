@@ -177,6 +177,9 @@ function seedEntry(row: SeedRow): Omit<ContentEntry, "localeFallback"> {
   };
 }
 
+/** Rows per database call; the API's own ceiling. */
+const DB_PAGE = 1000;
+
 async function fetchMany(
   kind: ContentKind,
   locale: string,
@@ -186,16 +189,31 @@ async function fetchMany(
   const columns = includeBlocks
     ? "*"
     : "kind, slug, locale, title, subtitle, meta, source_hash, updated_at";
-  let query = supabase
-    .from("content_entries")
-    .select(columns)
-    .eq("kind", kind)
-    .eq("locale", locale);
-  if (slugs) query = query.in("slug", [...slugs]);
-  const { data, error } = await query;
+  const read = () => {
+    const query = supabase
+      .from("content_entries")
+      .select(columns)
+      .eq("kind", kind)
+      .eq("locale", locale);
+    return slugs ? query.in("slug", [...slugs]) : query;
+  };
 
-  if (error) throw error;
-  if (!data) return [];
+  // The API returns at most 1,000 rows a call. One call is enough today, and
+  // its order (the table's own) is what the home page previews show, so it is
+  // kept. A full page means there may be more: read again in a fixed order, a
+  // page at a time.
+  const first = await read();
+  if (first.error) throw first.error;
+  let data: unknown[] = first.data ?? [];
+  if (data.length >= DB_PAGE) {
+    data = [];
+    for (let from = 0; ; from += DB_PAGE) {
+      const { data: page, error } = await read().order("slug").range(from, from + DB_PAGE - 1);
+      if (error) throw error;
+      data.push(...(page ?? []));
+      if (!page || page.length < DB_PAGE) break;
+    }
+  }
 
   const entries = (data as unknown as Array<Record<string, unknown>>).map((row) => ({
     kind: row.kind as ContentKind,

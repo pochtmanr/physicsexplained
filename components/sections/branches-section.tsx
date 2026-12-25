@@ -43,6 +43,7 @@ export async function BranchesSection() {
               body={item?.subtitle ?? branch.subtitle}
               tone={isLive ? "ask" : "play"}
               figure={isBranchFigureKind(branch.slug) ? branch.slug : undefined}
+              figureFromFile
             />
           );
         })}

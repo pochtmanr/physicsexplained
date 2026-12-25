@@ -12,7 +12,9 @@ import type { Locale } from "@/i18n/config";
  * - `title`: at most 60 characters, the words people type first.
  * - `description`: 120 to 158 characters, plain words, the formula if short.
  *
- * A language left out falls back to the automatic pattern.
+ * A language left out falls back to the automatic pattern. Hebrew is written
+ * only for terms that have a Hebrew row: the others are served in English
+ * with noindex, so a Hebrew title would never be shown.
  */
 export interface TermSeo {
   title: Partial<Record<Locale, string>>;
@@ -39,9 +41,13 @@ export const TERM_SEO: Record<string, TermSeo> = {
     },
   },
   "moment-arm": {
-    title: { en: "Moment Arm: Definition, Formula and Its Role in Torque" },
+    title: {
+      en: "Moment Arm: Definition, Formula and Its Role in Torque",
+      he: "זרוע מומנט: הגדרה, נוסחה ותפקידה במומנט הכוח",
+    },
     description: {
       en: "The moment arm is the perpendicular distance from the axis to the line a force acts along. Torque = force × moment arm, so a longer spanner turns harder.",
+      he: "זרוע המומנט היא המרחק הניצב מהציר אל הקו שלאורכו פועל הכוח. מומנט = כוח × זרוע המומנט, ולכן מפתח ברגים ארוך מסובב חזק יותר.",
     },
   },
   "flux-linkage": {
@@ -135,9 +141,13 @@ export const TERM_SEO: Record<string, TermSeo> = {
     },
   },
   invariance: {
-    title: { en: "Invariance in Physics: Definition and Meaning" },
+    title: {
+      en: "Invariance in Physics: Definition and Meaning",
+      he: "אינווריאנטיות בפיזיקה: הגדרה ומשמעות",
+    },
     description: {
       en: "Invariance means a quantity or a law stays the same when something else changes, such as position, time or speed. Why it leads to the conservation laws.",
+      he: "אינווריאנטיות פירושה שגודל או חוק נשארים כפי שהם כשמשהו אחר משתנה, כמו מקום, זמן או מהירות. למה היא מובילה לחוקי השימור.",
     },
   },
   "world-line": {
@@ -147,9 +157,13 @@ export const TERM_SEO: Record<string, TermSeo> = {
     },
   },
   "coefficient-of-restitution": {
-    title: { en: "Coefficient of Restitution: Formula, Meaning and Values" },
+    title: {
+      en: "Coefficient of Restitution: Formula, Meaning and Values",
+      he: "מקדם השיבוב: נוסחה, משמעות וערכים אופייניים",
+    },
     description: {
       en: "The coefficient of restitution e is the speed two bodies part at divided by the speed they met at. It runs from 0, when they stick, to 1, a perfect bounce.",
+      he: "מקדם השיבוב e הוא המהירות שבה שני גופים מתרחקים אחרי התנגשות, חלקי המהירות שבה נפגשו. הוא נע בין 0, כשהם נדבקים, ל־1, בהחזרה מושלמת.",
     },
   },
   "euler-lagrange-equations": {
@@ -165,21 +179,33 @@ export const TERM_SEO: Record<string, TermSeo> = {
     },
   },
   work: {
-    title: { en: "Work in Physics: Definition, Formula W = Fd cos θ, Units" },
+    title: {
+      en: "Work in Physics: Definition, Formula W = Fd cos θ, Units",
+      he: "עבודה בפיזיקה: הגדרה, הנוסחה W = Fd cos θ ויחידות",
+    },
     description: {
       en: "Work is the energy a force transfers when it moves something: W = Fd cos θ, in joules. It is zero when the force is at right angles to the motion.",
+      he: "עבודה היא האנרגיה שכוח מעביר כשהוא מזיז משהו: W = Fd cos θ, בג׳אולים. היא שווה לאפס כשהכוח ניצב לכיוון התנועה.",
     },
   },
   lagrangian: {
-    title: { en: "The Lagrangian: What L = T − V Means and Why It Works" },
+    title: {
+      en: "The Lagrangian: What L = T − V Means and Why It Works",
+      he: "הלגרנז׳יאן: מה פירוש L = T − V ולמה זה עובד",
+    },
     description: {
       en: "The Lagrangian is kinetic energy minus potential energy, L = T − V. Add it up along a path and nature picks the path where that total is stationary.",
+      he: "הלגרנז׳יאן הוא אנרגיה קינטית פחות אנרגיה פוטנציאלית, L = T − V. מסכמים אותו לאורך מסלול, והטבע בוחר במסלול שבו הסכום הזה סטציונרי.",
     },
   },
   "principal-axes": {
-    title: { en: "Principal Axes of Inertia: Definition and Meaning" },
+    title: {
+      en: "Principal Axes of Inertia: Definition and Meaning",
+      he: "צירים ראשיים של אינרציה: הגדרה ומשמעות",
+    },
     description: {
       en: "Principal axes are the three perpendicular axes a body can spin about without wobbling. About them the inertia tensor is diagonal, so the spin stays steady.",
+      he: "הצירים הראשיים הם שלושה צירים ניצבים זה לזה שגוף יכול להסתובב סביבם בלי להתנדנד. סביבם טנזור האינרציה אלכסוני, ולכן הסיבוב יציב.",
     },
   },
   "harmonic-series": {
@@ -195,9 +221,13 @@ export const TERM_SEO: Record<string, TermSeo> = {
     },
   },
   "chandler-wobble": {
-    title: { en: "Chandler Wobble: Earth's 433-Day Wobble and Its Cause" },
+    title: {
+      en: "Chandler Wobble: Earth's 433-Day Wobble and Its Cause",
+      he: "תנודת צ׳נדלר: התנודה של ציר כדור הארץ כל 433 ימים",
+    },
     description: {
       en: "The Chandler wobble is a small circling of Earth's axis, a few metres at the poles, every 433 days. The free wobble of a body that is not quite round.",
+      he: "תנודת צ׳נדלר היא סיבוב קטן של ציר כדור הארץ, כמה מטרים בקטבים, פעם ב־433 ימים. זו התנודה החופשית של גוף שאינו כדור מושלם.",
     },
   },
   "eddy-current": {
@@ -249,9 +279,13 @@ export const TERM_SEO: Record<string, TermSeo> = {
     },
   },
   power: {
-    title: { en: "Power in Physics: Definition, Formula P = W/t and Watts" },
+    title: {
+      en: "Power in Physics: Definition, Formula P = W/t and Watts",
+      he: "הספק בפיזיקה: הגדרה, הנוסחה P = W/t ויחידת הוואט",
+    },
     description: {
       en: "Power is how fast work is done or energy is moved: P = W/t, in watts. One watt is one joule a second. It is measured in watts, named after James Watt.",
+      he: "הספק הוא הקצב שבו נעשית עבודה או עוברת אנרגיה: P = W/t. הוא נמדד בוואטים, על שם ג׳יימס ואט, וואט אחד הוא ג׳אול אחד בשנייה.",
     },
   },
   "skin-depth": {
@@ -267,9 +301,13 @@ export const TERM_SEO: Record<string, TermSeo> = {
     },
   },
   gyroscope: {
-    title: { en: "Gyroscope: How It Works and Why It Stays Upright" },
+    title: {
+      en: "Gyroscope: How It Works and Why It Stays Upright",
+      he: "ג׳ירוסקופ: איך הוא פועל ולמה הוא לא נופל",
+    },
     description: {
       en: "A gyroscope is a fast-spinning wheel whose angular momentum resists being tilted. Push on it and it turns sideways instead of falling: it precesses.",
+      he: "ג׳ירוסקופ הוא גלגל שמסתובב מהר, והתנע הזוויתי שלו מתנגד להטיה. כשדוחפים אותו הוא פונה הצידה במקום ליפול. התנועה הזאת נקראת נקיפה.",
     },
   },
   "heat-reservoir": {
@@ -297,9 +335,13 @@ export const TERM_SEO: Record<string, TermSeo> = {
     },
   },
   "potential-well": {
-    title: { en: "Potential Well: What It Is and Why Things Get Trapped" },
+    title: {
+      en: "Potential Well: What It Is and Why Things Get Trapped",
+      he: "בור פוטנציאל: מהו ולמה גופים נלכדים בו",
+    },
     description: {
       en: "A potential well is a dip in potential energy that holds a body unless it has enough energy to climb out. The shape of the well sets how the body oscillates.",
+      he: "בור פוטנציאל הוא שקע באנרגיה הפוטנציאלית שמחזיק גוף כל עוד אין לו די אנרגיה לטפס החוצה. צורת הבור קובעת איך הגוף מתנודד בתוכו.",
     },
   },
   "kam-theorem": {
@@ -315,9 +357,13 @@ export const TERM_SEO: Record<string, TermSeo> = {
     },
   },
   precession: {
-    title: { en: "Precession: Definition and Cause in Physics" },
+    title: {
+      en: "Precession: Definition and Cause in Physics",
+      he: "נקיפה: הגדרה והסיבה לה בפיזיקה",
+    },
     description: {
       en: "Precession is the slow circling of a spinning body's axis when a torque acts on it, as in a tilted top. The axis sweeps out a cone at a steady rate.",
+      he: "נקיפה היא הסיבוב האיטי של ציר גוף מסתובב כשפועל עליו מומנט, כמו בסביבון נטוי. הציר משרטט חרוט בקצב קבוע, והסביבון לא נופל.",
     },
   },
   "perpendicular-axis-theorem": {
@@ -375,9 +421,13 @@ export const TERM_SEO: Record<string, TermSeo> = {
     },
   },
   impulse: {
-    title: { en: "Impulse in Physics: Definition, Formula J = FΔt, Units" },
+    title: {
+      en: "Impulse in Physics: Definition, Formula J = FΔt, Units",
+      he: "מתקף בפיזיקה: הגדרה, הנוסחה J = FΔt ויחידות",
+    },
     description: {
       en: "Impulse is force multiplied by the time it acts, and it equals the change in momentum: J = FΔt = Δp. A long gentle push equals a short hard one.",
+      he: "מתקף הוא כוח כפול הזמן שבו הוא פועל, והוא שווה לשינוי בתנע: J = FΔt = Δp. דחיפה ארוכה ועדינה שווה לדחיפה קצרה וחזקה.",
     },
   },
   "null-interval": {
@@ -387,9 +437,13 @@ export const TERM_SEO: Record<string, TermSeo> = {
     },
   },
   "moment-of-inertia": {
-    title: { en: "Moment of Inertia: Definition, Formula I = Σmr² and Units" },
+    title: {
+      en: "Moment of Inertia: Definition, Formula I = Σmr² and Units",
+      he: "מומנט אינרציה: הגדרה, הנוסחה I = Σmr² ויחידות",
+    },
     description: {
       en: "Moment of inertia is how hard a body is to spin up, the rotational version of mass: I = Σmr². Mass far from the axis counts for much more than mass near it.",
+      he: "מומנט אינרציה מודד כמה קשה לסובב גוף, והוא המקבילה הסיבובית של המסה: I = Σmr². מסה רחוקה מהציר תורמת הרבה יותר ממסה קרובה אליו.",
     },
   },
   vortex: {

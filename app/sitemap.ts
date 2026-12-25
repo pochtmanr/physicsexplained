@@ -8,6 +8,8 @@ import { EQUATIONS } from "@/lib/content/equations";
 import { PLAYGROUND_SLUGS } from "@/app/[locale]/play/_components/playground-meta";
 import { PROBLEMS, problemPath } from "@/lib/content/problems";
 import { buildAlternates } from "@/lib/seo/alternates";
+import { termArticleLocales } from "@/lib/seo/term-locales";
+import { termArticleSlugs } from "@/lib/content/term-articles";
 
 type ChangeFreq = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
@@ -48,6 +50,8 @@ function entry(
 // (a lastmod that moves on every build teaches crawlers to ignore it).
 const STATIC_LAST_MODIFIED = "2026-11-22T00:00:00.000Z";
 const EN_ONLY: readonly string[] = [defaultLocale];
+/** Rows per database call; the API's own ceiling. */
+const DB_PAGE = 1000;
 
 // Re-read the database hourly so newly published content shows up without a
 // rebuild.
@@ -102,19 +106,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       real.map((l) => entry(p, l, real, STATIC_LAST_MODIFIED, freq, prio)),
   );
 
-  // Pull all real rows for all locales.
-  const { data, error } = await supabase
-    .from("content_entries")
-    .select("kind, slug, locale, updated_at")
-    .in("kind", ["topic", "glossary", "physicist"]);
-  if (error) throw error;
+  // Pull all real rows for all locales, a page at a time: the API returns at
+  // most 1,000 rows a call, and one unpaged call silently dropped the rest.
+  const data: RealEntry[] = [];
+  for (let from = 0; ; from += DB_PAGE) {
+    const { data: page, error } = await supabase
+      .from("content_entries")
+      .select("kind, slug, locale, updated_at")
+      .in("kind", ["topic", "glossary", "physicist"])
+      .order("kind")
+      .order("slug")
+      .order("locale")
+      .range(from, from + DB_PAGE - 1);
+    if (error) throw error;
+    data.push(...((page ?? []) as RealEntry[]));
+    if (!page || page.length < DB_PAGE) break;
+  }
 
   // Drop rows whose registry entry isn't live — the DB can hold drafts ahead
   // of launch — and rows in locales the site does not route (they would 404).
   const routed = new Set<string>(locales);
-  const rows: RealEntry[] = ((data ?? []) as RealEntry[]).filter(
+  const rows: RealEntry[] = data.filter(
     (r) => routed.has(r.locale) && isPublished(r.kind, r.slug),
   );
+
+  // A dictionary term whose full article is written in a language is
+  // translated there even before its row in that language is published; the
+  // page takes its date from the English row.
+  const have = new Set(rows.map((r) => `${r.kind}::${r.slug}::${r.locale}`));
+  for (const slug of termArticleSlugs()) {
+    const english = rows.find((r) => r.kind === "glossary" && r.slug === slug && r.locale === defaultLocale);
+    if (!english) continue;
+    for (const locale of termArticleLocales(slug)) {
+      if (!routed.has(locale) || have.has(`glossary::${slug}::${locale}`)) continue;
+      rows.push({ ...english, locale });
+    }
+  }
 
   // Group locales per (kind, slug) so we can emit hreflang alternates correctly.
   const realLocalesBySlug = new Map<string, Set<string>>();

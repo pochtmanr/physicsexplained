@@ -1,0 +1,200 @@
+{
+  "locale": "he",
+  "glossary": [
+    {
+      "slug": "buoyancy",
+      "title": "ציפה",
+      "subtitle": "הדחיפה כלפי מעלה שנוזל או גז מפעיל על גוף שבתוכו, השווה למשקל הנוזל או הגז שהגוף דוחק הצידה.",
+      "definition": [
+        "ציפה היא הדחיפה כלפי מעלה שנוזל או גז מפעיל על כל מה שנמצא בתוכו. הדחיפה, שנקראת כוח הציפה, חזקה כמו המשקל של הנוזל או הגז שהגוף דוחק הצידה. הכלל הזה ידוע כחוק ארכימדס."
+      ],
+      "category": "concept",
+      "relatedPhysicists": [
+        "archimedes"
+      ],
+      "relatedTopics": [
+        {
+          "topicSlug": "pressure-and-buoyancy",
+          "branchSlug": "classical-mechanics"
+        }
+      ]
+    },
+    {
+      "slug": "compton-shift",
+      "title": "הסטת קומפטון",
+      "subtitle": "הגידול באורך הגל של אור שמפוזר מאלקטרון: Δλ = (h/mₑc)(1 − cos θ), כאשר θ היא זווית הפיזור. נמדדה לראשונה בידי ארתור קומפטון ב־1923.",
+      "definition": [
+        "הסטת קומפטון היא הגידול באורך הגל של אור שמפוזר מאלקטרון. פוטון שמפוזר מאלקטרון חופשי במנוחה בזווית θ יוצא ארוך יותר ב־Δλ = (h/mₑc)(1 − cos θ), כאשר h/(mₑc) = 2.426 pm הוא אורך גל קומפטון של האלקטרון."
+      ],
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "arthur-compton"
+      ],
+      "relatedTopics": [
+        {
+          "topicSlug": "compton-scattering",
+          "branchSlug": "relativity"
+        },
+        {
+          "topicSlug": "four-momentum",
+          "branchSlug": "relativity"
+        }
+      ]
+    },
+    {
+      "slug": "dark-matter",
+      "title": "חומר אפל",
+      "subtitle": "חומר שאינו פולט אור ומתגלה רק בכבידה שלו. יש ממנו פי חמישה בערך מחומר רגיל, והוא מחזיק יחד גלקסיות וצבירי גלקסיות.",
+      "definition": [
+        "חומר אפל הוא חומר שאיננו רואים, אבל הוא מושך דברים בכבידה כמו כל חומר אחר. הוא לא פולט אור, לא חוסם אותו ולא מחזיר אותו, ואיש עוד לא יודע ממה הוא עשוי. יש ממנו פי חמישה בערך מחומר רגיל, זה שעשוי מאטומים."
+      ],
+      "category": "concept",
+      "relatedPhysicists": [
+        "fritz-zwicky",
+        "vera-rubin"
+      ],
+      "relatedTopics": [
+        {
+          "topicSlug": "dark-matter-and-dark-energy",
+          "branchSlug": "relativity"
+        },
+        {
+          "topicSlug": "the-cmb-and-nucleosynthesis",
+          "branchSlug": "relativity"
+        },
+        {
+          "topicSlug": "friedmann-equations",
+          "branchSlug": "relativity"
+        }
+      ]
+    },
+    {
+      "slug": "doppler-effect",
+      "title": "אפקט דופלר",
+      "subtitle": "השינוי בתדירות של גל כשהמקור שלו ומי שקולט אותו מתקרבים או מתרחקים זה מזה.",
+      "definition": [
+        "אפקט דופלר הוא השינוי בתדירות של גל כשהמקור שלו ומי שקולט אותו מתקרבים או מתרחקים זה מזה. התקרבות מעלה את התדירות, והתרחקות מורידה אותה. בקול, את התדירות שומעים כגובה הצליל."
+      ],
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "christian-doppler",
+        "christophe-buys-ballot"
+      ],
+      "relatedTopics": [
+        {
+          "topicSlug": "doppler-and-shock-waves",
+          "branchSlug": "classical-mechanics"
+        }
+      ]
+    },
+    {
+      "slug": "double-slit-diffraction",
+      "title": "עקיפה בסדק כפול",
+      "subtitle": "ניסוי יאנג מ־1801: אור שעובר בשני סדקים צרים במרחק d זה מזה יוצר על מסך פסים בהירים וכהים, והפסים הבהירים נמצאים היכן ש־d sin θ = mλ.",
+      "definition": [
+        "עקיפה בסדק כפול היא הדפוס של פסים בהירים וכהים שמופיע כשאור, או כל גל אחר, עובר דרך שני פתחים צרים זה לצד זה ומגיע למסך. הפסים, שנקראים פסי התאבכות, נוצרים כי הגלים משני הסדקים מתחזקים במקומות מסוימים ומבטלים זה את זה באחרים."
+      ],
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "augustin-fresnel"
+      ],
+      "relatedTopics": [
+        {
+          "topicSlug": "diffraction-and-the-double-slit",
+          "branchSlug": "electromagnetism"
+        },
+        {
+          "topicSlug": "interference",
+          "branchSlug": "electromagnetism"
+        }
+      ]
+    },
+    {
+      "slug": "entropy",
+      "title": "אנטרופיה",
+      "subtitle": "מדד למספר הדרכים שבהן אפשר לסדר את האטומים של דבר ולחלק ביניהם את האנרגיה. היא נמדדת בג׳אול לקלווין, ובמערכת מבודדת היא אינה קטנה.",
+      "definition": [
+        "אנטרופיה היא מדד לכמה דרכים יש לסדר את האטומים של דבר, ולחלק ביניהם את האנרגיה, בזמן שהדבר כולו נראה אותו דבר. ככל שיש יותר דרכים, האנטרופיה גבוהה יותר. היא נמדדת בג׳אול לקלווין."
+      ],
+      "category": "concept",
+      "relatedPhysicists": [
+        "rudolf-clausius",
+        "ludwig-boltzmann"
+      ],
+      "relatedTopics": [
+        {
+          "topicSlug": "entropy-and-the-clausius-inequality",
+          "branchSlug": "thermodynamics"
+        },
+        {
+          "topicSlug": "the-second-law",
+          "branchSlug": "thermodynamics"
+        }
+      ]
+    },
+    {
+      "slug": "ohms-law-term",
+      "title": "חוק אוהם",
+      "subtitle": "V = IR: במוליך מתכתי בטמפרטורה קבועה הזרם גדל ביחס ישר למתח, וקבוע היחס R הוא ההתנגדות.",
+      "definition": [
+        "חוק אוהם אומר שהזרם דרך מוליך גדל ביחס ישר למתח שעליו. הכפילו את המתח, ויזרום זרם כפול. כנוסחה הוא V = IR: המתח שווה לזרם כפול ההתנגדות."
+      ],
+      "category": "concept",
+      "relatedPhysicists": [
+        "georg-ohm"
+      ],
+      "relatedTopics": [
+        {
+          "topicSlug": "dc-circuits-and-kirchhoff",
+          "branchSlug": "electromagnetism"
+        },
+        {
+          "topicSlug": "rc-circuits",
+          "branchSlug": "electromagnetism"
+        }
+      ]
+    },
+    {
+      "slug": "redshift",
+      "title": "הסחה לאדום",
+      "subtitle": "התארכות של אורך הגל של גל כשהמקור והצופה מתרחקים זה מזה.",
+      "definition": [
+        "הסחה לאדום היא התארכות של אורך הגל של האור בין הרגע שנשלח לרגע שהגיע. מסמנים אותה ב־z: השינוי באורך הגל חלקי אורך הגל המקורי, ולכן z = 0.1 אומר שכל גל מגיע ארוך ב־10%."
+      ],
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "christian-doppler",
+        "vesto-slipher"
+      ],
+      "relatedTopics": [
+        {
+          "topicSlug": "doppler-and-shock-waves",
+          "branchSlug": "classical-mechanics"
+        }
+      ]
+    },
+    {
+      "slug": "second-law-of-thermodynamics",
+      "title": "החוק השני של התרמודינמיקה",
+      "subtitle": "החוק שקובע לאיזה כיוון דברים קורים מעצמם: האנטרופיה של מערכת מבודדת אינה קטנה אף פעם.",
+      "definition": [
+        "החוק השני של התרמודינמיקה אומר לאיזה כיוון דברים קורים. כשלא מתערבים, חום זורם מחם לקר ואף פעם לא להפך, ושום מנוע לא יכול להפוך לעבודה את כל החום שהוא קולט."
+      ],
+      "category": "concept",
+      "relatedPhysicists": [
+        "rudolf-clausius",
+        "lord-kelvin"
+      ],
+      "relatedTopics": [
+        {
+          "topicSlug": "the-second-law",
+          "branchSlug": "thermodynamics"
+        },
+        {
+          "topicSlug": "entropy-and-the-clausius-inequality",
+          "branchSlug": "thermodynamics"
+        }
+      ]
+    }
+  ]
+}

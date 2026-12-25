@@ -1,34 +1,13 @@
-import { dotPaths } from "../dot-paths";
+import type { CSSProperties } from "react";
 import { BranchFigureMotion } from "./branch-figure-motion";
-import {
-  FIT_BOX,
-  VIEW_H,
-  VIEW_W,
-  dotOf,
-  figurePoints,
-  posePoint,
-  type BranchFigureKind,
-  type PosedPoint,
-} from "./points";
-
-/** The moment the still version shows: far enough in that every figure reads clearly. */
-const STILL_TIME = 1.6;
+import styles from "./branch-figure.module.css";
+import type { BranchFigureKind } from "./points";
+import { STILL_VIEW_BOX, stillFigureUrl, stillPaths } from "./still";
 
 function StillFigure({ kind }: { kind: BranchFigureKind }) {
-  const posed = figurePoints(kind).map((p) => {
-    const out: PosedPoint = { x: 0, y: 0, z: 0, light: 1, size: 1 };
-    posePoint(kind, p, STILL_TIME, out);
-    return out;
-  });
-  posed.sort((a, b) => a.z - b.z);
-
   return (
-    <svg
-      viewBox={`${(VIEW_W - FIT_BOX) / 2} ${(VIEW_H - FIT_BOX) / 2} ${FIT_BOX} ${FIT_BOX}`}
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      {dotPaths(posed.map(dotOf)).map((p) => (
+    <svg viewBox={STILL_VIEW_BOX} fill="currentColor" aria-hidden="true">
+      {stillPaths(kind).map((p) => (
         <path key={p.opacity} d={p.d} opacity={p.opacity} />
       ))}
     </svg>
@@ -38,17 +17,31 @@ function StillFigure({ kind }: { kind: BranchFigureKind }) {
 /**
  * A branch of physics as a small dot sculpture. Decorative: the card it sits
  * on carries the name. Colour follows `currentColor`.
+ *
+ * The still picture (shown until the animation runs, and with reduced motion)
+ * is written into the page by default. `still="file"` loads it as a file and
+ * paints it through a CSS mask: the same picture, but 15 to 45 KB less HTML
+ * each, for figures in lists further down a page.
  */
 export function BranchFigure({
   kind,
   className,
+  still = "inline",
 }: {
   kind: BranchFigureKind;
   className?: string;
+  still?: "inline" | "file";
 }) {
   return (
     <BranchFigureMotion kind={kind} className={className}>
-      <StillFigure kind={kind} />
+      {still === "file" ? (
+        <span
+          className={styles.still}
+          style={{ "--still": `url(${stillFigureUrl(kind)})` } as CSSProperties}
+        />
+      ) : (
+        <StillFigure kind={kind} />
+      )}
     </BranchFigureMotion>
   );
 }

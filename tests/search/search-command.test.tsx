@@ -15,6 +15,12 @@ vi.mock("@/i18n/navigation", () => ({
   usePathname: () => pathname,
 }));
 
+// The dialog is loaded on demand in the app; here it is there from the start.
+vi.mock("next/dynamic", async () => {
+  const dialog = await import("@/components/search/search-dialog");
+  return { default: () => dialog.SearchPanel };
+});
+
 import { SearchCommand } from "@/components/search/search-command";
 
 const MESSAGES = {

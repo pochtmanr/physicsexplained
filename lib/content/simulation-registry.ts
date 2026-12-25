@@ -199,7 +199,7 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
     import("@/components/physics/orbit-scene").then((m) => ({ default: m.OrbitScene })),
   ),
   OrbitalMechanicsPlayground: lazyScene(() =>
-    import("@/components/playgrounds/orbital-mechanics").then((m) => ({ default: m.OrbitalMechanicsPlayground })),
+    import("@/components/playgrounds/orbital-mechanics/as-figure").then((m) => ({ default: m.OrbitalMechanicsFigure })),
   ),
   ParallelAxisTheoremScene: lazyScene(() =>
     import("@/components/physics/parallel-axis-theorem-scene").then((m) => ({ default: m.ParallelAxisTheoremScene })),

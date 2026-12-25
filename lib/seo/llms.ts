@@ -38,7 +38,7 @@ export function buildLlmsTxt({ equations = [] }: LlmsOptions = {}): string {
     "",
     `${SITE.name} (${SITE.baseUrl}) is a reader's guide to physics: long-form, visual-first essays organised by branch, with live interactive simulations, a physics dictionary, physicist biographies, and an equation reference. Essays are written and reviewed by the studio — every claim is meant to be quotable as a source of truth.`,
     "",
-    `All pages are server-rendered HTML. Every essay, dictionary entry, physicist and equation is also available as plain Markdown: append \`.md\` to its path (e.g. ${SITE.baseUrl}/classical-mechanics/the-simple-pendulum.md, ${SITE.baseUrl}/dictionary/entropy.md, ${SITE.baseUrl}/equations/velocity-definition.md), or fetch every essay at ${SITE.baseUrl}/llms-full.txt. English is the canonical language.`,
+    `All pages are server-rendered HTML. Every essay, dictionary entry, physicist and equation is also available as plain Markdown: append \`.md\` to its path (e.g. ${SITE.baseUrl}/classical-mechanics/the-simple-pendulum.md, ${SITE.baseUrl}/dictionary/entropy.md, ${SITE.baseUrl}/equations/velocity-definition.md), or fetch every essay at ${SITE.baseUrl}/llms-full.txt and every full dictionary article at ${SITE.baseUrl}/llms-dictionary.txt. English is the canonical language.`,
     "",
     "## Branches",
     "",
@@ -112,6 +112,7 @@ export function buildLlmsTxt({ equations = [] }: LlmsOptions = {}): string {
     "## Optional",
     "",
     `- [Full corpus (Markdown)](${SITE.buildUrl("/llms-full.txt")}): every live essay concatenated as plain Markdown`,
+    `- [Dictionary articles (Markdown)](${SITE.buildUrl("/llms-dictionary.txt")}): every full dictionary article concatenated as plain Markdown`,
     `- [Sitemap](${SITE.buildUrl("/sitemap.xml")})`,
     "",
   );

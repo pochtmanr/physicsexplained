@@ -42,6 +42,12 @@ const nextConfig = {
   // link-preview scrapers that are not on its built-in list.
   htmlLimitedBots: /.*/,
   pageExtensions: ["ts", "tsx", "mdx"],
+  // Each page loads the styles of what it imports, in the files webpack makes
+  // for it. Next's default merges CSS modules across routes: measured on the
+  // build of 25 Dec 2026, the home page then loaded 8 render-blocking
+  // stylesheets (236 KB) with playground, article and dictionary styles it
+  // never uses; without merging it loads 4 (188 KB).
+  experimental: { cssChunking: false },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

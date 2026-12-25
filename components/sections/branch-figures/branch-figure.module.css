@@ -12,6 +12,18 @@
   height: 100%;
 }
 
+/* The still picture from a file: the element is filled with the text colour
+   and the file cuts the dots out of it, so it follows the theme and the card's
+   hover colour exactly as the inline SVG does. */
+.still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  -webkit-mask: var(--still) center / contain no-repeat;
+  mask: var(--still) center / contain no-repeat;
+}
+
 .canvas {
   position: absolute;
   inset: 0;
@@ -21,7 +33,8 @@
   visibility: hidden;
 }
 
-.figure[data-animated="true"] > svg {
+.figure[data-animated="true"] > svg,
+.figure[data-animated="true"] > .still {
   visibility: hidden;
 }
 
@@ -30,7 +43,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .figure[data-animated="true"] > svg {
+  .figure[data-animated="true"] > svg,
+  .figure[data-animated="true"] > .still {
     visibility: visible;
   }
 
