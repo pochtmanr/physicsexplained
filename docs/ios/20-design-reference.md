@@ -87,7 +87,7 @@ Gallery's Build row turns red if any falls back to SF.
 |---|---|---|
 | Article headings (UPPER except h1) | `h1` 34, `h2` 28, `h2Display` 44, `h3` 24, `h4` 20; `sectionTitle` / `sectionNumber` 26 | Topic title is `h1`; term and physicist names `h2`; "§ 01 Title" uses the section pair (number in cyan, tabular). |
 | Body | `body` 18, `bodyLarge` 22, `bodySmall` 16, `guideText` 14 | Article text `body`; subtitles and captions `bodySmall`; figure guides `guideText`. |
-| Cards and groups (sentence case) | `groupTitle` 20, `figureTitle` 22, `cardTitle` 16, `cardDetail` 14 (fg2), `cardLabel` 13 (fg3, tabular) | Everything on a card. A list's title is `groupTitle`; a row's title `cardTitle`, its line `cardDetail`, its kind or count `cardLabel`. |
+| Cards and groups (sentence case) | `groupTitle` 20, `figureTitle` 22, `cardTitle` 16, `cardDetail` 14 (fg2), `cardLabel` 13 (fg3, tabular) | Everything on a card. A list's title is `groupTitle`; a row's title `cardTitle`, its line `cardDetail`, its kind or count `cardLabel`. Search results are a step smaller: `resultTitle` 15, `resultDetail` 13 (fg2). |
 | Labels (UPPER) | `eyebrow` 12 (cyanDim), `meta` 11, `figCaption` 12 | Eyebrows over titles; meta lines; old figure captions. |
 | Scenes | `sceneControl`, `sceneReadout`, `hudSmall` 11, `hudLarge` 13 | Inside figures only; HUD sizes do not scale. |
 | Prices and gauges | `price` 28 (Inter SemiBold, tabular) | The paywall price; the big number of the usage gauge. |
@@ -110,7 +110,7 @@ or a `HomeActionLabel`.
 |---|---|---|---|---|
 | BranchesCard | `App/Home/BranchesCard.swift` | brand mark, "Branches", counts, white arrow disc; animated spacetime grid behind (`SpacetimeSheetView`) | `counts: Counts?` (nil = loading), `zoom`, `open` | Home band. On `accentFill`, text `onAccent`, min height 120. |
 | TrainCard | `App/Home/TrainCard.swift` | "Train", "12 of 55 solved", progress ring, graph paper laid out from the launch point | `progress: Progress?`, `zoom`, `open` | Home square, `trainFill`. |
-| PlayCard | `App/Home/PlayCard.swift` | spacecraft photo, gamepad tile, "Playgrounds", scene count | `zoom`, `tile: true`, `open` | Home square. Always `tile: true`. |
+| PlayCard | `App/Home/PlayCard.swift` | black hole photo, gamepad tile, "Playgrounds", "8 playgrounds" | `zoom`, `tile: true`, `open` | Home square. Always `tile: true`. |
 | AskSquare | `App/Home/AskCard.swift` | sparkles tile, "Physics.Ask", animated network | `ask` | Home square; the model for a call-to-action card. |
 | LibraryCards | `App/Home/LibraryList.swift` | Dictionary square + AskSquare | `ask` | Home. Squares capped at 200 pt. |
 | ResumeWidget | `App/Home/ResumeWidget.swift` | "Continue reading" / "Start here", topic, progress, minutes left | `tree, reading, firstTopic, zoom, openTopic` | Home square. |
@@ -119,9 +119,11 @@ or a `HomeActionLabel`.
 | SavedShelf | `App/Home/SavedShelf.swift` | header + 156 pt tiles: icon tile, title, kind, ↗ when it opens the web | `cards: [SavedCard], total, open` | Home. |
 | BranchFigureCard | `App/Browse/BranchFigureCard.swift` | branch mark, title, summary; live figure in a 140 pt well with grid wash | `item: BranchList.Item` | Library (branches list). |
 | ResumeCard | `App/Home/ResumeCard.swift` | branch thumbnail, breadcrumb, title, progress, segmented rings | `tree, reading, zoom, openTopic` | Search landing. |
-| RelatedCard | `App/Reader/RelatedCard.swift` | "Related" header, rows with 26 pt picture tile, label, kind, chevron; with 5 or more links, 3 rows (one of each kind first) then "Show N more" | `links, imageFor, onSelect` | Topic and entry foot, every width. |
+| RelatedCard | `App/Reader/RelatedCard.swift` | No card: rows on the page, on the article text's own edges (2026-12-25). "Related" header, 26 pt picture tile, label, kind, chevron; with 5 or more links, 3 rows (one of each kind first) then "Show N more" | `links, imageFor, onSelect` | Topic and entry foot, every width. |
 | PhysicistFigureCard | `App/Reader/PhysicistSections.swift` | image, title, caption, credit, cyan "In the dictionary" line | exhibit | Physicist page. |
-| TermHeaderCard | `App/Reader/TermSections.swift` | category `PXChip`, name `h2`, one-line definition `bodySmall` | `title, category, definition, isLoading` | Head of a term page (2026-12-23). |
+| TermHeaderCard | `App/Reader/TermSections.swift` | category `PXChip`, `PXCopyButton` ("Term: definition"), name `h2`, definition `bodySmall`; both selectable, with Highlight and Ask AI (anchors `head:0`, `head:1`) | `title, category, definition, isLoading` | Head of a term page (2026-12-23). |
+| PlaygroundRow | `App/Play/PlaygroundRow.swift` | 44 pt picture, name, `PlaygroundDimensionChip`, chevron | `descriptor` | Playground index list. |
+| SearchResultRow | `App/Search/SearchResultRow.swift` | picture (36 pt, 44 for the top hit) with only the name beside it, chevron; facts and description under them from the card's inset. A person's years and country stay beside the portrait | `target, detail, size: .row / .lead` | Every result, and what was opened lately. `SearchDivider` between rows. |
 | TermPictureCard | `App/Reader/EntryScreen.swift` | picture aspect-fit on a well, title, text, cyan "works" line | picture | Term page. |
 
 **Photo cards** (2026-12-24): Profile, signed in and out, and the playground index. The photo fills the card
@@ -133,9 +135,15 @@ PlayCard tile keeps its own layout, to match Train beside it.
 
 | Card | File | Panel holds | Text limits |
 |---|---|---|---|
-| ProfileCard | `App/You/Components/ProfileCard.swift` | avatar 56 / 72, name, sign-in line, pencil (absent in the editor); at most 420 pt wide from medium | name 2 lines, cut in the middle; line 1 |
+| ProfileCard | `App/You/Components/ProfileCard.swift` | avatar 56 / 72 with a 22 pt pencil disc on its lower trailing edge (one button; no pencil in the editor), name, sign-in line; at most 420 pt wide from medium | name 2 lines, cut in the middle; line 1 |
 | ProfileSignedOutCard | `App/You/Components/ProfileSignedOutCard.swift` | mark, name, sentence, sign-in buttons | grows |
-| PlaygroundPictureCard | `App/Play/PlaygroundPictureCard.swift` | title, `cardLine`, white disc with rose `play.fill` | title 1 line, `cardLine` 2 lines, 40 characters at most (tested) |
+| PlaygroundPictureCard | `App/Play/PlaygroundPictureCard.swift` | dimension chip at the top; title, `cardLine`, white disc with rose `play.fill` | title 1 line, `cardLine` 3 lines, 40 characters at most (tested) |
+
+**Playground index** (2026-12-25, `App/Play/PlaygroundListView.swift`): three large cards that swipe sideways
+(Spacecraft, Black Hole, Orbital Mechanics), then every playground as a `PlaygroundRow`, two columns from regular.
+2D and 3D are tags only, never sections: 3D cyan, 2D amber, the word alone with no icon (owner's decision). A Sort menu over the list (`PlaygroundSort`, remembered): Default, Name, 3D first, 2D first, Branch. No grid behind the page.
+Featured, columns and the branch chips (from 12 playgrounds) are `PlaygroundIndex`'s, tested in
+`PXScenesTests`. A new playground must state its `dimension`, `branchSlug` and picture (`PlaygroundPicture`) or the build fails.
 
 **Home layout** (`HomeLayout`): from 700 pt of content, tiles on four columns that always fill the row
 (`Line.tiles`, 180–220 pt tall, gap 12, page cap `PXLayoutWidths.home` 1240). Narrower, brickwork; a square is half a column, at most 200 pt
@@ -155,13 +163,13 @@ loading state (nil input) and add it to `section/cards`.
 | The reader's plan | `PXPlanChip(_ tier: .free / .pro / .legacy, size:, onPicture:)` | Free is neutral; Pro is cyan with `checkmark.seal.fill`. `onPicture` puts it on glass with white type (profile covers). Map billing with `UserBilling.chipTier` (PXAsk). Used on the Profile list's Plan row, Plan screen, Home menu, sidebar chip, paywall comparison and Ask wall. |
 | A problem's level | `DifficultyChip(difficulty:)` (`App/Browse/TopicScreen.swift`) | PXChip small. Easy/medium/hard: 1–3 bar meter; challenge `flame.fill`; exam `graduationcap.fill`. Colour from `difficulty*`. The name is always written. |
 | A problem's level in a list | `DifficultyIcon(difficulty:)` (same file) | The chip's meter or glyph alone in a 28 pt round tile, so every title starts at the same place; the name is its accessibility label. Topic exercise rows, Train rows, Next up. Row titles are one line. |
-| A filter row over a list (one choice, optional counts) | `PXPillChipBar(items:selection:)` / `PXPillChip` | 34 pt; selected solid accent with `onInk`, else accent 10 %. nil id = "All". Dictionary index, Train. |
-| Compact filters in search results | `PXFilterChip` | uppercase meta; outline off, 10 % fill on. |
+| A filter row over a list (one choice, optional counts) | `PXPillChipBar(items:selection:)` / `PXPillChip` | 34 pt; selected solid accent with `onInk`, else accent 10 %. nil id = "All". Pass `gutter` where the screen's margin is not md. Dictionary index, Train, Search, playgrounds (from 12). Recent searches are single `PXPillChip`s. |
+| Legacy uppercase filter | `PXFilterChip` | Used by no screen since 2026-12-25; use `PXPillChipBar`. |
 | The one action inside a card | `HomeActionLabel` (`App/Home/HomeLayout.swift`) | `.filled` (accentFill/onAccent) or `.tinted` (accentSoftStrong/cyan); min 64×32, 44 tap area, optional symbol. Start, Continue, Introduction. |
 | A highlight colour | `HighlightColourChip` | swatch fill, count, check. |
 | Legacy uppercase tag | `PXBadge` | New surfaces use PXChip. |
 
-The ad-hoc capsules (recent search in `App/Search/SearchLanding.swift`, formula keys in
+The ad-hoc capsules (formula keys in
 `App/Train/ProblemStepCard.swift`, the Given pill in `ProblemScreen.swift`) predate PXChip; fold them in when you touch those screens.
 
 ## 6. Headers, rows, states
@@ -177,7 +185,9 @@ The ad-hoc capsules (recent search in `App/Search/SearchLanding.swift`, formula 
   `HomeEyebrow`.
 - **Rows:** `HomeListRow` (glyph, title, chevron, min 48) and `HomeListDivider` (inset past the
   glyph). Rows inside a card: padding sm horizontally, ≥ 44 tall, hairline fg4 dividers inset from
-  the leading edge, the group on `card` with radius 20 (see `TopicPracticeSection`).
+  the leading edge, the group on `card` with radius 20. **Lists at the foot of an article** (`RelatedCard`,
+  `TopicPracticeSection`, a term's Related terms) have no card and no side padding: headers, icons,
+  dividers and chevrons sit on the text's edges, in the same `PXMeasure.readingWidth` column.
 - **Progress:** `LibraryProgressBar(value:)` (3 pt capsule), `PXSegmentedRing`, the Train ring.
 - **Ask usage:** `PXUsageMeter(billing:style:)` (PXAsk). `.full` (Plan screen): "1 of 3 questions" or
   "34 % of this month's allowance" in `price`, an 8 pt capsule bar (cyan, magenta from 90 %), "2 left ·
@@ -227,7 +237,7 @@ The ad-hoc capsules (recent search in `App/Search/SearchLanding.swift`, formula 
 - **Sign-in after the introduction** (`App/Onboarding/WelcomeSignIn.swift`, 2026-12-22): the same content with
   `onSkip`, a full-width "Continue without an account" under the buttons and no X. Shown once, by
   `EntryStep` (PXModel): after the introduction, or on the first launch of an update over a signed-out install.
-- **Profile** (`App/You/`): `ProfileCard` (one glass panel on the cover: picture, name in Inter, "Signed in with Google", pencil; no plan
+- **Profile** (`App/You/`): `ProfileCard` (one glass panel on the cover: picture with its pencil, name in Inter, "Signed in with Google"; no plan
   chip, no email), then plain list rows Saved, Account and Plan (`PXPlanChip` `.small` as the value), About, Legal,
   then Sign out last (`SignOutSection`; its confirmation opens at the button).
 - **Account** (`AccountView.swift`): cards You, Sign-in, Support, Delete account, Sign out. Each field is an
@@ -263,7 +273,7 @@ The ad-hoc capsules (recent search in `App/Search/SearchLanding.swift`, formula 
 3. Header: `TopicPathRow` (branch eyebrow › module in cyan, both open the branch), title `h1`,
    subtitle `bodySmall` fg2, `PXChip("N min read", clock, cyan, .small)`.
 4. Practice on this topic, after Related at the foot (2026-12-22; the website has it above the article): `TopicPracticeSection`: `PXSectionHeader("Exercises")`, `groupTitle`,
-   rows of `DifficultyIcon` + title + chevron on a 20 pt card; opens `ProblemScreen`.
+   rows of `DifficultyIcon` + title + chevron on the page, no card; opens `ProblemScreen`.
 5. Body: `BlockListView`: § sections, paragraphs (`ReaderTextView`, takes highlights), figures
    (§8), equations (§9), callouts (§10), lists, tables.
 6. Foot, at every width: `RelatedCard`, the exercises (4), then `TopicPager` (§11).
@@ -272,7 +282,7 @@ The ad-hoc capsules (recent search in `App/Search/SearchLanding.swift`, formula 
 ### Term: astrolabe (`App/Reader/EntryScreen.swift` → `TermArticleView`)
 `physicsexplained://browse/term/astrolabe`
 
-`TermHeaderCard`: category chip, name `h2` and definition on one grey card. A hero picture only when the article
+`TermHeaderCard`: category chip, copy button, name `h2` and definition on one grey card, all selectable. A hero picture only when the article
 places none of its own. Then numbered sections (`PXSectionHeading`, 48 pt apart):
 
 | § | Section | Drawn by |
@@ -327,7 +337,7 @@ or a resize moves an open item from one to the other.
 
 ### 7b. Two columns from `.regular`
 
-Search results (Top hit, Ask, Topics | the rest), the Search landing (Recent | Continue reading),
+Search results (Top hit with Ask under it, Topics | the rest; 4 rows a kind, then "Show all N" picks its chip), the Search landing (Recent | Continue reading),
 `ProblemScreen` (statement and equations | steps) and `BranchView` (modules split by
 `BalancedColumns`). Never branch around the stateful column: add or remove its neighbour.
 
@@ -369,7 +379,7 @@ Search results (Top hit, Ask, Topics | the rest), the Search landing (Recent | C
 - **Typesetting** (`TeXRenderer`): SwiftMath, colour fg0, cached by tex/size/mode/colour; base
   size = body 18, display math ×0.9 on compact width, scales with Dynamic Type; `BlockListView`
   prefetches.
-- **Copy:** the button (30 pt circle, 44 pt target) copies TeX, flips to a check for 1.5 s with a
+- **Copy:** the button (`PXCopyButton`, shared with the term card: 30 pt circle, 44 pt target) copies TeX, flips to a check for 1.5 s with a
   haptic; long press offers Copy TeX / Copy as Text / Copy as Image.
 
 ## 10. Callouts
