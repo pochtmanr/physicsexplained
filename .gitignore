@@ -50,6 +50,7 @@ coverage
 # local scratch / tooling
 .claude/
 reddit.md
+claude-security-guidance-*/
 
 # supabase cli scratch (project link state, local stack)
 supabase/.temp/
