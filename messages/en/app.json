@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "title": "Physics App for iPhone and iPad — Physics.explained",
+    "description": "The Physics.explained app for iPhone and iPad: physics topics with live simulations, step-checked practice problems and an AI tutor. Free on the App Store."
+  },
+  "breadcrumb": "App",
+  "hero": {
+    "titleLead": "Physics.explained for",
+    "titleHighlight": "iPhone and iPad",
+    "intro": "The topics, live simulations, practice problems and AI tutor of Physics.explained, as a native app. It is a free download from the App Store.",
+    "cta": "Download on the App Store",
+    "ctaAria": "Download Physics.explained on the App Store",
+    "meta": "Free · iOS 26 or later · iPhone and iPad"
+  },
+  "alt": {
+    "iphone": "The Home screen of the Physics.explained app on iPhone",
+    "ipad": "The Home screen of the Physics.explained app on iPad",
+    "duo": "The Home screen of the Physics.explained app on an unfolded iPhone Duo"
+  },
+  "features": {
+    "title": "What is in the app",
+    "intro": "The app reads the same library as the website, so a topic published here appears there as well.",
+    "items": {
+      "topics": {
+        "title": "Topics",
+        "body": "Every topic in mechanics, electromagnetism, relativity, quantum mechanics and thermodynamics, laid out for the screen you are holding.",
+        "link": "Browse the branches"
+      },
+      "simulations": {
+        "title": "Live simulations",
+        "body": "The figures run the real equations and respond to touch. Drag a pendulum, change a charge or step through time."
+      },
+      "ask": {
+        "title": "Physics.Ask",
+        "body": "An AI physics tutor that answers in plain language with rendered equations and cites the topics it draws on.",
+        "link": "About Physics.Ask"
+      },
+      "train": {
+        "title": "Train",
+        "body": "Practice problems solved step by step. Each step is checked as you enter it, with an explanation when one is wrong.",
+        "link": "Practice problems"
+      },
+      "playgrounds": {
+        "title": "Playgrounds",
+        "body": "Open sandboxes, a black hole and a spacecraft among them, where you set up a case and watch it run.",
+        "link": "All playgrounds"
+      },
+      "reference": {
+        "title": "Dictionary and physicists",
+        "body": "Each term has its own article, and each physicist a biography. Both open from the text of a topic without leaving the page.",
+        "link": "Open the dictionary"
+      }
+    }
+  },
+  "devices": {
+    "title": "One app, three screen sizes",
+    "intro": "The layout follows the width it is given, not the model of the device. The pictures show the same Home screen on each.",
+    "items": {
+      "iphone": {
+        "title": "iPhone",
+        "body": "Home and Ask share the tab bar, with Search beside them. Physics.Ask opens as a full-screen chat, and a figure opens in its own sheet."
+      },
+      "ipad": {
+        "title": "iPad",
+        "body": "A sidebar holds the navigation. A term, a physicist or a page's contents opens in a panel beside the article. Split View and Stage Manager are supported."
+      },
+      "duo": {
+        "title": "iPhone Duo",
+        "body": "Folded, the app behaves as it does on any iPhone. Unfolded, the layout widens to use the whole screen."
+      }
+    }
+  },
+  "details": {
+    "title": "Good to know",
+    "p1": "The app and the website share one account. Topics you save in the app appear in your Library on the website, and a paid plan bought on either applies to both.",
+    "p2": "Signing in is optional. Without an account you can read every topic and run every simulation.",
+    "facts": {
+      "free": "Free to download and to read",
+      "plan": "Optional paid plan for more Physics.Ask, managed in your App Store subscriptions",
+      "ads": "No ads",
+      "os": "Requires iOS 26 or iPadOS 26 or later",
+      "language": "The app is in English"
+    }
+  },
+  "faq": {
+    "title": "Questions about the app",
+    "items": {
+      "free": {
+        "q": "Is the Physics.explained app free?",
+        "a": "Yes. The app is a free download, and every topic, simulation and playground is free to use. Physics.Ask includes a small number of free questions each month, and an optional paid plan adds more."
+      },
+      "devices": {
+        "q": "Which devices does the app run on?",
+        "a": "iPhone and iPad with iOS 26 or iPadOS 26 or later, including the foldable iPhone Duo. The layout adapts to the width of the screen, so it also works in Split View and Stage Manager on iPad."
+      },
+      "same": {
+        "q": "Is the content the same as on the website?",
+        "a": "Yes. The app shows the same topics, dictionary, physicists and simulations as the website. The practice section holds a starter set of problems, and the full set is on the website."
+      },
+      "account": {
+        "q": "Do I need an account?",
+        "a": "No. You can read the topics and run the simulations without one. Signing in is needed for Physics.Ask and for saving topics, which then appear in your Library on the website too."
+      },
+      "android": {
+        "q": "Is there an Android app?",
+        "a": "Not at present. The website works in any modern browser, on Android phones and tablets included."
+      }
+    }
+  }
+}

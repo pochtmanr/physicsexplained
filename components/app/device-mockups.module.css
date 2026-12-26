@@ -1,0 +1,115 @@
+/* Device mockups for the app page and the landing band. Frames are drawn here;
+   the screenshots inside are the raw captures in public/images/app. */
+
+/* A sunken area that holds a device or the trio, with the flow lines behind. */
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The line pattern of the App Store screenshots, tinted with a theme colour. */
+.flow {
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  background: var(--color-cyan-dim);
+  opacity: 0.32;
+  -webkit-mask: url("/images/app/flow-lines.svg") center / cover no-repeat;
+  mask: url("/images/app/flow-lines.svg") center / cover no-repeat;
+  pointer-events: none;
+}
+
+.shadow {
+  filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.32));
+}
+
+/* iPhone: a vector frame over the screenshot, which sits in the frame's hole. */
+.iphone {
+  position: relative;
+  aspect-ratio: 410 / 850;
+  width: 100%;
+}
+
+.iphoneScreen {
+  position: absolute;
+  left: 3.6%;
+  top: 1.7%;
+  width: 92.2%;
+  height: 96.6%;
+  overflow: hidden;
+  border-radius: 13.4% / 6.2%;
+  background: #111;
+}
+
+.iphoneScreen img,
+.ipadScreen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.iphoneFrame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* iPad: a plain even bezel. Radii are elliptical so the corners stay round
+   whatever the width (the frame is about 1.42 times wider than it is tall). */
+.ipad {
+  width: 100%;
+  padding: 1.7%;
+  border-radius: 4.2% / 5.95%;
+  background: #08080a;
+  box-shadow: inset 0 0 0 1px #3a3c41;
+}
+
+.ipadScreen {
+  aspect-ratio: 2360 / 1640;
+  overflow: hidden;
+  border-radius: 2.7% / 3.9%;
+  background: #111;
+}
+
+/* iPhone Duo: the capture already shows the device on a clear background. */
+.duo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The three together: iPad behind, iPhone and Duo standing in front of it. */
+.trio {
+  position: relative;
+  width: 100%;
+  max-width: 46rem;
+  aspect-ratio: 100 / 67;
+}
+
+.trioIpad {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+}
+
+.trioIphone {
+  position: absolute;
+  left: 1%;
+  bottom: 0;
+  width: 21%;
+}
+
+.trioDuo {
+  position: absolute;
+  right: -2%;
+  bottom: -2.5%;
+  width: 31%;
+}

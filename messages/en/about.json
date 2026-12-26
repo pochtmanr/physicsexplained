@@ -41,7 +41,7 @@
     },
     "app": {
       "label": "iOS app",
-      "meta": "The same physics on iPhone"
+      "meta": "The same physics on iPhone and iPad"
     }
   },
   "studio": {

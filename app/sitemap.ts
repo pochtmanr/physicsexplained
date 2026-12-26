@@ -48,7 +48,7 @@ function entry(
 // The DB is the source of truth for content dates; static pages only change
 // with a release, so they carry the date of the last one rather than "now"
 // (a lastmod that moves on every build teaches crawlers to ignore it).
-const STATIC_LAST_MODIFIED = "2026-11-22T00:00:00.000Z";
+const STATIC_LAST_MODIFIED = "2026-12-26T00:00:00.000Z";
 const EN_ONLY: readonly string[] = [defaultLocale];
 /** Rows per database call; the API's own ceiling. */
 const DB_PAGE = 1000;
@@ -65,6 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths: StaticPath[] = [
     ["/", "weekly", 1.0, locales],
     ["/about", "monthly", 0.6, locales],
+    ["/app", "monthly", 0.7, locales],
     ["/teach", "monthly", 0.6, locales],
     ["/physicists", "monthly", 0.7, locales],
     ["/dictionary", "monthly", 0.7, locales],

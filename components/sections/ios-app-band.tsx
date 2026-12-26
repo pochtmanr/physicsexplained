@@ -1,18 +1,11 @@
-import Image from "next/image";
-import { Check } from "@/components/ui/icons";
+import { Check, ArrowRight } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { AppleMark } from "@/components/ui/apple-mark";
 import { buttonVariants } from "@/components/ui/button";
+import { DeviceStage, DeviceTrio } from "@/components/app/device-mockups";
 import { SITE } from "@/lib/seo/config";
 import surface from "./surface.module.css";
-import styles from "./ios-app-band.module.css";
-
-/**
- * App screenshots, shown left to right in the well. Put the files in
- * public/images/landing/ios/ (portrait, about 1179×2556, AVIF or WebP).
- * While this is empty the well shows drawn phone outlines instead.
- */
-const SCREENS: ReadonlyArray<{ src: string; width: number; height: number }> = [];
 
 /** The iPhone and iPad app, as a wide card under the teaching rules. */
 export async function IosAppBand() {
@@ -21,7 +14,7 @@ export async function IosAppBand() {
 
   return (
     <div
-      className={`${surface.card} mt-2 grid grid-cols-1 gap-2 p-2 md:mt-3 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,46%)]`}
+      className={`${surface.card} mt-2 grid grid-cols-1 gap-2 p-2 md:mt-3 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,48%)]`}
     >
       <div className="flex min-w-0 flex-col px-4 py-6 md:p-8">
         <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
@@ -44,7 +37,7 @@ export async function IosAppBand() {
             </li>
           ))}
         </ul>
-        <div className="mt-auto flex flex-col items-start gap-3 pt-8 md:flex-row md:items-center">
+        <div className="mt-auto flex flex-col items-start gap-x-5 gap-y-3 pt-8 md:flex-row md:flex-wrap md:items-center">
           <a
             href={SITE.iosApp.url}
             target="_blank"
@@ -55,45 +48,31 @@ export async function IosAppBand() {
             <AppleMark className="size-3.5 shrink-0 -mt-0.5" />
             {t("cta")}
           </a>
+          <Link
+            href="/app"
+            className="group inline-flex min-h-11 items-center gap-1.5 text-sm text-[var(--color-fg-1)] transition-colors hover:text-[var(--color-cyan)] md:text-base"
+          >
+            {t("more")}
+            <ArrowRight
+              aria-hidden="true"
+              size={16}
+              className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5 motion-reduce:transition-none"
+            />
+          </Link>
           <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
             {t("meta")}
           </span>
         </div>
       </div>
 
-      <div
-        className={`${surface.well} ${styles.well}`}
-        style={{ borderRadius: "calc(var(--radius-tile) - 4px)" }}
+      <DeviceStage
+        className={`${surface.well} min-h-[16rem] px-4 py-8 md:px-8 md:py-10`}
       >
-        {SCREENS.length > 0 ? (
-          <div className={styles.screens}>
-            {SCREENS.map((s, i) => (
-              <Image
-                key={s.src}
-                src={s.src}
-                width={s.width}
-                height={s.height}
-                alt={t("screenAlt", { n: i + 1 })}
-                sizes="(min-width: 1024px) 14vw, 30vw"
-                className={styles.screen}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className={styles.screens} aria-hidden="true">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className={styles.phone}>
-                <span className={styles.island} />
-                <span className={styles.lineWide} />
-                <span className={styles.line} />
-                <span className={styles.figureBox} />
-                <span className={styles.line} />
-                <span className={styles.lineShort} />
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+        <DeviceTrio
+          alts={{ iphone: t("alt.iphone"), ipad: t("alt.ipad"), duo: t("alt.duo") }}
+          width={{ base: 88, lg: 42 }}
+        />
+      </DeviceStage>
     </div>
   );
 }

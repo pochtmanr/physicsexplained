@@ -2,7 +2,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/seo/jsonld";
 import { buildFaqPageJsonLd } from "@/lib/seo/jsonld";
-import { SITE } from "@/lib/seo/config";
 import { GITHUB_HREF } from "./philosophy-cards";
 import { IconTitle, SectionShell } from "./section-shell";
 import { MessageCircleQuestion, ArrowRight, ArrowUpRight } from "@/components/ui/icons";
@@ -16,7 +15,7 @@ const QUESTIONS: ReadonlyArray<{ id: string; href?: string; external?: boolean }
   { id: "accuracy" },
   { id: "practice", href: "/train" },
   { id: "ask", href: "/ask" },
-  { id: "app", href: SITE.iosApp.url, external: true },
+  { id: "app", href: "/app" },
   { id: "open", href: GITHUB_HREF, external: true },
 ];
 

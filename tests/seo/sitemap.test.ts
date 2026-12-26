@@ -103,6 +103,8 @@ describe("sitemap", () => {
     const urls = (await sitemap()).map((e) => e.url);
     expect(urls).toContain("https://physics.it.com/about");
     expect(urls).toContain("https://physics.it.com/he/about");
+    expect(urls).toContain("https://physics.it.com/app");
+    expect(urls).toContain("https://physics.it.com/he/app");
   });
 
   it("includes problem pages", async () => {
@@ -126,7 +128,7 @@ describe("sitemap", () => {
     rows.value = [];
     const entries = await sitemap();
     const home = entries.find((e) => e.url === "https://physics.it.com/")!;
-    expect(home.lastModified).toBe("2026-11-22T00:00:00.000Z");
+    expect(home.lastModified).toBe("2026-12-26T00:00:00.000Z");
   });
 
   it("reads past the API's 1,000-row page", async () => {

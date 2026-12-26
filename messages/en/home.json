@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Physics.explained: Physics Lessons with Live Simulations",
-    "description": "Learn physics with live simulations, worked problems and an AI tutor: mechanics, electromagnetism, relativity, quantum and heat. Free, with an iPhone app."
+    "description": "Learn physics with live simulations, worked problems and an AI tutor: mechanics, electromagnetism, relativity, quantum and heat. Free, on iPhone and iPad too."
   },
   "hero": {
     "titleLead": "Physics you can",
@@ -361,19 +361,24 @@
     "title": "How we teach"
   },
   "iosApp": {
-    "eyebrow": "PHYSICS.EXPLAINED FOR IPHONE & IPAD",
-    "titleLead": "Physics in",
-    "titleHighlight": "your pocket.",
-    "body": "The same topics and simulations, built as a native app for iPhone and iPad. It's fast, made for touch, and remembers where you stopped.",
+    "eyebrow": "NATIVE APP",
+    "titleLead": "The app for",
+    "titleHighlight": "iPhone and iPad",
+    "body": "The same topics and simulations as this site, in a native app. The layout follows the screen, from an iPhone to an iPad.",
     "features": [
-      "Every topic, written for a phone screen",
-      "Live simulations you control with your fingers",
-      "Physics.Ask and the playgrounds, inside the app"
+      "Every topic, with figures you move by touch",
+      "Physics.Ask, practice problems and the playgrounds",
+      "Saved topics appear in your Library here too"
     ],
     "cta": "Download on the App Store",
     "ctaAria": "Download Physics.explained on the App Store",
-    "meta": "FREE · IPHONE & IPAD",
-    "screenAlt": "Physics.explained on iPhone, screen {n}"
+    "more": "About the app",
+    "meta": "FREE · IOS 26 OR LATER",
+    "alt": {
+      "iphone": "The Home screen of the Physics.explained app on iPhone",
+      "ipad": "The Home screen of the Physics.explained app on iPad",
+      "duo": "The Home screen of the Physics.explained app on an unfolded iPhone Duo"
+    }
   },
   "faq": {
     "title": "Frequently asked questions",
@@ -404,7 +409,7 @@
       "app": {
         "q": "Is there an app for iPhone or iPad?",
         "a": "Yes. Physics.explained is a free download on the App Store for iPhone and iPad, with the same topics and live simulations as the website.",
-        "link": "Get the app"
+        "link": "About the app"
       },
       "open": {
         "q": "Is the project open source?",

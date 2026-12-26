@@ -68,7 +68,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     { key: "topics", icon: BookOpen, count: topics, href: "/branches" },
     { key: "problems", icon: ListChecks, count: problems, href: "/train" },
     { key: "playgrounds", icon: Gamepad2, count: playgrounds, href: "/play" },
-    { key: "app", icon: Sparkles, href: SITE.iosApp.url, external: true },
+    { key: "app", icon: Sparkles, href: "/app" },
   ];
 
   return (

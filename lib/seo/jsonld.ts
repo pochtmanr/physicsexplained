@@ -29,17 +29,30 @@ export function buildOrganizationJsonLd() {
   };
 }
 
+export interface IosAppJsonLdOptions {
+  /** The site's own page about the app; it becomes `url`, the store stays `installUrl`. */
+  pageUrl?: string;
+  description?: string;
+  inLanguage?: string;
+  /** Absolute URLs of screenshots shown on the page. */
+  screenshots?: readonly string[];
+}
+
 /** The native iPhone / iPad app, a free download on the App Store. */
-export function buildIosAppJsonLd() {
+export function buildIosAppJsonLd(opts: IosAppJsonLdOptions = {}) {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: SITE.iosApp.name,
-    description: SITE.tagline,
+    description: opts.description ?? SITE.tagline,
     applicationCategory: "EducationalApplication",
-    operatingSystem: "iOS, iPadOS",
-    url: SITE.iosApp.url,
+    operatingSystem: "iOS 26, iPadOS 26",
+    url: opts.pageUrl ?? SITE.iosApp.url,
     installUrl: SITE.iosApp.url,
+    downloadUrl: SITE.iosApp.url,
+    isAccessibleForFree: true,
+    ...(opts.inLanguage ? { inLanguage: opts.inLanguage } : {}),
+    ...(opts.screenshots?.length ? { screenshot: [...opts.screenshots] } : {}),
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     publisher: COMPANY,
   };

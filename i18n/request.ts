@@ -11,6 +11,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const home = (await import(`../messages/${locale}/home.json`)).default;
   const about = (await import(`../messages/${locale}/about.json`)).default;
   const legal = (await import(`../messages/${locale}/legal.json`)).default;
+  const app = (await import(`../messages/${locale}/app.json`)).default;
   // A playground whose Hebrew is still being written shows English, not keys.
   const play =
     locale === routing.defaultLocale
@@ -26,7 +27,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    messages: { common, home, about, legal, play, scenes, dashboard, library },
+    messages: { common, home, about, legal, app, play, scenes, dashboard, library },
   };
 });
 
