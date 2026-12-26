@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { getLocale } from "next-intl/server";
 import { getContentEntry } from "@/lib/content/fetch";
 import { getEquation } from "@/lib/content/equations";
+import { GLOSSARY } from "@/lib/content/glossary";
 import { HoverCard } from "./hover-card";
 import { localePath } from "@/lib/i18n-path";
 
@@ -59,7 +60,14 @@ export async function Term({ slug, children, preview: showPreview = true }: Term
     );
   }
 
-  // 3. Neither registry contains the slug — fail loud at build time.
+  // 3. A term of the registry with no published row yet: its page would be a
+  //    404, so show the words without a link and keep the build going.
+  if (GLOSSARY.some((term) => term.slug === slug)) {
+    console.warn(`Term: "${slug}" is in GLOSSARY but has no published entry; shown as plain text`);
+    return <>{children ?? slug}</>;
+  }
+
+  // 4. Neither registry contains the slug — fail loud at build time.
   throw new Error(
     `Term: unknown slug "${slug}" — not found in GLOSSARY or EQUATIONS`,
   );
