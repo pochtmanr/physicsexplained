@@ -1,0 +1,16 @@
+{
+  "name": "Lorentz Boost as a Hyperbolic Rotation",
+  "whatItSolves": "Writes a boost in the same shape as a rotation, with hyperbolic functions of the rapidity in place of the sine and cosine of an angle. The interval is kept because cosh²φ − sinh²φ = 1.",
+  "whenToUse": "To see why the interval is invariant, and to combine boosts along one line: rapidities simply add.",
+  "whenNotTo": "For boosts in different directions: their rapidities do not add. For slow speeds the rapidity is just β and nothing is gained.",
+  "commonMistakes": "Using cos and sin: the minus sign in the interval calls for cosh and sinh. Taking φ to be an angle on the diagram. Forgetting that cosh φ = γ and sinh φ = γβ.",
+  "validity": "Exact in special relativity for a boost along x. It is the Lorentz transformation written with cosh φ = γ, sinh φ = γβ.",
+  "symbols": {
+    "ct_prime": "Time coordinate in the moving frame, multiplied by c.",
+    "x_prime": "Position in the moving frame.",
+    "ct": "Time coordinate in the first frame, multiplied by c.",
+    "x": "Position in the first frame.",
+    "phi": "Rapidity of the boost, defined by tanh φ = β.",
+    "beta": "Speed as a fraction of the speed of light, v/c."
+  }
+}

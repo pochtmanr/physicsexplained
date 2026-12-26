@@ -1,0 +1,13 @@
+{
+  "name": "Time Evolution by the Poisson Bracket",
+  "whatItSolves": "Gives the rate of change of any quantity along the motion: its Poisson bracket with the Hamiltonian, plus its own explicit change with time.",
+  "whenToUse": "Testing for conserved quantities: a quantity with no explicit time dependence is conserved when its bracket with H is zero.",
+  "whenNotTo": "Systems with friction are outside it.",
+  "commonMistakes": "Leaving out the explicit time term. Writing {H, f}, which reverses the sign.",
+  "validity": "Follows from Hamilton's equations by the chain rule.",
+  "symbols": {
+    "f": "Any function of the coordinates, the momenta and time.",
+    "H": "Hamiltonian.",
+    "t": "Time."
+  }
+}

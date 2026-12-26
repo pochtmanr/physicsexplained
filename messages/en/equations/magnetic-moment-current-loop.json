@@ -1,0 +1,13 @@
+{
+  "name": "Magnetic Moment of a Current Loop",
+  "whatItSolves": "Defines the magnetic moment of a flat loop of current: current times area, pointing along the normal you get by curling the right-hand fingers with the current. It sets how the loop responds to a field and the field it makes far away.",
+  "whenToUse": "Coils (multiply by the number of turns), compass needles and atoms treated as small loops, motors and galvanometers.",
+  "whenNotTo": "Close to the loop, where its shape matters and the dipole description fails.",
+  "commonMistakes": "Forgetting the number of turns. Using the loop's circumference or radius in place of its area. Getting the direction from the left hand.",
+  "validity": "A definition for a flat loop of any shape. The scalar form gives the size; the direction is the loop's normal.",
+  "symbols": {
+    "m": "The size of the magnetic moment; it points along the normal given by the right-hand rule.",
+    "I": "The current round the loop.",
+    "A": "The area enclosed by the loop."
+  }
+}

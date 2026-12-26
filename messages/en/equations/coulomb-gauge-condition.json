@@ -1,0 +1,11 @@
+{
+  "name": "Coulomb Gauge",
+  "whatItSolves": "A choice of potentials in which A has no divergence. The scalar potential then obeys Poisson's equation, as in electrostatics, and is fixed by where the charge is at the same instant.",
+  "whenToUse": "Magnetostatics, and quantum treatments of radiation where only the transverse part of A is quantised.",
+  "whenNotTo": "Relativistic work, where the condition does not keep its form from frame to frame.",
+  "commonMistakes": "Concluding that signals travel instantly because V responds at once. The fields do not: A carries the delay and E and B still spread at c.",
+  "validity": "Always attainable by a suitable gauge transformation.",
+  "symbols": {
+    "A": "The vector potential."
+  }
+}

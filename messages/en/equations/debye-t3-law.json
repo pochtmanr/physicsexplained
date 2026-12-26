@@ -1,0 +1,14 @@
+{
+  "name": "Debye T³ Law",
+  "whatItSolves": "Gives the molar heat capacity of the lattice vibrations of a solid at low temperature. It falls as the cube of the temperature, as the vibrational modes freeze out one by one.",
+  "whenToUse": "The heat capacity of an insulating crystal well below its Debye temperature. Finding the Debye temperature from low-temperature measurements.",
+  "whenNotTo": "At temperatures comparable with or above the Debye temperature, where the heat capacity approaches the Dulong–Petit value 3R. For metals at the lowest temperatures, where the electronic term γT is larger.",
+  "commonMistakes": "Using it near room temperature for ordinary solids. Forgetting the cube. Using degrees Celsius.",
+  "validity": "An approximation that holds for temperatures well below the Debye temperature, roughly below a tenth of it.",
+  "symbols": {
+    "C_v": "Molar heat capacity of the lattice at constant volume.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature.",
+    "theta_D": "Debye temperature of the solid."
+  }
+}

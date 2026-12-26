@@ -1,0 +1,16 @@
+{
+  "name": "Venturi Pressure Drop",
+  "whatItSolves": "Gives the drop in pressure between the wide part of a level pipe and a narrow throat, from the speed in the wide part and the two areas. Turned round, it gives the flow speed from a measured pressure difference.",
+  "whenToUse": "Venturi flow meters, carburettors, aspirators.",
+  "whenNotTo": "A pipe that changes height needs the full Bernoulli equation. Viscous losses make the real drop a little larger.",
+  "commonMistakes": "Inverting the area ratio. Using diameters where areas are wanted without squaring. Forgetting the −1.",
+  "validity": "Holds for steady, level flow of a fluid without viscosity and with constant density. It combines Bernoulli's equation with continuity.",
+  "symbols": {
+    "p1": "Pressure in the wide section.",
+    "p2": "Pressure in the throat.",
+    "rho": "Density of the fluid.",
+    "v1": "Speed in the wide section.",
+    "A1": "Area of the wide section.",
+    "A2": "Area of the throat."
+  }
+}

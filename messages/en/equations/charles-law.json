@@ -1,0 +1,14 @@
+{
+  "name": "Charles's Law",
+  "whatItSolves": "States that at a fixed pressure the volume of a fixed amount of gas is proportional to its absolute temperature. Extended backwards, the straight line reaches zero volume at −273 °C, the first sign of an absolute zero.",
+  "whenToUse": "Heating or cooling a gas at constant pressure: a balloon, a gas thermometer, a piston free to move.",
+  "whenNotTo": "With temperatures in degrees Celsius. When the pressure changes or gas escapes. Near condensation.",
+  "commonMistakes": "Using Celsius temperatures, which gives badly wrong ratios. Applying it to a rigid container, where the pressure changes and the volume does not.",
+  "validity": "Holds for a fixed amount of ideal gas at constant pressure, with absolute temperatures.",
+  "symbols": {
+    "V1": "Initial volume.",
+    "T1": "Initial absolute temperature.",
+    "V2": "Final volume.",
+    "T2": "Final absolute temperature."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Kinetic Energy of a Pendulum",
+  "whatItSolves": "Gives the kinetic energy of a pendulum bob from its angular velocity. The bob's speed is L times the rate of change of the angle.",
+  "whenToUse": "Energy methods and the Lagrangian of a pendulum.",
+  "whenNotTo": "A physical pendulum, whose mass is spread out, needs ½·I·θ̇² with its moment of inertia about the pivot.",
+  "commonMistakes": "Forgetting to square L. Using the angular frequency of the swing in place of the angular velocity of the bob. Confusing this T with the period.",
+  "validity": "Exact for a point bob on a rod or string of fixed length.",
+  "symbols": {
+    "T": "Kinetic energy of the bob.",
+    "m": "Mass of the bob.",
+    "L": "Length of the pendulum.",
+    "theta_dot": "Angular velocity of the bob, dθ/dt."
+  }
+}

@@ -94,21 +94,50 @@ export const equations: readonly Equation[] = [
     slug: "planck-law",
     latex: "B_\\lambda(T) = \\frac{2hc^2}{\\lambda^5}\\,\\frac{1}{e^{hc/\\lambda k_B T} - 1}",
     relatedTopicSlugs: [P],
+    kind: "law",
+    symbols: [
+      { key: "B", tex: "B_\\lambda", unit: "W/(m³·sr)" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+      { key: "T", tex: "T", unit: "K" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+      { key: "k_B", tex: "k_B", unit: "J/K", value: "1.380649 \\times 10^{-23}" },
+    ],
   },
   {
     slug: "wien-displacement",
     latex: "\\lambda_{\\max} T = b = 2.898\\times10^{-3}\\ \\mathrm{m\\,K}",
     relatedTopicSlugs: [P],
+    kind: "law",
+    symbols: [
+      { key: "lambda_max", tex: "\\lambda_{\\max}", unit: "m" },
+      { key: "T", tex: "T", unit: "K" },
+      { key: "b", tex: "b", unit: "m·K", value: "2.897771955 \\times 10^{-3}" },
+    ],
   },
   {
     slug: "stefan-boltzmann-law",
     latex: "M = \\sigma T^4,\\qquad \\sigma = \\frac{2\\pi^5 k_B^4}{15c^2h^3} = 5.670\\times10^{-8}\\ \\mathrm{W\\,m^{-2}\\,K^{-4}}",
     relatedTopicSlugs: [P],
+    kind: "law",
+    symbols: [
+      { key: "M", tex: "M", unit: "W/m²" },
+      { key: "sigma", tex: "\\sigma", unit: "W/(m²·K⁴)", value: "5.670374419 \\times 10^{-8}" },
+      { key: "T", tex: "T", unit: "K" },
+    ],
   },
   {
     slug: "rayleigh-jeans-law",
     latex: "B_\\lambda^{\\mathrm{RJ}}(T) = \\frac{2ck_B T}{\\lambda^4}",
     relatedTopicSlugs: [P],
+    kind: "approximation",
+    symbols: [
+      { key: "B", tex: "B_\\lambda^{\\mathrm{RJ}}", unit: "W/(m³·sr)" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+      { key: "T", tex: "T", unit: "K" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+      { key: "k_B", tex: "k_B", unit: "J/K", value: "1.380649 \\times 10^{-23}" },
+    ],
   },
 ];
 

@@ -1,0 +1,13 @@
+{
+  "name": "Damped Oscillator Equation",
+  "whatItSolves": "Gives the equation of motion of an oscillator with a friction force proportional to its velocity. The term γ·x′ is the damping.",
+  "whenToUse": "Pendulums in air, springs with dashpots, circuits with resistance. For γ < 2ω₀ the motion is an oscillation that dies away; at γ = 2ω₀ it returns fastest without overshoot; above that it creeps back.",
+  "whenNotTo": "Dry friction and air drag at high speed are not proportional to velocity. With a driving force there is a term on the right.",
+  "commonMistakes": "Confusing γ with the damping coefficient b; γ = b/m. Using a convention in which the middle term is 2γ·x′, which changes every factor of 2 that follows.",
+  "validity": "Holds for a linear restoring force and a friction force proportional to velocity. Here x′ and x″ are the first and second time derivatives.",
+  "symbols": {
+    "x": "Displacement from equilibrium.",
+    "gamma": "Damping rate.",
+    "omega0": "Natural angular frequency, without damping."
+  }
+}

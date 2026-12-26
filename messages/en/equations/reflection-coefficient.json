@@ -1,0 +1,13 @@
+{
+  "name": "Reflection Coefficient",
+  "whatItSolves": "Gives the fraction of a wave's voltage amplitude that bounces back from the end of a line. A matched load reflects nothing; a short circuit gives −1 and an open end +1.",
+  "whenToUse": "Terminating cables, antenna matching, signal integrity on fast digital lines.",
+  "whenNotTo": "Power: the reflected fraction of the power is the square of the size of Γ.",
+  "commonMistakes": "Swapping Z_L and Z₀, which flips the sign. Treating Γ as the fraction of power reflected.",
+  "validity": "Exact. For loads with reactance Γ is complex; the solver form here is for real impedances.",
+  "symbols": {
+    "Gamma": "The voltage reflection coefficient: reflected amplitude over incident amplitude, with its sign.",
+    "Z_L": "The impedance of the load at the end of the line.",
+    "Z_0": "The characteristic impedance of the line."
+  }
+}

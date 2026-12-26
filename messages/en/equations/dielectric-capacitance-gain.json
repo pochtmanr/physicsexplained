@@ -1,0 +1,13 @@
+{
+  "name": "Capacitance with a Dielectric",
+  "whatItSolves": "Says that filling a capacitor with a dielectric multiplies its capacitance by the dielectric constant. The geometry is unchanged; the material lets the plates hold more free charge for the same voltage.",
+  "whenToUse": "A capacitor whose whole gap is filled with one linear dielectric. Also the way κ is measured: the ratio of the two capacitances.",
+  "whenNotTo": "A gap only partly filled, which behaves as capacitors in series or in parallel. Ferroelectric fillings, whose response is not proportional.",
+  "commonMistakes": "Applying κ to a partly filled gap. Forgetting which quantity is held fixed: with the charge fixed the voltage drops by κ, with the battery connected the charge rises by κ.",
+  "validity": "Exact for a linear dielectric that fills all the space where the field is.",
+  "symbols": {
+    "C": "The capacitance with the dielectric filling the gap.",
+    "kappa": "The dielectric constant of the material, a pure number: about 4 for glass, 80 for water.",
+    "C_0": "The capacitance of the same plates with vacuum between them, ε₀A/d for parallel plates."
+  }
+}

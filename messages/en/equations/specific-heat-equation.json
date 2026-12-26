@@ -1,0 +1,14 @@
+{
+  "name": "Heat and Temperature Change",
+  "whatItSolves": "Gives the heat a mass m of a material takes in when its temperature rises by ΔT, or gives out when it falls by ΔT. The specific heat c is the heat needed to warm one kilogram by one kelvin.",
+  "whenToUse": "Warming or cooling something that stays solid, liquid or gas throughout. With a measured heat and temperature change it gives the specific heat. It is the starting point of every calorimetry problem.",
+  "whenNotTo": "During melting, freezing, boiling or condensing: heat flows and ΔT is zero, so use the latent heat. Over a wide temperature range in which c changes. For a gas, c depends on whether the volume or the pressure is held fixed.",
+  "commonMistakes": "Mixing J/(kg·K) with grams, or J/(g·K) with kilograms. Using the final temperature in place of the temperature change. Losing the sign: heat given out goes with a negative ΔT. Converting a temperature difference to kelvin by adding 273.15.",
+  "validity": "Holds while the specific heat is constant over the temperature range and the material does not change state.",
+  "symbols": {
+    "Q": "Heat taken in. Negative when heat is given out.",
+    "m": "Mass of the material.",
+    "c": "Specific heat of the material. For liquid water about 4186 J/(kg·K).",
+    "DT": "Change in temperature, final minus initial. The same number in kelvin and in degrees Celsius."
+  }
+}

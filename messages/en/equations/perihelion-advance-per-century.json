@@ -1,0 +1,13 @@
+{
+  "name": "Perihelion Advance in Arcseconds per Century",
+  "whatItSolves": "Converts the advance per orbit in radians into the unit astronomers quote: multiply by the number of orbits in a hundred years and by 206 265 arcseconds per radian.",
+  "whenToUse": "To compare the prediction with observation. Mercury makes about 415 orbits per century, which gives 43″.",
+  "whenNotTo": "With the period in seconds or days: here T is in years.",
+  "commonMistakes": "Forgetting one of the two conversion factors. Using the sidereal day or the year of another planet for T.",
+  "validity": "A unit conversion; exact.",
+  "symbols": {
+    "dvarpi_cy": "Advance of the perihelion in arcseconds per century.",
+    "dvarpi": "Advance of the perihelion in one orbit, in radians.",
+    "T": "Period of the orbit in years (Mercury: 88 days, about 0.241 yr)."
+  }
+}

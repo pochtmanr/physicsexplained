@@ -1,0 +1,14 @@
+{
+  "name": "Flux Through a Flat Loop",
+  "whatItSolves": "Gives the magnetic flux through a flat loop in a uniform field. It is largest when the field is along the loop's normal and zero when the field lies in the plane of the loop.",
+  "whenToUse": "Flat coils in uniform fields: rotating-coil generators, search coils, loops pulled out of a magnet.",
+  "whenNotTo": "Fields that vary across the loop, or curved surfaces; use the integral.",
+  "commonMistakes": "Measuring θ from the plane of the loop instead of from its normal. Forgetting to multiply by the number of turns for the flux linkage.",
+  "validity": "Exact for a flat surface in a uniform field.",
+  "symbols": {
+    "Phi_B": "The magnetic flux through the loop.",
+    "B": "The size of the uniform magnetic field.",
+    "A": "The area of the flat loop.",
+    "theta": "The angle between the field and the normal to the loop."
+  }
+}

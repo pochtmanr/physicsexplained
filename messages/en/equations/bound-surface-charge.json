@@ -1,0 +1,13 @@
+{
+  "name": "Bound Surface Charge",
+  "whatItSolves": "Gives the charge per square metre that appears on a face of a polarized insulator. Where the polarization points out of a face the positive ends of the dipoles show, so the face is positive; where it points in, the face is negative.",
+  "whenToUse": "A slab, rod or sphere of dielectric with a known polarization, when you want the charge on its faces or the field that charge makes.",
+  "whenNotTo": "Free charge placed on the surface by a wire or a battery, which is counted separately. The inside of the material, where the bound charge is −∇·P.",
+  "commonMistakes": "Using the inward normal, which flips every sign. Forgetting that a face parallel to P carries no bound charge. Adding σ_b to the free charge when using D, which already leaves bound charge out.",
+  "validity": "Exact for any polarization, uniform or not, on any face; the normal points out of the material.",
+  "symbols": {
+    "sigma_b": "The bound charge per square metre left on a face of the polarized material.",
+    "P": "The size of the polarization, the dipole moment per cubic metre of the material.",
+    "theta": "The angle between the polarization and the outward normal of the face."
+  }
+}

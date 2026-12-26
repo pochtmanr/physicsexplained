@@ -3,5 +3,12 @@
   "whatItSolves": "Gives the rate at which work is done: the energy transferred per second. For a force F acting on something moving at speed v along it, the power is F·v.",
   "whenToUse": "Engines, motors, lifts, cyclists and anything else rated in watts. Use W/t for an average over a time and F·v at one instant.",
   "whenNotTo": "F·v needs the part of the force along the velocity. An average W/t hides how the power varied during the time.",
-  "commonMistakes": "Confusing power with energy: kilowatts are a rate, kilowatt-hours an amount. Using a force that is not along the motion without taking its component. Leaving the time in minutes or hours."
+  "commonMistakes": "Confusing power with energy: kilowatts are a rate, kilowatt-hours an amount. Using a force that is not along the motion without taking its component. Leaving the time in minutes or hours.",
+  "symbols": {
+    "P": "Power: the rate at which work is done.",
+    "W": "Work done in the time t.",
+    "t": "Time taken to do the work W.",
+    "F": "Force, the part of it along the velocity.",
+    "v": "Speed of the point the force acts on."
+  }
 }

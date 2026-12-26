@@ -1,0 +1,16 @@
+{
+  "name": "Clock Rate Gain from Height in a Gravity Well",
+  "whatItSolves": "Gives the fraction by which a clock higher up runs fast, from the difference in Newtonian potential Φ = −GM/r. For GPS it is a gain of about 45.7 microseconds a day.",
+  "whenToUse": "For clocks at two heights above a round body in weak gravity: satellites, mountain tops, aircraft. Add the velocity term to get the net rate.",
+  "whenNotTo": "Near a neutron star or a black hole, where the field is not weak: use the exact Schwarzschild factor.",
+  "commonMistakes": "Getting the sign wrong: the higher clock is the faster one. Using altitude in place of the distance from the centre. Using gh/c² over a height where g changes noticeably.",
+  "validity": "First order in GM/(rc²). It ignores the rotation of the Earth and its departure from a sphere.",
+  "symbols": {
+    "rate": "Fraction by which the clock in orbit runs fast against a clock on the surface.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the Earth (or of the body orbited).",
+    "c": "Speed of light in vacuum.",
+    "R": "Radius at which the lower clock sits, measured from the centre.",
+    "r": "Radius of the orbit, measured from the centre."
+  }
+}

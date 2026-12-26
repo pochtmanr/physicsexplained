@@ -1,0 +1,13 @@
+{
+  "name": "Multiplicity of a Two-State System",
+  "whatItSolves": "Gives the number of microstates in the macrostate where k of N two-state objects are in the first state: the number of ways of choosing which k they are. For ten coins, five heads can come about in 252 ways and ten heads in one.",
+  "whenToUse": "Counting arrangements of coins, spins that point up or down, or molecules in the left or right half of a box. Feeding the count into Boltzmann's entropy formula.",
+  "whenNotTo": "When each object has more than two states. When the objects' states are not independent of one another.",
+  "commonMistakes": "Confusing the multiplicity with the probability; divide by 2^N for the probability. Evaluating the factorials directly for large N, which overflows; use logarithms. Forgetting that 0! is 1.",
+  "validity": "Exact for N distinguishable objects with two states each, with k a whole number from 0 to N.",
+  "symbols": {
+    "Omega": "Multiplicity: the number of microstates in the macrostate.",
+    "N": "Number of objects.",
+    "k": "Number of objects in the first state."
+  }
+}

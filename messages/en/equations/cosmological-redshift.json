@@ -1,0 +1,15 @@
+{
+  "name": "Cosmological Redshift",
+  "whatItSolves": "Gives the stretching of light by the expansion of space: the wavelength grows in the same proportion as the universe has grown since the light left. Light with z = 1 was emitted when the universe was half its present size.",
+  "whenToUse": "For the light of distant galaxies and of the cosmic background. The redshift tells directly how large the universe was at emission.",
+  "whenNotTo": "As a Doppler shift: no velocity appears. For nearby galaxies their own motions add an ordinary Doppler shift on top.",
+  "commonMistakes": "Turning z into a speed with the special-relativity Doppler formula and reading it as motion through space. Thinking z > 1 means faster than light.",
+  "validity": "Exact in an FLRW universe for emitter and observer that move with the expansion. The solver uses the scale-factor form; the same 1 + z is λ(obs)/λ(emit).",
+  "symbols": {
+    "z": "Redshift of the light.",
+    "lambda_obs": "Wavelength received.",
+    "lambda_emit": "Wavelength emitted.",
+    "a_now": "Scale factor when the light is received (1 today).",
+    "a_emit": "Scale factor when the light was emitted."
+  }
+}

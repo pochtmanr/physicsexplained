@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
 import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { G_SI, g_SI } from "@/lib/physics/constants";
 
 /**
  * Torsion balance visualisation for the Cavendish experiment.
@@ -59,8 +60,8 @@ export function CavendishScene() {
   // Compute readout values
   // Map visual to real: G_real = 6.674e-11, bigMass slider 2 => 158 kg (Cavendish)
   const bigMassKg = bigMass * 79; // scale: 2 => 158 kg
-  const G_real = 6.6743e-11;
-  const g_real = 9.80665;
+  const G_real = G_SI;
+  const g_real = g_SI;
   const R_earth = 6.371e6;
   const M_earth = (g_real * R_earth * R_earth) / G_real;
 

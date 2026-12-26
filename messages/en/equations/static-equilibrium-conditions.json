@@ -1,0 +1,12 @@
+{
+  "name": "Conditions for Static Equilibrium",
+  "whatItSolves": "States the two conditions for an extended body to stay at rest: the forces on it add to zero and the torques on it add to zero.",
+  "whenToUse": "Ladders, beams, bridges, cranes, a body held by several supports. When the forces add to zero the net torque is the same about every point, so choose a pivot where an unknown force acts.",
+  "whenNotTo": "A body that is accelerating or starting to turn. If there are more unknown forces than equations, the stiffness of the parts must be brought in.",
+  "commonMistakes": "Checking only the forces. Taking the torques of different forces about different points. Leaving out the weight, which acts at the centre of mass.",
+  "validity": "Both sums are vector sums over all external forces. They are necessary for rest; a body at rest that satisfies them stays at rest.",
+  "symbols": {
+    "F": "Vector sum of all external forces on the body.",
+    "tau": "Vector sum of all external torques, about any one point."
+  }
+}

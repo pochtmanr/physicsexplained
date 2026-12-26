@@ -1,0 +1,14 @@
+{
+  "name": "The Einstein Tensor",
+  "whatItSolves": "Builds from the Ricci tensor and the Ricci scalar the one symmetric curvature tensor whose divergence is always zero. It is the geometry side of Einstein's field equations.",
+  "whenToUse": "As the left-hand side of the field equations. It has 10 independent components, as the metric has.",
+  "whenNotTo": "As the full curvature: where G_μν = 0 (vacuum) spacetime can still be curved.",
+  "commonMistakes": "Leaving out the factor ½. Confusing the tensor G_μν with Newton's constant G.",
+  "validity": "A definition, valid for any metric.",
+  "symbols": {
+    "G_tensor": "Einstein tensor, R_μν − ½ R g_μν.",
+    "Ric": "Ricci tensor (in coordinates with units of length).",
+    "R_scalar": "Ricci scalar, the scalar curvature.",
+    "g": "Metric tensor."
+  }
+}

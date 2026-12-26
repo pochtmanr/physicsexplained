@@ -1,0 +1,14 @@
+{
+  "name": "Neutron-to-Proton Ratio at Freeze-Out",
+  "whatItSolves": "Gives the equilibrium number of neutrons per proton in the early universe from a Boltzmann factor: neutrons are slightly heavier and so slightly rarer. At freeze-out it is about 1/6; neutron decay lowers it to about 1/7 before fusion starts.",
+  "whenToUse": "As the first step of Big Bang nucleosynthesis; the ratio fixes how much helium forms.",
+  "whenNotTo": "After freeze-out, when the reactions that turn neutrons into protons and back are too slow to keep equilibrium.",
+  "commonMistakes": "Using the ratio at freeze-out (1/6) for the helium yield without the decay down to 1/7. Putting the temperature in MeV next to k_B in J/K.",
+  "validity": "Thermal equilibrium of the weak interactions, down to the freeze-out temperature.",
+  "symbols": {
+    "ratio": "Number of neutrons per proton in equilibrium.",
+    "Q": "Energy difference between neutron and proton, (m_n − m_p)c² = 1.293 MeV.",
+    "k_B": "Boltzmann constant.",
+    "T_f": "Temperature at freeze-out; k_B T_f is about 0.7 MeV."
+  }
+}

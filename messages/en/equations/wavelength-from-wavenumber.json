@@ -1,0 +1,12 @@
+{
+  "name": "Wavelength and Wavenumber",
+  "whatItSolves": "Gives the wavelength, the distance from crest to crest, from the wavenumber.",
+  "whenToUse": "Moving between the k used in formulas and the wavelength that is measured.",
+  "whenNotTo": "Spectroscopists also call 1/λ the wavenumber, without the 2π.",
+  "commonMistakes": "Leaving out the 2π.",
+  "validity": "A definition, for the angular wavenumber k in radians per metre.",
+  "symbols": {
+    "lambda": "Wavelength.",
+    "k": "Angular wavenumber."
+  }
+}

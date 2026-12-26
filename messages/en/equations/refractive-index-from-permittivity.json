@@ -1,0 +1,13 @@
+{
+  "name": "Refractive Index from Material Constants",
+  "whatItSolves": "Links the refractive index to the electric and magnetic response of the material. In a linear medium Maxwell's equations give waves of speed 1/√(με) = c/√(ε_r μ_r), so n is the square root of the product.",
+  "whenToUse": "Transparent, non-magnetic materials, where n ≈ √ε_r, using the permittivity measured at the frequency of the light.",
+  "whenNotTo": "The static permittivity: water has ε_r = 80 at low frequency but 1.77 at optical frequencies, which gives n = 1.33. Absorbing materials, where both quantities are complex.",
+  "commonMistakes": "Putting in the low-frequency dielectric constant from a table. Forgetting the square root.",
+  "validity": "Exact for a linear, isotropic, lossless medium at one frequency.",
+  "symbols": {
+    "n": "The refractive index.",
+    "epsilon_r": "The relative permittivity of the material at the frequency of the light.",
+    "mu_r": "The relative permeability, very nearly 1 for transparent optical materials."
+  }
+}

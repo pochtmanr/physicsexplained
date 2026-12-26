@@ -1,0 +1,14 @@
+{
+  "name": "Threshold Energy for Pair Production",
+  "whatItSolves": "Gives the least energy a photon needs to turn into an electron and a positron near a nucleus. For a heavy nucleus it is 2mₑc² = 1.022 MeV.",
+  "whenToUse": "For a photon that meets a nucleus at rest. The term mₑ/M_N is the small extra share that goes into the recoil of the nucleus.",
+  "whenNotTo": "For a photon alone in vacuum: it cannot make a pair at any energy, because energy and momentum cannot both be conserved. For production in the field of an electron the threshold is 4mₑc².",
+  "commonMistakes": "Forgetting the recoil partner. Using mₑc² (one particle) in place of 2mₑc². Expecting a 511 keV photon to make a pair.",
+  "validity": "Exact from conservation of four-momentum, with the products at rest in the centre-of-momentum frame at threshold.",
+  "symbols": {
+    "E_th": "Least photon energy, in the frame where the nucleus is at rest, that can make an electron–positron pair.",
+    "m_e": "Mass of the electron.",
+    "M_N": "Mass of the nucleus that takes up the recoil.",
+    "c": "Speed of light in vacuum."
+  }
+}

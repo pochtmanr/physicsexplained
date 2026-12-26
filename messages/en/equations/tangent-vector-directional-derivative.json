@@ -1,0 +1,14 @@
+{
+  "name": "Tangent Vector as a Directional Derivative",
+  "whatItSolves": "Defines a tangent vector at a point without leaving the manifold: it is the operator that takes a function and returns its rate of change in one direction. The operators ∂/∂x^μ are the basis, and v^μ are the components.",
+  "whenToUse": "To define vectors on a curved space, where an arrow from one point to another has no meaning. The repeated index μ is summed.",
+  "whenNotTo": "To compare vectors at two different points: each point has its own tangent space, and a connection is needed to relate them.",
+  "commonMistakes": "Thinking the components v^μ are the vector: they change with the chart, the vector does not. Forgetting the sum over μ.",
+  "validity": "A definition, valid in any chart around the point p on a smooth manifold.",
+  "symbols": {
+    "v": "Components of the tangent vector in the chart.",
+    "f": "Smooth function on the manifold.",
+    "x": "Coordinates of the point on the curve.",
+    "p": "Point of the manifold at which the derivative is taken."
+  }
+}

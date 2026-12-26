@@ -1,0 +1,13 @@
+{
+  "name": "Hyperscaling Relation",
+  "whatItSolves": "Links the critical exponent α of the heat capacity and the exponent ν of the correlation length to the dimension of space d.",
+  "whenToUse": "Finding α or ν from the other in two or three dimensions. Seeing where mean-field theory is right: its exponents α = 0 and ν = 1/2 satisfy the relation only for d = 4.",
+  "whenNotTo": "Above four dimensions, where mean-field exponents hold and the relation fails. With mean-field exponents in three dimensions.",
+  "commonMistakes": "Using it with mean-field exponents in three dimensions. Forgetting that it is the one scaling relation that contains the dimension of space.",
+  "validity": "Holds at critical points in four dimensions and fewer.",
+  "symbols": {
+    "alpha": "Critical exponent of the heat capacity.",
+    "d": "Dimension of space.",
+    "nu": "Critical exponent of the correlation length."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Mach Cone Angle",
+  "whatItSolves": "Gives the half-angle of the cone of piled-up wavefronts behind a body that moves faster than sound.",
+  "whenToUse": "Supersonic aircraft and bullets, the wake of a boat, Cherenkov light. At Mach 2 the half-angle is 30°.",
+  "whenNotTo": "Below Mach 1 there is no cone.",
+  "commonMistakes": "Taking the full opening angle for the half-angle. Using M below 1. Thinking the boom happens only at the moment the sound barrier is crossed.",
+  "validity": "Holds for a body moving at a steady speed above that of sound, M ≥ 1, in a uniform medium.",
+  "symbols": {
+    "theta": "Half-angle of the cone, between its surface and the direction of motion.",
+    "M": "Mach number of the body."
+  }
+}

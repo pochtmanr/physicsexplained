@@ -1,0 +1,15 @@
+{
+  "name": "Johnson–Nyquist Noise",
+  "whatItSolves": "Gives the mean square noise voltage across an open resistor at temperature T, measured over a frequency bandwidth Δf. The noise comes from the thermal motion of the charge carriers and does not depend on the material or shape of the resistor.",
+  "whenToUse": "Finding the noise floor of an amplifier input or a sensor. Deciding how far a detector must be cooled or its bandwidth narrowed. Measuring temperature from noise.",
+  "whenNotTo": "At frequencies so high or temperatures so low that hf is comparable with k_B T, where the noise falls below this value. For noise caused by a current, such as shot noise and flicker noise.",
+  "commonMistakes": "Forgetting the square root when the r.m.s. voltage is wanted. Using the signal frequency in place of the bandwidth. Using a temperature in degrees Celsius. Confusing R here, a resistance, with the gas constant.",
+  "validity": "Holds for a resistor in thermal equilibrium at frequencies well below k_B T/h, which at room temperature is about 6 × 10¹² Hz.",
+  "symbols": {
+    "V2": "Mean square open-circuit noise voltage.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature of the resistor.",
+    "R": "Resistance.",
+    "Df": "Bandwidth over which the noise is measured."
+  }
+}

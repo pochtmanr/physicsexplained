@@ -1,0 +1,14 @@
+{
+  "name": "Transformation of Tensor Components",
+  "whatItSolves": "Says how components change under a change of coordinates: one factor of the Jacobian for each upper index, one factor of the inverse Jacobian for each lower index. So a (0,2) tensor such as the metric gets two inverse factors.",
+  "whenToUse": "To move any tensor between coordinate systems, and to test whether a set of indexed numbers is a tensor at all.",
+  "whenNotTo": "For objects that are not tensors: the Christoffel symbols and ordinary partial derivatives of vector components pick up extra terms.",
+  "commonMistakes": "Using the Jacobian where its inverse belongs. Evaluating the derivatives at the wrong point. Treating any array with indices as a tensor.",
+  "validity": "Exact for any smooth, invertible change of coordinates. A Lorentz boost is the special case of a constant Jacobian.",
+  "symbols": {
+    "V": "Components of a vector (upper, contravariant index).",
+    "omega": "Components of a covector (lower, covariant index).",
+    "x": "Old coordinates.",
+    "x_prime": "New coordinates."
+  }
+}

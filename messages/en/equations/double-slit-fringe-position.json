@@ -1,0 +1,15 @@
+{
+  "name": "Bright Fringes of a Double Slit",
+  "whatItSolves": "Gives where the bright fringes fall on a screen behind two slits. Neighbouring fringes are a distance λL/d apart: closer slits or longer wavelengths spread the pattern out. This is how Young first measured the wavelength of light.",
+  "whenToUse": "Young's experiment with a distant screen and small angles. With d = 0.2 mm, L = 0.5 m and λ = 550 nm the spacing is about 1.1 mm.",
+  "whenNotTo": "Large angles, where d sin θ = mλ must be used. Screens close to the slits.",
+  "commonMistakes": "Using the width of one slit in place of the separation of the two. Mixing millimetres, metres and nanometres.",
+  "validity": "The small-angle, far-screen limit of d sin θ = mλ.",
+  "symbols": {
+    "y_m": "The distance of bright fringe number m from the centre of the pattern.",
+    "m": "The order of the fringe: 0, ±1, ±2 and so on.",
+    "lambda": "The wavelength of the light.",
+    "L": "The distance from the slits to the screen.",
+    "d": "The separation of the two slits."
+  }
+}

@@ -12,6 +12,7 @@ import {
   useSceneTokens,
   type SceneTokens,
 } from "@/components/physics/_shared/scene-tokens";
+import { ATOMIC_MASS_UNIT } from "@/lib/physics/constants";
 import { K_B } from "@/lib/physics/thermodynamics/distributions";
 import {
   H_BAR,
@@ -73,7 +74,7 @@ function observablesAt(model: ModelId, tau: number): Observables {
     return { F, E, S: (E - F) / T, Cv: cvHarmonic(T, omega) };
   }
   // monatomic ideal gas, per fixed N in a fixed box
-  const m = 28.01 * 1.66053906660e-27;
+  const m = 28.01 * ATOMIC_MASS_UNIT;
   const V = 1;
   const N = 2.5e25;
   const T = tau * T0_GAS;

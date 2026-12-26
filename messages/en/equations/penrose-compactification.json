@@ -1,0 +1,14 @@
+{
+  "name": "Compactification for a Penrose Diagram",
+  "whatItSolves": "Squeezes the infinite range of the null coordinates into a finite interval, so that the whole of spacetime, infinity included, fits on a finite diagram.",
+  "whenToUse": "To draw Penrose diagrams. Light rays stay at 45°, so causal relations can be read off directly.",
+  "whenNotTo": "To read distances or times off the diagram: the map distorts them without limit near the edges.",
+  "commonMistakes": "Compactifying t and r themselves, which bends the light rays. Reading lengths from the diagram.",
+  "validity": "A definition. Any smooth function that maps the real line to a finite interval would do; the arctangent is the usual choice.",
+  "symbols": {
+    "u_tilde": "Compactified outgoing null coordinate.",
+    "v_tilde": "Compactified ingoing null coordinate.",
+    "u": "Outgoing null coordinate t − r, as a pure number in the chosen unit of length.",
+    "v": "Ingoing null coordinate t + r, in the same unit."
+  }
+}

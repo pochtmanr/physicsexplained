@@ -1,0 +1,14 @@
+{
+  "name": "Field on the Axis of a Magnetic Dipole",
+  "whatItSolves": "Gives the magnetic field far from a small current loop or magnet, on the line of its moment. It falls as the cube of the distance and is twice the field at the same distance to the side.",
+  "whenToUse": "Far from a loop, a bar magnet or a planet's field, along the magnetic axis.",
+  "whenNotTo": "Close to the source, at distances comparable with its size; for a loop use the exact axis formula.",
+  "commonMistakes": "Using an inverse-square fall-off. Forgetting the factor of 2 that distinguishes the axis from the equator.",
+  "validity": "The far-field limit, good when the distance is much larger than the size of the loop.",
+  "symbols": {
+    "B": "The size of the field on the axis of the dipole, along the moment.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "m": "The size of the magnetic moment.",
+    "z": "The distance from the dipole along its axis."
+  }
+}

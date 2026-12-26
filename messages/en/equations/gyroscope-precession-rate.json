@@ -1,0 +1,16 @@
+{
+  "name": "Precession Rate of a Gyroscope",
+  "whatItSolves": "Gives the angular speed at which the axis of a spinning gyroscope, held at one end, turns round the vertical under gravity. Faster spin means slower precession.",
+  "whenToUse": "A toy gyroscope or top, a spinning bicycle wheel hung from one end of its axle.",
+  "whenNotTo": "When the spin is slow the precession is no longer steady and the axis nods (nutation) or falls.",
+  "commonMistakes": "Expecting faster spin to give faster precession. Using the full length of the axle in place of the distance from the pivot to the centre of mass. Using a moment of inertia about the wrong axis.",
+  "validity": "Holds for steady precession of a fast gyroscope, with the spin angular momentum I·ω_spin much larger than the angular momentum of the precession itself.",
+  "symbols": {
+    "Omega_p": "Angular speed of the precession about the vertical.",
+    "m": "Mass of the gyroscope.",
+    "g": "Acceleration of free fall.",
+    "r": "Distance from the pivot to the centre of mass.",
+    "I": "Moment of inertia about the spin axis.",
+    "omega_spin": "Angular speed of the spin."
+  }
+}

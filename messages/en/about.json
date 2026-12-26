@@ -46,7 +46,7 @@
   },
   "studio": {
     "title": "The studio",
-    "p1": "Physics.explained is made by {company}, a small independent studio working on tools and writing at the edge of science, design and code.",
+    "p1": "Physics.explained is made by <company></company>, a small independent studio working on tools and writing at the edge of science, design and code.",
     "p2": "If you want to support more branches, corrections or translations, or to use the site with a class, say hello below.",
     "facts": {
       "free": "Free to read, with no account",

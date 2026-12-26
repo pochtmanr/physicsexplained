@@ -1,0 +1,13 @@
+{
+  "name": "Outgoing Light in Eddington–Finkelstein Coordinates",
+  "whatItSolves": "Gives the outward edge of the light cone near a black hole in coordinates that stay regular at the horizon. Far away it is +1 (45°); at r = r_s it is zero, so outward light stays on the horizon; inside it is negative, so even outward light moves to smaller r.",
+  "whenToUse": "To draw light cones through the horizon and see why it is a one-way surface. Light falling straight in always has dr/(c dt̃) = −1 in these coordinates.",
+  "whenNotTo": "With the Schwarzschild time t, which runs to infinity at the horizon.",
+  "commonMistakes": "Reading the value as a speed somebody measures: locally light always moves at c. Thinking a strong enough push can get out from inside: every future direction there leads to smaller r.",
+  "validity": "Exact for radial light in the Schwarzschild geometry, in ingoing Eddington–Finkelstein coordinates, for every r > 0.",
+  "symbols": {
+    "slope": "Radial speed of light aimed straight outward, in units of c, with Finkelstein's time coordinate.",
+    "r": "Schwarzschild radial coordinate (areal radius).",
+    "r_s": "Schwarzschild radius of the black hole, 2GM/c²."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Temperature of the Cosmic Background at Redshift z",
+  "whatItSolves": "Gives how hot the background radiation was in the past. Stretching every wavelength by the same factor turns a Planck spectrum into a cooler Planck spectrum, so the temperature falls as 1/a.",
+  "whenToUse": "For the thermal history of the universe: at z ≈ 1100, when the radiation was released, the temperature was about 3000 K.",
+  "whenNotTo": "For the temperature of matter after it stopped interacting with the radiation; gas then cools faster.",
+  "commonMistakes": "Dividing by 1 + z in place of multiplying: the past was hotter. Using a in place of 1/a.",
+  "validity": "Exact for freely travelling black-body radiation in an expanding universe.",
+  "symbols": {
+    "T": "Temperature of the cosmic background at redshift z.",
+    "T_0": "Temperature of the cosmic background today.",
+    "z": "Redshift, with 1 + z = 1/a."
+  }
+}

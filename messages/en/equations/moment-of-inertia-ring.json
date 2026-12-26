@@ -1,0 +1,13 @@
+{
+  "name": "Moment of Inertia of a Thin Ring",
+  "whatItSolves": "Gives the moment of inertia of a thin ring or hoop about its own axis. All the mass is at the same distance R.",
+  "whenToUse": "Hoops, bicycle rims, thin-walled pipes and tin cans turning about their axis.",
+  "whenNotTo": "About a diameter the value is ½·m·R². A ring with a thick wall lies between this and the solid disc.",
+  "commonMistakes": "Using ½·m·R², which is for a solid disc. Using the diameter for R.",
+  "validity": "Holds for a ring whose thickness is small compared with its radius, about the axis through the centre perpendicular to its plane.",
+  "symbols": {
+    "I": "Moment of inertia about the ring's axis.",
+    "m": "Mass of the ring.",
+    "R": "Radius of the ring."
+  }
+}

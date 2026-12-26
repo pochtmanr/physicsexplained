@@ -1,0 +1,15 @@
+{
+  "name": "Retardation of a Wave Plate",
+  "whatItSolves": "Gives the phase by which one polarization component lags the other after crossing a birefringent slab. A shift of π/2 makes a quarter-wave plate, which turns linear polarization at 45° into circular; a shift of π makes a half-wave plate, which rotates linear polarization.",
+  "whenToUse": "Designing and using wave plates, compensators and liquid-crystal cells.",
+  "whenNotTo": "Wavelengths far from the design wavelength, where the same plate gives a different shift.",
+  "commonMistakes": "Using a plate at the wrong wavelength. Forgetting that shifts differing by a whole number of 2π act alike.",
+  "validity": "Exact for light crossing the slab at right angles to an optic axis that lies in the plane of the slab.",
+  "symbols": {
+    "dphi": "The phase shift between the two polarization components after the slab.",
+    "lambda": "The wavelength of the light.",
+    "n_e": "The refractive index for the extraordinary ray.",
+    "n_o": "The refractive index for the ordinary ray.",
+    "d": "The thickness of the slab."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Random Walk Distance",
+  "whatItSolves": "Gives the typical distance from the start after N random steps of root-mean-square length ℓ. The distance grows as the square root of the number of steps, not in proportion to it.",
+  "whenToUse": "Estimating how far a random walker gets: a molecule between collisions, a diffusing protein, a drunkard's walk. Explaining why mixing by diffusion alone is slow.",
+  "whenNotTo": "When the steps have a preferred direction or follow one another's direction; a drift adds a distance that grows in proportion to N. For the distance travelled along the path, which is Nℓ.",
+  "commonMistakes": "Multiplying the step length by the number of steps. Expecting four times the time to give four times the distance; it gives twice. Taking the result as the position after one particular walk: it is a typical size, an average over many walks.",
+  "validity": "Holds for steps in independent random directions. For such steps the mean squared distance is exactly Nℓ²; the distance in any one walk varies around its square root.",
+  "symbols": {
+    "r_rms": "Root-mean-square distance from the starting point.",
+    "l": "Root-mean-square length of one step.",
+    "N": "Number of steps."
+  }
+}

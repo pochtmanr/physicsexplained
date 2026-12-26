@@ -1,0 +1,15 @@
+{
+  "name": "Radiation Resistance of a Short Dipole",
+  "whatItSolves": "Gives the radiation resistance of a dipole much shorter than the wavelength, defined by P = ½I₀²R_rad. It falls as the square of the length: at a tenth of a wavelength it is only 7.9 Ω, and shorter antennas lose most of their power as heat in the wire.",
+  "whenToUse": "Electrically short antennas, to judge their efficiency and matching.",
+  "whenNotTo": "The half-wave dipole, whose radiation resistance is about 73 Ω. A real short wire with the current tapering to zero at its ends radiates less than this uniform-current result.",
+  "commonMistakes": "Applying the formula to antennas that are not short. Using the RMS current with the factor of one half.",
+  "validity": "Holds for a uniform current on a dipole with L much less than λ.",
+  "symbols": {
+    "R_rad": "The radiation resistance: the resistance that would dissipate the radiated power at the same current.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "L": "The length of the dipole.",
+    "lambda": "The wavelength."
+  }
+}

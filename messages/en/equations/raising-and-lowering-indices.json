@@ -1,0 +1,14 @@
+{
+  "name": "Raising and Lowering Indices",
+  "whatItSolves": "Uses the metric to turn a vector into its covector and back. In Minkowski spacetime with diag(1, −1, −1, −1) lowering an index only changes the sign of the space components.",
+  "whenToUse": "Whenever an index must be moved before a contraction, for a tensor of any rank, one index at a time.",
+  "whenNotTo": "As a change of the physical object: both sets of components describe the same thing.",
+  "commonMistakes": "Forgetting the sign changes in Minkowski spacetime. Using the metric at another point. Summing an index that appears twice at the same level.",
+  "validity": "A definition, valid wherever the metric has an inverse.",
+  "symbols": {
+    "V_low": "Covariant components of the vector.",
+    "V_up": "Contravariant components of the same vector.",
+    "g": "Metric tensor at the point; it is symmetric in its two indices.",
+    "g_inv": "Inverse metric."
+  }
+}

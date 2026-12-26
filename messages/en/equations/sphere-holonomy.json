@@ -1,0 +1,13 @@
+{
+  "name": "Holonomy on a Sphere",
+  "whatItSolves": "Gives the angle through which a vector has turned after being parallel-transported round a closed loop on a sphere. For a triangle covering one eighth of the sphere it is 90°.",
+  "whenToUse": "To measure curvature from inside the surface: the turning per unit area is 1/R², the Gaussian curvature of the sphere.",
+  "whenNotTo": "For a surface whose curvature varies: then the turning is the curvature added up over the enclosed area.",
+  "commonMistakes": "Expecting the vector to return unchanged. Using the length of the loop in place of the area it encloses.",
+  "validity": "Exact for any loop on a sphere of radius R, with the angle taken modulo a full turn.",
+  "symbols": {
+    "dtheta": "Angle by which the vector has turned when it returns to its starting point.",
+    "A": "Area on the sphere enclosed by the loop.",
+    "R": "Radius of the sphere."
+  }
+}

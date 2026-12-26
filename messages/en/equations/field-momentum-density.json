@@ -1,0 +1,16 @@
+{
+  "name": "Momentum Density of the Field",
+  "whatItSolves": "Gives the momentum carried by an electromagnetic field per unit volume. It points the way the energy flows and equals the Poynting vector divided by c². The solver form gives its size from the size of S.",
+  "whenToUse": "The pressure of light, the recoil of emitters, and momentum bookkeeping whenever fields change.",
+  "whenNotTo": "Fields inside matter, where the momentum of the medium has to be treated together with it.",
+  "commonMistakes": "Expecting a noticeable momentum from everyday light: sunlight carries about 1.5 × 10⁻¹⁴ kg/(m²·s). Dividing by c instead of c².",
+  "validity": "Exact in vacuum; the two forms are equal because ε₀μ₀ = 1/c².",
+  "symbols": {
+    "g": "The momentum stored in each cubic metre of field, along the direction of energy flow.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "E": "The electric field.",
+    "B": "The magnetic field.",
+    "S": "The size of the Poynting vector.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

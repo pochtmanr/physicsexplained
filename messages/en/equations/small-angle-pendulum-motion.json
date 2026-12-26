@@ -1,0 +1,14 @@
+{
+  "name": "Small-Angle Motion of a Pendulum",
+  "whatItSolves": "Gives the angle of a pendulum at time t after it is released from rest at a small angle θ₀. The swing is a cosine with angular frequency √(g/L).",
+  "whenToUse": "Pendulums swinging through less than about 15°. The same shape describes every simple harmonic oscillator.",
+  "whenNotTo": "At wide angles the motion is slower and no longer a pure cosine. With friction the swings die away.",
+  "commonMistakes": "Confusing the angular frequency ω of the swing with the angular velocity dθ/dt of the bob. Using degrees for ω·t. Using it for a pendulum that was pushed and not released from rest.",
+  "validity": "A small-angle approximation, for a release from rest at t = 0 and no friction.",
+  "symbols": {
+    "theta": "Angle from the vertical at time t.",
+    "theta0": "Release angle.",
+    "omega": "Angular frequency of the swing, √(g/L).",
+    "t": "Time since release."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Radiation Field of an Accelerated Charge",
+  "whatItSolves": "Gives the part of a charge's electric field that carries energy away. It is transverse to the line of sight, proportional to the component of the acceleration perpendicular to that line, and falls off only as 1/r. Its size is q a sin θ / (4πε₀c²r).",
+  "whenToUse": "Slowly moving charges seen from far away; integrating its energy flow over a sphere gives the Larmor formula.",
+  "whenNotTo": "Speeds near light, where extra factors depending on the velocity appear. Close to the charge, where the Coulomb field dominates.",
+  "commonMistakes": "Using the acceleration at the present time instead of the retarded time. Forgetting that nothing is radiated along the direction of the acceleration.",
+  "validity": "The far-field, non-relativistic limit of the exact field of a point charge.",
+  "symbols": {
+    "E_rad": "The radiation part of the electric field at the observer.",
+    "q": "The charge of the particle.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "r": "The distance from the charge's retarded position to the observer.",
+    "n_hat": "The unit vector from the charge's retarded position to the observer.",
+    "a_ret": "The acceleration of the charge at the retarded time t − r/c."
+  }
+}

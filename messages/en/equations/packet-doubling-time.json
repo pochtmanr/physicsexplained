@@ -1,0 +1,14 @@
+{
+  "name": "Doubling Time of a Wave Packet",
+  "whatItSolves": "Gives the time a free Gaussian wave packet takes to double its starting width. It grows with the mass and with the square of the starting size: 0.3 fs for an electron confined to the size of an atom, a million years for a microgram grain of dust placed to within a micrometre.",
+  "whenToUse": "Judging whether the spreading of a packet matters in an experiment, and why everyday objects do not visibly spread.",
+  "whenNotTo": "For a bound particle, whose packet does not spread freely. For a packet that does not start at its narrowest.",
+  "commonMistakes": "Using h in place of ħ. Forgetting that the width enters squared. Using the full width in place of the standard deviation.",
+  "validity": "Holds for a free Gaussian packet that starts at its narrowest; it is the time at which σ(t) = 2σ₀.",
+  "symbols": {
+    "t2": "Time for the width to double.",
+    "m": "Mass of the particle.",
+    "sigma0": "Starting width of the packet (standard deviation of position).",
+    "hbar": "Reduced Planck constant."
+  }
+}

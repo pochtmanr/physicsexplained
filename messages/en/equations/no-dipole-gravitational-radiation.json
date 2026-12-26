@@ -1,0 +1,13 @@
+{
+  "name": "No Dipole Gravitational Radiation",
+  "whatItSolves": "Explains why gravity has no dipole radiation: the second time derivative of the mass dipole is the total mass times the acceleration of the centre of mass, which is zero for an isolated system. The lowest radiating moment is the quadrupole.",
+  "whenToUse": "To see why gravitational waves are weaker and of a different pattern than electromagnetic ones, whose dipole radiates because charge has two signs.",
+  "whenNotTo": "For a system acted on by outside forces.",
+  "commonMistakes": "Carrying the dipole formula of electromagnetism over to gravity. Thinking a body with a changing shape cannot radiate: its quadrupole can change.",
+  "validity": "Exact for an isolated system, by conservation of momentum.",
+  "symbols": {
+    "d": "Mass dipole moment of the system, Σ mᵢ rᵢ.",
+    "M": "Total mass of the system.",
+    "r_cm": "Position of the centre of mass."
+  }
+}

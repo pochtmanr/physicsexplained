@@ -1,0 +1,15 @@
+{
+  "name": "Inertia Tensor",
+  "whatItSolves": "Gives the nine components of the inertia tensor of a rigid body, which relates its angular velocity to its angular momentum when the axis of rotation is not fixed: L = I·ω.",
+  "whenToUse": "Tumbling bodies, spacecraft attitude, tops and gyroscopes, the wobble of a book spun about its middle axis. Along the principal axes the tensor is diagonal and L is parallel to ω.",
+  "whenNotTo": "For rotation about one fixed axis the single number I = ∫r² dm is enough.",
+  "commonMistakes": "Assuming L is always parallel to ω. Getting the sign of the off-diagonal terms wrong. Mixing components taken in axes fixed in space with those fixed in the body.",
+  "validity": "A definition, valid for any rigid body. r is the distance from the origin and x_i are the coordinates of the mass element; the tensor is symmetric.",
+  "symbols": {
+    "I_ij": "Component of the inertia tensor, with i and j running over x, y, z.",
+    "r": "Distance of the mass element from the origin.",
+    "delta_ij": "Kronecker delta: 1 when i = j, otherwise 0.",
+    "x_i": "Coordinates of the mass element along axes i and j.",
+    "dm": "Mass element of the body."
+  }
+}

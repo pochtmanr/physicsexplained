@@ -3,5 +3,11 @@
   "whatItSolves": "Gives the chance P of an arrival when it can happen in two ways and nothing records which: add the two amplitudes, then square. P₁ and P₂ are the chances with one path open at a time, and φ is the phase difference between the paths.",
   "whenToUse": "Two slits, a biprism or any two-path interferometer, for light or matter. With equal chances the result runs from 0 to four times one path's chance.",
   "whenNotTo": "When something keeps a complete record of the path. Then the chances themselves are added, P = P₁ + P₂. For a partial record multiply the last term by the fringe contrast that is left.",
-  "commonMistakes": "Adding the chances when no path is recorded. Forgetting to take square roots: the amplitudes are √P₁ and √P₂. Expecting the dark fringes to be empty when the two paths are not equally strong."
+  "commonMistakes": "Adding the chances when no path is recorded. Forgetting to take square roots: the amplitudes are √P₁ and √P₂. Expecting the dark fringes to be empty when the two paths are not equally strong.",
+  "symbols": {
+    "P": "Chance of an arrival with both paths open and nothing recording which was taken.",
+    "P1": "Chance with only the first path open.",
+    "P2": "Chance with only the second path open.",
+    "phi": "Phase difference between the two paths."
+  }
 }

@@ -1,0 +1,13 @@
+{
+  "name": "Phase Velocity",
+  "whatItSolves": "Gives the speed at which a single crest of a wave moves, from its angular frequency and wavenumber.",
+  "whenToUse": "Any single-frequency wave. In a medium without dispersion it is the same for all frequencies and equals the speed of pulses too.",
+  "whenNotTo": "The energy and the information of a pulse travel at the group velocity, which differs when the medium is dispersive.",
+  "commonMistakes": "Confusing it with the group velocity dω/dk. Inverting the ratio.",
+  "validity": "A definition, exact for a wave of one frequency.",
+  "symbols": {
+    "v_p": "Phase velocity: the speed of a crest.",
+    "omega": "Angular frequency.",
+    "k": "Wavenumber."
+  }
+}

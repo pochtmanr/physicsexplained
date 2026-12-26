@@ -1,0 +1,15 @@
+{
+  "name": "Ideal Gas Law for Molecules",
+  "whatItSolves": "The ideal gas law written with the number of molecules in place of the amount in moles: pressure times volume equals the number of molecules times the Boltzmann constant times the absolute temperature.",
+  "whenToUse": "Kinetic theory and statistical mechanics, where molecules are counted one by one. Finding the number of molecules in a volume of gas, or the number per unit volume.",
+  "whenNotTo": "For dense gases and near condensation. With the amount in moles, which goes with R.",
+  "commonMistakes": "Pairing k_B with moles or R with a number of molecules. Using degrees Celsius. Using litres with pascals.",
+  "validity": "Holds for an ideal gas in equilibrium. It is the same law as PV = nRT, since nR = N k_B.",
+  "symbols": {
+    "P": "Absolute pressure.",
+    "V": "Volume.",
+    "N": "Number of molecules.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Effective Potential for Schwarzschild Orbits",
+  "whatItSolves": "Turns the orbit of a particle around a spherical mass into motion in one dimension: the radial speed obeys (dr/dτ)² = E² − V_eff, with E the conserved energy per unit rest energy. Multiplied out, it has an extra attractive term in 1/r³ that Newton's theory lacks.",
+  "whenToUse": "To find circular orbits, the innermost stable orbit at r = 3r_s, the capture of particles, and the advance of the perihelion.",
+  "whenNotTo": "For light, whose effective potential has no '1' in the second bracket. For rotating masses.",
+  "commonMistakes": "Using the Newtonian potential close to the mass, where the 1/r³ term dominates. Forgetting that E and V_eff here are dimensionless and that the equation is written with c = 1.",
+  "validity": "Exact for a test particle with mass on a geodesic of the Schwarzschild metric.",
+  "symbols": {
+    "V_eff": "Effective potential for the radial motion, in units where the rest energy of the particle is 1.",
+    "r_s": "Schwarzschild radius of the mass, 2GM/c².",
+    "r": "Schwarzschild radial coordinate: a sphere at r has area 4πr².",
+    "L": "Angular momentum of the orbiting particle.",
+    "m": "Mass of the orbiting particle.",
+    "c": "Speed of light in vacuum."
+  }
+}

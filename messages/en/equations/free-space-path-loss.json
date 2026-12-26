@@ -1,0 +1,13 @@
+{
+  "name": "Free-Space Path Loss",
+  "whatItSolves": "Expresses the spreading loss of a radio link in decibels. Doubling the distance adds 6 dB; so does doubling the frequency. At 1 MHz a 1 km link loses only 32 dB.",
+  "whenToUse": "Link budgets, where gains and losses in decibels are added and subtracted.",
+  "whenNotTo": "Real paths with obstructions, reflections or atmospheric absorption, which add further loss.",
+  "commonMistakes": "Using 10 log in place of 20 log. Reading it as power absorbed by space; the wave only spreads out.",
+  "validity": "Exact for free space; it is the Friis equation with unit gains, in decibels.",
+  "symbols": {
+    "FSPL": "The free-space path loss between two antennas of unit gain, in decibels.",
+    "r": "The distance between the antennas.",
+    "lambda": "The wavelength."
+  }
+}

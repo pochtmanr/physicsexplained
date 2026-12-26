@@ -1,0 +1,12 @@
+{
+  "name": "The Ricci Tensor",
+  "whatItSolves": "Contracts the Riemann tensor into a symmetric tensor with two indices and 10 independent components in four dimensions. It describes how a small ball of freely falling particles changes its volume.",
+  "whenToUse": "In the Einstein tensor and the field equations. In vacuum the field equations reduce to R_μν = 0.",
+  "whenNotTo": "As the whole curvature: the part of the Riemann tensor it leaves out (the Weyl tensor) carries tides and gravitational waves in empty space.",
+  "commonMistakes": "Contracting a different pair of indices, which gives zero or the opposite sign. Concluding that spacetime is flat because the Ricci tensor vanishes.",
+  "validity": "A definition; the sign depends on the convention for the Riemann tensor.",
+  "symbols": {
+    "Ric": "Ricci tensor (in coordinates with units of length).",
+    "R": "Riemann tensor with its first and third indices set equal and summed."
+  }
+}

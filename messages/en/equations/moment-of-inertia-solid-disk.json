@@ -1,0 +1,13 @@
+{
+  "name": "Moment of Inertia of a Solid Disc",
+  "whatItSolves": "Gives the moment of inertia of a uniform solid disc or cylinder about its own axis.",
+  "whenToUse": "Flywheels, solid wheels, pulleys, rolling cylinders. The length of the cylinder does not matter.",
+  "whenNotTo": "About a diameter of a thin disc the value is ¼·m·R². A hollow cylinder has more.",
+  "commonMistakes": "Using m·R², which is for a hoop. Using the diameter for R.",
+  "validity": "Holds for a disc or cylinder of uniform density about its axis of symmetry.",
+  "symbols": {
+    "I": "Moment of inertia about the disc's axis.",
+    "m": "Mass of the disc.",
+    "R": "Radius of the disc."
+  }
+}

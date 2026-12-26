@@ -31,7 +31,7 @@ describe("gaussian", () => {
 
 describe("maxwellBoltzmannSpeed", () => {
   const T = 300;
-  const m = 28.01 * 1.66053906660e-27; // N₂
+  const m = 28.01 * 1.66053906892e-27; // N₂
   it("is a normalised density (integrates to 1)", () => {
     const vMax = 4000;
     const area = integrate((v) => maxwellBoltzmannSpeed(v, T, m), 0, vMax, 8000);

@@ -3,5 +3,10 @@
   "whatItSolves": "Gives the angular momentum of a rigid body with moment of inertia I turning at angular speed ω about a fixed axis.",
   "whenToUse": "Wheels, flywheels, skaters, divers, planets spinning on their axes. With no external torque, I·ω stays constant, so pulling mass inward speeds the rotation up.",
   "whenNotTo": "I depends on the axis; use the value for the axis the body actually turns about. For rotation about an axis that is not a symmetry axis, L need not point along ω.",
-  "commonMistakes": "Using the wrong moment of inertia for the shape or the axis. Using revolutions per second for ω. Assuming rotational kinetic energy is conserved when I changes: it is not."
+  "commonMistakes": "Using the wrong moment of inertia for the shape or the axis. Using revolutions per second for ω. Assuming rotational kinetic energy is conserved when I changes: it is not.",
+  "symbols": {
+    "L": "Angular momentum about the axis.",
+    "I": "Moment of inertia about the axis.",
+    "omega": "Angular velocity."
+  }
 }

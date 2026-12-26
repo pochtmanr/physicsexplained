@@ -1,0 +1,14 @@
+{
+  "name": "Newton's Rings",
+  "whatItSolves": "Gives the radii of the dark rings seen when a slightly curved lens rests on a flat glass plate. The air gap grows as r²/(2R), so the radii go as the square root of the ring number and the rings crowd together outward.",
+  "whenToUse": "Testing the curvature of lenses and measuring wavelengths, with light falling straight down and viewed by reflection.",
+  "whenNotTo": "Rings seen in transmitted light, where bright and dark are exchanged. A gap filled with liquid, where λ is replaced by λ/n.",
+  "commonMistakes": "Expecting a bright centre: the contact point is dark in reflection because of the phase flip. Using the lens diameter for R.",
+  "validity": "Good when the rings are much smaller than R, for an air gap at normal incidence.",
+  "symbols": {
+    "r_m": "The radius of dark ring number m, seen in reflected light.",
+    "m": "The number of the ring, starting from 0 at the dark centre.",
+    "lambda": "The wavelength of the light.",
+    "R": "The radius of curvature of the lens surface resting on the flat plate."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Acceleration of a Solar Sail",
+  "whatItSolves": "Gives the acceleration of a light sail pushed by sunlight: the radiation pressure times the area, divided by the mass. The ratio of area to mass is the sail's figure of merit.",
+  "whenToUse": "Sails facing the Sun squarely, in vacuum. IKAROS flew at about 10 g/m² of sail.",
+  "whenNotTo": "A tilted sail, whose thrust falls with the angle. Close passes where the Sun's gravity must be included; this is the push of the light alone.",
+  "commonMistakes": "Using the sail's mass alone and leaving out the payload. Forgetting that the intensity falls as the square of the distance from the Sun.",
+  "validity": "Exact for normal incidence on a flat sail.",
+  "symbols": {
+    "a": "The acceleration of the sail.",
+    "rho": "The reflectivity of the sail, about 0.9 for aluminised film.",
+    "I": "The intensity of sunlight at the sail's distance from the Sun.",
+    "A": "The area of the sail facing the Sun.",
+    "m": "The total mass of sail and payload.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

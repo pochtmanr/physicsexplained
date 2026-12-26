@@ -1,0 +1,14 @@
+{
+  "name": "Unitary Evolution Keeps Entropy Constant",
+  "whatItSolves": "States that a closed quantum system evolves by a unitary operator, so a pure state stays pure and its von Neumann entropy never changes. Information is rearranged and never destroyed.",
+  "whenToUse": "As the quantum side of the information paradox: a black hole that formed from a pure state and ended as purely thermal radiation would break this rule.",
+  "whenNotTo": "For a part of a system: the entropy of a subsystem, such as the radiation alone, can rise and fall.",
+  "commonMistakes": "Confusing the von Neumann entropy with the thermodynamic entropy of a coarse description, which can grow. Taking ρ here for a density of mass.",
+  "validity": "Exact in quantum mechanics for a closed system.",
+  "symbols": {
+    "psi": "Quantum state of the closed system at time t.",
+    "U": "Time-evolution operator.",
+    "S": "Von Neumann entropy of the whole system, in units of k_B.",
+    "rho": "Density matrix of the system."
+  }
+}

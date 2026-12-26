@@ -1,0 +1,11 @@
+{
+  "name": "Curl of a Curl",
+  "whatItSolves": "Rewrites the curl of the curl of any vector field as the gradient of its divergence minus its Laplacian. It is the step that turns Maxwell's two curl equations into a wave equation.",
+  "whenToUse": "Deriving wave equations for E and B, and equations for the vector potential.",
+  "whenNotTo": "Curvilinear coordinates taken component by component: the vector Laplacian is not the Laplacian of each component except in Cartesian coordinates.",
+  "commonMistakes": "Getting the order or the sign of the two terms wrong. Dropping the gradient-of-divergence term where the divergence is not zero.",
+  "validity": "A mathematical identity, true for every twice-differentiable vector field. In vacuum, where ∇·E = 0, it gives ∇×(∇×E) = −∇²E.",
+  "symbols": {
+    "F": "Any smooth vector field; the result has the unit of F divided by m²."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Equipartition of Energy",
+  "whatItSolves": "Gives the average thermal energy of N molecules that each have f quadratic degrees of freedom. Every such degree of freedom holds ½ k_B T on average.",
+  "whenToUse": "The internal energy of an ideal gas: f = 3 for a monatomic gas, f = 5 for a diatomic gas at room temperature. The vibration energy of a simple solid at high temperature, with f = 6.",
+  "whenNotTo": "At low temperature, where k_B T is smaller than the spacing of the energy levels and a motion freezes out: hydrogen below about 100 K stops rotating, and the heat capacity of a solid falls below the classical value. For the electromagnetic field in a cavity, where it gives the ultraviolet catastrophe.",
+  "commonMistakes": "Counting molecular vibration at room temperature, where it is usually frozen out. Counting a vibration as one degree of freedom; it has two, kinetic and potential. Using R with the number of molecules, or k_B with the number of moles.",
+  "validity": "Holds in classical thermal equilibrium for degrees of freedom that enter the energy as a square, at temperatures high enough for quantum steps in energy to be negligible.",
+  "symbols": {
+    "E": "Average total thermal energy of the molecules.",
+    "f": "Number of quadratic degrees of freedom of one molecule.",
+    "N": "Number of molecules.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

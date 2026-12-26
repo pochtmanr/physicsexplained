@@ -1,0 +1,16 @@
+{
+  "name": "D'Alembert's Solution",
+  "whatItSolves": "Gives the general solution of the wave equation in one dimension: any shape moving to the right plus any shape moving to the left, each at speed v.",
+  "whenToUse": "Following pulses on a string, reflection at an end, building standing waves from two travelling ones.",
+  "whenNotTo": "In a medium with dispersion or loss the shapes do not keep their form.",
+  "commonMistakes": "Getting the directions wrong: f(x − v·t) moves towards larger x. Thinking the two pulses disturb each other when they cross.",
+  "validity": "Exact for the one-dimensional wave equation, for any two functions that can be differentiated twice.",
+  "symbols": {
+    "y": "Displacement at position x and time t.",
+    "f": "Shape that travels towards larger x.",
+    "g": "Shape that travels towards smaller x.",
+    "x": "Position.",
+    "t": "Time.",
+    "v": "Speed of the wave."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Relativistic Velocity Addition",
+  "whatItSolves": "Combines two velocities along one line: the velocity of an object in a moving frame and the velocity of that frame. The result never exceeds c.",
+  "whenToUse": "For a velocity measured in one inertial frame and wanted in another, with everything along one line. With u′ = c/n it gives the speed of light in moving water (Fizeau).",
+  "whenNotTo": "For components across the motion of the frame: they change by a different rule. At everyday speeds u = u′ + v is accurate enough.",
+  "commonMistakes": "Adding the velocities directly at high speed. Getting a sign wrong: velocities in opposite directions have opposite signs. Expecting c plus anything to be more than c: putting u′ = c gives u = c.",
+  "validity": "Exact in special relativity for velocities parallel to the relative motion of two inertial frames.",
+  "symbols": {
+    "u": "Velocity of the object in the first frame.",
+    "u_prime": "Velocity of the object in the moving frame, along the same line.",
+    "v": "Velocity of the moving frame relative to the first frame.",
+    "c": "Speed of light in vacuum."
+  }
+}

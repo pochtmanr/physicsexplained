@@ -1,0 +1,17 @@
+{
+  "name": "Lorentz Transformation of E and B, Boost Along x",
+  "whatItSolves": "Gives the electric and magnetic fields seen from a frame moving along x. The components along the motion are unchanged; the transverse ones grow by γ and mix, so a purely electric field in one frame has a magnetic part in another.",
+  "whenToUse": "Changing frames for any field: a moving charge, a wire seen by a moving electron, a magnet moving past a conductor.",
+  "whenNotTo": "Boosts in other directions without relabelling the axes; use the vector form.",
+  "commonMistakes": "Sign errors in the cross terms. Forgetting the 1/c² in the magnetic lines. Treating E and B as separate vectors that each transform like position.",
+  "validity": "Exact, for a frame moving at speed v along +x.",
+  "symbols": {
+    "E_new": "The components of the electric field in the moving frame.",
+    "B_new": "The components of the magnetic field in the moving frame.",
+    "E": "The components of the electric field in the original frame.",
+    "B": "The components of the magnetic field in the original frame.",
+    "gamma": "The Lorentz factor of the boost, 1/√(1 − β²).",
+    "v": "The speed of the moving frame, along +x.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

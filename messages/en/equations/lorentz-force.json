@@ -1,0 +1,15 @@
+{
+  "name": "Lorentz Force",
+  "whatItSolves": "Gives the total electromagnetic force on a charge. The electric part acts along E whether or not the charge moves; the magnetic part acts at right angles to both the velocity and B, with size |q|vB sin θ.",
+  "whenToUse": "Any charged particle in known fields: beams in cathode-ray tubes, cyclotrons and mass spectrometers, electrons in a wire, the Hall effect.",
+  "whenNotTo": "A particle radiating strongly, where the reaction of its own radiation matters. Speeds near light need the relativistic momentum on the other side of Newton's second law, though the force itself keeps this form.",
+  "commonMistakes": "Using the left hand, or forgetting to reverse the direction for a negative charge. Thinking the magnetic force does work: it is always at right angles to the velocity, so it changes direction and not speed. Dropping the sin θ when v is not perpendicular to B.",
+  "validity": "Exact for a point charge in given fields, at any speed. The right-hand rule gives the direction of v × B.",
+  "symbols": {
+    "F": "The force on the charge.",
+    "q": "The charge, with its sign.",
+    "E": "The electric field at the charge.",
+    "v": "The velocity of the charge.",
+    "B": "The magnetic field at the charge."
+  }
+}

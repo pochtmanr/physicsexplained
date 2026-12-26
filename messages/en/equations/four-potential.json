@@ -1,0 +1,14 @@
+{
+  "name": "Four-Potential",
+  "whatItSolves": "Combines the scalar potential and the vector potential into one four-vector. Dividing φ by c gives every component the same unit. Under a boost the components mix as time and position do, so a pure Coulomb potential in one frame has a vector potential in another.",
+  "whenToUse": "Relativistic electrodynamics, the Lagrangian of the field, and quantum mechanics of charged particles.",
+  "whenNotTo": "A directly measurable field: it can be changed by a gauge transformation without changing E or B.",
+  "commonMistakes": "Omitting the 1/c on the time component in SI units. Treating φ and A as independent of the observer's motion.",
+  "validity": "A definition; it transforms as a four-vector in the Lorenz gauge.",
+  "symbols": {
+    "A4": "The four-potential.",
+    "phi": "The scalar potential.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "A_x": "The three components of the vector potential."
+  }
+}

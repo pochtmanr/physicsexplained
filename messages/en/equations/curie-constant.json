@@ -1,0 +1,15 @@
+{
+  "name": "Curie Constant",
+  "whatItSolves": "Gives the constant in Curie's law from the density of atoms and the moment each carries. Measuring it is a way to find the atomic moment.",
+  "whenToUse": "Turning a measured susceptibility against temperature into an atomic magnetic moment, or predicting the susceptibility of a known salt.",
+  "whenNotTo": "Interacting moments. Quantum moments with few orientations need the quantum factor in place of the classical μ².",
+  "commonMistakes": "Forgetting the 3, which comes from averaging over directions. Using atoms per mole or per kilogram instead of per cubic metre.",
+  "validity": "Follows from the Langevin function at small x for classical, non-interacting moments.",
+  "symbols": {
+    "C": "The Curie constant.",
+    "n": "The number of atoms per cubic metre.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "mu": "The magnetic moment of one atom.",
+    "k_B": "The Boltzmann constant, exactly 1.380649 × 10⁻²³ J/K."
+  }
+}

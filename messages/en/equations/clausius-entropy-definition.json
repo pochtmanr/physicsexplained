@@ -1,0 +1,13 @@
+{
+  "name": "Entropy from Reversible Heat",
+  "whatItSolves": "Defines the change in entropy: a small amount of heat added reversibly at absolute temperature T raises the entropy by that heat divided by T. Adding these up along a reversible path gives the entropy difference between two states.",
+  "whenToUse": "Calculating an entropy change from heat and temperature. For an irreversible process, choose any reversible path between the same two states and integrate along it. At constant temperature the change is Q/T.",
+  "whenNotTo": "With the heat of an irreversible process put in directly; the entropy change is then larger than the heat over the temperature. With a temperature in degrees Celsius.",
+  "commonMistakes": "Using the actual heat of an irreversible process. Using the temperature of the surroundings where the system's own is needed. Concluding that no heat means no entropy change: that is true only for a reversible process, and a free expansion raises the entropy with no heat at all.",
+  "validity": "Holds for reversible transfers of heat. Entropy is a function of state, so the result applies to any process between the same two equilibrium states.",
+  "symbols": {
+    "dS": "Small change in the entropy of the system.",
+    "dQ_rev": "Small amount of heat added to the system reversibly.",
+    "T": "Absolute temperature at which the heat is added."
+  }
+}

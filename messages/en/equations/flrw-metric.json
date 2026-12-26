@@ -1,0 +1,18 @@
+{
+  "name": "The FLRW Metric",
+  "whatItSolves": "Gives the geometry of a universe that is the same at every place and in every direction. Everything about its history is in one function, the scale factor a(t), and one number, the curvature k.",
+  "whenToUse": "As the starting point of cosmology: put it into Einstein's equations and the Friedmann equations follow. It gives distances, redshifts and light paths between galaxies.",
+  "whenNotTo": "On small scales, where matter is clumped into galaxies and clusters. Near a single mass use the Schwarzschild metric.",
+  "commonMistakes": "Treating the coordinate r as a physical distance: multiply by a(t). Thinking galaxies move through space: their coordinates are fixed and space grows. Giving the expansion a centre.",
+  "validity": "Exact for a homogeneous and isotropic universe, in the signature (−, +, +, +). k may be scaled to −1, 0 or +1 by a choice of units for r.",
+  "symbols": {
+    "ds2": "Squared interval between neighbouring events.",
+    "c": "Speed of light in vacuum.",
+    "t": "Cosmic time: the time on clocks that move with the expansion.",
+    "a": "Scale factor: the size of space at time t relative to today.",
+    "r": "Comoving radial coordinate; it stays fixed for a galaxy that moves with the expansion.",
+    "k": "Curvature constant of space: positive for a closed, zero for a flat, negative for an open universe.",
+    "theta": "Polar angle.",
+    "phi": "Azimuthal angle."
+  }
+}

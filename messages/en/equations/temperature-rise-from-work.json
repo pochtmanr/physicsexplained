@@ -1,0 +1,14 @@
+{
+  "name": "Temperature Rise from Work",
+  "whatItSolves": "Gives the rise in temperature when mechanical work W is turned entirely into heat in a mass m of specific heat c. Rumford's cannon boring: the water warmed in proportion to the work done, without limit.",
+  "whenToUse": "Friction, stirring, braking or an electric heater warming a known mass, when all the work ends up as heat in that mass. Turned round, it gives the work needed for a wanted temperature rise.",
+  "whenNotTo": "When part of the work leaves as heat to the surroundings, as sound or as motion. Across melting or boiling, where work goes in and the temperature does not rise. When the specific heat changes much over the range.",
+  "commonMistakes": "Using the mass of the tool or the weight instead of the mass that is warmed. Giving c in J/(g·K) with the mass in kilograms. Putting work in calories into a formula in joules.",
+  "validity": "Holds when all the work becomes heat in the mass m, nothing escapes, c is constant over the temperature range and no change of state occurs.",
+  "symbols": {
+    "DT": "Rise in temperature, the same number in kelvin and in degrees Celsius.",
+    "W": "Mechanical work turned into heat.",
+    "m": "Mass of the material that is warmed.",
+    "c": "Specific heat of that material. For water about 4186 J/(kg·K)."
+  }
+}

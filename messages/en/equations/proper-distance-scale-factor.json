@@ -1,0 +1,13 @@
+{
+  "name": "Proper Distance and Comoving Distance",
+  "whatItSolves": "Links the two distances of cosmology: the comoving distance, which stays fixed for galaxies carried by the expansion, and the proper distance, which grows with the scale factor.",
+  "whenToUse": "To follow distances through cosmic history. Differentiating it gives the Hubble law, v = (ȧ/a) d = H d.",
+  "whenNotTo": "For objects bound together (galaxies, the solar system, atoms), which do not expand. As a distance light has travelled.",
+  "commonMistakes": "Confusing proper distance with the light-travel distance. Forgetting that a = 1 today by convention.",
+  "validity": "A definition within the FLRW metric, for distances measured at one cosmic time.",
+  "symbols": {
+    "d_proper": "Physical distance at cosmic time t, as a chain of rulers would measure it at that moment.",
+    "a": "Scale factor at time t, equal to 1 today.",
+    "chi": "Comoving distance: the fixed coordinate separation, equal to the proper distance today."
+  }
+}

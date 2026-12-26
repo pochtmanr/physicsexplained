@@ -1,0 +1,13 @@
+{
+  "name": "Lagrangian",
+  "whatItSolves": "Defines the Lagrangian of a mechanical system as its kinetic energy minus its potential energy, written in terms of coordinates and velocities.",
+  "whenToUse": "The start of every problem in Lagrangian mechanics: pendulums, systems with constraints, coupled bodies.",
+  "whenNotTo": "It is not the energy; that is T + V. A charged particle in a magnetic field has an extra term.",
+  "commonMistakes": "Writing T + V. Expressing T with momenta instead of velocities.",
+  "validity": "Holds for systems whose forces come from a potential energy.",
+  "symbols": {
+    "L": "Lagrangian.",
+    "T": "Kinetic energy.",
+    "V": "Potential energy."
+  }
+}

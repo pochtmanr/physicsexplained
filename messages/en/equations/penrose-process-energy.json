@@ -1,0 +1,13 @@
+{
+  "name": "Energy Balance of the Penrose Process",
+  "whatItSolves": "Shows how energy can be taken from a rotating black hole: a body splits inside the ergosphere, one piece falls in with negative energy, and the other leaves with more energy than the whole body brought.",
+  "whenToUse": "For energy extraction from the rotation of a black hole. The hole pays by spinning down.",
+  "whenNotTo": "Outside the ergosphere, where negative-energy orbits do not exist, or for a non-rotating hole.",
+  "commonMistakes": "Calling it a violation of energy conservation: the surplus comes from the rotational energy of the hole. Thinking the mass of the hole can be lowered without limit: the horizon area cannot shrink.",
+  "validity": "Exact energy conservation, with energies measured at infinity.",
+  "symbols": {
+    "E_out": "Energy, measured far away, of the fragment that escapes.",
+    "E_in": "Energy of the body sent in.",
+    "E_captured": "Energy, as measured from far away, of the fragment that falls through the horizon; in the ergosphere it can be negative."
+  }
+}

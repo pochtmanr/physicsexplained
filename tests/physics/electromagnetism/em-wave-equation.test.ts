@@ -19,7 +19,7 @@ describe("speedOfLight", () => {
   });
 
   it("matches the measured speed of light to at least 1e-6 with CODATA constants", () => {
-    // Tighter than the 1% spec bar — with CODATA 2018 μ₀ and ε₀ and the
+    // Tighter than the 1% spec bar — with CODATA 2022 μ₀ and ε₀ and the
     // 2019 SI exact c, the agreement is near machine precision. This
     // catches any future refresh that breaks the identity.
     const c = speedOfLight();

@@ -1,0 +1,15 @@
+{
+  "name": "Invariant Contractions of the Field Tensor",
+  "whatItSolves": "Gives the two scalars obtained by contracting the field tensor with itself and with its dual. They are the invariants |E|² − c²|B|² and E·B again, now visibly the same for all observers. The first is, up to a factor, the Lagrangian density of the free field.",
+  "whenToUse": "Building Lorentz-invariant quantities from the field, above all the electromagnetic Lagrangian.",
+  "whenNotTo": "Comparing prefactors and signs with a text that uses a different metric or a different normalisation of the dual.",
+  "commonMistakes": "Forgetting that lowering the indices changes the sign of the electric entries. Dropping the factors of c.",
+  "validity": "Exact; the signs and factors follow the conventions of the article.",
+  "symbols": {
+    "F": "The field tensor.",
+    "F_dual": "The dual field tensor.",
+    "B": "The magnetic field.",
+    "E": "The electric field.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

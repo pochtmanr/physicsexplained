@@ -1,0 +1,13 @@
+{
+  "name": "Ohm's Law",
+  "whatItSolves": "Says that the current through a conductor is proportional to the voltage across it. The constant of proportionality is the resistance.",
+  "whenToUse": "Metal wires and resistors at a steady temperature, and each resistive element of a larger circuit.",
+  "whenNotTo": "Diodes, lamps that heat up, gas discharges and other devices whose current is not proportional to the voltage. Ohm's law is a property of some materials, not a law of nature.",
+  "commonMistakes": "Using the supply voltage instead of the voltage across the one component. Mixing milliamps and kilohms with volts without converting.",
+  "validity": "Holds for ohmic conductors at constant temperature. Published by Georg Ohm in 1827.",
+  "symbols": {
+    "V": "The voltage across the resistor.",
+    "I": "The current through it.",
+    "R": "The resistance, in ohms."
+  }
+}

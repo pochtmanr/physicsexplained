@@ -1,0 +1,14 @@
+{
+  "name": "Mean Kinetic Energy and Temperature",
+  "whatItSolves": "States that the average translational kinetic energy of a molecule is (3/2) k_B T. Temperature is a measure of that energy; molecules of different gases at the same temperature have the same mean kinetic energy, not the same speed.",
+  "whenToUse": "Finding the mean kinetic energy of a molecule from the temperature, or the mean squared speed from the temperature and the mass.",
+  "whenNotTo": "For the total energy of molecules that also rotate or vibrate; this is the translational part only. At temperatures so low that the gas is no longer classical.",
+  "commonMistakes": "Using the molar mass with k_B; use the mass of one molecule, or use R with the molar mass. Using a temperature in degrees Celsius. Taking the square root of the mean squared speed as the mean speed; it is the rms speed.",
+  "validity": "Holds for the translational motion of molecules in a classical gas in thermal equilibrium.",
+  "symbols": {
+    "m": "Mass of one molecule.",
+    "v2": "Mean of the squared speed of the molecules.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

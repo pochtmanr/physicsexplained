@@ -1,0 +1,17 @@
+{
+  "name": "Ampère-Maxwell Law",
+  "whatItSolves": "Completes Ampère's law. A magnetic field circulates not only round a current but also round a changing electric flux. The added term, ε₀ times the rate of change of electric flux, is the displacement current; between the plates of a charging capacitor it equals the current in the wires.",
+  "whenToUse": "Charging capacitors, electromagnetic waves, and any case where fields change in time. It is one of Maxwell's four equations.",
+  "whenNotTo": "Nothing in classical electromagnetism lies outside it. For steady currents the new term is zero and Ampère's law is recovered.",
+  "commonMistakes": "Counting the displacement current as a flow of charge; nothing moves across the gap. Leaving the term out for a surface that passes between capacitor plates, which gives a contradiction.",
+  "validity": "Exact. Without Maxwell's term the law contradicts the conservation of charge.",
+  "symbols": {
+    "B": "The magnetic field on the loop.",
+    "dl": "A short step along the closed loop.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "I_enc": "The current of moving charge through a surface spanning the loop.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "Phi_E": "The electric flux through the same surface.",
+    "t": "Time."
+  }
+}

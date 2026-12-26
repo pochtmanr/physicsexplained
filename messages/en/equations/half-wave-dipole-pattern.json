@@ -1,0 +1,12 @@
+{
+  "name": "Radiation Pattern of a Half-Wave Dipole",
+  "whatItSolves": "Gives the angular pattern of a centre-fed dipole half a wavelength long. It is a slightly narrower doughnut than the short dipole's sin²θ, with a peak gain of 1.64 (2.15 dBi) broadside to the wire.",
+  "whenToUse": "Half-wave dipoles in free space, the reference antenna of radio engineering.",
+  "whenNotTo": "Dipoles of other lengths, or antennas near the ground or other conductors.",
+  "commonMistakes": "Evaluating it exactly along the wire, where it is 0/0; the limit is zero.",
+  "validity": "Holds for a thin wire with a sinusoidal current, normalised to 1 at θ = π/2.",
+  "symbols": {
+    "F": "The radiated power in direction θ relative to the broadside maximum.",
+    "theta": "The angle from the wire."
+  }
+}

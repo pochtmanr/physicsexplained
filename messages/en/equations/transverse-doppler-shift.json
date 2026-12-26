@@ -1,0 +1,13 @@
+{
+  "name": "Transverse Doppler Shift",
+  "whatItSolves": "Gives the frequency received from a source that, at the moment of emission, moves across the line of sight. The shift is pure time dilation and is always toward the red.",
+  "whenToUse": "For light that reaches the observer at 90° to the velocity of the source, measured in the frame of the observer. It is how time dilation is measured with fast ions (Ives and Stilwell).",
+  "whenNotTo": "For a source that moves along the line of sight: use the longitudinal formula. Classical physics gives no shift at all in this case.",
+  "commonMistakes": "Expecting no shift because the source is neither approaching nor receding. Taking the 90° in the frame of the source: there the result is a blueshift, f = γ f(emit).",
+  "validity": "Exact in special relativity when the angle is 90° in the frame of the observer.",
+  "symbols": {
+    "f_obs": "Frequency received when the light arrives at a right angle to the motion of the source, in the frame of the observer.",
+    "f_emit": "Frequency in the rest frame of the source.",
+    "gamma": "Lorentz factor, 1/√(1 − v²/c²), always 1 or more."
+  }
+}

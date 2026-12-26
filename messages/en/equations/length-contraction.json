@@ -1,0 +1,13 @@
+{
+  "name": "Length Contraction",
+  "whatItSolves": "Gives the length of an object that moves past you, along the direction of its motion. It is shorter than the length measured by somebody who moves with it.",
+  "whenToUse": "For the size of a moving object along its motion, or for a distance at rest in one frame as it is measured in another: the 10 km of atmosphere a fast muon crosses is about 1 km for the muon.",
+  "whenNotTo": "For sizes across the motion: they do not change. For what a camera records: light from different parts left at different times, so a photograph does not simply show the contracted shape.",
+  "commonMistakes": "Multiplying by γ in place of dividing: the proper length is the longest. Contracting the sizes across the motion. Forgetting that the two ends must be marked at the same time in your frame; the two frames disagree about which markings are simultaneous.",
+  "validity": "Exact in special relativity for an object at rest in one inertial frame and measured from another. L₀ is the length in the rest frame of the object.",
+  "symbols": {
+    "L": "Length of the moving object along its motion, found by marking both ends at one moment in your frame.",
+    "L_0": "Proper length: the length measured in the frame where the object is at rest.",
+    "gamma": "Lorentz factor, 1/√(1 − v²/c²), always 1 or more."
+  }
+}

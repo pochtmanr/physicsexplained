@@ -1,0 +1,13 @@
+{
+  "name": "Newtonian Potential in the Metric",
+  "whatItSolves": "Identifies the Newtonian potential with the time-time component of the metric perturbation. It is the only component that slow bodies feel.",
+  "whenToUse": "For weak, static fields and bodies much slower than light. At the surface of the Earth h₀₀ is about 1.4 × 10⁻⁹.",
+  "whenNotTo": "For light or fast bodies, which also feel the space components of the perturbation. For strong fields.",
+  "commonMistakes": "Mixing sign conventions: with flat g₀₀ = +1 the perturbation is +2Φ/c². Forgetting the factor 2. Forgetting that Φ is negative, so h₀₀ is positive in this convention.",
+  "validity": "Weak-field, slow-motion, static limit, with the signature (−, +, +, +).",
+  "symbols": {
+    "h_00": "Time-time component of the metric perturbation, in the convention where flat spacetime has g₀₀ = −1.",
+    "Phi": "Newtonian gravitational potential (negative near a mass).",
+    "c": "Speed of light in vacuum."
+  }
+}

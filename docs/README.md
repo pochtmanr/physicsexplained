@@ -9,6 +9,7 @@
 | [`article-upgrade.md`](article-upgrade.md) | You bring a topic page or term up to the current standard |
 | [`dictionary-articles.md`](dictionary-articles.md) | You write or upgrade a dictionary term article |
 | [`figure-full-view.md`](figure-full-view.md) | You build or change an interactive figure |
+| [`connector.md`](connector.md) | You change the MCP server, its widget, or prepare a listing in the Claude or ChatGPT directory |
 | [`brand-kit.md`](brand-kit.md) | You design or restyle UI (for colours and sizes, `app/globals.css` is the newer source) |
 | [`roadmap/`](roadmap/README.md) | You plan new curriculum content; one file per branch |
 | [`classical-mechanics/`](classical-mechanics/status.md), [`electromagnetism/`](electromagnetism/status.md), [`relativity/`](relativity/status.md), [`quantum/`](quantum/status.md) | You write or check anything in that branch: `charter.md` has the rules, `status.md` the progress |

@@ -3,5 +3,12 @@
   "whatItSolves": "Gives the width σ(t) of a free Gaussian matter-wave packet a time t after it was at its narrowest, σ₀. The width doubles after 2√3·mσ₀²/ħ and in the end grows at the steady rate ħ/2mσ₀.",
   "whenToUse": "Slow particles with nothing acting on them: electron pulses over short flights, atoms or molecules after a slit or after release from a trap.",
   "whenNotTo": "Particles held by a force: in a harmonic trap a packet can keep its width for ever. Fast electrons spread more slowly along their motion than this formula says. A cloud of many warm atoms widens mostly because the atoms have different speeds, not because each packet spreads.",
-  "commonMistakes": "Expecting a narrower start to stay narrower: it holds a wider range of speeds and overtakes. Reading σ(t) as the size of a particle that has been smeared out; each detection still finds one particle at one spot. Using the width of ψ for σ₀ instead of that of |ψ|²."
+  "commonMistakes": "Expecting a narrower start to stay narrower: it holds a wider range of speeds and overtakes. Reading σ(t) as the size of a particle that has been smeared out; each detection still finds one particle at one spot. Using the width of ψ for σ₀ instead of that of |ψ|².",
+  "symbols": {
+    "sigma": "Width of the packet at time t.",
+    "sigma0": "Width of the packet when it is narrowest, at t = 0.",
+    "hbar": "Reduced Planck constant, h/2π.",
+    "t": "Time since the packet was narrowest.",
+    "m": "Mass of the particle."
+  }
 }

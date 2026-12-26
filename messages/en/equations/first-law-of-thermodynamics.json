@@ -1,0 +1,13 @@
+{
+  "name": "First Law of Thermodynamics",
+  "whatItSolves": "States that the change in the internal energy of a system equals the heat added to it minus the work it does on its surroundings. Energy is not created or destroyed, only moved across the boundary as heat or work.",
+  "whenToUse": "Any process of a closed system: finding the heat from the work and the change in internal energy, or the other way round. Over a complete cycle ΔU is zero, so the net work equals the net heat. In an adiabatic process Q is zero, so ΔU = −W.",
+  "whenNotTo": "When matter crosses the boundary, unless the energy it carries is added. With W taken as the work done on the system, as chemists often do: the law then reads ΔU = Q + W.",
+  "commonMistakes": "Mixing the two sign conventions for work in one calculation. Speaking of the heat or the work contained in a body; only internal energy is a property of the state. Forgetting that ΔU is the same for every path between two states while Q and W are not.",
+  "validity": "Holds for every process of a closed system. Here Q is positive when heat flows in and W is positive when the system does work on its surroundings.",
+  "symbols": {
+    "DU": "Change in the internal energy of the system.",
+    "Q": "Heat added to the system. Negative when heat leaves.",
+    "W": "Work done by the system on its surroundings. Negative when work is done on the system."
+  }
+}

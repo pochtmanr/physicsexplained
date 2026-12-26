@@ -1,0 +1,13 @@
+{
+  "name": "Power of a Rotating Shaft",
+  "whatItSolves": "Gives the power delivered by a torque acting on a body that turns at angular speed ω.",
+  "whenToUse": "Engines, motors, turbines, bicycle cranks. It links an engine's torque curve to its power curve, and explains gearboxes: at fixed power, a lower speed gives a higher torque.",
+  "whenNotTo": "It is the power at one instant; when torque or speed change, the average over time needs an integral.",
+  "commonMistakes": "Using revolutions per minute for ω without converting to radians per second. Confusing torque with power.",
+  "validity": "Exact at each instant for rotation about a fixed axis, with ω in radians per second.",
+  "symbols": {
+    "P": "Power delivered.",
+    "tau": "Torque about the axis.",
+    "omega": "Angular speed."
+  }
+}

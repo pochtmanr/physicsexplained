@@ -1,0 +1,11 @@
+{
+  "name": "No Magnetic Monopoles, Local Form",
+  "whatItSolves": "Says that the magnetic field has no sources or sinks anywhere. This is what allows B to be written as the curl of a vector potential.",
+  "whenToUse": "Checking that a proposed magnetic field is possible, and as one of Maxwell's four equations in any derivation.",
+  "whenNotTo": "Theories with magnetic monopoles, where the right-hand side would be a magnetic charge density.",
+  "commonMistakes": "Proposing a field that points radially out of a point, which has a non-zero divergence and cannot be a magnetic field.",
+  "validity": "Exact as far as is known.",
+  "symbols": {
+    "B": "The magnetic field."
+  }
+}

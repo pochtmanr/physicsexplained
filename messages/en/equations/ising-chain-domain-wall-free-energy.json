@@ -1,0 +1,15 @@
+{
+  "name": "Domain Wall in an Ising Chain",
+  "whatItSolves": "Gives the change in free energy when one domain wall is put into an ordered chain of N spins. The wall costs an energy 2J and can sit in any of N places, which gives it an entropy k_B ln N.",
+  "whenToUse": "Showing that a one-dimensional Ising chain has no ordered phase above absolute zero: for a long enough chain the change is negative at any temperature above zero, so walls form freely.",
+  "whenNotTo": "In two or more dimensions, where the energy of a wall grows with its length and order survives below a critical temperature.",
+  "commonMistakes": "Using J in place of 2J for the cost of the wall. Carrying the conclusion over to two or three dimensions, as Ising himself did.",
+  "validity": "Holds for one domain wall in a chain with nearest-neighbour coupling and no external field.",
+  "symbols": {
+    "DF": "Change in free energy on adding one domain wall.",
+    "J": "Coupling energy between neighbouring spins.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature.",
+    "N": "Number of places where the wall can sit."
+  }
+}

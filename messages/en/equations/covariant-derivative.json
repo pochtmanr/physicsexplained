@@ -1,0 +1,14 @@
+{
+  "name": "Covariant Derivative of a Vector",
+  "whatItSolves": "Gives the true rate of change of a vector field on a curved space or in curved coordinates. The extra term allows for the turning of the basis vectors, so the result is a tensor.",
+  "whenToUse": "In place of the partial derivative in every law carried from flat to curved spacetime. For a covector the correction has a minus sign.",
+  "whenNotTo": "For a scalar: there the covariant derivative is the ordinary partial derivative.",
+  "commonMistakes": "Using the plain partial derivative of the components, which is not a tensor. Using the plus sign for a lower index. Forgetting the sum over ρ.",
+  "validity": "A definition. With the Christoffel symbols of the metric, the covariant derivative of the metric itself is zero.",
+  "symbols": {
+    "nabla": "Covariant derivative along the coordinate x^μ.",
+    "V": "Components of the vector field.",
+    "partial": "Ordinary partial derivative with respect to x^μ.",
+    "Gamma": "Christoffel symbols (connection coefficients), symmetric in the two lower indices."
+  }
+}

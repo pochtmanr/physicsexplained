@@ -1,0 +1,13 @@
+{
+  "name": "Mach Number",
+  "whatItSolves": "Defines the Mach number: the speed of a body divided by the speed of sound in the medium around it.",
+  "whenToUse": "Aircraft, bullets, rockets. Below 1 the motion is subsonic, above 1 supersonic.",
+  "whenNotTo": "The speed of sound changes with temperature, so the same Mach number is a different speed at height.",
+  "commonMistakes": "Using the speed of sound at sea level for an aircraft at altitude.",
+  "validity": "A definition. c is the local speed of sound.",
+  "symbols": {
+    "M": "Mach number.",
+    "v": "Speed of the body through the medium.",
+    "c": "Speed of sound in the medium."
+  }
+}

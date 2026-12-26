@@ -1,0 +1,17 @@
+{
+  "name": "The Schwarzschild Metric",
+  "whatItSolves": "Gives the geometry of spacetime outside any spherical mass that does not rotate: the first exact solution of Einstein's equations. Far away it becomes flat spacetime.",
+  "whenToUse": "For orbits, light paths and clock rates around stars, planets and non-rotating black holes: perihelion advance, light bending, Shapiro delay, gravitational redshift.",
+  "whenNotTo": "Inside the body, where another solution applies. For a rotating mass use the Kerr metric. At r = r_s these coordinates fail, though spacetime itself is regular there.",
+  "commonMistakes": "Treating r as the distance from the centre: radial distances are longer than differences of r. Taking t for the time of a local clock. Thinking spacetime breaks down at r = r_s: only the coordinates do.",
+  "validity": "Exact vacuum solution outside a static, uncharged, spherical mass, in the signature (−, +, +, +). By Birkhoff's theorem it is the only one.",
+  "symbols": {
+    "ds2": "Squared interval between neighbouring events; negative for timelike separations in this convention.",
+    "r_s": "Schwarzschild radius of the mass, 2GM/c².",
+    "r": "Schwarzschild radial coordinate: a sphere at r has area 4πr².",
+    "c": "Speed of light in vacuum.",
+    "t": "Time shown by a clock at rest far from the mass.",
+    "theta": "Polar angle.",
+    "phi": "Azimuthal angle."
+  }
+}

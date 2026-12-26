@@ -1,0 +1,15 @@
+{
+  "name": "Eddy-Current Loss in a Laminated Core",
+  "whatItSolves": "Gives the heat produced by eddy currents in a thin sheet of a transformer or motor core. The loss grows as the square of the sheet thickness and of the frequency, which is why cores are stacks of thin insulated sheets.",
+  "whenToUse": "Laminated iron cores at mains and audio frequencies, with the field along the sheets.",
+  "whenNotTo": "Sheets thicker than the skin depth at the working frequency, where the field no longer fills the sheet. Solid cores. Hysteresis loss, which is separate.",
+  "commonMistakes": "Using the thickness of the whole core in place of one lamination. Using the RMS field where the peak belongs. Confusing the resistivity ρ with the conductivity.",
+  "validity": "Holds for a sinusoidal field parallel to sheets much thinner than the skin depth. Halving the thickness cuts the loss to a quarter.",
+  "symbols": {
+    "p": "The power lost to eddy currents per cubic metre of core.",
+    "B_0": "The peak value of the alternating magnetic field in the sheet.",
+    "d": "The thickness of one lamination.",
+    "f": "The frequency of the field.",
+    "rho": "The resistivity of the core material."
+  }
+}

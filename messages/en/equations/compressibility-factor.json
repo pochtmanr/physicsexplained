@@ -1,0 +1,16 @@
+{
+  "name": "Compressibility Factor",
+  "whatItSolves": "Measures how far a real gas departs from the ideal gas law: the ratio of its PV to nRT. It is exactly 1 for an ideal gas, below 1 where attraction between molecules dominates and above 1 where their own volume dominates.",
+  "whenToUse": "Correcting the ideal gas law for a real gas with a measured or tabulated Z. Judging whether the ideal gas law is good enough.",
+  "whenNotTo": "As a constant of the gas: Z changes with pressure and temperature.",
+  "commonMistakes": "Confusing it with the compressibility, which is a different quantity, or with the partition function, also written Z. Using a value of Z taken at other conditions.",
+  "validity": "A definition, for a gas in equilibrium.",
+  "symbols": {
+    "Z": "Compressibility factor.",
+    "P": "Absolute pressure.",
+    "V": "Volume.",
+    "n": "Amount of gas.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature."
+  }
+}

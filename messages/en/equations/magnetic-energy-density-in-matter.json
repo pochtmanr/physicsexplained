@@ -1,0 +1,13 @@
+{
+  "name": "Magnetic Energy Density in a Material",
+  "whatItSolves": "Gives the magnetic energy per cubic metre inside a linear material. With B = μH it becomes B²/(2μ), the vacuum formula with the material's permeability in place of μ₀.",
+  "whenToUse": "Cores of inductors and transformers operated in their linear range. The solver form takes H and B parallel.",
+  "whenNotTo": "Hysteretic or saturated materials, where the energy depends on the path taken and part of it is lost as heat.",
+  "commonMistakes": "Using the vacuum formula inside a core. Applying this to a permanent magnet or to saturated iron.",
+  "validity": "Exact for linear materials. In vacuum it reduces to B²/(2μ₀).",
+  "symbols": {
+    "u": "The magnetic energy per cubic metre in the material.",
+    "H": "The size of the H field; in a linear isotropic material it is parallel to B.",
+    "B": "The size of the magnetic field."
+  }
+}

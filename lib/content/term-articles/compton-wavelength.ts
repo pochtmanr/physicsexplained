@@ -13,8 +13,8 @@ export const comptonWavelength: TermArticle = {
   },
   definition: [
     {
-      en: "The Compton wavelength of a particle of mass $m$ is the length $\\lambda_C = h/(mc)$, built from the [[term:planck-constant|Planck constant]], the mass and the speed of light. For the electron it is $2.42631023867 \\times 10^{-12}$ m, about 2.43 picometres.",
-      he: "אורך גל קומפטון של חלקיק בעל מסה $m$ הוא האורך $\\lambda_C = h/(mc)$, הבנוי מ[[term:planck-constant|קבוע פלאנק]], מהמסה וממהירות האור. לאלקטרון הוא $2.42631023867 \\times 10^{-12}$ m, כ־2.43 פיקומטר.",
+      en: "The Compton wavelength of a particle of mass $m$ is the length $\\lambda_C = h/(mc)$, built from the [[term:planck-constant|Planck constant]], the mass and the speed of light. For the electron it is $2.42631023538 \\times 10^{-12}$ m, about 2.43 picometres.",
+      he: "אורך גל קומפטון של חלקיק בעל מסה $m$ הוא האורך $\\lambda_C = h/(mc)$, הבנוי מ[[term:planck-constant|קבוע פלאנק]], מהמסה וממהירות האור. לאלקטרון הוא $2.42631023538 \\times 10^{-12}$ m, כ־2.43 פיקומטר.",
     },
     {
       en: "It has a simple meaning: a [[term:photon|photon]] whose wavelength equals $\\lambda_C$ carries an energy equal to the particle's [[term:rest-energy|rest energy]] $mc^2$. For the electron that photon is a gamma ray of 511 keV. Heavier particles have shorter Compton wavelengths: the proton's is about 1.32 femtometres, some 1836 times shorter than the electron's.",
@@ -92,8 +92,8 @@ export const comptonWavelength: TermArticle = {
     {
       tex: "\\lambda_C = \\frac{h}{mc}",
       text: {
-        en: "The Compton wavelength of a particle of mass m. For the electron it is 2.42631023867 × 10⁻¹² m.",
-        he: "אורך גל קומפטון של חלקיק בעל מסה ⁦m⁩. לאלקטרון הוא ⁦2.42631023867 × 10⁻¹² m⁩.",
+        en: "The Compton wavelength of a particle of mass m. For the electron it is 2.42631023538 × 10⁻¹² m.",
+        he: "אורך גל קומפטון של חלקיק בעל מסה ⁦m⁩. לאלקטרון הוא ⁦2.42631023538 × 10⁻¹² m⁩.",
       },
       topic: { branchSlug: "quantum", topicSlug: "the-momentum-of-light" },
     },
@@ -124,8 +124,8 @@ export const comptonWavelength: TermArticle = {
   table: {
     title: { en: "Compton wavelengths of particles", he: "אורכי גל קומפטון של חלקיקים" },
     intro: {
-      en: "Calculated from CODATA 2018 masses and the exact SI values of h and c. The carbon-12 row uses the mass of the whole atom, 12 u: it is why X-rays scattered off a tightly bound electron, where the atom takes the recoil, look unshifted.",
-      he: "מחושבים ממסות CODATA 2018 ומהערכים המדויקים ב־SI של ⁦h⁩ ו־⁦c⁩. שורת הפחמן־12 משתמשת במסה של האטום כולו, ⁦12 u⁩: לכן קרני רנטגן שמתפזרות מאלקטרון קשור היטב, שבו האטום לוקח את הרתיעה, נראות בלתי מוסטות.",
+      en: "Calculated from CODATA 2022 masses and the exact SI values of h and c. The carbon-12 row uses the mass of the whole atom, 12 u: it is why X-rays scattered off a tightly bound electron, where the atom takes the recoil, look unshifted.",
+      he: "מחושבים ממסות CODATA 2022 ומהערכים המדויקים ב־SI של ⁦h⁩ ו־⁦c⁩. שורת הפחמן־12 משתמשת במסה של האטום כולו, ⁦12 u⁩: לכן קרני רנטגן שמתפזרות מאלקטרון קשור היטב, שבו האטום לוקח את הרתיעה, נראות בלתי מוסטות.",
     },
     header: [
       { en: "Particle", he: "חלקיק" },
@@ -178,8 +178,8 @@ export const comptonWavelength: TermArticle = {
       year: "2019",
       title: { en: "Exact constants", he: "קבועים מדויקים" },
       text: {
-        en: "With the SI redefinition h and c become exact, so the electron's Compton wavelength is limited only by its mass. CODATA 2018 gives it to about 3 parts in 10 billion.",
-        he: "עם ההגדרה מחדש של ה־SI ‏⁦h⁩ ו־⁦c⁩ הופכים למדויקים, כך שאורך גל קומפטון של האלקטרון מוגבל רק על ידי המסה שלו. CODATA 2018 נותן אותו בדיוק של כ־3 חלקים ל־10 מיליארד.",
+        en: "With the SI redefinition h and c become exact, so the electron's Compton wavelength is limited only by its mass. CODATA 2022 gives it to about 3 parts in 10 billion.",
+        he: "עם ההגדרה מחדש של ה־SI ‏⁦h⁩ ו־⁦c⁩ הופכים למדויקים, כך שאורך גל קומפטון של האלקטרון מוגבל רק על ידי המסה שלו. CODATA 2022 נותן אותו בדיוק של כ־3 חלקים ל־10 מיליארד.",
       },
     },
   ],
@@ -187,8 +187,8 @@ export const comptonWavelength: TermArticle = {
     {
       question: { en: "What is the Compton wavelength of the electron?", he: "מהו אורך גל קומפטון של האלקטרון?" },
       answer: {
-        en: "λ_C = h/(m_e c) = 2.42631023867 × 10⁻¹² m, about 2.43 pm. Its reduced form ħ/(m_e c) is about 386 fm.",
-        he: "⁦λ_C = h/(m_e c) = 2.42631023867 × 10⁻¹² m⁩, כ־⁦2.43 pm⁩. הצורה המצומצמת שלו ⁦ħ/(m_e c)⁩ היא כ־⁦386 fm⁩.",
+        en: "λ_C = h/(m_e c) = 2.42631023538 × 10⁻¹² m, about 2.43 pm. Its reduced form ħ/(m_e c) is about 386 fm.",
+        he: "⁦λ_C = h/(m_e c) = 2.42631023538 × 10⁻¹² m⁩, כ־⁦2.43 pm⁩. הצורה המצומצמת שלו ⁦ħ/(m_e c)⁩ היא כ־⁦386 fm⁩.",
       },
     },
     {

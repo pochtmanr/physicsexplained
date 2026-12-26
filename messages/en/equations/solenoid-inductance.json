@@ -1,0 +1,15 @@
+{
+  "name": "Inductance of a Long Solenoid",
+  "whatItSolves": "Gives the self-inductance of a long solenoid from its dimensions. Doubling the turns quadruples it: one factor from the stronger field, one from more turns to catch it.",
+  "whenToUse": "Designing or estimating air-cored coils that are much longer than they are wide.",
+  "whenNotTo": "Short coils, where the field leaks out of the ends and the true value is lower. Iron-cored coils, where μ₀ is replaced by the core's permeability.",
+  "commonMistakes": "Using turns per metre where the total number of turns belongs. Forgetting that N is squared. Using the diameter in place of the area.",
+  "validity": "Exact for an ideal long solenoid in vacuum; an overestimate for a short one.",
+  "symbols": {
+    "L": "The self-inductance of the solenoid.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "N": "The total number of turns.",
+    "A": "The cross-sectional area of the solenoid.",
+    "ell": "The length of the solenoid."
+  }
+}

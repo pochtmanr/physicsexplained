@@ -1,0 +1,14 @@
+{
+  "name": "Electric Flux Through a Flat Surface",
+  "whatItSolves": "Gives the electric flux through a flat surface of area A in a uniform field of strength E. Only the part of the field along the normal, E·cos θ, goes through; the rest runs along the surface.",
+  "whenToUse": "A flat sheet, window or face of a box in a field that is the same all over it. It is also the flux through each small patch of a curved surface, which is how the general definition is built.",
+  "whenNotTo": "When the field changes over the surface or the surface is curved: then add up the patches, as the integral does. For the field at a point, which a flux does not give.",
+  "commonMistakes": "Measuring the angle from the surface instead of from its normal, which swaps cosine and sine. Dropping the sign when the field goes through against the normal. Using degrees in a calculator set to radians.",
+  "validity": "Holds for a flat surface in a uniform field. The sign follows the choice of normal: positive when the field goes through the way the normal points.",
+  "symbols": {
+    "Phi_E": "The electric flux through the surface.",
+    "E": "Strength of the uniform electric field.",
+    "A": "Area of the flat surface.",
+    "theta": "Angle between the field and the normal to the surface."
+  }
+}

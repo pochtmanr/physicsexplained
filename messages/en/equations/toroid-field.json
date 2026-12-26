@@ -1,0 +1,15 @@
+{
+  "name": "Field Inside a Toroid",
+  "whatItSolves": "Gives the magnetic field inside a coil wound on a ring. The field runs round the ring and is stronger near the inner edge. Outside the windings, in the hole and beyond, it is zero.",
+  "whenToUse": "Toroidal inductors and transformers, and the main field of a tokamak.",
+  "whenNotTo": "Points outside the windings. A loosely wound ring, where field leaks between the turns.",
+  "commonMistakes": "Treating the field as uniform across the winding. Using turns per metre here; N is the total number of turns. Measuring r from the centre of the winding's cross-section instead of from the ring's axis.",
+  "validity": "Exact inside an ideal, closely wound toroid of any cross-section, in vacuum.",
+  "symbols": {
+    "B": "The size of the field inside the windings, directed round the ring.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "N": "The total number of turns.",
+    "I": "The current in the winding.",
+    "r": "The distance from the central axis of the ring."
+  }
+}

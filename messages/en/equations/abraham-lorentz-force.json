@@ -1,0 +1,15 @@
+{
+  "name": "Abraham-Lorentz Force",
+  "whatItSolves": "Gives the recoil force a radiating charge feels from its own field. It depends on the rate of change of the acceleration, so the equation of motion, m·a = F_ext + F_rad, becomes third order in time.",
+  "whenToUse": "Estimating radiation damping when it is a small correction, averaged over a cycle of periodic motion.",
+  "whenNotTo": "Taking its solutions literally: the equation admits runaway and pre-acceleration solutions that are not physical.",
+  "commonMistakes": "Expecting the force to be proportional to the acceleration or the velocity. Forgetting that on average it removes exactly the Larmor power for periodic motion.",
+  "validity": "A non-relativistic result for a point charge, trustworthy only when the external force changes slowly on the time scale τ₀.",
+  "symbols": {
+    "F_rad": "The force on the charge from its own radiation.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "q": "The charge of the particle.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "a_dot": "The rate of change of the acceleration, the jerk."
+  }
+}

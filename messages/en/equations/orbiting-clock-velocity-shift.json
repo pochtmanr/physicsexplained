@@ -1,0 +1,12 @@
+{
+  "name": "Clock Rate Loss from Orbital Speed",
+  "whatItSolves": "Gives the fraction by which a moving clock runs slow. For a GPS satellite (β ≈ 1.29 × 10⁻⁵) it is a loss of about 7.2 microseconds a day.",
+  "whenToUse": "For the special-relativity part of the correction to a clock on a satellite, an aircraft or a space station. Multiply by the elapsed time to get the accumulated lag.",
+  "whenNotTo": "As the whole correction for a satellite: the gravitational shift has the opposite sign and, for GPS, is about six times larger.",
+  "commonMistakes": "Forgetting the minus sign: the moving clock loses time. Using the speed in km/s without dividing by c. Leaving out the gravitational part.",
+  "validity": "The square-root form is exact in special relativity for a clock at speed βc in an inertial frame; −β²/2 is its low-speed approximation.",
+  "symbols": {
+    "rate": "Fraction by which the moving clock gains (positive) or loses (negative) against a clock at rest.",
+    "beta": "Speed of the clock as a fraction of c."
+  }
+}

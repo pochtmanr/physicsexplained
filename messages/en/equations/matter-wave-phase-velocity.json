@@ -1,0 +1,12 @@
+{
+  "name": "Phase Velocity of a Matter Wave",
+  "whatItSolves": "Gives the speed of the crests of the wave that goes with a particle moving at speed v, when the whole energy of the particle is counted, rest energy included: E/p = c²/v. It is always greater than the speed of light.",
+  "whenToUse": "De Broglie's own argument, and any relativistic treatment of matter waves. Together with the group velocity, which equals v, it gives v_p·v_g = c².",
+  "whenNotTo": "As the speed of anything that carries energy or a signal: that is the group velocity, v. With the non-relativistic dispersion relation, which leaves out the rest energy and gives crests at v/2 instead.",
+  "commonMistakes": "Taking the result above c as a contradiction of relativity: crests carry no signal. Confusing phase and group velocity. Mixing the relativistic value c²/v with the non-relativistic v/2.",
+  "symbols": {
+    "v_p": "Phase velocity: the speed of the crests.",
+    "c": "Speed of light in vacuum.",
+    "v": "Speed of the particle, which is also the group velocity of its wave."
+  }
+}

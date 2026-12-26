@@ -1,0 +1,16 @@
+{
+  "name": "Cutoff Frequency of a Rectangular Waveguide",
+  "whatItSolves": "Gives the lowest frequency at which each mode can travel down a hollow rectangular metal guide. The dominant mode, with m = 1 and n = 0, cuts off at c/(2a): the guide must be at least half a wavelength wide.",
+  "whenToUse": "Choosing waveguide sizes for radar and microwave links, and finding the band in which only one mode propagates.",
+  "whenNotTo": "Guides filled with a dielectric, where c is replaced by the speed in the filling. Optical fibres, which guide by total reflection.",
+  "commonMistakes": "Swapping a and b. Operating too close to cutoff, where losses and dispersion are large.",
+  "validity": "Exact for an air-filled guide with perfectly conducting walls.",
+  "symbols": {
+    "f_c": "The cutoff frequency of the mode: below it the mode does not propagate.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "m": "The number of half-waves across the width a.",
+    "a": "The wider inside dimension of the guide.",
+    "n": "The number of half-waves across the height b.",
+    "b": "The narrower inside dimension of the guide."
+  }
+}

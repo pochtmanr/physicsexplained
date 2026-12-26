@@ -92,21 +92,51 @@ export const equations: readonly Equation[] = [
     slug: EQ.relation,
     latex: "\\lambda = \\frac{h}{p}",
     relatedTopicSlugs: [TOPIC, "electron-diffraction", "the-double-slit-one-at-a-time"],
+    kind: "law",
+    symbols: [
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "p", tex: "p", unit: "kg·m/s" },
+    ],
   },
   {
     slug: EQ.kinetic,
     latex: "\\lambda = \\frac{hc}{\\sqrt{K^2 + 2K m c^2}}",
     relatedTopicSlugs: [TOPIC, "electron-diffraction"],
+    kind: "derived",
+    symbols: [
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+      { key: "K", tex: "K", unit: "J" },
+      { key: "m", tex: "m", unit: "kg" },
+    ],
   },
   {
     slug: EQ.voltage,
     latex: "\\lambda = \\frac{h}{\\sqrt{2 m_e e V}} \\approx \\frac{1.226\\ \\text{nm}}{\\sqrt{V / \\text{volt}}}",
     relatedTopicSlugs: [TOPIC, "electron-diffraction"],
+    kind: "derived",
+    symbols: [
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "m_e", tex: "m_e", unit: "kg", value: "9.1093837139 \\times 10^{-31}" },
+      { key: "e", tex: "e", unit: "C", value: "1.602176634 \\times 10^{-19}" },
+      { key: "V", tex: "V", unit: "V" },
+    ],
   },
   {
     slug: EQ.orbit,
     latex: "n\\lambda = 2\\pi r \\quad\\Rightarrow\\quad L = \\frac{n h}{2\\pi}",
     relatedTopicSlugs: [TOPIC, "the-bohr-atom"],
+    kind: "derived",
+    symbols: [
+      { key: "n", tex: "n", unit: "1" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+      { key: "r", tex: "r", unit: "m" },
+      { key: "L", tex: "L", unit: "J·s" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+    ],
   },
 ];
 

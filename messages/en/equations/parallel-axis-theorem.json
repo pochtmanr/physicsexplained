@@ -1,0 +1,14 @@
+{
+  "name": "Parallel-Axis Theorem",
+  "whatItSolves": "Gives the moment of inertia about any axis from the moment of inertia about the parallel axis through the centre of mass, by adding the total mass times the square of the distance between the two axes.",
+  "whenToUse": "A rod pivoted at its end, a pendulum with a real body, a wheel turning about a point on its rim.",
+  "whenNotTo": "One of the two axes must pass through the centre of mass. It cannot take you directly between two axes that both miss it.",
+  "commonMistakes": "Starting from an axis that is not through the centre of mass. Forgetting to square the distance. Using it for axes that are not parallel.",
+  "validity": "Exact for any rigid body, for two parallel axes of which one passes through the centre of mass.",
+  "symbols": {
+    "I": "Moment of inertia about the chosen axis.",
+    "I_cm": "Moment of inertia about the parallel axis through the centre of mass.",
+    "M": "Total mass of the body.",
+    "d": "Distance between the two axes."
+  }
+}

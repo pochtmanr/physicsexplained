@@ -1,0 +1,14 @@
+{
+  "name": "Electric Field from the Potentials",
+  "whatItSolves": "Gives the electric field when fields change in time. It has two parts: the downhill slope of the scalar potential, and the rate at which the vector potential changes. The second part is the induced field of Faraday's law.",
+  "whenToUse": "Electrodynamics with potentials: radiation, waveguides, and the motion of charges in changing fields.",
+  "whenNotTo": "Electrostatics, where the second term is zero and E = −∇V is enough.",
+  "commonMistakes": "Leaving out the ∂A/∂t term when the magnetic field changes. Forgetting that V and A are not unique, although E is.",
+  "validity": "Exact. With B = ∇×A it satisfies Faraday's law automatically.",
+  "symbols": {
+    "E": "The electric field.",
+    "V": "The scalar potential.",
+    "A": "The vector potential.",
+    "t": "Time."
+  }
+}

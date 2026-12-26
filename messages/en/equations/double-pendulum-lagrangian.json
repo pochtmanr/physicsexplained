@@ -1,0 +1,20 @@
+{
+  "name": "Lagrangian of a Double Pendulum",
+  "whatItSolves": "Gives the Lagrangian of a double pendulum: one pendulum hung from the bob of another. The Euler-Lagrange equations then give two coupled equations of motion.",
+  "whenToUse": "Deriving or simulating the motion of a double pendulum, a standard example of chaos.",
+  "whenNotTo": "Rods with mass, or friction at the pivots, change it.",
+  "commonMistakes": "Leaving out the cross term with cos(θ₁ − θ₂). Forgetting that the upper bob carries both masses in the first and fourth terms. Confusing the Lagrangian L with the lengths L₁ and L₂.",
+  "validity": "Exact for point bobs on rigid massless rods moving in a vertical plane, with both angles measured from the downward vertical and potential energy zero at the pivot.",
+  "symbols": {
+    "L": "Lagrangian of the double pendulum.",
+    "m1": "Mass of the upper bob.",
+    "m2": "Mass of the lower bob.",
+    "L1": "Length of the upper rod.",
+    "L2": "Length of the lower rod.",
+    "theta1": "Angle of the upper rod from the vertical.",
+    "theta2": "Angle of the lower rod from the vertical.",
+    "theta1_dot": "Angular velocity of the upper rod.",
+    "theta2_dot": "Angular velocity of the lower rod.",
+    "g": "Acceleration of free fall."
+  }
+}

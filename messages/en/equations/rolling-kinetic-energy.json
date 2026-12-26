@@ -1,0 +1,15 @@
+{
+  "name": "Kinetic Energy of a Rolling Body",
+  "whatItSolves": "Gives the total kinetic energy of a body that rolls without slipping, as the energy of sliding ½·m·v² times a shape factor 1 + I/(m·R²).",
+  "whenToUse": "Balls, cylinders and hoops rolling down slopes. The factor is 7/5 for a solid sphere, 3/2 for a solid cylinder, 5/3 for a hollow sphere and 2 for a hoop, which is why the solid sphere wins the race.",
+  "whenNotTo": "If the body slips, v and ω are no longer tied together and the two energies must be added separately.",
+  "commonMistakes": "Leaving out the rotational part. Using the shape factor of a different body. Thinking that mass or radius decide which body rolls fastest; only the shape does.",
+  "validity": "Holds for rolling without slipping, v = ω·R, with I taken about the axis through the centre of mass.",
+  "symbols": {
+    "KE": "Total kinetic energy, of translation and rotation together.",
+    "m": "Mass of the body.",
+    "v": "Speed of the centre of mass.",
+    "I": "Moment of inertia about the axis through the centre of mass.",
+    "R": "Radius of the body."
+  }
+}

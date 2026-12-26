@@ -1,0 +1,16 @@
+{
+  "name": "Hawking Temperature",
+  "whatItSolves": "Gives the temperature of the thermal radiation from a non-rotating black hole. It is inversely proportional to the mass: about 6 × 10⁻⁸ K for a hole of one solar mass.",
+  "whenToUse": "For the black-body spectrum of Hawking radiation. A black hole heavier than about the mass of the Moon is colder than the cosmic background and gains more than it loses.",
+  "whenNotTo": "For rotating or charged holes (use the surface gravity). In the last moments of evaporation, where the approximation fails.",
+  "commonMistakes": "Expecting large holes to be hot. Forgetting that a black hole heats up as it loses energy: its heat capacity is negative.",
+  "validity": "Semiclassical, for a Schwarzschild black hole much heavier than the Planck mass.",
+  "symbols": {
+    "T_H": "Hawking temperature, as measured far from the hole.",
+    "hbar": "Reduced Planck constant, h/2π.",
+    "c": "Speed of light in vacuum.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the black hole.",
+    "k_B": "Boltzmann constant."
+  }
+}

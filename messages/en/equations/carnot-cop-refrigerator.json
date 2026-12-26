@@ -1,0 +1,13 @@
+{
+  "name": "Carnot Limit for a Refrigerator",
+  "whatItSolves": "Gives the largest coefficient of performance a refrigerator can have between a cold space at T_c and warm surroundings at T_h. A freezer at −18 °C in a kitchen at 25 °C cannot exceed 255/43, about 5.9.",
+  "whenToUse": "Finding the least work needed to remove heat from a cold space. Seeing why cooling gets harder as the cold temperature falls: the limit goes to zero as T_c goes to zero.",
+  "whenNotTo": "As the performance of a real machine; real refrigerators reach about 40 to 50 % of the limit. With temperatures in degrees Celsius.",
+  "commonMistakes": "Using Celsius temperatures. Putting T_h on top, which gives the heat-pump limit. Taking the limit as the value of a real machine.",
+  "validity": "The equality holds for a reversible (Carnot) cycle between two reservoirs at fixed temperatures; every real refrigerator falls below it.",
+  "symbols": {
+    "COP_max": "Largest possible coefficient of performance of the refrigerator.",
+    "T_c": "Absolute temperature of the cold space.",
+    "T_h": "Absolute temperature of the warm surroundings."
+  }
+}

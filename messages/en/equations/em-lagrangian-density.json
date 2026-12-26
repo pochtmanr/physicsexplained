@@ -1,0 +1,15 @@
+{
+  "name": "Lagrangian Density of Electromagnetism",
+  "whatItSolves": "Encodes all of electrodynamics in one Lorentz scalar. The first term is the free field, equal to (ε₀/2)(E² − c²B²); the second couples the potential to the current. Making the action stationary gives Maxwell's equations with sources, and its gauge invariance requires the conservation of charge.",
+  "whenToUse": "Deriving the field equations, finding conserved quantities, and as the classical starting point of quantum electrodynamics.",
+  "whenNotTo": "The motion of the charges themselves, which needs the particles' own Lagrangian added.",
+  "commonMistakes": "Dropping the 1/μ₀ in SI units. Sign errors in the coupling term, which depend on the metric convention.",
+  "validity": "Exact for classical electrodynamics in vacuum with prescribed sources.",
+  "symbols": {
+    "L": "The Lagrangian density of the field and its coupling to charges.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "F": "The field tensor.",
+    "A": "The four-potential.",
+    "J": "The four-current."
+  }
+}

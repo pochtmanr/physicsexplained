@@ -1,0 +1,14 @@
+{
+  "name": "Lyapunov Divergence",
+  "whatItSolves": "Gives how the distance between two nearly equal states of a system grows with time. λ is the Lyapunov exponent.",
+  "whenToUse": "Measuring chaos: with λ > 0, tiny differences at the start grow exponentially, and prediction is possible only up to a time that grows with the logarithm of the starting accuracy.",
+  "whenNotTo": "Once the distance is as large as the region the motion fills, it stops growing.",
+  "commonMistakes": "Taking chaos for randomness: the equations are deterministic. Using it for large separations.",
+  "validity": "An approximation for very small separations, averaged over a long time.",
+  "symbols": {
+    "dz": "Distance between the two states in phase space at time t.",
+    "dz0": "Distance between them at the start.",
+    "lambda": "Lyapunov exponent.",
+    "t": "Time."
+  }
+}

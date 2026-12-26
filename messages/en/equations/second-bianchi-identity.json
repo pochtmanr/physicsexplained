@@ -1,0 +1,12 @@
+{
+  "name": "Second (Differential) Bianchi Identity",
+  "whatItSolves": "States that the covariant derivatives of the Riemann tensor, summed over the cyclic orders of three indices, vanish. It holds for every metric, as div curl = 0 holds for every vector field.",
+  "whenToUse": "To derive the contracted identity, which makes the Einstein tensor divergence-free and so compatible with the conservation of energy and momentum.",
+  "whenNotTo": "As a field equation: it is a geometric identity and does not restrict the metric.",
+  "commonMistakes": "Using partial derivatives in place of covariant ones. Cycling the wrong three indices.",
+  "validity": "Exact on any smooth manifold with the Levi-Civita connection.",
+  "symbols": {
+    "nabla": "Covariant derivative.",
+    "R": "Riemann curvature tensor."
+  }
+}

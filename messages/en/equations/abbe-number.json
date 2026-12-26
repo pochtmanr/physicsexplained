@@ -1,0 +1,14 @@
+{
+  "name": "Abbe Number",
+  "whatItSolves": "Rates how strongly a glass spreads colours with a single number: its refracting power in yellow divided by the spread of index from blue to red. A high number means low dispersion.",
+  "whenToUse": "Choosing glasses for lenses and pairing a crown with a flint to cancel colour error.",
+  "whenNotTo": "Describing dispersion outside the visible range, or in detail within it.",
+  "commonMistakes": "Reading a high Abbe number as high dispersion; it is the reverse. Swapping the F and C lines, which changes the sign.",
+  "validity": "A definition, using three standard spectral lines.",
+  "symbols": {
+    "V_d": "The Abbe number of the glass.",
+    "n_d": "The refractive index at the helium d line, 587.6 nm.",
+    "n_F": "The refractive index at the hydrogen F line, 486.1 nm.",
+    "n_C": "The refractive index at the hydrogen C line, 656.3 nm."
+  }
+}

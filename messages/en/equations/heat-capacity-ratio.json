@@ -1,0 +1,13 @@
+{
+  "name": "Heat Capacity Ratio",
+  "whatItSolves": "Defines the adiabatic index γ of a gas: its heat capacity at constant pressure divided by its heat capacity at constant volume. It is 5/3 for a monatomic gas and 7/5 for a diatomic gas such as air.",
+  "whenToUse": "Adiabatic processes, where γ is the exponent in PV^γ = const. Finding one heat capacity from the other.",
+  "whenNotTo": "Assuming a fixed value over a wide range of temperature; γ falls as rotation and vibration of the molecules become active.",
+  "commonMistakes": "Inverting the ratio; γ is always greater than 1. Using 5/3 for air. Mixing a molar heat capacity with a specific one.",
+  "validity": "A definition. Both heat capacities must be for the same amount of gas, per mole or per kilogram.",
+  "symbols": {
+    "gamma": "Adiabatic index.",
+    "C_p": "Molar heat capacity at constant pressure.",
+    "C_v": "Molar heat capacity at constant volume."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "The Minkowski Metric",
+  "whatItSolves": "Writes the invariant interval of special relativity as a metric tensor. The interval is positive for timelike separations, zero for light and negative for spacelike ones.",
+  "whenToUse": "For flat spacetime in inertial coordinates, and as the form every metric takes at one point in a freely falling frame.",
+  "whenNotTo": "Where gravity matters over the region considered: the metric then varies from place to place.",
+  "commonMistakes": "Mixing this mostly-minus convention with the mostly-plus one, diag(−1, +1, +1, +1), used in other texts and in some later articles here. Forgetting that the first coordinate is ct, not t.",
+  "validity": "Exact in special relativity, in inertial Cartesian coordinates, with the convention (+, −, −, −).",
+  "symbols": {
+    "eta": "Metric of flat spacetime in the coordinates (ct, x, y, z).",
+    "ds2": "Squared interval between two neighbouring events.",
+    "c": "Speed of light in vacuum.",
+    "t": "Time coordinate.",
+    "x": "Cartesian space coordinates."
+  }
+}

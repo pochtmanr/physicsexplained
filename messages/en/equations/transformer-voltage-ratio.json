@@ -1,0 +1,15 @@
+{
+  "name": "Transformer Voltage Ratio",
+  "whatItSolves": "Gives the output voltage of a transformer from the numbers of turns. The same changing flux threads every turn of both windings, so each winding's voltage is proportional to its turns.",
+  "whenToUse": "Ideal transformers on alternating current: mains adaptors, power transmission, audio and signal transformers.",
+  "whenNotTo": "Direct current, which induces nothing. Loosely coupled coils. A heavily loaded real transformer, whose output sags.",
+  "commonMistakes": "Inverting the ratio. Applying it to DC. Assuming the current scales the same way as the voltage; it scales inversely.",
+  "validity": "Exact for an ideal transformer with perfect coupling, where V = N dΦ/dt holds for both windings with the same flux.",
+  "symbols": {
+    "V_s": "The voltage across the secondary.",
+    "V_p": "The voltage across the primary.",
+    "N_s": "The number of turns on the secondary.",
+    "N_p": "The number of turns on the primary.",
+    "n": "The turns ratio, N_s divided by N_p."
+  }
+}

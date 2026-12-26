@@ -1,0 +1,13 @@
+{
+  "name": "Moment of Inertia of a Solid Sphere",
+  "whatItSolves": "Gives the moment of inertia of a uniform solid sphere about any diameter.",
+  "whenToUse": "Marbles, billiard balls, bowling balls, a first model of a planet. Its rolling coefficient I/(m·R²) is 2/5.",
+  "whenNotTo": "A hollow shell has ⅔·m·R². A planet with a dense core has less than 2/5.",
+  "commonMistakes": "Using 2/3, which is for a hollow shell. Using the diameter for R.",
+  "validity": "Holds for a sphere of uniform density, about any axis through its centre.",
+  "symbols": {
+    "I": "Moment of inertia about a diameter.",
+    "m": "Mass of the sphere.",
+    "R": "Radius of the sphere."
+  }
+}

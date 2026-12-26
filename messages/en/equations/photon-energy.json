@@ -3,5 +3,12 @@
   "whatItSolves": "Gives the energy carried by one quantum of light (a photon) from its frequency ν, or from its wavelength λ in vacuum. Planck's constant h converts frequency into energy.",
   "whenToUse": "Whenever light is absorbed or emitted one quantum at a time: the photoelectric effect, atomic spectral lines, photon counting, the energy of X-ray or gamma-ray photons. With hc = 1239.84 eV·nm, E in eV is 1239.84 divided by λ in nm.",
   "whenNotTo": "For the total energy of a light beam, multiply by the number of photons; the formula is per photon. Inside a material, use the frequency, not the shortened wavelength there, because the frequency is what stays fixed.",
-  "commonMistakes": "Mixing nanometres with hc in J·m. Using f and ν for different things in the same calculation. Thinking a brighter beam means more energetic photons; brightness is the number of photons, the frequency sets the energy of each."
+  "commonMistakes": "Mixing nanometres with hc in J·m. Using f and ν for different things in the same calculation. Thinking a brighter beam means more energetic photons; brightness is the number of photons, the frequency sets the energy of each.",
+  "symbols": {
+    "E": "Energy of one photon.",
+    "h": "Planck constant.",
+    "nu": "Frequency of the light.",
+    "c": "Speed of light in vacuum.",
+    "lambda": "Wavelength of the light in vacuum."
+  }
 }

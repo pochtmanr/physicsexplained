@@ -1,0 +1,14 @@
+{
+  "name": "Boltzmann Distribution",
+  "whatItSolves": "Gives the probability that a system in contact with a heat bath is found in a particular microstate of energy E_i. The probability falls exponentially with the energy, measured in units of k_B T, and the partition function Z makes the probabilities add up to 1.",
+  "whenToUse": "Any system at a fixed temperature: populations of energy levels, the height of particles in gravity, the alignment of spins in a field. The ratio of the probabilities of two states is e^(−βΔE), the Boltzmann factor, and does not need Z.",
+  "whenNotTo": "For an isolated system, where all accessible microstates are equally likely. For the probability of an energy when several microstates share it, which needs their number as well. For identical quantum particles at low temperature, which need Bose–Einstein or Fermi–Dirac statistics.",
+  "commonMistakes": "Leaving out the number of states that share an energy. Using degrees Celsius in β. Forgetting to divide by Z. Dropping the minus sign in the exponent.",
+  "validity": "Holds for a system of fixed volume and particle number in equilibrium with a much larger heat bath (the canonical ensemble), with β = 1/(k_B T).",
+  "symbols": {
+    "p_i": "Probability of finding the system in microstate i.",
+    "beta": "Thermodynamic beta, 1/(k_B T).",
+    "E_i": "Energy of microstate i.",
+    "Z": "Partition function."
+  }
+}

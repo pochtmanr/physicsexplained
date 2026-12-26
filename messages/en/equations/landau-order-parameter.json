@@ -1,0 +1,14 @@
+{
+  "name": "Order Parameter in Landau Theory",
+  "whatItSolves": "Gives the value of the order parameter that minimises the Landau free energy below the critical temperature. There are two equal minima, one positive and one negative, and the system falls into one of them.",
+  "whenToUse": "Showing how order appears continuously below the critical temperature in a mean-field theory. Reading off the mean-field exponent β = 1/2.",
+  "whenNotTo": "Above the critical temperature, where the only minimum is m = 0. For quantitative work on real systems in three dimensions, where the exponent is about 0.326.",
+  "commonMistakes": "Using it for positive t, where the square root has no real value and m = 0. Dropping the factor 2 in the denominator. Taking the exponent 1/2 as a measured value.",
+  "validity": "Holds within Landau theory for reduced temperature below zero and small order parameter.",
+  "symbols": {
+    "m": "Order parameter at the minimum of the free energy.",
+    "a": "Positive coefficient of the quadratic term of the Landau free energy.",
+    "t": "Reduced temperature, negative here.",
+    "b": "Positive coefficient of the quartic term."
+  }
+}

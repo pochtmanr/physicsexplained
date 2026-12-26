@@ -1,0 +1,13 @@
+{
+  "name": "The Inverse Metric",
+  "whatItSolves": "Defines the metric with upper indices as the matrix inverse of the metric with lower indices. It is the one that raises indices.",
+  "whenToUse": "To raise indices, to compute Christoffel symbols and to contract the Ricci tensor into the Ricci scalar.",
+  "whenNotTo": "At points where the determinant of the metric is zero in the chosen coordinates.",
+  "commonMistakes": "Taking the reciprocal of each component: that works only for a diagonal metric. Forgetting the sum over the repeated index.",
+  "validity": "A definition, valid wherever the metric is invertible.",
+  "symbols": {
+    "g_inv": "Inverse metric.",
+    "g": "Metric tensor at the point; it is symmetric in its two indices.",
+    "delta": "Kronecker delta: 1 when the two indices are equal, 0 otherwise."
+  }
+}

@@ -163,4 +163,10 @@ describe("sitemap", () => {
     const again = (await sitemap()).filter((e) => e.url === "https://physics.it.com/he/dictionary/entropy");
     expect(again).toHaveLength(1);
   });
+
+  it("lists no frame-only page", async () => {
+    rows.value = [];
+    const urls = (await sitemap()).map((e) => e.url);
+    expect(urls.filter((url) => /\/embed(\/|$)/.test(url))).toEqual([]);
+  });
 });

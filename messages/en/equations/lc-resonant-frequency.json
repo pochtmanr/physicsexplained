@@ -1,0 +1,13 @@
+{
+  "name": "Resonant Frequency of an LC Circuit",
+  "whatItSolves": "Gives the frequency at which energy swings back and forth between a capacitor and an inductor, and at which a driven RLC circuit responds most strongly.",
+  "whenToUse": "Tuning radios, designing filters and oscillators. Divide by 2π for the frequency in hertz.",
+  "whenNotTo": "A heavily damped circuit, which does not oscillate at all.",
+  "commonMistakes": "Forgetting the 2π when hertz are wanted. Forgetting the square root.",
+  "validity": "Exact for an ideal LC circuit, and for the peak current of a driven series RLC circuit. With resistance the free ringing is slightly slower.",
+  "symbols": {
+    "omega_0": "The natural angular frequency of the circuit.",
+    "L": "The inductance.",
+    "C": "The capacitance."
+  }
+}

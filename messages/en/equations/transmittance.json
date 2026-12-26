@@ -1,0 +1,16 @@
+{
+  "name": "Transmittance",
+  "whatItSolves": "Turns an amplitude transmission coefficient into the fraction of power transmitted. The factor in front allows for the different wave speed in the second medium and for the change in the width of the beam on refraction.",
+  "whenToUse": "Each polarization separately, below the critical angle.",
+  "whenNotTo": "Beyond the critical angle, where no power is transmitted.",
+  "commonMistakes": "Using |t|² alone, which breaks energy conservation. Inverting the ratio of indices or of cosines.",
+  "validity": "Exact for transparent, non-magnetic media. With the reflectance it gives R + T = 1 at every angle below the critical angle.",
+  "symbols": {
+    "T": "The transmittance: the fraction of the incident power that is transmitted.",
+    "n_2": "The refractive index of the medium the light enters.",
+    "theta_t": "The angle of the transmitted ray from the normal, given by Snell's law.",
+    "n_1": "The refractive index of the medium the light comes from.",
+    "theta_i": "The angle of incidence, measured from the normal to the surface.",
+    "t": "The size of the amplitude transmission coefficient, t_s or t_p."
+  }
+}

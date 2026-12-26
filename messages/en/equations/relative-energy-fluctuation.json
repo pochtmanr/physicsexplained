@@ -1,0 +1,12 @@
+{
+  "name": "Relative Energy Fluctuation of an Ideal Gas",
+  "whatItSolves": "Gives the standard deviation of the energy of a monatomic ideal gas as a fraction of its mean energy. It falls as one over the square root of the number of atoms, which is why thermodynamic quantities of large samples look exact.",
+  "whenToUse": "Judging whether fluctuations matter for a system of N particles: about one part in 10¹² for a mole of gas, a few per cent for a few hundred atoms.",
+  "whenNotTo": "For other systems the factor under the root differs, though the dependence on 1/√N stays. Near a critical point, where fluctuations are not suppressed in this way.",
+  "commonMistakes": "Using the number of moles in place of the number of atoms. Reading it as an absolute fluctuation; the absolute fluctuation grows as √N.",
+  "validity": "Holds for a monatomic ideal gas in contact with a heat bath, for which the mean energy is (3/2) N k_B T and the heat capacity is (3/2) N k_B.",
+  "symbols": {
+    "ratio": "Standard deviation of the energy divided by the mean energy.",
+    "N": "Number of atoms."
+  }
+}

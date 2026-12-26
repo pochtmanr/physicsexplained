@@ -1,0 +1,14 @@
+{
+  "name": "Power Balance of an Ideal Transformer",
+  "whatItSolves": "Says that an ideal transformer delivers as much power as it takes in. It trades voltage for current and cannot create energy.",
+  "whenToUse": "Relating the currents on the two sides once the voltages are known.",
+  "whenNotTo": "Real transformers when the few percent lost in the copper and the core matters.",
+  "commonMistakes": "Expecting a step-up transformer to give more power. Ignoring losses in small transformers, which can be far from ideal.",
+  "validity": "Exact for a lossless transformer; large power transformers come within about 1 percent.",
+  "symbols": {
+    "V_p": "The primary voltage.",
+    "I_p": "The primary current.",
+    "V_s": "The secondary voltage.",
+    "I_s": "The secondary current."
+  }
+}

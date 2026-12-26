@@ -1,0 +1,13 @@
+{
+  "name": "Energy Balance of a Heat Engine",
+  "whatItSolves": "Gives the work a heat engine delivers in one cycle: the heat taken from the hot reservoir minus the heat given to the cold one. The same balance holds for a refrigerator or heat pump, where W is the work put in and Q_h = Q_c + W is the heat delivered to the hot side.",
+  "whenToUse": "Any device working in a cycle between two reservoirs: an engine, a refrigerator, a heat pump. Finding the third of the three quantities from the other two.",
+  "whenNotTo": "For part of a cycle, during which the internal energy of the working substance changes. When the three quantities are given with mixed sign conventions.",
+  "commonMistakes": "Giving Q_c a negative sign and then subtracting it; all three quantities are positive magnitudes here. Expecting Q_c to be zero in a good engine: the second law requires some heat to be rejected. Forgetting, for a refrigerator, that the hot side receives the work as well as the heat taken from the cold side.",
+  "validity": "Holds for any complete cycle, reversible or not, since the internal energy of the working substance returns to its starting value. It is the first law applied to a cycle.",
+  "symbols": {
+    "W": "Net work per cycle: delivered by an engine, put into a refrigerator or heat pump.",
+    "Q_h": "Heat exchanged with the hot reservoir per cycle.",
+    "Q_c": "Heat exchanged with the cold reservoir per cycle."
+  }
+}

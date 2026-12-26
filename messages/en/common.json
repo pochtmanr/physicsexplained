@@ -71,7 +71,8 @@
     "newsletterSuccess": "You're in — welcome aboard.",
     "newsletterInvalid": "Please enter a valid email.",
     "newsletterRateLimited": "Too many attempts. Please try again later.",
-    "newsletterError": "Something went wrong. Please try again."
+    "newsletterError": "Something went wrong. Please try again.",
+    "connect": "Connect to Claude and ChatGPT"
   },
   "cookieBanner": {
     "message": "This site uses localStorage for your theme preference. No tracking cookies.",
@@ -227,6 +228,42 @@
         "Italian": "Italian",
         "Italian-French": "Italian-French",
         "Polish": "Polish",
+        "American": "American",
+        "Scottish": "Scottish",
+        "Russian": "Russian",
+        "Irish": "Irish",
+        "German-American": "German-American",
+        "Swiss": "Swiss",
+        "Austrian": "Austrian",
+        "Swedish-American": "Swedish-American",
+        "Swedish": "Swedish",
+        "New Zealander": "New Zealander",
+        "Japanese": "Japanese",
+        "Canadian-American": "Canadian-American",
+        "American-British": "American-British",
+        "Soviet": "Soviet",
+        "Serbian": "Serbian",
+        "Norwegian-American": "Norwegian-American",
+        "Mexican-Israeli-American": "Mexican-Israeli-American",
+        "Mexican": "Mexican",
+        "Israeli": "Israeli",
+        "Hungarian-American": "Hungarian-American",
+        "Hungarian": "Hungarian",
+        "Greek": "Greek",
+        "Greek (Syracusan)": "Greek (Syracusan)",
+        "Greek (Ionian)": "Greek (Ionian)",
+        "German-Swiss-American": "German-Swiss-American",
+        "Flemish": "Flemish",
+        "Dutch-German": "Dutch-German",
+        "Dutch-American": "Dutch-American",
+        "Chinese-American": "Chinese-American",
+        "Belgian": "Belgian",
+        "Bavarian": "Bavarian",
+        "Baltic-German": "Baltic-German",
+        "Australian-British": "Australian-British",
+        "Anglo-Irish": "Anglo-Irish",
+        "Anglo-American": "Anglo-American",
+        "American (German-born)": "American (German-born)",
         "Serbian-American": "Serbian-American"
       },
       "sectionFormulas": "The work in formulas",
@@ -272,7 +309,196 @@
         "title": "Connect your assistant",
         "p1": "If your assistant supports connectors (MCP servers), it can read this site directly. In Claude, ChatGPT or another assistant, open the connector settings, add a custom connector and paste this address:",
         "p2": "The connector only reads. It needs no sign-in. Your assistant can search the site, read articles, dictionary terms and physicist biographies, and get a slide-by-slide outline of any article.",
-        "p3": "Then ask, for example: “Plan a 45-minute lesson on the simple pendulum from Physics.explained for 16-year-olds.”"
+        "p3": "Then ask, for example: “Plan a 45-minute lesson on the simple pendulum from Physics.explained for 16-year-olds.”",
+        "more": "The connector also shows equations, graphs and timelines in the chat. Everything it can do:"
+      }
+    },
+    "connect": {
+      "title": "Connect to Claude and ChatGPT",
+      "intro": "Add Physics.explained to your AI assistant. It then looks up equations, constants and articles here, and shows formulas, graphs, timelines and live figures in the chat. Free, no account needed.",
+      "description": "Add the Physics.explained connector to Claude or ChatGPT: equations, CODATA constants, graphs, timelines, live figures and articles in the chat. Free, no account.",
+      "hero": {
+        "copyAddress": "Copy the connector address",
+        "howTo": "How to add it",
+        "facts": {
+          "free": "Free",
+          "noAccount": "No account",
+          "readOnly": "Read-only",
+          "languages": "English and Hebrew"
+        },
+        "preview": {
+          "ask": "Show me the equation for the range of a projectile.",
+          "title": "Range of a projectile",
+          "badge": "Equation",
+          "v0": "launch speed",
+          "theta": "launch angle",
+          "g": "free-fall acceleration"
+        }
+      },
+      "copy": {
+        "copy": "Copy",
+        "copied": "Copied",
+        "address": "Copy the address",
+        "command": "Copy the command",
+        "config": "Copy the configuration",
+        "prompt": "Copy the prompt"
+      },
+      "what": {
+        "title": "What it does",
+        "intro": "Your assistant stops recalling physics from memory and looks it up here. Each answer comes with the address of the page it was taken from.",
+        "items": {
+          "read": {
+            "title": "Finds and reads",
+            "text": "Searches the articles, the equation index, the dictionary and the physicist biographies, and reads any page in full."
+          },
+          "equation": {
+            "title": "Shows equations",
+            "text": "A card with the formula, what each symbol means and its unit, the rearranged forms, when the formula holds and the common mistakes."
+          },
+          "solve": {
+            "title": "Calculates",
+            "text": "Evaluates an equation from the index for your numbers and lists the values it used. Constants are the CODATA 2022 values published by NIST, with their uncertainty."
+          },
+          "plot": {
+            "title": "Draws graphs",
+            "text": "Up to four curves on shared axes, or a parametric curve, with a readout under the pointer."
+          },
+          "timeline": {
+            "title": "Shows timelines",
+            "text": "A physicist's life and works, or the history of an idea from its dictionary article."
+          },
+          "figure": {
+            "title": "Runs live figures",
+            "text": "An interactive figure from an article, or a whole playground, running inside the chat where the assistant allows it. Everywhere else you get its caption and a link that opens it."
+          },
+          "lesson": {
+            "title": "Plans lessons",
+            "text": "A slide-by-slide outline of any article, with the link that opens it ready to present in class."
+          }
+        }
+      },
+      "add": {
+        "title": "How to add it",
+        "intro": "One address works everywhere. It needs no key and no sign-in.",
+        "addressLabel": "Connector address",
+        "claude": {
+          "title": "Claude",
+          "s1": "Open Settings, then Connectors.",
+          "s2": "Choose Add custom connector and paste the address.",
+          "s3": "In a chat, switch Physics.explained on and ask."
+        },
+        "chatgpt": {
+          "title": "ChatGPT",
+          "s1": "Open Settings, then Apps and connectors. Developer mode may need to be on.",
+          "s2": "Choose Create and paste the address. Choose no authentication.",
+          "s3": "In a chat, pick Physics.explained and ask."
+        },
+        "agents": {
+          "title": "Coding agents and other apps",
+          "text": "Any app that connects to MCP servers over Streamable HTTP can use the same address.",
+          "claudeCode": "Claude Code",
+          "config": "Configuration file, for Cursor and similar apps"
+        }
+      },
+      "agent": {
+        "title": "Instructions for your agent",
+        "intro": "Paste this into a system prompt, a project's instructions or an AGENTS.md file. It tells the agent when to use the connector and how to cite it.",
+        "label": "Agent instructions",
+        "prompt": "For physics, use the Physics.explained connector (MCP server at {url}) and do not answer from memory.\n\n- Equations: state a formula with show_equation and put numbers in with solve_equation. Do not rearrange or evaluate by hand when the index has the equation.\n- Constants: take every value from get_constant (CODATA 2022). Give the uncertainty when precision matters.\n- Graphs: plot_function. Timelines: show_timeline. Interactive figures and playgrounds: show_figure.\n- Reading: search first, then fetch, get_article, get_term or get_physicist for the full page. Articles exist in English and Hebrew.\n- Lessons: get_lesson_outline gives an article as slides.\n- Cite the page address each tool returns.\n- If the connector has nothing on a question, say so, then answer from general knowledge and mark it as such."
+      },
+      "ask": {
+        "title": "Things to ask",
+        "intro": "Copy one into a chat where the connector is on.",
+        "items": {
+          "range": {
+            "label": "Equation and numbers",
+            "text": "Show me the equation for the range of a projectile, then work out the range at 20 m/s and 45°."
+          },
+          "plot": {
+            "label": "Graph",
+            "text": "Plot a damped oscillation with a period of 2 s that dies out in about 10 s."
+          },
+          "timeline": {
+            "label": "Timeline",
+            "text": "Show a timeline of Emmy Noether's work."
+          },
+          "figure": {
+            "label": "Live figure",
+            "text": "Show me a live figure of a damped pendulum."
+          },
+          "constant": {
+            "label": "Constant",
+            "text": "What is the CODATA value of the fine-structure constant, and how well is it known?"
+          },
+          "lesson": {
+            "label": "Lesson",
+            "text": "Plan a 45-minute lesson on time dilation for 16-year-olds."
+          },
+          "read": {
+            "label": "Article",
+            "text": "Find what Physics.explained says about the photoelectric effect and sum it up, with the link."
+          },
+          "compare": {
+            "label": "Two curves",
+            "text": "Plot sin(x) and the line y = x from 0 to 1.5, and tell me where they differ by more than 5%."
+          },
+          "term": {
+            "label": "Dictionary",
+            "text": "Explain entropy from the dictionary, then show the history of the idea as a timeline."
+          }
+        }
+      },
+      "tools": {
+        "title": "Tools",
+        "intro": "Every tool only reads. None of them changes anything, here or anywhere else.",
+        "groups": {
+          "read": "Find and read",
+          "show": "Show in the chat",
+          "compute": "Calculate"
+        },
+        "card": "Draws a card",
+        "items": {
+          "search": "Find articles, equations, dictionary terms and physicists.",
+          "fetch": "Read one page in full, by the id a search result carries.",
+          "list_topics": "List the published articles by branch and module.",
+          "get_article": "Read a topic article as Markdown, in English or Hebrew.",
+          "get_term": "Read a dictionary term.",
+          "get_physicist": "Read a physicist's biography.",
+          "get_lesson_outline": "Get an article cut into slides, with the address where they open.",
+          "show_equation": "Show an equation as a card.",
+          "solve_equation": "Evaluate an equation for given values, in SI units.",
+          "plot_function": "Draw a graph of functions or of a parametric curve.",
+          "show_timeline": "Show the timeline of a physicist or of a term.",
+          "show_figure": "Show an interactive figure or a playground from the site.",
+          "get_constant": "Look up a physical constant (CODATA 2022)."
+        }
+      },
+      "privacy": {
+        "title": "Privacy and limits",
+        "facts": {
+          "signin": {
+            "title": "No sign-in",
+            "text": "The connector has no accounts. It never sees your account with the assistant."
+          },
+          "sees": {
+            "title": "Only what a tool is asked",
+            "text": "We receive the request the assistant sends to a tool, such as a search phrase or the numbers for a graph. We do not receive your conversation or your files, and we do not store the request."
+          },
+          "stored": {
+            "title": "An IP hash, for 24 hours",
+            "text": "To limit abuse we keep a one-way hash of the calling IP address for 24 hours."
+          },
+          "limit": {
+            "title": "300 requests a minute",
+            "text": "That is the limit from one address. Past it, the connector answers with an error until the minute is over."
+          }
+        },
+        "loads": "The cards load their maths fonts from physics.it.com. A live figure is a page of physics.it.com shown inside the card, so your browser loads it from us directly, as it does when you open that page on the site. The cards load nothing from anywhere else.",
+        "link": "Privacy Policy"
+      },
+      "support": {
+        "title": "Help",
+        "p1": "If something does not work, or an answer from the connector looks wrong, write to us and say what you asked."
       }
     }
   },
@@ -495,6 +721,10 @@
   "equation": {
     "copy": "Copy LaTeX",
     "copied": "Copied"
+  },
+  "embed": {
+    "open": "Open on Physics.explained",
+    "failed": "This figure could not be shown here. Open it on Physics.explained."
   },
   "playgroundLink": {
     "eyebrow": "Try it in the playground"

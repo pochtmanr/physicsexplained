@@ -1,0 +1,13 @@
+{
+  "name": "Energy Lost in a Perfectly Inelastic Collision",
+  "whatItSolves": "Gives the fraction of the kinetic energy that is lost when body A hits body B, which is at rest, and the two stick together.",
+  "whenToUse": "A bullet lodging in a block, railway wagons coupling, a ballistic pendulum. A light body hitting a heavy one loses almost all of the energy; a heavy one hitting a light one loses little.",
+  "whenNotTo": "Body B must start at rest and the bodies must move off together. For a partly elastic collision the loss is smaller.",
+  "commonMistakes": "Swapping the two masses: the mass of the body at rest is on top. Thinking momentum is lost too; it is conserved. Using it as the fraction that remains: that is m_A/(m_A + m_B).",
+  "validity": "Exact for a one-dimensional perfectly inelastic collision with the second body at rest and no external force during the impact.",
+  "symbols": {
+    "f": "Fraction of the initial kinetic energy that is lost.",
+    "m_A": "Mass of the body that is moving before the collision.",
+    "m_B": "Mass of the body that is at rest before the collision."
+  }
+}

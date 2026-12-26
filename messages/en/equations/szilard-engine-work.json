@@ -1,0 +1,13 @@
+{
+  "name": "Work from One Bit of Information",
+  "whatItSolves": "Gives the work a Szilard engine draws from a heat bath in one cycle: one molecule, known to be in one half of a box, expands isothermally to fill the whole box. It is also the least heat that must be given out to erase one bit.",
+  "whenToUse": "Finding the energy that corresponds to one bit of information at a given temperature, about 2.9 × 10⁻²¹ J at 300 K. Comparing the energy a real logic gate dissipates with the lowest possible value.",
+  "whenNotTo": "As a way of getting work for nothing: erasing the record of the measurement costs at least the same amount, so the net work over a full cycle is zero.",
+  "commonMistakes": "Using log base 2 or base 10; the natural logarithm of 2 is about 0.693. Using a temperature in degrees Celsius. Ignoring the cost of resetting the memory.",
+  "validity": "Holds for a reversible isothermal expansion of one molecule from half the volume to the full volume, in contact with a heat bath at temperature T.",
+  "symbols": {
+    "W": "Work delivered in one cycle.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature of the heat bath."
+  }
+}

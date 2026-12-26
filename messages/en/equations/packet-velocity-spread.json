@@ -1,0 +1,14 @@
+{
+  "name": "Velocity Spread of a Wave Packet",
+  "whatItSolves": "Gives the range of speeds inside a Gaussian wave packet that starts at its narrowest with width σ₀. The narrower the packet, the wider the range, and the faster the packet spreads.",
+  "whenToUse": "Estimating how fast a packet spreads: after a long time its width is about Δv times the time.",
+  "whenNotTo": "For a packet that is not at its narrowest, which has a larger spread of speeds for the same width. For particles near the speed of light.",
+  "commonMistakes": "Forgetting the 2 in the denominator. Taking σ₀ as the full width of the packet when it is the standard deviation. Expecting a wide packet to spread faster.",
+  "validity": "Holds for a free Gaussian packet of minimum uncertainty, with σ₀ the standard deviation of position.",
+  "symbols": {
+    "Dv": "Spread of speeds in the packet (standard deviation).",
+    "hbar": "Reduced Planck constant.",
+    "m": "Mass of the particle.",
+    "sigma0": "Starting width of the packet (standard deviation of position)."
+  }
+}

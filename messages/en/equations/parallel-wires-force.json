@@ -1,0 +1,14 @@
+{
+  "name": "Force Between Parallel Currents",
+  "whatItSolves": "Gives the force per metre between two long parallel wires carrying equal currents. Currents in the same direction attract; opposite currents repel. Seen from the frame of the moving electrons, the same force is electrostatic.",
+  "whenToUse": "Long straight parallel conductors: bus bars, cables, the classic definition of the ampere used until 2019.",
+  "whenNotTo": "Short wires, or wires that are not parallel. Unequal currents, for which I² becomes the product of the two.",
+  "commonMistakes": "Getting the direction wrong: like currents attract, unlike charges' rule does not carry over. Using the wire length where the separation belongs.",
+  "validity": "Exact for endless thin parallel wires with steady, equal currents.",
+  "symbols": {
+    "f": "The force on each metre of either wire.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "I": "The current in each wire.",
+    "d": "The distance between the wires."
+  }
+}

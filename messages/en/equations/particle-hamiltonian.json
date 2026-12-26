@@ -1,0 +1,14 @@
+{
+  "name": "Hamiltonian of a Particle in a Potential",
+  "whatItSolves": "Gives the Hamiltonian of one particle moving in a potential V: its kinetic energy written with momentum, plus its potential energy.",
+  "whenToUse": "The first example in Hamiltonian mechanics, and the starting point of the Schrödinger equation. Hamilton's equations give q̇ = p/m and ṗ = −∂V/∂q, which is Newton's second law.",
+  "whenNotTo": "At speeds near that of light, or in a magnetic field, the kinetic part has another form.",
+  "commonMistakes": "Writing the kinetic energy with velocity. Leaving out the 2 below.",
+  "validity": "Holds for a non-relativistic particle of mass m in a potential that depends on position only.",
+  "symbols": {
+    "H": "Hamiltonian: here the total energy.",
+    "p": "Momentum of the particle.",
+    "m": "Mass of the particle.",
+    "V": "Potential energy at the particle's position q."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Lorentz Transformation of E and B, Vector Form",
+  "whatItSolves": "States the field transformation for a boost in any direction. Parts along the velocity are unchanged; parts across it pick up γ and a cross product with the other field. The combination E + v × B is the same one that appears in the Lorentz force.",
+  "whenToUse": "Boosts along a general direction, and seeing at a glance why a moving observer finds an electric field in a purely magnetic region.",
+  "whenNotTo": "Rotations of the axes, which turn E and B as ordinary vectors without mixing them.",
+  "commonMistakes": "Applying γ to the parallel parts. Dropping the subscript ⊥ and transforming the whole vector.",
+  "validity": "Exact. At low speed it reduces to E′ ≈ E + v × B and B′ ≈ B − v × E/c².",
+  "symbols": {
+    "E_new": "The electric field in the moving frame, split into parts along and across the velocity.",
+    "B_new": "The magnetic field in the moving frame.",
+    "E": "The electric field in the original frame.",
+    "B": "The magnetic field in the original frame.",
+    "gamma": "The Lorentz factor of the boost, 1/√(1 − β²).",
+    "v": "The velocity of the moving frame.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

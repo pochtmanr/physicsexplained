@@ -1,0 +1,13 @@
+{
+  "name": "Mass After a Head-On Merger",
+  "whatItSolves": "Gives the mass of the body formed when two equal particles meet head-on at equal speeds and stick together. It is more than 2m: the kinetic energy has become mass.",
+  "whenToUse": "For two equal masses with equal and opposite velocities that merge. At β = 0.5 the result is about 2.309 m.",
+  "whenNotTo": "For unequal masses or unequal speeds: use the invariant mass, M²c² = (ΣE/c)² − (Σp)².",
+  "commonMistakes": "Taking the final mass to be 2m. Using γ from the lab frame of a fixed target in place of the frame where the momenta cancel.",
+  "validity": "Exact in special relativity in the centre-of-momentum frame, for a completely inelastic collision in which no energy leaves.",
+  "symbols": {
+    "M_final": "Mass of the single body formed, at rest in the centre-of-momentum frame.",
+    "gamma": "Lorentz factor of each incoming particle in that frame.",
+    "m": "Mass of each of the two incoming particles."
+  }
+}

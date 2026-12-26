@@ -1,0 +1,15 @@
+{
+  "name": "Classical Electron Radius",
+  "whatItSolves": "Defines the length at which the electrostatic energy of the electron's charge would equal its rest energy m_e c². It sets the scale of classical light scattering and of radiation reaction.",
+  "whenToUse": "As the natural unit in Thomson scattering and classical radiation formulas.",
+  "whenNotTo": "The actual size of the electron, which is point-like in every measurement so far.",
+  "commonMistakes": "Quoting it as a measured radius. Dropping the 4πε₀ when working in SI units.",
+  "validity": "A definition; the value follows from the constants.",
+  "symbols": {
+    "r_e": "The classical electron radius, about 2.818 × 10⁻¹⁵ m.",
+    "q": "The charge of the electron, the elementary charge in size.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "m_e": "The mass of the electron, about 9.109 × 10⁻³¹ kg.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

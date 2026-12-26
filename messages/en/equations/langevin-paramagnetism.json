@@ -1,0 +1,16 @@
+{
+  "name": "Langevin Function for a Paramagnet",
+  "whatItSolves": "Gives the magnetization of a gas of freely turning atomic moments, from the contest between the field, which aligns them, and heat, which scrambles them. At small x it is linear in the field; at large x it saturates at nμ.",
+  "whenToUse": "Paramagnetic salts and gases at any field and temperature, treated classically.",
+  "whenNotTo": "Moments that interact strongly, as in a ferromagnet. Low temperatures where the quantum version, the Brillouin function, is needed.",
+  "commonMistakes": "Using the small-x result, Curie's law, at strong field or low temperature, where the magnetization saturates. Forgetting that the bracket tends to x/3, not x, for small x.",
+  "validity": "Exact for classical, non-interacting moments in thermal equilibrium. The two parts of the formula are one relation once x is put in.",
+  "symbols": {
+    "M": "The average magnetization along the field.",
+    "n": "The number of atoms per cubic metre.",
+    "mu": "The magnetic moment of one atom.",
+    "B": "The applied magnetic field.",
+    "k_B": "The Boltzmann constant, exactly 1.380649 × 10⁻²³ J/K.",
+    "T": "The absolute temperature."
+  }
+}

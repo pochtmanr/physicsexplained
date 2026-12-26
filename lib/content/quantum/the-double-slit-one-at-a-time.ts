@@ -94,21 +94,55 @@ export const equations: readonly Equation[] = [
     slug: EQ.spacing,
     latex: "\\Delta y = \\frac{\\lambda L}{d},\\qquad \\lambda = \\frac{h}{p}",
     relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      { key: "Dy", tex: "\\Delta y", unit: "m" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+      { key: "L", tex: "L", unit: "m" },
+      { key: "d", tex: "d", unit: "m" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "p", tex: "p", unit: "kg·m/s" },
+    ],
   },
   {
     slug: EQ.sum,
     latex: "P = |\\psi_1 + \\psi_2|^2 = P_1 + P_2 + 2\\sqrt{P_1 P_2}\\,\\cos\\varphi",
     relatedTopicSlugs: [TOPIC],
+    kind: "law",
+    symbols: [
+      { key: "P", tex: "P", unit: "1" },
+      { key: "P1", tex: "P_1", unit: "1" },
+      { key: "P2", tex: "P_2", unit: "1" },
+      { key: "phi", tex: "\\varphi", unit: "rad" },
+    ],
   },
   {
     slug: EQ.contrast,
     latex: "V = \\frac{P_{\\max} - P_{\\min}}{P_{\\max} + P_{\\min}}",
     relatedTopicSlugs: [TOPIC],
+    kind: "definition",
+    symbols: [
+      { key: "V", tex: "V", unit: "1" },
+      { key: "P_max", tex: "P_{\\max}", unit: "1" },
+      { key: "P_min", tex: "P_{\\min}", unit: "1" },
+    ],
   },
   {
     slug: EQ.duality,
     latex: "D^2 + V^2 \\le 1",
     relatedTopicSlugs: [TOPIC],
+  },
+  {
+    slug: "two-slit-phase-difference",
+    latex: "\\varphi = \\frac{2\\pi}{\\lambda}\\,d\\sin\\theta",
+    relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      { key: "phi", tex: "\\varphi", unit: "rad" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+      { key: "d", tex: "d", unit: "m" },
+      { key: "theta", tex: "\\theta", unit: "rad" },
+    ],
   },
 ];
 

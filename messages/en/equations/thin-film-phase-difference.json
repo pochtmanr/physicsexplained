@@ -1,0 +1,14 @@
+{
+  "name": "Phase Difference in a Thin Film",
+  "whatItSolves": "Gives the relative phase of the two reflections from a thin film with a less dense medium on both sides, such as a soap bubble in air. The first term is the round trip through the film; the π is the flip at the top surface only. Reflection is bright where 2n_f d = (m + ½)λ and dark where 2n_f d = mλ.",
+  "whenToUse": "Soap films, oil on water seen near normal incidence, air gaps between glass plates.",
+  "whenNotTo": "A film on a denser backing, such as an anti-reflection coating on glass, where both reflections flip and the π drops out. Oblique incidence, where a cosine of the angle inside the film enters.",
+  "commonMistakes": "Forgetting the π, or adding it when both surfaces flip. Using the wavelength inside the film together with n_f, which counts the index twice.",
+  "validity": "Exact at normal incidence for a film between two media of lower index, with λ the vacuum wavelength.",
+  "symbols": {
+    "dphi": "The phase difference between the light reflected from the top and from the bottom of the film.",
+    "n_f": "The refractive index of the film.",
+    "d": "The thickness of the film.",
+    "lambda": "The wavelength of the light."
+  }
+}

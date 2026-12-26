@@ -1,0 +1,14 @@
+{
+  "name": "Einstein's Field Equations",
+  "whatItSolves": "Ten coupled equations that fix the curvature of spacetime from the energy and momentum in it. Matter tells spacetime how to curve; spacetime tells matter how to move.",
+  "whenToUse": "To find the metric of a given source: a star (Schwarzschild), a rotating black hole (Kerr), the universe (FLRW), gravitational waves. A cosmological constant adds the term Λg_μν.",
+  "whenNotTo": "Where quantum effects of gravity matter, near the Planck scale or at a singularity.",
+  "commonMistakes": "Confusing the Einstein tensor G_μν with Newton's constant G. Leaving out c⁴ in SI units. Counting ten independent equations: the Bianchi identity removes four, matching the freedom to choose coordinates.",
+  "validity": "The classical law of gravity, tested from laboratory scales to cosmology. The constant 8πG/c⁴ is fixed by requiring Newton's law in the weak-field limit.",
+  "symbols": {
+    "G_tensor": "Einstein tensor, R_μν − ½ R g_μν.",
+    "G": "Newtonian constant of gravitation.",
+    "c": "Speed of light in vacuum.",
+    "T": "Stress-energy tensor: energy density, momentum flow, pressure and stress."
+  }
+}

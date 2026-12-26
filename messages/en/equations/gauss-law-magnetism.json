@@ -1,0 +1,12 @@
+{
+  "name": "Gauss's Law for Magnetism",
+  "whatItSolves": "Says that the magnetic flux out of any closed surface is zero. Magnetic field lines never begin or end; as many leave a volume as enter it. There are no isolated magnetic poles.",
+  "whenToUse": "Checking field patterns, deriving the boundary condition on normal B, and justifying the vector potential.",
+  "whenNotTo": "An open surface, through which the flux can be anything.",
+  "commonMistakes": "Thinking the poles of a bar magnet are sources of B: the lines continue through the magnet and close on themselves.",
+  "validity": "Exact as far as every experiment to date can tell; no magnetic monopole has been found.",
+  "symbols": {
+    "B": "The magnetic field on the closed surface.",
+    "dA": "A small patch of the closed surface, as a vector along the outward normal."
+  }
+}

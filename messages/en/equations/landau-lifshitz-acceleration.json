@@ -1,0 +1,15 @@
+{
+  "name": "Landau-Lifshitz Form of Radiation Reaction",
+  "whatItSolves": "Replaces the troublesome jerk term of the Abraham-Lorentz equation by the rate of change of the external force. The result is second order, has no runaway solutions and no pre-acceleration.",
+  "whenToUse": "Simulating charges in intense laser fields and strong magnetic fields, where radiation reaction is noticeable but still a correction.",
+  "whenNotTo": "Forces that change on times as short as τ₀, where no classical description holds.",
+  "commonMistakes": "Using it where the correction term is as large as the main term. Forgetting that this non-relativistic form needs its relativistic version for fast particles.",
+  "validity": "Good when the external force changes slowly on the time scale τ₀.",
+  "symbols": {
+    "a": "The acceleration of the charge.",
+    "F_ext": "The external force on the charge.",
+    "m": "The mass of the charge.",
+    "tau_0": "The radiation-reaction time.",
+    "F_ext_dot": "The rate of change of the external force."
+  }
+}

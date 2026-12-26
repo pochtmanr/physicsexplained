@@ -1,0 +1,16 @@
+{
+  "name": "Phase Shift in a Gravitational-Wave Interferometer",
+  "whatItSolves": "Gives the optical phase a passing gravitational wave produces between the two arms of a detector. The cavities fold the light path hundreds of times, which turns a length change of 10⁻¹⁸ m into a measurable phase.",
+  "whenToUse": "For a Michelson interferometer with Fabry–Pérot arm cavities, such as LIGO, Virgo and KAGRA.",
+  "whenNotTo": "For waves whose period is shorter than the time the light stays in the arms: the response then falls.",
+  "commonMistakes": "Leaving out the factor 2 for the trip out and back. Forgetting the gain from the cavities. Reading the phase in degrees.",
+  "validity": "For wave periods long compared with the storage time of the light in the arms. The solver uses the form with hL; with ΔL known, use Δφ = (2π/λ)·2𝓑·ΔL.",
+  "symbols": {
+    "dphi": "Phase difference between the light from the two arms.",
+    "lambda": "Wavelength of the laser (1064 nm in LIGO).",
+    "B": "Effective number of round trips of the light in the arm cavities (about 280 in LIGO).",
+    "dL": "Change in the difference of the arm lengths, ΔL = hL.",
+    "h": "Strain of the gravitational wave.",
+    "L": "Length of each arm (4 km in LIGO)."
+  }
+}

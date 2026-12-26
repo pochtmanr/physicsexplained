@@ -1,0 +1,15 @@
+{
+  "name": "Newton's Law of Universal Gravitation",
+  "whatItSolves": "Gives the size of the gravitational pull between two masses a distance r apart. The force is attractive and acts along the line joining them.",
+  "whenToUse": "Planets, moons, satellites, the weight of a body at any height, laboratory measurements of G. For spheres, r is the distance between centres.",
+  "whenNotTo": "Bodies of irregular shape that are close together must be summed piece by piece. In very strong fields or for very precise orbits (Mercury's perihelion, GPS) general relativity is needed.",
+  "commonMistakes": "Forgetting to square the distance. Measuring r from the surface instead of from the centre. Confusing G with g. Thinking the heavier body pulls harder: the two forces are equal and opposite.",
+  "validity": "Exact in Newtonian gravity for point masses and for spherically symmetric bodies outside each other.",
+  "symbols": {
+    "F": "Size of the gravitational force on each body.",
+    "G": "Gravitational constant.",
+    "M": "Mass of the first body.",
+    "m": "Mass of the second body.",
+    "r": "Distance between the centres of the two bodies."
+  }
+}

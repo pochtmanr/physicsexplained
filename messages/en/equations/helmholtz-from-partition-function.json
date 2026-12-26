@@ -1,0 +1,14 @@
+{
+  "name": "Free Energy from the Partition Function",
+  "whatItSolves": "Gives the Helmholtz free energy from the partition function. It is the bridge from the microscopic states of a system to its thermodynamics.",
+  "whenToUse": "Once Z is known as a function of temperature and volume: get F, then entropy and pressure as its slopes.",
+  "whenNotTo": "For an isolated system. With a partition function that leaves out part of the states that matter at the temperature in question.",
+  "commonMistakes": "Dropping the minus sign. Using log base 10. Using degrees Celsius.",
+  "validity": "Holds in the canonical ensemble, for a system in equilibrium with a heat bath at temperature T.",
+  "symbols": {
+    "F": "Helmholtz free energy.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature.",
+    "Z": "Partition function."
+  }
+}

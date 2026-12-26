@@ -1,0 +1,14 @@
+{
+  "name": "Christoffel Symbols from the Metric",
+  "whatItSolves": "Computes the connection coefficients from the first derivatives of the metric. They say how the basis vectors turn and stretch from point to point.",
+  "whenToUse": "As the first step of any calculation in general relativity: geodesics, covariant derivatives and curvature are all built from them.",
+  "whenNotTo": "As a measure of gravity or curvature at a point: they are not a tensor, and can be made zero at any one point by choosing freely falling coordinates.",
+  "commonMistakes": "Getting the pattern of the three derivative terms wrong: the one with the minus sign differentiates with respect to the summed index σ. Forgetting the factor ½. Concluding that space is curved because the symbols are non-zero: polar coordinates on a flat plane have non-zero symbols too.",
+  "validity": "Exact for the connection that is symmetric in its lower indices and keeps the metric constant (the Levi-Civita connection).",
+  "symbols": {
+    "Gamma": "Christoffel symbols (connection coefficients), symmetric in the two lower indices.",
+    "g_inv": "Inverse metric.",
+    "g": "Metric tensor at the point; it is symmetric in its two indices.",
+    "partial": "Partial derivative with respect to the coordinate x^μ."
+  }
+}

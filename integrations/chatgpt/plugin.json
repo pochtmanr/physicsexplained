@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "physics-explained",
+  "version": "1.0.0",
+  "description": "Physics reference for the chat: equations with their symbols and units, CODATA 2022 constants, calculations, graphs, timelines, live interactive figures and full articles from Physics.explained.",
+  "author": {
+    "name": "Simnetiq Ltd",
+    "email": "hello@simnetiq.com",
+    "url": "https://simnetiq.com"
+  },
+  "homepage": "https://physics.it.com/connect",
+  "keywords": ["physics", "equations", "constants", "education", "graphs", "simulations"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Physics.explained",
+        "shortDescription": "Physics equations and figures",
+        "longDescription": "Physics.explained is a visual-first physics reference. This plugin lets ChatGPT look things up there: it shows an equation as a card with the meaning and SI unit of every symbol, evaluates it for your numbers, returns CODATA 2022 constants with their uncertainty, plots functions, shows timelines of physicists and ideas, runs the interactive figures and playgrounds of the site inside the chat, and reads full articles, dictionary terms and biographies in English or Hebrew. It only reads published pages and needs no account.",
+        "developerName": "Simnetiq Ltd",
+        "category": "Education",
+        "websiteURL": "https://physics.it.com",
+        "supportURL": "https://physics.it.com/connect",
+        "privacyPolicyURL": "https://physics.it.com/privacy",
+        "termsOfServiceURL": "https://physics.it.com/terms",
+        "defaultPrompt": "Show me the equation for the range of a projectile and work out the range at 20 m/s and 45 degrees.",
+        "brandColor": "#2F7A8C",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Field Beside a Magnetic Dipole",
+  "whatItSolves": "Gives the magnetic field far from a small loop or magnet, in the plane through it at right angles to its moment. It is half the axis value at the same distance.",
+  "whenToUse": "Far from a loop or magnet, to the side of it; for example the Earth's field at the magnetic equator.",
+  "whenNotTo": "Close to the source. Directions between the axis and the equator, where the field has both radial and tangential parts.",
+  "commonMistakes": "Using the axis formula, which is twice as large. Forgetting that here the field points opposite to the moment.",
+  "validity": "The far-field limit, good when the distance is much larger than the size of the source.",
+  "symbols": {
+    "B": "The size of the field in the plane at right angles to the moment; it points opposite to the moment.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "m": "The size of the magnetic moment.",
+    "r": "The distance from the dipole in that plane."
+  }
+}

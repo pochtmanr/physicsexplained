@@ -1,0 +1,13 @@
+{
+  "name": "Maxwell's Equations with Magnetic Monopoles",
+  "whatItSolves": "Shows how Maxwell's source-free equation would change if magnetic charges existed: its right-hand side would be a magnetic current, making the two tensor equations mirror images of each other.",
+  "whenToUse": "Theories of magnetic monopoles and the study of electric-magnetic duality.",
+  "whenNotTo": "The world as observed: no monopole has been detected, and the right-hand side is zero.",
+  "commonMistakes": "Taking it as established physics. The unit of magnetic charge is a convention that differs between texts.",
+  "validity": "Hypothetical; it reduces to the known equation when there is no magnetic charge.",
+  "symbols": {
+    "F_dual": "The dual field tensor.",
+    "mu_0": "The permeability of vacuum.",
+    "J_m": "The magnetic four-current (cρ_m, J_m), in units chosen to match the electric one."
+  }
+}

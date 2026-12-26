@@ -1,0 +1,13 @@
+{
+  "name": "Energy Stored in an Inductor",
+  "whatItSolves": "Gives the energy held in the magnetic field of a coil carrying a current. It is the work done against the back-EMF while the current is built up from zero, and it is the magnetic twin of ½CV² for a capacitor.",
+  "whenToUse": "Sizing inductors in power supplies, the energy released when a coil's circuit is broken, and the energy swapped back and forth in an LC circuit.",
+  "whenNotTo": "Iron cores near saturation, where L is not constant and the energy must be found by integration.",
+  "commonMistakes": "Forgetting the factor of one half. Using the voltage across the coil in place of the current through it.",
+  "validity": "Exact for a constant inductance.",
+  "symbols": {
+    "U": "The energy stored in the inductor's magnetic field.",
+    "L": "The self-inductance.",
+    "I": "The current through the inductor."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Radius of Gyration",
+  "whatItSolves": "Defines the radius of gyration k: the distance from the axis at which a point mass equal to the body's mass would have the same moment of inertia.",
+  "whenToUse": "Comparing how spread out different bodies are: a solid sphere has k = 0.632·R, a hollow one 0.816·R, a hoop k = R. Engineers quote it for flywheels, rotors and beams.",
+  "whenNotTo": "It belongs to one axis; a different axis gives a different k.",
+  "commonMistakes": "Confusing k with the body's radius or with the distance to the centre of mass. Forgetting the square.",
+  "validity": "A definition, valid for any rigid body and any axis.",
+  "symbols": {
+    "I": "Moment of inertia about the axis.",
+    "m": "Mass of the body.",
+    "k": "Radius of gyration about that axis."
+  }
+}

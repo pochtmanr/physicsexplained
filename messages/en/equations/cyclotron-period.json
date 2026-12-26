@@ -1,0 +1,14 @@
+{
+  "name": "Cyclotron Period",
+  "whatItSolves": "Gives the time a charge takes to go once round its circle in a magnetic field. The speed does not appear: a fast particle goes round a wider circle in the same time.",
+  "whenToUse": "Timing the accelerating voltage of a cyclotron, or identifying a particle from its orbit time in a known field.",
+  "whenNotTo": "Speeds near light, where the period grows by the factor γ and a fixed-frequency cyclotron falls out of step.",
+  "commonMistakes": "Expecting faster particles to orbit sooner. Confusing the period with the angular frequency or with the frequency 1/T.",
+  "validity": "Exact for a uniform field and speeds well below c.",
+  "symbols": {
+    "T": "The time for one full circle.",
+    "m": "The mass of the particle.",
+    "q": "The size of the charge, without its sign.",
+    "B": "The size of the magnetic field."
+  }
+}

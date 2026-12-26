@@ -1,0 +1,16 @@
+{
+  "name": "The Invariant Interval",
+  "whatItSolves": "Combines the time and the distance between two events into one number that every inertial observer agrees on, though they disagree about the time and the distance separately.",
+  "whenToUse": "To compare what two frames measure for the same pair of events, to find the proper time between them, and to decide whether one can cause the other.",
+  "whenNotTo": "In curved spacetime or accelerating coordinates over large separations: there the metric gives the interval only between neighbouring events.",
+  "commonMistakes": "Adding the space terms in place of subtracting them. Forgetting c² on the time term. Mixing sign conventions: here timelike intervals are positive; many books use the opposite sign.",
+  "validity": "Exact in special relativity, for inertial frames. The sign convention is (+, −, −, −). The time form gives the size of Δt; its sign is not fixed by s².",
+  "symbols": {
+    "s2": "Invariant interval squared between the two events. Every inertial observer gets the same value.",
+    "c": "Speed of light in vacuum.",
+    "dt": "Time between the two events in the chosen frame.",
+    "dx": "Separation of the events along x in that frame.",
+    "dy": "Separation along y.",
+    "dz": "Separation along z."
+  }
+}

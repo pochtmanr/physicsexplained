@@ -1,0 +1,14 @@
+{
+  "name": "Refraction of Field Lines",
+  "whatItSolves": "Gives the bend of an electric field line as it crosses from one dielectric into another. The line tilts away from the normal on the side with the larger dielectric constant.",
+  "whenToUse": "A clean interface between two linear dielectrics with no free charge on it.",
+  "whenNotTo": "An interface that carries free charge. The surface of a conductor, where the field meets the surface at right angles. Light rays, which follow Snell's law with sines, not tangents.",
+  "commonMistakes": "Measuring the angles from the surface instead of from the normal. Using sines, by analogy with Snell's law. Swapping the two dielectric constants.",
+  "validity": "Exact for static fields at a charge-free boundary between linear, isotropic dielectrics. It follows from continuous tangential E and continuous normal D.",
+  "symbols": {
+    "theta_2": "The angle between the field line and the normal to the interface, in medium 2.",
+    "theta_1": "The angle between the field line and the normal, in medium 1.",
+    "kappa_2": "The dielectric constant of medium 2.",
+    "kappa_1": "The dielectric constant of medium 1."
+  }
+}

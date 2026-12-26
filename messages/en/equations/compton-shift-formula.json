@@ -3,5 +3,12 @@
   "whatItSolves": "Gives how much longer the wavelength of a photon becomes when it scatters through angle θ off a free electron at rest: Δλ = (h/m_e c)(1 − cos θ). The shift depends only on the angle, never on the incident wavelength.",
   "whenToUse": "X-rays and gamma rays scattering off loosely bound or free electrons: Compton's graphite experiment, the Compton edge in gamma-ray detectors, the energy lost by a photon in one scattering. To work in energies, use E′ = E / (1 + (E/m_e c²)(1 − cos θ)).",
   "whenNotTo": "Visible or lower-energy light on electrons bound in atoms or solids, where the electrons are not free and the shift is unmeasurably small anyway. For scattering off a whole atom, replace m_e with the atom's mass, which makes the shift negligible.",
-  "commonMistakes": "Measuring θ from the wrong line: it is the angle between the incident and the scattered photon. Using 1 + cos θ or sin θ. Subtracting the shift, as if the photon gained energy. Applying the fixed shift to the energy instead of the wavelength."
+  "commonMistakes": "Measuring θ from the wrong line: it is the angle between the incident and the scattered photon. Using 1 + cos θ or sin θ. Subtracting the shift, as if the photon gained energy. Applying the fixed shift to the energy instead of the wavelength.",
+  "symbols": {
+    "dlambda": "Increase in wavelength, λ′ − λ: scattered minus incoming.",
+    "theta": "Angle between the scattered photon and the incoming beam.",
+    "h": "Planck constant.",
+    "m_e": "Mass of the electron.",
+    "c": "Speed of light in vacuum."
+  }
 }

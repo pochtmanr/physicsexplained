@@ -1,0 +1,13 @@
+{
+  "name": "Lifetime of a Classical Atom",
+  "whatItSolves": "Gives the time in which the electron of a classical hydrogen atom would spiral into the nucleus as it radiates according to Larmor's formula: about 1.6 × 10⁻¹¹ s. It measures how badly classical physics fails for the atom.",
+  "whenToUse": "Showing why Rutherford's atom cannot be stable in classical physics, and estimating the collapse time from another starting radius.",
+  "whenNotTo": "As a property of real atoms: the ground state of hydrogen does not decay. Close to the nucleus, where the electron's speed approaches that of light and the slow-motion formula behind the result no longer holds.",
+  "commonMistakes": "Forgetting the cube of the Bohr radius or the square of the classical electron radius. Leaving out the factor 4. Reading the result as the lifetime of an excited state, which is far longer and has a different cause.",
+  "symbols": {
+    "t": "Time for the electron to fall from the starting orbit to the nucleus.",
+    "a0": "Radius of the starting orbit; the Bohr radius for hydrogen.",
+    "r_e": "Classical electron radius.",
+    "c": "Speed of light in vacuum."
+  }
+}

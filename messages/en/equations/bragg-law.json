@@ -3,5 +3,11 @@
   "whatItSolves": "Gives the glancing angles at which parallel planes of atoms a distance d apart reflect a wave strongly: 2d sin θ = nλ. The wave reflected one plane deeper travels 2d sin θ farther, and that must be a whole number of wavelengths.",
   "whenToUse": "X-rays, electrons and neutrons in crystals. With a known wavelength it gives the spacing of the planes; with a known spacing it gives the wavelength. The beam is turned by 2θ in all.",
   "whenNotTo": "When λ is longer than 2d, because then no angle satisfies it. For slow electrons the wavelength inside the crystal must be used, which is shorter than outside. For a single layer or a few layers the peaks are broad and the law gives only their centres.",
-  "commonMistakes": "Measuring θ from the normal to the planes, as in optics; it is the angle between the beam and the planes. Confusing θ with the angle 2θ through which the beam turns. Leaving out the factor 2. Using the edge of the unit cell for d instead of the spacing of the planes in question."
+  "commonMistakes": "Measuring θ from the normal to the planes, as in optics; it is the angle between the beam and the planes. Confusing θ with the angle 2θ through which the beam turns. Leaving out the factor 2. Using the edge of the unit cell for d instead of the spacing of the planes in question.",
+  "symbols": {
+    "d": "Distance between neighbouring planes of atoms.",
+    "theta": "Glancing angle, between the beam and the planes.",
+    "n": "Order of the reflection, a whole number.",
+    "lambda": "Wavelength."
+  }
 }

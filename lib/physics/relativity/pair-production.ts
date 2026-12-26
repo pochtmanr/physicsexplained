@@ -37,7 +37,7 @@ import { SPEED_OF_LIGHT, ELECTRON_MASS } from "@/lib/physics/constants";
  *
  * To leading order in m_e / M_nucleus the nucleus absorbs the recoil
  * momentum at vanishing energy cost, so the photon need only carry the
- * rest energy of the pair: `E_γ ≥ 2 m_e c²`. With CODATA 2018 values this
+ * rest energy of the pair: `E_γ ≥ 2 m_e c²`. With CODATA 2022 values this
  * lands at 1.637e-13 J ≈ 1.022 MeV.
  *
  * The exact threshold including the nucleus recoil is

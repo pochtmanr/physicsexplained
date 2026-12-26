@@ -3,5 +3,12 @@
   "whatItSolves": "Gives the radius of the ring that planes with spacing d make on a flat plate at a distance L behind a foil or powder of many small crystals: r = L tan 2θ, with θ from Bragg's law. For small angles r ≈ λL/d.",
   "whenToUse": "G. P. Thomson's foils, electron diffraction in a microscope, and powder patterns with X-rays on a plate at right angles to the beam. The small-angle form is good for fast electrons, whose Bragg angles are about a degree. The ratio of two radii gives the ratio of two spacings without knowing λ or L.",
   "whenNotTo": "A single crystal, which gives separate spots. The form λL/d fails for X-rays, whose Bragg angles are tens of degrees; use L tan 2θ. Above about 10 kV use the relativistic momentum for λ.",
-  "commonMistakes": "Using θ instead of 2θ for the angle of the cone. Taking the diameter of the ring for its radius. Forgetting that some planes give no ring at all: a face-centred cubic metal has none for mixed odd and even indices such as (100) or (110)."
+  "commonMistakes": "Using θ instead of 2θ for the angle of the cone. Taking the diameter of the ring for its radius. Forgetting that some planes give no ring at all: a face-centred cubic metal has none for mixed odd and even indices such as (100) or (110).",
+  "symbols": {
+    "r": "Radius of the ring on the plate.",
+    "L": "Distance from the foil or powder to the plate.",
+    "theta": "Bragg angle between the beam and the reflecting planes; the beam is turned through 2θ.",
+    "lambda": "Wavelength of the electrons.",
+    "d": "Spacing of the reflecting planes."
+  }
 }

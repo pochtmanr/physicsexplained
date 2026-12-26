@@ -1,0 +1,13 @@
+{
+  "name": "Speed After Falling Through a Height",
+  "whatItSolves": "Gives the speed of a body that started from rest and has dropped a height h, with gravity the only force doing work.",
+  "whenToUse": "A dropped object just before it lands, water leaving a tank, the bottom of a frictionless slide or pendulum swing. The path can be any shape.",
+  "whenNotTo": "With air drag the speed is lower. A body that starts with a speed, or that rolls, needs the full energy balance.",
+  "commonMistakes": "Forgetting the square root. Using the length of a slope in place of the vertical drop. Putting the mass in.",
+  "validity": "Holds for a start from rest with only gravity doing work and g constant over the height.",
+  "symbols": {
+    "v": "Speed after the drop.",
+    "g": "Acceleration of free fall.",
+    "h": "Vertical height dropped."
+  }
+}

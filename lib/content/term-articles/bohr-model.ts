@@ -128,8 +128,8 @@ export const bohrModel: TermArticle = {
   table: {
     title: { en: "The first orbits of hydrogen in the Bohr model", he: "המסלולים הראשונים של המימן במודל בור" },
     intro: {
-      en: "Computed from the model with CODATA 2018 constants and an infinitely heavy nucleus (the proton's real mass raises each energy by 0.05%). The period is the time for one turn, 2πr/v; it grows as n³.",
-      he: "מחושבים מהמודל עם קבועי CODATA 2018 וגרעין כבד לאין סוף (המסה האמיתית של הפרוטון מעלה כל אנרגיה ב־0.05%). המחזור הוא הזמן לסיבוב אחד, ⁦2πr/v⁩; הוא גדל כמו ⁦n³⁩.",
+      en: "Computed from the model with CODATA 2022 constants and an infinitely heavy nucleus (the proton's real mass raises each energy by 0.05%). The period is the time for one turn, 2πr/v; it grows as n³.",
+      he: "מחושבים מהמודל עם קבועי CODATA 2022 וגרעין כבד לאין סוף (המסה האמיתית של הפרוטון מעלה כל אנרגיה ב־0.05%). המחזור הוא הזמן לסיבוב אחד, ⁦2πr/v⁩; הוא גדל כמו ⁦n³⁩.",
     },
     header: [
       { en: "n", he: "⁦n⁩" },
@@ -270,7 +270,7 @@ export const bohrModel: TermArticle = {
     },
     {
       url: "https://physics.nist.gov/cgi-bin/cuu/Value?ryd",
-      label: { en: "Rydberg constant, CODATA 2018", he: "קבוע רידברג, CODATA 2018" },
+      label: { en: "Rydberg constant, CODATA 2022", he: "קבוע רידברג, CODATA 2022" },
       publisher: "NIST",
     },
   ],

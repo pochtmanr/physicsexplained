@@ -1,0 +1,13 @@
+{
+  "name": "The Line Element",
+  "whatItSolves": "Turns small differences of coordinates into an actual squared distance, or in spacetime into an interval. All the geometry of a space is contained in its metric.",
+  "whenToUse": "To find lengths, times and angles in any coordinates and on any curved space, by adding up ds along a curve. Both indices are summed.",
+  "whenNotTo": "For finite separations in a curved space without integrating along a chosen path.",
+  "commonMistakes": "Treating coordinate differences as distances. Dropping the cross terms when the metric is not diagonal. Mixing sign conventions between texts.",
+  "validity": "A definition, exact for neighbouring points. The components of the metric depend on the position and on the coordinates.",
+  "symbols": {
+    "ds2": "Squared interval between two neighbouring points; the same in every coordinate system.",
+    "g": "Metric tensor at the point; it is symmetric in its two indices.",
+    "dx": "Small differences of the coordinates between the two points."
+  }
+}

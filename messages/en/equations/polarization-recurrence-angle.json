@@ -1,0 +1,12 @@
+{
+  "name": "Rotation Symmetry of a Polarization Pattern",
+  "whatItSolves": "Links the spin of a massless field to the symmetry of its polarization: a spin-1 wave (light) returns to itself after 360°, a spin-2 wave (gravity) after 180°.",
+  "whenToUse": "To read the spin of the graviton from the stretch-and-squeeze pattern, and to see why the two gravitational polarizations lie 45° apart while those of light lie 90° apart.",
+  "whenNotTo": "For fields with mass, which have more polarization states.",
+  "commonMistakes": "Expecting the plus pattern to turn into its opposite after 180°: it is back to itself.",
+  "validity": "Exact for massless fields of spin s ≥ 1, each of which has two polarization states.",
+  "symbols": {
+    "psi": "Angle of rotation about the direction of travel after which the polarization pattern looks the same.",
+    "s": "Spin of the field: 1 for light, 2 for gravity."
+  }
+}

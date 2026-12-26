@@ -1,0 +1,14 @@
+{
+  "name": "Focusing Theorem",
+  "whatItSolves": "Bounds the expansion of a bundle of geodesics that has no twist, when the energy condition holds. A bundle that starts converging (θ₀ < 0) reaches infinite convergence within the affine distance n/|θ₀|.",
+  "whenToUse": "For the step from a trapped surface to a singularity: once light rays converge in every direction, they focus in a finite distance, and with the other premises of the theorems some geodesic must end.",
+  "whenNotTo": "As a statement that the density or the curvature becomes infinite: the theorems prove that geodesics cannot be continued, and say nothing about what the singularity is like.",
+  "commonMistakes": "Applying it to a bundle with vorticity. Reading the focal point itself as the singularity.",
+  "validity": "Follows from the Raychaudhuri equation with zero vorticity and R_ab kᵃkᵇ ≥ 0.",
+  "symbols": {
+    "theta": "Expansion of the bundle at affine distance λ.",
+    "theta_0": "Expansion at the start; negative for a bundle that converges.",
+    "n": "Number of transverse dimensions: 2 for light rays, 3 for world lines of matter.",
+    "lambda": "Affine distance along the bundle."
+  }
+}

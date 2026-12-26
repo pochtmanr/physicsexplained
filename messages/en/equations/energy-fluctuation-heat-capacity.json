@@ -1,0 +1,14 @@
+{
+  "name": "Energy Fluctuations and Heat Capacity",
+  "whatItSolves": "Gives the mean square fluctuation of the energy of a system held at temperature T by a heat bath. It equals k_B T² times the heat capacity, so a system that takes in much heat for a small rise in temperature also fluctuates strongly.",
+  "whenToUse": "Estimating how much the energy of a small system wanders in equilibrium. Finding a heat capacity from the energy fluctuations in a simulation.",
+  "whenNotTo": "For an isolated system, whose energy is fixed. With a heat capacity per mole or per kilogram: C_v here is that of the whole system, in J/K.",
+  "commonMistakes": "Forgetting that the temperature is squared. Using a molar or specific heat capacity. Taking the result as the size of the fluctuation; it is the square, so take the square root for the standard deviation.",
+  "validity": "Holds for a system of fixed volume and particle number in equilibrium with a heat bath (the canonical ensemble).",
+  "symbols": {
+    "varE": "Mean square deviation of the energy from its average.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature of the heat bath.",
+    "C_v": "Heat capacity of the whole system at constant volume."
+  }
+}

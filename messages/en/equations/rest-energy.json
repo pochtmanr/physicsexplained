@@ -1,0 +1,13 @@
+{
+  "name": "Rest Energy (Mass–Energy Equivalence)",
+  "whatItSolves": "Gives the energy a body has because of its mass alone. Read the other way, Δm = ΔE/c²: a body that loses energy loses mass, as a cooling cup of coffee or a bound nucleus does.",
+  "whenToUse": "For the energy released when mass disappears (binding energy, fission, fusion, annihilation) and for the mass change that goes with any energy change.",
+  "whenNotTo": "For the total energy of a moving body: that is γmc². It does not say that all of the mass can be turned into useful energy.",
+  "commonMistakes": "Using it for a moving body. Mixing units: with m in kg the answer is in joules. Thinking the missing mass of a nucleus is missing particles: it is binding energy that left.",
+  "validity": "Exact in special relativity for a body at rest. For a composite body, m includes the internal kinetic and binding energies divided by c².",
+  "symbols": {
+    "E_0": "Rest energy: the energy of the body when it is not moving.",
+    "m": "Mass of the body.",
+    "c": "Speed of light in vacuum."
+  }
+}

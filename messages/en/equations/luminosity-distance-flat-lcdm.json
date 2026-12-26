@@ -1,0 +1,16 @@
+{
+  "name": "Luminosity Distance in a Flat Universe",
+  "whatItSolves": "Gives the distance that sets how faint a source at redshift z appears, by adding up the expansion history out to that redshift. More dark energy makes distant supernovae fainter at a given redshift.",
+  "whenToUse": "To compare supernova brightness with cosmological models. For small z it becomes d_L ≈ cz/H₀, Hubble's law.",
+  "whenNotTo": "For a universe with spatial curvature, or at redshifts so high that radiation matters; both add terms.",
+  "commonMistakes": "Leaving out the factor (1 + z) in front. Using it as a proper distance. Treating the integral as elementary: it must be done numerically.",
+  "validity": "Exact for a spatially flat FLRW universe with matter and a cosmological constant, with radiation neglected.",
+  "symbols": {
+    "d_L": "Luminosity distance: the distance that gives the observed flux by the inverse-square law.",
+    "z": "Redshift of the source.",
+    "c": "Speed of light in vacuum.",
+    "H_0": "Hubble constant: the expansion rate today (about 70 km/s per Mpc, or 2.3 × 10⁻¹⁸ per second).",
+    "Omega_m": "Matter density today as a fraction of the critical density.",
+    "Omega_L": "Dark-energy density today as a fraction of the critical density."
+  }
+}

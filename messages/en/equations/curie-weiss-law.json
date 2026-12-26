@@ -1,0 +1,14 @@
+{
+  "name": "Curie-Weiss Law",
+  "whatItSolves": "Gives the susceptibility of a ferromagnetic material above its Curie temperature, where it behaves as a paramagnet. The susceptibility grows without limit as the temperature falls toward T_c.",
+  "whenToUse": "The paramagnetic side of a ferromagnetic transition, some way above T_c.",
+  "whenNotTo": "Below T_c, where the material orders. Very close to T_c, where the measured divergence is steeper than this law.",
+  "commonMistakes": "Using it below the Curie temperature, where it gives a negative number. Using Celsius for one temperature and kelvin for the other.",
+  "validity": "A mean-field result, good well above T_c. With T_c = 0 it is Curie's law.",
+  "symbols": {
+    "chi": "The magnetic susceptibility above the Curie temperature.",
+    "C": "The Curie constant of the material.",
+    "T": "The absolute temperature, above T_c.",
+    "T_c": "The Curie temperature."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Celsius to Fahrenheit",
+  "whatItSolves": "Turns a temperature read on the Celsius scale into the same temperature on the Fahrenheit scale. A Fahrenheit degree is five ninths of a Celsius degree, and water freezes at 32 °F.",
+  "whenToUse": "Converting a temperature reading between the two everyday scales, in either direction. The two scales read the same at −40.",
+  "whenNotTo": "For a difference between two temperatures: a change of 1 °C is a change of 1.8 °F, and the 32 must not be added. In physical formulas, which need kelvin.",
+  "commonMistakes": "Adding 32 before multiplying by 9/5 instead of after. Swapping 9/5 and 5/9. Adding 32 when converting a temperature change instead of a reading.",
+  "validity": "Exact: the two scales are defined so that 0 °C is 32 °F and 100 °C is 212 °F.",
+  "symbols": {
+    "T_F": "The temperature in degrees Fahrenheit.",
+    "T_C": "The same temperature in degrees Celsius."
+  }
+}

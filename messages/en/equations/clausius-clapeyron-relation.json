@@ -1,0 +1,14 @@
+{
+  "name": "Clausius–Clapeyron Relation",
+  "whatItSolves": "Gives the slope of the boundary between two phases on a pressure–temperature diagram: the latent heat of the change divided by the temperature and by the change in volume. It says how much the melting or boiling point moves when the pressure changes.",
+  "whenToUse": "The shift of a boiling point with altitude or in a pressure cooker, the small shift of a melting point under pressure, and the direction in which a phase boundary leans. Water's melting line leans backward because ice shrinks when it melts, so ΔV is negative.",
+  "whenNotTo": "At the critical point, where the latent heat and the volume change both go to zero. Over a wide range of temperature as if the slope were constant: it is the slope at one point of the curve.",
+  "commonMistakes": "Using the temperature in degrees Celsius instead of kelvin. Taking the latent heat for one amount of substance and the volume change for another: both per kilogram, or both per mole. Losing the sign of ΔV for melting ice. Treating the slope as the same all along the curve.",
+  "validity": "Exact along any boundary where two phases are in equilibrium and the change has a latent heat. L and ΔV are taken in the same direction of change and for the same amount of substance.",
+  "symbols": {
+    "dPdT": "Slope of the phase boundary: change of the equilibrium pressure per kelvin.",
+    "L": "Latent heat of the change, per kilogram.",
+    "T": "Absolute temperature at that point of the boundary.",
+    "DV": "Change in volume across the change, per kilogram: final phase minus initial phase."
+  }
+}

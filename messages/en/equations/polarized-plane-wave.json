@@ -1,0 +1,18 @@
+{
+  "name": "Polarization State of a Plane Wave",
+  "whatItSolves": "Writes any polarized plane wave as two perpendicular oscillations with their own amplitudes and a phase delay between them. With δ = 0 or π the light is linearly polarized; with equal amplitudes and δ = ±π/2 it is circular; anything else is elliptical.",
+  "whenToUse": "Describing and transforming polarization: polarizers, wave plates, reflection.",
+  "whenNotTo": "Unpolarized light, whose phase delay wanders at random and has no fixed state.",
+  "commonMistakes": "Calling light circular when the amplitudes are unequal. Mixing up the handedness conventions, which differ between optics and engineering.",
+  "validity": "Exact for a monochromatic plane wave travelling along x.",
+  "symbols": {
+    "E": "The electric field of a wave travelling along x.",
+    "E_y": "The amplitude of the component along y.",
+    "E_z": "The amplitude of the component along z.",
+    "k": "The wavenumber, 2π divided by the wavelength.",
+    "x": "The position along the direction of travel.",
+    "omega": "The angular frequency.",
+    "t": "Time.",
+    "delta": "The phase delay of the z component relative to the y component."
+  }
+}

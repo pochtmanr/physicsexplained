@@ -1,0 +1,13 @@
+{
+  "name": "Field Tensor from the Four-Potential",
+  "whatItSolves": "Builds the field tensor as the antisymmetric derivative of the four-potential. It packs E = −∇φ − ∂A/∂t and B = ∇×A into one statement, and it is unchanged when the gradient of any function is added to A_μ.",
+  "whenToUse": "Relativistic electrodynamics and field theory; the starting point for the Lagrangian of the field.",
+  "whenNotTo": "Non-abelian gauge fields, which have an extra term from the field's coupling to itself.",
+  "commonMistakes": "Getting the overall sign or the index order wrong, which changes the signs of the components. Mixing conventions between texts.",
+  "validity": "A definition. Which component is which field, and with what sign, depends on the metric convention.",
+  "symbols": {
+    "F": "The electromagnetic field tensor with lower indices.",
+    "A": "The four-potential with a lower index.",
+    "d": "The derivative with respect to the spacetime coordinate x^μ."
+  }
+}

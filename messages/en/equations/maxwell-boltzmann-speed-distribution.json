@@ -1,0 +1,15 @@
+{
+  "name": "Maxwell–Boltzmann Speed Distribution",
+  "whatItSolves": "Gives the distribution of molecular speeds in a gas in equilibrium: f(v) times a small range of speed is the fraction of molecules in that range. The factor v² counts the directions a velocity of that size can point in, and the exponential is the Boltzmann factor for the kinetic energy.",
+  "whenToUse": "Finding what fraction of molecules moves near a given speed or above a threshold: escape from a planet, evaporation, reaction rates.",
+  "whenNotTo": "For a gas that is not in equilibrium. For quantum gases at low temperature or high density. For one component of velocity, which follows a Gaussian.",
+  "commonMistakes": "Reading f(v) as a probability; it is a probability per unit speed and must be multiplied by a range of speed. Using the molar mass with k_B. Expecting the peak at the mean or rms speed.",
+  "validity": "Holds for a classical ideal gas in thermal equilibrium. The distribution is normalised: its integral over all speeds is 1.",
+  "symbols": {
+    "f": "Probability per unit speed of finding a molecule at speed v.",
+    "m": "Mass of one molecule.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature.",
+    "v": "Speed."
+  }
+}

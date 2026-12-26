@@ -1,0 +1,15 @@
+{
+  "name": "Bandwidth of a Series RLC Resonance",
+  "whatItSolves": "Gives the width of the band of frequencies to which a tuned circuit responds. A higher Q gives a narrower band, which is how a receiver picks one station from its neighbours.",
+  "whenToUse": "Choosing the selectivity of filters and tuned amplifiers.",
+  "whenNotTo": "Low-Q circuits, where the response is too broad to have a well-defined width.",
+  "commonMistakes": "Mixing radians per second and hertz. Taking the half-amplitude width where the half-power width is meant.",
+  "validity": "For the series circuit the half-power width is R/L; the article states it as approximate, and it is the useful measure when Q is well above 1.",
+  "symbols": {
+    "dw": "The full width of the resonance curve at half power.",
+    "R": "The series resistance.",
+    "L": "The inductance.",
+    "omega_0": "The resonant angular frequency.",
+    "Q": "The quality factor, ω₀L/R; the second form is the first with this put in."
+  }
+}

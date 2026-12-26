@@ -1,0 +1,12 @@
+{
+  "name": "Acceptance Angle of a Fibre",
+  "whatItSolves": "Gives the half-angle of the cone of light that a fibre can capture and guide. A numerical aperture of 0.5 opens a 30° cone.",
+  "whenToUse": "Coupling light from lasers, LEDs and lenses into a fibre.",
+  "whenNotTo": "A fibre whose end is immersed in a liquid, where the sine of the angle is NA divided by the liquid's index.",
+  "commonMistakes": "Quoting the full cone angle where the half-angle is meant. Working in degrees with a calculator set to radians.",
+  "validity": "Exact in ray optics for a fibre end in air.",
+  "symbols": {
+    "theta_a": "The acceptance angle: the largest angle from the axis at which a ray entering the end is guided.",
+    "NA": "The numerical aperture of the fibre."
+  }
+}

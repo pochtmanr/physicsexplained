@@ -1,0 +1,13 @@
+{
+  "name": "Gauge Transformation of the Metric Perturbation",
+  "whatItSolves": "Says how the perturbation changes under a small change of coordinates. The numbers in h change; no physical fact does. It is the counterpart of adding a gradient to the electromagnetic potential.",
+  "whenToUse": "To remove the unphysical components of h: of its ten components only two survive in the transverse-traceless gauge.",
+  "whenNotTo": "For large coordinate changes, which need the full tensor transformation law.",
+  "commonMistakes": "Treating a component of h that can be removed by a change of coordinates as a real wave. Getting the sign wrong for the direction of the shift.",
+  "validity": "First order in h and in ξ.",
+  "symbols": {
+    "h": "Metric perturbation.",
+    "xi": "Small shift of the coordinates, x^μ → x^μ + ξ^μ.",
+    "partial": "Partial derivative with respect to x^μ."
+  }
+}

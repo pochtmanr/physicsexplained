@@ -65,3 +65,6 @@ supabase/.branches/
 
 # ask eval raw dumps
 scripts/ask/eval/results/*.json
+
+# Built by `pnpm mcp:package-chatgpt`
+/integrations/physics-explained-chatgpt.zip

@@ -1,0 +1,16 @@
+{
+  "name": "Navier-Stokes Equation",
+  "whatItSolves": "Newton's second law for a small parcel of viscous fluid: density times acceleration on the left; the pressure gradient, the viscous force and any body force, each per unit volume, on the right.",
+  "whenToUse": "Every flow of water or air at ordinary speeds, from blood in an artery to the weather. Together with ∇·v = 0 it fixes the velocity and the pressure.",
+  "whenNotTo": "Compressible flow needs more terms and an equation for the density. Non-Newtonian fluids need another law for the stress.",
+  "commonMistakes": "Leaving out the term (v·∇)v, which makes the equation non-linear and allows turbulence. Forgetting that it is a vector equation, one for each direction.",
+  "validity": "Holds for a Newtonian fluid of constant density and viscosity. Whether smooth solutions always exist in three dimensions is an open problem.",
+  "symbols": {
+    "rho": "Density of the fluid.",
+    "v": "Velocity of the fluid at each point, a vector field.",
+    "t": "Time.",
+    "p": "Pressure.",
+    "eta": "Dynamic viscosity.",
+    "f": "Body force per unit volume, such as gravity."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Harmonics of a Pipe Closed at One End",
+  "whatItSolves": "Gives the resonant frequencies of a column of air in a pipe closed at one end and open at the other: only odd multiples of the lowest one.",
+  "whenToUse": "Clarinets, stopped organ pipes, blowing across a bottle. The lowest note is an octave below that of an open pipe of the same length.",
+  "whenNotTo": "A pipe open at both ends has every harmonic.",
+  "commonMistakes": "Using 2L, which is for an open pipe. Expecting even harmonics. Taking n as the harmonic number: the n-th resonance is harmonic 2n − 1.",
+  "validity": "Holds for a narrow pipe closed at one end, ignoring the small end correction. c is the speed of sound in the air inside.",
+  "symbols": {
+    "f_n": "Frequency of the n-th resonance.",
+    "n": "Counts the resonances: 1, 2, 3, …",
+    "c": "Speed of sound in the pipe.",
+    "L": "Length of the pipe."
+  }
+}

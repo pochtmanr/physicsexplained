@@ -1,0 +1,13 @@
+{
+  "name": "Maximum Photon Energy of an X-Ray Tube",
+  "whatItSolves": "Says that no photon from an X-ray tube carries more energy than one electron gained from the accelerating voltage. A 50 kV tube emits nothing above 50 keV.",
+  "whenToUse": "X-ray tubes and any beam of electrons stopped in a target.",
+  "whenNotTo": "The sharp characteristic lines of the target metal, which sit at fixed energies below the cutoff.",
+  "commonMistakes": "Expecting the cutoff to depend on the target material or on the tube current. Mixing joules and electronvolts.",
+  "validity": "Exact: one electron can give at most all of its kinetic energy to one photon.",
+  "symbols": {
+    "E_max": "The largest photon energy in the spectrum.",
+    "e": "The elementary charge, exactly 1.602176634 × 10⁻¹⁹ C.",
+    "U": "The accelerating voltage of the tube."
+  }
+}

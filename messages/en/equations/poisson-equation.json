@@ -1,0 +1,13 @@
+{
+  "name": "Poisson's Equation",
+  "whatItSolves": "Relates the potential at each point to the charge density there. It is Gauss's law written for the potential. Where there is no charge it becomes Laplace's equation.",
+  "whenToUse": "Electrostatics with a known charge distribution and boundaries, and the scalar potential in the Coulomb gauge at any instant.",
+  "whenNotTo": "Changing fields in other gauges, where the potential obeys a wave equation instead.",
+  "commonMistakes": "Dropping the minus sign. Forgetting the boundary conditions, without which the solution is not unique.",
+  "validity": "Exact in electrostatics, and in the Coulomb gauge for changing fields.",
+  "symbols": {
+    "V": "The scalar potential.",
+    "rho": "The charge density at the point.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m."
+  }
+}

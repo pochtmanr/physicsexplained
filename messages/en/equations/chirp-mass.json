@@ -1,0 +1,13 @@
+{
+  "name": "Chirp Mass",
+  "whatItSolves": "Gives the one combination of the two masses that sets, to leading order, both how fast the frequency of the wave rises and how loud it is. For equal masses it is about 0.87 m.",
+  "whenToUse": "As the first and best-measured property of a binary seen in gravitational waves. For GW150914 it was about 30 solar masses.",
+  "whenNotTo": "To get the two masses separately: binaries with different pairs of masses can share one chirp mass. Higher-order effects in the signal are needed for that.",
+  "commonMistakes": "Taking it for the total or the reduced mass. For distant sources the detector measures the chirp mass multiplied by 1 + z.",
+  "validity": "A definition.",
+  "symbols": {
+    "Mc": "Chirp mass of the binary.",
+    "m_1": "Mass of the first body.",
+    "m_2": "Mass of the second body."
+  }
+}

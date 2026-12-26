@@ -82,16 +82,39 @@ export const equations: readonly Equation[] = [
     slug: "photon-momentum",
     latex: "p = \\frac{h}{\\lambda} = \\frac{E}{c}",
     relatedTopicSlugs: [TOPIC, "radiation-pressure"],
+    kind: "law",
+    symbols: [
+      { key: "p", tex: "p", unit: "kg·m/s" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+      { key: "E", tex: "E", unit: "J" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+    ],
   },
   {
     slug: "compton-shift-formula",
     latex: "\\Delta\\lambda = \\lambda' - \\lambda = \\frac{h}{m_e c}\\,(1 - \\cos\\theta)",
     relatedTopicSlugs: [TOPIC, "compton-scattering"],
+    kind: "derived",
+    symbols: [
+      { key: "dlambda", tex: "\\Delta\\lambda", unit: "m" },
+      { key: "theta", tex: "\\theta", unit: "rad" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "m_e", tex: "m_e", unit: "kg", value: "9.1093837139 \\times 10^{-31}" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+    ],
   },
   {
     slug: "compton-wavelength",
     latex: "\\lambda_C = \\frac{h}{m_e c} \\approx 2.426\\ \\text{pm}",
     relatedTopicSlugs: [TOPIC, "compton-scattering"],
+    kind: "definition",
+    symbols: [
+      { key: "lambda_C", tex: "\\lambda_C", unit: "m" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "m_e", tex: "m_e", unit: "kg", value: "9.1093837139 \\times 10^{-31}" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+    ],
   },
 ];
 

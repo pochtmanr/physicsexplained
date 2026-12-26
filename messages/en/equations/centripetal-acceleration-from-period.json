@@ -1,0 +1,13 @@
+{
+  "name": "Centripetal Acceleration from the Period",
+  "whatItSolves": "Gives the acceleration towards the centre of a body that goes round a circle of radius r once every period T.",
+  "whenToUse": "Orbits whose radius and period are known, such as the Moon's: it gives 0.0027 m/s², the value Newton compared with g/60². Combined with Kepler's third law it shows the acceleration falls as 1/r².",
+  "whenNotTo": "The speed must be steady and the path a circle.",
+  "commonMistakes": "Forgetting to square the period. Leaving the period in days. Using the diameter for r.",
+  "validity": "Exact for uniform circular motion. It is v²/r with v = 2π·r/T.",
+  "symbols": {
+    "a": "Acceleration towards the centre of the circle.",
+    "r": "Radius of the circle.",
+    "T": "Time for one full turn."
+  }
+}

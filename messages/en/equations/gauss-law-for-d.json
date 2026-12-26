@@ -1,0 +1,12 @@
+{
+  "name": "Gauss's Law for D",
+  "whatItSolves": "States that the flux of D leaking out of every point equals the free charge density there. The bound charges of the dielectric do not appear.",
+  "whenToUse": "Finding the field in and around dielectrics from the free charge, with the same symmetric surfaces used for Gauss's law in vacuum.",
+  "whenNotTo": "Getting E without knowing how the material responds: you still need the relation between D and E. Shapes without symmetry, where D is not fixed by its divergence alone.",
+  "commonMistakes": "Counting the bound charge on the right-hand side. Concluding that D is unchanged by the dielectric in every geometry. Forgetting that E still feels the bound charge.",
+  "validity": "Exact in every material, at rest or changing in time. It is Gauss's law with the bound charge moved into D.",
+  "symbols": {
+    "D": "The electric displacement.",
+    "rho_free": "The free charge per cubic metre: charge put there from outside, not the bound charge of the polarized material."
+  }
+}

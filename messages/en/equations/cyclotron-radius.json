@@ -1,0 +1,15 @@
+{
+  "name": "Cyclotron Radius",
+  "whatItSolves": "Gives the radius of the circle a charge follows in a uniform magnetic field. It comes from setting the magnetic force |q|vB equal to the centripetal force mv²/r.",
+  "whenToUse": "Mass spectrometers, cyclotrons, bubble-chamber tracks and electrons in a magnetic bottle, when the velocity is perpendicular to B and there is no electric field.",
+  "whenNotTo": "Speeds near light, where m must be replaced by γm. A velocity with a part along B, which gives a helix; use the perpendicular part of v for the radius.",
+  "commonMistakes": "Using the full speed when part of the velocity lies along the field. Putting in a signed charge and getting a negative radius. Mixing units: gauss for tesla, or electronvolts for joules when finding v.",
+  "validity": "Exact for a uniform field, v perpendicular to B and speeds well below c.",
+  "symbols": {
+    "r": "The radius of the circle the particle moves on.",
+    "m": "The mass of the particle.",
+    "v": "The speed of the particle, at right angles to the field.",
+    "q": "The size of the charge, without its sign.",
+    "B": "The size of the magnetic field."
+  }
+}

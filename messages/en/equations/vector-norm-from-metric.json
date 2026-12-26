@@ -1,0 +1,12 @@
+{
+  "name": "Squared Length of a Vector",
+  "whatItSolves": "Gives the squared length of a vector from its components and the metric. The result is a scalar, the same in every coordinate system.",
+  "whenToUse": "For the norm of a four-velocity (c²), of a four-momentum (m²c²), and to tell timelike, null and spacelike vectors apart.",
+  "whenNotTo": "As a sum of squares of the components, except in Cartesian coordinates on flat space.",
+  "commonMistakes": "Leaving out the metric. Expecting the result to be positive: in spacetime it can be zero or negative.",
+  "validity": "A definition, exact in any coordinates.",
+  "symbols": {
+    "V": "Components of the vector.",
+    "g": "Metric tensor at the point; it is symmetric in its two indices."
+  }
+}

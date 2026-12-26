@@ -1,0 +1,13 @@
+{
+  "name": "RL Time Constant",
+  "whatItSolves": "Gives the time scale on which the current in an inductor rises or falls through a resistor. A larger inductance slows the change; a larger resistance speeds it up, the opposite of the RC case.",
+  "whenToUse": "Relay and solenoid response times, motor windings, switching regulators.",
+  "whenNotTo": "Circuits that also contain capacitance, which can oscillate.",
+  "commonMistakes": "Writing RL by analogy with RC; the resistance divides. Taking τ as the time to reach the final current.",
+  "validity": "Exact for one resistor and one ideal inductor.",
+  "symbols": {
+    "tau": "The RL time constant.",
+    "L": "The inductance.",
+    "R": "The resistance."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Maxwell Stress Tensor",
+  "whatItSolves": "Gives the force that the electromagnetic field exerts across any surface. Integrating it over a closed surface gives the total force on everything inside. Field lines pull along their length and push sideways, each with a stress equal to the energy density.",
+  "whenToUse": "Forces on conductors, magnets and dielectrics found from the fields around them, and the pressure of light.",
+  "whenNotTo": "Inside materials, where several different forms of the tensor are in use.",
+  "commonMistakes": "Forgetting the −½δ terms on the diagonal. Mixing up the sign convention between texts. Integrating over an open surface.",
+  "validity": "Exact for fields in vacuum.",
+  "symbols": {
+    "T_ij": "The stress tensor: the force per unit area in direction i on a surface whose normal is along j.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "E_i": "A component of the electric field; E² is the square of its size.",
+    "delta_ij": "The Kronecker delta: 1 when the two indices are the same, 0 otherwise.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "B_i": "A component of the magnetic field; B² is the square of its size."
+  }
+}

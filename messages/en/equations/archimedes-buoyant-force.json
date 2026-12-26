@@ -1,0 +1,14 @@
+{
+  "name": "Archimedes' Principle",
+  "whatItSolves": "Gives the upward force of a fluid on a body in it: the weight of the fluid the body displaces.",
+  "whenToUse": "Floating and sinking, ships, balloons, weighing a body under water to find its density. A floating body sinks until the displaced fluid weighs as much as it does.",
+  "whenNotTo": "A body pressed tight against the bottom, with no fluid under it, does not feel the full force.",
+  "commonMistakes": "Using the density of the body in place of the density of the fluid. Using the whole volume of a body that is only partly under the surface. Thinking the force depends on depth.",
+  "validity": "Exact for a body in a fluid at rest of uniform density in uniform gravity. V is the volume of the part of the body under the surface.",
+  "symbols": {
+    "F_b": "Buoyant force, upward.",
+    "rho": "Density of the fluid.",
+    "g": "Acceleration of free fall.",
+    "V": "Volume of fluid displaced."
+  }
+}

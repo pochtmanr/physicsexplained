@@ -1,0 +1,15 @@
+{
+  "name": "Synchrotron Energy Loss per Turn",
+  "whatItSolves": "Gives the energy an electron loses to radiation each time it goes round a ring. It is the synchrotron power times the time for one turn, with the speed taken as c. At LEP, with 104 GeV beams, it reached about 3 GeV per turn.",
+  "whenToUse": "Sizing the radio-frequency system of an electron ring, and seeing why high-energy electron rings must be very large.",
+  "whenNotTo": "Slow particles, for which the factor β³ dropped here matters. Protons at present energies lose very little.",
+  "commonMistakes": "Forgetting to convert joules to electronvolts. Using the ring's average radius where the bending radius in the magnets belongs.",
+  "validity": "Good for γ much larger than 1, where β is 1 to high accuracy.",
+  "symbols": {
+    "dE": "The energy an electron radiates in one turn of the ring.",
+    "e": "The elementary charge, exactly 1.602176634 × 10⁻¹⁹ C.",
+    "gamma": "The Lorentz factor of the electron.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "R": "The bending radius of the orbit."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Electric Displacement",
+  "whatItSolves": "Defines the field D, built so that the bound charge of the dielectric drops out of Gauss's law. Its sources are the free charges alone.",
+  "whenToUse": "Problems with dielectrics where you know the free charge, such as a capacitor with a slab between its plates. Find D from the free charge, then E from D.",
+  "whenNotTo": "Finding the force on a charge, which is set by E and not by D. Vacuum problems, where D is only ε₀E and adds nothing.",
+  "commonMistakes": "Treating D as the field that pushes charges. Assuming D is always the vacuum field; that holds only in symmetric cases, because the curl of D need not vanish. Mixing the units of D (C/m²) and E (V/m).",
+  "validity": "A definition, true in every material. For vectors it holds component by component; the form here is for one line.",
+  "symbols": {
+    "D": "The electric displacement along the chosen line, a flux density with the units of charge per area.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "E": "The electric field at the same point, along the same line.",
+    "P": "The polarization of the material at that point, along the same line; zero in vacuum."
+  }
+}

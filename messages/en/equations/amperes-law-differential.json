@@ -1,0 +1,13 @@
+{
+  "name": "Ampère's Law, Local Form",
+  "whatItSolves": "States Ampère's law point by point: the curl of B equals μ₀ times the current density there. Where no current flows, the field has no curl.",
+  "whenToUse": "Steady currents, when you need the law at a point: inside thick conductors, in plasmas, or as a step toward the vector potential.",
+  "whenNotTo": "Changing electric fields. Without Maxwell's term ε₀∂E/∂t this form contradicts the conservation of charge.",
+  "commonMistakes": "Using it for a charging capacitor or for waves. Reading zero curl as zero field: the field outside a wire has no curl but is not zero.",
+  "validity": "Exact for steady currents only. Maxwell's correction makes it general.",
+  "symbols": {
+    "B": "The magnetic field.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "J": "The current density at the same point."
+  }
+}

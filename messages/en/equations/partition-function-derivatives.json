@@ -1,0 +1,18 @@
+{
+  "name": "Thermodynamics from the Partition Function",
+  "whatItSolves": "Gives three thermodynamic quantities as derivatives: the mean energy from ln Z with respect to β, and the entropy and the pressure as the slopes of the free energy F = −k_B T ln Z with temperature and with volume.",
+  "whenToUse": "Deriving the energy, entropy, pressure and, with one more derivative, the heat capacity of a system whose partition function is known.",
+  "whenNotTo": "When Z is not known as a function of the variable being differentiated. For an isolated system.",
+  "commonMistakes": "Dropping the minus signs. Differentiating Z in place of ln Z. Forgetting which variables are held fixed: volume for the entropy, temperature for the pressure.",
+  "validity": "Holds in the canonical ensemble. The derivative with respect to β is taken at fixed volume, that with respect to T at fixed volume and that with respect to V at fixed temperature.",
+  "symbols": {
+    "E": "Mean energy of the system.",
+    "Z": "Partition function.",
+    "beta": "Thermodynamic beta, 1/(k_B T).",
+    "S": "Entropy.",
+    "F": "Helmholtz free energy.",
+    "T": "Absolute temperature.",
+    "P": "Pressure.",
+    "V": "Volume."
+  }
+}

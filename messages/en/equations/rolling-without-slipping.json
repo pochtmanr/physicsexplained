@@ -1,0 +1,13 @@
+{
+  "name": "Rolling Without Slipping",
+  "whatItSolves": "Ties the speed of the centre of a rolling wheel to its angular speed and radius. The point touching the ground is at rest at that instant.",
+  "whenToUse": "Wheels, balls and cylinders that roll without skidding. Its derivative gives a = α·R for the accelerations.",
+  "whenNotTo": "A skidding or spinning wheel: then v and ω·R differ, and kinetic friction acts.",
+  "commonMistakes": "Using the diameter for R. Using revolutions per second for ω. Applying it while the wheel is slipping.",
+  "validity": "Holds as long as static friction can supply the force needed to keep the contact point at rest.",
+  "symbols": {
+    "v_cm": "Speed of the centre of mass of the wheel.",
+    "omega": "Angular speed of the wheel.",
+    "R": "Radius of the wheel."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Landauer's Principle",
+  "whatItSolves": "States the least heat that must pass to the surroundings when one bit of information is erased: k_B T ln 2. In terms of entropy, the surroundings gain at least k_B ln 2 per bit erased.",
+  "whenToUse": "Setting the lower limit on the energy a computer dissipates per irreversible operation. Resolving Maxwell's demon: the demon must erase its records, and that cost repays the work it gained.",
+  "whenNotTo": "For measurement or for logically reversible operations, which can in principle be done without this cost. As an estimate of what real hardware dissipates, which is millions of times more.",
+  "commonMistakes": "Attributing the cost to measurement instead of erasure. Using log base 2. Treating the bound as the actual dissipation of a real device.",
+  "validity": "A lower bound for erasing one bit in surroundings at temperature T. It is reached only when the erasure is carried out slowly and reversibly.",
+  "symbols": {
+    "Q_erase": "Heat given out to the surroundings when one bit is erased.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature of the surroundings."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Radiation Pressure",
+  "whatItSolves": "Gives the pressure that light exerts on a surface. A black surface absorbs the light's momentum and feels I/c; a perfect mirror sends it back and feels twice that, 2I/c; a partial reflector lies between.",
+  "whenToUse": "Solar sails, optical tweezers, laser cooling, comet tails. Sunlight at the Earth, 1361 W/m², presses on a black sheet with about 4.54 µPa.",
+  "whenNotTo": "Light arriving at an angle, where the pressure is reduced by the square of the cosine. Surfaces that transmit part of the light.",
+  "commonMistakes": "Forgetting the doubling for a mirror. Confusing the reflectivity ρ with a density. Expecting to feel it: the pressure of sunlight is about 10¹¹ times smaller than that of the atmosphere.",
+  "validity": "Exact for a plane wave at normal incidence on a flat surface that either absorbs or reflects it.",
+  "symbols": {
+    "P": "The pressure of the light on the surface.",
+    "rho": "The reflectivity of the surface, between 0 (black) and 1 (perfect mirror).",
+    "I": "The intensity of the light arriving at right angles to the surface.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

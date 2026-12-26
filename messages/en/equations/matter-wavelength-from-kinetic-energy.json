@@ -3,5 +3,12 @@
   "whatItSolves": "Gives the de Broglie wavelength of a particle of rest energy mc² and kinetic energy K, at any speed: λ = hc/√(K² + 2Kmc²). It joins the slow formula h/√(2mK) to the photon formula hc/E.",
   "whenToUse": "Fast electrons, above roughly 10 keV: electron microscopes, X-ray tubes, accelerators. With energies in eV, hc = 1239.84 eV·nm gives λ in nm.",
   "whenNotTo": "When K is far below mc² the shorter λ = h/√(2mK) is just as good. If you are given the total energy E, use pc = √(E² − (mc²)²) instead.",
-  "commonMistakes": "Putting the total energy where K belongs. Leaving out the factor 2 in 2Kmc². Mixing keV and eV under the root."
+  "commonMistakes": "Putting the total energy where K belongs. Leaving out the factor 2 in 2Kmc². Mixing keV and eV under the root.",
+  "symbols": {
+    "lambda": "De Broglie wavelength.",
+    "h": "Planck constant.",
+    "c": "Speed of light in vacuum.",
+    "K": "Kinetic energy of the particle.",
+    "m": "Mass of the particle."
+  }
 }

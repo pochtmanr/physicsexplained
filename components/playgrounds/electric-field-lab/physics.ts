@@ -259,7 +259,7 @@ export function cutBetween(s: Sources, sc: Scale, a: Vec2, b: Vec2, count = 240)
 export const PARTICLE_IDS = ["electron", "proton", "alpha", "dust"] as const;
 export type ParticleId = (typeof PARTICLE_IDS)[number];
 
-/** Mass of the alpha particle, kg: 4.001506179 u (CODATA 2018). */
+/** Mass of the alpha particle, kg: 4.001506179 u (CODATA 2022). */
 const ALPHA_MASS = 4.001506179 * ATOMIC_MASS_UNIT;
 /** A dust grain chosen for the lab: a ball 10 µm across of density 2500 kg/m³ that lost 10 000 electrons. */
 const DUST = { radius: 5e-6, density: 2500, electrons: 1e4 };

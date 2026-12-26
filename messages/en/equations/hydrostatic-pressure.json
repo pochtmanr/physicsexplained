@@ -1,0 +1,15 @@
+{
+  "name": "Hydrostatic Pressure",
+  "whatItSolves": "Gives the pressure at depth h in a fluid at rest: the pressure at the surface plus the weight of the column of fluid above each unit of area.",
+  "whenToUse": "Diving, dams, tanks, barometers and manometers. In water every 10 m of depth adds about one atmosphere. With p₀ = 0 it is the barometer equation: the atmosphere holds up 0.760 m of mercury.",
+  "whenNotTo": "A gas over a large height, such as the atmosphere, changes density, so the pressure is not linear in height. A fluid that is accelerating or flowing needs more.",
+  "commonMistakes": "Leaving out the pressure at the surface when the absolute pressure is asked for. Thinking the shape of the container matters: only the depth does. Using the density of water for another liquid.",
+  "validity": "Holds for a fluid at rest with constant density in uniform gravity. h is measured downward from the free surface.",
+  "symbols": {
+    "p": "Pressure at depth h.",
+    "p0": "Pressure at the free surface.",
+    "rho": "Density of the fluid.",
+    "g": "Acceleration of free fall.",
+    "h": "Depth below the free surface."
+  }
+}

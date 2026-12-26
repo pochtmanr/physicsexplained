@@ -1,0 +1,13 @@
+{
+  "name": "Boltzmann Constant and Gas Constant",
+  "whatItSolves": "Links the two constants of the gas law: the Boltzmann constant is the molar gas constant divided by the Avogadro constant. R belongs to a mole, k_B to a single molecule.",
+  "whenToUse": "Passing between the molar and the molecular forms of a formula. Finding the Avogadro constant from a measured Boltzmann constant, as Perrin did with Brownian motion.",
+  "whenNotTo": "No limits; since 2019 all three constants have exactly defined values.",
+  "commonMistakes": "Multiplying where dividing is needed. Using k_B with molar quantities.",
+  "validity": "Exact.",
+  "symbols": {
+    "k_B": "Boltzmann constant.",
+    "R": "Molar gas constant.",
+    "N_A": "Avogadro constant: the number of molecules in one mole."
+  }
+}

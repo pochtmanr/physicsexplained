@@ -1,0 +1,12 @@
+{
+  "name": "Boundary Condition on Tangential E",
+  "whatItSolves": "Says that the component of E along a surface is the same on both sides. It does not depend on the materials or on any charge on the surface.",
+  "whenToUse": "Matching electrostatic fields across any interface, alongside the condition on normal D. It also holds for waves meeting a surface.",
+  "whenNotTo": "Tangential D, which scales by the ratio of the dielectric constants. The normal components.",
+  "commonMistakes": "Applying continuity to the whole vector instead of the tangential part. Assuming tangential D matches too. Forgetting that inside a conductor in equilibrium E is zero, so the tangential field just outside is zero as well.",
+  "validity": "Exact in electrostatics, where the line integral of E round a closed loop is zero. With changing fields it still holds, because a loop squeezed onto the surface encloses no magnetic flux.",
+  "symbols": {
+    "E_1t": "The component of E along the interface, just inside medium 1.",
+    "E_2t": "The same component just inside medium 2."
+  }
+}

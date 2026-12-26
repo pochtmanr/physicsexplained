@@ -1,0 +1,12 @@
+{
+  "name": "Null and Strong Energy Conditions",
+  "whatItSolves": "States, for a perfect fluid, the assumptions about matter that make gravity focus. The null condition gives R_ab kᵃkᵇ ≥ 0 for light rays; the strong condition gives the same for the paths of matter.",
+  "whenToUse": "As premises of the Penrose and Hawking singularity theorems and of the area theorem. Dust, radiation and ordinary gas satisfy both.",
+  "whenNotTo": "As laws of nature: dark energy with p = −ρ violates the strong condition, which is why the expansion can accelerate, and quantum effects such as Hawking radiation violate the null condition.",
+  "commonMistakes": "Reading the strong condition as the more physical one: it is the one known to fail. Forgetting that with ρ as a mass density the pressure is divided by c².",
+  "validity": "Assumptions about matter, written with c = 1 for a perfect fluid.",
+  "symbols": {
+    "rho": "Energy density of the fluid (in units with c = 1 it is also the mass density).",
+    "p": "Pressure of the fluid."
+  }
+}

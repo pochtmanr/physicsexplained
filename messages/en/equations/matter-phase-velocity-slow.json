@@ -1,0 +1,16 @@
+{
+  "name": "Phase Velocity of a Slow Matter Wave",
+  "whatItSolves": "Gives the speed of the crests of a matter wave for a slow particle, with the energy taken as the kinetic energy alone: half the speed of the particle. The packet, which moves at the group velocity, is what carries the particle.",
+  "whenToUse": "Showing that the crests and the packet of a matter wave move at different speeds, so the wave has dispersion.",
+  "whenNotTo": "With the rest energy included in the frequency, where the crests move at c²/v instead. The phase velocity depends on where the zero of energy is put and cannot be observed; the group velocity does not.",
+  "commonMistakes": "Taking the phase velocity as the speed of the particle. Mixing this result with the relativistic c²/v as though they contradicted each other; they differ only in the zero of energy.",
+  "validity": "Holds for a free particle much slower than light, with ω = ħk²/2m.",
+  "symbols": {
+    "v_p": "Phase velocity: the speed of the crests.",
+    "omega": "Angular frequency of the matter wave.",
+    "k": "Wavenumber of the matter wave.",
+    "hbar": "Reduced Planck constant.",
+    "m": "Mass of the particle.",
+    "v": "Speed of the particle."
+  }
+}

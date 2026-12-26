@@ -1,0 +1,17 @@
+{
+  "name": "Phase of a Charged Particle Along a Path",
+  "whatItSolves": "Gives the extra phase a charged particle's wave function picks up from the vector potential along its path, in a region where the magnetic field itself is zero.",
+  "whenToUse": "Interference of charged particles round a solenoid, superconducting rings and quantum interference devices.",
+  "whenNotTo": "Regions where the magnetic field is not zero along the path, where the Lorentz force also bends the motion.",
+  "commonMistakes": "Treating the phase along one path as measurable; it depends on the gauge. Only the difference round a closed loop is observable.",
+  "validity": "Exact in a field-free region for a particle that follows a definite path.",
+  "symbols": {
+    "psi": "The wave function of the particle after travelling along the path γ; its own unit is unchanged by the phase factor.",
+    "psi_0": "The wave function with no vector potential.",
+    "i": "The imaginary unit.",
+    "q": "The charge of the particle.",
+    "hbar": "The reduced Planck constant, h divided by 2π, about 1.0546 × 10⁻³⁴ J·s.",
+    "A": "The vector potential along the path.",
+    "dl": "A short step along the path γ."
+  }
+}

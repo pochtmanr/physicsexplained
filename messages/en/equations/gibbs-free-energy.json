@@ -1,0 +1,16 @@
+{
+  "name": "Gibbs Free Energy",
+  "whatItSolves": "Defines the Gibbs free energy: the internal energy minus TS plus PV, which is the enthalpy minus TS. At fixed temperature and pressure a system settles where G is lowest.",
+  "whenToUse": "Chemistry and changes of state in the open air, at fixed temperature and pressure. Two phases in equilibrium have equal Gibbs free energy per mole, which is the starting point of the Clausius–Clapeyron relation.",
+  "whenNotTo": "At fixed volume, where the Helmholtz free energy applies. For isolated systems.",
+  "commonMistakes": "Mixing up the signs of the TS and PV terms. Confusing G with F or with H. Using a temperature in degrees Celsius.",
+  "validity": "A definition, valid for any system in equilibrium at a well-defined temperature and pressure.",
+  "symbols": {
+    "G": "Gibbs free energy.",
+    "U": "Internal energy.",
+    "T": "Absolute temperature.",
+    "S": "Entropy.",
+    "P": "Pressure.",
+    "V": "Volume."
+  }
+}

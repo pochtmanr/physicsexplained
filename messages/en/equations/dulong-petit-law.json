@@ -1,0 +1,12 @@
+{
+  "name": "Dulong–Petit Law",
+  "whatItSolves": "Gives the molar heat capacity of a simple solid: about three times the gas constant, close to 25 J/(mol·K), whatever the element. Per atom, all such solids need the same heat for the same temperature rise.",
+  "whenToUse": "Estimating the heat capacity of a solid element near room temperature, or its specific heat per kilogram by dividing by the molar mass. Dulong and Petit used it the other way, to find atomic masses.",
+  "whenNotTo": "At low temperatures, where the heat capacity of every solid falls towards zero. For light, stiff solids such as diamond, beryllium and boron, which fall short even at room temperature. For liquids, gases and compounds counted per mole of molecules.",
+  "commonMistakes": "Using it per kilogram instead of per mole. Applying it per mole of a compound instead of per mole of atoms. Trusting it for diamond or at low temperature. Taking it as exact: measured values lie within about ten per cent.",
+  "validity": "An approximation for solid elements at temperatures high enough that every vibration of the lattice is excited, which for most metals includes room temperature.",
+  "symbols": {
+    "C_molar": "Heat capacity of one mole of atoms of the solid.",
+    "R": "Molar gas constant."
+  }
+}

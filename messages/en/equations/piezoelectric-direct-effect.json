@@ -1,0 +1,15 @@
+{
+  "name": "Direct Piezoelectric Effect",
+  "whatItSolves": "Gives the charge per area that appears on the polar faces of a piezoelectric crystal when it is squeezed or stretched. The first term is the piezoelectric response to stress, the second the ordinary dielectric response to a field.",
+  "whenToUse": "Force and pressure sensors, microphones and igniters made of quartz or a piezoelectric ceramic, loaded along the polar axis.",
+  "whenNotTo": "Crystals with a centre of inversion, which have no piezoelectric effect. Stress in other directions, which needs the other coefficients of the tensor. Large fields in ferroelectrics, where the response is not linear.",
+  "commonMistakes": "Reading σ as a surface charge density; here it is mechanical stress. Getting the sign of the stress wrong: compression and tension give opposite charges. Using the coefficient for a different crystal direction.",
+  "validity": "A linear law for small stresses and fields along the polar axis. A 1 MPa squeeze on quartz gives about 2.3 µC/m².",
+  "symbols": {
+    "D": "The electric displacement along the polar axis; with no applied field it is the charge per square metre on the polar faces.",
+    "d_33": "The piezoelectric coefficient along the polar axis, about 2.3 × 10⁻¹² C/N for quartz.",
+    "sigma": "The mechanical stress along the polar axis, force per area.",
+    "epsilon": "The permittivity of the crystal, measured at constant stress.",
+    "E": "The applied electric field along the polar axis."
+  }
+}

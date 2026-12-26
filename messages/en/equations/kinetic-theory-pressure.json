@@ -1,0 +1,15 @@
+{
+  "name": "Pressure from Molecular Motion",
+  "whatItSolves": "Gives the product of pressure and volume of a gas from the motion of its molecules: one third of their number times their mass times their mean squared speed.",
+  "whenToUse": "Linking the pressure of a gas to molecular speeds. Set beside PV = N k_B T, it shows that temperature measures the mean kinetic energy of the molecules.",
+  "whenNotTo": "For dense gases and liquids, where the forces between molecules and their own volume matter.",
+  "commonMistakes": "Squaring the mean speed in place of using the mean of the squared speed. Using the molar mass in place of the mass of one molecule. Leaving out the factor of one third, which comes from the three directions of space.",
+  "validity": "Holds for an ideal gas: point molecules that interact only in elastic collisions and move equally in all directions.",
+  "symbols": {
+    "P": "Pressure of the gas.",
+    "V": "Volume of the container.",
+    "N": "Number of molecules.",
+    "m": "Mass of one molecule.",
+    "v2": "Mean of the squared speed of the molecules."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Electromagnetic Wave Equation in Vacuum",
+  "whatItSolves": "Shows that in empty space the electric field obeys a wave equation, with speed 1/√(μ₀ε₀), which is the speed of light. The magnetic field obeys the same equation.",
+  "whenToUse": "Light, radio and every other electromagnetic wave in vacuum, and to a good approximation in air.",
+  "whenNotTo": "Regions with charges or currents, where source terms appear. Inside materials, where the speed is lower and may depend on frequency.",
+  "commonMistakes": "Treating E and B as independent waves; Maxwell's equations tie them together in phase, direction and size. Forgetting that the equation holds for each Cartesian component.",
+  "validity": "Exact in vacuum; it follows from Maxwell's equations with no charge and no current.",
+  "symbols": {
+    "E": "The electric field.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "t": "Time."
+  }
+}

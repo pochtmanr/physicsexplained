@@ -1,0 +1,13 @@
+{
+  "name": "Moment of Inertia of a Thin Rod About Its Centre",
+  "whatItSolves": "Gives the moment of inertia of a uniform thin rod about an axis through its centre, at a right angle to the rod.",
+  "whenToUse": "A balanced bar, a baton or a propeller blade pair turning about the middle.",
+  "whenNotTo": "About one end the value is ⅓·m·L². A thick rod or a non-uniform one needs its own integral.",
+  "commonMistakes": "Using 1/3, which is for an axis at the end. Using half the length for L.",
+  "validity": "Holds for a uniform rod much thinner than it is long, with the axis through the centre and perpendicular to the rod.",
+  "symbols": {
+    "I": "Moment of inertia about the central axis.",
+    "m": "Mass of the rod.",
+    "L": "Full length of the rod."
+  }
+}

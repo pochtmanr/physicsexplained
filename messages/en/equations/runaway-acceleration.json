@@ -1,0 +1,14 @@
+{
+  "name": "Runaway Solution",
+  "whatItSolves": "The solution of the Abraham-Lorentz equation with no external force: any initial acceleration grows exponentially without limit. It is a defect of the equation, not something charges do.",
+  "whenToUse": "Showing why the Abraham-Lorentz equation cannot be taken at face value, and why reduced forms such as Landau-Lifshitz are used instead.",
+  "whenNotTo": "Describing real particles. No free charge has ever been seen to accelerate by itself.",
+  "commonMistakes": "Treating the runaway as a physical prediction. Removing it by choosing a₀ = 0, which then brings in acceleration before the force acts.",
+  "validity": "An exact solution of an equation that is itself only approximate.",
+  "symbols": {
+    "a": "The acceleration at time t.",
+    "a_0": "The acceleration at t = 0.",
+    "t": "Time.",
+    "tau_0": "The radiation-reaction time."
+  }
+}

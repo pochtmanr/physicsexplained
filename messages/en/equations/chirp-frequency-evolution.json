@@ -1,0 +1,15 @@
+{
+  "name": "Frequency Sweep of an Inspiral (the Chirp)",
+  "whatItSolves": "Gives how fast the frequency of the gravitational wave from an inspiralling binary rises. The rate depends on the chirp mass alone and on a steep power of the frequency.",
+  "whenToUse": "To measure the chirp mass from the frequency and its rate of change in the early part of a signal.",
+  "whenNotTo": "Near the merger, where the leading-order formula fails.",
+  "commonMistakes": "Using the orbital frequency: the wave has twice that frequency. Putting in the total mass in place of the chirp mass.",
+  "validity": "Leading (quadrupole) order, circular orbit, bodies far apart compared with their gravitational radii.",
+  "symbols": {
+    "f_dot": "Rate at which the gravitational-wave frequency rises.",
+    "G": "Newtonian constant of gravitation.",
+    "Mc": "Chirp mass of the binary.",
+    "c": "Speed of light in vacuum.",
+    "f": "Gravitational-wave frequency, twice the orbital frequency."
+  }
+}

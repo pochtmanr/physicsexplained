@@ -1,0 +1,14 @@
+{
+  "name": "Size of a Torque",
+  "whatItSolves": "Gives the size of the torque of a force F applied at distance r from the pivot, at angle θ to the line from the pivot. It equals the force times its moment arm r·sin θ.",
+  "whenToUse": "Spanners, door handles, levers, see-saws, any force turning a body about a pivot.",
+  "whenNotTo": "A force along the line through the pivot gives no torque. When direction matters in three dimensions use the cross product.",
+  "commonMistakes": "Using the cosine. Taking θ as the angle to the surface instead of the angle between r and F. Measuring r to the wrong point. Forgetting that the torque depends on the pivot chosen.",
+  "validity": "Exact. θ is the angle between the position vector r and the force F.",
+  "symbols": {
+    "tau": "Size of the torque about the pivot.",
+    "r": "Distance from the pivot to the point where the force acts.",
+    "F": "Size of the force.",
+    "theta": "Angle between the line from the pivot and the force."
+  }
+}

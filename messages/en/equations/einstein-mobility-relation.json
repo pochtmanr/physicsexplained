@@ -1,0 +1,14 @@
+{
+  "name": "Einstein Relation",
+  "whatItSolves": "Links the diffusion coefficient of a particle to its mobility, the speed it reaches per unit of applied force. The same collisions that make the particle wander also resist it when it is pushed, and k_B T is the factor between the two.",
+  "whenToUse": "Finding a diffusion coefficient from a measured drag or mobility, or the other way round. With the Stokes mobility 1/(6πηr) of a sphere it gives the Stokes–Einstein relation.",
+  "whenNotTo": "With the electrical mobility, defined as speed per unit field: then D = μ k_B T/q, with q the charge. Far from thermal equilibrium. For strongly degenerate electrons in metals.",
+  "commonMistakes": "Using the electrical mobility without dividing by the charge. Using a temperature in degrees Celsius.",
+  "validity": "Holds for particles in thermal equilibrium with their surroundings, when the drift speed is proportional to the force.",
+  "symbols": {
+    "D": "Diffusion coefficient.",
+    "mu": "Mobility: drift speed divided by the applied force.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

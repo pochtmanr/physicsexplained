@@ -1,0 +1,16 @@
+{
+  "name": "Velocity Profile in a Pipe",
+  "whatItSolves": "Gives the speed of a viscous fluid at distance r from the axis of a round pipe: a parabola, fastest on the axis and zero at the wall.",
+  "whenToUse": "Slow, steady flow in narrow tubes: capillaries, needles, oil lines.",
+  "whenNotTo": "Turbulent flow, which sets in at a Reynolds number of a few thousand, and the entry region of the pipe.",
+  "commonMistakes": "Using the diameter for R. Taking the speed on the axis for the average speed; the average is half of it.",
+  "validity": "Holds for steady laminar flow of a Newtonian fluid in a long, straight, round pipe, with no slip at the wall.",
+  "symbols": {
+    "u": "Flow speed at distance r from the axis.",
+    "dp": "Pressure drop between the two ends of the pipe.",
+    "eta": "Dynamic viscosity of the fluid.",
+    "L": "Length of the pipe.",
+    "R": "Inner radius of the pipe.",
+    "r": "Distance from the axis."
+  }
+}

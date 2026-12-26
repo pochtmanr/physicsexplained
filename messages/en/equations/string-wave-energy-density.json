@@ -1,0 +1,14 @@
+{
+  "name": "Energy of a Wave on a String",
+  "whatItSolves": "Gives the average energy per metre of string carried by a sine wave. It grows with the square of the amplitude and the square of the frequency.",
+  "whenToUse": "Comparing the energy of waves of different amplitude or frequency. Multiplied by the wave speed it gives the power carried.",
+  "whenNotTo": "A standing wave carries no net power, and other kinds of wave have their own constants.",
+  "commonMistakes": "Forgetting that both the amplitude and the frequency are squared. Using the frequency f in place of ω without the factor 2π.",
+  "validity": "Holds for a travelling sine wave of small amplitude on a uniform string, averaged over a period. Kinetic and potential energy each give half.",
+  "symbols": {
+    "u": "Average energy per unit length of the string.",
+    "mu": "Mass per unit length of the string.",
+    "A": "Amplitude of the wave.",
+    "omega": "Angular frequency of the wave."
+  }
+}

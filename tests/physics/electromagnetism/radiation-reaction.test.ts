@@ -13,9 +13,9 @@ import {
   SPEED_OF_LIGHT,
 } from "@/lib/physics/constants";
 
-/** Electron rest mass, kg (CODATA 2018) — matches the module-private
+/** Electron rest mass, kg (CODATA 2022) — matches the module-private
  *  constant in `radiation-reaction.ts`. */
-const ELECTRON_MASS = 9.1093837015e-31;
+const ELECTRON_MASS = 9.1093837139e-31;
 
 describe("radiationReactionTimescale", () => {
   it("τ₀(electron) ≈ 6.27 × 10⁻²⁴ s (classical benchmark)", () => {
@@ -146,7 +146,7 @@ describe("landauLifshitzForce", () => {
 describe("classicalElectronRadius", () => {
   it("≈ 2.818 × 10⁻¹⁵ m (classical benchmark)", () => {
     const re = classicalElectronRadius();
-    // Accepted r_e = 2.8179403262 × 10⁻¹⁵ m. Tolerance ±0.1%.
+    // Accepted r_e = 2.8179403205 × 10⁻¹⁵ m. Tolerance ±0.1%.
     expect(re).toBeGreaterThan(2.815e-15);
     expect(re).toBeLessThan(2.821e-15);
   });

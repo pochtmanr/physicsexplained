@@ -74,7 +74,7 @@ describe("quantum harmonic oscillator", () => {
 });
 
 describe("ideal gas", () => {
-  const m = 28.01 * 1.66053906660e-27; // N₂
+  const m = 28.01 * 1.66053906892e-27; // N₂
   const V = 1; // 1 m³
   const N = 2.5e25; // ~1 mol-ish at room conditions
 

@@ -1,0 +1,14 @@
+{
+  "name": "Wave Equation",
+  "whatItSolves": "Relates how a disturbance changes in time to how it curves in space. Every solution is made of shapes that travel at speed v without changing form.",
+  "whenToUse": "Waves on a string, sound, long water waves, and with other constants light. It is the continuous limit of a chain of masses joined by springs.",
+  "whenNotTo": "Large amplitudes, stiffness, damping or dispersion add terms; then pulses change shape as they travel.",
+  "commonMistakes": "Writing v in place of v². Mixing up the time and space derivatives. Confusing the wave speed v with the speed of the string itself, ∂y/∂t.",
+  "validity": "Holds for small disturbances in a uniform medium with no loss and no dispersion. The equation is linear, so solutions can be added.",
+  "symbols": {
+    "y": "Displacement of the medium at position x and time t.",
+    "x": "Position along the medium.",
+    "t": "Time.",
+    "v": "Speed of the wave."
+  }
+}

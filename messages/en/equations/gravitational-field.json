@@ -1,0 +1,15 @@
+{
+  "name": "Gravitational Field of a Mass",
+  "whatItSolves": "Gives the gravitational field at position r around a mass M: the acceleration a small test mass would have there. It points towards M.",
+  "whenToUse": "Describing gravity at every point of space instead of as a force between two bodies. The force on a mass m placed there is m·g.",
+  "whenNotTo": "Inside a body the field is different: only the mass closer to the centre counts. For several bodies add their fields as vectors.",
+  "commonMistakes": "Dropping the minus sign, which says the field points inwards. Using it inside the body. Confusing the field g(r) with its surface value 9.8 m/s².",
+  "validity": "Exact in Newtonian gravity outside a point mass or a spherically symmetric body.",
+  "symbols": {
+    "g": "Gravitational field, a vector: acceleration of a test mass.",
+    "G": "Gravitational constant.",
+    "M": "Mass that makes the field.",
+    "r": "Distance from the centre of the mass.",
+    "r_hat": "Unit vector pointing away from the mass."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Carnot Efficiency",
+  "whatItSolves": "Gives the highest efficiency any heat engine can have between a hot reservoir at T_h and a cold one at T_c. It depends only on the two absolute temperatures, not on the working substance or the design.",
+  "whenToUse": "Finding the upper limit for a power station, a car engine or any other heat engine from its two temperatures. Checking a claimed efficiency against that limit.",
+  "whenNotTo": "As the efficiency of a real engine, which is always lower. With temperatures in degrees Celsius. For devices that are not heat engines, such as fuel cells and solar cells.",
+  "commonMistakes": "Using Celsius temperatures: between 600 K and 240 K the limit is 60 %. Swapping the two temperatures. Taking the limit as what a real engine achieves.",
+  "validity": "Holds exactly for a reversible engine working between two reservoirs at fixed temperatures. For every other engine between the same reservoirs it is an upper limit.",
+  "symbols": {
+    "eta": "Carnot efficiency, as a fraction.",
+    "T_c": "Absolute temperature of the cold reservoir.",
+    "T_h": "Absolute temperature of the hot reservoir."
+  }
+}

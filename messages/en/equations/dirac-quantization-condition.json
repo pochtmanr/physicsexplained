@@ -1,0 +1,14 @@
+{
+  "name": "Dirac Quantization Condition",
+  "whatItSolves": "Says that if a single magnetic monopole exists anywhere, every electric charge must be a whole multiple of a basic unit. It comes from requiring that the Aharonov-Bohm phase round the monopole's Dirac string be invisible. The smallest monopole charge is 2πħ/e, about 4.14 × 10⁻¹⁵ Wb.",
+  "whenToUse": "Arguments about why charge is quantized, and searches for monopoles.",
+  "whenNotTo": "A proof that monopoles exist. Unit systems that measure magnetic charge differently, where factors of μ₀ or c appear.",
+  "commonMistakes": "Using h in place of 2πħ and adding another 2π. Reading n as a free real number.",
+  "validity": "Dirac's result of 1931, exact within quantum mechanics.",
+  "symbols": {
+    "q": "Any electric charge.",
+    "g": "The magnetic charge of a monopole, in webers.",
+    "n": "A whole number.",
+    "hbar": "The reduced Planck constant, h divided by 2π, about 1.0546 × 10⁻³⁴ J·s."
+  }
+}

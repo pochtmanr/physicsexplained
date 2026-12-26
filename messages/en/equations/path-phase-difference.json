@@ -1,0 +1,13 @@
+{
+  "name": "Phase from a Path Difference",
+  "whatItSolves": "Turns a difference in optical path between two rays into a phase difference. A whole number of wavelengths gives bright fringes; an odd number of half wavelengths gives dark ones.",
+  "whenToUse": "Every two-beam interference calculation: slits, gratings, films and interferometers.",
+  "whenNotTo": "The extra half-cycle from reflection off a denser medium, which must be added separately.",
+  "commonMistakes": "Using the geometric path without the refractive index. Forgetting the phase flip on reflection.",
+  "validity": "Exact for monochromatic light, with λ the vacuum wavelength and ΔL the optical path difference.",
+  "symbols": {
+    "dphi": "The phase difference from the difference in path.",
+    "lambda": "The wavelength of the light.",
+    "dL": "The optical path difference: geometric path difference times the refractive index."
+  }
+}

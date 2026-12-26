@@ -1,0 +1,14 @@
+{
+  "name": "Cooling by Adiabatic Demagnetisation",
+  "whatItSolves": "Gives the temperature of a paramagnetic salt after its magnetic field is reduced with no heat exchange. The spin entropy depends only on B/T, so at constant entropy the temperature falls in the same proportion as the field.",
+  "whenToUse": "Estimating the temperature reached below 1 K by demagnetising a salt that was first magnetised in contact with a helium bath.",
+  "whenNotTo": "For a final field near zero: the formula would give absolute zero, but each spin still feels a small residual field from its neighbours, which sets a floor above zero. When heat leaks in during demagnetisation.",
+  "commonMistakes": "Setting the final field to zero and concluding that absolute zero is reached. Inverting the field ratio.",
+  "validity": "Holds for an ideal paramagnet of independent spins, demagnetised reversibly with no heat exchange, while the applied field stays much larger than the residual internal field.",
+  "symbols": {
+    "T_f": "Final absolute temperature.",
+    "T_i": "Initial absolute temperature.",
+    "B_f": "Final magnetic field.",
+    "B_i": "Initial magnetic field."
+  }
+}

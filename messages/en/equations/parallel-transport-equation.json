@@ -1,0 +1,14 @@
+{
+  "name": "Parallel Transport Along a Curve",
+  "whatItSolves": "Says how the components of a vector must change so that the vector is carried along a curve without turning, as judged by the local geometry.",
+  "whenToUse": "To carry directions from one point to another on a curved space. A curve that transports its own tangent in this way is a geodesic.",
+  "whenNotTo": "To define a single meaning of parallel for distant points: the result depends on the path taken, and that dependence is curvature.",
+  "commonMistakes": "Keeping the components constant in curved coordinates. Expecting the vector to come back unchanged around a closed loop.",
+  "validity": "Exact. It is the statement that the covariant derivative of V along the curve is zero. In flat space with Cartesian coordinates the components stay constant.",
+  "symbols": {
+    "V": "Components of the vector carried along the curve.",
+    "lambda": "Parameter along the curve.",
+    "Gamma": "Christoffel symbols at the current point.",
+    "x_dot": "Tangent to the curve, dx^α/dλ."
+  }
+}

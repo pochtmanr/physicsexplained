@@ -1,0 +1,14 @@
+{
+  "name": "Arrival-Time Delay Between Two Detectors",
+  "whatItSolves": "Gives the delay with which a plane gravitational wave reaches a second detector. One measured delay fixes a ring of possible directions in the sky; a third detector cuts the ring down to patches.",
+  "whenToUse": "To locate a source from the timing at two or more detectors. For the two LIGO sites the delay is at most about 10 ms.",
+  "whenNotTo": "With a single detector, which cannot time a direction at all.",
+  "commonMistakes": "Expecting one delay to give a point in the sky. Measuring the angle from the perpendicular to the baseline, which turns the cosine into a sine.",
+  "validity": "Exact for a plane wave that travels at c, for detectors much closer to each other than to the source.",
+  "symbols": {
+    "dt": "Difference between the arrival times of the wave at the two detectors.",
+    "D": "Distance between the detectors (the baseline).",
+    "c": "Speed of light in vacuum.",
+    "theta": "Angle between the direction to the source and the line that joins the detectors."
+  }
+}

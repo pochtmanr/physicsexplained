@@ -1,0 +1,13 @@
+{
+  "name": "Thermodynamic Beta",
+  "whatItSolves": "Defines β, the reciprocal of the thermal energy k_B T. It is large when the system is cold and small when it is hot, and it is the natural variable of statistical mechanics.",
+  "whenToUse": "Writing Boltzmann factors and partition functions. Taking derivatives of ln Z, which give the mean energy.",
+  "whenNotTo": "No physical limits. Do not confuse it with the critical exponent β or with v/c in relativity.",
+  "commonMistakes": "Using degrees Celsius. Forgetting that β has units of one over energy. Confusing it with other quantities written β.",
+  "validity": "A definition, for a system at absolute temperature T.",
+  "symbols": {
+    "beta": "Thermodynamic beta, 1/(k_B T).",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

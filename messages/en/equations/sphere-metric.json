@@ -1,0 +1,14 @@
+{
+  "name": "Metric of a Sphere",
+  "whatItSolves": "Gives distances on the surface of a sphere in angle coordinates. The metric is diagonal, with components R² and R² sin²θ, and it changes from place to place because the surface is curved.",
+  "whenToUse": "As the standard example of a curved space: for Christoffel symbols, great-circle geodesics and parallel transport. It is also the angular part of the Schwarzschild and FLRW metrics.",
+  "whenNotTo": "At the poles, where the longitude is undefined and the chart fails.",
+  "commonMistakes": "Forgetting the factor sin²θ: a step in longitude is shorter near the poles. Using latitude in place of co-latitude, which turns the sine into a cosine.",
+  "validity": "Exact for a sphere of radius R, away from the two poles of the chart.",
+  "symbols": {
+    "ds2": "Squared distance between two neighbouring points on the sphere.",
+    "R": "Radius of the sphere.",
+    "theta": "Co-latitude, measured from the north pole.",
+    "phi": "Longitude."
+  }
+}

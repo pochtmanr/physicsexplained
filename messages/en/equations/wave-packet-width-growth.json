@@ -1,0 +1,14 @@
+{
+  "name": "Spreading of a Wave Packet",
+  "whatItSolves": "Gives the width of a Gaussian wave packet after a time t in a dispersive medium. β is the curvature d²ω/dk² of the dispersion relation at the carrier.",
+  "whenToUse": "Pulses in optical fibres, packets of water waves. After a long time the width grows in proportion to the time.",
+  "whenNotTo": "If ω is proportional to k, β is zero and the packet keeps its shape.",
+  "commonMistakes": "Expecting a narrower pulse to stay narrow: it spreads faster. Using the group velocity for β.",
+  "validity": "Holds for a Gaussian packet that starts at its narrowest, with the dispersion relation taken to second order about the carrier. The factor inside the bracket depends on how the width is defined; as written, σ is the width of the amplitude envelope exp(−x²/2σ²).",
+  "symbols": {
+    "sigma": "Width of the packet at time t.",
+    "sigma0": "Width of the packet at the start.",
+    "beta": "Curvature of the dispersion relation, d²ω/dk², at the carrier wavenumber.",
+    "t": "Time."
+  }
+}

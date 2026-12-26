@@ -1,0 +1,12 @@
+{
+  "name": "Norm of the Four-Velocity",
+  "whatItSolves": "States that the four-velocity of every particle with mass has the same Minkowski length, c, in every frame and at every speed: γ²c² − γ²v² = c².",
+  "whenToUse": "As a check on a four-velocity, and to get the invariant of the four-momentum: multiplying by m² gives pᵘpᵤ = m²c².",
+  "whenNotTo": "With the opposite sign convention the norm is −c². It does not apply to photons.",
+  "commonMistakes": "Summing the squares of all four components without the minus signs. Thinking the four components are independent: only three are.",
+  "validity": "Exact, with the metric (+, −, −, −). It follows from the definition of proper time.",
+  "symbols": {
+    "u": "Four-velocity of the particle, γ(c, v).",
+    "c": "Speed of light in vacuum."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Lorenz Gauge",
+  "whatItSolves": "A choice of potentials in which the divergence of A is balanced by the rate of change of V. In this gauge both potentials obey the same wave equation, with their sources, and the condition looks the same in every inertial frame.",
+  "whenToUse": "Radiation, retarded potentials and relativistic calculations.",
+  "whenNotTo": "It is a convention, not a law: other gauges describe the same fields.",
+  "commonMistakes": "Spelling it Lorentz: it is named after Ludvig Lorenz, not Hendrik Lorentz. Believing it fixes the potentials completely; some freedom remains.",
+  "validity": "Always attainable by a suitable gauge transformation.",
+  "symbols": {
+    "A": "The vector potential.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "V": "The scalar potential.",
+    "t": "Time."
+  }
+}

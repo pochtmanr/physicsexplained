@@ -1,0 +1,13 @@
+{
+  "name": "Work Done by a Varying Force",
+  "whatItSolves": "Gives the work done by a force that changes along a straight path: the area under the graph of F against x between the start and the end.",
+  "whenToUse": "A stretching spring, gravity that weakens with height, a rocket whose thrust changes. For a spring F = −k·x it gives ½·k·x² of stored energy.",
+  "whenNotTo": "For a constant force use W = F·d·cos θ; the integral gives the same answer with more work. In two or three dimensions only the part of the force along the path counts.",
+  "commonMistakes": "Multiplying the final force by the whole distance. Forgetting the limits of the integral. Using the full force when it is at an angle to the path.",
+  "validity": "Exact for motion along a line, with F the component of the force along that line. It reduces to F·d when the force is constant.",
+  "symbols": {
+    "W": "Work done by the force between the two ends of the path.",
+    "F": "Component of the force along the path, as a function of position.",
+    "x": "Position along the path."
+  }
+}

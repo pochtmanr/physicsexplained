@@ -1,0 +1,13 @@
+{
+  "name": "Lorentz Boost Matrix",
+  "whatItSolves": "Writes a boost along x as one 4×4 matrix. Every four-vector (position, velocity, momentum, current) transforms with the same matrix.",
+  "whenToUse": "To transform the components of any four-vector between two inertial frames in relative motion along x.",
+  "whenNotTo": "For a boost in another direction or for a rotation: those have other matrices. The matrix acts on ct, not on t.",
+  "commonMistakes": "Feeding it (t, x, y, z) in place of (ct, x, y, z). Forgetting the minus signs off the diagonal. Thinking the y and z rows change.",
+  "validity": "Exact in special relativity for a boost along x with speed βc. Its determinant is 1.",
+  "symbols": {
+    "Lambda": "Boost matrix: it acts on the column (ct, x, y, z) and gives (ct′, x′, y′, z′).",
+    "gamma": "Lorentz factor, 1/√(1 − v²/c²), always 1 or more.",
+    "beta": "Speed as a fraction of the speed of light, v/c."
+  }
+}

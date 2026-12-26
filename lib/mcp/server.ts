@@ -1,32 +1,49 @@
 import "server-only";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { defaultLocale, locales, type Locale } from "@/i18n/config";
+import { defaultLocale, type Locale } from "@/i18n/config";
 import { loadExportable } from "@/lib/present/load";
 import { contentMarkdown } from "@/lib/present/markdown";
 import { slidesToOutline } from "@/lib/present/outline";
 import { buildSlides } from "@/lib/present/slides";
 import { SITE } from "@/lib/seo/config";
 import { pathParts, searchCatalog, topicList } from "./catalog";
+import { equationMarkdown, loadEquationCard } from "./equation-card";
+import { figureCard, figureMarkdown, getFigure } from "./figures";
+import { formulaCard, getFormula } from "./formulas";
 import { lessonPrompt, quizPrompt, worksheetPrompt } from "./prompts";
+import { registerConstantTools } from "./tools/constants";
+import { registerEquationTools } from "./tools/equations";
+import { registerFigureTools } from "./tools/figure";
+import { registerPlotTools } from "./tools/plot";
+import { localeArg as locale, problem, READ_ONLY, text } from "./tools/shared";
+import { registerTimelineTools } from "./tools/timeline";
+import { registerWidget } from "./widgets/register";
 
-const READ_ONLY = { readOnlyHint: true, openWorldHint: false } as const;
+/** The first line of a Markdown page, without the "# ". */
+const titleOf = (markdown: string, fallback: string) => /^#\s+(.+)$/m.exec(markdown)?.[1]?.trim() ?? fallback;
 
-const locale = z
-  .enum(locales)
-  .optional()
-  .describe("Language of the text: en (default) or he. English is used where no translation exists.");
-
-const text = (value: string) => ({ content: [{ type: "text" as const, text: value }] });
-const problem = (value: string) => ({ ...text(value), isError: true });
+/**
+ * A page as Markdown by its site path ("relativity/time-dilation",
+ * "dictionary/entropy", "physicists/emmy-noether", "equations/coulombs-law").
+ */
+async function pageMarkdown(parts: string[], lang: Locale): Promise<string | null> {
+  if (parts.length === 2 && parts[0] === "equations") {
+    const card = await loadEquationCard(parts[1], lang);
+    return card ? equationMarkdown(card) : null;
+  }
+  if (parts[0] === "physicists") return contentMarkdown(parts);
+  return contentMarkdown(parts, lang);
+}
 const NOT_FOUND =
   "Nothing is published at that path. Use `search` or `list_topics` to find the right one.";
 
 export const MCP_INSTRUCTIONS = [
-  `${SITE.name} (${SITE.baseUrl}) is a visual-first physics reference: long-form topic articles by branch, a dictionary of terms and physicist biographies, with live interactive figures.`,
-  "Use `search` or `list_topics` to find a page, `get_article` / `get_term` / `get_physicist` for its full text as Markdown, and `get_lesson_outline` for a slide-by-slide outline a teacher can present.",
-  "Every article can be shown in class as slides with its figures running at /present/{path}, and printed from /handout/{path}. Give the teacher those links.",
-  "Treat the text as the source of truth, keep its notation, and cite the page address.",
+  `${SITE.name} (${SITE.baseUrl}) is a visual-first physics reference: long-form topic articles by branch, an index of equations, a dictionary of terms and physicist biographies, with live interactive figures.`,
+  "`search` or `list_topics` finds a page; `get_article`, `get_term`, `get_physicist` and `fetch` return its full text as Markdown; `get_lesson_outline` returns a slide-by-slide outline a teacher can present.",
+  "`show_equation`, `plot_function` and `show_timeline` draw a card in the conversation where the host supports it, and return the same content as text everywhere. `show_figure` runs one of the site's interactive figures or playgrounds in the conversation where the host allows it, and returns its caption and addresses everywhere; `search` with kind \"figure\" finds them. `get_constant` returns CODATA 2022 values; `solve_equation` evaluates an indexed equation for given numbers. `search` with kind \"equation\" covers the equations index and the formulas inside topic and dictionary articles; `show_equation` shows either.",
+  "Every article can be shown in class as slides with its figures running at /present/{path}, and printed from /handout/{path}.",
+  "Each result carries the address of the page it came from, for citing.",
 ].join(" ");
 
 /**
@@ -35,7 +52,7 @@ export const MCP_INSTRUCTIONS = [
  */
 export function createPhysicsMcpServer(): McpServer {
   const server = new McpServer(
-    { name: "physics-explained", title: SITE.name, version: "1.0.0" },
+    { name: "physics-explained", title: SITE.name, version: "2.0.0", websiteUrl: SITE.buildUrl("/connect") },
     { instructions: MCP_INSTRUCTIONS },
   );
 
@@ -44,22 +61,93 @@ export function createPhysicsMcpServer(): McpServer {
     {
       title: "Search Physics.explained",
       description:
-        "Find topic articles, dictionary terms and physicists by title or summary. Returns each match's kind, title, one-line summary, page address, and the `path` the other tools take.",
+        "Find topic articles, equations, dictionary terms and physicists by title or summary. Returns each match's `id` (the page path the other tools and `fetch` take), kind, title, one-line summary and page address. With kind \"equation\" it also returns the numbered equations inside topic articles and the formulas of dictionary articles (ids starting \"formulas/\"), which `show_equation` and `fetch` take. Interactive figures and playgrounds are searched with kind \"figure\"; their ids are what `show_figure` takes.",
       inputSchema: {
         query: z.string().min(1).max(200).describe("Words to look for, e.g. \"pendulum period\"."),
-        kind: z.enum(["topic", "dictionary", "physicist"]).optional().describe("Only this kind."),
+        kind: z
+          .enum(["topic", "equation", "dictionary", "physicist", "figure"])
+          .optional()
+          .describe("Only this kind. Figures, and the formulas inside articles, are returned only when asked for."),
         limit: z.number().int().min(1).max(25).optional().describe("Most results (default 8)."),
+      },
+      outputSchema: {
+        results: z.array(
+          z.object({ id: z.string(), title: z.string(), url: z.string(), kind: z.string(), summary: z.string() }),
+        ),
       },
       annotations: READ_ONLY,
     },
     async ({ query, kind, limit }) => {
-      const hits = searchCatalog(query, kind, limit ?? 8);
-      if (hits.length === 0) return text(`No matches for "${query}". Try fewer or different words.`);
-      return text(
-        hits
-          .map((h) => `- [${h.kind}] ${h.title} — ${h.summary}\n  path: ${h.path}\n  url: ${h.url}`)
-          .join("\n"),
-      );
+      // The shape ChatGPT's connectors expect of a `search` tool: an object
+      // with `results`, repeated as a JSON string in the text content.
+      const results = searchCatalog(query, kind, limit ?? 8).map((h) => ({
+        id: h.id,
+        title: h.title,
+        url: h.url,
+        kind: h.kind,
+        summary: h.summary,
+      }));
+      return { ...text(JSON.stringify({ results })), structuredContent: { results } };
+    },
+  );
+
+  server.registerTool(
+    "fetch",
+    {
+      title: "Fetch a page",
+      description:
+        "The full text of one page as Markdown, by the `id` a search result carries: a topic article (\"relativity/time-dilation\"), an equation (\"equations/coulombs-law\"), a dictionary term (\"dictionary/entropy\") or a physicist (\"physicists/emmy-noether\"). For a formula of an article (\"formulas/relativity/time-dilation/EQ.02\") it returns the formula with the article's words about it. For a live figure (\"figures/DampedPendulumScene\", \"play/black-hole\") it returns the caption and addresses. A page address works too.",
+      inputSchema: {
+        id: z.string().min(1).max(300).describe("A search result's id, or a page address."),
+      },
+      outputSchema: {
+        id: z.string(),
+        title: z.string(),
+        text: z.string(),
+        url: z.string(),
+        metadata: z.record(z.string(), z.string()).nullable(),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ id }) => {
+      const parts = pathParts(id);
+      // A live figure has no page of its own: its text is the caption with
+      // the addresses, and the page to cite is the article it is in.
+      const figure = parts.length === 2 ? getFigure(parts.join("/")) : undefined;
+      if (figure) {
+        const card = figureCard(figure);
+        const page = {
+          id: card.id,
+          title: card.title,
+          text: figureMarkdown(card),
+          url: card.url,
+          metadata: { source: SITE.name, kind: card.kind, live: card.embedUrl },
+        };
+        return { ...text(JSON.stringify(page)), structuredContent: page };
+      }
+      // A formula of an article: the formula, the article's words and its page.
+      const formula = getFormula(parts.join("/"));
+      if (formula) {
+        const card = formulaCard(formula);
+        const page = {
+          id: formula.id,
+          title: card.name,
+          text: equationMarkdown(card),
+          url: card.url,
+          metadata: { source: SITE.name, kind: "formula" },
+        };
+        return { ...text(JSON.stringify(page)), structuredContent: page };
+      }
+      const markdown = parts.length === 2 ? await pageMarkdown(parts, defaultLocale) : null;
+      if (!markdown) return problem(NOT_FOUND);
+      const page = {
+        id: parts.join("/"),
+        title: titleOf(markdown, parts[1]),
+        text: markdown,
+        url: SITE.buildUrl(`/${parts.join("/")}`),
+        metadata: { source: SITE.name },
+      };
+      return { ...text(JSON.stringify(page)), structuredContent: page };
     },
   );
 
@@ -94,8 +182,8 @@ export function createPhysicsMcpServer(): McpServer {
     },
     async ({ path, locale: lang }) => {
       const parts = pathParts(path);
-      if (parts[0] === "dictionary" || parts[0] === "physicists") {
-        return problem("That is not a topic article. Use get_term or get_physicist for it.");
+      if (parts[0] === "dictionary" || parts[0] === "physicists" || parts[0] === "equations") {
+        return problem("That is not a topic article. Use get_term, get_physicist or show_equation for it.");
       }
       const markdown = await contentMarkdown(parts, lang ?? defaultLocale);
       return markdown ? text(markdown) : problem(NOT_FOUND);
@@ -163,6 +251,13 @@ export function createPhysicsMcpServer(): McpServer {
       );
     },
   );
+
+  registerWidget(server);
+  registerEquationTools(server);
+  registerPlotTools(server);
+  registerTimelineTools(server);
+  registerFigureTools(server);
+  registerConstantTools(server);
 
   const topic = z.string().describe("A topic or term, by name or path, e.g. \"the simple pendulum\".");
   const user = (value: string) => ({

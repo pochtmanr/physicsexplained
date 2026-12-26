@@ -1,0 +1,14 @@
+{
+  "name": "Cauchy's Dispersion Formula",
+  "whatItSolves": "Gives an empirical fit for how the refractive index of a transparent material changes with wavelength: it is larger for shorter wavelengths.",
+  "whenToUse": "Glass and water in visible light, to estimate how much more violet bends than red.",
+  "whenNotTo": "Near a wavelength the material absorbs, and in the infrared or ultraviolet, it fails.",
+  "commonMistakes": "Mixing units of wavelength between B and λ. Using the wavelength inside the material; it is the wavelength in vacuum.",
+  "validity": "An empirical approximation for transparent materials across the visible range. A and B are constants found by measurement for each material.",
+  "symbols": {
+    "n": "Refractive index at wavelength λ.",
+    "A": "First constant of the material.",
+    "B": "Second constant of the material, which sets the size of the dispersion.",
+    "lambda": "Wavelength of the light in vacuum."
+  }
+}

@@ -41,6 +41,7 @@ export default async function TeachPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("common.pages.teach");
+  const tConnect = await getTranslations("common.pages.connect");
 
   return (
     <main className="pb-6 md:pb-10">
@@ -99,6 +100,9 @@ export default async function TeachPage({ params }: { params: Promise<{ locale: 
           <div className={PROSE}>
             <p>{t("mcp.p2")}</p>
             <p>{t("mcp.p3")}</p>
+            <p>
+              {t("mcp.more")} <Link href="/connect">{tConnect("title")}</Link>
+            </p>
           </div>
         </div>
       </SectionShell>

@@ -1,0 +1,14 @@
+{
+  "name": "Critical Frequency of Synchrotron Radiation",
+  "whatItSolves": "Gives the frequency that characterises the broad synchrotron spectrum. An observer sees only a brief flash as the narrow beam sweeps past, which stretches the spectrum up to about γ³ times the orbital frequency. Below ω_c the spectrum rises slowly; above it, it falls exponentially.",
+  "whenToUse": "Choosing the energy and bending radius of a light source for a wanted photon energy.",
+  "whenNotTo": "Undulators and wigglers, whose spectra have their own structure.",
+  "commonMistakes": "Expecting radiation at the orbital frequency c/R. Forgetting the cube of γ.",
+  "validity": "Holds for a highly relativistic charge on a circular arc.",
+  "symbols": {
+    "omega_c": "The critical angular frequency of the spectrum.",
+    "gamma": "The Lorentz factor of the particle.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "R": "The radius of the orbit."
+  }
+}

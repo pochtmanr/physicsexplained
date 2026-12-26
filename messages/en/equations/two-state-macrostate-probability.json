@@ -1,0 +1,13 @@
+{
+  "name": "Probability of a Two-State Macrostate",
+  "whatItSolves": "Gives the probability of finding k of N objects in the first of two equally likely states: the multiplicity of that macrostate divided by 2^N, the total number of microstates.",
+  "whenToUse": "The chance of k heads in N tosses of a fair coin. The chance of finding k of N gas molecules in the left half of a box.",
+  "whenNotTo": "When the two states are not equally likely, which needs the general binomial distribution. When the objects influence one another.",
+  "commonMistakes": "Leaving out the division by 2^N. Treating every macrostate as equally likely; the microstates are equally likely, the macrostates are not.",
+  "validity": "Holds when all microstates are equally probable: independent objects with two equally likely states.",
+  "symbols": {
+    "P": "Probability of the macrostate.",
+    "N": "Number of objects.",
+    "k": "Number of objects in the first state."
+  }
+}

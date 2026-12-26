@@ -1,0 +1,13 @@
+{
+  "name": "Apparent Gravity in an Accelerating Lab",
+  "whatItSolves": "Gives the gravity felt inside a closed lab that accelerates. In free fall a(lab) = g(field) and the apparent gravity is exactly zero; a rocket far from any mass with a(lab) = −g imitates gravity g.",
+  "whenToUse": "For lifts, falling cabins, orbiting stations and rockets, over a region small enough that the field is the same everywhere in it.",
+  "whenNotTo": "Over a large lab or a long time: the field differs from place to place and tidal effects remain, which no acceleration can remove.",
+  "commonMistakes": "Taking the acceleration positive upward: here it is positive along the field. Saying there is no gravity in orbit: the field is nearly as strong as on the ground, and the station is in free fall.",
+  "validity": "Exact for a uniform field. It rests on the equality of gravitational and inertial mass, so it is the same for every body.",
+  "symbols": {
+    "g_apparent": "Gravity felt inside the lab: the acceleration of a released object relative to the floor.",
+    "g_field": "Strength of the gravitational field at the lab.",
+    "a_lab": "Acceleration of the lab, counted positive in the direction of the field (downward)."
+  }
+}

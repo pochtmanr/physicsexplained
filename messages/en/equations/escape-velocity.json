@@ -1,0 +1,14 @@
+{
+  "name": "Escape Velocity",
+  "whatItSolves": "Gives the smallest speed that lets a body at distance r from a mass M coast away for ever. At that speed its total energy is exactly zero.",
+  "whenToUse": "Launch from a planet or moon, the speed needed to leave an orbit. It is √2 times the circular orbital speed at the same radius, and about 11.2 km/s at the Earth's surface.",
+  "whenNotTo": "It ignores air drag and any thrust after the start. A rocket that keeps its engine running can leave at any speed.",
+  "commonMistakes": "Leaving out the factor 2. Thinking the direction matters: it does not, as long as the path misses the planet. Measuring r from the surface.",
+  "validity": "Holds in Newtonian gravity for a body moving freely in the field of one spherically symmetric mass. It does not depend on the mass of the escaping body.",
+  "symbols": {
+    "v_esc": "Escape speed at distance r.",
+    "G": "Gravitational constant.",
+    "M": "Mass of the body being escaped from.",
+    "r": "Starting distance from its centre."
+  }
+}

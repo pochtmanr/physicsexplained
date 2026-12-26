@@ -1,0 +1,13 @@
+{
+  "name": "Thin-Target Bremsstrahlung Spectrum",
+  "whatItSolves": "Gives the shape of the continuous spectrum from a foil thin enough that the electrons cross it without losing much energy. It rises toward low energies only logarithmically, more gently than the thick-target shape.",
+  "whenToUse": "Thin foils and gas targets, and as the building block from which the thick-target spectrum is assembled.",
+  "whenNotTo": "Thick anodes, where electrons radiate at every energy on the way down and the Kramers shape results.",
+  "commonMistakes": "Using it for an ordinary X-ray tube. Reading it as an absolute spectrum.",
+  "validity": "A schematic shape, stated in the article as a proportionality.",
+  "symbols": {
+    "dNdE": "The number of photons emitted per unit photon energy.",
+    "E_max": "The cutoff energy, eU.",
+    "E": "The photon energy."
+  }
+}

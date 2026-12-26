@@ -1,0 +1,16 @@
+{
+  "name": "Wavenumber in a Conducting Medium",
+  "whatItSolves": "Gives the wavenumber of an electromagnetic wave in a material that conducts. The real term comes from the displacement current and gives propagation; the imaginary term comes from the conduction current and makes the wave die away.",
+  "whenToUse": "Waves in metals, sea water, plasma and lossy dielectrics.",
+  "whenNotTo": "Frequencies so high that the conductivity itself depends on frequency, as in metals at optical frequencies.",
+  "commonMistakes": "Dropping the imaginary part. Using the sign convention of another text without changing the sign of i.",
+  "validity": "Follows from Maxwell's equations with J = σE in a linear medium.",
+  "symbols": {
+    "k": "The complex wavenumber of the wave in the material.",
+    "mu": "The permeability of the material.",
+    "epsilon": "The permittivity of the material.",
+    "omega": "The angular frequency.",
+    "i": "The imaginary unit.",
+    "sigma": "The conductivity of the material."
+  }
+}

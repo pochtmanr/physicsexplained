@@ -1,0 +1,15 @@
+{
+  "name": "Adiabatic Law for Pressure and Volume",
+  "whatItSolves": "Relates the pressure and volume of an ideal gas at two points of a reversible adiabatic process: the product PV^γ stays the same. The adiabat is steeper on a PV diagram than the isotherm through the same point.",
+  "whenToUse": "Fast compression or expansion with no time for heat to flow: a diesel cylinder, a bicycle pump, a sound wave, rising air. The two adiabatic strokes of a Carnot cycle.",
+  "whenNotTo": "For a slow process in contact with the surroundings, which is isothermal. For a free expansion into vacuum: no heat flows, but the process is irreversible and the temperature of an ideal gas does not change.",
+  "commonMistakes": "Using PV = const, the isothermal law. Using gauge pressure in place of absolute pressure. Using the wrong γ. Putting the exponent on the pressure instead of the volume.",
+  "validity": "Holds for an ideal gas with constant γ in a reversible process with no exchange of heat.",
+  "symbols": {
+    "P1": "Initial absolute pressure.",
+    "V1": "Initial volume.",
+    "P2": "Final absolute pressure.",
+    "V2": "Final volume.",
+    "gamma": "Adiabatic index, C_p/C_v."
+  }
+}

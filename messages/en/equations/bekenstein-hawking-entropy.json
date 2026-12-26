@@ -1,0 +1,17 @@
+{
+  "name": "Bekenstein–Hawking Entropy",
+  "whatItSolves": "Gives the entropy of a black hole: a quarter of the horizon area, counted in squares of the Planck length, times Boltzmann's constant.",
+  "whenToUse": "For the thermodynamics of black holes. The entropy grows with the area, not the volume; for a hole of one solar mass it is about 10⁷⁷ k_B.",
+  "whenNotTo": "As a count of known microstates: what the entropy counts is an open question of quantum gravity.",
+  "commonMistakes": "Scaling the entropy with the volume. Leaving out the factor ¼. Using h in place of ħ.",
+  "validity": "Semiclassical result, for horizons much larger than the Planck length.",
+  "symbols": {
+    "S_BH": "Entropy of the black hole.",
+    "k_B": "Boltzmann constant.",
+    "c": "Speed of light in vacuum.",
+    "G": "Newtonian constant of gravitation.",
+    "hbar": "Reduced Planck constant, h/2π.",
+    "A": "Area of the event horizon.",
+    "l_P": "Planck length, √(ħG/c³)."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Friction Needed to Roll Down a Slope",
+  "whatItSolves": "Gives the smallest coefficient of static friction that lets a body roll down a slope of angle θ without slipping. k = I/(m·R²) describes the body's shape.",
+  "whenToUse": "Deciding whether a ball or cylinder rolls or skids on a given slope. If the real coefficient is below this value the body slides while it spins.",
+  "whenNotTo": "Once the body slips, kinetic friction takes over and the rolling formulas no longer hold.",
+  "commonMistakes": "Using tan θ alone, which is the condition for a block not to slide. Forgetting that a steeper slope needs more friction. Using the angle in degrees inside a calculator set to radians.",
+  "validity": "Holds for a body rolling freely down a straight slope under gravity, with no other forces and no rolling resistance.",
+  "symbols": {
+    "mu_req": "Smallest coefficient of static friction that keeps the body rolling.",
+    "k": "Shape number I/(m·R²): 2/5 for a solid sphere, 1/2 for a solid cylinder, 2/3 for a hollow sphere, 1 for a hoop.",
+    "theta": "Angle of the slope to the horizontal."
+  }
+}

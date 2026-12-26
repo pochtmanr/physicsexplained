@@ -1,0 +1,13 @@
+{
+  "name": "Heat of Melting",
+  "whatItSolves": "Gives the heat needed to melt a mass m of a solid that is already at its melting point, without any rise in temperature. The same heat is given out when the liquid freezes. For water the latent heat of fusion is 334 kJ/kg.",
+  "whenToUse": "Melting ice, freezing water, and any step of a heating problem that crosses the melting point. For ice below 0 °C or water above it, add the heat for the temperature change separately.",
+  "whenNotTo": "For warming or cooling within one state: there the heat is m·c·ΔT. For boiling or condensing, which have their own, larger, latent heat.",
+  "commonMistakes": "Putting a temperature change into this step: the temperature stays at the melting point until all has melted. Using kJ/kg as if it were J/kg. Using the latent heat of vaporisation. Leaving this step out when ice is warmed into water.",
+  "validity": "Holds at the melting point, at a fixed pressure. The value 334 kJ/kg is for water at 0 °C and atmospheric pressure.",
+  "symbols": {
+    "Q": "Heat taken in on melting, or given out on freezing.",
+    "m": "Mass that melts or freezes.",
+    "L_f": "Latent heat of fusion of the substance. For water 3.34 × 10⁵ J/kg."
+  }
+}

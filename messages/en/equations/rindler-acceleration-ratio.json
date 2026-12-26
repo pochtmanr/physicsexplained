@@ -1,0 +1,14 @@
+{
+  "name": "Accelerations That Keep a Rod Rigid",
+  "whatItSolves": "Gives the ratio of the proper accelerations two rockets need so that the distance between them, measured by themselves, never changes. The rear rocket must accelerate harder than the front one.",
+  "whenToUse": "For Born-rigid acceleration along a line (Rindler observers): each rocket has a constant proper acceleration, inversely proportional to its starting distance from a common point.",
+  "whenNotTo": "For Bell's setup, where both rockets have the same acceleration and the string therefore breaks.",
+  "commonMistakes": "Giving both ends of a rigid body the same acceleration. Measuring the starting positions from an arbitrary origin: they are measured from the point with x = c²/a for each rocket.",
+  "validity": "Exact in special relativity for constant proper accelerations, with x₀ = c²/a for each rocket.",
+  "symbols": {
+    "a_rear": "Proper acceleration of the rear rocket, the one an accelerometer on board reads.",
+    "a_front": "Proper acceleration of the front rocket.",
+    "x_rear": "Starting distance of the rear rocket from the point where the asymptotes of the hyperbolic world lines cross.",
+    "D_0": "Starting distance between the rockets, so that the front one starts at x(rear) + D₀."
+  }
+}

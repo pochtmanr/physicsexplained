@@ -1,0 +1,14 @@
+{
+  "name": "Doppler Effect for a Moving Observer",
+  "whatItSolves": "Gives the frequency received by an observer who moves straight towards a source at rest in the air. The wavelength is unchanged; the observer meets the crests more often.",
+  "whenToUse": "Driving towards a fixed siren. For an observer moving away, put a negative v_o.",
+  "whenNotTo": "If the source also moves, use the combined formula. For light use the relativistic formula.",
+  "commonMistakes": "Using the moving-source formula; at the same speed the two give different answers because the air singles out a frame. Getting the sign of v_o wrong.",
+  "validity": "Holds for motion along the line joining source and observer, in still air. Speeds are measured relative to the air.",
+  "symbols": {
+    "f_obs": "Frequency the observer receives.",
+    "f_src": "Frequency the source emits.",
+    "c": "Speed of sound in the air.",
+    "v_o": "Speed of the observer towards the source; negative if moving away."
+  }
+}

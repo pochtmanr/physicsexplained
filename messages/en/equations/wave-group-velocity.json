@@ -1,0 +1,13 @@
+{
+  "name": "Group Velocity",
+  "whatItSolves": "Gives the speed of the envelope of a wave packet, the speed at which its energy and information travel, as the slope of the frequency against the wavenumber.",
+  "whenToUse": "Pulses in glass fibres, ocean swell, any packet in a medium where waves of different length travel at different speeds. For deep-water waves it is half the phase velocity.",
+  "whenNotTo": "Where ω is proportional to k the group and phase velocities are equal and the distinction is not needed.",
+  "commonMistakes": "Using ω/k, which is the phase velocity. Taking the slope at the wrong wavenumber: it is taken at the centre of the packet.",
+  "validity": "Holds for a packet whose wavenumbers lie in a narrow band, so that ω(k) is nearly a straight line across it.",
+  "symbols": {
+    "v_g": "Group velocity: the speed of the envelope.",
+    "omega": "Angular frequency as a function of wavenumber.",
+    "k": "Wavenumber."
+  }
+}

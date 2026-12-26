@@ -1,0 +1,16 @@
+{
+  "name": "Gravitational-Wave Power of a Circular Binary",
+  "whatItSolves": "Gives the power that two bodies in a circular orbit radiate as gravitational waves (Einstein's quadrupole formula). It rises as 1/a⁵: halving the separation multiplies it by 32, so the inspiral runs away.",
+  "whenToUse": "For binary stars, neutron stars and black holes while they are still well separated. The Hulse–Taylor pulsar loses orbital energy at the predicted rate.",
+  "whenNotTo": "For the last orbits before merger, where speeds are near c. For eccentric orbits, which radiate more.",
+  "commonMistakes": "Using the semi-major axis of one body about the centre of mass in place of the separation. Forgetting the steep powers of G and c: for ordinary systems the power is tiny.",
+  "validity": "Leading (quadrupole) order, for slow motion and weak fields, circular orbit.",
+  "symbols": {
+    "P": "Power radiated as gravitational waves.",
+    "G": "Newtonian constant of gravitation.",
+    "c": "Speed of light in vacuum.",
+    "m_1": "Mass of the first body.",
+    "m_2": "Mass of the second body.",
+    "a": "Separation of the two bodies (radius of the relative circular orbit)."
+  }
+}

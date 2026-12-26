@@ -1,0 +1,17 @@
+{
+  "name": "Sackur–Tetrode Equation",
+  "whatItSolves": "Gives the absolute entropy of a monatomic ideal gas of N atoms in a volume V with total energy U. It follows from counting the microstates of the gas, with Planck's constant fixing the size of one microstate.",
+  "whenToUse": "Calculating the entropy of a dilute monatomic gas such as helium or argon. Deriving the ideal gas law and the heat capacity of the gas by differentiating the entropy.",
+  "whenNotTo": "For gases of molecules that rotate or vibrate, which carry extra entropy. For dense or very cold gases, where each atom no longer has many quantum cells to move in and the formula can even give a negative entropy. For liquids and solids.",
+  "commonMistakes": "Using the molar mass in place of the mass of one atom. Using the energy per atom in place of the total energy U. Forgetting that N appears three times. For a monatomic ideal gas U = (3/2) N k_B T, so the temperature can be put in for U.",
+  "validity": "Holds for a monatomic ideal gas that is dilute and warm enough to be treated classically, so that the volume per atom is much larger than the cube of the thermal de Broglie wavelength.",
+  "symbols": {
+    "S": "Entropy of the gas.",
+    "N": "Number of atoms.",
+    "k_B": "Boltzmann constant.",
+    "V": "Volume of the gas.",
+    "m": "Mass of one atom.",
+    "U": "Total internal energy of the gas.",
+    "h": "Planck constant."
+  }
+}

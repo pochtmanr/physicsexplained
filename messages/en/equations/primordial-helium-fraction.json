@@ -1,0 +1,12 @@
+{
+  "name": "Primordial Helium Mass Fraction",
+  "whatItSolves": "Gives the helium made in the first minutes, on the assumption that every neutron ends up in a helium-4 nucleus. With one neutron per seven protons the result is 0.25, in agreement with the observed primordial abundance.",
+  "whenToUse": "As a quick estimate of the outcome of Big Bang nucleosynthesis.",
+  "whenNotTo": "For the small amounts of deuterium, helium-3 and lithium, which need the full network of reactions.",
+  "commonMistakes": "Counting helium by number in place of by mass. Using the ratio 1/6 from before the neutrons decayed.",
+  "validity": "An approximation: all neutrons go into helium-4, and proton and neutron masses are taken as equal.",
+  "symbols": {
+    "Y_p": "Fraction of the mass of ordinary matter that ends up in helium-4.",
+    "ratio": "Number of neutrons per proton when fusion begins (about 1/7)."
+  }
+}

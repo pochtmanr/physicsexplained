@@ -1,0 +1,17 @@
+{
+  "name": "Schwarzschild Metric in Kruskal–Szekeres Coordinates",
+  "whatItSolves": "Writes the Schwarzschild geometry in coordinates that cover all of it. The horizon is at U = 0 or V = 0, where the metric is perfectly regular; the true singularity r = 0 is the curve UV = 1.",
+  "whenToUse": "To show that the horizon is not a singularity and to draw the full diagram with its four regions: outside, black hole, white hole and a second outside.",
+  "whenNotTo": "In SI units as written: the formula has c = 1. For a black hole formed by collapse, only part of the diagram is physical.",
+  "commonMistakes": "Reading U and V as time and space. Taking the white hole and the second exterior to exist for real black holes.",
+  "validity": "Exact for the eternal Schwarzschild solution, with c = 1.",
+  "symbols": {
+    "ds2": "Squared interval between neighbouring events.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the black hole.",
+    "r": "Areal radius, here a function of the product UV.",
+    "U": "Kruskal–Szekeres null coordinate.",
+    "V": "Kruskal–Szekeres null coordinate.",
+    "dOmega2": "Metric of the unit sphere, dθ² + sin²θ dφ²."
+  }
+}

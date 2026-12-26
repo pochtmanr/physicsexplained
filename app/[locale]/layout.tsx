@@ -12,6 +12,7 @@ import { RouteScrollManager } from "@/components/layout/route-scroll-manager";
 import { RouteProgress } from "@/components/layout/route-progress";
 import { HtmlShell } from "@/app/html-shell";
 import { CookieConsent } from "@/components/cookie-consent";
+import { OutsideEmbed } from "@/components/embed/outside-embed";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -56,7 +57,10 @@ export default async function LocaleLayout({
         <Footer />
       </FooterGate>
       {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ? (
-        <CookieConsent gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        // Not on the frame-only pages: no banner and no analytics inside a chat.
+        <OutsideEmbed>
+          <CookieConsent gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        </OutsideEmbed>
       ) : null}
     </NextIntlClientProvider>
     </HtmlShell>

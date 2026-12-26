@@ -1,0 +1,14 @@
+{
+  "name": "Kolmogorov Spectrum",
+  "whatItSolves": "Gives how the energy of turbulent motion is shared among eddies of different size: it falls as the wavenumber to the power −5/3.",
+  "whenToUse": "Fully developed turbulence, in the range of eddy sizes between the large ones that are stirred and the small ones that viscosity damps.",
+  "whenNotTo": "The largest eddies, which remember how they were made, and the smallest, where viscosity acts. Turbulence that is not the same in all directions departs from it.",
+  "commonMistakes": "Using it outside the inertial range. Taking ε as an energy; it is a rate of energy transfer per unit mass.",
+  "validity": "Holds in the inertial range of homogeneous, isotropic turbulence at high Reynolds number. C is a number found by experiment, about 1.5.",
+  "symbols": {
+    "E": "Energy per unit mass per unit wavenumber at wavenumber k.",
+    "C": "Kolmogorov constant, found by experiment.",
+    "epsilon": "Rate at which energy is passed down the cascade, per unit mass.",
+    "k": "Wavenumber of the eddies: the inverse of their size."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Greatest Speed of a Pendulum",
+  "whatItSolves": "Gives the speed of a pendulum bob at the bottom of its swing, from the angle at which it was released. All the potential energy at the top has become kinetic energy.",
+  "whenToUse": "Swings, wrecking balls, ballistic pendulums, at any release angle.",
+  "whenNotTo": "With friction or air drag the speed is lower. If the bob was pushed at the start, add its starting kinetic energy.",
+  "commonMistakes": "Using L·cos θ₀ as the height dropped; the drop is L·(1 − cos θ₀). Using sin in place of cos. Using degrees in a calculator set to radians.",
+  "validity": "Exact for a release from rest with no friction, at any angle up to 90° for a string (any angle for a rigid rod).",
+  "symbols": {
+    "v_max": "Speed of the bob at the lowest point.",
+    "g": "Acceleration of free fall.",
+    "L": "Length of the pendulum.",
+    "theta0": "Release angle from the vertical."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Energy of a Magnetic Dipole in a Field",
+  "whatItSolves": "Gives the energy of a magnetic moment at an angle to a field. Aligned with the field is the lowest energy, −mB; opposed is the highest, +mB.",
+  "whenToUse": "The work to turn a loop or a magnet, the energy gap between spin states, and the statistics of paramagnets.",
+  "whenNotTo": "The energy stored in the field itself, or the work the current source does to keep the current steady; this is the mechanical energy of orientation only.",
+  "commonMistakes": "Dropping the minus sign, which makes the opposed position look stable. Taking θ from the loop's plane instead of its normal.",
+  "validity": "Exact for a fixed moment in a uniform external field.",
+  "symbols": {
+    "U": "The energy of the dipole in the field, taken as zero when the moment is at right angles to the field.",
+    "m": "The size of the magnetic moment.",
+    "B": "The size of the external field.",
+    "theta": "The angle between the magnetic moment and the field."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Gravitational Redshift over a Small Height",
+  "whatItSolves": "Gives the fractional change in the frequency of light that climbs or falls a height h. Over the 22.5 m tower of Pound and Rebka it is about 2.46 × 10⁻¹⁵.",
+  "whenToUse": "For light, or clocks compared by light, at two heights where g is the same. Light going down is blueshifted; light going up is redshifted. The lower clock runs slower by the same fraction.",
+  "whenNotTo": "Over heights where g changes: use the potential difference, ΔΦ/c². In strong fields use the Schwarzschild factor.",
+  "commonMistakes": "Thinking the photon loses speed: it loses frequency. Mixing up the direction of the shift. Treating it as a Doppler shift of moving sources: both emitter and receiver are at rest.",
+  "validity": "First order in gh/c², for a uniform field. It follows from the equivalence principle alone.",
+  "symbols": {
+    "dnu": "Change of frequency between top and bottom: a gain for light going down, a loss for light going up.",
+    "nu": "Frequency of the light.",
+    "g": "Gravitational acceleration, taken as constant over the height.",
+    "h": "Height difference between emitter and receiver.",
+    "c": "Speed of light in vacuum."
+  }
+}

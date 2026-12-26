@@ -1,0 +1,15 @@
+{
+  "name": "Proper Time Along a World Line",
+  "whatItSolves": "Adds up the time shown by a clock that moves, also at changing speed. For a leg at constant speed it is the home time divided by γ. The traveller who goes out and back ages less than the twin who stays.",
+  "whenToUse": "For the twin paradox and any trip described from one inertial frame. Example: 10 years at home at β = 0.8 (γ = 5/3) is 6 years for the traveller.",
+  "whenNotTo": "With β measured in the frame of the traveller, which is not inertial during the turn. Near large masses gravity also changes clock rates.",
+  "commonMistakes": "Applying T/γ from the traveller's side to conclude that the twin at home is younger: the traveller changes frames, so the situation is not symmetric. Blaming the acceleration itself: the difference comes from the lengths of the two world lines.",
+  "validity": "Exact in special relativity when t and β are measured in a single inertial frame. The straight world line between two events has the longest proper time.",
+  "symbols": {
+    "tau": "Proper time recorded by the travelling clock.",
+    "beta": "Speed of the traveller as a fraction of c, in the inertial frame of the one who stays; it may change with time.",
+    "t": "Time in the inertial frame of the one who stays.",
+    "T_home": "Duration of a leg flown at constant speed, in that frame.",
+    "gamma": "Lorentz factor of the traveller on that leg."
+  }
+}

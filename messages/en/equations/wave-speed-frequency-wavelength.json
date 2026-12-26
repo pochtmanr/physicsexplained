@@ -1,0 +1,13 @@
+{
+  "name": "Wave Speed, Frequency and Wavelength",
+  "whatItSolves": "Relates the speed of a wave to its frequency and wavelength: in one period a crest moves forward one wavelength.",
+  "whenToUse": "Sound, light, waves on strings and water, whenever two of the three are known.",
+  "whenNotTo": "When a wave passes into another medium its frequency stays and its speed and wavelength change together.",
+  "commonMistakes": "Using the angular frequency in place of f. Thinking that a higher frequency makes the wave faster in the same medium.",
+  "validity": "Exact for a wave of one frequency; v is its phase velocity.",
+  "symbols": {
+    "v": "Speed of the wave (phase velocity).",
+    "f": "Frequency.",
+    "lambda": "Wavelength."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Source-Free Maxwell Equations, Covariant Form",
+  "whatItSolves": "Writes Faraday's law and the absence of magnetic monopoles as one tensor equation: the divergence of the dual tensor is zero. It holds automatically once the field is written in terms of a four-potential.",
+  "whenToUse": "Relativistic electrodynamics; with the source equation it is the whole of Maxwell's theory in two lines.",
+  "whenNotTo": "A world with magnetic monopoles, where the right-hand side would be a magnetic four-current.",
+  "commonMistakes": "Counting it as a law separate from the existence of the potentials; each implies the other.",
+  "validity": "Exact as far as is known.",
+  "symbols": {
+    "F_dual": "The dual field tensor, in which E/c and B have changed places."
+  }
+}

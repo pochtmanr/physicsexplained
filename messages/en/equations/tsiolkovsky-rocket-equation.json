@@ -1,0 +1,14 @@
+{
+  "name": "Tsiolkovsky Rocket Equation",
+  "whatItSolves": "Gives the change of speed a rocket gains by burning fuel, from the speed of its exhaust and the ratio of its mass before and after the burn.",
+  "whenToUse": "Planning how much fuel a manoeuvre needs, or what speed a stage can reach. Because of the logarithm, each extra bit of speed costs a growing share of fuel.",
+  "whenNotTo": "It leaves out gravity and air drag during the burn, which take away part of the gain. For several stages apply it stage by stage.",
+  "commonMistakes": "Putting the mass of the fuel in place of the mass ratio. Inverting the ratio: the starting mass is on top. Using the logarithm to base 10. Taking the speed of the exhaust relative to the ground.",
+  "validity": "Holds for a rocket in free space with a constant exhaust speed relative to the rocket, at speeds far below that of light.",
+  "symbols": {
+    "dv": "Change of the rocket's speed.",
+    "u": "Speed of the exhaust relative to the rocket.",
+    "M0": "Mass of the rocket with its fuel, before the burn.",
+    "M": "Mass of the rocket after the burn."
+  }
+}

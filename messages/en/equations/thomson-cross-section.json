@@ -1,0 +1,12 @@
+{
+  "name": "Thomson Cross-Section",
+  "whatItSolves": "Gives the effective area a free electron presents to light. The wave shakes the electron, the electron re-radiates by the Larmor formula, and the re-radiated power divided by the incident intensity is this area. It does not depend on frequency.",
+  "whenToUse": "Scattering of light by free electrons at photon energies far below 511 keV: the solar corona, the early universe, plasma diagnostics.",
+  "whenNotTo": "X-rays and gamma rays with energies near or above the electron's rest energy, where Compton scattering and the Klein-Nishina formula take over. Bound electrons near a resonance.",
+  "commonMistakes": "Reading r_e as the size of the electron. Using it for protons without replacing the mass, which makes the cross-section millions of times smaller.",
+  "validity": "The classical, low-frequency limit of light scattering by a free charge.",
+  "symbols": {
+    "sigma_T": "The Thomson cross-section, about 6.65 × 10⁻²⁹ m² for the electron.",
+    "r_e": "The classical electron radius, about 2.818 × 10⁻¹⁵ m."
+  }
+}

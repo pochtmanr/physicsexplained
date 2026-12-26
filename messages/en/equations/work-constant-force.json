@@ -3,5 +3,11 @@
   "whatItSolves": "Gives the energy a constant force F transfers to an object that moves a distance d, when the force makes an angle θ with the motion.",
   "whenToUse": "A steady push or pull along a straight path: dragging a crate, lifting a load, braking with constant friction. Only the part of the force along the motion counts.",
   "whenNotTo": "A force that changes along the path needs the integral ∫F dx, or the area under the force-distance graph. A spring is the usual example.",
-  "commonMistakes": "Leaving out cos θ when the force is not along the motion. Counting work for a force perpendicular to the motion, such as a normal force or a centripetal force. Giving friction positive work: it opposes the motion, so its work is negative. Calling a held, unmoving load work."
+  "commonMistakes": "Leaving out cos θ when the force is not along the motion. Counting work for a force perpendicular to the motion, such as a normal force or a centripetal force. Giving friction positive work: it opposes the motion, so its work is negative. Calling a held, unmoving load work.",
+  "symbols": {
+    "W": "Work done by the force.",
+    "F": "Size of the force, constant along the way.",
+    "d": "Distance moved in a straight line.",
+    "theta": "Angle between the force and the direction of motion."
+  }
 }

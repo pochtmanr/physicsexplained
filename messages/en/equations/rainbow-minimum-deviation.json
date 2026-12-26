@@ -1,0 +1,12 @@
+{
+  "name": "Rainbow Angle Condition",
+  "whatItSolves": "Gives the angle of incidence at which a ray through a raindrop is turned the least. Rays near this angle leave almost parallel and make the bow.",
+  "whenToUse": "Finding the angle of the primary rainbow from the refractive index. For water, n = 1.333 gives a least deviation of about 138°, a bow at 42°.",
+  "whenNotTo": "It is for one internal reflection. The secondary bow has its own condition.",
+  "commonMistakes": "Taking this angle of incidence for the angle of the bow in the sky. Using one n for all colours: red and violet differ by about 2°.",
+  "validity": "Exact in ray optics for a spherical drop with one internal reflection, for an index between 1 and 2.",
+  "symbols": {
+    "theta_i": "Angle of incidence that gives the least deviation.",
+    "n": "Refractive index of the drop."
+  }
+}

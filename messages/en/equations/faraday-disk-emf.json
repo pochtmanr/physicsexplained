@@ -1,0 +1,14 @@
+{
+  "name": "EMF of a Faraday Disc",
+  "whatItSolves": "Gives the voltage between the centre and the rim of a metal disc spinning in a magnetic field. It is steady direct current, because every radius cuts the field at the same rate.",
+  "whenToUse": "Homopolar generators and a rod rotating about one end in a uniform field.",
+  "whenNotTo": "A field that covers only part of the disc, or is not perpendicular to it.",
+  "commonMistakes": "Dropping the factor of one half, which comes from the speed rising in proportion to the radius. Using revolutions per second in place of radians per second.",
+  "validity": "Exact for a uniform field perpendicular to the disc. With B = 1 T, ω = 100 rad/s and R = 0.1 m it gives 0.5 V.",
+  "symbols": {
+    "emf": "The steady voltage between the axle and the rim.",
+    "B": "The uniform magnetic field, at right angles to the disc.",
+    "omega": "The angular speed of the disc.",
+    "R": "The radius of the disc."
+  }
+}

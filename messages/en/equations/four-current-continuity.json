@@ -1,0 +1,14 @@
+{
+  "name": "Continuity Equation for Charge",
+  "whatItSolves": "States the local conservation of charge: the charge density at a point falls exactly as fast as current flows away from it. In four-vector form it is a single vanishing divergence, true in every frame.",
+  "whenToUse": "Any flow of charge. It is built into Maxwell's equations and follows from the gauge invariance of the electromagnetic Lagrangian.",
+  "whenNotTo": "A statement only about total charge: it is stronger, forbidding charge from vanishing in one place and reappearing in another.",
+  "commonMistakes": "Dropping the time derivative for currents that are not steady. Sign errors between outflow and the fall in density.",
+  "validity": "Exact.",
+  "symbols": {
+    "J": "The four-current, (cρ, J).",
+    "rho": "The charge density.",
+    "t": "Time.",
+    "J3": "The current density."
+  }
+}

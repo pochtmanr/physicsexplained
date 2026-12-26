@@ -1,0 +1,14 @@
+{
+  "name": "Information in the Hawking Radiation",
+  "whatItSolves": "Gives how much information can be read from the radiation at each stage: none until half of the entropy has been radiated, then a steady climb to all of it.",
+  "whenToUse": "To see why information starts to come out only after the Page time, carried by correlations between late and early quanta.",
+  "whenNotTo": "As a statement about any single quantum of radiation, which looks thermal throughout.",
+  "commonMistakes": "Expecting information to leak out from the start. Looking for it in individual quanta.",
+  "validity": "Follows from the Page-curve model.",
+  "symbols": {
+    "I_rad": "Information available in the radiation, in units of the starting entropy of the hole.",
+    "f": "Fraction of the hole's entropy already radiated.",
+    "S_thermal": "Thermal entropy of the radiation, f.",
+    "S_Page": "Entropy of the radiation on the Page curve, min(f, 1 − f)."
+  }
+}

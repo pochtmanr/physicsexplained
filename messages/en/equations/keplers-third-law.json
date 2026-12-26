@@ -1,0 +1,14 @@
+{
+  "name": "Kepler's Third Law",
+  "whatItSolves": "Relates the period of an orbit to its semi-major axis: the square of the period is proportional to the cube of the axis, with the same constant for everything that orbits the same body.",
+  "whenToUse": "Finding the period of a planet or satellite from the size of its orbit, or the mass of a star or planet from the orbit of something going round it.",
+  "whenNotTo": "It assumes the orbiting body is much lighter than the central one. For two bodies of similar mass, M is the sum of the two masses.",
+  "commonMistakes": "Swapping the powers: the period is squared, the axis cubed. Using the distance of closest approach instead of the semi-major axis. Mixing years and metres with SI values of G.",
+  "validity": "Exact in Newtonian gravity for an elliptical orbit round a mass M much larger than the orbiting body.",
+  "symbols": {
+    "T": "Period of the orbit.",
+    "G": "Gravitational constant.",
+    "M": "Mass of the central body.",
+    "a": "Semi-major axis of the orbit."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Diamagnetic Susceptibility",
+  "whatItSolves": "Estimates the weak negative susceptibility every material has. A field speeds or slows the orbiting electrons so that their extra moment opposes it; the minus sign is Lenz's law at the scale of the atom.",
+  "whenToUse": "Order-of-magnitude estimates for materials with no permanent atomic moments: water, bismuth, graphite, noble gases.",
+  "whenNotTo": "Paramagnets and ferromagnets, where the alignment of permanent moments swamps this effect. Superconductors, whose perfect diamagnetism has another origin.",
+  "commonMistakes": "Using the density of atoms for n when each atom has many electrons. Expecting a dependence on temperature; there is almost none.",
+  "validity": "A schematic classical estimate that sums the Larmor response of every bound electron. It gives the right size, parts per million, not precise values.",
+  "symbols": {
+    "chi_dia": "The diamagnetic susceptibility, a negative pure number of the order of parts per million.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "n": "The number of electrons per cubic metre.",
+    "e": "The elementary charge, exactly 1.602176634 × 10⁻¹⁹ C.",
+    "m_e": "The mass of the electron, about 9.109 × 10⁻³¹ kg.",
+    "r2": "The mean square radius of the electrons' orbits."
+  }
+}

@@ -224,7 +224,6 @@ describe("content gaps", () => {
     "/dictionary/electromagnetic-field",
     "/dictionary/electromagnetic-wave",
     "/dictionary/fresnel-equations",
-    "/dictionary/kramers-formula",
     "/dictionary/rutherford-scattering",
     "/dictionary/spacetime-interval",
     "/dictionary/young-interference",

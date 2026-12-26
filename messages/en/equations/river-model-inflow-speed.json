@@ -1,0 +1,14 @@
+{
+  "name": "Inflow Speed in the River Model",
+  "whatItSolves": "Gives the speed of the inward flow of space in the river picture of a black hole (Gullstrand–Painlevé coordinates). It equals the Newtonian escape speed. At the horizon it reaches c, and inside it exceeds c, so nothing can swim out.",
+  "whenToUse": "To picture why the horizon is one-way: everything moves at most at c relative to the flowing space. It is also the speed, measured by hovering observers, of a body that falls from rest far away.",
+  "whenNotTo": "As a speed of matter through space: no local speed limit is broken when it exceeds c. For a rotating hole the river also swirls.",
+  "commonMistakes": "Taking v > c inside the horizon as a contradiction with relativity. Using it for a body that was thrown in or dropped from a finite height.",
+  "validity": "Exact for the Schwarzschild geometry in the coordinates of observers who fall from rest at infinity.",
+  "symbols": {
+    "v_river": "Speed at which space flows inward at radius r in the river model.",
+    "c": "Speed of light in vacuum.",
+    "r_s": "Schwarzschild radius of the black hole, 2GM/c².",
+    "r": "Schwarzschild radial coordinate (areal radius)."
+  }
+}

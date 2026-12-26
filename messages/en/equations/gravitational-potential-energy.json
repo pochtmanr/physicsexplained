@@ -3,5 +3,11 @@
   "whatItSolves": "Gives the energy stored when a mass m is raised a height h near the Earth's surface.",
   "whenToUse": "Heights small compared with the Earth's radius: ramps, pendulums, roller coasters, falling objects. Only differences in height matter, so put h = 0 wherever is convenient.",
   "whenNotTo": "Over distances comparable to the Earth's radius g is not constant. Use −G·M·m/r for orbits and escape.",
-  "commonMistakes": "Measuring h along a slope and not vertically. Changing the zero of height in the middle of a problem. Using the mass in grams. Forgetting that it can be negative below the chosen zero."
+  "commonMistakes": "Measuring h along a slope and not vertically. Changing the zero of height in the middle of a problem. Using the mass in grams. Forgetting that it can be negative below the chosen zero.",
+  "symbols": {
+    "PE": "Gravitational potential energy, counted from the level where h = 0.",
+    "m": "Mass.",
+    "g": "Acceleration of free fall, as a positive number.",
+    "h": "Height above the chosen zero level."
+  }
 }

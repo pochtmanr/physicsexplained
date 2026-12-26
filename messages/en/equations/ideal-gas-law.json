@@ -1,0 +1,15 @@
+{
+  "name": "Ideal Gas Law",
+  "whatItSolves": "Relates the pressure, volume, amount and absolute temperature of a gas. It combines the laws of Boyle, Charles and Avogadro, with one constant R that is the same for every gas.",
+  "whenToUse": "Any dilute gas: finding one of pressure, volume, amount or temperature from the other three. For a fixed amount of gas, comparing two states through PV/T.",
+  "whenNotTo": "At high pressure or near condensation, where the size of the molecules and the attraction between them matter; use the compressibility factor or the van der Waals equation. For liquids and solids.",
+  "commonMistakes": "Using degrees Celsius. Using gauge pressure. Mixing units: with R = 8.314 J/(mol·K) the pressure is in pascals and the volume in cubic metres, so 1 litre is 0.001 m³. Using the mass in place of the amount in moles.",
+  "validity": "Holds for an ideal gas in equilibrium. Real gases follow it closely at low density.",
+  "symbols": {
+    "P": "Absolute pressure.",
+    "V": "Volume.",
+    "n": "Amount of gas.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature."
+  }
+}

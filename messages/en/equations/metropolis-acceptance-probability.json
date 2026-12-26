@@ -1,0 +1,14 @@
+{
+  "name": "Metropolis Acceptance Probability",
+  "whatItSolves": "Gives the probability of accepting a proposed move in the Metropolis algorithm: moves that lower the energy are always accepted, and moves that raise it by ΔE are accepted with probability e^(−ΔE/k_B T).",
+  "whenToUse": "Monte Carlo simulation of a system in thermal equilibrium, as an alternative to the Glauber rule.",
+  "whenNotTo": "When moves are proposed unevenly in the two directions, which needs a correction. As a description of real dynamics.",
+  "commonMistakes": "Rejecting every uphill move, which freezes the system in the first local minimum. Getting the sign of ΔE wrong.",
+  "validity": "A rule chosen to satisfy detailed balance with the Boltzmann distribution, for moves proposed symmetrically.",
+  "symbols": {
+    "P": "Probability of accepting the move.",
+    "DE": "Energy change the move would cause.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

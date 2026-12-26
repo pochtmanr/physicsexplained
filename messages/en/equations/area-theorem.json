@@ -1,0 +1,12 @@
+{
+  "name": "Hawking's Area Theorem",
+  "whatItSolves": "States that the total area of event horizons never decreases in any classical process. When two black holes merge, the area of the final hole is at least the sum of the two areas.",
+  "whenToUse": "As the second law of black-hole mechanics: it limits the energy that mergers can radiate and that can be drawn from a spinning hole.",
+  "whenNotTo": "When quantum effects count: Hawking radiation shrinks the horizon. Then the sum of the black-hole entropy and the entropy outside takes over.",
+  "commonMistakes": "Reading it as a statement about mass: the mass can go down (by extracting spin) while the area goes up.",
+  "validity": "Classical general relativity with matter that obeys the null energy condition.",
+  "symbols": {
+    "A": "Area of the event horizon.",
+    "t": "Time."
+  }
+}

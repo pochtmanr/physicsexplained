@@ -1,0 +1,14 @@
+{
+  "name": "Four-Current",
+  "whatItSolves": "Combines charge density and current density into one four-vector. The factor c gives all four components the unit A/m². What one observer calls pure charge density, a moving observer sees as charge density and current together.",
+  "whenToUse": "Writing Maxwell's equations and the conservation of charge in a form that holds in every inertial frame.",
+  "whenNotTo": "A convention-free object: texts differ on where the factor c goes and on the signature of the metric.",
+  "commonMistakes": "Leaving out the c on the time component. Treating ρ and J as transforming separately.",
+  "validity": "A definition; that it transforms as a four-vector is a physical fact, confirmed by the invariance of charge.",
+  "symbols": {
+    "J": "The four-current, (cρ, J).",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "rho": "The charge density.",
+    "J_x": "The three components of the current density."
+  }
+}

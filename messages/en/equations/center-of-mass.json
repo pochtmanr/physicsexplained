@@ -3,5 +3,12 @@
   "whatItSolves": "Gives the mass-weighted average position of a system. The whole system's momentum is its total mass times the velocity of this point.",
   "whenToUse": "Locating the balance point of a set of masses, and following a system through a collision or an explosion: with no external force its centre of mass keeps moving in a straight line at constant speed.",
   "whenNotTo": "For a continuous body the sum becomes an integral over its mass. The centre of mass does not have to lie inside the material, as in a ring.",
-  "commonMistakes": "Averaging the positions without weighting them by mass. Measuring the positions from different origins. Expecting the centre of mass to jump during a collision: it does not."
+  "commonMistakes": "Averaging the positions without weighting them by mass. Measuring the positions from different origins. Expecting the centre of mass to jump during a collision: it does not.",
+  "symbols": {
+    "x_cm": "Position of the centre of mass.",
+    "m1": "Mass of the first body.",
+    "x1": "Position of the first body.",
+    "m2": "Mass of the second body.",
+    "x2": "Position of the second body."
+  }
 }

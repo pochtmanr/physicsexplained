@@ -1,0 +1,13 @@
+{
+  "name": "Coefficient of Performance of a Heat Pump",
+  "whatItSolves": "Rates a heat pump: the heat it delivers to the warm space per unit of work put in. It is always greater than 1, because the work itself ends up as heat on the warm side.",
+  "whenToUse": "Heat pumps used for heating. Comparing with an electric heater, which delivers one joule of heat per joule of electricity.",
+  "whenNotTo": "For the same machine used for cooling; then the heat removed from the cold side counts.",
+  "commonMistakes": "Using the heat taken from the cold side. Treating the value as an efficiency that cannot exceed 1.",
+  "validity": "A definition, for a complete cycle of any heat pump.",
+  "symbols": {
+    "COP": "Coefficient of performance of the heat pump.",
+    "Q_h": "Heat delivered to the warm space per cycle.",
+    "W": "Work put in per cycle."
+  }
+}

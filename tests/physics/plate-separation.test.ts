@@ -12,7 +12,7 @@ describe("plates being moved", () => {
     for (const mode of MODES) {
       const s = plateState(setup, 1e-3, mode);
       close(s.C, 88.541878128e-12);
-      close(s.Q, 8.8541878128e-9);
+      close(s.Q, 8.8541878188e-9);
       close(s.E, 1e5);
       close(s.U, 442.70939064e-9);
       close(s.F, 442.70939064e-6);
@@ -25,7 +25,7 @@ describe("plates being moved", () => {
     close(b.E, 5e4);
     close(b.U, 221.35469532e-9);
     const i = plateState(setup, 2e-3, "isolated");
-    close(i.Q, 8.8541878128e-9);
+    close(i.Q, 8.8541878188e-9);
     close(i.E, 1e5);
     close(i.V, 200);
     close(i.U, 885.41878128e-9);

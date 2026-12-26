@@ -1,0 +1,16 @@
+{
+  "name": "Second Friedmann (Acceleration) Equation",
+  "whatItSolves": "Says whether the expansion speeds up or slows down. Matter and radiation slow it; pressure counts as a source of gravity too, three times over. A positive Λ, or anything with p < −ρc²/3, makes the expansion accelerate.",
+  "whenToUse": "For the deceleration in the matter and radiation eras and the acceleration today that dark energy drives.",
+  "whenNotTo": "As independent of the first equation: together with energy conservation, either one gives the other.",
+  "commonMistakes": "Leaving out the pressure term. Thinking positive pressure pushes the universe apart: it adds to the attraction. Forgetting c² under the pressure.",
+  "validity": "Exact for the FLRW metric in general relativity with a perfect-fluid content.",
+  "symbols": {
+    "acc": "Acceleration of the scale factor divided by the scale factor.",
+    "G": "Newtonian constant of gravitation.",
+    "rho": "Mass density of matter and radiation (energy density divided by c²).",
+    "p": "Pressure of the matter and radiation.",
+    "c": "Speed of light in vacuum.",
+    "Lambda": "Cosmological constant."
+  }
+}

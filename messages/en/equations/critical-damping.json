@@ -1,0 +1,12 @@
+{
+  "name": "Critical Damping",
+  "whatItSolves": "Gives the damping rate at which an oscillator returns to rest as fast as possible without overshooting.",
+  "whenToUse": "Tuning car suspensions, door closers, instrument needles and servo motors. Below this value the system rings; above it, it is slow.",
+  "whenNotTo": "In the convention that writes the damping term as 2γ·x′ the condition reads γ = ω₀.",
+  "commonMistakes": "Mixing the two conventions for γ. Thinking more damping always settles faster.",
+  "validity": "Holds for the equation x″ + γ·x′ + ω₀²·x = 0. It is the boundary between underdamped (γ < 2ω₀) and overdamped (γ > 2ω₀).",
+  "symbols": {
+    "gamma": "Damping rate at critical damping.",
+    "omega0": "Natural angular frequency, without damping."
+  }
+}

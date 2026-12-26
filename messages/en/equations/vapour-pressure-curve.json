@@ -1,0 +1,14 @@
+{
+  "name": "Vapour Pressure Curve",
+  "whatItSolves": "Gives how the vapour pressure of a liquid depends on temperature: its logarithm falls in proportion to 1/T, so the pressure rises exponentially as the liquid warms. It is the Clausius–Clapeyron relation integrated along the liquid–vapour line.",
+  "whenToUse": "Explaining why evaporation speeds up sharply with temperature. Finding the latent heat from the slope of ln P plotted against 1/T. Comparing vapour pressures at two temperatures, where the constant cancels.",
+  "whenNotTo": "Near the critical point, where the vapour is not ideal and the liquid's volume cannot be neglected. Over a range so wide that the latent heat changes appreciably. For the melting line.",
+  "commonMistakes": "Using the latent heat per kilogram with R; it must be per mole. Using degrees Celsius. Using log base 10 without the factor 2.303. Expecting a single value from the formula: the constant depends on the substance and on the unit of pressure.",
+  "validity": "An approximation for liquid–vapour (or solid–vapour) equilibrium, with the vapour treated as an ideal gas, the volume of the liquid neglected and the latent heat taken as constant.",
+  "symbols": {
+    "P": "Vapour pressure at temperature T.",
+    "L": "Molar latent heat of vaporisation.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature."
+  }
+}

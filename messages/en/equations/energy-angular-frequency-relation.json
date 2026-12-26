@@ -1,0 +1,13 @@
+{
+  "name": "Energy and Angular Frequency",
+  "whatItSolves": "The Planck–Einstein relation written with the angular frequency ω = 2πν: the energy of a quantum is ħ times the angular frequency of its wave.",
+  "whenToUse": "Whenever a wave is written as cos(kx − ωt): photons, matter waves, the levels of an oscillator.",
+  "whenNotTo": "With the frequency in hertz; then E = hν is the same statement.",
+  "commonMistakes": "Using ħ with a frequency in hertz, or h with an angular frequency: either is wrong by a factor of 2π.",
+  "validity": "Holds for photons and for matter waves. It is the same law as E = hν.",
+  "symbols": {
+    "E": "Energy of the quantum.",
+    "hbar": "Reduced Planck constant, h/2π.",
+    "omega": "Angular frequency of the wave."
+  }
+}

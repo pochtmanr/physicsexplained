@@ -1,0 +1,13 @@
+{
+  "name": "Brewster's Angle",
+  "whatItSolves": "Gives the angle of incidence at which p-polarized light is not reflected at all. Light reflected at this angle is purely s-polarized. From air it is 56.3° for glass of index 1.5 and 53.1° for water.",
+  "whenToUse": "Polarizing by reflection, laser windows with no reflection loss, and explaining why polarizing sunglasses cut glare.",
+  "whenNotTo": "Metals and other absorbing surfaces, where the p reflectance has a minimum but does not reach zero.",
+  "commonMistakes": "Confusing it with the critical angle, which uses arcsin and exists only from the denser side. Measuring from the surface.",
+  "validity": "Exact for transparent, non-magnetic media. At this angle the reflected and refracted rays are at right angles.",
+  "symbols": {
+    "theta_B": "Brewster's angle, measured from the normal.",
+    "n_2": "The refractive index of the medium the light enters.",
+    "n_1": "The refractive index of the medium the light comes from."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "The Page Curve",
+  "whatItSolves": "Gives the entropy of Hawking radiation if evaporation is unitary: it rises with the radiation emitted, turns over at the Page time when half of the entropy is out, and falls back to zero, leaving a pure state.",
+  "whenToUse": "As the benchmark that any solution of the information paradox must reproduce. Hawking's original calculation gives a curve that keeps rising.",
+  "whenNotTo": "As an exact curve: it is a simple model, with the radiated fraction on the horizontal axis.",
+  "commonMistakes": "Putting the Page time at the end of the evaporation. Thinking the falling part means entropy is destroyed: correlations between early and late radiation account for it.",
+  "validity": "A model for unitary evaporation, in units where the starting entropy is 1.",
+  "symbols": {
+    "S_rad": "Entanglement entropy of the radiation, in units of the starting entropy of the hole.",
+    "f": "Fraction of the hole's entropy already radiated: 0 for the new hole, 1 when it is gone.",
+    "S_thermal": "Entropy the radiation would have if it were purely thermal; it grows as f.",
+    "S_BH": "Bekenstein–Hawking entropy of the hole that remains; it falls as 1 − f."
+  }
+}

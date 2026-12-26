@@ -1,0 +1,14 @@
+{
+  "name": "Average Power in an AC Circuit",
+  "whatItSolves": "Gives the real power an AC load dissipates. Only the part of the current in step with the voltage delivers net energy; the reactive part flows into the fields and back.",
+  "whenToUse": "Any sinusoidal AC load: motors, lamps, mains appliances. For a pure resistor φ = 0 and the power is V_rms·I_rms.",
+  "whenNotTo": "Waveforms that are not sinusoidal, where the power factor is not simply cos φ.",
+  "commonMistakes": "Using peak values in place of RMS, which doubles the answer. Leaving out the power factor for motors and other inductive loads.",
+  "validity": "Exact for sinusoidal voltage and current of the same frequency.",
+  "symbols": {
+    "P_avg": "The power dissipated, averaged over a cycle.",
+    "V_rms": "The RMS voltage across the load.",
+    "I_rms": "The RMS current through the load.",
+    "phi": "The phase angle between the voltage and the current; cos φ is the power factor."
+  }
+}

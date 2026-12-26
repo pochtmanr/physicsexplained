@@ -1,0 +1,15 @@
+{
+  "name": "B and H in a Linear Material",
+  "whatItSolves": "Gives the magnetic field in a linear material from H. The material multiplies the vacuum value by its relative permeability: thousands for soft iron, hundreds for a ferrite, exactly 1 for vacuum.",
+  "whenToUse": "Cores of inductors and transformers below saturation, and any linear magnetic material.",
+  "whenNotTo": "Saturated or hysteretic iron, where B is not a single-valued multiple of H. Permanent magnets.",
+  "commonMistakes": "Using μ_r where the core is saturated. Confusing μ with μ_r. Forgetting the 1 in 1 + χ_m.",
+  "validity": "Exact once M = χ_m H is accepted; it is that relation put into the definition of H.",
+  "symbols": {
+    "B": "The magnetic field inside the material.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "chi_m": "The magnetic susceptibility of the material.",
+    "H": "The H field inside the material.",
+    "mu": "The permeability of the material, μ₀(1 + χ_m); the factor 1 + χ_m is the relative permeability μ_r."
+  }
+}

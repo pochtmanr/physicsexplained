@@ -1,0 +1,14 @@
+{
+  "name": "Horizons of a Kerr Black Hole",
+  "whatItSolves": "Gives the two radii at which Δ = 0 in the Kerr metric. The outer one is the event horizon; the inner one is a second one-way surface inside it. They exist only for a ≤ M.",
+  "whenToUse": "For the size of the horizon of a rotating hole. With a = 0, r₊ = 2M, the Schwarzschild radius; with a = M both are at M.",
+  "whenNotTo": "With M in kilograms: here M stands for the length GM/c².",
+  "commonMistakes": "Putting the mass in kilograms next to a in metres. Expecting a horizon when a > M: there is none, only a naked singularity, which is believed not to form.",
+  "validity": "Exact for the Kerr metric in Boyer–Lindquist coordinates, in units where GM/c² is written M.",
+  "symbols": {
+    "r_plus": "Radius of the outer horizon, the event horizon.",
+    "r_minus": "Radius of the inner (Cauchy) horizon.",
+    "M": "Mass of the hole written as a length, GM/c² (geometric units).",
+    "a": "Spin parameter, a = J/(Mc): the angular momentum per unit mass, as a length."
+  }
+}

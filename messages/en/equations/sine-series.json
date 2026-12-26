@@ -1,0 +1,11 @@
+{
+  "name": "Series for the Sine",
+  "whatItSolves": "Writes the sine of an angle as a sum of powers of the angle. Keeping only the first term gives the small-angle approximation sin θ ≈ θ.",
+  "whenToUse": "Judging how good the small-angle approximation is: the error is 0.13% at 5°, 1.2% at 15° and 4.7% at 30°. The next term gives the first correction.",
+  "whenNotTo": "At large angles many terms are needed; at 90° the first term alone is wrong by 57%.",
+  "commonMistakes": "Using degrees: the series holds only for θ in radians. Getting the signs wrong; they alternate.",
+  "validity": "The full series is exact for every θ in radians. Cut off after the first term, it is good to about 1% below 15°.",
+  "symbols": {
+    "theta": "Angle, in radians."
+  }
+}

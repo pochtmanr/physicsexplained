@@ -1,0 +1,14 @@
+{
+  "name": "Euler-Lagrange Equation",
+  "whatItSolves": "Gives the equation of motion for a coordinate q from the Lagrangian. It is the condition for the action to be stationary.",
+  "whenToUse": "Any system described by generalised coordinates. There is one equation for each coordinate, and forces of constraint never appear.",
+  "whenNotTo": "With friction a term must be added on the right.",
+  "commonMistakes": "Forgetting the total time derivative of the first term. Differentiating with respect to q when q̇ is meant. Sign errors in the potential energy.",
+  "validity": "Holds for systems with forces from a potential and constraints that can be built into the choice of coordinates.",
+  "symbols": {
+    "L": "Lagrangian, a function of q, q̇ and t.",
+    "q": "Generalised coordinate.",
+    "q_dot": "Time derivative of the coordinate.",
+    "t": "Time."
+  }
+}

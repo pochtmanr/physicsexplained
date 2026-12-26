@@ -1,0 +1,13 @@
+{
+  "name": "Faraday's Law of Induction",
+  "whatItSolves": "Says that the EMF round a closed loop equals minus the rate at which the magnetic flux through it changes. The minus sign is Lenz's law: the induced current makes a field that opposes the change. In the set of Maxwell's equations the EMF is written as the line integral of E round the loop.",
+  "whenToUse": "Any loop whose flux changes, whether the field changes, the loop moves, turns or changes shape: generators, transformers, pickups, induction hobs.",
+  "whenNotTo": "A steady flux, however large, which induces nothing. Circuits with sliding contacts need care about which loop is meant.",
+  "commonMistakes": "Using the flux instead of its rate of change. Forgetting the factor N for a coil. Getting the direction wrong: the induced current opposes the change in flux, not the flux itself.",
+  "validity": "Exact. For a coil of N turns the EMF is N times larger.",
+  "symbols": {
+    "emf": "The electromotive force: the work done per unit charge taken once round the loop.",
+    "Phi_B": "The magnetic flux through the loop.",
+    "t": "Time."
+  }
+}

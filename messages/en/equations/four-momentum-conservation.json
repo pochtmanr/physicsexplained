@@ -1,0 +1,11 @@
+{
+  "name": "Conservation of Four-Momentum",
+  "whatItSolves": "States that in any collision, decay or creation of particles the total four-momentum is the same before and after: energy and all three components of momentum at once.",
+  "whenToUse": "For every interaction of an isolated system at any speed: elastic or inelastic collisions, decays, Compton scattering, pair production.",
+  "whenNotTo": "For a system that an outside force acts on during the interaction.",
+  "commonMistakes": "Conserving the sum of the masses: mass is not conserved, the total energy is. Conserving kinetic energy in an inelastic collision. Leaving the rest energies out of the energy balance.",
+  "validity": "Exact for an isolated system. It follows from the laws of physics being the same at every place and time.",
+  "symbols": {
+    "p": "Four-momentum (E/c, pₓ, p_y, p_z) of each particle going in or coming out."
+  }
+}

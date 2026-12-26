@@ -1,0 +1,13 @@
+{
+  "name": "Molar Heat Capacity from Degrees of Freedom",
+  "whatItSolves": "Gives the molar heat capacity at constant volume: each quadratic degree of freedom contributes ½R, about 4.16 J/(mol·K). For N molecules the heat capacity is (f/2) N k_B.",
+  "whenToUse": "Predicting the heat capacity of a gas: (3/2)R for a monatomic gas, (5/2)R for a diatomic gas at room temperature. With f = 6 it gives the Dulong–Petit value 3R for a simple solid. Finding the number of active degrees of freedom from a measured heat capacity.",
+  "whenNotTo": "At temperatures where a motion is partly frozen out, so that f is not a whole number. For solids well below their Debye temperature, where the heat capacity falls as T³. For heating at constant pressure, which needs one more R.",
+  "commonMistakes": "Using it for C_p. Comparing with a heat capacity per kilogram without dividing by the molar mass. Counting vibration for air at room temperature.",
+  "validity": "Holds where equipartition holds: a classical system in equilibrium at a temperature high enough for all f degrees of freedom to be fully excited.",
+  "symbols": {
+    "C_v": "Molar heat capacity at constant volume.",
+    "f": "Number of quadratic degrees of freedom of one molecule.",
+    "R": "Molar gas constant."
+  }
+}

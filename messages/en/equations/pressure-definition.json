@@ -1,0 +1,13 @@
+{
+  "name": "Pressure",
+  "whatItSolves": "Defines pressure as the force pressing at a right angle on a surface, divided by the area of the surface.",
+  "whenToUse": "Tyres, heels, pistons, knives, any force spread over an area. One pascal is one newton per square metre.",
+  "whenNotTo": "A force along the surface is a shear, not a pressure. If the pressure varies over the surface, the force is an integral.",
+  "commonMistakes": "Using the full force when it is at an angle to the surface. Using cm² without converting to m². Treating pressure in a fluid at rest as a vector: it has no direction.",
+  "validity": "A definition. F is the component of the force perpendicular to the surface, taken as uniform over the area.",
+  "symbols": {
+    "p": "Pressure.",
+    "F": "Force perpendicular to the surface.",
+    "A": "Area the force acts on."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Perpendicular-Axis Theorem",
+  "whatItSolves": "For a flat plate in the x-y plane, gives the moment of inertia about the axis perpendicular to the plate as the sum of those about the two axes in the plate.",
+  "whenToUse": "Flat shapes only. For a disc it gives I about a diameter as half of I about the axis: ¼·m·R².",
+  "whenNotTo": "It fails for any body with thickness along z, such as a sphere or a long cylinder.",
+  "commonMistakes": "Applying it to a three-dimensional body. Using three axes that do not meet at one point.",
+  "validity": "Exact for a flat lamina of negligible thickness, with the x and y axes in its plane and all three axes through the same point.",
+  "symbols": {
+    "I_z": "Moment of inertia about the axis perpendicular to the plate.",
+    "I_x": "Moment of inertia about the x axis, in the plane of the plate.",
+    "I_y": "Moment of inertia about the y axis, in the plane of the plate."
+  }
+}

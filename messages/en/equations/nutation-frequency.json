@@ -1,0 +1,14 @@
+{
+  "name": "Nutation Frequency of a Fast Top",
+  "whatItSolves": "Gives the angular frequency of the nodding of a fast top's axis, from its spin rate and the ratio of its two moments of inertia.",
+  "whenToUse": "Estimating how fast the axis of a top or gyroscope nods on top of its slow precession.",
+  "whenNotTo": "A slowly spinning top, where gravity changes the rate.",
+  "commonMistakes": "Confusing nutation with precession, which is much slower. Inverting the ratio of the moments of inertia.",
+  "validity": "An approximation for a symmetric top that spins fast, so that the nutation is much faster than the precession.",
+  "symbols": {
+    "omega_nut": "Angular frequency of the nutation.",
+    "omega_spin": "Angular speed of the spin.",
+    "I_axial": "Moment of inertia about the spin axis.",
+    "I_transverse": "Moment of inertia about an axis at a right angle to the spin axis."
+  }
+}

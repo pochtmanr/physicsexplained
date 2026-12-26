@@ -1,0 +1,17 @@
+{
+  "name": "Standing-Wave Mode of a String",
+  "whatItSolves": "Gives the shape and motion of the n-th mode of a string fixed at both ends: a sine in space that swings up and down in time, with fixed nodes.",
+  "whenToUse": "Describing the vibration of a string in one of its modes. Any motion of the string is a sum of these.",
+  "whenNotTo": "A string with a free end, a stiff string or a damped one has different modes.",
+  "commonMistakes": "Expecting the pattern to travel. Confusing the mode number with the number of nodes: mode n has n − 1 nodes between the ends.",
+  "validity": "Exact for an ideal string fixed at x = 0 and x = L. It is the sum of two equal sine waves travelling in opposite directions.",
+  "symbols": {
+    "y_n": "Displacement of the string in mode n.",
+    "A": "Amplitude at an antinode.",
+    "n": "Mode number: 1, 2, 3, …",
+    "x": "Position along the string.",
+    "L": "Length of the string.",
+    "omega_n": "Angular frequency of mode n.",
+    "t": "Time."
+  }
+}

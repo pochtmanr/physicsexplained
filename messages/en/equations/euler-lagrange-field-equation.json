@@ -1,0 +1,13 @@
+{
+  "name": "Euler-Lagrange Equation for a Field",
+  "whatItSolves": "Gives the equation of motion of a field from its Lagrangian density, as the condition that the action, the integral of the density over spacetime, is stationary. Applied to the electromagnetic Lagrangian it gives ∂_μF^{μν} = μ₀J^ν.",
+  "whenToUse": "Any classical field theory: electromagnetism, elasticity, the fields of particle physics.",
+  "whenNotTo": "Lagrangians that depend on second or higher derivatives of the field, which need extra terms.",
+  "commonMistakes": "Treating the field and its derivatives as dependent when differentiating the Lagrangian. Losing track of index positions.",
+  "validity": "Exact for Lagrangians that depend on the field and its first derivatives, with variations that vanish at the boundary.",
+  "symbols": {
+    "L": "The Lagrangian density.",
+    "A": "The field being varied, here the four-potential.",
+    "d": "The derivative with respect to the spacetime coordinate x^μ."
+  }
+}

@@ -1,3 +1,4 @@
+import { ATOMIC_MASS_UNIT } from "@/lib/physics/constants";
 import { R_GAS, K_B } from "./ideal-gas";
 import { ABSOLUTE_ZERO_C } from "./thermometry";
 
@@ -163,7 +164,7 @@ export const TEMPERATURE_LADDER: readonly LadderMark[] = [
 ];
 
 /** Mass of a rubidium-87 atom, kg. */
-const RUBIDIUM_MASS = 86.909 * 1.66053907e-27;
+const RUBIDIUM_MASS = 86.909 * ATOMIC_MASS_UNIT;
 
 /** Root-mean-square speed of a free rubidium-87 atom in a classical gas, m/s. */
 export function rubidiumSpeed(kelvin: number): number {

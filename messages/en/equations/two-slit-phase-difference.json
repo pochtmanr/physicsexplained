@@ -1,0 +1,13 @@
+{
+  "name": "Phase Difference Between Two Slits",
+  "whatItSolves": "Gives the phase difference between the two amplitudes that reach a point from two slits a distance d apart. The paths differ in length by d·sin θ, and the phase turns once, by 2π, for every wavelength of that difference.",
+  "whenToUse": "Two slits or any two sources in step, for light or matter waves, with the screen far away compared with d. Close to the middle of the screen sin θ ≈ y/L, so the phase difference is 2π·d·y/(λL) at height y on a screen at distance L. Put the result into the two-path formula to get the pattern.",
+  "whenNotTo": "When the screen is not far from the slits, so the two paths are not nearly parallel. When the slits are lit out of step, which adds a fixed phase.",
+  "commonMistakes": "Using the angle in degrees where radians are needed for y/L. Leaving out the 2π and getting the path difference in wavelengths instead of the phase. Using the cosine: the angle is measured from the straight-ahead direction.",
+  "symbols": {
+    "phi": "Phase difference between the two amplitudes at the point.",
+    "lambda": "Wavelength.",
+    "d": "Distance between the two slits.",
+    "theta": "Angle of the point from the straight-ahead direction, seen from the slits."
+  }
+}

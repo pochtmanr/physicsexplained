@@ -1,0 +1,16 @@
+{
+  "name": "Relativistic Perihelion Advance per Orbit",
+  "whatItSolves": "Gives the angle by which the long axis of a planet's ellipse turns forward on every orbit because of general relativity. For Mercury it is about 5.0 × 10⁻⁷ rad per orbit, which adds up to 43 arcseconds per century.",
+  "whenToUse": "For a planet or a binary star on a bound orbit in weak gravity. The effect is largest for small, eccentric orbits around heavy bodies.",
+  "whenNotTo": "For the total observed precession of a planet, most of which comes from the pull of the other planets. For orbits close to a black hole, where higher terms matter.",
+  "commonMistakes": "Reading the result as degrees or arcseconds: it is in radians per orbit. Using the period where the semi-major axis belongs. Forgetting the factor (1 − e²).",
+  "validity": "First post-Newtonian order, for a test body around a spherical mass. M is the central mass.",
+  "symbols": {
+    "dvarpi": "Angle by which the perihelion moves forward in one orbit.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the central body.",
+    "c": "Speed of light in vacuum.",
+    "a": "Semi-major axis of the orbit.",
+    "ecc": "Eccentricity of the orbit."
+  }
+}

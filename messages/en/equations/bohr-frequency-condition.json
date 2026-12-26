@@ -1,0 +1,13 @@
+{
+  "name": "Bohr Frequency Condition",
+  "whatItSolves": "Gives the frequency of the light an atom emits or absorbs when its electron jumps between two stationary states: the energy difference between the states, carried by one quantum, divided by the Planck constant. Bohr's second postulate.",
+  "whenToUse": "Any spectral line of an atom, ion or molecule whose two energy levels are known. With the energies of hydrogen's levels it gives the Rydberg formula. The wavelength follows from λ = c/ν.",
+  "whenNotTo": "For the rate at which the electron goes round its orbit: the frequency of the light is set by the energy drop only. When the recoil of the atom or its motion matters to the accuracy needed.",
+  "commonMistakes": "Subtracting the wrong way and getting a negative frequency. Forgetting that bound-state energies are negative, so the upper level is the one closer to zero. Leaving the energies in electronvolts while h is in joule seconds.",
+  "symbols": {
+    "h": "Planck constant.",
+    "nu": "Frequency of the light emitted or absorbed.",
+    "E_upper": "Energy of the higher of the two states.",
+    "E_lower": "Energy of the lower of the two states."
+  }
+}

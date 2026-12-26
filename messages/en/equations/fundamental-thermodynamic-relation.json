@@ -1,0 +1,15 @@
+{
+  "name": "Fundamental Thermodynamic Relation",
+  "whatItSolves": "Gives a small change in internal energy in terms of small changes in entropy and volume. It combines the first law with the definition of entropy, and shows that U is naturally a function of S and V.",
+  "whenToUse": "Deriving the other thermodynamic potentials and their natural variables: from F = U − TS it gives dF = −S dT − P dV. Reading off temperature and pressure as the slopes of U.",
+  "whenNotTo": "When the number of particles changes, which adds a term with the chemical potential. When work other than expansion is done, such as magnetic or electrical work, unless its term is added.",
+  "commonMistakes": "Reading T dS as the heat and P dV as the work in an irreversible process; that holds only for a reversible one, though the relation itself holds between any two neighbouring equilibrium states. Losing the minus sign in front of P dV.",
+  "validity": "Holds for a closed system with a fixed amount of matter, between neighbouring equilibrium states, when the only work is expansion work.",
+  "symbols": {
+    "dU": "Small change in internal energy.",
+    "T": "Absolute temperature.",
+    "dS": "Small change in entropy.",
+    "P": "Pressure.",
+    "dV": "Small change in volume."
+  }
+}

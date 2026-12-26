@@ -124,8 +124,8 @@ export const nuclearAtom: TermArticle = {
   table: {
     title: { en: "Four nuclei and an alpha particle", he: "ארבעה גרעינים וחלקיק אלפא" },
     intro: {
-      en: "Charge radii are root-mean-square values from electron scattering and atomic spectroscopy (CODATA 2018 for the proton, Angeli and Marinova 2013 for the rest). The head-on distance is for a 7.7 MeV alpha, the fastest of Geiger and Marsden's sources. Where it is close to the nuclear radius, the alpha feels nuclear forces and Rutherford's law fails. The last column is the electrons' share of the atom's mass.",
-      he: "רדיוסי המטען הם ערכי שורש ממוצע הריבועים מפיזור אלקטרונים ומספקטרוסקופיה אטומית (CODATA 2018 לפרוטון, אנג׳לי ומרינובה 2013 לשאר). המרחק החזיתי הוא לחלקיק אלפא של ⁦7.7 MeV⁩, המהיר ביותר במקורות של גייגר ומרסדן. היכן שהוא קרוב לרדיוס הגרעין, חלקיק האלפא מרגיש כוחות גרעיניים והחוק של רתרפורד נכשל. העמודה האחרונה היא החלק של האלקטרונים במסת האטום.",
+      en: "Charge radii are root-mean-square values from electron scattering and atomic spectroscopy (CODATA 2022 for the proton, Angeli and Marinova 2013 for the rest). The head-on distance is for a 7.7 MeV alpha, the fastest of Geiger and Marsden's sources. Where it is close to the nuclear radius, the alpha feels nuclear forces and Rutherford's law fails. The last column is the electrons' share of the atom's mass.",
+      he: "רדיוסי המטען הם ערכי שורש ממוצע הריבועים מפיזור אלקטרונים ומספקטרוסקופיה אטומית (CODATA 2022 לפרוטון, אנג׳לי ומרינובה 2013 לשאר). המרחק החזיתי הוא לחלקיק אלפא של ⁦7.7 MeV⁩, המהיר ביותר במקורות של גייגר ומרסדן. היכן שהוא קרוב לרדיוס הגרעין, חלקיק האלפא מרגיש כוחות גרעיניים והחוק של רתרפורד נכשל. העמודה האחרונה היא החלק של האלקטרונים במסת האטום.",
     },
     header: [
       { en: "Nucleus", he: "גרעין" },
@@ -267,7 +267,7 @@ export const nuclearAtom: TermArticle = {
     },
     {
       url: "https://physics.nist.gov/cgi-bin/cuu/Value?rp",
-      label: { en: "Proton rms charge radius, CODATA 2018", he: "רדיוס המטען של הפרוטון, CODATA 2018" },
+      label: { en: "Proton rms charge radius, CODATA 2022", he: "רדיוס המטען של הפרוטון, CODATA 2022" },
       publisher: "NIST",
     },
   ],

@@ -1,0 +1,14 @@
+{
+  "name": "Poynting Vector",
+  "whatItSolves": "Gives the direction and rate of energy flow in an electromagnetic field. It is at right angles to both E and B; curl the right-hand fingers from E toward B and the thumb points along S.",
+  "whenToUse": "The intensity of light and radio waves, the power radiated by antennas, energy flow in cables and waveguides. For a wave, its time average is the intensity.",
+  "whenNotTo": "Reading a local value of S in static fields as a measurable flow; only its net flux through a closed surface has a direct meaning.",
+  "commonMistakes": "Using peak fields and forgetting the factor of one half in the time average of a sinusoidal wave. Getting the direction from B × E.",
+  "validity": "Exact in vacuum. In matter the form E × H is used.",
+  "symbols": {
+    "S": "The energy crossing unit area per second, in the direction of flow.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "E": "The electric field.",
+    "B": "The magnetic field."
+  }
+}

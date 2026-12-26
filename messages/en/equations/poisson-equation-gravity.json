@@ -1,0 +1,13 @@
+{
+  "name": "Poisson's Equation for Gravity",
+  "whatItSolves": "Gives the Newtonian potential of a continuous distribution of mass. It is what the 00 component of Einstein's equations becomes for weak fields and slow matter.",
+  "whenToUse": "For Newtonian gravity of extended bodies, and to fix the constant 8πG/c⁴ in the field equations. Outside the mass it reduces to Laplace's equation, with Φ = −GM/r for a sphere.",
+  "whenNotTo": "For strong fields, fast sources or a changing field far away: it has no time derivative, so changes would spread instantly.",
+  "commonMistakes": "Dropping the factor 4π. Getting the sign wrong: gravity attracts, so the sign is opposite to that in electrostatics. Forgetting that in general relativity pressure also acts as a source.",
+  "validity": "Exact in Newtonian gravity; in general relativity it is the weak-field, slow-motion, static limit.",
+  "symbols": {
+    "Phi": "Newtonian gravitational potential.",
+    "G": "Newtonian constant of gravitation.",
+    "rho": "Mass density."
+  }
+}

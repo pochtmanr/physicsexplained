@@ -1,0 +1,13 @@
+{
+  "name": "Torque as a Cross Product",
+  "whatItSolves": "Defines the torque of a force about a pivot as the cross product of the position of the point where the force acts and the force.",
+  "whenToUse": "Whenever the direction of the torque matters: gyroscopes, three-dimensional equilibrium, the change of angular momentum.",
+  "whenNotTo": "For rotation about one fixed axis the size r·F·sin θ with a sign for the sense of turning is enough.",
+  "commonMistakes": "Writing F × r, which reverses the direction. Measuring r from a point other than the chosen pivot. Thinking the torque points along the force.",
+  "validity": "A definition, valid for any force and any pivot. The torque is at a right angle to both r and F, by the right-hand rule.",
+  "symbols": {
+    "tau": "Torque about the pivot, a vector.",
+    "r": "Position of the point where the force acts, measured from the pivot, a vector.",
+    "F": "Force, a vector."
+  }
+}

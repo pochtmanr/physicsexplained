@@ -1,0 +1,15 @@
+{
+  "name": "Entropy Change on Heating at Constant Volume",
+  "whatItSolves": "Gives the entropy change of n moles of gas heated from T₁ to T₂ at constant volume. At constant pressure the same formula holds with C_p in place of C_v.",
+  "whenToUse": "Heating or cooling a gas in a rigid container. With C_p, heating at constant pressure.",
+  "whenNotTo": "When the heat capacity changes appreciably over the temperature range. When the volume changes too; add the volume term. Across a change of state.",
+  "commonMistakes": "Using temperatures in degrees Celsius; the ratio needs absolute temperatures. Using the heat capacity per kilogram with the amount in moles. Using C_v for heating at constant pressure.",
+  "validity": "Holds for constant molar heat capacity over the temperature range and no change of state.",
+  "symbols": {
+    "DS": "Change in the entropy of the gas.",
+    "n": "Amount of gas.",
+    "C_v": "Molar heat capacity at constant volume.",
+    "T1": "Initial absolute temperature.",
+    "T2": "Final absolute temperature."
+  }
+}

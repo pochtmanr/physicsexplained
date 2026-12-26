@@ -3,5 +3,12 @@
   "whatItSolves": "Gives the wavelength of every line of hydrogen, and of one-electron ions, from two whole numbers: the level the electron falls from and the level it lands on. Found empirically by Balmer (1885) for the visible lines and generalised by Rydberg (1890); derived by Bohr in 1913.",
   "whenToUse": "Identifying a hydrogen line from its wavelength, predicting the lines of a series (Lyman ends on n = 1, Balmer on 2, Paschen on 3), and finding series limits (n_upper → ∞). Use R_H = 1.0968 × 10⁷ m⁻¹ for hydrogen, R∞ = 1.0974 × 10⁷ m⁻¹ for an infinitely heavy nucleus.",
   "whenNotTo": "Spectra of atoms with several electrons, except roughly for highly excited single electrons, where a quantum-defect correction is needed. It gives vacuum wavelengths: visible lines in tables are quoted in air, about 0.03 % shorter.",
-  "commonMistakes": "Putting the upper level first and getting a negative 1/λ. Forgetting to square the quantum numbers. Reporting 1/λ as the wavelength. Comparing a computed vacuum wavelength with a tabulated air wavelength and calling the difference an error."
+  "commonMistakes": "Putting the upper level first and getting a negative 1/λ. Forgetting to square the quantum numbers. Reporting 1/λ as the wavelength. Comparing a computed vacuum wavelength with a tabulated air wavelength and calling the difference an error.",
+  "symbols": {
+    "lambda": "Wavelength of the line, in vacuum.",
+    "R": "Rydberg constant: 1.0968 × 10⁷ m⁻¹ for hydrogen, 10 973 731.568 m⁻¹ for an infinitely heavy nucleus.",
+    "Z": "Number of protons in the nucleus; 1 for hydrogen.",
+    "n1": "Quantum number of the lower level.",
+    "n2": "Quantum number of the upper level, larger than n₁."
+  }
 }

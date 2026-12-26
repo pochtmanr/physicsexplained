@@ -38,7 +38,7 @@
  * single-photon momentum are two viewing angles on one conservation law.
  */
 
-import { SPEED_OF_LIGHT } from "@/lib/physics/constants";
+import { ELECTRON_MASS, SPEED_OF_LIGHT } from "@/lib/physics/constants";
 
 /** Solar luminosity, W — CODATA / IAU 2015. */
 const SOLAR_LUMINOSITY = 3.828e26;
@@ -48,9 +48,6 @@ const AU_METRES = 1.495978707e11;
 
 /** Planck's constant, J·s (SI 2019 exact). */
 const PLANCK = 6.62607015e-34;
-
-/** Electron rest mass, kg (CODATA 2018). */
-const ELECTRON_MASS = 9.1093837015e-31;
 
 /**
  * Solar constant — intensity of sunlight at 1 AU, W/m².

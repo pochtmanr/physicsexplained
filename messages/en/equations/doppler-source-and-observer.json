@@ -1,0 +1,15 @@
+{
+  "name": "Doppler Effect, Source and Observer Both Moving",
+  "whatItSolves": "Gives the received frequency when both the source and the observer move along the line between them.",
+  "whenToUse": "Two vehicles approaching or separating. Speeds towards the other party are positive; speeds away are negative.",
+  "whenNotTo": "Wind changes the speeds relative to the air. The source must be slower than sound. For light use the relativistic formula.",
+  "commonMistakes": "Putting the observer's speed below and the source's on top. Using the relative speed alone: for sound the two speeds enter differently.",
+  "validity": "Holds for motion along one line in still air, with the source slower than sound. All speeds are measured relative to the air.",
+  "symbols": {
+    "f_obs": "Frequency the observer receives.",
+    "f_src": "Frequency the source emits.",
+    "c": "Speed of sound in the air.",
+    "v_o": "Speed of the observer towards the source.",
+    "v_s": "Speed of the source towards the observer."
+  }
+}

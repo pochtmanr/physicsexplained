@@ -1,0 +1,13 @@
+{
+  "name": "Magnification of a Thin Lens",
+  "whatItSolves": "Gives the size and orientation of the image. The minus sign says that a real image formed by a converging lens is upside down.",
+  "whenToUse": "Any thin lens or, with the same convention, a mirror.",
+  "whenNotTo": "The angular magnification of a telescope or a magnifying glass, which is a different quantity.",
+  "commonMistakes": "Dropping the minus sign. Reading a magnification of size less than 1 as an error; it only means a reduced image.",
+  "validity": "The paraxial approximation.",
+  "symbols": {
+    "m": "The transverse magnification: image height over object height, negative for an inverted image.",
+    "s_i": "The image distance.",
+    "s_o": "The object distance."
+  }
+}

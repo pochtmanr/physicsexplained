@@ -1,0 +1,13 @@
+{
+  "name": "Characteristic Impedance",
+  "whatItSolves": "Gives the ratio of voltage to current for a wave travelling one way along a line. It is set by the line's geometry and insulation, not its length: 50 Ω and 75 Ω are the common coaxial values.",
+  "whenToUse": "Choosing terminations and matching sources, cables and loads.",
+  "whenNotTo": "Reading it as a resistance you could measure with an ohmmeter across the cable. With reflections present the ratio V/I varies along the line.",
+  "commonMistakes": "Expecting a longer cable to have a larger Z₀. Confusing it with the DC resistance of the conductors.",
+  "validity": "Exact and purely real for a lossless line.",
+  "symbols": {
+    "Z_0": "The characteristic impedance of the line.",
+    "L": "The inductance of the line per metre.",
+    "C": "The capacitance of the line per metre."
+  }
+}

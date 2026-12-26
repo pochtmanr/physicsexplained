@@ -1,0 +1,15 @@
+{
+  "name": "Huygens-Fresnel Integral",
+  "whatItSolves": "Builds the field beyond an opening by adding spherical wavelets from every point of the opening, each with the phase set by its distance to the observation point. All of diffraction follows from this sum.",
+  "whenToUse": "Slits, holes, gratings and edges, when the opening is large compared with the wavelength.",
+  "whenNotTo": "Openings comparable with or smaller than the wavelength, or points very close to the screen, where the full vector theory is needed.",
+  "commonMistakes": "Adding intensities of the wavelets instead of their complex amplitudes. Dropping the 1/distance factor close to the aperture.",
+  "validity": "A scalar approximation, stated here as a proportionality without the obliquity factor.",
+  "symbols": {
+    "E": "The field at the point r beyond the aperture.",
+    "k": "The wavenumber, 2π divided by the wavelength.",
+    "r": "The point where the field is wanted.",
+    "r_src": "A point inside the aperture.",
+    "dS": "A small patch of the aperture."
+  }
+}

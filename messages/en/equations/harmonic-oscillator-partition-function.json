@@ -1,0 +1,14 @@
+{
+  "name": "Partition Function of a Harmonic Oscillator",
+  "whatItSolves": "Gives the partition function of a quantum harmonic oscillator with equally spaced levels nħω, as the sum of a geometric series. Its heat capacity freezes out when k_B T is much less than ħω and reaches the classical value k_B when k_B T is much greater.",
+  "whenToUse": "Vibrations of molecules and of crystal lattices. Explaining why the heat capacity of solids falls below the Dulong–Petit value at low temperature.",
+  "whenNotTo": "With levels measured from the bottom of the potential; the zero-point energy ħω/2 then multiplies Z by a further factor e^(−βħω/2). For strongly anharmonic vibrations.",
+  "commonMistakes": "Using the frequency in hertz with ħ; use the angular frequency, or h with the frequency. Mixing the two conventions for the zero of energy.",
+  "validity": "Exact for one harmonic oscillator in equilibrium with a heat bath, with energies counted from the ground state.",
+  "symbols": {
+    "Z": "Partition function.",
+    "beta": "Thermodynamic beta, 1/(k_B T).",
+    "hbar": "Reduced Planck constant.",
+    "omega": "Angular frequency of the oscillator."
+  }
+}

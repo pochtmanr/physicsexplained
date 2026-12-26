@@ -1,0 +1,14 @@
+{
+  "name": "Surface Gravity of a Planet",
+  "whatItSolves": "Gives the acceleration of free fall at the surface of a spherical body from its mass and radius. Turned round, it gives the mass of the Earth from g, R and G.",
+  "whenToUse": "Comparing gravity on different worlds, or finding a planet's mass. With g = 9.8 m/s² and the Earth's radius it gives 5.97 × 10²⁴ kg.",
+  "whenNotTo": "It leaves out the planet's spin and its flattening, which change the measured g by a few tenths of a percent on Earth.",
+  "commonMistakes": "Using the diameter for R. Forgetting to square R. Using kilometres for R with SI values for the rest.",
+  "validity": "Holds at the surface of a spherically symmetric body that is not rotating. At a distance r from the centre, outside the body, replace R by r.",
+  "symbols": {
+    "g": "Acceleration of free fall at the surface.",
+    "G": "Gravitational constant.",
+    "M": "Mass of the body.",
+    "R": "Radius of the body."
+  }
+}

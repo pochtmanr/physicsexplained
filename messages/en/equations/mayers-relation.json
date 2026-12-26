@@ -1,0 +1,13 @@
+{
+  "name": "Mayer's Relation",
+  "whatItSolves": "Gives the difference between the two molar heat capacities of an ideal gas: at constant pressure it is larger than at constant volume by exactly the gas constant. The extra heat is the work the gas does as it expands.",
+  "whenToUse": "Finding one molar heat capacity of a gas from the other. With C_v from the number of degrees of freedom it gives C_p and the ratio C_p/C_v.",
+  "whenNotTo": "For liquids and solids, where the two heat capacities are nearly equal. For real gases at high pressure or near condensation. With specific heats per kilogram, unless R is first divided by the molar mass.",
+  "commonMistakes": "Subtracting the wrong way: C_p is the larger. Mixing a molar heat capacity with one per kilogram. Using it for a liquid or a solid.",
+  "validity": "Exact for an ideal gas, with both heat capacities per mole. For real gases at ordinary pressures it holds closely.",
+  "symbols": {
+    "C_p": "Molar heat capacity at constant pressure.",
+    "C_v": "Molar heat capacity at constant volume.",
+    "R": "Molar gas constant."
+  }
+}

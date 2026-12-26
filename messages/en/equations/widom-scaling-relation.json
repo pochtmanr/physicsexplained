@@ -1,0 +1,13 @@
+{
+  "name": "Widom Scaling Relation",
+  "whatItSolves": "Links three critical exponents: γ of the compressibility or susceptibility, β of the order parameter and δ of the critical isotherm.",
+  "whenToUse": "Finding one of the three exponents from the other two. Checking measured exponents for consistency.",
+  "whenNotTo": "Away from a critical point, or for a first-order transition.",
+  "commonMistakes": "Writing β δ in place of β(δ − 1). Mixing exponents from different universality classes.",
+  "validity": "Holds as an equality for the exponents of one critical point. Mean-field theory satisfies it with β = 1/2, γ = 1, δ = 3.",
+  "symbols": {
+    "gamma": "Critical exponent of the compressibility or susceptibility.",
+    "beta": "Critical exponent of the order parameter.",
+    "delta": "Critical exponent of the critical isotherm: how the order parameter responds to the field exactly at the critical temperature."
+  }
+}

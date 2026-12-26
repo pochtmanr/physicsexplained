@@ -133,8 +133,8 @@ export const electronVolt: TermArticle = {
   table: {
     title: { en: "Energies in electron volts", he: "אנרגיות באלקטרון־וולט" },
     intro: {
-      en: "From a thousandth of an electron volt to tens of trillions. Constants are CODATA 2018; photon energies are computed from E = hc/λ.",
-      he: "מאלפית אלקטרון־וולט ועד עשרות טריליונים. הקבועים לפי CODATA 2018; אנרגיות הפוטונים מחושבות מ־⁦E = hc/λ⁩.",
+      en: "From a thousandth of an electron volt to tens of trillions. Constants are CODATA 2022; photon energies are computed from E = hc/λ.",
+      he: "מאלפית אלקטרון־וולט ועד עשרות טריליונים. הקבועים לפי CODATA 2022; אנרגיות הפוטונים מחושבות מ־⁦E = hc/λ⁩.",
     },
     header: [
       { en: "What", he: "מה" },

@@ -1,0 +1,14 @@
+{
+  "name": "Spontaneous Magnetization Below the Curie Point",
+  "whatItSolves": "Sketches how the magnetization inside a domain falls as a ferromagnet is heated, reaching zero at the Curie temperature with a square-root shape.",
+  "whenToUse": "A first picture of the ferromagnetic transition and its order parameter.",
+  "whenNotTo": "Quantitative work. Above T_c the spontaneous magnetization is zero and this expression has no meaning.",
+  "commonMistakes": "Reading it as the magnetization of a whole sample, which also depends on how the domains are arranged. Taking the exponent 1/2 as measured: real iron gives about 0.36.",
+  "validity": "A schematic of the mean-field result: it has the mean-field exponent 1/2 near T_c and the right value at T = 0, but it is not accurate in between, and the exact mean-field curve has a different prefactor close to T_c.",
+  "symbols": {
+    "M": "The spontaneous magnetization inside one domain at temperature T.",
+    "M_sat": "The saturation magnetization, reached at absolute zero.",
+    "T": "The absolute temperature, below the Curie temperature.",
+    "T_c": "The Curie temperature of the material, 1043 K for iron."
+  }
+}

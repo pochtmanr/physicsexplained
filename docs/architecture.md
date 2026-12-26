@@ -47,7 +47,7 @@ Outside the locale tree: `app/auth/callback` (OAuth code exchange), `app/md/[...
 | `billing/checkout`, `billing/cancel`, `billing/orders/[id]` | user | Start a Revolut order, cancel a plan, poll an order |
 | `billing/webhook` | Revolut | Signed payment events |
 | `billing/revenuecat` | RevenueCat | App Store subscription events |
-| `mcp` | public | Model Context Protocol server over published content |
+| `mcp` | public | Model Context Protocol server over published content: reading, equations, constants, plots, timelines, live figures. See `connector.md` |
 | `internal/business-os/accounts` | Business OS | Account counts and list (static token) |
 | `business-os/v1/[...path]` | Business OS | Signed finance export |
 
@@ -65,7 +65,7 @@ Server actions in `app/actions/` cover sign-in, sign-out, contact form, email si
 | `auth/` | Session helpers, safe redirect paths, the same-origin check |
 | `account/` | Account deletion |
 | `saved/`, `profile/`, `search/`, `nav/`, `seo/`, `export/`, `present/` | Feature logic for those areas |
-| `mcp/` | The MCP server's catalogue and prompts |
+| `mcp/` | The MCP server: catalogue, prompts, tools (`tools/`), equation solver, constants, plot sampling and the built widget (`widgets/`). Widget sources are in `mcp-widgets/` |
 | `business-os/export/` | Signed finance export: HMAC, nonces, cursors, response shapes |
 | `supabase-server.ts`, `supabase-browser.ts`, `supabase.ts`, `supabase/server.ts` | Supabase clients. See `security.md` for which to use |
 | `rate-limit.ts`, `turnstile.ts`, `consent.ts` | Per-IP rate limits, CAPTCHA verification, cookie consent |

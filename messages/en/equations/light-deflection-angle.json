@@ -1,0 +1,15 @@
+{
+  "name": "Deflection of Light by a Mass",
+  "whatItSolves": "Gives the angle by which gravity bends a ray of light that passes a mass. For a ray grazing the Sun it is 1.75 arcseconds, the value confirmed at the 1919 eclipse.",
+  "whenToUse": "For light, radio waves or any fast signal that passes a star, a galaxy or a cluster at a distance much larger than its Schwarzschild radius. Equivalently α = 2r_s/b.",
+  "whenNotTo": "For rays that pass close to a black hole, where the bending is large and the formula fails. For slow particles.",
+  "commonMistakes": "Using the Newtonian value with 2 in place of 4: half of the bending comes from the curvature of space. Forgetting that the result is in radians. Using the distance of the observer in place of the impact parameter.",
+  "validity": "First order in GM/(c²b), for a spherical mass.",
+  "symbols": {
+    "alpha": "Angle by which the light ray is bent.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the deflecting body.",
+    "c": "Speed of light in vacuum.",
+    "b": "Impact parameter: the closest distance of the undeflected path from the centre of the mass."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Bound Volume Charge",
+  "whatItSolves": "Gives the charge density that builds up inside a dielectric whose polarization changes from place to place. Where P spreads outward, positive ends leave and a negative bound charge stays behind.",
+  "whenToUse": "Non-uniform polarization: a dielectric in a field that varies, or a material whose properties change with position.",
+  "whenNotTo": "Uniform polarization, where the divergence is zero and all the bound charge sits on the surfaces.",
+  "commonMistakes": "Dropping the minus sign. Expecting bulk charge in a uniformly polarized slab. Forgetting the surface charge P·n̂ when adding up the total, which must come to zero.",
+  "validity": "Exact wherever P is smooth. At a surface, where P jumps, use the surface charge P·n̂ instead.",
+  "symbols": {
+    "rho_b": "The bound charge per cubic metre inside the material.",
+    "P": "The polarization, the dipole moment per cubic metre, as a field through the material."
+  }
+}

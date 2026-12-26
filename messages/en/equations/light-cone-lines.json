@@ -1,0 +1,13 @@
+{
+  "name": "World Lines of Light from the Origin",
+  "whatItSolves": "Gives the two 45° lines traced on a spacetime diagram by light that leaves x = 0 at t = 0, one to the right and one to the left. Together they are the light cone of the origin.",
+  "whenToUse": "To draw the light cone of an event and to see which events it can influence. By the second postulate the lines are the same in every inertial frame.",
+  "whenNotTo": "For light in a medium, which is slower than c, or in curved spacetime, where light cones tilt from place to place.",
+  "commonMistakes": "Drawing the lines at another angle after a boost: they stay at 45° in every frame. Forgetting that in three space dimensions the two lines become a cone.",
+  "validity": "Exact in special relativity for light in vacuum, on a diagram with ct and x in the same units.",
+  "symbols": {
+    "t": "Time since the flash at the origin.",
+    "x": "Position of the light front along the axis.",
+    "c": "Speed of light in vacuum."
+  }
+}

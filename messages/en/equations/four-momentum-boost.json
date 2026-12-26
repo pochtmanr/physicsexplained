@@ -1,0 +1,17 @@
+{
+  "name": "Boost of Energy and Momentum",
+  "whatItSolves": "Gives the energy and momentum of a particle in a second frame. The boost mixes E/c and pₓ exactly as it mixes ct and x; p_y and p_z do not change.",
+  "whenToUse": "To move between the lab frame and the centre-of-momentum frame, and to derive the Doppler shift of a photon.",
+  "whenNotTo": "For a boost along another axis without first turning the axes.",
+  "commonMistakes": "Mixing E with pₓ without dividing E by c. Transforming the components across the motion. Expecting the energy to be the same in both frames: only E² − (pc)² is.",
+  "validity": "Exact in special relativity for a boost along x. The combination (E/c)² − p² is unchanged.",
+  "symbols": {
+    "E_prime": "Energy of the particle in the frame moving at βc along +x.",
+    "p_x_prime": "x component of the momentum in the moving frame.",
+    "E": "Energy in the first frame.",
+    "p_x": "x component of the momentum in the first frame.",
+    "gamma": "Lorentz factor, 1/√(1 − v²/c²), always 1 or more.",
+    "beta": "Speed of the moving frame as a fraction of c.",
+    "c": "Speed of light in vacuum."
+  }
+}

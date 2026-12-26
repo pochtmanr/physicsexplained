@@ -3,5 +3,12 @@
   "whatItSolves": "Gives the shared velocity of two bodies that stick together when they collide. It is also the velocity of their centre of mass, before and after any collision.",
   "whenToUse": "Coupling railway wagons, a bullet lodging in a block, a tackle, a catch. Use signed velocities along one line.",
   "whenNotTo": "If the bodies separate after the collision they do not share a velocity; use the elastic formulas or a coefficient of restitution.",
-  "commonMistakes": "Expecting kinetic energy to be conserved: this is the collision that loses the most. Dividing by one mass and not the total. Forgetting the minus sign for a body moving the other way."
+  "commonMistakes": "Expecting kinetic energy to be conserved: this is the collision that loses the most. Dividing by one mass and not the total. Forgetting the minus sign for a body moving the other way.",
+  "symbols": {
+    "v_prime": "Common velocity of the two bodies after they stick together.",
+    "m1": "Mass of the first body.",
+    "v1": "Velocity of the first body before the collision, with its sign.",
+    "m2": "Mass of the second body.",
+    "v2": "Velocity of the second body before the collision, with its sign."
+  }
 }

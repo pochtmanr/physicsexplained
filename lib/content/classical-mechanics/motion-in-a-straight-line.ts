@@ -264,7 +264,7 @@ export const equations: readonly Equation[] = [
   {
     slug: "incline-acceleration",
     latex: "a = \\frac{g\\sin\\theta}{1 + k}",
-    relatedTopicSlugs: ["motion-in-a-straight-line"],
+    relatedTopicSlugs: ["motion-in-a-straight-line", "rolling-motion"],
     kind: "derived",
     symbols: [
       { key: "a", tex: "a", unit: "m/s²" },

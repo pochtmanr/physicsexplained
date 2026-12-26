@@ -1,0 +1,14 @@
+{
+  "name": "Period of Euler's Free Wobble",
+  "whatItSolves": "Gives the period of the free wobble of a rigid, slightly flattened spinning body, such as the Earth, whose rotation axis is not exactly along its axis of symmetry. For a rigid Earth it is about 305 days.",
+  "whenToUse": "Estimating the free wobble of a planet or any symmetric spinning body from its two moments of inertia.",
+  "whenNotTo": "The real Earth is not rigid: its elastic yielding stretches the period to about 433 days, the Chandler wobble.",
+  "commonMistakes": "Confusing this free wobble with the forced precession of the equinoxes, which takes about 25,800 years. Using (C − A)/C with a rotation rate in the wrong units.",
+  "validity": "Holds for a rigid body with an axis of symmetry and a small wobble angle. The period is the one seen from the body itself.",
+  "symbols": {
+    "T_Euler": "Period of the free wobble, as seen from the body.",
+    "omega": "Angular speed of the body's rotation.",
+    "C": "Moment of inertia about the axis of symmetry (the polar axis).",
+    "A": "Moment of inertia about an axis in the equator."
+  }
+}

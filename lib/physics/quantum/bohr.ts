@@ -2,7 +2,7 @@
  * The Bohr atom and Rutherford scattering (Quantum § 05 · FIG.04).
  *
  * Pure functions, no React. Constants come from `lib/physics/constants.ts`
- * (CODATA 2018). Conventions, as in docs/quantum/charter.md:
+ * (CODATA 2022). Conventions, as in docs/quantum/charter.md:
  *   - energies in eV, wavelengths in nm;
  *   - `n` is the principal quantum number, `Z` the nuclear charge number;
  *   - a nucleus mass of `Infinity` gives the textbook Bohr model (R∞);

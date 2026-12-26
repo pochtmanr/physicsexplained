@@ -92,7 +92,7 @@ const TOPIC = "gauss-law";
 const PHI: EquationSymbol = { key: "Phi_E", tex: "\\Phi_E", unit: "N·m²/C" };
 const E: EquationSymbol = { key: "E", tex: "E", unit: "N/C" };
 const Q_ENC: EquationSymbol = { key: "Q_enc", tex: "Q_{\\text{enc}}", unit: "C" };
-const EPS_0: EquationSymbol = { key: "epsilon_0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878128 \\times 10^{-12}" };
+const EPS_0: EquationSymbol = { key: "epsilon_0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878188 \\times 10^{-12}" };
 const SIGMA: EquationSymbol = { key: "sigma", tex: "\\sigma", unit: "C/m²" };
 const DISTANCE: EquationSymbol = { key: "r", tex: "r", unit: "m" };
 
@@ -110,6 +110,25 @@ export const equations: readonly Equation[] = [
     ],
     forms: [{ solvesFor: "Phi_E", tex: "\\Phi_E = E A \\cos\\theta\\ \\text{(flat surface, uniform field)}" }],
     relatedEquations: ["gauss-law", "flux-through-solid-angle"],
+    terms: ["flux", "electric-field", "vector"],
+  },
+  {
+    slug: "electric-flux-flat-surface",
+    latex: "\\Phi_E = E\\,A\\cos\\theta",
+    relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      PHI,
+      E,
+      { key: "A", tex: "A", unit: "m²" },
+      { key: "theta", tex: "\\theta", unit: "rad" },
+    ],
+    forms: [
+      { solvesFor: "E", tex: "E = \\frac{\\Phi_E}{A\\cos\\theta}" },
+      { solvesFor: "A", tex: "A = \\frac{\\Phi_E}{E\\cos\\theta}" },
+      { solvesFor: "theta", tex: "\\theta = \\arccos\\frac{\\Phi_E}{E A}" },
+    ],
+    relatedEquations: ["electric-flux", "gauss-law"],
     terms: ["flux", "electric-field", "vector"],
   },
   {

@@ -1,0 +1,13 @@
+{
+  "name": "Moment of Inertia of a Thin Rod About One End",
+  "whatItSolves": "Gives the moment of inertia of a uniform thin rod about an axis through one end, at a right angle to the rod.",
+  "whenToUse": "A rod swinging as a pendulum from one end, a door seen from above, a falling pole. It follows from the centre value and the parallel-axis theorem: m·L²/12 + m·(L/2)².",
+  "whenNotTo": "About the centre the value is m·L²/12.",
+  "commonMistakes": "Using 1/12, which is for an axis through the centre. Adding m·L² instead of m·(L/2)² in the parallel-axis step.",
+  "validity": "Holds for a uniform rod much thinner than it is long, with the axis through one end and perpendicular to the rod.",
+  "symbols": {
+    "I": "Moment of inertia about the axis at the end.",
+    "m": "Mass of the rod.",
+    "L": "Full length of the rod."
+  }
+}

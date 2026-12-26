@@ -41,10 +41,10 @@ with hats (p̂) from Module 3 on.
 
 ## 3. Constants and data
 
-- **Constants**: CODATA 2018 (SI exact since 20 May 2019): h = 6.62607015 × 10⁻³⁴ J·s,
+- **Constants**: CODATA 2022 (SI exact since 20 May 2019): h = 6.62607015 × 10⁻³⁴ J·s,
   e = 1.602176634 × 10⁻¹⁹ C, k_B = 1.380649 × 10⁻²³ J/K, c = 299 792 458 m/s (all exact);
-  m_e = 9.1093837015 × 10⁻³¹ kg, R∞ = 10 973 731.568160 m⁻¹, a₀ = 5.29177210903 × 10⁻¹¹ m,
-  λ_C = h/(m_e c) = 2.42631023867 × 10⁻¹² m, b (Wien) = 2.897771955 × 10⁻³ m·K.
+  m_e = 9.1093837139 × 10⁻³¹ kg, R∞ = 10 973 731.568157 m⁻¹, a₀ = 5.29177210544 × 10⁻¹¹ m,
+  λ_C = h/(m_e c) = 2.42631023538 × 10⁻¹² m, b (Wien) = 2.897771955 × 10⁻³ m·K.
   Code reads them from `lib/physics/constants.ts` only; never inline a constant.
 - **Spectral lines**: NIST Atomic Spectra Database (air wavelengths for visible lines, stated as such).
 - **Work functions**: CRC Handbook of Chemistry and Physics (polycrystalline values); say in the guide that measured φ depends on the surface.

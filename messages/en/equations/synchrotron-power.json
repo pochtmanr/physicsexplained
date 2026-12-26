@@ -1,0 +1,17 @@
+{
+  "name": "Synchrotron Radiation Power",
+  "whatItSolves": "Gives the power radiated by a charge moving in a circle at any speed. It is the Liénard result with the centripetal acceleration β²c²/R put in. The γ⁴ factor makes fast, light particles extremely bright: at γ = 6000 it is about 1.3 × 10¹⁵.",
+  "whenToUse": "Electron storage rings, light sources, and electrons spiralling in cosmic magnetic fields.",
+  "whenNotTo": "Straight-line acceleration. Heavy particles at the same energy have a far smaller γ and radiate far less.",
+  "commonMistakes": "Treating β and γ as independent; they are tied by γ = 1/√(1 − β²). Comparing protons and electrons at the same energy instead of the same γ.",
+  "validity": "Exact for uniform circular motion of a point charge.",
+  "symbols": {
+    "P": "The power radiated by the circulating charge.",
+    "q": "The charge of the particle.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "beta": "The speed of the particle as a fraction of c.",
+    "gamma": "The Lorentz factor of the particle.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "R": "The radius of the orbit."
+  }
+}

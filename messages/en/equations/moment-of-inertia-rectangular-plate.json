@@ -1,0 +1,14 @@
+{
+  "name": "Moment of Inertia of a Rectangular Plate",
+  "whatItSolves": "Gives the moment of inertia of a uniform rectangular plate about the axis through its centre, perpendicular to the plate.",
+  "whenToUse": "A flat panel, a door seen along its normal, a book spun flat on a table.",
+  "whenNotTo": "About an axis lying in the plate through the centre, only the side at a right angle to the axis counts: m·a²/12 or m·b²/12.",
+  "commonMistakes": "Using (a + b)² in place of a² + b². Using the half-sides for a and b.",
+  "validity": "Holds for a thin plate of uniform density with full sides a and b, about the perpendicular axis through the centre.",
+  "symbols": {
+    "I": "Moment of inertia about the perpendicular axis through the centre.",
+    "m": "Mass of the plate.",
+    "a": "Full width of the plate.",
+    "b": "Full length of the plate."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Work at Constant Pressure",
+  "whatItSolves": "Gives the work a gas does when it expands at constant pressure: the pressure times the change in volume, a rectangle on the PV diagram.",
+  "whenToUse": "A gas expanding against a constant external pressure, such as the atmosphere or a weighted piston. Boiling at constant pressure.",
+  "whenNotTo": "When the pressure changes during the process; integrate P dV instead.",
+  "commonMistakes": "Using litres with pascals: 1 litre is 0.001 m³. Using the final volume in place of the change in volume. Losing the sign for a compression.",
+  "validity": "Holds for a quasi-static process at constant pressure.",
+  "symbols": {
+    "W": "Work done by the gas. Negative for a compression.",
+    "P": "Constant pressure.",
+    "DV": "Change in volume, final minus initial."
+  }
+}

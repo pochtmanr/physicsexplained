@@ -1,0 +1,16 @@
+{
+  "name": "Ringdown of a Black Hole",
+  "whatItSolves": "Describes the gravitational wave from a black hole that settles down after a merger or collapse: a single tone that dies away exponentially. Its frequency and damping time depend only on the mass and the spin of the final hole.",
+  "whenToUse": "For the last part of a merger signal, dominated by the ℓ = m = 2 mode. Measuring ω_R and τ gives M and a; a second mode tests the no-hair theorem.",
+  "whenNotTo": "For the inspiral and the merger itself, or for the earliest part of the ringdown, where several modes overlap.",
+  "commonMistakes": "Expecting a long ringing: the tone fades within a few cycles. Confusing the angular frequency with the frequency in hertz.",
+  "validity": "Linear perturbation theory of a Kerr black hole, for one quasi-normal mode.",
+  "symbols": {
+    "h": "Gravitational-wave strain at time t.",
+    "A_0": "Strain amplitude at the start of the ringdown.",
+    "t": "Time since the start of the ringdown.",
+    "tau": "Damping time of the mode.",
+    "omega_R": "Angular frequency of the ringing.",
+    "phi": "Phase at t = 0."
+  }
+}

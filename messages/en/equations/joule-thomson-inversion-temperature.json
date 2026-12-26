@@ -1,0 +1,14 @@
+{
+  "name": "Joule–Thomson Inversion Temperature",
+  "whatItSolves": "Gives the temperature at which the Joule–Thomson coefficient of a van der Waals gas changes sign. Below it throttling cools the gas, above it throttling warms it.",
+  "whenToUse": "Deciding whether a gas must be cooled first before throttling can liquefy it. Air inverts at about 600 K, hydrogen at about 205 K and helium at about 45 K, so hydrogen and helium warm when throttled at room temperature.",
+  "whenNotTo": "For accurate values: the van der Waals estimate is rough, and the real inversion temperature also depends on pressure.",
+  "commonMistakes": "Confusing it with the critical temperature or the boiling point. Using constants a and b in inconsistent units.",
+  "validity": "An estimate for a van der Waals gas in the limit of low pressure.",
+  "symbols": {
+    "T_inv": "Inversion temperature.",
+    "a": "Van der Waals constant for the attraction between molecules.",
+    "R": "Molar gas constant.",
+    "b": "Van der Waals constant for the volume of the molecules."
+  }
+}

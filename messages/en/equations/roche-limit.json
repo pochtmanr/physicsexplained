@@ -1,0 +1,14 @@
+{
+  "name": "Roche Limit",
+  "whatItSolves": "Gives the distance from a planet inside which a fluid moon held together only by its own gravity is pulled apart by tides.",
+  "whenToUse": "Explaining planetary rings, the fate of comets and moons that come too close. For equal densities it is 2.44 planetary radii from the centre.",
+  "whenNotTo": "Solid bodies have strength of their own and survive closer in, which is why small moons and artificial satellites orbit inside it.",
+  "commonMistakes": "Inverting the density ratio. Measuring the distance from the planet's surface instead of its centre. Using the moon's radius in place of the planet's.",
+  "validity": "An approximation for a fluid satellite in a circular orbit that keeps one face to the planet. A rigid satellite has a smaller limit.",
+  "symbols": {
+    "d_Roche": "Roche limit, measured from the planet's centre.",
+    "R_planet": "Radius of the planet.",
+    "rho_planet": "Mean density of the planet.",
+    "rho_moon": "Mean density of the moon."
+  }
+}

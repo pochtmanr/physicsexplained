@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
 import { useThemeColors } from "@/lib/hooks/use-theme-colors";
+import { EPSILON_0 } from "@/lib/physics/constants";
 import {
   displacementCurrentDensity,
 } from "@/lib/physics/electromagnetism/displacement-current";
@@ -15,7 +16,6 @@ const LILAC = "rgba(200, 160, 255,";
 const DRIVE_I = 1.0; // A, conduction current charging the cap
 const PLATE_AREA = 0.02; // m²
 // dE/dt = (dQ/dt)/(A·ε₀) = I/(A·ε₀) ≈ 5.65×10¹² V/(m·s) — exaggerated visually.
-const EPSILON_0 = 8.8541878128e-12;
 const DEDT = DRIVE_I / (PLATE_AREA * EPSILON_0);
 
 /**

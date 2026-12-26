@@ -1,0 +1,15 @@
+{
+  "name": "Linearized Einstein Equation",
+  "whatItSolves": "Einstein's equations for a weak field: each component of the perturbation obeys the ordinary wave equation, with matter as the source. In empty space the solutions are waves that travel at c.",
+  "whenToUse": "For gravitational waves far from their source and for weak fields of moving masses. It has the same shape as □A^μ = −μ₀J^μ in electromagnetism, with the stress-energy tensor in place of the current.",
+  "whenNotTo": "Near black holes or neutron stars, or for the energy carried by the wave itself, which is of second order in h.",
+  "commonMistakes": "Using h in place of the trace-reversed h̄. Forgetting the gauge condition ∂^μ h̄_μν = 0 that goes with this form. Reading every component of h as physical: only two are.",
+  "validity": "First order in h, in the harmonic (Lorenz) gauge, with the signature (−, +, +, +).",
+  "symbols": {
+    "box": "Wave operator of flat spacetime, −(1/c²)∂²/∂t² + ∇².",
+    "h_bar": "Trace-reversed metric perturbation, h_μν − ½η_μν h.",
+    "G": "Newtonian constant of gravitation.",
+    "c": "Speed of light in vacuum.",
+    "T": "Stress-energy tensor of the source."
+  }
+}

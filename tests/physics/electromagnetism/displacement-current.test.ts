@@ -76,7 +76,7 @@ describe("speedOfLightFromFundamentals", () => {
   it("reproduces c to within 1 part in 1e6", () => {
     const c = speedOfLightFromFundamentals();
     const rel = Math.abs(c - SPEED_OF_LIGHT) / SPEED_OF_LIGHT;
-    // With CODATA 2018 values of μ₀ and ε₀ and the exact c from the 2019 SI
+    // With CODATA 2022 values of μ₀ and ε₀ and the exact c from the 2019 SI
     // redefinition, the agreement is at the 1e-10 level. The 1e-6 bar is
     // loose on purpose: it survives any future constant refresh.
     expect(rel).toBeLessThan(1e-6);

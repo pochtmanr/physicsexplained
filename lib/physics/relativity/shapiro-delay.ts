@@ -24,7 +24,7 @@
 
 // ── Local physical constants (own copies; do not import shared module) ──────
 
-/** Gravitational constant, m³ kg⁻¹ s⁻². CODATA 2018. */
+/** Gravitational constant, m³ kg⁻¹ s⁻². CODATA 2022. */
 export const G = 6.6743e-11;
 /** Speed of light in vacuum, m/s (exact, SI 2019). */
 export const C = 2.99792458e8;

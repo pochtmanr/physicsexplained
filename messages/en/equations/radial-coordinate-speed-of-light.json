@@ -1,0 +1,14 @@
+{
+  "name": "Coordinate Speed of Radial Light",
+  "whatItSolves": "Gives how fast a radial light ray advances in Schwarzschild coordinates, as reckoned by a far-away observer. Near the mass it is less than c, and it goes to zero at the horizon. This slowing is the source of the Shapiro delay.",
+  "whenToUse": "To compute travel times of radar and radio signals past the Sun, and to see why an infalling signal never seems to reach the horizon from outside.",
+  "whenNotTo": "As a speed anybody measures locally: every observer on the spot finds exactly c.",
+  "commonMistakes": "Concluding that light slows down physically. Using it for rays that are not radial. Using it at or inside r = r_s, where these coordinates fail.",
+  "validity": "Exact for radial null paths in the Schwarzschild metric, outside the horizon. It follows from setting ds² = 0.",
+  "symbols": {
+    "v_r": "Rate at which the radial coordinate of a light ray changes per unit of far-away time (its size; + outward, − inward).",
+    "c": "Speed of light in vacuum.",
+    "r_s": "Schwarzschild radius of the mass, 2GM/c².",
+    "r": "Schwarzschild radial coordinate: a sphere at r has area 4πr²."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Boundary Between Near and Far Field",
+  "whatItSolves": "Gives the distance from an oscillating dipole at which its field changes character. Inside it the field is that of a static dipole following the source; outside it the field is a wave travelling away.",
+  "whenToUse": "Deciding whether a receiver, a probe or an RFID tag is coupled to the near field or is receiving radiation.",
+  "whenNotTo": "Antennas that are large compared with the wavelength, whose far field begins further out.",
+  "commonMistakes": "Treating it as a sharp edge; the change is gradual. Using the frequency in hertz where ω belongs.",
+  "validity": "A scale, exact as the radius where the 1/r³ and 1/r terms of a small dipole match. The two forms are equal because λ = 2πc/ω.",
+  "symbols": {
+    "r_t": "The distance at which the near field and the radiation field are equal in size.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "omega": "The angular frequency of the oscillation.",
+    "lambda": "The wavelength of the radiation, 2πc/ω."
+  }
+}

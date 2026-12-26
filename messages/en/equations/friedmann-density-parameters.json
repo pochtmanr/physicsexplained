@@ -1,0 +1,17 @@
+{
+  "name": "Friedmann Equation in Density Parameters",
+  "whatItSolves": "Writes the expansion rate at any epoch in terms of today's rate and today's mix of radiation, matter, curvature and dark energy. Each term dilutes in its own way as the universe grows; dark energy does not dilute at all.",
+  "whenToUse": "For the expansion history, ages and distances in the standard model. Evaluated today it gives Ω_r + Ω_m + Ω_k + Ω_Λ = 1.",
+  "whenNotTo": "For dark energy whose density changes with time; that needs a different last term.",
+  "commonMistakes": "Mixing up the powers: radiation goes as a⁻⁴, matter as a⁻³. Using a = 1 + z in place of a = 1/(1 + z).",
+  "validity": "Exact for an FLRW universe filled with radiation, pressureless matter and a cosmological constant.",
+  "symbols": {
+    "H": "Hubble parameter when the scale factor is a.",
+    "H_0": "Hubble constant: the expansion rate today (about 70 km/s per Mpc, or 2.3 × 10⁻¹⁸ per second).",
+    "a": "Scale factor of the universe, set to 1 today.",
+    "Omega_r": "Density of radiation today as a fraction of the critical density.",
+    "Omega_m": "Density of matter today (ordinary and dark) as a fraction of the critical density.",
+    "Omega_k": "Curvature term, −kc²/(a₀²H₀²); zero for flat space.",
+    "Omega_L": "Density of dark energy today as a fraction of the critical density."
+  }
+}

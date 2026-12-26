@@ -1,0 +1,18 @@
+{
+  "name": "First Law of Black-Hole Mechanics",
+  "whatItSolves": "Relates a small change in the mass of a black hole to the changes in its area, angular momentum and charge. With T = ħκ/(2πk_Bc) and S = k_Bc³A/(4Għ) the first term is T dS, so it is the first law of thermodynamics.",
+  "whenToUse": "For small changes between neighbouring stationary black holes: matter falling in, or energy being extracted.",
+  "whenNotTo": "For violent processes such as mergers, where only the area theorem applies. In SI units without restoring the factors of c.",
+  "commonMistakes": "Taking the similarity to thermodynamics for a mere analogy: Hawking radiation makes it exact. Forgetting the work terms for a rotating or charged hole.",
+  "validity": "Exact for stationary black holes in general relativity; the article writes it with c = 1 (in SI the first term is κc²/(8πG) dA and the left side c² dM).",
+  "symbols": {
+    "dM": "Change in the mass-energy of the hole (written with c = 1).",
+    "kappa": "Surface gravity of the horizon.",
+    "G": "Newtonian constant of gravitation.",
+    "dA": "Change in the horizon area.",
+    "Omega_H": "Angular velocity of the horizon.",
+    "dJ": "Change in the angular momentum.",
+    "Phi_H": "Electric potential of the horizon.",
+    "dQ": "Change in the charge."
+  }
+}

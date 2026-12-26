@@ -1,0 +1,14 @@
+{
+  "name": "Magnetic Flux",
+  "whatItSolves": "Defines the magnetic flux through a loop: the total field threading any surface that spans it. Only the rim matters; a flat disc and a bulging dome on the same rim give the same flux.",
+  "whenToUse": "The first step of every induction problem. For a coil of N turns that each see the same flux, the flux linkage is NΦ.",
+  "whenNotTo": "A closed surface, through which the magnetic flux is always zero.",
+  "commonMistakes": "Forgetting the angle between the field and the normal. Leaving out the number of turns. Using the area of the whole loop when the field covers only part of it.",
+  "validity": "A definition. The answer does not depend on which surface is chosen, because magnetic field lines never end.",
+  "symbols": {
+    "Phi_B": "The magnetic flux through the surface, in webers (T·m²).",
+    "S": "Any surface whose rim is the loop.",
+    "B": "The magnetic field on the surface.",
+    "dA": "A small patch of the surface, as a vector along its normal."
+  }
+}

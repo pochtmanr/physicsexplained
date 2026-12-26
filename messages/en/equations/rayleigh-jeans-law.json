@@ -3,5 +3,12 @@
   "whatItSolves": "The classical prediction for black-body radiation: count the standing-wave modes of a cavity and give each one the energy kT from equipartition. It matches the measured spectrum at long wavelengths and predicts infinite power at short ones, the ultraviolet catastrophe.",
   "whenToUse": "As an approximation to Planck's law when hc/λ ≪ kT, that is at long wavelengths or high temperatures: radio astronomy, microwave measurements of the cosmic background on its long-wavelength side, the brightness temperature of radio sources.",
   "whenNotTo": "Near or beyond the peak of the spectrum, where it overestimates the radiance by a growing factor (about 29 at 500 nm for a 5800 K body). Never integrate it over all wavelengths: the integral diverges.",
-  "commonMistakes": "Treating it as a separate law of nature rather than the long-wavelength limit of Planck's. Using it at visible wavelengths for hot bodies. Getting the power of λ wrong: it is λ⁻⁴ per unit wavelength, ν² per unit frequency."
+  "commonMistakes": "Treating it as a separate law of nature rather than the long-wavelength limit of Planck's. Using it at visible wavelengths for hot bodies. Getting the power of λ wrong: it is λ⁻⁴ per unit wavelength, ν² per unit frequency.",
+  "symbols": {
+    "B": "Spectral radiance in the classical limit: power per unit area, per steradian, per metre of wavelength.",
+    "lambda": "Wavelength.",
+    "T": "Absolute temperature.",
+    "c": "Speed of light in vacuum.",
+    "k_B": "Boltzmann constant."
+  }
 }

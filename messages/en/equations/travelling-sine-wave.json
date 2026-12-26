@@ -1,0 +1,16 @@
+{
+  "name": "Travelling Sine Wave",
+  "whatItSolves": "Gives the displacement of a sine wave that travels towards larger x, at any place and time.",
+  "whenToUse": "Describing a single-frequency wave. Its wavelength is 2π/k, its frequency ω/2π and its speed ω/k.",
+  "whenNotTo": "A pulse or a packet is a sum of many such waves.",
+  "commonMistakes": "Using a plus sign and expecting motion to the right. Confusing k with the spring constant. Using degrees for the phase.",
+  "validity": "A solution of the wave equation when ω/k equals the wave speed. The phase k·x − ω·t is in radians.",
+  "symbols": {
+    "y": "Displacement at position x and time t.",
+    "A": "Amplitude.",
+    "k": "Wavenumber, 2π divided by the wavelength.",
+    "x": "Position.",
+    "omega": "Angular frequency.",
+    "t": "Time."
+  }
+}

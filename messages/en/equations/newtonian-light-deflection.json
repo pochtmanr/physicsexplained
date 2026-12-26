@@ -1,0 +1,15 @@
+{
+  "name": "Newtonian Deflection of Light",
+  "whatItSolves": "Gives the bending predicted when light is treated as fast particles in Newton's gravity (Cavendish, Soldner): 0.87 arcseconds at the edge of the Sun, exactly half of the true value.",
+  "whenToUse": "Only for comparison with general relativity. The measured bending is twice this.",
+  "whenNotTo": "As a prediction for real light.",
+  "commonMistakes": "Quoting it as the relativistic result. It accounts for the warping of time only; the warping of space adds an equal amount.",
+  "validity": "The historical corpuscular estimate, to first order in GM/(c²b). It is ruled out by observation.",
+  "symbols": {
+    "alpha_N": "Bending angle for a particle of light in Newtonian gravity.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the deflecting body.",
+    "c": "Speed of light in vacuum.",
+    "b": "Impact parameter."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Momentum Given to a Wall",
+  "whatItSolves": "Gives the momentum a molecule hands to a wall in one elastic bounce: twice its momentum along the direction perpendicular to the wall, because that component reverses.",
+  "whenToUse": "The first step in deriving the pressure of a gas from molecular collisions. Any elastic bounce off a fixed wall.",
+  "whenNotTo": "For collisions in which the molecule sticks or loses speed. With the full speed in place of the component perpendicular to the wall.",
+  "commonMistakes": "Using m v_x, forgetting the rebound. Using the speed instead of the perpendicular component of velocity.",
+  "validity": "Holds for an elastic collision with a wall that is at rest and far heavier than the molecule.",
+  "symbols": {
+    "Dp": "Momentum given to the wall in one collision.",
+    "m": "Mass of the molecule.",
+    "v_x": "Component of the molecule's velocity perpendicular to the wall."
+  }
+}

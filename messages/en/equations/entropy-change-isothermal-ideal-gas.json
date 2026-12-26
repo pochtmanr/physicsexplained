@@ -1,0 +1,15 @@
+{
+  "name": "Entropy Change of an Ideal Gas with Volume",
+  "whatItSolves": "Gives the entropy change of n moles of ideal gas whose volume goes from V₁ to V₂ with the same temperature at the start and at the end.",
+  "whenToUse": "A reversible isothermal expansion or compression. A free expansion into vacuum, which has the same end states and so the same entropy change, though no heat flows.",
+  "whenNotTo": "When the temperature at the end differs from the start; add the term for the change in temperature. For real gases near condensation.",
+  "commonMistakes": "Inverting the volume ratio; expansion raises the entropy. Using log base 10. Thinking a free expansion has no entropy change because no heat flows.",
+  "validity": "Holds for an ideal gas between two equilibrium states at the same temperature.",
+  "symbols": {
+    "DS": "Change in the entropy of the gas.",
+    "n": "Amount of gas.",
+    "R": "Molar gas constant.",
+    "V1": "Initial volume.",
+    "V2": "Final volume."
+  }
+}

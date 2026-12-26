@@ -1,0 +1,13 @@
+{
+  "name": "Coherent State",
+  "whatItSolves": "Defines the quantum state of light that behaves most like a classical wave: an eigenstate of the operator that removes one photon. Removing a photon leaves it unchanged.",
+  "whenToUse": "Laser light and radio waves described quantum mechanically.",
+  "whenNotTo": "States with a definite number of photons, which have no definite phase.",
+  "commonMistakes": "Expecting a coherent state to have a fixed photon number. Confusing α here with the fine-structure constant.",
+  "validity": "A definition, for a single mode of the field.",
+  "symbols": {
+    "a_hat": "The annihilation operator of one mode of the field.",
+    "ket": "The coherent state.",
+    "alpha": "A complex number: its size squared is the mean number of photons, its angle the phase of the wave."
+  }
+}

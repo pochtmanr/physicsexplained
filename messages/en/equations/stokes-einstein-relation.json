@@ -1,0 +1,15 @@
+{
+  "name": "Stokes–Einstein Relation",
+  "whatItSolves": "Gives the diffusion coefficient of a small sphere in a fluid: the thermal energy k_B T divided by the Stokes drag coefficient 6πηr of the sphere.",
+  "whenToUse": "Predicting how fast a particle of known radius diffuses. Finding the radius of a particle or molecule from its measured diffusion coefficient. Finding the Boltzmann constant, and through it the Avogadro constant, from Brownian motion.",
+  "whenNotTo": "For particles that are not roughly spherical, or not much larger than the molecules of the fluid. In gases at low pressure, where Stokes drag does not hold. For fast motion at high Reynolds number.",
+  "commonMistakes": "Using the diameter instead of the radius. Using a temperature in degrees Celsius. Forgetting that the viscosity itself changes strongly with temperature. Mixing units of viscosity: 1 mPa·s is 0.001 Pa·s.",
+  "validity": "Holds for a sphere much larger than the fluid's molecules, moving slowly enough for Stokes drag to apply, in a fluid in thermal equilibrium.",
+  "symbols": {
+    "D": "Diffusion coefficient of the sphere.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature of the fluid.",
+    "eta": "Viscosity of the fluid.",
+    "r": "Radius of the sphere."
+  }
+}

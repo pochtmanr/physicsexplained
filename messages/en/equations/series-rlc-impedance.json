@@ -1,0 +1,17 @@
+{
+  "name": "Impedance of a Series RLC Circuit",
+  "whatItSolves": "Gives the total impedance of a resistor, inductor and capacitor in series. The resistance turns energy into heat; the reactance only stores and returns it. At the frequency where ωL = 1/(ωC) the reactance vanishes and the impedance is just R.",
+  "whenToUse": "Phasor analysis of series circuits: the current phasor is the voltage phasor divided by Z.",
+  "whenNotTo": "Parallel combinations, where the reciprocals of the impedances add.",
+  "commonMistakes": "Adding the sizes of the three impedances instead of the complex numbers. Taking the size of Z as R + X in place of √(R² + X²).",
+  "validity": "Exact for ideal components in the sinusoidal steady state.",
+  "symbols": {
+    "Z": "The total impedance, a complex number.",
+    "R": "The resistance, the real part, which dissipates heat.",
+    "j": "The imaginary unit.",
+    "omega": "The angular frequency.",
+    "L": "The inductance.",
+    "C": "The capacitance.",
+    "X": "The reactance, the imaginary part, ωL − 1/(ωC)."
+  }
+}

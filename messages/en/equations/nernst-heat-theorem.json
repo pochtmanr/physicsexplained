@@ -1,0 +1,12 @@
+{
+  "name": "Nernst Heat Theorem",
+  "whatItSolves": "States the third law in Nernst's form: as the temperature approaches absolute zero, the entropy change of any isothermal process approaches zero. All states of a substance reach the same entropy at the bottom.",
+  "whenToUse": "Fixing the constant in calculated entropies, so that chemical equilibria follow from heat measurements alone. Showing that no finite number of cooling steps reaches absolute zero.",
+  "whenNotTo": "As a statement that the entropy itself is zero: that is Planck's stronger form, and it holds only for a perfect crystal. Ice and glasses keep a residual entropy.",
+  "commonMistakes": "Confusing it with Planck's form. Applying it to systems that are not in equilibrium, such as glasses.",
+  "validity": "Holds for processes between equilibrium states in the limit of zero temperature.",
+  "symbols": {
+    "DS": "Entropy change of an isothermal process.",
+    "T": "Absolute temperature."
+  }
+}

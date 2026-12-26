@@ -1,0 +1,11 @@
+{
+  "name": "Incompressibility Condition",
+  "whatItSolves": "Says that the velocity field of an incompressible fluid has no divergence: as much fluid flows into any small volume as flows out.",
+  "whenToUse": "Liquids, and gases moving much slower than sound. It goes with the Navier-Stokes equation.",
+  "whenNotTo": "Gases at speeds near that of sound, and sound waves themselves.",
+  "commonMistakes": "Reading it as the fluid being at rest. Confusing it with zero curl.",
+  "validity": "Exact for a fluid of constant density. It is conservation of mass.",
+  "symbols": {
+    "v": "Velocity of the fluid at each point, a vector field."
+  }
+}

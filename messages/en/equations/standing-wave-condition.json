@@ -1,0 +1,13 @@
+{
+  "name": "Standing-Wave Condition on a String",
+  "whatItSolves": "Gives the wavenumbers allowed on a string fixed at both ends: a whole number of half-wavelengths must fit in its length.",
+  "whenToUse": "Strings of instruments, and any wave held between two points where it must be zero. The same condition gives the energy levels of a particle in a box.",
+  "whenNotTo": "Other end conditions change it: a pipe closed at one end fits an odd number of quarter-wavelengths.",
+  "commonMistakes": "Starting the count at n = 0. Fitting whole wavelengths instead of halves.",
+  "validity": "Exact for a wave that must vanish at x = 0 and x = L. The mode number n is a positive whole number.",
+  "symbols": {
+    "k": "Wavenumber of the mode.",
+    "L": "Length of the string.",
+    "n": "Mode number: 1, 2, 3, …"
+  }
+}

@@ -108,8 +108,8 @@ const V = { key: "V", tex: "V", unit: "V" };
 const Q = { key: "q", tex: "q", unit: "C" };
 const R = { key: "r", tex: "r", unit: "m" };
 const E_VEC = { key: "E", tex: "\\mathbf E", unit: "V/m" };
-const EPS0 = { key: "eps0", tex: "\\varepsilon_0", unit: "F/m", value: "8.854\\times10^{-12}" };
-const K = { key: "k", tex: "k", unit: "N·m²/C²", value: "8.99\\times10^{9}" };
+const EPS0 = { key: "eps0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878188 \\times 10^{-12}" };
+const K = { key: "k", tex: "k", unit: "N·m²/C²", value: "8.9875518 \\times 10^{9}" };
 
 export const equations: readonly Equation[] = [
   {

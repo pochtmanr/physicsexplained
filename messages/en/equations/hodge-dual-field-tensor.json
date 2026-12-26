@@ -1,0 +1,13 @@
+{
+  "name": "Dual Field Tensor",
+  "whatItSolves": "Defines the dual of the field tensor, which has the electric and magnetic entries exchanged. It lets the two source-free Maxwell equations be written as one, and shows the symmetry between E and B.",
+  "whenToUse": "Covariant electrodynamics, duality, and the theory of magnetic monopoles.",
+  "whenNotTo": "A new field: it carries the same information as F.",
+  "commonMistakes": "Sign errors from the convention for ε⁰¹²³. Forgetting the factor of one half.",
+  "validity": "A definition.",
+  "symbols": {
+    "F_dual": "The dual field tensor.",
+    "eps": "The totally antisymmetric Levi-Civita symbol in four dimensions.",
+    "F": "The field tensor with lower indices."
+  }
+}

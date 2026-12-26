@@ -1,0 +1,17 @@
+{
+  "name": "First Friedmann Equation",
+  "whatItSolves": "Gives the expansion rate of the universe from what is in it: the density of matter and radiation, the curvature of space and the cosmological constant. It is the energy balance of the expansion.",
+  "whenToUse": "To follow the scale factor through cosmic history and to find the age of the universe. With k = 0 and Λ = 0 the density equals the critical density 3H²/(8πG).",
+  "whenNotTo": "Inside galaxies or clusters, which have dropped out of the expansion.",
+  "commonMistakes": "Forgetting that ρ includes radiation and changes with a (as a⁻³ for matter, a⁻⁴ for radiation). Dropping c² from the curvature and Λ terms. Using H₀ at early times: H changes.",
+  "validity": "Exact for the FLRW metric in general relativity. H is taken positive (an expanding universe).",
+  "symbols": {
+    "H": "Hubble parameter, the expansion rate ȧ/a.",
+    "G": "Newtonian constant of gravitation.",
+    "rho": "Mass density of matter and radiation (energy density divided by c²).",
+    "k": "Curvature constant of space.",
+    "c": "Speed of light in vacuum.",
+    "a": "Scale factor.",
+    "Lambda": "Cosmological constant."
+  }
+}

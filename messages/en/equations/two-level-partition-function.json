@@ -1,0 +1,13 @@
+{
+  "name": "Partition Function of a Two-Level System",
+  "whatItSolves": "Gives the partition function of a system with two states, of energy 0 and ε: a spin in a magnetic field, an impurity with two configurations. Its heat capacity has a single hump, the Schottky anomaly, peaking near k_B T ≈ 0.42 ε.",
+  "whenToUse": "Finding the populations, energy and heat capacity of a two-state system at a given temperature.",
+  "whenNotTo": "When more levels are within reach at the temperature in question. When the lower level is not taken as the zero of energy; then both terms carry a Boltzmann factor.",
+  "commonMistakes": "Forgetting the 1 from the ground state. Using a gap in electronvolts with β in reciprocal joules.",
+  "validity": "Exact for one system with two non-degenerate states in equilibrium with a heat bath.",
+  "symbols": {
+    "Z": "Partition function.",
+    "beta": "Thermodynamic beta, 1/(k_B T).",
+    "eps": "Energy of the upper state above the lower one."
+  }
+}

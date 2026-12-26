@@ -1,0 +1,15 @@
+{
+  "name": "Angular Momentum of a Particle",
+  "whatItSolves": "Defines the angular momentum of a particle about a chosen origin as the cross product of its position and its momentum.",
+  "whenToUse": "Orbits, particles moving past a point, any problem with a central force. For a particle on a circle of radius r at speed v the size is m·r·v.",
+  "whenNotTo": "Its value depends on the origin, so quantities about different origins cannot be mixed. For a rigid body turning about a fixed axis L = I·ω is easier.",
+  "commonMistakes": "Writing p × r, which reverses the direction. Leaving out the sine of the angle between r and v when taking the size. Forgetting to say about which point it is taken.",
+  "validity": "A definition, valid for any motion in Newtonian mechanics. It is a vector at a right angle to both r and p, by the right-hand rule.",
+  "symbols": {
+    "L": "Angular momentum about the origin, a vector.",
+    "r": "Position of the particle from the origin, a vector.",
+    "p": "Linear momentum of the particle, a vector.",
+    "m": "Mass of the particle.",
+    "v": "Velocity of the particle, a vector."
+  }
+}

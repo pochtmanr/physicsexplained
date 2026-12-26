@@ -1,0 +1,15 @@
+{
+  "name": "Adiabatic Law for Temperature and Volume",
+  "whatItSolves": "Relates the temperature and volume of an ideal gas at two points of a reversible adiabatic process: T V^(γ−1) stays the same. Compression heats the gas and expansion cools it.",
+  "whenToUse": "Finding the temperature after a fast compression or expansion. Halving the volume of air multiplies its absolute temperature by about 1.32; compressing it to a twentieth, as in a diesel engine, takes it past 700 °C.",
+  "whenNotTo": "For slow processes that exchange heat. For a free expansion. For temperatures in degrees Celsius.",
+  "commonMistakes": "Using γ as the exponent in place of γ − 1. Using Celsius temperatures. Inverting the volume ratio, which turns heating into cooling.",
+  "validity": "Holds for an ideal gas with constant γ in a reversible process with no exchange of heat.",
+  "symbols": {
+    "T1": "Initial absolute temperature.",
+    "V1": "Initial volume.",
+    "T2": "Final absolute temperature.",
+    "V2": "Final volume.",
+    "gamma": "Adiabatic index, C_p/C_v."
+  }
+}

@@ -3,5 +3,10 @@
   "whatItSolves": "Gives the energy an object of mass m has because it moves at speed v.",
   "whenToUse": "Any object moving much slower than light. Use it with the work-energy theorem or with energy conservation to connect speeds to heights, distances and forces.",
   "whenNotTo": "Near the speed of light use the relativistic form (γ − 1)·m·c². For a rolling or spinning body add the rotational part ½·I·ω².",
-  "commonMistakes": "Forgetting to square the speed, or squaring the mass too. Leaving out the factor ½. Treating it as a vector: it has no direction and is never negative. Doubling the speed and expecting double the energy: it is four times."
+  "commonMistakes": "Forgetting to square the speed, or squaring the mass too. Leaving out the factor ½. Treating it as a vector: it has no direction and is never negative. Doubling the speed and expecting double the energy: it is four times.",
+  "symbols": {
+    "KE": "Kinetic energy.",
+    "m": "Mass.",
+    "v": "Speed."
+  }
 }

@@ -27,7 +27,7 @@
  * needs are declared here as a self-contained copy.
  */
 
-// ─── Self-contained SI constants (CODATA 2018 / SI-2019) ─────────────────────
+// ─── Self-contained SI constants (CODATA 2022 / SI-2019) ─────────────────────
 
 /** Gravitational constant, m³ kg⁻¹ s⁻². */
 export const G_SI = 6.6743e-11;

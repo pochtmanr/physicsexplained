@@ -1,6 +1,6 @@
 {
   "tag": "Legal",
-  "lastUpdated": "Last updated 16 December 2026",
+  "lastUpdated": "Last updated 26 December 2026",
   "readingTime": "{minutes} min read",
   "onThisPage": "On this page",
   "atAGlance": "At a glance",
@@ -90,6 +90,12 @@
           "why": "To see which pages readers look for that are missing or not yet translated, decide what to write next and, if you left an email, tell you when the topic is out",
           "basis": "Legitimate interests; consent for the optional email",
           "kept": "12 months, then deleted"
+        },
+        "connector": {
+          "what": "AI connector (MCP): the requests an assistant such as Claude or ChatGPT sends to our connector on your behalf, for example a search phrase, a page address or the numbers for a graph, and a one-way hash of the calling IP address (never the address itself). We do not receive your conversation, your account with the assistant or your files. When the assistant shows a live figure, your browser loads that figure's page from physics.it.com directly, like any other visit to the site (see Server logs); the page sets no analytics and needs no account",
+          "why": "To answer the request and to limit abuse",
+          "basis": "Legitimate interests",
+          "kept": "Requests are not stored; the hash is deleted after 24 hours"
         },
         "newsletter": {
           "what": "Newsletter and branch launch alerts: your email address",

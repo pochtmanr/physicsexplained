@@ -1,0 +1,13 @@
+{
+  "name": "Photon Statistics of a Coherent State",
+  "whatItSolves": "Gives the chance of counting N photons in a coherent state. It is a Poisson distribution with mean |α|² and variance |α|², so the relative spread is 1/|α|: bright light has a sharply defined intensity, faint light arrives as countable clicks.",
+  "whenToUse": "Shot noise in lasers and photodetectors, and the passage from single photons to classical waves.",
+  "whenNotTo": "Thermal light, whose counts spread more widely. Squeezed or number states.",
+  "commonMistakes": "Using |α| where |α|² is the mean. Expecting the fluctuations to vanish in absolute terms as the light gets brighter; they shrink only in proportion.",
+  "validity": "Exact for a single-mode coherent state.",
+  "symbols": {
+    "P": "The probability of finding exactly N photons.",
+    "alpha": "The size of the coherent-state amplitude; its square is the mean photon number.",
+    "N": "The number of photons, 0, 1, 2 and so on."
+  }
+}

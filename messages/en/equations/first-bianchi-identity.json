@@ -1,0 +1,11 @@
+{
+  "name": "First Bianchi Identity",
+  "whatItSolves": "States that the Riemann tensor summed over the cyclic orders of its last three indices is zero: R^ρ_σμν + R^ρ_μνσ + R^ρ_νσμ = 0. In four dimensions it removes one component and leaves 20.",
+  "whenToUse": "To count the independent components of the curvature and to simplify expressions that contain it.",
+  "whenNotTo": "For a connection with torsion.",
+  "commonMistakes": "Cycling all four indices in place of the last three. Confusing it with the second (differential) Bianchi identity.",
+  "validity": "Exact for the torsion-free connection of the metric. The brackets mean the totally antisymmetric part.",
+  "symbols": {
+    "R": "Riemann curvature tensor."
+  }
+}

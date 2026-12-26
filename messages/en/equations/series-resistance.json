@@ -1,0 +1,12 @@
+{
+  "name": "Resistors in Series",
+  "whatItSolves": "Gives the resistance of resistors joined end to end, which all carry the same current. The resistances add.",
+  "whenToUse": "Chains of resistors, the internal resistance of a battery in series with its load, the resistance of leads.",
+  "whenNotTo": "Resistors that share both end points; those are in parallel.",
+  "commonMistakes": "Adding resistors that have a branch between them. Applying the same rule to capacitors, which combine the other way round.",
+  "validity": "Exact, from the loop rule: the voltages across the chain add while the current is common.",
+  "symbols": {
+    "R_series": "The single resistance equivalent to the chain.",
+    "R_k": "The resistances connected end to end."
+  }
+}

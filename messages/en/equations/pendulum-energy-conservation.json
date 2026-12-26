@@ -3,5 +3,11 @@
   "whatItSolves": "Converts the potential energy at the top of the swing (mgh) into kinetic energy at the bottom (½mv²). Gives the maximum speed from the swing height, or vice versa, without needing to know the angle explicitly.",
   "whenToUse": "Finding the speed at the bottom of a pendulum swing, or the height reached given a launch speed. Works for any conservative swing, not just small angles.",
   "whenNotTo": "Assumes no energy losses — invalid if the problem mentions friction at the pivot or air resistance. Also does not give the instantaneous speed at intermediate points without knowing the height at that point.",
-  "commonMistakes": "Forgetting to compute h correctly: for a pendulum of length L at angle θ₀, h = L(1 − cos θ₀), not L·sin θ₀ or L·θ₀. Canceling the mass m and then not recognizing that the result is independent of mass. Using the full string length L instead of the height h."
+  "commonMistakes": "Forgetting to compute h correctly: for a pendulum of length L at angle θ₀, h = L(1 − cos θ₀), not L·sin θ₀ or L·θ₀. Canceling the mass m and then not recognizing that the result is independent of mass. Using the full string length L instead of the height h.",
+  "symbols": {
+    "m": "Mass of the bob. It cancels.",
+    "g": "Acceleration of free fall, as a positive number.",
+    "h": "Height the bob drops, from its highest point to the point where the speed is wanted.",
+    "v": "Speed after dropping through h from rest."
+  }
 }

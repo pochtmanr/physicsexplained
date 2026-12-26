@@ -1,0 +1,13 @@
+{
+  "name": "Refractive Index",
+  "whatItSolves": "Defines the refractive index of a medium as the speed of light in vacuum divided by the phase velocity of light in the medium.",
+  "whenToUse": "Finding the speed of light in glass, water or diamond. Water has n ≈ 1.33, crown glass about 1.52, diamond about 2.42.",
+  "whenNotTo": "The index depends a little on wavelength; that dependence is dispersion.",
+  "commonMistakes": "Inverting the ratio. Using the group velocity. Assuming one value of n for all colours.",
+  "validity": "A definition, for light of one wavelength.",
+  "symbols": {
+    "n": "Refractive index of the medium at that wavelength.",
+    "c": "Speed of light in vacuum.",
+    "v_p": "Phase velocity of light in the medium."
+  }
+}

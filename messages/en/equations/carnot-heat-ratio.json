@@ -1,0 +1,14 @@
+{
+  "name": "Carnot Heat Ratio",
+  "whatItSolves": "States that in a reversible cycle between two reservoirs the heats exchanged are in the same ratio as the absolute temperatures. It is the relation behind the Carnot efficiency and the limits on the coefficient of performance, and it defines the absolute temperature scale.",
+  "whenToUse": "A Carnot engine, or a Carnot cycle run backwards as a refrigerator or heat pump. Finding the heat rejected by an ideal engine. Showing that Q/T is the same on both sides, which leads to entropy.",
+  "whenNotTo": "For real, irreversible engines, which reject more heat than this. With temperatures in degrees Celsius or Fahrenheit.",
+  "commonMistakes": "Using Celsius temperatures. Inverting one of the two ratios. Applying it to a real engine as if it were exact.",
+  "validity": "Holds for a reversible cycle that exchanges heat only with two reservoirs at fixed temperatures.",
+  "symbols": {
+    "Q_h": "Heat exchanged with the hot reservoir per cycle.",
+    "Q_c": "Heat exchanged with the cold reservoir per cycle.",
+    "T_h": "Absolute temperature of the hot reservoir.",
+    "T_c": "Absolute temperature of the cold reservoir."
+  }
+}

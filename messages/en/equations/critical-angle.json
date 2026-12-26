@@ -1,0 +1,13 @@
+{
+  "name": "Critical Angle",
+  "whatItSolves": "Gives the angle of incidence beyond which light inside the denser medium is totally reflected. It comes from Snell's law with the refracted ray lying along the surface. For glass of index 1.5 in air it is 41.81°.",
+  "whenToUse": "Prisms, optical fibres, light pipes, the sparkle of diamonds, and the bright circle seen from under water.",
+  "whenNotTo": "Light going from the less dense medium into the denser one, for which there is no critical angle.",
+  "commonMistakes": "Inverting the ratio, which gives the arcsine of a number above 1. Measuring from the surface.",
+  "validity": "Exact for a flat boundary between transparent media with n₁ larger than n₂.",
+  "symbols": {
+    "theta_c": "The critical angle, measured from the normal.",
+    "n_2": "The refractive index of the less dense medium beyond the surface.",
+    "n_1": "The refractive index of the denser medium the light is in."
+  }
+}

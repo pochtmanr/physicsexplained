@@ -1,0 +1,13 @@
+{
+  "name": "Rushbrooke Scaling Relation",
+  "whatItSolves": "Links three critical exponents: α of the heat capacity, β of the order parameter and γ of the compressibility or susceptibility. Knowing two of them fixes the third.",
+  "whenToUse": "Finding one critical exponent from two others. Checking a set of measured or calculated exponents for consistency.",
+  "whenNotTo": "Away from a critical point, where the exponents have no meaning. For first-order transitions such as ordinary melting and boiling.",
+  "commonMistakes": "Forgetting the factor 2 in front of β. Confusing the exponents with other quantities written with the same letters. Mixing exponents that belong to different universality classes.",
+  "validity": "Holds as an equality for the exponents of one critical point. Mean-field theory satisfies it too, with α = 0, β = 1/2, γ = 1.",
+  "symbols": {
+    "alpha": "Critical exponent of the heat capacity.",
+    "beta": "Critical exponent of the order parameter.",
+    "gamma": "Critical exponent of the compressibility or susceptibility."
+  }
+}

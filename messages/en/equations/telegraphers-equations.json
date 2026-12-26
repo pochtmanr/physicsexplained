@@ -1,0 +1,16 @@
+{
+  "name": "Telegrapher's Equations",
+  "whatItSolves": "Describe how voltage and current vary along a cable. The voltage changes along the line because the current through the series inductance is changing; the current changes because some of it charges the shunt capacitance. Together they give a wave equation for both.",
+  "whenToUse": "Coaxial cables, twisted pairs, PCB traces and power lines whenever the line is not short compared with the wavelength.",
+  "whenNotTo": "Lines with significant resistance or leakage, which need two more terms. Wires much shorter than a wavelength, where ordinary circuit theory is enough.",
+  "commonMistakes": "Using the total inductance and capacitance of the cable where the values per metre belong. Dropping a minus sign, which reverses the direction of travel.",
+  "validity": "Exact for a uniform, lossless line.",
+  "symbols": {
+    "V": "The voltage between the two conductors at position x and time t.",
+    "I": "The current in the line at the same place and time.",
+    "x": "The position along the line.",
+    "t": "Time.",
+    "L": "The series inductance of the line per metre.",
+    "C": "The shunt capacitance of the line per metre."
+  }
+}

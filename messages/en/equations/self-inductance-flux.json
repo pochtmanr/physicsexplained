@@ -1,0 +1,13 @@
+{
+  "name": "Self-Inductance",
+  "whatItSolves": "Defines the self-inductance of a coil: the flux linking it per ampere of its own current. It depends only on the coil's geometry and the material inside it, not on the current.",
+  "whenToUse": "Any coil or circuit without saturating iron. It is the starting point for the back-EMF and the stored energy.",
+  "whenNotTo": "Cores near saturation, where the flux is no longer proportional to the current.",
+  "commonMistakes": "Using the flux through one turn instead of the linkage through all the turns. Expecting L to change with the current in an air-cored coil.",
+  "validity": "A definition, with L constant for linear materials.",
+  "symbols": {
+    "Phi": "The total flux linkage of the coil with its own field, through all its turns.",
+    "L": "The self-inductance of the coil, in henries.",
+    "I": "The current in the coil."
+  }
+}

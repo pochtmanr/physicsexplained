@@ -1,0 +1,17 @@
+{
+  "name": "Van der Waals Equation",
+  "whatItSolves": "An equation of state for a real gas. It corrects the ideal gas law for the attraction between molecules (a) and for the volume they take up (b), and it predicts a critical point.",
+  "whenToUse": "A first description of real gases at moderate density, of condensation and of the critical point. Estimating the Joule–Thomson effect.",
+  "whenNotTo": "For accurate values, especially near the critical point, where it gives mean-field exponents. Inside the liquid–vapour region, where its isotherms are unphysical without a correction. For liquids.",
+  "commonMistakes": "Forgetting n² in the pressure term or n in the volume term. Using a and b in units that do not match the pressure and volume. Using it for one mole without setting n = 1.",
+  "validity": "An approximate model. It reduces to the ideal gas law at low density and is only qualitative near condensation.",
+  "symbols": {
+    "P": "Absolute pressure.",
+    "a": "Constant for the attraction between molecules.",
+    "n": "Amount of gas.",
+    "V": "Volume.",
+    "b": "Constant for the volume of the molecules, per mole.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature."
+  }
+}

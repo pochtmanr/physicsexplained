@@ -1,0 +1,13 @@
+{
+  "name": "Force from Potential Energy",
+  "whatItSolves": "Gives a conservative force as minus the slope of its potential energy: the force points towards lower potential energy.",
+  "whenToUse": "Reading forces and equilibrium points off a potential-energy curve. From U = m·g·y it gives −m·g, and from U = ½·k·x² it gives −k·x.",
+  "whenNotTo": "Friction and drag have no potential energy, so they cannot be written this way.",
+  "commonMistakes": "Dropping the minus sign. Reading the force from the height of the curve; it is the slope that counts. Taking a point where U = 0 for a point where the force is zero.",
+  "validity": "Holds for any conservative force in one dimension. In three dimensions each component is minus the derivative of U along that direction.",
+  "symbols": {
+    "F": "Force on the body, along x.",
+    "U": "Potential energy as a function of position.",
+    "x": "Position."
+  }
+}

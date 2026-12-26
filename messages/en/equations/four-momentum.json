@@ -1,0 +1,15 @@
+{
+  "name": "Four-Momentum",
+  "whatItSolves": "Puts the energy and the momentum of a particle into one four-vector, so that both transform together between frames like time and position.",
+  "whenToUse": "For collisions, decays and any change of frame at high speed. Its components are (γmc, γmv).",
+  "whenNotTo": "As p = mu for a photon, which has no mass and no four-velocity; its four-momentum is (E/c)(1, n).",
+  "commonMistakes": "Putting E in the time slot in place of E/c. Using mv without γ for the space part. Thinking the mass grows with speed: m is the invariant mass, and γ belongs to the velocity.",
+  "validity": "A definition, exact in special relativity for a free particle with mass m.",
+  "symbols": {
+    "p": "Four-momentum. Its time component is E/c and its space components are the momentum γmv.",
+    "m": "Mass of the particle (its rest mass, the same in every frame).",
+    "u": "Four-velocity, γ(c, v).",
+    "E": "Total energy of the particle, rest energy included.",
+    "c": "Speed of light in vacuum."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Parametrised Post-Newtonian Metric",
+  "whatItSolves": "Expands the metric around a mass in powers of GM/(rc²) with adjustable coefficients, so that rival theories of gravity can be tested by measuring numbers. General relativity predicts γ = β = 1.",
+  "whenToUse": "To express solar-system tests in a common language: light bending and Shapiro delay measure γ; the perihelion advance measures a combination of γ and β.",
+  "whenNotTo": "For strong fields (black holes, merging neutron stars), where the expansion breaks down.",
+  "commonMistakes": "Confusing these γ and β with the Lorentz factor and v/c of special relativity. Thinking Newtonian gravity has γ = 1: it has no curvature of space, γ = 0.",
+  "validity": "Weak-field, slow-motion expansion around a static spherical mass, in the signature (−, +, +, +).",
+  "symbols": {
+    "g_00": "Time-time component of the metric.",
+    "g_ij": "Space components of the metric.",
+    "beta": "PPN parameter for the non-linearity of gravity; 1 in general relativity.",
+    "gamma": "PPN parameter for the curvature of space per unit mass; 1 in general relativity.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the central body.",
+    "r": "Distance from the central body (isotropic radial coordinate).",
+    "c": "Speed of light in vacuum.",
+    "delta": "Kronecker delta."
+  }
+}

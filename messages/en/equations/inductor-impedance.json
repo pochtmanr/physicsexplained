@@ -1,0 +1,14 @@
+{
+  "name": "Impedance of an Inductor",
+  "whatItSolves": "Gives the ratio of voltage phasor to current phasor for an ideal inductor. Its size, ωL, grows with frequency, and the factor j says the voltage leads the current by a quarter of a cycle.",
+  "whenToUse": "Steady-state AC analysis with phasors: filters, chokes, tuned circuits.",
+  "whenNotTo": "Transients after switching, or signals that are not sinusoidal. Real coils also have resistance and stray capacitance.",
+  "commonMistakes": "Dropping the j and adding ωL to a resistance as if both were real. Forgetting that the inductor passes DC freely and blocks high frequencies.",
+  "validity": "Exact for an ideal inductor in the sinusoidal steady state.",
+  "symbols": {
+    "Z_L": "The impedance of the inductor, a complex number.",
+    "j": "The imaginary unit, the square root of −1, written j because i means current.",
+    "omega": "The angular frequency.",
+    "L": "The inductance."
+  }
+}

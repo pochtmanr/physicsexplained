@@ -1,0 +1,15 @@
+{
+  "name": "Temperature from Surface Gravity",
+  "whatItSolves": "Gives the temperature of a black hole from the surface gravity of its horizon. The surface gravity is the same all over the horizon, as temperature is uniform in a body in equilibrium (the zeroth law).",
+  "whenToUse": "For any stationary black hole, rotating and charged ones included. For a Schwarzschild hole κ = c⁴/(4GM), which gives the Hawking temperature.",
+  "whenNotTo": "As the acceleration a hovering observer feels at the horizon, which is infinite: κ is that acceleration as measured from far away.",
+  "commonMistakes": "Using h in place of ħ. Thinking a bigger hole is hotter: its surface gravity is smaller.",
+  "validity": "Semiclassical: quantum fields on a classical black-hole spacetime.",
+  "symbols": {
+    "T": "Temperature of the black hole.",
+    "hbar": "Reduced Planck constant, h/2π.",
+    "kappa": "Surface gravity of the horizon.",
+    "k_B": "Boltzmann constant.",
+    "c": "Speed of light in vacuum."
+  }
+}

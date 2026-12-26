@@ -1,0 +1,15 @@
+{
+  "name": "Fresnel Reflection Coefficient, p-Polarization",
+  "whatItSolves": "Gives the fraction of the electric field amplitude reflected at a boundary, for light polarized in the plane of incidence. It passes through zero at Brewster's angle, where none of this polarization is reflected.",
+  "whenToUse": "Reflection from glass and water, glare reduction, Brewster windows. Find θ_t from Snell's law first.",
+  "whenNotTo": "Absorbing or magnetic media. Comparing signs with a text that uses the opposite convention for the direction of the reflected p field.",
+  "commonMistakes": "Mixing sign conventions: some books define r_p with the opposite sign. Using it for s-polarized light.",
+  "validity": "Exact for a flat boundary between non-magnetic, transparent, isotropic media, in the sign convention of the article. At normal incidence its size equals that of r_s.",
+  "symbols": {
+    "r_p": "The amplitude reflection coefficient for p-polarized light.",
+    "n_1": "The refractive index of the medium the light comes from.",
+    "theta_t": "The angle of the transmitted ray from the normal, given by Snell's law.",
+    "n_2": "The refractive index of the medium the light enters.",
+    "theta_i": "The angle of incidence, measured from the normal to the surface."
+  }
+}

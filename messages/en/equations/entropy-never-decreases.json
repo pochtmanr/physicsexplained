@@ -1,0 +1,12 @@
+{
+  "name": "Second Law in Terms of Entropy",
+  "whatItSolves": "States that the entropy of a system and its surroundings together never decreases. It stays the same in a reversible process and rises in every real one.",
+  "whenToUse": "Deciding whether a process can happen and in which direction. Checking that a proposed machine does not break the second law. Finding the least work or the greatest efficiency by setting the total change to zero.",
+  "whenNotTo": "For the system alone when it exchanges heat or matter with its surroundings; its own entropy may fall, as in a refrigerator or a freezing pond. For systems of a few molecules over short times, where brief decreases occur.",
+  "commonMistakes": "Applying it to the system only and leaving out the surroundings. Reading it as a statement that entropy always rises; in a reversible process it is constant. Forgetting the sign of the surroundings' change when heat leaves them.",
+  "validity": "Holds for any process when everything that takes part is counted, for systems of very many particles.",
+  "symbols": {
+    "DS_sys": "Change in the entropy of the system.",
+    "DS_surr": "Change in the entropy of the surroundings."
+  }
+}

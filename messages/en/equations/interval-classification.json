@@ -1,0 +1,11 @@
+{
+  "name": "Timelike, Null and Spacelike Intervals",
+  "whatItSolves": "Sorts every pair of events into three classes by the sign of the interval. Timelike: a body slower than light can be at both, and all observers agree on the order. Null: only light joins them. Spacelike: nothing can join them, and their order depends on the frame.",
+  "whenToUse": "To decide whether one event can influence another, and whether a frame exists in which the two are at one place (timelike) or at one time (spacelike).",
+  "whenNotTo": "With the opposite sign convention (−, +, +, +) the signs for timelike and spacelike are exchanged; check which one a text uses.",
+  "commonMistakes": "Thinking spacelike means far apart: it means too far apart for light to cover in the time available. Supposing that the order of spacelike events is fixed. Using the classes with a mixed-up sign convention.",
+  "validity": "Exact. The class of a pair of events is the same in every inertial frame, because s² is invariant.",
+  "symbols": {
+    "s2": "Invariant interval squared between the two events. Every inertial observer gets the same value."
+  }
+}

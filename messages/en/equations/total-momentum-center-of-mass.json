@@ -1,0 +1,13 @@
+{
+  "name": "Total Momentum and the Centre of Mass",
+  "whatItSolves": "Says that the total momentum of a system equals its total mass times the velocity of its centre of mass.",
+  "whenToUse": "Treating a whole system as one particle at its centre of mass: an exploding shell, two skaters pushing apart, a system of colliding bodies. With no net external force the centre of mass moves in a straight line at constant speed.",
+  "whenNotTo": "It says nothing about how the parts move relative to each other, or about the system's kinetic energy.",
+  "commonMistakes": "Adding the sizes of the momenta instead of adding them as vectors (with signs in one dimension). Expecting internal forces, such as an explosion, to move the centre of mass.",
+  "validity": "Exact in Newtonian mechanics for any system of fixed total mass. It is a vector statement; in one dimension it holds with signs.",
+  "symbols": {
+    "M": "Total mass of the system.",
+    "V_cm": "Velocity of the centre of mass.",
+    "p_i": "Momenta of the separate parts, added as vectors."
+  }
+}

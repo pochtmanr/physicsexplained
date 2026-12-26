@@ -1,0 +1,13 @@
+{
+  "name": "RC Time Constant",
+  "whatItSolves": "Gives the time scale on which a capacitor charges or discharges through a resistor. After one time constant the change is 63.2 percent complete; after five it is within 1 percent of finished.",
+  "whenToUse": "Timing circuits, filters, debouncing, and estimating how fast any node with capacitance can follow a change.",
+  "whenNotTo": "Circuits with inductance, which can ring instead of settling.",
+  "commonMistakes": "Taking τ as the time to charge fully. Mixing microfarads and kilohms without converting.",
+  "validity": "Exact for one resistor and one capacitor; for a larger network use the resistance seen by the capacitor.",
+  "symbols": {
+    "tau": "The RC time constant.",
+    "R": "The resistance.",
+    "C": "The capacitance."
+  }
+}

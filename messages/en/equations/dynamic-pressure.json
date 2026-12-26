@@ -1,0 +1,13 @@
+{
+  "name": "Dynamic Pressure",
+  "whatItSolves": "Gives the drop in pressure of a level stream moving at speed v compared with the same fluid at rest. It is also the rise in pressure where the stream is brought to a stop.",
+  "whenToUse": "Blowing over a sheet of paper, spray guns, airspeed from a Pitot tube. Air at 3 m/s gives about 5 Pa.",
+  "whenNotTo": "It assumes the moving and the still fluid lie on one streamline with no loss between them.",
+  "commonMistakes": "Forgetting to square the speed or the factor ½. Using the density of water for air.",
+  "validity": "Follows from Bernoulli's equation for level, steady flow without viscosity and with constant density.",
+  "symbols": {
+    "dp": "Pressure difference between the fluid at rest and the moving stream.",
+    "rho": "Density of the fluid.",
+    "v": "Speed of the stream."
+  }
+}

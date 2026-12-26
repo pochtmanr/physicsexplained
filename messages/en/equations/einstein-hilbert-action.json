@@ -1,0 +1,16 @@
+{
+  "name": "The Einstein–Hilbert Action",
+  "whatItSolves": "Gives the action whose variation with respect to the metric yields Einstein's field equations. Adding the action of matter produces the stress-energy tensor on the right-hand side.",
+  "whenToUse": "To derive the field equations from a variational principle, and as the starting point for modified theories of gravity.",
+  "whenNotTo": "As something to evaluate numerically for a physical answer: it is used through its variation.",
+  "commonMistakes": "Leaving out √(−g), without which the integral is not invariant. Varying with respect to the coordinates in place of the metric.",
+  "validity": "The simplest invariant action built from the metric and its first two derivatives. A cosmological constant adds −2Λ to R.",
+  "symbols": {
+    "S": "Action of the gravitational field; the article keeps the prefactor c⁴/16πG and leaves the units of the measure open.",
+    "c": "Speed of light in vacuum.",
+    "G": "Newtonian constant of gravitation.",
+    "R_scalar": "Ricci scalar, the scalar curvature.",
+    "g": "Determinant of the metric g_μν; it is negative, so √(−g) is real.",
+    "d4x": "Coordinate volume element of spacetime."
+  }
+}

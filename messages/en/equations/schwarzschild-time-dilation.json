@@ -1,0 +1,13 @@
+{
+  "name": "Gravitational Time Dilation near a Black Hole",
+  "whatItSolves": "Gives how slowly a clock held at rest at radius r runs, as seen from far away. The rate falls to zero at the horizon. Light sent up from r arrives stretched by 1 + z = 1/√(1 − r_s/r).",
+  "whenToUse": "For a clock or an emitter at rest outside any spherical mass: a hovering probe, the surface of a star. Far from the mass it becomes the weak-field result 1 − GM/(rc²).",
+  "whenNotTo": "For a clock in orbit or in free fall, whose motion slows it further. Inside the horizon, where nothing can hover.",
+  "commonMistakes": "Thinking the clock itself feels slow: beside it, it ticks once a second as always. Using the distance from the horizon in place of r. Concluding that an infalling body never crosses the horizon: by its own clock it crosses in a finite time.",
+  "validity": "Exact for a static clock in the Schwarzschild metric at r > r_s.",
+  "symbols": {
+    "rate": "Rate of a clock that hovers at radius r, compared with a clock far away.",
+    "r_s": "Schwarzschild radius of the black hole, 2GM/c².",
+    "r": "Radius at which the clock hovers (areal radius)."
+  }
+}

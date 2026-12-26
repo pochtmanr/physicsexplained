@@ -1,0 +1,18 @@
+{
+  "name": "Shapiro Time Delay",
+  "whatItSolves": "Gives the extra time a radar or radio signal needs to pass a mass. The factor 2GM/c³ is 9.85 microseconds for the Sun; for Earth–Venus signals grazing the Sun the round trip is delayed by about 200 microseconds.",
+  "whenToUse": "For signals between planets or spacecraft that pass near the Sun, and for pulsars in binary systems. Double it for a round trip.",
+  "whenNotTo": "For rays that pass close to a black hole. The delay caused by the plasma of the solar corona must be removed separately.",
+  "commonMistakes": "Forgetting to double it for a radar echo. Using the natural logarithm of the wrong ratio, or log base 10. Taking b larger than r₁ or r₂.",
+  "validity": "First order in r_s/r, for a spherical mass, with b smaller than both r₁ and r₂. The logarithm is natural.",
+  "symbols": {
+    "dt": "Extra travel time of the signal in one direction, over the time in flat space.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass the signal passes (the Sun).",
+    "c": "Speed of light in vacuum.",
+    "r_1": "Distance of the source from the mass.",
+    "r_2": "Distance of the receiver from the mass.",
+    "b": "Impact parameter: closest distance of the ray from the centre of the mass.",
+    "x_i": "Distance along the ray from the point of closest approach to each end, √(rᵢ² − b²)."
+  }
+}

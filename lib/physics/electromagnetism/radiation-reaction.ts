@@ -87,16 +87,12 @@
  */
 
 import {
+  ELECTRON_MASS,
   ELEMENTARY_CHARGE,
   EPSILON_0,
   MU_0,
   SPEED_OF_LIGHT,
 } from "@/lib/physics/constants";
-
-/** Electron rest mass, kg (CODATA 2018). Needed for the canonical
- *  electron τ₀ and classical electron radius referenced throughout the
- *  topic prose. */
-const ELECTRON_MASS = 9.1093837015e-31;
 
 /**
  * Abraham-Lorentz radiation-reaction force, non-relativistic form.

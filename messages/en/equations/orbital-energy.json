@@ -1,0 +1,15 @@
+{
+  "name": "Total Energy of an Orbit",
+  "whatItSolves": "Gives the total energy, kinetic plus potential, of a body in an elliptical orbit. It depends only on the semi-major axis and is negative: the body is bound.",
+  "whenToUse": "Comparing orbits, finding the energy a transfer costs. A larger orbit has a higher (less negative) energy; as a grows without limit the energy reaches zero and the body escapes.",
+  "whenNotTo": "For an open orbit (a parabola or hyperbola) the energy is zero or positive and this form does not apply as it stands.",
+  "commonMistakes": "Dropping the minus sign. Leaving out the factor 2. Using the current distance r in place of a.",
+  "validity": "Exact for a bound two-body orbit in Newtonian gravity, with the zero of potential energy at infinity and M much larger than m.",
+  "symbols": {
+    "E": "Total mechanical energy of the orbiting body.",
+    "G": "Gravitational constant.",
+    "M": "Mass of the central body.",
+    "m": "Mass of the orbiting body.",
+    "a": "Semi-major axis of the orbit."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Transformation of the Field Tensor",
+  "whatItSolves": "Says that the field tensor transforms with one Lorentz matrix for each index. Multiplying out the matrices gives the six component rules for E and B in one step.",
+  "whenToUse": "Deriving how fields change between frames, and checking that an expression built from the fields is the same for all observers.",
+  "whenNotTo": "Transformations that are not Lorentz transformations.",
+  "commonMistakes": "Using a single Λ, as for a four-vector. Mixing upper and lower indices without the metric.",
+  "validity": "Exact; it is what it means for F to be a rank-2 tensor.",
+  "symbols": {
+    "F_new": "The field tensor in the moving frame.",
+    "Lambda": "The Lorentz transformation matrix of the boost.",
+    "F": "The field tensor in the original frame."
+  }
+}

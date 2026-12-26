@@ -1,0 +1,13 @@
+{
+  "name": "Threshold Frequency",
+  "whatItSolves": "Gives the lowest frequency of light that can free electrons from a metal: the frequency at which one quantum just pays the work function. Below it nothing comes out, however bright the light.",
+  "whenToUse": "Finding whether light of a given frequency or wavelength can produce photoelectrons from a metal. Finding the work function from the point where the stopping-voltage line meets the frequency axis.",
+  "whenNotTo": "For very intense laser light, where several photons can be absorbed together. For electrons bound inside atoms of a gas, where the binding energy takes the place of the work function.",
+  "commonMistakes": "Using the work function in electronvolts with h in joule seconds. Thinking that brighter light lowers the threshold. Confusing the threshold frequency with the threshold wavelength c/ν₀, which is the longest wavelength that works.",
+  "validity": "Follows from Einstein's photoelectric equation with the largest kinetic energy set to zero, for one photon absorbed by one electron.",
+  "symbols": {
+    "nu0": "Threshold frequency of the metal.",
+    "phi": "Work function of the metal.",
+    "h": "Planck constant."
+  }
+}

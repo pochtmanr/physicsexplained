@@ -1,0 +1,15 @@
+{
+  "name": "Quality Factor of a Series RLC Circuit",
+  "whatItSolves": "Measures how sharp a resonance is. Q is the number of radians the circuit rings before its amplitude falls to 1/e; divide by 2π for the number of cycles. A high Q means low loss and a narrow response.",
+  "whenToUse": "Series RLC circuits: tuned circuits, filters, crystal resonators modelled as RLC.",
+  "whenNotTo": "A parallel RLC circuit, where a large parallel resistance gives a high Q and the formula is inverted.",
+  "commonMistakes": "Using the series formula for a parallel circuit. Forgetting the resistance of the coil itself.",
+  "validity": "A definition for the series circuit. The two forms are equal because ω₀ = 1/√(LC).",
+  "symbols": {
+    "Q": "The quality factor, a pure number.",
+    "R": "The series resistance.",
+    "L": "The inductance.",
+    "C": "The capacitance.",
+    "omega_0": "The resonant angular frequency, 1/√(LC); the second form is the first with this put in."
+  }
+}

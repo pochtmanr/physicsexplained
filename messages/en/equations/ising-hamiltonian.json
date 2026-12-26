@@ -1,0 +1,14 @@
+{
+  "name": "Ising Model Energy",
+  "whatItSolves": "Gives the energy of a configuration of the Ising model: spins that are +1 or −1 on a lattice, each interacting only with its nearest neighbours. A pair that agrees contributes −J, a pair that disagrees +J, and an external field h pulls every spin one way.",
+  "whenToUse": "The simplest model of a ferromagnet and of a phase transition. With other readings of the two values, a binary alloy, a fluid near its critical point or a network of neurons.",
+  "whenNotTo": "For quantitative properties of a real material other than its critical exponents. For spins that can point in any direction.",
+  "commonMistakes": "Counting each neighbouring pair twice in the first sum. Confusing h here, a field in energy units, with the Planck constant, and J the coupling with the joule. Taking H as enthalpy.",
+  "validity": "The definition of the model. With J positive it is ferromagnetic; the first sum runs once over each pair of nearest neighbours.",
+  "symbols": {
+    "H": "Energy of the configuration.",
+    "J": "Coupling energy between neighbouring spins. Positive for a ferromagnet.",
+    "sigma": "Spin on site i: +1 or −1.",
+    "h": "External field, in units of energy per spin."
+  }
+}

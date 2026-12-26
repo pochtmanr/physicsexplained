@@ -131,7 +131,7 @@ const EPS_0: EquationSymbol = {
   key: "eps_0",
   tex: "\\varepsilon_0",
   unit: "F/m",
-  value: "8.8541878128 \\times 10^{-12}",
+  value: "8.8541878188 \\times 10^{-12}",
 };
 
 export const equations: readonly Equation[] = [

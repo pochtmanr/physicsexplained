@@ -92,8 +92,8 @@ export const rydbergFormula: TermArticle = {
     {
       tex: "R_\\infty = \\frac{m_e e^4}{8\\varepsilon_0^2 h^3 c} = 10\\,973\\,731.568\\ \\mathrm{m^{-1}}",
       text: {
-        en: "The Rydberg constant from Bohr's theory, for an infinitely heavy nucleus (CODATA 2018 value).",
-        he: "קבוע רידברג מהתורה של בור, לגרעין כבד לאין סוף (ערך CODATA 2018).",
+        en: "The Rydberg constant from Bohr's theory, for an infinitely heavy nucleus (CODATA 2022 value).",
+        he: "קבוע רידברג מהתורה של בור, לגרעין כבד לאין סוף (ערך CODATA 2022).",
       },
       topic: { branchSlug: "quantum", topicSlug: "the-bohr-atom" },
     },
@@ -243,7 +243,7 @@ export const rydbergFormula: TermArticle = {
     },
     {
       url: "https://physics.nist.gov/cgi-bin/cuu/Value?ryd",
-      label: { en: "Rydberg constant, CODATA 2018", he: "קבוע רידברג, CODATA 2018" },
+      label: { en: "Rydberg constant, CODATA 2022", he: "קבוע רידברג, CODATA 2022" },
       publisher: "NIST",
     },
     {

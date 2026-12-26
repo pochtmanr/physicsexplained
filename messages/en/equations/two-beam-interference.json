@@ -1,0 +1,14 @@
+{
+  "name": "Two-Beam Interference",
+  "whatItSolves": "Gives the intensity where two coherent waves overlap. The first two terms are what the beams would give separately; the third, the interference term, depends on their relative phase and can double the sum or cancel it.",
+  "whenToUse": "Double slits, thin films, interferometers, and any two coherent beams of the same frequency and polarization.",
+  "whenNotTo": "Incoherent sources, whose phase difference wanders so that the cosine averages to zero and the intensities simply add.",
+  "commonMistakes": "Adding intensities when the beams are coherent, or amplitudes when they are not. Forgetting that beams polarized at right angles do not interfere.",
+  "validity": "Exact for two monochromatic waves of the same frequency and polarization, as a proportionality: the constant depends on the medium.",
+  "symbols": {
+    "I": "The time-averaged intensity where the two waves meet.",
+    "E_1": "The amplitude of the first wave.",
+    "E_2": "The amplitude of the second wave.",
+    "dphi": "The phase difference between the two waves at that point."
+  }
+}

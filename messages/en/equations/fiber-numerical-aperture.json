@@ -1,0 +1,13 @@
+{
+  "name": "Numerical Aperture of a Fibre",
+  "whatItSolves": "Gives the light-gathering ability of a step-index fibre from the indices of its core and cladding. It combines refraction at the end face with total reflection at the core wall.",
+  "whenToUse": "Step-index fibres and light guides with the end face in air.",
+  "whenNotTo": "Graded-index fibres, where the value varies across the core. Single-mode fibres, whose light is better described by a mode than by rays.",
+  "commonMistakes": "Subtracting the indices before squaring. Swapping core and cladding, which gives the square root of a negative number.",
+  "validity": "Exact in ray optics for meridional rays entering from air.",
+  "symbols": {
+    "NA": "The numerical aperture of the fibre, the sine of its acceptance angle in air.",
+    "n_1": "The refractive index of the core.",
+    "n_2": "The refractive index of the cladding, slightly lower than the core."
+  }
+}

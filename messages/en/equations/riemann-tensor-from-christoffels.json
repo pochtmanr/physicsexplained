@@ -1,0 +1,13 @@
+{
+  "name": "Riemann Tensor from the Christoffel Symbols",
+  "whatItSolves": "Computes the curvature from the connection: two terms with derivatives of the Christoffel symbols and two terms quadratic in them. Through the Christoffel symbols it contains second derivatives of the metric.",
+  "whenToUse": "To calculate the curvature of a given metric by hand or by computer.",
+  "whenNotTo": "Without checking the index convention of the source you compare with: the order of the indices and the overall sign differ between textbooks.",
+  "commonMistakes": "Dropping the quadratic terms outside the weak-field limit. Exchanging μ and ν in one pair of terms only. Forgetting the sum over λ.",
+  "validity": "Exact for the Levi-Civita connection. It is antisymmetric in the last two indices.",
+  "symbols": {
+    "R": "Riemann curvature tensor.",
+    "Gamma": "Christoffel symbols of the metric.",
+    "partial": "Partial derivative with respect to x^μ."
+  }
+}

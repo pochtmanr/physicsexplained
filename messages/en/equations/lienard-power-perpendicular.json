@@ -1,0 +1,16 @@
+{
+  "name": "Liénard Power, Perpendicular Acceleration",
+  "whatItSolves": "Gives the power radiated by a fast charge whose acceleration is perpendicular to its velocity, as in circular motion. It is the Larmor power multiplied by γ⁴.",
+  "whenToUse": "Charges bent by magnets in storage rings and synchrotrons, and cosmic electrons spiralling in magnetic fields.",
+  "whenNotTo": "Acceleration along the velocity, which carries γ⁶ instead.",
+  "commonMistakes": "Using the plain Larmor formula for a relativistic particle. Applying the γ⁶ form to circular motion.",
+  "validity": "Exact for a point charge, from Liénard's generalisation of 1898. At low speed γ = 1 and it is the Larmor formula.",
+  "symbols": {
+    "P": "The power radiated when the acceleration is at right angles to the velocity.",
+    "gamma": "The Lorentz factor, 1/√(1 − β²).",
+    "q": "The charge of the particle.",
+    "a": "The size of the particle's acceleration.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

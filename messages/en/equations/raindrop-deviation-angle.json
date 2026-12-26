@@ -1,0 +1,13 @@
+{
+  "name": "Deviation of a Ray in a Raindrop",
+  "whatItSolves": "Gives the total angle through which a ray of light is turned when it enters a spherical drop, reflects once inside and leaves.",
+  "whenToUse": "Explaining the rainbow: the deviation has a least value of about 138° for water, so light piles up 42° from the point opposite the Sun.",
+  "whenNotTo": "For the second bow, with two reflections inside, the deviation is 2θᵢ − 6θᵣ + 2π.",
+  "commonMistakes": "Forgetting that θᵣ depends on θᵢ through Snell's law. Mixing degrees and radians with the π.",
+  "validity": "Exact in ray optics for a spherical drop and one internal reflection. The refraction angle is θᵣ = arcsin(sin θᵢ / n).",
+  "symbols": {
+    "D": "Total deviation of the ray.",
+    "theta_i": "Angle of incidence on the drop.",
+    "theta_r": "Angle of refraction inside the drop."
+  }
+}

@@ -3,5 +3,10 @@
   "whatItSolves": "Gives the rate at which the line from a centre of force to a moving body sweeps out area. Under a central force L is constant, so the rate is constant: Kepler's second law.",
   "whenToUse": "Planets, comets and satellites: comparing the speeds at the nearest and farthest points, where the velocity is perpendicular to the radius and r·v is the same at both.",
   "whenNotTo": "A force that does not point along the line to the centre exerts a torque and changes the rate. Between the nearest and farthest points the velocity is not perpendicular to the radius, so use r·v·sin θ.",
-  "commonMistakes": "Using r₁·v₁ = r₂·v₂ at points where the velocity is not perpendicular to the radius. Confusing the swept area per second with the orbital speed."
+  "commonMistakes": "Using r₁·v₁ = r₂·v₂ at points where the velocity is not perpendicular to the radius. Confusing the swept area per second with the orbital speed.",
+  "symbols": {
+    "dAdt": "Area swept out per second by the line from the centre to the body.",
+    "L": "Angular momentum about the centre.",
+    "m": "Mass of the body."
+  }
 }

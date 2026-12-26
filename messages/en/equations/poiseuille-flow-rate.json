@@ -1,0 +1,15 @@
+{
+  "name": "Poiseuille's Law",
+  "whatItSolves": "Gives the volume of viscous fluid that flows through a round pipe each second. It grows with the fourth power of the radius.",
+  "whenToUse": "Blood vessels, needles, drip lines, lubrication. Doubling the radius multiplies the flow by sixteen.",
+  "whenNotTo": "Turbulent flow, short pipes, and fluids such as blood in the smallest vessels that are not Newtonian.",
+  "commonMistakes": "Using the diameter for R. Using a power of 2 or 3 in place of 4. Leaving out the 8.",
+  "validity": "Holds for steady laminar flow of a Newtonian fluid of constant density in a long, straight, round pipe.",
+  "symbols": {
+    "Q": "Volume flowing per second.",
+    "R": "Inner radius of the pipe.",
+    "dp": "Pressure drop between the two ends of the pipe.",
+    "eta": "Dynamic viscosity of the fluid.",
+    "L": "Length of the pipe."
+  }
+}

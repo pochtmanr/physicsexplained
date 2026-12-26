@@ -1,0 +1,15 @@
+{
+  "name": "Power Radiated by an Oscillating Dipole",
+  "whatItSolves": "Gives the total power an oscillating dipole radiates. It rises as the fourth power of the frequency, which is why air molecules scatter blue light much more than red and the sky is blue.",
+  "whenToUse": "Small antennas, radiating atoms treated classically, Rayleigh scattering.",
+  "whenNotTo": "Sources that are not small compared with the wavelength.",
+  "commonMistakes": "Using the RMS dipole moment where the amplitude belongs. Forgetting how steep the ω⁴ dependence is.",
+  "validity": "Exact for a small dipole; it is the pattern integrated over all directions, and agrees with the Larmor formula.",
+  "symbols": {
+    "P": "The total power radiated, averaged over a cycle.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "p_0": "The amplitude of the oscillating dipole moment.",
+    "omega": "The angular frequency.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

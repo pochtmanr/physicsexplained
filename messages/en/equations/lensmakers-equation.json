@@ -1,0 +1,14 @@
+{
+  "name": "Lensmaker's Equation",
+  "whatItSolves": "Gives the focal length of a thin lens from the curvature of its two surfaces and the index of its glass.",
+  "whenToUse": "Thin lenses in air. Because n depends on colour, so does f, which is chromatic aberration.",
+  "whenNotTo": "Thick lenses, which need a correction term. Lenses immersed in water or oil, where n is replaced by the ratio of the indices.",
+  "commonMistakes": "Giving both radii of a double-convex lens the same sign. Forgetting that a flat surface has an infinite radius, so its term is zero.",
+  "validity": "The paraxial approximation for a thin lens in air.",
+  "symbols": {
+    "f": "The focal length of the lens.",
+    "n": "The refractive index of the glass.",
+    "R_1": "The radius of curvature of the first surface, positive when its centre is on the far side.",
+    "R_2": "The radius of curvature of the second surface, with the same sign rule; negative for a double-convex lens."
+  }
+}

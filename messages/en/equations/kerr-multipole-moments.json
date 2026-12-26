@@ -1,0 +1,17 @@
+{
+  "name": "Multipole Moments of a Kerr Black Hole",
+  "whatItSolves": "Gives every multipole moment of the field of a rotating black hole from its mass and spin alone (Geroch and Hansen). M₀ = M, S₁ = Ma, M₂ = −Ma², and so on.",
+  "whenToUse": "To test the no-hair theorem: measure the mass, the spin and one more moment, and check that the third agrees with this rule.",
+  "whenNotTo": "For stars: a neutron star with the same mass and spin has a quadrupole several times larger.",
+  "commonMistakes": "Treating the higher moments as free. Missing that i^ℓ sends even orders to the mass moments and odd orders to the current moments.",
+  "validity": "Exact for the Kerr solution. The current moments are written in units with c = 1, so that S₁ = Ma is the angular momentum.",
+  "symbols": {
+    "M_l": "Mass multipole moment of order ℓ (non-zero for even ℓ).",
+    "S_l": "Current (spin) multipole moment of order ℓ (non-zero for odd ℓ).",
+    "M": "Mass of the black hole.",
+    "a": "Spin parameter, a = J/(Mc): the angular momentum per unit mass, as a length.",
+    "l": "Order of the multipole: 0, 1, 2, …",
+    "J": "Angular momentum of the black hole.",
+    "c": "Speed of light in vacuum."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Relativistic Momentum",
+  "whatItSolves": "Gives the momentum of a particle at any speed. It is the space part of the four-momentum, and it is the quantity conserved in collisions.",
+  "whenToUse": "Whenever the speed is a fair fraction of c. At low speed γ ≈ 1 and it becomes p = mv.",
+  "whenNotTo": "For photons: use p = E/c = h/λ.",
+  "commonMistakes": "Conserving mv in place of γmv in a fast collision. Solving for v as if γ were a constant: γ itself depends on v, so use v = pc²/E when both p and E are known.",
+  "validity": "Exact in special relativity. The solver takes one component along the line of motion and treats γ as given.",
+  "symbols": {
+    "p": "Momentum of the particle.",
+    "gamma": "Lorentz factor of the particle.",
+    "m": "Mass of the particle (its rest mass, the same in every frame).",
+    "v": "Velocity of the particle."
+  }
+}

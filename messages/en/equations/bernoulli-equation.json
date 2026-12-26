@@ -1,0 +1,18 @@
+{
+  "name": "Bernoulli's Equation",
+  "whatItSolves": "Says that along a streamline the sum of the pressure, the kinetic energy per volume ½·ρ·v² and the potential energy per volume ρ·g·h is the same at any two points.",
+  "whenToUse": "Flow through pipes that change width or height, water leaving a tank, Pitot tubes, Venturi meters, the pressure over a wing once the speeds are known.",
+  "whenNotTo": "Viscous flow in narrow pipes, turbulent flow, gases at speeds near that of sound, and points on different streamlines of a swirling flow. It does not say by itself why the air over a wing is faster.",
+  "commonMistakes": "Comparing two points that are not on one streamline. Saying fast fluid has low pressure without checking the conditions. Leaving out the height term when the pipe rises. Mixing gauge and absolute pressure.",
+  "validity": "Holds along a streamline for steady flow of a fluid without viscosity and with constant density.",
+  "symbols": {
+    "p1": "Pressure at point 1.",
+    "v1": "Speed of the fluid at point 1.",
+    "h1": "Height of point 1.",
+    "p2": "Pressure at point 2.",
+    "v2": "Speed of the fluid at point 2.",
+    "h2": "Height of point 2.",
+    "rho": "Density of the fluid.",
+    "g": "Acceleration of free fall."
+  }
+}

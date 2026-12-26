@@ -1,0 +1,12 @@
+{
+  "name": "Reflectance",
+  "whatItSolves": "Turns an amplitude reflection coefficient into the fraction of power reflected. The reflected beam travels in the same medium at the same angle, so no extra factor is needed.",
+  "whenToUse": "Each polarization separately. For unpolarized light take the average of the s and p reflectances.",
+  "whenNotTo": "Adding the amplitudes of the two polarizations before squaring.",
+  "commonMistakes": "Forgetting to square. For glass in air at normal incidence r = 0.2 but only 4 percent of the power is reflected.",
+  "validity": "Exact. With the transmittance it satisfies R + T = 1 for transparent media.",
+  "symbols": {
+    "R": "The reflectance: the fraction of the incident power that is reflected.",
+    "r": "The size of the amplitude reflection coefficient, r_s or r_p."
+  }
+}

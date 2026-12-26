@@ -1,0 +1,14 @@
+{
+  "name": "Hamiltonian",
+  "whatItSolves": "Defines the Hamiltonian from the Lagrangian by a Legendre transform: momentum times velocity, minus the Lagrangian, with the velocity then written in terms of the momentum.",
+  "whenToUse": "Passing from Lagrangian to Hamiltonian mechanics. With several coordinates, add p·q̇ over all of them.",
+  "whenNotTo": "H must be written as a function of q and p before Hamilton's equations are used; leaving q̇ in gives wrong equations.",
+  "commonMistakes": "Forgetting to eliminate q̇. Getting the sign of L wrong.",
+  "validity": "A definition, valid whenever the relation p = ∂L/∂q̇ can be solved for q̇.",
+  "symbols": {
+    "H": "Hamiltonian.",
+    "p": "Momentum conjugate to q, ∂L/∂q̇.",
+    "q_dot": "Time derivative of the coordinate.",
+    "L": "Lagrangian."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Restoring Force on a Pendulum",
+  "whatItSolves": "Gives the part of gravity that acts along the arc of a pendulum's swing. It always points back towards the lowest point.",
+  "whenToUse": "Setting up the equation of motion of a pendulum, or finding the force needed to hold the bob aside at angle θ.",
+  "whenNotTo": "It is only the component along the arc. The tension in the string and the component of gravity along the string act at a right angle to the motion.",
+  "commonMistakes": "Using the cosine. Dropping the minus sign. Replacing sin θ by θ at large angles.",
+  "validity": "Exact for a point bob on a taut massless string, at any angle. θ is measured from the vertical.",
+  "symbols": {
+    "F": "Force along the arc; negative when θ is positive, so it points back to the middle.",
+    "m": "Mass of the bob.",
+    "g": "Acceleration of free fall.",
+    "theta": "Angle of the string from the vertical."
+  }
+}

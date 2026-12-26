@@ -1,0 +1,15 @@
+{
+  "name": "Acceleration of a Wheel Pushed at the Axle",
+  "whatItSolves": "Gives the acceleration of the centre of a wheel that rolls without slipping when a horizontal force F pushes on its axle. It is less than F/m, because part of the force goes into spinning the wheel up.",
+  "whenToUse": "A wheel, drum or ball pushed or pulled at its centre on level ground. A solid disc gets (2/3)·F/m, a hoop ½·F/m.",
+  "whenNotTo": "If the force acts at the rim, or the wheel slips, or the ground slopes, the result changes.",
+  "commonMistakes": "Using F/m and forgetting the rotation. Using a moment of inertia about the wrong axis. Forgetting that friction at the ground is what turns the wheel.",
+  "validity": "Holds for rolling without slipping on level ground, with the force applied at the axle and no rolling resistance. I is taken about the wheel's axis.",
+  "symbols": {
+    "a_cm": "Acceleration of the wheel's centre of mass.",
+    "F": "Horizontal force applied at the axle.",
+    "m": "Mass of the wheel.",
+    "I": "Moment of inertia of the wheel about its axis.",
+    "R": "Radius of the wheel."
+  }
+}

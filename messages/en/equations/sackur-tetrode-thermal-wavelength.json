@@ -1,0 +1,15 @@
+{
+  "name": "Sackur–Tetrode Equation with the Thermal Wavelength",
+  "whatItSolves": "Gives the absolute entropy of a monatomic ideal gas from its volume, the number of atoms and the thermal de Broglie wavelength. The ratio V/(Nλ³) counts the quantum cells each atom has to move in.",
+  "whenToUse": "The entropy of a dilute monatomic gas when the temperature is known; λ follows from the temperature and the atomic mass.",
+  "whenNotTo": "When V/(Nλ³) is not much larger than 1: the gas is then not classical. For molecules with rotation or vibration. For liquids and solids.",
+  "commonMistakes": "Forgetting that λ is cubed. Using the molar mass to find λ. Dropping the 5/2.",
+  "validity": "Holds for a monatomic ideal gas that is dilute and warm enough to be classical. It is the same equation as the Sackur–Tetrode form with the energy, since U = (3/2) N k_B T.",
+  "symbols": {
+    "S": "Entropy of the gas.",
+    "N": "Number of atoms.",
+    "k_B": "Boltzmann constant.",
+    "V": "Volume of the gas.",
+    "lambda": "Thermal de Broglie wavelength of the atoms."
+  }
+}

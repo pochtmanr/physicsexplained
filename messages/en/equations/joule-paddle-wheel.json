@@ -1,0 +1,16 @@
+{
+  "name": "Joule's Paddle-Wheel Temperature Rise",
+  "whatItSolves": "Gives the rise in temperature of the water in Joule's experiment: a weight of mass m falls a height h and turns a paddle wheel in an insulated barrel holding a mass m_w of water. The work m·g·h of the falling weight ends up as heat in the water.",
+  "whenToUse": "Joule's apparatus and anything like it: a falling or sliding mass whose lost potential energy warms a known mass. Turned round, a measured rise gives the specific heat of water in mechanical units, the mechanical equivalent of heat.",
+  "whenNotTo": "When the weight still has noticeable speed at the bottom, since that kinetic energy has not gone into the water. When the barrel leaks heat or its own heat capacity matters. Joule allowed for both.",
+  "commonMistakes": "Using the same mass for the weight and the water. Forgetting to multiply by the number of drops when the weight is wound up and released many times. Expecting a large effect: one kilogram falling one metre warms one kilogram of water by about 0.002 K.",
+  "validity": "Holds when all the potential energy lost by the weight becomes heat in the water, the barrel is perfectly insulated and c is constant.",
+  "symbols": {
+    "DT": "Rise in temperature of the water.",
+    "m": "Mass of the falling weight.",
+    "g": "Acceleration of free fall, as a positive number.",
+    "h": "Total height the weight falls.",
+    "m_w": "Mass of the water.",
+    "c": "Specific heat of water, about 4186 J/(kg·K)."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Harmonics of a Plucked String",
+  "whatItSolves": "Gives the amount of each mode in a string pulled into a triangle of height 1 at a fraction p of its length and let go.",
+  "whenToUse": "Explaining why the tone depends on where a string is plucked. Plucked at the middle, every even harmonic is missing.",
+  "whenNotTo": "A string that is struck or bowed has a different mix.",
+  "commonMistakes": "Using the distance of the plucking point instead of the fraction p. Forgetting the factor n² below, which makes high harmonics weak.",
+  "validity": "Exact for an ideal string pulled into a triangle with its peak, of height 1, at x = p·L. For another height multiply by it.",
+  "symbols": {
+    "b_n": "Amount of mode n, for a peak of height 1.",
+    "n": "Mode number: 1, 2, 3, …",
+    "p": "Plucking point as a fraction of the length, between 0 and 1."
+  }
+}

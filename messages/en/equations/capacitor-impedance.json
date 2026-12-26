@@ -1,0 +1,14 @@
+{
+  "name": "Impedance of a Capacitor",
+  "whatItSolves": "Gives the ratio of voltage phasor to current phasor for an ideal capacitor. Its size, 1/(ωC), falls with frequency, and the factor −j says the voltage lags the current by a quarter of a cycle.",
+  "whenToUse": "Steady-state AC analysis with phasors: filters, coupling and decoupling capacitors, tuned circuits.",
+  "whenNotTo": "Transients, or signals that are not sinusoidal.",
+  "commonMistakes": "Losing the minus sign. Forgetting that the capacitor blocks DC and passes high frequencies, the opposite of an inductor.",
+  "validity": "Exact for an ideal capacitor in the sinusoidal steady state.",
+  "symbols": {
+    "Z_C": "The impedance of the capacitor, a complex number.",
+    "j": "The imaginary unit, the square root of −1.",
+    "omega": "The angular frequency.",
+    "C": "The capacitance."
+  }
+}

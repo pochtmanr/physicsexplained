@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { Link2, Sparkles, Check } from "@/components/ui/icons";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { shareUrl } from "./share-url";
 
 const ASK_LINK_CLASS = buttonVariants({
   variant: "ghost",
@@ -38,14 +39,17 @@ export function AskAiLink({ sceneId, aiPromptKey }: { sceneId: string; aiPromptK
   );
 }
 
-/** Copies the current URL, which carries the whole playground state. */
+/**
+ * Copies the current URL, which carries the whole playground state. Inside a
+ * frame-only page it copies the address of the real page (see shareUrl).
+ */
 export function CopyLinkButton() {
   const t = useTranslations("play.share");
   const [copied, setCopied] = useState(false);
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(shareUrl(window.location.href));
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {

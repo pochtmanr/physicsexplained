@@ -1,0 +1,14 @@
+{
+  "name": "Boyle's Law",
+  "whatItSolves": "States that at a fixed temperature the pressure and volume of a fixed amount of gas are inversely proportional: halve the volume and the pressure doubles.",
+  "whenToUse": "Slow compression or expansion of a gas at constant temperature: a syringe, a diving bell, a rising bubble.",
+  "whenNotTo": "When the temperature changes, as in a fast compression; use the adiabatic law. When gas enters or leaves. At high pressure or near condensation, where real gases deviate.",
+  "commonMistakes": "Using gauge pressure in place of absolute pressure. Applying it when the temperature is not constant. Using different units for the two pressures or the two volumes.",
+  "validity": "Holds for a fixed amount of ideal gas at constant temperature.",
+  "symbols": {
+    "P1": "Initial absolute pressure.",
+    "V1": "Initial volume.",
+    "P2": "Final absolute pressure.",
+    "V2": "Final volume."
+  }
+}

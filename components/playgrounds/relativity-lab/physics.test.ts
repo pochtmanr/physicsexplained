@@ -246,7 +246,7 @@ describe("the light clocks", () => {
     // β²/2 at 250.83 m/s is 3.5003 × 10⁻¹³.
     expect(excessOf(250.8333 / C) / 3.5003e-13).toBeCloseTo(1, 4);
     expect(lossOf(86400, 7660 / C) * 1e6).toBeCloseTo(28.2, 1);
-    const p = gammaBetaFromEnergy(6.8e12 * 1.602176634e-19, 1.67262192369e-27);
+    const p = gammaBetaFromEnergy(6.8e12 * 1.602176634e-19, 1.67262192595e-27);
     expect(1 + excessOf(1 - betaGap(p))).toBeCloseTo(7247.4, 0);
     const r = clockReadings({ clockBeta: 0, rest: "a", lying: true, contracted: false });
     expect(r.lossPerDay).toBe(0);

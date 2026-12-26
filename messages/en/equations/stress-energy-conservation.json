@@ -1,0 +1,12 @@
+{
+  "name": "Local Conservation of Energy and Momentum",
+  "whatItSolves": "Four equations saying that energy and momentum are not created or destroyed at any point; they only flow. The ν = 0 equation is the continuity of energy, the other three the continuity of momentum.",
+  "whenToUse": "For the equations of motion of fluids and fields in curved spacetime. The field equations imply it, through the Bianchi identity.",
+  "whenNotTo": "As a statement that a total energy of matter is conserved in an expanding or otherwise changing spacetime: only the local law holds in general.",
+  "commonMistakes": "Using the partial derivative in curved spacetime. Expecting the energy of matter alone to be constant when the geometry changes.",
+  "validity": "Exact in general relativity for the total stress-energy tensor of all matter and fields.",
+  "symbols": {
+    "nabla": "Covariant derivative with its index raised.",
+    "T": "Stress-energy tensor: energy density, momentum flow, pressure and stress."
+  }
+}

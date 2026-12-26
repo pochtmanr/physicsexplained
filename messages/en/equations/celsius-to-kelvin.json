@@ -1,0 +1,12 @@
+{
+  "name": "Celsius to Kelvin",
+  "whatItSolves": "Turns a temperature in degrees Celsius into kelvin, the absolute scale whose zero is the lowest temperature there is. The degree is the same size on both scales; only the zero is moved.",
+  "whenToUse": "Before putting a temperature into any physical formula: the gas law, radiation laws, entropy, the Boltzmann factor. Ratios of temperatures mean something only in kelvin.",
+  "whenNotTo": "For a difference between two temperatures, which is the same number in kelvin and in degrees Celsius. Nothing is added.",
+  "commonMistakes": "Subtracting 273.15 instead of adding it. Using 273 where two decimals matter. Writing \"degrees kelvin\": the unit is the kelvin, K. Taking a ratio of Celsius temperatures.",
+  "validity": "Exact, by the definition of the Celsius scale. No temperature is below 0 K, that is −273.15 °C.",
+  "symbols": {
+    "T_K": "The temperature in kelvin.",
+    "T_C": "The same temperature in degrees Celsius."
+  }
+}

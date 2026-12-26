@@ -1,0 +1,14 @@
+{
+  "name": "Field of a Long Straight Wire",
+  "whatItSolves": "Gives the magnetic field at a distance from a long straight wire. The field circles the wire: point the right thumb along the current and the fingers curl the way B points.",
+  "whenToUse": "Points close to a long wire compared with its length, away from the ends. Outside a thick wire, measure r from its axis.",
+  "whenNotTo": "Near the ends of a short wire. Inside a thick wire, where only the current within radius r counts.",
+  "commonMistakes": "Using 4π in place of 2π. Giving the field a direction toward or away from the wire. Forgetting that two parallel wires with opposite currents nearly cancel each other far away.",
+  "validity": "Exact for an endless thin wire with a steady current. It follows from the Biot-Savart law or, in one line, from Ampère's law.",
+  "symbols": {
+    "B": "The size of the magnetic field.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "I": "The steady current in the wire.",
+    "r": "The perpendicular distance from the wire."
+  }
+}

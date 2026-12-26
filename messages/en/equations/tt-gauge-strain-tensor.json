@@ -1,0 +1,17 @@
+{
+  "name": "Gravitational Wave in the Transverse-Traceless Gauge",
+  "whatItSolves": "Gives the whole physical content of a plane gravitational wave that travels along z: two amplitudes. The matrix is transverse (nothing along z) and traceless (a stretch along one axis comes with an equal squeeze along the other).",
+  "whenToUse": "To describe what a wave does to detectors and test masses. The plus mode stretches along x and y in turn; the cross mode does the same along the diagonals.",
+  "whenNotTo": "For strong fields near the source, or for other theories of gravity, which allow more polarizations.",
+  "commonMistakes": "Giving the wave a component along its direction of travel. Thinking plus and cross differ by a 90° turn: they differ by 45°.",
+  "validity": "Linearized general relativity, for a plane wave far from the source.",
+  "symbols": {
+    "h_ij": "Metric perturbation in the plane across the direction of travel (x and y).",
+    "h_plus": "Amplitude of the plus polarization.",
+    "h_cross": "Amplitude of the cross polarization.",
+    "omega": "Angular frequency of the wave.",
+    "t": "Time.",
+    "k": "Wavenumber.",
+    "z": "Position along the direction of travel."
+  }
+}

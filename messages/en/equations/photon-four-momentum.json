@@ -1,0 +1,14 @@
+{
+  "name": "Four-Momentum of a Photon",
+  "whatItSolves": "Gives the four-momentum of a massless particle: its momentum has size E/c and points along the direction of travel, so the Minkowski norm is zero.",
+  "whenToUse": "For photons in collision problems such as Compton scattering and pair production. A boost changes E (the Doppler shift) and keeps the norm zero.",
+  "whenNotTo": "For particles with mass, whose four-momentum has norm m²c².",
+  "commonMistakes": "Giving the photon a rest mass or a rest frame. Forgetting that n must be a unit vector. Writing the momentum as E·c in place of E/c.",
+  "validity": "Exact for any massless particle in vacuum. It is E = pc written as a four-vector.",
+  "symbols": {
+    "p": "Four-momentum of the photon.",
+    "E": "Energy of the photon.",
+    "n": "Components of the unit vector along the direction of travel.",
+    "c": "Speed of light in vacuum."
+  }
+}

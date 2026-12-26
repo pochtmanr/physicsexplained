@@ -1,0 +1,14 @@
+{
+  "name": "Equation of Motion of a Pendulum",
+  "whatItSolves": "Gives the angular acceleration of a simple pendulum at any angle. The mass does not appear.",
+  "whenToUse": "The starting point for every pendulum problem. Replacing sin θ by θ gives simple harmonic motion; kept as it is, it must be solved numerically or with elliptic integrals. The Lagrangian method gives the same equation.",
+  "whenNotTo": "Friction, a driven pivot, or a body that is not a point need extra terms or a moment of inertia.",
+  "commonMistakes": "Dropping the minus sign. Treating it as simple harmonic motion at large angles. Using degrees for θ.",
+  "validity": "Exact for a point mass on a rigid massless rod or a taut string, with no friction, at any angle.",
+  "symbols": {
+    "theta": "Angle from the vertical, in radians.",
+    "t": "Time.",
+    "g": "Acceleration of free fall.",
+    "L": "Length of the pendulum."
+  }
+}

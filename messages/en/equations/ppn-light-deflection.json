@@ -1,0 +1,16 @@
+{
+  "name": "Light Deflection in PPN Form",
+  "whatItSolves": "Writes the bending of light at the edge of the Sun with the parameter γ left free. General relativity (γ = 1) gives the full 1.75 arcseconds; γ = 0 gives the Newtonian half.",
+  "whenToUse": "To turn a measured deflection or Shapiro delay into a value of γ. The Cassini measurement gave γ − 1 = (2.1 ± 2.3) × 10⁻⁵.",
+  "whenNotTo": "For strong-field lensing.",
+  "commonMistakes": "Confusing γ with the Lorentz factor. Forgetting that the Shapiro delay carries the same factor (1 + γ)/2.",
+  "validity": "First order in GM/(c²R).",
+  "symbols": {
+    "dtheta": "Bending angle of light that grazes the Sun.",
+    "gamma": "PPN parameter for the curvature of space; 1 in general relativity.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the Sun.",
+    "c": "Speed of light in vacuum.",
+    "R": "Radius of the Sun, the impact parameter of a grazing ray."
+  }
+}

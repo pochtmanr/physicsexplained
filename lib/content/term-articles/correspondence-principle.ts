@@ -123,8 +123,8 @@ export const correspondencePrinciple: TermArticle = {
   table: {
     title: { en: "Quantum jump against classical orbit in hydrogen", he: "קפיצה קוונטית מול מסלול קלאסי במימן" },
     intro: {
-      en: "Computed from the Bohr model with R∞ (CODATA 2018). The ratio is the same for any nuclear mass. With the proton's mass, the jump 110 → 109 gives 5008.9 MHz, the observed frequency of the radio line H109α.",
-      he: "מחושב ממודל בור עם ⁦R∞⁩ (CODATA 2018). היחס זהה לכל מסה גרעינית. עם מסת הפרוטון, הקפיצה ⁦110 → 109⁩ נותנת ⁦5008.9 MHz⁩, התדירות הנצפית של קו הרדיו ⁦H109α⁩.",
+      en: "Computed from the Bohr model with R∞ (CODATA 2022). The ratio is the same for any nuclear mass. With the proton's mass, the jump 110 → 109 gives 5008.9 MHz, the observed frequency of the radio line H109α.",
+      he: "מחושב ממודל בור עם ⁦R∞⁩ (CODATA 2022). היחס זהה לכל מסה גרעינית. עם מסת הפרוטון, הקפיצה ⁦110 → 109⁩ נותנת ⁦5008.9 MHz⁩, התדירות הנצפית של קו הרדיו ⁦H109α⁩.",
     },
     header: [
       { en: "Upper level n", he: "רמה עליונה ⁦n⁩" },

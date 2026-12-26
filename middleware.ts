@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { isUnknownEmbed } from "./lib/embed/known";
 
 const intl = createIntlMiddleware(routing);
 
@@ -35,6 +36,11 @@ export default async function middleware(req: NextRequest) {
       return NextResponse.json({ error: "UNAUTHENTICATED" }, { status: 401 });
     }
     return NextResponse.next();
+  }
+
+  // A frame-only page for a figure or playground that does not exist: a real 404, with no page behind it.
+  if (isUnknownEmbed(p)) {
+    return new NextResponse("Not found", { status: 404, headers: { "X-Robots-Tag": "noindex" } });
   }
 
   const res = intl(req);

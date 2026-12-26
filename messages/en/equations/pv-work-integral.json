@@ -1,0 +1,14 @@
+{
+  "name": "Work Done by a Gas",
+  "whatItSolves": "Gives the work a gas does when its volume changes: the integral of the pressure over the volume, which is the area under the process curve on a PV diagram. For a closed cycle the net work is the area enclosed by the loop.",
+  "whenToUse": "Any slow change of volume with a known pressure at each stage. At constant pressure it reduces to PΔV; at constant volume it is zero; for an ideal gas at constant temperature it gives nRT ln(V₂/V₁).",
+  "whenNotTo": "For sudden processes in which the gas has no single pressure, such as a free expansion. For work that is not expansion work.",
+  "commonMistakes": "Using PΔV when the pressure changes. Losing the sign: expansion is positive work by the gas, compression negative. Forgetting that the work depends on the path, not only on the end states.",
+  "validity": "Holds for a quasi-static process, in which the gas has a well-defined pressure at every stage.",
+  "symbols": {
+    "W": "Work done by the gas.",
+    "P": "Pressure of the gas, as a function of its volume along the path.",
+    "V1": "Initial volume.",
+    "V2": "Final volume."
+  }
+}

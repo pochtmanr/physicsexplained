@@ -1,0 +1,13 @@
+{
+  "name": "Rocket Separation in Bell's Paradox",
+  "whatItSolves": "Gives how far apart two identically accelerated rockets are in their own frame. The distance grows by γ, so a string of natural length D₀ tied between them is stretched by the strain γ − 1 and breaks.",
+  "whenToUse": "For two rockets that start at rest and accelerate in the same way as seen from the launch frame, so that their distance in that frame does not change.",
+  "whenNotTo": "For a rigid rod or rockets that keep their own distance fixed (Born-rigid motion): then the rear one must accelerate harder and the launch frame sees the distance shrink.",
+  "commonMistakes": "Arguing that the string is fine because the distance in the launch frame is constant. Dividing by γ in place of multiplying: here D₀ is the moving length and the proper distance is longer.",
+  "validity": "Exact in special relativity once both rockets have reached the same speed in the launch frame. It is length contraction read in reverse.",
+  "symbols": {
+    "D_proper": "Distance between the two rockets in the frame where they are, for the moment, at rest.",
+    "gamma": "Lorentz factor of the rockets in the launch frame.",
+    "D_0": "Distance between the rockets in the launch frame. It stays fixed because both follow the same acceleration programme."
+  }
+}

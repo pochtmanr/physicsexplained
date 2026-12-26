@@ -1,0 +1,14 @@
+{
+  "name": "Kepler's First Law: The Ellipse",
+  "whatItSolves": "Gives the distance of a planet from the Sun at each angle round its orbit. The path is an ellipse with the Sun at one focus.",
+  "whenToUse": "Finding the distance at any point of an orbit from its size a and its eccentricity e. At θ = 0 it gives the closest distance a·(1 − e), and at θ = π the farthest, a·(1 + e).",
+  "whenNotTo": "It does not say when the planet is at each angle; that needs the law of equal areas. Pulls from other planets slowly change the ellipse.",
+  "commonMistakes": "Measuring the angle from the centre of the ellipse instead of from the focus. Forgetting to square e on top. Using degrees in a calculator set to radians.",
+  "validity": "Exact for two bodies under an inverse-square force, with 0 ≤ e < 1. The angle is measured at the focus, from the point of closest approach.",
+  "symbols": {
+    "r": "Distance from the focus (the Sun) to the planet.",
+    "a": "Semi-major axis: half the longest diameter of the ellipse.",
+    "e": "Eccentricity, from 0 for a circle to nearly 1 for a very long ellipse.",
+    "theta": "Angle at the focus, measured from the point of closest approach."
+  }
+}

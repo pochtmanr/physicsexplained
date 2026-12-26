@@ -1,0 +1,13 @@
+{
+  "name": "Newton's Law of Viscosity",
+  "whatItSolves": "Gives the shear stress between layers of a flowing fluid: the viscosity times the rate at which the flow speed changes across the layers.",
+  "whenToUse": "Water, air, oils, glycerine: the Newtonian fluids. It defines the dynamic viscosity η, in pascal seconds.",
+  "whenNotTo": "Ketchup, cornstarch in water, paint and other non-Newtonian fluids, whose stress is not proportional to the gradient.",
+  "commonMistakes": "Confusing this τ with a torque. Confusing dynamic viscosity with kinematic viscosity, which is η/ρ. Taking the gradient along the flow instead of across it.",
+  "validity": "Holds for Newtonian fluids in laminar flow, with y measured at a right angle to the flow.",
+  "symbols": {
+    "tau": "Shear stress: force per unit area between neighbouring layers.",
+    "eta": "Dynamic viscosity of the fluid.",
+    "du_dy": "Rate of change of the flow speed across the layers."
+  }
+}

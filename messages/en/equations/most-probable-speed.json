@@ -1,0 +1,14 @@
+{
+  "name": "Most Probable Speed",
+  "whatItSolves": "Gives the speed at the peak of the Maxwell–Boltzmann distribution: the speed that more molecules have than any other.",
+  "whenToUse": "Locating the peak of the speed distribution. Comparing with the mean and rms speeds, which are larger by factors of 1.128 and 1.225.",
+  "whenNotTo": "For the kinetic energy of the gas, which is set by the rms speed. For the average rate of collisions or of flow, which is set by the mean speed.",
+  "commonMistakes": "Using it in place of the rms speed in energy calculations. Using the molar mass with k_B.",
+  "validity": "Holds for a classical ideal gas in thermal equilibrium.",
+  "symbols": {
+    "v_mp": "Most probable speed.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature.",
+    "m": "Mass of one molecule."
+  }
+}

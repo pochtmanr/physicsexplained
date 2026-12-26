@@ -1,0 +1,13 @@
+{
+  "name": "First Minimum of a Single Slit",
+  "whatItSolves": "Gives the half-width of the central bright band behind a single slit. A narrower slit spreads the light more. On a distant screen the first dark band is at about λL/a from the centre.",
+  "whenToUse": "Slits in the far field, the resolution of optical instruments, the spread of beams.",
+  "whenNotTo": "A slit narrower than the wavelength, for which there is no dark band. Near-field patterns close to the slit.",
+  "commonMistakes": "Using this condition for bright fringes, by analogy with the double slit; here it marks a minimum. Using the slit separation of a double slit for a.",
+  "validity": "Exact for the far-field pattern of a uniformly lit slit.",
+  "symbols": {
+    "theta_min": "The angle from the straight-through direction to the first dark band.",
+    "lambda": "The wavelength of the light.",
+    "a": "The width of the slit."
+  }
+}

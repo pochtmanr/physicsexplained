@@ -1,0 +1,13 @@
+{
+  "name": "The Ricci Scalar",
+  "whatItSolves": "Contracts the Ricci tensor with the inverse metric into one number at each point, the scalar curvature. It is the same in every coordinate system.",
+  "whenToUse": "In the Einstein tensor and as the integrand of the Einstein–Hilbert action. For a sphere of radius a it is 2/a².",
+  "whenNotTo": "As a full description of curvature: it can be zero where spacetime is curved, as it is outside a star.",
+  "commonMistakes": "Summing the diagonal components of R_μν without the inverse metric. Confusing R with the Riemann tensor or with a radius.",
+  "validity": "A definition, exact in any coordinates.",
+  "symbols": {
+    "R_scalar": "Ricci scalar, the scalar curvature.",
+    "g_inv": "Inverse metric.",
+    "Ric": "Ricci tensor (in coordinates with units of length)."
+  }
+}

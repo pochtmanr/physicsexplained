@@ -1,0 +1,13 @@
+{
+  "name": "Curie's Law",
+  "whatItSolves": "Says that the susceptibility of a paramagnet is inversely proportional to its absolute temperature. Cold samples respond more strongly; hot ones resist alignment.",
+  "whenToUse": "Paramagnets in weak fields at temperatures well above any ordering temperature. It is also the basis of magnetic thermometry.",
+  "whenNotTo": "Strong fields or very low temperatures, where the magnetization saturates. Materials near a ferromagnetic transition, which follow the Curie-Weiss law.",
+  "commonMistakes": "Using Celsius. Applying it to a ferromagnet below its Curie temperature.",
+  "validity": "The small-field limit of the Langevin result, good while μB is much less than k_B T.",
+  "symbols": {
+    "chi": "The magnetic susceptibility of the paramagnet.",
+    "C": "The Curie constant of the material.",
+    "T": "The absolute temperature."
+  }
+}

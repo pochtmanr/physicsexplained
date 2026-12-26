@@ -1,0 +1,18 @@
+{
+  "name": "The Lorentz Transformation",
+  "whatItSolves": "Turns the time and place of an event in one inertial frame into its time and place in a frame that moves at constant speed v along the x axis.",
+  "whenToUse": "For any event seen from two inertial frames whose origins coincide at t = t′ = 0 and whose axes are parallel. Time dilation, length contraction and the relativity of simultaneity all follow from it.",
+  "whenNotTo": "For frames that accelerate or rotate. For motion along another direction, turn the axes first so that the motion is along x.",
+  "commonMistakes": "Leaving out the term vx/c² in the time line: it carries the relativity of simultaneity. Using it for intervals without subtracting both events. Getting the sign of v wrong: the primed frame moves toward +x as seen from the unprimed one.",
+  "validity": "Exact in special relativity, for inertial frames in standard configuration. For v much less than c it becomes the Galilean transformation.",
+  "symbols": {
+    "t_prime": "Time of the event in the frame that moves at speed v along +x.",
+    "x_prime": "Position of the event along the motion, in the moving frame.",
+    "t": "Time of the event in the first frame.",
+    "x": "Position of the event along the motion, in the first frame.",
+    "y": "Position across the motion. It is the same in both frames, and so is z.",
+    "v": "Relative speed of the two frames.",
+    "gamma": "Lorentz factor, 1/√(1 − v²/c²), always 1 or more.",
+    "c": "Speed of light in vacuum."
+  }
+}

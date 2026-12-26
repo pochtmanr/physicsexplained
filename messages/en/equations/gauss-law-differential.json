@@ -1,0 +1,13 @@
+{
+  "name": "Gauss's Law, Local Form",
+  "whatItSolves": "States Gauss's law point by point: the electric field spreads out of a point in proportion to the charge density there. Where there is no charge, as many field lines leave a small volume as enter it.",
+  "whenToUse": "Deriving waves and potentials, and finding the charge density that goes with a known field.",
+  "whenNotTo": "Finding the field of a symmetric charge distribution, where the integral form is quicker.",
+  "commonMistakes": "Reading zero divergence as zero field. Using only the free charge here; in this form ρ is all the charge.",
+  "validity": "Exact, for static and changing fields alike.",
+  "symbols": {
+    "E": "The electric field.",
+    "rho": "The total charge density at the point.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m."
+  }
+}

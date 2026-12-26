@@ -1,0 +1,14 @@
+{
+  "name": "Yang-Mills Field Strength",
+  "whatItSolves": "Gives the field strength of a gauge theory whose symmetry operations do not commute. Compared with electromagnetism it has an extra term, quadratic in the gauge field, which means the field carries its own charge and interacts with itself.",
+  "whenToUse": "The weak and strong interactions: SU(2) and SU(3) gauge theories.",
+  "whenNotTo": "Electromagnetism, where the structure constants vanish and only the first two terms remain.",
+  "commonMistakes": "Dropping the self-interaction term. Sign conventions for g differ between texts.",
+  "validity": "A definition, in natural units.",
+  "symbols": {
+    "F": "The field strength of gauge field number a, in natural units.",
+    "A": "The gauge fields, one for each generator of the group.",
+    "g": "The coupling constant of the gauge theory.",
+    "f": "The structure constants of the group, from the commutators of its generators."
+  }
+}

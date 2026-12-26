@@ -1,0 +1,14 @@
+{
+  "name": "Total Relativistic Energy",
+  "whatItSolves": "Gives the total energy of a moving particle. At low speed it is mc² + ½mv²: the rest energy plus the Newtonian kinetic energy.",
+  "whenToUse": "For any particle with mass at any speed. The kinetic energy is (γ − 1)mc².",
+  "whenNotTo": "For photons, where m = 0 and γ is undefined: use E = pc. For potential energy in a field, which is not included.",
+  "commonMistakes": "Using ½mv² at high speed. Forgetting that E includes the rest energy, so the kinetic energy is E − mc². Expecting a finite energy at v = c: E grows without limit.",
+  "validity": "Exact in special relativity for a free particle with mass.",
+  "symbols": {
+    "E": "Total energy of the particle, rest energy included.",
+    "gamma": "Lorentz factor of the particle, 1/√(1 − v²/c²).",
+    "m": "Mass of the particle (its rest mass, the same in every frame).",
+    "c": "Speed of light in vacuum."
+  }
+}

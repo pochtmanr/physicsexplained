@@ -1,0 +1,15 @@
+{
+  "name": "Poincaré Recurrence Time",
+  "whatItSolves": "Estimates how long an isolated system takes to come back close to its starting state. The time grows in proportion to the number of accessible microstates, so it is exponential in the entropy.",
+  "whenToUse": "Showing why recurrence does not conflict with the second law in practice: for a mole of gas the exponent is of the order of 10²³, far beyond the age of the universe in any unit.",
+  "whenNotTo": "As a precise prediction; it is an order-of-magnitude scaling. For systems that are not isolated or not bounded.",
+  "commonMistakes": "Expecting a number that can be compared with everyday times. Dividing the entropy by R in place of k_B. Concluding that recurrence makes the second law false on any timescale that can be observed.",
+  "validity": "A scaling estimate for an isolated, bounded system; the two forms are linked by S = k_B ln Ω.",
+  "symbols": {
+    "t_rec": "Recurrence time.",
+    "tau0": "A microscopic time, such as the time between molecular collisions.",
+    "S": "Entropy of the system.",
+    "k_B": "Boltzmann constant.",
+    "Omega": "Number of accessible microstates."
+  }
+}

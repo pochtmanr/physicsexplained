@@ -1,0 +1,14 @@
+{
+  "name": "Delay of Light in a Slab",
+  "whatItSolves": "Gives how far behind a wave falls on crossing a slab of transparent material, compared with a wave that travels the same distance through vacuum.",
+  "whenToUse": "Optical path differences in interferometers, compensating plates, and delays in windows and fibres.",
+  "whenNotTo": "Short pulses in a dispersive material, whose delay is set by the group index and not by n.",
+  "commonMistakes": "Using n in place of n − 1, which gives the whole transit time and not the extra delay. Using the path along the surface for light that crosses at an angle.",
+  "validity": "Exact for a monochromatic wave crossing at right angles, taking n as the phase index.",
+  "symbols": {
+    "dt": "The extra time light takes to cross the slab compared with the same distance in vacuum.",
+    "n": "The refractive index of the slab.",
+    "L": "The thickness of the slab.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

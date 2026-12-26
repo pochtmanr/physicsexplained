@@ -1,0 +1,17 @@
+{
+  "name": "The Inverse Lorentz Transformation",
+  "whatItSolves": "Goes back from the moving frame to the first one. It is the Lorentz transformation with the sign of v changed, because each frame sees the other move the opposite way.",
+  "whenToUse": "When the coordinates are known in the moving frame and wanted in the first one.",
+  "whenNotTo": "For frames that are not in standard configuration (parallel axes, origins together at time zero, motion along x).",
+  "commonMistakes": "Dividing by γ to invert: the inverse also has γ in front, only the sign of v changes. Changing the sign in one line and not in the other.",
+  "validity": "Exact in special relativity. Applying the transformation and then its inverse gives back the starting coordinates.",
+  "symbols": {
+    "t": "Time of the event in the first (unprimed) frame.",
+    "x": "Position of the event in the first frame.",
+    "t_prime": "Time of the event in the moving (primed) frame.",
+    "x_prime": "Position of the event in the moving frame.",
+    "v": "Relative speed of the two frames.",
+    "gamma": "Lorentz factor, 1/√(1 − v²/c²), always 1 or more.",
+    "c": "Speed of light in vacuum."
+  }
+}

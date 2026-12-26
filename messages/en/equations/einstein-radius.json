@@ -1,0 +1,17 @@
+{
+  "name": "Einstein Radius",
+  "whatItSolves": "Gives the natural angular scale of a gravitational lens. Measuring it weighs the lens, including any dark matter in it.",
+  "whenToUse": "For a compact lens with known distances. It sets the separation of the images and the width of a microlensing event.",
+  "whenNotTo": "At cosmological distances with ordinary distances put in: there the three D are angular-diameter distances, and D_LS is not D_S − D_L.",
+  "commonMistakes": "Forgetting the square root. Mixing up which distance goes on top. Leaving the answer in radians when arcseconds are wanted.",
+  "validity": "Weak-field, small-angle approximation for a point-like or spherically symmetric lens.",
+  "symbols": {
+    "theta_E": "Einstein radius: the angular radius of the ring seen when source, lens and observer are in line.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the lens.",
+    "c": "Speed of light in vacuum.",
+    "D_LS": "Distance from the lens to the source.",
+    "D_L": "Distance from the observer to the lens.",
+    "D_S": "Distance from the observer to the source."
+  }
+}

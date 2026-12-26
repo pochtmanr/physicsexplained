@@ -1,0 +1,15 @@
+{
+  "name": "Tidal Acceleration Along the Radius",
+  "whatItSolves": "Gives how fast the pull of gravity changes with height, and so how two freely falling bodies, one above the other, drift apart. At the surface of a body of radius R it equals −2g/R.",
+  "whenToUse": "To estimate the tidal stretch across a falling lab: about 3 × 10⁻⁶ m/s² per metre at the Earth's surface. It is what remains of gravity in free fall, and it is the sign of curvature.",
+  "whenNotTo": "For bodies side by side: they are squeezed together at half this rate. For separations that are not small compared with r.",
+  "commonMistakes": "Thinking free fall removes gravity completely. Using r² in the denominator: the gradient falls as 1/r³. Dropping the factor 2.",
+  "validity": "First order in Δr/r, for a spherical mass in Newtonian gravity.",
+  "symbols": {
+    "da": "Relative acceleration of two freely falling bodies, one above the other. Negative means they are pulled apart along the radius.",
+    "dr": "Radial distance between the two bodies.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the attracting body.",
+    "r": "Distance from the centre of the attracting body."
+  }
+}

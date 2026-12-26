@@ -1,0 +1,21 @@
+{
+  "name": "The Kerr Metric",
+  "whatItSolves": "Gives the spacetime outside a rotating black hole, in Boyer–Lindquist coordinates. The new feature is the cross term dt dφ: the rotation drags spacetime round with it.",
+  "whenToUse": "For any uncharged rotating black hole, which by the no-hair theorem is fixed by M and a alone. With a = 0 it becomes the Schwarzschild metric.",
+  "whenNotTo": "For the outside of a rotating star or planet, except far away: their higher multipole moments differ from those of a black hole.",
+  "commonMistakes": "Dropping the cross term. Treating a as a pure number: here it is a length, at most GM/c². Reading r as a distance from the centre.",
+  "validity": "Exact vacuum solution of Einstein's equations for a rotating, uncharged black hole with a ≤ GM/c², in the signature (−, +, +, +).",
+  "symbols": {
+    "ds2": "Squared interval between neighbouring events.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the black hole.",
+    "c": "Speed of light in vacuum.",
+    "a": "Spin parameter, a = J/(Mc): the angular momentum per unit mass, as a length.",
+    "r": "Boyer–Lindquist radial coordinate.",
+    "theta": "Polar angle, measured from the rotation axis.",
+    "phi": "Angle around the rotation axis.",
+    "t": "Time of a far-away observer.",
+    "rho2": "Short for r² + a² cos²θ.",
+    "Delta": "Short for r² − (2GM/c²) r + a²; it is zero on the horizons."
+  }
+}

@@ -3,5 +3,13 @@
   "whatItSolves": "Connects the retarding voltage that just stops the photocurrent to the largest kinetic energy of the photoelectrons, and through Einstein's equation to the frequency of the light. Plotted against frequency, V_s is a straight line of slope h/e.",
   "whenToUse": "Reading K_max off a phototube measurement, or finding h and φ from stopping voltages measured at two or more frequencies, as Millikan did in 1916. With energies in eV, V_s in volts is the same number as K_max.",
   "whenNotTo": "A real tube adds the contact potential between cathode and collector, which shifts every measured V_s by the same amount; the slope is unaffected but the intercept is not φ until that is corrected. The relation says nothing about the size of the current, which depends on the intensity.",
-  "commonMistakes": "Confusing the stopping voltage with the saturation region at accelerating voltages. Dividing an energy already in eV by e again. Plotting V_s against wavelength and expecting a straight line."
+  "commonMistakes": "Confusing the stopping voltage with the saturation region at accelerating voltages. Dividing an energy already in eV by e again. Plotting V_s against wavelength and expecting a straight line.",
+  "symbols": {
+    "e": "Elementary charge.",
+    "V_s": "Stopping voltage: the retarding voltage that just brings the photocurrent to zero.",
+    "K_max": "Largest kinetic energy of the emitted electrons.",
+    "h": "Planck constant.",
+    "nu": "Frequency of the light.",
+    "phi": "Work function of the metal."
+  }
 }

@@ -539,7 +539,7 @@
       "spectrometer": "Line positions are measured air wavelengths. Brightness on the strip follows the logarithm of each line's relative intensity. The hydrogen level diagram uses Bohr's energies with the proton's finite mass; its axis is broken between n = 1 and n = 2 so the upper levels have room."
     },
     "sources": {
-      "blackbody": "Constants: CODATA 2018. Colour-matching functions: Wyman, Sloan & Shirley, JCGT 2(2) (2013).",
+      "blackbody": "Constants: CODATA 2022. Colour-matching functions: Wyman, Sloan & Shirley, JCGT 2(2) (2013).",
       "photocell": "Work functions: CRC Handbook of Chemistry and Physics, polycrystalline surfaces (Michaelson, J. Appl. Phys. 48, 4729 (1977)). Measured values depend on the surface by tenths of an eV.",
       "spectrometer": "Lines: NIST Atomic Spectra Database (Kramida, Ralchenko, Reader and NIST ASD Team), observed air wavelengths and relative intensities."
     },
@@ -877,7 +877,7 @@
       "slits": "The curve is the far-field pattern of ideal slits lit by a wave of one exact wavelength. Real beams have a spread of speeds, slits pull on atoms and molecules, and both lower the contrast. The slits and the wave in the side view are not to scale.",
       "foil": "Ring radii come from Bragg's law and the X-ray size of the metal's unit cube. Ring strengths are an estimate from the number of equivalent planes and a simple screened atom; the width of a ring, set by the beam in a real camera, is chosen for the drawing. Only the five smallest rings are drawn, without the haze of electrons scattered at random.",
       "hits": "Each hit is drawn at random from the predicted curve, so the hits show what a real screen looks like but do not test the theory. Move a control and the same number of hits is shown for the new setting.",
-      "constants": "Constants: CODATA 2018. Momentum is relativistic throughout. The path record follows Englert, Phys. Rev. Lett. 77, 2154 (1996)."
+      "constants": "Constants: CODATA 2022. Momentum is relativistic throughout. The path record follows Englert, Phys. Rev. Lett. 77, 2154 (1996)."
     },
     "canvas": {
       "source": "source",

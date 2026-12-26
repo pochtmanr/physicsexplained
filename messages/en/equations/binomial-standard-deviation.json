@@ -1,0 +1,12 @@
+{
+  "name": "Spread of a Two-State Count",
+  "whatItSolves": "Gives the standard deviation of the number of objects found in the first of two equally likely states. The count has mean N/2 and typically differs from it by about √N/2.",
+  "whenToUse": "Estimating how far the number of heads in N tosses, or the number of molecules in one half of a box, wanders from one half of N.",
+  "whenNotTo": "When the two states are not equally likely. For small N as a description of the whole distribution, which is close to a bell curve only for large N.",
+  "commonMistakes": "Concluding that the distribution gets narrower as N grows: the spread itself grows, and only its ratio to the mean shrinks. Using √N in place of √N/2.",
+  "validity": "Exact for N independent objects with two equally likely states.",
+  "symbols": {
+    "sigma": "Standard deviation of the count.",
+    "N": "Number of objects."
+  }
+}

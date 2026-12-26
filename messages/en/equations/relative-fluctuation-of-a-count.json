@@ -1,0 +1,12 @@
+{
+  "name": "Relative Fluctuation of a Count",
+  "whatItSolves": "Gives the standard deviation of a two-state count as a fraction of its mean, N/2. It falls as one over the square root of N, which is why large systems stay very close to their most probable macrostate.",
+  "whenToUse": "Explaining why a box of 10²³ molecules never shows a visible imbalance between its halves while a box of ten does all the time.",
+  "whenNotTo": "As the absolute size of the fluctuation, which grows as √N. Near a critical point, where fluctuations are much larger.",
+  "commonMistakes": "Confusing it with the spread as a fraction of N, which is 1/(2√N). Using the number of moles for N.",
+  "validity": "Holds for N independent objects with two equally likely states, for which the mean count is N/2 and the standard deviation is √N/2.",
+  "symbols": {
+    "ratio": "Standard deviation of the count divided by its mean.",
+    "N": "Number of objects."
+  }
+}

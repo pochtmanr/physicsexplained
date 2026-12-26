@@ -1,0 +1,15 @@
+{
+  "name": "Gauge-Covariant Derivative",
+  "whatItSolves": "Defines the derivative that keeps a theory unchanged when the phase of a charged field is rotated by a different amount at each point. The gauge field A_μ shifts to cancel the extra term the ordinary derivative produces. Demanding this local symmetry forces the electromagnetic field to exist.",
+  "whenToUse": "Coupling charged matter to electromagnetism in quantum mechanics and field theory, and as the model for all gauge theories.",
+  "whenNotTo": "SI formulas without restoring the constants: in SI units the term is iqA_μ/ħ.",
+  "commonMistakes": "Mixing conventions for the sign of q or of the phase. Forgetting that A_μ must change together with the phase of the field.",
+  "validity": "A definition, written in natural units. The sign of the coupling term is a convention.",
+  "symbols": {
+    "D": "The covariant derivative.",
+    "d": "The ordinary derivative with respect to x^μ.",
+    "i": "The imaginary unit.",
+    "q": "The charge of the matter field, in natural units with ħ = 1.",
+    "A": "The gauge field, the four-potential in natural units."
+  }
+}

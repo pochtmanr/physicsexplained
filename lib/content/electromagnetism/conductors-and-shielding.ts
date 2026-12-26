@@ -90,7 +90,7 @@ export const guides: Readonly<Record<string, FigureGuide>> = {
   },
 };
 
-const EPS = { key: "epsilon0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878128 \\times 10^{-12}" } as const;
+const EPS = { key: "epsilon0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878188 \\times 10^{-12}" } as const;
 
 export const equations: readonly Equation[] = [
   {

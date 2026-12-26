@@ -1,0 +1,16 @@
+{
+  "name": "Strain Amplitude of an Inspiral",
+  "whatItSolves": "Gives the size of the wave from an inspiralling binary at the detector. It grows with the chirp mass and with the frequency, and falls as 1/D.",
+  "whenToUse": "For order-of-magnitude strains, and to get the distance of the source from the measured amplitude once the chirp mass is known from the frequency sweep (a standard siren).",
+  "whenNotTo": "As an exact amplitude: the real one also depends on how the orbit is tilted and where the source is in the sky.",
+  "commonMistakes": "Expecting 1/D² as for brightness: the detector measures amplitude, which falls as 1/D. Forgetting the orientation factors, which can lower the strain.",
+  "validity": "Leading-order estimate for a circular binary, for a source placed and oriented favourably.",
+  "symbols": {
+    "h": "Strain amplitude of the wave at the detector.",
+    "D": "Distance to the source.",
+    "G": "Newtonian constant of gravitation.",
+    "Mc": "Chirp mass of the binary.",
+    "c": "Speed of light in vacuum.",
+    "f": "Gravitational-wave frequency."
+  }
+}

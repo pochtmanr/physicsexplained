@@ -1,0 +1,13 @@
+{
+  "name": "Critical Density",
+  "whatItSolves": "Gives the total density at which space is exactly flat. Every density parameter Ω is a density divided by this one.",
+  "whenToUse": "As the yardstick for the contents of the universe. Today it is roughly 9 × 10⁻²⁷ kg/m³, a few hydrogen atoms per cubic metre.",
+  "whenNotTo": "As the density that decides the fate of the universe once a cosmological constant is present.",
+  "commonMistakes": "Using H₀ in km/s per Mpc without converting to 1/s. Thinking the critical density is constant: it follows H.",
+  "validity": "A definition, from the first Friedmann equation with k = 0 and Λ counted as a density.",
+  "symbols": {
+    "rho_crit": "Critical density today.",
+    "H_0": "Hubble constant: the expansion rate today (about 70 km/s per Mpc, or 2.3 × 10⁻¹⁸ per second).",
+    "G": "Newtonian constant of gravitation."
+  }
+}

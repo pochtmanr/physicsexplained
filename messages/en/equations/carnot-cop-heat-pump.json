@@ -1,0 +1,13 @@
+{
+  "name": "Carnot Limit for a Heat Pump",
+  "whatItSolves": "Gives the largest coefficient of performance a heat pump can have when it takes heat from surroundings at T_c and delivers it at T_h. From 0 °C outdoors to 20 °C indoors the limit is 293/20, about 14.7.",
+  "whenToUse": "Finding the least work needed to deliver a given amount of heat. Seeing why a heat pump does worse in colder weather: the limit falls as the temperature difference grows.",
+  "whenNotTo": "As the performance of a real heat pump, which delivers three to four joules per joule of electricity. With temperatures in degrees Celsius.",
+  "commonMistakes": "Using Celsius temperatures. Putting T_c on top, which gives the refrigerator limit. Taking the limit as the value of a real machine.",
+  "validity": "The equality holds for a reversible (Carnot) cycle between two reservoirs at fixed temperatures; every real heat pump falls below it.",
+  "symbols": {
+    "COP_max": "Largest possible coefficient of performance of the heat pump.",
+    "T_h": "Absolute temperature at which the heat is delivered.",
+    "T_c": "Absolute temperature of the cold source."
+  }
+}

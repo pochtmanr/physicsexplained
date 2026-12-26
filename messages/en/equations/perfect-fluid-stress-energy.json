@@ -1,0 +1,16 @@
+{
+  "name": "Stress-Energy Tensor of a Perfect Fluid",
+  "whatItSolves": "Gives the source of gravity for a fluid with no viscosity and no heat flow. In the rest frame of the fluid it is diagonal: T₀₀ = ρc² and T₁₁ = T₂₂ = T₃₃ = p.",
+  "whenToUse": "For stars, dust (p = 0), radiation (p = ρc²/3) and the contents of the universe in cosmology.",
+  "whenNotTo": "For matter with viscosity, heat conduction or shear stress, or for a field such as the electromagnetic one, which has its own stress-energy tensor.",
+  "commonMistakes": "Forgetting that pressure also gravitates. Mixing conventions: with the signature (−, +, +, +) the last term is +p g_μν. Using the energy density where the mass density belongs.",
+  "validity": "Exact for a perfect fluid, with the signature (+, −, −, −) used in this article.",
+  "symbols": {
+    "T": "Stress-energy tensor: energy density, momentum flow, pressure and stress.",
+    "rho": "Mass density of the fluid in its own rest frame, so that ρc² is its energy density.",
+    "p": "Pressure of the fluid in its rest frame, the same in all directions.",
+    "c": "Speed of light in vacuum.",
+    "u": "Four-velocity of the fluid with its index lowered.",
+    "g": "Metric tensor."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Sinusoidal AC Voltage",
+  "whatItSolves": "Writes an alternating voltage as a cosine with a peak value, an angular frequency and a phase. It is the real part of the rotating complex number V₀e^{j(ωt+φ)}, whose fixed part V₀e^{jφ} is the phasor.",
+  "whenToUse": "Mains and signal voltages in the steady state. ω is 2π·50 rad/s in Europe and 2π·60 rad/s in North America.",
+  "whenNotTo": "Waveforms that are not sinusoidal, which must first be split into sinusoidal components.",
+  "commonMistakes": "Confusing the peak with the RMS value, which is smaller by √2. Mixing degrees and radians in the phase.",
+  "validity": "A description of a pure sinusoid, not a law.",
+  "symbols": {
+    "v": "The voltage at time t.",
+    "V_0": "The peak voltage.",
+    "omega": "The angular frequency, 2π times the frequency in hertz.",
+    "t": "Time.",
+    "phi": "The phase at t = 0."
+  }
+}

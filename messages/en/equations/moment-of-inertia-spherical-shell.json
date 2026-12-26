@@ -1,0 +1,13 @@
+{
+  "name": "Moment of Inertia of a Hollow Spherical Shell",
+  "whatItSolves": "Gives the moment of inertia of a thin hollow spherical shell about any diameter.",
+  "whenToUse": "Table-tennis balls, footballs, thin-walled spherical tanks. Its rolling coefficient I/(m·R²) is 2/3.",
+  "whenNotTo": "A solid sphere has ⅖·m·R². A shell with a thick wall lies in between.",
+  "commonMistakes": "Using 2/5, which is for a solid sphere. Using m·R², which is for a hoop: on a sphere much of the mass is closer to the axis.",
+  "validity": "Holds for a uniform shell whose thickness is small compared with its radius, about any axis through the centre.",
+  "symbols": {
+    "I": "Moment of inertia about a diameter.",
+    "m": "Mass of the shell.",
+    "R": "Radius of the shell."
+  }
+}

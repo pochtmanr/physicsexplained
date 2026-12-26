@@ -1,0 +1,15 @@
+{
+  "name": "Kretschmann Scalar of a Schwarzschild Black Hole",
+  "whatItSolves": "Gives a measure of curvature that does not depend on coordinates. It is finite at the horizon (12/r_s⁴ there) and grows without limit as r goes to zero, so the central singularity is real and the horizon is not one.",
+  "whenToUse": "To tell a true singularity from a failure of coordinates, and to see that tides at the horizon of a large black hole are gentle.",
+  "whenNotTo": "For rotating or charged holes, which have other expressions.",
+  "commonMistakes": "Taking the horizon for a place of infinite curvature. Using the Ricci scalar for this purpose: it is zero everywhere outside the mass.",
+  "validity": "Exact for the Schwarzschild solution. In terms of the Schwarzschild radius it is 12 r_s²/r⁶.",
+  "symbols": {
+    "K": "Kretschmann scalar: the Riemann tensor contracted with itself.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the black hole.",
+    "c": "Speed of light in vacuum.",
+    "r": "Schwarzschild radial coordinate."
+  }
+}

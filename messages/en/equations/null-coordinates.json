@@ -1,0 +1,14 @@
+{
+  "name": "Null Coordinates",
+  "whatItSolves": "Replaces time and radius by two coordinates that follow light: an outgoing ray keeps u fixed, an ingoing ray keeps v fixed.",
+  "whenToUse": "As the first step in building a Penrose diagram, and wherever causal structure matters more than distances.",
+  "whenNotTo": "In SI units as written: put ct in place of t. In curved spacetime the radius is replaced by a stretched (tortoise) coordinate.",
+  "commonMistakes": "Mixing up which coordinate belongs to outgoing light. Forgetting that c = 1 here.",
+  "validity": "A definition, for flat spacetime in spherical coordinates with c = 1.",
+  "symbols": {
+    "u": "Retarded null coordinate: constant along outgoing light rays.",
+    "v": "Advanced null coordinate: constant along ingoing light rays.",
+    "t": "Time coordinate, in units where c = 1.",
+    "r": "Radial coordinate."
+  }
+}

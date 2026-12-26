@@ -1,0 +1,13 @@
+{
+  "name": "Magnetization",
+  "whatItSolves": "Defines the magnetization of a material as the vector sum of its atomic magnetic moments per unit volume. It says how aligned the atoms are: about 10⁶ A/m for saturated iron, a few hundred for a paramagnet at room temperature.",
+  "whenToUse": "Describing any magnetized material, as the first step toward its bound currents, the H field and its susceptibility.",
+  "whenNotTo": "Volumes so small that they hold only a few atoms, where the average jumps about.",
+  "commonMistakes": "Adding the sizes of the moments instead of the vectors: randomly pointing moments sum to nearly zero. Confusing M (A/m) with the moment m (A·m²).",
+  "validity": "A definition, as an average over a volume that is small on the scale of the sample and large on the scale of atoms.",
+  "symbols": {
+    "M": "The magnetization: the magnetic moment per cubic metre of material.",
+    "V": "A small volume of the material, large enough to hold many atoms.",
+    "m_i": "The magnetic moment of atom i inside that volume."
+  }
+}

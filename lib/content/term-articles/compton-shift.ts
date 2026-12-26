@@ -144,8 +144,8 @@ export const comptonShift: TermArticle = {
   table: {
     title: { en: "The Compton shift by scattering angle", he: "הסטת קומפטון לפי זווית הפיזור" },
     intro: {
-      en: "Computed for a free electron at rest from the CODATA 2018 Compton wavelength, 2.42631 pm. The middle columns use molybdenum K-alpha X-rays, 71.1 pm and 17.4 keV, as in Compton's experiment; the last uses the 662 keV gamma rays of caesium-137.",
-      he: "מחושבת לאלקטרון חופשי במנוחה מאורך גל קומפטון של CODATA 2018, ⁦2.42631 pm⁩. העמודות האמצעיות משתמשות בקרני רנטגן ⁦K-alpha⁩ של מוליבדן, ⁦71.1 pm⁩ ו־⁦17.4 keV⁩, כמו בניסוי של קומפטון; האחרונה משתמשת בקרני הגמא של ⁦662 keV⁩ של צזיום־137.",
+      en: "Computed for a free electron at rest from the CODATA 2022 Compton wavelength, 2.42631 pm. The middle columns use molybdenum K-alpha X-rays, 71.1 pm and 17.4 keV, as in Compton's experiment; the last uses the 662 keV gamma rays of caesium-137.",
+      he: "מחושבת לאלקטרון חופשי במנוחה מאורך גל קומפטון של CODATA 2022, ⁦2.42631 pm⁩. העמודות האמצעיות משתמשות בקרני רנטגן ⁦K-alpha⁩ של מוליבדן, ⁦71.1 pm⁩ ו־⁦17.4 keV⁩, כמו בניסוי של קומפטון; האחרונה משתמשת בקרני הגמא של ⁦662 keV⁩ של צזיום־137.",
     },
     header: [
       { en: "Angle θ", he: "זווית ⁦θ⁩" },

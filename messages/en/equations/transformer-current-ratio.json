@@ -1,0 +1,15 @@
+{
+  "name": "Transformer Current Ratio",
+  "whatItSolves": "Gives the current ratio of an ideal transformer: the reciprocal of the voltage ratio. Step the voltage up tenfold and the current falls tenfold.",
+  "whenToUse": "Finding the current drawn from the supply for a given load, and sizing the wire of each winding.",
+  "whenNotTo": "A transformer with no load, where the small magnetising current in the primary does not follow this ratio.",
+  "commonMistakes": "Using the same ratio as for voltage. Forgetting the magnetising current at light load.",
+  "validity": "Exact for an ideal transformer; it follows from the voltage ratio and the power balance.",
+  "symbols": {
+    "I_s": "The secondary current.",
+    "I_p": "The primary current.",
+    "N_p": "The number of turns on the primary.",
+    "N_s": "The number of turns on the secondary.",
+    "n": "The turns ratio, N_s divided by N_p."
+  }
+}

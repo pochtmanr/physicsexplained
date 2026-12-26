@@ -1,0 +1,16 @@
+{
+  "name": "Radiation Pattern of a Dipole",
+  "whatItSolves": "Gives how the power radiated by an oscillating dipole is spread over directions. The sin²θ shape is a doughnut: nothing along the axis, most at right angles to it.",
+  "whenToUse": "Short antennas, and the scattering of light by small particles and molecules.",
+  "whenNotTo": "Antennas comparable with the wavelength, whose patterns have a different shape.",
+  "commonMistakes": "Confusing power per solid angle with power per area; divide by r² for the intensity. Measuring θ from the equator.",
+  "validity": "Exact for a small dipole, averaged over a cycle.",
+  "symbols": {
+    "dPdOmega": "The time-averaged power radiated per unit solid angle in the direction θ.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "p_0": "The amplitude of the oscillating dipole moment.",
+    "omega": "The angular frequency.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "theta": "The angle from the axis of the dipole."
+  }
+}

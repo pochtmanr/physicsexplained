@@ -1,0 +1,13 @@
+{
+  "name": "The Hamiltonian as Total Energy",
+  "whatItSolves": "Says that for a system whose Lagrangian does not depend on time explicitly, the Hamiltonian is the total energy, kinetic plus potential, and stays constant.",
+  "whenToUse": "Isolated systems. Compare the Lagrangian, which is T − V.",
+  "whenNotTo": "With coordinates that depend on time, such as a bead on a wire that is turned at a set rate, H can differ from T + V.",
+  "commonMistakes": "Confusing it with the Lagrangian T − V. Assuming it for a system driven from outside.",
+  "validity": "Holds when the Lagrangian has no explicit time dependence, the potential does not depend on velocity and the coordinates are fixed in time.",
+  "symbols": {
+    "H": "Hamiltonian.",
+    "T": "Kinetic energy.",
+    "V": "Potential energy."
+  }
+}

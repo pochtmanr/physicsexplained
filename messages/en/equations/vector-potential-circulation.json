@@ -1,0 +1,15 @@
+{
+  "name": "Circulation of the Vector Potential",
+  "whatItSolves": "Says that the line integral of A round any closed loop equals the magnetic flux through it. It is Stokes' theorem applied to B = ∇×A. The result does not depend on the gauge, even though A itself does.",
+  "whenToUse": "Finding A for symmetric fields, such as outside a long solenoid where B is zero but A is not, and in the Aharonov-Bohm effect.",
+  "whenNotTo": "An open path, whose integral changes with the gauge.",
+  "commonMistakes": "Concluding that A is zero wherever B is zero. Forgetting flux confined inside the loop, as in a solenoid.",
+  "validity": "Exact.",
+  "symbols": {
+    "A": "The vector potential on the closed loop.",
+    "dl": "A short step along the loop.",
+    "B": "The magnetic field on a surface spanning the loop.",
+    "dS": "A small patch of that surface.",
+    "Phi_B": "The magnetic flux through the loop."
+  }
+}

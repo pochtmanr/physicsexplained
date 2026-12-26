@@ -16,6 +16,17 @@ import * as dictionaryElectrostatics3 from "./dictionary-electrostatics-3";
 import * as dictionaryElectrostatics4 from "./dictionary-electrostatics-4";
 import * as dictionaryElectrostatics5 from "./dictionary-electrostatics-5";
 import * as dictionaryElectrostatics6 from "./dictionary-electrostatics-6";
+import { equations as fieldsInMatterEquations } from "./equations-fields-in-matter";
+import { equations as magnetostaticsEquations } from "./equations-magnetostatics";
+import { equations as magnetismInMatterEquations } from "./equations-magnetism-in-matter";
+import { equations as inductionEquations } from "./equations-induction";
+import { equations as circuitsEquations } from "./equations-circuits";
+import { equations as maxwellEquations } from "./equations-maxwell";
+import { equations as emWavesVacuumEquations } from "./equations-em-waves-vacuum";
+import { equations as opticsEquations } from "./equations-optics";
+import { equations as radiationEquations } from "./equations-radiation";
+import { equations as emRelativityEquations } from "./equations-em-relativity";
+import { equations as foundationsEquations } from "./equations-foundations";
 
 export { coulombsLaw, electricField, gaussLaw, electricPotential, capacitance, conductors, methodOfImages };
 
@@ -26,5 +37,22 @@ export const ELECTROMAGNETISM_GUIDES: Readonly<Record<string, FigureGuide>> = Ob
   {},
   ...PARTS.map((part) => part.guides),
 );
-export const ELECTROMAGNETISM_EQUATIONS: readonly Equation[] = TOPICS.flatMap((topic) => topic.equations);
+// Equations of modules 2 to 12, one file per module (topics without their own data file yet).
+const MODULE_EQUATIONS: readonly (readonly Equation[])[] = [
+  fieldsInMatterEquations,
+  magnetostaticsEquations,
+  magnetismInMatterEquations,
+  inductionEquations,
+  circuitsEquations,
+  maxwellEquations,
+  emWavesVacuumEquations,
+  opticsEquations,
+  radiationEquations,
+  emRelativityEquations,
+  foundationsEquations,
+];
+export const ELECTROMAGNETISM_EQUATIONS: readonly Equation[] = [
+  ...TOPICS.flatMap((topic) => topic.equations),
+  ...MODULE_EQUATIONS.flat(),
+];
 export const ELECTROMAGNETISM_PROBLEMS: readonly Problem[] = TOPICS.flatMap((topic) => topic.problems);

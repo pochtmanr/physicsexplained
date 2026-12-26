@@ -1,0 +1,15 @@
+{
+  "name": "Exponential Approach to Thermal Equilibrium",
+  "whatItSolves": "Gives the temperature of a body a time t after it was put in contact with surroundings at a fixed temperature. The gap to the final temperature shrinks by the same fraction in every equal interval of time. Known as Newton's law of cooling.",
+  "whenToUse": "A cup of coffee cooling in a room, a thermometer settling to its reading, a block warming in a bath. With two readings at known times it gives the rate k, and from that the time to reach any temperature.",
+  "whenNotTo": "When the surroundings change temperature as well, or when the body is not at one temperature throughout. For very hot bodies that lose heat mostly by radiation, and across a change of state, where the temperature stays fixed while heat still flows.",
+  "commonMistakes": "Letting the temperature itself decay to zero instead of the gap to the equilibrium temperature. Using the starting temperature where the starting gap is needed. Mixing minutes and seconds between k and t. Expecting the body to reach or pass the equilibrium temperature in a finite time.",
+  "validity": "Holds when the rate of heat flow is proportional to the temperature difference, the surroundings stay at one temperature and the body is at a uniform temperature. Good for modest temperature differences.",
+  "symbols": {
+    "T": "Temperature of the body at time t. Kelvin or degrees Celsius, as long as all three temperatures use the same scale.",
+    "T_eq": "Equilibrium temperature: that of the surroundings, which the body ends at.",
+    "T0": "Temperature of the body at t = 0.",
+    "k": "Rate constant: larger when the body and the surroundings exchange heat more easily. The gap falls by a factor e in a time 1/k.",
+    "t": "Time since the start."
+  }
+}

@@ -17,6 +17,14 @@ describe("searchCatalog", () => {
     });
   });
 
+  it("keeps a place for every kind that matched, however many equations match", () => {
+    const hits = searchCatalog("pendulum");
+    expect(hits.length).toBeLessThanOrEqual(8);
+    const kinds = new Set(hits.map((h) => h.kind));
+    expect(kinds.has("topic")).toBe(true);
+    expect(kinds.has("equation")).toBe(true);
+  });
+
   it("keeps to one kind and to the limit", () => {
     const hits = searchCatalog("e", "dictionary", 3);
     expect(hits.length).toBeLessThanOrEqual(3);

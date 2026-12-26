@@ -1,0 +1,15 @@
+{
+  "name": "Duane-Hunt Limit",
+  "whatItSolves": "Gives the shortest wavelength an X-ray tube can emit at a given voltage. At 50 kV it is about 24.8 pm. The sharp edge was an early, precise way of measuring h/e.",
+  "whenToUse": "X-ray tubes for imaging and crystallography, and any electron beam striking a target.",
+  "whenNotTo": "The wavelength of the electrons themselves, which is given by the de Broglie relation.",
+  "commonMistakes": "Confusing the cutoff with the peak of the spectrum, which lies at a longer wavelength. Using kilovolts without converting.",
+  "validity": "Exact; it is the cutoff energy eU written as a wavelength with E = hc/λ.",
+  "symbols": {
+    "lambda_min": "The shortest wavelength in the spectrum.",
+    "h": "The Planck constant, exactly 6.62607015 × 10⁻³⁴ J·s.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "e": "The elementary charge, exactly 1.602176634 × 10⁻¹⁹ C.",
+    "U": "The accelerating voltage of the tube."
+  }
+}

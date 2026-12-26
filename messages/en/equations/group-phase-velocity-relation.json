@@ -1,0 +1,14 @@
+{
+  "name": "Group Velocity from Phase Velocity",
+  "whatItSolves": "Gives the group velocity as the phase velocity plus a correction that depends on how the phase velocity changes with wavenumber.",
+  "whenToUse": "When the phase velocity is known as a function of k. If shorter waves travel slower, the group is slower than the crests.",
+  "whenNotTo": "Without dispersion the correction is zero.",
+  "commonMistakes": "Getting the sign of the correction wrong. Taking the derivative with respect to wavelength without changing the formula.",
+  "validity": "Exact; it follows from ω = v_p·k by differentiating.",
+  "symbols": {
+    "v_g": "Group velocity.",
+    "v_p": "Phase velocity.",
+    "k": "Wavenumber.",
+    "dvp_dk": "Rate of change of the phase velocity with wavenumber."
+  }
+}

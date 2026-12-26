@@ -1,0 +1,14 @@
+{
+  "name": "Net Charge of a Current-Carrying Wire in the Electron Frame",
+  "whatItSolves": "Gives the line charge that a neutral current-carrying wire shows to an observer moving with its conduction electrons. The ions, now moving, are packed closer by length contraction (γn₀e); the electrons, now at rest, are spread out (n₀e/γ). The difference is a net positive charge, whose electric field is what the laboratory calls the magnetic force.",
+  "whenToUse": "Explaining magnetic forces between currents as electrostatics seen from another frame.",
+  "whenNotTo": "The laboratory frame, in which the wire is neutral.",
+  "commonMistakes": "Expecting the effect to be negligible because drift speeds are millimetres per second: the huge number of charges makes up for the tiny γ − 1/γ.",
+  "validity": "Exact for a wire that is neutral in the laboratory, where its ions are at rest. Despite the symbol, it is a charge per unit length.",
+  "symbols": {
+    "rho_net": "The net charge per metre of the wire, seen from the rest frame of its conduction electrons.",
+    "e": "The elementary charge, exactly 1.602176634 × 10⁻¹⁹ C.",
+    "n_0": "The number of ions per metre, equal in the laboratory to the number of conduction electrons per metre.",
+    "gamma": "The Lorentz factor for the drift speed of the electrons."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Four-Velocity",
+  "whatItSolves": "Defines the velocity of a particle as a four-vector: the tangent to its world line, taken with respect to its own proper time so that it transforms like position does.",
+  "whenToUse": "For a particle with mass, to build the four-momentum p = mu and to transform velocities with the boost matrix.",
+  "whenNotTo": "For light: a photon has no proper time, so it has no four-velocity. Use its four-momentum.",
+  "commonMistakes": "Differentiating with respect to the lab time t: the result is not a four-vector. Forgetting the factor γ on the space components. Expecting the time component to be zero for a body at rest: it is c.",
+  "validity": "A definition, exact for any particle with mass in special relativity, with dτ = dt/γ.",
+  "symbols": {
+    "u": "Four-velocity: the rate of change of the spacetime position with the proper time of the particle.",
+    "x": "Spacetime position (ct, x, y, z).",
+    "tau": "Proper time of the particle.",
+    "gamma": "Lorentz factor of the particle.",
+    "v": "Components of the ordinary velocity.",
+    "c": "Speed of light in vacuum."
+  }
+}

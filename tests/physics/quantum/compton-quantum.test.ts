@@ -23,8 +23,8 @@ const deg = (d: number) => (d * Math.PI) / 180;
 const keV = 1e3 * ELEMENTARY_CHARGE;
 
 describe("Compton wavelength and shift", () => {
-  it("λ_C = h/(m_e c) = 2.42631 pm (CODATA 2018: 2.42631023867 pm)", () => {
-    expect(COMPTON_WAVELENGTH * 1e12).toBeCloseTo(2.42631023867, 8);
+  it("λ_C = h/(m_e c) = 2.42631 pm (CODATA 2022: 2.42631023538 pm)", () => {
+    expect(COMPTON_WAVELENGTH * 1e12).toBeCloseTo(2.42631023538, 8);
     expect(COMPTON_WAVELENGTH * 1e12).toBeCloseTo(2.426, 3);
   });
 

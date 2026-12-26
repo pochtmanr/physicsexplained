@@ -1,0 +1,15 @@
+{
+  "name": "Evaporation Time of a Black Hole",
+  "whatItSolves": "Gives the lifetime of a black hole that radiates into empty space. The luminosity goes as 1/M², so the lifetime goes as M³: about 2 × 10⁶⁷ years for one solar mass.",
+  "whenToUse": "For order-of-magnitude lifetimes, and to find the mass of a primordial black hole that would be evaporating today.",
+  "whenNotTo": "For a hole that is absorbing matter or background radiation. As a precise number: it counts photons only and treats the hole as a perfect black body.",
+  "commonMistakes": "Scaling the lifetime with M or M². Giving M in solar masses without converting to kilograms.",
+  "validity": "Semiclassical estimate from the Stefan–Boltzmann law with the horizon area and the Hawking temperature.",
+  "symbols": {
+    "tau": "Time for the hole to evaporate completely.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Starting mass of the black hole.",
+    "hbar": "Reduced Planck constant, h/2π.",
+    "c": "Speed of light in vacuum."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Malus's Law",
+  "whatItSolves": "Gives the intensity of linearly polarized light after a polarizer. Only the component of the field along the polarizer's axis passes, E₀cos θ, and intensity goes as the square of the field. For an analyser set at angle θ after a polarizer at angle α, the angle to use is θ − α.",
+  "whenToUse": "Pairs of polarizers, polarizing sunglasses, LCD pixels, and measuring an unknown polarization direction.",
+  "whenNotTo": "Unpolarized light, of which an ideal polarizer passes one half whatever its angle. Circularly polarized light, which also passes one half.",
+  "commonMistakes": "Using cos θ in place of cos²θ. Applying it to the first polarizer with unpolarized light. Forgetting that a third polarizer placed between two crossed ones lets light through: at 45° the output is I₀/8 of the unpolarized input.",
+  "validity": "Exact for ideal polarizers and fully linearly polarized light.",
+  "symbols": {
+    "I": "The intensity that passes the polarizer.",
+    "I_0": "The intensity of the linearly polarized light arriving.",
+    "theta": "The angle between the light's polarization and the axis of the polarizer."
+  }
+}

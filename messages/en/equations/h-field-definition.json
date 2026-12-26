@@ -1,0 +1,14 @@
+{
+  "name": "The H Field",
+  "whatItSolves": "Defines the field H by taking the material's own contribution, M, out of B/μ₀. What is left responds to the free currents alone, the ones you control in wires.",
+  "whenToUse": "Magnetic circuits, cores and any problem with magnetic materials where you know the free current. Find H from the current, then B from the material's response.",
+  "whenNotTo": "The force on a moving charge or a wire, which is set by B and not by H.",
+  "commonMistakes": "Treating H and B as the same field in different units. Forgetting that inside a permanent magnet H can point opposite to B. Mixing A/m with tesla.",
+  "validity": "A definition, true in every material. For vectors it holds component by component; the form here is for one line.",
+  "symbols": {
+    "H": "The auxiliary field H along the chosen line.",
+    "B": "The total magnetic field at the same point, along the same line.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "M": "The magnetization of the material at that point, along the same line; zero in vacuum."
+  }
+}

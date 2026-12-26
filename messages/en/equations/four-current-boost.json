@@ -1,0 +1,17 @@
+{
+  "name": "Boost of the Four-Current",
+  "whatItSolves": "Gives the charge density and current density seen from a frame moving along x. They mix exactly as time and position do. A neutral wire carrying a current acquires a net charge density in a moving frame; the components of J across the boost are unchanged.",
+  "whenToUse": "Changing frames in problems with currents and charges, such as the forces between current-carrying wires.",
+  "whenNotTo": "Boosts in other directions without first resolving J along and across the motion.",
+  "commonMistakes": "Expecting a neutral wire to stay neutral in every frame. Forgetting the factor c that goes with ρ.",
+  "validity": "Exact; it is the Lorentz transformation applied to (cρ, J).",
+  "symbols": {
+    "rho_new": "The charge density in the moving frame.",
+    "J_x_new": "The current density along the boost, in the moving frame.",
+    "gamma": "The Lorentz factor of the boost, 1/√(1 − β²).",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "rho": "The charge density in the original frame.",
+    "beta": "The speed of the moving frame as a fraction of c, along +x.",
+    "J_x": "The current density along x in the original frame."
+  }
+}

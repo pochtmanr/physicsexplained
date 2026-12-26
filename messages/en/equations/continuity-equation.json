@@ -1,0 +1,14 @@
+{
+  "name": "Continuity Equation",
+  "whatItSolves": "Says that the volume of an incompressible fluid passing each second is the same at every cross-section of a pipe: where the pipe narrows the fluid speeds up.",
+  "whenToUse": "Nozzles, pipes that change width, rivers, blood vessels. Half the area means twice the speed.",
+  "whenNotTo": "A gas whose density changes along the pipe needs ρ·A·v. A pipe that leaks or branches needs each branch counted.",
+  "commonMistakes": "Using the ratio of the diameters instead of the areas. Expecting the fluid to slow down in a narrow section.",
+  "validity": "Exact for steady flow of a fluid of constant density, with v the average speed over the cross-section.",
+  "symbols": {
+    "A1": "Cross-section area at point 1.",
+    "v1": "Speed of the fluid at point 1.",
+    "A2": "Cross-section area at point 2.",
+    "v2": "Speed of the fluid at point 2."
+  }
+}

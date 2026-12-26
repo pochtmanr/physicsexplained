@@ -1,0 +1,13 @@
+{
+  "name": "Mutual Inductance",
+  "whatItSolves": "Defines the mutual inductance of two coils: the flux linking the second per ampere in the first. It depends only on the geometry of the pair and what lies between them, and it is the same whichever coil carries the current.",
+  "whenToUse": "Transformers, wireless chargers, RFID cards, and unwanted pickup between neighbouring circuits.",
+  "whenNotTo": "Cores driven into saturation, where the linkage is no longer proportional to the current.",
+  "commonMistakes": "Assuming M differs depending on which coil is driven. Confusing M with either coil's self-inductance.",
+  "validity": "A definition, with M constant for linear materials.",
+  "symbols": {
+    "Phi_21": "The flux linkage through coil 2 made by the current in coil 1.",
+    "M": "The mutual inductance of the pair of coils.",
+    "I_1": "The current in coil 1."
+  }
+}

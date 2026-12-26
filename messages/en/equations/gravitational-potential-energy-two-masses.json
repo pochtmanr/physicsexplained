@@ -1,0 +1,15 @@
+{
+  "name": "Gravitational Potential Energy of Two Masses",
+  "whatItSolves": "Gives the gravitational potential energy of a mass m at distance r from a mass M, with zero at infinite separation. It is negative: energy must be added to pull the two apart.",
+  "whenToUse": "Orbits, escape, falling from great heights, any case where g is not constant along the path.",
+  "whenNotTo": "Near the ground use m·g·h, which is this formula's change over a small height.",
+  "commonMistakes": "Dropping the minus sign. Using r² in the denominator. Measuring r from the surface. Mixing this zero at infinity with heights measured from the ground.",
+  "validity": "Exact in Newtonian gravity for point masses or spherically symmetric bodies outside each other, with the zero at infinity.",
+  "symbols": {
+    "U": "Gravitational potential energy of the pair.",
+    "G": "Gravitational constant.",
+    "M": "Mass of the central body.",
+    "m": "Mass of the smaller body.",
+    "r": "Distance between the centres."
+  }
+}

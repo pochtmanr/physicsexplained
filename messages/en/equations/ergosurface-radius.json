@@ -1,0 +1,14 @@
+{
+  "name": "Static Limit of a Kerr Black Hole",
+  "whatItSolves": "Gives the surface where g_tt = 0. Inside it nothing can stay at rest relative to the distant stars; everything is dragged round with the hole. The region between it and the horizon is the ergosphere.",
+  "whenToUse": "For the shape of the ergosphere: it touches the horizon at the poles and reaches r = 2M at the equator.",
+  "whenNotTo": "As the horizon: a body can still leave the ergosphere. With M in kilograms.",
+  "commonMistakes": "Confusing the static limit with the event horizon. Using sin θ in place of cos θ, which puts the bulge at the poles.",
+  "validity": "Exact for the Kerr metric, in units where GM/c² is written M; θ is between 0 and π, and the angle form returns the value in the northern half.",
+  "symbols": {
+    "r_E": "Radius of the static limit (ergosurface) at polar angle θ.",
+    "M": "Mass of the hole written as a length, GM/c² (geometric units).",
+    "a": "Spin parameter, a = J/(Mc): the angular momentum per unit mass, as a length.",
+    "theta": "Polar angle, measured from the rotation axis."
+  }
+}

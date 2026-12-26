@@ -1,0 +1,15 @@
+{
+  "name": "Current Growth in an RL Circuit",
+  "whatItSolves": "Gives the current in a coil after a battery is connected through a resistor. The back-EMF holds the current back at first; it then rises toward V₀/R, reaching 63.2 percent of that after one time constant.",
+  "whenToUse": "Switching on a relay, an electromagnet or a motor winding from rest.",
+  "whenNotTo": "A circuit that already carries current when the switch closes, or a supply that varies.",
+  "commonMistakes": "Expecting the full current at once. Treating R and τ as independent when L is fixed.",
+  "validity": "Exact for an ideal series RL circuit with zero current at the start.",
+  "symbols": {
+    "I": "The current at time t.",
+    "V_0": "The voltage of the battery.",
+    "R": "The resistance.",
+    "t": "The time since the switch was thrown.",
+    "tau": "The RL time constant, L divided by R."
+  }
+}

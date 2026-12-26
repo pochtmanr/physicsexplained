@@ -67,6 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/about", "monthly", 0.6, locales],
     ["/app", "monthly", 0.7, locales],
     ["/teach", "monthly", 0.6, locales],
+    ["/connect", "monthly", 0.6, locales],
     ["/physicists", "monthly", 0.7, locales],
     ["/dictionary", "monthly", 0.7, locales],
     ["/branches", "monthly", 0.8, locales],

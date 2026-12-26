@@ -1,0 +1,13 @@
+{
+  "name": "Energy Density of a Magnetic Field",
+  "whatItSolves": "Gives the energy held in each cubic metre of space where there is a magnetic field. It is a property of the field itself, whatever made it, and the twin of ½ε₀E² for the electric field.",
+  "whenToUse": "The energy in magnets and coils, the magnetic pressure on a conductor, and the energy carried by electromagnetic waves.",
+  "whenNotTo": "Inside magnetic materials, where the form ½H·B applies.",
+  "commonMistakes": "Forgetting that the field is squared. Putting μ₀ in the numerator, by analogy with the electric form.",
+  "validity": "Exact in vacuum, and to a very good approximation in air.",
+  "symbols": {
+    "u": "The energy stored in each cubic metre of magnetic field.",
+    "B": "The size of the magnetic field at that place.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A²."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Charging a Capacitor Through a Resistor",
+  "whatItSolves": "Gives the voltage on a capacitor as it charges from empty through a resistor. It rises quickly at first, then ever more slowly toward the battery voltage.",
+  "whenToUse": "An uncharged capacitor connected at t = 0 to a steady supply through a resistor.",
+  "whenNotTo": "A capacitor that starts with some charge, or a supply that changes with time. Those need the general solution of the same equation.",
+  "commonMistakes": "Using the discharge formula for charging. Expecting the capacitor to reach the supply voltage in a finite time. Half the energy the battery delivers is lost in the resistor, whatever its value.",
+  "validity": "Exact for an ideal series RC circuit starting uncharged.",
+  "symbols": {
+    "V_c": "The voltage across the capacitor at time t.",
+    "V_0": "The voltage of the battery.",
+    "t": "The time since the switch was thrown.",
+    "tau": "The RC time constant, R times C."
+  }
+}

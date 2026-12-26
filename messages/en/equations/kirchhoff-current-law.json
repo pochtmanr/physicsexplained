@@ -1,0 +1,12 @@
+{
+  "name": "Kirchhoff's Current Law",
+  "whatItSolves": "Says that the currents into any junction add up to the currents out of it. Charge does not pile up at a node. Counting currents in as positive and currents out as negative, the sum at a node is zero.",
+  "whenToUse": "Every junction of every circuit; with the loop rule it gives enough equations to find all the currents.",
+  "whenNotTo": "The plate of a capacitor taken on its own, where charge does build up; include the whole capacitor and the rule holds.",
+  "commonMistakes": "Sign errors from not fixing a direction for each current first. Writing one more node equation than is independent.",
+  "validity": "Exact for steady currents; it is the conservation of charge. It holds at any instant when the junction stores no charge.",
+  "symbols": {
+    "I_in": "Each current flowing into the junction.",
+    "I_out": "Each current flowing out of the junction."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Gravitational Potential",
+  "whatItSolves": "Gives the gravitational potential at distance r from a mass M: the potential energy per kilogram of a body placed there, with zero taken at infinity.",
+  "whenToUse": "Energy problems in orbits and escape. The potential energy of a mass m is m·Φ. The field is minus the gradient of Φ.",
+  "whenNotTo": "Near the ground, where heights are small compared with the planet's radius, the simpler g·h per kilogram is enough.",
+  "commonMistakes": "Dropping the minus sign. Dividing by r² as in the force law. Taking the zero at the surface while using this formula.",
+  "validity": "Exact in Newtonian gravity outside a point mass or a spherically symmetric body, with the zero of potential at infinity.",
+  "symbols": {
+    "Phi": "Gravitational potential: potential energy per unit mass.",
+    "G": "Gravitational constant.",
+    "M": "Mass that makes the field.",
+    "r": "Distance from the centre of the mass."
+  }
+}

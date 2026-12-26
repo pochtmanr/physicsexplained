@@ -1,0 +1,14 @@
+{
+  "name": "Temperature after Repeated Cooling Steps",
+  "whatItSolves": "Gives the temperature after n cooling steps when each step keeps a fixed fraction r of the temperature before it. The result is above zero for every finite number of steps, which is the unattainability form of the third law.",
+  "whenToUse": "Illustrating why absolute zero cannot be reached in a finite number of operations. Counting the steps needed to get below a chosen temperature.",
+  "whenNotTo": "As a model of a real refrigerator, whose steps do not keep a constant fraction. With r equal to or greater than 1, which is not cooling.",
+  "commonMistakes": "Subtracting a fixed amount per step in place of multiplying by a fixed fraction. Concluding that enough steps reach exactly zero.",
+  "validity": "A simple model with a constant ratio r between 0 and 1.",
+  "symbols": {
+    "T_n": "Absolute temperature after n steps.",
+    "T0": "Starting absolute temperature.",
+    "r": "Fraction of the temperature kept in each step.",
+    "n": "Number of steps."
+  }
+}

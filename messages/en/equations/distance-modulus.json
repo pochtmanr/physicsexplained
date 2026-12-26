@@ -1,0 +1,12 @@
+{
+  "name": "Distance Modulus",
+  "whatItSolves": "Turns a luminosity distance into the logarithmic measure astronomers use: how much fainter an object looks than it would at 10 parsecs.",
+  "whenToUse": "For standard candles such as type Ia supernovae: the measured modulus at each redshift traces the expansion history. This is how the acceleration of the expansion was found.",
+  "whenNotTo": "With the distance in metres or light-years: here d_L is in parsecs.",
+  "commonMistakes": "Using the natural logarithm. Forgetting that five magnitudes are a factor of 100 in brightness. Ignoring dimming by dust.",
+  "validity": "A definition.",
+  "symbols": {
+    "mu": "Distance modulus: apparent minus absolute magnitude.",
+    "d_L": "Luminosity distance, in parsecs."
+  }
+}

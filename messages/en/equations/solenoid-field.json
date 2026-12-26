@@ -1,0 +1,14 @@
+{
+  "name": "Field Inside a Long Solenoid",
+  "whatItSolves": "Gives the uniform magnetic field inside a long, tightly wound coil. It depends on the turns per metre and the current, not on the radius or on where you are inside.",
+  "whenToUse": "Well inside a solenoid much longer than it is wide: laboratory magnets, MRI bores, inductors.",
+  "whenNotTo": "Near the ends, where the field drops to about half. Short, fat coils. A coil with an iron core, where μ₀ is replaced by the core's permeability.",
+  "commonMistakes": "Using the total number of turns instead of turns per metre. Expecting the field to depend on the coil's radius. Applying it outside the coil, where the field is nearly zero.",
+  "validity": "Exact for an endless, closely wound solenoid in vacuum; a good approximation deep inside a long one.",
+  "symbols": {
+    "B": "The size of the field inside the solenoid, along its axis.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "n": "The number of turns per metre of length.",
+    "I": "The current in the winding."
+  }
+}

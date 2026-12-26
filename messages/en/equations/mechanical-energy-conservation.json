@@ -1,0 +1,15 @@
+{
+  "name": "Conservation of Mechanical Energy",
+  "whatItSolves": "Relates the speed of a body to its height when only gravity does work on it: kinetic plus potential energy at any height y equals the potential energy at the height h where it was at rest.",
+  "whenToUse": "Falling and thrown bodies, frictionless slides and ramps, pendulums, roller coasters. It gives the speed at any height without following the motion in time.",
+  "whenNotTo": "Friction, air drag or any other force that turns motion into heat removes mechanical energy; then the sum falls. If the body starts with a speed, add its starting kinetic energy on the right. A rolling body also has rotational energy.",
+  "commonMistakes": "Using it when friction matters. Measuring y and h from different levels. Keeping the mass in the answer for the speed: it cancels. Expecting the result to depend on the shape of the path.",
+  "validity": "Holds when only conservative forces do work, here uniform gravity near the Earth's surface, for a body released from rest at height h. Heights are measured from one common level.",
+  "symbols": {
+    "m": "Mass of the body; it cancels from the result.",
+    "v": "Speed of the body at height y.",
+    "g": "Acceleration of free fall.",
+    "y": "Height of the body at the moment considered.",
+    "h": "Height at which the body is at rest (its highest point)."
+  }
+}

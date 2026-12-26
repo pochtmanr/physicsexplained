@@ -1,0 +1,15 @@
+{
+  "name": "Planck Length and Planck Energy",
+  "whatItSolves": "Gives the one length and the one energy that can be built from ħ, G and c. They mark the scale at which quantum effects of gravity can no longer be ignored and general relativity is expected to fail.",
+  "whenToUse": "To estimate where a theory of quantum gravity is needed: at the centre of black holes and at the earliest moments of the universe. The Planck length is some twenty orders of magnitude below the size of a proton.",
+  "whenNotTo": "As measured limits of nature: they are estimates from dimensional analysis, and no experiment reaches them.",
+  "commonMistakes": "Using h in place of ħ. Calling the Planck length a proven smallest length. Confusing the Planck energy with the energy of single particles in any accelerator: it is fifteen orders of magnitude beyond the LHC.",
+  "validity": "Definitions, from dimensional analysis.",
+  "symbols": {
+    "l_P": "Planck length.",
+    "E_P": "Planck energy (1.2 × 10¹⁹ GeV is about 2 × 10⁹ J).",
+    "hbar": "Reduced Planck constant, h/2π.",
+    "G": "Newtonian constant of gravitation.",
+    "c": "Speed of light in vacuum."
+  }
+}

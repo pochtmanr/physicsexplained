@@ -1,0 +1,12 @@
+{
+  "name": "Resistors in Parallel",
+  "whatItSolves": "Gives the resistance of resistors connected across the same two points, which all feel the same voltage. The reciprocals add, so the result is smaller than the smallest of them.",
+  "whenToUse": "Loads across a supply, shunts, and any group of branches between two nodes. Two equal resistors give half of one.",
+  "whenNotTo": "Resistors that carry the same current one after another; those are in series.",
+  "commonMistakes": "Forgetting to take the reciprocal at the end. Getting an answer larger than the smallest resistor, which cannot be right.",
+  "validity": "Exact, from the node rule: the currents add while the voltage is common.",
+  "symbols": {
+    "R_parallel": "The single resistance equivalent to the group.",
+    "R_k": "The resistances connected between the same two nodes."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Momentum and Wavenumber",
+  "whatItSolves": "The de Broglie relation written with the wavenumber k = 2π/λ: the momentum of a particle is ħ times the wavenumber of its wave.",
+  "whenToUse": "Whenever a matter wave is written as cos(kx − ωt): building wave packets, dispersion relations, and from there the Schrödinger equation.",
+  "whenNotTo": "With the wavelength used directly; then p = h/λ is the same statement. With a wavenumber counted in cycles per metre, which needs h in place of ħ.",
+  "commonMistakes": "Using h where ħ is meant, a factor of 2π. Using the spectroscopic wavenumber 1/λ.",
+  "validity": "Holds for any free particle, and for photons. It is the same law as λ = h/p.",
+  "symbols": {
+    "p": "Momentum of the particle.",
+    "hbar": "Reduced Planck constant, h/2π.",
+    "k": "Wavenumber of the wave, 2π/λ."
+  }
+}

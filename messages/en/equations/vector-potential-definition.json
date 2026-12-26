@@ -1,0 +1,12 @@
+{
+  "name": "Vector Potential",
+  "whatItSolves": "Defines the vector potential A as a field whose curl is the magnetic field. Because the divergence of any curl is zero, a field written this way has no magnetic monopoles automatically.",
+  "whenToUse": "Calculating fields of complicated currents, the Lagrangian of a charge in a field, quantum mechanics, and radiation.",
+  "whenNotTo": "Expecting A to be unique: many different A give the same B. A field with magnetic monopoles could not be written this way everywhere.",
+  "commonMistakes": "Treating A as directly measurable like B. Forgetting that adding the gradient of any function to A leaves B unchanged.",
+  "validity": "Always possible, because the divergence of B is zero everywhere.",
+  "symbols": {
+    "B": "The magnetic field.",
+    "A": "The vector potential."
+  }
+}

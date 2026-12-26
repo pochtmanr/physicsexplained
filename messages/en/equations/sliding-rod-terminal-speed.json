@@ -1,0 +1,15 @@
+{
+  "name": "Terminal Speed of a Rod on Rails",
+  "whatItSolves": "Gives the steady speed of a rod pulled along conducting rails in a magnetic field. The induced current feels a braking force B²L²v/R that grows with speed until it balances the pull.",
+  "whenToUse": "Magnetic braking and the simplest model of a generator under load. A stronger field, a longer rod or a lower resistance all brake harder.",
+  "whenNotTo": "The moments just after the pull begins, while the rod is still speeding up. Circuits with significant inductance.",
+  "commonMistakes": "Forgetting that both B and L are squared: one factor from the EMF, one from the force on the current. Leaving out friction when it matters.",
+  "validity": "Exact once the speed is steady, for a uniform field and a constant circuit resistance.",
+  "symbols": {
+    "v": "The steady speed the rod settles to.",
+    "F": "The constant external force pulling the rod.",
+    "R": "The resistance of the circuit the rod completes.",
+    "B": "The magnetic field, at right angles to the plane of the rails.",
+    "L": "The length of the rod between the rails."
+  }
+}

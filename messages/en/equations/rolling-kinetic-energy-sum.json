@@ -1,0 +1,15 @@
+{
+  "name": "Kinetic Energy of Translation and Rotation",
+  "whatItSolves": "Gives the kinetic energy of a rolling body as the sum of two parts: the motion of the centre of mass and the spin about it.",
+  "whenToUse": "Any body that moves and turns at once. With the rolling condition v = ω·R it becomes ½·m·v²·(1 + I/(m·R²)).",
+  "whenNotTo": "I must be taken about the axis through the centre of mass; with an axis elsewhere the split is different.",
+  "commonMistakes": "Counting only one of the two parts. Using a moment of inertia about the point of contact together with the ½·m·v² term, which counts the translation twice.",
+  "validity": "Exact for a rigid body turning about an axis of fixed direction through its centre of mass, whether or not it slips.",
+  "symbols": {
+    "KE": "Total kinetic energy.",
+    "m": "Mass of the body.",
+    "v": "Speed of the centre of mass.",
+    "I": "Moment of inertia about the axis through the centre of mass.",
+    "omega": "Angular speed of the body."
+  }
+}

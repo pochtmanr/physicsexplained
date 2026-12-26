@@ -1,0 +1,14 @@
+{
+  "name": "Thermal Efficiency",
+  "whatItSolves": "Gives the efficiency of a heat engine: the fraction of the heat taken from the hot reservoir that comes out as work. Since the work is Q_h − Q_c, it is also one minus the fraction of heat rejected.",
+  "whenToUse": "Rating any engine that works in a cycle. Finding the work from the heat supplied, or the heat rejected from the efficiency.",
+  "whenNotTo": "For refrigerators and heat pumps, which are rated by the coefficient of performance. For devices that do not turn heat into work, such as electric motors.",
+  "commonMistakes": "Dividing the work by the rejected heat. Giving the efficiency in per cent in one place and as a fraction in another. Expecting it to reach 1: it cannot exceed the Carnot efficiency for the two temperatures.",
+  "validity": "A definition, for a complete cycle of any heat engine. It lies between 0 and 1.",
+  "symbols": {
+    "eta": "Thermal efficiency, as a fraction.",
+    "W": "Net work delivered per cycle.",
+    "Q_h": "Heat taken from the hot reservoir per cycle.",
+    "Q_c": "Heat given to the cold reservoir per cycle."
+  }
+}

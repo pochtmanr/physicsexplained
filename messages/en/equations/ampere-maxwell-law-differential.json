@@ -1,0 +1,16 @@
+{
+  "name": "Ampère-Maxwell Law, Local Form",
+  "whatItSolves": "States point by point that a magnetic field curls round a current density and round a changing electric field. With Faraday's law it lets each field regenerate the other, which is an electromagnetic wave.",
+  "whenToUse": "Deriving the wave equation, fields in conductors and plasmas, and the conservation of charge.",
+  "whenNotTo": "Inside matter when only free currents are known; then the form with H and D is more convenient.",
+  "commonMistakes": "Dropping the displacement term at high frequency or in vacuum, where it is the only term. Sign errors when combining with Faraday's law.",
+  "validity": "Exact. In vacuum, with no current, it reads ∇×B = μ₀ε₀ ∂E/∂t.",
+  "symbols": {
+    "B": "The magnetic field.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "J": "The current density at the point.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "E": "The electric field.",
+    "t": "Time."
+  }
+}

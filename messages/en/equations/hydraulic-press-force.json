@@ -1,0 +1,14 @@
+{
+  "name": "Hydraulic Press",
+  "whatItSolves": "Gives the force on the large piston of a hydraulic machine from the force on the small one. The pressure added to the fluid is the same everywhere (Pascal's principle), so the forces are in the ratio of the areas.",
+  "whenToUse": "Car jacks, brakes, presses, excavators.",
+  "whenNotTo": "It gives force, not energy: the small piston must move further by the same ratio. A height difference between the pistons adds a hydrostatic term.",
+  "commonMistakes": "Using the ratio of the diameters instead of the areas. Expecting to gain work as well as force.",
+  "validity": "Holds for an enclosed fluid at rest that cannot be compressed, with both pistons at the same level and no friction.",
+  "symbols": {
+    "F2": "Force delivered by the large piston.",
+    "F1": "Force applied to the small piston.",
+    "A2": "Area of the large piston.",
+    "A1": "Area of the small piston."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Largest Extractable Energy of a Spinning Black Hole",
+  "whatItSolves": "States that at most about 29 % of the mass-energy of a black hole spinning at the maximum rate is rotational energy that can be extracted. The rest, the irreducible mass, is fixed by the horizon area, which cannot decrease.",
+  "whenToUse": "As the upper limit for any process that mines the spin of a black hole. For slower spin the fraction is 1 − M_irr/M, which is zero for a non-rotating hole.",
+  "whenNotTo": "As what a real process achieves: one Penrose event extracts far less.",
+  "commonMistakes": "Applying 29 % to every black hole. Forgetting that the limit comes from the area theorem.",
+  "validity": "Exact for an extremal Kerr black hole (a = GM/c²) in classical general relativity.",
+  "symbols": {
+    "E_extractable": "Rotational energy that can in principle be taken out.",
+    "M": "Mass of the black hole.",
+    "c": "Speed of light in vacuum."
+  }
+}

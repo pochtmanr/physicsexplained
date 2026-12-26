@@ -1,0 +1,14 @@
+{
+  "name": "Poisson Bracket",
+  "whatItSolves": "Defines the Poisson bracket of two functions on phase space, built from their slopes with respect to the coordinates and the momenta.",
+  "whenToUse": "Finding how quantities change in time, testing whether a quantity is conserved, and passing to quantum mechanics, where it becomes the commutator.",
+  "whenNotTo": "It needs coordinates and momenta that are conjugate to each other.",
+  "commonMistakes": "Swapping the order, which changes the sign. Forgetting the sum over all coordinates.",
+  "validity": "A definition. The bracket is antisymmetric, {f, g} = −{g, f}.",
+  "symbols": {
+    "f": "First function of the coordinates and momenta.",
+    "g": "Second function of the coordinates and momenta.",
+    "q_i": "Generalised coordinates.",
+    "p_i": "Momenta conjugate to them."
+  }
+}

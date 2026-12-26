@@ -159,7 +159,7 @@ export const equations: readonly Equation[] = [
   {
     slug: "drag-force-linear",
     latex: "F_d = b v,\\qquad b = 6\\pi\\eta r\\ \\text{(sphere)}",
-    relatedTopicSlugs: [TOPIC],
+    relatedTopicSlugs: [TOPIC, "viscosity-and-reynolds-number"],
     kind: "approximation",
     symbols: [F_D, B, V, ETA, { key: "r", tex: "r", unit: "m" }],
     forms: [
@@ -185,7 +185,7 @@ export const equations: readonly Equation[] = [
   {
     slug: "reynolds-number",
     latex: "\\mathrm{Re} = \\frac{\\rho v L}{\\eta}",
-    relatedTopicSlugs: [TOPIC],
+    relatedTopicSlugs: [TOPIC, "viscosity-and-reynolds-number"],
     kind: "definition",
     symbols: [{ key: "Re", tex: "\\mathrm{Re}", unit: "1" }, RHO, V, { key: "L", tex: "L", unit: "m" }, ETA],
     forms: [{ solvesFor: "v", tex: "v = \\frac{\\mathrm{Re}\\,\\eta}{\\rho L}" }],

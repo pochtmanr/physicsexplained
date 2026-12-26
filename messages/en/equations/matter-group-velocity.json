@@ -3,5 +3,13 @@
   "whatItSolves": "Gives the speed of a matter-wave packet: the slope of ω against k, which equals p/m, the speed of the particle itself.",
   "whenToUse": "Whenever a particle's wave has to be matched to its motion: beams, pulses, time of flight. With the full relativistic energy the slope is still the particle's speed, pc²/E.",
   "whenNotTo": "To follow a single crest. Crests move at ω/k, which is v/2 with kinetic energy only, or c²/v with the rest energy counted.",
-  "commonMistakes": "Taking ω/k for the particle's speed, which gives half the right answer. Concluding that a phase velocity c²/v above c breaks relativity: no energy or signal moves with the crests."
+  "commonMistakes": "Taking ω/k for the particle's speed, which gives half the right answer. Concluding that a phase velocity c²/v above c breaks relativity: no energy or signal moves with the crests.",
+  "symbols": {
+    "v_g": "Group velocity: the speed of the packet.",
+    "omega": "Angular frequency of the matter wave.",
+    "k": "Wavenumber of the matter wave.",
+    "hbar": "Reduced Planck constant.",
+    "m": "Mass of the particle.",
+    "p": "Momentum of the particle."
+  }
 }

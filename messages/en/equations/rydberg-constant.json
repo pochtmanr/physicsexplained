@@ -1,0 +1,15 @@
+{
+  "name": "Rydberg Constant from Bohr's Model",
+  "whatItSolves": "Gives the constant of the Rydberg formula in terms of the mass and charge of the electron, the electric constant, the Planck constant and the speed of light. Bohr's model turned a number fitted to the spectrum into one that can be calculated.",
+  "whenToUse": "Showing where the Rydberg constant comes from, or checking its value, 10 973 731.568 m⁻¹. It is the value for a nucleus too heavy to move.",
+  "whenNotTo": "For the lines of real hydrogen to more than three figures: the nucleus moves a little, and the constant becomes R∞/(1 + m_e/m_p), about 1.0968 × 10⁷ m⁻¹.",
+  "commonMistakes": "Writing h squared instead of h cubed: the squared form, without c, is the energy of the ground state. Forgetting the fourth power of e or the square of ε₀. Confusing the Rydberg constant, in m⁻¹, with the Rydberg energy, 13.6 eV.",
+  "symbols": {
+    "R_inf": "Rydberg constant for an infinitely heavy nucleus.",
+    "m_e": "Mass of the electron.",
+    "e": "Elementary charge.",
+    "eps0": "Electric constant, the permittivity of vacuum.",
+    "h": "Planck constant.",
+    "c": "Speed of light in vacuum."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Action",
+  "whatItSolves": "Defines the action of a path: the Lagrangian, kinetic minus potential energy, added up over time from the start of the path to its end.",
+  "whenToUse": "The principle of least action: of all paths between two fixed events, the real one makes the action stationary. That condition gives the equations of motion.",
+  "whenNotTo": "Friction and other dissipative forces do not fit this simple form.",
+  "commonMistakes": "Using T + V. Thinking of the action as a quantity at one instant; it belongs to a whole path. Taking stationary to mean always a minimum.",
+  "validity": "A definition. Its unit is the joule second.",
+  "symbols": {
+    "S": "Action of the path.",
+    "L": "Lagrangian along the path, kinetic minus potential energy.",
+    "t": "Time."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Kirchhoff's Voltage Law",
+  "whatItSolves": "Says that the voltage changes round any closed loop of a circuit add up to zero. A charge carried round the loop returns to the same potential, so the work done on it is zero.",
+  "whenToUse": "Every loop of every circuit: the source EMF equals the sum of the drops across the elements.",
+  "whenNotTo": "A loop threaded by a changing magnetic flux from outside, where an induced EMF must be added as a source.",
+  "commonMistakes": "Inconsistent signs for rises and drops. Walking through a resistor against the current and still counting a drop.",
+  "validity": "Exact when no changing magnetic flux threads the loop; it is the conservation of energy for a charge. Inductors are handled by counting their back-EMF as a voltage.",
+  "symbols": {
+    "V": "Each voltage rise or drop met on the way round the closed loop, with its sign."
+  }
+}

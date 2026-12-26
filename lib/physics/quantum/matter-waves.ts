@@ -18,8 +18,8 @@ import {
   SPEED_OF_LIGHT,
 } from "@/lib/physics/constants";
 
-/** Neutron mass, kg (CODATA 2018). */
-export const NEUTRON_MASS = 1.67492749804e-27;
+/** Neutron mass, kg (CODATA 2022). */
+export const NEUTRON_MASS = 1.67492750056e-27;
 /** Helium-4 atom, 4.002602 u. */
 export const HELIUM_ATOM_MASS = 4.002602 * ATOMIC_MASS_UNIT;
 /** C₆₀ with carbon-12 only: exactly 720 u. */

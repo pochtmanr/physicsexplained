@@ -1,0 +1,14 @@
+{
+  "name": "Ampère's Law",
+  "whatItSolves": "Says that the line integral of B round any closed loop equals μ₀ times the current threading the loop. The shape of the loop does not matter, and currents outside it contribute nothing.",
+  "whenToUse": "Steady currents with enough symmetry that B is constant along a well-chosen loop: long wires, solenoids, toroids, slabs of current.",
+  "whenNotTo": "Changing electric fields, such as between the plates of a charging capacitor, where Maxwell's displacement-current term must be added. Shapes without symmetry, where the law is true but does not give B.",
+  "commonMistakes": "Counting currents that do not thread the loop. Cancelling opposite currents wrongly, or forgetting to. Pulling B out of the integral when it is not constant on the loop.",
+  "validity": "Exact for steady currents. For changing fields it is incomplete; the full form is the Ampère-Maxwell law.",
+  "symbols": {
+    "B": "The magnetic field on the loop.",
+    "dl": "A short step along the closed loop C.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "I_enc": "The net current passing through any surface that spans the loop, counted positive by the right-hand rule."
+  }
+}

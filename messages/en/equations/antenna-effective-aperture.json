@@ -1,0 +1,13 @@
+{
+  "name": "Effective Aperture of an Antenna",
+  "whatItSolves": "Gives the collecting area of a receiving antenna from its gain. In a wave of intensity S it delivers the power S·A_eff to a matched load. At long wavelengths even a simple wire has a very large collecting area.",
+  "whenToUse": "Link budgets and receiver sensitivity, for any antenna with a matched load and matched polarization.",
+  "whenNotTo": "A mismatched or lossy antenna, which delivers less.",
+  "commonMistakes": "Putting in the gain in decibels. Confusing the effective aperture with the physical size.",
+  "validity": "Exact for a lossless, matched antenna.",
+  "symbols": {
+    "A_eff": "The effective aperture: the area from which the antenna collects power from a passing wave.",
+    "G": "The gain of the antenna, as a pure ratio and not in decibels.",
+    "lambda": "The wavelength."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Schwinger's Anomalous Magnetic Moment",
+  "whatItSolves": "Gives the leading correction of quantum electrodynamics to the electron's magnetic moment. Dirac's theory predicts g = 2 exactly; the electron's interaction with its own field raises it by about one part in a thousand.",
+  "whenToUse": "The first estimate of the electron's g − 2, and the classic test of quantum electrodynamics.",
+  "whenNotTo": "Precision comparisons, which need the higher-order terms, now computed to the fifth order in α.",
+  "commonMistakes": "Quoting the leading term as the full value. Confusing a_e with g itself.",
+  "validity": "The first term of a series in α, calculated by Schwinger in 1948. The solver form keeps this term only; g then follows as 2 + 2a_e.",
+  "symbols": {
+    "a_e": "The anomalous magnetic moment of the electron, about 0.00116.",
+    "g": "The g-factor of the electron, exactly 2 in Dirac's theory.",
+    "alpha": "The fine-structure constant, about 1/137."
+  }
+}

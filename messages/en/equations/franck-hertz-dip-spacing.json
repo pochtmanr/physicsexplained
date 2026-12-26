@@ -3,5 +3,13 @@
   "whatItSolves": "Gives the spacing between the (n − 1)-th and n-th current dips when electrons travel about one mean free path λ past the excitation threshold before colliding, gaining extra energy that is lost in the collision. The spacing grows linearly with n; its slope gives λ/L and its value extrapolated to n = ½ gives the excitation energy (Rapior, Sengstock and Baev, 2006).",
   "whenToUse": "Careful analysis of a measured curve with many dips: extracting the excitation energy without the bias of an average spacing, estimating the electrons' mean free path in the vapour, or explaining why spacings measured at high order exceed the level energy.",
   "whenNotTo": "When the mean free path is not small compared with the gap (λ/L of more than a few per cent): the formula is first order in λ/L. It also assumes the field between cathode and grid is uniform and that the space beyond the grid only sorts electrons by energy.",
-  "commonMistakes": "Using 2n + 1 or n instead of 2n − 1. Forgetting that n numbers the later of the two dips. Taking λ/L from one spacing when a straight-line fit over several is far more reliable."
+  "commonMistakes": "Using 2n + 1 or n instead of 2n − 1. Forgetting that n numbers the later of the two dips. Taking λ/L from one spacing when a straight-line fit over several is far more reliable.",
+  "symbols": {
+    "DU": "Spacing between dip n − 1 and dip n of the current.",
+    "n": "Number of the later of the two dips.",
+    "lambda": "Mean free path of the electrons in the vapour.",
+    "L": "Gap between cathode and grid.",
+    "E_a": "Excitation energy of the atom.",
+    "e": "Elementary charge."
+  }
 }

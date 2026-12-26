@@ -105,7 +105,7 @@ const TOPIC = "coulombs-law";
 const F = { key: "F", tex: "F", unit: "N" };
 const K = { key: "k", tex: "k", unit: "N·m²/C²", value: "8.9875518\\times 10^{9}" };
 const E_CHARGE = { key: "e", tex: "e", unit: "C", value: "1.602176634\\times 10^{-19}" };
-const EPSILON = { key: "epsilon_0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878128\\times 10^{-12}" };
+const EPSILON = { key: "epsilon_0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878188\\times 10^{-12}" };
 
 export const equations: readonly Equation[] = [
   {

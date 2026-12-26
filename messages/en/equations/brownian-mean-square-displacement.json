@@ -1,0 +1,13 @@
+{
+  "name": "Mean Square Displacement in Brownian Motion",
+  "whatItSolves": "Gives the average of the squared displacement along one axis of a particle that diffuses for a time t. The average grows in proportion to the time, with the diffusion coefficient D setting the rate.",
+  "whenToUse": "Estimating how far a grain, a molecule or a pollutant spreads by diffusion in a given time. Finding D from tracked positions of many particles, as Perrin did.",
+  "whenNotTo": "For times shorter than the time between collisions, where the motion is still a straight flight. When the fluid flows or is stirred. For the displacement itself, whose average is zero.",
+  "commonMistakes": "Expecting distance to grow in proportion to time; the typical distance grows as the square root of time. Using the factor 2 for motion in three dimensions, where the squared distance is 6Dt (and 4Dt in a plane). Averaging the displacement instead of its square.",
+  "validity": "Holds for free diffusion along one axis in a still fluid, at times long compared with the time between molecular collisions.",
+  "symbols": {
+    "x2": "Mean of the squared displacement along one axis, taken over many particles.",
+    "D": "Diffusion coefficient of the particle in the fluid.",
+    "t": "Time elapsed."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Redshift from Speed",
+  "whatItSolves": "Gives the redshift z of light from a source that moves away along the line of sight at a fraction β of the speed of light.",
+  "whenToUse": "Turning a measured redshift into a speed, or the reverse. For speeds far below that of light it becomes z ≈ v/c.",
+  "whenNotTo": "For distant galaxies the redshift is cosmological and is not a simple speed.",
+  "commonMistakes": "Using z = v/c at high speed. Forgetting the 1 on the left.",
+  "validity": "Exact in special relativity for motion along the line of sight, with |β| < 1. A negative z is a blueshift.",
+  "symbols": {
+    "z": "Redshift: the fractional increase of the wavelength.",
+    "beta": "Speed of separation as a fraction of the speed of light, v/c."
+  }
+}

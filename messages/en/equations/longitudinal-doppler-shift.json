@@ -1,0 +1,13 @@
+{
+  "name": "Relativistic Doppler Shift Along the Line of Sight",
+  "whatItSolves": "Gives the frequency of light received from a source that moves straight away from the observer or straight toward them.",
+  "whenToUse": "For light in vacuum when source and observer move along the line that joins them. A receding source (β > 0) is redshifted, an approaching one (β < 0) is blueshifted.",
+  "whenNotTo": "For sound, which has a medium. For motion at an angle to the line of sight. For the redshift of distant galaxies, which comes from the expansion of space: use 1 + z = a(now)/a(then).",
+  "commonMistakes": "Using the classical factor (1 − β) alone and leaving out time dilation. Mixing the sign convention: here positive β means moving apart. Applying the formula to wavelength without inverting it: wavelength scales the opposite way.",
+  "validity": "Exact in special relativity for motion along the line of sight. Only the relative velocity matters; there is no medium.",
+  "symbols": {
+    "f_obs": "Frequency the observer receives.",
+    "f_emit": "Frequency in the rest frame of the source.",
+    "beta": "Speed of the source relative to the observer as a fraction of c: positive when they move apart, negative when they approach."
+  }
+}

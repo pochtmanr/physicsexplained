@@ -103,8 +103,8 @@ export const guides: Readonly<Record<string, FigureGuide>> = {
 };
 
 const LIGHT_SPEED = { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" } as const;
-const MU = { key: "mu0", tex: "\\mu_0", unit: "N/A²", value: "1.25663706212 \\times 10^{-6}" } as const;
-const EPSILON = { key: "eps0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878128 \\times 10^{-12}" } as const;
+const MU = { key: "mu0", tex: "\\mu_0", unit: "N/A²", value: "1.25663706127 \\times 10^{-6}" } as const;
+const EPSILON = { key: "eps0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878188 \\times 10^{-12}" } as const;
 
 export const equations: readonly Equation[] = [
   {

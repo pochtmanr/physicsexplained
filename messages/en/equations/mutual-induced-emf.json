@@ -1,0 +1,14 @@
+{
+  "name": "EMF from Mutual Induction",
+  "whatItSolves": "Gives the voltage induced in one coil by a changing current in another, with no wire between them.",
+  "whenToUse": "Transformers, induction motors, ignition coils, wireless power and signal coupling.",
+  "whenNotTo": "A steady current in the first coil, which induces nothing in the second. That is why transformers need alternating current.",
+  "commonMistakes": "Expecting a transformer to pass direct current. Using the current where its rate of change belongs.",
+  "validity": "Exact for a constant mutual inductance.",
+  "symbols": {
+    "emf_2": "The EMF induced in coil 2.",
+    "M": "The mutual inductance of the two coils.",
+    "I_1": "The current in coil 1.",
+    "t": "Time."
+  }
+}

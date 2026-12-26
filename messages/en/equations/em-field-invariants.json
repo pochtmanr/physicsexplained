@@ -1,0 +1,15 @@
+{
+  "name": "Lorentz Invariants of the Electromagnetic Field",
+  "whatItSolves": "Gives the two combinations of E and B on which all inertial observers agree. If E and B are perpendicular in one frame they are in all; if E exceeds cB in one frame no observer can find a frame where the field is purely magnetic.",
+  "whenToUse": "Deciding whether a frame exists in which a field is purely electric or purely magnetic. For a light wave both invariants are zero in every frame.",
+  "whenNotTo": "The energy density or the Poynting vector, which do change from frame to frame.",
+  "commonMistakes": "Expecting the size of E or of B alone to be invariant. Forgetting the factor c².",
+  "validity": "Exact. They are the two independent scalars that can be made from the field tensor.",
+  "symbols": {
+    "I_1": "The first invariant, the dot product of E and B.",
+    "I_2": "The second invariant.",
+    "E": "The electric field.",
+    "B": "The magnetic field.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

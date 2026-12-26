@@ -1,0 +1,16 @@
+{
+  "name": "Near Field of an Oscillating Dipole",
+  "whatItSolves": "Gives the field close to an oscillating dipole. It is the field of a static dipole whose moment follows the oscillation: it falls as 1/r³ and carries no net energy away.",
+  "whenToUse": "Distances much smaller than λ/2π: near-field probes, capacitive coupling, RFID at low frequency.",
+  "whenNotTo": "Distances comparable with or larger than λ/2π, where the radiation term takes over.",
+  "commonMistakes": "Using it to compute radiated power. Dropping the factor of 2 on the axis.",
+  "validity": "The quasi-static limit, r much smaller than c/ω.",
+  "symbols": {
+    "E_r": "The radial component of the field close to the dipole.",
+    "E_theta": "The component along increasing θ.",
+    "p": "The dipole moment, p₀cos(ωt), taken at the retarded time t − r/c.",
+    "theta": "The angle from the axis of the dipole.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "r": "The distance from the dipole."
+  }
+}

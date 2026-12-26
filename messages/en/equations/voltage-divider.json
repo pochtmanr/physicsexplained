@@ -1,0 +1,14 @@
+{
+  "name": "Voltage Divider",
+  "whatItSolves": "Gives the voltage at the junction of two resistors in series across a supply. The output is the fraction of the input that R₂ makes of the total.",
+  "whenToUse": "Setting reference voltages, reading resistive sensors, scaling a signal down, volume controls.",
+  "whenNotTo": "A tap that feeds a load drawing appreciable current: the load is in parallel with R₂ and pulls the output down.",
+  "commonMistakes": "Putting R₁ in the numerator. Ignoring the load. Using it to supply power, where it wastes most of the energy as heat.",
+  "validity": "Exact when no current is drawn from the tap.",
+  "symbols": {
+    "V_out": "The voltage at the tap, across R₂.",
+    "V_in": "The voltage across the whole chain.",
+    "R_2": "The resistor between the tap and ground.",
+    "R_1": "The resistor between the input and the tap."
+  }
+}

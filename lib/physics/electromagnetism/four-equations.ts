@@ -130,7 +130,7 @@ export function c(): number {
 /**
  * Relative error between the derived c = 1/√(μ₀ε₀) and the SI-defined
  * exact value of the speed of light, 299 792 458 m/s. With the
- * CODATA-2018 values of μ₀ and ε₀ this should be well under 1e-8 —
+ * CODATA-2022 values of μ₀ and ε₀ this should be well under 1e-8 —
  * the residual is the rounding in the stored constants, not physics.
  */
 export function cResidual(): number {

@@ -1,0 +1,14 @@
+{
+  "name": "Torque on a Magnetic Dipole",
+  "whatItSolves": "Gives the torque that a magnetic field exerts on a current loop or a magnet. The torque turns the moment toward the field; it is zero when they are parallel and largest when they are at right angles.",
+  "whenToUse": "Electric motors, galvanometers, compass needles, and spins in a field.",
+  "whenNotTo": "The net force on the dipole, which is zero in a uniform field and needs the field's gradient otherwise.",
+  "commonMistakes": "Using cos θ in place of sin θ. Measuring θ from the plane of the loop instead of from its normal. Solving for θ and forgetting that θ and π − θ give the same torque.",
+  "validity": "Exact in a uniform field, and a good approximation when the field varies little across the loop.",
+  "symbols": {
+    "tau": "The size of the torque on the dipole.",
+    "m": "The size of the magnetic moment.",
+    "B": "The size of the uniform external field.",
+    "theta": "The angle between the magnetic moment and the field."
+  }
+}

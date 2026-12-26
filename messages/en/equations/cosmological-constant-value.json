@@ -1,0 +1,14 @@
+{
+  "name": "Value of the Cosmological Constant",
+  "whatItSolves": "Gives the cosmological constant from the expansion rate today and the fraction of dark energy. The measured value is about 1.1 × 10⁻⁵² m⁻², an energy density of about 6 × 10⁻¹⁰ J/m³.",
+  "whenToUse": "To turn the measured Ω_Λ into the constant that enters Einstein's equations. It acts as an energy of empty space with pressure p = −ρc², which does not dilute as space grows.",
+  "whenNotTo": "As a prediction of theory: adding up the zero-point energies of quantum fields gives a value some 10¹²⁰ times larger.",
+  "commonMistakes": "Using H₀ in km/s per Mpc. Confusing Λ (1/m²) with the density parameter Ω_Λ (a pure number).",
+  "validity": "Follows from the first Friedmann equation, if dark energy is a true constant.",
+  "symbols": {
+    "Lambda": "Cosmological constant.",
+    "Omega_L": "Dark-energy density today as a fraction of the critical density (about 0.7).",
+    "H_0": "Hubble constant: the expansion rate today (about 70 km/s per Mpc, or 2.3 × 10⁻¹⁸ per second).",
+    "c": "Speed of light in vacuum."
+  }
+}

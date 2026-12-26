@@ -1,0 +1,13 @@
+{
+  "name": "Signal Speed on a Transmission Line",
+  "whatItSolves": "Gives the speed of voltage and current waves on a cable from its inductance and capacitance per metre. For an air-spaced line it approaches c; for polyethylene-filled coax it is about 0.66 c.",
+  "whenToUse": "Finding cable delays, the length of a quarter-wave section, and the timing of reflections.",
+  "whenNotTo": "Lossy lines at low frequency, where the speed depends on frequency.",
+  "commonMistakes": "Putting in the totals for the whole cable; then the formula gives the reciprocal of the delay, not a speed. Assuming signals travel at c in every cable.",
+  "validity": "Exact for a lossless line. It has the same form as the resonant frequency of an LC circuit, but here L and C are per metre.",
+  "symbols": {
+    "v": "The speed at which signals travel along the line.",
+    "L": "The inductance of the line per metre.",
+    "C": "The capacitance of the line per metre."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Inverse Piezoelectric Effect",
+  "whatItSolves": "Gives how much a piezoelectric crystal stretches or shrinks when a field is applied along its polar axis. The coefficient is the same one that turns stress into charge.",
+  "whenToUse": "Quartz resonators, ultrasound transducers, inkjet heads and fine positioners. With a voltage across a wafer, put E = V/L, so the change in thickness is d₃₃V whatever the thickness.",
+  "whenNotTo": "Driving at a mechanical resonance, where the motion builds up far beyond this static value. Ferroelectric ceramics near their coercive field.",
+  "commonMistakes": "Expecting a visible motion: 1000 V across 1 mm of quartz gives a strain of about 2.3 parts per million. Using a different coefficient from the direct effect; it is the same one.",
+  "validity": "A linear law for small static fields along the polar axis, with the crystal free to move.",
+  "symbols": {
+    "strain": "The strain: the change in thickness divided by the thickness, a pure number.",
+    "d_33": "The piezoelectric coefficient along the polar axis, the same number as in the direct effect (1 m/V = 1 C/N).",
+    "E": "The applied electric field along the polar axis; for a voltage V across a wafer of thickness L it is V/L."
+  }
+}

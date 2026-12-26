@@ -1,0 +1,16 @@
+{
+  "name": "Work in an Isothermal Process",
+  "whatItSolves": "Gives the work n moles of ideal gas do in a reversible change of volume from V₁ to V₂ at constant temperature. The internal energy of an ideal gas does not change at constant temperature, so the same amount of heat flows in from the reservoir.",
+  "whenToUse": "Slow expansion or compression of a gas kept at the temperature of its surroundings. The two isothermal strokes of a Carnot cycle, where it gives the heat taken in at T_h and the heat given out at T_c.",
+  "whenNotTo": "For fast changes, which are closer to adiabatic. For a free expansion into vacuum, where no work is done. For real gases near condensation.",
+  "commonMistakes": "Inverting the volume ratio; compression gives negative work. Using log base 10. Using a temperature in degrees Celsius. With pressures, the ratio is P₁/P₂, not P₂/P₁.",
+  "validity": "Holds for an ideal gas in a reversible process at constant temperature.",
+  "symbols": {
+    "W": "Work done by the gas, equal to the heat it takes in. Negative for compression.",
+    "n": "Amount of gas.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature.",
+    "V1": "Initial volume.",
+    "V2": "Final volume."
+  }
+}

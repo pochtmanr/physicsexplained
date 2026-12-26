@@ -1,0 +1,13 @@
+{
+  "name": "Dispersion Relation of Gravitational Waves",
+  "whatItSolves": "States that gravitational waves of every frequency travel at the speed of light, so a pulse keeps its shape over any distance.",
+  "whenToUse": "For gravitational waves in vacuum. GW170817 and its gamma-ray burst arrived within about two seconds of each other after 130 million years, which confirms it to about one part in 10¹⁵.",
+  "whenNotTo": "For a hypothetical graviton with mass, whose low frequencies would travel more slowly.",
+  "commonMistakes": "Confusing the angular frequency with the frequency in hertz, or the wavenumber with 1/λ.",
+  "validity": "Exact for the vacuum wave equation □h̄_μν = 0.",
+  "symbols": {
+    "omega": "Angular frequency of the wave.",
+    "c": "Speed of light in vacuum.",
+    "k": "Wavenumber, 2π divided by the wavelength."
+  }
+}

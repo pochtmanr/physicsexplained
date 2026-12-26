@@ -1,0 +1,15 @@
+{
+  "name": "Aharonov-Bohm Phase",
+  "whatItSolves": "Gives the shift of an interference pattern of charged particles whose two paths pass on either side of a confined magnetic flux. The particles never enter the field, yet the pattern moves, by one fringe for each flux quantum enclosed.",
+  "whenToUse": "Electron interference round a shielded solenoid, mesoscopic metal rings, superconducting interferometers.",
+  "whenNotTo": "Neutral particles. Classical particles, which have no phase to shift.",
+  "commonMistakes": "Attributing the effect to stray field touching the electrons; careful experiments with shielded toroids rule that out. Using h where ħ belongs.",
+  "validity": "Exact. The second form is the first with Φ₀ = h/|q| put in.",
+  "symbols": {
+    "dphi": "The phase difference between the two paths round the flux.",
+    "q": "The charge of the particle.",
+    "hbar": "The reduced Planck constant, h divided by 2π, about 1.0546 × 10⁻³⁴ J·s.",
+    "Phi_B": "The magnetic flux enclosed between the two paths.",
+    "Phi_0": "The flux quantum h/|q|, the flux that shifts the pattern by one whole fringe."
+  }
+}

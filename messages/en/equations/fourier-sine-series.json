@@ -1,0 +1,15 @@
+{
+  "name": "Fourier Sine Series",
+  "whatItSolves": "Writes any reasonable shape on a string of length L, zero at both ends, as a sum of the string's sine modes.",
+  "whenToUse": "Finding which harmonics a plucked or struck string contains, and solving wave and heat problems with fixed ends.",
+  "whenNotTo": "Shapes that do not vanish at the ends need cosines as well.",
+  "commonMistakes": "Stopping the sum too early for a shape with corners. Forgetting that each term then moves at its own frequency.",
+  "validity": "Holds for functions on the interval from 0 to L that vanish at both ends and are piecewise smooth.",
+  "symbols": {
+    "f": "Shape of the string.",
+    "b_n": "Amount of mode n in the shape.",
+    "n": "Mode number: 1, 2, 3, …",
+    "x": "Position along the string.",
+    "L": "Length of the string."
+  }
+}

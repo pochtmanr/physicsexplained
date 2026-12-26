@@ -1,0 +1,13 @@
+{
+  "name": "Reduced Temperature",
+  "whatItSolves": "Gives the fractional distance of a temperature from the critical temperature. It is the variable in which the power laws near a critical point are written.",
+  "whenToUse": "Comparing different substances near their own critical points on one scale. Putting a temperature into a power law with a critical exponent.",
+  "whenNotTo": "With temperatures in degrees Celsius or Fahrenheit; both must be absolute. Far from the critical point, where the power laws no longer describe the behaviour.",
+  "commonMistakes": "Dividing by T instead of by T_c. Using Celsius temperatures. Losing the sign: t is negative below the critical temperature and positive above it.",
+  "validity": "A definition. It is useful close to the critical point, for |t| much smaller than 1.",
+  "symbols": {
+    "t": "Reduced temperature. Negative below the critical temperature, zero at it, positive above.",
+    "T": "Absolute temperature.",
+    "T_c": "Critical temperature of the substance."
+  }
+}

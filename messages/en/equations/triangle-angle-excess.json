@@ -1,0 +1,17 @@
+{
+  "name": "Angle Excess of a Triangle in Curved Space",
+  "whatItSolves": "Gives how far the angles of a triangle made of straightest lines miss 180°: the curvature times the area (Gauss–Bonnet). The sum is more than 180° in a closed universe, exactly 180° in a flat one, less in an open one.",
+  "whenToUse": "To measure the curvature of space from inside it. The angular size of the spots in the cosmic microwave background is such a measurement, and it finds space flat to within a fraction of a percent.",
+  "whenNotTo": "For a space whose curvature varies over the triangle: then the curvature must be integrated over the area.",
+  "commonMistakes": "Expecting the sign of the curvature to change with time: the sign of k is fixed, only its size is diluted by the expansion. Measuring the angles in degrees.",
+  "validity": "Exact for a geodesic triangle on a surface of constant curvature K.",
+  "symbols": {
+    "alpha": "First angle of the triangle.",
+    "beta": "Second angle.",
+    "gamma": "Third angle.",
+    "K": "Gaussian curvature of the slice of space.",
+    "A": "Area of the triangle.",
+    "k": "Curvature constant of the FLRW metric.",
+    "a": "Scale factor."
+  }
+}

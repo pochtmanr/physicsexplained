@@ -1,0 +1,13 @@
+{
+  "name": "Slope of a World Line",
+  "whatItSolves": "Reads the velocity of a particle off a spacetime diagram drawn with ct upward and x across: the tilt of its world line away from the vertical is v/c.",
+  "whenToUse": "For any diagram with ct on the vertical axis. A vertical line is a body at rest; a line at 45° is light.",
+  "whenNotTo": "For a diagram with t (not ct) on the axis, where the scale differs, or with the axes exchanged.",
+  "commonMistakes": "Measuring the slope from the horizontal axis, which gives 1/β. Drawing a world line flatter than 45°: that would be faster than light.",
+  "validity": "A definition. For a curved world line it gives the velocity at each point from the local tangent.",
+  "symbols": {
+    "beta": "Slope of the world line measured from the vertical ct axis; it is the speed as a fraction of c.",
+    "v": "Velocity of the particle along x, v = dx/dt.",
+    "c": "Speed of light in vacuum."
+  }
+}

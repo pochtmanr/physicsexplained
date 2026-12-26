@@ -1,0 +1,15 @@
+{
+  "name": "Decay Length of an Evanescent Wave",
+  "whatItSolves": "Gives how far the field reaches past a surface at which light is totally reflected. No energy crosses on average, but the field falls off as exp(−y/d) on the far side, over a fraction of a wavelength.",
+  "whenToUse": "Fibre couplers, fingerprint sensors, total-internal-reflection microscopy, and frustrated total reflection.",
+  "whenNotTo": "Angles below the critical angle, where the square root is imaginary and an ordinary refracted wave exists.",
+  "commonMistakes": "Using the wavelength inside the glass instead of the vacuum wavelength. Taking d as the decay length of intensity, which is half as long.",
+  "validity": "Exact for a plane wave beyond the critical angle. The length grows without limit as the angle approaches the critical angle.",
+  "symbols": {
+    "d": "The distance beyond the surface over which the field amplitude falls to 1/e.",
+    "lambda_0": "The wavelength of the light in vacuum.",
+    "n_1": "The refractive index of the denser medium.",
+    "theta_i": "The angle of incidence, beyond the critical angle.",
+    "n_2": "The refractive index of the less dense medium."
+  }
+}

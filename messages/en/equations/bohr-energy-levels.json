@@ -3,5 +3,14 @@
   "whatItSolves": "Gives the allowed energies of an electron bound to a nucleus of charge Ze when it is the only electron: hydrogen, He⁺, Li²⁺. The levels are negative, measured from a free electron at rest, and crowd together towards zero as n grows. E₁ = −13.6 eV is hydrogen's ground state and its ionisation energy.",
   "whenToUse": "Energies of hydrogen-like levels, photon energies of transitions (the difference of two levels), ionisation energies from any level. Multiply by Z² for a one-electron ion. For spectroscopic precision in hydrogen, use the proton's finite mass: 13.598 eV instead of 13.606 eV.",
   "whenNotTo": "Atoms with more than one electron, where the electrons screen and repel each other: even helium fails. It also misses the fine structure from relativity and spin, which splits each level by parts in 10⁵, and it says nothing about how bright the lines are.",
-  "commonMistakes": "Dropping the minus sign. Dividing by n instead of n². Using Z instead of Z² for ions. Taking the energy of one level as the photon energy instead of the difference between two."
+  "commonMistakes": "Dropping the minus sign. Dividing by n instead of n². Using Z instead of Z² for ions. Taking the energy of one level as the photon energy instead of the difference between two.",
+  "symbols": {
+    "E_n": "Energy of level n, negative for a bound electron. Divide by 1.602176634 × 10⁻¹⁹ for electronvolts.",
+    "n": "Principal quantum number: 1, 2, 3 and so on.",
+    "Z": "Number of protons in the nucleus; 1 for hydrogen.",
+    "m_e": "Mass of the electron.",
+    "e": "Elementary charge.",
+    "eps0": "Electric constant, the permittivity of vacuum.",
+    "h": "Planck constant."
+  }
 }

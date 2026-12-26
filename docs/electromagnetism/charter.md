@@ -36,7 +36,7 @@ Formulas stay left-to-right in Hebrew.
 
 ## 3. Constants and data
 
-Code reads constants from `lib/physics/constants.ts`: $\varepsilon_0$ = 8.8541878128 × 10⁻¹² F/m,
+Code reads constants from `lib/physics/constants.ts`: $\varepsilon_0$ = 8.8541878188 × 10⁻¹² F/m,
 $k$ = 8.9875518 × 10⁹ N·m²/C² (8.99 × 10⁹ in the text), $e$ = 1.602176634 × 10⁻¹⁹ C (exact since 2019),
 electron mass 9.109 × 10⁻³¹ kg. Since 2019 $\varepsilon_0$ and $k$ are measured, not exact.
 One coulomb is 6.24 × 10¹⁸ elementary charges. Dry air at sea level breaks down near 3 MV/m over gaps of about a

@@ -1,0 +1,13 @@
+{
+  "name": "Hysteresis Loss",
+  "whatItSolves": "Says that the area enclosed by the B-H loop of a magnetic material is the energy lost as heat, per unit volume, each time the field goes round one cycle.",
+  "whenToUse": "Core losses in transformers, motors and inductors: multiply by the volume of the core and by the frequency to get the power.",
+  "whenNotTo": "Losses from eddy currents, which are separate and grow with the square of the frequency.",
+  "commonMistakes": "Forgetting to multiply by frequency and volume to get watts. Using a loop measured at a different peak field. Expecting a soft material, with its narrow loop, to lose as much as a hard one.",
+  "validity": "Exact for a cycle traced slowly enough that eddy currents play no part.",
+  "symbols": {
+    "B": "The magnetic field in the material at each point of the cycle.",
+    "H": "The applied H field, taken once round its full cycle.",
+    "W_loss": "The energy turned into heat per cubic metre of material in one cycle."
+  }
+}

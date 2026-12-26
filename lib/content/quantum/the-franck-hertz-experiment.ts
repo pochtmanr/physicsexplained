@@ -94,11 +94,29 @@ export const equations: readonly Equation[] = [
     slug: EQ.dips,
     latex: "U_n = U_c + \\frac{n\\,E_a}{e}, \\qquad \\Delta U = \\frac{E_a}{e}",
     relatedTopicSlugs: [P],
+    kind: "derived",
+    symbols: [
+      { key: "U_n", tex: "U_n", unit: "V" },
+      { key: "U_c", tex: "U_c", unit: "V" },
+      { key: "n", tex: "n", unit: "1" },
+      { key: "E_a", tex: "E_a", unit: "J" },
+      { key: "e", tex: "e", unit: "C", value: "1.602176634 \\times 10^{-19}" },
+      { key: "DU", tex: "\\Delta U", unit: "V" },
+    ],
   },
   {
     slug: EQ.spacing,
     latex: "\\Delta U(n) = U_n - U_{n-1} = \\left[1 + \\frac{\\lambda}{L}\\,(2n-1)\\right]\\frac{E_a}{e}",
     relatedTopicSlugs: [P],
+    kind: "derived",
+    symbols: [
+      { key: "DU", tex: "\\Delta U", unit: "V" },
+      { key: "n", tex: "n", unit: "1" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+      { key: "L", tex: "L", unit: "m" },
+      { key: "E_a", tex: "E_a", unit: "J" },
+      { key: "e", tex: "e", unit: "C", value: "1.602176634 \\times 10^{-19}" },
+    ],
   },
 ];
 

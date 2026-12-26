@@ -1,0 +1,15 @@
+{
+  "name": "Tidal Acceleration",
+  "whatItSolves": "Gives the difference in gravitational acceleration between the near side and the far side of a body of diameter d, at distance r from a mass M. This difference stretches the body along the line to M.",
+  "whenToUse": "Ocean tides, the stretching of moons, comparing the tidal pulls of the Moon and the Sun. It falls as 1/r³, so a near body wins over a heavier far one.",
+  "whenNotTo": "When the body is not small compared with its distance, take the difference of the two exact accelerations instead.",
+  "commonMistakes": "Using 1/r², as for gravity itself. Using the radius where the formula wants the diameter: with the radius the difference from the centre is half as large. Thinking there is one tidal bulge; there are two.",
+  "validity": "An approximation to first order in d/r, good when the body is much smaller than its distance from M.",
+  "symbols": {
+    "a_tidal": "Difference in gravitational acceleration across the body.",
+    "G": "Gravitational constant.",
+    "M": "Mass of the body that raises the tide.",
+    "d": "Diameter of the body being stretched.",
+    "r": "Distance between the centres of the two bodies."
+  }
+}

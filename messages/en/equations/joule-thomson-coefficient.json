@@ -1,0 +1,16 @@
+{
+  "name": "Joule–Thomson Coefficient",
+  "whatItSolves": "Gives the change in temperature per unit change in pressure when a gas is throttled through a plug or valve at constant enthalpy. For a van der Waals gas it depends on the attraction between the molecules (a) and on their size (b).",
+  "whenToUse": "Predicting whether a gas cools or warms when it expands through a throttle. A positive coefficient means cooling as the pressure drops, the basis of gas liquefaction and of the throttle valve in a refrigerator.",
+  "whenNotTo": "For an ideal gas, whose temperature does not change when throttled. At high pressure, where this low-density form is not accurate. For an expansion that does work, such as in a turbine.",
+  "commonMistakes": "Reading a positive coefficient as warming; the pressure falls, so the temperature falls. Using C_p per kilogram with a and b per mole. Using a temperature in degrees Celsius.",
+  "validity": "An approximation for a van der Waals gas at low density. C_p is the molar heat capacity.",
+  "symbols": {
+    "mu_JT": "Joule–Thomson coefficient: change in temperature per unit change in pressure at constant enthalpy.",
+    "C_p": "Molar heat capacity at constant pressure.",
+    "a": "Van der Waals constant for the attraction between molecules.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature.",
+    "b": "Van der Waals constant for the volume of the molecules."
+  }
+}

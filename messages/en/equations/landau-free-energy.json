@@ -1,0 +1,16 @@
+{
+  "name": "Landau Free Energy",
+  "whatItSolves": "Writes the free energy near a critical point as a series in the order parameter m, keeping only even powers. The sign of the m² term changes at the critical temperature, which moves the minimum away from m = 0.",
+  "whenToUse": "A first description of a continuous phase transition whose two ordered states are related by m → −m: a magnet, a liquid–gas critical point. Showing spontaneous symmetry breaking.",
+  "whenNotTo": "For accurate critical exponents in two or three dimensions; it is a mean-field theory and gives β = 1/2 where a three-dimensional fluid has about 0.326. When the order parameter is large, since the series is cut off after m⁴. When the system has no m → −m symmetry, which allows odd powers.",
+  "commonMistakes": "Forgetting that b must be positive for the minimum to exist. Taking t as time: it is the reduced temperature. Expecting it to give measured exponents.",
+  "validity": "An expansion for small order parameter near the critical temperature, with a and b positive. It neglects fluctuations, so it is right above four dimensions and only qualitative in three.",
+  "symbols": {
+    "F": "Free energy as a function of the order parameter.",
+    "F0": "Free energy at m = 0.",
+    "a": "Positive coefficient of the quadratic term.",
+    "t": "Reduced temperature, (T − T_c)/T_c.",
+    "m": "Order parameter, for example the magnetisation as a fraction of its largest value.",
+    "b": "Positive coefficient of the quartic term."
+  }
+}

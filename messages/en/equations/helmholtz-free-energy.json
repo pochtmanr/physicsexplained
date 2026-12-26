@@ -1,0 +1,14 @@
+{
+  "name": "Helmholtz Free Energy",
+  "whatItSolves": "Defines the Helmholtz free energy: the internal energy minus the temperature times the entropy. It is the part of the energy available as work at fixed temperature, and at fixed temperature and volume a system settles where F is lowest.",
+  "whenToUse": "Systems held at constant temperature and volume. Statistical mechanics, where F follows directly from the partition function. Weighing energy against entropy, as in the Ising model.",
+  "whenNotTo": "At constant pressure, where the Gibbs free energy is the quantity that is minimised. For an isolated system, where the entropy is maximised instead.",
+  "commonMistakes": "Confusing F with the Gibbs free energy G. Using a temperature in degrees Celsius. Forgetting that lowering F can come from raising the entropy as well as from lowering the energy.",
+  "validity": "A definition, valid for any system in equilibrium at a well-defined temperature.",
+  "symbols": {
+    "F": "Helmholtz free energy.",
+    "U": "Internal energy.",
+    "T": "Absolute temperature.",
+    "S": "Entropy."
+  }
+}

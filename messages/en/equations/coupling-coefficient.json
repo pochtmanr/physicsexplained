@@ -1,0 +1,14 @@
+{
+  "name": "Coupling Coefficient",
+  "whatItSolves": "Measures how much of one coil's flux links the other. A value of 1 means every field line is shared; power transformers on closed iron cores reach about 0.99.",
+  "whenToUse": "Characterising transformers, coupled inductors and wireless-power coils.",
+  "whenNotTo": "It cannot exceed 1; a larger result means an error in M or in the self-inductances.",
+  "commonMistakes": "Confusing k with the turns ratio. Assuming loosely coupled air coils behave as an ideal transformer.",
+  "validity": "A definition. The largest possible mutual inductance is √(L_p L_s).",
+  "symbols": {
+    "k": "The coupling coefficient, between 0 and 1.",
+    "M": "The mutual inductance of the two coils.",
+    "L_p": "The self-inductance of the primary.",
+    "L_s": "The self-inductance of the secondary."
+  }
+}

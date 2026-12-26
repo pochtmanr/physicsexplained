@@ -1,0 +1,16 @@
+{
+  "name": "Displacement of a Test Mass by a Gravitational Wave",
+  "whatItSolves": "Gives how far a freely floating mass moves, relative to the centre of a ring of such masses, when a wave passes. The fractional change of a length is ½h: for h = 10⁻²¹ a 4 km arm changes by about 10⁻¹⁸ m.",
+  "whenToUse": "For the response of a ring of test masses or of the mirrors of an interferometer, at the peak of the wave.",
+  "whenNotTo": "For a detector that is not small compared with the wavelength of the wave.",
+  "commonMistakes": "Leaving out the factor ½. Expecting any motion along the direction of travel. Thinking the masses feel a force: each one is in free fall, and it is the distance between them that changes.",
+  "validity": "First order in h, for separations much smaller than the wavelength.",
+  "symbols": {
+    "dr_x": "Displacement of the test mass along x.",
+    "dr_y": "Displacement of the test mass along y.",
+    "h_plus": "Amplitude of the plus polarization.",
+    "h_cross": "Amplitude of the cross polarization.",
+    "theta": "Polar angle of the mass in the plane across the wave, measured from the x axis.",
+    "L": "Distance of the mass from the centre of the ring when no wave is present."
+  }
+}

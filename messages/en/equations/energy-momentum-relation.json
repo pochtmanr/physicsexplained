@@ -1,0 +1,14 @@
+{
+  "name": "Energy–Momentum Relation",
+  "whatItSolves": "Links the energy, the momentum and the mass of a particle without mentioning its speed. It is the invariant of the four-momentum, (E/c)² − p² = m²c², multiplied by c².",
+  "whenToUse": "For any free particle. With p = 0 it gives E = mc²; with m = 0 it gives E = pc for light. It also gives the invariant mass of a system from its total energy and momentum.",
+  "whenNotTo": "For a particle bound in a potential, unless the potential energy is handled separately.",
+  "commonMistakes": "Writing E = pc + mc² without the squares. Using E = ½mv² + mc² at high speed. Forgetting that the same value m²c² comes out in every frame.",
+  "validity": "Exact in special relativity, for a free particle or for the total energy and momentum of an isolated system.",
+  "symbols": {
+    "E": "Total energy of the particle, rest energy included.",
+    "p": "Size of the momentum of the particle.",
+    "m": "Mass of the particle (its rest mass, the same in every frame).",
+    "c": "Speed of light in vacuum."
+  }
+}

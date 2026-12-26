@@ -1,0 +1,12 @@
+{
+  "name": "Frequency and Period",
+  "whatItSolves": "Gives the frequency, the number of cycles per second, as one over the period.",
+  "whenToUse": "Any repeating motion: pendulums, springs, waves, rotation.",
+  "whenNotTo": "The angular frequency ω is 2π times larger; do not use one for the other.",
+  "commonMistakes": "Confusing f with ω. Timing half a swing and calling it the period.",
+  "validity": "A definition, exact for any periodic motion.",
+  "symbols": {
+    "f": "Frequency, in cycles per second.",
+    "T": "Period: the time of one full cycle."
+  }
+}

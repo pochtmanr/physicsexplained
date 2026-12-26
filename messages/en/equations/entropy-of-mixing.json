@@ -1,0 +1,16 @@
+{
+  "name": "Entropy of Mixing",
+  "whatItSolves": "Gives the entropy gained when two different ideal gases at the same temperature and pressure mix. It depends only on the amounts and the mole fractions, not on any heat or on the temperature.",
+  "whenToUse": "Two different ideal gases, or ideal solutions, that interdiffuse after a partition is removed. For equal amounts it reduces to (n_A + n_B) R ln 2.",
+  "whenNotTo": "For two samples of the same gas, which gain no entropy on mixing. For gases at different temperatures or pressures before mixing. For liquids that release or absorb heat on mixing.",
+  "commonMistakes": "Dropping the minus sign: the logarithms of the mole fractions are negative, so the result is positive. Using amounts in the logarithms instead of mole fractions. Applying it to identical gases.",
+  "validity": "Holds for two different ideal gases at the same temperature and pressure. The mole fractions are those of the mixture, x_A = n_A/(n_A + n_B), and add up to 1.",
+  "symbols": {
+    "DS_mix": "Entropy gained on mixing.",
+    "R": "Molar gas constant.",
+    "n_A": "Amount of gas A.",
+    "x_A": "Mole fraction of gas A in the mixture.",
+    "n_B": "Amount of gas B.",
+    "x_B": "Mole fraction of gas B in the mixture."
+  }
+}

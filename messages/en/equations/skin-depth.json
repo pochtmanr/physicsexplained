@@ -1,0 +1,14 @@
+{
+  "name": "Skin Depth",
+  "whatItSolves": "Gives how far an alternating field reaches into a good conductor. The field and the current fall off exponentially with depth, so at high frequency the current flows only in a thin skin at the surface.",
+  "whenToUse": "Shielding, the resistance of wires at radio frequency, induction heating, and choosing lamination thickness.",
+  "whenNotTo": "Poor conductors, where σ is not much larger than ωε. Thin foils, thinner than the skin depth.",
+  "commonMistakes": "Using the frequency in hertz where ω belongs. Using μ₀ for iron or steel, whose large permeability makes the skin much thinner.",
+  "validity": "The good-conductor limit, σ much larger than ωε; for copper this holds from DC up to the far infrared.",
+  "symbols": {
+    "delta": "The skin depth: the depth at which the field has fallen to 1/e of its surface value.",
+    "mu": "The permeability of the conductor; μ₀ for copper and other non-magnetic metals.",
+    "sigma": "The conductivity.",
+    "omega": "The angular frequency, 2π times the frequency in hertz."
+  }
+}

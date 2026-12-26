@@ -1,0 +1,13 @@
+{
+  "name": "Moment of Inertia",
+  "whatItSolves": "Defines the moment of inertia of a rigid body about an axis: every bit of mass counted with the square of its distance from the axis.",
+  "whenToUse": "Finding the moment of inertia of any shape. For separate point masses it becomes the sum of m·r².",
+  "whenNotTo": "For rotation about an axis that changes direction in the body, one number is not enough: use the inertia tensor.",
+  "commonMistakes": "Measuring r from a point instead of from the axis. Quoting a moment of inertia without saying about which axis. Forgetting that mass far from the axis counts much more.",
+  "validity": "A definition, valid for any rigid body and any axis. r is the perpendicular distance from the axis.",
+  "symbols": {
+    "I": "Moment of inertia about the axis.",
+    "r": "Perpendicular distance of the mass element from the axis.",
+    "dm": "Mass element of the body."
+  }
+}

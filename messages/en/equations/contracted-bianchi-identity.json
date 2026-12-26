@@ -1,0 +1,15 @@
+{
+  "name": "Contracted Bianchi Identity",
+  "whatItSolves": "States that the covariant divergence of the Einstein tensor is zero for every metric. This is why it can be set proportional to the stress-energy tensor, whose divergence is zero by conservation of energy and momentum.",
+  "whenToUse": "To see why the field equations contain R_μν − ½Rg_μν and not R_μν alone, and that they force the conservation of the source.",
+  "whenNotTo": "As an extra condition on the metric: it holds automatically.",
+  "commonMistakes": "Thinking ∇^μ R_μν = 0 on its own: only the combination with −½Rg_μν is divergence-free.",
+  "validity": "Exact on any smooth manifold; it follows from the second Bianchi identity by contracting twice.",
+  "symbols": {
+    "nabla": "Covariant derivative with its index raised.",
+    "G_tensor": "Einstein tensor, R_μν − ½ R g_μν.",
+    "Ric": "Ricci tensor (in coordinates with units of length).",
+    "R_scalar": "Ricci scalar, the scalar curvature.",
+    "g": "Metric tensor."
+  }
+}

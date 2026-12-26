@@ -1,0 +1,16 @@
+{
+  "name": "Plane Electromagnetic Wave",
+  "whatItSolves": "The simplest solution of the wave equation: a sinusoidal field whose surfaces of constant phase are flat planes moving along k. Gauss's law forces the field to be at right angles to the direction of travel.",
+  "whenToUse": "Light far from its source, laser beams near their axis, and as the building block from which any wave can be assembled.",
+  "whenNotTo": "Close to a source or a focus, where the wavefronts are curved.",
+  "commonMistakes": "Giving E a component along k. Forgetting that B has the same phase, is perpendicular to both E and k, and has size E/c.",
+  "validity": "Exact in vacuum when k·E₀ = 0 and ω = c|k|.",
+  "symbols": {
+    "E": "The electric field at position r and time t.",
+    "E_0": "The amplitude, a fixed vector at right angles to k.",
+    "k": "The wave vector: it points along the direction of travel and has size 2π/λ.",
+    "r": "The position.",
+    "omega": "The angular frequency, equal to c times the size of k in vacuum.",
+    "t": "Time."
+  }
+}

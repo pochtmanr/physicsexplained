@@ -1,0 +1,12 @@
+{
+  "name": "Clausius Inequality",
+  "whatItSolves": "States that around any closed cycle the sum of the heat taken in at each step, divided by the temperature at which it is exchanged, is never positive. It is zero exactly when the cycle is reversible, and that case is what makes entropy a function of state.",
+  "whenToUse": "Checking whether a proposed cycle is possible. Deriving the Carnot limit, and the definition of entropy from the reversible case.",
+  "whenNotTo": "For a process that is not a closed cycle. With temperatures in degrees Celsius.",
+  "commonMistakes": "Using the temperature of the working substance where that of the reservoir supplying the heat is meant. Getting the sign of heat given out wrong; it counts as negative. Expecting equality for a real cycle.",
+  "validity": "Holds for every cyclic process. Heat taken in by the system counts as positive, and T is the absolute temperature at which each exchange takes place.",
+  "symbols": {
+    "dQ": "Small amount of heat taken in by the system. Negative when heat is given out.",
+    "T": "Absolute temperature at which that heat is exchanged."
+  }
+}

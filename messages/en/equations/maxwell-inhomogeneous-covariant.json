@@ -1,0 +1,13 @@
+{
+  "name": "Maxwell's Equations with Sources, Covariant Form",
+  "whatItSolves": "Writes Gauss's law and the Ampère-Maxwell law as one tensor equation: the divergence of the field tensor equals μ₀ times the four-current. The time component is Gauss's law; the three space components are the Ampère-Maxwell law.",
+  "whenToUse": "Relativistic electrodynamics, and as the equation of motion that follows from the electromagnetic Lagrangian.",
+  "whenNotTo": "Faraday's law and the absence of monopoles, which are the other tensor equation.",
+  "commonMistakes": "Contracting the wrong index for the convention in use, which flips signs. Forgetting that the antisymmetry of F forces the conservation of charge.",
+  "validity": "Exact, in every inertial frame.",
+  "symbols": {
+    "F": "The electromagnetic field tensor, the antisymmetric object that holds E/c and B.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "J": "The four-current, (cρ, J)."
+  }
+}

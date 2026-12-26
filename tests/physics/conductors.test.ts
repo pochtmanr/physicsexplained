@@ -24,7 +24,8 @@ describe("surfaceFieldFromSigma", () => {
 
   it("scales linearly: 3× the charge density gives 3× the field", () => {
     const base = surfaceFieldFromSigma(1e-9);
-    expect(surfaceFieldFromSigma(3e-9)).toBeCloseTo(3 * base, 18);
+    // To ten decimal places of ~339 V/m: 3σ/ε₀ and 3·(σ/ε₀) may differ in the last bit.
+    expect(surfaceFieldFromSigma(3e-9)).toBeCloseTo(3 * base, 10);
   });
 });
 

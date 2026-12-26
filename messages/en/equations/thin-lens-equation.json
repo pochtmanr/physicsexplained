@@ -1,0 +1,13 @@
+{
+  "name": "Thin-Lens Equation",
+  "whatItSolves": "Relates where an object is, where its image forms and the focal length of the lens. An object far away images at the focal point; an object inside the focal length gives a virtual image.",
+  "whenToUse": "Cameras, projectors, magnifiers, spectacles and the eye, for rays close to the axis.",
+  "whenNotTo": "Thick lenses, where distances are measured from the principal planes. Rays far from the axis or at steep angles, which show aberrations.",
+  "commonMistakes": "Sign errors for virtual images and diverging lenses. Mixing the sign convention of this page with another.",
+  "validity": "The paraxial approximation for a lens whose thickness is negligible.",
+  "symbols": {
+    "s_o": "The distance of the object in front of the lens.",
+    "s_i": "The distance of the image behind the lens; negative for a virtual image on the object's side.",
+    "f": "The focal length: positive for a converging lens, negative for a diverging one."
+  }
+}

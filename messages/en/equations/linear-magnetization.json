@@ -1,0 +1,13 @@
+{
+  "name": "Magnetization of a Linear Material",
+  "whatItSolves": "Says that in ordinary magnetic matter the magnetization is proportional to H. The constant is the susceptibility, whose sign separates paramagnets (drawn into a field) from diamagnets (pushed out).",
+  "whenToUse": "Diamagnets and paramagnets, and soft magnetic materials driven gently.",
+  "whenNotTo": "Ferromagnets driven hard, which saturate and keep a magnetization at zero field. Superconductors beyond the perfect-diamagnet limit.",
+  "commonMistakes": "Using it for iron near saturation. Forgetting that χ_m of ordinary materials is tiny, parts per million, so M is far smaller than H.",
+  "validity": "A model of linear, isotropic materials at modest fields. Each material's χ_m is measured and often depends on temperature.",
+  "symbols": {
+    "M": "The magnetization along the field.",
+    "chi_m": "The magnetic susceptibility, a pure number: small and negative for a diamagnet, small and positive for a paramagnet.",
+    "H": "The H field inside the material."
+  }
+}

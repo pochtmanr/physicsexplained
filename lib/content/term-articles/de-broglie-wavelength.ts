@@ -152,8 +152,8 @@ export const deBroglieWavelength: TermArticle = {
   table: {
     title: { en: "De Broglie wavelengths, from an electron to a person", he: "אורכי גל דה ברויי, מאלקטרון ועד אדם" },
     intro: {
-      en: "Computed from λ = h/p with relativistic momentum and CODATA 2018 constants. For scale: an atom is about 100 pm across and a gold nucleus about 0.014 pm.",
-      he: "חושבו מתוך ⁦λ = h/p⁩ עם תנע יחסותי וקבועי CODATA 2018. לשם השוואה: רוחבו של אטום כ־⁦100 pm⁩, ורוחבו של גרעין זהב כ־⁦0.014 pm⁩.",
+      en: "Computed from λ = h/p with relativistic momentum and CODATA 2022 constants. For scale: an atom is about 100 pm across and a gold nucleus about 0.014 pm.",
+      he: "חושבו מתוך ⁦λ = h/p⁩ עם תנע יחסותי וקבועי CODATA 2022. לשם השוואה: רוחבו של אטום כ־⁦100 pm⁩, ורוחבו של גרעין זהב כ־⁦0.014 pm⁩.",
     },
     header: [
       { en: "What is moving", he: "מה נע" },

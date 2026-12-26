@@ -1,0 +1,13 @@
+{
+  "name": "Boltzmann's Entropy Formula",
+  "whatItSolves": "Gives the entropy of a macrostate from the number Ω of microstates that realise it. It ties the entropy of thermodynamics to a count of arrangements.",
+  "whenToUse": "Finding the entropy of a system whose microstates can be counted, such as coins, spins or molecules shared between two halves of a box. Comparing two macrostates: the entropy difference is k_B times the logarithm of the ratio of their counts.",
+  "whenNotTo": "When the microstates are not equally likely, as for a system exchanging energy with a heat bath; use the Boltzmann distribution and the partition function. When Ω cannot be counted and only heat and temperature are measured; use dS = dQ_rev/T.",
+  "commonMistakes": "Using log base 10 instead of the natural logarithm. Forgetting that the counts of two independent systems multiply while their entropies add. Reading W on Boltzmann's tombstone as work: it is the number of microstates. Treating Ω as a probability; it is a count.",
+  "validity": "Holds for an isolated system in equilibrium, where every accessible microstate is equally probable.",
+  "symbols": {
+    "S": "Entropy of the macrostate.",
+    "k_B": "Boltzmann constant. It converts a pure number into joules per kelvin.",
+    "Omega": "Multiplicity: the number of microstates that realise the macrostate. A pure number, at least 1."
+  }
+}

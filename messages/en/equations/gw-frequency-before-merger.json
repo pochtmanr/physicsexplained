@@ -1,0 +1,15 @@
+{
+  "name": "Gravitational-Wave Frequency Before Merger",
+  "whatItSolves": "Gives the frequency of the wave as a function of the time left before the merger; read the other way, the time left at a given frequency. Two neutron stars of 1.4 solar masses at 10 Hz have about seventeen minutes left.",
+  "whenToUse": "For the inspiral part of a signal: how long a binary stays in the band of a detector, and how early a warning can be sent to telescopes.",
+  "whenNotTo": "For the merger and the ringdown; the formula would let the frequency grow without limit as τ goes to zero.",
+  "commonMistakes": "Using the orbital frequency (half the wave frequency). Using the total mass in place of the chirp mass.",
+  "validity": "Leading (quadrupole) order, circular orbit; it is the integral of the frequency-sweep formula.",
+  "symbols": {
+    "f_gw": "Gravitational-wave frequency.",
+    "tau": "Time left until the two bodies merge, t_c − t.",
+    "G": "Newtonian constant of gravitation.",
+    "Mc": "Chirp mass of the binary.",
+    "c": "Speed of light in vacuum."
+  }
+}

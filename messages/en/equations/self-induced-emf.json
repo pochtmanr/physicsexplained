@@ -1,0 +1,14 @@
+{
+  "name": "Back-EMF of an Inductor",
+  "whatItSolves": "Gives the EMF a coil develops when its own current changes. It always opposes the change: a rising current is held back, a falling one is kept going. The coil behaves as an electrical flywheel.",
+  "whenToUse": "Inductors in switching circuits, the spark when a coil's current is interrupted, and the voltage across an inductor in any circuit equation.",
+  "whenNotTo": "Steady currents, for which an ideal inductor has no voltage across it.",
+  "commonMistakes": "Treating the back-EMF as opposing the current instead of the change in current. Forgetting how large it becomes when a current is cut off quickly.",
+  "validity": "Exact for a constant inductance. It is Faraday's law applied to the coil's own flux linkage.",
+  "symbols": {
+    "emf": "The EMF induced in the coil by its own changing current.",
+    "L": "The self-inductance of the coil.",
+    "I": "The current in the coil.",
+    "t": "Time."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Mean Molecular Speed",
+  "whatItSolves": "Gives the average speed of the molecules of a gas in equilibrium. It lies between the most probable speed and the rms speed.",
+  "whenToUse": "Rates that depend on the average speed: collisions with a wall, effusion through a small hole, the mean free time.",
+  "whenNotTo": "For the kinetic energy, which needs the mean of the squared speed. For the average velocity, which is zero in a gas at rest.",
+  "commonMistakes": "Confusing it with the rms speed. Dropping the π. Using the molar mass with k_B.",
+  "validity": "Holds for a classical ideal gas in thermal equilibrium.",
+  "symbols": {
+    "v_mean": "Mean speed of the molecules.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature.",
+    "m": "Mass of one molecule."
+  }
+}

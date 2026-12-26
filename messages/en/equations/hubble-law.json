@@ -1,0 +1,13 @@
+{
+  "name": "Hubble's Law",
+  "whatItSolves": "States that galaxies recede at a speed proportional to their distance. It follows from d = aχ: every distance grows at the rate H = ȧ/a.",
+  "whenToUse": "For galaxies far enough for their own motions not to matter (beyond some tens of megaparsecs). 1/H₀ gives the scale of the age of the universe, about 14 billion years.",
+  "whenNotTo": "For nearby galaxies, which also move under the pull of their neighbours (Andromeda approaches us). At large redshift the distance must be defined with care.",
+  "commonMistakes": "Reading it as galaxies flying through space away from us: space between them grows, and every observer sees the same law. Worrying that v > c at large distance: that breaks no rule, since nothing overtakes light locally. Forgetting the unit conversion of H₀.",
+  "validity": "Exact for proper distance and its rate of change at one cosmic time in an FLRW universe; as a relation between measured redshift and distance it is the low-redshift approximation.",
+  "symbols": {
+    "v": "Recession velocity of the galaxy.",
+    "H_0": "Hubble constant: the expansion rate today (about 70 km/s per Mpc, or 2.3 × 10⁻¹⁸ per second).",
+    "d": "Proper distance to the galaxy today."
+  }
+}

@@ -86,16 +86,51 @@ export const equations: readonly Equation[] = [
     slug: "photon-energy",
     latex: "E = h\\nu = \\frac{hc}{\\lambda}",
     relatedTopicSlugs: [P],
+    kind: "law",
+    symbols: [
+      { key: "E", tex: "E", unit: "J" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "nu", tex: "\\nu", unit: "Hz" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+    ],
   },
   {
     slug: "einstein-photoelectric-equation",
     latex: "K_{\\max} = h\\nu - \\varphi",
     relatedTopicSlugs: [P],
+    kind: "law",
+    symbols: [
+      { key: "K_max", tex: "K_{\\max}", unit: "J" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "nu", tex: "\\nu", unit: "Hz" },
+      { key: "phi", tex: "\\varphi", unit: "J" },
+    ],
   },
   {
     slug: "stopping-voltage-relation",
     latex: "e\\,V_s = K_{\\max} = h\\nu - \\varphi",
     relatedTopicSlugs: [P],
+    kind: "derived",
+    symbols: [
+      { key: "e", tex: "e", unit: "C", value: "1.602176634 \\times 10^{-19}" },
+      { key: "V_s", tex: "V_s", unit: "V" },
+      { key: "K_max", tex: "K_{\\max}", unit: "J" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "nu", tex: "\\nu", unit: "Hz" },
+      { key: "phi", tex: "\\varphi", unit: "J" },
+    ],
+  },
+  {
+    slug: "threshold-frequency",
+    latex: "\\nu_0 = \\frac{\\varphi}{h}",
+    relatedTopicSlugs: [P],
+    kind: "derived",
+    symbols: [
+      { key: "nu0", tex: "\\nu_0", unit: "Hz" },
+      { key: "phi", tex: "\\varphi", unit: "J" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+    ],
   },
 ];
 

@@ -1,0 +1,13 @@
+{
+  "name": "Wave Speed on a String",
+  "whatItSolves": "Gives the speed of a transverse wave on a stretched string from its tension and its mass per length.",
+  "whenToUse": "Guitar and piano strings, ropes, cables. A tighter string carries waves faster; a heavier one, slower.",
+  "whenNotTo": "Stiff strings and large amplitudes depart from it.",
+  "commonMistakes": "Using the total mass of the string instead of the mass per metre. Forgetting the square root. Confusing the tension T with a period.",
+  "validity": "Holds for small transverse waves on a flexible, uniform string.",
+  "symbols": {
+    "v": "Speed of the wave along the string.",
+    "T": "Tension in the string.",
+    "mu": "Mass per unit length of the string."
+  }
+}

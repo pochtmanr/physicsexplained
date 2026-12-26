@@ -1,0 +1,13 @@
+{
+  "name": "Work Done by a Torque",
+  "whatItSolves": "Gives the work a constant torque does when it turns a body through an angle θ.",
+  "whenToUse": "Engines, winches, screwdrivers, anything driven by a turning shaft. One full turn under torque τ is 2π·τ joules.",
+  "whenNotTo": "For a torque that changes with angle, integrate τ over the angle.",
+  "commonMistakes": "Using degrees or revolutions for the angle. Confusing torque with work because both are in newton metres.",
+  "validity": "Holds for a constant torque about a fixed axis, with the angle in radians.",
+  "symbols": {
+    "W": "Work done by the torque.",
+    "tau": "Torque about the axis.",
+    "theta": "Angle turned through, in radians."
+  }
+}

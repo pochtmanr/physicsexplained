@@ -1,0 +1,13 @@
+{
+  "name": "Quadrupole Moment of a Kerr Black Hole",
+  "whatItSolves": "Gives the flattening of a rotating black hole. It is not a free property: mass and spin fix it completely.",
+  "whenToUse": "As the cleanest test of the no-hair theorem, from the orbits of stars or pulsars near a black hole or from gravitational waves.",
+  "whenNotTo": "For any body other than a black hole.",
+  "commonMistakes": "Dropping the minus sign, which says that the hole is flattened at the poles. Using the dimensionless spin for a.",
+  "validity": "Exact for the Kerr solution; it is the ℓ = 2 case of M_ℓ + iS_ℓ = M(ia)^ℓ.",
+  "symbols": {
+    "M_2": "Mass quadrupole moment of the black hole.",
+    "M": "Mass of the black hole.",
+    "a": "Spin parameter, a = J/(Mc): the angular momentum per unit mass, as a length."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Gibbs Free Energy Change",
+  "whatItSolves": "Gives the change in Gibbs free energy of a process at fixed temperature and pressure from its changes in enthalpy and entropy. The process goes forward of its own accord when ΔG is negative.",
+  "whenToUse": "Deciding whether a reaction or a change of state is spontaneous at a given temperature. Finding the temperature at which it turns over, T = ΔH/ΔS, where ΔG is zero: for ice this is the melting point.",
+  "whenNotTo": "When temperature or pressure changes during the process. For how fast a process goes; a negative ΔG says nothing about the rate.",
+  "commonMistakes": "Mixing ΔH in kilojoules with ΔS in joules per kelvin. Using degrees Celsius. Reading a negative ΔG as a fast reaction. Forgetting that ΔH and ΔS themselves change somewhat with temperature.",
+  "validity": "Holds for a process that starts and ends at the same temperature and pressure. The criterion ΔG < 0 for a spontaneous process applies when no work other than expansion is done.",
+  "symbols": {
+    "DG": "Change in Gibbs free energy. Negative for a spontaneous process.",
+    "DH": "Change in enthalpy: the heat taken in at constant pressure.",
+    "T": "Absolute temperature.",
+    "DS": "Change in the entropy of the system."
+  }
+}

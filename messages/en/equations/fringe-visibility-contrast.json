@@ -3,5 +3,10 @@
   "whatItSolves": "Measures how strong a set of fringes is, from 0 (none) to 1 (the dark fringes are empty), from the highest and the lowest value of neighbouring fringes.",
   "whenToUse": "Comparing a measured pattern with theory, or finding how much coherence is left after noise, a path record or collisions.",
   "whenNotTo": "Fringes whose overall height changes much from one to the next: compare a bright fringe only with the dark ones beside it, or divide out the one-slit pattern first.",
-  "commonMistakes": "Dividing by the maximum alone. Forgetting to subtract background counts, which lower the visibility without telling anything about the paths."
+  "commonMistakes": "Dividing by the maximum alone. Forgetting to subtract background counts, which lower the visibility without telling anything about the paths.",
+  "symbols": {
+    "V": "Visibility of the fringes, from 0 (none) to 1 (perfect).",
+    "P_max": "Chance or intensity at a bright fringe.",
+    "P_min": "Chance or intensity at the neighbouring dark fringe, in the same unit."
+  }
 }

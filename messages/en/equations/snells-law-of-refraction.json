@@ -1,0 +1,14 @@
+{
+  "name": "Snell's Law",
+  "whatItSolves": "Relates the angles of a ray of light on the two sides of a boundary between media of refractive index n₁ and n₂. It is the path of least time between two points (Fermat's principle).",
+  "whenToUse": "Light passing between air, water and glass; lenses, prisms, raindrops.",
+  "whenNotTo": "Going into a medium of lower index beyond the critical angle there is no refracted ray: all the light is reflected.",
+  "commonMistakes": "Measuring the angles from the surface instead of from the normal. Swapping the two indices. Forgetting that n depends on colour.",
+  "validity": "Exact in ray optics for a smooth boundary between two uniform, isotropic media. Angles are measured from the normal to the boundary.",
+  "symbols": {
+    "n1": "Refractive index of the first medium.",
+    "theta1": "Angle of the ray from the normal in the first medium.",
+    "n2": "Refractive index of the second medium.",
+    "theta2": "Angle of the ray from the normal in the second medium."
+  }
+}

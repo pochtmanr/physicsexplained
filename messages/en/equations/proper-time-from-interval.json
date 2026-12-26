@@ -1,0 +1,13 @@
+{
+  "name": "Proper Time from the Interval",
+  "whatItSolves": "Gives the time a clock records when it moves in a straight line at constant speed between two events. All observers agree on it.",
+  "whenToUse": "For two events with a timelike interval (s² > 0). It turns the interval into something a clock reads.",
+  "whenNotTo": "For spacelike intervals: no clock can be at both events. For a clock that changes velocity on the way, add up the proper time piece by piece.",
+  "commonMistakes": "Using it when s² is negative. Confusing proper time with the time in the frame of whoever is watching, which is longer by the factor γ.",
+  "validity": "Exact in special relativity for a straight (inertial) world line between timelike-separated events.",
+  "symbols": {
+    "dtau": "Proper time: the time shown by a clock that travels at constant velocity from one event to the other.",
+    "s2": "Invariant interval squared between the two events. Every inertial observer gets the same value.",
+    "c": "Speed of light in vacuum."
+  }
+}

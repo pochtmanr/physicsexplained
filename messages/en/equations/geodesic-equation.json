@@ -1,0 +1,13 @@
+{
+  "name": "The Geodesic Equation",
+  "whatItSolves": "Gives the straightest possible path in a curved space: the curve that parallel-transports its own tangent. In spacetime it is the path of a freely falling body or of light; no force appears.",
+  "whenToUse": "For planets, falling bodies and light rays in a given metric. In flat space with Cartesian coordinates it says that the acceleration is zero: Newton's first law.",
+  "whenNotTo": "For a body pushed by a non-gravitational force (a rocket, a charge in an electric field): then the right-hand side is not zero.",
+  "commonMistakes": "Using a parameter that is not affine, which adds a term. Forgetting that both lower indices are summed, so that mixed terms appear twice. Using proper time for light, for which it is zero.",
+  "validity": "Exact for free test bodies that are too small to disturb the metric, with an affine parameter.",
+  "symbols": {
+    "x": "Coordinates of the point on the curve.",
+    "lambda": "Affine parameter along the curve; for a body with mass it can be the proper time.",
+    "Gamma": "Christoffel symbols of the metric."
+  }
+}

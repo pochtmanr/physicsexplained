@@ -1,0 +1,13 @@
+{
+  "name": "Electronic Heat Capacity of a Metal",
+  "whatItSolves": "Gives the contribution of the conduction electrons to the heat capacity of a metal: proportional to the temperature, because only electrons within about k_B T of the Fermi surface can be excited.",
+  "whenToUse": "The heat capacity of a metal at very low temperature, where this term outlasts the T³ term of the lattice.",
+  "whenNotTo": "For insulators. At ordinary temperatures, where the lattice term is far larger. Do not confuse γ here with the ratio of heat capacities.",
+  "commonMistakes": "Confusing the Sommerfeld coefficient γ with the adiabatic index. Leaving out the lattice term where it still matters.",
+  "validity": "An approximation for a metal at temperatures far below its Fermi temperature.",
+  "symbols": {
+    "C_v": "Molar heat capacity of the conduction electrons.",
+    "gamma": "Sommerfeld coefficient of the metal.",
+    "T": "Absolute temperature."
+  }
+}

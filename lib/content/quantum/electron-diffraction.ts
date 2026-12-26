@@ -84,16 +84,52 @@ export const equations: readonly Equation[] = [
     slug: "surface-row-diffraction",
     latex: "D \\sin\\varphi = n\\lambda",
     relatedTopicSlugs: [TOPIC, "diffraction-and-the-double-slit"],
+    kind: "derived",
+    symbols: [
+      { key: "D", tex: "D", unit: "m" },
+      { key: "phi", tex: "\\varphi", unit: "rad" },
+      { key: "n", tex: "n", unit: "1" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+    ],
   },
   {
     slug: "bragg-law",
     latex: "2d \\sin\\theta = n\\lambda",
     relatedTopicSlugs: [TOPIC],
+    kind: "law",
+    symbols: [
+      { key: "d", tex: "d", unit: "m" },
+      { key: "theta", tex: "\\theta", unit: "rad" },
+      { key: "n", tex: "n", unit: "1" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+    ],
   },
   {
     slug: "powder-ring-radius",
     latex: "r = L \\tan 2\\theta \\approx \\frac{\\lambda L}{d}",
     relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      { key: "r", tex: "r", unit: "m" },
+      { key: "L", tex: "L", unit: "m" },
+      { key: "theta", tex: "\\theta", unit: "rad" },
+      { key: "lambda", tex: "\\lambda", unit: "m" },
+      { key: "d", tex: "d", unit: "m" },
+    ],
+  },
+  {
+    slug: "wavelength-inside-crystal",
+    latex: "\\lambda_{\\text{inside}} = \\frac{h}{\\sqrt{2 m_e e\\,(V + V_0)}}",
+    relatedTopicSlugs: [TOPIC],
+    kind: "derived",
+    symbols: [
+      { key: "lambda_inside", tex: "\\lambda_{\\text{inside}}", unit: "m" },
+      { key: "h", tex: "h", unit: "J·s", value: "6.62607015 \\times 10^{-34}" },
+      { key: "m_e", tex: "m_e", unit: "kg", value: "9.1093837139 \\times 10^{-31}" },
+      { key: "e", tex: "e", unit: "C", value: "1.602176634 \\times 10^{-19}" },
+      { key: "V", tex: "V", unit: "V" },
+      { key: "V0", tex: "V_0", unit: "V" },
+    ],
   },
 ];
 

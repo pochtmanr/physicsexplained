@@ -1,0 +1,13 @@
+{
+  "name": "Period of a Light Clock at Rest",
+  "whatItSolves": "Gives the time of one tick of a clock made of two mirrors with light going back and forth between them, in the frame where the clock stands still.",
+  "whenToUse": "For a light clock seen from its own rest frame. It is the starting point of the light-clock derivation of time dilation.",
+  "whenNotTo": "For a light clock that moves past you: its tick takes longer, T = γT₀.",
+  "commonMistakes": "Forgetting the factor 2: one tick is the trip up and back. Using this period for the moving clock.",
+  "validity": "Exact in the rest frame of the clock, with vacuum between the mirrors.",
+  "symbols": {
+    "T_0": "Time of one tick, a full there-and-back trip of the light, measured where the clock is at rest.",
+    "h": "Distance between the two mirrors.",
+    "c": "Speed of light in vacuum."
+  }
+}

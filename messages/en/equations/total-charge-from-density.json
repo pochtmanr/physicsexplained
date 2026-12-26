@@ -1,0 +1,15 @@
+{
+  "name": "Total Charge as an Integral",
+  "whatItSolves": "Gives the charge in a region as the integral of the charge density. Under a boost the density rises by γ and the volume shrinks by γ, so the total is the same for every observer: charge is a Lorentz invariant.",
+  "whenToUse": "Showing that charge, unlike energy or length, does not depend on the observer's motion.",
+  "whenNotTo": "Mass or energy, whose totals do change from frame to frame.",
+  "commonMistakes": "Assuming that because the density changes the charge must change too.",
+  "validity": "Exact; the invariance follows from the conservation law ∂_μJ^μ = 0.",
+  "symbols": {
+    "Q": "The total charge inside the region.",
+    "V": "The region of space, at one instant.",
+    "rho": "The charge density.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "J0": "The time component of the four-current, cρ."
+  }
+}

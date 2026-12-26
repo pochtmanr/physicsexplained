@@ -120,6 +120,11 @@ export async function Footer() {
                     {t("teach")}
                   </Link>
                 </li>
+                <li>
+                  <Link href="/connect" className={TEXT_LINK}>
+                    {t("connect")}
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>

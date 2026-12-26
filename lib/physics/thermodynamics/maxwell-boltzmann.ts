@@ -14,10 +14,11 @@
  * The chemistry of the gas enters only through m; the physics only through T.
  */
 
+import { ATOMIC_MASS_UNIT } from "@/lib/physics/constants";
 import { K_B, maxwellBoltzmannSpeed } from "@/lib/physics/thermodynamics/distributions";
 
 /** Unified atomic mass unit, kg. */
-export const AMU = 1.66053906660e-27;
+export const AMU = ATOMIC_MASS_UNIT;
 
 /** A gas species with its molecular mass in atomic mass units. */
 export interface Species {

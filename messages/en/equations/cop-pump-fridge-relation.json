@@ -1,0 +1,12 @@
+{
+  "name": "Two Coefficients of Performance of One Machine",
+  "whatItSolves": "Links the two ratings of the same machine: as a heat pump its coefficient of performance is greater by exactly one than as a refrigerator. The extra unit is the work itself, which ends up as heat on the hot side.",
+  "whenToUse": "Converting between the cooling and the heating rating of one machine working between the same two temperatures.",
+  "whenNotTo": "Between ratings measured under different conditions or temperatures.",
+  "commonMistakes": "Subtracting where adding is needed. Applying it to ratings of different machines.",
+  "validity": "Holds for any machine working in a cycle, reversible or not, since Q_h = Q_c + W.",
+  "symbols": {
+    "COP_pump": "Coefficient of performance as a heat pump, Q_h/W.",
+    "COP_fridge": "Coefficient of performance as a refrigerator, Q_c/W."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Intensity of Sunlight with Distance",
+  "whatItSolves": "Gives the power per square metre of sunlight at any distance from the Sun. The same total power crosses every sphere centred on the Sun, so the intensity falls as the inverse square of the distance. At the Earth it is about 1361 W/m².",
+  "whenToUse": "Any source that radiates equally in all directions, seen from far away: stars, lamps, isotropic antennas.",
+  "whenNotTo": "Beams, lasers and directional antennas. Distances comparable with the size of the source.",
+  "commonMistakes": "Using the radius of the Sun or of the planet in place of the distance between them. Forgetting that the receiving surface must face the source.",
+  "validity": "Exact for an isotropic source in empty space.",
+  "symbols": {
+    "I": "The intensity of sunlight at distance r.",
+    "L": "The luminosity of the Sun, its total radiated power.",
+    "r": "The distance from the Sun."
+  }
+}

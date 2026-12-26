@@ -1,0 +1,17 @@
+{
+  "name": "Calorimetry Heat Balance",
+  "whatItSolves": "Relates the temperatures when a hot solid is dropped into cooler water in an insulated vessel: the heat the solid loses equals the heat the water gains. It gives the specific heat of the solid from the final temperature, or the final temperature from the specific heats.",
+  "whenToUse": "The method of mixtures: a hot sample in a calorimeter of water, or any two bodies that exchange heat only with each other and do not change state.",
+  "whenNotTo": "When heat leaks out, or when the vessel takes up a noticeable share of the heat: then add its heat capacity to the water's side. When ice melts or water boils along the way, which needs a latent-heat term.",
+  "commonMistakes": "Writing a temperature difference the wrong way round, which makes one side negative. Using the starting temperature of the water where the final temperature belongs. Leaving out the calorimeter cup. Mixing grams on one side with kilograms on the other.",
+  "validity": "Holds when no heat is exchanged with anything else, both specific heats are constant over the range and nothing changes state. The solid starts hotter than the water.",
+  "symbols": {
+    "m_s": "Mass of the solid.",
+    "c_s": "Specific heat of the solid.",
+    "T_s": "Temperature of the solid before it goes in. Kelvin or degrees Celsius, the same scale for all three temperatures.",
+    "T_eq": "Final temperature that the solid and the water share.",
+    "m_w": "Mass of the water.",
+    "c_w": "Specific heat of water, about 4186 J/(kg·K).",
+    "T_w": "Temperature of the water before the solid goes in."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Resistive Loss in a Power Line",
+  "whatItSolves": "Gives the power wasted as heat in a line that carries a fixed power at a given voltage. Raising the voltage tenfold cuts the current tenfold and the loss a hundredfold, which is why the grid runs at hundreds of kilovolts.",
+  "whenToUse": "Comparing transmission voltages, and sizing conductors for a tolerable loss.",
+  "whenNotTo": "Lines so lossy that the voltage at the load is well below the sending voltage, where the current is no longer P_load/V. AC lines with a poor power factor carry extra current.",
+  "commonMistakes": "Using the line voltage in V²/R, which is not the loss in the line: the voltage dropped along the line is only IR. Forgetting that both conductors of the line have resistance.",
+  "validity": "Exact as I²R. The second form assumes the current is the delivered power divided by the transmission voltage.",
+  "symbols": {
+    "P_loss": "The power turned into heat in the line.",
+    "I": "The current in the line, P_load divided by V.",
+    "R": "The resistance of the line.",
+    "P_load": "The power delivered.",
+    "V": "The transmission voltage."
+  }
+}

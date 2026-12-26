@@ -1,0 +1,13 @@
+{
+  "name": "Hamilton's Equations",
+  "whatItSolves": "Gives the motion of a system as two first-order equations for each coordinate: how the coordinate and its momentum change, from the slopes of the Hamiltonian.",
+  "whenToUse": "Phase-space pictures, numerical integration, the passage to statistical and quantum mechanics.",
+  "whenNotTo": "Systems with friction are not Hamiltonian in this simple form.",
+  "commonMistakes": "Putting the minus sign in the wrong equation. Using a Hamiltonian that still contains q̇.",
+  "validity": "Equivalent to the Euler-Lagrange equations. The flow they give preserves volume in phase space.",
+  "symbols": {
+    "q": "Generalised coordinate.",
+    "p": "Momentum conjugate to q.",
+    "H": "Hamiltonian, a function of q, p and t."
+  }
+}

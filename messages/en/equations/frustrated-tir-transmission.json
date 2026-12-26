@@ -1,0 +1,13 @@
+{
+  "name": "Frustrated Total Internal Reflection",
+  "whatItSolves": "Estimates how much light leaks across a thin gap when a second piece of glass is brought close to a totally reflecting surface. The leak falls exponentially with the gap: about 14 percent at one decay length.",
+  "whenToUse": "Beam-splitter cubes with a tunable gap, touch sensors, and as the optical analogue of quantum tunnelling.",
+  "whenNotTo": "Very small gaps, where the transmission approaches 1 and multiple reflections matter. Precise work, which needs the full formula with the Fresnel coefficients.",
+  "commonMistakes": "Leaving out the factor of 2, which belongs because intensity is the square of amplitude. Expecting any transmission at gaps of many wavelengths.",
+  "validity": "A rough exponential estimate, reasonable when the gap is comparable with or larger than the decay length.",
+  "symbols": {
+    "T": "The fraction of the intensity that crosses the gap.",
+    "d_gap": "The width of the gap between the two pieces of glass.",
+    "d": "The decay length of the evanescent field amplitude."
+  }
+}

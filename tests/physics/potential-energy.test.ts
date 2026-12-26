@@ -118,7 +118,7 @@ describe("a zero of your choice", () => {
     // Falling from far away to the ground gives escape speed, 11.186 km/s.
     expect(Math.sqrt((2 * GM_EARTH) / EARTH_RADIUS) / 1000).toBeCloseTo(11.186, 2);
     // At the Bohr radius: minus the Hartree energy.
-    expect(electronProtonPotential(5.29177210903e-11) * 1e18).toBeCloseTo(-4.35974, 4);
+    expect(electronProtonPotential(5.29177210544e-11) * 1e18).toBeCloseTo(-4.35974, 4);
   });
 
   it("backs the numbers in the article", () => {

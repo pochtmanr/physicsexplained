@@ -1,0 +1,16 @@
+{
+  "name": "Boiling Point at a Given Pressure",
+  "whatItSolves": "Gives the boiling temperature of a liquid under a pressure P, from one known boiling point T₀ at pressure P₀ and the molar latent heat. A liquid boils when its vapour pressure equals the pressure on it.",
+  "whenToUse": "Boiling at altitude or in a pressure cooker: water boils at about 70 °C on the summit of Everest and at about 120 °C at 2 atm. Read the other way, it gives the vapour pressure at a chosen temperature.",
+  "whenNotTo": "Near the critical point. Over very wide ranges of pressure, where the latent heat changes. For melting, where pressure has only a small effect.",
+  "commonMistakes": "Using the latent heat per kilogram; for water the molar value is about 40.7 kJ/mol. Using degrees Celsius for T₀. Inverting the pressure ratio. Forgetting the final reciprocal.",
+  "validity": "An approximation with the vapour treated as an ideal gas, the volume of the liquid neglected and the latent heat taken as constant between the two temperatures.",
+  "symbols": {
+    "T_b": "Boiling temperature at pressure P.",
+    "T0": "Known boiling temperature at the reference pressure.",
+    "R": "Molar gas constant.",
+    "L": "Molar latent heat of vaporisation.",
+    "P": "Pressure on the liquid.",
+    "P0": "Reference pressure at which the liquid boils at T₀."
+  }
+}

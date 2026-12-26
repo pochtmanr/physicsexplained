@@ -113,7 +113,7 @@ export const guides: Readonly<Record<string, FigureGuide>> = {
 
 const Q_REAL = { key: "q", tex: "q", unit: "C" } as const;
 const HEIGHT = { key: "d", tex: "d", unit: "m" } as const;
-const EPS = { key: "epsilon_0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878128 \\times 10^{-12}" } as const;
+const EPS = { key: "epsilon_0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878188 \\times 10^{-12}" } as const;
 const RADIUS = { key: "R", tex: "R", unit: "m" } as const;
 const DISTANCE = { key: "a", tex: "a", unit: "m" } as const;
 const IMAGE = { key: "q_prime", tex: "q'", unit: "C" } as const;

@@ -1,0 +1,13 @@
+{
+  "name": "Geodesics as Curves of Extremal Length",
+  "whatItSolves": "Characterises a geodesic as the curve between two points whose length does not change, to first order, when the curve is varied a little. In spacetime a free body follows the world line of greatest proper time.",
+  "whenToUse": "To derive the geodesic equation with the Euler–Lagrange equations, often more quickly than through the Christoffel symbols, and to find conserved quantities from symmetries.",
+  "whenNotTo": "For light, whose path has zero length: vary the integral without the square root.",
+  "commonMistakes": "Saying shortest in every case: in spacetime the free path between two events has the longest proper time. Taking extremal to mean a global minimum.",
+  "validity": "Exact for timelike or spacelike curves; it leads to the geodesic equation with an affine parameter.",
+  "symbols": {
+    "g": "Metric tensor at the point; it is symmetric in its two indices.",
+    "x": "Coordinates of the point on the curve.",
+    "lambda": "Parameter along the curve."
+  }
+}

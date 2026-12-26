@@ -1,0 +1,12 @@
+{
+  "name": "Adiabatic Index from Degrees of Freedom",
+  "whatItSolves": "Gives the ratio of heat capacities γ = C_p/C_v of an ideal gas from the number of degrees of freedom of its molecules. The extra 2 is the one R of expansion work that heating at constant pressure costs.",
+  "whenToUse": "Finding γ for a gas: 5/3 for a monatomic gas, 7/5 for a diatomic gas at room temperature. Finding the number of active degrees of freedom from a measured γ, for example from the speed of sound.",
+  "whenNotTo": "For real gases at high pressure, where C_p − C_v is not R. At temperatures where rotation or vibration is partly excited. For liquids and solids.",
+  "commonMistakes": "Inverting the fraction; γ is always greater than 1. Using f = 3 for air. Counting vibration at room temperature, which would give 9/7 for a diatomic gas.",
+  "validity": "Holds for an ideal gas whose f degrees of freedom are fully excited, so that C_v = (f/2)R and C_p = C_v + R.",
+  "symbols": {
+    "gamma": "Adiabatic index: the ratio of the heat capacity at constant pressure to that at constant volume.",
+    "f": "Number of quadratic degrees of freedom of one molecule."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Splitting of Rays in a Birefringent Slab",
+  "whatItSolves": "Gives how far apart the ordinary and extraordinary rays emerge from a slab of a birefringent crystal such as calcite. The two rays travel at different angles inside and leave as two parallel, oppositely polarized beams.",
+  "whenToUse": "Calcite beam displacers and the double image seen through a calcite rhomb.",
+  "whenNotTo": "Light travelling along the optic axis, where the two rays coincide.",
+  "commonMistakes": "Finding the extraordinary ray's angle from plain Snell's law with n_e, which holds only in special orientations.",
+  "validity": "Exact geometry for a plane-parallel slab, given the two internal angles.",
+  "symbols": {
+    "dx": "The sideways separation of the two images on leaving the slab.",
+    "d": "The thickness of the slab.",
+    "theta_o": "The angle of the ordinary ray inside the crystal, from the normal.",
+    "theta_e": "The angle of the extraordinary ray inside the crystal, from the normal."
+  }
+}

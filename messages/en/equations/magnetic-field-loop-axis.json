@@ -1,0 +1,15 @@
+{
+  "name": "Field on the Axis of a Current Loop",
+  "whatItSolves": "Gives the magnetic field on the axis of a circular loop of current. At the centre it is μ₀I/(2R), the largest value; far away it falls as 1/z³, the field of a magnetic dipole.",
+  "whenToUse": "Single loops and flat coils (multiply by the number of turns), Helmholtz pairs, and the far field of any small loop.",
+  "whenNotTo": "Points off the axis, where the integral has no simple form.",
+  "commonMistakes": "Forgetting the factor of N for a coil of N turns. Using the centre value μ₀I/(2R) away from the centre. Confusing the loop radius R with the distance z.",
+  "validity": "Exact on the axis of a thin circular loop with a steady current.",
+  "symbols": {
+    "B": "The size of the field on the axis of the loop; it points along the axis.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "I": "The steady current in the loop.",
+    "R": "The radius of the loop.",
+    "z": "The distance along the axis from the centre of the loop."
+  }
+}

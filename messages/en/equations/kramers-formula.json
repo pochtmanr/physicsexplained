@@ -1,0 +1,13 @@
+{
+  "name": "Kramers' Formula",
+  "whatItSolves": "Gives the shape of the continuous X-ray spectrum from a thick target. Soft photons dominate, and the spectrum falls in a straight line to zero at the cutoff.",
+  "whenToUse": "Estimating and calibrating the continuum of X-ray tubes with thick anodes.",
+  "whenNotTo": "Thin foils, which give a different shape. The lowest energies, which in a real tube are absorbed by the window and the anode. The characteristic lines.",
+  "commonMistakes": "Reading it as an absolute spectrum; it gives only the shape. Expecting to see the divergence at low energy in a measured spectrum.",
+  "validity": "A semiclassical result of Kramers, 1923, for a thick target. Stated as a proportionality.",
+  "symbols": {
+    "dNdE": "The number of photons emitted per unit photon energy.",
+    "E_max": "The cutoff energy, eU.",
+    "E": "The photon energy."
+  }
+}

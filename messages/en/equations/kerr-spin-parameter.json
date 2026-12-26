@@ -1,0 +1,14 @@
+{
+  "name": "Spin Parameter of a Black Hole",
+  "whatItSolves": "Turns the angular momentum of a black hole into the length that appears in the Kerr metric. A hole can spin no faster than a = GM/c² (the extremal case).",
+  "whenToUse": "To put a measured spin into the Kerr formulas. Astronomers usually quote the pure number a c²/(GM), between 0 and 1.",
+  "whenNotTo": "As the dimensionless spin: divide by GM/c² to get that.",
+  "commonMistakes": "Confusing the length a with the dimensionless spin. Using it for a star whose a exceeds GM/c²: that is allowed for stars and impossible for black holes.",
+  "validity": "A definition.",
+  "symbols": {
+    "a": "Spin parameter, a = J/(Mc): the angular momentum per unit mass, as a length.",
+    "J": "Angular momentum of the black hole.",
+    "M": "Mass of the black hole.",
+    "c": "Speed of light in vacuum."
+  }
+}

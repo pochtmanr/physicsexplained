@@ -1,0 +1,13 @@
+{
+  "name": "Heat of Vaporisation",
+  "whatItSolves": "Gives the heat needed to turn a mass m of a liquid that is already at its boiling point into vapour, without any rise in temperature. The same heat is given out when the vapour condenses. For water the latent heat of vaporisation is 2260 kJ/kg.",
+  "whenToUse": "Boiling, evaporation and condensation: cooling by sweat, steam burns, and any step of a heating problem that crosses the boiling point.",
+  "whenNotTo": "For warming or cooling within one state: there the heat is m·c·ΔT. For melting or freezing, which have their own, smaller, latent heat. Well away from the normal boiling point, where the latent heat differs: near skin temperature water takes about 2.4 kJ per gram.",
+  "commonMistakes": "Putting a temperature change into this step. Using kJ/kg as if it were J/kg. Using the latent heat of fusion, which for water is nearly seven times smaller. Forgetting that condensing steam gives all of this heat back.",
+  "validity": "Holds at the boiling point, at a fixed pressure. The value 2260 kJ/kg is for water at 100 °C and atmospheric pressure.",
+  "symbols": {
+    "Q": "Heat taken in on vaporising, or given out on condensing.",
+    "m": "Mass that vaporises or condenses.",
+    "L_v": "Latent heat of vaporisation of the substance. For water 2.26 × 10⁶ J/kg."
+  }
+}

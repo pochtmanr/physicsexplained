@@ -1,0 +1,15 @@
+{
+  "name": "Electron Wavelength Inside a Crystal",
+  "whatItSolves": "Gives the de Broglie wavelength of an electron after it has entered a crystal. The electron drops into a region of lower potential energy and speeds up, as if it had been accelerated through an extra voltage V₀, the inner potential, so its wavelength inside is shorter than outside.",
+  "whenToUse": "Finding the voltage at which a diffracted beam from the deeper layers is strong, as in the Davisson–Germer measurements. Turned round, the shift of a peak from its expected voltage gives the inner potential: about 13 V for nickel.",
+  "whenNotTo": "For the direction of a beam that leaves the surface, which is fixed by the wavelength outside. For fast electrons, of tens of kilovolts and more: the inner potential is then a small correction and the relativistic formula is needed.",
+  "commonMistakes": "Using the wavelength inside in the surface-row formula. Subtracting the inner potential instead of adding it: the electron gains speed on the way in. Leaving the voltage out of the square root.",
+  "symbols": {
+    "lambda_inside": "De Broglie wavelength of the electron inside the crystal.",
+    "h": "Planck constant.",
+    "m_e": "Mass of the electron.",
+    "e": "Elementary charge.",
+    "V": "Voltage the electron was accelerated through outside the crystal.",
+    "V0": "Inner potential of the crystal."
+  }
+}

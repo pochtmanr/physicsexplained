@@ -1,0 +1,14 @@
+{
+  "name": "Enthalpy",
+  "whatItSolves": "Defines the enthalpy: the internal energy plus the product of pressure and volume, the work needed to make room for the system. At constant pressure the heat a system takes in equals its change in enthalpy.",
+  "whenToUse": "Processes at constant pressure: reactions in an open vessel, melting and boiling, flow through a throttle, where the enthalpy stays the same.",
+  "whenNotTo": "Processes at constant volume, where the heat equals the change in internal energy. As a quantity with an absolute value; only changes in enthalpy are measured.",
+  "commonMistakes": "Treating enthalpy as heat contained in a body. Using the change in enthalpy for the heat when the pressure is not constant. Mixing kilopascals with cubic metres and joules.",
+  "validity": "A definition, valid for any system in equilibrium with a well-defined pressure and volume.",
+  "symbols": {
+    "H": "Enthalpy.",
+    "U": "Internal energy.",
+    "P": "Pressure.",
+    "V": "Volume."
+  }
+}

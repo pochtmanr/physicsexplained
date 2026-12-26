@@ -1,0 +1,16 @@
+{
+  "name": "Time Component of the Metric in Weak Gravity",
+  "whatItSolves": "Shows where Newton's potential sits in the geometry: it is the first small departure of the time-time component of the metric from its flat value. Clocks deeper in the potential run slower by the factor 1 + Φ/c².",
+  "whenToUse": "Near a static body with weak gravity (Earth, Sun), for clock rates and for the paths of slow bodies.",
+  "whenNotTo": "Close to a black hole or a neutron star, where GM/(rc²) is not small. For light, the space part of the metric matters equally and doubles the bending.",
+  "commonMistakes": "Mixing sign conventions: here flat spacetime has g_tt = −1; with the other convention it is +(1 + 2Φ/c²). Forgetting that Φ is negative, so g_tt is closer to zero near the mass.",
+  "validity": "First order in GM/(rc²), for a static source and the signature (−, +, +, +) used in this article.",
+  "symbols": {
+    "g_tt": "Time-time component of the metric, in the convention where flat spacetime has g_tt = −1.",
+    "Phi": "Newtonian gravitational potential.",
+    "c": "Speed of light in vacuum.",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the static body.",
+    "r": "Distance from the centre of the body."
+  }
+}

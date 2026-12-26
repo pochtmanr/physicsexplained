@@ -1,0 +1,13 @@
+{
+  "name": "Eötvös Parameter",
+  "whatItSolves": "Measures any difference between gravitational and inertial mass. A body falls with a = (m_g/m_i) g, so η differing between two materials would make them fall at different rates.",
+  "whenToUse": "To state the result of a test of the equivalence principle: torsion balances, lunar laser ranging, the MICROSCOPE satellite. Experiments compare two materials and bound the difference of their η.",
+  "whenNotTo": "As a quantity with a known non-zero value: every experiment so far is consistent with η = 0.",
+  "commonMistakes": "Thinking the equality of the two masses follows from Newton's laws: there it is an unexplained coincidence, and general relativity is built on it. Confusing weight with mass.",
+  "validity": "A definition. General relativity requires η = 0 for every material.",
+  "symbols": {
+    "eta": "Eötvös parameter: how far the ratio of the two masses is from 1.",
+    "m_g": "Gravitational mass: how strongly gravity pulls on the body, F = m_g g.",
+    "m_i": "Inertial mass: how strongly the body resists acceleration, F = m_i a."
+  }
+}

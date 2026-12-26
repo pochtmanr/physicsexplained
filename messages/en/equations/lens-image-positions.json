@@ -1,0 +1,13 @@
+{
+  "name": "Image Positions of a Point Lens",
+  "whatItSolves": "Gives the two images that a point mass makes of a point source, from the lens equation u = θ − 1/θ. One lies outside the Einstein ring on the side of the source, the other inside it on the opposite side.",
+  "whenToUse": "For lensing by a star or a compact body (microlensing). With u = 0 the two images merge into a ring at θ = 1.",
+  "whenNotTo": "For extended lenses such as galaxies and clusters, which can make more than two images.",
+  "commonMistakes": "Forgetting that all angles are in units of the Einstein radius. Dropping the second image, which is faint but always present. Expecting the images at the true position of the source.",
+  "validity": "Exact for a point-mass lens in the small-angle, weak-field approximation.",
+  "symbols": {
+    "theta_plus": "Position of the image outside the Einstein ring, in units of the Einstein radius.",
+    "theta_minus": "Position of the second image, inside the ring on the opposite side (negative), in the same units.",
+    "u": "Angular offset of the source from the lens, in units of the Einstein radius."
+  }
+}

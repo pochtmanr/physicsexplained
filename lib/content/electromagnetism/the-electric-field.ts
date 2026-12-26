@@ -117,7 +117,7 @@ export const equations: readonly Equation[] = [
       { key: "q", tex: "q", unit: "C" },
       R,
       K,
-      { key: "epsilon_0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878128 \\times 10^{-12}" },
+      { key: "epsilon_0", tex: "\\varepsilon_0", unit: "F/m", value: "8.8541878188 \\times 10^{-12}" },
     ],
     forms: [
       { solvesFor: "q", tex: "|q| = \\frac{E\\,r^2}{k}" },

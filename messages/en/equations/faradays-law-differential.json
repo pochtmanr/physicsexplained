@@ -1,0 +1,13 @@
+{
+  "name": "Faraday's Law, Local Form",
+  "whatItSolves": "States Faraday's law point by point: wherever the magnetic field is changing in time, an electric field curls round that place. Where B is steady the curl is zero and E is the gradient of a potential.",
+  "whenToUse": "Deriving waves, working with potentials, and fields inside bulk conductors. It is one of Maxwell's four equations.",
+  "whenNotTo": "Getting the EMF of a moving circuit directly; for that use the flux rule or the Lorentz force.",
+  "commonMistakes": "Dropping the minus sign. Assuming E can still be written as the gradient of a potential when B changes.",
+  "validity": "Exact everywhere, in vacuum and in matter.",
+  "symbols": {
+    "E": "The electric field.",
+    "B": "The magnetic field at the same point.",
+    "t": "Time."
+  }
+}

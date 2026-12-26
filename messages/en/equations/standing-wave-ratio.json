@@ -1,0 +1,12 @@
+{
+  "name": "Standing Wave Ratio",
+  "whatItSolves": "Turns the size of the reflection into the single number read from an SWR meter. A value of 1 is a perfect match; it grows without limit as the reflection approaches total.",
+  "whenToUse": "Judging the match of an antenna or a load to its feed line.",
+  "whenNotTo": "Lossy lines, where the ratio measured near the transmitter looks better than it is at the load.",
+  "commonMistakes": "Putting in the signed Γ instead of its size. Reading SWR as a percentage of reflected power.",
+  "validity": "A definition, for a lossless line.",
+  "symbols": {
+    "SWR": "The standing wave ratio: the largest voltage amplitude along the line divided by the smallest.",
+    "Gamma": "The size of the reflection coefficient, between 0 and 1."
+  }
+}

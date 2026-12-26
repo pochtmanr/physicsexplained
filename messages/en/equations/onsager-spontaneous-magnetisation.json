@@ -1,0 +1,14 @@
+{
+  "name": "Spontaneous Magnetisation of the 2D Ising Model",
+  "whatItSolves": "Gives the exact spontaneous magnetisation per spin of the two-dimensional Ising model below its critical temperature. Near the critical temperature it vanishes as (T_c − T) to the power 1/8, the first exact critical exponent known.",
+  "whenToUse": "Checking a simulation of the square-lattice Ising model. Showing that the exponent β is 1/8 in two dimensions, not the mean-field 1/2.",
+  "whenNotTo": "Above the critical temperature, where the magnetisation is zero and the expression has no real value. For three dimensions, where β is about 0.326.",
+  "commonMistakes": "Reading sinh⁻⁴ as an inverse hyperbolic sine; it is the hyperbolic sine raised to the power −4. Using it above T_c.",
+  "validity": "Exact for the square lattice with nearest-neighbour coupling J, no external field and temperature below the critical temperature.",
+  "symbols": {
+    "m": "Spontaneous magnetisation per spin, between 0 and 1.",
+    "J": "Coupling energy between neighbouring spins.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

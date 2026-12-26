@@ -257,7 +257,7 @@ export const equations: readonly Equation[] = [
     kind: "derived",
     symbols: [
       { key: "T_F", tex: "T_F", unit: "h" },
-      { key: "T_sid", tex: "T_{\\text{sid}}", unit: "h", value: "23.93" },
+      { key: "T_sid", tex: "T_{\\text{sid}}", unit: "h", value: "23.9345" },
       LATITUDE,
     ],
     forms: [{ solvesFor: "phi", tex: "\\varphi = \\arcsin\\frac{T_{\\text{sid}}}{T_F}" }],

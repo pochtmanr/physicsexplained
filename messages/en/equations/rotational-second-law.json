@@ -1,0 +1,13 @@
+{
+  "name": "Newton's Second Law for Rotation",
+  "whatItSolves": "Relates the net torque on a rigid body about a fixed axis to its angular acceleration: the moment of inertia plays the part of mass.",
+  "whenToUse": "Wheels, pulleys with mass, doors, flywheels speeding up or slowing down.",
+  "whenNotTo": "The body must be rigid and the axis fixed in direction (or pass through the centre of mass). If the moment of inertia changes, use τ = dL/dt.",
+  "commonMistakes": "Using a torque and a moment of inertia taken about different axes. Leaving out a torque, such as friction at the axle. Using degrees for the angular acceleration.",
+  "validity": "Holds for a rigid body turning about a fixed axis, with τ the net external torque about that axis and I the moment of inertia about the same axis.",
+  "symbols": {
+    "tau": "Net external torque about the axis.",
+    "I": "Moment of inertia about the same axis.",
+    "alpha": "Angular acceleration."
+  }
+}

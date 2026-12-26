@@ -54,14 +54,11 @@
  */
 
 import {
+  ELECTRON_MASS,
   ELEMENTARY_CHARGE,
   EPSILON_0,
   SPEED_OF_LIGHT,
 } from "@/lib/physics/constants";
-
-/** Electron rest mass, kg (CODATA 2018). Needed for the classical
- *  electron radius that feeds the Thomson cross-section. */
-const ELECTRON_MASS = 9.1093837015e-31;
 
 /**
  * Larmor's non-relativistic total radiated power.
@@ -155,7 +152,7 @@ export function larmorAngularIntensity(
  *   σ_T = (8π / 3) · r_e²,  r_e = e² / (4π ε₀ m_e c²)
  *
  * Returns σ_T in m². The accepted value is 6.6524587 × 10⁻²⁹ m²
- * (CODATA 2018); the formula here reproduces that to the precision of
+ * (CODATA 2022); the formula here reproduces that to the precision of
  * EPSILON_0, ELEMENTARY_CHARGE, SPEED_OF_LIGHT, and ELECTRON_MASS.
  */
 export function thomsonCrossSection(): number {

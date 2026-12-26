@@ -118,7 +118,7 @@ describe("cyclotronFrequency", () => {
 
   it("electron in 1 T → ~1.76e11 rad/s (textbook)", () => {
     const e = 1.602176634e-19;
-    const me = 9.1093837015e-31;
+    const me = 9.1093837139e-31;
     const w = cyclotronFrequency(e, 1, me);
     expect(w).toBeGreaterThan(1.7e11);
     expect(w).toBeLessThan(1.8e11);

@@ -1,0 +1,15 @@
+{
+  "name": "Thermal de Broglie Wavelength",
+  "whatItSolves": "Gives the typical quantum wavelength of a particle of mass m in a gas at temperature T. A gas behaves classically while the volume per particle is much larger than the cube of this wavelength.",
+  "whenToUse": "Deciding whether a gas can be treated classically. Writing the entropy of an ideal gas in the Sackur–Tetrode form. Estimating where Bose–Einstein condensation sets in.",
+  "whenNotTo": "As the wavelength of one particular particle, which is h/p for its own momentum. For relativistic particles.",
+  "commonMistakes": "Using the molar mass. Leaving out the 2π. Using degrees Celsius.",
+  "validity": "A definition for non-relativistic particles in thermal equilibrium.",
+  "symbols": {
+    "lambda": "Thermal de Broglie wavelength.",
+    "h": "Planck constant.",
+    "m": "Mass of one particle.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

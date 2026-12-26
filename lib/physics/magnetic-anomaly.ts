@@ -4,8 +4,10 @@
  * predicted values compare.
  */
 
+import { ALPHA_FINE } from "@/lib/physics/constants";
+
 /** Fine-structure constant, CODATA 2022. */
-export const ALPHA = 7.2973525643e-3;
+export const ALPHA = ALPHA_FINE;
 const LIGHT_SPEED = 299_792_458;
 
 /** Schwinger's first correction, α/2π. */

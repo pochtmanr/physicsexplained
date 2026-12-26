@@ -1,0 +1,13 @@
+{
+  "name": "Liouville's Theorem",
+  "whatItSolves": "Shows that the flow of states in phase space has zero divergence, so the volume of any region of phase space stays the same as it moves.",
+  "whenToUse": "The basis of statistical mechanics, where phase-space volume is used as a measure, and of Poincaré recurrence.",
+  "whenNotTo": "With friction, phase-space volume shrinks.",
+  "commonMistakes": "Thinking the shape of the region is kept: only its volume is. Applying it to systems that lose energy.",
+  "validity": "Exact for any Hamiltonian system; it follows from Hamilton's equations because mixed second derivatives are equal.",
+  "symbols": {
+    "q": "Generalised coordinate.",
+    "p": "Momentum conjugate to q.",
+    "H": "Hamiltonian."
+  }
+}

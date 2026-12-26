@@ -3,5 +3,12 @@
   "whatItSolves": "Gives the angular momentum of a mass m moving at speed v, about a chosen point at distance r, where θ is the angle between the position and the velocity. It is the size of the vector r × p.",
   "whenToUse": "A planet about the Sun, a ball on a string, a puck moving past a pivot. For circular motion θ = 90° and L = m·v·r.",
   "whenNotTo": "The value depends on the point you measure from, so name it. For a rigid body turning about an axis, L = I·ω is easier.",
-  "commonMistakes": "Leaving out sin θ when the velocity is not perpendicular to the position. Forgetting that something moving in a straight line has angular momentum about any point off its path. Changing the reference point in the middle of a problem."
+  "commonMistakes": "Leaving out sin θ when the velocity is not perpendicular to the position. Forgetting that something moving in a straight line has angular momentum about any point off its path. Changing the reference point in the middle of a problem.",
+  "symbols": {
+    "L": "Angular momentum about the chosen point.",
+    "m": "Mass.",
+    "v": "Speed.",
+    "r": "Distance from the chosen point.",
+    "theta": "Angle between the position and the velocity."
+  }
 }

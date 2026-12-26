@@ -1,0 +1,14 @@
+{
+  "name": "Harmonics of an Open Pipe",
+  "whatItSolves": "Gives the resonant frequencies of a column of air in a pipe open at both ends: all whole multiples of the lowest one.",
+  "whenToUse": "Flutes, organ pipes open at both ends. A string fixed at both ends follows the same rule, with c the wave speed on the string.",
+  "whenNotTo": "A pipe closed at one end sounds only odd harmonics and starts an octave lower. Real pipes behave as if slightly longer than they are.",
+  "commonMistakes": "Using 4L, which is for a pipe closed at one end. Using the speed of light or of the player's breath for c.",
+  "validity": "Holds for a narrow pipe open at both ends, ignoring the small end correction. c is the speed of sound in the air inside.",
+  "symbols": {
+    "f_n": "Frequency of the n-th harmonic.",
+    "n": "Harmonic number: 1, 2, 3, …",
+    "c": "Speed of sound in the pipe.",
+    "L": "Length of the pipe."
+  }
+}

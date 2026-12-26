@@ -1,0 +1,16 @@
+{
+  "name": "Planck Spectrum of the Cosmic Background (Frequency Form)",
+  "whatItSolves": "Gives the intensity of black-body radiation at each frequency. One number, the temperature, fixes the whole curve. The cosmic microwave background follows it at T₀ = 2.72548 ± 0.00057 K to within 50 parts per million.",
+  "whenToUse": "For the spectrum of the cosmic background and of any body in thermal equilibrium, when working per unit frequency.",
+  "whenNotTo": "With the per-wavelength form B_λ mixed in: the two differ by the factor c/λ² and peak at different places.",
+  "commonMistakes": "Converting to wavelength by substituting ν = c/λ alone, without the factor |dν/dλ|. Dropping the −1 at low frequencies.",
+  "validity": "Exact for radiation in thermal equilibrium.",
+  "symbols": {
+    "B_nu": "Spectral radiance per unit frequency.",
+    "h": "Planck constant.",
+    "nu": "Frequency.",
+    "c": "Speed of light in vacuum.",
+    "k_B": "Boltzmann constant.",
+    "T": "Temperature of the black body."
+  }
+}

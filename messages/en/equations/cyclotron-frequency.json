@@ -1,0 +1,14 @@
+{
+  "name": "Cyclotron Frequency",
+  "whatItSolves": "Gives the angular frequency at which a charge circles in a magnetic field. It depends only on the field and on the charge-to-mass ratio.",
+  "whenToUse": "Choosing the drive frequency of a cyclotron, cyclotron resonance in plasmas and solids, measuring charge-to-mass ratios.",
+  "whenNotTo": "Speeds near light, where the frequency falls by the factor γ.",
+  "commonMistakes": "Reading ω as cycles per second; divide by 2π to get hertz. Using the electron's value for an ion, which is thousands of times heavier.",
+  "validity": "Exact for a uniform field and speeds well below c.",
+  "symbols": {
+    "omega": "The angular frequency of the circular motion.",
+    "q": "The size of the charge, without its sign.",
+    "B": "The size of the magnetic field.",
+    "m": "The mass of the particle."
+  }
+}

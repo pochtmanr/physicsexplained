@@ -1,0 +1,14 @@
+{
+  "name": "London Penetration of a Magnetic Field",
+  "whatItSolves": "Gives how a magnetic field dies away inside a superconductor. Surface currents screen it, so it falls exponentially with depth; past a few penetration depths it is effectively zero.",
+  "whenToUse": "The surface layer of a superconductor in a field below its critical field, with a flat surface much thicker than the penetration depth.",
+  "whenNotTo": "Films thinner than λ_L, the mixed state of type-II superconductors where flux enters in tubes, and temperatures at or above T_c.",
+  "commonMistakes": "Taking B = 0 literally right up to the surface. Confusing this with the skin depth of a normal metal, which depends on frequency; this one holds for a steady field.",
+  "validity": "The London brothers' phenomenological result of 1935 for a flat surface. λ_L grows as the temperature approaches T_c.",
+  "symbols": {
+    "B": "The magnetic field at depth x inside the superconductor.",
+    "B_0": "The field at the surface.",
+    "x": "The depth, measured inward from the surface.",
+    "lambda_L": "The London penetration depth, typically 20 to 200 nm in elemental superconductors."
+  }
+}

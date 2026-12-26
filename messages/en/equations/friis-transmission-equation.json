@@ -1,0 +1,16 @@
+{
+  "name": "Friis Transmission Equation",
+  "whatItSolves": "Gives the power one antenna receives from another across empty space. It combines the inverse-square spreading of the transmitted wave with the collecting area of the receiver.",
+  "whenToUse": "Radio links with a clear line of sight: satellites, point-to-point microwave, Wi-Fi in open space.",
+  "whenNotTo": "Paths with obstacles, reflections from the ground or absorption by the atmosphere. Antennas in each other's near field.",
+  "commonMistakes": "Entering gains in decibels. Forgetting that the loss grows with frequency for fixed gains because the receiving area shrinks.",
+  "validity": "Exact in free space for matched, aligned antennas in each other's far field.",
+  "symbols": {
+    "P_r": "The power received.",
+    "P_t": "The power transmitted.",
+    "G_t": "The gain of the transmitting antenna, as a ratio.",
+    "G_r": "The gain of the receiving antenna, as a ratio.",
+    "lambda": "The wavelength.",
+    "r": "The distance between the antennas."
+  }
+}

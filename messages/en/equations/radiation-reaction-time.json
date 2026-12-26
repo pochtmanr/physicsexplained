@@ -1,0 +1,15 @@
+{
+  "name": "Radiation-Reaction Time",
+  "whatItSolves": "Defines the time scale on which a charge's own radiation affects its motion. It is roughly the time light takes to cross the classical electron radius, and it is so short that radiation reaction is negligible in almost all classical motion.",
+  "whenToUse": "Judging whether radiation reaction matters: it does only when forces change on times comparable with τ₀.",
+  "whenNotTo": "A decay time of any observed motion; the damping time of an oscillating charge is much longer.",
+  "commonMistakes": "Using the proton's mass for an electron or the reverse. Expecting classical theory to hold down to such short times; quantum effects enter much earlier.",
+  "validity": "A definition. With it the Abraham-Lorentz force is m·τ₀ times the jerk.",
+  "symbols": {
+    "tau_0": "The characteristic time of radiation reaction, about 6.27 × 10⁻²⁴ s for the electron.",
+    "q": "The charge of the particle.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "m": "The mass of the particle.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

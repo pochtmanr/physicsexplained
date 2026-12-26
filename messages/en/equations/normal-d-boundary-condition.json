@@ -1,0 +1,13 @@
+{
+  "name": "Boundary Condition on Normal D",
+  "whatItSolves": "Relates the perpendicular component of D on the two sides of a surface. It jumps by the free surface charge, and is continuous when there is none.",
+  "whenToUse": "Matching fields across the boundary between two materials, together with the condition on tangential E.",
+  "whenNotTo": "The tangential components, which follow a different rule. The normal component of E, which jumps even with no free charge because of the bound charge.",
+  "commonMistakes": "Using the total surface charge, bound included, where only the free charge belongs. Getting the sign of the normal backwards. Assuming E is continuous because D is.",
+  "validity": "Exact at any interface. It comes from Gauss's law for D applied to a thin pillbox across the surface.",
+  "symbols": {
+    "D_1n": "The component of D at right angles to the interface, in medium 1, measured along the normal that points from medium 2 into medium 1.",
+    "D_2n": "The same component just on the other side, in medium 2.",
+    "sigma_free": "The free charge per square metre sitting on the interface; zero at a clean boundary between two insulators."
+  }
+}

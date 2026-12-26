@@ -1,0 +1,14 @@
+{
+  "name": "Larmor Formula for an Accelerated Electron",
+  "whatItSolves": "Gives the power radiated by a charge e whose acceleration is a. In classical physics an electron on an orbit accelerates all the time, so it must radiate, lose energy and spiral into the nucleus: the problem Bohr's model was made to answer.",
+  "whenToUse": "Any charge that moves much slower than light and accelerates: an electron on a classical orbit, a charge shaken by a wave, a charge being braked. For another charge put its value in place of e.",
+  "whenNotTo": "At speeds near that of light, where the power is larger by a power of the Lorentz factor. For an electron in a stationary state of an atom, which does not radiate at all.",
+  "commonMistakes": "Forgetting to square the charge or the acceleration. Using c squared instead of c cubed. Using the speed where the acceleration belongs: a charge at steady velocity does not radiate.",
+  "symbols": {
+    "P": "Total power radiated in all directions.",
+    "e": "Size of the charge; for an electron the elementary charge.",
+    "a": "Size of the acceleration of the charge.",
+    "eps0": "Electric constant, the permittivity of vacuum.",
+    "c": "Speed of light in vacuum."
+  }
+}

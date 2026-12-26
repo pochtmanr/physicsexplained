@@ -1,0 +1,15 @@
+{
+  "name": "Fresnel Transmission Coefficient, s-Polarization",
+  "whatItSolves": "Gives the transmitted electric field amplitude as a fraction of the incident one, for light polarized at right angles to the plane of incidence.",
+  "whenToUse": "Transmission into glass, water and coatings, with θ_t from Snell's law.",
+  "whenNotTo": "The transmitted fraction of power, which needs the extra factor n₂cos θ_t / (n₁cos θ_i).",
+  "commonMistakes": "Squaring t_s and calling it the transmitted power. Expecting t_s to be below 1 always; going into a less dense medium it can exceed 1 without breaking energy conservation.",
+  "validity": "Exact for a flat boundary between non-magnetic, transparent, isotropic media. Here t_s = 1 + r_s.",
+  "symbols": {
+    "t_s": "The amplitude transmission coefficient for s-polarized light: transmitted field over incident field.",
+    "n_1": "The refractive index of the medium the light comes from.",
+    "theta_i": "The angle of incidence, measured from the normal to the surface.",
+    "n_2": "The refractive index of the medium the light enters.",
+    "theta_t": "The angle of the transmitted ray from the normal, given by Snell's law."
+  }
+}

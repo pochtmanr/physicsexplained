@@ -1,0 +1,14 @@
+{
+  "name": "Schwarzschild Radius",
+  "whatItSolves": "Gives the one length scale of the Schwarzschild metric. A body squeezed inside this radius is a black hole, and r_s is the radius of its event horizon. For the Sun it is about 2.95 km, for the Earth about 9 mm.",
+  "whenToUse": "To find the size of the horizon of a non-rotating black hole, and to judge how strong gravity is: the ratio r_s/r measures the relativistic corrections at distance r.",
+  "whenNotTo": "For a rotating black hole, whose horizon is smaller: r₊ = GM/c² + √((GM/c²)² − a²).",
+  "commonMistakes": "Forgetting the factor 2. Taking it as the size of an ordinary star or planet: for those it lies deep inside, where the vacuum solution does not apply.",
+  "validity": "Exact for a non-rotating, uncharged mass in general relativity.",
+  "symbols": {
+    "r_s": "Schwarzschild radius of the mass, 2GM/c².",
+    "G": "Newtonian constant of gravitation.",
+    "M": "Mass of the body.",
+    "c": "Speed of light in vacuum."
+  }
+}

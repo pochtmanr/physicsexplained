@@ -1,0 +1,15 @@
+{
+  "name": "Charging Current in an RC Circuit",
+  "whatItSolves": "Gives the current while a capacitor charges through a resistor. It starts at V₀/R, as if the capacitor were a plain wire, and dies away exponentially.",
+  "whenToUse": "The inrush current into an uncharged capacitor, and the heat produced in the resistor during charging.",
+  "whenNotTo": "A capacitor that starts partly charged; replace V₀ by the difference between the supply and the starting voltage.",
+  "commonMistakes": "Treating R and τ as independent when C is fixed. Forgetting that the largest current flows at the first instant.",
+  "validity": "Exact for an ideal series RC circuit starting uncharged.",
+  "symbols": {
+    "i": "The current at time t.",
+    "V_0": "The voltage of the battery.",
+    "R": "The resistance.",
+    "t": "The time since the switch was thrown.",
+    "tau": "The RC time constant, R times C."
+  }
+}

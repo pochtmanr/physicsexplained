@@ -1,0 +1,16 @@
+{
+  "name": "Raychaudhuri Equation for Light Rays",
+  "whatItSolves": "Says how a bundle of light rays converges or spreads. Convergence feeds on itself, shear and positive curvature add to it, and only twisting works against it. For a bundle that leaves a surface at right angles the twist is zero.",
+  "whenToUse": "As the engine of the singularity theorems and of the area theorem: with an energy condition, converging light rays must cross within a finite distance.",
+  "whenNotTo": "For bundles of world lines of massive particles, where the first term is −⅓θ² and the tangent is timelike.",
+  "commonMistakes": "Giving the vorticity term the same sign as the shear. Using ½ in place of ⅓ for timelike bundles.",
+  "validity": "An identity of geometry, exact for any bundle of null geodesics.",
+  "symbols": {
+    "theta": "Expansion of the bundle of light rays: the fractional rate of change of its cross-section.",
+    "lambda": "Affine parameter along the rays.",
+    "sigma": "Shear: how the cross-section is distorted.",
+    "omega": "Vorticity: how the bundle twists.",
+    "Ric": "Ricci tensor.",
+    "k": "Tangent vector of the light rays."
+  }
+}

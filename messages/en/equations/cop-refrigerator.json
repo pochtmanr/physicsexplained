@@ -1,0 +1,13 @@
+{
+  "name": "Coefficient of Performance of a Refrigerator",
+  "whatItSolves": "Rates a refrigerator: the heat it removes from the cold space per unit of work put in. It is not an efficiency and is usually greater than 1.",
+  "whenToUse": "Refrigerators, freezers and air conditioners. Finding the work needed to remove a given amount of heat.",
+  "whenNotTo": "For a heat pump used for heating, which is rated by the heat delivered to the hot side. For heat engines, which are rated by efficiency.",
+  "commonMistakes": "Using the heat delivered to the hot side in place of the heat removed from the cold side. Expecting a value below 1. Confusing it with the Carnot limit, which is the largest value it can have.",
+  "validity": "A definition, for a complete cycle of any refrigerator.",
+  "symbols": {
+    "COP": "Coefficient of performance of the refrigerator.",
+    "Q_c": "Heat removed from the cold space per cycle.",
+    "W": "Work put in per cycle."
+  }
+}

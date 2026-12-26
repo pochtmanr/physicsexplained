@@ -1,0 +1,17 @@
+{
+  "name": "Field of a Coherent State",
+  "whatItSolves": "Shows that the average electric field in a coherent state is exactly a classical plane wave, with amplitude proportional to |α| and phase given by the angle of α. This is how classical electromagnetism emerges from the quantum theory.",
+  "whenToUse": "Justifying the classical description of laser beams and radio waves.",
+  "whenNotTo": "Number states, in which the average field is zero however many photons there are.",
+  "commonMistakes": "Thinking a state with many photons must have a classical field; it needs a definite phase as well.",
+  "validity": "Exact for a single mode.",
+  "symbols": {
+    "E_hat": "The electric field operator of the mode.",
+    "E_0": "The field of a single photon in the mode.",
+    "alpha": "The coherent-state amplitude.",
+    "k": "The wave vector of the mode.",
+    "x": "The position.",
+    "omega": "The angular frequency of the mode.",
+    "t": "Time."
+  }
+}

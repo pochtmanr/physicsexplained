@@ -1,0 +1,18 @@
+{
+  "name": "Far Field of an Oscillating Dipole",
+  "whatItSolves": "Gives the radiated electric field far from an oscillating dipole. It is transverse, falls as 1/r, is strongest broadside and zero along the axis, and arrives delayed by r/c. The magnetic field is E/c, at right angles to it.",
+  "whenToUse": "Small antennas, radiating atoms and molecules, and scattering by small particles, at distances much larger than λ/2π.",
+  "whenNotTo": "The near zone. Sources that are not small compared with the wavelength.",
+  "commonMistakes": "Dropping the delay r/c. Expecting radiation along the axis of the dipole.",
+  "validity": "The radiation-zone limit for a dipole much smaller than the wavelength.",
+  "symbols": {
+    "E": "The electric field of the radiated wave, along increasing θ.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "p_0": "The amplitude of the oscillating dipole moment.",
+    "omega": "The angular frequency.",
+    "theta": "The angle from the axis of the dipole.",
+    "r": "The distance from the dipole.",
+    "t": "Time.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s."
+  }
+}

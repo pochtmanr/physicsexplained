@@ -1,0 +1,12 @@
+{
+  "name": "A Contraction Is a Scalar",
+  "whatItSolves": "States that summing an upper index against a lower one gives a number that is the same in every coordinate system, because the two transformation factors are inverse to each other.",
+  "whenToUse": "To build quantities all observers agree on: the interval, the norm of the four-momentum, the Ricci scalar.",
+  "whenNotTo": "For two upper or two lower indices summed directly: that is not invariant; the metric must first lower or raise one of them.",
+  "commonMistakes": "Contracting two upper indices without the metric. Calling a single component, such as the energy, a scalar.",
+  "validity": "Exact for any coordinate change.",
+  "symbols": {
+    "V": "Components of a vector.",
+    "omega": "Components of a covector."
+  }
+}

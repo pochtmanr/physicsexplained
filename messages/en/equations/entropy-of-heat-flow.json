@@ -1,0 +1,14 @@
+{
+  "name": "Entropy Produced by Heat Flow",
+  "whatItSolves": "Gives the total entropy produced when heat Q passes directly from a hot reservoir to a cold one. The cold side gains more entropy than the hot side loses.",
+  "whenToUse": "Heat conducted between two bodies large enough for their temperatures to stay fixed. Showing why heat flows from hot to cold of its own accord and not the other way.",
+  "whenNotTo": "When the bodies are small and their temperatures change as the heat flows; integrate instead. When part of the heat is turned into work on the way.",
+  "commonMistakes": "Using temperatures in degrees Celsius. Swapping the two terms, which gives a negative result. Using the difference of the temperatures in place of the difference of their reciprocals.",
+  "validity": "Holds for two reservoirs whose temperatures do not change, with T_h above T_c.",
+  "symbols": {
+    "DS": "Total entropy change of the two reservoirs.",
+    "Q": "Heat that passes from the hot reservoir to the cold one.",
+    "T_c": "Absolute temperature of the cold reservoir.",
+    "T_h": "Absolute temperature of the hot reservoir."
+  }
+}

@@ -137,9 +137,9 @@ describe("larmorPowerRelativistic (Liénard γ⁴ / γ⁶ boosts)", () => {
 });
 
 describe("thomsonCrossSection", () => {
-  it("≈ 6.6524587 × 10⁻²⁹ m² (CODATA 2018)", () => {
+  it("≈ 6.6524587 × 10⁻²⁹ m² (CODATA 2022)", () => {
     const sigma = thomsonCrossSection();
-    // Accepted σ_T = 6.6524587321 × 10⁻²⁹ m². Tolerance ±0.02 × 10⁻²⁹.
+    // Accepted σ_T = 6.6524587051 × 10⁻²⁹ m². Tolerance ±0.02 × 10⁻²⁹.
     expect(sigma).toBeGreaterThan(6.633e-29);
     expect(sigma).toBeLessThan(6.673e-29);
   });

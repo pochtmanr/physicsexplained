@@ -1,0 +1,15 @@
+{
+  "name": "Vis-Viva Equation",
+  "whatItSolves": "Gives the speed of a body at any point of its orbit from its distance r to the central body and the semi-major axis a of the orbit.",
+  "whenToUse": "Speeds at closest and farthest approach, transfer orbits, how much speed a manoeuvre must add. With r = a it gives the circular speed √(GM/r).",
+  "whenNotTo": "It gives the speed, not its direction. While an engine fires or drag acts, a is changing.",
+  "commonMistakes": "Using the distance from the surface for r. Forgetting the square root when solving for v. Swapping r and a.",
+  "validity": "Exact for a bound orbit in Newtonian gravity round a mass M much larger than the orbiting body. It is energy conservation written for an ellipse.",
+  "symbols": {
+    "v": "Speed of the orbiting body at distance r.",
+    "G": "Gravitational constant.",
+    "M": "Mass of the central body.",
+    "r": "Distance from the centre of the central body at that moment.",
+    "a": "Semi-major axis of the orbit."
+  }
+}

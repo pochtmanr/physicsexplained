@@ -1,0 +1,15 @@
+{
+  "name": "Potential Energy of a Pendulum",
+  "whatItSolves": "Gives the gravitational potential energy of a pendulum bob at angle θ, measured from the lowest point. The bob is higher than the bottom by L·(1 − cos θ).",
+  "whenToUse": "Energy methods, the phase portrait and the Lagrangian of a pendulum. The largest value, 2·m·g·L at the top, is the energy that separates swinging from going right round.",
+  "whenNotTo": "If the zero of potential energy is taken at the pivot, the expression is −m·g·L·cos θ; the two differ by a constant only.",
+  "commonMistakes": "Writing m·g·L·cos θ. Using the small-angle form ½·m·g·L·θ² at large angles.",
+  "validity": "Exact for a point bob on a rod or string of fixed length in uniform gravity.",
+  "symbols": {
+    "U": "Potential energy, zero at the lowest point.",
+    "m": "Mass of the bob.",
+    "g": "Acceleration of free fall.",
+    "L": "Length of the pendulum.",
+    "theta": "Angle from the vertical."
+  }
+}

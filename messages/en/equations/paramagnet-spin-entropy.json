@@ -1,0 +1,17 @@
+{
+  "name": "Spin Entropy of a Paramagnet",
+  "whatItSolves": "Gives the entropy of a mole of two-state spins in a magnetic field. It depends on the field and the temperature only through the ratio x of the magnetic energy μB to the thermal energy k_B T: R ln 2 when x is small, falling to zero when x is large.",
+  "whenToUse": "Understanding cooling by adiabatic demagnetisation: at constant entropy x stays fixed, so the temperature falls in proportion to the field.",
+  "whenNotTo": "For ions with more than two spin states. When the spins interact strongly with one another, which matters at the lowest temperatures and fields. For the entropy of the lattice vibrations, which is separate.",
+  "commonMistakes": "Using degrees Celsius. Forgetting that the result is per mole of spins. Confusing μ here, the magnetic moment of one ion, with the permeability or with a mobility.",
+  "validity": "Holds for independent spins with two states, of energy −μB and +μB, in thermal equilibrium.",
+  "symbols": {
+    "S": "Entropy of one mole of spins.",
+    "R": "Molar gas constant.",
+    "x": "Ratio of the magnetic energy μB to the thermal energy k_B T.",
+    "mu": "Magnetic moment of one ion.",
+    "B": "Magnetic field.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

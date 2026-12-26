@@ -166,7 +166,7 @@ describe("classifyInterval", () => {
 describe("restMass", () => {
   it("recovers electron rest mass from its four-momentum at rest (E = mc², p = 0)", () => {
     const c = 2.99792458e8;
-    const m = 9.1093837015e-31; // electron mass kg
+    const m = 9.1093837139e-31; // electron mass kg
     const E = m * c * c;
     const p: FourMomentum = [E / c, 0, 0, 0];
     // m is ~9e-31 kg; relative tolerance < 1e-12 of that is comfortably within double precision.

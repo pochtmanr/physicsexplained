@@ -1,0 +1,15 @@
+{
+  "name": "Coherence Length",
+  "whatItSolves": "Gives the largest path difference at which a source still produces clear fringes. A narrower spectrum means a longer wavetrain: a helium-neon laser with a width of 1.5 pm at 633 nm has a coherence length of about 27 cm.",
+  "whenToUse": "Deciding whether two arms of an interferometer can be unequal, and comparing lasers, LEDs and white light.",
+  "whenNotTo": "A precise cut-off: the fringe contrast fades gradually, and the exact number depends on the shape of the spectrum.",
+  "commonMistakes": "Using the width in frequency without converting. Expecting white light to interfere over more than a few wavelengths.",
+  "validity": "An order-of-magnitude relation. The solver form uses L_c = λ²/Δλ; the coherence time is L_c divided by c.",
+  "symbols": {
+    "L_c": "The coherence length: the path difference beyond which fringes wash out.",
+    "c": "The speed of light in vacuum, exactly 299,792,458 m/s.",
+    "tau_c": "The coherence time, over which the phase of the source stays predictable.",
+    "lambda": "The wavelength of the light.",
+    "dlambda": "The spectral width of the source."
+  }
+}

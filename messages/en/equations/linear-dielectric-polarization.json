@@ -1,0 +1,14 @@
+{
+  "name": "Polarization of a Linear Dielectric",
+  "whatItSolves": "Says how strongly an ordinary insulator polarizes: in proportion to the field inside it. Double the field and the polarization doubles; reverse it and the polarization reverses.",
+  "whenToUse": "Glass, plastics, ceramics, oils and gases at ordinary field strengths, where the response is proportional and follows the field's direction.",
+  "whenNotTo": "Ferroelectrics, which keep a polarization at zero field and trace a hysteresis loop. Fields near breakdown. Crystals whose response depends on direction, where χ_e is not one number.",
+  "commonMistakes": "Putting in the applied field instead of the weaker field inside the material. Confusing χ_e with the dielectric constant, which is 1 + χ_e. Leaving out ε₀.",
+  "validity": "A model of linear, isotropic materials, good while the field is far below breakdown. It is not a law: each material's χ_e is measured.",
+  "symbols": {
+    "P": "The polarization, the dipole moment per cubic metre, along the field.",
+    "epsilon_0": "The permittivity of vacuum, the constant that links charge to electric field. It is measured, about 8.854 × 10⁻¹² F/m.",
+    "chi_e": "The electric susceptibility of the material, a pure number: 0 for vacuum, about 1 for a plastic, near 78 for water.",
+    "E": "The electric field inside the material, the total field and not only the applied one."
+  }
+}

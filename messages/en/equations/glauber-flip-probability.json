@@ -1,0 +1,14 @@
+{
+  "name": "Glauber Flip Probability",
+  "whatItSolves": "Gives the probability of accepting a single spin flip in a Monte Carlo simulation, from the energy ΔE the flip would cost. Flips that lower the energy are usually accepted, flips that raise it sometimes, more often at high temperature.",
+  "whenToUse": "Simulating the Ising model or a similar system so that states are visited with their Boltzmann probabilities.",
+  "whenNotTo": "As a description of the real dynamics of a material. With ΔE taken as the total energy; it is the change caused by the proposed flip.",
+  "commonMistakes": "Getting the sign of ΔE wrong, which makes uphill moves the likely ones. Mixing units of J and k_B T.",
+  "validity": "A rule chosen to satisfy detailed balance with the Boltzmann distribution at temperature T.",
+  "symbols": {
+    "P_flip": "Probability of accepting the flip.",
+    "DE": "Energy change the flip would cause.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

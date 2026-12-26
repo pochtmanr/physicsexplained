@@ -1,0 +1,13 @@
+{
+  "name": "Partition Function",
+  "whatItSolves": "Defines the partition function: the sum of the Boltzmann factors of all microstates. It normalises the Boltzmann distribution, and every thermodynamic quantity follows from it by differentiation.",
+  "whenToUse": "The first step for any system at a fixed temperature: sum over the states, then get the free energy from F = −k_B T ln Z. For a two-level system Z = 1 + e^(−βε); for a harmonic oscillator it is a geometric series.",
+  "whenNotTo": "For an isolated system, which is described by the count of microstates instead. When the number of particles is not fixed, which needs the grand partition function.",
+  "commonMistakes": "Summing over energy levels and forgetting that several states may share a level. Forgetting to divide by N! for identical particles in a gas. Confusing Z with the compressibility factor.",
+  "validity": "The definition for the canonical ensemble: fixed volume and particle number, in equilibrium with a heat bath, with β = 1/(k_B T). The sum runs over microstates.",
+  "symbols": {
+    "Z": "Partition function, a pure number.",
+    "beta": "Thermodynamic beta, 1/(k_B T).",
+    "E_i": "Energy of microstate i."
+  }
+}

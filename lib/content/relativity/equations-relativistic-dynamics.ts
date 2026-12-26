@@ -1,0 +1,173 @@
+// Relativity · Relativistic Dynamics — equation index entries (structure only).
+// Wording lives in messages/<locale>/equations/<slug>.json. Every formula is stated in the
+// topic's own article; standards: docs/relativity/charter.md.
+import type { Equation } from "../types";
+
+export const equations: readonly Equation[] = [
+  {
+    slug: "four-momentum",
+    latex: "p^\\mu = m\\,u^\\mu = \\Bigl(\\frac{E}{c},\\; p_x,\\; p_y,\\; p_z\\Bigr)",
+    relatedTopicSlugs: ["four-momentum", "relativistic-collisions"],
+    kind: "definition",
+    symbols: [
+      { key: "p", tex: "p^\\mu", unit: "kg·m/s" },
+      { key: "m", tex: "m", unit: "kg" },
+      { key: "u", tex: "u^\\mu", unit: "m/s" },
+      { key: "E", tex: "E", unit: "J" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+    ],
+    forms: [],
+    relatedEquations: ["four-velocity", "relativistic-energy", "relativistic-momentum", "energy-momentum-relation", "four-momentum-conservation"],
+    terms: ["four-momentum", "four-vector", "four-velocity", "rest-energy"],
+  },
+  {
+    slug: "relativistic-energy",
+    latex: "E = \\gamma\\,m c^2",
+    relatedTopicSlugs: ["four-momentum", "mass-energy-equivalence"],
+    kind: "derived",
+    symbols: [
+      { key: "E", tex: "E", unit: "J" },
+      { key: "gamma", tex: "\\gamma", unit: "1" },
+      { key: "m", tex: "m", unit: "kg" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+    ],
+    forms: [
+      { solvesFor: "gamma", tex: "\\gamma = \\frac{E}{m c^2}" },
+      { solvesFor: "m", tex: "m = \\frac{E}{\\gamma c^2}" },
+    ],
+    relatedEquations: ["rest-energy", "lorentz-factor", "energy-momentum-relation", "relativistic-momentum", "kinetic-energy"],
+    terms: ["rest-energy", "mass-energy-equivalence", "four-momentum", "kinetic-energy"],
+  },
+  {
+    slug: "relativistic-momentum",
+    latex: "\\vec p = \\gamma\\,m\\,\\vec v",
+    relatedTopicSlugs: ["four-momentum", "relativistic-collisions"],
+    kind: "derived",
+    symbols: [
+      { key: "p", tex: "\\vec p", unit: "kg·m/s" },
+      { key: "gamma", tex: "\\gamma", unit: "1" },
+      { key: "m", tex: "m", unit: "kg" },
+      { key: "v", tex: "\\vec v", unit: "m/s" },
+    ],
+    forms: [
+      { solvesFor: "m", tex: "m = \\frac{p}{\\gamma v}" },
+      { solvesFor: "v", tex: "v = \\frac{p}{\\gamma m}" },
+      { solvesFor: "gamma", tex: "\\gamma = \\frac{p}{m v}" },
+    ],
+    relatedEquations: ["linear-momentum", "four-momentum", "relativistic-energy", "energy-momentum-relation", "lorentz-factor"],
+    terms: ["momentum", "four-momentum", "four-velocity"],
+  },
+  {
+    slug: "energy-momentum-relation",
+    latex: "E^2 = (pc)^2 + (mc^2)^2",
+    relatedTopicSlugs: ["four-momentum", "compton-scattering", "threshold-energy-and-pair-production"],
+    kind: "law",
+    symbols: [
+      { key: "E", tex: "E", unit: "J" },
+      { key: "p", tex: "p", unit: "kg·m/s" },
+      { key: "m", tex: "m", unit: "kg" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+    ],
+    forms: [
+      { solvesFor: "p", tex: "p = \\frac{\\sqrt{E^2 - (mc^2)^2}}{c}" },
+      { solvesFor: "m", tex: "m = \\frac{\\sqrt{E^2 - (pc)^2}}{c^2}" },
+    ],
+    relatedEquations: ["four-momentum", "relativistic-energy", "relativistic-momentum", "rest-energy", "photon-momentum", "four-velocity-norm"],
+    terms: ["four-momentum", "rest-energy", "mass-energy-equivalence", "invariant-interval"],
+  },
+  {
+    slug: "four-momentum-boost",
+    latex: "\\frac{E'}{c} = \\gamma\\,\\frac{E}{c} - \\gamma\\beta\\,p_x, \\qquad p'_x = -\\gamma\\beta\\,\\frac{E}{c} + \\gamma\\,p_x",
+    relatedTopicSlugs: ["four-momentum"],
+    kind: "derived",
+    symbols: [
+      { key: "E_prime", tex: "E'", unit: "J" },
+      { key: "p_x_prime", tex: "p'_x", unit: "kg·m/s" },
+      { key: "E", tex: "E", unit: "J" },
+      { key: "p_x", tex: "p_x", unit: "kg·m/s" },
+      { key: "gamma", tex: "\\gamma", unit: "1" },
+      { key: "beta", tex: "\\beta", unit: "1" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+    ],
+    forms: [],
+    relatedEquations: ["lorentz-boost-matrix", "four-momentum", "lorentz-transformation", "energy-momentum-relation"],
+    terms: ["four-momentum", "lorentz-transformation", "four-vector"],
+  },
+  {
+    slug: "photon-four-momentum",
+    latex: "p^\\mu_\\gamma = \\frac{E}{c}\\,\\bigl(1,\\; n_x,\\; n_y,\\; n_z\\bigr)",
+    relatedTopicSlugs: ["four-momentum", "compton-scattering", "threshold-energy-and-pair-production"],
+    kind: "derived",
+    symbols: [
+      { key: "p", tex: "p^\\mu_\\gamma", unit: "kg·m/s" },
+      { key: "E", tex: "E", unit: "J" },
+      { key: "n", tex: "n_x,\\, n_y,\\, n_z", unit: "1" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+    ],
+    forms: [],
+    relatedEquations: ["photon-momentum", "photon-energy", "energy-momentum-relation", "four-momentum"],
+    terms: ["four-momentum", "null-interval", "photon", "photon-momentum"],
+  },
+  {
+    slug: "rest-energy",
+    latex: "E_0 = mc^2",
+    relatedTopicSlugs: ["mass-energy-equivalence", "four-momentum"],
+    kind: "law",
+    symbols: [
+      { key: "E_0", tex: "E_0", unit: "J" },
+      { key: "m", tex: "m", unit: "kg" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+    ],
+    forms: [
+      { solvesFor: "m", tex: "m = \\frac{E_0}{c^2}" },
+    ],
+    relatedEquations: ["relativistic-energy", "energy-momentum-relation", "pair-production-threshold"],
+    terms: ["rest-energy", "mass-energy-equivalence", "four-momentum"],
+  },
+  {
+    slug: "four-momentum-conservation",
+    latex: "\\sum_{\\text{in}} p^\\mu = \\sum_{\\text{out}} p^\\mu",
+    relatedTopicSlugs: ["relativistic-collisions", "compton-scattering", "threshold-energy-and-pair-production"],
+    kind: "law",
+    symbols: [
+      { key: "p", tex: "p^\\mu", unit: "kg·m/s" },
+    ],
+    forms: [],
+    relatedEquations: ["four-momentum", "momentum-conservation", "energy-momentum-relation", "inelastic-merger-mass"],
+    terms: ["four-momentum", "momentum", "conservation-of-energy", "four-vector"],
+  },
+  {
+    slug: "inelastic-merger-mass",
+    latex: "M_{\\text{final}} = 2\\gamma\\,m",
+    relatedTopicSlugs: ["relativistic-collisions", "mass-energy-equivalence"],
+    kind: "derived",
+    symbols: [
+      { key: "M_final", tex: "M_{\\text{final}}", unit: "kg" },
+      { key: "gamma", tex: "\\gamma", unit: "1" },
+      { key: "m", tex: "m", unit: "kg" },
+    ],
+    forms: [
+      { solvesFor: "m", tex: "m = \\frac{M_{\\text{final}}}{2\\gamma}" },
+      { solvesFor: "gamma", tex: "\\gamma = \\frac{M_{\\text{final}}}{2m}" },
+    ],
+    relatedEquations: ["four-momentum-conservation", "rest-energy", "perfectly-inelastic-collision", "energy-momentum-relation"],
+    terms: ["inelastic-collision", "mass-energy-equivalence", "four-momentum", "rest-energy"],
+  },
+  {
+    slug: "pair-production-threshold",
+    latex: "E_\\gamma^{\\text{th}} = \\frac{(M_N + 2m_e)^2 - M_N^2}{2 M_N}\\,c^2 = 2m_e c^2 \\left(1 + \\frac{m_e}{M_N}\\right)",
+    relatedTopicSlugs: ["threshold-energy-and-pair-production"],
+    kind: "derived",
+    symbols: [
+      { key: "E_th", tex: "E_\\gamma^{\\text{th}}", unit: "J" },
+      { key: "m_e", tex: "m_e", unit: "kg", value: "9.1093837139 \\times 10^{-31}" },
+      { key: "M_N", tex: "M_N", unit: "kg" },
+      { key: "c", tex: "c", unit: "m/s", value: "299\\,792\\,458" },
+    ],
+    forms: [
+      { solvesFor: "M_N", tex: "M_N = \\frac{m_e}{E_\\gamma^{\\text{th}}/(2m_e c^2) - 1}" },
+    ],
+    relatedEquations: ["rest-energy", "four-momentum-conservation", "energy-momentum-relation", "photon-four-momentum"],
+    terms: ["threshold-energy", "pair-production", "rest-energy", "four-momentum"],
+  },
+];

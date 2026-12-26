@@ -1,0 +1,13 @@
+{
+  "name": "Riemann Tensor as a Commutator",
+  "whatItSolves": "Defines curvature as the failure of two covariant derivatives to commute. Equivalently, it is the change in a vector carried by parallel transport round a tiny closed loop.",
+  "whenToUse": "As the test for curvature: the space is flat exactly when the Riemann tensor is zero everywhere. In four dimensions it has 20 independent components.",
+  "whenNotTo": "For a connection with torsion, where the commutator has an extra term.",
+  "commonMistakes": "Judging curvature from the Christoffel symbols, which can be non-zero in flat space. Mixing index-order conventions between books, which changes signs.",
+  "validity": "A definition, for the torsion-free connection of the metric. The bracket means ∇_μ∇_ν − ∇_ν∇_μ.",
+  "symbols": {
+    "nabla": "Covariant derivative.",
+    "V": "Any vector field.",
+    "R": "Riemann curvature tensor."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Weak-Field Expansion of the Metric",
+  "whatItSolves": "Writes a nearly flat spacetime as the Minkowski metric plus a small correction, so that the field equations can be kept to first order in the correction.",
+  "whenToUse": "For the Newtonian limit, for the solar system and for gravitational waves far from their source.",
+  "whenNotTo": "Near black holes or neutron stars, or wherever the terms of second order in h matter.",
+  "commonMistakes": "Keeping some terms of second order and dropping others. Forgetting that the split depends on the coordinates: a change of coordinates changes h.",
+  "validity": "First order in h, in coordinates where the metric is close to the Minkowski one.",
+  "symbols": {
+    "g": "Metric of the weakly curved spacetime, in nearly Cartesian coordinates.",
+    "eta": "Minkowski metric of flat spacetime.",
+    "h": "Small perturbation of the metric."
+  }
+}

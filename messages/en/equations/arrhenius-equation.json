@@ -1,0 +1,15 @@
+{
+  "name": "Arrhenius Equation",
+  "whatItSolves": "Gives the rate constant of a reaction with an activation energy E_a: only the small fraction of collisions with enough energy to clear the barrier react, and that fraction grows steeply with temperature.",
+  "whenToUse": "Finding how a reaction rate changes with temperature. Finding the activation energy from rates measured at two temperatures. Explaining why food keeps longer in a refrigerator.",
+  "whenNotTo": "For reactions without a single barrier, or over ranges where the prefactor changes appreciably. For processes limited by diffusion or by tunnelling.",
+  "commonMistakes": "Using an activation energy per mole with k_B; per mole it goes with R. Using degrees Celsius. Dropping the minus sign in the exponent.",
+  "validity": "An empirical law that holds for many thermally activated processes when the prefactor A is nearly constant. E_a here is per molecule; the units of the rate constant and of A depend on the order of the reaction.",
+  "symbols": {
+    "k_rate": "Rate constant of the reaction.",
+    "A": "Prefactor, in the same units as the rate constant.",
+    "E_a": "Activation energy per molecule.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

@@ -3,5 +3,11 @@
   "whatItSolves": "Defines the length scale of Compton scattering for a particle of mass m: λ_C = h/(mc). For the electron it is 2.426 pm, the shift at 90° and half the largest possible shift.",
   "whenToUse": "As the constant in the Compton formula, and as a yardstick: a photon whose wavelength equals an electron's Compton wavelength has energy m_e c² = 511 keV. Replacing m with another mass gives that particle's Compton wavelength.",
   "whenNotTo": "Do not confuse it with the de Broglie wavelength h/p, which depends on how fast the particle moves. The Compton wavelength uses the rest mass and is a fixed property of the particle.",
-  "commonMistakes": "Mixing up λ_C with the reduced Compton wavelength ħ/(mc), which is 2π times smaller (0.386 pm for the electron). Using the proton or atom mass by accident, which gives a value thousands of times smaller."
+  "commonMistakes": "Mixing up λ_C with the reduced Compton wavelength ħ/(mc), which is 2π times smaller (0.386 pm for the electron). Using the proton or atom mass by accident, which gives a value thousands of times smaller.",
+  "symbols": {
+    "lambda_C": "Compton wavelength of the electron.",
+    "h": "Planck constant.",
+    "m_e": "Mass of the electron.",
+    "c": "Speed of light in vacuum."
+  }
 }

@@ -25,6 +25,7 @@
  * Temperatures are kelvin, pressures pascal, magnetic fields tesla. React-free.
  */
 
+import { BOHR_MAGNETON as BOHR_MAGNETON_SI } from "@/lib/physics/constants";
 import { K_B } from "./distributions";
 import { R_GAS } from "./ideal-gas";
 
@@ -191,7 +192,7 @@ export function paramagnetEntropy(
 }
 
 /** The Bohr magneton, J/T — the natural magnetic moment of an electron spin. */
-export const BOHR_MAGNETON = 9.2740100783e-24;
+export const BOHR_MAGNETON = BOHR_MAGNETON_SI;
 
 /** The maximum molar entropy of a spin-½ paramagnet: R ln 2, one bit per spin. */
 export const SPIN_HALF_MAX_ENTROPY = R_GAS * Math.LN2;

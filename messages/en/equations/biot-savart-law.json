@@ -1,0 +1,16 @@
+{
+  "name": "Biot-Savart Law",
+  "whatItSolves": "Gives the magnetic field made by each short piece of a current-carrying wire. Add the pieces along the whole wire to get the field. Each piece's field is perpendicular to both the wire element and the line to the point, with size proportional to sin θ.",
+  "whenToUse": "Wires of any shape with a steady current: straight wires, loops, arcs, coils. It is the magnetic counterpart of Coulomb's law.",
+  "whenNotTo": "Currents that change quickly, where the field takes time to arrive and radiation appears. Symmetric cases where Ampère's law gives the answer in one line.",
+  "commonMistakes": "Adding the sizes of the pieces instead of the vectors. Forgetting the sin θ of the cross product. Pointing r̂ from the field point to the wire, which reverses the answer.",
+  "validity": "Exact for steady currents in vacuum. A single current element cannot exist alone; only the sum round a complete circuit is physical.",
+  "symbols": {
+    "dB": "The small piece of magnetic field made by one current element.",
+    "mu_0": "The permeability of vacuum, the constant that links current to magnetic field. It is measured, about 1.2566 × 10⁻⁶ N/A².",
+    "I": "The steady current in the wire.",
+    "dl": "A short piece of the wire, as a vector along the current.",
+    "r_hat": "The unit vector from the current element to the point where the field is wanted.",
+    "r": "The distance from the current element to that point."
+  }
+}

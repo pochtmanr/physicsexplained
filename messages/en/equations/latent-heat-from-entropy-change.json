@@ -1,0 +1,13 @@
+{
+  "name": "Latent Heat and Entropy of Transition",
+  "whatItSolves": "Links the latent heat absorbed in a change of state to the change in entropy across it: the transition takes place at one temperature, so the heat is that temperature times the entropy change.",
+  "whenToUse": "Finding the entropy of melting or vaporisation from the latent heat. Passing between the two forms of the Clausius–Clapeyron relation, with entropy or with latent heat.",
+  "whenNotTo": "For heating that changes the temperature. At a continuous transition such as the critical point, where there is no latent heat.",
+  "commonMistakes": "Using the temperature in degrees Celsius. Mixing a latent heat per kilogram with an entropy per mole.",
+  "validity": "Holds for a change of state at fixed temperature and pressure, with both quantities taken for the same amount of substance.",
+  "symbols": {
+    "L": "Latent heat of the transition, per mole.",
+    "T": "Absolute temperature at which the transition takes place.",
+    "DS": "Change in entropy across the transition, per mole."
+  }
+}

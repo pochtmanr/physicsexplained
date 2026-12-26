@@ -1,0 +1,15 @@
+{
+  "name": "Poynting's Theorem",
+  "whatItSolves": "States the conservation of energy for the electromagnetic field. The field energy in a small region falls because energy flows out through its boundary and because the field does work on the charges inside.",
+  "whenToUse": "Tracking energy in waves, circuits, antennas and resistors. For a wire carrying a steady current it shows the energy entering through the sides from the surrounding field.",
+  "whenNotTo": "Materials with dispersion or loss, where the energy density needs a more careful definition.",
+  "commonMistakes": "Dropping the sign of J·E: where the field does work on charges, field energy is lost. Assuming energy travels inside the wire.",
+  "validity": "Exact in vacuum with charges and currents; it follows from Maxwell's equations.",
+  "symbols": {
+    "u": "The energy density of the field, ½ε₀E² + B²/(2μ₀).",
+    "t": "Time.",
+    "S": "The Poynting vector, the energy flow per unit area.",
+    "J": "The current density.",
+    "E": "The electric field."
+  }
+}

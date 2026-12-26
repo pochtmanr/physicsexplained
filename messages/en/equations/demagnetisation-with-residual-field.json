@@ -1,0 +1,15 @@
+{
+  "name": "Demagnetisation with a Residual Field",
+  "whatItSolves": "Gives the temperature after adiabatic demagnetisation when each spin also feels a small residual field from its neighbours. The final temperature stays above zero whatever the final applied field.",
+  "whenToUse": "Finding the lowest temperature one demagnetisation step can reach: with the applied field switched off fully, T_f = T_i b_res/√(B_i² + b_res²).",
+  "whenNotTo": "When the residual field is unknown. For nuclear demagnetisation stages without the values that belong to them.",
+  "commonMistakes": "Adding the fields directly in place of adding their squares. Expecting repeated cycles to reach zero; each one gives a smaller drop.",
+  "validity": "An approximate model in which the applied field and a fixed residual internal field combine as the root of the sum of their squares.",
+  "symbols": {
+    "T_f": "Final absolute temperature.",
+    "T_i": "Initial absolute temperature.",
+    "B_f": "Final applied magnetic field.",
+    "B_i": "Initial applied magnetic field.",
+    "b_res": "Residual internal field that each spin feels from its neighbours."
+  }
+}

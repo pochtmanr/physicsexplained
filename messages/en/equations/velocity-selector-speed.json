@@ -1,0 +1,13 @@
+{
+  "name": "Velocity Selector",
+  "whatItSolves": "Gives the speed at which the electric and magnetic forces on a charge cancel in crossed fields. Slower particles curve one way and faster ones the other, whatever their charge or mass.",
+  "whenToUse": "The entrance stage of a mass spectrometer, Thomson's measurement of e/m, and Wien filters.",
+  "whenNotTo": "Fields that are not at right angles to each other and to the beam. A result above c means the fields cannot balance for any particle.",
+  "commonMistakes": "Expecting the selected speed to depend on charge or mass. Setting the fields so the two forces point the same way.",
+  "validity": "Exact when E, B and the velocity are mutually perpendicular and the fields are uniform.",
+  "symbols": {
+    "v": "The one speed at which a particle passes straight through.",
+    "E": "The size of the electric field, at right angles to the beam.",
+    "B": "The size of the magnetic field, at right angles to both the beam and E."
+  }
+}

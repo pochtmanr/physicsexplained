@@ -1,0 +1,14 @@
+{
+  "name": "Current Decay in an RL Circuit",
+  "whatItSolves": "Gives the current in a coil after its source is removed and it is left to drive a resistor. The coil's stored energy keeps the current going while it dies away exponentially.",
+  "whenToUse": "Freewheeling diodes and snubber resistors across relay coils and motor windings.",
+  "whenNotTo": "A circuit simply broken open, where the current has no path and the voltage spikes until something arcs.",
+  "commonMistakes": "Assuming the current stops the instant the switch opens. Choosing a large resistor to stop it faster without allowing for the large voltage I₀R that appears.",
+  "validity": "Exact for an ideal inductor discharging through a fixed resistance.",
+  "symbols": {
+    "I": "The current at time t.",
+    "I_0": "The current at the moment the source is removed.",
+    "t": "The time since the switch was thrown.",
+    "tau": "The RL time constant, L divided by R."
+  }
+}

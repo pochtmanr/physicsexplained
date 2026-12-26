@@ -1,0 +1,15 @@
+{
+  "name": "Gauge Transformation",
+  "whatItSolves": "Shows the freedom in the potentials: add the gradient of any function to A and subtract its time derivative from V, and both E and B stay exactly the same.",
+  "whenToUse": "Choosing convenient potentials for a problem, such as the Coulomb or the Lorenz gauge, and checking that a result does not depend on the choice.",
+  "whenNotTo": "Changing only A when the function depends on time: V must change with it or E changes.",
+  "commonMistakes": "Forgetting the change in V. Believing one gauge is the true one. Expecting a measurable quantity to depend on f.",
+  "validity": "Exact. The curl of a gradient is zero, so B is unchanged; the two changes cancel in E. For a function that does not depend on time only A changes.",
+  "symbols": {
+    "A_new": "The vector potential after the change.",
+    "A": "The vector potential before.",
+    "f": "Any smooth function of position and time, the gauge function.",
+    "V_new": "The scalar potential after the change.",
+    "V": "The scalar potential before."
+  }
+}

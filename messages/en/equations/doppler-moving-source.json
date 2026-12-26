@@ -1,0 +1,14 @@
+{
+  "name": "Doppler Effect for a Moving Source",
+  "whatItSolves": "Gives the frequency heard by an observer at rest in the air when the source of the sound moves straight towards them at speed v_s. The waves in front of the source are squeezed together.",
+  "whenToUse": "A siren or horn coming towards you. For a source moving away, put a negative v_s: the pitch drops.",
+  "whenNotTo": "At or above the speed of sound the formula fails and a shock wave forms. For light use the relativistic formula.",
+  "commonMistakes": "Using the formula for a moving observer; the two are different. Getting the sign of v_s wrong. Expecting the pitch to change gradually as the source approaches along the line: it changes as it passes.",
+  "validity": "Holds for motion along the line joining source and observer, in still air, with the source slower than sound. Speeds are measured relative to the air.",
+  "symbols": {
+    "f_obs": "Frequency the observer receives.",
+    "f_src": "Frequency the source emits.",
+    "c": "Speed of sound in the air.",
+    "v_s": "Speed of the source towards the observer; negative if it moves away."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Flux Quantum",
+  "whatItSolves": "Defines the amount of magnetic flux that changes the Aharonov-Bohm phase by one full turn. Adding one flux quantum brings the interference pattern back to itself.",
+  "whenToUse": "Interference of single electrons, with q = e. In superconductors the carriers are pairs, with q = 2e, and the quantum is half as large.",
+  "whenNotTo": "Assuming the single-electron value in a superconductor.",
+  "commonMistakes": "Using ħ in place of h. Forgetting the factor of 2 for electron pairs.",
+  "validity": "A definition.",
+  "symbols": {
+    "Phi_0": "The flux quantum for a particle of charge q; about 4.14 × 10⁻¹⁵ Wb for the elementary charge.",
+    "h": "The Planck constant, exactly 6.62607015 × 10⁻³⁴ J·s.",
+    "q": "The size of the particle's charge."
+  }
+}

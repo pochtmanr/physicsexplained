@@ -1,0 +1,14 @@
+{
+  "name": "Motional EMF of a Moving Rod",
+  "whatItSolves": "Gives the EMF across a straight conductor moving through a magnetic field. The magnetic force on the charges carried along with the rod does work qvBL from one end to the other. The flux rule gives the same number, since the loop's area grows at the rate Lv.",
+  "whenToUse": "Rods sliding on rails, aircraft wings in the Earth's field, railguns and linear generators.",
+  "whenNotTo": "A rod moving along its own length or along the field, which gives no EMF. For other angles take the perpendicular components.",
+  "commonMistakes": "Using it when v, B and the rod are not mutually perpendicular. Getting the polarity wrong; use the right-hand rule on a positive charge in the rod.",
+  "validity": "Exact for a straight rod with v, B and the rod mutually at right angles, in a uniform field.",
+  "symbols": {
+    "emf": "The voltage between the ends of the moving rod.",
+    "B": "The magnetic field, at right angles to both the rod and its velocity.",
+    "L": "The length of the rod.",
+    "v": "The speed of the rod, at right angles to its length."
+  }
+}
