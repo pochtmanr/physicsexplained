@@ -8,6 +8,8 @@ import { OVER_PICTURE } from "@/components/dashboard/over-picture";
 import { ProfileCard } from "@/components/dashboard/profile-card";
 import { planNoteOf } from "@/components/dashboard/profile-facts";
 import { getCurrentUser } from "@/lib/auth/current-user";
+import { BRANCH_SLUGS } from "@/lib/profile/survey-branches";
+import { loadSurvey } from "@/lib/profile/survey-store";
 
 export default async function AccountPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -17,6 +19,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   const format = await getFormatter({ locale });
   const tProfile = await getTranslations({ locale, namespace: "dashboard.home.profile" });
   const snapshot = await loadBillingSnapshot();
+  const { survey } = await loadSurvey();
   const name = user.name ?? user.email ?? t("tag");
 
   return (
@@ -47,6 +50,8 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
       <ProfileTab
         user={{ id: user.id, email: user.email, provider: user.provider, joinedAt: user.joinedAt }}
         snapshot={snapshot}
+        survey={survey}
+        branches={BRANCH_SLUGS}
       />
     </DashPage>
   );

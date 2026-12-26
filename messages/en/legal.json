@@ -73,6 +73,12 @@
           "basis": "Contract",
           "kept": "Until you remove them or delete your account"
         },
+        "profile": {
+          "what": "Profile answers, if you choose to give them: who you are (for example student or teacher), your level, what you study or teach, the branches that interest you, what you want from the site, an exam or course, your country and how you found us",
+          "why": "To decide what to write next and to understand who reads the site. We look at these answers as totals, such as how many readers are teachers",
+          "basis": "Consent: every answer is optional, and you can change or clear it on the Account page",
+          "kept": "Until you clear them or delete your account"
+        },
         "billing": {
           "what": "Billing: your plan, order records and payment status. Card details go straight to Revolut or Apple and never reach us",
           "why": "To charge for paid plans, send receipts and keep accounting records",
@@ -119,7 +125,7 @@
     },
     "notCollected": {
       "title": "What we do not do",
-      "body": "We do not run advertising, sell or rent personal data, build profiles for marketing, use fingerprinting or track you across other sites. We do not make decisions about you by automated means that have legal or similarly significant effects."
+      "body": "We do not run advertising, sell or rent personal data, build profiles for marketing, use fingerprinting or track you across other sites. The optional profile answers are never used to target you with advertising and are never shared with advertisers. We do not make decisions about you by automated means that have legal or similarly significant effects."
     },
     "processors": {
       "title": "Who processes data for us",
@@ -133,7 +139,7 @@
         "supabase": {
           "name": "Supabase",
           "role": "Database and sign-in (hosted in the EU)",
-          "data": "Account, chats, progress, saved items, billing records, contact messages, missing-page records and topic requests"
+          "data": "Account, profile answers, chats, progress, saved items, billing records, contact messages, missing-page records and topic requests"
         },
         "azure": {
           "name": "Microsoft Azure",
@@ -179,7 +185,7 @@
     },
     "retention": {
       "title": "Deleting your account",
-      "body": "You can delete your account at any time from your space (Account → Delete account). This cancels any web subscription and immediately erases your profile, chats, practice progress and saved items. Two things are kept: sales records, which tax law requires us to keep, and for up to one month a one-way hash of your email with the number of free questions used that month, so deleting and re-creating an account does not reset the free allowance. A subscription bought through Apple must be cancelled in your Apple account settings."
+      "body": "You can delete your account at any time from your space (Account → Delete account). This cancels any web subscription and immediately erases your profile and profile answers, chats, practice progress and saved items. Two things are kept: sales records, which tax law requires us to keep, and for up to one month a one-way hash of your email with the number of free questions used that month, so deleting and re-creating an account does not reset the free allowance. A subscription bought through Apple must be cancelled in your Apple account settings."
     },
     "rights": {
       "title": "Your rights",

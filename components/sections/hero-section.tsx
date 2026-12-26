@@ -2,18 +2,14 @@ import { GraduationCap } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { AppleMark } from "@/components/ui/apple-mark";
 import { buttonVariants } from "@/components/ui/button";
+import { FlowLines } from "@/components/ui/flow-lines";
 import { PAGE_SHELL } from "@/lib/layout";
 import { SITE } from "@/lib/seo/config";
-import { EquationDrift } from "./physics-ask-bg/equation-drift";
 import { MagnetarFigure } from "./hero-figure/magnetar-figure";
 import figure from "./hero-figure/magnetar-figure.module.css";
 
-/** The grid is strongest in the middle and gone well before the edges. */
+/** The lines are strongest in the middle and gone well before the edges. */
 const GRID_MASK = "radial-gradient(ellipse 85% 80% at 50% 50%, #000 0%, transparent 78%)";
-
-/** The backdrop fades only in its outer band. */
-const SOFT_EDGES =
-  "[mask-image:radial-gradient(ellipse_95%_90%_at_50%_50%,#000_65%,transparent_100%)]";
 
 /** The figure fades out from its middle, so it has no hard edge. */
 const FADE_EDGES =
@@ -28,20 +24,16 @@ export async function HeroSection() {
 
   return (
     <section className={`${PAGE_SHELL} relative isolate`}>
-      {/* Oscilloscope graticule and a phosphor glow, as on the Ask page: a 40px
-          grid of hairlines faded radially, with a soft cyan light under it. */}
+      {/* Flow lines and a phosphor glow, as on the Ask page: the curves of the
+          app's store screenshots in the graticule's faint colour, faded
+          radially, with a soft cyan light under them. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
         <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-            backgroundPosition: "center",
-            WebkitMaskImage: GRID_MASK,
-            maskImage: GRID_MASK,
-          }}
-        />
+          className="absolute inset-0 overflow-hidden"
+          style={{ WebkitMaskImage: GRID_MASK, maskImage: GRID_MASK }}
+        >
+          <FlowLines tone="grid" size="page" seed="hero" />
+        </div>
         <div
           className="absolute inset-0"
           style={{
@@ -49,12 +41,6 @@ export async function HeroSection() {
               "radial-gradient(ellipse 50% 55% at 68% 50%, color-mix(in srgb, var(--color-cyan) 8%, transparent), transparent 70%)",
           }}
         />
-      </div>
-
-      {/* Drifting formulas behind the whole hero, as on the Ask section's
-          "answers" card; only the outer edges fade, so they never end in a line. */}
-      <div aria-hidden="true" className={`pointer-events-none absolute inset-0 -z-10 ${SOFT_EDGES}`}>
-        <EquationDrift />
       </div>
 
       <div className="grid grid-cols-1 items-center gap-8 pt-10 pb-12 md:pt-16 md:pb-16 lg:min-h-[min(64vh,580px)] lg:grid-cols-[minmax(0,1fr)_minmax(18rem,42%)] lg:pb-20">

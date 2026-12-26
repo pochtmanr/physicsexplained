@@ -11,25 +11,6 @@
   isolation: isolate;
 }
 
-/* The line pattern of the App Store screenshots, in the same grey as there.
-   A square larger than the stage, so it still covers it when turned and
-   shifted; `--flow-*` are set per stage from its seed. */
-.flow {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: -1;
-  width: max(var(--flow-zoom, 260%), 34rem);
-  aspect-ratio: 1;
-  background: var(--color-fg-2);
-  opacity: 0.3;
-  -webkit-mask: url("/images/app/flow-lines.svg") center / 100% 100% no-repeat;
-  mask: url("/images/app/flow-lines.svg") center / 100% 100% no-repeat;
-  transform: translate(-50%, -50%) translate(var(--flow-x, 0%), var(--flow-y, 0%))
-    rotate(var(--flow-turn, 0deg));
-  pointer-events: none;
-}
-
 .shadow {
   filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.32));
 }
@@ -122,23 +103,24 @@
   width: 44%;
 }
 
-/* A low stage (the landing band): the group is wider than the stage and hangs
-   from its top, so the stage cuts the devices off below. They also stand
-   closer to one another. It takes no room, so the stage sets its own height. */
+/* A low stage (the landing band): the devices stand closer together and hang
+   past the foot of the group, where the stage cuts them off. In view: 80% of
+   the iPad's height, 70% of the iPhone's, 60% of the Duo's. The group is as
+   tall as the part of the iPad that shows (the iPad is 0.522 of the group's
+   width tall, the iPhone 0.394, the Duo 0.312), and the other two are hung
+   from its top so their cut lands on the same line. */
 .trioCropped {
-  position: absolute;
-  top: 7%;
-  left: -5%;
-  width: 110%;
-  max-width: none;
+  aspect-ratio: 100 / 41.7;
 }
 
 .trioCropped .trioIphone {
-  left: 8%;
-  bottom: 4%;
+  left: 7%;
+  top: 33.8%;
+  bottom: auto;
 }
 
 .trioCropped .trioDuo {
-  right: 4%;
-  bottom: 1%;
+  right: 2%;
+  top: 55.2%;
+  bottom: auto;
 }

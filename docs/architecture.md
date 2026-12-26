@@ -28,6 +28,7 @@ Locales are `en` and `he` (`i18n/config.ts`); next-intl handles routing through 
 | `(app)/ask`, `(app)/dashboard`, `account`, `billing` | Signed-in area: tutor, dashboard, profile, plan and thank-you page |
 | `teach`, `handout`, `present` | Teaching exports |
 | `sign-in`, `privacy`, `terms`, `cookies` | Sign-in and legal pages |
+| `welcome` | The welcome flow, shown once after the first sign-in: what the account gives, then optional profile questions. `app/auth/callback` and the `(app)` layout send a reader there while `user_profiles.welcomed_at` is empty (`lib/profile/survey-store.ts`); finishing or skipping sets it. The answers are edited on `dashboard/account` (About you). Option lists and the validator: `lib/profile/survey.ts` |
 | `sandbox` | Component showcase used while designing |
 
 Outside the locale tree: `app/auth/callback` (OAuth code exchange), `app/md/[...path]` (Markdown version of any page), `app/llms.txt`, `sitemap.ts`, `robots.ts`.
@@ -108,6 +109,7 @@ Two providers write the same row per user in `user_billing`:
 | `0017` | Free-usage carry-over for deleted accounts |
 | `0018`, `0019` | Business OS accounts functions and finance export |
 | `0022` | December 2026 audit changes |
+| `0031` | `user_profiles`: the optional welcome-flow answers and `welcomed_at` |
 
 Add a new numbered file for every schema change and never edit one that has been applied. Row level security is on for every table; the browser and the iOS app use the public anon key and see only what policies allow, while server code that must write uses the service role.
 

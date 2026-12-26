@@ -44,6 +44,52 @@ async function loadEquationStrings(slug: string, locale: string): Promise<Equati
 }
 
 /**
+ * The name and one-line summary of every equation written in a locale, by
+ * slug, in one pass: for the equations index, which lists several hundred.
+ * Asking for them one at a time is a database read per equation, all at once.
+ */
+export async function getEquationSummariesForLocale(
+  locale: string,
+  slugs: readonly string[],
+): Promise<Map<string, { name: string; whatItSolves: string }>> {
+  const out = new Map<string, { name: string; whatItSolves: string }>();
+  const db = getServiceClient();
+  // Read in pages: the API returns at most 1000 rows to a request.
+  const PAGE = 1000;
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await db.from("equation_strings")
+      .select("slug, name, what_it_solves")
+      .eq("locale", locale)
+      .order("slug")
+      .range(from, from + PAGE - 1);
+    if (error) {
+      console.error("[equations] summaries:", error.message);
+      break;
+    }
+    for (const row of data ?? []) out.set(row.slug, { name: row.name, whatItSolves: row.what_it_solves });
+    if (!data || data.length < PAGE) break;
+  }
+  // Local preview of unpublished equations: the files win, as in loadEquationStrings.
+  if (
+    process.env.NODE_ENV === "development" &&
+    process.env.NEXT_RUNTIME !== "edge" &&
+    process.env.CONTENT_FROM_MDX === "1"
+  ) {
+    const { loadEquationStringsPreview } = await import("./strings-preview");
+    // A few at a time: several hundred files opened at once can run out of handles.
+    for (let i = 0; i < slugs.length; i += 50) {
+      await Promise.all(
+        slugs.slice(i, i + 50).map(async (slug) => {
+          const preview = await loadEquationStringsPreview(slug, locale);
+          if (preview) out.set(slug, { name: preview.name, whatItSolves: preview.whatItSolves });
+        }),
+      );
+    }
+  }
+  return out;
+}
+
+/**
  * The parts of an equation's strings added by migration 0030. Asked for
  * separately: the page must still open where that migration is not applied,
  * and most callers need only the name.

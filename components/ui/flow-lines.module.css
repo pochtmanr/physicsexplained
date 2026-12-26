@@ -1,0 +1,38 @@
+/* The line pattern of the App Store screenshots. A square larger than the area
+   it sits in, so it still covers it when turned and shifted; `--flow-zoom`,
+   `--flow-turn`, `--flow-x` and `--flow-y` are set per place from its seed.
+   The parent clips it (`overflow: hidden`) and is its positioning box. */
+.flow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: var(--flow-size, max(var(--flow-zoom, 260%), 34rem));
+  aspect-ratio: 1;
+  background: var(--flow-color, var(--color-fg-2));
+  opacity: var(--flow-opacity, 0.3);
+  -webkit-mask: url("/images/app/flow-lines.svg") center / 100% 100% no-repeat;
+  mask: url("/images/app/flow-lines.svg") center / 100% 100% no-repeat;
+  transform: translate(-50%, -50%) translate(var(--flow-x, 0%), var(--flow-y, 0%))
+    rotate(var(--flow-turn, 0deg));
+  pointer-events: none;
+}
+
+/* The graticule's own faint colour (the token carries its alpha), which is
+   quiet in both themes. */
+.grid {
+  --flow-color: var(--color-grid);
+  --flow-opacity: 1;
+}
+
+/* For a wide page area in place of a small stage: a drawing of the same kind
+   made for a wide shape (scripts/generate-flow-field.mjs), filling the whole
+   area and cropped to it like a cover image. It is not turned or shifted. */
+.page {
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  transform: none;
+  -webkit-mask: url("/images/flow-field-wide.svg") center / cover no-repeat;
+  mask: url("/images/flow-field-wide.svg") center / cover no-repeat;
+}

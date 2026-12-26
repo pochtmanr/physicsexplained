@@ -344,32 +344,104 @@
         "items": {
           "read": {
             "title": "Finds and reads",
-            "text": "Searches the articles, the equation index, the dictionary and the physicist biographies, and reads any page in full."
+            "text": "Searches the articles, the equation index, the dictionary and the physicist biographies, and reads any page in full.",
+            "more": {
+              "p1": "When you ask about a topic, the assistant searches Physics.explained first: the articles, the equation index, the dictionary and the physicist biographies. It gets back a short list of matching pages.",
+              "p2": "It then opens the page it needs and reads it in full, in English or Hebrew, and answers from that text. The answer ends with the address of the page, so you can check it.",
+              "prompt": "Find what Physics.explained says about the photoelectric effect and sum it up, with the link.",
+              "links": {
+                "a": "Dictionary",
+                "b": "Equations",
+                "c": "Physicists"
+              }
+            }
           },
           "equation": {
             "title": "Shows equations",
-            "text": "A card with the formula, what each symbol means and its unit, the rearranged forms, when the formula holds and the common mistakes."
+            "text": "A card with the formula, what each symbol means and its unit, the rearranged forms, when the formula holds and the common mistakes.",
+            "more": {
+              "p1": "Ask for a formula and the assistant shows a card from the site's equation index, not a line typed from memory. The card has the formula, the meaning and unit of every symbol, and the same formula solved for each of its symbols.",
+              "p2": "Under that it says when the formula holds and which mistakes are common, and it links to the articles that derive it.",
+              "prompt": "Show me the equation for the range of a projectile.",
+              "links": {
+                "a": "Range of a projectile",
+                "b": "All equations"
+              }
+            }
           },
           "solve": {
             "title": "Calculates",
-            "text": "Evaluates an equation from the index for your numbers and lists the values it used. Constants are the CODATA 2022 values published by NIST, with their uncertainty."
+            "text": "Evaluates an equation from the index for your numbers and lists the values it used. Constants are the CODATA 2022 values published by NIST, with their uncertainty.",
+            "more": {
+              "p1": "Give the assistant numbers and it does not do the arithmetic itself. It sends them to the connector, which puts them into the equation from the index and returns the result with its unit.",
+              "p2": "The reply lists every value that went in, including constants such as g or c. Constants are the CODATA 2022 values published by NIST, with their uncertainty when you need it.",
+              "prompt": "Work out the range of a projectile launched at 20 m/s and 45°.",
+              "links": {
+                "a": "Range of a projectile",
+                "b": "Projectile motion"
+              }
+            }
           },
           "plot": {
             "title": "Draws graphs",
-            "text": "Up to four curves on shared axes, or a parametric curve, with a readout under the pointer."
+            "text": "Up to four curves on shared axes, or a parametric curve, with a readout under the pointer.",
+            "more": {
+              "p1": "Describe a function in words or give its formula, and the assistant draws it as a graph in the chat. One graph holds up to four curves on shared axes, or a parametric curve such as an orbit.",
+              "p2": "Move the pointer over the graph, or touch it, to read the values at that point.",
+              "prompt": "Plot a damped oscillation with a period of 2 s that dies out in about 10 s.",
+              "links": {
+                "a": "Damped and driven oscillations"
+              }
+            }
           },
           "timeline": {
             "title": "Shows timelines",
-            "text": "A physicist's life and works, or the history of an idea from its dictionary article."
+            "text": "A physicist's life and works, or the history of an idea from its dictionary article.",
+            "more": {
+              "p1": "Ask about a physicist and the assistant shows the dated events of their life and work in order. The dates come from the biography on the site.",
+              "p2": "It works for ideas too: the history of a concept, taken from its dictionary article.",
+              "prompt": "Show a timeline of Emmy Noether's work.",
+              "links": {
+                "a": "Emmy Noether",
+                "b": "All physicists"
+              }
+            }
           },
           "figure": {
             "title": "Runs live figures",
-            "text": "An interactive figure from an article, or a whole playground, running inside the chat where the assistant allows it. Everywhere else you get its caption and a link that opens it."
+            "text": "An interactive figure from an article, or a whole playground, running inside the chat where the assistant allows it. Everywhere else you get its caption and a link that opens it.",
+            "more": {
+              "p1": "The articles on Physics.explained have interactive figures, and the site has whole playgrounds. The assistant can put one in the chat, set up the way your question needs, and you can move its controls there.",
+              "p2": "Some assistants do not allow a live page inside the chat. There you get the figure's caption and a link that opens it on the site.",
+              "prompt": "Show me a live figure of a damped pendulum.",
+              "links": {
+                "a": "Oscillators everywhere",
+                "b": "Playgrounds"
+              }
+            }
           },
           "lesson": {
             "title": "Plans lessons",
-            "text": "A slide-by-slide outline of any article, with the link that opens it ready to present in class."
+            "text": "A slide-by-slide outline of any article, with the link that opens it ready to present in class.",
+            "more": {
+              "p1": "For teachers. Name an article and the assistant gets it as a lesson outline: one slide for each section, with the figures and formulas that belong to it.",
+              "p2": "The outline comes with a link that opens the article as slides, ready to show in class.",
+              "prompt": "Plan a 45-minute lesson on time dilation for 16-year-olds.",
+              "links": {
+                "a": "Time dilation",
+                "b": "For teachers"
+              }
+            }
           }
+        },
+        "open": "See how it works",
+        "dialog": {
+          "example": "Try this",
+          "shows": "What the assistant shows",
+          "related": "On the site",
+          "close": "Close",
+          "picture": "A picture of the card. In the chat it shows what you asked for.",
+          "live": "This one is running. Move the slider."
         }
       },
       "add": {
@@ -378,22 +450,48 @@
         "addressLabel": "Connector address",
         "claude": {
           "title": "Claude",
-          "s1": "Open Settings, then Connectors.",
-          "s2": "Choose Add custom connector and paste the address.",
-          "s3": "In a chat, switch Physics.explained on and ask."
+          "steps": {
+            "open": {
+              "title": "Open Settings, then Connectors",
+              "text": "This is where Claude keeps the list of places it may look things up."
+            },
+            "paste": {
+              "title": "Choose Add custom connector and paste the address",
+              "text": "The address tells Claude where Physics.explained is. There is no key to enter."
+            },
+            "use": {
+              "title": "In a chat, switch Physics.explained on and ask",
+              "text": "From then on Claude looks physics up here when your question needs it."
+            }
+          }
         },
         "chatgpt": {
           "title": "ChatGPT",
-          "s1": "Open Settings, then Apps and connectors. Developer mode may need to be on.",
-          "s2": "Choose Create and paste the address. Choose no authentication.",
-          "s3": "In a chat, pick Physics.explained and ask."
+          "steps": {
+            "open": {
+              "title": "Open Settings, then Apps and connectors",
+              "text": "This is ChatGPT's list of connected apps. Developer mode may need to be on to add one."
+            },
+            "paste": {
+              "title": "Choose Create and paste the address",
+              "text": "Choose no authentication: the connector has no accounts and needs no key."
+            },
+            "use": {
+              "title": "In a chat, pick Physics.explained and ask",
+              "text": "ChatGPT then calls it for equations, graphs and articles."
+            }
+          }
         },
         "agents": {
           "title": "Coding agents and other apps",
           "text": "Any app that connects to MCP servers over Streamable HTTP can use the same address.",
           "claudeCode": "Claude Code",
-          "config": "Configuration file, for Cursor and similar apps"
-        }
+          "config": "Configuration file, for Cursor and similar apps",
+          "claudeCodeNote": "Run this once in a terminal. It adds the connector to Claude Code.",
+          "configNote": "Paste this into the app's MCP configuration file."
+        },
+        "addressNote": "Public, and the same for everyone. Not a password.",
+        "stepsLabel": "Steps"
       },
       "agent": {
         "title": "Instructions for your agent",
@@ -494,6 +592,80 @@
       "support": {
         "title": "Help",
         "p1": "If something does not work, or an answer from the connector looks wrong, write to us and say what you asked."
+      },
+      "basics": {
+        "title": "New to connectors?",
+        "intro": "Two things to know before you add it.",
+        "what": {
+          "title": "What a connector is",
+          "text": "On its own, an AI assistant answers physics questions from what it remembers, and it can remember a formula or a constant wrongly. A connector gives it a place to look things up. With this one switched on, the assistant asks Physics.explained for the equation, the value or the article, and answers from what it gets back."
+        },
+        "address": {
+          "title": "What the address is for",
+          "text": "The address tells the assistant where to find Physics.explained. You paste it once in the assistant's settings. It is a public address, the same for everyone. It is not a password and it is not tied to you."
+        },
+        "flow": {
+          "label": "How a question travels",
+          "you": {
+            "title": "You",
+            "text": "ask a physics question"
+          },
+          "assistant": {
+            "title": "Your assistant",
+            "text": "sends the lookup to the address"
+          },
+          "site": {
+            "title": "Physics.explained",
+            "text": "returns the answer and the page it came from"
+          }
+        }
+      },
+      "previews": {
+        "read": {
+          "query": "photoelectric effect",
+          "r1": {
+            "title": "The photoelectric effect",
+            "kind": "Article"
+          },
+          "r2": {
+            "title": "Photon",
+            "kind": "Dictionary"
+          },
+          "r3": {
+            "title": "Albert Einstein",
+            "kind": "Physicist"
+          }
+        },
+        "solve": {
+          "badge": "Calculation",
+          "used": "Values used",
+          "result": "Range"
+        },
+        "plot": {
+          "badge": "Graph",
+          "title": "Damped oscillation",
+          "alt": "A wave whose swings shrink between two dashed curves and are nearly gone after ten seconds."
+        },
+        "timeline": {
+          "badge": "Timeline",
+          "title": "Emmy Noether",
+          "e1": "Doctorate in mathematics at Erlangen",
+          "e2": "Joins Hilbert and Klein in Göttingen",
+          "e3": "Publishes the theorem linking symmetries to conservation laws",
+          "e4": "Founds the modern theory of ideals in rings"
+        },
+        "figure": {
+          "badge": "Live figure",
+          "title": "A pendulum losing energy to friction",
+          "loading": "Loading the figure…"
+        },
+        "lesson": {
+          "badge": "Lesson outline",
+          "title": "Time dilation",
+          "s1": "The question: does a moving clock run slow?",
+          "s2": "Live figure: the light clock",
+          "s3": "The formula, and what each symbol means"
+        }
       }
     }
   },

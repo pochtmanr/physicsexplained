@@ -102,7 +102,7 @@ export function ChatList({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("search")}
-            className={clsx(CONTROL, "!h-9 !bg-[var(--color-surface-3)] !py-0 !ps-9 !pe-3 !text-sm")}
+            className={clsx(CONTROL, "!h-9 !rounded-full !bg-[var(--color-surface-3)] !py-0 !ps-9 !pe-4 !text-sm")}
           />
         </label>
       ) : null}

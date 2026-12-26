@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getSsrClient } from "@/lib/supabase-server";
 import { safeNextPath } from "@/lib/auth/safe-next";
 import { locales, defaultLocale } from "@/i18n/config";
+import { welcomePath } from "@/lib/profile/survey";
+import { needsWelcome } from "@/lib/profile/survey-store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -21,15 +23,19 @@ export async function GET(req: Request) {
 
   // No code: the reader cancelled at the provider, or the provider refused.
   let failed = !code;
+  // A reader who has not seen the welcome flow goes there first, then on to `next`.
+  let welcome: string | null = null;
   if (code) {
     const db = await getSsrClient();
     const { error } = await db.auth.exchangeCodeForSession(code);
     if (error) {
       console.error("[auth] code exchange failed", error.message);
       failed = true;
+    } else if (await needsWelcome(db)) {
+      welcome = welcomePath(next, locales, defaultLocale);
     }
   } else {
     console.error("[auth] callback without a code", url.searchParams.get("error_code") ?? url.searchParams.get("error"));
   }
-  return NextResponse.redirect(new URL(failed ? signInPath(next) : next, url.origin));
+  return NextResponse.redirect(new URL(failed ? signInPath(next) : (welcome ?? next), url.origin));
 }

@@ -28,6 +28,7 @@ const DATA_ROWS = [
   "ask",
   "practice",
   "saved",
+  "profile",
   "billing",
   "contact",
   "demand",

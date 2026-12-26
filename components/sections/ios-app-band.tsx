@@ -8,8 +8,9 @@ import { SITE } from "@/lib/seo/config";
 import surface from "./surface.module.css";
 
 /**
- * The iPhone and iPad app, as a wide, low card under the teaching rules. The
- * devices are drawn larger than their well and cut off at its foot.
+ * The iPhone and iPad app, as a wide, low card under the teaching rules: the
+ * three devices close together, in a group up to 40rem wide whose lower part
+ * the well cuts off, so the card stays low.
  */
 export async function IosAppBand() {
   const t = await getTranslations("home.iosApp");
@@ -68,12 +69,16 @@ export async function IosAppBand() {
 
       <DeviceStage
         seed="landing"
-        className={`${surface.well} aspect-[100/58] lg:aspect-auto lg:min-h-[15rem]`}
+        // A little more of the drawing in view than on other stages, so the
+        // lines vary more behind the devices.
+        flow={{ tone: "grid", scale: 0.8 }}
+        className={`${surface.well} px-4 pt-6 md:px-6 md:pt-7`}
       >
         <DeviceTrio
           cropped
           alts={{ iphone: t("alt.iphone"), ipad: t("alt.ipad"), duo: t("alt.duo") }}
-          width={{ base: 100, lg: 54 }}
+          width={{ base: 92, lg: 42 }}
+          className="!max-w-[40rem] self-end"
         />
       </DeviceStage>
     </div>

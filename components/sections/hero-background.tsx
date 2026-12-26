@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { FlowLines } from "@/components/ui/flow-lines";
 import styles from "./hero-background.module.css";
 
 type Hue = "cyan" | "magenta" | "amber";
@@ -189,7 +190,9 @@ export function HeroBackground({ corners = true }: { corners?: boolean }) {
 
   return (
     <div className={styles.bg} aria-hidden="true">
-      <div className={styles.gridWash} />
+      <div className={styles.gridWash}>
+        <FlowLines tone="grid" size="page" seed="sign-in" />
+      </div>
       <div className={styles.glow} />
       <canvas ref={canvasRef} className={styles.particles} />
       {corners ? (

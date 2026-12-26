@@ -9,7 +9,9 @@ import { DashSection } from "@/components/dashboard/dash-page";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { keepsBillingAtApple, type BillingSnapshot } from "@/lib/billing/snapshot";
+import type { Survey } from "@/lib/profile/survey";
 import surface from "@/components/sections/surface.module.css";
+import { AboutYou } from "./about-you";
 import { DeleteConfirm } from "./delete-confirm";
 import { Notice } from "./notice";
 import { HAIRLINE, SettingRow, SiteSettings } from "./site-settings";
@@ -19,6 +21,9 @@ import { useCheckout } from "./use-checkout";
 interface Props {
   user: { id: string; email: string | null; provider: string; joinedAt: string | null };
   snapshot: BillingSnapshot | null;
+  /** The optional profile answers, and the branches they can name. */
+  survey: Survey;
+  branches: readonly string[];
 }
 
 const CARD = clsx(surface.card, "h-full px-4 py-1 md:px-5 md:py-2");
@@ -28,7 +33,7 @@ const CARD = clsx(surface.card, "h-full px-4 py-1 md:px-5 md:py-2");
  * the account's details and the things that delete. Two columns from xl, as
  * on the dashboard.
  */
-export function ProfileTab({ user, snapshot }: Props) {
+export function ProfileTab({ user, snapshot, survey, branches }: Props) {
   const [modal, setModal] = useState<"none" | "chats" | "account">("none");
   const [chatsDeleted, setChatsDeleted] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
@@ -105,6 +110,8 @@ export function ProfileTab({ user, snapshot }: Props) {
         </dl>
         <span role="status" className="sr-only">{copied ? t("copied") : ""}</span>
       </DashSection>
+
+      <AboutYou survey={survey} branches={branches} />
 
       <DashSection title={<span className="text-[var(--color-magenta)]">{t("danger")}</span>}>
         <div className={clsx(CARD, "!border-[color-mix(in_srgb,var(--color-magenta)_40%,transparent)]")}>

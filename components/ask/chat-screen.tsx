@@ -7,6 +7,7 @@ import { EmptyState } from "./empty-state";
 import { MessageBubble } from "./message-bubble";
 import { StreamingMessage } from "./streaming-message";
 import { UpgradeModal } from "@/components/account/upgrade-modal";
+import { FlowLines } from "@/components/ui/flow-lines";
 import type { PlanId } from "@/lib/billing/plans";
 
 interface Props {
@@ -104,23 +105,21 @@ export function ChatScreen({ conversationId, variant, userName, children, deepli
 
   return (
     <div className="@container relative flex min-h-0 flex-1 flex-col overflow-hidden">
-      {/* Oscilloscope backdrop — the same graticule + phosphor glow language as
-          the landing hero, faded radially so message text stays quiet, and
+      {/* Backdrop: the same flow lines and phosphor glow as the landing hero, faded radially so message text stays quiet, and
           clipped to the conversation side of the card. Siblings below are
           positioned (relative) so they paint above it. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 overflow-hidden"
           style={{
-            backgroundImage:
-              "linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
             WebkitMaskImage:
               "radial-gradient(ellipse 85% 75% at 50% 35%, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 78%)",
             maskImage:
               "radial-gradient(ellipse 85% 75% at 50% 35%, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 78%)",
           }}
-        />
+        >
+          <FlowLines tone="grid" size="page" seed="ask" />
+        </div>
         <div
           className="absolute inset-0"
           style={{

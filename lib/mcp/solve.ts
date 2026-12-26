@@ -124,7 +124,7 @@ const NO_REAL_VALUE = (target: string) =>
   `No real value of ${target} for these inputs (a square root of a negative number, an inverse sine outside ±1 or a division by zero). Check the values and their units.`;
 
 const TOO_LARGE = (target: string) =>
-  `${target} is too large to give as a number for these inputs (beyond about 1.8e308). Check the values and their units.`;
+  `No finite value of ${target} for these inputs: a division by zero, or a result too large to give as a number (beyond about 1.8e308). Check the values and their units.`;
 
 const UNITS_NOTE = "Values are in the units shown: SI, with angles in radians unless a unit says degrees.";
 

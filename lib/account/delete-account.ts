@@ -10,6 +10,7 @@ export type DeleteAccountResult =
 
 /** Tables with a `user_id` column, children before parents. */
 const USER_TABLES = [
+  "user_profiles",
   "problem_attempts",
   "ask_conversations",
   "ask_usage_daily",

@@ -50,7 +50,7 @@ Current secret expires: not set yet (web setup pending).
 
 ## Database
 
-- Row level security is enabled on every table. Users can read their own rows in the user tables and write only where a policy says so (conversations, saved items, favourites). Billing, usage, attempts and the Business OS tables are written by the server only.
+- Row level security is enabled on every table. Users can read their own rows in the user tables and write only where a policy says so (conversations, saved items, favourites, and their own `user_profiles` row: the optional profile answers, written through the cookie client so the policy enforces the owner; no delete policy, the row goes with the account). Billing, usage, attempts and the Business OS tables are written by the server only.
 - Public content tables are readable by anyone; that is intended.
 - Functions meant for the server have EXECUTE revoked from `anon` and `authenticated`. `security definer` functions set `search_path = ''`.
 - The public forms (contact, email sign-up, newsletter) are inserted by server actions with the service role after CAPTCHA and the rate limit; anonymous INSERT policies on those tables are a bug.

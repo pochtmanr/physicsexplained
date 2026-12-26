@@ -6,7 +6,11 @@ import { Star, ArrowRight } from "@/components/ui/icons";
 import surface from "./surface.module.css";
 import styles from "./popular-topics.module.css";
 
-/** Hand-picked: the topics people search for most. Unknown slugs are skipped. */
+/**
+ * Hand-picked: the topics people search for most. Unknown slugs are skipped.
+ * Seven, so that with the "all topics" card they fill two rows of four; at
+ * three to a row the last two are left out, for two rows of three.
+ */
 export const POPULAR_TOPIC_SLUGS = [
   "the-simple-pendulum",
   "newtons-three-laws",
@@ -15,11 +19,6 @@ export const POPULAR_TOPIC_SLUGS = [
   "momentum-and-collisions",
   "angular-momentum",
   "kepler",
-  "universal-gravitation",
-  "the-wave-equation",
-  "doppler-and-shock-waves",
-  "bernoullis-principle",
-  "the-principle-of-least-action",
 ] as const;
 
 /** A plain list of links to the most-read topics, for readers and for search engines. */
@@ -57,8 +56,8 @@ export async function PopularTopicsSection() {
       intro={t("intro")}
     >
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:gap-3 lg:grid-cols-3 xl:grid-cols-4">
-        {topics.map((topic) => (
-          <li key={topic.slug}>
+        {topics.map((topic, i) => (
+          <li key={topic.slug} className={i >= 5 ? "lg:max-xl:hidden" : undefined}>
             <Link href={topic.href} className={`${surface.card} ${styles.link}`}>
               <span className={styles.module}>{topic.module}</span>
               <span className={styles.title}>{topic.title}</span>

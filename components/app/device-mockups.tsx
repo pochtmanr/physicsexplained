@@ -1,6 +1,7 @@
-import { useId, type CSSProperties, type ReactNode } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import Image from "next/image";
 import clsx from "clsx";
+import { FlowLines } from "@/components/ui/flow-lines";
 import styles from "./device-mockups.module.css";
 
 /**
@@ -109,40 +110,20 @@ export function DuoShot({ alt, sizes, priority, className }: FrameProps) {
   );
 }
 
-/**
- * Where the line pattern sits behind one stage: zoomed in, turned and shifted.
- * Worked out from the seed, so every stage differs but a given one never
- * changes between the server's render and the next.
- */
-function flowPlacement(seed: string): CSSProperties {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
-  const next = () => {
-    h = Math.imul(h ^ (h >>> 15), 2246822507);
-    h = Math.imul(h ^ (h >>> 13), 3266489909);
-    h ^= h >>> 16;
-    return (h >>> 0) / 4294967296;
-  };
-  return {
-    "--flow-zoom": `${Math.round(240 + next() * 120)}%`,
-    "--flow-turn": `${Math.round(next() * 360)}deg`,
-    "--flow-x": `${Math.round((next() - 0.5) * 24)}%`,
-    "--flow-y": `${Math.round((next() - 0.5) * 24)}%`,
-  } as CSSProperties;
-}
-
 interface StageProps {
   /** Any stable name; it decides how the line pattern is zoomed, turned and shifted. */
   seed: string;
+  /** Passed to the line pattern: its colour, size, or a chosen piece of it. */
+  flow?: Pick<ComponentProps<typeof FlowLines>, "tone" | "scale" | "place">;
   className?: string;
   children: ReactNode;
 }
 
 /** A sunken area for a device, with the flow lines of the store screenshots behind. */
-export function DeviceStage({ seed, className, children }: StageProps) {
+export function DeviceStage({ seed, flow, className, children }: StageProps) {
   return (
     <div className={clsx(styles.stage, className)}>
-      <span aria-hidden="true" className={styles.flow} style={flowPlacement(seed)} />
+      <FlowLines seed={seed} {...flow} />
       {children}
     </div>
   );
@@ -154,8 +135,8 @@ interface TrioProps {
   width: { base: number; lg: number };
   priority?: boolean;
   /**
-   * For a low stage: the three stand closer together, drawn wider than the
-   * stage and pinned to its top, so the stage cuts off their feet.
+   * For a low stage with no padding at its foot: the devices stand closer
+   * together and the stage cuts off the lower part of each.
    */
   cropped?: boolean;
   className?: string;

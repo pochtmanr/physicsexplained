@@ -15,10 +15,15 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 vi.mock("@/app/actions/account", () => ({ deleteAllChats: vi.fn(), deleteAccount: vi.fn() }));
+vi.mock("@/app/actions/profile", () => ({ saveSurveyAnswers: vi.fn(), clearSurveyAnswers: vi.fn() }));
 vi.mock("@/lib/billing/revolut-client", () => ({ openRevolutCheckout: vi.fn() }));
 
 import { BillingTab } from "@/components/account/billing-tab";
 import { ProfileTab } from "@/components/account/profile-tab";
+import { EMPTY_SURVEY, type Survey } from "@/lib/profile/survey";
+
+const BRANCHES = ["classical-mechanics", "quantum"];
+const answers: Survey = { ...EMPTY_SURVEY, role: "teacher", branches: ["quantum"], goals: ["teaching"], country: "IL" };
 
 const billing = (over: Partial<RawBilling> = {}) =>
   composeSnapshot({
@@ -43,24 +48,41 @@ afterEach(cleanup);
 
 describe("account page", () => {
   it.each([["en", en], ["he", he]] as const)("has subscription, settings, details and deletes in %s", (locale, m) => {
-    show(<ProfileTab user={user} snapshot={billing()} />, locale);
+    show(<ProfileTab user={user} survey={EMPTY_SURVEY} branches={BRANCHES} snapshot={billing()} />, locale);
     for (const title of [m.account.subscription, m.account.settings, m.account.details, m.account.danger]) {
       expect(screen.getByRole("heading", { name: title })).toBeTruthy();
     }
     expect(screen.getByRole("link", { name: m.account.plans }).getAttribute("href")).toBe("/dashboard/billing");
   });
 
+  it.each([["en", en], ["he", he]] as const)("shows the profile answers and opens their form in %s", (locale, m) => {
+    show(<ProfileTab user={user} survey={answers} branches={BRANCHES} snapshot={billing()} />, locale);
+    expect(screen.getByRole("heading", { name: m.aboutYou.title })).toBeTruthy();
+    expect(screen.getByText(m.survey.role.options.teacher)).toBeTruthy();
+    expect(screen.getByText(m.survey.branches.names.quantum)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: m.aboutYou.edit }));
+    expect(screen.getByRole("dialog", { name: m.aboutYou.title })).toBeTruthy();
+    expect(screen.getByRole("button", { name: m.survey.role.options.teacher }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: m.aboutYou.clear })).toBeTruthy();
+  });
+
+  it("invites a reader with no answers to give them", () => {
+    show(<ProfileTab user={user} survey={EMPTY_SURVEY} branches={BRANCHES} snapshot={billing()} />);
+    expect(screen.getByText(en.aboutYou.empty)).toBeTruthy();
+    expect(screen.getByRole("button", { name: en.aboutYou.add })).toBeTruthy();
+  });
+
   it("still offers the rest when billing cannot be read", () => {
-    show(<ProfileTab user={user} snapshot={null} />);
+    show(<ProfileTab user={user} survey={EMPTY_SURVEY} branches={BRANCHES} snapshot={null} />);
     expect(screen.getByText(en.billing.noData)).toBeTruthy();
     expect(screen.getByRole("button", { name: en.account.deleteAccount })).toBeTruthy();
   });
 
   it("offers to cancel a paid plan, but not one bought through Apple", () => {
-    show(<ProfileTab user={user} snapshot={billing(paid)} />);
+    show(<ProfileTab user={user} survey={EMPTY_SURVEY} branches={BRANCHES} snapshot={billing(paid)} />);
     expect(screen.getByRole("button", { name: en.billing.cancel })).toBeTruthy();
     cleanup();
-    show(<ProfileTab user={user} snapshot={billing({ ...paid, provider: "apple" })} />);
+    show(<ProfileTab user={user} survey={EMPTY_SURVEY} branches={BRANCHES} snapshot={billing({ ...paid, provider: "apple" })} />);
     expect(screen.queryByRole("button", { name: en.billing.cancel })).toBeNull();
     expect(screen.getByText(en.billing.appleTitle)).toBeTruthy();
   });
@@ -85,7 +107,7 @@ describe("billing page", () => {
 // because the action ends in a redirect (audit L6).
 describe("delete account: App Store subscription warning", () => {
   const openDialog = (snapshot: ReturnType<typeof billing> | null, locale: "en" | "he" = "en") => {
-    show(<ProfileTab user={user} snapshot={snapshot} />, locale);
+    show(<ProfileTab user={user} survey={EMPTY_SURVEY} branches={BRANCHES} snapshot={snapshot} />, locale);
     const m = locale === "en" ? en : he;
     fireEvent.click(screen.getByRole("button", { name: m.account.deleteAccount }));
   };

@@ -143,7 +143,11 @@ export function ConversationRow({ conv, locale, active }: Props) {
           title={`${title} · ${when}`}
           suppressHydrationWarning
           className={clsx(
-            "flex h-full min-w-0 flex-1 items-center gap-2 rounded-[inherit] ps-3 pe-9 text-[14px] outline-none",
+            "flex h-full min-w-0 flex-1 items-center gap-2 rounded-[inherit] ps-3 text-[14px] outline-none",
+            // Room for the actions button, and for the bookmark beside it
+            // while the row is pointed at (always, for a saved chat on touch).
+            menuOpen ? "pe-[4.25rem]" : "pe-9 group-hover:pe-[4.25rem] group-focus-within:pe-[4.25rem]",
+            conv.starred ? "pointer-coarse:pe-[4.25rem]" : "pointer-coarse:!pe-9",
             "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-cyan)]",
             active
               ? "text-[var(--color-fg-0)]"
@@ -151,15 +155,41 @@ export function ConversationRow({ conv, locale, active }: Props) {
           )}
         >
           <span className="truncate">{title}</span>
-          {conv.starred && (
-            <Bookmark
-              size={13}
-              aria-hidden="true"
-              filled
-              className="shrink-0 text-[var(--color-cyan)]"
-            />
-          )}
         </Link>
+      )}
+
+      {/* Save or unsave in one click, without the menu. A saved chat always
+          shows its mark: at the row's end, and one place in while the row is
+          pointed at, when the actions button takes the end. A chat that is not
+          saved shows a grey outline only while pointed at. On touch screens the
+          mark is a sign, not a button; saving is in the menu there. */}
+      {!renaming && (
+        <button
+          type="button"
+          aria-label={conv.starred ? t("unstar") : t("star")}
+          title={conv.starred ? t("unstar") : t("star")}
+          aria-pressed={conv.starred}
+          onClick={toggleStar}
+          className={clsx(
+            "absolute top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full outline-none",
+            "transition-[opacity,inset-inline-end,background-color,color] duration-[var(--duration-fast)] ease-out",
+            "hover:bg-[color-mix(in_srgb,var(--color-fg-4)_55%,transparent)]",
+            "focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]",
+            conv.starred
+              ? [
+                  "text-[var(--color-cyan)] pointer-coarse:pointer-events-none pointer-coarse:!end-8",
+                  menuOpen ? "end-8" : "end-1 group-hover:end-8 group-focus-within:end-8",
+                ]
+              : [
+                  "end-8 text-[var(--color-fg-3)] hover:text-[var(--color-fg-1)] pointer-coarse:hidden",
+                  menuOpen
+                    ? "opacity-100"
+                    : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
+                ],
+          )}
+        >
+          <Bookmark size={14} aria-hidden="true" filled={conv.starred} />
+        </button>
       )}
 
       {!renaming && (

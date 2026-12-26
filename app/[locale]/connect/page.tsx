@@ -4,7 +4,17 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import "katex/dist/katex.min.css";
 import { locales } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
+import { CapabilityCards, type Capability } from "@/components/connect/capability-cards";
 import { CopyButton } from "@/components/connect/copy-button";
+import { LiveFigurePreview } from "@/components/connect/live-figure";
+import {
+  EquationPreview,
+  GraphPreview,
+  LessonPreview,
+  SearchPreview,
+  SolvePreview,
+  TimelinePreview,
+} from "@/components/connect/previews";
 import { PageHero } from "@/components/layout/page-hero";
 import { SectionShell } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
@@ -20,18 +30,21 @@ import {
   Clock,
   Gauge,
   GraduationCap,
+  Link2,
   Lock,
   Mail,
+  MessageCircleQuestion,
   Play,
   Plugs,
   Robot,
   Search,
+  Settings,
   ShieldCheck,
   Sigma,
   Terminal,
+  UserRound,
   type AppIcon,
 } from "@/components/ui/icons";
-import { texHtml } from "@/lib/mcp/math-html";
 import { SITE } from "@/lib/seo/config";
 import { buildPageMetadata } from "@/lib/seo/page-metadata";
 
@@ -56,22 +69,54 @@ export async function generateMetadata({
   });
 }
 
-const CARD = clsx(surface.card, "p-5 md:p-6");
-const GRID = "grid gap-2 md:gap-3";
+// Cards and grids may shrink below their content: a long address or command
+// then scrolls inside its own box and never widens the page.
+const CARD = clsx(surface.card, "min-w-0 p-5 md:p-6");
+const GRID = "grid grid-cols-[minmax(0,1fr)] gap-2 md:gap-3";
 const CARD_TITLE = "text-base font-semibold text-[var(--color-fg-0)]";
 const CARD_TEXT = "text-sm leading-relaxed text-[var(--color-fg-1)]";
 /** The round well an icon sits in at the top of a card. */
-const ICON_WELL =
-  "inline-flex size-10 items-center justify-center rounded-full bg-[var(--color-surface-2)] text-[var(--color-cyan)]";
+const WELL = "inline-flex items-center justify-center rounded-full bg-[var(--color-surface-2)]";
+const ICON_WELL = clsx(WELL, "size-10 text-[var(--color-cyan)]");
+/** The smaller well beside a heading or a step. */
+const ICON_WELL_SM = clsx(WELL, "size-9 shrink-0 text-[var(--color-cyan)]");
 
-const WHAT: readonly { key: string; icon: AppIcon; wide?: string }[] = [
-  { key: "read", icon: Search },
-  { key: "equation", icon: Sigma },
-  { key: "solve", icon: Calculator },
-  { key: "plot", icon: ChartSpline },
-  { key: "timeline", icon: CalendarDays },
-  { key: "figure", icon: Play, wide: "lg:col-span-2" },
-  { key: "lesson", icon: GraduationCap, wide: "sm:col-span-2 lg:col-span-1" },
+/**
+ * What the connector does. Each card opens a pop-up; `links` are the pages of
+ * the site it points to, labelled by `what.items.<key>.more.links.<a|b|c>`.
+ */
+const WHAT: readonly { key: string; icon: AppIcon; wide?: string; links: readonly string[] }[] = [
+  { key: "read", icon: Search, links: ["/dictionary", "/equations", "/physicists"] },
+  { key: "equation", icon: Sigma, links: ["/equations/projectile-range", "/equations"] },
+  {
+    key: "solve",
+    icon: Calculator,
+    links: ["/equations/projectile-range", "/classical-mechanics/vectors-and-projectile-motion"],
+  },
+  { key: "plot", icon: ChartSpline, links: ["/classical-mechanics/damped-and-driven-oscillations"] },
+  { key: "timeline", icon: CalendarDays, links: ["/physicists/emmy-noether", "/physicists"] },
+  {
+    key: "figure",
+    icon: Play,
+    wide: "lg:col-span-2",
+    links: ["/classical-mechanics/oscillators-everywhere", "/play"],
+  },
+  { key: "lesson", icon: GraduationCap, wide: "sm:col-span-2 lg:col-span-1", links: ["/relativity/time-dilation", "/teach"] },
+];
+const LINK_KEYS = ["a", "b", "c"] as const;
+
+/** The three steps of adding the connector to an assistant, in order. */
+const ADD_STEPS: readonly { key: "open" | "paste" | "use"; icon: AppIcon }[] = [
+  { key: "open", icon: Settings },
+  { key: "paste", icon: Link2 },
+  { key: "use", icon: MessageCircleQuestion },
+];
+
+/** How a question travels, for a reader who has never added a connector. */
+const FLOW: readonly { key: "you" | "assistant" | "site"; icon: AppIcon }[] = [
+  { key: "you", icon: UserRound },
+  { key: "assistant", icon: Robot },
+  { key: "site", icon: BookOpenText },
 ];
 
 const ASK: readonly { key: string; icon: AppIcon }[] = [
@@ -118,10 +163,13 @@ function CodeBlock({
   text,
   copyLabel,
   copiedLabel,
+  note,
   wrap = false,
   dir = "ltr",
 }: {
   label: string;
+  /** One line under the block saying where the text goes. */
+  note?: string;
   text: string;
   copyLabel: string;
   copiedLabel: string;
@@ -130,40 +178,51 @@ function CodeBlock({
   dir?: "ltr" | "rtl";
 }) {
   return (
-    <figure className="overflow-hidden rounded-[var(--radius-tile)] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-2)]">
+    <figure className="max-w-full min-w-0 overflow-hidden rounded-[var(--radius-tile)] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-2)]">
       <figcaption className="flex items-center justify-between gap-3 py-2 ps-4 pe-2">
-        <span className="text-xs font-medium text-[var(--color-fg-2)]">{label}</span>
+        <span className="min-w-0 text-xs font-medium text-[var(--color-fg-2)]">{label}</span>
         <CopyButton text={text} label={copyLabel} copiedLabel={copiedLabel} />
       </figcaption>
       <pre
         dir={dir}
         className={clsx(
           "px-4 pb-4 font-mono text-[13px] leading-relaxed text-[var(--color-fg-0)]",
-          wrap ? "whitespace-pre-wrap break-words" : "overflow-x-auto",
+          // A command scrolls inside the block; prose wraps.
+          wrap ? "whitespace-pre-wrap break-words" : "max-w-full overflow-x-auto",
+          note ? "pb-3" : null,
         )}
       >
         {text}
       </pre>
+      {note ? (
+        <p className="border-t border-[color-mix(in_srgb,var(--color-fg-4)_50%,transparent)] px-4 py-2.5 text-xs leading-relaxed text-[var(--color-fg-2)]">
+          {note}
+        </p>
+      ) : null}
     </figure>
   );
 }
 
-/** Three steps in order, numbered because the order matters. */
-function Steps({ steps }: { steps: readonly string[] }) {
+/** One step of adding the connector: its icon and number, what to do, and what that means. */
+function Step({ index, icon: Icon, title, text }: { index: number; icon: AppIcon; title: string; text: string }) {
   return (
-    <ol className="mt-4 flex flex-col gap-3">
-      {steps.map((step, index) => (
-        <li key={step} className="flex gap-3">
-          <span
-            aria-hidden="true"
-            className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-[var(--color-fg-4)] text-xs font-medium tabular-nums text-[var(--color-fg-1)]"
-          >
-            {index + 1}
-          </span>
-          <span className={CARD_TEXT}>{step}</span>
-        </li>
-      ))}
-    </ol>
+    <li className="flex gap-3">
+      <span className="relative shrink-0">
+        <span className={ICON_WELL_SM}>
+          <Icon aria-hidden="true" size={18} />
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute -end-1 -top-1 inline-flex size-[1.125rem] items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-raised)] text-[10px] font-medium tabular-nums text-[var(--color-fg-1)]"
+        >
+          {index}
+        </span>
+      </span>
+      <div className="min-w-0 pt-0.5">
+        <p className="text-sm font-medium text-[var(--color-fg-0)]">{title}</p>
+        <p className="mt-0.5 text-sm leading-relaxed text-[var(--color-fg-2)]">{text}</p>
+      </div>
+    </li>
   );
 }
 
@@ -188,36 +247,31 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
       <p className="ms-auto max-w-[88%] rounded-2xl rounded-ee-md bg-[var(--color-surface-3)] px-4 py-2.5 text-sm text-[var(--color-fg-0)]">
         {t("hero.preview.ask")}
       </p>
-      <div className={clsx(surface.card, "p-4")}>
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-sm font-semibold text-[var(--color-fg-0)]">{t("hero.preview.title")}</span>
-          <Badge tone="cyan" icon={Sigma}>
-            {t("hero.preview.badge")}
-          </Badge>
-        </div>
-        <div
-          dir="ltr"
-          className="py-4 text-center text-lg text-[var(--color-fg-0)]"
-          dangerouslySetInnerHTML={{ __html: texHtml("R = \\frac{v_0^{2}\\,\\sin 2\\theta}{g}", false) }}
-        />
-        <dl className="grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 gap-y-1.5 border-t border-[color-mix(in_srgb,var(--color-fg-4)_60%,transparent)] pt-3 text-xs">
-          {(
-            [
-              ["v_0", "v0", "\\text{m/s}"],
-              ["\\theta", "theta", "\\text{rad}"],
-              ["g", "g", "\\text{m/s}^2"],
-            ] as const
-          ).map(([symbol, key, unit]) => (
-            <div key={key} className="contents">
-              <dt dir="ltr" dangerouslySetInnerHTML={{ __html: texHtml(symbol, false) }} />
-              <dd className="text-[var(--color-fg-1)]">{t(`hero.preview.${key}`)}</dd>
-              <dd dir="ltr" className="text-[var(--color-fg-2)]" dangerouslySetInnerHTML={{ __html: texHtml(unit, false) }} />
-            </div>
-          ))}
-        </dl>
-      </div>
+      <EquationPreview t={t} />
     </div>
   );
+
+  const previews: Record<string, React.ReactNode> = {
+    read: <SearchPreview t={t} />,
+    equation: <EquationPreview t={t} />,
+    solve: <SolvePreview t={t} />,
+    plot: <GraphPreview t={t} />,
+    timeline: <TimelinePreview t={t} />,
+    figure: <LiveFigurePreview title={t("previews.figure.title")} badge={t("previews.figure.badge")} />,
+    lesson: <LessonPreview t={t} />,
+  };
+  const capabilities: Capability[] = WHAT.map(({ key, icon: Icon, wide, links }) => ({
+    key,
+    icon: <Icon aria-hidden="true" size={20} />,
+    title: t(`what.items.${key}.title`),
+    text: t(`what.items.${key}.text`),
+    wide,
+    paragraphs: [t(`what.items.${key}.more.p1`), t(`what.items.${key}.more.p2`)],
+    prompt: t(`what.items.${key}.more.prompt`),
+    preview: previews[key],
+    previewNote: t(key === "figure" ? "what.dialog.live" : "what.dialog.picture"),
+    links: links.map((href, i) => ({ href, label: t(`what.items.${key}.more.links.${LINK_KEYS[i]}`) })),
+  }));
 
   return (
     <main className="pb-6 md:pb-10">
@@ -245,10 +299,10 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
         }
         actions={
           <>
-            <CopyButton text={address} label={t("hero.copyAddress")} copiedLabel={copied}>
+            <CopyButton text={address} label={t("hero.copyAddress")} copiedLabel={copied} className="w-full md:w-auto">
               {t("hero.copyAddress")}
             </CopyButton>
-            <a href="#add" className={buttonVariants({ variant: "secondary", size: "cta" })}>
+            <a href="#add" className={clsx(buttonVariants({ variant: "secondary", size: "cta" }), "w-full md:w-auto")}>
               {t("hero.howTo")}
               <ArrowRight aria-hidden="true" size={16} className="rtl:-scale-x-100" />
             </a>
@@ -257,50 +311,117 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
         figure={preview}
       />
 
-      <SectionShell id="what" title={t("what.title")} intro={t("what.intro")}>
-        <ul className={clsx(GRID, "sm:grid-cols-2 lg:grid-cols-4")}>
-          {WHAT.map(({ key, icon: Icon, wide }) => (
-            <li key={key} className={clsx(CARD, wide)}>
-              <span className={ICON_WELL}>
-                <Icon aria-hidden="true" size={20} />
-              </span>
-              <h3 className={clsx(CARD_TITLE, "mt-4")}>{t(`what.items.${key}.title`)}</h3>
-              <p className={clsx(CARD_TEXT, "mt-1.5 max-w-[60ch]")}>{t(`what.items.${key}.text`)}</p>
-            </li>
+      <SectionShell id="basics" title={t("basics.title")} intro={t("basics.intro")}>
+        <div className={clsx(GRID, "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)]")}>
+          {(["what", "address"] as const).map((key) => (
+            <section key={key} className={CARD}>
+              <h3 className={CARD_TITLE}>{t(`basics.${key}.title`)}</h3>
+              <p className={clsx(CARD_TEXT, "mt-2")}>{t(`basics.${key}.text`)}</p>
+            </section>
           ))}
-        </ul>
+          <section className={CARD} aria-label={t("basics.flow.label")}>
+            <h3 className="text-xs font-medium text-[var(--color-fg-2)]">{t("basics.flow.label")}</h3>
+            <ol className="mt-3 flex flex-col">
+              {FLOW.map(({ key, icon: Icon }, i) => (
+                <li key={key} className="flex gap-3">
+                  <span className="flex flex-col items-center">
+                    <span className={ICON_WELL_SM}>
+                      <Icon aria-hidden="true" size={18} />
+                    </span>
+                    {i < FLOW.length - 1 ? (
+                      <span aria-hidden="true" className="my-1 w-px flex-1 bg-[var(--color-fg-4)]" />
+                    ) : null}
+                  </span>
+                  <p className={clsx("min-w-0 pt-1.5 text-sm leading-relaxed text-[var(--color-fg-2)]", i < FLOW.length - 1 && "pb-4")}>
+                    <span className="font-medium text-[var(--color-fg-0)]">{t(`basics.flow.${key}.title`)}</span>{" "}
+                    {t(`basics.flow.${key}.text`)}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+      </SectionShell>
+
+      <SectionShell id="what" title={t("what.title")} intro={t("what.intro")}>
+        <CapabilityCards
+          items={capabilities}
+          labels={{
+            open: t("what.open"),
+            example: t("what.dialog.example"),
+            shows: t("what.dialog.shows"),
+            related: t("what.dialog.related"),
+            close: t("what.dialog.close"),
+            copyPrompt: t("copy.prompt"),
+            copied,
+          }}
+        />
       </SectionShell>
 
       <SectionShell id="add" title={t("add.title")} intro={t("add.intro")}>
         <div className={GRID}>
-          <div className={clsx(CARD, "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between")}>
+          <div className={clsx(CARD, "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between")}>
             <div className="min-w-0">
               <p className="text-xs font-medium text-[var(--color-fg-2)]">{t("add.addressLabel")}</p>
-              <p dir="ltr" className="mt-1 overflow-x-auto font-mono text-base text-[var(--color-fg-0)] select-all rtl:text-end md:text-lg">
+              {/* A long address wraps inside the card; it never widens the page. */}
+              <p dir="ltr" className="mt-1 font-mono text-[15px] break-all text-[var(--color-fg-0)] select-all rtl:text-end sm:text-base md:text-lg">
                 {address}
               </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-fg-3)]">{t("add.addressNote")}</p>
             </div>
-            <CopyButton text={address} label={t("copy.address")} copiedLabel={copied} className="shrink-0">
+            <CopyButton text={address} label={t("copy.address")} copiedLabel={copied} className="w-full shrink-0 sm:w-auto">
               {t("copy.address")}
             </CopyButton>
           </div>
 
           <div className={clsx(GRID, "lg:grid-cols-3")}>
-            {(["claude", "chatgpt"] as const).map((assistant) => (
-              <section key={assistant} className={CARD}>
-                <h3 className={CARD_TITLE}>{t(`add.${assistant}.title`)}</h3>
-                <Steps steps={[t(`add.${assistant}.s1`), t(`add.${assistant}.s2`), t(`add.${assistant}.s3`)]} />
-              </section>
-            ))}
+            {ASSISTANTS.map(({ name, Mark }) => {
+              const id = name === "Claude" ? "claude" : "chatgpt";
+              return (
+                <section key={id} className={CARD}>
+                  <h3 className={clsx(CARD_TITLE, "flex items-center gap-2.5")}>
+                    <span className={clsx(WELL, "size-9 shrink-0 text-[var(--color-fg-0)]")}>
+                      <Mark className="size-[1.125rem]" />
+                    </span>
+                    <span dir="ltr">{t(`add.${id}.title`)}</span>
+                  </h3>
+                  <ol className="mt-5 flex flex-col gap-4" aria-label={t("add.stepsLabel")}>
+                    {ADD_STEPS.map(({ key, icon }, i) => (
+                      <Step
+                        key={key}
+                        index={i + 1}
+                        icon={icon}
+                        title={t(`add.${id}.steps.${key}.title`)}
+                        text={t(`add.${id}.steps.${key}.text`)}
+                      />
+                    ))}
+                  </ol>
+                </section>
+              );
+            })}
             <section className={CARD}>
-              <h3 className={CARD_TITLE}>
-                <Terminal aria-hidden="true" size={18} className="me-2 inline-block align-[-0.15em] text-[var(--color-cyan)]" />
+              <h3 className={clsx(CARD_TITLE, "flex items-center gap-2.5")}>
+                <span className={ICON_WELL_SM}>
+                  <Terminal aria-hidden="true" size={18} />
+                </span>
                 {t("add.agents.title")}
               </h3>
-              <p className={clsx(CARD_TEXT, "mt-1.5")}>{t("add.agents.text")}</p>
-              <div className="mt-4 flex flex-col gap-2">
-                <CodeBlock label={t("add.agents.claudeCode")} text={claudeCode} copyLabel={t("copy.command")} copiedLabel={copied} />
-                <CodeBlock label={t("add.agents.config")} text={config} copyLabel={t("copy.config")} copiedLabel={copied} />
+              <p className={clsx(CARD_TEXT, "mt-3")}>{t("add.agents.text")}</p>
+              <div className="mt-4 flex min-w-0 flex-col gap-2">
+                <CodeBlock
+                  label={t("add.agents.claudeCode")}
+                  text={claudeCode}
+                  note={t("add.agents.claudeCodeNote")}
+                  copyLabel={t("copy.command")}
+                  copiedLabel={copied}
+                />
+                <CodeBlock
+                  label={t("add.agents.config")}
+                  text={config}
+                  note={t("add.agents.configNote")}
+                  copyLabel={t("copy.config")}
+                  copiedLabel={copied}
+                />
               </div>
             </section>
           </div>
@@ -314,8 +435,8 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
             return (
               <li key={key} className={clsx(CARD, "flex flex-col")}>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-fg-2)]">
-                    <Icon aria-hidden="true" size={16} className="text-[var(--color-cyan)]" />
+                  <span className="inline-flex min-w-0 items-center gap-2 text-xs font-medium text-[var(--color-fg-2)]">
+                    <Icon aria-hidden="true" size={16} className="shrink-0 text-[var(--color-cyan)]" />
                     {t(`ask.items.${key}.label`)}
                   </span>
                   <CopyButton text={text} label={t("copy.prompt")} copiedLabel={copied} />
@@ -328,7 +449,7 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
       </SectionShell>
 
       <SectionShell id="agents" title={<><Robot aria-hidden="true" size="0.85em" className="me-[0.3em] inline-block align-[-0.05em] text-[var(--color-cyan)]" />{t("agent.title")}</>} intro={t("agent.intro")}>
-        <div className={CARD}>
+        <div className={clsx(surface.card, "min-w-0 p-2 md:p-6")}>
           <CodeBlock
             label={t("agent.label")}
             text={t("agent.prompt", { url: address })}
@@ -344,7 +465,7 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
         <div className={clsx(GRID, "lg:grid-cols-3")}>
           {TOOL_GROUPS.map(({ key, icon: Icon, tools, card }) => (
             <section key={key} className={clsx(CARD, key === "read" && "lg:row-span-2")}>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <h3 className={CARD_TITLE}>
                   <Icon aria-hidden="true" size={18} className="me-2 inline-block align-[-0.15em] text-[var(--color-cyan)]" />
                   {t(`tools.groups.${key}`)}
@@ -354,7 +475,7 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
               <dl className="mt-4 flex flex-col divide-y divide-[color-mix(in_srgb,var(--color-fg-4)_50%,transparent)]">
                 {tools.map((name) => (
                   <div key={name} className="py-2.5 first:pt-0 last:pb-0">
-                    <dt dir="ltr" className="font-mono text-[13px] text-[var(--color-fg-0)] rtl:text-end">
+                    <dt dir="ltr" className="font-mono text-[13px] break-all text-[var(--color-fg-0)] rtl:text-end">
                       {name}
                     </dt>
                     <dd className={clsx(CARD_TEXT, "mt-0.5")}>{t(`tools.items.${name}`)}</dd>
@@ -368,7 +489,7 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
 
       <SectionShell id="privacy" title={t("privacy.title")}>
         <div className={GRID}>
-          <ul className={clsx(GRID, "sm:grid-cols-2 lg:grid-cols-4")}>
+          <ul className={clsx(GRID, "min-[30rem]:grid-cols-2 lg:grid-cols-4")}>
             {FACTS.map(({ key, icon: Icon }) => (
               <li key={key} className={CARD}>
                 <span className={ICON_WELL}>
@@ -381,7 +502,7 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
           </ul>
           <div className={clsx(CARD, "flex flex-col gap-4 md:flex-row md:items-center md:justify-between")}>
             <p className={clsx(CARD_TEXT, "max-w-[72ch]")}>{t("privacy.loads")}</p>
-            <Link href="/privacy" className={clsx(buttonVariants({ variant: "ghost", size: "sm" }), "shrink-0")}>
+            <Link href="/privacy" className={clsx(buttonVariants({ variant: "ghost", size: "cta-row" }), "shrink-0")}>
               {t("privacy.link")}
               <ArrowRight aria-hidden="true" size={14} className="rtl:-scale-x-100" />
             </Link>
@@ -392,7 +513,7 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
       <SectionShell id="help" title={t("support.title")}>
         <div className={clsx(CARD, "flex flex-col gap-4 md:flex-row md:items-center md:justify-between")}>
           <p className={clsx(CARD_TEXT, "max-w-[60ch]")}>{t("support.p1")}</p>
-          <a href={`mailto:${SITE.company.email}`} dir="ltr" className={clsx(buttonVariants({ variant: "secondary", size: "sm" }), "shrink-0")}>
+          <a href={`mailto:${SITE.company.email}`} dir="ltr" className={clsx(buttonVariants({ variant: "secondary", size: "cta-row" }), "min-w-0 shrink-0")}>
             <Mail aria-hidden="true" size={14} />
             {SITE.company.email}
           </a>

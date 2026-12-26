@@ -419,5 +419,158 @@
     "tryAgain": "Try again",
     "reload": "Reload",
     "receipt": "Your receipt goes to your email. If it does not arrive, this payment is also listed on the billing page."
+  },
+  "survey": {
+    "optional": "Every question is optional. You can change your answers any time on the Account page.",
+    "role": {
+      "label": "Which describes you best?",
+      "options": {
+        "school_student": "School student",
+        "university_student": "University student",
+        "teacher": "Teacher or lecturer",
+        "researcher_engineer": "Researcher or engineer",
+        "self_learner": "Self-learner",
+        "other": "Other"
+      }
+    },
+    "level": {
+      "label": "Your level in physics",
+      "options": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced"
+      },
+      "hints": {
+        "beginner": "New to the subject, or returning after a long break",
+        "intermediate": "Comfortable with school physics and some calculus",
+        "advanced": "University level and beyond"
+      }
+    },
+    "field": {
+      "label": "What do you study or teach?",
+      "placeholder": "For example: mechanical engineering",
+      "suggestions": {
+        "physics": "Physics",
+        "engineering": "Engineering",
+        "mathematics": "Mathematics",
+        "computerScience": "Computer science",
+        "medicine": "Medicine"
+      }
+    },
+    "branches": {
+      "label": "Which branches interest you?",
+      "hint": "Choose any number.",
+      "names": {
+        "classical-mechanics": "Classical mechanics",
+        "electromagnetism": "Electromagnetism",
+        "relativity": "Relativity",
+        "thermodynamics": "Thermodynamics",
+        "quantum": "Quantum mechanics",
+        "modern-physics": "Modern physics"
+      }
+    },
+    "goals": {
+      "label": "What do you want from the site?",
+      "hint": "Choose any number.",
+      "options": {
+        "exam_prep": "Exam preparation",
+        "homework": "Help with homework",
+        "teaching": "Teaching material",
+        "curiosity": "Curiosity"
+      }
+    },
+    "exam": {
+      "label": "Which exam or course?",
+      "placeholder": "For example: A-level Physics, AP Physics C, Bagrut 5 units"
+    },
+    "country": {
+      "label": "Country",
+      "none": "Prefer not to say",
+      "hint": "Suggested from your device's time zone. Change it if it is wrong."
+    },
+    "heardFrom": {
+      "label": "How did you find us?",
+      "options": {
+        "search": "A search engine",
+        "assistant": "An AI assistant",
+        "person": "A teacher or a friend",
+        "social": "Social media",
+        "app_store": "The App Store",
+        "other": "Somewhere else"
+      }
+    }
+  },
+  "welcome": {
+    "metaTitle": "Welcome",
+    "progress": "Step {step} of {total}",
+    "back": "Back",
+    "skip": "Skip this step",
+    "skipAll": "Skip for now",
+    "continue": "Continue",
+    "finish": "Finish",
+    "saving": "Saving…",
+    "error": "Your answers could not be saved. You can add them later on the Account page.",
+    "intro": {
+      "title": "Welcome, {name}",
+      "titlePlain": "Welcome",
+      "text": "Your account is ready. This is what it gives you.",
+      "cards": {
+        "save": {
+          "title": "Save what matters",
+          "text": "Bookmark articles, dictionary terms and figures, and find them again in one place."
+        },
+        "train": {
+          "title": "Track your practice",
+          "text": "Solve problems step by step and see which ones you have finished."
+        },
+        "ask": {
+          "title": "Physics.Ask",
+          "text": "Ask your own question and get an answer with formulas, graphs and figures."
+        },
+        "app": {
+          "title": "The iPhone and iPad app",
+          "text": "Sign in with the same account and your saved items and plan are there too."
+        }
+      },
+      "next": "A few questions about you come next. They take under a minute and each one can be skipped."
+    },
+    "about": {
+      "title": "About you",
+      "text": "Your answers tell us who reads the site, so we know what to write next."
+    },
+    "interests": {
+      "title": "What interests you",
+      "text": "We use this to decide which branches and which kind of material come first."
+    },
+    "last": {
+      "title": "Two last questions",
+      "text": "Then you are done."
+    }
+  },
+  "aboutYou": {
+    "title": "About you",
+    "text": "Optional answers that help us decide what to write next. We look at them only as totals.",
+    "edit": "Edit",
+    "add": "Answer the questions",
+    "empty": "You have not answered the profile questions yet.",
+    "notSet": "Not answered",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "clear": "Clear my answers",
+    "saved": "Your answers are saved.",
+    "cleared": "Your answers were removed.",
+    "error": "That did not save. Please try again.",
+    "rows": {
+      "role": "You are",
+      "level": "Level",
+      "field": "Studies or teaches",
+      "branches": "Branches",
+      "goals": "Wants",
+      "exam": "Exam or course",
+      "country": "Country",
+      "heardFrom": "Found us through"
+    }
   }
 }

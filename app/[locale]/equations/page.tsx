@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import clsx from "clsx";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EQUATIONS } from "@/lib/content/equations";
-import { getEquationStringsForLocale } from "@/lib/problems/equation-strings";
+import { getEquationSummariesForLocale } from "@/lib/problems/equation-strings";
 import { PAGE_SHELL } from "@/lib/layout";
 import { PageHero } from "@/components/layout/page-hero";
 import { Sigma } from "@/components/ui/icons";
@@ -39,10 +39,12 @@ export default async function EquationsIndex({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("common.pages.equations");
-  const items = await Promise.all(EQUATIONS.map(async (e) => {
-    const s = await getEquationStringsForLocale(e.slug, locale);
+  // One read for the whole index, not one per equation.
+  const summaries = await getEquationSummariesForLocale(locale, EQUATIONS.map((e) => e.slug));
+  const items = EQUATIONS.map((e) => {
+    const s = summaries.get(e.slug);
     return { ...e, name: s?.name ?? e.slug, blurb: s?.whatItSolves ?? "" };
-  }));
+  });
 
   return (
     <main className="pb-6 md:pb-10">

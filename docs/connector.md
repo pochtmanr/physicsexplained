@@ -2,6 +2,8 @@
 
 Physics.explained is available to AI assistants as a connector: a public, read-only [MCP](https://modelcontextprotocol.io) server at `https://physics.it.com/api/mcp`. Claude, ChatGPT and any other MCP client can search the site, read pages, show equations, calculate with them, plot functions, show timelines and run the site's live figures. The public description is the `/connect` page.
 
+The `/connect` page (`app/[locale]/connect/page.tsx`, parts in `components/connect/`) has, in order: the hero, "New to connectors?" (what a connector is and what the address is for), "What it does" (each card opens the site dialog with an explanation, a prompt to copy, a preview and links into the site; previews are drawn in `components/connect/previews.tsx`, and the live figure is a real scene loaded when its pop-up opens), "How to add it" (the address, then three steps each for Claude and ChatGPT and the two snippets for agents), examples, agent instructions, the tool list, privacy and help. The address shown is `SITE.buildUrl("/api/mcp")` and must not change. Every grid on the page has a shrinkable base column (`grid-cols-[minmax(0,1fr)]`) and the cards `min-w-0`, so a long address or command wraps or scrolls inside its box and never widens the page on a phone; `tests/app/connect-messages.test.ts` checks this and that every card has its pop-up text in both languages.
+
 ## How it is built
 
 | Part | Where |
@@ -57,7 +59,7 @@ The widget is plain TypeScript with the `App` class of `@modelcontextprotocol/ex
 1. Put the logic in a pure module under `lib/mcp/` with tests in `tests/mcp/`.
 2. Register it in `lib/mcp/tools/` with a `title`, `READ_ONLY` annotations, an `outputSchema`, and a description that says what it does and when to call it. Descriptions must not tell the model how to behave, mention other products or point at outside instructions: Claude's review rejects that.
 3. For a widget tool use `registerAppTool` with `widgetToolMeta(...)`, return `widgetResult(markdown, structured, view)`, and add the view type and a renderer in `mcp-widgets/`.
-4. Add it to the tool list on `/connect` (`messages/en|he/common.json`, `TOOLS` in the page) and to the tests in `tests/api/mcp.test.ts`.
+4. Add it to the tool list on `/connect` (`messages/en|he/common.json`, `TOOL_GROUPS` in the page) and to the tests in `tests/api/mcp.test.ts`. If it does something new for the reader, give it a card in `WHAT` too: the card needs `what.items.<key>.more` (two paragraphs, a prompt, a label per link) in both languages and a preview in `components/connect/previews.tsx`.
 
 ### Formulas inside articles
 
