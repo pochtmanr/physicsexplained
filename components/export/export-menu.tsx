@@ -159,7 +159,7 @@ export function ExportMenu({ className }: { className?: string }) {
               aria-label={t("menuLabel")}
               onKeyDown={onMenuKey}
               style={place}
-              className="popup-panel-enter z-40 rounded-[14px] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] p-1 shadow-[var(--shadow-raised)]"
+              className="popup-panel-enter z-40 rounded-[14px] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] [[data-theme=light]_&]:bg-[var(--color-surface-raised)] p-1 shadow-[var(--shadow-raised)]"
             >
               <Link href={links.present} role="menuitem" className={ROW} onClick={() => close(false)}>
                 <Play size={16} aria-hidden="true" className={ICON} />

@@ -145,7 +145,7 @@ export function MobileSheet({ open, onClose, recent, next, account }: Props) {
             <Logo className="h-4 w-auto" />
             <span>
               <span className="text-[var(--color-fg-0)]">Physics.</span>
-              <span className="text-[var(--color-cyan)]">explained</span>
+              <span className="text-[var(--color-cyan)]">exp</span>
             </span>
           </Link>
           <button ref={closeRef} type="button" onClick={onClose} aria-label={t("closeMenu")} className={ROUND_BTN}>

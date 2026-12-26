@@ -24,6 +24,12 @@
     box-shadow 240ms ease-out;
 }
 
+/* Light: the card is a grey step off the page already, so its edge is fainter. */
+:global([data-theme="light"]) .shell,
+:global([data-theme="light"]) .card {
+  border-color: color-mix(in srgb, var(--color-fg-4) 45%, transparent);
+}
+
 a.card:hover,
 a.card:focus-visible {
   border-color: var(--color-cyan);

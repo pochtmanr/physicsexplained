@@ -28,7 +28,7 @@ export async function PlaygroundLink({ slug, locale, className }: Props) {
       className={clsx(
         surface.card,
         surface.tonePlay,
-        "group my-10 flex items-center gap-4 p-4 outline-none md:p-5",
+        "group my-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 p-4 outline-none sm:gap-x-4 md:p-5",
         "focus-visible:ring-2 focus-visible:ring-[var(--color-magenta)]/50 active:translate-y-px motion-reduce:transition-none",
         className,
       )}
@@ -39,13 +39,10 @@ export async function PlaygroundLink({ slug, locale, className }: Props) {
       >
         <Gamepad2 size={20} />
       </span>
-      <span className="min-w-0 flex-1">
+      <span className="min-w-0">
         <span className="ui-eyebrow block text-[11px] text-[var(--color-fg-2)]">{tc("eyebrow")}</span>
         <span className="mt-0.5 block text-base leading-snug text-[var(--color-fg-0)] md:text-lg">
           {t(`${slug}.title`)}
-        </span>
-        <span className="mt-1 block text-sm leading-relaxed text-[var(--color-fg-2)]">
-          {t(`${slug}.indexCardDescription`)}
         </span>
       </span>
       <span
@@ -53,6 +50,11 @@ export async function PlaygroundLink({ slug, locale, className }: Props) {
         className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] text-[var(--color-fg-2)] transition-[transform,color,border-color] duration-[var(--duration-fast)] group-hover:-rotate-45 group-hover:border-[var(--color-magenta)] group-hover:text-[var(--color-magenta)] motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:rotate-45"
       >
         <ArrowRight size={14} />
+      </span>
+      {/* The description takes the card's full width, starting under the
+          icon, and stops after three lines. */}
+      <span className="col-span-3 line-clamp-3 text-sm leading-relaxed text-[var(--color-fg-2)]">
+        {t(`${slug}.indexCardDescription`)}
       </span>
     </Link>
   );

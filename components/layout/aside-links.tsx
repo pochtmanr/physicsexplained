@@ -1,9 +1,10 @@
 import clsx from "clsx";
 import Link from "next/link";
-import { User, Layers, BookOpen, ArrowRight } from "@/components/ui/icons";
+import { User, Layers, BookOpen, ArrowRight, Link2 } from "@/components/ui/icons";
 import type { AppIcon } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import surface from "@/components/sections/surface.module.css";
+import { getPortrait, initials } from "@/lib/content/physicist-portraits";
 
 type AsideLinkType = "physicist" | "topic" | "term";
 
@@ -19,6 +20,51 @@ const SECTION_ICONS: Record<AsideLinkType, AppIcon> = {
   topic: Layers,
   term: BookOpen,
 };
+
+/**
+ * What a row starts with, so the three kinds read apart at a glance: a
+ * physicist's round portrait (initials without one), a square icon tile for a
+ * topic (cyan) and for a term (amber).
+ */
+function AsideMark({ link }: { link: AsideLink }) {
+  if (link.type === "physicist") {
+    const portrait = getPortrait(link.href.split("/").filter(Boolean).pop() ?? "");
+    return (
+      <span
+        aria-hidden="true"
+        className="inline-flex size-5 shrink-0 select-none items-center justify-center overflow-hidden rounded-full border border-[var(--color-fg-4)] bg-[var(--color-surface-2)] text-[8px] font-medium leading-none text-[var(--color-fg-2)]"
+      >
+        {portrait ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={portrait.src}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style={{ objectPosition: `${portrait.focusX}% ${portrait.focusY}%` }}
+            className="size-full object-cover"
+          />
+        ) : (
+          initials(link.label)
+        )}
+      </span>
+    );
+  }
+  const Icon = SECTION_ICONS[link.type];
+  const tone = link.type === "topic" ? "var(--color-cyan)" : "var(--color-amber)";
+  return (
+    <span
+      aria-hidden="true"
+      style={{ color: tone, background: `color-mix(in srgb, ${tone} 12%, var(--color-surface-2))` }}
+      className="inline-flex size-5 shrink-0 items-center justify-center rounded-md"
+    >
+      <Icon size={12} />
+    </span>
+  );
+}
+
+/** A group's rows: columns at the article's foot, one list in the side rail. */
+export const ROWS = "grid grid-cols-1 gap-x-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-1";
 
 const TYPE_ORDER: AsideLinkType[] = ["physicist", "topic", "term"];
 
@@ -47,10 +93,18 @@ export async function AsideLinks({
     <nav
       className={clsx(
         surface.tray,
-        "no-scrollbar sticky top-[calc(var(--nav-offset)+1rem)] max-h-[calc(100dvh-var(--nav-offset)-2rem)] space-y-2 overflow-y-auto p-2",
+        // Beside the article (from `xl`): a sticky rail that scrolls on its own.
+        // Narrower it is the "Related" section at the article's foot, where
+        // each group's rows run in two or three columns.
+        "no-scrollbar space-y-2 p-2",
+        "xl:sticky xl:top-[calc(var(--nav-offset)+1rem)] xl:max-h-[calc(100dvh-var(--nav-offset)-2rem)] xl:overflow-y-auto",
         "transition-[top] duration-[var(--duration-base)] ease-[var(--ease-emphasized)] motion-reduce:transition-none",
       )}
     >
+      <h2 className="flex items-center gap-2 px-3 pt-2.5 pb-1 text-base text-[var(--color-fg-0)] xl:hidden">
+        <Link2 aria-hidden="true" size={16} className="text-[var(--color-cyan)]" />
+        {t("related")}
+      </h2>
       {grouped.map((group) => {
         const Icon = SECTION_ICONS[group.type];
         return (
@@ -59,19 +113,21 @@ export async function AsideLinks({
               <Icon aria-hidden="true" size={12} />
               {sectionTitles[group.type]}
             </h3>
-            <ul>
+            <ul className={ROWS}>
               {group.items.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center justify-between gap-3 rounded-[calc(var(--radius-tile)-4px)] px-2.5 py-2 outline-none transition-colors duration-[var(--duration-fast)] ease-out hover:bg-[color-mix(in_srgb,var(--color-fg-4)_45%,transparent)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] motion-reduce:transition-none"
+                    title={link.label}
+                    className="group flex items-center gap-2.5 rounded-[calc(var(--radius-tile)-4px)] px-2.5 py-2 outline-none transition-colors duration-[var(--duration-fast)] ease-out hover:bg-[color-mix(in_srgb,var(--color-fg-4)_45%,transparent)] focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)] motion-reduce:transition-none"
                   >
-                    <span className="min-w-0">
-                      <span className="block text-sm leading-tight text-[var(--color-fg-1)]">
+                    <AsideMark link={link} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm leading-tight text-[var(--color-fg-1)]">
                         {link.label}
                       </span>
                       {link.sublabel && (
-                        <span className="mt-0.5 block ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
+                        <span className="mt-0.5 block truncate ui-eyebrow text-[10px] text-[var(--color-fg-3)]">
                           {link.sublabel}
                         </span>
                       )}

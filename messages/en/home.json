@@ -256,6 +256,8 @@
       "statusInDevelopment": "STATUS · IN DEVELOPMENT",
       "previous": "Previous",
       "next": "Next",
+      "nextCaption": "Next: {title}",
+      "pagerLabel": "Topic navigation",
       "moduleHeading": "MODULE {index} · {title}"
     },
     "modules": {

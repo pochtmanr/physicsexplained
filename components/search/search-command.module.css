@@ -50,7 +50,7 @@
   padding: 0.5rem;
   border: 1px solid color-mix(in srgb, var(--color-fg-4) 80%, transparent);
   border-radius: var(--radius-shell);
-  background: var(--color-surface-1);
+  background: var(--color-surface-raised);
   box-shadow: var(--shadow-overlay);
   transform-origin: top center;
   animation: search-dialog-in var(--duration-base) var(--ease-emphasized) both;

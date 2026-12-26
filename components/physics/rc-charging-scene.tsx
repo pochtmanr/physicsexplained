@@ -239,8 +239,8 @@ function drawResistor(
   const h = 8;
   const segments = 6;
   const segW = w / segments;
-  ctx.fillStyle = "#1A1D24";
-  ctx.fillRect(cx - w / 2 - 2, cy - h - 4, w + 4, h * 2 + 8);
+  // Erase the wire behind the part; the stage colour shows through.
+  ctx.clearRect(cx - w / 2 - 2, cy - h - 4, w + 4, h * 2 + 8);
   ctx.strokeStyle = fg;
   ctx.lineWidth = 1.5;
   ctx.beginPath();

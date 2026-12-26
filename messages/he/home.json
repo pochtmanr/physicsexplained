@@ -521,6 +521,8 @@
       "statusInDevelopment": "סטטוס · בפיתוח",
       "previous": "הקודם",
       "next": "הבא",
+      "nextCaption": "הבא: {title}",
+      "pagerLabel": "ניווט בין נושאים",
       "moduleHeading": "מודול {index} · {title}"
     },
     "modules": {

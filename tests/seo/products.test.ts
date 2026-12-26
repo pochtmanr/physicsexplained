@@ -42,7 +42,6 @@ describe("promoted products", () => {
         expect(copy.cta.web.length).toBeGreaterThan(3);
       }
       for (const common of [enCommon, heCommon]) {
-        expect((common.aside.products as Record<string, string>)[p.key]).toBeTruthy();
         expect((common.footer.products as Record<string, string>)[p.key]).toBeTruthy();
       }
     }

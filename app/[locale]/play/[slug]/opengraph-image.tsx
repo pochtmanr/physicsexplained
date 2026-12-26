@@ -54,7 +54,7 @@ export default async function OGImage({
         style={{
           width: "100%",
           height: "100%",
-          background: "#1A1D24",
+          background: "#131315",
           color: "#EEF2F9",
           display: "flex",
           flexDirection: "column",

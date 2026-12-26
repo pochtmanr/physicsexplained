@@ -4,6 +4,7 @@
 .equation {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  position: relative;
   align-items: center;
   margin-block: 2rem;
   padding: 1.5rem 1rem;
@@ -17,6 +18,9 @@
 .formula {
   min-width: 0;
   overflow-x: auto;
+  /* `overflow-x: auto` alone makes the other axis scroll too, and a fraction
+     overhangs its line by a few pixels: the card must never scroll up and down. */
+  overflow-y: hidden;
   color: var(--color-fg-0);
   scrollbar-width: thin;
 }
@@ -26,7 +30,7 @@
 .inner {
   width: max-content;
   margin-inline: auto;
-  padding: 0.25rem 0.125rem;
+  padding: 0.625rem 0.125rem;
 }
 
 .inner :global(.katex-display) {
@@ -39,6 +43,27 @@
   font-size: 0.75rem;
   line-height: 1;
   white-space: nowrap;
+}
+
+/* Copy: the card's top start corner, clear of the number at the end. Always
+   there on a touch screen; with a mouse it appears when the card is pointed
+   at or the button has focus. */
+.copy {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+}
+
+@media (hover: hover) {
+  .copy {
+    opacity: 0;
+  }
+
+  .equation:hover .copy,
+  .copy:focus-visible,
+  .copy[data-copied] {
+    opacity: 1;
+  }
 }
 
 @media (min-width: 48rem) {

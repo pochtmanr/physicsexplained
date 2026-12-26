@@ -79,14 +79,11 @@
     "accept": "הסכמה"
   },
   "aside": {
+    "related": "קשור לנושא",
     "physicists": "פיזיקאים",
     "topics": "נושאים",
     "terms": "מונחים",
-    "fromOurTeam": "מהצוות שלנו",
-    "products": {
-      "doppler": "‏VPN מהיר ופרטי",
-      "smsCode": "מספרים לקודי SMS"
-    }
+    "fromOurTeam": "מהצוות שלנו"
   },
   "stores": {
     "ios": "{name} ב‑App Store",
@@ -494,6 +491,10 @@
     "warning": "שימו לב",
     "info": "כדאי לדעת",
     "note": "הערה"
+  },
+  "equation": {
+    "copy": "העתקת LaTeX",
+    "copied": "הועתק"
   },
   "playgroundLink": {
     "eyebrow": "נסו במגרש המשחקים"

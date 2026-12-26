@@ -44,7 +44,7 @@ export function HtmlShell({ locale, children }: { locale: string; children: Reac
       <head>
         {/* Browser chrome follows the site theme, not the OS: the script below
             and applyTheme() in lib/theme.ts keep it in step. */}
-        <meta name="theme-color" content="#1A1D24" />
+        <meta name="theme-color" content="#131315" />
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
       </head>
       <body className="min-h-full flex flex-col font-sans antialiased">

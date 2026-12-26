@@ -23,7 +23,7 @@ export const ChipBar = forwardRef<
     >
       <div
         ref={ref}
-        className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[color-mix(in_srgb,var(--color-surface-1)_82%,transparent)] p-1.5 shadow-[var(--shadow-raised)] backdrop-blur-[16px] backdrop-saturate-[1.4]"
+        className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[color-mix(in_srgb,var(--color-surface-raised)_82%,transparent)] p-1.5 shadow-[var(--shadow-raised)] backdrop-blur-[16px] backdrop-saturate-[1.4]"
       >
         {children}
       </div>

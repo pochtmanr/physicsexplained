@@ -73,7 +73,10 @@ export async function ProblemsSection({ topicSlug, locale }: Props) {
                       <ArrowRight size={14} />
                     </span>
                   </div>
-                  <div className="col-start-2 row-start-1 min-w-0 text-sm leading-snug text-[var(--color-fg-0)] md:text-base">
+                  <div
+                    title={name}
+                    className="col-start-2 row-start-1 min-w-0 truncate text-sm leading-snug text-[var(--color-fg-0)] md:text-base"
+                  >
                     {name}
                   </div>
                   {isCrossTopic && (

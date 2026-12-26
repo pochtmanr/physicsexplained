@@ -14,7 +14,7 @@ export const THEME_STORAGE_KEY = "physics-theme";
 
 /** Browser chrome colour per theme — the page background. */
 export const THEME_CHROME_COLOR: Record<Theme, string> = {
-  dark: "#1A1D24",
+  dark: "#131315",
   light: "#FAFBFD",
 };
 

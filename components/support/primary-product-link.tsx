@@ -14,8 +14,8 @@ function detectPlatform(): ProductPlatform {
 
 interface Props {
   links: { web: string; ios?: string; android?: string };
-  /** Call-to-action text per platform; falls back to the web label. */
-  ctaLabels: { web: string; ios?: string; android?: string };
+  /** Call-to-action text per platform; falls back to the web label. Left out: no line. */
+  ctaLabels?: { web: string; ios?: string; android?: string };
   className?: string;
   ctaClassName?: string;
   children?: ReactNode;
@@ -48,9 +48,9 @@ export function PrimaryProductLink({
       className={className}
     >
       {children}
-      <span className={ctaClassName}>
-        {ctaLabels[platform] ?? ctaLabels.web}
-      </span>
+      {ctaLabels ? (
+        <span className={ctaClassName}>{ctaLabels[platform] ?? ctaLabels.web}</span>
+      ) : null}
     </a>
   );
 }

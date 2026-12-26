@@ -1,6 +1,7 @@
 /* The article page in the rounded system: one shell as wide as the home page
    sections, holding the breadcrumb and header card across its full width,
-   then the article's column and, from `lg`, the aside tray at the end.
+   then the article's column and, from `xl` (80rem), the aside tray at the end.
+   Narrower, the aside is a section at the article's foot.
 
    The article's children are grid items. The breadcrumb and the header mark
    themselves with `data-article-slot`, which places them in rows 1 and 2
@@ -40,8 +41,16 @@
   padding-inline: 0.5rem;
 }
 
-.aside {
-  display: none;
+/* The aside (physicists, topics, terms). Below 80rem there is no room for a
+   side column, so it is a "Related" section at the foot of the article, just
+   above whatever closes the page (`data-article-foot`, the pager). */
+.grid > .aside {
+  order: 1;
+  margin-top: 3rem;
+}
+
+.grid > [data-article-foot] {
+  order: 2;
 }
 
 @media (min-width: 48rem) {
@@ -50,9 +59,9 @@
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 80rem) {
   .grid {
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 320px;
     column-gap: 1rem;
   }
 
@@ -64,20 +73,19 @@
      implicit rows are empty and zero high. The aside's content is sticky
      inside this tall cell. */
   .grid > .aside {
-    display: block;
+    order: 0;
+    margin-top: 0;
     grid-column: 2;
     grid-row: 3 / span 120;
     padding-inline: 0;
   }
 
+  .grid > [data-article-foot] {
+    order: 0;
+  }
+
   .grid:not(:has(> [data-article-slot="breadcrumb"])) > .aside {
     grid-row: 2 / span 120;
-  }
-}
-
-@media (min-width: 80rem) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr) 320px;
   }
 }
 

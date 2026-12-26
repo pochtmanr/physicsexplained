@@ -4,6 +4,7 @@ import { Heart } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { SUPPORT_PRODUCTS, storePlatforms } from "@/components/support/products";
 import { PrimaryProductLink } from "@/components/support/primary-product-link";
+import { ROWS } from "@/components/layout/aside-links";
 import surface from "@/components/sections/surface.module.css";
 
 /**
@@ -20,10 +21,9 @@ export async function SupportAside() {
         <Heart aria-hidden="true" size={12} />
         {t("fromOurTeam")}
       </h3>
-      <ul>
+      <ul className={ROWS}>
         {SUPPORT_PRODUCTS.map((product) => {
           const stores = storePlatforms(product);
-          const label = t(`products.${product.key}`);
           return (
             <li
               key={product.key}
@@ -39,11 +39,9 @@ export async function SupportAside() {
               <div className="min-w-0">
                 <PrimaryProductLink
                   links={product.links}
-                  ctaLabels={{ web: label }}
                   className="group block"
-                  ctaClassName="block ui-eyebrow text-[10px] text-[var(--color-fg-3)]"
                 >
-                  <span className="block text-sm leading-tight text-[var(--color-fg-1)]">
+                  <span className="block truncate text-sm leading-tight text-[var(--color-fg-1)]">
                     {product.name}
                   </span>
                 </PrimaryProductLink>

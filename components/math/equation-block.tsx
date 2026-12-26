@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
 import surface from "@/components/sections/surface.module.css";
+import { CopyTexButton } from "./copy-tex-button";
 import styles from "./equation-block.module.css";
 
 export interface EquationBlockProps {
@@ -8,6 +9,8 @@ export interface EquationBlockProps {
   id?: string;
   /** The formula, usually KaTeX output. */
   children: ReactNode;
+  /** The formula's LaTeX source. Given, the card has a copy button. */
+  tex?: string;
   className?: string;
 }
 
@@ -18,7 +21,7 @@ export interface EquationBlockProps {
  * its own. Width comes from the article's measure (`data-measure`, see
  * components/layout/article.module.css).
  */
-export function EquationBlock({ id, children, className }: EquationBlockProps) {
+export function EquationBlock({ id, children, tex, className }: EquationBlockProps) {
   return (
     <div
       data-measure=""
@@ -29,6 +32,7 @@ export function EquationBlock({ id, children, className }: EquationBlockProps) {
         <div className={styles.inner}>{children}</div>
       </div>
       {id ? <span className={styles.number}><bdi>{id}</bdi></span> : null}
+      {tex ? <CopyTexButton tex={tex} className={styles.copy} /> : null}
     </div>
   );
 }

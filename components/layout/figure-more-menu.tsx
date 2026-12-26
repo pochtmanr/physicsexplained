@@ -119,7 +119,7 @@ export function FigureMoreMenu({ saveKey, anchor, title, className }: FigureMore
           role="menu"
           aria-label={tShare("more")}
           onKeyDown={onMenuKey}
-          className="popup-panel-enter absolute end-0 top-full z-20 mt-1.5 min-w-[12rem] rounded-[14px] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] p-1 shadow-[var(--shadow-raised)]"
+          className="popup-panel-enter absolute end-0 top-full z-20 mt-1.5 min-w-[12rem] rounded-[14px] border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] [[data-theme=light]_&]:bg-[var(--color-surface-raised)] p-1 shadow-[var(--shadow-raised)]"
         >
           <button type="button" role="menuitem" onClick={() => choose(save.toggle)} className={ROW}>
             <Bookmark

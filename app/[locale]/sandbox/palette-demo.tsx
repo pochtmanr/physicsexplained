@@ -9,7 +9,7 @@ import surface from "@/components/sections/surface.module.css";
 // Kit page only: the colour, elevation and icon tokens, shown as they are in
 // the current theme, plus a dark block inside the page.
 
-const NEUTRALS = ["bg-0", "surface-1", "surface-2", "surface-3", "fg-4", "fg-3", "fg-2", "fg-1", "fg-0"];
+const NEUTRALS = ["bg-0", "surface-1", "surface-2", "surface-3", "surface-raised", "fg-4", "fg-3", "fg-2", "fg-1", "fg-0"];
 const ACCENTS = [
   "accent-fill",
   "accent-fill-hover",

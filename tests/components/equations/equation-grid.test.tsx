@@ -9,6 +9,9 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 
+// The copy button's labels: the key stands in for the text.
+vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+
 import { EquationGrid } from "@/components/equations/equation-grid";
 
 const items = [{ slug: "newtons-second-law", name: "Newton's second law", blurb: "", latex: "F = ma" }];

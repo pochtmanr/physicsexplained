@@ -80,7 +80,7 @@ export function prepareCanvas(
 
 export function drawBackground(d: DrawContext): void {
   const { ctx, width, height, colors } = d;
-  ctx.fillStyle = colors.bg0 || "#1A1D24";
+  ctx.fillStyle = colors.bg0 || "#131315";
   ctx.fillRect(0, 0, width, height);
 }
 
@@ -400,7 +400,7 @@ export function drawDebugHud(d: DrawContext, s: DebugStats): void {
   ctx.save();
   ctx.font = "10px ui-monospace, SFMono-Regular, monospace";
   ctx.textBaseline = "top";
-  ctx.fillStyle = colors.bg0 || "#1A1D24";
+  ctx.fillStyle = colors.bg0 || "#131315";
   ctx.globalAlpha = 0.7;
   ctx.fillRect(4, 4, 88, lines.length * 12 + 8);
   ctx.globalAlpha = 1;

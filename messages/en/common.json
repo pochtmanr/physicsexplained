@@ -79,14 +79,11 @@
     "accept": "Accept"
   },
   "aside": {
+    "related": "Related",
     "physicists": "Physicists",
     "topics": "Topics",
     "terms": "Terms",
-    "fromOurTeam": "From our team",
-    "products": {
-      "doppler": "Fast, private VPN",
-      "smsCode": "Numbers for SMS codes"
-    }
+    "fromOurTeam": "From our team"
   },
   "stores": {
     "ios": "{name} on the App Store",
@@ -494,6 +491,10 @@
     "warning": "Caution",
     "info": "Info",
     "note": "Note"
+  },
+  "equation": {
+    "copy": "Copy LaTeX",
+    "copied": "Copied"
   },
   "playgroundLink": {
     "eyebrow": "Try it in the playground"

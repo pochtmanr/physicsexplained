@@ -55,7 +55,7 @@
   --color-fg-0: #0B1220;
   --color-fg-1: #293244;
   --color-fg-2: #4A5569;
-  --color-fg-3: #5F6B80;
+  --color-fg-3: #566277;
   --color-fg-4: #CAD2DF;
   --color-cyan: #3D6B78;
   --color-cyan-dim: #3D6B78;
@@ -72,14 +72,14 @@
 
 /* Light theme on the page → inverted card flips to dark. */
 :global([data-theme="light"]) .inverted {
-  background: #1A1D24;
-  --color-bg-0: #1A1D24;
-  --color-bg-1: #1A1D24;
+  background: #131315;
+  --color-bg-0: #131315;
+  --color-bg-1: #131315;
   --color-fg-0: #EEF2F9;
   --color-fg-1: #B6C4D8;
   --color-fg-2: #9AA9BF;
   --color-fg-3: #7F8EA5;
-  --color-fg-4: #2A3448;
+  --color-fg-4: #303034;
   --color-cyan: #6FB8C6;
   --color-cyan-dim: #6FB8C6;
   --color-accent-fill: #2F7A8C;

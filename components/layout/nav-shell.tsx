@@ -26,6 +26,7 @@ import {
   type NavLabels,
   type NavLocation,
 } from "@/lib/nav/tree";
+import { toTitleCase } from "@/lib/seo/title";
 import { SearchTrigger } from "@/components/search/search-trigger";
 import { Logo } from "./logo";
 import { MobileSheet } from "./mobile-nav";
@@ -308,7 +309,7 @@ export function NavShell() {
               <Logo className="h-4 w-auto shrink-0 md:h-5" />
               <span className={clsx("truncate", context && "max-[899px]:hidden")}>
                 <span className="text-[var(--color-fg-0)]">Physics.</span>
-                <span className="text-[var(--color-cyan)]">explained</span>
+                <span className="text-[var(--color-cyan)]">exp</span>
               </span>
             </Link>
 
@@ -376,13 +377,15 @@ export function NavShell() {
                     })}
                     onClick={openFromCrumbs}
                   >
-                    <span className="hidden shrink-0 min-[900px]:inline">
-                      {location.branch.title}
+                    <span className={clsx(styles.crumbPart, "hidden min-[900px]:inline")}>
+                      {toTitleCase(location.branch.title)}
                     </span>
                     <ChevronRight aria-hidden="true" size={12} className="hidden shrink-0 rtl:-scale-x-100 min-[900px]:block" />
-                    <span className="hidden shrink-0 lg:inline">{location.module.title}</span>
+                    <span className={clsx(styles.crumbPart, "hidden lg:inline")}>
+                      {toTitleCase(location.module.title)}
+                    </span>
                     <ChevronRight aria-hidden="true" size={12} className="hidden shrink-0 rtl:-scale-x-100 lg:block" />
-                    <span className={styles.crumbHere}>{location.topic.title}</span>
+                    <span className={styles.crumbHere}>{toTitleCase(location.topic.title)}</span>
                     <ChevronDown aria-hidden="true" className={clsx(styles.caret, "shrink-0")} />
                   </button>
                 ) : null}

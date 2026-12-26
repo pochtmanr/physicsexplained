@@ -81,7 +81,7 @@ function BlockNode({
       if (block.tex) {
         const html = katex.renderToString(block.tex, { throwOnError: true, displayMode: true });
         return (
-          <EquationBlock id={block.id}>
+          <EquationBlock id={block.id} tex={block.tex}>
             <span dangerouslySetInnerHTML={{ __html: html }} />
           </EquationBlock>
         );

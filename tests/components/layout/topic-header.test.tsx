@@ -13,9 +13,9 @@ describe("TopicHeader", () => {
   it("keeps the plain card when there is no picture", () => {
     const { container } = render(<TopicHeader eyebrow="§ 01" title="The pendulum" subtitle="Swing" />);
     const header = container.querySelector("header")!;
-    expect(header.className).toContain("md:px-8 md:py-14");
+    expect(header.className).toContain("md:px-6 md:py-7");
     expect(screen.getByRole("heading").className).toBe(
-      "max-w-[24ch] uppercase leading-[1.06] tracking-tight text-[var(--color-fg-0)] break-words text-4xl md:text-6xl xl:text-7xl",
+      "max-w-[24ch] uppercase leading-[1.06] tracking-tight text-[var(--color-fg-0)] break-words text-3xl md:text-5xl xl:text-6xl",
     );
   });
 

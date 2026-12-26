@@ -114,16 +114,16 @@
    to the same value. */
 :root,
 [data-theme="dark"] {
-  --color-bg:   #1A1D24;
-  --color-bg-0: #1A1D24;
-  --color-bg-1: #1A1D24;
-  --color-bg-2: #1A1D24;
+  --color-bg:   #131315;
+  --color-bg-0: #131315;
+  --color-bg-1: #131315;
+  --color-bg-2: #131315;
 
   --color-fg-0: #EEF2F9;
   --color-fg-1: #B6C4D8;
   --color-fg-2: #9AA9BF; /* secondary body, card subtitles — 7.1:1 */
   --color-fg-3: #7F8EA5; /* meta, captions, muted — 5.1:1, AA for small text */
-  --color-fg-4: #2A3448; /* borders, rules, hairlines */
+  --color-fg-4: #303034; /* borders, rules, hairlines */
 
   --color-cyan:     #6FB8C6; /* trial — was #5BE9FF, now matches cyan-dim */
   --color-cyan-dim: #6FB8C6; /* chrome — eyebrows, hover borders, pill outlines, icons */
@@ -218,9 +218,13 @@
 
   /* Home page surfaces. The shell lifts off the page, the tray sinks below
      it, and cards in the tray sit between the two. */
-  --color-surface-1: #21252E;
-  --color-surface-2: #14171D;
-  --color-surface-3: #1E222A;
+  /* Neutral greys, no blue: the hue of the app's dark cards (iOS
+     PXColors.card), a little softer for a wide screen. */
+  --color-surface-1: #1F1F22;
+  --color-surface-2: #17171A;
+  --color-surface-3: #232326;
+  /* Things that float over the page: menus, dialogs, the nav pill. */
+  --color-surface-raised: #232326;
 }
 
 /* Light — re-derived, not mechanically desaturated. Cyan becomes teal, magenta
@@ -234,7 +238,7 @@
   --color-fg-0: #0B1220;
   --color-fg-1: #293244;
   --color-fg-2: #4A5569;
-  --color-fg-3: #5F6B80; /* 5.2:1 */
+  --color-fg-3: #566277; /* 5.8:1 on a card, 5.3:1 on a well */
   --color-fg-4: #DCE2EB;
 
   --color-cyan:     #3D6B78; /* 5.7:1 as text, 5.9:1 under white button text */
@@ -251,7 +255,7 @@
   --color-ink-fill: #0B1220;
   --color-ink-fill-hover: #1C2536;
   --color-on-ink: #FFFFFF;
-  --color-info: #2F5E9E; /* 6.5:1 on white, 5.9:1 on surface-2 */
+  --color-info: #2F5E9E; /* 6.5:1 on white, 5.2:1 on surface-2 */
   /* Restated so a light block inside a dark page mixes from its own accent. */
   --color-accent-soft: color-mix(in srgb, var(--color-cyan) 7%, transparent);
   --color-accent-soft-hover: color-mix(in srgb, var(--color-cyan) 14%, transparent);
@@ -317,9 +321,14 @@
 
   color-scheme: light;
 
-  --color-surface-1: #F7F8FB;
-  --color-surface-2: #F0F3F7;
-  --color-surface-3: #FFFFFF;
+  /* The app's light surfaces (iOS PXColors.card and cardWell), each about
+     half as deep: on a wide page the app's own greys read as too dark. One
+     step from page to card and one from card to well, in neutral greys.
+     What floats over the page stays white. */
+  --color-surface-1: #F6F6F9;
+  --color-surface-2: #ECECF1;
+  --color-surface-3: #F6F6F9;
+  --color-surface-raised: #FFFFFF;
 }
 
 /* Invert dictionary SVG illustrations on light theme (designed for dark bg) */

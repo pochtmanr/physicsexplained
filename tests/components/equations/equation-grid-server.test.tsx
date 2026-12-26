@@ -11,6 +11,9 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 
+// The copy button's labels: the key stands in for the text.
+vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+
 import { EquationGrid } from "@/components/equations/equation-grid";
 import { EQUATIONS } from "@/lib/content/equations";
 

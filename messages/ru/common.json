@@ -30,11 +30,7 @@
     "physicists": "Physicists",
     "topics": "Topics",
     "terms": "Terms",
-    "fromOurTeam": "От нашей команды",
-    "products": {
-      "doppler": "Быстрый приватный VPN",
-      "smsCode": "Номера для SMS-кодов"
-    }
+    "fromOurTeam": "От нашей команды"
   },
   "stores": {
     "ios": "{name} в App Store",

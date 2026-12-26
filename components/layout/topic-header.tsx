@@ -58,13 +58,13 @@ export function TopicHeader({
       <h1
         className={clsx(
           "max-w-[24ch] uppercase leading-[1.06] tracking-tight text-[var(--color-fg-0)] break-words",
-          media ? mediaTitleSize(title) : "text-4xl md:text-6xl xl:text-7xl",
+          media ? mediaTitleSize(title) : "text-3xl md:text-5xl xl:text-6xl",
         )}
       >
         {title}
       </h1>
       {subtitle ? (
-        <p className="mt-5 max-w-[60ch] text-lg italic text-[var(--color-fg-1)] md:mt-6 md:text-xl">
+        <p className={clsx("max-w-[60ch] italic text-[var(--color-fg-1)]", media ? "mt-5 text-lg md:mt-6 md:text-xl" : "mt-3 text-base md:mt-4 md:text-lg")}>
           {subtitle}
         </p>
       ) : null}
@@ -76,8 +76,8 @@ export function TopicHeader({
       data-article-slot="header"
       className={clsx(
         surface.card,
-        "relative mb-8 overflow-hidden md:mb-12",
-        media ? "p-2" : "px-5 py-9 md:px-8 md:py-14 xl:px-10 xl:py-16",
+        "relative overflow-hidden",
+        media ? "mb-8 p-2 md:mb-12" : "mb-6 px-4 py-5 md:mb-8 md:px-6 md:py-7 xl:px-8 xl:py-8",
         className,
       )}
     >
@@ -108,7 +108,7 @@ export function TopicHeader({
           <div className="order-first min-w-0 md:order-none">{media}</div>
         </div>
       ) : (
-        <div className="relative flex flex-col gap-4">
+        <div className="relative flex flex-col gap-3 md:gap-4">
           {/* The eyebrow is as tall as the button, so both share a centre line
               and the button stays level with the first line if it wraps. */}
           <div className="flex items-start justify-between gap-4">

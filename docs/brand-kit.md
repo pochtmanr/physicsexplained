@@ -167,6 +167,7 @@ Base `1rem = 18px`. Line-height `1.65` on body.
 
 ### 7.1 Cards in an article
 
+- **Light surfaces come from the app.** Page `#FAFBFD`, card and shell `#F6F6F9` (`--color-surface-3`, `-1`), well and tray `#ECECF1` (`--color-surface-2`): the neutral greys of iOS `PXColors.card` and `cardWell`, about half as deep. What floats over the page (nav pill, menus, dialogs, the search panel) is white: `--color-surface-raised`. Card borders stay but are faint (45 % of `--color-fg-4`). The dark theme has its own values in `app/globals.css`.
 - **One family.** Formulas, callouts, pictures and tables share the neutral surface, 1px border and tile radius (`.card` in `components/sections/surface.module.css`). No gradient, glow, tint or side stripe.
 - **Callouts** (`components/layout/callout.tsx`) are told apart by a 1.5-stroke icon and a sentence-case label. Colour is only in the icon; *Caution* colours its label too, so it is noticed first.
 - **Equations** (`components/math/equation-block.tsx`): the formula is centred, its number is quiet at the end of the row. No number, no gap. Long formulas scroll inside the card.

@@ -1,71 +1,87 @@
-/* Previous / next topic: two cards at the end of an article, each with the
-   round bordered arrow of the branch cards and "See all" tiles. */
-.card {
+/* The pager at the foot of an article, a port of the iOS TopicPager: a
+   "Next: title" line over one centred row of Previous, the module's topics
+   as round numbers, and Next. */
+.pager {
   display: flex;
-  min-height: 5.5rem;
+  flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  padding-block: 0.875rem;
-  padding-inline: 1.25rem 1rem;
-  color: var(--color-cyan-dim);
+  gap: 0.75rem;
+  margin-top: 3rem;
 }
 
-.next {
+.caption {
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  color: var(--color-fg-2);
+}
+
+/* One control, not two arrows at the far edges of a wide column. */
+.row {
+  display: flex;
+  width: 100%;
+  max-width: 26rem;
+  align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
 }
 
-/* Previous: arrow first, text after it, the whole card reads from the start. */
-.prev {
-  padding-inline: 1rem 1.25rem;
-}
-
-.text {
+.pages {
   display: flex;
   min-width: 0;
-  flex-direction: column;
-  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: center;
+  gap: 0.25rem;
 }
 
-.next .text {
-  align-items: flex-end;
-  text-align: end;
-}
-
-.label {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-fg-3);
-}
-
-.title {
-  font-size: 1rem;
-  line-height: 1.25;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
-  color: var(--color-fg-0);
-  transition: color 240ms ease-out;
-}
-
-.card:hover .title,
-.card:focus-visible .title {
-  color: currentColor;
-}
-
-.arrow {
+/* Every round thing in the row is the same size. */
+.step,
+.page,
+.gap {
   display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
   flex-shrink: 0;
-  width: 2.25rem;
-  height: 2.25rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--color-fg-4);
   border-radius: 999px;
-  background: var(--color-surface-2);
-  font-size: 1rem;
+}
+
+.page {
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--color-fg-2);
+  transition:
+    color 240ms ease-out,
+    border-color 240ms ease-out,
+    background-color 240ms ease-out;
+}
+
+a.page:hover,
+a.page:focus-visible {
+  border-color: var(--color-fg-4);
+  background: var(--color-surface-2);
+  color: var(--color-fg-0);
+}
+
+.current {
+  border-color: color-mix(in srgb, var(--color-cyan) 45%, transparent);
+  background: var(--color-accent-soft-hover);
+  color: var(--color-cyan);
+}
+
+.step {
+  border: 1px solid var(--color-fg-4);
+  background: var(--color-surface-2);
+  color: var(--color-fg-1);
   transition:
     transform 240ms ease-out,
     color 240ms ease-out,
@@ -73,49 +89,59 @@
     background-color 240ms ease-out;
 }
 
-.card:hover .arrow,
-.card:focus-visible .arrow {
-  border-color: currentColor;
-  color: currentColor;
-  background: color-mix(in srgb, currentColor 12%, var(--color-surface-2));
+.step:hover,
+.step:focus-visible {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
 }
 
-.next:hover .arrow,
-.next:focus-visible .arrow {
-  transform: rotate(-45deg);
+/* Next is the way on: filled. */
+.next {
+  border-color: transparent;
+  background: var(--color-accent-fill);
+  color: #fff;
 }
 
-.prev:hover .arrow,
-.prev:focus-visible .arrow {
-  transform: rotate(45deg);
+.next:hover,
+.next:focus-visible {
+  border-color: transparent;
+  background: var(--color-accent-fill-hover);
+  color: #fff;
 }
 
-:global([dir="rtl"]) .arrow {
+.step:focus-visible,
+a.page:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+:global([dir="rtl"]) .step svg {
   transform: scaleX(-1);
 }
 
-:global([dir="rtl"]) .next:hover .arrow,
-:global([dir="rtl"]) .next:focus-visible .arrow {
-  transform: scaleX(-1) rotate(-45deg);
-}
+/* The narrowest phones: the places close up, the circles stay round. */
+@media (max-width: 22rem) {
+  .pages {
+    gap: 0;
+  }
 
-:global([dir="rtl"]) .prev:hover .arrow,
-:global([dir="rtl"]) .prev:focus-visible .arrow {
-  transform: scaleX(-1) rotate(45deg);
+  .step,
+  .page,
+  .gap {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
 }
 
 @media (min-width: 48rem) {
-  .card {
-    min-height: 6.5rem;
-  }
-  .title {
-    font-size: 1.125rem;
+  .pager {
+    margin-top: 4rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arrow,
-  .title {
+  .step,
+  .page {
     transition: none;
   }
 }

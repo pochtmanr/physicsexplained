@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight } from "@/components/ui/icons";
+import { CopyTexButton } from "@/components/math/copy-tex-button";
 import surface from "@/components/sections/surface.module.css";
 import dict from "@/components/dictionary/dictionary.module.css";
 
@@ -55,7 +56,7 @@ function Formula({ slug, tex }: { slug: string; tex: string }) {
     <div
       id={id}
       dir="ltr"
-      className="mt-4 overflow-x-auto text-start text-lg text-[var(--color-fg-0)]"
+      className="mt-3 overflow-x-auto overflow-y-hidden py-2 text-start [scrollbar-width:thin] text-lg text-[var(--color-fg-0)]"
       dangerouslySetInnerHTML={{ __html: markup ?? "" }}
     />
   );
@@ -72,8 +73,11 @@ export function EquationGrid({ items }: { items: readonly EquationCard[] }) {
               <span className="pt-1 ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
                 EQ.{String(i + 1).padStart(2, "0")}
               </span>
-              <span aria-hidden="true" className={dict.arrow}>
-                <ArrowRight size={14} />
+              <span className="flex items-center gap-1.5">
+                <CopyTexButton tex={e.latex} small />
+                <span aria-hidden="true" className={dict.arrow}>
+                  <ArrowRight size={14} />
+                </span>
               </span>
             </div>
             <Formula slug={e.slug} tex={e.latex} />

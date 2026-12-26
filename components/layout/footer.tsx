@@ -79,7 +79,7 @@ export async function Footer() {
                 <Logo className="h-6 w-auto md:h-7" />
                 <span>
                   <span className="font-semibold text-[var(--color-fg-0)]">Physics.</span>
-                  <span className="font-semibold text-[var(--color-cyan)]">explained</span>
+                  <span className="font-semibold text-[var(--color-cyan)]">exp</span>
                 </span>
               </Link>
               <p className="mt-5 max-w-[44ch] text-sm text-[var(--color-fg-1)] md:text-base">
