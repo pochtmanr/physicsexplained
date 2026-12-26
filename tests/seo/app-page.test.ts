@@ -29,7 +29,7 @@ describe("the app page", () => {
     const app = buildIosAppJsonLd({
       pageUrl: "https://physics.it.com/app",
       inLanguage: "en",
-      screenshots: ["https://physics.it.com/images/app/home-iphone.avif"],
+      screenshots: ["https://physics.it.com/images/app/iphone-home.avif"],
     });
     expect(app.url).toBe("https://physics.it.com/app");
     expect(app.installUrl).toContain("apps.apple.com");

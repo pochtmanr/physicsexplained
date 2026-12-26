@@ -66,6 +66,7 @@ export async function IosAppBand() {
       </div>
 
       <DeviceStage
+        seed="landing"
         className={`${surface.well} min-h-[16rem] px-4 py-8 md:px-8 md:py-10`}
       >
         <DeviceTrio

@@ -10,12 +10,12 @@
     "intro": "הנושאים, הסימולציות החיות, התרגילים והמורה מבוסס הבינה המלאכותית של Physics.explained, באפליקציה נייטיב. ההורדה מ-App Store חינמית.",
     "cta": "הורדה מ-App Store",
     "ctaAria": "הורדת Physics.explained מ-App Store",
-    "meta": "חינם · iOS 26 ומעלה · iPhone ו-iPad"
+    "meta": "חינם · iOS 26 ומעלה"
   },
   "alt": {
     "iphone": "מסך הבית של אפליקציית Physics.explained ב-iPhone",
-    "ipad": "מסך הבית של אפליקציית Physics.explained ב-iPad",
-    "duo": "מסך הבית של אפליקציית Physics.explained ב-iPhone Duo פתוח"
+    "ipad": "נושא ביחסות באפליקציית Physics.explained ב-iPad, עם איור וחלונית תוכן העניינים לצד הטקסט",
+    "duo": "מגרש המשחקים של החלליות באפליקציית Physics.explained ב-iPhone Duo פתוח, עם המסלול של האבל סביב כדור הארץ"
   },
   "features": {
     "title": "מה יש באפליקציה",
@@ -54,7 +54,7 @@
   },
   "devices": {
     "title": "אפליקציה אחת, שלושה גדלי מסך",
-    "intro": "הפריסה נקבעת לפי הרוחב שעומד לרשותה, לא לפי דגם המכשיר. בתמונות מופיע אותו מסך בית בכל אחד מהמכשירים.",
+    "intro": "הפריסה נקבעת לפי הרוחב שעומד לרשותה, לא לפי דגם המכשיר. בתמונות: מסך הבית ב-iPhone, נושא ב-iPad ומגרש משחקים ב-iPhone Duo פתוח.",
     "items": {
       "iphone": {
         "title": "iPhone",

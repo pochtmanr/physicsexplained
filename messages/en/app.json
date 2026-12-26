@@ -10,12 +10,12 @@
     "intro": "The topics, live simulations, practice problems and AI tutor of Physics.explained, as a native app. It is a free download from the App Store.",
     "cta": "Download on the App Store",
     "ctaAria": "Download Physics.explained on the App Store",
-    "meta": "Free · iOS 26 or later · iPhone and iPad"
+    "meta": "Free · iOS 26 or later"
   },
   "alt": {
     "iphone": "The Home screen of the Physics.explained app on iPhone",
-    "ipad": "The Home screen of the Physics.explained app on iPad",
-    "duo": "The Home screen of the Physics.explained app on an unfolded iPhone Duo"
+    "ipad": "A relativity topic in the Physics.explained app on iPad, with a figure and the contents panel beside the text",
+    "duo": "The spacecraft playground in the Physics.explained app on an unfolded iPhone Duo, with Hubble's orbit around the Earth"
   },
   "features": {
     "title": "What is in the app",
@@ -54,7 +54,7 @@
   },
   "devices": {
     "title": "One app, three screen sizes",
-    "intro": "The layout follows the width it is given, not the model of the device. The pictures show the same Home screen on each.",
+    "intro": "The layout follows the width it is given, not the model of the device. The pictures show Home on iPhone, a topic on iPad and a playground on an unfolded iPhone Duo.",
     "items": {
       "iphone": {
         "title": "iPhone",

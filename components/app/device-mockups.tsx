@@ -1,16 +1,17 @@
-import { useId, type ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import clsx from "clsx";
 import styles from "./device-mockups.module.css";
 
 /**
- * The app's Home screen on each device. Raw captures (no App Store headlines),
- * converted from ios/fastlane/screenshot-studio/assets/shots/en-US.
+ * One screen per device: Home on iPhone, a topic on iPad, a playground on the
+ * unfolded iPhone Duo. Raw captures (no App Store headlines), converted from
+ * ios/fastlane/screenshot-studio/assets/shots/en-US.
  */
 export const APP_SHOTS = {
-  iphone: { src: "/images/app/home-iphone.avif", width: 780, height: 1688 },
-  ipad: { src: "/images/app/home-ipad.avif", width: 1600, height: 1112 },
-  duo: { src: "/images/app/home-duo.webp", width: 800, height: 995 },
+  iphone: { src: "/images/app/iphone-home.avif", width: 780, height: 1688 },
+  ipad: { src: "/images/app/ipad-topic.avif", width: 1600, height: 1112 },
+  duo: { src: "/images/app/duo-playground.webp", width: 1200, height: 851 },
 } as const;
 
 export type AppDevice = keyof typeof APP_SHOTS;
@@ -108,11 +109,40 @@ export function DuoShot({ alt, sizes, priority, className }: FrameProps) {
   );
 }
 
+/**
+ * Where the line pattern sits behind one stage: zoomed in, turned and shifted.
+ * Worked out from the seed, so every stage differs but a given one never
+ * changes between the server's render and the next.
+ */
+function flowPlacement(seed: string): CSSProperties {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  const next = () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+  return {
+    "--flow-zoom": `${Math.round(240 + next() * 120)}%`,
+    "--flow-turn": `${Math.round(next() * 360)}deg`,
+    "--flow-x": `${Math.round((next() - 0.5) * 24)}%`,
+    "--flow-y": `${Math.round((next() - 0.5) * 24)}%`,
+  } as CSSProperties;
+}
+
+interface StageProps {
+  /** Any stable name; it decides how the line pattern is zoomed, turned and shifted. */
+  seed: string;
+  className?: string;
+  children: ReactNode;
+}
+
 /** A sunken area for a device, with the flow lines of the store screenshots behind. */
-export function DeviceStage({ className, children }: { className?: string; children: ReactNode }) {
+export function DeviceStage({ seed, className, children }: StageProps) {
   return (
     <div className={clsx(styles.stage, className)}>
-      <span aria-hidden="true" className={styles.flow} />
+      <span aria-hidden="true" className={styles.flow} style={flowPlacement(seed)} />
       {children}
     </div>
   );
@@ -126,20 +156,20 @@ interface TrioProps {
   className?: string;
 }
 
-/** iPad behind, iPhone and iPhone Duo in front: one app on three screens. */
+/** iPad behind, iPhone and the unfolded iPhone Duo in front: one app on three screens. */
 export function DeviceTrio({ alts, width, priority, className }: TrioProps) {
   const sizes = (share: number) =>
     `(min-width: 1024px) ${Math.round(width.lg * share)}vw, ${Math.round(width.base * share)}vw`;
   return (
     <div dir="ltr" className={clsx(styles.trio, className)}>
       <div className={styles.trioIpad}>
-        <IpadFrame alt={alts.ipad} sizes={sizes(0.8)} priority={priority} />
+        <IpadFrame alt={alts.ipad} sizes={sizes(0.74)} priority={priority} />
       </div>
       <div className={styles.trioIphone}>
-        <IphoneFrame alt={alts.iphone} sizes={sizes(0.21)} />
+        <IphoneFrame alt={alts.iphone} sizes={sizes(0.19)} />
       </div>
       <div className={styles.trioDuo}>
-        <DuoShot alt={alts.duo} sizes={sizes(0.31)} />
+        <DuoShot alt={alts.duo} sizes={sizes(0.44)} />
       </div>
     </div>
   );

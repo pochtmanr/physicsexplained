@@ -145,6 +145,7 @@ export default async function AppPage({ params }: { params: Promise<{ locale: st
               </div>
             </div>
             <DeviceStage
+              seed="hero"
               className={clsx(surface.well, "min-h-[16rem] px-4 py-8 md:px-8 md:py-12")}
             >
               <DeviceTrio alts={alts} width={{ base: 90, lg: 50 }} priority />
@@ -204,6 +205,7 @@ export default async function AppPage({ params }: { params: Promise<{ locale: st
           {DEVICES.map((device) => (
             <li key={device} className={clsx(surface.card, "flex flex-col p-2")}>
               <DeviceStage
+                seed={device}
                 className={clsx(surface.well, "h-[22rem] px-6 py-8 md:h-[26rem]")}
               >
                 {device === "iphone" ? (
@@ -211,7 +213,7 @@ export default async function AppPage({ params }: { params: Promise<{ locale: st
                 ) : device === "ipad" ? (
                   <IpadFrame alt={alts.ipad} sizes={DEVICE_SIZES} className="max-w-[30rem]" />
                 ) : (
-                  <DuoShot alt={alts.duo} sizes={DEVICE_SIZES} className="!h-full !w-auto" />
+                  <DuoShot alt={alts.duo} sizes={DEVICE_SIZES} className="max-w-[32rem]" />
                 )}
               </DeviceStage>
               <div className="px-4 py-5 md:px-5 md:py-6">

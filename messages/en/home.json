@@ -376,8 +376,8 @@
     "meta": "FREE · IOS 26 OR LATER",
     "alt": {
       "iphone": "The Home screen of the Physics.explained app on iPhone",
-      "ipad": "The Home screen of the Physics.explained app on iPad",
-      "duo": "The Home screen of the Physics.explained app on an unfolded iPhone Duo"
+      "ipad": "A relativity topic in the Physics.explained app on iPad, with a figure and the contents panel beside the text",
+      "duo": "The spacecraft playground in the Physics.explained app on an unfolded iPhone Duo, with Hubble's orbit around the Earth"
     }
   },
   "faq": {
