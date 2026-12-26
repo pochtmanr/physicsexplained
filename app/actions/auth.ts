@@ -37,16 +37,29 @@ export async function signInWithEmail(formData: FormData) {
   return { ok: true };
 }
 
-export async function signInWithGoogle(rawNext: string) {
+const OAUTH_PROVIDERS = ["apple", "google"] as const;
+export type OAuthProvider = (typeof OAUTH_PROVIDERS)[number];
+
+/**
+ * Starts a provider sign-in and sends the browser to the provider. Returns
+ * `{ error: true }` when it could not start; the reason is logged here and
+ * never sent to the client.
+ */
+export async function signInWithProvider(provider: OAuthProvider, rawNext: string) {
+  // A server action is a public endpoint: the argument is not trusted.
+  if (!OAUTH_PROVIDERS.includes(provider)) return { error: true as const };
   const db = await getSsrClient();
   const origin = await callbackOrigin();
   const next = safeNextPath(rawNext, origin);
   const { data, error } = await db.auth.signInWithOAuth({
-    provider: "google",
+    provider,
     options: { redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}` },
   });
-  if (error) return { error: error.message };
-  if (data?.url) redirect(data.url);
+  if (error || !data?.url) {
+    console.error("[auth] sign-in start failed", provider, error?.message);
+    return { error: true as const };
+  }
+  redirect(data.url);
 }
 
 export async function signOut() {

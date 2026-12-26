@@ -321,12 +321,6 @@
       "hero": {
         "copyAddress": "Copy the connector address",
         "howTo": "How to add it",
-        "facts": {
-          "free": "Free",
-          "noAccount": "No account",
-          "readOnly": "Read-only",
-          "languages": "English and Hebrew"
-        },
         "preview": {
           "ask": "Show me the equation for the range of a projectile.",
           "title": "Range of a projectile",

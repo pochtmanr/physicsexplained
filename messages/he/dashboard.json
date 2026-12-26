@@ -262,12 +262,11 @@
     "payments": "תשלומים"
   },
   "signIn": {
-    "tag": "כניסה · Physics.explained",
-    "titleLead": "מדף הפיזיקה",
-    "titleAccent": "שלכם",
-    "intro": "היכנסו כדי לשמור את מה שמצאתם, לעקוב אחר התרגילים שפתרתם ולשאול שאלות משלכם.",
+    "heading": "כניסה ל-Physics.explained",
+    "apple": "המשך עם Apple",
     "google": "המשך עם Google",
     "connecting": "מתחברים…",
+    "failed": "הכניסה לא הושלמה. נסו שוב.",
     "legal": "בהמשך אתם מסכימים ל<terms>תנאי השימוש</terms> ול<privacy>מדיניות הפרטיות</privacy>.",
     "perksTitle": "מה נותן חשבון",
     "perks": {
@@ -280,7 +279,7 @@
         "text": "ראו אילו תרגילים כבר פתרתם ומה כדאי לנסות עכשיו."
       },
       "ask": {
-        "title": "לשאול את Physics.Ask",
+        "title": "Physics.Ask",
         "text": "שאלו שאלה משלכם וקבלו תשובה עם איורים מהאתר. שלוש שאלות בחודש בחינם."
       }
     }

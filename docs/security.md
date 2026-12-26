@@ -15,6 +15,19 @@ How requests are authenticated, who may reach what, and where secrets live. Find
 
 `middleware.ts` only checks that a cookie or bearer header is present, to redirect signed-out visitors early. It proves nothing. Every route validates the session itself with `auth.getUser()`.
 
+## Sign in with Apple on the web
+
+The iOS app signs in natively with its bundle id (`com.physicsexplained.app`). The website uses the redirect flow (`signInWithProvider("apple")` in `app/actions/auth.ts`), which needs two more things in Supabase → Authentication → Providers → Apple:
+
+- **Client IDs**: the Services ID next to the bundle id, comma-separated (`com.physicsexplained.web,com.physicsexplained.app`). Removing the bundle id breaks sign-in in the app.
+- **Secret Key**: a token signed with the Sign in with Apple key (`.p8`). Apple caps its life at six months; when it expires, Apple sign-in on the website stops (the app is not affected) until a new one is pasted.
+
+Make the token with `node scripts/apple-client-secret.mjs --team <Team ID> --key-id <Key ID> --services-id <Services ID> --p8 <path to AuthKey.p8>`. It prints the token and its expiry date. Keep the `.p8` outside the repository. In the Apple Developer account the Services ID lists `cpcgkkedcfbnlfpzutrc.supabase.co` as its domain and `https://cpcgkkedcfbnlfpzutrc.supabase.co/auth/v1/callback` as its return URL, and is grouped under the app's App ID, so a reader gets the same account in the app and on the website.
+
+Check: `GET <SUPABASE_URL>/auth/v1/authorize?provider=apple&redirect_to=<site>/auth/callback` answers 302 to `appleid.apple.com` when the setup is complete, and 400 `missing OAuth secret` when the secret is absent.
+
+Current secret expires: not set yet (web setup pending).
+
 ## Rules for route handlers
 
 1. **Take the user id from the verified session**, never from the body, query or path.

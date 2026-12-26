@@ -50,7 +50,7 @@
       },
       "rows": {
         "account": {
-          "what": "Account: email address, name and profile picture from Google (on iOS also Apple or email sign-in), and the date you joined",
+          "what": "Account: email address, name and profile picture from Google or Apple (on iOS also email sign-in), and the date you joined",
           "why": "To sign you in and keep your work in one place",
           "basis": "Contract",
           "kept": "Until you delete your account"
@@ -162,8 +162,8 @@
         },
         "apple": {
           "name": "Apple and RevenueCat",
-          "role": "In-app purchases on iOS",
-          "data": "Purchase records linked to your account"
+          "role": "Sign in with Apple; in-app purchases on iOS",
+          "data": "Sign-in details; purchase records linked to your account"
         },
         "email": {
           "name": "Our email service",

@@ -262,12 +262,11 @@
     "payments": "Payments"
   },
   "signIn": {
-    "tag": "Sign in · Physics.explained",
-    "titleLead": "Your own",
-    "titleAccent": "physics shelf",
-    "intro": "Sign in to keep what you find, track the problems you solve and ask your own questions.",
+    "heading": "Sign in to Physics.explained",
+    "apple": "Continue with Apple",
     "google": "Continue with Google",
     "connecting": "Connecting…",
+    "failed": "Sign-in did not complete. Please try again.",
     "legal": "By continuing you agree to the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>.",
     "perksTitle": "With an account",
     "perks": {
@@ -280,7 +279,7 @@
         "text": "See which practice problems you have solved and what to try next."
       },
       "ask": {
-        "title": "Ask Physics.Ask",
+        "title": "Physics.Ask",
         "text": "Put your own question and get an answer with figures from the site. Three questions a month are free."
       }
     }

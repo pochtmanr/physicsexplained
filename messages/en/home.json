@@ -294,13 +294,14 @@
         "kicker": "PHYSICS.ASK",
         "title": "Talk to physics.",
         "body": "From Newton's apple to Schrödinger's cat. Ask in plain language and get clear answers with live math, each one citing the topics on this site.",
-        "cta": "Ask Physics.Ask"
+        "cta": "Physics.Ask"
       },
-      "answers": {
-        "eyebrow": "02 / ANSWERS",
-        "kicker": "PHYSICS.ASK",
-        "title": "Math, rendered. Sims, embedded.",
-        "body": "Equations are typeset as real math, not screenshots. When words aren't enough, the answer includes a live simulation."
+      "connect": {
+        "eyebrow": "02 / CONNECT",
+        "kicker": "CONNECTOR",
+        "title": "In Claude and ChatGPT.",
+        "body": "Add the connector, and your assistant looks up equations, constants and articles here, then shows formulas, graphs and live figures in the chat.",
+        "cta": "Connect"
       },
       "orbits": {
         "eyebrow": "03 / GRAVITY",

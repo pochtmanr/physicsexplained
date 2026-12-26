@@ -1,4 +1,4 @@
-import { Sparkles, Gamepad2, ListChecks, Target } from "@/components/ui/icons";
+import { Sparkles, Gamepad2, ListChecks, Plugs, Target } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 import { buttonVariants } from "@/components/ui/button";
 import { getTrainGroups } from "@/lib/train/catalogue";
@@ -20,7 +20,7 @@ function CardCta({ icon, label, primary }: { icon: React.ReactNode; label: strin
   );
 }
 
-/** Ask, the two playgrounds, and practice problems: the site's three ways in. */
+/** Ask, the connector, the two playgrounds, and practice problems: the site's ways in. */
 export async function PhysicsAskSection() {
   const t = await getTranslations("home.physicsAsk");
   const problems = getTrainGroups().reduce((n, g) => n + g.problems.length, 0);
@@ -50,7 +50,7 @@ export async function PhysicsAskSection() {
           cta={<CardCta primary icon={<Sparkles aria-hidden="true" size={14} />} label={t("cards.ask.cta")} />}
           background={
             <AsciiArtBg
-              src="/images/landing/ascii-orbit.avif"
+              src="/images/play/spacecraft.avif"
               align="right"
               sizes="(min-width: 1024px) 40vw, (min-width: 768px) 60vw, 100vw"
             />
@@ -59,11 +59,12 @@ export async function PhysicsAskSection() {
           className="md:col-span-4"
         />
         <PhysicsAskCard
-          href="/ask"
-          eyebrow={t("cards.answers.eyebrow")}
-          kicker={t("cards.answers.kicker")}
-          title={t("cards.answers.title")}
-          body={t("cards.answers.body")}
+          href="/connect"
+          eyebrow={t("cards.connect.eyebrow")}
+          kicker={t("cards.connect.kicker")}
+          title={t("cards.connect.title")}
+          body={t("cards.connect.body")}
+          cta={<CardCta icon={<Plugs aria-hidden="true" size={14} />} label={t("cards.connect.cta")} />}
           background={<EquationDrift />}
           className="md:col-span-2"
         />

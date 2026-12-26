@@ -9,6 +9,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { SectionShell } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
 import { Badge } from "@/components/ui/badge";
+import { ChatGptMark, ClaudeMark } from "@/components/ui/assistant-marks";
 import { buttonVariants } from "@/components/ui/button";
 import {
   ArrowRight,
@@ -16,7 +17,6 @@ import {
   Calculator,
   CalendarDays,
   ChartSpline,
-  Check,
   Clock,
   Gauge,
   GraduationCap,
@@ -103,6 +103,12 @@ const FACTS: readonly { key: string; icon: AppIcon }[] = [
   { key: "stored", icon: Clock },
   { key: "limit", icon: Gauge },
 ];
+
+/** The two assistants the connector is listed for, each linking to its own site. */
+const ASSISTANTS = [
+  { name: "Claude", href: "https://claude.ai", Mark: ClaudeMark },
+  { name: "ChatGPT", href: "https://chatgpt.com", Mark: ChatGptMark },
+] as const;
 
 const SERVER_NAME = "physics-explained";
 
@@ -221,9 +227,18 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
         intro={t("intro")}
         meta={
           <ul className="flex flex-wrap gap-2">
-            {(["free", "noAccount", "readOnly", "languages"] as const).map((key) => (
-              <li key={key}>
-                <Badge icon={Check}>{t(`hero.facts.${key}`)}</Badge>
+            {ASSISTANTS.map(({ name, href, Mark }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  dir="ltr"
+                  className={clsx(buttonVariants({ variant: "ghost", size: "sm" }), "rounded-full")}
+                >
+                  <Mark className="size-4 shrink-0" />
+                  {name}
+                </a>
               </li>
             ))}
           </ul>

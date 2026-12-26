@@ -14,7 +14,7 @@ A visual-first physics site, live at [physics.it.com](https://physics.it.com). E
 | Ask | AI tutor with streaming answers, plots and scene embeds | `app/[locale]/(app)/ask/`, `lib/ask/` |
 | Train | Step-by-step problems with answer checking and photo upload | `app/[locale]/train/`, `lib/problems/` |
 | Teaching exports | Handouts and presentation mode for teachers | `app/[locale]/teach/`, `handout/`, `present/` |
-| Accounts and billing | Google sign-in, free tier, one paid plan shown as Pro (plan id `starter`; the former `pro` id is kept for existing subscribers) (Revolut on the web, Apple through RevenueCat in the app) | `lib/billing/`, `app/api/billing/` |
+| Accounts and billing | Google and Apple sign-in, free tier, one paid plan shown as Pro (plan id `starter`; the former `pro` id is kept for existing subscribers) (Revolut on the web, Apple through RevenueCat in the app) | `lib/billing/`, `app/api/billing/` |
 | AI connector (MCP) | Read-only tools for Claude, ChatGPT and other assistants: search and read pages, show and evaluate equations, constants, graphs, timelines, live figures | `app/api/mcp/`, `lib/mcp/`, `mcp-widgets/`, `docs/connector.md` |
 | iOS app | Separate repository checked out at `ios/` and ignored here | `docs/ios/` |
 
