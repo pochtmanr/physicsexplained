@@ -372,10 +372,10 @@
       "Physics.Ask, practice problems and the playgrounds",
       "Saved topics appear in your Library here too"
     ],
-    "cta": "Download on the App Store",
+    "cta": "Download",
     "ctaAria": "Download Physics.explained on the App Store",
-    "more": "About the app",
-    "meta": "FREE · IOS 26 OR LATER",
+    "more": "About",
+    "moreAria": "About the app",
     "alt": {
       "iphone": "The Home screen of the Physics.explained app on iPhone",
       "ipad": "A relativity topic in the Physics.explained app on iPad, with a figure and the contents panel beside the text",

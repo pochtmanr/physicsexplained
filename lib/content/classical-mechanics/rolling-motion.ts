@@ -36,6 +36,9 @@ export const equations: readonly Equation[] = [
       { key: "mu_req", tex: "\\mu_{\\text{req}}", unit: "1" },
       { key: "k", tex: "k", unit: "1" },
       { key: "theta", tex: "\\theta", unit: "rad" },
+      { key: "I", tex: "I", unit: "kg·m²" },
+      { key: "m", tex: "m", unit: "kg" },
+      { key: "R", tex: "R", unit: "m" },
     ],
     forms: [
       { solvesFor: "theta", tex: "\\theta = \\arctan\\frac{\\mu_{\\text{req}}\\,(1 + k)}{k}" },

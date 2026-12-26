@@ -30,7 +30,7 @@ Every new theory of physics must pass a minimum requirement: reproduce the succe
 
 The limit that enforces this test has three ingredients, taken simultaneously:
 
-**Weak field.** The metric is nearly flat: $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$ where the perturbation $h_{\mu\nu}$ is small in every component, $|h| \ll 1$. The spacetime curvature is a small ripple on flat Minkowski geometry.
+**Weak field.** The metric is nearly flat: $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$ where $\eta_{\mu\nu} = \mathrm{diag}(-1, 1, 1, 1)$ and the perturbation $h_{\mu\nu}$ is small in every component, $|h| \ll 1$. The spacetime curvature is a small ripple on flat Minkowski geometry.
 
 **Slow motion.** All matter moves at speeds much less than light, $v \ll c$. This suppresses the spatial components of the four-velocity relative to the time component, so the geodesic equation simplifies drastically.
 
@@ -38,7 +38,7 @@ The limit that enforces this test has three ingredients, taken simultaneously:
 
 Under all three conditions the full machinery of General Relativity collapses, term by term, into a single second-order equation you have known since first-year physics. The derivation of that collapse is the subject of this section.
 
-<SceneCard caption="FIG.38a — the weak-field metric. Drag the slider to vary ε = |Φ|/c². At ε = 0 the metric is flat: g = η. At small ε the time component gains the Newtonian perturbation h_{00} = −2ε. At ε → ½ the linear approximation formally breaks. The colour scale bar marks familiar physical anchors: Earth surface at ε ≈ 7×10⁻¹⁰, solar surface at ε ≈ 2×10⁻⁶, neutron star at ε ≈ 0.2.">
+<SceneCard caption="FIG.38a — the weak-field metric. Drag the slider to vary ε = |Φ|/c². At ε = 0 the metric is flat: g = η. At small ε the time component gains the Newtonian perturbation h_{00} = 2ε. At ε → ½ the linear approximation formally breaks. The colour scale bar marks familiar physical anchors: Earth surface at ε ≈ 7×10⁻¹⁰, solar surface at ε ≈ 2×10⁻⁶, neutron star at ε ≈ 0.2.">
   <WeakFieldExpansionScene />
 </SceneCard>
 
@@ -58,7 +58,7 @@ $$\frac{d^2 x^\mu}{d\tau^2} + \Gamma^\mu_{\alpha\beta} \frac{dx^\alpha}{d\tau}\f
 
 For slow motion, $dx^i/d\tau \ll dx^0/d\tau \approx c$, so the dominant term in the double sum is $(\alpha, \beta) = (0, 0)$. The spatial components of the geodesic equation reduce to
 
-<EquationBlock id="EQ.02">$$\frac{d^2 x^i}{dt^2} \approx -\frac{1}{2}\,\partial^i h_{00}\,c^2$$</EquationBlock>
+<EquationBlock id="EQ.02">$$\frac{d^2 x^i}{dt^2} \approx \frac{1}{2}\,\partial^i h_{00}\,c^2$$</EquationBlock>
 
 This is Newton's second law for a particle in a potential, with the right-hand side playing the role of the gravitational acceleration $\mathbf{g} = -\nabla\Phi$. The only metric component that drives slow-motion geodesics is $h_{00}$ — the time-time perturbation. All of the spatial components of the metric are irrelevant at this order.
 
@@ -77,7 +77,7 @@ The dimensionless parameter $\varepsilon = |\Phi|/c^2$ measures how far from fla
 - **Earth's surface:** $\Phi \approx -6.25 \times 10^7\ \mathrm{J/kg}$, so $\varepsilon \approx 6.9 \times 10^{-10}$. The GPS correction from §05.3 comes from how this potential weakens between the ground and the satellites — a part-per-billion effect, yet large enough to accumulate a net 38 microseconds per day.
 - **Solar surface:** $\Phi \approx -1.9 \times 10^{11}\ \mathrm{J/kg}$, so $\varepsilon \approx 2 \times 10^{-6}$. The red-shift of solar spectral lines is measured to this precision.
 - **Neutron star surface:** $\varepsilon \approx 0.1$–$0.3$. The linear approximation begins to fail; post-Newtonian corrections at second order matter.
-- **Black hole horizon:** $\varepsilon \to \frac{1}{2}$ formally. The metric perturbation $h_{00} \to -1$ and $g_{00} \to 0$ — the time component of the metric vanishes, signalling the coordinate singularity of the event horizon. The linearised theory has completely broken down here.
+- **Black hole horizon:** $\varepsilon \to \frac{1}{2}$ formally. The metric perturbation $h_{00} \to 1$ and $g_{00} \to 0$ — the time component of the metric vanishes, signalling the coordinate singularity of the event horizon. The linearised theory has completely broken down here.
 
 Newton's gravity is the leading order of a perturbation series in $\varepsilon$. It is not wrong — it is a truncation of the deeper theory, accurate to extraordinary precision wherever $\varepsilon \ll 1$.
 
@@ -87,7 +87,7 @@ Newton's gravity is the leading order of a perturbation series in $\varepsilon$.
 
 Now take the same weak-field limit on the left-hand side of the EFE. Expand the <Term slug="einstein-tensor" /> $G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}R\,g_{\mu\nu}$ to first order in $h$. The 00-component in the static case reduces to
 
-$$G_{00} \approx \nabla^2 h_{00}$$
+$$G_{00} \approx -\nabla^2 h_{00}$$
 
 (all time-derivative terms vanish by the static assumption; the spatial Laplacian of $h_{00}$ survives).
 
@@ -97,7 +97,7 @@ $$T_{00} \approx \rho c^2$$
 
 The 00-component of the full EFE, $G_{\mu\nu} = \frac{8\pi G}{c^4}\,T_{\mu\nu}$, therefore becomes
 
-$$\nabla^2 h_{00} = \frac{8\pi G}{c^4}\,\rho c^2 = \frac{8\pi G \rho}{c^2}$$
+$$-\nabla^2 h_{00} = \frac{8\pi G}{c^4}\,\rho c^2 = \frac{8\pi G \rho}{c^2}$$
 
 Substitute EQ.03, $h_{00} = -2\Phi/c^2$:
 

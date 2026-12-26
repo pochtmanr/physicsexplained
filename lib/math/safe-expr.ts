@@ -33,12 +33,19 @@ export const SAFE_MATH_FUNCTIONS: ReadonlySet<string> = new Set([
 export interface SafeExprOptions {
   /** Node types allowed on top of plain scalar arithmetic. */
   extraNodeTypes?: readonly string[];
+  /**
+   * Function names allowed on top of `SAFE_MATH_FUNCTIONS`. For a caller that
+   * supplies those functions itself in the evaluation scope (the equation
+   * solver's `ellipk`); expressions from outside never get them.
+   */
+  extraFunctions?: readonly string[];
 }
 
 export type SafeExprResult = { ok: true } | { ok: false; reason: string };
 
 export function checkSafeExpr(root: MathNode, opts: SafeExprOptions = {}): SafeExprResult {
   const extra = new Set(opts.extraNodeTypes ?? []);
+  const extraFunctions = new Set(opts.extraFunctions ?? []);
   let reason: string | null = null;
 
   root.traverse((node) => {
@@ -52,7 +59,7 @@ export function checkSafeExpr(root: MathNode, opts: SafeExprOptions = {}): SafeE
       // a parenthesised expression) is a computed callee.
       const fn = (node as unknown as { fn?: { type?: string; name?: string } }).fn;
       const name = fn?.type === "SymbolNode" ? fn.name : undefined;
-      if (!name || !SAFE_MATH_FUNCTIONS.has(name)) {
+      if (!name || !(SAFE_MATH_FUNCTIONS.has(name) || extraFunctions.has(name))) {
         reason = `unsupported function${name ? ` "${name}"` : ""}`;
       }
     }

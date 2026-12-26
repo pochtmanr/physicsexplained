@@ -94,45 +94,20 @@
   min-height: 0;
 }
 
-.head {
-  position: relative;
-  z-index: 1;
+/* Show the chat list, and New chat: two round buttons over the top corner of
+   the conversation while the list is out of view. No bar, so the conversation
+   has the card's full height. `--ask-top` keeps a transcript clear of them. */
+.body {
+  --ask-top: 3rem;
+}
+
+.float {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 2;
   display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 0.5rem;
-  height: 3rem;
-  padding-inline: 0.5rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-fg-4) 50%, transparent);
-}
-
-.title {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.875rem;
-  color: var(--color-fg-0);
-}
-
-.title[data-brand="true"] {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-cyan-dim);
-}
-
-.newLabel {
-  display: none;
-}
-
-@container (min-width: 520px) {
-  .newLabel {
-    display: inline;
-  }
+  gap: 0.375rem;
 }
 
 /* ── Wide card: the list is a column ───────────────────────────────────── */
@@ -156,22 +131,17 @@
     display: none;
   }
 
-  .scrim,
-  .closeList {
+  .scrim {
     display: none;
   }
 
-  /* The list has its own New chat while it is in view. */
-  .card[data-collapsed="false"] .headNew {
+  /* The list has its own two buttons while it is in view. */
+  .card[data-collapsed="false"] .float {
     display: none;
   }
-}
 
-/* ── Short screens (a phone on its side) ───────────────────────────────── */
-
-@media (max-height: 480px) {
-  .head {
-    height: 2.5rem;
+  .card[data-collapsed="false"] .body {
+    --ask-top: 0px;
   }
 }
 

@@ -4,7 +4,7 @@
   "whenToUse": "For the entropy and the radiated power of a black hole, and with the area theorem to limit what a merger can radiate.",
   "whenNotTo": "For a rotating hole, whose area is smaller at the same mass.",
   "commonMistakes": "Using the area of a sphere with the mass in place of the radius. Forgetting that doubling the mass makes the area four times larger.",
-  "validity": "Exact for a Schwarzschild black hole. The solver uses the form with M; with r_s known, use A = 4πr_s².",
+  "validity": "Exact for a Schwarzschild black hole.",
   "symbols": {
     "A": "Area of the event horizon.",
     "r_s": "Schwarzschild radius of the black hole, 2GM/c².",

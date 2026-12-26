@@ -35,7 +35,7 @@ It eats $p$ covectors and $q$ vectors and returns a number. Linearly in each slo
   <TensorRankScene />
 </SceneCard>
 
-The scene above is the single most important picture in tensor calculus. A rank-(1, 3) tensor has 4 upper slots and 3 lower slots — 256 components in 4D. But those 256 numbers are not arbitrary: they are the components of one geometric object in one basis, and they transform in a completely determined way when you change coordinates. The transformation law is what makes a tensor a tensor.
+The scene above is the single most important picture in tensor calculus. A rank-(1, 3) tensor has 1 upper slot and 3 lower slots — 256 components in 4D. But those 256 numbers are not arbitrary: they are the components of one geometric object in one basis, and they transform in a completely determined way when you change coordinates. The transformation law is what makes a tensor a tensor.
 
 </Section>
 
@@ -45,7 +45,7 @@ Pick a coordinate chart $x^\mu$ on the manifold. The coordinate vectors $\partia
 
 $$T^{\mu_1\cdots\mu_p}{}_{\nu_1\cdots\nu_q}$$
 
-The full tensor is recovered by summing over all index combinations — the **Einstein summation convention**: any index repeated once up and once down is summed over. A tensor of type (0, 2), for example, expands as
+The full tensor is recovered by summing over all index combinations — the **Einstein summation convention**: any index repeated once up and once down is summed over. A tensor of type (2, 0), for example, expands as
 
 <EquationBlock id="EQ.01">
 $$T = T^{\mu\nu} \, \mathbf{e}_\mu \otimes \mathbf{e}_\nu$$
@@ -123,7 +123,7 @@ The transformation laws are not an inconvenience to be managed. They are the ent
 
 Albert Einstein learned this machinery from Marcel Grossmann in 1912, when he was searching for a relativistic theory of gravity that would be valid in any coordinate system — not just inertial frames. The tensor calculus of Ricci and Levi-Civita was the answer. The Einstein field equations
 
-$$G_{\mu\nu} = 8\pi G\, T_{\mu\nu}$$
+$$G_{\mu\nu} = \frac{8\pi G}{c^4}\, T_{\mu\nu}$$
 
 are a tensor equation: $G_{\mu\nu}$ on the left (the Einstein tensor, a (0,2) object built from the curvature of spacetime) equals $T_{\mu\nu}$ on the right (the stress-energy tensor, a (0,2) object built from the distribution of matter and energy). Both sides transform identically under any coordinate change. The equation is therefore valid on a mountaintop, in free-fall, in polar coordinates, in Kruskal coordinates deep inside a black hole — in any chart on the manifold.
 

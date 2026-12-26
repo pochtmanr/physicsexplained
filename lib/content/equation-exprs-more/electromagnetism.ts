@@ -1,3 +1,5 @@
+import type { EquationRelation } from "../equation-exprs";
+
 /**
  * Solver expressions for the electromagnetism equations added after the first pass.
  * Same format and rules as `EQUATION_EXPRS` in ../equation-exprs.ts, which
@@ -66,15 +68,12 @@ export const ELECTROMAGNETISM_MORE_EXPRS: Readonly<Record<string, Readonly<Recor
   "rl-current-growth": { I: "V_0/R*(1 - exp(-t/tau))", V_0: "I*R/(1 - exp(-t/tau))", R: "V_0/I*(1 - exp(-t/tau))", t: "-tau*log(1 - I*R/V_0)", tau: "-t/log(1 - I*R/V_0)" },
   "rl-current-decay": { I: "I_0*exp(-t/tau)", I_0: "I*exp(t/tau)", t: "tau*log(I_0/I)", tau: "t/log(I_0/I)" },
   "lc-resonant-frequency": { omega_0: "1/sqrt(L*C)", L: "1/(omega_0^2*C)", C: "1/(omega_0^2*L)" },
-  "rlc-quality-factor": { Q: "sqrt(L/C)/R", R: "sqrt(L/C)/Q", L: "Q^2*R^2*C", C: "L/(Q^2*R^2)" },
-  "rlc-bandwidth": { dw: "R/L", R: "L*dw", L: "R/dw" },
   "ac-voltage-waveform": { v: "V_0*cos(omega*t + phi)", V_0: "v/cos(omega*t + phi)" },
   "ac-average-power": { P_avg: "V_rms*I_rms*cos(phi)", V_rms: "P_avg/(I_rms*cos(phi))", I_rms: "P_avg/(V_rms*cos(phi))", phi: "acos(P_avg/(V_rms*I_rms))" },
   "coupling-coefficient": { k: "M/sqrt(L_p*L_s)", M: "k*sqrt(L_p*L_s)", L_p: "M^2/(k^2*L_s)", L_s: "M^2/(k^2*L_p)" },
   "transformer-voltage-ratio": { V_s: "V_p*N_s/N_p", V_p: "V_s*N_p/N_s", N_s: "N_p*V_s/V_p", N_p: "N_s*V_p/V_s" },
   "ideal-transformer-power": { V_p: "V_s*I_s/I_p", I_p: "V_s*I_s/V_p", V_s: "V_p*I_p/I_s", I_s: "V_p*I_p/V_s" },
   "transformer-current-ratio": { I_s: "I_p*N_p/N_s", I_p: "I_s*N_s/N_p", N_p: "N_s*I_s/I_p", N_s: "N_p*I_p/I_s" },
-  "transmission-line-loss": { P_loss: "(P_load/V)^2*R", P_load: "V*sqrt(P_loss/R)", V: "P_load*sqrt(R/P_loss)", R: "P_loss*(V/P_load)^2" },
   "transmission-line-wave-speed": { v: "1/sqrt(L*C)", L: "1/(v^2*C)", C: "1/(v^2*L)" },
   "characteristic-impedance": { Z_0: "sqrt(L/C)", L: "Z_0^2*C", C: "L/Z_0^2" },
   "reflection-coefficient": { Gamma: "(Z_L - Z_0)/(Z_L + Z_0)", Z_L: "Z_0*(1 + Gamma)/(1 - Gamma)", Z_0: "Z_L*(1 - Gamma)/(1 + Gamma)" },
@@ -111,7 +110,6 @@ export const ELECTROMAGNETISM_MORE_EXPRS: Readonly<Record<string, Readonly<Recor
   "double-slit-fringe-position": { y_m: "m*lambda*L/d", m: "y_m*d/(lambda*L)", lambda: "y_m*d/(m*L)", L: "y_m*d/(m*lambda)", d: "m*lambda*L/y_m" },
   "thin-film-phase-difference": { dphi: "4*pi*n_f*d/lambda + pi", n_f: "(dphi - pi)*lambda/(4*pi*d)", d: "(dphi - pi)*lambda/(4*pi*n_f)", lambda: "4*pi*n_f*d/(dphi - pi)" },
   "newtons-rings-radius": { r_m: "sqrt(m*lambda*R)", m: "r_m^2/(lambda*R)", lambda: "r_m^2/(m*R)", R: "r_m^2/(m*lambda)" },
-  "coherence-length": { L_c: "lambda^2/dlambda", lambda: "sqrt(L_c*dlambda)", dlambda: "lambda^2/L_c" },
   "single-slit-first-minimum": { theta_min: "asin(lambda/a)", lambda: "a*sin(theta_min)", a: "lambda/sin(theta_min)" },
   "double-refraction-walkoff": { dx: "d*(tan(theta_o) - tan(theta_e))", d: "dx/(tan(theta_o) - tan(theta_e))", theta_o: "atan(dx/d + tan(theta_e))", theta_e: "atan(tan(theta_o) - dx/d)" },
   "wave-plate-retardation": { dphi: "2*pi*(n_e - n_o)*d/lambda", lambda: "2*pi*(n_e - n_o)*d/dphi", n_e: "n_o + lambda*dphi/(2*pi*d)", n_o: "n_e - lambda*dphi/(2*pi*d)", d: "lambda*dphi/(2*pi*(n_e - n_o))" },
@@ -124,7 +122,6 @@ export const ELECTROMAGNETISM_MORE_EXPRS: Readonly<Record<string, Readonly<Recor
   "lienard-power-parallel": { P: "gamma^6*q^2*a^2/(6*pi*epsilon_0*c^3)", gamma: "(6*pi*epsilon_0*c^3*P/(q^2*a^2))^(1/6)", a: "sqrt(6*pi*epsilon_0*c^3*P)/(q*gamma^3)", q: "sqrt(6*pi*epsilon_0*c^3*P)/(a*gamma^3)" },
   "thomson-cross-section": { sigma_T: "8*pi*r_e^2/3", r_e: "sqrt(3*sigma_T/(8*pi))" },
   "classical-electron-radius": { r_e: "q^2/(4*pi*epsilon_0*m_e*c^2)" },
-  "dipole-near-far-boundary": { r_t: "c/omega", omega: "c/r_t" },
   "dipole-far-field": { E: "-mu_0*p_0*omega^2*sin(theta)*cos(omega*(t - r/c))/(4*pi*r)", p_0: "-4*pi*r*E/(mu_0*omega^2*sin(theta)*cos(omega*(t - r/c)))" },
   "dipole-radiation-pattern": { dPdOmega: "mu_0*p_0^2*omega^4*sin(theta)^2/(32*pi^2*c)", p_0: "4*pi/(omega^2*sin(theta))*sqrt(2*c*dPdOmega/mu_0)", theta: "asin(sqrt(32*pi^2*c*dPdOmega/(mu_0*p_0^2*omega^4)))" },
   "dipole-radiated-power": { P: "mu_0*p_0^2*omega^4/(12*pi*c)", p_0: "sqrt(12*pi*c*P/mu_0)/omega^2", omega: "(12*pi*c*P/(mu_0*p_0^2))^(1/4)" },
@@ -146,8 +143,115 @@ export const ELECTROMAGNETISM_MORE_EXPRS: Readonly<Record<string, Readonly<Recor
   "moving-wire-net-charge": { rho_net: "e*n_0*(gamma - 1/gamma)", n_0: "rho_net/(e*(gamma - 1/gamma))" },
 
   // ── Foundations ──
-  "aharonov-bohm-phase": { dphi: "q*Phi_B/hbar", q: "hbar*dphi/Phi_B", Phi_B: "hbar*dphi/q" },
   "flux-quantum-period": { Phi_0: "h/q", q: "h/Phi_0" },
   "dirac-quantization-condition": { q: "2*pi*n*hbar/g", g: "2*pi*n*hbar/q", n: "q*g/(2*pi*hbar)" },
   "schwinger-anomalous-moment": { a_e: "alpha/(2*pi)", alpha: "2*pi*a_e" },
+};
+
+/**
+ * Entries of this branch that state several relations at once. Same format and
+ * rules as `EQUATION_RELATIONS` in ../equation-exprs.ts, which spreads this in.
+ * A slug is here or in the table above, never both.
+ */
+export const ELECTROMAGNETISM_MORE_RELATIONS: Readonly<Record<string, readonly EquationRelation[]>> = {
+  // ── Circuits ──
+  // Q = (1/R)√(L/C) = ω₀L/R; the two are equal because ω₀ = 1/√(LC), which
+  // the page gives as the meaning of ω₀.
+  "rlc-quality-factor": [
+    { label: "from R, L and C", exprs: { Q: "sqrt(L/C)/R", R: "sqrt(L/C)/Q", L: "Q^2*R^2*C", C: "L/(Q^2*R^2)" } },
+    { label: "from the resonant frequency", exprs: { Q: "omega_0*L/R", omega_0: "Q*R/L", L: "Q*R/omega_0", R: "omega_0*L/Q" } },
+    { label: "resonant frequency", exprs: { omega_0: "1/sqrt(L*C)", L: "1/(omega_0^2*C)", C: "1/(omega_0^2*L)" } },
+  ],
+  // Δω ≈ R/L = ω₀/Q, with Q = ω₀L/R as the page defines it.
+  "rlc-bandwidth": [
+    { label: "from R and L", exprs: { dw: "R/L", R: "L*dw", L: "R/dw" } },
+    { label: "from the quality factor", exprs: { dw: "omega_0/Q", omega_0: "Q*dw", Q: "omega_0/dw" } },
+    { label: "quality factor", exprs: { Q: "omega_0*L/R", omega_0: "Q*R/L", L: "Q*R/omega_0", R: "omega_0*L/Q" } },
+  ],
+  // P_loss = I²R = (P_load/V)²R, with I = P_load/V.
+  "transmission-line-loss": [
+    {
+      label: "from delivered power and voltage",
+      exprs: { P_loss: "(P_load/V)^2*R", P_load: "V*sqrt(P_loss/R)", V: "P_load*sqrt(R/P_loss)", R: "P_loss*(V/P_load)^2" },
+    },
+    { label: "from the current", exprs: { P_loss: "I^2*R", I: "sqrt(P_loss/R)", R: "P_loss/I^2" } },
+    { label: "line current", exprs: { I: "P_load/V", P_load: "I*V", V: "P_load/I" } },
+  ],
+
+  // ── Optics ──
+  // L_c = cτ_c = λ²/Δλ. The spectral form was the solver's first; the last
+  // relation is the two stated ones put together.
+  "coherence-length": [
+    { label: "from the spectral width", exprs: { L_c: "lambda^2/dlambda", lambda: "sqrt(L_c*dlambda)", dlambda: "lambda^2/L_c" } },
+    { label: "from the coherence time", exprs: { L_c: "c*tau_c", tau_c: "L_c/c" } },
+    {
+      label: "coherence time from the spectral width",
+      exprs: { tau_c: "lambda^2/(c*dlambda)", lambda: "sqrt(c*tau_c*dlambda)", dlambda: "lambda^2/(c*tau_c)" },
+    },
+  ],
+
+  // ── Radiation ──
+  // r_t = c/ω = λ/2π, equal because λ = 2πc/ω.
+  "dipole-near-far-boundary": [
+    { label: "from the angular frequency", exprs: { r_t: "c/omega", omega: "c/r_t" } },
+    { label: "from the wavelength", exprs: { r_t: "lambda/(2*pi)", lambda: "2*pi*r_t" } },
+    { label: "wavelength and angular frequency", exprs: { lambda: "2*pi*c/omega", omega: "2*pi*c/lambda" } },
+  ],
+  // The two components of the quasi-static field; p is the moment at the
+  // retarded time, a number here.
+  "dipole-near-field": [
+    {
+      label: "radial component",
+      exprs: {
+        E_r: "2*p*cos(theta)/(4*pi*epsilon_0*r^3)",
+        p: "4*pi*epsilon_0*r^3*E_r/(2*cos(theta))",
+        r: "cbrt(2*p*cos(theta)/(4*pi*epsilon_0*E_r))",
+        theta: "acos(4*pi*epsilon_0*r^3*E_r/(2*p))",
+      },
+    },
+    {
+      label: "component along θ",
+      exprs: {
+        E_theta: "p*sin(theta)/(4*pi*epsilon_0*r^3)",
+        p: "4*pi*epsilon_0*r^3*E_theta/sin(theta)",
+        r: "cbrt(p*sin(theta)/(4*pi*epsilon_0*E_theta))",
+        theta: "asin(4*pi*epsilon_0*r^3*E_theta/p)",
+      },
+    },
+  ],
+
+  // ── Electromagnetism and relativity ──
+  // cρ' = γ(cρ − βJ_x) divided through by c, and J'_x = γ(J_x − βcρ). γ and β
+  // are both symbols of the entry; the last relation is the one that ties them.
+  "four-current-boost": [
+    {
+      label: "charge density",
+      exprs: {
+        rho_new: "gamma*(rho - beta*J_x/c)",
+        rho: "rho_new/gamma + beta*J_x/c",
+        J_x: "c*(rho - rho_new/gamma)/beta",
+        beta: "c*(rho - rho_new/gamma)/J_x",
+        gamma: "rho_new/(rho - beta*J_x/c)",
+      },
+    },
+    {
+      label: "current density",
+      exprs: {
+        J_x_new: "gamma*(J_x - beta*c*rho)",
+        J_x: "J_x_new/gamma + beta*c*rho",
+        rho: "(J_x - J_x_new/gamma)/(beta*c)",
+        beta: "(J_x - J_x_new/gamma)/(c*rho)",
+        gamma: "J_x_new/(J_x - beta*c*rho)",
+      },
+    },
+    { label: "Lorentz factor", exprs: { gamma: "1/sqrt(1 - beta^2)", beta: "sqrt(1 - 1/gamma^2)" } },
+  ],
+
+  // ── Foundations ──
+  // Δφ = qΦ_B/ħ = 2πΦ_B/Φ₀, with Φ₀ = h/|q| = 2πħ/|q|.
+  "aharonov-bohm-phase": [
+    { label: "from the charge", exprs: { dphi: "q*Phi_B/hbar", q: "hbar*dphi/Phi_B", Phi_B: "hbar*dphi/q" } },
+    { label: "from the flux quantum", exprs: { dphi: "2*pi*Phi_B/Phi_0", Phi_B: "dphi*Phi_0/(2*pi)", Phi_0: "2*pi*Phi_B/dphi" } },
+    { label: "flux quantum (q found as a magnitude)", exprs: { Phi_0: "2*pi*hbar/abs(q)", q: "2*pi*hbar/Phi_0" } },
+  ],
 };

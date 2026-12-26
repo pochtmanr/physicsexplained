@@ -57,6 +57,8 @@ export const equations: readonly Equation[] = [
       RELEASE_ANGLE,
       { key: "omega", tex: "\\omega", unit: "rad/s" },
       { key: "t", tex: "t", unit: "s" },
+      GRAVITY,
+      LENGTH,
     ],
     forms: [{ solvesFor: "theta0", tex: "\\theta_0 = \\frac{\\theta}{\\cos(\\omega t)}" }],
     relatedEquations: ["pendulum-frequency", "small-angle-pendulum-period", "shm-position", "simple-harmonic-motion"],

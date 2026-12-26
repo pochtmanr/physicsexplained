@@ -106,7 +106,7 @@ The time derivative of momentum density equals the negative divergence of the st
 In flat Minkowski spacetime, $\nabla^\mu = \partial^\mu$ and these equations reduce to the classical conservation laws of fluid mechanics. In curved spacetime, $\nabla^\mu$ is the covariant derivative, and the equations automatically incorporate the effects of gravity on the matter — without any additional input. Gravity acts on the matter through the Christoffel symbols hidden inside $\nabla^\mu$, which are themselves determined by $T_{\mu\nu}$ through the field equations.
 
 <Callout variant="math">
-The conservation law $\nabla^\mu T_{\mu\nu} = 0$ is not imposed on $T_{\mu\nu}$ from outside. In GR it follows automatically from the Bianchi identity $\nabla^\mu G_{\mu\nu} = 0$, which is a geometric identity satisfied by any metric. Because $G_{\mu\nu} = 8\pi G\, T_{\mu\nu}$, the Bianchi identity implies $\nabla^\mu T_{\mu\nu} = 0$. The conservation of energy and momentum is thus encoded in the geometry of spacetime itself.
+The conservation law $\nabla^\mu T_{\mu\nu} = 0$ is not imposed on $T_{\mu\nu}$ from outside. In GR it follows automatically from the Bianchi identity $\nabla^\mu G_{\mu\nu} = 0$, which is a geometric identity satisfied by any metric. Because $G_{\mu\nu} = \frac{8\pi G}{c^4}\, T_{\mu\nu}$, the Bianchi identity implies $\nabla^\mu T_{\mu\nu} = 0$. The conservation of energy and momentum is thus encoded in the geometry of spacetime itself.
 </Callout>
 
 </Section>
@@ -123,7 +123,7 @@ close the loop. The geometry side $G_{\mu\nu}$ encodes the curvature of spacetim
 
 Beyond fluids, any field theory contributes its own $T_{\mu\nu}$. For the electromagnetic field, the stress-energy tensor is constructed from the field-strength tensor $F_{\mu\lambda}$ as
 
-$$T_{\mu\nu}^{\text{EM}} = \frac{1}{\mu_0}\left(F_{\mu\lambda} F_\nu{}^\lambda - \frac{1}{4} g_{\mu\nu} F_{\lambda\rho} F^{\lambda\rho}\right)$$
+$$T_{\mu\nu}^{\text{EM}} = \frac{1}{\mu_0}\left(\frac{1}{4} g_{\mu\nu} F_{\lambda\rho} F^{\lambda\rho} - F_{\mu\lambda} F_\nu{}^\lambda\right)$$
 
 This single expression encodes the electromagnetic energy density, the Poynting vector, and the Maxwell stress tensor. It is traceless — confirming the radiation pressure relation $p = \rho c^2/3$ — and satisfies $\nabla^\mu T_{\mu\nu}^{\text{EM}} = 0$ when Maxwell's equations hold. The full derivation lives at the [electromagnetic field tensor](/relativity/the-electromagnetic-field-tensor) page.
 

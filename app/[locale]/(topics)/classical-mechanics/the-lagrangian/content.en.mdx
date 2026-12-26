@@ -102,28 +102,28 @@ The rest of this page is a tour of that fact. One system, one Lagrangian, one cr
 
 We already solved the simple pendulum in FIG.01 by balancing torques and a restoring force. Lagrange's way is faster.
 
-Pick *θ*, the angle from vertical, as the generalised coordinate. The bob's velocity is *Lθ̇*, so the kinetic energy is
+Pick *θ*, the angle from vertical, as the generalised coordinate. The bob's velocity is *ℓθ̇*, so the kinetic energy is
 
 <Callout variant="math">
-T = ½ m L² θ̇².
+T = ½ m ℓ² θ̇².
 </Callout>
 
-The height above the lowest point is *L(1 − cos θ)*, so the potential energy is
+The height above the lowest point is *ℓ(1 − cos θ)*, so the potential energy is
 
 <Callout variant="math">
-V = m g L (1 − cos θ).
+V = m g ℓ (1 − cos θ).
 </Callout>
 
 The Lagrangian is the difference:
 
 <EquationBlock id="EQ.03">
-  <span className="font-mono text-lg">L = ½ m L² θ̇² − m g L (1 − cos θ)</span>
+  <span className="font-mono text-lg">L = ½ m ℓ² θ̇² − m g ℓ (1 − cos θ)</span>
 </EquationBlock>
 
-Now turn the crank. *∂L/∂θ̇* = *m L² θ̇*; its time derivative is *m L² θ̈*. *∂L/∂θ* = *−m g L sin θ*. Plug into the Euler-Lagrange equation:
+Now turn the crank. *∂L/∂θ̇* = *m ℓ² θ̇*; its time derivative is *m ℓ² θ̈*. *∂L/∂θ* = *−m g ℓ sin θ*. Plug into the Euler-Lagrange equation:
 
 <EquationBlock id="EQ.04">
-  <span className="font-mono text-lg">m L² θ̈ + m g L sin θ = 0    ⟹    θ̈ = −(g / L) sin θ</span>
+  <span className="font-mono text-lg">m ℓ² θ̈ + m g ℓ sin θ = 0    ⟹    θ̈ = −(g / ℓ) sin θ</span>
 </EquationBlock>
 
 The mass dropped out. The rod length and gravity survive. That's the full nonlinear pendulum equation we met in FIG.04 — derived in three lines of partials instead of a page of geometry. Notice in particular that we never wrote down the rod's tension, because *θ* is the only coordinate we have and constraint forces that act perpendicular to *θ* simply cannot appear in *L*. They were eliminated the moment we picked the coordinate.
@@ -132,16 +132,16 @@ The mass dropped out. The rod length and gravity survive. That's the full nonlin
 
 <Section index={6} title="Example 2 — the double pendulum">
 
-Attach a second pendulum to the end of the first. Let *θ₁* be the angle of the upper rod from vertical, *θ₂* the angle of the lower rod, and assume for simplicity that each rod has length *L* and each bob has mass *m*.
+Attach a second pendulum to the end of the first. Let *θ₁* be the angle of the upper rod from vertical, *θ₂* the angle of the lower rod, and assume for simplicity that each rod has length *ℓ* and each bob has mass *m*.
 
 Try to do this with Newton. You need the position and velocity of each bob in Cartesians, expressed through *θ₁* and *θ₂* and their derivatives. You need the tensions in both rods. You need to resolve forces along and perpendicular to each rod. You will fill a page with sines and cosines and tangents. The algebra is doable but miserable, and students routinely lose a term in it.
 
 Now try it Lagrange's way.
 
-The upper bob moves on a circle of radius *L* about the pivot, so *T₁ = ½ m L² θ̇₁²*. The lower bob's velocity is the vector sum of the upper bob's velocity and its own rotation about the upper bob; square it, and the cross term ends up as *2 L² θ̇₁ θ̇₂ cos(θ₁ − θ₂)*. Heights add the same way. Put it all together:
+The upper bob moves on a circle of radius *ℓ* about the pivot, so *T₁ = ½ m ℓ² θ̇₁²*. The lower bob's velocity is the vector sum of the upper bob's velocity and its own rotation about the upper bob; square it, and the cross term ends up as *2 ℓ² θ̇₁ θ̇₂ cos(θ₁ − θ₂)*. Heights add the same way. Put it all together:
 
 <EquationBlock id="EQ.05">
-  <span className="font-mono text-base">L = ½(m₁+m₂) L₁² θ̇₁² + ½ m₂ L₂² θ̇₂² + m₂ L₁ L₂ θ̇₁ θ̇₂ cos(θ₁−θ₂) + (m₁+m₂) g L₁ cos θ₁ + m₂ g L₂ cos θ₂</span>
+  <span className="font-mono text-base">L = ½(m₁+m₂) ℓ₁² θ̇₁² + ½ m₂ ℓ₂² θ̇₂² + m₂ ℓ₁ ℓ₂ θ̇₁ θ̇₂ cos(θ₁−θ₂) + (m₁+m₂) g ℓ₁ cos θ₁ + m₂ g ℓ₂ cos θ₂</span>
 </EquationBlock>
 
 That's it. Two lines of setup. The Euler-Lagrange machinery then produces two coupled second-order equations for *θ̇₁* and *θ̇₂* — we'll spare you the explicit form; they live in the `lagrangian-mechanics.ts` module and they are, bluntly, ugly. But you never had to draw a free-body diagram, you never wrote down a tension, and you never resolved forces along an axis. The coordinates are *θ₁* and *θ₂* from start to finish.

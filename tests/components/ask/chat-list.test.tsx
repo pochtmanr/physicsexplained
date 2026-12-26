@@ -77,7 +77,7 @@ describe("ChatList", () => {
   it("groups the chats and marks the open one", () => {
     pathname = "/ask/c2";
     renderPane([chat("c1", "Tides", 30, true), chat("c2", "Why is the sky blue?", 0), chat("c3", "Entropy", 20)]);
-    expect(within(screen.getByRole("region", { name: "Starred" })).getByText("Tides")).toBeTruthy();
+    expect(within(screen.getByRole("region", { name: "Bookmarked" })).getByText("Tides")).toBeTruthy();
     expect(within(screen.getByRole("region", { name: "Earlier" })).getByText("Entropy")).toBeTruthy();
     const open = within(screen.getByRole("region", { name: "Today" })).getByText("Why is the sky blue?");
     expect(open.getAttribute("data-active")).toBe("true");

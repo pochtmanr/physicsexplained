@@ -28,9 +28,10 @@ import type { AsideLink } from "@/components/layout/aside-links";
 import { makeTopicMetadata } from "@/lib/seo/topic-metadata";
 import { TopicPageSeo } from "@/components/seo/topic-page-seo";
 
-// Every valid slug is in the registry below, so an unknown one is a 404
-// without a database round-trip.
-export const dynamicParams = false;
+// An unknown slug must reach this page so that it answers with the 404 of
+// the locale layout (navigation, the reader's language). `dynamicParams =
+// false` would answer it with app/not-found.tsx: English, no navigation.
+// The registry check below keeps it a 404 without a database round-trip.
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -54,6 +55,7 @@ export default async function PhysicistPage({
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+  if (!PHYSICISTS.some((person) => person.slug === slug)) notFound();
 
   const entry = await getContentEntry("physicist", slug, locale);
   if (!entry) notFound();

@@ -4,7 +4,7 @@
   "whenToUse": "For a Michelson interferometer with Fabry–Pérot arm cavities, such as LIGO, Virgo and KAGRA.",
   "whenNotTo": "For waves whose period is shorter than the time the light stays in the arms: the response then falls.",
   "commonMistakes": "Leaving out the factor 2 for the trip out and back. Forgetting the gain from the cavities. Reading the phase in degrees.",
-  "validity": "For wave periods long compared with the storage time of the light in the arms. The solver uses the form with hL; with ΔL known, use Δφ = (2π/λ)·2𝓑·ΔL.",
+  "validity": "For wave periods long compared with the storage time of the light in the arms.",
   "symbols": {
     "dphi": "Phase difference between the light from the two arms.",
     "lambda": "Wavelength of the laser (1064 nm in LIGO).",

@@ -31,7 +31,7 @@ In 1842 <PhysicistLink slug="christian-doppler" /> stood in a Prague lecture hal
 The classical formula Doppler wrote, for a source moving directly toward or away from the observer through a stationary medium, is
 
 <EquationBlock id="EQ.01">
-$$ f_{\text{obs}} = f_{\text{emit}} \cdot (1 - \beta), \qquad \beta = v/c. $$
+$$ f_{\text{obs}} = \frac{f_{\text{emit}}}{1 + \beta}, \qquad \beta = v/c. $$
 </EquationBlock>
 
 This is fine for sound. For light it is wrong in two ways the 19th century could not catch — wrong because it secretly assumes a medium (the aether), and wrong because it ignores that *the source's clock runs slow* in the observer's frame. Buys-Ballot tested EQ.01 with a brass band on a moving train in 1845 and got the sound case dead right, which seemed to settle the matter. It didn't. The sound case was the easy half.
@@ -60,7 +60,7 @@ Take the reciprocal to get the observed frequency, and substitute $\gamma = 1/\s
 $$ f_{\text{obs}} = f_{\text{emit}} \cdot \sqrt{\frac{1-\beta}{1+\beta}}. $$
 </EquationBlock>
 
-That is the **longitudinal relativistic Doppler factor**. It is the headline equation of §02.5. Two pieces are stitched into one square root: the classical $(1-\beta)$ wavefront-spacing piece, and the $1/\gamma$ time-dilation piece. Below the radical the two pieces multiply to give $1 - \beta^2$ — exactly the combination that makes $\gamma$ appear, and exactly the combination that the classical formula was missing.
+That is the **longitudinal relativistic Doppler factor**. It is the headline equation of §02.5. Two pieces are stitched into one square root: the classical $1/(1+\beta)$ wavefront-spacing piece, and the $1/\gamma$ time-dilation piece. Below the radical the two pieces multiply to give $1 - \beta^2$ — exactly the combination that makes $\gamma$ appear, and exactly the combination that the classical formula was missing.
 
 <SceneCard caption="FIG.10a — A source moving along the line of sight; β slider runs −0.95 to +0.95. The visible-spectrum bar at the bottom slides red as the source recedes, blue as it approaches. The numerical readout is f_obs / f_emit by EQ.04.">
   <RedshiftBlueshiftScene />
@@ -102,7 +102,7 @@ Whenever the relativistic formula does something the classical one cannot, there
 $$ f_{\text{obs}} = \frac{f_{\text{emit}}}{\gamma\,(1 - \beta\cos\theta_{\text{obs}})}. $$
 </EquationBlock>
 
-Set $\theta_{\text{obs}} = 0$ (source directly receding from observer, head-on photon arriving) and EQ.06 reduces to EQ.04. Set $\theta_{\text{obs}} = \pi/2$ (photon arriving from a source dead abeam in the observer frame) and EQ.06 reduces to EQ.05. The two equations of §02.5 are not separate physics — they are the parallel and perpendicular limits of one relativistic angle-dependent factor.
+Here $\theta_{\text{obs}}$ is the angle, in the observer's frame, between the source's velocity and the line from the source to the observer, so $\theta_{\text{obs}} = 0$ is a source heading straight at the observer. Set $\theta_{\text{obs}} = \pi$ (source directly receding from observer) and EQ.06 reduces to EQ.04. Set $\theta_{\text{obs}} = \pi/2$ (photon arriving from a source dead abeam in the observer frame) and EQ.06 reduces to EQ.05. The two equations of §02.5 are not separate physics — they are the parallel and perpendicular limits of one relativistic angle-dependent factor.
 
 The angle that *matters* is $\theta_{\text{obs}}$, the angle at which the photon arrives in the observer's frame. Aberration shifts incoming light forward — a star perpendicular to the source's motion in the source frame will appear pushed *toward* the direction of motion in the observer frame. Stellar aberration was first measured by Bradley in 1728 and explained Newtonianly; the relativistic version of the same calculation falls out of EQ.06 with $\beta = v_{\text{Earth}}/c$.
 

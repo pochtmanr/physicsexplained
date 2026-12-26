@@ -14,8 +14,8 @@ import { resolveContentPath } from "./path";
  * A content page as a Markdown document, or null when the path names nothing
  * published. Serves the `.md` mirrors and the MCP server.
  *   {branch}/{topic}  ·  dictionary/{slug}  ·  physicists/{slug}
- * A physicist's works and formulas are written out in English only, so a
- * translated physicist is null.
+ * A physicist with no biography in the locale asked for comes back in
+ * English, at the English address.
  */
 export async function contentMarkdown(
   path: readonly string[],
@@ -24,10 +24,31 @@ export async function contentMarkdown(
   const translated = locale !== defaultLocale;
   const target = resolveContentPath(path);
   if (!target || !isPublished(target.kind, target.slug)) return null;
-  if (translated && target.kind === "physicist") return null;
 
   const entry = await getContentEntry(target.kind, target.slug, locale);
   if (!entry) return null;
+
+  if (target.kind === "physicist") {
+    if (translated && entry.localeFallback) return contentMarkdown(path, defaultLocale);
+    let sections: string[];
+    if (translated) {
+      const t = await getTranslations({ locale, namespace: "common.pages.physicists" });
+      sections = physicistMarkdown(target.slug, entry.meta, SITE.baseUrl, locale, {
+        pictures: t("sectionPictures"),
+        formulas: t("sectionFormulas"),
+        contributions: t("sectionContributions"),
+        majorWorks: t("sectionMajorWorks"),
+        elsewhere: t("sectionElsewhere"),
+      });
+    } else {
+      sections = physicistMarkdown(target.slug, entry.meta, SITE.baseUrl);
+    }
+    return entryToMarkdown(entry, {
+      baseUrl: SITE.baseUrl,
+      url: SITE.localizedUrl(target.pagePath, locale),
+      sections,
+    });
+  }
 
   // A full article takes the place of the term's stored text, as on the page.
   const article = target.kind === "glossary" ? getTermArticle(target.slug) : undefined;
@@ -52,8 +73,6 @@ export async function contentMarkdown(
   return entryToMarkdown(article ? { ...entry, blocks: [] } : entry, {
     baseUrl: SITE.baseUrl,
     url: SITE.localizedUrl(target.pagePath, locale),
-    sections:
-      articleSections ??
-      (target.kind === "physicist" ? physicistMarkdown(target.slug, entry.meta, SITE.baseUrl) : []),
+    sections: articleSections ?? [],
   });
 }

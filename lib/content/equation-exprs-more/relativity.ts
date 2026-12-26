@@ -1,3 +1,5 @@
+import type { EquationRelation } from "../equation-exprs";
+
 /**
  * Solver expressions for the relativity equations added after the first pass.
  * Same format and rules as `EQUATION_EXPRS` in ../equation-exprs.ts, which
@@ -55,7 +57,6 @@ export const RELATIVITY_MORE_EXPRS: Readonly<Record<string, Readonly<Record<stri
   "penrose-process-energy": { E_out: "E_in - E_captured", E_in: "E_out + E_captured", E_captured: "E_in - E_out" },
   "kerr-quadrupole-moment": { M_2: "-M*a^2", a: "sqrt(-M_2/M)", M: "-M_2/a^2" },
   "ringdown-waveform": { h: "A_0*exp(-t/tau)*cos(omega_R*t + phi)", A_0: "h/(exp(-t/tau)*cos(omega_R*t + phi))" },
-  "horizon-area": { A: "16*pi*G^2*M^2/c^4", M: "c^2/(4*G)*sqrt(A/pi)" },
   "bekenstein-hawking-entropy": { S_BH: "k_B*c^3*A/(4*G*hbar)", A: "4*G*hbar*S_BH/(k_B*c^3)" },
   "hawking-temperature-from-surface-gravity": { T: "hbar*kappa/(2*pi*k_B*c)", kappa: "2*pi*k_B*c*T/hbar" },
   "hawking-temperature": { T_H: "hbar*c^3/(8*pi*G*M*k_B)", M: "hbar*c^3/(8*pi*G*k_B*T_H)" },
@@ -67,12 +68,10 @@ export const RELATIVITY_MORE_EXPRS: Readonly<Record<string, Readonly<Record<stri
   "chirp-mass": { Mc: "(m_1*m_2)^(3/5)/(m_1 + m_2)^(1/5)" },
   "chirp-frequency-evolution": { f_dot: "96/5*pi^(8/3)*(G*Mc/c^3)^(5/3)*f^(11/3)", Mc: "c^3/G*(5/96*pi^(-8/3)*f^(-11/3)*f_dot)^(3/5)", f: "(5/96*pi^(-8/3)*(G*Mc/c^3)^(-5/3)*f_dot)^(3/11)" },
   "inspiral-strain-amplitude": { h: "4/D*(G*Mc/c^2)^(5/3)*(pi*f/c)^(2/3)", D: "4/h*(G*Mc/c^2)^(5/3)*(pi*f/c)^(2/3)" },
-  "interferometer-phase-shift": { dphi: "2*pi/lambda*2*B*h*L", h: "lambda*dphi/(4*pi*B*L)", L: "lambda*dphi/(4*pi*B*h)", B: "lambda*dphi/(4*pi*h*L)" },
   "gw-frequency-before-merger": { f_gw: "1/pi*(5/(256*tau))^(3/8)*(G*Mc/c^3)^(-5/8)", tau: "5/256*(G*Mc/c^3)^(-5/3)*(pi*f_gw)^(-8/3)", Mc: "c^3/G*((5/(256*tau))^(3/8)/(pi*f_gw))^(8/5)" },
   "detector-arrival-delay": { dt: "D/c*cos(theta)", theta: "acos(c*dt/D)", D: "c*dt/cos(theta)" },
   // ── Cosmology ──
   "proper-distance-scale-factor": { d_proper: "a*chi", chi: "d_proper/a", a: "d_proper/chi" },
-  "cosmological-redshift": { z: "a_now/a_emit - 1", a_emit: "a_now/(1 + z)", a_now: "(1 + z)*a_emit" },
   "friedmann-equation": { H: "sqrt(8*pi*G*rho/3 - k*c^2/a^2 + Lambda*c^2/3)", rho: "3/(8*pi*G)*(H^2 + k*c^2/a^2 - Lambda*c^2/3)", Lambda: "3/c^2*(H^2 - 8*pi*G*rho/3 + k*c^2/a^2)", k: "a^2/c^2*(8*pi*G*rho/3 + Lambda*c^2/3 - H^2)" },
   "friedmann-acceleration-equation": { acc: "-4*pi*G/3*(rho + 3*p/c^2) + Lambda*c^2/3", rho: "-3/(4*pi*G)*(acc - Lambda*c^2/3) - 3*p/c^2", p: "-c^2/3*(3/(4*pi*G)*(acc - Lambda*c^2/3) + rho)", Lambda: "3/c^2*(acc + 4*pi*G/3*(rho + 3*p/c^2))" },
   "friedmann-density-parameters": { H: "H_0*sqrt(Omega_r/a^4 + Omega_m/a^3 + Omega_k/a^2 + Omega_L)", H_0: "H/sqrt(Omega_r/a^4 + Omega_m/a^3 + Omega_k/a^2 + Omega_L)", Omega_L: "(H/H_0)^2 - Omega_r/a^4 - Omega_m/a^3 - Omega_k/a^2" },
@@ -88,4 +87,187 @@ export const RELATIVITY_MORE_EXPRS: Readonly<Record<string, Readonly<Record<stri
   "page-curve-entropy": { S_rad: "min(f, 1 - f)" },
   "information-in-hawking-radiation": { I_rad: "max(0, 2*f - 1)" },
   "kretschmann-scalar-schwarzschild": { K: "48*G^2*M^2/(c^4*r^6)", r: "(48*G^2*M^2/(c^4*K))^(1/6)", M: "c^2*r^3/G*sqrt(K/48)" },
+};
+
+/**
+ * Entries of this branch that state several relations at once. Same format and
+ * rules as `EQUATION_RELATIONS` in ../equation-exprs.ts, which spreads this in.
+ * A slug is here or in the table above, never both.
+ */
+export const RELATIVITY_MORE_RELATIONS: Readonly<Record<string, readonly EquationRelation[]>> = {
+  // ── Spacetime Geometry ──
+  // The two boosted coordinates and the definition of the rapidity. φ is not
+  // given from one coordinate alone: A·cosh φ − B·sinh φ = C has two roots.
+  "lorentz-boost-rapidity": [
+    {
+      label: "time coordinate",
+      exprs: {
+        ct_prime: "ct*cosh(phi) - x*sinh(phi)",
+        ct: "(ct_prime + x*sinh(phi))/cosh(phi)",
+        x: "(ct*cosh(phi) - ct_prime)/sinh(phi)",
+      },
+    },
+    {
+      label: "space coordinate",
+      exprs: {
+        x_prime: "-ct*sinh(phi) + x*cosh(phi)",
+        x: "(x_prime + ct*sinh(phi))/cosh(phi)",
+        ct: "(x*cosh(phi) - x_prime)/sinh(phi)",
+      },
+    },
+    { label: "rapidity", exprs: { beta: "tanh(phi)", phi: "atanh(beta)" } },
+  ],
+  // ── Equivalence Principle and Weak Fields ──
+  // g_tt from the potential, the potential of a point mass, and (implied) the two combined.
+  "weak-field-time-metric": [
+    {
+      label: "metric from the potential",
+      exprs: { g_tt: "-(1 + 2*Phi/c^2)", Phi: "-c^2/2*(1 + g_tt)", c: "sqrt(-2*Phi/(1 + g_tt))" },
+    },
+    {
+      label: "potential of the mass",
+      exprs: { Phi: "-G*M/r", M: "-Phi*r/G", r: "-G*M/Phi", G: "-Phi*r/M" },
+    },
+    {
+      label: "metric from the mass",
+      exprs: {
+        g_tt: "-(1 - 2*G*M/(r*c^2))",
+        M: "(1 + g_tt)*r*c^2/(2*G)",
+        r: "2*G*M/(c^2*(1 + g_tt))",
+        c: "sqrt(2*G*M/(r*(1 + g_tt)))",
+        G: "(1 + g_tt)*r*c^2/(2*M)",
+      },
+    },
+  ],
+  // ── Schwarzschild and the Classical Tests ──
+  // The two metric components. For M and r in g_00 the weak-field root of the
+  // quadratic in GM/(rc²) is taken (the one that goes to (1 + g_00)/2 as β → 0).
+  // g_ij keeps the entry's δ_ij: 1 for a diagonal component, 0 off the diagonal.
+  "ppn-metric": [
+    {
+      label: "time component",
+      exprs: {
+        g_00: "-(1 - 2*G*M/(r*c^2) + 2*beta*G^2*M^2/(r^2*c^4))",
+        beta: "(2*G*M/(r*c^2) - 1 - g_00)*r^2*c^4/(2*G^2*M^2)",
+        M: "r*c^2/G*(1 - sqrt(1 - 2*beta*(1 + g_00)))/(2*beta)",
+        r: "G*M/c^2*2*beta/(1 - sqrt(1 - 2*beta*(1 + g_00)))",
+      },
+    },
+    {
+      label: "space components",
+      exprs: {
+        g_ij: "(1 + gamma*2*G*M/(r*c^2))*delta",
+        gamma: "(g_ij/delta - 1)*r*c^2/(2*G*M)",
+        M: "(g_ij/delta - 1)*r*c^2/(2*G*gamma)",
+        r: "2*gamma*G*M/(c^2*(g_ij/delta - 1))",
+        delta: "g_ij/(1 + gamma*2*G*M/(r*c^2))",
+      },
+    },
+  ],
+  // ── Black Holes ──
+  "penrose-compactification": [
+    { label: "outgoing coordinate", exprs: { u_tilde: "atan(u)", u: "tan(u_tilde)" } },
+    { label: "ingoing coordinate", exprs: { v_tilde: "atan(v)", v: "tan(v_tilde)" } },
+  ],
+  // The chain A = 4πr_s² = 16πG²M²/c⁴; the last relation is the pair it implies.
+  "horizon-area": [
+    { label: "in terms of the mass", exprs: { A: "16*pi*G^2*M^2/c^4", M: "c^2/(4*G)*sqrt(A/pi)" } },
+    { label: "in terms of the Schwarzschild radius", exprs: { A: "4*pi*r_s^2", r_s: "sqrt(A/(4*pi))" } },
+    { label: "Schwarzschild radius", exprs: { r_s: "2*G*M/c^2", M: "r_s*c^2/(2*G)" } },
+  ],
+  // ── Gravitational Waves ──
+  // The two components. One component gives two angles; the one returned is
+  // the mass's own angle for a pure plus wave with θ between 0 and π (x) or
+  // between −π/2 and π/2 (y).
+  "test-mass-displacement-in-wave": [
+    {
+      label: "displacement along x",
+      exprs: {
+        dr_x: "(h_plus*cos(theta) + h_cross*sin(theta))*L/2",
+        h_plus: "(2*dr_x/L - h_cross*sin(theta))/cos(theta)",
+        h_cross: "(2*dr_x/L - h_plus*cos(theta))/sin(theta)",
+        L: "2*dr_x/(h_plus*cos(theta) + h_cross*sin(theta))",
+        theta: "atan2(h_cross, h_plus) + acos(2*dr_x/(L*sqrt(h_plus^2 + h_cross^2)))",
+      },
+    },
+    {
+      label: "displacement along y",
+      exprs: {
+        dr_y: "(-h_plus*sin(theta) + h_cross*cos(theta))*L/2",
+        h_plus: "(h_cross*cos(theta) - 2*dr_y/L)/sin(theta)",
+        h_cross: "(2*dr_y/L + h_plus*sin(theta))/cos(theta)",
+        L: "2*dr_y/(-h_plus*sin(theta) + h_cross*cos(theta))",
+        theta: "acos(2*dr_y/(L*sqrt(h_plus^2 + h_cross^2))) - atan2(h_plus, h_cross)",
+      },
+    },
+  ],
+  // The chain Δφ = (2π/λ)·2𝓑·ΔL = (2π/λ)·2𝓑·hL, and ΔL = hL that it implies.
+  "interferometer-phase-shift": [
+    {
+      label: "from the strain",
+      exprs: {
+        dphi: "2*pi/lambda*2*B*h*L",
+        h: "lambda*dphi/(4*pi*B*L)",
+        L: "lambda*dphi/(4*pi*B*h)",
+        B: "lambda*dphi/(4*pi*h*L)",
+        lambda: "4*pi*B*h*L/dphi",
+      },
+    },
+    {
+      label: "from the length change",
+      exprs: {
+        dphi: "2*pi/lambda*2*B*dL",
+        dL: "lambda*dphi/(4*pi*B)",
+        B: "lambda*dphi/(4*pi*dL)",
+        lambda: "4*pi*B*dL/dphi",
+      },
+    },
+    { label: "length change", exprs: { dL: "h*L", h: "dL/L", L: "dL/h" } },
+  ],
+  // ── Cosmology ──
+  // Angle excess, the curvature of an FLRW slice, and (implied) the two combined.
+  "triangle-angle-excess": [
+    {
+      label: "angle excess",
+      exprs: {
+        alpha: "pi + K*A - beta - gamma",
+        beta: "pi + K*A - alpha - gamma",
+        gamma: "pi + K*A - alpha - beta",
+        K: "(alpha + beta + gamma - pi)/A",
+        A: "(alpha + beta + gamma - pi)/K",
+      },
+    },
+    { label: "curvature of the slice", exprs: { K: "k/a^2", k: "K*a^2", a: "sqrt(k/K)" } },
+    {
+      label: "angle excess from the scale factor",
+      exprs: {
+        alpha: "pi + k*A/a^2 - beta - gamma",
+        beta: "pi + k*A/a^2 - alpha - gamma",
+        gamma: "pi + k*A/a^2 - alpha - beta",
+        k: "(alpha + beta + gamma - pi)*a^2/A",
+        A: "(alpha + beta + gamma - pi)*a^2/k",
+        a: "sqrt(k*A/(alpha + beta + gamma - pi))",
+      },
+    },
+  ],
+  // The chain 1 + z = λ_obs/λ_emit = a_now/a_emit; the last relation is the pair it implies.
+  "cosmological-redshift": [
+    {
+      label: "scale factors",
+      exprs: { z: "a_now/a_emit - 1", a_emit: "a_now/(1 + z)", a_now: "(1 + z)*a_emit" },
+    },
+    {
+      label: "wavelengths",
+      exprs: { z: "lambda_obs/lambda_emit - 1", lambda_obs: "(1 + z)*lambda_emit", lambda_emit: "lambda_obs/(1 + z)" },
+    },
+    {
+      label: "wavelength and scale factor",
+      exprs: {
+        lambda_obs: "lambda_emit*a_now/a_emit",
+        lambda_emit: "lambda_obs*a_emit/a_now",
+        a_emit: "a_now*lambda_emit/lambda_obs",
+        a_now: "a_emit*lambda_obs/lambda_emit",
+      },
+    },
+  ],
 };

@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PLAYGROUND_SLUGS } from "@/app/[locale]/play/_components/playground-meta";
+import { SCENE_CATALOG } from "@/lib/ask/scene-catalog";
 import { GENERATED_SCENE_META } from "@/lib/ask/scene-meta.generated";
+import { checkFigureParams, figureParamSpecs } from "@/lib/embed/figure-params";
 import { searchCatalog } from "@/lib/mcp/catalog";
 import { FIGURE_CAPTIONS_HE } from "@/lib/mcp/figure-captions-he";
 import { FROM_ARTICLES } from "@/lib/mcp/figure-captions-he/from-articles";
@@ -170,5 +172,108 @@ describe("Hebrew captions", () => {
     const pendulum = getFigure("figures/DampedPendulumScene")!;
     expect(figureCard(pendulum, "he").articleTitle).toBe("מתנדים בכל מקום");
     expect(figureCard(pendulum).articleTitle).toBe("Oscillators Everywhere");
+  });
+});
+
+describe("settings on more figures", () => {
+  // The orbital playground keeps a schema of its own (a list of bodies), which is not offered.
+  const curated = SCENE_CATALOG.filter((entry) => entry.id !== "OrbitalMechanicsPlayground");
+  const names = (id: string) => figureParamSpecs(id).map((spec) => spec.name);
+
+  it("lists the settings of the scenes that take them", () => {
+    expect(names("PhasePortrait")).toEqual(["theta0", "length"]);
+    expect(names("EllipseConstruction")).toEqual(["a", "e", "T"]);
+    expect(names("SweepAreas")).toEqual(["a", "e", "T", "wedges"]);
+    expect(names("InverseSquareScene")).toEqual(["a", "e", "T"]);
+    expect(names("VisVivaScene")).toEqual(["a", "e", "T"]);
+    expect(names("TravellingWaveScene")).toEqual(["amplitude", "wavelength", "frequency"]);
+    expect(names("PoiseuilleProfileScene")).toEqual(["initialViscosity"]);
+    expect(names("PrismSpectrumScene")).toEqual(["initialA", "initialB"]);
+    expect(figureParamSpecs("TravellingWaveScene")[1]).toEqual({
+      name: "wavelength",
+      type: "number",
+      description: "Wavelength (m)",
+      min: 0.5,
+      max: 4,
+      options: null,
+    });
+    expect(figureParamSpecs("StringModesScene")).toEqual([
+      {
+        name: "startInFourier",
+        type: "boolean",
+        description: "Start with the plucked string built from modes, not a single mode",
+        min: null,
+        max: null,
+        options: null,
+      },
+    ]);
+    expect(figureParamSpecs("SymmetryTriptychScene")[0]).toMatchObject({
+      name: "mode",
+      type: "choice",
+      options: ["time", "space", "rotation", "auto"],
+    });
+  });
+
+  it("accepts values in range and keeps only what was asked for", () => {
+    expect(checkFigureParams("TravellingWaveScene", { wavelength: 3, frequency: 1.5 })).toEqual({
+      ok: true,
+      params: { wavelength: 3, frequency: 1.5 },
+    });
+    expect(checkFigureParams("SweepAreas", { e: 0.8, wedges: 12 })).toEqual({ ok: true, params: { e: 0.8, wedges: 12 } });
+    expect(checkFigureParams("StringModesScene", { startInFourier: true })).toEqual({
+      ok: true,
+      params: { startInFourier: true },
+    });
+    expect(checkFigureParams("SymmetryTriptychScene", { mode: "rotation" })).toEqual({
+      ok: true,
+      params: { mode: "rotation" },
+    });
+    // The schema's own default for the other field stays out of the address.
+    expect(checkFigureParams("PhasePortrait", { theta0: 1 })).toEqual({ ok: true, params: { theta0: 1 } });
+  });
+
+  it.each([
+    ["TravellingWaveScene", { wavelength: 0.2 }],
+    ["TravellingWaveScene", { speed: 2 }],
+    ["SweepAreas", { e: 0.95 }],
+    ["SweepAreas", { wedges: 6.5 }],
+    ["VisVivaScene", { a: 0.5 }],
+    ["PhasePortrait", { theta0: 0 }],
+    ["EllipseConstruction", { e: 1 }],
+    ["PoiseuilleProfileScene", { initialViscosity: 0.0001 }],
+    ["PrismSpectrumScene", { initialA: 2 }],
+    ["StringModesScene", { startInFourier: "yes" }],
+    ["SymmetryTriptychScene", { mode: "gauge" }],
+  ])("refuses %s with %j and says what is allowed", (id, raw) => {
+    const result = checkFigureParams(id, raw);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.error).toContain(`Allowed: ${names(id)[0]}: `);
+  });
+
+  it("offers every field of every schema: none is of a kind that hides the scene's settings", () => {
+    for (const entry of curated) {
+      expect(names(entry.id), entry.id).toEqual(Object.keys(entry.paramsSchema.shape));
+    }
+    expect(curated.filter((entry) => names(entry.id).length > 0).length).toBeGreaterThanOrEqual(11);
+  });
+
+  it("describes every setting, and every scene with settings is a figure on offer", () => {
+    for (const entry of curated) {
+      const specs = figureParamSpecs(entry.id);
+      if (specs.length === 0) continue;
+      for (const spec of specs) expect(spec.description, `${entry.id}.${spec.name}`).toBeTruthy();
+      const figure = getFigure(`figures/${entry.id}`);
+      expect(figure, entry.id).toBeDefined();
+      expect(figureCard(figure!).params).toEqual(specs);
+    }
+  });
+
+  it("keeps the article's own values inside every range", () => {
+    for (const entry of curated) {
+      const props = GENERATED_SCENE_META[entry.id]?.defaultProps;
+      if (!props || names(entry.id).length === 0) continue;
+      const own = Object.fromEntries(Object.entries(props).filter(([name]) => names(entry.id).includes(name)));
+      expect(checkFigureParams(entry.id, own), entry.id).toMatchObject({ ok: true });
+    }
   });
 });

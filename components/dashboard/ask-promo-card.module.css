@@ -3,7 +3,7 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: 17rem;
+  min-height: 13rem;
   overflow: hidden;
   padding: 1.25rem;
   border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
@@ -70,7 +70,7 @@
   display: block;
   max-width: 24rem;
   margin-top: auto;
-  padding-top: 2.5rem;
+  padding-top: 1.25rem;
 }
 
 /* ── The question bar ──────────────────────────────────────────────────── */
@@ -79,7 +79,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   padding: 0.3125rem;
   padding-inline-start: 1rem;
   border: 1px solid color-mix(in srgb, var(--color-fg-4) 90%, transparent);

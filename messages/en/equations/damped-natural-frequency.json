@@ -5,7 +5,7 @@
   "whenNotTo": "If γ² ≥ 4ω₀², ω₁ is not a real number: the system is critically damped or overdamped and does not oscillate. ω₁ is not the driving frequency ω_d of the driven-oscillator formula; some textbooks write ω_d for the damped frequency, and this site keeps ω_d for the drive.",
   "commonMistakes": "Writing γ²/2 or γ² instead of γ²/4 under the square root. Confusing the damping parameter γ (in x″ + γx′ + ω₀²x = 0) with b/m — they may differ by a factor of 2 depending on the textbook's convention. Not checking whether ω₁ is real before using it.",
   "symbols": {
-    "omega_d": "ω₁, the angular frequency at which the damped oscillator swings when left alone. Not the driving frequency ω_d.",
+    "omega_1": "ω₁, the angular frequency at which the damped oscillator swings when left alone. Not the driving frequency ω_d.",
     "omega0": "Natural angular frequency, without damping.",
     "gamma": "Damping rate, the γ of x″ + γx′ + ω₀²x = 0."
   }

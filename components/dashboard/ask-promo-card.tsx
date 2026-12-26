@@ -24,10 +24,10 @@ export async function AskPromoCard({ className }: { className?: string }) {
       </span>
       <span className={SECTION_TAG}>{t("tag")}</span>
       <span className={styles.copy}>
-        <span className="block text-2xl leading-tight tracking-tight text-[var(--color-fg-0)] md:text-3xl">
+        <span className="block text-xl leading-tight tracking-tight text-[var(--color-fg-0)] md:text-2xl">
           {t("title")}
         </span>
-        <span className="mt-2 block text-sm leading-relaxed text-[var(--color-fg-1)]">{t("text")}</span>
+        <span className="mt-1.5 block text-sm leading-relaxed text-[var(--color-fg-1)]">{t("text")}</span>
       </span>
       <span className={styles.bar}>
         <AskTyping questions={t.raw("questions") as string[]} />

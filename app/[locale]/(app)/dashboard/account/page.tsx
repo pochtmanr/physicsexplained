@@ -40,6 +40,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
             user.joinedAt ? format.dateTime(new Date(user.joinedAt), { month: "long", year: "numeric" }) : null
           }
           action={<SignOutButton variant="ghost" className={OVER_PICTURE} />}
+          onAccountPage
         />
       }
     >

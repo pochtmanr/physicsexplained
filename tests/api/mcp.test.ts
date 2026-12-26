@@ -389,7 +389,9 @@ describe("/api/mcp", () => {
     await call("get_term", { slug: "entropy" });
     expect(contentMarkdown).toHaveBeenLastCalledWith(["dictionary", "entropy"], "en");
     await call("get_physicist", { slug: "/physicists/isaac-newton" });
-    expect(contentMarkdown).toHaveBeenLastCalledWith(["physicists", "isaac-newton"]);
+    expect(contentMarkdown).toHaveBeenLastCalledWith(["physicists", "isaac-newton"], "en");
+    await call("get_physicist", { slug: "isaac-newton", locale: "he" });
+    expect(contentMarkdown).toHaveBeenLastCalledWith(["physicists", "isaac-newton"], "he");
   });
 
   it("answers an unknown page with an error the assistant can act on", async () => {

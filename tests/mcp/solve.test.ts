@@ -189,3 +189,33 @@ describe("formatNumber", () => {
     expect(formatNumber(1.602176634e-19)).toBe("1.60218e-19");
   });
 });
+
+describe("solveEquation, the elliptic integral", () => {
+  const T0 = 2 * Math.PI * Math.sqrt(1 / 9.80665);
+
+  it("gives the exact large-angle period", () => {
+    // Released from 90°, the period is 1.18034 times the small-angle one.
+    const solved = solveEquation("large-angle-pendulum-period", "T", { L: 1, theta0: Math.PI / 2 });
+    expect(solved.ok && solved.value / T0).toBeCloseTo(1.18034, 5);
+    // And it tends to the small-angle period.
+    const small = solveEquation("large-angle-pendulum-period", "T", { L: 1, theta0: 1e-4 });
+    expect(small.ok && small.value / T0).toBeCloseTo(1, 8);
+  });
+
+  it("gives the length for a period, and K itself", () => {
+    const length = solveEquation("large-angle-pendulum-period", "L", { T: 1.18034 * T0, theta0: Math.PI / 2 });
+    expect(length.ok && length.value).toBeCloseTo(1, 4);
+    const K = solveEquation("large-angle-pendulum-period", "K", { theta0: Math.PI / 2 });
+    expect(K.ok && K.value).toBeCloseTo(1.8540746773, 9); // K(1/√2)
+  });
+
+  it("has no value at 180°, where the period diverges", () => {
+    expect(solveEquation("large-angle-pendulum-period", "T", { L: 1, theta0: Math.PI }).ok).toBe(false);
+  });
+
+  it("says when an answer is too large for a number", () => {
+    const solved = solveEquation("poincare-recurrence-time", "t_rec", { tau0: 1e-10, S: 100 });
+    expect(solved.ok).toBe(false);
+    expect(!solved.ok && solved.reason).toMatch(/too large/);
+  });
+});

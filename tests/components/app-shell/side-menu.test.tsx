@@ -61,9 +61,6 @@ function menu(props: Partial<SideMenuProps> = {}) {
       user={{ name: "Ada Lovelace", email: "ada@example.com", avatarUrl: null }}
       planLabel="Free"
       percentUsed={33}
-      savedCount={12}
-      solvedCount={9}
-      problemTotal={40}
       {...props}
     />
   );
@@ -116,10 +113,10 @@ describe("SideMenu", () => {
     expect(link(/^Saved/).getAttribute("aria-current")).toBeNull();
   });
 
-  it("shows the saved count and training progress", () => {
+  it("shows the sections by name alone, with no counts", () => {
     renderMenu();
-    expect(link(/^Saved/).textContent).toContain("12");
-    expect(link(/^Train/).textContent).toContain("9/40");
+    expect(link(/^Saved/).textContent).toBe("Saved");
+    expect(link(/^Train/).textContent).toBe("Train");
   });
 
   it("stays navigation in Ask: the chat list has its own pane", () => {
@@ -217,7 +214,7 @@ describe("SideMenu", () => {
     expect(tip.getAttribute("data-shown")).toBe("false");
     fireEvent.pointerEnter(link(/^Saved/));
     expect(tip.getAttribute("data-shown")).toBe("true");
-    expect(tip.textContent).toBe("Saved12");
+    expect(tip.textContent).toBe("Saved");
     fireEvent.pointerLeave(link(/^Saved/));
     expect(tip.getAttribute("data-shown")).toBe("false");
   });

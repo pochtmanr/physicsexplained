@@ -71,13 +71,13 @@ Two equations, two unknowns (E_r and E_t in terms of E_i). Solve:
   $$ r_s \;=\; \frac{E_r}{E_i} \;=\; \frac{n_1\cos\theta_i - n_2\cos\theta_t}{n_1\cos\theta_i + n_2\cos\theta_t}, \qquad t_s \;=\; \frac{E_t}{E_i} \;=\; \frac{2\,n_1\cos\theta_i}{n_1\cos\theta_i + n_2\cos\theta_t} $$
 </EquationBlock>
 
-For **p-polarisation** E lies in the plane of incidence and H is along ẑ. The tangential-E continuity now picks up cos θ factors (the in-plane component of E is E cos θ), while tangential-H continuity becomes n_1(E_i + E_r) = n_2 E_t. Solving the analogous 2×2 system:
+For **p-polarisation** E lies in the plane of incidence and H is along ẑ. The tangential-E continuity now picks up cos θ factors (the in-plane component of E is E cos θ), giving (E_i + E_r) cos θ_i = E_t cos θ_t, while tangential-H continuity becomes n_1(E_i − E_r) = n_2 E_t. Solving the analogous 2×2 system:
 
 <EquationBlock id="EQ.04">
   $$ r_p \;=\; \frac{n_1\cos\theta_t - n_2\cos\theta_i}{n_1\cos\theta_t + n_2\cos\theta_i}, \qquad t_p \;=\; \frac{2\,n_1\cos\theta_i}{n_2\cos\theta_i + n_1\cos\theta_t} $$
 </EquationBlock>
 
-Those are the Fresnel amplitude coefficients. At normal incidence (θ_i = 0) the two reduce to the same magnitude — cos θ_i = cos θ_t = 1, so r_s = r_p (up to the conventional sign flip on r_p). At every other angle they diverge. The divergence is the operational content of "polarisation matters at an interface."
+Those are the Fresnel amplitude coefficients. At normal incidence (θ_i = 0) the two reduce to the same magnitude — cos θ_i = cos θ_t = 1, so r_s = r_p = (n₁ − n₂)/(n₁ + n₂) (some textbooks define r_p with the opposite sign). At every other angle they diverge. The divergence is the operational content of "polarisation matters at an interface."
 
 </Section>
 

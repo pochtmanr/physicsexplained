@@ -650,10 +650,10 @@
       "Physics.Ask, תרגילים ומגרשי המשחקים",
       "נושאים ששמרתם מופיעים גם בספרייה שלכם כאן"
     ],
-    "cta": "הורדה מ-App Store",
+    "cta": "הורדה",
     "ctaAria": "הורדת Physics.explained מ-App Store",
     "more": "על האפליקציה",
-    "meta": "חינם · iOS 26 ומעלה",
+    "moreAria": "על האפליקציה ל-iPhone ול-iPad",
     "alt": {
       "iphone": "מסך הבית של אפליקציית Physics.explained ב-iPhone",
       "ipad": "נושא ביחסות באפליקציית Physics.explained ב-iPad, עם איור וחלונית תוכן העניינים לצד הטקסט",

@@ -1,3 +1,5 @@
+import type { EquationRelation } from "../equation-exprs";
+
 /**
  * Solver expressions for the classical-mechanics equations added after the first pass.
  * Same format and rules as `EQUATION_EXPRS` in ../equation-exprs.ts, which
@@ -77,11 +79,6 @@ export const MECHANICS_MORE_EXPRS: Readonly<Record<string, Readonly<Record<strin
     m: "(2*KE - I*omega^2)/v^2",
     I: "(2*KE - m*v^2)/omega^2",
   },
-  "rolling-required-friction": {
-    mu_req: "k*tan(theta)/(1 + k)",
-    theta: "atan(mu_req*(1 + k)/k)",
-    k: "mu_req/(tan(theta) - mu_req)",
-  },
 
   // ── Gyroscopes, the wobbling Earth ──────────────────────────────────────
   "gyroscope-precession-rate": {
@@ -154,7 +151,6 @@ export const MECHANICS_MORE_EXPRS: Readonly<Record<string, Readonly<Record<strin
 
   // ── Pendulum and oscillations ───────────────────────────────────────────
   "pendulum-restoring-force": { F: "-m*g*sin(theta)", m: "-F/(g*sin(theta))", theta: "asin(-F/(m*g))" },
-  "small-angle-pendulum-motion": { theta: "theta0*cos(omega*t)", theta0: "theta/cos(omega*t)" },
   "frequency-from-period": { f: "1/T", T: "1/f" },
   "pendulum-maximum-speed": {
     v_max: "sqrt(2*g*L*(1 - cos(theta0)))",
@@ -328,4 +324,41 @@ export const MECHANICS_MORE_EXPRS: Readonly<Record<string, Readonly<Record<strin
     lambda: "log(dz/dz0)/t",
     t: "log(dz/dz0)/lambda",
   },
+};
+
+/**
+ * Entries of this branch that state several relations at once. Same format and
+ * rules as `EQUATION_RELATIONS` in ../equation-exprs.ts, which spreads this in.
+ * A slug is here or in the table above, never both.
+ */
+export const MECHANICS_MORE_RELATIONS: Readonly<Record<string, readonly EquationRelation[]>> = {
+  // θ(t) = θ₀ cos(ωt), ω = √(g/L). The inverse cosine gives the first time (or
+  // the lowest ω) at which the bob is at θ; the swing passes there again later.
+  "small-angle-pendulum-motion": [
+    {
+      label: "angle at time t",
+      exprs: {
+        theta: "theta0*cos(omega*t)",
+        theta0: "theta/cos(omega*t)",
+        t: "acos(theta/theta0)/omega",
+        omega: "acos(theta/theta0)/t",
+      },
+    },
+    { label: "angular frequency", exprs: { omega: "sqrt(g/L)", L: "g/omega^2", g: "omega^2*L" } },
+  ],
+  // μ_req = k tanθ/(1 + k), k = I/(mR²).
+  "rolling-required-friction": [
+    {
+      label: "required friction",
+      exprs: {
+        mu_req: "k*tan(theta)/(1 + k)",
+        theta: "atan(mu_req*(1 + k)/k)",
+        k: "mu_req/(tan(theta) - mu_req)",
+      },
+    },
+    {
+      label: "shape number",
+      exprs: { k: "I/(m*R^2)", I: "k*m*R^2", m: "I/(k*R^2)", R: "sqrt(I/(k*m))" },
+    },
+  ],
 };

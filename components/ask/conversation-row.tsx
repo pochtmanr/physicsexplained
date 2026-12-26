@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { MoreHorizontal, Pencil, Star, Trash2 } from "@/components/ui/icons";
+import { Bookmark, MoreHorizontal, Pencil, Trash2 } from "@/components/ui/icons";
 import clsx from "clsx";
 import { useFormatter, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -150,15 +150,15 @@ export function ConversationRow({ conv, locale, active }: Props) {
               : "text-[var(--color-fg-1)] group-hover:text-[var(--color-fg-0)]",
           )}
         >
+          <span className="truncate">{title}</span>
           {conv.starred && (
-            <Star
-              size={12}
+            <Bookmark
+              size={13}
               aria-hidden="true"
               filled
               className="shrink-0 text-[var(--color-cyan)]"
             />
           )}
-          <span className="truncate">{title}</span>
         </Link>
       )}
 
@@ -201,7 +201,7 @@ export function ConversationRow({ conv, locale, active }: Props) {
             onClick={toggleStar}
             className={navStyles.row}
           >
-            <Star
+            <Bookmark
               size={13}
               aria-hidden="true"
               filled={conv.starred}

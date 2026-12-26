@@ -26,17 +26,17 @@ export function newtonianPotential(
   return -G * M_kg / r_m;
 }
 
-/** Weak-field metric perturbation h_{00} = −2Φ/c² (mostly-minus signature).
+/** Weak-field metric perturbation h_{00} = −2Φ/c² (signature −+++).
  *  The key bridge: a Newtonian potential Φ shows up in the time-time component
  *  of the metric as a fractional deviation of order Φ/c² from flat spacetime. */
 export function h00FromPotential(Phi: number, c = SPEED_OF_LIGHT): number {
   return -2 * Phi / (c * c);
 }
 
-/** Effective g_{00} in the weak-field limit: g_{00} = η_{00} + h_{00} = 1 + h_{00}.
- *  Returns the (0,0) metric component in mostly-minus signature. */
+/** g_{00} in the weak-field limit, signature −+++: g_{00} = η_{00} + h_{00}
+ *  = −1 + h_{00} = −(1 + 2Φ/c²). Near a mass Φ < 0, so |g_{00}| < 1. */
 export function weakFieldG00(Phi: number, c = SPEED_OF_LIGHT): number {
-  return 1 + h00FromPotential(Phi, c);
+  return -1 + h00FromPotential(Phi, c);
 }
 
 /** Poisson's equation source term: 4πGρ.

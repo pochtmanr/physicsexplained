@@ -60,4 +60,22 @@ describe("loading boundaries", () => {
     });
     expect(offenders).toEqual([]);
   });
+
+  // `dynamicParams = false` answers an unlisted address before the page runs,
+  // with app/not-found.tsx: English, outside the locale layout. A page that
+  // has its own notFound() must be reached instead, so that a Hebrew reader
+  // gets the Hebrew 404 with the navigation. The embed pages are exempt: they
+  // have no navigation to lose.
+  it("lets a page that answers not found be reached by an unknown address", () => {
+    const offenders: string[] = [];
+    walk(LOCALE_ROOT, (dir, files) => {
+      const page = files.find((f) => /^page\.(tsx|ts)$/.test(f));
+      if (!page) return;
+      const relative = path.relative(LOCALE_ROOT, dir);
+      if (relative.split(path.sep)[0] === "embed") return;
+      const source = readFileSync(path.join(dir, page), "utf8");
+      if (/^export const dynamicParams\s*=\s*false/m.test(source)) offenders.push(relative);
+    });
+    expect(offenders).toEqual([]);
+  });
 });

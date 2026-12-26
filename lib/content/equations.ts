@@ -92,7 +92,7 @@ export const EQUATIONS: readonly Equation[] = [
   },
   {
     slug: "taylor-expansion-period",
-    latex: "T = T_0\\sum_{n=0}^{\\infty}\\left[\\frac{(2n)!}{2^{2n}(n!)^2}\\right]^2\\theta_0^{2n}",
+    latex: "T = T_0\\sum_{n=0}^{\\infty}\\left[\\frac{(2n)!}{2^{2n}(n!)^2}\\right]^2\\sin^{2n}\\frac{\\theta_0}{2}",
     relatedTopicSlugs: ["beyond-small-angles"],
   },
   {
@@ -183,9 +183,8 @@ export const EQUATIONS: readonly Equation[] = [
       { key: "A0", tex: "A_0", unit: "m" },
       { key: "gamma", tex: "\\gamma", unit: "1/s" },
       { key: "t", tex: "t", unit: "s" },
-      // ω₁ is the damped frequency; ω_d is kept for the driving frequency, as the article writes it.
-      // The key stays "omega_d": the solver expressions in equation-exprs.ts are keyed on it.
-      { key: "omega_d", tex: "\\omega_1", unit: "rad/s" },
+      // ω₁ is the damped frequency; ω_d is the driving frequency, as the article writes it.
+      { key: "omega_1", tex: "\\omega_1", unit: "rad/s" },
       { key: "phi", tex: "\\phi", unit: "rad" },
     ],
   },
@@ -237,9 +236,8 @@ export const EQUATIONS: readonly Equation[] = [
     relatedTopicSlugs: ["damped-and-driven-oscillations"],
     kind: "derived",
     symbols: [
-      // ω₁ is the damped frequency; ω_d is kept for the driving frequency, as the article writes it.
-      // The key stays "omega_d": the solver expressions in equation-exprs.ts are keyed on it.
-      { key: "omega_d", tex: "\\omega_1", unit: "rad/s" },
+      // ω₁ is the damped frequency; ω_d is the driving frequency, as the article writes it.
+      { key: "omega_1", tex: "\\omega_1", unit: "rad/s" },
       { key: "omega0", tex: "\\omega_0", unit: "rad/s" },
       { key: "gamma", tex: "\\gamma", unit: "1/s" },
     ],

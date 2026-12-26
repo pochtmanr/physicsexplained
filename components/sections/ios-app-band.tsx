@@ -7,7 +7,10 @@ import { DeviceStage, DeviceTrio } from "@/components/app/device-mockups";
 import { SITE } from "@/lib/seo/config";
 import surface from "./surface.module.css";
 
-/** The iPhone and iPad app, as a wide card under the teaching rules. */
+/**
+ * The iPhone and iPad app, as a wide, low card under the teaching rules. The
+ * devices are drawn larger than their well and cut off at its foot.
+ */
 export async function IosAppBand() {
   const t = await getTranslations("home.iosApp");
   const features = t.raw("features") as string[];
@@ -16,16 +19,16 @@ export async function IosAppBand() {
     <div
       className={`${surface.card} mt-2 grid grid-cols-1 gap-2 p-2 md:mt-3 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,48%)]`}
     >
-      <div className="flex min-w-0 flex-col px-4 py-6 md:p-8">
+      <div className="flex min-w-0 flex-col px-4 py-5 md:p-6">
         <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan-dim)]">
           {t("eyebrow")}
         </div>
-        <h3 className="mt-4 text-2xl tracking-tight text-[var(--color-fg-0)] md:text-3xl">
+        <h3 className="mt-3 text-2xl tracking-tight text-[var(--color-fg-0)] md:text-3xl">
           {t("titleLead")}{" "}
           <span className="font-display italic text-[var(--color-cyan)]">{t("titleHighlight")}</span>
         </h3>
-        <p className="mt-4 max-w-[52ch] text-sm text-[var(--color-fg-1)] md:text-base">{t("body")}</p>
-        <ul className="mt-5 space-y-2 text-sm text-[var(--color-fg-1)] md:text-base">
+        <p className="mt-3 max-w-[52ch] text-sm text-[var(--color-fg-1)] md:text-base">{t("body")}</p>
+        <ul className="mt-4 space-y-1.5 text-sm text-[var(--color-fg-1)] md:text-base">
           {features.map((f) => (
             <li key={f} className="flex items-start gap-2">
               <Check
@@ -37,7 +40,7 @@ export async function IosAppBand() {
             </li>
           ))}
         </ul>
-        <div className="mt-auto flex flex-col items-start gap-x-5 gap-y-3 pt-8 md:flex-row md:flex-wrap md:items-center">
+        <div className="mt-auto flex flex-col items-start gap-x-5 gap-y-3 pt-5 md:flex-row md:flex-wrap md:items-center">
           <a
             href={SITE.iosApp.url}
             target="_blank"
@@ -50,6 +53,7 @@ export async function IosAppBand() {
           </a>
           <Link
             href="/app"
+            aria-label={t("moreAria")}
             className="group inline-flex min-h-11 items-center gap-1.5 text-sm text-[var(--color-fg-1)] transition-colors hover:text-[var(--color-cyan)] md:text-base"
           >
             {t("more")}
@@ -59,19 +63,17 @@ export async function IosAppBand() {
               className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5 motion-reduce:transition-none"
             />
           </Link>
-          <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-fg-3)]">
-            {t("meta")}
-          </span>
         </div>
       </div>
 
       <DeviceStage
         seed="landing"
-        className={`${surface.well} min-h-[16rem] px-4 py-8 md:px-8 md:py-10`}
+        className={`${surface.well} aspect-[100/58] lg:aspect-auto lg:min-h-[15rem]`}
       >
         <DeviceTrio
+          cropped
           alts={{ iphone: t("alt.iphone"), ipad: t("alt.ipad"), duo: t("alt.duo") }}
-          width={{ base: 88, lg: 42 }}
+          width={{ base: 100, lg: 54 }}
         />
       </DeviceStage>
     </div>

@@ -41,6 +41,8 @@ export async function GET(
   const locale: Locale = translated ? (path[0] as Locale) : defaultLocale;
   const pagePath = translated ? path.slice(1) : path;
 
+  // The mirrors of biographies are English only, as before.
+  if (translated && pagePath[0] === "physicists") return notFound();
   const body = await contentMarkdown(pagePath, locale);
   return body === null ? notFound() : markdown(body, `/${pagePath.join("/")}`, locale);
 }

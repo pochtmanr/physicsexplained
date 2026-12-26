@@ -67,34 +67,33 @@
         "Can anything go faster than light?"
       ]
     },
-    "seeAll": "See all",
-    "stats": {
-      "saved": "Saved",
-      "savedNote": "{count, plural, =0 {Nothing saved yet} one {item in your library} other {items in your library}}",
-      "train": "Training",
-      "trainNote": "{left, plural, =0 {Every problem solved} one {# problem left} other {# problems left}}"
-    },
     "reading": {
       "title": "Continue reading",
       "emptyTitle": "Nothing opened yet",
       "emptyText": "Topics you read on this device show up here, so you can pick up where you stopped.",
       "browse": "Browse branches"
     },
-    "saved": {
-      "title": "Recently saved",
-      "emptyTitle": "Your library is empty",
-      "emptyText": "Press the bookmark on any article, dictionary term or figure to keep it here."
-    },
-    "train": {
-      "title": "Next up in training",
-      "doneTitle": "All solved",
-      "doneText": "You have solved every practice problem on the site. More are on the way."
+    "links": {
+      "title": "Explore",
+      "branches": "Branches",
+      "dictionary": "Dictionary",
+      "equations": "Equations",
+      "physicists": "Physicists",
+      "play": "Playgrounds",
+      "app": {
+        "title": "App for iPhone and iPad",
+        "text": "The same topics and live simulations, free on the App Store."
+      },
+      "connect": {
+        "title": "Connect to Claude and ChatGPT",
+        "text": "Equations, constants and live figures inside your AI chat."
+      }
     },
     "chats": {
       "title": "Ask",
+      "recent": "Recent chats",
       "new": "New chat",
       "untitled": "Untitled chat",
-      "emptyTitle": "No questions yet",
       "emptyText": "Ask anything about physics and get an answer with figures from the site."
     }
   },
@@ -311,7 +310,7 @@
     "emptyText": "Ask your first question and it will be kept here.",
     "noMatch": "No chats match this.",
     "group": {
-      "starred": "Starred",
+      "starred": "Bookmarked",
       "today": "Today",
       "week": "Last 7 days",
       "earlier": "Earlier"
@@ -320,8 +319,8 @@
       "untitled": "Untitled chat",
       "actions": "Chat actions",
       "rename": "Rename",
-      "star": "Star",
-      "unstar": "Unstar",
+      "star": "Bookmark",
+      "unstar": "Remove bookmark",
       "delete": "Delete",
       "cancel": "Cancel",
       "deleteTitle": "Delete chat",

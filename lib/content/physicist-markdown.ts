@@ -45,45 +45,65 @@ export function linksMarkdown(
   ])}`;
 }
 
+/** The section headings of a physicist's Markdown, as the page names them. */
+export interface PhysicistLabels {
+  pictures: string;
+  formulas: string;
+  contributions: string;
+  majorWorks: string;
+  elsewhere: string;
+}
+
+const ENGLISH_LABELS: PhysicistLabels = {
+  pictures: "Pictures",
+  formulas: "The work in formulas",
+  contributions: "Contributions",
+  majorWorks: "Major works",
+  elsewhere: "Read elsewhere",
+};
+
 /**
- * What a physicist's page shows besides the biography, as English Markdown
- * sections for the `.md` mirror.
+ * What a physicist's page shows besides the biography, as Markdown sections
+ * for the `.md` mirror and the connector. English unless a locale and its
+ * headings are given; `meta` is then the translated entry's.
  */
 export function physicistMarkdown(
   slug: string,
   meta: Record<string, unknown>,
   baseUrl: string,
+  locale: Locale = "en",
+  labels: PhysicistLabels = ENGLISH_LABELS,
 ): string[] {
   const { figures, formulas, table, links } = getExhibits(slug);
   const sections: string[] = [];
 
   if (figures.length > 0) {
     sections.push(
-      `## Pictures\n\n${figures
-        .map((f) => `![${f.alt.en}](${baseUrl}${f.src})\n\n*${f.title.en}. ${f.caption.en}*`)
+      `## ${labels.pictures}\n\n${figures
+        .map((f) => `![${f.alt[locale]}](${baseUrl}${f.src})\n\n*${f.title[locale]}. ${f.caption[locale]}*`)
         .join("\n\n")}`,
     );
   }
   if (formulas.length > 0) {
-    sections.push(formulasMarkdown("The work in formulas", formulas));
+    sections.push(formulasMarkdown(labels.formulas, formulas, locale));
   }
-  if (table) sections.push(tableMarkdown(table));
+  if (table) sections.push(tableMarkdown(table, locale));
 
   const contributions = Array.isArray(meta.contributions)
     ? meta.contributions.filter((c): c is string => typeof c === "string")
     : [];
-  if (contributions.length > 0) sections.push(`## Contributions\n\n${list(contributions)}`);
+  if (contributions.length > 0) sections.push(`## ${labels.contributions}\n\n${list(contributions)}`);
 
   const works = normalizeMajorWorks(meta.majorWorks).map(
     ({ title, year, description }) =>
       `*${title}*${year ? `, ${year}` : ""}${description ? `: ${description}` : ""}`,
   );
-  if (works.length > 0) sections.push(`## Major works\n\n${list(works)}`);
+  if (works.length > 0) sections.push(`## ${labels.majorWorks}\n\n${list(works)}`);
 
   const sameAs = Array.isArray(meta.sameAs)
     ? meta.sameAs.filter((url): url is string => typeof url === "string")
     : [];
-  if (links.length + sameAs.length > 0) sections.push(linksMarkdown(links, sameAs));
+  if (links.length + sameAs.length > 0) sections.push(linksMarkdown(links, sameAs, locale, labels.elsewhere));
 
   return sections;
 }

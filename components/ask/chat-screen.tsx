@@ -138,7 +138,7 @@ export function ChatScreen({ conversationId, variant, userName, children, deepli
         </div>
       ) : (
         <div ref={scrollRef} className="relative min-h-0 flex-1 overflow-y-auto">
-          <div className="mx-auto w-full max-w-4xl px-4 py-5 md:px-6">
+          <div className="mx-auto w-full max-w-4xl px-4 pb-5 pt-[max(1.25rem,var(--ask-top,0px))] md:px-6">
             {children}
             {pending && (
               <>

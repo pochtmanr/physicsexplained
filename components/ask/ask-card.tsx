@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { clsx } from "clsx";
-import { PanelLeft, Plus, X } from "@/components/ui/icons";
+import { NotebookPen, PanelLeft } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -120,58 +120,49 @@ export function AskCard({ conversations, banner, children }: Props) {
         >
           <ChatList
             conversations={conversations}
-            headerEnd={
+            rowEnd={
               <Button
                 variant="icon"
                 size="icon"
-                onClick={close}
+                onClick={toggle}
                 aria-label={t("hide")}
                 title={t("hide")}
-                className={clsx(styles.closeList, "shrink-0")}
+                aria-expanded={listShown}
+                aria-controls="ask-chat-list"
+                className="shrink-0"
               >
-                <X size={14} aria-hidden="true" />
+                <PanelLeft size={15} aria-hidden="true" className="rtl:-scale-x-100" />
               </Button>
             }
           />
         </aside>
 
         <section className={styles.body}>
-          <header className={styles.head}>
+          {/* The landing's greeting is that page's heading; a chat is named by its title. */}
+          {active ? <h1 className="sr-only">{active.title ?? t("row.untitled")}</h1> : null}
+          {/* In view only while the chat list is not (ask-card.module.css). */}
+          <div className={styles.float}>
             <Button
               ref={toggleRef}
               variant="icon"
               size="icon"
               onClick={toggle}
-              aria-label={listShown ? t("hide") : t("show")}
-              title={listShown ? t("hide") : t("show")}
+              aria-label={t("show")}
+              title={t("show")}
               aria-expanded={listShown}
               aria-controls="ask-chat-list"
-              className="shrink-0"
             >
               <PanelLeft size={15} aria-hidden="true" className="rtl:-scale-x-100" />
             </Button>
-            {/* The landing's greeting is that page's heading; this is one only in a chat. */}
-            {active ? (
-              <h1 className={styles.title}>{active.title ?? t("row.untitled")}</h1>
-            ) : (
-              <div className={styles.title} data-brand="true">
-                Physics.Ask
-              </div>
-            )}
             <Link
               href="/ask"
               aria-label={t("new")}
               title={t("new")}
-              className={buttonVariants({
-                variant: "primary",
-                size: "sm",
-                className: clsx("nav-link shrink-0", styles.headNew),
-              })}
+              className={buttonVariants({ variant: "icon", size: "icon", className: "nav-link" })}
             >
-              <Plus size={14} aria-hidden="true" />
-              <span className={styles.newLabel}>{t("new")}</span>
+              <NotebookPen size={15} aria-hidden="true" />
             </Link>
-          </header>
+          </div>
           {banner}
           {children}
         </section>

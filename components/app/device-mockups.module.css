@@ -11,7 +11,7 @@
   isolation: isolate;
 }
 
-/* The line pattern of the App Store screenshots, tinted with a theme colour.
+/* The line pattern of the App Store screenshots, in the same grey as there.
    A square larger than the stage, so it still covers it when turned and
    shifted; `--flow-*` are set per stage from its seed. */
 .flow {
@@ -21,7 +21,7 @@
   z-index: -1;
   width: max(var(--flow-zoom, 260%), 34rem);
   aspect-ratio: 1;
-  background: var(--color-cyan-dim);
+  background: var(--color-fg-2);
   opacity: 0.3;
   -webkit-mask: url("/images/app/flow-lines.svg") center / 100% 100% no-repeat;
   mask: url("/images/app/flow-lines.svg") center / 100% 100% no-repeat;
@@ -120,4 +120,25 @@
   right: -3%;
   bottom: -3%;
   width: 44%;
+}
+
+/* A low stage (the landing band): the group is wider than the stage and hangs
+   from its top, so the stage cuts the devices off below. They also stand
+   closer to one another. It takes no room, so the stage sets its own height. */
+.trioCropped {
+  position: absolute;
+  top: 7%;
+  left: -5%;
+  width: 110%;
+  max-width: none;
+}
+
+.trioCropped .trioIphone {
+  left: 8%;
+  bottom: 4%;
+}
+
+.trioCropped .trioDuo {
+  right: 4%;
+  bottom: 1%;
 }

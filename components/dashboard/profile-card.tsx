@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import clsx from "clsx";
-import { CalendarDays, KeyRound, Mail, Pencil, Settings, Sparkles } from "@/components/ui/icons";
+import { ArrowRight, CalendarDays, KeyRound, Mail, Pencil, Settings, Sparkles } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { SECTION_TAG } from "@/components/sections/section-shell";
 import surface from "@/components/sections/surface.module.css";
@@ -32,6 +32,8 @@ interface Props {
   provider: string;
   /** The button beside Edit; a link to the account page when left out. Wrap its text in `data-label`. */
   action?: ReactNode;
+  /** Shown on the account page itself: the sign-in fact then links nowhere. */
+  onAccountPage?: boolean;
 }
 
 const KNOWN_PROVIDERS = ["google", "apple", "email"] as const;
@@ -51,6 +53,7 @@ export function ProfileCard({
   memberSince,
   provider,
   action,
+  onAccountPage = false,
 }: Props) {
   const t = useTranslations("dashboard.home");
   const [editing, setEditing] = useState(false);
@@ -110,18 +113,20 @@ export function ProfileCard({
 
       <dl className={styles.facts}>
         {memberSince ? (
-          <Fact icon={<CalendarDays size={16} />} label={t("profile.joined")} value={memberSince} />
+          <Fact icon={<CalendarDays size={18} />} label={t("profile.joined")} value={memberSince} />
         ) : null}
         <Fact
-          icon={<Sparkles size={16} />}
+          icon={<Sparkles size={18} />}
           label={t("profile.planLabel")}
           value={planLabel}
           note={planNote}
+          href="/dashboard/billing"
         />
         <Fact
           icon={<ProviderIcon provider={provider} />}
           label={t("profile.signedInWith")}
           value={providerName}
+          href={onAccountPage ? undefined : "/dashboard/account"}
           action={<SignOutButton variant="ghost" size="sm" className={styles.factAction} />}
         />
       </dl>
@@ -148,38 +153,55 @@ function Fact({
   label,
   value,
   note,
+  href,
   action,
 }: {
   icon: ReactNode;
   label: string;
   value: string;
   note?: string | null;
+  /** Makes the whole fact a link; the action stays its own button on top. */
+  href?: string;
   /** A small button at the fact's end, e.g. Sign out beside the provider. */
   action?: ReactNode;
 }) {
+  const body = (
+    <>
+      {value}
+      {note ? <span className={styles.factNote}>{note}</span> : null}
+    </>
+  );
   return (
-    <div className={clsx(surface.card, styles.fact)}>
+    <div className={clsx(surface.card, styles.fact)} data-link={href ? "true" : undefined}>
       <span aria-hidden="true" className={styles.factIcon}>
         {icon}
       </span>
       <div className="min-w-0">
         <dt className={styles.factLabel}>{label}</dt>
         <dd className={styles.factValue}>
-          {value}
-          {note ? <span className={styles.factNote}>{note}</span> : null}
+          {href ? (
+            <Link href={href} className={clsx("nav-link", styles.factLink)}>
+              {body}
+            </Link>
+          ) : (
+            body
+          )}
         </dd>
       </div>
-      {action ? <div className="ms-auto shrink-0">{action}</div> : null}
+      {action ? <div className={styles.factEnd}>{action}</div> : null}
+      {href && !action ? (
+        <ArrowRight size={14} aria-hidden="true" className={clsx(styles.factArrow, "rtl:-scale-x-100")} />
+      ) : null}
     </div>
   );
 }
 
 /** Google's "G" in its own four colours, Apple's mark in one colour, a key for anything else. */
 function ProviderIcon({ provider }: { provider: string }) {
-  if (provider === "email") return <Mail size={16} />;
+  if (provider === "email") return <Mail size={18} />;
   if (provider === "google") {
     return (
-      <svg viewBox="0 0 48 48" width={17} height={17} focusable="false">
+      <svg viewBox="0 0 48 48" width={18} height={18} focusable="false">
         <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
         <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
         <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
@@ -189,12 +211,12 @@ function ProviderIcon({ provider }: { provider: string }) {
   }
   if (provider === "apple") {
     return (
-      <svg viewBox="0 0 24 24" width={15} height={15} fill="currentColor" focusable="false">
+      <svg viewBox="0 0 24 24" width={17} height={17} fill="currentColor" focusable="false">
         <path d={APPLE} />
       </svg>
     );
   }
-  return <KeyRound size={16} />;
+  return <KeyRound size={18} />;
 }
 
 const APPLE =

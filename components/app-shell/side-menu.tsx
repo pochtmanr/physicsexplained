@@ -6,7 +6,6 @@ import { PanelLeftClose, PanelLeftOpen } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import surface from "@/components/sections/surface.module.css";
-import { useSaved } from "@/lib/saved/client-store";
 import type { MenuChoice } from "./menu-cookie";
 import { MENU_ITEMS, type MenuItem } from "./menu-items";
 import { useActiveItem } from "./use-active-item";
@@ -20,17 +19,12 @@ export interface SideMenuProps {
   user: { name: string | null; email: string | null; avatarUrl: string | null };
   planLabel: string;
   percentUsed: number;
-  /** Counts as the server saw them; the saved count then follows the browser. */
-  savedCount: number;
-  solvedCount: number;
-  problemTotal: number;
   /** The reader's choice from the cookie; leave out when there is none. */
   initialCollapsed?: MenuChoice;
 }
 
 interface Tip {
   text: string;
-  count: string | null;
   /** Middle of the row it belongs to, from the top of the rail. */
   top: number;
 }
@@ -52,13 +46,9 @@ export function SideMenu({
   user,
   planLabel,
   percentUsed,
-  savedCount,
-  solvedCount,
-  problemTotal,
   initialCollapsed = null,
 }: SideMenuProps) {
   const t = useTranslations("dashboard.menu");
-  const saved = useSaved();
   const { current, active, go } = useActiveItem();
   const { choice, open, toggled, toggle } = useMenuState(initialCollapsed);
 
@@ -69,12 +59,12 @@ export function SideMenu({
   const hideTip = () => setTipShown(false);
 
   /** Shows `text` beside the row on hover and keyboard focus (seen on the strip only). */
-  const tipProps = (text: string, count: string | null = null) => {
+  const tipProps = (text: string) => {
     const show = (row: HTMLElement) => {
       const rail = railRef.current;
       if (!rail) return;
       const box = row.getBoundingClientRect();
-      setTip({ text, count, top: box.top + box.height / 2 - rail.getBoundingClientRect().top });
+      setTip({ text, top: box.top + box.height / 2 - rail.getBoundingClientRect().top });
       setTipShown(true);
     };
     return {
@@ -90,18 +80,9 @@ export function SideMenu({
     };
   };
 
-  const liveSaved = saved.status === "ready" ? saved.keys.size : savedCount;
-
-  const badge = (item: MenuItem): string | null => {
-    if (item.id === "saved") return liveSaved > 0 ? String(liveSaved) : null;
-    if (item.id === "train") return `${solvedCount}/${problemTotal}`;
-    return null;
-  };
-
   const row = (item: MenuItem) => {
     const Icon = item.icon;
     const label = t(item.id);
-    const count = badge(item);
     return (
       <li key={item.id}>
         <Link
@@ -110,14 +91,13 @@ export function SideMenu({
           aria-current={item.id === current ? "page" : undefined}
           data-active={item.id === active}
           className={clsx("nav-link", styles.item)}
-          {...tipProps(label, count)}
+          {...tipProps(label)}
         >
           <span className={styles.inner}>
             <span className={styles.iconCell}>
               <Icon size={16} aria-hidden="true" swap />
             </span>
             <span className={styles.label}>{label}</span>
-            {count ? <span className={styles.badge}>{count}</span> : null}
           </span>
         </Link>
       </li>
@@ -219,7 +199,6 @@ export function SideMenu({
         style={{ top: tip?.top ?? 0 }}
       >
         {tip?.text}
-        {tip?.count ? <span className={styles.tipCount}>{tip.count}</span> : null}
       </div>
     </aside>
   );

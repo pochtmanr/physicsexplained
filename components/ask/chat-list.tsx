@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { clsx } from "clsx";
-import { MessageCircleQuestion, Plus, Search } from "@/components/ui/icons";
+import { MessageCircleQuestion, NotebookPen, Search } from "@/components/ui/icons";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { ConversationRow } from "./conversation-row";
@@ -36,17 +36,17 @@ export function groupOf(conv: ShellConversation, now: number): Group {
 }
 
 /**
- * Ask's chat list: New chat, a search once the list is long, then the chats
+ * Ask's chat list: New chat beside the button that hides the list, a search once the list is long, then the chats
  * grouped by when they were last touched. `ask-card` shows it as a column of
  * the card or as a panel over the conversation.
  */
 export function ChatList({
   conversations,
-  headerEnd,
+  rowEnd,
 }: {
   conversations: readonly ShellConversation[];
-  /** A control at the end of the title row (the panel's close button). */
-  headerEnd?: ReactNode;
+  /** A control beside New chat (the button that hides the list). */
+  rowEnd?: ReactNode;
 }) {
   const t = useTranslations("dashboard.chatList");
   const locale = useLocale();
@@ -73,27 +73,21 @@ export function ChatList({
 
   return (
     <>
-      <div className="flex h-8 shrink-0 items-center justify-between gap-2 ps-3">
-        <h2 className="flex items-baseline gap-2 ui-eyebrow text-xs text-[var(--color-cyan-dim)]">
-          {t("title")}
-          {conversations.length > 0 ? (
-            <span className="text-[10px] tabular-nums text-[var(--color-fg-3)]">{conversations.length}</span>
-          ) : null}
-        </h2>
-        {headerEnd}
+      <h2 className="sr-only">{t("title")}</h2>
+      <div className="flex shrink-0 items-center gap-2">
+        <Link
+          href="/ask"
+          className={buttonVariants({
+            variant: "primary",
+            size: "sm",
+            className: "nav-link !h-9 min-w-0 flex-1",
+          })}
+        >
+          <NotebookPen size={15} aria-hidden="true" />
+          <span>{t("new")}</span>
+        </Link>
+        {rowEnd}
       </div>
-
-      <Link
-        href="/ask"
-        className={buttonVariants({
-          variant: "primary",
-          size: "sm",
-          className: "nav-link mt-2 !h-9 w-full shrink-0",
-        })}
-      >
-        <Plus size={14} aria-hidden="true" />
-        <span>{t("new")}</span>
-      </Link>
 
       {searchable ? (
         <label className="relative mt-2 block shrink-0">

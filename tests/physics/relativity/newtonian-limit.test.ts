@@ -58,25 +58,24 @@ describe("h00FromPotential", () => {
 // ─── weakFieldG00 ─────────────────────────────────────────────────────────────
 
 describe("weakFieldG00", () => {
-  it("returns exactly 1 at Φ = 0 (flat spacetime)", () => {
-    expect(weakFieldG00(0)).toBe(1);
+  it("returns exactly −1 at Φ = 0 (flat spacetime, signature −+++)", () => {
+    expect(weakFieldG00(0)).toBe(-1);
   });
 
-  it("returns ≈ 1 − 1.4e-9 at Earth's surface (GPS-correction-sized effect)", () => {
-    // Earth surface: Φ ≈ −g × R_earth ≈ −9.81 × 6.371e6 ≈ −6.25e7 J/kg
-    // h_{00} = −2Φ/c² ≈ 2 × 6.25e7 / (3e8)² ≈ 1.39e-9
-    // g_{00} = 1 + h_{00} ≈ 1 + 1.39e-9
+  it("returns ≈ −(1 − 1.4e-9) at Earth's surface", () => {
+    // Earth surface: Φ ≈ −6.25e7 J/kg, h_{00} = −2Φ/c² ≈ 1.39e-9,
+    // g_{00} = −1 + h_{00}: slightly closer to zero than −1.
     const Phi_earth = -6.25e7;
     const g00 = weakFieldG00(Phi_earth);
     const h = h00FromPotential(Phi_earth);
     expect(h).toBeCloseTo(1.39e-9, 1);
-    expect(g00).toBeGreaterThan(1); // h_{00} > 0 so g_{00} > 1
-    expect(g00 - 1).toBeCloseTo(1.39e-9, 1);
+    expect(g00).toBeGreaterThan(-1);
+    expect(g00 + 1).toBeCloseTo(1.39e-9, 1);
   });
 
-  it("is less than 1 when metric is locally compressed (h_{00} < 0, Φ > 0 unphysical)", () => {
-    // Not physical but checks the sign: positive Φ gives h_{00} < 0, g_{00} < 1
-    expect(weakFieldG00(1e8)).toBeLessThan(1);
+  it("reaches 0 at ε = |Φ|/c² = ½, where the linear form breaks down", () => {
+    const c = 299_792_458;
+    expect(weakFieldG00(-0.5 * c * c, c)).toBeCloseTo(0, 12);
   });
 });
 

@@ -103,7 +103,7 @@ function drawMatrix(
         cellColor = hexToRgba(tokens.amber, 0.08 + intensity * 0.22);
         ctx.strokeStyle = hexToRgba(tokens.amber, 0.3 + intensity * 0.45);
       } else if (mu === nu) {
-        value = "−1";
+        value = "1";
         cellColor = hexToRgba(tokens.cyan, 0.05);
         ctx.strokeStyle = hexToRgba(tokens.cyan, 0.18);
       } else {
@@ -181,7 +181,7 @@ function draw(
   ctx.save();
   ctx.translate(plotX - 18, plotY + plotH / 2);
   ctx.rotate(-Math.PI / 2);
-  ctx.fillText("g\u{5F}{00}", 0, 0);
+  ctx.fillText("−g\u{5F}{00}", 0, 0);
   ctx.restore();
 
   // Grid lines
@@ -211,7 +211,7 @@ function draw(
     ctx.fillText(e.toFixed(1), tx, plotY + plotH + 10);
   });
 
-  // Tick lines (y): g_{00} = 1, 0.5, 0
+  // Tick lines (y): −g_{00} = 1, 0.5, 0 (signature −+++, so g_{00} = −1 + 2ε)
   [1.0, 0.5, 0.0].forEach((g) => {
     const ty = g00ToPlotY(g);
     if (ty < plotY || ty > plotY + plotH) return;
@@ -242,7 +242,7 @@ function draw(
   ctx.textAlign = "left";
   ctx.fillText("flat η", plotX + 4, refY - 3);
 
-  // Linear approximation line: g_{00} ≈ 1 - 2ε  (CYAN)
+  // Linear approximation line: −g_{00} ≈ 1 − 2ε  (CYAN)
   ctx.strokeStyle = hexToRgba(tokens.cyan, 0.45);
   ctx.lineWidth = 1.5;
   ctx.setLineDash([6, 3]);
@@ -291,7 +291,7 @@ function draw(
 
   // Exact g_{00} value: cyan dot at current ε
   const dotX = epsToPlotX(eps);
-  const dotY = g00ToPlotY(g00);
+  const dotY = g00ToPlotY(-g00);
   const dotInPlot = dotX >= plotX && dotX <= plotX + plotW && dotY >= plotY && dotY <= plotY + plotH;
 
   if (dotInPlot) {
@@ -317,13 +317,13 @@ function draw(
   const hudX = 16;
   let hudY = H - 60;
 
-  const g00Str = Math.abs(g00 - 1) < 1e-3 ? g00.toFixed(9) : g00.toFixed(6);
+  const g00Str = Math.abs(g00 + 1) < 1e-3 ? g00.toFixed(9) : g00.toFixed(6);
   const h00Str = Math.abs(h00) < 1e-3 ? h00.toExponential(3) : h00.toFixed(6);
   const epsStr = eps < 1e-3 ? eps.toExponential(2) : eps.toFixed(4);
 
   const hudStep = Math.max(140, (W - 60) / 3);
   hudY = drawHudReadout(ctx, hudX, hudY, "g\u{5F}{00} = ", g00Str, tokens.textDim, tokens.cyan, 16);
-  drawHudReadout(ctx, hudX + hudStep, H - 60, "h\u{5F}{00} = −2ε = ", h00Str, tokens.textDim, tokens.amber, 16);
+  drawHudReadout(ctx, hudX + hudStep, H - 60, "h\u{5F}{00} = 2ε = ", h00Str, tokens.textDim, tokens.amber, 16);
   drawHudReadout(ctx, hudX + hudStep * 2, H - 60, "ε = ", epsStr, tokens.textDim, tokens.green, 16);
 
   // Regime note

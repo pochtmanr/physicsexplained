@@ -5,7 +5,19 @@ import { compile, parse, type MathNode } from "mathjs";
 import { EQUATION_EXPRS, EQUATION_RELATIONS, type EquationRelation } from "@/lib/content/equation-exprs";
 import { EQUATIONS } from "@/lib/content/equations";
 import type { Equation, EquationSymbol } from "@/lib/content/types";
-import { checkSafeExpr } from "@/lib/math/safe-expr";
+import { ellipticK } from "@/lib/math/elliptic";
+import { checkSafeExpr, type SafeExprOptions } from "@/lib/math/safe-expr";
+
+/**
+ * Functions the stored solver expressions may call beyond plain arithmetic.
+ * They exist for the solver only: the expressions are the site's own, checked
+ * by tests. Plot expressions and student answers come from outside and are
+ * checked without these, so they cannot name them.
+ *
+ * `ellipk(k)`: the complete elliptic integral of the first kind at modulus k.
+ */
+export const SOLVER_FUNCTIONS: Readonly<Record<string, (x: number) => number>> = { ellipk: ellipticK };
+export const SOLVER_SAFE_OPTIONS: SafeExprOptions = { extraFunctions: Object.keys(SOLVER_FUNCTIONS) };
 
 export function getEquation(slug: string): Equation | undefined {
   return EQUATIONS.find((e) => e.slug === slug);
@@ -111,6 +123,9 @@ export function formatNumber(value: number): string {
 const NO_REAL_VALUE = (target: string) =>
   `No real value of ${target} for these inputs (a square root of a negative number, an inverse sine outside ±1 or a division by zero). Check the values and their units.`;
 
+const TOO_LARGE = (target: string) =>
+  `${target} is too large to give as a number for these inputs (beyond about 1.8e308). Check the values and their units.`;
+
 const UNITS_NOTE = "Values are in the units shown: SI, with angles in radians unless a unit says degrees.";
 
 /**
@@ -175,7 +190,7 @@ export function solveEquation(
   const plans: { relation: EquationRelation; expression: string; inputs: SolveInput[]; missing: string[] }[] = [];
   for (const relation of candidates) {
     const expression = relation.exprs[target];
-    const safe = checkSafeExpr(parse(expression));
+    const safe = checkSafeExpr(parse(expression), SOLVER_SAFE_OPTIONS);
     if (!safe.ok) return { ok: false, reason: `The stored expression is not allowed: ${safe.reason}.` };
     const inputs: SolveInput[] = [];
     const missing: string[] = [];
@@ -219,17 +234,22 @@ export function solveEquation(
   }
 
   const answers: { plan: (typeof plans)[number]; value: number }[] = [];
+  let overflowed = false;
   for (const plan of ready) {
     let value: unknown;
     try {
-      value = compile(plan.expression).evaluate(Object.fromEntries(plan.inputs.map((i) => [i.key, i.value])));
+      value = compile(plan.expression).evaluate({
+        ...SOLVER_FUNCTIONS,
+        ...Object.fromEntries(plan.inputs.map((i) => [i.key, i.value])),
+      });
     } catch (err) {
       if (!several) return { ok: false, reason: `Could not evaluate: ${(err as Error).message}` };
       continue;
     }
     if (typeof value === "number" && Number.isFinite(value)) answers.push({ plan, value });
+    else if (value === Infinity || value === -Infinity) overflowed = true;
   }
-  if (answers.length === 0) return { ok: false, reason: NO_REAL_VALUE(target) };
+  if (answers.length === 0) return { ok: false, reason: overflowed ? TOO_LARGE(target) : NO_REAL_VALUE(target) };
 
   const [used, ...others] = answers;
   const symbol = byKey.get(target);

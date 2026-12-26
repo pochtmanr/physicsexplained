@@ -32,7 +32,6 @@ async function pageMarkdown(parts: string[], lang: Locale): Promise<string | nul
     const card = await loadEquationCard(parts[1], lang);
     return card ? equationMarkdown(card) : null;
   }
-  if (parts[0] === "physicists") return contentMarkdown(parts);
   return contentMarkdown(parts, lang);
 }
 const NOT_FOUND =
@@ -213,14 +212,15 @@ export function createPhysicsMcpServer(): McpServer {
     {
       title: "Read a physicist's biography",
       description:
-        "A physicist's biography as Markdown, with contributions, major works and formulas. English only. `slug` as returned by search, e.g. \"emmy-noether\".",
+        "A physicist's biography as Markdown, with contributions, major works and formulas, in English or Hebrew. A physicist with no Hebrew biography comes back in English. `slug` as returned by search, e.g. \"emmy-noether\".",
       inputSchema: {
         slug: z.string().min(1).max(300).describe("e.g. \"isaac-newton\"."),
+        locale,
       },
       annotations: READ_ONLY,
     },
-    async ({ slug }) => {
-      const markdown = await contentMarkdown(["physicists", pathParts(slug).at(-1) ?? ""]);
+    async ({ slug, locale: lang }) => {
+      const markdown = await contentMarkdown(["physicists", pathParts(slug).at(-1) ?? ""], lang ?? defaultLocale);
       return markdown ? text(markdown) : problem(NOT_FOUND);
     },
   );

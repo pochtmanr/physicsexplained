@@ -9,7 +9,7 @@
     "A0": "Amplitude at t = 0.",
     "gamma": "Damping rate: the amplitude falls by a factor e in a time 2/γ.",
     "t": "Time.",
-    "omega_d": "ω₁, the angular frequency of the damped oscillation, √(ω₀² − γ²/4). Not the driving frequency ω_d.",
+    "omega_1": "ω₁, the angular frequency of the damped oscillation, √(ω₀² − γ²/4). Not the driving frequency ω_d.",
     "phi": "Phase at t = 0."
   }
 }

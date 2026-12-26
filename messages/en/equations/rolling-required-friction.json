@@ -8,6 +8,9 @@
   "symbols": {
     "mu_req": "Smallest coefficient of static friction that keeps the body rolling.",
     "k": "Shape number I/(m·R²): 2/5 for a solid sphere, 1/2 for a solid cylinder, 2/3 for a hollow sphere, 1 for a hoop.",
-    "theta": "Angle of the slope to the horizontal."
+    "theta": "Angle of the slope to the horizontal.",
+    "I": "Moment of inertia about the axis through the centre of mass.",
+    "m": "Mass of the body.",
+    "R": "Radius of the body."
   }
 }

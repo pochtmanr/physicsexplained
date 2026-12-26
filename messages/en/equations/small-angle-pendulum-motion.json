@@ -9,6 +9,8 @@
     "theta": "Angle from the vertical at time t.",
     "theta0": "Release angle.",
     "omega": "Angular frequency of the swing, √(g/L).",
-    "t": "Time since release."
+    "t": "Time since release.",
+    "g": "Acceleration of free fall, as a positive number.",
+    "L": "Length from the pivot to the centre of the bob."
   }
 }

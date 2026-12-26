@@ -1,3 +1,5 @@
+import type { EquationRelation } from "../equation-exprs";
+
 /**
  * Solver expressions for the thermodynamics equations added after the first pass.
  * Same format and rules as `EQUATION_EXPRS` in ../equation-exprs.ts, which
@@ -92,8 +94,7 @@ export const THERMODYNAMICS_MORE_EXPRS: Readonly<Record<string, Readonly<Record<
 
   // ── Heat engines and Carnot ─────────────────────────────────────────────
   "heat-engine-work": { W: "Q_h - Q_c", Q_h: "Q_c + W", Q_c: "Q_h - W" },
-  // η = W/Q_h = 1 − Q_c/Q_h: only the first relation is given here.
-  "thermal-efficiency": { eta: "W/Q_h", W: "eta*Q_h", Q_h: "W/eta" },
+  // thermal-efficiency (η = W/Q_h = 1 − Q_c/Q_h) is in THERMODYNAMICS_MORE_RELATIONS below.
   "carnot-heat-ratio": { Q_h: "Q_c*T_h/T_c", Q_c: "Q_h*T_c/T_h", T_h: "T_c*Q_h/Q_c", T_c: "T_h*Q_c/Q_h" },
   "carnot-efficiency": { eta: "1 - T_c/T_h", T_c: "T_h*(1 - eta)", T_h: "T_c/(1 - eta)" },
 
@@ -285,4 +286,74 @@ export const THERMODYNAMICS_MORE_EXPRS: Readonly<Record<string, Readonly<Record<
     theta_D: "T*cbrt(12*pi^4*R/(5*C_v))",
   },
   "electronic-heat-capacity": { C_v: "gamma*T", gamma: "C_v/T", T: "C_v/gamma" },
+};
+
+/**
+ * Entries of this branch that state several relations at once. Same format and
+ * rules as `EQUATION_RELATIONS` in ../equation-exprs.ts, which spreads this in.
+ * A slug is here or in the table above, never both.
+ */
+export const THERMODYNAMICS_MORE_RELATIONS: Readonly<Record<string, readonly EquationRelation[]>> = {
+  // ── Heat engines and Carnot ─────────────────────────────────────────────
+  // η = W/Q_h = 1 − Q_c/Q_h; the two are equal because W = Q_h − Q_c.
+  "thermal-efficiency": [
+    { label: "from the work", exprs: { eta: "W/Q_h", W: "eta*Q_h", Q_h: "W/eta" } },
+    {
+      label: "from the heat rejected",
+      exprs: { eta: "1 - Q_c/Q_h", Q_c: "(1 - eta)*Q_h", Q_h: "Q_c/(1 - eta)" },
+    },
+    { label: "work and heats", exprs: { W: "Q_h - Q_c", Q_h: "W + Q_c", Q_c: "Q_h - W" } },
+  ],
+
+  // ── The approach to absolute zero ───────────────────────────────────────
+  // S/R = ln(2 cosh x) − x tanh x with x = μB/k_BT. Neither entropy relation
+  // can be inverted for x, B or T in closed form. The third is the first with
+  // the second put in, since the solver does not chain relations.
+  "paramagnet-spin-entropy": [
+    {
+      label: "entropy from x",
+      exprs: { S: "R*(log(2*cosh(x)) - x*tanh(x))", R: "S/(log(2*cosh(x)) - x*tanh(x))" },
+    },
+    {
+      label: "the ratio x",
+      exprs: {
+        x: "mu*B/(k_B*T)",
+        mu: "x*k_B*T/B",
+        B: "x*k_B*T/mu",
+        T: "mu*B/(k_B*x)",
+        k_B: "mu*B/(x*T)",
+      },
+    },
+    {
+      label: "entropy from field and temperature",
+      exprs: {
+        S: "R*(log(2*cosh(mu*B/(k_B*T))) - mu*B/(k_B*T)*tanh(mu*B/(k_B*T)))",
+        R: "S/(log(2*cosh(mu*B/(k_B*T))) - mu*B/(k_B*T)*tanh(mu*B/(k_B*T)))",
+      },
+    },
+  ],
+
+  // ── The arrow of time ───────────────────────────────────────────────────
+  // t_rec ∼ τ₀ e^{S/k_B} = τ₀ Ω: an order-of-magnitude estimate, taken as an
+  // equality. For a macroscopic entropy e^{S/k_B} is beyond a floating-point
+  // number, so the first relation gives a result only for tiny systems.
+  "poincare-recurrence-time": [
+    {
+      label: "from the entropy",
+      exprs: {
+        t_rec: "tau0*exp(S/k_B)",
+        tau0: "t_rec*exp(-S/k_B)",
+        S: "k_B*log(t_rec/tau0)",
+        k_B: "S/log(t_rec/tau0)",
+      },
+    },
+    {
+      label: "from the number of microstates",
+      exprs: { t_rec: "tau0*Omega", tau0: "t_rec/Omega", Omega: "t_rec/tau0" },
+    },
+    {
+      label: "microstates and entropy",
+      exprs: { Omega: "exp(S/k_B)", S: "k_B*log(Omega)", k_B: "S/log(Omega)" },
+    },
+  ],
 };

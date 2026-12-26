@@ -2,7 +2,7 @@ import { compile, parse } from "mathjs";
 import { describe, expect, it } from "vitest";
 import { EQUATION_EXPRS, EQUATION_RELATIONS } from "@/lib/content/equation-exprs";
 import { checkSafeExpr } from "@/lib/math/safe-expr";
-import { exprSymbols, getEquation } from "@/lib/mcp/solve";
+import { exprSymbols, getEquation, SOLVER_FUNCTIONS, SOLVER_SAFE_OPTIONS } from "@/lib/mcp/solve";
 
 // A small seeded generator, so a failure repeats.
 function random(seed: number) {
@@ -14,7 +14,7 @@ function random(seed: number) {
 }
 
 const evaluate = (expr: string, scope: Record<string, number>): number => {
-  const value = compile(expr).evaluate({ ...scope });
+  const value = compile(expr).evaluate({ ...SOLVER_FUNCTIONS, ...scope });
   return typeof value === "number" ? value : NaN;
 };
 
@@ -25,7 +25,7 @@ function expectOwnSymbols(name: string, keys: ReadonlySet<string>, exprs: Exprs)
   expect(Object.keys(exprs).length, `${name}: no expressions`).toBeGreaterThan(0);
   for (const [target, expr] of Object.entries(exprs)) {
     expect(keys.has(target), `${name}: "${target}" is not a symbol`).toBe(true);
-    expect(checkSafeExpr(parse(expr))).toEqual({ ok: true });
+    expect(checkSafeExpr(parse(expr), SOLVER_SAFE_OPTIONS)).toEqual({ ok: true });
     for (const symbol of exprSymbols(expr)) {
       expect(keys.has(symbol), `${name}: "${symbol}" in "${expr}" is not a symbol`).toBe(true);
     }
@@ -68,7 +68,8 @@ describe("EQUATION_EXPRS", () => {
   const entries = Object.entries(EQUATION_EXPRS);
 
   it("covers a useful share of the index", () => {
-    expect(entries.length).toBeGreaterThanOrEqual(150);
+    // 517 on 2026-12-26. Just under the count, so a table that loses entries fails.
+    expect(entries.length).toBeGreaterThanOrEqual(510);
   });
 
   it.each(entries)("%s: names only the equation's own symbols, in allowed syntax", (slug, exprs) => {
@@ -88,7 +89,8 @@ describe("EQUATION_RELATIONS", () => {
   );
 
   it("has entries", () => {
-    expect(entries.length).toBeGreaterThanOrEqual(16);
+    // 62 on 2026-12-26.
+    expect(entries.length).toBeGreaterThanOrEqual(60);
   });
 
   it.each(entries)("%s: several relations, told apart, and not also in EQUATION_EXPRS", (slug, list) => {

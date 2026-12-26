@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { isRtlLocale } from "@/i18n/config";
+import { visualOrder, wrapLines } from "./bidi";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 
@@ -15,8 +16,46 @@ const FG_PRIMARY = "#F5F7FA";
 const FG_SECONDARY = "#9AA3B2";
 const ACCENT = "#7DD3FC";
 
-export function renderCard({ locale, eyebrow, title, subtitle }: CardArgs): ImageResponse {
-  const dir: "ltr" | "rtl" = isRtlLocale(locale) ? "rtl" : "ltr";
+// The Hebrew face, Heebo Bold (SIL Open Font License, see fonts/OFL.txt). The
+// renderer's built-in font has no Hebrew letters; without this it has to fetch
+// one from the network on every image.
+let hebrewFont: Promise<ArrayBuffer> | null = null;
+function loadHebrewFont(): Promise<ArrayBuffer> {
+  hebrewFont ??= fetch(new URL("./fonts/heebo-hebrew-700.ttf", import.meta.url)).then((response) => {
+    if (!response.ok) throw new Error(`Hebrew font: ${response.status}`);
+    return response.arrayBuffer();
+  });
+  // A failed load is not kept, so the next image tries again.
+  hebrewFont.catch(() => {
+    hebrewFont = null;
+  });
+  return hebrewFont;
+}
+
+// Characters to a line for a right-to-left card, at the two sizes below. The
+// renderer cannot wrap right-to-left text, so the lines are broken here.
+const RTL_TITLE_WIDTH = 22;
+const RTL_SUBTITLE_WIDTH = 58;
+
+export async function renderCard({ locale, eyebrow, title, subtitle }: CardArgs): Promise<ImageResponse> {
+  const rtl = isRtlLocale(locale);
+  const dir: "ltr" | "rtl" = rtl ? "rtl" : "ltr";
+  // The renderer draws left to right only. Right-to-left text is broken into
+  // lines here and each line is put in the order it is seen (./bidi.ts).
+  const lines = (text: string, width: number) =>
+    rtl ? wrapLines(text, width).map(visualOrder) : [text];
+  const titleLines = lines(title, RTL_TITLE_WIDTH);
+  const subtitleLines = subtitle ? lines(subtitle, RTL_SUBTITLE_WIDTH) : [];
+  const lineStyle = rtl ? ({ display: "flex", justifyContent: "flex-end", whiteSpace: "nowrap" } as const) : undefined;
+  let fonts: { name: string; data: ArrayBuffer; weight: 700; style: "normal" }[] | undefined;
+  if (rtl) {
+    try {
+      fonts = [{ name: "Heebo", data: await loadHebrewFont(), weight: 700, style: "normal" }];
+    } catch (err) {
+      // The card is still drawn, with whatever font the renderer finds.
+      console.error("[og] Hebrew font not loaded:", err);
+    }
+  }
 
   return new ImageResponse(
     (
@@ -28,8 +67,7 @@ export function renderCard({ locale, eyebrow, title, subtitle }: CardArgs): Imag
           flexDirection: "column",
           background: BG,
           padding: "60px 80px",
-          fontFamily: "Inter, system-ui",
-          direction: dir,
+          fontFamily: rtl ? "Heebo, Inter, system-ui" : "Inter, system-ui",
         }}
       >
         <div
@@ -65,9 +103,10 @@ export function renderCard({ locale, eyebrow, title, subtitle }: CardArgs): Imag
               letterSpacing: -1.5,
               maxWidth: "100%",
               wordBreak: "break-word",
+              ...(rtl ? { display: "flex", flexDirection: "column", alignItems: "flex-end" } : {}),
             }}
           >
-            {title}
+            {rtl ? titleLines.map((line, i) => <div key={i} style={lineStyle}>{line}</div>) : title}
           </div>
           {subtitle && (
             <div
@@ -77,9 +116,10 @@ export function renderCard({ locale, eyebrow, title, subtitle }: CardArgs): Imag
                 color: FG_SECONDARY,
                 lineHeight: 1.3,
                 maxWidth: 1000,
+                ...(rtl ? { display: "flex", flexDirection: "column", alignItems: "flex-end" } : {}),
               }}
             >
-              {subtitle}
+              {rtl ? subtitleLines.map((line, i) => <div key={i} style={lineStyle}>{line}</div>) : subtitle}
             </div>
           )}
         </div>
@@ -98,6 +138,6 @@ export function renderCard({ locale, eyebrow, title, subtitle }: CardArgs): Imag
         </div>
       </div>
     ),
-    OG_SIZE,
+    fonts ? { ...OG_SIZE, fonts } : OG_SIZE,
   );
 }

@@ -1,8 +1,8 @@
-import { MECHANICS_MORE_EXPRS } from "./equation-exprs-more/classical-mechanics";
-import { ELECTROMAGNETISM_MORE_EXPRS } from "./equation-exprs-more/electromagnetism";
-import { QUANTUM_MORE_EXPRS } from "./equation-exprs-more/quantum";
-import { RELATIVITY_MORE_EXPRS } from "./equation-exprs-more/relativity";
-import { THERMODYNAMICS_MORE_EXPRS } from "./equation-exprs-more/thermodynamics";
+import { MECHANICS_MORE_EXPRS, MECHANICS_MORE_RELATIONS } from "./equation-exprs-more/classical-mechanics";
+import { ELECTROMAGNETISM_MORE_EXPRS, ELECTROMAGNETISM_MORE_RELATIONS } from "./equation-exprs-more/electromagnetism";
+import { QUANTUM_MORE_EXPRS, QUANTUM_MORE_RELATIONS } from "./equation-exprs-more/quantum";
+import { RELATIVITY_MORE_EXPRS, RELATIVITY_MORE_RELATIONS } from "./equation-exprs-more/relativity";
+import { THERMODYNAMICS_MORE_EXPRS, THERMODYNAMICS_MORE_RELATIONS } from "./equation-exprs-more/thermodynamics";
 
 /**
  * Equations in a form a program can evaluate, for the MCP server's
@@ -15,7 +15,8 @@ import { THERMODYNAMICS_MORE_EXPRS } from "./equation-exprs-more/thermodynamics"
  * symbols declare: SI, with angles in radians. Where a symbol declares another
  * unit (°, °C, °F, h) the expression takes and gives that unit, converting
  * inside. Only scalar arithmetic passes
- * `checkSafeExpr`. Each equation here is ONE relation between its symbols:
+ * `checkSafeExpr`, plus the solver's own functions (`SOLVER_FUNCTIONS` in
+ * lib/mcp/solve.ts: `ellipk`), which plot expressions cannot use. Each equation here is ONE relation between its symbols:
  * `tests/mcp/equation-exprs.test.ts` draws random values, evaluates the first
  * entry and checks that every other entry is consistent with it, so a wrong
  * rearrangement fails the tests.
@@ -327,8 +328,8 @@ export const EQUATION_EXPRS: Readonly<Record<string, Readonly<Record<string, str
   "shm-velocity": { v: "-A*omega*sin(omega*t + phi)", A: "-v/(omega*sin(omega*t + phi))" },
   "shm-acceleration": { a: "-A*omega^2*cos(omega*t + phi)", A: "-a/(omega^2*cos(omega*t + phi))" },
   "damped-oscillator-position": {
-    x: "A0*exp(-gamma*t/2)*cos(omega_d*t + phi)",
-    A0: "x*exp(gamma*t/2)/cos(omega_d*t + phi)",
+    x: "A0*exp(-gamma*t/2)*cos(omega_1*t + phi)",
+    A0: "x*exp(gamma*t/2)/cos(omega_1*t + phi)",
   },
   "damped-amplitude-decay": {
     A: "A0*exp(-gamma*t/2)",
@@ -343,9 +344,9 @@ export const EQUATION_EXPRS: Readonly<Record<string, Readonly<Record<string, str
     m: "F0/(A*sqrt((omega0^2 - omega_d^2)^2 + (gamma*omega_d)^2))",
   },
   "damped-natural-frequency": {
-    omega_d: "sqrt(omega0^2 - gamma^2/4)",
-    omega0: "sqrt(omega_d^2 + gamma^2/4)",
-    gamma: "2*sqrt(omega0^2 - omega_d^2)",
+    omega_1: "sqrt(omega0^2 - gamma^2/4)",
+    omega0: "sqrt(omega_1^2 + gamma^2/4)",
+    gamma: "2*sqrt(omega0^2 - omega_1^2)",
   },
 
   // ── Energy, momentum, angular momentum ──────────────────────────────────
@@ -562,6 +563,12 @@ export interface EquationRelation {
  * two relations with labels.
  */
 export const EQUATION_RELATIONS: Readonly<Record<string, readonly EquationRelation[]>> = {
+  // Per-branch additions, one file each (lib/content/equation-exprs-more/).
+  ...MECHANICS_MORE_RELATIONS,
+  ...ELECTROMAGNETISM_MORE_RELATIONS,
+  ...RELATIVITY_MORE_RELATIONS,
+  ...THERMODYNAMICS_MORE_RELATIONS,
+  ...QUANTUM_MORE_RELATIONS,
   // ── Kinematics and vectors ──────────────────────────────────────────────
   "kinematic-equations": [
     { label: "velocity and time", exprs: { v: "v0 + a*t", v0: "v - a*t", a: "(v - v0)/t", t: "(v - v0)/a" } },
@@ -846,5 +853,19 @@ export const EQUATION_RELATIONS: Readonly<Record<string, readonly EquationRelati
   "planck-length-and-energy": [
     { label: "Planck length", exprs: { l_P: "sqrt(hbar*G/c^3)" } },
     { label: "Planck energy", exprs: { E_P: "sqrt(hbar*c^5/G)" } },
+  ],
+  // T = 4√(L/g)·K(sin(θ₀/2)). `ellipk` is the solver's own function
+  // (SOLVER_FUNCTIONS in lib/mcp/solve.ts), the complete elliptic integral by
+  // the arithmetic-geometric mean. θ₀ has no closed form and is left out.
+  "large-angle-pendulum-period": [
+    {
+      label: "period",
+      exprs: {
+        T: "4*sqrt(L/g)*ellipk(sin(theta0/2))",
+        L: "g*(T/(4*ellipk(sin(theta0/2))))^2",
+        g: "L*(4*ellipk(sin(theta0/2))/T)^2",
+      },
+    },
+    { label: "elliptic integral", exprs: { K: "ellipk(sin(theta0/2))" } },
   ],
 };

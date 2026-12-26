@@ -91,10 +91,10 @@ The Q factor turns up everywhere because it controls not just how long an oscill
 So far, the oscillator has been left alone after one initial push. But what if you keep pushing? Apply a periodic force — a hand nudging a swing, a voltage driving a circuit, a loudspeaker vibrating a wine glass, wind sloshing back and forth across a bridge deck — and the equation picks up one more term:
 
 <EquationBlock id="EQ.03">
-  <span className="font-mono text-lg">x″ + γx′ + ω₀²x = F₀ cos(ω_d · t)</span>
+  <span className="font-mono text-lg">x″ + γx′ + ω₀²x = (F₀ / m) cos(ω_d · t)</span>
 </EquationBlock>
 
-The right-hand side is the driving force, oscillating at frequency `ω_d`. It does not care what the system's natural frequency `ω₀` is. It just pushes, relentlessly, at its own rhythm. This is a <Term slug="forced-oscillation">forced oscillation</Term>: the system is no longer free to do its own thing.
+The right-hand side is the driving force of amplitude `F₀`, divided by the mass `m` like every other term, oscillating at frequency `ω_d`. It does not care what the system's natural frequency `ω₀` is. It just pushes, relentlessly, at its own rhythm. This is a <Term slug="forced-oscillation">forced oscillation</Term>: the system is no longer free to do its own thing.
 
 At first, the response is messy. The system tries to swing at its own natural frequency `ω₀` *and* at the driving frequency `ω_d`, and the two patterns interfere — a transient muddle that lasts for a handful of damping times. But friction always wins. The natural oscillation decays away, killed by the same γ term that doomed the free oscillator, and what remains is a steady oscillation locked to the driving frequency. The system surrenders to the driver.
 

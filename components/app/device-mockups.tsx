@@ -153,15 +153,20 @@ interface TrioProps {
   /** How wide the whole group is drawn, in `vw`: below `lg`, and from it. */
   width: { base: number; lg: number };
   priority?: boolean;
+  /**
+   * For a low stage: the three stand closer together, drawn wider than the
+   * stage and pinned to its top, so the stage cuts off their feet.
+   */
+  cropped?: boolean;
   className?: string;
 }
 
 /** iPad behind, iPhone and the unfolded iPhone Duo in front: one app on three screens. */
-export function DeviceTrio({ alts, width, priority, className }: TrioProps) {
+export function DeviceTrio({ alts, width, priority, cropped, className }: TrioProps) {
   const sizes = (share: number) =>
     `(min-width: 1024px) ${Math.round(width.lg * share)}vw, ${Math.round(width.base * share)}vw`;
   return (
-    <div dir="ltr" className={clsx(styles.trio, className)}>
+    <div dir="ltr" className={clsx(styles.trio, cropped && styles.trioCropped, className)}>
       <div className={styles.trioIpad}>
         <IpadFrame alt={alts.ipad} sizes={sizes(0.74)} priority={priority} />
       </div>

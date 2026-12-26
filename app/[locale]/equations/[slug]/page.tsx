@@ -39,7 +39,8 @@ function Tex({ tex, display = false }: { tex: string; display?: boolean }) {
 }
 
 export const dynamic = "force-static";
-export const dynamicParams = false;
+// No `dynamicParams = false`: an unknown slug must reach the page so that its
+// notFound() shows the 404 of the locale layout, in the reader's language.
 
 export async function generateStaticParams() {
   return EQUATIONS.map((e) => ({ slug: e.slug }));

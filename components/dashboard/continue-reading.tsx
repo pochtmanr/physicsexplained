@@ -26,6 +26,7 @@ export function ContinueReading() {
   if (recent.length === 0) {
     return (
       <EmptyState
+        compact
         icon={<BookOpenText size={18} />}
         title={t("reading.emptyTitle")}
         text={t("reading.emptyText")}
@@ -39,7 +40,7 @@ export function ContinueReading() {
   }
 
   return (
-    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
       {recent.map((r) => (
         <li key={`${r.branch}/${r.topic}`}>
           <Link
@@ -47,14 +48,14 @@ export function ContinueReading() {
             className={clsx(
               "nav-link",
               surface.card,
-              "group flex h-full min-h-20 items-center justify-between gap-3 p-3 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50 md:p-4",
+              "group flex h-full min-h-16 items-center justify-between gap-3 px-3 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cyan)]/50",
             )}
           >
             <span className="min-w-0">
               <span className="block truncate ui-eyebrow text-[10px] text-[var(--color-cyan-dim)]">
                 {r.branchEntry!.title}
               </span>
-              <span className="mt-1 block text-sm leading-snug text-[var(--color-fg-0)] md:text-base">
+              <span className="mt-1 block text-sm leading-snug text-[var(--color-fg-0)]">
                 {items[r.topic]?.title ?? r.entry!.title}
               </span>
             </span>

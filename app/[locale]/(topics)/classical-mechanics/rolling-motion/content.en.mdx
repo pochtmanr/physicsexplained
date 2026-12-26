@@ -58,7 +58,7 @@ A point on the rim, traced over time, draws a curve called a **cycloid** — a s
 
 <Section index={3} title="Kinetic energy of a rolling body">
 
-A rolling object stores energy in two places. There is the energy of the center of mass moving forward, the familiar `½mv²`. And there is the energy of the body spinning about that center, `½Iω²`, where `I` is the <Term slug="moment-arm">moment of inertia</Term> — the rotational analog of mass, encoding how the matter is distributed around the axis.
+A rolling object stores energy in two places. There is the energy of the center of mass moving forward, the familiar `½mv²`. And there is the energy of the body spinning about that center, `½Iω²`, where `I` is the <Term slug="moment-of-inertia">moment of inertia</Term> — the rotational analog of mass, encoding how the matter is distributed around the axis.
 
 <EquationBlock id="EQ.01">
   <span className="font-mono text-lg">KE = ½mv² + ½Iω²</span>
@@ -82,7 +82,7 @@ The hollow shapes always carry more energy. Their mass sits far from the axis, s
 
 Set up four objects at the top of an inclined plane: a solid sphere, a solid cylinder, a hollow sphere, a hollow cylinder. Same mass, same radius, same starting height. Release them simultaneously. Which reaches the bottom first?
 
-Energy conservation tells the whole story. Each object starts with potential energy `mgh`. At the bottom, all of that has converted to kinetic energy `½(1 + I/mR²)mv²`. Solving for the speed:
+Energy conservation tells the whole story. Each object starts with potential energy `mgh`. At the bottom, all of that has converted to kinetic energy `½(1 + I/mR²)mv²`. Solving for the speed gives `v² = 2gh / (1 + I/mR²)`, and since `v² = 2as` along a slope of length `s = h / sin θ`, the acceleration is:
 
 <EquationBlock id="EQ.03">
   <span className="font-mono text-lg">a = g sin θ / (1 + I/mR²)</span>

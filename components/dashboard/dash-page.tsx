@@ -90,14 +90,17 @@ export function EmptyState({
   title,
   text,
   action,
+  compact = false,
 }: {
+  /** Less room around it, for a block on the dashboard's first page. */
+  compact?: boolean;
   icon: ReactNode;
   title: ReactNode;
   text: ReactNode;
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center px-4 py-10 text-center">
+    <div className={clsx("flex flex-col items-center px-4 text-center", compact ? "py-5" : "py-10")}>
       <span
         aria-hidden="true"
         className="flex size-11 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--color-fg-4)_70%,transparent)] bg-[var(--color-surface-3)] text-[var(--color-cyan-dim)]"
