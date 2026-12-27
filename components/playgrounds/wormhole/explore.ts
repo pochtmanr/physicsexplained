@@ -6,7 +6,7 @@ import { REST, type Numbers, type Scene } from "./story";
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 /** Farthest place from the middle the traveller can go, on either side. */
-export const placeEnd = (s: Pick<WormholeState, "kind" | "length">) => CAMERA_OUT + (s.kind === "film" ? s.length / 2 : 0);
+export const placeEnd = (s: Pick<WormholeState, "length">) => CAMERA_OUT + s.length / 2;
 
 /** The three places a trip can go to. */
 export type Stop = "ours" | "throat" | "other";
@@ -14,14 +14,14 @@ export const STOPS: readonly Stop[] = ["ours", "throat", "other"];
 /** How far from the mouth a trip ends: where the reader started. */
 const STOP_OUT = 6;
 
-const tunnel = (s: Pick<WormholeState, "kind" | "length">) => (s.kind === "film" ? s.length / 2 : 0);
+const tunnel = (s: Pick<WormholeState, "length">) => s.length / 2;
 
-export const stopPlace = (s: Pick<WormholeState, "kind" | "length">, stop: Stop) =>
+export const stopPlace = (s: Pick<WormholeState, "length">, stop: Stop) =>
   stop === "throat" ? 0 : (stop === "ours" ? 1 : -1) * (STOP_OUT + tunnel(s));
 
 /** Which of the three the traveller is at now. Anywhere in the tunnel is the throat. */
-export function stopAt(s: Pick<WormholeState, "kind" | "length" | "l">): Stop {
-  if (s.kind === "bridge" || s.l > tunnel(s) + 0.05) return "ours";
+export function stopAt(s: Pick<WormholeState, "length" | "l">): Stop {
+  if (s.l > tunnel(s) + 0.05) return "ours";
   return s.l < -tunnel(s) - 0.05 ? "other" : "throat";
 }
 
@@ -35,7 +35,7 @@ export function walk(state: WormholeState, lookYaw: number, amount: number): num
   const ahead = Math.cos(lookYaw) >= 0 ? 1 : -1;
   const l = state.l + ahead * amount * (0.4 + Math.abs(state.l));
   const end = placeEnd(state);
-  return clamp(l, state.kind === "bridge" ? 0.5 : -end, end);
+  return clamp(l, -end, end);
 }
 
 /** The turn of the head that faces the mouth from this place, nearest to `from`. */
@@ -50,12 +50,7 @@ export const isAway = (l: number, lookYaw: number) => Math.cos(lookYaw) * (l < 0
 /** Keeps settings that depend on each other possible. */
 export function fit(state: WormholeState): WormholeState {
   const end = placeEnd(state);
-  const bridge = state.kind === "bridge";
-  return {
-    ...state,
-    l: bridge ? clamp(Math.abs(state.l), 0.5, end) : clamp(state.l, -end, end),
-    view: bridge && state.view === "outside" ? "eye" : state.view,
-  };
+  return { ...state, l: clamp(state.l, -end, end) };
 }
 
 /** The camera of each view, which is not part of the address. */
@@ -91,11 +86,9 @@ export function fromStory(scene: Scene, state: WormholeState): { state: Wormhole
     state: fit({
       ...state,
       mode: "explore",
-      kind: scene.kind,
       l: Math.round(scene.l * 100) / 100,
       length: clamp(Math.round(scene.a * 200) / 100, LIMITS.length.min, LIMITS.length.max),
       width: clamp(Math.round(scene.width * 100) / 100, LIMITS.width.min, LIMITS.width.max),
-      time: clamp(Math.round(scene.time * 100) / 100, -0.98, 1.7),
       view: seenView(scene),
       grid: scene.grid > 0.5,
       rings: scene.rings > 0.5,
@@ -106,8 +99,8 @@ export function fromStory(scene: Scene, state: WormholeState): { state: Wormhole
   };
 }
 
-/** The numbers the settings ask for. `sent` is on once light has been sent into the bridge. */
-function goal(state: WormholeState, aim: Aim, sent: boolean): Numbers {
+/** The numbers the settings ask for. */
+function goal(state: WormholeState, aim: Aim): Numbers {
   const on = (flag: boolean) => (flag ? 1 : 0);
   return {
     ...REST,
@@ -118,12 +111,10 @@ function goal(state: WormholeState, aim: Aim, sent: boolean): Numbers {
     grid: on(state.grid),
     rings: on(state.rings),
     markers: on(state.markers),
-    rays: on(state.rays || state.view === "outside"),
+    rays: on(state.rays),
     spread: 1,
     images: on(state.rays && state.markers),
     exotic: on(state.exotic),
-    time: state.time,
-    pulse: on(sent),
   };
 }
 
@@ -142,21 +133,14 @@ export class Explorer {
     this.swap = 0;
   }
 
-  step(state: WormholeState, aim: Aim, sent: boolean, dt: number, still: boolean): Scene {
-    const want = goal(state, aim, sent);
+  step(state: WormholeState, aim: Aim, dt: number, still: boolean): Scene {
+    const want = goal(state, aim);
     if (!this.scene) {
-      this.scene = { ...want, kind: state.kind, main: state.view, second: secondOf(state.view), grow: 0, inset: state.inset ? 1 : 0 };
+      this.scene = { ...want, kind: "film", main: state.view, second: secondOf(state.view), grow: 0, inset: state.inset ? 1 : 0 };
       return this.scene;
     }
     const s = this.scene;
     const near = (from: number, to: number, rate: number) => (still ? to : to + (from - to) * Math.exp(-rate * dt));
-    // Another kind of wormhole comes through black.
-    if (s.kind !== state.kind) {
-      s.light = still ? 0 : Math.max(0, s.light - dt * 5);
-      if (s.light > 0) return s;
-      Object.assign(s, want, { kind: state.kind, main: state.view, second: secondOf(state.view), grow: 0, inset: 0, light: 0 });
-      this.swap = 0;
-    }
     for (const f of FIELDS) {
       if (f === "light" || f === "grow" || f === "inset") continue;
       if (f === "width" || f === "shapeAway" || f === "outAway") s[f] = Math.exp(near(Math.log(s[f]), Math.log(want[f]), 8));

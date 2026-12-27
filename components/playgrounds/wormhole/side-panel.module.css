@@ -68,14 +68,6 @@
   background: linear-gradient(to left, var(--color-blue) 46%, var(--color-orange) 54%);
 }
 
-.map[data-bridge] .mapLine {
-  background: linear-gradient(to right, var(--color-blue) 48%, var(--color-fg-4) 52%);
-}
-
-:global([dir="rtl"]) .map[data-bridge] .mapLine {
-  background: linear-gradient(to left, var(--color-blue) 48%, var(--color-fg-4) 52%);
-}
-
 .mapThroat {
   position: absolute;
   top: 50%;

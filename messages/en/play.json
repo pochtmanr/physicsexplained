@@ -2069,33 +2069,21 @@
   "wormhole": {
     "title": "Wormhole",
     "subtitle": "Fly through a tunnel in space",
-    "indexCardDescription": "Fly through a wormhole whose light is traced through curved space, and watch another sky open around you. A story in eight chapters, then every control is yours: three kinds of wormhole, their shape in 3D, the exotic matter they need and the tides on a traveller.",
-    "aiPrompt": "I'm looking at a wormhole simulation. It has three kinds: the one drawn for the film Interstellar (a Morris-Thorne type with a tunnel length and a lensing width), the Ellis wormhole, and the Einstein-Rosen bridge inside a black hole. It shows the view through a traveller's eyes with light traced through curved space, the shape as an embedding diagram with light rays on it, and light bending round a mouth over a model city. Graphs show the shape, the exotic matter and the tides, or a Kruskal diagram for the bridge. Explain what I'm seeing with my settings: why the other side looks like a ball, why there are several images of one thing, why the first two kinds need matter that breaks the null energy condition, and why the bridge closes before even light gets across. Say clearly that no wormhole has been observed.",
+    "indexCardDescription": "Fly through a wormhole, trace light over a city and explore the shape of the throat in 3D. Adjust the tunnel length and lensing width to see how the view changes.",
+    "aiPrompt": "I'm exploring an adjustable traversable wormhole using the model published for Interstellar. Explain how my tunnel length and lensing width affect the view through the mouth, the embedding diagram and the light paths over the city. Why can I see several images of one planet? What do the graphs tell me about exotic matter and tides? Make clear that no wormhole has been observed.",
     "canvasLabel": "A wormhole, with light bent by curved space. Drag or use the arrow keys to turn the view. While exploring, scroll or press plus and minus to move forward or back, right through to the other side, and Home to go back to our side. Space plays or pauses. H hides every control.",
-    "pickKind": "Kind of wormhole",
     "playStory": "Play the story",
     "kinds": {
       "film": {
-        "short": "Film",
-        "year": "2014",
         "kicker": "Could be crossed",
         "name": "The one in Interstellar",
         "story": "Kip Thorne and the visual effects team at Double Negative wrote this shape for the film. Two numbers set how it looks: the length of the tunnel and how far out the space around the mouth is curved. The film used a short tunnel and gentle lensing, so that viewers could make out the other side."
-      },
-      "ellis": {
-        "short": "Ellis",
-        "year": "1973",
-        "kicker": "Could be crossed",
-        "name": "The Ellis wormhole",
-        "story": "The simplest wormhole there is: one formula, r² = ρ² + l², and nothing to adjust but its size. It has no tunnel. Space starts to open again right at the throat, and the bending of light reaches far out."
-      },
-      "bridge": {
-        "short": "Bridge",
-        "year": "1935",
-        "kicker": "Cannot be crossed",
-        "name": "The Einstein–Rosen bridge",
-        "story": "It needs no exotic matter: it is already there in the equations of an eternal black hole. But it opens and shuts faster than light can cross it. Black holes made by collapsing stars have no such bridge, because the star fills that part of spacetime."
       }
+    },
+    "angles": {
+      "skyline": "Skyline",
+      "overhead": "Overhead",
+      "close": "Close up"
     },
     "viewTitle": "View",
     "views": {
@@ -2106,7 +2094,7 @@
     "viewHints": {
       "eye": "What a traveller standing there would see. Each point of the picture is a ray of light followed back through curved space.",
       "shape": "A slice through the middle, with one dimension left out. The white dot is you. Blue rays end on our side, orange ones on the other.",
-      "outside": "Light leaves one viewer, passes close to a mouth of 1 km radius and crosses behind it. The city is made up. Close to the mouth the drawing is slightly squeezed, because curved space does not fit a flat picture."
+      "outside": "Follow the rays back from the glowing rooftop. Blue paths skim closer to the mouth and bend more sharply than the gold ones. Drag to orbit or scroll to zoom."
     },
     "swapTo": "Show large: {view}",
     "shapeTitle": "Shape",
@@ -2117,7 +2105,6 @@
     "dragOrbit": "Go round it",
     "dragLook": "Look around",
     "dragHint": "Scroll or pinch to move the way you look: in, through the throat and out on the other side.",
-    "dragHintBridge": "Scroll or pinch to move closer or farther.",
     "lookBack": "Turn around",
     "overlaysTitle": "Show",
     "overlays": {
@@ -2135,7 +2122,7 @@
       },
       "rays": {
         "title": "Light rays",
-        "text": "Drawn on the shape, from your eye outwards"
+        "text": "Trace paths on the shape and above the city"
       },
       "exotic": {
         "title": "Exotic matter",
@@ -2158,13 +2145,6 @@
       "tension": "Pressure along the throat",
       "hint": "For a body 2 m across, at the place where the tunnel ends. At rest there is no tide at all, so a slow traveller is safe even in a small one. The pressure is negative, a tension, and depends only on the size of the throat."
     },
-    "life": {
-      "title": "How long is it open?",
-      "text": "From its widest to shut, on a clock at the throat. A heavier black hole gives more time, but never enough: light needs longer.",
-      "ten": "10 Suns",
-      "sgrA": "Sagittarius A*, 4.3 million Suns",
-      "m87": "M87*, 6.5 billion Suns"
-    },
     "graphs": {
       "title": "Graphs",
       "profile": "Radius of the sphere at each place",
@@ -2175,16 +2155,8 @@
       "tide": "Stretch on you, in g",
       "oneG": "1 g",
       "place": "distance from the middle, ρ",
-      "kruskal": "The whole bridge on one map",
-      "ours": "our side",
-      "other": "other side",
-      "singularity": "singularity",
-      "pulse": "Flash of light",
       "you": "You",
-      "throat": "Radius of the throat, in horizon radii",
-      "clock": "time on the map",
-      "hint": "The dot is you. Ordinary matter keeps the pink line at or above zero. A wormhole that stays open must have it below zero at the throat.",
-      "bridgeHint": "Time runs up and light always runs at 45°. The blue line is now. A flash sent in from our side meets the singularity before it can reach the other side."
+      "hint": "The dot is you. Ordinary matter keeps the pink line at or above zero. A wormhole that stays open must have it below zero at the throat."
     },
     "theories": {
       "title": "The ideas, year by year",
@@ -2233,12 +2205,9 @@
       "singularity-theorems": "Singularity theorems",
       "penrose-diagrams": "Penrose diagrams"
     },
-    "modelNote": "No wormhole has ever been observed. The bending of light is calculated for each shape; the city is drawn. The skies and planets are real pictures and maps, put here for the view: no nebula like this is known to be at the end of a wormhole. The picture shows a traveller at rest at each point of the way, so it leaves out the shift of colour and direction that comes with speed. The marker planets are drawn as discs.",
+    "modelNote": "No wormhole has ever been observed. The skies and planets use real images. The fictional city shows a 1 km throat for scale. Distances near the mouth are compressed in this view. The glow and moving highlights help you follow the paths. The traveller is at rest at each point, so colour and direction changes due to speed are omitted.",
     "place": "Place",
-    "bridgeTime": "Time",
-    "shut": "shut",
     "flyThrough": "Fly through",
-    "sendLight": "Send light in",
     "units": {
       "m": "m",
       "km": "km",
@@ -2297,7 +2266,7 @@
           }
         },
         "2": {
-          "title": "The flat drawing",
+          "title": "The shape of space",
           "captions": {
             "1": "The famous funnel is a map of the same place, with one dimension left out. Blue is our side, orange the other.",
             "2": "The surface is all the space there is. The room above it, below it and in the middle is not a place.",
@@ -2309,8 +2278,8 @@
           "captions": {
             "1": "Let the space around the mouth curve over a wider region. The grid on the sky shows what happens to light.",
             "2": "Now step back. The same mouth, one kilometre in radius, hangs over a model city.",
-            "3": "Light leaves the viewer, just misses the mouth and is bent round it.",
-            "4": "On every side the rays cross behind it. Something standing there is seen all round the mouth, as a ring."
+            "3": "Trace the light backwards from the rooftop. Each of these rays just misses the mouth and bends around it.",
+            "4": "The orange rays cross at the same point behind the mouth. A star there would appear as a ring."
           }
         },
         "4": {
@@ -2339,12 +2308,12 @@
           }
         },
         "7": {
-          "title": "The one that shuts",
+          "title": "Above the city",
           "captions": {
-            "1": "In 1935 Einstein and Rosen found a bridge in the equations of a black hole. From outside it is simply black.",
-            "2": "Its shape changes with time. It starts pinched, opens to its widest, and closes again.",
-            "3": "Send a flash of light in. Nothing is faster.",
-            "4": "The bridge shuts before the light is across. It ends at the singularity, and so would you."
+            "1": "Back above the city, the mouth is still two kilometres across. The light reaching us through it comes from another sky.",
+            "2": "Watch the orange paths as we widen the region of curved space. The mouth stays the same size.",
+            "3": "From above, compare the curves. The blue rays pass closer to the throat and turn more sharply.",
+            "4": "Now look along the paths. Light can reach the same rooftop from many directions around a single mouth."
           }
         },
         "8": {

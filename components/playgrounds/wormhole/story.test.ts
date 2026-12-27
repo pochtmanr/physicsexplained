@@ -13,6 +13,8 @@ const seen = (s: Scene) => (s.grow > 0.999 ? s.second : s.main);
 describe("the story", () => {
   it("has eight chapters with words in both languages", () => {
     expect(CHAPTERS).toHaveLength(CHAPTER_COUNT);
+    expect(CHAPTERS.every((chapter) => chapter.kind === "film")).toBe(true);
+    expect(storyScene(7, 16).main).toBe("outside");
     for (const file of [en, he]) {
       const text = ((file as Record<string, any>).play ?? file).wormhole.story.chapters;
       CHAPTERS.forEach((chapter, i) => {
@@ -32,7 +34,7 @@ describe("the story", () => {
       expect(s.width).toBeGreaterThanOrEqual(LIMITS.width.min);
       expect(s.width).toBeLessThanOrEqual(LIMITS.width.max);
       expect(Math.abs(s.l) - s.a).toBeLessThanOrEqual(CAMERA_OUT);
-      for (const f of ["grow", "inset", "grid", "rings", "markers", "rays", "spread", "images", "exotic", "pulse", "light"] as const) {
+      for (const f of ["grow", "inset", "grid", "rings", "markers", "rays", "spread", "images", "exotic", "light"] as const) {
         expect(s[f]).toBeGreaterThanOrEqual(0);
         expect(s[f]).toBeLessThanOrEqual(1);
       }
@@ -76,7 +78,7 @@ describe("the story", () => {
   it("ends where free exploring begins", () => {
     const end = storyScene(8, 1e9);
     const start = wormholeSchema.parse({});
-    expect([end.kind, end.l, end.a * 2, end.main]).toEqual([start.kind, start.l, start.length, start.view]);
+    expect([end.kind, end.l, end.a * 2, end.main]).toEqual(["film", start.l, start.length, start.view]);
     expect(end.width).toBeCloseTo(start.width, 9);
     expect(((end.yaw - REST.yaw) / (2 * Math.PI)) % 1).toBeCloseTo(0, 9);
   });

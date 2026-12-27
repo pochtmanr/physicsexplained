@@ -8,14 +8,12 @@ import { usePanelOpen } from "@/components/playgrounds/_panel";
 import { PlaygroundLoading } from "@/components/playgrounds/_panel/playground-loading";
 import { AdaptiveResolution } from "@/components/playgrounds/black-hole/black-hole-scene";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
-import { BRIDGE_T } from "./bridge";
 import { MAX_ELEVATION } from "./camera";
 import { Controls } from "./controls";
 import { Button } from "@/components/ui/button";
 import { Eye } from "@/components/ui/icons";
 import { DEFAULT_AIM, Explorer, facing, fit, fromStory, isAway, secondOf, seenView, stopAt, stopPlace, walk, type Aim, type Stop } from "./explore";
 import type { FrameListeners } from "./graphs";
-import type { WormholeKind } from "./physics";
 import { wormholeSchema, type WormholeState } from "./schema";
 import { SidePanel, type DragMode } from "./side-panel";
 import { Stage, type Layout } from "./stage";
@@ -29,8 +27,6 @@ const INFO_OPEN_KEY = "play.wormhole.infoOpen";
 const LOADER_TIMEOUT_MS = 8000;
 /** Throat radii a second on the way through. */
 const FLIGHT_SPEED = 1.1;
-/** Kruskal time a second after light is sent into the bridge. */
-const BRIDGE_SPEED = 0.24;
 /** Radians a second when the traveller turns round. */
 const TURN_SPEED = 2.4;
 /** How often a moving value is written back to the controls. */
@@ -136,7 +132,6 @@ export function WormholePlayground() {
   const target = useRef<Stop>("other");
   /** The turn of the head under way. */
   const turning = useRef<number | null>(null);
-  const [sent, setSent] = useState(false);
   /** A look round during the story; it goes back by itself. */
   const nudge = useRef({ yaw: 0, tilt: 0 });
   const shift = useRef<[number, number] | null>(null);
@@ -169,7 +164,6 @@ export function WormholePlayground() {
     explorer.current.take(scene.current);
     turning.current = null;
     setPlaying(false);
-    setSent(scene.current.pulse > 0.5);
     update(taken.state);
   }
 
@@ -177,7 +171,8 @@ export function WormholePlayground() {
   function flyTo(stop: Stop) {
     const now = latest.current;
     const place = stopPlace(now, stop);
-    if (now.kind === "bridge" || Math.abs(place - now.l) < 0.01) return;
+    if (Math.abs(place - now.l) < 0.01) return;
+    if (now.view === "outside" && !now.inset) update({ view: "eye" });
     target.current = stop;
     const { lookYaw } = aim.current;
     turning.current = facing(place < now.l ? 1 : -1, lookYaw);
@@ -199,12 +194,6 @@ export function WormholePlayground() {
       return;
     }
     const now = latest.current;
-    if (now.kind === "bridge") {
-      if (!sent || now.time >= BRIDGE_T[1] - 0.02) update({ time: BRIDGE_T[0] });
-      setSent(true);
-      setPlaying(true);
-      return;
-    }
     // Carry on where the trip was going; from an end, to the other end.
     const at = stopAt(now);
     flyTo(at === "ours" ? "other" : at === "other" ? "ours" : target.current === "ours" ? "ours" : "other");
@@ -231,7 +220,6 @@ export function WormholePlayground() {
     aim.current = { ...DEFAULT_AIM };
     turning.current = null;
     setPlaying(false);
-    setSent(false);
     resetUrlState();
     // The address without settings is the story; reset stays in free exploring.
     update({ ...wormholeSchema.parse({}), mode: "explore" });
@@ -290,23 +278,16 @@ export function WormholePlayground() {
     } else {
       if (playing) {
         const moving = { ...now };
-        let done = false;
-        if (now.kind === "bridge") {
-          moving.time = Math.min(BRIDGE_T[1], now.time + BRIDGE_SPEED * delta);
-          done = moving.time >= BRIDGE_T[1];
-        } else {
-          const place = stopPlace(now, target.current);
-          const step = FLIGHT_SPEED * delta;
-          done = Math.abs(place - now.l) <= step;
-          moving.l = done ? place : now.l + Math.sign(place - now.l) * step;
-          // At the end of the trip, look back at the mouth.
-          if (done && target.current !== "throat") turning.current = facing(place, aim.current.lookYaw);
-        }
+        const place = stopPlace(now, target.current);
+        const step = FLIGHT_SPEED * delta;
+        const done = Math.abs(place - now.l) <= step;
+        moving.l = done ? place : now.l + Math.sign(place - now.l) * step;
+        if (done && target.current !== "throat") turning.current = facing(place, aim.current.lookYaw);
         latest.current = moving;
         written.current += delta;
         if (done || written.current > WRITE_EVERY) {
           written.current = 0;
-          update({ l: moving.l, time: moving.time });
+          update({ l: moving.l });
         }
         if (done) setPlaying(false);
       }
@@ -320,7 +301,7 @@ export function WormholePlayground() {
       }
       const behind = now.view === "eye" && turning.current === null && isAway(latest.current.l, aim.current.lookYaw);
       if (behind !== away) setAway(behind);
-      scene.current = explorer.current.step(latest.current, aim.current, sent, delta, reduced);
+      scene.current = explorer.current.step(latest.current, aim.current, delta, reduced);
     }
 
     // Leave the middle of the free space to the picture.
@@ -334,7 +315,7 @@ export function WormholePlayground() {
     at[1] = goal.shift[1] + (at[1] - goal.shift[1]) * k;
     const layout: Layout = { ...goal, shift: [at[0], at[1]] };
     const s = scene.current;
-    stage.render(s, layout, shaderSeconds);
+    stage.render(s, layout, reduced && !story ? 0 : shaderSeconds);
 
     if (captionLine.current) captionLine.current.style.opacity = alpha.toFixed(2);
     const button = insetButton.current;
@@ -518,16 +499,12 @@ export function WormholePlayground() {
           }}
           onChange={(next) => {
             // Setting the place by hand ends the trip.
-            if (next.l !== undefined || next.time !== undefined || next.length !== undefined) setPlaying(false);
+            if (next.l !== undefined || next.length !== undefined) setPlaying(false);
             update(next);
           }}
-          onKind={(kind: WormholeKind) => {
-            setPlaying(false);
-            setSent(false);
-            aim.current.lookYaw = 0;
-            aim.current.lookPitch = 0;
-            turning.current = null;
-            update({ kind, l: kind === "bridge" ? Math.max(5, Math.abs(latest.current.l)) : latest.current.l, time: kind === "bridge" ? 0 : latest.current.time });
+          onAngle={({ outYaw, outTilt, outAway }) => {
+            const turns = Math.round((aim.current.outYaw - outYaw) / (2 * Math.PI));
+            Object.assign(aim.current, { outYaw: outYaw + turns * 2 * Math.PI, outTilt, outAway });
           }}
           onDragMode={setDragMode}
           away={away}
@@ -537,7 +514,7 @@ export function WormholePlayground() {
         />
       )}
       {clean || story || playing ? null : (
-        <WhereNote stop={stopAt(state)} away={away} bridge={state.kind === "bridge"} onTurn={turnRound} onHome={() => flyTo("ours")} />
+        <WhereNote stop={stopAt(state)} away={away} onTurn={turnRound} onHome={() => flyTo("ours")} />
       )}
       {clean ? (
         <Button variant="secondary" size="sm" className={styles.showControls} onClick={() => setClean(false)}>

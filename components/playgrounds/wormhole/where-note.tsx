@@ -6,7 +6,7 @@ import type { Stop } from "./explore";
 import styles from "./wormhole.module.css";
 
 /** Says where the traveller is when that is easy to lose, with the way back. */
-export function WhereNote({ stop, away, bridge, onTurn, onHome }: { stop: Stop; away: boolean; bridge: boolean; onTurn: () => void; onHome: () => void }) {
+export function WhereNote({ stop, away, onTurn, onHome }: { stop: Stop; away: boolean; onTurn: () => void; onHome: () => void }) {
   const t = useTranslations("play.wormhole.where");
   const text = stop === "other" ? t(away ? "otherAway" : "other") : stop === "throat" ? t("throat") : away ? t("oursAway") : null;
   return (
@@ -21,7 +21,7 @@ export function WhereNote({ stop, away, bridge, onTurn, onHome }: { stop: Stop; 
                 {t("turn")}
               </Button>
             ) : null}
-            {stop === "ours" || bridge ? null : (
+            {stop === "ours" ? null : (
               <Button variant="primary" size="sm" onClick={onHome}>
                 <ArrowLeft size={14} aria-hidden="true" className="rtl:-scale-x-100" />
                 {t("home")}

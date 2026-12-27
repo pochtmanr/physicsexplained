@@ -6,14 +6,14 @@ export const wormhole: PlaygroundPage = {
     he: "סימולטור חור תולעת בתלת־ממד: טוסו דרכו, חינם",
   },
   seoDescription: {
-    en: "A free 3D wormhole simulator in your browser. Fly through the wormhole from Interstellar, see light bend, and learn why an Einstein–Rosen bridge shuts.",
-    he: "סימולטור חור תולעת תלת־ממדי וחינמי בדפדפן. טוסו דרך חור התולעת מהסרט ״בין כוכבים״, ראו איך האור מתעקם, וגלו למה גשר איינשטיין–רוזן נסגר.",
+    en: "Fly through a wormhole in this free 3D simulator. Adjust the tunnel length, trace bending light over a city and explore the shape of space.",
+    he: "טוסו דרך חור תולעת בסימולטור תלת־ממדי חינמי. שנו את אורך המנהרה, עקבו אחרי קרני אור שמתעקמות מעל עיר וחקרו את צורת המרחב.",
   },
   tagline: { en: "3D wormhole simulator", he: "סימולטור חור תולעת בתלת־ממד" },
   line: { en: "Fly through to another sky.", he: "טוסו אל שמיים אחרים." },
   summary: {
-    en: "A story in eight chapters takes you round a wormhole, through its throat and out under another sky, with every ray of light traced through curved space. Then the controls are yours: three kinds of wormhole, their shape in 3D, the exotic matter that holds them open and the tides on a traveller.",
-    he: "סיפור בשמונה פרקים לוקח אתכם סביב חור תולעת, דרך הגרון שלו והחוצה אל שמיים אחרים, כשכל קרן אור מחושבת דרך מרחב עקום. אחר כך הבקרות בידיים שלכם: שלושה סוגים של חור תולעת, הצורה שלהם בתלת־ממד, החומר האקזוטי שמחזיק אותם פתוחים וכוחות הגאות על הנוסע.",
+    en: "An eight-chapter story takes you through a wormhole and out under another sky. Change the tunnel length and lensing width, then compare the view from inside with the shape of space and the paths of light over a city.",
+    he: "סיפור בשמונה פרקים לוקח אתכם דרך חור תולעת אל שמיים אחרים. שנו את אורך המנהרה ואת רוחב העידוש, ואז השוו בין המבט מבפנים, צורת המרחב ומסלולי האור מעל עיר.",
   },
   tries: [
     {
@@ -32,7 +32,7 @@ export const wormhole: PlaygroundPage = {
         en: "A single blue planet stands on our side. Go round the mouth until the planet is behind it, and its images close into a ring.",
         he: "כוכב לכת כחול אחד עומד בצד שלנו. הקיפו את הפתח עד שכוכב הלכת יהיה מאחוריו, והתמונות שלו ייסגרו לטבעת.",
       },
-      state: { mode: "explore", kind: "film", width: 0.43, l: 6, markers: true },
+      state: { mode: "explore", width: 0.43, l: 6, markers: true },
     },
     {
       id: "long-tunnel",
@@ -41,16 +41,16 @@ export const wormhole: PlaygroundPage = {
         en: "This tunnel is six throat radii long. The far mouth is small, and copies of the other sky are stacked round it.",
         he: "אורך המנהרה הזאת שישה רדיוסי גרון. הפתח הרחוק קטן, ועותקים של השמיים האחרים נערמים סביבו.",
       },
-      state: { mode: "explore", kind: "film", length: 6, width: 0.12, l: 6, rings: true },
+      state: { mode: "explore", length: 6, width: 0.12, l: 6, rings: true },
     },
     {
-      id: "bridge",
-      title: { en: "Race the bridge", he: "התחרו בגשר" },
+      id: "city",
+      title: { en: "Trace light over the city", he: "עקבו אחר האור מעל העיר" },
       text: {
-        en: "Press Send light in to send a flash of light into the Einstein–Rosen bridge. It never comes out on the other side.",
-        he: "לחצו על ״שליחת אור פנימה״ כדי לשלוח הבזק אור אל גשר איינשטיין–רוזן. הוא אף פעם לא יוצא בצד השני.",
+        en: "Orbit the mouth and follow the paths to the glowing rooftop. Switch to Overhead and compare how sharply the blue and gold rays bend.",
+        he: "הקיפו את הפתח ועקבו אחר המסלולים עד לגג המואר. עברו למבט מלמעלה והשוו את העיקול של הקרניים הכחולות והזהובות.",
       },
-      state: { mode: "explore", kind: "bridge", view: "shape", time: -0.98 },
+      state: { mode: "explore", view: "outside", width: 0.9, inset: false },
     },
   ],
   how: [
@@ -83,10 +83,10 @@ export const wormhole: PlaygroundPage = {
       },
     },
     {
-      title: { en: "Why the 1935 bridge cannot be crossed", he: "למה אי אפשר לחצות את הגשר מ־1935" },
+      title: { en: "The view above the city", he: "המבט מעל העיר" },
       text: {
-        en: "The Einstein–Rosen bridge belongs to a black hole that has always existed. Its throat opens to the width of the horizon and closes again. For a black hole of ten Suns the closing takes about 0.15 thousandths of a second. Even light sent in at the best moment is still inside when the throat shuts, and ends at the singularity.",
-        he: "גשר איינשטיין–רוזן שייך לחור שחור שהיה קיים תמיד. הגרון שלו נפתח עד לרוחב האופק ונסגר שוב. בחור שחור של עשר שמשות הסגירה נמשכת כ־0.15 אלפיות השנייה. גם אור שנשלח ברגע הטוב ביותר עדיין נמצא בפנים כשהגרון נסגר, ומסתיים בסינגולריות.",
+        en: "The fictional city gives a sense of scale for a throat one kilometre in radius. Light that passes closer to the mouth bends more strongly. The coloured lines show those paths, with distances near the mouth compressed to fit curved space into the drawing.",
+        he: "העיר הבדויה ממחישה את גודלו של גרון ברדיוס קילומטר אחד. אור שחולף קרוב יותר לפתח מתעקם יותר. הקווים הצבעוניים מראים את המסלולים האלה. כדי להציג את המרחב העקום בציור, המרחקים ליד הפתח מכווצים.",
       },
     },
     {

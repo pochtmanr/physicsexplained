@@ -141,7 +141,7 @@ export const EYE_BODY = /* glsl */ `
     if (inside <= 0.0) return vec4(0.0);
     float groove = 0.62 + 0.38 * cloudNoise(vec3(r * 15.0, 2.0, 5.0));
     vec4 drawn = vec4(mix(vec3(0.66, 0.54, 0.42), vec3(0.95, 0.88, 0.76), groove), groove * 0.86);
-    drawn.a *= mix(0.25, 1.0, smoothstep(1.50, 1.56, r)) * (1.0 - 0.9 * smoothstep(0.045, 0.03, abs(r - 1.99)));
+    drawn.a *= mix(0.25, 1.0, smoothstep(1.50, 1.56, r)) * mix(0.1, 1.0, smoothstep(0.03, 0.045, abs(r - 1.99)));
     if (uImages.z > 0.001) {
       vec4 seen = TEX_RINGS(vec2((r - 1.144) / 1.197, 0.5), max(0.0, log2(f * 1711.0)));
       seen.rgb = asLight(min(seen.rgb * 1.12, vec3(0.93)));
@@ -320,13 +320,11 @@ export const EYE_BODY = /* glsl */ `
     }
     col += air * thin * 0.75 * pow(1.0 - n.z, 2.6) * smoothstep(-0.15, 0.6, dot(n, sun));
     // The air past the edge glows on the day side. It adds light and hides nothing.
-    float halo = exp(-max(0.0, r - 1.0) * 26.0) * (1.0 - cover) * smoothstep(1.25, 1.12, r) * smoothstep(-0.2, 0.8, dot(p / max(r, 0.001), sun.xy));
+    float halo = exp(-max(0.0, r - 1.0) * 26.0) * (1.0 - cover) * (1.0 - smoothstep(1.12, 1.25, r)) * smoothstep(-0.2, 0.8, dot(p / max(r, 0.001), sun.xy));
     return vec4(col * cover + air * thin * 0.38 * halo, cover);
   }
 
-  vec4 eye(vec2 screen) {
-    vec2 ndc = screen - uShift;
-    vec3 dir = normalize(uFwd + ndc.x * uAspect * uTan * uRight + ndc.y * uTan * uUp);
+  vec4 skyRay(vec3 dir, vec2 ndc) {
     float up = dot(dir, uN);
     vec3 side = dir - up * uN;
     float sinT = length(side);
@@ -374,10 +372,21 @@ export const EYE_BODY = /* glsl */ `
     if (fromOurs) col = mix(mix(col, c2, r2 * k), c1, r1 * k);
     else col = mix(mix(col, c1, r1 * k), c2, r2 * k);
 
+    // A soft photographic bloom along the unresolved, repeatedly imaged sky.
+    // It labels the critical curve without painting a solid ring over the images.
+    float distancePx = away / max(uPixel, 0.00001);
+    float glint = exp(-distancePx * 0.68) * 0.34 + exp(-distancePx * 0.088) * 0.085;
+    if (uFates.x < 1.5) col += glint * (vec3(0.52, 0.65, 0.91) + col);
     col = 1.0 - exp(-col * 1.35);
     // A little grain, or the dark gradients show steps.
     col += (hash13(vec3(ndc * 791.0, fract(uTime) * 61.0)) - 0.5) / 200.0;
     return vec4(col * uShow.w, 1.0);
+  }
+
+  vec4 eye(vec2 screen) {
+    vec2 ndc = screen - uShift;
+    vec3 dir = normalize(uFwd + ndc.x * uAspect * uTan * uRight + ndc.y * uTan * uUp);
+    return skyRay(dir, ndc);
   }
 `;
 
@@ -389,18 +398,40 @@ export const eyeVertex = /* glsl */ `
   }
 `;
 
-export const eyeFragment = /* glsl */ `
+const SKY = /* glsl */ `
   precision highp float;
   precision highp int;
   precision highp sampler2D;
-  varying vec2 vNdc;
   uniform sampler2D uTable;
 ${EYE_UNIFORMS.map(([name, type]) => `  uniform ${type} ${name};`).join("\n")}
 ${EYE_IMAGES.map(([, name]) => `  uniform sampler2D ${name};`).join("\n")}
   #define FETCH(i) texelFetch(uTable, ivec2(int(i), 0), 0)
 ${EYE_IMAGES.map(([id, name]) => `  #define TEX_${id}(uv, lod) textureLod(${name}, uv, lod)`).join("\n")}
 ${EYE_BODY}
+`;
+
+export const eyeFragment = /* glsl */ `
+  ${SKY}
+  varying vec2 vNdc;
   void main() {
     gl_FragColor = eye(vNdc);
+  }
+`;
+
+// The same sky and bending law, clipped by the actual sphere in the city.
+export const mouthVertex = /* glsl */ `
+  varying vec3 vRay;
+  void main() {
+    vec4 world = modelMatrix * vec4(position, 1.);
+    vRay = world.xyz - cameraPosition;
+    gl_Position = projectionMatrix * viewMatrix * world;
+  }
+`;
+
+export const mouthFragment = /* glsl */ `
+  ${SKY}
+  varying vec3 vRay;
+  void main() {
+    gl_FragColor = skyRay(normalize(vRay), gl_FragCoord.xy / 791.);
   }
 `;

@@ -14,7 +14,7 @@ const steps = (state: WormholeState, look: number, amount: number, count: number
 };
 
 describe("moving", () => {
-  it.each([{}, { length: 6 }, { kind: "ellis" as const }])("scrolling forward goes in, through and out: %o", (more) => {
+  it.each([{}, { length: 6 }])("scrolling forward goes in, through and out: %o", (more) => {
     const there = steps(explore(more), 0, -0.15, 80);
     expect(there.l).toBe(-placeEnd(there));
     // Turned round, forward is the way home.
@@ -31,14 +31,17 @@ describe("moving", () => {
     expect(walk(explore({ l: -3 }), Math.PI, 0.1)).toBeLessThan(-3);
   });
 
-  it("does not cross the bridge", () => {
-    expect(steps(explore({ kind: "bridge" }), 0, -0.3, 60).l).toBe(0.5);
+  it("keeps the view and sliders from older links while discarding retired settings", () => {
+    for (const kind of ["bridge", "ellis", "film"]) {
+      expect(wormholeSchema.parse({ kind, time: 0.4, width: 0.6, view: "shape" }))
+        .toEqual(wormholeSchema.parse({ width: 0.6, view: "shape" }));
+    }
   });
 });
 
 describe("the three stops", () => {
   it("are inside the way and are what they say", () => {
-    for (const more of [{}, { length: 10 }, { kind: "ellis" as const }]) {
+    for (const more of [{}, { length: 10 }]) {
       const state = explore(more);
       for (const stop of STOPS) {
         const l = stopPlace(state, stop);

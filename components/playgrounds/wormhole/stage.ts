@@ -1,7 +1,6 @@
 /** Draws a Scene: one view over the whole canvas and a second in an inset, or growing over it. */
 import * as THREE from "three";
 import { BUOY_OTHER, BUOY_OURS, eyeCamera } from "./camera";
-import { bridgeCameraRadius, buildBridgeTable } from "./bridge";
 import { OutsideLayer } from "./outside-layer";
 import { HALF, buildRayTable, type RayTable } from "./ray-table";
 import type { ViewId } from "./schema";
@@ -41,6 +40,7 @@ export class Stage {
   private shape: ShapeLayer | null = null;
   private outside: OutsideLayer | null = null;
   private shadowed = false;
+  private readonly small: boolean;
   readonly images: SkyImages;
   /** Stands in for an image that is not there; the shader does not read it. */
   private readonly blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
@@ -50,6 +50,7 @@ export class Stage {
     onProgress: (progress: number) => void,
   ) {
     const small = gl.capabilities.maxTextureSize < 4096 || Math.min(window.innerWidth, window.innerHeight) < 600;
+    this.small = small;
     this.images = new SkyImages(small, onProgress, (texture) => gl.initTexture(texture));
     this.blank.needsUpdate = true;
     this.texture = new THREE.DataTexture(this.data, HALF * 2, 1, THREE.RGBAFormat, THREE.FloatType);
@@ -81,7 +82,7 @@ export class Stage {
     const key = `${s.kind}|${s.a.toFixed(5)}|${s.width.toFixed(5)}|${s.l.toFixed(5)}`;
     if (!this.table || key !== this.tableKey) {
       this.tableKey = key;
-      this.table = s.kind === "bridge" ? buildBridgeTable(bridgeCameraRadius(s.l)) : buildRayTable({ kind: s.kind, a: s.a, width: s.width }, s.l);
+      this.table = buildRayTable({ kind: s.kind, a: s.a, width: s.width }, s.l);
       this.data.set(this.table.data);
       this.texture.needsUpdate = true;
     }
@@ -90,6 +91,8 @@ export class Stage {
 
   render(s: Scene, layout: Layout, seconds: number) {
     const { gl } = this;
+    for (const [name, texture] of this.images.textures) this.eye.uniforms[name].value = texture;
+    this.eye.uniforms.uImages.value.set(...this.images.shown);
     const full: Rect = { x: 0, y: 0, width: layout.width, height: layout.height };
     gl.setScissorTest(true);
     if (s.light < 0.004) {
@@ -144,19 +147,17 @@ export class Stage {
       u.uTime.value = seconds % 1000;
       u.uFates.value.set(FATE[table.fates[0]], FATE[table.fates[1]]);
       u.uMeets.value.set(...(table.meets.flat().map(Number) as [number, number, number, number]));
-      for (const [name, texture] of this.images.textures) u[name].value = texture;
-      u.uImages.value.set(...this.images.shown);
-      u.uShow.value.set(s.grid, s.kind === "bridge" ? 0 : s.rings, s.markers, s.light);
+      u.uShow.value.set(s.grid, s.rings, s.markers, s.light);
       gl.render(this.eyeScene, this.flat);
       return;
     }
     if (id === "shape") {
       this.shape ??= new ShapeLayer();
-      this.shape.update(s, this.tableFor(s), cam.n, aspect, shift);
+      this.shape.update(s, this.tableFor(s), cam.n, aspect, shift, seconds, rect.height * gl.getPixelRatio(), this.images);
       gl.render(this.shape.scene, this.shape.camera);
     } else {
-      this.outside ??= new OutsideLayer();
-      this.outside.update(s, aspect, shift);
+      this.outside ??= new OutsideLayer(this.eye.uniforms, this.small);
+      this.outside.update(s, aspect, shift, seconds, rect.height * gl.getPixelRatio());
       if (!this.shadowed) {
         gl.shadowMap.needsUpdate = true;
         this.shadowed = true;

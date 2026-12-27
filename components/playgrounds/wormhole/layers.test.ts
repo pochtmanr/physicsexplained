@@ -1,17 +1,18 @@
 import type * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { buildBridgeTable, bridgeCameraRadius } from "./bridge";
+import { MOUTH, VIEWER } from "./city";
+import { profile } from "./physics";
 import { eyeCamera } from "./camera";
 import { DEFAULT_AIM, Explorer, fit, fromStory, placeEnd } from "./explore";
 import { closingSeconds, power } from "./format";
-import { OutsideLayer } from "./outside-layer";
+import { OutsideLayer, exteriorPlace, exteriorRays } from "./outside-layer";
 import { buildRayTable } from "./ray-table";
 import { wormholeSchema } from "./schema";
 import { ShapeLayer } from "./shape-layer";
 import { CHAPTERS, storyScene, type Scene } from "./story";
 
 const table = (s: Scene) =>
-  s.kind === "bridge" ? buildBridgeTable(bridgeCameraRadius(s.l)) : buildRayTable({ kind: s.kind, a: s.a, width: s.width }, s.l);
+  buildRayTable({ kind: s.kind, a: s.a, width: s.width }, s.l);
 
 /** Every number of every mesh, so one bad point in a line is found. */
 function broken(scene: THREE.Scene): string[] {
@@ -51,15 +52,13 @@ describe("the drawn views", () => {
 
   it("have finite geometry at the ends of every setting", () => {
     const shape = new ShapeLayer();
-    for (const kind of ["film", "ellis", "bridge"] as const) {
-      for (const length of [0.01, 10]) {
-        for (const width of [0.02, 2]) {
-          for (const l of [-13, 0, 13]) {
-            const state = fit(wormholeSchema.parse({ kind, length, width, l, mode: "explore", markers: true, view: "shape", time: 1.7 }));
-            const s = new Explorer().step(state, { ...DEFAULT_AIM }, true, 0.016, true);
-            shape.update(s, table(s), eyeCamera(s).n, 1, [0, 0]);
-            expect([kind, length, width, l, broken(shape.scene)]).toEqual([kind, length, width, l, []]);
-          }
+    for (const length of [0.01, 10]) {
+      for (const width of [0.02, 2]) {
+        for (const l of [-13, 0, 13]) {
+          const state = fit(wormholeSchema.parse({ length, width, l, mode: "explore", markers: true, view: "shape" }));
+          const s = new Explorer().step(state, { ...DEFAULT_AIM }, 0.016, true);
+          shape.update(s, table(s), eyeCamera(s).n, 1, [0, 0]);
+          expect([length, width, l, broken(shape.scene)]).toEqual([length, width, l, []]);
         }
       }
     }
@@ -78,13 +77,13 @@ describe("free exploring", () => {
     });
   });
 
-  it("reaches the view and the kind that were asked for", () => {
+  it("reaches every view with one adjustable model", () => {
     const explorer = new Explorer();
     const first = wormholeSchema.parse({ mode: "explore" });
-    explorer.step(first, { ...DEFAULT_AIM }, false, 0.016, false);
+    explorer.step(first, { ...DEFAULT_AIM }, 0.016, false);
     const run = (state: typeof first) => {
-      let s = explorer.step(state, { ...DEFAULT_AIM }, false, 0.016, false);
-      for (let i = 0; i < 300; i++) s = explorer.step(state, { ...DEFAULT_AIM }, false, 0.016, false);
+      let s = explorer.step(state, { ...DEFAULT_AIM }, 0.016, false);
+      for (let i = 0; i < 300; i++) s = explorer.step(state, { ...DEFAULT_AIM }, 0.016, false);
       return s;
     };
     for (const view of ["shape", "outside", "eye"] as const) {
@@ -93,8 +92,9 @@ describe("free exploring", () => {
       expect(s.inset).toBeGreaterThan(0.99);
       expect(s.second).not.toBe(view);
     }
-    const bridge = run({ ...first, kind: "bridge" });
-    expect([bridge.kind, bridge.light]).toEqual(["bridge", 1]);
+    const city = run({ ...first, view: "outside", rays: false });
+    expect(city.kind).toBe("film");
+    expect(city.rays).toBeLessThan(0.001);
   });
 });
 
@@ -105,5 +105,35 @@ describe("numbers as readers see them", () => {
     expect(power(2.5e-7, "en")).toBe("2.5 × 10⁻⁷");
     // Ten Suns: about 0.15 ms, as the page says.
     expect(closingSeconds(10) * 1000).toBeCloseTo(0.155, 3);
+  });
+});
+
+describe("the exterior projection", () => {
+  it("keeps the rooftop in frame and the island clear of fog on phones", () => {
+    const outside = new OutsideLayer({}, true);
+    const scene = new Explorer().step(wormholeSchema.parse({ mode: "explore", view: "outside" }), DEFAULT_AIM, 0, true);
+    for (const [aspect, shift] of [[390 / 844, 0], [1.6, 0.3], [1.6, -0.3]]) {
+      outside.update(scene, aspect, [shift, 0]);
+      outside.camera.updateMatrixWorld();
+      expect(outside.camera.position.distanceTo(MOUTH)).toBeLessThan(20);
+      expect(Math.abs(VIEWER.clone().project(outside.camera).x - shift)).toBeLessThan(1 - Math.abs(shift));
+    }
+    outside.dispose();
+  });
+
+  it.each([0.02, 0.05, 0.9, 2])("inverts the radial profile and keeps the rays outside at width %f", (width) => {
+    const shape = { kind: "film" as const, a: 5, width };
+    for (const distance of [4.6, 7, 45, 99]) {
+      expect(profile(shape, exteriorPlace(shape, distance)).r).toBeCloseTo(distance, 7);
+    }
+    const paths = exteriorRays(width);
+    const closest = new Set<number>();
+    for (const { line } of paths) {
+      expect(VIEWER.distanceTo({ x: line[0][0], y: line[0][1], z: line[0][2] })).toBeLessThan(1e-6);
+      const r = Math.min(...line.map(([x, y, z]) => Math.hypot(x - MOUTH.x, y - MOUTH.y, z - MOUTH.z)));
+      expect(r).toBeGreaterThan(1);
+      if (line.at(-1)![1] > 0) closest.add(Math.round(r * 1e5));
+    }
+    expect(closest.size).toBe(3);
   });
 });

@@ -7,7 +7,6 @@
  * every value eases from its last key to its next.
  */
 import { CHAPTER_COUNT, FILM_LENGTH, FILM_WIDTH, type ViewId } from "./schema";
-import type { WormholeKind } from "./physics";
 
 /** Every number that a picture depends on. */
 export interface Numbers {
@@ -41,21 +40,19 @@ export interface Numbers {
   images: number;
   /** Glow where the matter must be exotic. */
   exotic: number;
-  time: number;
-  pulse: number;
   /** 0 is black. */
   light: number;
 }
 
 export interface Scene extends Numbers {
-  kind: WormholeKind;
+  kind: "film";
   main: ViewId;
   second: ViewId;
 }
 
 interface Chapter {
   seconds: number;
-  kind: WormholeKind;
+  kind: "film";
   /** When each caption comes up. */
   captions: readonly number[];
   views: readonly { t: number; main: ViewId; second: ViewId }[];
@@ -77,9 +74,9 @@ export const REST: Numbers = {
   shapeYaw: 0.5,
   shapeTilt: 0.42,
   shapeAway: 24,
-  outYaw: -0.5,
-  outTilt: 0.62,
-  outAway: 19,
+  outYaw: -0.36,
+  outTilt: 0.25,
+  outAway: 16,
   grid: 0,
   rings: 0,
   markers: 0,
@@ -87,8 +84,6 @@ export const REST: Numbers = {
   spread: 0,
   images: 0,
   exotic: 0,
-  time: 0,
-  pulse: 0,
   light: 1,
 };
 
@@ -218,32 +213,24 @@ export const CHAPTERS: readonly Chapter[] = [
       { t: 34, light: 0, inset: 0 },
     ],
   },
-  // 7. The one that shuts.
+  // 7. Follow the same family of rays from the river to directly overhead.
   {
     seconds: 32,
-    kind: "bridge",
+    kind: "film",
     captions: [1.2, 9, 16.5, 25],
-    views: [
-      { t: 0, ...EYE_SHAPE },
-      { t: 12.5, main: "shape", second: "eye" },
-    ],
+    views: [{ t: 0, main: "outside", second: "eye" }],
     keys: [
-      {
-        t: 0, l: 7.5, yaw: 0.35 + 2 * Math.PI, elevation: 0.12, lookYaw: 0, fov: 60, light: 0, inset: 0, grow: 0, time: -0.96,
-        shapeYaw: 0.4, shapeTilt: 0.24, shapeAway: 25,
-      },
+      { t: 0, light: 0, a: 0.005, width: 0.05, l: 6, lookYaw: 0, yaw: 0.4, elevation: 0.12,
+        outYaw: -1.32, outTilt: 0.12, outAway: 8.8, rays: 0, spread: 0 },
       { t: 1.5, light: 1 },
-      { t: 8, l: 5, inset: 0, grow: 0 },
-      { t: 9.2, inset: 1, grow: 0 },
-      { t: 12.4, grow: 1 },
-      { t: 12.5, cut: true, grow: 0, inset: 0, pulse: 0 },
-      { t: 13.2, inset: 1, time: -0.96 },
-      { t: 14, pulse: 1 },
-      { t: 19.5, time: 0 },
-      { t: 25, time: 1 },
-      { t: 29.5, time: 1.6, shapeYaw: 1.3 },
-      { t: 31, light: 1, inset: 1 },
-      { t: 32, light: 0, inset: 0 },
+      { t: 5, rays: 0, width: 0.05 },
+      { t: 8, rays: 1 },
+      { t: 11, outYaw: -0.22, outAway: 16, outTilt: 0.34 },
+      { t: 15, width: 0.9, spread: 0 },
+      { t: 21, outYaw: 0.11, outTilt: 1.36, outAway: 17, spread: 1 },
+      { t: 24, width: 0.9 },
+      { t: 30, outYaw: 1.37, outTilt: 0.21, outAway: 10, width: 0.35, light: 1 },
+      { t: 32, light: 0, rays: 0, spread: 0 },
     ],
   },
   // 8. What it would cost. Ends where free exploring begins.
@@ -257,7 +244,7 @@ export const CHAPTERS: readonly Chapter[] = [
     ],
     keys: [
       {
-        t: 0, a: 1, width: 0.6, l: 5, yaw: 0.4 + 2 * Math.PI, elevation: 0.12, fov: 50, pulse: 0, time: 0,
+        t: 0, a: 1, width: 0.6, l: 5, yaw: 0.4 + 2 * Math.PI, elevation: 0.12, fov: 50,
         light: 0, grow: 0, inset: 0, shapeYaw: 0.2, shapeTilt: 0.24, shapeAway: 25,
       },
       { t: 1.5, light: 1 },
