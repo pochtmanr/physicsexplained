@@ -59,6 +59,15 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Links to a simulation shared before it moved to /play/<slug>/run carry
+      // its state in `s`. The query goes along. Not permanent: /play/<slug>
+      // itself is a page of its own.
+      ...["/play/:slug", "/:locale(en|he)/play/:slug"].map((source) => ({
+        source,
+        has: [{ type: "query", key: "s" }],
+        destination: `${source.replace("(en|he)", "")}/run`,
+        permanent: false,
+      })),
       {
         source: "/harmonic-motion",
         destination: "/classical-mechanics/the-simple-pendulum",

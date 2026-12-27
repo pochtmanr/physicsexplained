@@ -79,6 +79,7 @@ import { SlidersHorizontalIcon as PSlidersHorizontal } from "@phosphor-icons/rea
 import { SparkleIcon as PSparkle } from "@phosphor-icons/react/dist/ssr/Sparkle";
 import { SquaresFourIcon as PSquaresFour } from "@phosphor-icons/react/dist/ssr/SquaresFour";
 import { StackIcon as PStack } from "@phosphor-icons/react/dist/ssr/Stack";
+import { CubeIcon as PCube } from "@phosphor-icons/react/dist/ssr/Cube";
 import { StarIcon as PStar } from "@phosphor-icons/react/dist/ssr/Star";
 import { TargetIcon as PTarget } from "@phosphor-icons/react/dist/ssr/Target";
 import { SunIcon as PSun } from "@phosphor-icons/react/dist/ssr/Sun";
@@ -215,6 +216,7 @@ export const Share = /*#__PURE__*/ make(PExport, "Share");
 export const Sigma = /*#__PURE__*/ make(PSigma, "Sigma");
 export const SlidersHorizontal = /*#__PURE__*/ make(PSlidersHorizontal, "SlidersHorizontal");
 export const Sparkles = /*#__PURE__*/ make(PSparkle, "Sparkles");
+export const Cube = /*#__PURE__*/ make(PCube, "Cube");
 export const Star = /*#__PURE__*/ make(PStar, "Star");
 export const Sun = /*#__PURE__*/ make(PSun, "Sun");
 export const Trash2 = /*#__PURE__*/ make(PTrash, "Trash2");

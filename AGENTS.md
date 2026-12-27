@@ -17,6 +17,7 @@ Next.js 15 App Router site (physics.it.com) with an iOS app in `ios/`. `README.m
 | A dictionary term article | `lib/content/term-articles/<slug>.ts` | `docs/dictionary-articles.md` |
 | A figure (scene) | `components/physics/`, maths in `lib/physics/`, guides in `lib/content/figure-guides.ts` | `docs/figure-full-view.md`, `components/physics/_shared/README.md` |
 | A playground | `components/playgrounds/<slug>/`, `app/[locale]/play/` | `docs/figure-full-view.md` |
+| What a playground's page says, its order, articles and picture | `lib/content/playgrounds.ts`, `lib/content/playground-pages/<slug>.ts` (then `pnpm playgrounds:export` for iOS) | `/play/<slug>` is the description page, `/play/<slug>/run` the simulation |
 | Colours, type, cards, arrows | `app/globals.css`, `components/ui/` | `docs/brand-kit.md` |
 | UI strings | `messages/en/*.json`, `messages/he/*.json` | Translation rule below |
 | Search titles and descriptions | `lib/content/topic-seo/<branch>.ts` (every live topic needs an entry; a test checks), `lib/content/term-seo.ts`, patterns in `lib/seo/title.ts` | Limits in `lib/content/topic-seo/types.ts` |

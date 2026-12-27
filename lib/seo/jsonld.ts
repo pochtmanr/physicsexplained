@@ -237,3 +237,50 @@ export function buildFaqPageJsonLd(items: readonly FaqItem[], inLanguage: string
     })),
   };
 }
+
+export interface SimulationParams {
+  url: string;
+  name: string;
+  description: string;
+  locale: string;
+  /** Absolute URL of the picture. */
+  image: string;
+  datePublished: string;
+  /** Subjects it teaches. */
+  about: string[];
+  /** Only when the page shows the same average and count. */
+  rating?: { average: number; count: number };
+}
+
+/** A playground: a free simulation that runs in the browser. */
+export function buildSimulationJsonLd(p: SimulationParams) {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["WebApplication", "LearningResource"],
+    url: p.url,
+    name: p.name,
+    description: p.description,
+    image: p.image,
+    inLanguage: p.locale,
+    datePublished: p.datePublished,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    learningResourceType: "Simulation",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    about: p.about.map((name) => ({ "@type": "Thing", name })),
+    publisher: PUBLISHER,
+    ...(p.rating
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: p.rating.average,
+            ratingCount: p.rating.count,
+            bestRating: 5,
+            worstRating: 1,
+          },
+        }
+      : {}),
+  };
+}

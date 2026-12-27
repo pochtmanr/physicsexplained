@@ -94,6 +94,16 @@ export function EmbedFrame({
     };
     // On window, in the capture phase: before React and next/link see the click.
     window.addEventListener("click", onClick, true);
+    // Only the immediate embedding parent may update this transient theme.
+    // Its origin can be an opaque MCP sandbox, so authenticate by WindowProxy.
+    const onTheme = (event: MessageEvent) => {
+      if (event.source !== window.parent || event.data?.source !== "physics-host" || event.data?.type !== "theme") return;
+      const theme = event.data.theme;
+      if (theme !== "light" && theme !== "dark") return;
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#FAFBFD" : "#131315");
+    };
+    window.addEventListener("message", onTheme);
 
     const root = rootRef.current;
     let observer: ResizeObserver | null = null;
@@ -110,6 +120,7 @@ export function EmbedFrame({
 
     return () => {
       window.removeEventListener("click", onClick, true);
+      window.removeEventListener("message", onTheme);
       observer?.disconnect();
     };
   }, []);

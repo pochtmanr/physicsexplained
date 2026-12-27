@@ -1,0 +1,668 @@
+/* The playground index, the popup and the description page. Surfaces come from
+   components/sections/surface.module.css. */
+
+/* ---------------------------------------------------------------- picture */
+
+.picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0b0e13;
+}
+
+.picture img {
+  object-fit: cover;
+  transition: transform 700ms var(--ease-emphasized);
+}
+
+/* ------------------------------------------------------------------ cards */
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    border-color 240ms ease-out,
+    box-shadow 240ms ease-out;
+}
+
+/* The link covers the card; the Play button stands above it. */
+.cardLink {
+  color: inherit;
+  outline: none;
+}
+
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.card:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-magenta);
+    box-shadow: 0 18px 44px -22px color-mix(in srgb, var(--color-magenta) 45%, transparent);
+  }
+
+  .card:hover .picture img,
+  .heroPicture:hover .picture img {
+    transform: scale(1.05);
+  }
+}
+
+/* The iOS cards' press. Not when the press is on the Play button. */
+.card:has(.cardLink:active) {
+  transform: scale(0.98);
+}
+
+/* ---------------------------------------------------------------- carousel */
+
+/* Side by side when there is room; below that a row to swipe, with the next
+   card showing at the edge. */
+.carousel {
+  display: grid;
+  grid-auto-columns: 85%;
+  grid-auto-flow: column;
+  gap: 0.5rem;
+  /* Room for the lift and the focus ring, which the scroller would cut. */
+  margin: -0.5rem;
+  padding: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 0.5rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .carousel {
+    grid-auto-columns: 48%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel {
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    overflow: visible;
+  }
+}
+
+.large {
+  display: flex;
+  min-height: 19rem;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #0b0e13;
+}
+
+@media (min-width: 1024px) {
+  .large {
+    min-height: 23rem;
+  }
+}
+
+.large .picture {
+  z-index: -1;
+}
+
+/* The words are light in both themes: the pictures are dark in both. */
+.large .picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.1) 0%, rgb(0 0 0 / 0.2) 30%, rgb(0 0 0 / 0.72) 58%, rgb(0 0 0 / 0.9) 100%);
+}
+
+.largeFoot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.largeTitle {
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.largeLine {
+  margin-top: 0.375rem;
+  color: rgb(255 255 255 / 0.88);
+  font-size: 0.9375rem;
+}
+
+.large .meta,
+.large .rating {
+  color: rgb(255 255 255 / 0.78);
+}
+
+/* ------------------------------------------------------------- small cards */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  animation: grid-in var(--duration-base) var(--ease-standard);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@keyframes grid-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.small {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem;
+}
+
+.thumb {
+  position: relative;
+  width: 5rem;
+  height: 5rem;
+  flex: none;
+  overflow: hidden;
+  border-radius: calc(var(--radius-tile) - 0.375rem);
+}
+
+@media (min-width: 640px) {
+  .small {
+    gap: 0.875rem;
+    padding-inline-end: 0.75rem;
+  }
+
+  .thumb {
+    width: 6rem;
+    height: 6rem;
+  }
+}
+
+.smallTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  color: var(--color-fg-0);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+
+.smallLine {
+  margin: 0.25rem 0 0.375rem;
+  color: var(--color-fg-2);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  color: var(--color-fg-3);
+  font-size: 0.8125rem;
+}
+
+/* ------------------------------------------------------------------- marks */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1875rem 0.5rem;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  color: var(--color-fg-1);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.badgeOnPicture {
+  position: absolute;
+  top: 1rem;
+  inset-inline-start: 1rem;
+  border-color: rgb(255 255 255 / 0.3);
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-fg-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.rating svg {
+  color: var(--color-amber);
+}
+
+/* The dark theme's amber: the light theme's is too dark for a picture. */
+.large .rating svg {
+  color: #f5c451;
+}
+
+/* ------------------------------------------------------------- Play button */
+
+.play {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  color: var(--color-fg-1);
+  outline: none;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.playLarge {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-color: transparent;
+  background: #fff;
+  color: #0b0e13;
+}
+
+@media (hover: hover) {
+  .play:hover {
+    border-color: var(--color-magenta);
+    background: var(--color-magenta);
+    color: #0b0e13;
+    transform: scale(1.06);
+  }
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+
+.play:active {
+  transform: scale(0.94);
+}
+
+/* A short wait shows nothing: the first beat comes after a moment. */
+.pending {
+  animation: pending 900ms ease-in-out 150ms infinite alternate;
+}
+
+@keyframes pending {
+  to {
+    opacity: 0.25;
+  }
+}
+
+/* -------------------------------------------------------------------- sort */
+
+.sort {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.select {
+  height: 2.75rem;
+  padding-inline: 1rem 2.25rem;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  appearance: none;
+  background: var(--color-surface-2);
+  color: var(--color-fg-0);
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.select:hover {
+  border-color: var(--color-cyan);
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.sortArrow {
+  position: absolute;
+  inset-inline-end: 0.875rem;
+  color: var(--color-fg-2);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------- description */
+
+.popupPicture,
+.heroPicture {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-tray);
+}
+
+.popupPicture {
+  height: clamp(8rem, 24dvh, 14rem);
+}
+
+.heroPicture {
+  min-height: 14rem;
+}
+
+@media (min-width: 1024px) {
+  .heroPicture {
+    min-height: 26rem;
+  }
+}
+
+.popupHeading {
+  margin: 1.75rem 0 0.75rem;
+  color: var(--color-fg-0);
+  font-size: 1.0625rem;
+}
+
+.fullPage {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-inline-end: auto;
+  color: var(--color-fg-2);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.fullPage:hover {
+  color: var(--color-fg-0);
+}
+
+.tryCard {
+  display: block;
+  height: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-3);
+  outline: none;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.tryCard:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+
+.tryCard:active {
+  transform: scale(0.98);
+}
+
+.tryTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--color-fg-0);
+  font-size: 1rem;
+}
+
+.tryPlay {
+  color: var(--color-fg-3);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .tryCard:hover {
+    border-color: var(--color-magenta);
+  }
+
+  .tryCard:hover .tryPlay {
+    color: var(--color-magenta);
+  }
+}
+
+.tryText {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--color-fg-2);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.topicLink {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-fg-4) 50%, transparent);
+  color: var(--color-fg-1);
+  font-size: 1rem;
+}
+
+.topicLink svg {
+  color: var(--color-fg-3);
+}
+
+.topicLink:hover,
+.topicLink:hover svg {
+  color: var(--color-cyan);
+}
+
+.termLink {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  color: var(--color-fg-1);
+  font-size: 0.875rem;
+}
+
+.termLink:hover {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+
+@media (pointer: coarse) {
+  .termLink {
+    min-height: 2.75rem;
+  }
+
+  /* 2.75rem to the touch, drawn as they are. */
+  .back,
+  .crumb {
+    position: relative;
+  }
+
+  .back::before,
+  .crumb::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    height: 2.75rem;
+    inset-inline-start: 0;
+    transform: translateY(-50%);
+  }
+}
+
+.topicLink:focus-visible,
+.termLink:focus-visible,
+.fullPage:focus-visible,
+.crumb:focus-visible,
+.back:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.controls {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem 1.25rem 1.25rem 2.5rem;
+  padding-inline: 2.5rem 1.25rem;
+  color: var(--color-fg-1);
+  font-size: 1rem;
+  line-height: 1.55;
+  list-style: disc;
+}
+
+.controls li::marker {
+  color: var(--color-magenta);
+}
+
+.back {
+  display: inline-flex;
+  height: 2rem;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--color-fg-4);
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  color: var(--color-fg-1);
+  font-size: 0.8125rem;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.back:hover {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+}
+
+.crumb {
+  color: inherit;
+}
+
+.crumb:hover {
+  color: var(--color-cyan);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+/* ------------------------------------------------------------------- stars */
+
+.stars {
+  display: inline-flex;
+  margin-inline-start: -0.625rem;
+}
+
+.star {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--color-fg-3);
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform var(--duration-fast) var(--ease-emphasized),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.starOn {
+  color: var(--color-amber);
+}
+
+.star:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: -4px;
+}
+
+.star:active {
+  transform: scale(0.82);
+}
+
+@media (hover: hover) {
+  .star:hover {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .picture img,
+  .play,
+  .tryCard,
+  .star {
+    transition: none;
+  }
+
+  .grid {
+    animation: none;
+  }
+
+  .pending {
+    animation: none;
+    opacity: 0.4;
+  }
+
+  .card:hover,
+  .card:has(.cardLink:active),
+  .card:hover .picture img,
+  .heroPicture:hover .picture img,
+  .play:hover,
+  .play:active,
+  .tryCard:active,
+  .star:hover,
+  .star:active {
+    transform: none;
+  }
+}

@@ -431,16 +431,26 @@ html[dir="rtl"] .katex-display {
   margin-top: 0.5em;
 }
 
-/* KaTeX output should inherit our foreground color and scale on mobile.
+/* KaTeX output inherits the foreground without shrinking notation on phones.
    `html` lifts these above katex.min.css, which may load after this file. */
 html .katex {
   color: var(--color-fg-0);
 }
 
-@media (max-width: 480px) {
-  html .katex {
-    font-size: 0.9em;
-  }
+html .katex-display {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.5em;
+  scrollbar-width: thin;
+}
+
+/* Centre short equations, but keep the start of a long expression reachable.
+   KaTeX's default centred over-wide inline block loses its leading symbols. */
+html .katex-display > .katex {
+  display: block;
+  inline-size: max-content;
+  min-inline-size: 100%;
 }
 
 /* Tables inside callouts and prose */

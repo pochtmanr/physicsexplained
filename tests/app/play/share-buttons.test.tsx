@@ -34,6 +34,6 @@ describe("CopyLinkButton", () => {
   it("copies the page address, not the frame's, inside an embed", async () => {
     const writeText = renderAt("/he/embed/play/orbital-mechanics?theme=dark&s=abc");
     await waitFor(() => expect(writeText).toHaveBeenCalled());
-    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/he/play/orbital-mechanics?s=abc`);
+    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/he/play/orbital-mechanics/run?s=abc`);
   });
 });

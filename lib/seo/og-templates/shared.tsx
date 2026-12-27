@@ -9,6 +9,7 @@ interface CardArgs {
   eyebrow: string;          // top-right tag, e.g. "§ 16 OSCILLATIONS"
   title: string;            // big centered text
   subtitle?: string;        // small line below
+  picture?: string;         // data URL of a 1200×630 picture behind the text
 }
 
 const BG = "#0F1115";
@@ -37,7 +38,7 @@ function loadHebrewFont(): Promise<ArrayBuffer> {
 const RTL_TITLE_WIDTH = 22;
 const RTL_SUBTITLE_WIDTH = 58;
 
-export async function renderCard({ locale, eyebrow, title, subtitle }: CardArgs): Promise<ImageResponse> {
+export async function renderCard({ locale, eyebrow, title, subtitle, picture }: CardArgs): Promise<ImageResponse> {
   const rtl = isRtlLocale(locale);
   const dir: "ltr" | "rtl" = rtl ? "rtl" : "ltr";
   // The renderer draws left to right only. Right-to-left text is broken into
@@ -66,6 +67,13 @@ export async function renderCard({ locale, eyebrow, title, subtitle }: CardArgs)
           display: "flex",
           flexDirection: "column",
           background: BG,
+          // The shade keeps the words readable on any part of the picture.
+          ...(picture
+            ? {
+                backgroundImage: `linear-gradient(to bottom, rgba(15,17,21,0.45), rgba(15,17,21,0.8)), url(${picture})`,
+                backgroundSize: "1200px 630px",
+              }
+            : {}),
           padding: "60px 80px",
           fontFamily: rtl ? "Heebo, Inter, system-ui" : "Inter, system-ui",
         }}

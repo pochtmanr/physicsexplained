@@ -1,7 +1,49 @@
 {
   "indexTitle": "Playgrounds",
-  "indexSubtitle": "Interactive simulations you can run, adjust and share.",
+  "indexSubtitle": "Physics simulations you can push around: orbits, black holes, quantum light, fields and relativity. Free, in your browser.",
   "back": "Back",
+  "ui": {
+    "featured": "Featured playgrounds",
+    "all": "All playgrounds",
+    "more": "More playgrounds",
+    "sortLabel": "Sort",
+    "sorts": {
+      "featured": "Featured",
+      "rating": "Top rated",
+      "newest": "Newest",
+      "name": "Name",
+      "threeD": "3D first",
+      "branch": "Branch"
+    },
+    "filterLabel": "Branch of physics",
+    "filterAll": "All",
+    "threeD": "3D",
+    "launch": "Launch",
+    "launchNamed": "Launch {title}",
+    "close": "Close",
+    "fullPage": "Full description",
+    "tryTitle": "Try this",
+    "topicsTitle": "Related articles",
+    "termsTitle": "In the dictionary",
+    "howTitle": "How it works",
+    "controlsTitle": "How to use it",
+    "faqTitle": "Questions and answers",
+    "rating": {
+      "title": "Rate this playground",
+      "yours": "Your rating: {stars} out of 5",
+      "star": "{stars, plural, one {# star} other {# stars}}",
+      "summary": "{average} out of 5, {count, plural, one {# rating} other {# ratings}}",
+      "few": "No average yet: it shows after {min} ratings.",
+      "remove": "Remove rating",
+      "error": "Your rating was not saved. Try again."
+    },
+    "failed": {
+      "title": "The simulation did not load",
+      "text": "Check your connection and try again.",
+      "retry": "Try again"
+    },
+    "breadcrumb": "Breadcrumb"
+  },
   "share": {
     "copyLink": "Copy link",
     "copied": "Link copied",
@@ -1695,5 +1737,7 @@
         "b": "Drag across the graph to move through time"
       }
     }
-  }
+  },
+  "indexSeoTitle": "Physics simulations and playgrounds, free online",
+  "indexSeoDescription": "Free interactive physics simulations in your browser: orbits, a black hole, quantum light, electric fields and relativity. Change the values and watch."
 }

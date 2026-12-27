@@ -87,30 +87,33 @@ export async function needsWelcome(db?: Db): Promise<boolean> {
   }
 }
 
-/** The reader's answers; the empty survey when there are none or the read fails. */
-export async function loadSurvey(): Promise<{ survey: Survey; welcomed: boolean }> {
-  try {
-    const db = await getSsrClient();
-    const userId = await sessionUserId(db);
-    if (!userId) return { survey: EMPTY_SURVEY, welcomed: false };
-    const { data, error } = await db.from("user_profiles").select(COLUMNS).eq("user_id", userId).maybeSingle();
-    if (error || !data) return { survey: EMPTY_SURVEY, welcomed: false };
-    const row = data as Row;
-    return { survey: toSurvey(row), welcomed: Boolean(row.welcomed_at) };
-  } catch {
-    return { survey: EMPTY_SURVEY, welcomed: false };
-  }
+/**
+ * The answers on one reader's row, through the given client (the cookie client
+ * or the bearer client of an API route; row level security applies either
+ * way). `userId` comes from the verified session. Throws on a database error,
+ * so a caller can tell "no answers" from "could not read".
+ */
+export async function readProfile(
+  db: Pick<SupabaseClient, "from">,
+  userId: string,
+): Promise<{ survey: Survey; welcomed: boolean }> {
+  const { data, error } = await db.from("user_profiles").select(COLUMNS).eq("user_id", userId).maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) return { survey: EMPTY_SURVEY, welcomed: false };
+  const row = data as Row;
+  return { survey: toSurvey(row), welcomed: Boolean(row.welcomed_at) };
 }
 
 /**
- * Writes the given answers onto the reader's row, creating it if needed.
+ * Writes the given answers onto one reader's row, creating it if needed.
  * `welcomed` also marks the welcome flow as done. Returns false on failure.
  */
-export async function saveSurvey(answers: Partial<Survey>, welcomed = false): Promise<boolean> {
-  const db = await getSsrClient();
-  const userId = await sessionUserId(db);
-  if (!userId) return false;
-
+export async function writeProfile(
+  db: Pick<SupabaseClient, "from">,
+  userId: string,
+  answers: Partial<Survey>,
+  welcomed = false,
+): Promise<boolean> {
   const row: Record<string, unknown> = { user_id: userId, updated_at: new Date().toISOString() };
   if ("role" in answers) row.role = answers.role;
   if ("level" in answers) row.level = answers.level;
@@ -128,4 +131,27 @@ export async function saveSurvey(answers: Partial<Survey>, welcomed = false): Pr
     return false;
   }
   return true;
+}
+
+/** The reader's answers; the empty survey when there are none or the read fails. */
+export async function loadSurvey(): Promise<{ survey: Survey; welcomed: boolean }> {
+  try {
+    const db = await getSsrClient();
+    const userId = await sessionUserId(db);
+    if (!userId) return { survey: EMPTY_SURVEY, welcomed: false };
+    return await readProfile(db, userId);
+  } catch {
+    return { survey: EMPTY_SURVEY, welcomed: false };
+  }
+}
+
+/**
+ * Writes the given answers onto the signed-in reader's row (the cookie
+ * session). `welcomed` also marks the welcome flow as done. Returns false on failure.
+ */
+export async function saveSurvey(answers: Partial<Survey>, welcomed = false): Promise<boolean> {
+  const db = await getSsrClient();
+  const userId = await sessionUserId(db);
+  if (!userId) return false;
+  return writeProfile(db, userId, answers, welcomed);
 }

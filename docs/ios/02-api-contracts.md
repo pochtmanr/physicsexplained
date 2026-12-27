@@ -490,6 +490,8 @@ Single resolver (PXAPI `ImageURLResolver`), rule order:
 | Sources cards | `POST <web>/api/ask/glossary-batch` | none (IP-throttled) |
 | Plan/quota display | Supabase `user_billing` direct (read-own) | user session (RLS) |
 | Saved items, every kind (1.1) | `GET/POST/DELETE <web>/api/saved`, body `{key}` with `kind:id` keys (`lib/saved/keys.ts`, ported as `SavedKey`) | Bearer |
+| Playground ratings (2.1) | `GET <web>/api/playgrounds/ratings` → `{ratings: {slug: {average, count}}, mine: {slug: stars}}`, `average` null below 5 ratings; `PUT {slug, stars}` and `DELETE {slug}` → `{rating}` | None for the averages, Bearer for `mine` and writes |
 | Training progress (1.1) | `GET <web>/api/train/progress` → `{solved: string[]}` | Bearer |
+| Profile questions, "About you" (2.1) | `GET <web>/api/profile` → `{survey, welcomed, branches}`; `PUT` with any of `role, level, field, branches, goals, exam, country, heardFrom` and optional `welcomed: true` (sets `welcomed_at`, shared with the website's welcome flow). Rules in `lib/profile/survey.ts`, ported as `ProfileSurvey`; errors `UNAUTHENTICATED`, `BAD_REQUEST`, `DB_ERR` | Bearer |
 | Problem list for the dashboard (1.1) | Supabase `problems`, columns `id,primary_topic_slug,difficulty` only | anon |
 | Profile picture and card background (1.1) | Supabase Auth `updateUser` → `user_metadata.profile_avatar` / `profile_cover` (ids validated against `lib/profile/appearance.ts`); images from `<site>/images/profile/{avatars,covers}/…` | user session |

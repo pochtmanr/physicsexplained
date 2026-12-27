@@ -74,7 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/equations", "monthly", 0.7, EN_ONLY],
     ["/train", "monthly", 0.7, locales],
     ["/library", "monthly", 0.6, locales],
-    ["/play", "monthly", 0.5, locales],
+    ["/play", "weekly", 0.8, locales],
     ...EQUATIONS.map((e): StaticPath => [
       `/equations/${e.slug}`,
       "monthly",
@@ -84,7 +84,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...PLAYGROUND_SLUGS.map((slug): StaticPath => [
       `/play/${slug}`,
       "monthly",
-      0.5,
+      0.8,
       locales,
     ]),
     ...PROBLEMS.filter((p) => p.primaryTopicSlug).map((p): StaticPath => [

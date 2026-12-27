@@ -40,7 +40,7 @@ const INVENTORY: { group: "necessary" | "analytics"; rows: { key: string; name: 
       { key: "recent", name: "physics-recent-topics", type: "localStorage", by: "us" },
       { key: "problem", name: "physics:problem:<id>", type: "localStorage", by: "us" },
       { key: "panels", name: "app.chatsCollapsed, play.*.infoOpen", type: "localStorage", by: "us" },
-      { key: "pendingSave", name: "physics-pending-save", type: "sessionStorage", by: "us" },
+      { key: "pendingSave", name: "physics-pending-save, physics-pending-rating", type: "sessionStorage", by: "us" },
     ],
   },
   {

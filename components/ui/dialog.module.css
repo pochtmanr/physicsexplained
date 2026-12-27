@@ -89,6 +89,22 @@
   .footer { padding: 0.75rem 1.25rem 1.25rem; }
 }
 
+/* Closing (`animateOut`): the way in, backwards and quicker. */
+.closing {
+  pointer-events: none;
+}
+
+.closing .backdrop,
+.closing .panel {
+  animation: fade 180ms var(--ease-standard) reverse forwards;
+}
+
+@media (max-width: 47.99rem) {
+  .sheet.closing .panel {
+    animation-name: slide;
+  }
+}
+
 @keyframes fade {
   from { opacity: 0; }
 }
@@ -103,5 +119,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .backdrop,
-  .panel { animation: none; }
+  .panel,
+  .closing .backdrop,
+  .closing .panel,
+  .sheet.closing .panel { animation: none; }
 }

@@ -6,7 +6,7 @@ import { MoreMessages } from "@/components/i18n/more-messages";
 import { locales } from "@/i18n/config";
 import { routing } from "@/i18n/routing";
 import { SITE } from "@/lib/seo/config";
-import { PlaygroundLoader } from "../../../play/[slug]/playground-loader";
+import { PlaygroundLoader } from "../../../play/[slug]/run/playground-loader";
 import { PLAYGROUND_SLUGS, getPlayground } from "../../../play/_components/playground-meta";
 import { PlaygroundShell } from "../../../play/_components/playground-shell";
 
@@ -54,7 +54,7 @@ export default async function EmbedPlaygroundPage({ params }: { params: Params }
     <EmbedFrame
       fill
       label={title}
-      openHref={SITE.localizedUrl(`/play/${slug}`, locale)}
+      openHref={SITE.localizedUrl(`/play/${slug}/run`, locale)}
       openLabel={t("common.embed.open")}
     >
       <MoreMessages messages={{ play }}>

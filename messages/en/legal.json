@@ -28,7 +28,7 @@
       },
       "delete": {
         "title": "Delete your account in one step",
-        "body": "Your profile, chats, progress and saved items are erased straight away."
+        "body": "Your profile, chats, progress, saved items and ratings are erased straight away."
       },
       "rights": {
         "title": "Your rights under the GDPR",
@@ -68,8 +68,8 @@
           "kept": "Progress until you delete your account; photos are not kept"
         },
         "saved": {
-          "what": "Saved articles and favourite topics",
-          "why": "To show them in your space",
+          "what": "Saved articles, favourite topics and the stars you give playgrounds",
+          "why": "To show them in your space; ratings are shown to others only as an average",
           "basis": "Contract",
           "kept": "Until you remove them or delete your account"
         },
@@ -139,7 +139,7 @@
         "supabase": {
           "name": "Supabase",
           "role": "Database and sign-in (hosted in the EU)",
-          "data": "Account, profile answers, chats, progress, saved items, billing records, contact messages, missing-page records and topic requests"
+          "data": "Account, profile answers, chats, progress, saved items, playground ratings, billing records, contact messages, missing-page records and topic requests"
         },
         "azure": {
           "name": "Microsoft Azure",
@@ -185,7 +185,7 @@
     },
     "retention": {
       "title": "Deleting your account",
-      "body": "You can delete your account at any time from your space (Account → Delete account). This cancels any web subscription and immediately erases your profile and profile answers, chats, practice progress and saved items. Two things are kept: sales records, which tax law requires us to keep, and for up to one month a one-way hash of your email with the number of free questions used that month, so deleting and re-creating an account does not reset the free allowance. A subscription bought through Apple must be cancelled in your Apple account settings."
+      "body": "You can delete your account at any time from your space (Account → Delete account). This cancels any web subscription and immediately erases your profile and profile answers, chats, practice progress, saved items and playground ratings. Two things are kept: sales records, which tax law requires us to keep, and for up to one month a one-way hash of your email with the number of free questions used that month, so deleting and re-creating an account does not reset the free allowance. A subscription bought through Apple must be cancelled in your Apple account settings."
     },
     "rights": {
       "title": "Your rights",
@@ -383,7 +383,7 @@
           "duration": "Until you clear it"
         },
         "pendingSave": {
-          "purpose": "An item you asked to save before signing in, so it is saved afterwards",
+          "purpose": "An item you asked to save, or a rating you gave, before signing in, so it is saved afterwards",
           "duration": "Until you close the tab"
         },
         "ga": {

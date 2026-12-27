@@ -1,0 +1,29 @@
+.backdrop {
+  position: absolute;
+  /* Past the edges, so the blur has no pale rim. */
+  inset: -3rem;
+  filter: blur(28px) saturate(1.1);
+  opacity: 0.32;
+  animation: backdrop-in var(--duration-slow) var(--ease-standard);
+}
+
+.backdrop img {
+  object-fit: cover;
+}
+
+/* The pictures are dark: on the light page they only tint it. */
+:global([data-theme="light"]) .backdrop {
+  opacity: 0.14;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop {
+    animation: none;
+  }
+}

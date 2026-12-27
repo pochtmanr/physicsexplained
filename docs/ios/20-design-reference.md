@@ -122,7 +122,7 @@ or a `HomeActionLabel`.
 | RelatedCard | `App/Reader/RelatedCard.swift` | No card: rows on the page, on the article text's own edges (2026-12-25). "Related" header, 26 pt picture tile, label, kind, chevron; with 5 or more links, 3 rows (one of each kind first) then "Show N more" | `links, imageFor, onSelect` | Topic and entry foot, every width. |
 | PhysicistFigureCard | `App/Reader/PhysicistSections.swift` | image, title, caption, credit, cyan "In the dictionary" line | exhibit | Physicist page. |
 | TermHeaderCard | `App/Reader/TermSections.swift` | category `PXChip`, `PXCopyButton` ("Term: definition"), name `h2`, definition `bodySmall`; both selectable, with Highlight and Ask AI (anchors `head:0`, `head:1`) | `title, category, definition, isLoading` | Head of a term page (2026-12-23). |
-| PlaygroundRow | `App/Play/PlaygroundRow.swift` | 44 pt picture, name, `PlaygroundDimensionChip`, chevron | `descriptor` | Playground index list. |
+| PlaygroundSmallCard | `App/Play/PlaygroundSmallCard.swift` | 84 pt picture, name, `Playground3DMark`, `cardLine`, branch, `PlaygroundRatingMark` | `descriptor, average` | Playground index list. The caller lays `PlaygroundPlayButton` over its trailing edge. |
 | SearchResultRow | `App/Search/SearchResultRow.swift` | picture (36 pt, 44 for the top hit) with only the name beside it, chevron; facts and description under them from the card's inset. A person's years and country stay beside the portrait | `target, detail, size: .row / .lead` | Every result, and what was opened lately. `SearchDivider` between rows. |
 | TermPictureCard | `App/Reader/EntryScreen.swift` | picture aspect-fit on a well, title, text, cyan "works" line | picture | Term page. |
 
@@ -137,11 +137,15 @@ PlayCard tile keeps its own layout, to match Train beside it.
 |---|---|---|---|
 | ProfileCard | `App/You/Components/ProfileCard.swift` | avatar 56 / 72 with a 22 pt pencil disc on its lower trailing edge (one button; no pencil in the editor), name, sign-in line; at most 420 pt wide from medium | name 2 lines, cut in the middle; line 1 |
 | ProfileSignedOutCard | `App/You/Components/ProfileSignedOutCard.swift` | mark, name, sentence, sign-in buttons | grows |
-| PlaygroundPictureCard | `App/Play/PlaygroundPictureCard.swift` | dimension chip at the top; title, `cardLine`, white disc with rose `play.fill` | title 1 line, `cardLine` 3 lines, 40 characters at most (tested) |
+| PlaygroundPictureCard | `App/Play/PlaygroundPictureCard.swift` | `Playground3DMark` at the top; title, `cardLine`, branch and rating; room for `PlaygroundPlayButton` (white disc, rose `play.fill`) | title 1 line, `cardLine` 3 lines, 40 characters at most (tested) |
 
-**Playground index** (2026-12-25, `App/Play/PlaygroundListView.swift`): three large cards that swipe sideways
-(Spacecraft, Black Hole, Orbital Mechanics), then every playground as a `PlaygroundRow`, two columns from regular.
-2D and 3D are tags only, never sections: 3D cyan, 2D amber, the word alone with no icon (owner's decision). A Sort menu over the list (`PlaygroundSort`, remembered): Default, Name, 3D first, 2D first, Branch. No grid behind the page.
+**Playground index** (2026-12-27, `App/Play/PlaygroundListView.swift`), the same as the web's `/play`: three large
+cards that swipe sideways (Spacecraft, Black Hole, Orbital Mechanics), then the others as `PlaygroundSmallCard`s, two
+columns from regular. A card opens `PlaygroundDetailSheet` (summary, stars, Try this, How it works, articles, terms, a
+Launch bar); its Play button opens the playground. Only 3D is marked, a cube with "3D"; 2D has no mark (owner's decision).
+A Sort menu (`PlaygroundSort`, remembered): Featured, Top rated (once something has an average), Newest, Name, 3D first,
+Branch. Any order but Featured lists all of them, the three included. The words come from the web: `PlaygroundNotes`
+reads `playgrounds.json`, written by `pnpm playgrounds:export`. No grid behind the page.
 Featured, columns and the branch chips (from 12 playgrounds) are `PlaygroundIndex`'s, tested in
 `PXScenesTests`. A new playground must state its `dimension`, `branchSlug` and picture (`PlaygroundPicture`) or the build fails.
 
@@ -237,10 +241,23 @@ The ad-hoc capsules (formula keys in
 - **Sign-in after the introduction** (`App/Onboarding/WelcomeSignIn.swift`, 2026-12-22): the same content with
   `onSkip`, a full-width "Continue without an account" under the buttons and no X. Shown once, by
   `EntryStep` (PXModel): after the introduction, or on the first launch of an update over a signed-out install.
+- **Questions after sign-in** (`App/Onboarding/AboutYouFlow.swift`, 2.1): the third state of `OnboardingGate`'s cover, after the
+  offer; shown once per account, by `EntryStep.aboutYou`, when the server says the questions were never finished or skipped
+  (`user_profiles.welcomed_at`, shared with the website). Two screens: step line `cardLabel` cyan with two 3 pt bars and
+  "Skip for now" always at the top trailing corner; title `h1`, one sentence `bodySmall`; questions from
+  `App/You/Components/SurveyFields.swift` (label `cardTitle`, hint `cardDetail`, choices as wrapping `PXPillChip`s, level as
+  three rows in one card with a check circle, text in the "Name" field's well); Back `.glass` and Continue / Finish
+  `.glassProminent` in `accentFill` at the foot. Column ≤ 520 pt. Strings in English and Hebrew in
+  `PXModel/ProfileSurveyStrings.swift` under the website's keys; `surveyDirection` mirrors the screen for Hebrew.
+  Gallery `section/aboutYou` shows it and the card below on fixtures, in both languages.
+- **About you** (`App/You/AboutYouSection.swift`): a card on Account, after You; no screen or Profile row of its own. A sentence,
+  rows (label `cardLabel`, answer `cardTitle`, "Not answered" in fg3), Edit (bordered capsule; "Answer the questions" for an account
+  with no answers) and "Clear my answers" (red text, confirmation at the button). Edit opens `AboutYouEditorSheet`: every question,
+  Cancel / Save in the bar. Loading is the card on placeholder answers with `.pxSkeleton()`; a failed read is one quiet line with "Try again".
 - **Profile** (`App/You/`): `ProfileCard` (one glass panel on the cover: picture with its pencil, name in Inter, "Signed in with Google"; no plan
   chip, no email), then plain list rows Saved, Account and Plan (`PXPlanChip` `.small` as the value), About, Legal,
   then Sign out last (`SignOutSection`; its confirmation opens at the button).
-- **Account** (`AccountView.swift`): cards You, Sign-in, Support, Delete account, Sign out. Each field is an
+- **Account** (`AccountView.swift`): cards You, About you, Sign-in, Support, Delete account, Sign out. Each field is an
   icon tile, label, value and one line saying what it is for; User ID has a Copy button.
 - **Edit profile** (`ProfileEditorSheet`): bar title, the live `ProfileCard` first, no picture header.
 - **Profile, continued.** Signed out: `ProfileSignedOutCard`, the default cover is the card, and one glass panel over it reads

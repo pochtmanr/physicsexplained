@@ -4,6 +4,7 @@ import { Suspense, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowLeft } from "@/components/ui/icons";
 import clsx from "clsx";
+import { usePathname } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { AskAiLink, CopyLinkButton } from "@/app/[locale]/play/_components/share-buttons";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,9 +13,11 @@ import styles from "./panel.module.css";
 
 function BackLink({ className }: { className?: string }) {
   const t = useTranslations("play");
+  // From a running simulation, back to the page about it; from a frame, to the index.
+  const about = /(\/play\/[^/]+)\/run\/?$/.exec(usePathname() ?? "")?.[1];
   return (
     <Link
-      href="/play"
+      href={about ?? "/play"}
       aria-label={t("back")}
       title={t("back")}
       className={buttonVariants({

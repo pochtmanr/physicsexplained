@@ -2,6 +2,8 @@
 // Everything comes from the static registries — no DB round-trips — so the
 // route can revalidate cheaply and the file always reflects live status.
 
+import { PLAYGROUND_PAGES } from "@/lib/content/playground-pages";
+import { PLAYGROUND_LIST } from "@/lib/content/playgrounds";
 import { getLiveBranches } from "@/lib/content/branches";
 import { GLOSSARY } from "@/lib/content/glossary";
 import { PHYSICISTS } from "@/lib/content/physicists";
@@ -88,7 +90,14 @@ export function buildLlmsTxt({ equations = [] }: LlmsOptions = {}): string {
     `- [Physicists](${SITE.buildUrl("/physicists")}): ${PHYSICISTS.length} biographies with timelines and major works at /physicists/{name}`,
     `- [Equations](${SITE.buildUrl("/equations")}): ${EQUATIONS.length} canonical equations — what each solves, when to use it, common mistakes`,
     `- [Library](${SITE.buildUrl("/library")}): ${BOOKS.length} recommended physics books in three reading levels, each with a line on why to read it`,
-    `- [Playground](${SITE.buildUrl("/play")}): standalone interactive physics simulations`,
+    "",
+    "## Playgrounds",
+    "",
+    `- [All playgrounds](${SITE.buildUrl("/play")}): free interactive physics simulations; each page says what it shows and how it works, and /run after its address opens the simulation`,
+    ...PLAYGROUND_LIST.map(({ slug }) => {
+      const page = PLAYGROUND_PAGES[slug];
+      return `- [${page.seoTitle.en}](${SITE.buildUrl(`/play/${slug}`)}): ${page.seoDescription.en}`;
+    }),
     "",
     "## For teachers and assistants",
     "",

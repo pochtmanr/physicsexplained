@@ -25,6 +25,7 @@ import {
   type RefObject,
 } from "react";
 import { useThemeColors, type ThemeColors } from "@/lib/hooks/use-theme-colors";
+import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
 
 export interface SceneTokens {
   // ── Surfaces ───────────────────────────────────────────────────────────
@@ -163,14 +164,15 @@ export function applyDpr(
   W: number,
   H: number,
 ): CanvasRenderingContext2D | null {
+  if (!Number.isFinite(W) || !Number.isFinite(H) || W <= 0 || H <= 0) return null;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
+  canvas.width = Math.max(1, Math.round(W * dpr));
+  canvas.height = Math.max(1, Math.round(H * dpr));
   canvas.style.width = `${W}px`;
   canvas.style.height = `${H}px`;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
   return ctx;
 }
 
@@ -185,6 +187,7 @@ export function syncCanvas(
   W: number,
   H: number,
 ): CanvasRenderingContext2D | null {
+  if (!Number.isFinite(W) || !Number.isFinite(H) || W <= 0 || H <= 0) return null;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
@@ -394,6 +397,18 @@ export function useSceneSize<T extends HTMLElement>(
           : next,
       );
     };
+    // Measure immediately, including when ResizeObserver is unavailable.
+    // clientWidth excludes borders; subtract padding for the drawing's content width.
+    const measureElement = () => {
+      const style = getComputedStyle(el);
+      const padding = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+      measure(el.clientWidth - padding, el.offsetHeight);
+    };
+    measureElement();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", measureElement);
+      return () => window.removeEventListener("resize", measureElement);
+    }
     const ro = new ResizeObserver((entries) => {
       for (const entry of entries) {
         // The layout height, not `getBoundingClientRect()`: that one is
@@ -418,17 +433,13 @@ export function useSceneSize<T extends HTMLElement>(
  */
 export function useSceneTick(active = true): RefObject<number> {
   const tick = useRef(0);
-  useEffect(() => {
-    if (!active) return;
-    let raf = 0;
-    const start = performance.now();
-    const loop = (t: number) => {
-      tick.current = t - start;
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [active]);
+  const elementRef = useRef<HTMLElement | null>(null);
+  useAnimationFrame({
+    elementRef,
+    alwaysOn: true,
+    paused: !active,
+    onFrame: (seconds) => { tick.current = seconds * 1000; },
+  });
   return tick;
 }
 

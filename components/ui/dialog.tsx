@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import clsx from "clsx";
 import { X } from "@/components/ui/icons";
@@ -31,6 +31,25 @@ export interface DialogProps {
   /** Tone of the dialog: "danger" tints the edge red for destructive confirms. */
   tone?: "default" | "danger";
   className?: string;
+  /** Fade out when closed instead of vanishing. The content must stay in place while it does. */
+  animateOut?: boolean;
+}
+
+/** As long as the closing animations in dialog.module.css. */
+const CLOSE_MS = 180;
+
+/** True while the dialog is open, and for `CLOSE_MS` after it closes. */
+function useLinger(open: boolean, enabled: boolean): boolean {
+  const [lingering, setLingering] = useState(open);
+  useEffect(() => {
+    if (open) {
+      setLingering(true);
+      return;
+    }
+    const timer = setTimeout(() => setLingering(false), CLOSE_MS);
+    return () => clearTimeout(timer);
+  }, [open]);
+  return open || (enabled && lingering);
 }
 
 /**
@@ -52,7 +71,9 @@ export function Dialog({
   closeLabel,
   tone = "default",
   className,
+  animateOut = false,
 }: DialogProps) {
+  const present = useLinger(open, animateOut);
   const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -102,10 +123,10 @@ export function Dialog({
     };
   }, [open]);
 
-  if (!open || typeof document === "undefined") return null;
+  if (!present || typeof document === "undefined") return null;
 
   return createPortal(
-    <div className={clsx(styles.root, variant === "sheet" && styles.sheet)}>
+    <div className={clsx(styles.root, variant === "sheet" && styles.sheet, !open && styles.closing)}>
       <div className={styles.backdrop} aria-hidden="true" onClick={onClose} />
       <div
         ref={panelRef}

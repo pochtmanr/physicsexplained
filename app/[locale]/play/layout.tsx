@@ -15,17 +15,8 @@ export default async function PlayLayout({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  // The playgrounds' text, for these pages only: the locale layout leaves it out.
+  // Only the labels of the index and the description pages. The simulations'
+  // own text (about 100 KB) comes with the layout of [slug]/run.
   const { play } = await getMessages();
-
-  // Sits below the sticky site nav (--nav-h). Each playground
-  // page is a relative container the canvas can fill via absolute inset-0.
-  return (
-    <div
-      className="relative w-full bg-[var(--color-bg-0)]"
-      style={{ height: "calc(100dvh - var(--nav-h))" }}
-    >
-      <MoreMessages messages={{ play }}>{children}</MoreMessages>
-    </div>
-  );
+  return <MoreMessages messages={{ play: { ui: (play as Record<string, unknown>).ui } }}>{children}</MoreMessages>;
 }

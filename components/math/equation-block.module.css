@@ -2,12 +2,19 @@
    as wide as the number, the formula, the number. The empty one keeps the
    formula in the middle of the card. */
 .equation {
+  min-inline-size: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   position: relative;
   align-items: center;
   margin-block: 2rem;
   padding: 1.5rem 1rem;
+}
+
+.formula:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 4px;
+  border-radius: var(--radius-control);
 }
 
 .numbered {

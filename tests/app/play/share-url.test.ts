@@ -16,22 +16,22 @@ describe("shareUrl", () => {
 
   it("turns a frame-only playground into its page, keeping the state", () => {
     expect(shareUrl("https://physics.it.com/embed/play/orbital-mechanics?s=abc&t=2")).toBe(
-      "https://physics.it.com/play/orbital-mechanics?s=abc&t=2",
+      "https://physics.it.com/play/orbital-mechanics/run?s=abc&t=2",
     );
     expect(shareUrl("http://localhost:3000/embed/play/motion-lab")).toBe(
-      "http://localhost:3000/play/motion-lab",
+      "http://localhost:3000/play/motion-lab/run",
     );
   });
 
   it("keeps the locale", () => {
     expect(shareUrl("https://physics.it.com/he/embed/play/black-hole?s=abc")).toBe(
-      "https://physics.it.com/he/play/black-hole?s=abc",
+      "https://physics.it.com/he/play/black-hole/run?s=abc",
     );
   });
 
   it("drops the frame's own theme parameter and nothing else", () => {
     expect(shareUrl("https://physics.it.com/embed/play/black-hole?theme=light&s=abc&mass=4")).toBe(
-      "https://physics.it.com/play/black-hole?s=abc&mass=4",
+      "https://physics.it.com/play/black-hole/run?s=abc&mass=4",
     );
     // On the real page `theme` is not ours to remove.
     expect(shareUrl("https://physics.it.com/play/black-hole?theme=light")).toBe(

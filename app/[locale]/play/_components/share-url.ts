@@ -6,7 +6,7 @@ const FRAME_ONLY_PARAMS = ["theme"];
 /**
  * The address to share for the page at `href`. On a frame-only page
  * (`/embed/play/<slug>`, `/he/embed/play/<slug>`) it is the page a visitor can
- * open, `/play/<slug>`, with the same locale and the same playground state in
+ * open, `/play/<slug>/run`, with the same locale and the same playground state in
  * the query. Anywhere else it is `href` unchanged.
  */
 export function shareUrl(href: string): string {
@@ -21,7 +21,7 @@ export function shareUrl(href: string): string {
   const segments = url.pathname.split("/");
   // isEmbedPath has found it: the first segment, or the one after the locale.
   segments.splice(segments.indexOf(EMBED_SEGMENT), 1);
-  url.pathname = segments.join("/");
+  url.pathname = `${segments.join("/").replace(/\/$/, "")}/run`;
   for (const name of FRAME_ONLY_PARAMS) url.searchParams.delete(name);
   return url.toString();
 }

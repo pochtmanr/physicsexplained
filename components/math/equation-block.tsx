@@ -28,7 +28,7 @@ export function EquationBlock({ id, children, tex, className }: EquationBlockPro
       data-equation=""
       className={clsx(surface.card, styles.equation, id && styles.numbered, className)}
     >
-      <div dir="ltr" className={styles.formula}>
+      <div dir="ltr" className={styles.formula} tabIndex={0} role={tex || id ? "region" : undefined} aria-label={id || tex || undefined}>
         <div className={styles.inner}>{children}</div>
       </div>
       {id ? <span className={styles.number}><bdi>{id}</bdi></span> : null}

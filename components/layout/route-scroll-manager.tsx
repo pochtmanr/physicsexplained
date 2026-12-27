@@ -13,6 +13,8 @@ import { useEffect, useRef } from "react";
  * on query-only changes by default.
  *
  * popstate → back/forward → skip; let browser restore.
+ * A popup with an address of its own (the /play index) → skip: the page under
+ *   it has not changed. It marks its history entry with `overlay: true`.
  * First render → skip; user may have landed on a hash fragment.
  */
 export function RouteScrollManager() {
@@ -40,6 +42,7 @@ export function RouteScrollManager() {
       popstateRef.current = false;
       return;
     }
+    if ((window.history.state as { overlay?: boolean } | null)?.overlay) return;
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname]);
 
