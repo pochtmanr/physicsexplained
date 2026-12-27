@@ -1,0 +1,14 @@
+{
+  "name": "Characteristic Rotational Temperature",
+  "whatItSolves": "Gives the temperature scale below which a molecule stops turning as classical physics expects. The energy levels of the rotor are J(J+1) times k_B times this temperature.",
+  "whenToUse": "Deciding whether the rotation of a molecule holds its full classical share: it does when T is several times larger. Finding a bond length from the spacing of the lines in a spectrum.",
+  "whenNotTo": "For a molecule that is not straight, which has up to three different moments of inertia. For molecules that are not free to turn, as in most solids.",
+  "commonMistakes": "Using h instead of ħ. Taking the bond length as the distance of each atom from the axis. Taking it as the first step of energy: from J = 0 to J = 1 the step is twice as large.",
+  "validity": "Holds for a rigid, straight molecule. The bond stretches a little when the molecule turns fast, which lowers the high levels slightly.",
+  "symbols": {
+    "theta_rot": "Characteristic rotational temperature.",
+    "hbar": "Reduced Planck constant.",
+    "I": "Moment of inertia of the molecule about an axis through its centre of mass, across the bond.",
+    "k_B": "Boltzmann constant."
+  }
+}

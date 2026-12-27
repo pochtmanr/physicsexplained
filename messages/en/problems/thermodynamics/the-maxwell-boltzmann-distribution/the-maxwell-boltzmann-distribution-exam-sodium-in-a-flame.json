@@ -1,0 +1,55 @@
+{
+  "statement": "Salt in a flame gives yellow light, which sodium atoms emit when they fall from a level 2.10 eV above the ground state. The ground level has 2 states and the excited level 6. The flame is at 2000 K. Find the ratio of the number of excited atoms to the number in the ground level, and the temperature at which it would reach 1 %. Use k_B = 8.617 × 10⁻⁵ eV/K.",
+  "steps": {
+    "w": {
+      "prompt": "Find the Boltzmann factor for the two energies, in units of 10⁻⁶.",
+      "hint": "k_BT is 0.1723 eV, so the exponent is −12.18.",
+      "commonMistakes": [
+        "used 0.0259 eV, the value at 300 K",
+        "used k_B in joules per kelvin with an energy in electronvolts"
+      ]
+    },
+    "approach": {
+      "prompt": "How do the 2 and the 6 states enter the ratio of the two groups of atoms?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The factor is multiplied by 6/2, since each state of a level is occupied independently with its own Boltzmann factor."
+        },
+        {
+          "id": "b",
+          "text": "The factor is multiplied by 2/6, because atoms fall more easily into fewer states.",
+          "why": "More states at the upper energy give more ways of being excited, so the ratio grows."
+        },
+        {
+          "id": "c",
+          "text": "They do not enter, because the energies alone decide.",
+          "why": "The energies decide for a single state. A level with several states holds several times as many atoms."
+        },
+        {
+          "id": "d",
+          "text": "The energy is divided by 3 in the exponent.",
+          "why": "The number of states multiplies the occupation. It does not change the energy of any state."
+        }
+      ]
+    },
+    "q": {
+      "prompt": "Find the ratio of excited atoms to atoms in the ground level, in units of 10⁻⁶.",
+      "hint": "Multiply the factor by 3.",
+      "commonMistakes": [
+        "left out the numbers of states",
+        "used 6 in place of 6/2"
+      ]
+    },
+    "T_r": {
+      "prompt": "Find the temperature at which the ratio is 1 %, in kelvins.",
+      "hint": "Set 3 e^(−E/k_BT) = 0.01, so E/(k_BT) = ln 300 = 5.704.",
+      "commonMistakes": [
+        "used the logarithm to base 10",
+        "forgot the factor 3 and got 5290 K"
+      ]
+    }
+  },
+  "finalAnswerProse": "At 2000 K only about 15 atoms in a million are excited. A ratio of 1 % would need about 4270 K.",
+  "walkthrough": "k_BT = 8.617 × 10⁻⁵ × 2000 = 0.1723 eV. The factor is exp(−2.10/0.1723) = exp(−12.18) = 5.1 × 10⁻⁶.\n\nEach of the 6 upper states is occupied with this factor relative to each of the 2 lower ones, so the ratio is 3 × 5.1 × 10⁻⁶ = 1.53 × 10⁻⁵.\n\nFor a ratio of 0.01, exp(−E/k_BT) = 0.01/3, so E/(k_BT) = ln 300 = 5.704 and T = 2.10/(5.704 × 8.617 × 10⁻⁵) = 4270 K.\n\nA flame still shines brightly in yellow, because an excited atom falls back within about a hundred-millionth of a second and can be excited again many times."
+}

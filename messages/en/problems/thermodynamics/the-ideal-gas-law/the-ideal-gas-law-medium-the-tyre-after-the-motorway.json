@@ -1,0 +1,52 @@
+{
+  "statement": "On a cold morning a tyre gauge reads 220 kPa. The air in the tyre is at 10 °C (283.15 K). After an hour on the motorway it is at 50 °C (323.15 K). The gauge shows the pressure above that of the atmosphere, which is 101 kPa. The volume of the tyre hardly changes, and no air gets out. Find the absolute pressure in the morning, the absolute pressure after the drive, and what the gauge reads then.",
+  "steps": {
+    "approach": {
+      "prompt": "Which quantity keeps its value in the closed tyre?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The absolute pressure divided by the absolute temperature."
+        },
+        {
+          "id": "b",
+          "text": "The gauge reading divided by the temperature in degrees Celsius.",
+          "why": "That would make the pressure five times larger at 50 °C than at 10 °C. Both scales must start at a true zero."
+        },
+        {
+          "id": "c",
+          "text": "The gauge reading divided by the absolute temperature.",
+          "why": "The gauge leaves out the atmosphere. All of the air in the tyre obeys the gas law, not only the excess."
+        },
+        {
+          "id": "d",
+          "text": "The absolute pressure times the absolute temperature.",
+          "why": "Then a hotter tyre would have a lower pressure. At constant volume the two rise together."
+        }
+      ]
+    },
+    "P1": {
+      "prompt": "Find the absolute pressure in the morning, in kPa.",
+      "hint": "Add the pressure of the atmosphere to the gauge reading.",
+      "commonMistakes": [
+        "used the gauge reading as it is"
+      ]
+    },
+    "P2": {
+      "prompt": "Find the absolute pressure after the drive, in kPa.",
+      "hint": "At constant volume P₂ = P₁ T₂/T₁, with T in kelvin.",
+      "commonMistakes": [
+        "used 50/10 for the ratio of temperatures"
+      ]
+    },
+    "g2": {
+      "prompt": "Find what the gauge reads after the drive, in kPa.",
+      "hint": "Take the pressure of the atmosphere away again.",
+      "commonMistakes": [
+        "gave the absolute pressure"
+      ]
+    }
+  },
+  "finalAnswerProse": "The absolute pressure rises from 321 kPa to 366 kPa, and the gauge reads 265 kPa.",
+  "walkthrough": "In the morning the absolute pressure is 220 + 101 = 321 kPa.\n\nThe temperature rises by the factor 323.15/283.15 = 1.141, and at constant volume the pressure does the same: 321 × 1.141 = 366 kPa. The gauge shows 366 − 101 = 265 kPa.\n\nThe reading has gone up by 45 kPa, a fifth, although no air was added. That is why tyre pressures are given for cold tyres, and why air should not be let out of a hot one."
+}

@@ -1982,8 +1982,11 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
 
   // ─── Module 5 kinetic-theory (thermo sprint 2026-06-20) ───
-  GasLawsTripleScene: lazyScene(() =>
-    import("@/components/physics/the-ideal-gas-law/gas-laws-triple-scene").then((m) => ({ default: m.GasLawsTripleScene })),
+  BoyleTubeScene: lazyScene(() =>
+    import("@/components/physics/the-ideal-gas-law/boyle-tube-scene").then((m) => ({ default: m.BoyleTubeScene })),
+  ),
+  GasLawLinesScene: lazyScene(() =>
+    import("@/components/physics/the-ideal-gas-law/gas-law-lines-scene").then((m) => ({ default: m.GasLawLinesScene })),
   ),
   IdealVsRealGasScene: lazyScene(() =>
     import("@/components/physics/the-ideal-gas-law/ideal-vs-real-gas-scene").then((m) => ({ default: m.IdealVsRealGasScene })),
@@ -1991,8 +1994,8 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   MolecularPressureScene: lazyScene(() =>
     import("@/components/physics/pressure-from-molecular-collisions/molecular-pressure-scene").then((m) => ({ default: m.MolecularPressureScene })),
   ),
-  RmsSpeedScene: lazyScene(() =>
-    import("@/components/physics/pressure-from-molecular-collisions/rms-speed-scene").then((m) => ({ default: m.RmsSpeedScene })),
+  MeanFreePathScene: lazyScene(() =>
+    import("@/components/physics/pressure-from-molecular-collisions/mean-free-path-scene").then((m) => ({ default: m.MeanFreePathScene })),
   ),
   MaxwellBoltzmannScene: lazyScene(() =>
     import("@/components/physics/the-maxwell-boltzmann-distribution/maxwell-boltzmann-scene").then((m) => ({ default: m.MaxwellBoltzmannScene })),
@@ -2012,8 +2015,8 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   BrownianWalkScene: lazyScene(() =>
     import("@/components/physics/brownian-motion/brownian-walk-scene").then((m) => ({ default: m.BrownianWalkScene })),
   ),
-  PerrinCountingScene: lazyScene(() =>
-    import("@/components/physics/brownian-motion/perrin-counting-scene").then((m) => ({ default: m.PerrinCountingScene })),
+  BrownianEnsembleScene: lazyScene(() =>
+    import("@/components/physics/brownian-motion/brownian-ensemble-scene").then((m) => ({ default: m.BrownianEnsembleScene })),
   ),
 
   // ─── Module 2 first-law (thermo sprint 2026-06-20) ───
@@ -2119,6 +2122,27 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   GaugeReadingScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/gauge-reading-scene").then((m) => ({ default: m.GaugeReadingScene })),
+  ),
+  RmsRecipeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/rms-recipe-scene").then((m) => ({ default: m.RmsRecipeScene })),
+  ),
+  RmsGasesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/rms-gases-scene").then((m) => ({ default: m.RmsGasesScene })),
+  ),
+  PeakBalanceScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/peak-balance-scene").then((m) => ({ default: m.PeakBalanceScene })),
+  ),
+  SpeedCensusScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/speed-census-scene").then((m) => ({ default: m.SpeedCensusScene })),
+  ),
+  AirLayersScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/air-layers-scene").then((m) => ({ default: m.AirLayersScene })),
+  ),
+  LevelSharesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/level-shares-scene").then((m) => ({ default: m.LevelSharesScene })),
+  ),
+  RotorLevelsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/rotor-levels-scene").then((m) => ({ default: m.RotorLevelsScene })),
   ),
   MultiplicityPeakScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/multiplicity-peak-scene").then((m) => ({ default: m.MultiplicityPeakScene })),
@@ -2895,6 +2919,25 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   UnmixingCostScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/unmixing-cost-scene").then((m) => ({ default: m.UnmixingCostScene })),
   ),
+  // Thermodynamics dictionary, wave 5 set 1
+  BagAtDepthScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/bag-at-depth-scene").then((m) => ({ default: m.BagAtDepthScene })),
+  ),
+  HotAirLiftScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/hot-air-lift-scene").then((m) => ({ default: m.HotAirLiftScene })),
+  ),
+  GasConstantLimitScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/gas-constant-limit-scene").then((m) => ({ default: m.GasConstantLimitScene })),
+  ),
+  GasLawRectangleScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/gas-law-rectangle-scene").then((m) => ({ default: m.GasLawRectangleScene })),
+  ),
+  MoleCubesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/mole-cubes-scene").then((m) => ({ default: m.MoleCubesScene })),
+  ),
+  HydrogenRecipeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/hydrogen-recipe-scene").then((m) => ({ default: m.HydrogenRecipeScene })),
+  ),
   // Thermodynamics dictionary, wave 3 set 2
   RubbingPistonScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/rubbing-piston-scene").then((m) => ({ default: m.RubbingPistonScene })),
@@ -2915,6 +2958,18 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ArrangementScaleScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/arrangement-scale-scene").then((m) => ({ default: m.ArrangementScaleScene })),
   ),
+  EqualSquaresScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/equal-squares-scene").then((m) => ({ default: m.EqualSquaresScene })),
+  ),
+  PhononChainScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/phonon-chain-scene").then((m) => ({ default: m.PhononChainScene })),
+  ),
+  DebyeFitScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/debye-fit-scene").then((m) => ({ default: m.DebyeFitScene })),
+  ),
+  DebyeModesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/debye-modes-scene").then((m) => ({ default: m.DebyeModesScene })),
+  ),
   ThermalEnergyLineScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/thermal-energy-line-scene").then((m) => ({ default: m.ThermalEnergyLineScene })),
   ),
@@ -2929,6 +2984,22 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   MixingJumpScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/mixing-jump-scene").then((m) => ({ default: m.MixingJumpScene })),
+  ),
+  // Thermodynamics dictionary, wave 5 set 2
+  VolumeRatioCylindersScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/volume-ratio-cylinders-scene").then((m) => ({ default: m.VolumeRatioCylindersScene })),
+  ),
+  ExcludedVolumeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/excluded-volume-scene").then((m) => ({ default: m.ExcludedVolumeScene })),
+  ),
+  VdwCorrectionsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/vdw-corrections-scene").then((m) => ({ default: m.VdwCorrectionsScene })),
+  ),
+  GasDragPressureScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/gas-drag-pressure-scene").then((m) => ({ default: m.GasDragPressureScene })),
+  ),
+  FreePathScaleScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/free-path-scale-scene").then((m) => ({ default: m.FreePathScaleScene })),
   ),
   // Thermodynamics dictionary, wave 4 set 4
   SettlingGasScene: lazyScene(() =>
@@ -2945,6 +3016,24 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   SortingDoorScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/sorting-door-scene").then((m) => ({ default: m.SortingDoorScene })),
+  ),
+  WanderOrSinkScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/wander-or-sink-scene").then((m) => ({ default: m.WanderOrSinkScene })),
+  ),
+  CoinWalkScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/coin-walk-scene").then((m) => ({ default: m.CoinWalkScene })),
+  ),
+  WayHomeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/way-home-scene").then((m) => ({ default: m.WayHomeScene })),
+  ),
+  SpreadingDyeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/spreading-dye-scene").then((m) => ({ default: m.SpreadingDyeScene })),
+  ),
+  DiffusionClockScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/diffusion-clock-scene").then((m) => ({ default: m.DiffusionClockScene })),
+  ),
+  PushedCloudScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/pushed-cloud-scene").then((m) => ({ default: m.PushedCloudScene })),
   ),
 };
 

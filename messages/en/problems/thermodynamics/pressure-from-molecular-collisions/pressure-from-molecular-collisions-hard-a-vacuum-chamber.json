@@ -1,0 +1,53 @@
+{
+  "statement": "A vacuum chamber 0.50 m wide contains nitrogen at 300 K and has been pumped down to 0.010 Pa. Take the molecules as spheres 0.37 nm across. Find how many molecules are left in each cubic metre, their mean free path, and the pressure at which the free path would be exactly as long as the chamber is wide. Use k_B = 1.380649 × 10⁻²³ J/K.",
+  "steps": {
+    "approach": {
+      "prompt": "The pump takes out nine tenths of the remaining gas. What happens to the mean free path that the formula gives?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It stays the same, because the molecules keep their size and speed.",
+          "why": "The size is only half of the matter. The free path also depends on how many targets there are, and nine out of ten are gone."
+        },
+        {
+          "id": "b",
+          "text": "It becomes about twice as long, like the distance between neighbours.",
+          "why": "That distance does grow by the cube root of 10, or 2.15. The free path is another length: it goes as 1/n."
+        },
+        {
+          "id": "c",
+          "text": "It becomes 100 times as long, because the target is an area.",
+          "why": "The square belongs to the diameter, which has not changed. The number of molecules enters only once."
+        },
+        {
+          "id": "d",
+          "text": "It becomes ten times as long, because it goes as 1/n."
+        }
+      ]
+    },
+    "n": {
+      "prompt": "Find the number of molecules in a cubic metre.",
+      "hint": "From PV = N·k_B·T, n = P/(k_B·T).",
+      "commonMistakes": [
+        "used R in place of k_B, which gives moles"
+      ]
+    },
+    "lam": {
+      "prompt": "Find the mean free path, in metres.",
+      "hint": "λ = 1/(√2·π·d²·n).",
+      "commonMistakes": [
+        "used the radius in place of the diameter",
+        "left out √2"
+      ]
+    },
+    "Pm": {
+      "prompt": "Find the pressure at which λ equals the width of the chamber.",
+      "hint": "λ goes as 1/P. Set λ = L in the form with the pressure.",
+      "commonMistakes": [
+        "multiplied by L/λ and not by λ/L"
+      ]
+    }
+  },
+  "finalAnswerProse": "There are 2.41 × 10¹⁸ molecules in a cubic metre, the mean free path is 0.681 m, and it equals the width of the chamber at 0.0136 Pa.",
+  "walkthrough": "The number is n = 0.010/(1.380649 × 10⁻²³ × 300) = 2.41 × 10¹⁸ per cubic metre. A vacuum like this is far from empty.\n\nThe target is √2 × π × (0.37 × 10⁻⁹)² = 6.08 × 10⁻¹⁹ m². The free path is 1/(6.08 × 10⁻¹⁹ × 2.41 × 10¹⁸) = 0.681 m, longer than the chamber is wide. An average molecule reaches a wall before it meets another one.\n\nSince λ goes as 1/P, it is 0.50 m at 0.010 × 0.681/0.50 = 0.0136 Pa. Above this pressure the gas begins to behave as a gas, with collisions inside it. Below it, each molecule is on its own. Metal films are evaporated in such a vacuum so that the atoms fly straight from the source to the surface."
+}

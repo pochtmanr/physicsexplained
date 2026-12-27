@@ -1,0 +1,55 @@
+{
+  "statement": "How large a share of the molecules of a gas at 300 K has a kinetic energy above 0.26 eV? For an energy E far above k_BT the share is close to (2/√π) √x (1 + 1/(2x)) e^(−x) with x = E/(k_BT). Compare it with the Boltzmann factor for the same energy. Use k_B = 8.617 × 10⁻⁵ eV/K.",
+  "steps": {
+    "x": {
+      "prompt": "Find x, the energy in units of k_BT.",
+      "hint": "k_BT at 300 K is 0.02585 eV.",
+      "commonMistakes": [
+        "mixed electronvolts with k_B in joules per kelvin",
+        "divided by the mean energy (3/2)k_BT, which gives 6.7"
+      ]
+    },
+    "approach": {
+      "prompt": "The share is larger than the Boltzmann factor e^(−x). Why?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Boltzmann factor holds only for energies below k_BT.",
+          "why": "It holds for every energy. At high energy it is even the part that matters most."
+        },
+        {
+          "id": "b",
+          "text": "The factor compares single states, and there are more states at high speed than at low speed."
+        },
+        {
+          "id": "c",
+          "text": "The molecules gain energy in collisions while we count.",
+          "why": "In equilibrium as many molecules lose energy as gain it, and the share does not change."
+        },
+        {
+          "id": "d",
+          "text": "The factor is the share of molecules below the energy E.",
+          "why": "The share below E is close to 1 here. The factor is no share of molecules at all, but a ratio of two occupations."
+        }
+      ]
+    },
+    "w": {
+      "prompt": "Find the Boltzmann factor, in units of 10⁻⁵.",
+      "hint": "e^(−10.06). Keep at least four digits of x, since the exponential magnifies every error.",
+      "commonMistakes": [
+        "lost the minus sign",
+        "used a power of ten in place of e"
+      ]
+    },
+    "q": {
+      "prompt": "Find the share of molecules above 0.26 eV, in units of 10⁻⁵.",
+      "hint": "√x is 3.171 and 1 + 1/(2x) is 1.050. Multiply them by 2/√π = 1.128 and by the factor just found.",
+      "commonMistakes": [
+        "left out √x",
+        "gave the Boltzmann factor itself as the share"
+      ]
+    }
+  },
+  "finalAnswerProse": "The Boltzmann factor is 4.29 × 10⁻⁵, but the share of molecules above 0.26 eV is about 1.61 × 10⁻⁴, 3.8 times as large.",
+  "walkthrough": "k_BT = 8.617 × 10⁻⁵ × 300 = 0.02585 eV, so x = 0.26/0.02585 = 10.06.\n\nThe Boltzmann factor is e^(−10.06) = 4.29 × 10⁻⁵.\n\nThe share is 1.128 × 3.171 × 1.050 × 4.29 × 10⁻⁵ = 1.61 × 10⁻⁴, about one molecule in 6200.\n\nThe factor compares one state at energy E with one state at rest. A fast molecule can fly in many more ways than a slow one, and that is the v² in Maxwell's distribution. The share adds up all states above E, so it comes out larger. The exponential still decides how it changes with temperature."
+}

@@ -40,7 +40,7 @@ import {
 } from "./plot";
 
 /**
- * FIG.16a — the Maxwell–Boltzmann speed distribution f(v).
+ * FIG.18a — the Maxwell–Boltzmann speed distribution f(v).
  *
  * The axes belong to the gas, not to the temperature: they are sized once for
  * the whole temperature range. So heating visibly moves the curve right and

@@ -1,0 +1,47 @@
+{
+  "statement": "In Stern's apparatus the wire is on the axis, the slits are 8 mm and 30 mm from it and the plate 60 mm. The frame turned 45 times per second, first one way and then the other, and the two lines of silver were 1.26 mm apart. Find the speed of the atoms that made them, and the temperature this speed points to if it is taken as the rms speed of the beam. A silver atom has a mass of 17.91 × 10⁻²⁶ kg, and k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "v": {
+      "prompt": "Find the speed, in m/s.",
+      "hint": "The shift s is half the distance between the lines, 0.63 mm. Then v = ω(ℓ − x₁)(ℓ − x₂)/s with ω = 2π × 45 per second.",
+      "commonMistakes": [
+        "used 1.26 mm as the shift, which gives 350 m/s",
+        "used 45 for the angular velocity and forgot 2π"
+      ]
+    },
+    "approach": {
+      "prompt": "Which rms speed should be compared with this result?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "√(4k_BT/m), because fast atoms leave the source more often than slow ones."
+        },
+        {
+          "id": "b",
+          "text": "√(3k_BT/m), because the atoms come from a vapour in equilibrium.",
+          "why": "That is the rms speed of the vapour itself. The atoms in the beam are a selection from it that favours the fast ones."
+        },
+        {
+          "id": "c",
+          "text": "√(2k_BT/m), because the line is densest at the most probable speed.",
+          "why": "This is the most probable speed in a gas. A beam has other weights, and the densest place of the deposit does not mark that speed."
+        },
+        {
+          "id": "d",
+          "text": "√(k_BT/m), because the beam moves in one direction only.",
+          "why": "This is the spread of one velocity component in the gas. The atoms of the beam keep their full speed."
+        }
+      ]
+    },
+    "T": {
+      "prompt": "Find the temperature, in kelvins.",
+      "hint": "From v² = 4k_BT/m, T = mv²/(4k_B).",
+      "commonMistakes": [
+        "used 3 in place of 4, which gives about 2120 K",
+        "forgot to square the speed"
+      ]
+    }
+  },
+  "finalAnswerProse": "The atoms had a speed of about 700 m/s, which points to about 1590 K.",
+  "walkthrough": "The angular velocity is 2π × 45 = 282.7 per second. The two distances are 52 mm and 30 mm, with the product 1.56 × 10⁻³ m².\n\nThe shift is 1.26/2 = 0.63 mm. So v = 282.7 × 1.56 × 10⁻³/6.3 × 10⁻⁴ = 700 m/s.\n\nIn a beam v² = 4k_BT/m on average, so T = 17.91 × 10⁻²⁶ × 700²/(4 × 1.381 × 10⁻²³) = 1590 K.\n\nThe melting point of silver is 1235 K, and from the brightness of the wire Stern judged it to be at about 1200 °C, that is 1470 K. The estimate is a little high because the densest place of a blurred line lies nearer to the resting place than an atom with the rms speed would land. The figure takes this into account and needs about 1380 K. These two lines come from the correction Stern published in October 1920. The 600 m/s in the article is his first result, from April, at 25 turns a second."
+}

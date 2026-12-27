@@ -1,0 +1,16 @@
+{
+  "name": "Mean Free Path",
+  "whatItSolves": "Gives the average distance a molecule of a gas travels between two collisions, from the diameter of the molecules and how many there are in each unit of volume, or from the temperature and the pressure.",
+  "whenToUse": "Judging whether molecules meet each other or mostly the walls, as in a vacuum system. Estimating viscosity, heat conduction and diffusion in a gas. For nitrogen at 300 K and one atmosphere it gives 67 nanometres.",
+  "whenNotTo": "For liquids and dense gases, where a molecule is always near its neighbours. For a fast particle shot through a gas at rest, where the square root of 2 must be left out. When the result is longer than the container: then the walls set the distance.",
+  "commonMistakes": "Using the radius in place of the diameter. Leaving out the square root of 2, which comes from the motion of the other molecules. Using moles in place of the number of molecules. Confusing the free path with the distance between neighbours, which is much shorter in a thin gas.",
+  "validity": "Holds for a thin gas of molecules that act like hard spheres, in thermal equilibrium. Real molecules have no sharp edge, so the diameter that fits changes a little with temperature.",
+  "symbols": {
+    "lambda": "Mean free path, the average distance between two collisions of a molecule.",
+    "d": "Diameter of a molecule, taken as a hard sphere.",
+    "n": "Number of molecules per unit of volume.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature.",
+    "P": "Pressure of the gas."
+  }
+}

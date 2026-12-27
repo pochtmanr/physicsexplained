@@ -1,0 +1,55 @@
+{
+  "statement": "A camera on a microscope follows particles too small to have a visible shape, in water at 298 K with a viscosity of 0.89 mPa·s. From 400 independent displacements in the plane of the picture, each over 0.50 s, the mean square distance is 9.8 µm². Find the radius of the particles and its statistical uncertainty. Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "D": {
+      "prompt": "Find the diffusion coefficient, in µm²/s.",
+      "hint": "The picture shows a plane, so the mean square distance is 4Dt.",
+      "commonMistakes": [
+        "used 2Dt, which belongs to a single axis",
+        "used 6Dt, which belongs to motion measured in space"
+      ]
+    },
+    "r": {
+      "prompt": "Find the radius of the particles, in nanometres.",
+      "hint": "Solve the Stokes–Einstein relation for r: r = k_B T/(6πηD).",
+      "commonMistakes": [
+        "gave the diameter",
+        "turned µm²/s into m²/s with 10⁻⁶ in place of 10⁻¹²"
+      ]
+    },
+    "dr": {
+      "prompt": "Find the statistical uncertainty of the radius, in nanometres.",
+      "hint": "A mean square from n independent plane displacements has the relative error 1/√n, and r is inversely proportional to it.",
+      "commonMistakes": [
+        "divided by n in place of its root",
+        "took half of the relative error, as for a root mean square"
+      ]
+    },
+    "approach": {
+      "prompt": "In a second sample the mean square distance divided by the time is not constant but grows with the time. What is the most likely reason?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The particles are larger than the first ones.",
+          "why": "Larger particles diffuse more slowly, but their mean square distance is still proportional to the time."
+        },
+        {
+          "id": "b",
+          "text": "The water is flowing, and a steady drift adds a part that grows as the square of the time."
+        },
+        {
+          "id": "c",
+          "text": "The particles are smaller than the first ones.",
+          "why": "A smaller particle only has a larger D. The ratio to the time would be larger, but constant."
+        },
+        {
+          "id": "d",
+          "text": "The temperature is higher than was thought.",
+          "why": "That would raise D by the same factor at all times. It would not make the ratio grow."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "D is 4.9 µm²/s. The radius is 50.1 nm, with a statistical uncertainty of 2.5 nm.",
+  "walkthrough": "D = 9.8/(4 × 0.50) = 4.9 µm²/s = 4.9 × 10⁻¹² m²/s.\n\nr = 1.381 × 10⁻²³ × 298/(6π × 0.89 × 10⁻³ × 4.9 × 10⁻¹²) = 5.01 × 10⁻⁸ m = 50.1 nm.\n\nWith 400 displacements the relative error of the mean square is 1/√400 = 5%. The radius has the same relative error, 2.5 nm.\n\nA drift at a speed v adds v²t² to the mean square distance. Divided by the time this grows, while the part from diffusion stays at 4D. The two can be told apart by measuring at several intervals."
+}

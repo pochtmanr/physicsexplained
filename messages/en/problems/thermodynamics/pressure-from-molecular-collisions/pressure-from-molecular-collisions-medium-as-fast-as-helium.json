@@ -1,0 +1,53 @@
+{
+  "statement": "A mixture of helium and nitrogen has stood long enough to reach 300 K throughout. The molar masses are 4.0026 g/mol for helium and 28.0134 g/mol for nitrogen, and R = 8.314462618 J/(mol·K). Find the rms speed of the helium atoms, how many times faster they are than the nitrogen molecules, and the temperature at which nitrogen would be as fast as this helium.",
+  "steps": {
+    "approach": {
+      "prompt": "What do the helium atoms and the nitrogen molecules in this mixture have in common?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Their rms speed.",
+          "why": "Equal temperature does not mean equal speed. The lighter particles move faster."
+        },
+        {
+          "id": "b",
+          "text": "The mean kinetic energy with which they travel."
+        },
+        {
+          "id": "c",
+          "text": "Their mean momentum, counted without direction.",
+          "why": "At the same energy the heavier particle has the larger momentum, since p² = 2mE."
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because the heavy molecules always keep more energy.",
+          "why": "Collisions pass energy on until the mean energy of both kinds is the same. That is what a common temperature means here."
+        }
+      ]
+    },
+    "v": {
+      "prompt": "Find the rms speed of the helium atoms.",
+      "hint": "v = √(3RT/M), with M in kg/mol.",
+      "commonMistakes": [
+        "used the molar mass in g/mol"
+      ]
+    },
+    "ratio": {
+      "prompt": "Find how many times faster the helium is than the nitrogen.",
+      "hint": "At equal temperature the speeds go as 1/√M.",
+      "commonMistakes": [
+        "used the ratio of the masses without the square root",
+        "used 14 for the mass of a nitrogen molecule"
+      ]
+    },
+    "TN": {
+      "prompt": "Find the temperature at which nitrogen has this speed.",
+      "hint": "The rms speed depends on T/M only, so T must grow by the same factor as M.",
+      "commonMistakes": [
+        "multiplied by the ratio of the speeds and not by its square"
+      ]
+    }
+  },
+  "finalAnswerProse": "The helium atoms have 1370 m/s, 2.65 times the speed of the nitrogen molecules. Nitrogen would need 2100 K.",
+  "walkthrough": "For helium v = √(3 × 8.314 × 300/0.0040026) = 1367 m/s.\n\nThe energies are equal, so the speeds differ by √(28.0134/4.0026) = 2.65. Nitrogen has 1367/2.65 = 517 m/s, the usual number for 300 K.\n\nTo be as fast as the helium, nitrogen needs seven times the energy: T = 300 × 28.0134/4.0026 = 2100 K. That is hotter than the melting point of iron.\n\nThe same comparison lies behind the escape of light gases. At one temperature it is always the light molecule that has more speed to spare."
+}

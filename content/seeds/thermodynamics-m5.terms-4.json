@@ -1,0 +1,92 @@
+{
+  "glossary": [
+    {
+      "slug": "degrees-of-freedom",
+      "title": "Degrees of freedom",
+      "subtitle": "The independent ways in which a thing can move; for a molecule, the ways in which it can hold energy.",
+      "definition": [
+        "The degrees of freedom of a thing are the independent ways in which it can move. A train on a track has one, a ball in a room three, a brick in the air six: three for its place and three for how it is turned. A molecule of N atoms has 3N, shared between flying, turning and vibrating.",
+        "In the physics of heat the words count the ways a molecule can hold energy. Flight along each direction and turning about each axis count once. A vibration counts twice, for its motion and its stretch. With f of them awake, the molar heat capacity at constant volume is (f/2)R and the ratio of the heat capacities is (f + 2)/f.",
+        "Not all of them are always awake. The energy of turning and vibrating comes in steps, and a motion whose step is much larger than k_BT takes no heat. Nitrogen has seven ways but shows five at room temperature. Hydrogen, cooled to 50 K, shows three."
+      ],
+      "history": "William Thomson and Peter Guthrie Tait used the words for the motion of bodies in 1867. James Clerk Maxwell and Ludwig Boltzmann counted the ways in which molecules hold energy and found that real gases show fewer than they should. Quantum physics explained in the early twentieth century why some are frozen out.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "equipartition-and-degrees-of-freedom"
+        }
+      ],
+      "relatedPhysicists": [
+        "james-clerk-maxwell"
+      ]
+    },
+    {
+      "slug": "equipartition-theorem",
+      "title": "Equipartition theorem",
+      "subtitle": "Heat gives every square in the energy the same average, ½k_BT, whatever the mass or stiffness.",
+      "definition": [
+        "The equipartition theorem says that at temperature T every independent term in the energy that is a square, such as ½mv² or ½kx², has the same average, ½k_BT. The mass and the stiffness do not matter: heavy things move more slowly and stiff springs stretch less, by exactly the amount that keeps the energy equal.",
+        "It turns a count of squares into a heat capacity, ½R per mole for each. A gas of single atoms has three and 12.5 J/(mol·K). A solid has six per atom, three of motion and three of stretch, and 24.9 J/(mol·K), the value of Dulong and Petit.",
+        "The theorem belongs to classical physics. Where energy comes in steps larger than k_BT, the motion holds less than its share or nothing. That is why nitrogen at room temperature shows five squares instead of seven, why heat capacities vanish in the cold, and why a hot oven does not give off infinite energy."
+      ],
+      "history": "John James Waterston stated equal energies for light and heavy molecules in 1845, in a paper that was not printed until 1892. James Clerk Maxwell published a proof for flight and rotation in 1860, and Ludwig Boltzmann the general law by 1871. The heat capacities of gases never agreed with it. Albert Einstein showed in 1907, for solids, that quanta were the reason.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "equipartition-and-degrees-of-freedom"
+        }
+      ],
+      "relatedPhysicists": [
+        "james-clerk-maxwell",
+        "peter-debye",
+        "albert-einstein"
+      ]
+    },
+    {
+      "slug": "phonon",
+      "title": "Phonon",
+      "subtitle": "The smallest portion of vibration in a solid, as a photon is the smallest portion of light.",
+      "definition": [
+        "A phonon is the smallest portion of vibration that a solid can take up or give off. Vibrations run through a crystal as waves, and the energy of a wave of frequency ν climbs in equal steps of hν. One step is one phonon. At absolute zero there are none; warming the crystal makes them. Copper at 300 K holds about 2.6 for each atom.",
+        "Because a wave cannot be shorter than two spacings between atoms, phonons have a highest frequency, about 7 THz in copper. Waves whose phonons are much larger than k_BT take no part in storing heat, so the heat capacity of a solid falls to nothing in the cold.",
+        "Phonons carry heat through glass, brick and diamond, scatter electrons and so give metals their electrical resistance, and bind the pairs of electrons in many superconductors. They are motions of the atoms and not particles of matter, and they cannot leave the solid."
+      ],
+      "history": "Albert Einstein gave the vibrations of atoms quanta in 1907, and Peter Debye applied them to waves in the whole solid in 1912. Igor Tamm wrote of acoustical quanta in 1929. The word phonon stands in Yakov Frenkel's book on wave mechanics of 1932. Bertram Brockhouse and Alec Stewart measured single phonons with neutrons in 1955.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "equipartition-and-degrees-of-freedom"
+        }
+      ],
+      "relatedPhysicists": [
+        "peter-debye",
+        "albert-einstein"
+      ]
+    },
+    {
+      "slug": "debye-temperature",
+      "title": "Debye temperature",
+      "subtitle": "The temperature that separates warm from cold for the vibrations of a solid: 105 K for lead, 2230 K for diamond.",
+      "definition": [
+        "The Debye temperature θ_D marks the scale on which the vibrations of a solid wake up. Well above it a mole of atoms takes about 24.9 J for each kelvin, whatever the solid. Well below it most vibrations are frozen and the solid takes far less. At θ_D itself the heat capacity has 95 percent of its full value, and at a quarter of it half.",
+        "It is the highest frequency of the vibrations turned into a temperature, k_Bθ_D = hν_D. Stiff bonds and light atoms make it high. Lead has 105 K, copper 343 K and diamond 2230 K, so a room is hot for lead and cold for diamond. Far below θ_D the heat capacity falls as the cube of the temperature.",
+        "Tables give the value found near absolute zero. Real crystals are not the even blocks of the theory, and a curve fitted at higher temperatures needs another value: 1856 K for diamond and 306 K for copper up to 300 K."
+      ],
+      "history": "Peter Debye introduced it in 1912, when he treated the vibrations of a solid as waves with a highest frequency. He improved the model of Albert Einstein of 1907, in which all atoms have one frequency and the heat capacity falls too fast in the cold.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "equipartition-and-degrees-of-freedom"
+        }
+      ],
+      "relatedPhysicists": [
+        "peter-debye",
+        "albert-einstein"
+      ]
+    }
+  ]
+}

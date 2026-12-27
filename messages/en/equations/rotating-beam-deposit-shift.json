@@ -1,0 +1,16 @@
+{
+  "name": "Shift of a Beam on a Rotating Plate",
+  "whatItSolves": "Gives how far the landing point of an atom moves when a source on the axis, two slits and a plate rotate together. The slower the atom, the further the plate moves on during the flight and the larger the shift.",
+  "whenToUse": "Finding the speed of the atoms in Stern's experiment of 1920 from the distance between their deposits.",
+  "whenNotTo": "When the frame turns through a large angle during the flight. For a source far from the axis.",
+  "commonMistakes": "Using the distance between the deposits of the two senses of rotation as s; it is twice the shift. Using turns per second in place of radians per second.",
+  "validity": "Holds when the atoms fly freely in a vacuum and the shift is small compared with the size of the apparatus. The slits are narrow, so only atoms that pass both are counted.",
+  "symbols": {
+    "s": "Distance of the landing point from its place with the frame at rest.",
+    "omega": "Angular velocity of the frame.",
+    "l": "Distance from the source to the plate.",
+    "x_1": "Distance from the source to the first slit.",
+    "x_2": "Distance from the source to the second slit.",
+    "v": "Speed of the atom."
+  }
+}

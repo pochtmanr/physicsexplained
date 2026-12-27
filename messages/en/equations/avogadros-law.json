@@ -1,0 +1,14 @@
+{
+  "name": "Avogadro's Law",
+  "whatItSolves": "States that at a fixed pressure and temperature the volume of a gas is proportional to the amount of it, whatever the gas. Equal volumes of different gases hold equal numbers of molecules.",
+  "whenToUse": "Comparing amounts of gas at the same pressure and temperature. Reading a chemical equation between gases as a relation between volumes.",
+  "whenNotTo": "When the pressure or the temperature differs between the two samples; use the ideal gas law. For dense gases, liquids and solids.",
+  "commonMistakes": "Comparing masses in place of amounts: equal volumes of hydrogen and nitrogen hold equal numbers of molecules, but the nitrogen has 14 times the mass. Counting atoms in place of molecules.",
+  "validity": "Holds for ideal gases at one pressure and one temperature.",
+  "symbols": {
+    "V1": "Volume of the first sample.",
+    "n1": "Amount of gas in the first sample.",
+    "V2": "Volume of the second sample.",
+    "n2": "Amount of gas in the second sample."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "glossary": [
+    {
+      "slug": "rms-speed",
+      "title": "Root-mean-square speed",
+      "subtitle": "The square root of the average of the squared speeds of the molecules in a gas. It goes with their average energy: 517 m/s for nitrogen at 300 K.",
+      "definition": [
+        "The root-mean-square speed, or rms speed, is an average speed of the molecules in a gas that suits their energy. If every molecule moved at exactly this speed, the gas would have the same energy of motion as it really has. Nitrogen at 300 K has an rms speed of 517 m/s.",
+        "The name says how to work it out, read backwards: square the speeds, take the mean, take the root. For two molecules at 300 and 500 m/s it is 412 m/s, a little above the ordinary mean of 400. Fast molecules count for more, because energy grows as the square of the speed.",
+        "For an ideal gas v_rms = √(3k_BT/m), with T in kelvin and m the mass of one molecule. Four times the temperature gives twice the speed, and light molecules are faster than heavy ones: hydrogen at 300 K reaches 1927 m/s."
+      ],
+      "history": "Rudolf Clausius calculated the first values in 1857: 461 m/s for oxygen, 492 for nitrogen and 1844 for hydrogen at the melting point of ice. James Clerk Maxwell derived the mean square from his law of speeds in 1860. In 1920 Otto Stern measured about 600 m/s for silver atoms in a beam.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "james-clerk-maxwell",
+        "rudolf-clausius"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "pressure-from-molecular-collisions"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-maxwell-boltzmann-distribution"
+        }
+      ]
+    },
+    {
+      "slug": "most-probable-speed",
+      "title": "Most-probable speed",
+      "subtitle": "The speed near which more molecules of a gas are found than near any other: the top of the curve of speeds, 422 m/s for nitrogen at 300 K.",
+      "definition": [
+        "The most probable speed is the speed at which the molecules of a gas are packed most closely, the top of the Maxwell–Boltzmann curve. For nitrogen at 300 K it is 422 m/s. It is not the speed of most molecules: only about one in six is within 10% of it.",
+        "The peak comes from two things that compete. A faster molecule can have its velocity in more ways, which grows as the square of the speed. But high energies are rarer. At the peak the gain and the loss are equal.",
+        "Its formula is v_mp = √(2k_BT/m). The mean speed is 1.128 times as large and the rms speed 1.225 times, for every gas at every temperature, because the curve has a long tail on the fast side."
+      ],
+      "history": "In the law of speeds that James Clerk Maxwell published in 1860 there is one constant with the unit of a speed. It is what we now call the most probable speed, and he used it to write the mean and the mean square. Otto Stern described in his Nobel lecture of 1946 how turning toothed wheels pick out molecules of one speed.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "james-clerk-maxwell"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-maxwell-boltzmann-distribution"
+        }
+      ]
+    },
+    {
+      "slug": "maxwell-boltzmann-distribution",
+      "title": "Maxwell–Boltzmann distribution",
+      "subtitle": "The rule that says what share of the molecules in a gas moves at each speed: a lopsided hump with a long tail of fast ones.",
+      "definition": [
+        "The Maxwell–Boltzmann distribution gives the share of the molecules in a gas that have each range of speeds. In nitrogen at 300 K, 36% move at between 400 and 600 m/s, and 1% are faster than 1000 m/s. Only the temperature and the mass of a molecule decide the shares.",
+        "On the graph the area counts, not the height: the area over a range of speeds is the share of molecules in it, and the whole area is 1. Heat the gas and the hump moves to higher speeds, gets wider and gets lower.",
+        "The formula is f(v) = 4π(m/2πk_BT)^(3/2) v² e^(−mv²/2k_BT). The factor v² says that there are more ways to be fast, and the exponential says that high energies are rarer. The fast tail grows quickly with temperature, which matters for evaporation and chemical reactions."
+      ],
+      "history": "James Clerk Maxwell published the law in 1860 and derived it again in 1867. Ludwig Boltzmann extended it in 1868 to gases on which forces act. Otto Stern measured the speed of silver atoms in 1920, and in 1947 he and two colleagues published the whole curve for caesium atoms.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "james-clerk-maxwell",
+        "otto-stern",
+        "ludwig-boltzmann"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-maxwell-boltzmann-distribution"
+        }
+      ]
+    },
+    {
+      "slug": "boltzmann-factor",
+      "title": "Boltzmann factor",
+      "subtitle": "How often a state is occupied for each time another state, lower in energy, is: e^(−E/k_BT), where E is the extra energy.",
+      "definition": [
+        "The Boltzmann factor compares two states of a system at temperature T. If one has the energy E more than the other, it is occupied e^(−E/k_BT) times as often. The factor is a ratio, not a probability.",
+        "The yardstick is k_BT, about 0.026 eV at 300 K. One k_BT of extra energy makes a state 0.37 times as likely, ten k_BT make it 0.000045 times as likely. Nitrogen molecules nine kilometres up have 0.99 k_BT more energy than at sea level, so in a column at 300 K there are 0.37 times as many of them.",
+        "The factor compares single states. If several states share an energy, they must be counted as well. Dividing the factors of all the states by their sum gives the Boltzmann distribution, a full list of probabilities."
+      ],
+      "history": "The exponential first appears in the law of speeds of James Clerk Maxwell, published in 1860. In 1868 Ludwig Boltzmann showed that the energy of position belongs in the exponent too. In 1909 Jean Perrin reported that grains in a thin layer of water become fewer with height by the same rule.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "james-clerk-maxwell",
+        "ludwig-boltzmann"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-maxwell-boltzmann-distribution"
+        }
+      ]
+    },
+    {
+      "slug": "boltzmann-distribution",
+      "title": "Boltzmann distribution",
+      "subtitle": "The probability of every state of a system at a fixed temperature: the state's Boltzmann factor, divided by the sum of all of them.",
+      "definition": [
+        "The Boltzmann distribution gives the probability of finding a system in each of its states when it is in contact with surroundings at temperature T. States of lower energy are more likely, and all the probabilities add up to 1.",
+        "Each state gets the weight e^(−E/k_BT), its Boltzmann factor. Divide it by the sum of all the weights, the partition function Z, and you have the probability. For three states one step apart, with k_BT equal to a step, the probabilities are 66.5%, 24.5% and 9.0%.",
+        "The rule is about single states. A level made of many states can hold more than the lowest one: at 300 K most carbon monoxide molecules rotate, and only 0.9% are in the lowest level. For the speeds of molecules in a gas the rule becomes the Maxwell–Boltzmann distribution."
+      ],
+      "history": "Ludwig Boltzmann found the distribution for gas molecules in 1868 and reached it again in 1877 by counting arrangements. Josiah Willard Gibbs made it a rule for systems of every kind in 1902 and called it canonical.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "josiah-willard-gibbs",
+        "ludwig-boltzmann"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-partition-function"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-maxwell-boltzmann-distribution"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "statement": "An argon atom has a mass of 6.634 × 10⁻²⁶ kg. Find the most probable speed and the root-mean-square speed of the atoms in argon at 300 K. Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "vmp": {
+      "prompt": "Find the most probable speed, in m/s.",
+      "hint": "The peak of the distribution is at √(2k_BT/m). First find k_BT = 4.143 × 10⁻²¹ J.",
+      "commonMistakes": [
+        "used the molar mass, 0.03995 kg, with k_B",
+        "forgot the square root"
+      ]
+    },
+    "vrms": {
+      "prompt": "Find the rms speed, in m/s.",
+      "hint": "The factor 2 under the root becomes 3.",
+      "commonMistakes": [
+        "multiplied the first answer by 3/2 in place of its square root",
+        "took the mean speed, which has 8/π under the root"
+      ]
+    },
+    "approach": {
+      "prompt": "The gas is heated from 300 K to 1200 K. What happens to the curve of speeds?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The peak moves to four times the speed and keeps its height.",
+          "why": "The speeds grow with the square root of the temperature, and the area under the curve has to stay 1."
+        },
+        {
+          "id": "b",
+          "text": "The peak stays where it is, and the tail becomes longer.",
+          "why": "Every speed in the formula scales with √T, the most probable one included."
+        },
+        {
+          "id": "c",
+          "text": "The peak moves to twice the speed and becomes twice as high.",
+          "why": "A curve twice as wide and twice as high would have four times the area. The area counts all the atoms and stays 1."
+        },
+        {
+          "id": "d",
+          "text": "The peak moves to twice the speed and becomes half as high."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The most probable speed is 353 m/s and the rms speed 433 m/s. At four times the temperature both double, and the curve becomes half as high.",
+  "walkthrough": "k_BT = 1.381 × 10⁻²³ × 300 = 4.143 × 10⁻²¹ J.\n\nThe most probable speed is √(2 × 4.143 × 10⁻²¹/6.634 × 10⁻²⁶) = √(1.249 × 10⁵) = 353 m/s.\n\nThe rms speed is √(3/2) = 1.225 times larger, 433 m/s.\n\nAt 1200 K the temperature is four times higher and every speed doubles. The same atoms are spread over twice the range of speeds, so the curve is half as high."
+}

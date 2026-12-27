@@ -9684,4 +9684,1072 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
     ],
     terms: ["arrow-of-time", "entropy", "second-law-of-thermodynamics", "heat-death", "gravitational-lensing", "einstein-field-equations", "schwarzschild-metric", "mass-energy-equivalence", "past-hypothesis"],
   },
+  "johannes-van-der-waals": {
+    figures: [
+      figure("johannes-van-der-waals/with-kamerlingh-onnes.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "Theory and experiment in Leiden", he: "תאוריה וניסוי בליידן" },
+        caption: {
+          en: "Van der Waals stands beside the helium liquefier in Leiden. Heike Kamerlingh Onnes sits next to it in a laboratory coat. In 1908 he made helium liquid there, and the law of corresponding states had told him how cold it would have to be.",
+          he: "ואן דר ואלס עומד ליד המכשיר להפיכת הליום לנוזל בליידן. הייקה קמרלינג אונס יושב לידו בחלוק מעבדה. ב־1908 הוא הפך שם הליום לנוזל, וחוק המצבים המתאימים אמר לו מראש עד כמה יהיה עליו לקרר.",
+        },
+        alt: {
+          en: "An old photograph: a bearded man stands with folded arms beside a tall apparatus of glass and metal, and a man in a light coat sits in front of it. A pressure dial hangs above them.",
+          he: "תצלום ישן: אדם מזוקן עומד בזרועות שלובות ליד מכשיר גבוה מזכוכית וממתכת, ולפניו יושב אדם בחלוק בהיר. מעליהם תלוי מד לחץ.",
+        },
+        term: "critical-point",
+      }),
+      figure("johannes-van-der-waals/isotherms-1881.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "His curve for carbon dioxide", he: "העקומה שלו לפחמן דו־חמצני" },
+        caption: {
+          en: "Plate II of the German edition of his thesis, 1881. Fig. 1 is the curve his equation gives for carbon dioxide at 13.1 °C, pressure against volume. Between liquid and gas it makes a wave. A real sample cuts it short along the level line C–G, where liquid and vapour exist side by side. Fig. 3 shows the curves Andrews measured, from 13.1 to 48.1 °C.",
+          he: "לוח II מהמהדורה הגרמנית של עבודת הדוקטור, 1881. איור 1 הוא העקומה שהמשוואה שלו נותנת לפחמן דו־חמצני ב־⁦13.1 °C⁩, לחץ מול נפח. בין הנוזל לגז היא יוצרת גל. דגימה אמיתית מקצרת את הדרך לאורך הקו האופקי C–G, שבו נוזל ואדים קיימים זה לצד זה. איור 3 מראה את העקומות שמדד אנדרוז, מ־13.1 עד ⁦48.1 °C⁩.",
+        },
+        alt: {
+          en: "A printed plate with three line drawings of pressure against volume. One long curve falls steeply, dips, rises to a hump and falls again, with letters A to H along it.",
+          he: "לוח מודפס עם שלושה שרטוטי קו של לחץ מול נפח. עקומה ארוכה אחת יורדת בתלילות, שוקעת, עולה לגבעה ויורדת שוב, ולאורכה האותיות A עד H.",
+        },
+        term: "van-der-waals-equation",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\left(P + \\frac{a}{V^2}\\right)(V - b) = RT",
+        text: {
+          en: "The van der Waals equation, for one mole. The term a/V² is the pull between the molecules, which helps to hold the gas together. The volume b is the room they take from each other, four times the volume of the molecules themselves. With a and b zero it is the ideal gas law.",
+          he: "משוואת ואן דר ואלס, למול אחד. האיבר a/V² הוא המשיכה בין המולקולות, שעוזרת להחזיק את הגז יחד. הנפח b הוא המקום שהן גוזלות זו מזו, פי ארבעה מהנפח של המולקולות עצמן. כש־a ו־b הם אפס, זה חוק הגז האידאלי.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+      },
+      {
+        tex: "T_c = \\frac{8a}{27Rb}, \\qquad P_c = \\frac{a}{27b^2}",
+        text: {
+          en: "The critical point from the two constants. Above the critical temperature no pressure can make the gas liquid. Strong attraction raises that temperature, and this is why helium, whose atoms attract one another very weakly, was the last gas to become liquid.",
+          he: "הנקודה הקריטית מתוך שני הקבועים. מעל הטמפרטורה הקריטית שום לחץ לא יהפוך את הגז לנוזל. משיכה חזקה מעלה את הטמפרטורה הזאת, ולכן ההליום, שאטומיו מושכים זה את זה חלש מאוד, היה הגז האחרון שהפך לנוזל.",
+        },
+      },
+      {
+        tex: "\\left(p + \\frac{3}{v^2}\\right)(3v - 1) = 8t",
+        text: {
+          en: "The law of corresponding states. Here p, v and t are the pressure, volume and temperature divided by their values at the critical point. No constant of the substance is left, so one curve serves every fluid.",
+          he: "חוק המצבים המתאימים. כאן p, v ו־t הם הלחץ, הנפח והטמפרטורה מחולקים בערכיהם בנקודה הקריטית. לא נשאר אף קבוע של החומר, ולכן עקומה אחת מתאימה לכל נוזל וגז.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "What the equation predicted, and what was measured", he: "מה חזתה המשוואה ומה נמדד" },
+      intro: {
+        en: "Van der Waals took his constants from measurements at modest pressures and calculated the rest. The numbers are from his book; the measurements on carbon dioxide are by Andrews, those on air by Louis Cailletet. Today the critical point of carbon dioxide is put at 31.0 °C and 72.8 atmospheres.",
+        he: "ואן דר ואלס לקח את הקבועים ממדידות בלחצים מתונים, וחישב את השאר. המספרים מתוך ספרו; המדידות בפחמן דו־חמצני הן של אנדרוז, והמדידות באוויר של לואי קאייטה. היום הנקודה הקריטית של פחמן דו־חמצני היא ⁦31.0 °C⁩ ו־72.8 אטמוספרות.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Calculated", he: "חושב" },
+        { en: "Measured then", he: "נמדד אז" },
+      ],
+      rows: [
+        [{ en: "Critical temperature of carbon dioxide", he: "הטמפרטורה הקריטית של פחמן דו־חמצני" }, "32.5 °C", "30.9 °C"],
+        [{ en: "Critical pressure of carbon dioxide", he: "הלחץ הקריטי של פחמן דו־חמצני" }, "61 atm", { en: "about 70 atm", he: "בערך ⁦70 atm⁩" }],
+        [{ en: "Pressure at which PV of air is smallest", he: "הלחץ שבו PV של אוויר הוא הקטן ביותר" }, "72 atm", "60–80 atm"],
+        [{ en: "Pressure at which PV of air is back at its first value", he: "הלחץ שבו PV של אוויר חוזר לערכו הראשון" }, "140 atm", { en: "about 180 atm", he: "בערך ⁦180 atm⁩" }],
+      ],
+    },
+    links: [
+      { url: "https://dbnl.org/tekst/kox_001vans01_01/kox_001vans01_01_0014.php", label: { en: "A. J. Kox: Johannes Diderik van der Waals (in Dutch)", he: "א. י. קוקס: יוהנס דידריק ואן דר ואלס (בהולנדית)" }, publisher: "DBNL" },
+      { url: "https://www.nobelprize.org/uploads/2018/06/waals-lecture.pdf", label: { en: "His Nobel lecture of 1910, in English", he: "הרצאת נובל שלו מ־1910, באנגלית" }, publisher: "The Nobel Prize" },
+      { url: "https://www.nobelprize.org/prizes/physics/1910/waals/biographical/", label: { en: "Biography on the site of the Nobel Prize", he: "ביוגרפיה באתר של פרס נובל" }, publisher: "The Nobel Prize" },
+      { url: "https://archive.org/details/diecontinuittde00waalgoog", label: { en: "Die Continuität des gasförmigen und flüssigen Zustandes, 1881, the whole book", he: "Die Continuität des gasförmigen und flüssigen Zustandes‏, 1881, הספר המלא" }, publisher: "Internet Archive" },
+    ],
+    terms: ["van-der-waals-equation", "critical-point", "compressibility-factor", "equation-of-state", "ideal-gas-law", "phase-transition", "universality", "joule-thomson-effect", "kinetic-theory"],
+  },
+  "daniel-bernoulli": {
+    figures: [
+      figure("daniel-bernoulli/hydrodynamica-title-1738.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Hydrodynamica, 1738", he: "הידרודינמיקה, 1738" },
+        caption: {
+          en: "The title page of his main book, printed for a Strasbourg publisher. After his name stand the words Joh. Fil., son of Johann. The engraving shows water at work: fountains, water flowing from a spout, and a screw that lifts it.",
+          he: "שער ספרו העיקרי, שנדפס עבור מוציא לאור משטרסבורג. אחרי שמו כתוב Joh. Fil.‏, בן יוהאן. התחריט מראה מים בפעולה: מזרקות, מים שזורמים מפייה, ובורג שמעלה אותם.",
+        },
+        alt: {
+          en: "A Latin title page with the word Hydrodynamica in large capitals. Below it an oval engraving shows a garden with fountains, basins and two small figures busy with a water screw.",
+          he: "שער בלטינית עם המילה Hydrodynamica באותיות גדולות. מתחתיה תחריט סגלגל של גן עם מזרקות ובריכות, ושתי דמויות קטנות שעסוקות בבורג מים.",
+        },
+        term: "bernoullis-principle",
+      }),
+      figure("daniel-bernoulli/gas-piston-1738.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Air as a crowd of particles", he: "אוויר כהמון של חלקיקים" },
+        caption: {
+          en: "Fig. 56 of Hydrodynamica: a cylinder full of tiny particles. They fly in all directions, and their blows hold up the lid EF with the weight P on it. When the lid goes down to ef, the particles have less room, strike more often and can carry a larger weight.",
+          he: "איור 56 מתוך הידרודינמיקה: גליל מלא חלקיקים זעירים. הם טסים לכל הכיוונים, והמכות שלהם מחזיקות את המכסה EF ועליו המשקולת P. כשהמכסה יורד אל ef, לחלקיקים יש פחות מקום, הם מכים לעתים קרובות יותר ויכולים לשאת משקולת גדולה יותר.",
+        },
+        alt: {
+          en: "An old line drawing of an open cylinder, lettered at the corners. A flat lid with a weight marked P rests on a space filled with dots.",
+          he: "שרטוט קו ישן של גליל פתוח עם אותיות בפינות. מכסה שטוח ועליו משקולת שמסומנת P מונח על חלל מלא נקודות.",
+        },
+        term: "kinetic-theory",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "PV = \\tfrac{1}{3}\\,N m\\,\\langle v^2\\rangle",
+        text: {
+          en: "The pressure of a gas from the blows of its N molecules, in today's form. Bernoulli wrote no such formula, but he had its content: halve the volume and the pressure doubles, double the speed and it grows four times.",
+          he: "לחץ הגז מהמכות של N המולקולות שלו, בצורה של היום. ברנולי לא כתב נוסחה כזאת, אבל התוכן שלה היה בידיו: מקטינים את הנפח פי שניים והלחץ גדל פי שניים, מגדילים את המהירות פי שניים והוא גדל פי ארבעה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "pressure-from-molecular-collisions" },
+      },
+      {
+        tex: "P + \\tfrac{1}{2}\\rho v^2 + \\rho g h = \\text{const}",
+        text: {
+          en: "Bernoulli's principle, for a steady flow without friction. Along the stream, pressure, motion and height share a fixed sum, so where the water runs faster at the same height its pressure is lower. The form with pressure at every point was completed later by Euler.",
+          he: "עקרון ברנולי, לזרימה יציבה בלי חיכוך. לאורך הזרם מתחלקים הלחץ, התנועה והגובה בסכום קבוע, ולכן במקום שהמים מהירים יותר באותו גובה הלחץ נמוך יותר. את הצורה עם לחץ בכל נקודה השלים אוילר מאוחר יותר.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "bernoullis-principle" },
+      },
+      {
+        tex: "y(x,t) = \\sum_{n} a_n \\sin\\frac{n\\pi x}{L}\\,\\cos\\frac{n\\pi c t}{L}",
+        text: {
+          en: "A string of length L as a sum of simple vibrations. Each has n arches and n times the lowest frequency; c is the speed of a wave on the string.",
+          he: "מיתר באורך L כסכום של תנודות פשוטות. לכל אחת n קשתות ותדירות גדולה פי n מהנמוכה ביותר; c היא מהירות הגל במיתר.",
+        },
+        topic: { branchSlug: "classical-mechanics", topicSlug: "standing-waves-and-modes" },
+      },
+    ],
+    table: {
+      title: { en: "How the pressure of air falls with height", he: "איך לחץ האוויר יורד עם הגובה" },
+      intro: {
+        en: "Measurements that Bernoulli collected in Hydrodynamica, with the pressure at sea level as 1. The last column is the rule for air equally warm at all heights, which he fitted to the first line. It failed on the high mountain, and he concluded that the warmth of the air changes with height. The heights are his, turned from Paris feet into metres; the peak of Tenerife is really 3,715 m high.",
+        he: "מדידות שברנולי אסף בהידרודינמיקה, כשהלחץ בגובה פני הים הוא 1. העמודה האחרונה היא הכלל לאוויר שחם באותה מידה בכל גובה, שהוא התאים לשורה הראשונה. על ההר הגבוה הכלל נכשל, והוא הסיק שחום האוויר משתנה עם הגובה. הגבהים שלו, ורק הומרו מרגל פריזאית למטרים; פסגת טנריף גבוהה באמת 3,715 מטר.",
+      },
+      header: [
+        { en: "Height", he: "גובה" },
+        { en: "Pressure measured", he: "הלחץ שנמדד" },
+        { en: "Rule for equal warmth", he: "הכלל לחום אחיד" },
+      ],
+      rows: [
+        ["348 m", "0.9520", "0.9520"],
+        ["501 m", "0.9364", "0.9317"],
+        [{ en: "4,274 m, the peak of Tenerife", he: "⁦4,274 m⁩, פסגת טנריף" }, "0.6257", "0.5469"],
+      ],
+    },
+    links: [
+      { url: "https://hls-dhs-dss.ch/de/articles/014283/", label: { en: "Daniel Bernoulli in the Historical Dictionary of Switzerland (in German)", he: "דניאל ברנולי במילון ההיסטורי של שווייץ (בגרמנית)" }, publisher: "Historisches Lexikon der Schweiz" },
+      { url: "https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Daniel/", label: { en: "Daniel Bernoulli: a biography", he: "דניאל ברנולי: ביוגרפיה" }, publisher: "MacTutor" },
+      { url: "https://www.17centurymaths.com/contents/danielbernoulli/hydrodynamics10.pdf", label: { en: "The tenth chapter of Hydrodynamica, on air, in English", he: "הפרק העשירי של הידרודינמיקה, על האוויר, באנגלית" }, publisher: "Ian Bruce" },
+      { url: "https://archive.org/details/bub_gb_VP5xrx373N4C", label: { en: "Hydrodynamica, 1738, the whole book", he: "הידרודינמיקה, 1738, הספר המלא" }, publisher: "Internet Archive" },
+    ],
+    terms: ["kinetic-theory", "bernoullis-principle", "boyles-law", "venturi-effect", "streamline", "standing-wave", "wave-equation", "fourier-series", "temperature"],
+  },
+  "august-kronig": {
+    figures: [
+      figure("august-kronig/grundzuege-page-317.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The page with the calculation", he: "העמוד עם החישוב" },
+        caption: {
+          en: "Page 317 of his paper in the Annalen der Physik, 1856. A box holds n atoms of mass m, all with the speed c, and a third of them fly along each edge. In the lower part he counts the blows on one wall and arrives at p = nmc²/v.",
+          he: "עמוד 317 במאמר שלו ב־Annalen der Physik‏, 1856. בקופסה n אטומים בעלי מסה m, לכולם המהירות c, ושליש מהם טסים לאורך כל צלע. בחלק התחתון הוא סופר את המכות על דופן אחת ומגיע אל ⁦p = nmc²/v⁩.",
+        },
+        alt: {
+          en: "A page of German print with the number 317 at the top. Short formulas stand between the lines, and one stands alone near the foot.",
+          he: "עמוד מודפס בגרמנית עם המספר 317 בראשו. נוסחאות קצרות משובצות בין השורות, ואחת עומדת לבדה ליד התחתית.",
+        },
+        term: "kinetic-theory",
+      }),
+      figure("august-kronig/antikritik-title-1865.avif", {
+        beside: "biography",
+        at: 6,
+        title: { en: "An answer to the reviewers", he: "תשובה למבקרים" },
+        caption: {
+          en: "The title page of How are chemistry textbooks criticised?, Berlin 1865. The pamphlet defends his chemistry course. In its preface he tells how the Berlin Academy turned down the paper on gases.",
+          he: "שער החוברת ״איך מבקרים ספרי לימוד בכימיה?״, ברלין 1865. החוברת מגינה על ספר הכימיה שלו. בהקדמה הוא מספר איך דחתה האקדמיה של ברלין את המאמר על הגזים.",
+        },
+        alt: {
+          en: "A plain title page in German with the title, the words Eine Antikritik, the name Prof. Dr. A. Krönig and the publisher Julius Springer.",
+          he: "שער פשוט בגרמנית ובו שם החוברת, המילים Eine Antikritik‏, השם Prof. Dr. A. Krönig ושם המוציא לאור Julius Springer‏.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "p = \\frac{n m c^2}{v}",
+        text: {
+          en: "Krönig's result as he printed it: n atoms of mass m and speed c in the volume v. He left out a constant factor and said so. In deriving it he also counted each blow as mc, though a ball that bounces back gives the wall 2mc.",
+          he: "התוצאה של קרניג כפי שהדפיס אותה: n אטומים בעלי מסה m ומהירות c בנפח v. הוא השמיט גורם קבוע, ואמר זאת. בדרך גם ספר כל מכה כ־mc, אף שכדור שחוזר מהדופן נותן לה 2mc.",
+        },
+      },
+      {
+        tex: "pV = \\tfrac{1}{3}\\,N m\\,\\langle v^2\\rangle",
+        text: {
+          en: "The same law with the right constant. The third comes from the three directions of space. It holds for any mixture of speeds, if the average of the square is used.",
+          he: "אותו חוק עם הקבוע הנכון. השליש בא משלושת כיווני המרחב. הוא נכון לכל תערובת של מהירויות, אם לוקחים את הממוצע של הריבוע.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "pressure-from-molecular-collisions" },
+      },
+      {
+        tex: "\\tfrac{1}{2} m \\langle v^2\\rangle = \\tfrac{3}{2}\\,k_B T",
+        text: {
+          en: "Temperature as the energy of motion of a molecule. Krönig had the proportion, mc² as the temperature counted from absolute zero. At the same temperature light molecules are therefore faster than heavy ones.",
+          he: "הטמפרטורה כאנרגיית התנועה של מולקולה. לקרניג היה היחס: mc² הוא הטמפרטורה, כשסופרים מהאפס המוחלט. לכן באותה טמפרטורה מולקולות קלות מהירות יותר מכבדות.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "pressure-from-molecular-collisions" },
+      },
+    ],
+    table: {
+      title: { en: "Light molecules fly faster", he: "מולקולות קלות טסות מהר יותר" },
+      intro: {
+        en: "Krönig wrote that hydrogen atoms must be four times as fast as oxygen atoms, since they are sixteen times lighter. The first column of numbers extends his rule. A year later Clausius gave speeds in metres a second, for 0 °C. Today's rms speeds at that temperature are beside them.",
+        he: "קרניג כתב שאטומי מימן חייבים להיות מהירים פי ארבעה מאטומי חמצן, משום שהם קלים מהם פי שישה־עשר. עמודת המספרים הראשונה מרחיבה את הכלל שלו. שנה אחר כך נתן קלאוזיוס מהירויות במטרים לשנייה, ל־⁦0 °C⁩. לצדן מהירויות ה־rms של היום באותה טמפרטורה.",
+      },
+      header: [
+        { en: "Gas", he: "גז" },
+        { en: "Speed, oxygen = 1", he: "מהירות, חמצן = 1" },
+        { en: "Clausius, 1857", he: "קלאוזיוס, 1857" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Oxygen", he: "חמצן" }, "1", "461 m/s", "461 m/s"],
+        [{ en: "Nitrogen", he: "חנקן" }, "1.07", "492 m/s", "493 m/s"],
+        [{ en: "Hydrogen", he: "מימן" }, "4", "1,844 m/s", "1,838 m/s"],
+      ],
+    },
+    links: [
+      { url: "https://zenodo.org/records/1423642", label: { en: "Grundzüge einer Theorie der Gase, 1856, the whole paper (in German)", he: "Grundzüge einer Theorie der Gase‏, 1856, המאמר המלא (בגרמנית)" }, publisher: "Zenodo" },
+      { url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/kronig-august-karl", label: { en: "Edward E. Daub: August Karl Krönig", he: "אדוארד דאוב: אוגוסט קרל קרניג" }, publisher: "Dictionary of Scientific Biography" },
+      { url: "https://web.lemoyne.edu/GIUNTA/CLAUSIUS57.html", label: { en: "Clausius's paper of 1857, which answers him, in English", he: "המאמר של קלאוזיוס מ־1857, שמגיב לו, באנגלית" }, publisher: "Le Moyne College" },
+      { url: "https://archive.org/details/wiekritisirtmanc00kruoft", label: { en: "Wie kritisirt man chemische Lehrbücher?, 1865 (in German)", he: "Wie kritisirt man chemische Lehrbücher?‏, 1865 (בגרמנית)" }, publisher: "Internet Archive" },
+    ],
+    terms: ["kinetic-theory", "ideal-gas-law", "boyles-law", "rms-speed", "temperature", "free-expansion", "avogadro-number", "mean-free-path", "internal-energy"],
+  },
+  "otto-stern": {
+    figures: [
+      figure("otto-stern/zurich-1913.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "With Einstein in Zurich, 1913", he: "עם איינשטיין בציריך, 1913" },
+        caption: {
+          en: "The physics laboratory of the ETH in Zurich, 1913. Someone has numbered the faces by hand: 2 is Stern, aged 25, and 3 is Albert Einstein. Number 5 is Auguste Piccard, later known for his balloon flights, and 6 is Paul Ehrenfest.",
+          he: "המעבדה לפיזיקה של ה־ETH בציריך, 1913. מישהו מספר את הפנים ביד: 2 הוא שטרן, בן 25, ו־3 הוא אלברט איינשטיין. מספר 5 הוא אוגוסט פיקאר, שהתפרסם אחר כך בטיסות בכדור פורח, ו־6 הוא פאול ארנפסט.",
+        },
+        alt: {
+          en: "An old group photograph: eleven men and women sit and stand behind a long laboratory bench with glass vessels on it. Small handwritten numbers mark their heads.",
+          he: "תצלום קבוצתי ישן: אחד־עשר גברים ונשים יושבים ועומדים מאחורי שולחן מעבדה ארוך שעליו כלי זכוכית. מספרים קטנים בכתב יד מסמנים את ראשיהם.",
+        },
+      }),
+      figure("otto-stern/frankfurt-plaque.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Where the beam was split", he: "המקום שבו התפצלה האלומה" },
+        caption: {
+          en: "The plaque in Frankfurt for the experiment of February 1922. The drawing shows the beam of atoms passing between the poles of a magnet, one an edge and one a groove, and landing in two places. The last line says that Stern got the Nobel Prize for this. The committee named his beam method and the magnetism of the proton instead.",
+          he: "הלוח בפרנקפורט לזכר הניסוי מפברואר 1922. בשרטוט עוברת אלומת האטומים בין שני קוטבי מגנט, האחד להב והאחר חריץ, ונופלת בשני מקומות. בשורה האחרונה כתוב ששטרן קיבל על כך את פרס נובל. הוועדה נימקה את הפרס בשיטת האלומות ובמגנטיות של הפרוטון.",
+        },
+        alt: {
+          en: "A metal plaque on a rough wall. Above are two portraits in relief with a line drawing of a magnet and a beam between them, below is a German text in capitals.",
+          he: "לוח מתכת על קיר מחוספס. למעלה שני דיוקנאות בתבליט וביניהם שרטוט של מגנט ואלומה, ומתחת כתובת בגרמנית באותיות גדולות.",
+        },
+        term: "spin",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "s = \\frac{\\omega\\,(\\ell - x_1)(\\ell - x_2)}{v}",
+        text: {
+          en: "How far the line of silver moves when the frame turns at the angular speed ω. The slits are at x₁ and x₂ from the wire and the plate is at ℓ. The faster the atoms, the smaller the shift, so the shift measures v.",
+          he: "כמה זז קו הכסף כשהמסגרת מסתובבת במהירות זוויתית ω. החריצים נמצאים במרחקים x₁ ו־x₂ מהתיל, והלוח במרחק ℓ. ככל שהאטומים מהירים יותר ההיסט קטן יותר, ולכן ההיסט מודד את v.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
+      },
+      {
+        tex: "\\sqrt{\\langle v^2\\rangle_{\\text{gas}}} = \\sqrt{\\frac{3k_BT}{m}}, \\qquad \\sqrt{\\langle v^2\\rangle_{\\text{beam}}} = \\sqrt{\\frac{4k_BT}{m}}",
+        text: {
+          en: "Einstein's correction. Fast atoms leave the hot wire more often than slow ones, so the rms speed in the beam is about 15 per cent higher than in a gas of the same temperature.",
+          he: "התיקון של איינשטיין. אטומים מהירים יוצאים מהתיל החם לעתים קרובות יותר מאיטיים, ולכן מהירות ה־rms באלומה גבוהה בכ־15 אחוז מזו שבגז באותה טמפרטורה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
+      },
+      {
+        tex: "\\lambda = \\frac{h}{mv}",
+        text: {
+          en: "The wavelength of a flying atom of mass m and speed v. Stern, Estermann and Frisch confirmed it for helium to about 1 per cent, with beams diffracted by a crystal.",
+          he: "אורך הגל של אטום מעופף בעל מסה m ומהירות v. שטרן, אסטרמן ופריש אישרו אותו להליום בדיוק של כאחוז אחד, באלומות שעברו עקיפה בגביש.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "de-broglie-matter-waves" },
+      },
+    ],
+    table: {
+      title: { en: "The silver beam of 1920, in numbers", he: "אלומת הכסף של 1920 במספרים" },
+      intro: {
+        en: "From Stern's own paper. The last two lines are the speeds in a beam after Einstein's correction, calculated here from the same temperatures. He could only estimate how hot the wire was, and he put his accuracy at 10 to 15 per cent.",
+        he: "מתוך המאמר של שטרן עצמו. שתי השורות האחרונות הן המהירויות באלומה אחרי התיקון של איינשטיין, וחושבו כאן מאותן טמפרטורות. את חום התיל הוא יכול היה רק להעריך, ואת הדיוק שלו קבע ב־10 עד 15 אחוז.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Value", he: "ערך" },
+      ],
+      rows: [
+        [{ en: "Turns of the frame", he: "סיבובי המסגרת" }, { en: "1,500 a minute", he: "1,500 בדקה" }],
+        [{ en: "From the wire to the plate", he: "מהתיל עד הלוח" }, "6 cm"],
+        [{ en: "Shift of the line", he: "היסט הקו" }, "0.35–0.40 mm"],
+        [{ en: "Speed of the atoms, measured", he: "מהירות האטומים, מדידה" }, "560–640 m/s"],
+        [{ en: "Gas theory, silver at its melting point", he: "התאוריה לגז, כסף בנקודת ההתכה" }, "534 m/s"],
+        [{ en: "Gas theory, at 1,200 °C", he: "התאוריה לגז, ב־⁦1,200 °C⁩" }, "584 m/s"],
+        [{ en: "Beam, silver at its melting point", he: "באלומה, כסף בנקודת ההתכה" }, "617 m/s"],
+        [{ en: "Beam, at 1,200 °C", he: "באלומה, ב־⁦1,200 °C⁩" }, "674 m/s"],
+      ],
+    },
+    links: [
+      { url: "https://zenodo.org/records/2436086", label: { en: "Eine direkte Messung der thermischen Molekulargeschwindigkeit, 1920 (in German)", he: "Eine direkte Messung der thermischen Molekulargeschwindigkeit‏, 1920 (בגרמנית)" }, publisher: "Zenodo" },
+      { url: "https://arxiv.org/abs/1109.4864", label: { en: "Otto Stern: the founding father of experimental atomic physics", he: "אוטו שטרן, אבי הפיזיקה האטומית הניסויית" }, publisher: "arXiv" },
+      { url: "https://physicstoday.aip.org/features/stern-and-gerlach-how-a-bad-cigar-helped-reorient-atomic-physics", label: { en: "Stern and Gerlach: how a bad cigar helped reorient atomic physics", he: "שטרן וגרלך: איך סיגר גרוע עזר לפיזיקה האטומית" }, publisher: "Physics Today" },
+      { url: "https://www.nobelprize.org/uploads/2018/06/stern-lecture.pdf", label: { en: "His Nobel lecture: The method of molecular rays", he: "הרצאת נובל שלו: שיטת הקרניים המולקולריות" }, publisher: "The Nobel Prize" },
+    ],
+    terms: ["maxwell-boltzmann-distribution", "rms-speed", "most-probable-speed", "kinetic-theory", "spin", "magnetic-moment", "matter-wave", "de-broglie-wavelength", "electron-diffraction"],
+  },
+  "robert-boyle": {
+    figures: [
+      figure("robert-boyle/air-pump-1662.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The first air pump", he: "משאבת האוויר הראשונה" },
+        caption: {
+          en: "Boyle's pump, on the folding plate of the edition of 1662. The large glass globe A held whatever was to be tested. Turning the crank drew a piston down the brass cylinder by a toothed rack, and the tap between cylinder and globe was opened and shut at each stroke. Around the pump are its parts and the small vessels used in the experiments.",
+          he: "המשאבה של בויל, בלוח המתקפל של מהדורת 1662. בכדור הזכוכית הגדול A שמו את מה שרצו לבדוק. סיבוב הידית משך בוכנה במורד גליל הפליז בעזרת פס שיניים, ואת הברז שבין הגליל לכדור פתחו וסגרו בכל מהלך. מסביב למשאבה החלקים שלה והכלים הקטנים ששימשו בניסויים.",
+        },
+        alt: {
+          en: "Engraving of a large glass globe on a cylinder in a wooden three-legged frame with a crank, with flasks, tubes and taps around it.",
+          he: "תחריט של כדור זכוכית גדול על גליל בתוך מסגרת עץ בעלת שלוש רגליים עם ידית, ומסביב בקבוקים, צינורות וברזים.",
+        },
+      }),
+      figure("robert-boyle/compression-table-1662.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "The table of 1662", he: "הטבלה מ־1662" },
+        caption: {
+          en: "The page where Boyle's law first meets its numbers. Column A is the space left to the air. Column B is the height of the mercury, and D adds the atmosphere, 29 2/16 inches. Column E is the pressure expected if pressure and volume change in opposite proportion. Compare D with E, line by line.",
+          he: "העמוד שבו חוק בויל פוגש לראשונה את המספרים שלו. טור A הוא המקום שנשאר לאוויר. טור B הוא גובה הכספית, וטור D מוסיף את האטמוספרה, ⁦29 2/16⁩ אינץ׳. טור E הוא הלחץ הצפוי אם הלחץ והנפח משתנים ביחס הפוך. השוו את D ל־E, שורה אחר שורה.",
+        },
+        alt: {
+          en: "Printed page headed A Table of the Condensation of the Air, with 25 rows of numbers in columns A to E and a key beside them.",
+          he: "עמוד מודפס בכותרת A Table of the Condensation of the Air, ובו 25 שורות של מספרים בטורים A עד E ומקרא לצידן.",
+        },
+        term: "boyles-law",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "P_1 V_1 = P_2 V_2",
+        text: {
+          en: "Boyle's law, for a fixed amount of gas at a fixed temperature. The product of pressure and volume does not change. Squeeze the gas into a third of its space and it pushes three times as hard.",
+          he: "חוק בויל, לכמות קבועה של גז בטמפרטורה קבועה. המכפלה של הלחץ והנפח לא משתנה. אם דוחסים את הגז לשליש מהמקום שלו, הוא דוחף פי שלושה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+      },
+      {
+        tex: "V = V_0\\,\\frac{29.1}{29.1 + h}",
+        text: {
+          en: "The same law, as Boyle's tube shows it. h is the extra height of mercury in the open arm, in inches, and 29.1 inches is the pressure of the air outside. V₀ is the volume at the start. Pour until h is 29.1 inches and half the volume is left.",
+          he: "אותו חוק, כפי שהצינור של בויל מראה אותו. h הוא הגובה הנוסף של הכספית בזרוע הפתוחה, באינצ׳ים, ו־⁦29.1⁩ אינץ׳ הם הלחץ של האוויר שבחוץ. V₀ הוא הנפח בהתחלה. שופכים עד ש־h מגיע ל־⁦29.1⁩ אינץ׳, ונשאר חצי מהנפח.",
+        },
+      },
+      {
+        tex: "W = P_1 V_1 \\ln\\frac{V_1}{V_2}",
+        text: {
+          en: "The work needed to squeeze an ideal gas slowly at a fixed temperature. This is later than Boyle, but it follows from his law. To press one litre of air at one atmosphere into a quarter of a litre takes about 140 joules.",
+          he: "העבודה שדרושה כדי לדחוס גז אידאלי לאט בטמפרטורה קבועה. הנוסחה מאוחרת לבויל, אבל היא נובעת מהחוק שלו. כדי לדחוס ליטר אוויר בלחץ של אטמוספרה אחת לרבע ליטר דרושים כ־140 ג׳ול.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "isothermal-and-adiabatic-processes" },
+      },
+    ],
+    table: {
+      title: { en: "Boyle's squeezed air", he: "האוויר הדחוס של בויל" },
+      intro: {
+        en: "Eight of the 25 readings of 1662. The air started in 12 inches of tube. Pressures are in inches of mercury, with his fractions turned into decimals.",
+        he: "שמונה מתוך 25 הקריאות מ־1662. האוויר תפס בהתחלה 12 אינץ׳ של צינור. הלחצים באינצ׳ים של כספית, והשברים שלו הומרו לעשרוניים.",
+      },
+      header: [
+        { en: "Length of air, inches", he: "אורך האוויר, אינצ׳ים" },
+        { en: "Pressure measured", he: "הלחץ שנמדד" },
+        { en: "Pressure by the rule", he: "הלחץ לפי הכלל" },
+      ],
+      rows: [
+        ["12", "29.1", "29.1"],
+        ["10", "35.3", "35.0"],
+        ["8", "44.2", "43.7"],
+        ["7", "50.3", "50.0"],
+        ["6", "58.8", "58.3"],
+        ["5", "70.7", "70.0"],
+        ["4.5", "77.9", "77.7"],
+        ["3", "117.6", "116.5"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/bim_early-english-books-1641-1700_a-defence-of-the-doctrin_boyle-robert_1662",
+        label: { en: "A Defence of the Doctrine, 1662, with the table on page 60", he: "ההגנה על התורה, 1662, עם הטבלה בעמוד 60" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www3.nd.edu/~powers/ame.20231/webster1965.pdf",
+        label: { en: "C. Webster: the discovery of Boyle's law, 1965", he: "ק׳ ובסטר: גילוי חוק בויל, 1965, באנגלית" },
+        publisher: "Archive for History of Exact Sciences, copy at Notre Dame",
+      },
+      {
+        url: "https://plato.stanford.edu/entries/boyle/",
+        label: { en: "Robert Boyle: his life and philosophy", he: "רוברט בויל: חייו והפילוסופיה שלו" },
+        publisher: "Stanford Encyclopedia of Philosophy",
+      },
+      {
+        url: "https://www.encyclopedia.com/people/science-and-technology/chemistry-biographies/robert-boyle",
+        label: { en: "Boyle: life and work", he: "בויל: חייו ועבודתו" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+    ],
+    terms: ["boyles-law", "ideal-gas-law", "pressure", "isothermal-process", "equation-of-state", "compressibility-factor", "gas-constant"],
+  },
+  "jacques-charles": {
+    figures: [
+      figure("jacques-charles/gonesse-1783.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The balloon that came down at Gonesse", he: "הכדור שירד בגונס" },
+        caption: {
+          en: "The end of the first hydrogen balloon, on 27 August 1783. No one was on board. The print shows the villagers of Gonesse around the collapsed globe, and one man takes aim at it. It had been closed tight when it left Paris. As it rose, the air outside grew thinner, the gas inside pushed outward, and the cloth tore.",
+          he: "סופו של כדור המימן הראשון, ב־27 באוגוסט 1783. איש לא היה בו. ההדפס מראה את תושבי גונס סביב הכדור שצנח, ואיש אחד מכוון אליו נשק. כשעזב את פריז הוא היה סגור היטב. ככל שעלה האוויר בחוץ נעשה דליל יותר, הגז בפנים דחף החוצה, והבד נקרע.",
+        },
+        alt: {
+          en: "Old hand-coloured print of villagers and a barking dog around a large striped balloon lying on the ground, with a church behind.",
+          he: "הדפס ישן צבוע ביד של כפריים וכלב נובח סביב כדור פורח גדול ומפוספס ששוכב על האדמה, וכנסייה מאחור.",
+        },
+      }),
+      figure("jacques-charles/tuileries-1783.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "Leaving the Tuileries", he: "ההמראה מטווילרי" },
+        caption: {
+          en: "Charles and Robert leave the Tuileries on 1 December 1783. A net over the upper half of the balloon ends in a hoop, and the car hangs from the hoop by cords, so the weight is spread over the cloth. The open neck shows at the bottom of the globe. The Latin motto means: this is the way to the stars.",
+          he: "שארל ורובר עוזבים את גן טווילרי ב־1 בדצמבר 1783. רשת מכסה את החצי העליון של הכדור ומסתיימת בחישוק, והסל תלוי מהחישוק בחבלים, כך שהמשקל מתחלק על פני הבד. הצוואר הפתוח נראה בתחתית הכדור. הכתובת בלטינית פירושה: זו הדרך אל הכוכבים.",
+        },
+        alt: {
+          en: "Print of a striped balloon in a net, with a decorated car holding two people, high above a crowd in a park.",
+          he: "הדפס של כדור פורח מפוספס בתוך רשת, עם סל מקושט ובו שני אנשים, גבוה מעל קהל בגן.",
+        },
+        term: "buoyancy",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\frac{P_1}{T_1} = \\frac{P_2}{T_2}",
+        text: {
+          en: "What Charles's own apparatus showed. The gas is shut in, so its volume hardly changes, and its pressure grows in step with the temperature in kelvin. From 0 to 100 °C it rises by the factor 373/273, which is 1.37, for every thin gas.",
+          he: "מה שהמכשיר של שארל עצמו הראה. הגז סגור, ולכן הנפח שלו כמעט לא משתנה, והלחץ גדל ביחס ישר לטמפרטורה בקלווין. מ־0 עד 100 °C הוא עולה פי 373/273, כלומר פי ⁦1.37⁩, בכל גז דליל.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+      },
+      {
+        tex: "\\frac{V_1}{T_1} = \\frac{V_2}{T_2}",
+        text: {
+          en: "Charles's law, as it is taught. Now the pressure is fixed and the gas is free to expand. The numbers come from Gay-Lussac in 1802. A balloon filled at 0 °C and warmed to 27 °C takes up a tenth more room.",
+          he: "חוק שארל, כפי שמלמדים אותו. עכשיו הלחץ קבוע והגז חופשי להתפשט. המספרים הם של גה־ליסאק מ־1802. כדור פורח שמולא ב־0 °C והתחמם ל־27 °C תופס עשירית יותר מקום.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+      },
+      {
+        tex: "m = (\\rho_{\\text{air}} - \\rho_{\\text{gas}})\\,V",
+        text: {
+          en: "The mass a balloon can hold up, its own cloth included. A cubic metre of air at 0 °C has a mass of 1.29 kg and a cubic metre of hydrogen 0.09 kg, so each cubic metre lifts 1.2 kg. Hot air at 100 °C lifts only about 0.35 kg per cubic metre.",
+          he: "המסה שכדור פורח יכול להחזיק, כולל הבד שלו. מסתו של מטר מעוקב של אוויר ב־0 °C היא ⁦1.29⁩ ק״ג, ושל מטר מעוקב של מימן ⁦0.09⁩ ק״ג, ולכן כל מטר מעוקב מרים ⁦1.2⁩ ק״ג. אוויר חם ב־100 °C מרים רק כ־⁦0.35⁩ ק״ג למטר מעוקב.",
+        },
+      },
+    ],
+    links: [
+      {
+        url: "https://www.gutenberg.org/ebooks/43809",
+        label: { en: "Franklin's letters on the balloons of 1783, with notes", he: "המכתבים של פרנקלין על הכדורים הפורחים של 1783, עם הערות, באנגלית" },
+        publisher: "Project Gutenberg",
+      },
+      {
+        url: "https://archive.org/details/expansionofgases00randrich",
+        label: { en: "The Expansion of Gases by Heat: Gay-Lussac's paper in English, with his account of Charles", he: "⁦The Expansion of Gases by Heat⁩: המאמר של גה־ליסאק באנגלית, ובו מה שכתב על שארל" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/charles-jacques-alexandre-cesar",
+        label: { en: "Charles: life and work", he: "שארל: חייו ועבודתו" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+      {
+        url: "https://sciencehistory.org/stories/magazine/artificial-clouds-and-inflammable-air-the-science-and-spectacle-of-the-first-balloon-flights-1783/",
+        label: { en: "The first balloon flights of 1783", he: "הטיסות הראשונות בכדור פורח, 1783, באנגלית" },
+        publisher: "Science History Institute",
+      },
+    ],
+    terms: ["charles-law", "ideal-gas-law", "buoyancy", "thermal-expansion", "isobaric-process", "isochoric-process", "absolute-zero", "kelvin-scale"],
+  },
+  "joseph-louis-gay-lussac": {
+    figures: [
+      figure("joseph-louis-gay-lussac/expansion-apparatus-1802.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "Heating a flask of gas", he: "מחממים בקבוק של גז" },
+        caption: {
+          en: "The apparatus of 1802, as redrawn in an English translation of 1902. The flask hangs upside down in a bath of water and holds dry gas. As the bath is heated, gas escapes through the bent tube into the small cup of mercury. The tap is then closed and the flask cooled. Opened under water, it draws in as much water as gas was lost.",
+          he: "המכשיר מ־1802, כפי שצויר מחדש בתרגום לאנגלית מ־1902. הבקבוק תלוי הפוך באמבט מים, ובתוכו גז יבש. כשמחממים את האמבט, גז יוצא דרך הצינור הכפוף אל כוסית הכספית. אחר כך סוגרים את הברז ומקררים את הבקבוק. כשפותחים אותו מתחת למים, נכנסים מים בנפח של הגז שיצא.",
+        },
+        alt: {
+          en: "Line drawing of a flask held neck down inside a tall vessel of water, with a bent tube leading over the rim to a small cup, and a section of the frame.",
+          he: "ציור קווי של בקבוק שצווארו כלפי מטה בתוך כלי גבוה עם מים, צינור כפוף שעובר מעל השפה אל כוסית, וחתך של המסגרת.",
+        },
+        term: "thermal-expansion",
+      }),
+      figure("joseph-louis-gay-lussac/balloon-1804.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "Biot and Gay-Lussac in the air", he: "ביו וגה־ליסאק באוויר" },
+        caption: {
+          en: "The flight of 24 August 1804, as a card printer imagined it. The card was made in Paris about ninety years later, for collectors, so the faces and clothes are guesses. The height in the caption, 4,000 metres, is right for this flight. Three weeks later Gay-Lussac went up alone to 7,016 metres.",
+          he: "הטיסה של 24 באוגוסט 1804, כפי שדמיין אותה מדפיס של כרטיסים. הכרטיס נעשה בפריז כתשעים שנה מאוחר יותר, בשביל אספנים, ולכן הפנים והבגדים הם ניחוש. הגובה שבכיתוב, 4,000 מטר, נכון לטיסה הזאת. כעבור שלושה שבועות עלה גה־ליסאק לבדו ל־7,016 מטר.",
+        },
+        alt: {
+          en: "Printed card of two men in old-fashioned coats in the wicker basket of a balloon among clouds, one holding up an instrument, with a small cage hanging above.",
+          he: "כרטיס מודפס של שני גברים במעילים מיושנים בסל נצרים של כדור פורח בין העננים, אחד מהם מרים מכשיר, וכלוב קטן תלוי מעליהם.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "V = V_0\\left(1 + \\frac{t}{266.66}\\right)",
+        text: {
+          en: "His result of 1802, at fixed pressure. V₀ is the volume at 0 °C and t the temperature in degrees Celsius. Each degree adds one part in 266.66 of the volume at zero. Measured today on thin gases, the number is 273.15.",
+          he: "התוצאה שלו מ־1802, בלחץ קבוע. V₀ הוא הנפח ב־0 °C, ו־t הטמפרטורה במעלות צלזיוס. כל מעלה מוסיפה חלק אחד מ־⁦266.66⁩ של הנפח באפס. במדידות של ימינו על גזים דלילים המספר הוא ⁦273.15⁩.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+      },
+      {
+        tex: "2\\,\\mathrm{H_2} + \\mathrm{O_2} \\to 2\\,\\mathrm{H_2O}",
+        text: {
+          en: "Combining volumes, in modern signs. Two litres of hydrogen and one of oxygen give two litres of steam, all at the same temperature and pressure. The numbers in front count litres and molecules alike, which Avogadro explained in 1811.",
+          he: "נפחים מתרכבים, בסימון של ימינו. שני ליטרים של מימן ואחד של חמצן נותנים שני ליטרים של אדי מים, כולם באותה טמפרטורה ובאותו לחץ. המספרים שלפני הנוסחאות סופרים גם ליטרים וגם מולקולות, ואת זה הסביר אבוגדרו ב־1811.",
+        },
+      },
+      {
+        tex: "\\frac{P_1}{T_1} = \\frac{P_2}{T_2}",
+        text: {
+          en: "Often called Gay-Lussac's law, though what he measured in 1802 was volume. In a closed vessel the pressure grows with the temperature in kelvin. A tyre filled to 3.0 bar in all at 10 °C holds 3.2 bar at 30 °C.",
+          he: "לעיתים קרובות קוראים לזה חוק גה־ליסאק, אף שב־1802 הוא מדד נפח. בכלי סגור הלחץ גדל יחד עם הטמפרטורה בקלווין. בצמיג שמולא ללחץ כולל של ⁦3.0⁩ בר ב־10 °C יש ⁦3.2⁩ בר ב־30 °C.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+      },
+      {
+        tex: "\\Delta U = 0 \\;\\Rightarrow\\; \\Delta T = 0",
+        text: {
+          en: "The two flasks of 1807, in later words. The gas spreads into an empty flask, does no work and takes in no heat, so its internal energy U stays the same. For an ideal gas the temperature then stays the same too.",
+          he: "שני הבקבוקים מ־1807, במילים מאוחרות יותר. הגז מתפשט לתוך בקבוק ריק, לא עושה עבודה ולא מקבל חום, ולכן האנרגיה הפנימית שלו U לא משתנה. בגז אידאלי גם הטמפרטורה נשארת אז כשהייתה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "internal-energy-and-the-first-law" },
+      },
+    ],
+    table: {
+      title: { en: "Four dry gases, one number", he: "ארבעה גזים יבשים, מספר אחד" },
+      intro: {
+        en: "From the paper of 1802. Each gas filled 100 volumes in melting ice. The last column is worked out from the one before it. A thin gas measured today reaches 136.6.",
+        he: "מתוך המאמר מ־1802. כל גז תפס 100 נפחים בקרח נמס. הטור האחרון מחושב מהטור שלפניו. גז דליל שנמדד היום מגיע ל־⁦136.6⁩.",
+      },
+      header: [
+        { en: "Gas", he: "הגז" },
+        { en: "Volume in boiling water", he: "הנפח במים רותחים" },
+        { en: "Gain per degree, one part in", he: "תוספת למעלה, חלק אחד מ־" },
+      ],
+      rows: [
+        [{ en: "Air", he: "אוויר" }, "137.50", "266.7"],
+        [{ en: "Hydrogen", he: "מימן" }, "137.52", "266.5"],
+        [{ en: "Oxygen", he: "חמצן" }, "137.48", "266.8"],
+        [{ en: "Nitrogen", he: "חנקן" }, "137.49", "266.7"],
+      ],
+    },
+    links: [
+      {
+        url: "https://web.lemoyne.edu/~giunta/gaygas.html",
+        label: { en: "The paper of 1802 on the expansion of gases, in English", he: "המאמר מ־1802 על התפשטות גזים, באנגלית" },
+        publisher: "Le Moyne College, Classic Chemistry",
+      },
+      {
+        url: "https://web.lemoyne.edu/~giunta/gaylussac.html",
+        label: { en: "The memoir of 1809 on combining volumes, in English", he: "המאמר מ־1809 על הנפחים המתרכבים, באנגלית" },
+        publisher: "Le Moyne College, Classic Chemistry",
+      },
+      {
+        url: "https://archive.org/details/expansionofgases00randrich",
+        label: { en: "The Expansion of Gases by Heat, 1902, with the drawings of the apparatus", he: "⁦The Expansion of Gases by Heat⁩, 1902, עם ציורי המכשירים" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.encyclopedia.com/people/science-and-technology/chemistry-biographies/joseph-louis-gay-lussac",
+        label: { en: "Gay-Lussac: life and work", he: "גה־ליסאק: חייו ועבודתו" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+    ],
+    terms: ["charles-law", "ideal-gas-law", "thermal-expansion", "isobaric-process", "isochoric-process", "free-expansion", "internal-energy", "adiabatic-exponent", "absolute-zero"],
+  },
+  "amedeo-avogadro": {
+    figures: [
+      figure("amedeo-avogadro/essay-1811.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "The first page of the essay", he: "העמוד הראשון של המאמר" },
+        caption: {
+          en: "The idea stands on the first page, in the summer of 1811. The essay opens with Gay-Lussac's finding on volumes. Some lines further down it says that the number of molecules in any gas is always the same for equal volumes. The French title promises a way to find the relative masses of molecules.",
+          he: "הרעיון מופיע כבר בעמוד הראשון, בקיץ 1811. המאמר נפתח בממצא של גה־ליסאק על הנפחים. כמה שורות אחר כך כתוב שמספר המולקולות בכל גז הוא תמיד זהה בנפחים שווים. הכותרת בצרפתית מבטיחה דרך למצוא את המסות היחסיות של מולקולות.",
+        },
+        alt: {
+          en: "Page 58 of an old French journal, with the title ESSAI in large letters, the name A. Avogadro, and a paragraph that begins with M. Gay-Lussac.",
+          he: "עמוד 58 של כתב עת צרפתי ישן, עם הכותרת ESSAI באותיות גדולות, השם A. Avogadro, ופסקה שנפתחת במילים M. Gay-Lussac.",
+        },
+      }),
+      figure("amedeo-avogadro/ammonia-volumes.avif", {
+        beside: "formulas",
+        at: 1,
+        title: { en: "Counting boxes to make ammonia", he: "סופרים תיבות כדי לקבל אמוניה" },
+        caption: {
+          en: "Every box holds the same number of molecules, here six. Three boxes of hydrogen and one of nitrogen give two boxes of ammonia. That works only if each molecule of nitrogen splits in two, and each molecule of hydrogen as well. The labels are in Catalan: volum means volume, molècules molecules.",
+          he: "בכל תיבה יש אותו מספר של מולקולות, כאן שש. שלוש תיבות של מימן ואחת של חנקן נותנות שתי תיבות של אמוניה. זה אפשרי רק אם כל מולקולת חנקן מתפצלת לשתיים, וכך גם כל מולקולת מימן. הכיתובים בקטלאנית: volum הוא נפח, molècules הן מולקולות.",
+        },
+        alt: {
+          en: "Diagram of three boxes with small paired balls, plus one box with large paired balls, and an arrow to two boxes of large balls with three small ones each.",
+          he: "תרשים: שלוש תיבות עם זוגות של כדורים קטנים, ועוד תיבה עם זוגות של כדורים גדולים, וחץ אל שתי תיבות של כדורים גדולים שלכל אחד מהם צמודים שלושה קטנים.",
+        },
+        term: "mole",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "N = \\frac{PV}{k_B T}",
+        text: {
+          en: "Avogadro's hypothesis in modern form. The number of molecules N depends on pressure, volume and temperature, and on nothing else. The kind of gas does not appear. A litre at 0 °C and one atmosphere holds 2.7 × 10²² molecules, whatever they are.",
+          he: "השערת אבוגדרו בצורתה המודרנית. מספר המולקולות N תלוי בלחץ, בנפח ובטמפרטורה, ולא בשום דבר אחר. סוג הגז לא מופיע. בליטר ב־0 °C ובאטמוספרה אחת יש ⁦2.7 × 10²²⁩ מולקולות, מה שלא יהיו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+      },
+      {
+        tex: "3\\,\\mathrm{H_2} + \\mathrm{N_2} \\to 2\\,\\mathrm{NH_3}",
+        text: {
+          en: "Three volumes of hydrogen and one of nitrogen give two of ammonia. Gay-Lussac had the volumes. Avogadro read them as numbers of molecules, and so knew that ammonia has three parts hydrogen to one part nitrogen.",
+          he: "שלושה נפחים של מימן ואחד של חנקן נותנים שניים של אמוניה. את הנפחים מצא גה־ליסאק. אבוגדרו קרא אותם כמספרים של מולקולות, וכך ידע שבאמוניה יש שלושה חלקי מימן על חלק אחד של חנקן.",
+        },
+      },
+      {
+        tex: "\\frac{m_1}{m_2} = \\frac{\\rho_1}{\\rho_2}",
+        text: {
+          en: "How to weigh molecules against each other. At the same temperature and pressure, the masses of two kinds of molecule stand in the ratio of the densities ρ of the two gases. This is the method that the title of 1811 promises.",
+          he: "איך שוקלים מולקולות זו מול זו. באותה טמפרטורה ובאותו לחץ, היחס בין המסות של שני סוגי מולקולות שווה ליחס בין הצפיפויות ρ של שני הגזים. זו השיטה שהכותרת מ־1811 מבטיחה.",
+        },
+      },
+      {
+        tex: "N_A = 6.02214076\\times10^{23}\\ \\mathrm{mol^{-1}}",
+        text: {
+          en: "The number that bears his name, which he never knew. It turns moles into molecules and links the two gas constants: R = N_A k_B. It has been exact by definition since 2019.",
+          he: "המספר שנושא את שמו, ושהוא מעולם לא ידע. הוא הופך מולים למולקולות וקושר בין שני קבועי הגזים: ⁦R = N_A k_B⁩. מאז 2019 הוא מדויק בהגדרה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+    ],
+    table: {
+      title: { en: "Molecules weighed in 1811", he: "מולקולות שנשקלו ב־1811" },
+      intro: {
+        en: "How many times heavier than a molecule of hydrogen. The first column of numbers is from the essay, the second is today's.",
+        he: "פי כמה כבדה כל מולקולה ממולקולת מימן. טור המספרים הראשון לקוח מהמאמר, והשני הוא הערך של היום.",
+      },
+      header: [
+        { en: "Molecule", he: "המולקולה" },
+        { en: "Avogadro, 1811", he: "אבוגדרו, 1811" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Oxygen", he: "חמצן" }, "15.074", "15.87"],
+        [{ en: "Nitrogen", he: "חנקן" }, "13.238", "13.90"],
+        [{ en: "Water", he: "מים" }, "8.537", "8.94"],
+      ],
+    },
+    links: [
+      {
+        url: "https://web.lemoyne.edu/~giunta/avogadro.html",
+        label: { en: "The essay of 1811, in English", he: "המאמר מ־1811, באנגלית" },
+        publisher: "Le Moyne College, Classic Chemistry",
+      },
+      {
+        url: "https://archive.org/details/journaldephysiqu73pari",
+        label: { en: "The essay as printed, pages 58 to 76, in French", he: "המאמר כפי שנדפס, עמודים 58 עד 76, בצרפתית" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://edu.rsc.org/feature/amadeo-avogadro-1776-1856/2020088.article",
+        label: { en: "Amedeo Avogadro, a portrait of his life", he: "אמדאו אבוגדרו: סיפור חייו" },
+        publisher: "Royal Society of Chemistry",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/avogadro-amedeo",
+        label: { en: "Avogadro: life and work", he: "אבוגדרו: חייו ועבודתו" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+    ],
+    terms: ["avogadro-number", "mole", "ideal-gas-law", "gas-constant", "kinetic-theory", "dulong-petit-law", "brownian-motion"],
+  },
+  "robert-brown": {
+    figures: [
+      figure("robert-brown/clarkia-1814.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The plant he began with", he: "הצמח שבו התחיל" },
+        caption: {
+          en: "Clarkia pulchella, a wildflower from north-western America. In June 1827 Brown looked for the first time at pollen from this plant in water. His plants had been grown in London from seeds sent by the collector David Douglas. The plate is from an American flora of 1814.",
+          he: "Clarkia pulchella‏, פרח בר מצפון־מערב אמריקה. ביוני 1827 הסתכל בראון לראשונה באבקה של הצמח הזה במים. הצמחים שלו גודלו בלונדון מזרעים ששלח האספן דייוויד דאגלס. הלוח לקוח מספר צמחים אמריקאי מ־1814.",
+        },
+        alt: {
+          en: "An old botanical plate of one plant with narrow leaves and a bent root. Each flower has four petals, and every petal is split into three lobes.",
+          he: "לוח בוטני ישן של צמח אחד, עם עלים צרים ושורש מכופף. לכל פרח ארבעה עלי כותרת, וכל אחד מהם מחולק לשלוש אונות.",
+        },
+        term: "brownian-motion",
+      }),
+      figure("robert-brown/brief-account.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "A pamphlet for his friends", he: "חוברת לידידים" },
+        caption: {
+          en: "The title of Brown's account of what he saw in the summer of 1827. It speaks of particles contained in the pollen, and of organic and inorganic bodies. At the foot it says Not Published, for he had it printed to give away. This is the reprint of 1866.",
+          he: "הכותרת של הדיווח של בראון על מה שראה בקיץ 1827. היא מדברת על חלקיקים שנמצאים בתוך האבקה, ועל גופים אורגניים ואנאורגניים. בתחתית כתוב Not Published‏, לא פורסם, כי הוא הדפיס את החוברת כדי לחלק אותה. זו ההדפסה החוזרת מ־1866.",
+        },
+        alt: {
+          en: "A printed title page in capitals: A Brief Account of Microscopical Observations made in the months of June, July, and August, 1827, by Robert Brown. The words Not Published stand at the bottom in brackets.",
+          he: "עמוד שער מודפס באותיות גדולות: A Brief Account of Microscopical Observations‏, מהחודשים יוני, יולי ואוגוסט 1827, מאת רוברט בראון. בתחתית, בסוגריים, המילים Not Published‏.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\langle x^2 \\rangle = 2 D t",
+        text: {
+          en: "How far a particle wanders along one line in a time t, on average over many particles. The formula is Einstein's, from 1905. Brown measured no distances. Four times the time gives only twice the distance.",
+          he: "כמה רחוק נודד חלקיק לאורך קו אחד בזמן t, בממוצע על חלקיקים רבים. הנוסחה היא של איינשטיין, מ־1905. בראון לא מדד מרחקים. זמן ארוך פי ארבעה נותן מרחק גדול רק פי שניים.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+      {
+        tex: "D = \\frac{k_B T}{6\\pi \\eta r}",
+        text: {
+          en: "The diffusion constant of a round particle of radius r in a liquid of viscosity η. A larger particle wanders less. That is why the particles inside the pollen were seen to move and the pollen grains were not.",
+          he: "מקדם הדיפוזיה של חלקיק עגול ברדיוס r בנוזל שצמיגותו η. חלקיק גדול יותר נודד פחות. לכן ראו את החלקיקים שבתוך האבקה נעים, ואת גרגירי האבקה לא.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+    ],
+    table: {
+      title: { en: "Who moves, and how far", he: "מי זז, וכמה" },
+      intro: {
+        en: "The average distance along one line in water at 20 °C, calculated with the formulas above. Through a lens like Brown's a shift of less than about 0.2 µm could not be seen.",
+        he: "המרחק הממוצע לאורך קו אחד במים ב־⁦20 °C⁩, מחושב מהנוסחאות שלמעלה. בעדשה כמו של בראון אי אפשר היה לראות תזוזה קטנה מכ־⁦0.2 µm⁩.",
+      },
+      header: [
+        { en: "Particle", he: "חלקיק" },
+        { en: "Radius", he: "רדיוס" },
+        { en: "In 1 s", he: "בשנייה אחת" },
+        { en: "In 1 min", he: "בדקה אחת" },
+      ],
+      rows: [
+        [{ en: "Smallest particles from the pollen", he: "החלקיקים הקטנים ביותר מהאבקה" }, "0.5 µm", "0.74 µm", "5.7 µm"],
+        [{ en: "Larger particles from the pollen", he: "החלקיקים הגדולים יותר מהאבקה" }, "3 µm", "0.30 µm", "2.3 µm"],
+        [{ en: "A whole pollen grain", he: "גרגיר אבקה שלם" }, "50 µm", "0.07 µm", "0.57 µm"],
+      ],
+    },
+    links: [
+      { url: "https://arxiv.org/abs/1008.0039", label: { en: "What Brown saw and you can too: his observations repeated", he: "מה ראה בראון, וגם אתם יכולים: חזרה על התצפיות שלו, באנגלית" }, publisher: "arXiv" },
+      { url: "https://archive.org/details/miscellaneousbot01brow", label: { en: "His botanical works, volume 1, with both papers on the motion", he: "כתביו הבוטניים, כרך 1, עם שני המאמרים על התנועה, באנגלית" }, publisher: "Internet Archive" },
+      { url: "https://www.encyclopedia.com/people/science-and-technology/botany-biographies/robert-brown", label: { en: "Robert Brown, a biography", he: "רוברט בראון, ביוגרפיה באנגלית" }, publisher: "Encyclopedia.com" },
+    ],
+    terms: ["brownian-motion", "random-walk", "diffusion", "einstein-relation", "viscosity", "kinetic-theory"],
+  },
+  "jean-baptiste-perrin": {
+    figures: [
+      figure("jean-baptiste-perrin/grain-layers-1909.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "An atmosphere a tenth of a millimetre high", he: "אטמוספרה בגובה עשירית מילימטר" },
+        caption: {
+          en: "Grains of resin in water, drawn at several heights. In the strip of four the grains are gamboge, of radius 0.29 µm, and each level is 10 µm above the next. The three circles show larger grains of mastic, 12 µm apart, which thin out faster. Heavier molecules would do the same in air.",
+          he: "גרגירי שרף במים, מצוירים בכמה גבהים. ברצועת הארבעה אלה גרגירי גומיגוט ברדיוס ⁦0.29 µm⁩, וכל שכבה גבוהה מהבאה ב־⁦10 µm⁩. שלושת העיגולים מראים גרגירים גדולים יותר של שרף מסטיק, במרחק ⁦12 µm⁩ זה מזה, והם נעשים דלילים מהר יותר. כך היו מתנהגות גם מולקולות כבדות יותר באוויר.",
+        },
+        alt: {
+          en: "Four stacked squares and three stacked circles filled with dots. In both sets there are few dots at the top and very many at the bottom.",
+          he: "ארבעה ריבועים זה מעל זה ושלושה עיגולים זה מעל זה, מלאים בנקודות. בשתי הסדרות יש מעט נקודות למעלה ורבות מאוד למטה.",
+        },
+        term: "avogadro-number",
+      }),
+      figure("jean-baptiste-perrin/three-tracks-1909.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "Three grains, every 30 seconds", he: "שלושה גרגירים, כל 30 שניות" },
+        caption: {
+          en: "The places of three grains of mastic, marked every 30 seconds and joined by lines. The lines are not paths. Perrin wrote that marks made every second would turn each straight piece into a broken line of 30 pieces, as complicated as the whole drawing.",
+          he: "מקומם של שלושה גרגירי שרף מסטיק, מסומן כל 30 שניות ומחובר בקווים. הקווים אינם מסלולים. פרן כתב שאילו סימנו נקודה בכל שנייה, כל קטע ישר היה נעשה קו שבור של 30 קטעים, מורכב כמו הציור כולו.",
+        },
+        alt: {
+          en: "Three broken lines wander over squared paper, each made of straight pieces of different length between dots. They turn sharply and cross themselves.",
+          he: "שלושה קווים שבורים נודדים על נייר משובץ, וכל אחד מורכב מקטעים ישרים באורכים שונים בין נקודות. הם פונים בחדות וחוצים את עצמם.",
+        },
+        term: "random-walk",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "n = n_0\\, e^{-m' g h / k_B T}",
+        text: {
+          en: "How many grains there are at height h, compared with the bottom. Here m′ is the mass of a grain less the mass of the water it displaces. Perrin measured everything else and found k_B, and from it Avogadro's constant.",
+          he: "כמה גרגירים יש בגובה h, לעומת התחתית. m′ היא מסת הגרגיר פחות מסת המים שהוא דוחה. פרן מדד את כל השאר ומצא את k_B, וממנו את קבוע אבוגדרו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+      {
+        tex: "\\langle x^2 \\rangle = \\frac{RT}{N_A}\\,\\frac{t}{3\\pi \\eta r}",
+        text: {
+          en: "Einstein's formula for the wandering of a grain, written so that Avogadro's constant can be read from it. The mean square distance, the time, the viscosity η and the radius r can all be measured.",
+          he: "הנוסחה של איינשטיין לנדידה של גרגיר, כתובה כך שאפשר לקרוא ממנה את קבוע אבוגדרו. את ממוצע ריבוע המרחק, את הזמן, את הצמיגות η ואת הרדיוס r אפשר למדוד.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+      {
+        tex: "\\langle \\theta^2 \\rangle = \\frac{RT}{N_A}\\,\\frac{t}{4\\pi \\eta r^3}",
+        text: {
+          en: "The same for turning. A large grain turns very little, because of the cube of r. Perrin watched spots inside mastic grains 13 µm across. They turned by about 14.5 degrees in a minute, where the formula gave 14.",
+          he: "אותו דבר לסיבוב. גרגיר גדול מסתובב מעט מאוד, בגלל החזקה השלישית של r. פרן עקב אחרי כתמים בתוך גרגירי מסטיק בקוטר ⁦13 µm⁩. הם הסתובבו בכ־14.5 מעלות בדקה, והנוסחה נתנה 14.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+    ],
+    table: {
+      title: { en: "One number, many ways", he: "מספר אחד, דרכים רבות" },
+      intro: {
+        en: "Avogadro's constant in units of 10²³ per mole, as Perrin listed it in 1909 and again in his book Atoms (English edition of 1916). The value fixed since 2019 is 6.022.",
+        he: "קבוע אבוגדרו ביחידות של ⁦10²³⁩ למול, כפי שרשם אותו פרן ב־1909 ושוב בספרו ״האטומים״ (המהדורה האנגלית מ־1916). הערך שנקבע ב־2019 הוא 6.022.",
+      },
+      header: [
+        { en: "Measured from", he: "נמדד מתוך" },
+        { en: "1909", he: "1909" },
+        { en: "Atoms", he: "״האטומים״" },
+      ],
+      rows: [
+        [{ en: "Viscosity of gases", he: "צמיגות של גזים" }, "6.0", "6.2"],
+        [{ en: "Grains at different heights", he: "גרגירים בגבהים שונים" }, "7.05", "6.83"],
+        [{ en: "Wandering of grains", he: "נדידה של גרגירים" }, "7.15", "6.88"],
+        [{ en: "Turning of grains", he: "סיבוב של גרגירים" }, "6.5", "6.5"],
+        [{ en: "Blue of the sky", he: "כחול השמיים" }, { en: "3 to 15", he: "3 עד 15" }, "6.0 (?)"],
+        [{ en: "Helium given off by radium", he: "הליום שרדיום פולט" }, "7.1", "6.4"],
+        [{ en: "Decay of radium", he: "התפרקות הרדיום" }, "7.05", "7.1"],
+      ],
+    },
+    links: [
+      { url: "https://fr.wikisource.org/wiki/Mouvement_brownien_et_r%C3%A9alit%C3%A9_mol%C3%A9culaire", label: { en: "Mouvement brownien et réalité moléculaire, 1909 (in French)", he: "Mouvement brownien et réalité moléculaire‏, 1909 (בצרפתית)" }, publisher: "Wikisource" },
+      { url: "https://archive.org/details/atomsjean00perrrich", label: { en: "Atoms, the English edition of 1916", he: "האטומים, המהדורה האנגלית מ־1916" }, publisher: "Internet Archive" },
+      { url: "https://www.lindahall.org/about/news/scientist-of-the-day/jean-perrin/", label: { en: "Scientist of the day: Jean Perrin", he: "מדען היום: ז׳אן פרן, באנגלית" }, publisher: "Linda Hall Library" },
+      { url: "https://www.academie-sciences.fr/pdf/dossiers/Perrin/Perrin_pdf/Perrin_Cabannes.pdf", label: { en: "Address by Jean Cabannes for the Panthéon, 1948 (in French)", he: "נאום של ז׳אן קאבאן לרגל הפנתאון, 1948 (בצרפתית)" }, publisher: "Académie des sciences" },
+    ],
+    terms: ["avogadro-number", "brownian-motion", "einstein-relation", "random-walk", "boltzmann-constant", "mole", "stokes-law"],
+  },
+  "marian-smoluchowski": {
+    figures: [
+      figure("marian-smoluchowski/paper-1906.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "Published because of Einstein", he: "פורסם בגלל איינשטיין" },
+        caption: {
+          en: "The first page of his paper on Brownian motion, 1906. He says that Einstein's results agree completely with some that he had found years before by a quite different path. He had wanted to test them by experiment first. His own way seems to him more direct, simpler, and so perhaps more convincing.",
+          he: "העמוד הראשון של מאמרו על התנועה הבראונית, 1906. הוא כותב שהתוצאות של איינשטיין מסכימות לגמרי עם אחדות שמצא שנים קודם לכן בדרך אחרת לגמרי. הוא רצה לבדוק אותן קודם בניסוי. דרכו שלו נראית לו ישירה ופשוטה יותר, ולכן אולי גם משכנעת יותר.",
+        },
+        alt: {
+          en: "A printed page numbered 756 in German with the title Zur kinetischen Theorie der Brownschen Molekularbewegung und der Suspensionen, von M. von Smoluchowski, and a footnote citing Einstein.",
+          he: "עמוד מודפס בגרמנית שמספרו 756, עם הכותרת Zur kinetischen Theorie der Brownschen Molekularbewegung und der Suspensionen‏ ושמו של סמולוכובסקי, והערת שוליים שמפנה לאיינשטיין.",
+        },
+        term: "brownian-motion",
+      }),
+      figure("marian-smoluchowski/copernicus-society.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "Among the naturalists of Lwów", he: "בין חוקרי הטבע של לבוב" },
+        caption: {
+          en: "Members of the Copernicus Society of naturalists in Lwów, before 1913. They signed the mount below the picture. Smoluchowski stands in the back row, above his own signature.",
+          he: "חברי אגודת קופרניקוס של חוקרי הטבע בלבוב, לפני 1913. הם חתמו על הקרטון שמתחת לתמונה. סמולוכובסקי עומד בשורה האחורית, מעל החתימה שלו.",
+        },
+        alt: {
+          en: "An old studio photograph of twelve men in dark suits, five of them seated and seven standing behind, before a curtain. Handwritten signatures run along the lower edge.",
+          he: "תצלום סטודיו ישן של שנים־עשר גברים בחליפות כהות, חמישה יושבים ושבעה עומדים מאחוריהם, לפני וילון. לאורך השוליים התחתונים חתימות בכתב יד.",
+        },
+      }),
+      figure("marian-smoluchowski/recurrence-1915.avif", {
+        beside: "formulas",
+        at: 2,
+        title: { en: "How long until it comes back", he: "כמה זמן עד שזה חוזר" },
+        caption: {
+          en: "The page of 1915 with the return times. The small table compares what Svedberg's counts gave with what the theory gives. Below it Smoluchowski asks about a count of 17, and answers with a time so long that the change would count as irreversible.",
+          he: "העמוד מ־1915 עם זמני החזרה. הטבלה הקטנה משווה בין מה שנתנו הספירות של סוודברג לבין מה שהתאוריה נותנת. מתחתיה שואל סמולוכובסקי על ספירה של 17, ועונה בזמן ארוך כל כך שהשינוי ייחשב בלתי הפיך.",
+        },
+        alt: {
+          en: "A printed journal page in two columns in German, headed v. Smoluchowski, Gruppierung von Emulsionsteilchen, with formulas and a table of two rows and five columns of numbers.",
+          he: "עמוד מודפס של כתב עת בגרמנית, בשני טורים, עם שמו של סמולוכובסקי בראשו, נוסחאות, וטבלת מספרים של שתי שורות וחמישה טורים.",
+        },
+        term: "poincare-recurrence",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "W(n) = \\frac{\\nu^n e^{-\\nu}}{n!}, \\qquad \\frac{\\langle (n-\\nu)^2\\rangle}{\\nu^2} = \\frac{1}{\\nu}",
+        text: {
+          en: "The chance of finding n particles in a small volume where the average is ν. With an average of one hundred the number is typically off by 10 per cent, and with a million by a thousandth.",
+          he: "הסיכוי למצוא n חלקיקים בנפח קטן שהממוצע בו ν. כשהממוצע הוא מאה, המספר סוטה בדרך כלל ב־10 אחוז, וכשהוא מיליון, באלפית.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
+      },
+      {
+        tex: "\\frac{\\partial P}{\\partial t} = D\\,\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial P}{\\partial x} - \\frac{F}{k_B T}\\,P\\right)",
+        text: {
+          en: "The Smoluchowski equation. P is the chance of finding a particle at x, D its diffusion constant and F the force on it. Without the force it is ordinary diffusion. In balance it gives Perrin's grains, thinning out with height.",
+          he: "משוואת סמולוכובסקי. P הוא הסיכוי למצוא חלקיק במקום x, ‏D מקדם הדיפוזיה שלו ו־F הכוח שפועל עליו. בלי הכוח זו דיפוזיה רגילה. בשיווי משקל היא נותנת את הגרגירים של פרן, שנעשים דלילים עם הגובה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+      {
+        tex: "\\Theta \\approx \\frac{\\tau}{W(n)}",
+        text: {
+          en: "How long until a rare count n comes back, when one looks every τ. For Svedberg's gold particles, 1.55 on average, a count of 17 needs about a million million looks. He printed ten million million, and a time of about 500,000 years.",
+          he: "כמה זמן עובר עד שספירה נדירה n חוזרת, כשמסתכלים אחת ל־τ. בחלקיקי הזהב של סוודברג, 1.55 בממוצע, ספירה של 17 דורשת כמיליון מיליונים הצצות. הוא הדפיס עשרה מיליון מיליונים, וזמן של כ־500,000 שנה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
+      },
+    ],
+    table: {
+      title: { en: "Return times of gold particles", he: "זמני חזרה של חלקיקי זהב" },
+      intro: {
+        en: "The Svedberg counted the particles in a small volume 518 times. The table gives the average number of looks until the same count came back, from his counts and from Smoluchowski's theory of 1915. The average count was 1.55 and the highest was 7.",
+        he: "תאודור סוודברג ספר את החלקיקים בנפח קטן 518 פעם. הטבלה מראה אחרי כמה הצצות בממוצע חזרה אותה ספירה, לפי הספירות שלו ולפי התאוריה של סמולוכובסקי מ־1915. הספירה הממוצעת הייתה 1.55, והגבוהה ביותר 7.",
+      },
+      header: [
+        { en: "Particles", he: "חלקיקים" },
+        { en: "Counted", he: "מהספירות" },
+        { en: "Theory", he: "תאוריה" },
+      ],
+      rows: [
+        ["0", "4.48", "5.54"],
+        ["1", "3.09", "3.16"],
+        ["2", "3.98", "4.05"],
+        ["3", "7.13", "8.09"],
+        ["4", "16.0", "20.9"],
+      ],
+    },
+    links: [
+      { url: "https://mathshistory.st-andrews.ac.uk/Biographies/Smoluchowski/", label: { en: "Marian Smoluchowski, a biography", he: "מריאן סמולוכובסקי, ביוגרפיה באנגלית" }, publisher: "MacTutor" },
+      { url: "https://archive.org/details/jbc.bj.uj.edu.pl.FIZART_SMOLUCHOWSKI_00065", label: { en: "His paper of 1906 on Brownian motion (in German)", he: "מאמרו מ־1906 על התנועה הבראונית (בגרמנית)" }, publisher: "Internet Archive" },
+      { url: "https://archive.org/details/jbc.bj.uj.edu.pl.FIZART_SMOLUCHOWSKI_00053", label: { en: "His lecture of 1912 on the second law (in German)", he: "הרצאתו מ־1912 על החוק השני (בגרמנית)" }, publisher: "Internet Archive" },
+      { url: "https://arxiv.org/abs/2404.17021", label: { en: "Smoluchowski's work and what grew from it", he: "עבודתו של סמולוכובסקי ומה שצמח ממנה, באנגלית" }, publisher: "arXiv" },
+    ],
+    terms: ["brownian-motion", "fluctuation", "critical-opalescence", "diffusion", "random-walk", "maxwells-demon", "poincare-recurrence", "second-law-of-thermodynamics"],
+  },
+  "peter-debye": {
+    figures: [
+      figure("peter-debye/powder-camera.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "A camera for crystal powder", he: "מצלמה לאבקת גבישים" },
+        caption: {
+          en: "A later Debye–Scherrer camera in the geoscience museum in Heidelberg. A thin glass tube of powder stands in the middle, between two metal pipes: X-rays come in by one and leave by the other. The film lies along the inside of the drum and catches the rings.",
+          he: "מצלמת דביי–שרר מאוחרת יותר, במוזיאון מדעי כדור הארץ בהיידלברג. צינורית זכוכית דקה עם אבקה עומדת במרכז, בין שני צינורות מתכת: קרני הרנטגן נכנסות באחד ויוצאות באחר. הסרט מונח לאורך הדופן הפנימית של התוף וקולט את הטבעות.",
+        },
+        alt: {
+          en: "An open round metal drum on a stand in a museum case. Two pointed pipes reach from its sides to a tiny upright sample in the middle, and the lid lies beside the stand.",
+          he: "תוף מתכת עגול ופתוח על מעמד בארון תצוגה של מוזיאון. שני צינורות מחודדים מגיעים מדפנותיו אל דגימה זעירה וזקופה במרכז, והמכסה מונח ליד המעמד.",
+        },
+      }),
+      figure("peter-debye/powder-films.avif", {
+        beside: "formulas",
+        at: 3,
+        title: { en: "What the film shows", he: "מה רואים על הסרט" },
+        caption: {
+          en: "Films from X-rays sent through a crystal powder. On the upper film, made by the Debye–Scherrer method, each arc is part of a ring and belongs to one set of planes in the crystal. The dark holes let the beam in and out. The lower film was made with a later kind of camera, whose lines are sharper.",
+          he: "סרטים שצולמו בקרני רנטגן שעברו דרך אבקת גבישים. בסרט העליון, בשיטת דביי–שרר, כל קשת היא חלק מטבעת ושייכת למשפחה אחת של מישורים בגביש. החורים הכהים הם מקום הכניסה והיציאה של האלומה. הסרט התחתון צולם במצלמה מסוג מאוחר יותר, שהקווים שלה חדים יותר.",
+        },
+        alt: {
+          en: "Two long strips of film. The upper one has two dark round holes, each surrounded by thin bright arcs. The lower one shows many narrow upright lines.",
+          he: "שתי רצועות סרט ארוכות. בעליונה שני חורים עגולים כהים, וסביב כל אחד קשתות דקות ובהירות. בתחתונה קווים צרים וזקופים רבים.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "C_V \\approx \\frac{12\\pi^4}{5}\\,R\\left(\\frac{T}{\\theta_D}\\right)^3 \\qquad (T \\ll \\theta_D)",
+        text: {
+          en: "The heat capacity of one mole of a solid in the cold. Halve the temperature and it falls to an eighth. The Debye temperature θ_D is high for light atoms with stiff bonds, as in diamond, and low for heavy, soft lead.",
+          he: "קיבול החום של מול אחד של מוצק בקור. מחצית הטמפרטורה נותנת שמינית מהקיבול. טמפרטורת דביי θ_D גבוהה באטומים קלים עם קשרים קשיחים, כמו ביהלום, ונמוכה בעופרת הכבדה והרכה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "heat-capacity-and-calorimetry" },
+      },
+      {
+        tex: "\\alpha_{\\text{total}} = \\alpha + \\frac{\\mu^2}{3k_BT}",
+        text: {
+          en: "How strongly a molecule responds to an electric field. The first part, the stretching of its charges, does not depend on temperature. The second is the turning of a permanent dipole μ, and heat weakens it. A plot against 1/T separates the two.",
+          he: "כמה חזק מגיבה מולקולה לשדה חשמלי. החלק הראשון, המתיחה של המטענים שלה, אינו תלוי בטמפרטורה. השני הוא הסיבוב של דיפול קבוע μ, והחום מחליש אותו. גרף לפי ⁦1/T⁩ מפריד ביניהם.",
+        },
+        topic: { branchSlug: "electromagnetism", topicSlug: "dielectrics-and-the-d-field" },
+      },
+      {
+        tex: "\\lambda_D = \\sqrt{\\frac{\\varepsilon\\, k_B T}{\\sum_i n_i q_i^2}}",
+        text: {
+          en: "The Debye length: how far the charge of an ion is felt in a solution before the cloud of opposite ions hides it. More ions make it shorter. The same length is used for plasmas.",
+          he: "אורך דביי: עד איזה מרחק מורגש המטען של יון בתמיסה, לפני שענן היונים ההפוכים מסתיר אותו. ככל שיש יותר יונים הוא קצר יותר. באותו אורך משתמשים גם בפלזמה.",
+        },
+      },
+      {
+        tex: "n\\lambda = 2d\\sin\\theta",
+        text: {
+          en: "Bragg's law, which the powder method uses. Planes at a distance d send X-rays of wavelength λ back only at certain angles θ. In a powder every direction is present, so each distance d draws a full ring.",
+          he: "חוק בראג, שעליו נשענת שיטת האבקה. מישורים במרחק d זה מזה מחזירים קרני רנטגן באורך גל λ רק בזוויות מסוימות θ. באבקה יש כל כיוון, ולכן כל מרחק d מצייר טבעת שלמה.",
+        },
+      },
+      {
+        tex: "\\Delta\\lambda = \\frac{h}{m_e c}\\,(1 - \\cos\\theta)",
+        text: {
+          en: "The change in wavelength of an X-ray that bounces off an electron through the angle θ. Debye and Compton both found it in 1923, by treating light as particles with momentum. Compton had measured it.",
+          he: "השינוי באורך הגל של קרן רנטגן שמתפזרת מאלקטרון בזווית θ. דביי וקומפטון מצאו אותו שניהם ב־1923, כשהתייחסו לאור כאל חלקיקים בעלי תנע. קומפטון גם מדד אותו.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "the-momentum-of-light" },
+      },
+    ],
+    table: {
+      title: { en: "One number for each solid", he: "מספר אחד לכל מוצק" },
+      intro: {
+        en: "The Debye temperature of three solids, and the heat capacity C_V that Debye's model gives from it, calculated here in J/(mol·K). The full value, which all solids of single atoms approach when warm, is 24.9.",
+        he: "טמפרטורת דביי של שלושה מוצקים, וקיבול החום C_V שהמודל של דביי נותן ממנה, מחושב כאן ב־⁦J/(mol·K)⁩. הערך המלא, שכל מוצק מאטומים בודדים מתקרב אליו כשהוא חם, הוא 24.9.",
+      },
+      header: [
+        { en: "Solid", he: "מוצק" },
+        { en: "θ_D", he: "θ_D" },
+        { en: "At 20 K", he: "ב־⁦20 K⁩" },
+        { en: "At 300 K", he: "ב־⁦300 K⁩" },
+      ],
+      rows: [
+        [{ en: "Lead", he: "עופרת" }, "105 K", "8.5", "24.8"],
+        [{ en: "Copper", he: "נחושת" }, "343 K", "0.39", "23.4"],
+        [{ en: "Diamond", he: "יהלום" }, "2,230 K", "0.001", "4.1"],
+      ],
+    },
+    links: [
+      { url: "https://www.encyclopedia.com/people/science-and-technology/chemistry-biographies/peter-joseph-william-debye", label: { en: "Peter Debye, a biography", he: "פטר דביי, ביוגרפיה באנגלית" }, publisher: "Encyclopedia.com" },
+      { url: "https://chemistry.cornell.edu/peter-j-w-debye", label: { en: "Peter Debye at Cornell", he: "פטר דביי בקורנל, באנגלית" }, publisher: "Cornell University" },
+      { url: "https://physicstoday.aip.org/news/dutch-universities-split-over-physicist-debyes-rehabilitation", label: { en: "Dutch universities split over Debye's rehabilitation, 2008", he: "האוניברסיטאות בהולנד חלוקות על טיהור שמו של דביי, 2008, באנגלית" }, publisher: "Physics Today" },
+      { url: "https://www.uu.nl/en/organisation/peter-debye", label: { en: "Peter Debye, a page of Utrecht University", he: "פטר דביי, עמוד של אוניברסיטת אוטרכט, באנגלית" }, publisher: "Utrecht University" },
+    ],
+    terms: ["debye-temperature", "molar-heat-capacity", "dulong-petit-law", "phonon", "electric-dipole", "dielectric-constant", "adiabatic-demagnetisation", "compton-shift", "specific-heat-capacity"],
+  },
 };

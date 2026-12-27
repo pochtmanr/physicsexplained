@@ -1,0 +1,47 @@
+{
+  "statement": "Nitrogen molecules have a mass of 4.651 × 10⁻²⁶ kg. The gas is heated from 300 K to 600 K. By what factor does the number of molecules with speeds close to 1000 m/s grow? Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "x": {
+      "prompt": "Find the kinetic energy of a molecule at 1000 m/s, in units of k_BT at 300 K.",
+      "hint": "The energy is ½mv² = 2.326 × 10⁻²⁰ J. Divide it by 4.143 × 10⁻²¹ J.",
+      "commonMistakes": [
+        "forgot the ½",
+        "used the mass of a mole of nitrogen"
+      ]
+    },
+    "r": {
+      "prompt": "Find the ratio of the distribution f(v) at 600 K to that at 300 K, at 1000 m/s.",
+      "hint": "The factor v² cancels. What remains is (300/600)^(3/2) and the ratio of two exponentials, with exponents −5.613 and −2.807.",
+      "commonMistakes": [
+        "left out the factor in front, which gives 16.5",
+        "divided the exponents in place of subtracting them"
+      ]
+    },
+    "approach": {
+      "prompt": "The share of molecules faster than 1000 m/s grows from 1.05 % to 13.1 %, by a factor of about 12. Why is that more than the ratio at 1000 m/s itself?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The number of molecules in the gas grows on heating.",
+          "why": "The number stays the same. The area under each curve is 1."
+        },
+        {
+          "id": "b",
+          "text": "The factor in front of the exponential does not apply to the tail.",
+          "why": "It applies to every speed, the tail included."
+        },
+        {
+          "id": "c",
+          "text": "At still higher speeds the ratio is larger, and the share adds up all of them."
+        },
+        {
+          "id": "d",
+          "text": "The share counts energies, and the curve counts speeds.",
+          "why": "A molecule faster than 1000 m/s is also one with more than the matching energy. Both ways of counting give the same share."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "At 1000 m/s a molecule has 5.61 k_BT at 300 K. Heating to 600 K makes such molecules 5.85 times as common, and the whole tail beyond them grows 12 times.",
+  "walkthrough": "At 1000 m/s the energy is ½ × 4.651 × 10⁻²⁶ × 10⁶ = 2.326 × 10⁻²⁰ J. In units of k_BT at 300 K this is 5.613, and at 600 K half of that, 2.807.\n\nIn the ratio of the two distributions 4πv² cancels. The factor in front changes by (1/2)^(3/2) = 0.354, and the exponentials by exp(5.613 − 2.807) = 16.5.\n\nThe ratio is 0.354 × 16.5 = 5.85.\n\nAt 1500 m/s the exponent would be 12.6, and the same calculation gives a factor of about 195. The share above 1000 m/s adds up all these speeds, so it grows by more than the curve does at its lower end."
+}

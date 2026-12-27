@@ -4,19 +4,23 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
-import { GasLawsTripleScene } from "@/components/physics/the-ideal-gas-law/gas-laws-triple-scene";
+import { BoyleTubeScene } from "@/components/physics/the-ideal-gas-law/boyle-tube-scene";
+import { GasLawLinesScene } from "@/components/physics/the-ideal-gas-law/gas-law-lines-scene";
 import { IdealVsRealGasScene } from "@/components/physics/the-ideal-gas-law/ideal-vs-real-gas-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Robert Boyle", href: "/physicists/robert-boyle" },
   { type: "physicist", label: "Jacques Charles", href: "/physicists/jacques-charles" },
+  { type: "physicist", label: "Joseph Louis Gay-Lussac", href: "/physicists/joseph-louis-gay-lussac" },
   { type: "physicist", label: "Amedeo Avogadro", href: "/physicists/amedeo-avogadro" },
+  { type: "physicist", label: "Johannes van der Waals", href: "/physicists/johannes-van-der-waals" },
   { type: "term", label: "Ideal gas law", href: "/dictionary/ideal-gas-law" },
   { type: "term", label: "Boyle's law", href: "/dictionary/boyles-law" },
   { type: "term", label: "Charles's law", href: "/dictionary/charles-law" },
-  { type: "term", label: "Avogadro's number", href: "/dictionary/avogadro-number" },
+  { type: "term", label: "Mole", href: "/dictionary/mole" },
   { type: "term", label: "Gas constant", href: "/dictionary/gas-constant" },
   { type: "term", label: "Compressibility factor", href: "/dictionary/compressibility-factor" },
+  { type: "term", label: "Van der Waals equation", href: "/dictionary/van-der-waals-equation" },
 ]}>
 
 <TopicHeader
@@ -25,85 +29,149 @@ import { IdealVsRealGasScene } from "@/components/physics/the-ideal-gas-law/idea
   subtitle="The laws of Boyle, Charles and Avogadro, collapsed into one line."
 />
 
-<Section index={1} title="A spring in the air">
+<Section index={1} title="A glass tube on the stairs">
 
-In 1662 <PhysicistLink slug="robert-boyle" />, working at Oxford with his young assistant Robert Hooke, bent a glass tube into the shape of a J, sealed the short arm, and poured mercury into the long one. The trapped air in the short arm was squeezed as he added mercury; he measured how its length shrank as the weight of mercury above it grew. The numbers were clean: double the pressure, halve the volume. Boyle called the trapped air a "spring," and the relation he found — that pressure and volume trade off in exact inverse proportion at fixed temperature — was the first quantitative law of a gas.
+In September 1661 <PhysicistLink slug="robert-boyle">Robert Boyle</PhysicistLink> showed the scientists who met in London, soon to become the Royal Society, what air does when it is squeezed. His tool was a glass tube bent into the shape of a J. The short arm was sealed at the top and held twelve inches of air. The long arm was open, and so tall that no room was convenient for it: the tube hung by strings in a well-lit staircase, with a wooden box beneath to catch the mercury if the glass broke. One person stood at the top and poured mercury in, little by little. The other watched the short arm and called out each time the air had shrunk to the next mark.
 
-<EquationBlock id="EQ.01">$$P V = \text{constant} \qquad (T \text{ fixed})$$</EquationBlock>
+The first tube did break, but not before it had given its best result. Boyle poured until the air filled half its old space, looked across at the long arm, and saw, "not without delight and satisfaction", that the mercury there stood 29 inches higher than in the short one. Twenty-nine inches of mercury is what the atmosphere itself holds up in a barometer. The trapped air had started out under one atmosphere. Now it carried two, and had half the room.
 
-In words: at a fixed temperature, squeezing a gas into half the volume exactly doubles its pressure. This is <Term slug="boyles-law" />. Plot pressure against $1/V$ and you get a straight line through the origin — the cleanest possible signature of an inverse law, and the left-hand panel of the scene below.
+He printed the full set of 25 readings in 1662, in a reply to a critic, Franciscus Linus, who doubted that air had any strength to speak of. Boyle credited Richard Towneley with making sense of a companion experiment, in which air was stretched instead of squeezed. Towneley and Henry Power had been working on the same question in the north of England.
 
 </Section>
 
-<Section index={2} title="The line that points at absolute zero">
+<Section index={2} title="Twenty-five readings and one curve">
 
-A century and a quarter later the second variable came loose. <PhysicistLink slug="jacques-charles" />, a French physicist and pioneering balloonist, noticed around 1787 that at fixed pressure a gas expands in direct proportion to its temperature. He never published; <PhysicistLink slug="joseph-louis-gay-lussac" /> rediscovered and printed the result in 1802, and it is sometimes called Gay-Lussac's law for that reason.
+The figure holds Boyle's own numbers. The tube is drawn to scale, and each step of the slider is one of his readings. The <Term slug="pressure">pressure</Term> on the air is the height of the mercury column between the two levels, plus the $29\tfrac18$ inches that stood for the atmosphere that day.
 
-<EquationBlock id="EQ.02">$$\frac{V}{T} = \text{constant} \qquad (P \text{ fixed})$$</EquationBlock>
-
-In words: warm a gas at constant pressure and its volume grows in lockstep with its absolute temperature. The hidden gift in <Term slug="charles-law" /> is what happens when you run the straight line of $V$ versus temperature *backward*. Every gas, extrapolated, reaches zero volume at the same place: $-273\ ^\circ\text{C}$. A volume cannot go negative, so this is a floor — the first hint, decades before the laws of thermodynamics, that temperature has an absolute bottom. The middle panel of the scene shows that extrapolation striking $V = 0$ at $-273\ ^\circ\text{C}$.
-
-<SceneCard caption="FIG.16a — the three classical gas laws sharing one temperature knob. Left (Boyle): P versus 1/V is a straight line whose slope steepens as you raise T. Middle (Charles): V versus temperature is a straight line that, extended, hits zero volume at −273 °C — absolute zero, sighted from a balloon. Right (the collapse): PV/nR versus T is the single line onto which helium, nitrogen and carbon dioxide all fall at low density. Drag the temperature and watch all three respond together.">
-  <GasLawsTripleScene />
+<SceneCard caption="FIG.16a — Boyle's bent tube and the readings he printed in 1662. Mercury poured into the open arm squeezes the air sealed in the short one. Plot the pressure against one over the volume and his points fall along a straight line through zero, to within about one per cent. Heights are in inches of mercury, as he gave them.">
+  <BoyleTubeScene />
 </SceneCard>
 
-</Section>
+A curve is hard to judge by eye and a straight line is easy, so plot the pressure against $1/V$. If $P$ is proportional to $1/V$, the points must lie on a line that aims at zero, and they do. His worst reading is 1.2 % off. At the end the air is squeezed into a quarter of its space and bears four times the pressure. This is <Term slug="boyles-law">Boyle's law</Term>:
 
-<Section index={3} title="Equal volumes, equal counts">
+<EquationBlock id="EQ.01">
+$$P V = \text{const} \qquad (T,\ \text{amount of gas fixed})$$
+</EquationBlock>
 
-The third idea was the hardest to swallow. In 1811 <PhysicistLink slug="amedeo-avogadro" /> proposed that equal volumes of *any* gas, at the same temperature and pressure, contain equal numbers of molecules — regardless of what the gas is. It was pure theory, with no way to count molecules, and the chemistry establishment ignored it for half a century. Only at the 1860 Karlsruhe Congress, four years after Avogadro's death, did Stanislao Cannizzaro show that his hypothesis untangled the era's confusion over atomic weights.
-
-The number of molecules in one mole — a sample whose mass in grams equals its molecular weight — is now fixed by definition:
-
-<EquationBlock id="EQ.03">$$N_A = 6.022 \times 10^{23} \ \text{mol}^{-1}$$</EquationBlock>
-
-In words: one mole of any substance contains just over six hundred thousand billion billion molecules — <Term slug="avogadro-number" />. It is the conversion factor between the human scale of grams and litres and the molecular scale of individual collisions, and it is the bridge the rest of this module is built on.
+The condition matters. Boyle held a wet cloth and then a candle flame to the squeezed air, and thought that the flame made it swell. A fixed temperature is part of the law, and so is a fixed amount of gas; [a fast squeeze](/thermodynamics/isothermal-and-adiabatic-processes) heats the air and follows another curve. A diver meets the law on every descent. Each ten metres of sea water add about one atmosphere, so a balloon tied shut at the surface has half its volume at 10 metres and a quarter at 30.
 
 </Section>
 
-<Section index={4} title="One line for all three">
+<Section index={3} title="A common zero">
 
-Boyle ($P \propto 1/V$), Charles ($V \propto T$), and Avogadro ($V \propto n$) are three faces of a single relation. Multiply them together and the proportionality constant turns out to be universal — the same number for every gas, dilute enough:
+Temperature took longer. On 31 January 1802 <PhysicistLink slug="joseph-louis-gay-lussac">Joseph Louis Gay-Lussac</PhysicistLink>, 23 years old, read a paper to the Institute in Paris. He had dried his gases with care, since a drop of water left in the flask turns to steam and spoils the result, and warmed each of them from melting ice to boiling water at constant pressure. Air, oxygen, hydrogen, nitrogen, ammonia and the rest all swelled by the same fraction. He added that <PhysicistLink slug="jacques-charles">Jacques Charles</PhysicistLink> had noticed this in several gases 15 years before, had never published, and that he had learned of it only by great luck. That one sentence is why we speak of <Term slug="charles-law">Charles's law</Term>.
 
-<EquationBlock id="EQ.04">$$PV = nRT, \qquad R = 8.314 \ \text{J}/(\text{mol·K})$$</EquationBlock>
+Gay-Lussac found that a gas gains one part in 266.66 of its volume at 0 °C for every degree. Equal steps of temperature give equal steps of volume, which is a straight line, and a line can be run backwards. With his number it reaches zero volume at −266.66 °C, for every gas. With modern measurements on thin gases it reaches zero at −273.15 °C.
 
-In words: the pressure of a gas times its volume equals the amount of gas (in moles) times its absolute temperature times one fixed constant of nature. That constant, the <Term slug="gas-constant" /> $R$, does not care whether the gas is hydrogen or carbon dioxide. The right-hand panel of the scene above makes the universality visible: plot $PV/nR$ against $T$ and every gas falls onto the *same* line. Three centuries of separate laboratory arithmetic collapse into one equation.
+<SceneCard caption="FIG.16b — volume against temperature for four real gases. The points are reference data. The dashed line is drawn through the chosen gas's volumes at 0 °C and 100 °C only; where it meets the axis is the result. Lower the pressure, and every gas points closer to −273.15 °C. The ring marks where the data for the gas begin, for three of the four the point where it turns liquid.">
+  <GasLawLinesScene />
+</SceneCard>
+
+No gas follows its line to the end. Nitrogen at 1 bar turns liquid at −196 °C, and even helium does so at −269 °C. What the gases share is the place their lines aim at, and they agree on it better the thinner they are. Measured from that point, on the <Term slug="kelvin-scale">Kelvin scale</Term>, the law takes its simplest form:
+
+<EquationBlock id="EQ.02">
+$$\frac{V}{T} = \text{const} \qquad (P,\ \text{amount of gas fixed})$$
+</EquationBlock>
+
+From 300 K to 600 K the volume doubles. From 30 °C to 60 °C it grows by only a tenth. The page on [temperature](/thermodynamics/what-is-temperature) tells how the zero of the lines became the zero of the scale.
 
 </Section>
 
-<Section index={5} title="Counting molecules instead of moles">
+<Section index={4} title="Equal volumes, equal numbers">
 
-Chemists count in moles; the kinetic theory that follows counts individual molecules. Swapping $n R = (N/N_A) R = N k_B$ rewrites the same law in the form statistical mechanics prefers:
+The third law began in chemistry. Gases combine in simple proportions by volume: two litres of hydrogen and one of oxygen make two litres of steam. In 1811 <PhysicistLink slug="amedeo-avogadro">Amedeo Avogadro</PhysicistLink>, a lawyer from Turin who had turned to physics, saw what this could mean. Equal volumes of any two gases, at the same temperature and pressure, contain equal numbers of molecules. Double the number and you double the volume, whatever the gas:
 
-<EquationBlock id="EQ.05">$$PV = N k_B T, \qquad k_B = 1.381 \times 10^{-23} \ \text{J/K}$$</EquationBlock>
+<EquationBlock id="EQ.03">
+$$\frac{V}{n} = \text{const} \qquad (P,\ T\ \text{fixed})$$
+</EquationBlock>
 
-In words: pressure times volume equals the *number of molecules* times Boltzmann's constant times temperature. The Boltzmann constant $k_B = R/N_A$ is simply the gas constant rationed out one molecule at a time. This form carries no chemistry in it at all — just a count of particles and a temperature — which is exactly why the [next topic](/thermodynamics/pressure-from-molecular-collisions) can *derive* it from nothing but molecules bouncing off a wall.
+To make the steam come out right, he needed molecules of oxygen that split in two. John Dalton's atoms did no such thing, and few chemists were persuaded. The matter turned at a congress in Karlsruhe in September 1860, where copies of a paper by Stanislao Cannizzaro were handed out on the last day. It showed that Avogadro's idea put the confused table of atomic weights in order. Avogadro had died four years earlier.
 
-<Callout variant="intuition">
-$R$ and $k_B$ are the same constant at two scales. $R$ is the bookkeeping you do with a balance and a measuring cylinder; $k_B$ is the bookkeeping nature does, molecule by molecule. They differ only by Avogadro's number — the size of a mole.
+The letter $n$ counts molecules in batches. One <Term slug="mole">mole</Term> is $6.02214076 \times 10^{23}$ of them, <Term slug="avogadro-number">Avogadro's number</Term>, exact by definition since 2019. The number was chosen so that a mole of nitrogen, whose molecules have a mass of 28 atomic units, has a mass of 28 grams. You can see Avogadro's law in the last figure: four gases, whose molecules differ in mass up to 22 times, lie almost on top of one another.
+
+</Section>
+
+<Section index={5} title="Three laws become one">
+
+Each law holds something fixed. To join them, take a gas from any state to any other in two steps. Start at $P_1, V_1, T_1$. First change the pressure to $P_2$ at constant temperature: by Boyle's law the volume becomes $P_1V_1/P_2$. Then change the temperature to $T_2$ at constant pressure: by Charles's law the volume is multiplied by $T_2/T_1$. The result is $V_2$, and rearranged it says
+
+<EquationBlock id="EQ.04">
+$$\frac{P_1V_1}{T_1} = \frac{P_2V_2}{T_2}$$
+</EquationBlock>
+
+So $PV/T$ does not change, whatever is done to a sealed sample. By Avogadro's law it is proportional to the amount of gas and does not depend on which gas it is. Call the constant for one mole $R$:
+
+<EquationBlock id="EQ.05">
+$$PV = nRT, \qquad R = 8.314\ \text{J}/(\text{mol}\cdot\text{K})$$
+</EquationBlock>
+
+This is the <Term slug="ideal-gas-law">ideal gas law</Term>. <PhysicistLink slug="benoit-clapeyron">Benoît Clapeyron</PhysicistLink> put the first two laws into one line in 1834, as $pv = R(267 + t)$, with the zero still at Gay-Lussac's value. His $R$ was a different number for every gas, because he counted by mass. The <Term slug="gas-constant">gas constant</Term> became one number for all of them when gas was counted in moles; August Horstmann wrote it that way in 1873.
+
+Try it on the air around you. One mole at 300 K and one atmosphere, 101 325 Pa, takes up $8.314 \times 300 / 101\,325 = 0.0246\ \text{m}^3$, or 24.6 litres. With the molar mass $M$, 29 grams for air, the law also gives a density, $\rho = PM/RT$. A cubic metre of this air has a mass of 1.18 kg, and the air in a bedroom of 40 cubic metres, 47 kg.
+
+<Callout variant="warning">
+Two mistakes spoil most gas calculations. Temperatures must be in kelvin, because the law counts from the common zero. Pressures must be absolute: a tyre gauge reads only the excess over the atmosphere, so a flat tyre that shows zero still holds air at one atmosphere.
 </Callout>
 
 </Section>
 
-<Section index={6} title="Where ideal breaks">
+<Section index={6} title="Counting molecules one by one">
 
-The word *ideal* hides an assumption: that molecules are dimensionless points exerting no force on one another except at the instant of collision. Real molecules have size, and they attract. So real gases deviate, and the cleanest way to measure the deviation is the <Term slug="compressibility-factor" />:
+A mole is a convenience of the laboratory. A gas consists of molecules, and the law can be written for them. Put $n = N/N_A$, where $N$ is the number of molecules, and collect the two constants into one, the <Term slug="boltzmann-constant">Boltzmann constant</Term>:
 
-<EquationBlock id="EQ.06">$$Z = \frac{PV}{nRT}$$</EquationBlock>
+<EquationBlock id="EQ.06">
+$$k_B = \frac{R}{N_A} = 1.381 \times 10^{-23}\ \text{J/K}$$
+</EquationBlock>
 
-In words: $Z$ is the ratio of a real gas's $PV$ to what the ideal gas law predicts. For a perfect gas $Z = 1$ exactly, at every pressure. A real gas tells a two-part story. At moderate pressure the molecules' mutual *attraction* helps them crowd together, so the gas compresses more than ideal and $Z$ dips below 1. Squeeze harder and the molecules' own *volume* starts to resist — they cannot overlap — so $Z$ climbs back through 1 and above it. The van der Waals equation, $\left(P + a n^2/V^2\right)(V - nb) = nRT$, captures both effects: $a$ for the pull, $b$ for the bulk.
+<EquationBlock id="EQ.07">
+$$PV = N k_B T$$
+</EquationBlock>
 
-<SceneCard caption="FIG.16b — the compressibility factor Z = PV/nRT. The dashed line at Z = 1 is the ideal gas. Choose a gas and a temperature: the real-gas curve first dips below 1 (attraction lets it over-compress) then rises above 1 (the finite molecular size pushes back). Cool the gas toward its critical region and the dip deepens — the prelude to condensation.">
-  <IdealVsRealGasScene />
-</SceneCard>
+Divide by the volume, and the law tells how crowded a gas is:
+
+<EquationBlock id="EQ.08">
+$$\frac{N}{V} = \frac{P}{k_B T}$$
+</EquationBlock>
+
+At 300 K and one atmosphere that is $2.4 \times 10^{25}$ molecules in a cubic metre. Each has a cube of space about 3.4 nanometres wide to itself. A nitrogen molecule measures about 0.37 nanometres, so its neighbours are some nine diameters away. That is why the kind of gas hardly matters. Most of the time a molecule is alone, and there is nobody near enough to notice what it is.
 
 </Section>
 
-<Section index={7} title="Why does it work at all?">
+<Section index={7} title="Where the law gives way">
 
-The remarkable thing is not that the ideal gas law fails near condensation — it is that it works so well everywhere else. A single line, $PV = N k_B T$, predicts the behaviour of every dilute gas across enormous ranges of pressure and temperature, and does it without any reference to what the gas is made of or how its molecules interact.
+Boyle was careful about his own law. "I shall not venture to determine", he wrote, whether the theory "will hold universally and precisely". It does not. The usual test is the <Term slug="compressibility-factor">compressibility factor</Term>:
 
-That universality is a clue. It tells us the law cannot depend on the chemical details; it must come from something every gas shares. The next topic supplies the answer: pressure is nothing but the [drumbeat of molecular collisions](/thermodynamics/pressure-from-molecular-collisions) on the container walls, and temperature is nothing but the average kinetic energy of those molecules. Derive $PV = N k_B T$ from that picture and the ideal gas law stops being an empirical summary of three centuries of measurement and becomes a theorem. From there the road runs to the [distribution of molecular speeds](/thermodynamics/the-maxwell-boltzmann-distribution) and the [equipartition of energy](/thermodynamics/equipartition-and-degrees-of-freedom).
+<EquationBlock id="EQ.09">
+$$Z = \frac{PV}{nRT}$$
+</EquationBlock>
+
+An ideal gas has $Z = 1$ always. In a real one two effects pull $Z$ in opposite directions. Molecules attract one another at short range, which draws the gas together and makes $Z$ smaller. They also take up room, which makes $Z$ larger. In 1873 <PhysicistLink slug="johannes-van-der-waals">Johannes van der Waals</PhysicistLink> gave each effect a constant in his doctoral thesis at Leiden:
+
+<EquationBlock id="EQ.10">
+$$\left(P + \frac{a n^2}{V^2}\right)(V - nb) = nRT$$
+</EquationBlock>
+
+Here $nb$ is the room lost to the molecules and $an^2/V^2$ the pressure lost to their attraction. For a thin gas the <Term slug="van-der-waals-equation">van der Waals equation</Term> gives $Z \approx 1 + (b - a/RT)\,n/V$. Attraction wins when $a/RT$ is larger than $b$, that is, when the gas is cold. The two cancel at the Boyle temperature:
+
+<EquationBlock id="EQ.11">
+$$T_B = \frac{a}{R b}$$
+</EquationBlock>
+
+<SceneCard caption="FIG.16c — how far four real gases stray from the ideal law. The points are reference data, with the van der Waals equation beside them. Below 1 attraction wins, above 1 the size of the molecules does. A cold gas under pressure turns liquid, and Z drops in one step. The pressure axis is logarithmic, from 1 to 1000 bar.">
+  <IdealVsRealGasScene />
+</SceneCard>
+
+A room at 300 K is therefore a different place for different gases. Measurements put the Boyle temperature of nitrogen near 325 K, so in a room its $Z$ barely dips, and stays within 1 % of 1 up to 100 bar. Hydrogen's is near 110 K and helium's near 23 K. In a room these two are far above it, and their $Z$ is above 1 at every pressure and never dips. At 700 bar, the pressure in the tank of a hydrogen car, $Z$ is 1.45, and the tank holds 31 % less gas than the ideal law promises. Carbon dioxide leans the other way: at 300 K and 60 bar its $Z$ is 0.58, and at 67 bar it turns liquid. Above its <Term slug="critical-point">critical point</Term>, 304 K, no pressure will do that.
+
+Van der Waals built his equation to cover gas and liquid at once, and it explains all of this in outline. In numbers it is rough. It puts nitrogen's Boyle temperature at 426 K, a hundred degrees too high. Still, for air in a room the plain law is good to better than 0.1 %, and at a hundredth of the pressure it is a hundred times better.
+
+</Section>
+
+<Section index={8} title="What's next: why it works">
+
+The ideal gas law knows nothing about what a gas is. Hydrogen, nitrogen and carbon dioxide obey it with the same constant. So the reason cannot lie in the chemistry. It must be something that every thin gas has: many molecules, far apart, in motion.
+
+The next page takes only that picture, molecules flying about in a box and bouncing off its walls, and [works out the pressure](/thermodynamics/pressure-from-molecular-collisions) with Newton's laws. The answer has the form of $PV = Nk_BT$. Set beside the measured law, it tells what the temperature of a gas is.
 
 </Section>
 

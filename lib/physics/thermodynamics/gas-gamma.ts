@@ -24,7 +24,7 @@ export const GAMMA_GASES: Readonly<
 };
 
 /** Rotational temperature of H₂, K. */
-const THETA_H2 = 85.3;
+export const HYDROGEN_THETA_ROT = 85.3;
 
 /** C/R of rotation for levels J = first, first + 2, …, of a molecule like H₂. */
 function rotationLadder(T: number, first: 0 | 1): number {
@@ -32,9 +32,9 @@ function rotationLadder(T: number, first: 0 | 1): number {
   let e = 0;
   let e2 = 0;
   // Energies are counted from the lowest level of the ladder, so z never underflows.
-  const base = first * (first + 1) * THETA_H2;
+  const base = first * (first + 1) * HYDROGEN_THETA_ROT;
   for (let J = first; J < 60; J += 2) {
-    const E = J * (J + 1) * THETA_H2 - base;
+    const E = J * (J + 1) * HYDROGEN_THETA_ROT - base;
     const w = (2 * J + 1) * Math.exp(-E / T);
     z += w;
     e += w * E;

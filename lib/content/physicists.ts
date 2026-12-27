@@ -492,6 +492,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     relatedTopics: [
       { branchSlug: "classical-mechanics", topicSlug: "the-wave-equation" },
       { branchSlug: "classical-mechanics", topicSlug: "bernoullis-principle" },
+      { branchSlug: "thermodynamics", topicSlug: "pressure-from-molecular-collisions" },
     ],
   },
   {

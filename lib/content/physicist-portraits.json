@@ -1498,5 +1498,77 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Wilhelm_Ostwald,_1899_-_DPLA_-_4be57a4cab0b791cb0f412448c3129c7_(page_1).jpg",
     "modified": "Cropped"
+  },
+  "johannes-van-der-waals": {
+    "width": 960,
+    "height": 1354,
+    "focusX": 48,
+    "focusY": 38,
+    "note": null,
+    "credit": "Unknown photographer, 1900, Nationaal Archief / Spaarnestad, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portret_van_de_Nederlandse_fysicus_Prof_van_der_Waals,_SFA022800173.jpg",
+    "modified": "Cropped"
+  },
+  "daniel-bernoulli": {
+    "width": 960,
+    "height": 1223,
+    "focusX": 52,
+    "focusY": 30,
+    "note": null,
+    "credit": "Attributed to Johann Rudolf Huber, about 1720, Historisches Museum Basel, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porträt_des_Daniel_Bernoulli.jpg",
+    "modified": null
+  },
+  "otto-stern": {
+    "width": 960,
+    "height": 1331,
+    "focusX": 45,
+    "focusY": 38,
+    "note": null,
+    "credit": "Unknown photographer, about 1940, ETH-Bibliothek Zürich, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Stern,_Otto_(1888-1969)-Portrait-Portr_03534.tif",
+    "modified": null
+  },
+  "robert-boyle": {
+    "width": 960,
+    "height": 1212,
+    "focusX": 42,
+    "focusY": 24,
+    "note": null,
+    "credit": "Johann Kerseboom, 1689 (the Shannon portrait), Science History Institute",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Shannon_Portrait_of_the_Hon_Robert_Boyle.jpg",
+    "modified": null
+  },
+  "robert-brown": {
+    "width": 960,
+    "height": 1202,
+    "focusX": 50,
+    "focusY": 31,
+    "note": null,
+    "credit": "Maull & Polyblank, Wellcome Collection, via Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robert_Brown._Photograph_by_Maull_%26_Polyblank._Wellcome_V0026079.jpg",
+    "modified": "Cropped"
+  },
+  "peter-debye": {
+    "width": 960,
+    "height": 1233,
+    "focusX": 46,
+    "focusY": 34,
+    "note": null,
+    "credit": "Franz Schmelhaus, about 1920, ETH-Bibliothek Zürich, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Debye,_Peter_(1884-1966)-Portr_00836.tif",
+    "modified": "Cropped"
   }
 }

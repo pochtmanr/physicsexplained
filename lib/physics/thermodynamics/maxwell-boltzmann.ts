@@ -1,5 +1,5 @@
 /**
- * FIG.16 THE MAXWELL–BOLTZMANN DISTRIBUTION — characteristic speeds, the tail
+ * FIG.18 THE MAXWELL–BOLTZMANN DISTRIBUTION — characteristic speeds, the tail
  * (fast) fraction, and the Arrhenius factor. Pure TS, SI units, no React.
  *
  * From f(v) = 4π(m/2πkT)^{3/2} v² exp(−mv²/2kT) (see distributions.ts) three

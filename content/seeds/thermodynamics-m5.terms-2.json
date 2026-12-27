@@ -1,0 +1,95 @@
+{
+  "glossary": [
+    {
+      "slug": "compressibility-factor",
+      "title": "Compressibility factor",
+      "subtitle": "The volume of a real gas divided by the volume the ideal gas law gives, Z = PV/nRT. It is 1 for an ideal gas.",
+      "definition": [
+        "The compressibility factor Z tells how much room a real gas takes up compared with an ideal one at the same temperature and pressure: Z = PV/nRT. If Z is 1, the gas follows the ideal gas law. If it is 0.8, the gas fills only 80% of the expected space.",
+        "Two effects pull Z in opposite directions. Molecules attract one another, which makes Z smaller, and they take up room themselves, which makes it larger. Many gases first dip below 1 as the pressure rises and then climb above it. Hydrogen and helium at room temperature are above 1 at every pressure.",
+        "Engineers use Z to work out how much gas a bottle or a pipeline holds. Hydrogen at 700 bar and 300 K has Z = 1.45, so a tank holds 31% less than the ideal gas law promises. The temperature at which a thin gas shows no deviation is called the Boyle temperature; for nitrogen it is near 325 K."
+      ],
+      "history": "Robert Boyle already doubted in 1662 that his law held universally. Johannes van der Waals explained the deviations in 1873, and in 1880 showed that gases behave alike when measured against their critical points. Heike Kamerlingh Onnes wrote the deviation as a series in 1901.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "johannes-van-der-waals",
+        "heike-kamerlingh-onnes"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ideal-gas-law"
+        }
+      ]
+    },
+    {
+      "slug": "van-der-waals-equation",
+      "title": "Van der Waals equation",
+      "subtitle": "The ideal gas law with two corrections: b for the room the molecules take up, a for their attraction.",
+      "definition": [
+        "The van der Waals equation is the ideal gas law with two corrections, one for the size of the molecules and one for their attraction: (P + an²/V²)(V − nb) = nRT. It describes a real gas better than the ideal law, and it covers gas and liquid with one formula.",
+        "The constant b is the room that a mole of molecules closes to each other. For hard balls it is four times their own volume, because the centres of two balls cannot come closer than one diameter. The constant a measures how strongly the molecules attract one another. Each gas has its own pair.",
+        "In a warm gas the size of the molecules wins, in a cold one their attraction. The equation gets the behaviour right, the condensation and the critical point included, but the numbers are rough: for nitrogen it puts the balance of the two effects at 426 K, where measurements give about 325 K."
+      ],
+      "history": "Johannes van der Waals presented the equation in his doctoral thesis at Leiden on 14 June 1873. James Clerk Maxwell added the rule for the pressure of condensation in 1875. The law of corresponding states followed in 1880, and in 1910 van der Waals received the Nobel Prize in Physics.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "johannes-van-der-waals"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ideal-gas-law"
+        }
+      ]
+    },
+    {
+      "slug": "kinetic-theory",
+      "title": "Kinetic theory of gases",
+      "subtitle": "The explanation of a gas by the motion of its molecules. Pressure is their drumming on the walls, temperature the mean energy of their flight.",
+      "definition": [
+        "The kinetic theory of gases explains how a gas behaves by the motion of its molecules. A gas is mostly empty space, in which a huge number of tiny molecules fly about, bounce off the walls and off each other, and never stop.",
+        "Two results stand at the centre. The pressure comes from the blows on the walls and grows with the mean square of the speed: PV = ⅓Nm⟨v²⟩. Together with the ideal gas law this shows what temperature means in a gas: the mean kinetic energy of flight of a molecule is 3/2 times Boltzmann's constant times the temperature.",
+        "The theory also made a surprising prediction. The viscosity of a gas should not depend on its pressure, because with fewer molecules each one flies further. James Clerk Maxwell confirmed this by experiment in 1866. The simple theory fails for dense gases, whose molecules are never alone, and where quantum mechanics matters."
+      ],
+      "history": "Daniel Bernoulli explained pressure by moving particles in 1738. The Royal Society turned down John James Waterston's theory in 1845. August Krönig in 1856 and Rudolf Clausius in 1857 revived the idea, and Maxwell added the spread of speeds in 1860. The name kinetic theory dates from 1867.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "daniel-bernoulli",
+        "august-kronig",
+        "james-clerk-maxwell"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "pressure-from-molecular-collisions"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-maxwell-boltzmann-distribution"
+        }
+      ]
+    },
+    {
+      "slug": "mean-free-path",
+      "title": "Mean free path",
+      "subtitle": "The average distance a particle travels between two collisions. In the air around us it is about 67 nanometres.",
+      "definition": [
+        "The mean free path is the average distance a particle travels between two collisions. For a molecule in the air around us it is about 67 nanometres, some 180 times the size of the molecule. It covers that in about a seventh of a billionth of a second.",
+        "For molecules of diameter d, with n of them in each unit of volume, the mean free path is λ = 1/(√2 π d² n). Halve the pressure at constant temperature and the path doubles. In a good vacuum it reaches metres or kilometres.",
+        "The free path sets how strongly a gas drags, how well it conducts heat and how fast it spreads. When it is longer than the vessel, molecules fly from wall to wall without meeting. A vacuum flask keeps heat in because of this."
+      ],
+      "history": "Rudolf Clausius introduced the mean free path in 1858. The meteorologist Buys Ballot had asked why gases mix so slowly if their molecules are so fast. In 1860 James Clerk Maxwell connected it with the viscosity of a gas, which made it possible to measure it.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "james-clerk-maxwell"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "pressure-from-molecular-collisions"
+        }
+      ]
+    }
+  ]
+}

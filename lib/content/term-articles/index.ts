@@ -84,6 +84,11 @@ import { clausiusStatement } from "./clausius-statement";
 import { kelvinPlanckStatement } from "./kelvin-planck-statement";
 import { perpetualMotion } from "./perpetual-motion";
 import { maxwellsDemon } from "./maxwells-demon";
+import { boylesLaw } from "./boyles-law";
+import { charlesLaw } from "./charles-law";
+import { gasConstant } from "./gas-constant";
+import { idealGasLaw } from "./ideal-gas-law";
+import { mole } from "./mole";
 import { pastHypothesis } from "./past-hypothesis";
 import { poincareRecurrence } from "./poincare-recurrence";
 import { loschmidtParadox } from "./loschmidt-paradox";
@@ -94,10 +99,19 @@ import { boltzmannEntropyFormula } from "./boltzmann-entropy-formula";
 import { boltzmannConstant } from "./boltzmann-constant";
 import { residualEntropy } from "./residual-entropy";
 import { gibbsParadox } from "./gibbs-paradox";
+import { meanFreePath } from "./mean-free-path";
+import { kineticTheory } from "./kinetic-theory";
+import { vanDerWaalsEquation } from "./van-der-waals-equation";
+import { compressibilityFactor } from "./compressibility-factor";
 import { fundamentalPostulateOfStatisticalMechanics } from "./fundamental-postulate-of-statistical-mechanics";
 import { macrostate } from "./macrostate";
 import { microstate } from "./microstate";
 import { multiplicity } from "./multiplicity";
+import { rmsSpeed } from "./rms-speed";
+import { mostProbableSpeed } from "./most-probable-speed";
+import { maxwellBoltzmannDistribution } from "./maxwell-boltzmann-distribution";
+import { boltzmannFactor } from "./boltzmann-factor";
+import { boltzmannDistribution } from "./boltzmann-distribution";
 import { ensemble } from "./ensemble";
 import { extensiveQuantity } from "./extensive-quantity";
 import { intensiveQuantity } from "./intensive-quantity";
@@ -253,6 +267,14 @@ import { workThermodynamic } from "./work-thermodynamic";
 import { pvDiagram } from "./pv-diagram";
 import { quasiStaticProcess } from "./quasi-static-process";
 import { reversibleProcess } from "./reversible-process";
+import { brownianMotion } from "./brownian-motion";
+import { randomWalk } from "./random-walk";
+import { diffusion } from "./diffusion";
+import { einsteinRelation } from "./einstein-relation";
+import { degreesOfFreedom } from "./degrees-of-freedom";
+import { equipartitionTheorem } from "./equipartition-theorem";
+import { phonon } from "./phonon";
+import { debyeTemperature } from "./debye-temperature";
 
 const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "aether-luminiferous": luminiferousAether,
@@ -369,6 +391,11 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "kelvin-planck-statement": kelvinPlanckStatement,
   "perpetual-motion": perpetualMotion,
   "maxwells-demon": maxwellsDemon,
+  "boyles-law": boylesLaw,
+  "charles-law": charlesLaw,
+  "gas-constant": gasConstant,
+  "ideal-gas-law": idealGasLaw,
+  mole,
   "past-hypothesis": pastHypothesis,
   "poincare-recurrence": poincareRecurrence,
   "loschmidt-paradox": loschmidtParadox,
@@ -379,6 +406,11 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   macrostate: macrostate,
   microstate: microstate,
   multiplicity: multiplicity,
+  "rms-speed": rmsSpeed,
+  "most-probable-speed": mostProbableSpeed,
+  "maxwell-boltzmann-distribution": maxwellBoltzmannDistribution,
+  "boltzmann-factor": boltzmannFactor,
+  "boltzmann-distribution": boltzmannDistribution,
   ensemble: ensemble,
   "extensive-quantity": extensiveQuantity,
   "intensive-quantity": intensiveQuantity,
@@ -509,6 +541,18 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "boltzmann-constant": boltzmannConstant,
   "residual-entropy": residualEntropy,
   "gibbs-paradox": gibbsParadox,
+  "mean-free-path": meanFreePath,
+  "kinetic-theory": kineticTheory,
+  "van-der-waals-equation": vanDerWaalsEquation,
+  "compressibility-factor": compressibilityFactor,
+  "brownian-motion": brownianMotion,
+  "random-walk": randomWalk,
+  diffusion,
+  "einstein-relation": einsteinRelation,
+  "degrees-of-freedom": degreesOfFreedom,
+  "equipartition-theorem": equipartitionTheorem,
+  phonon,
+  "debye-temperature": debyeTemperature,
 };
 
 /** The full article about a term; undefined if it has only its stored text. */

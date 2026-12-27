@@ -2453,8 +2453,8 @@ const FIGURE_GUIDES: Readonly<Record<string, FigureGuide>> = {
     trySteps: 4,
     terms: ["brownian-motion", "boltzmann-factor", "boltzmann-constant"],
     physicists: ["jean-baptiste-perrin", "albert-einstein"],
-    equations: [],
-    problems: [],
+    equations: ["grain-height-distribution"],
+    problems: ["brownian-motion-challenge-a-column-of-grains"],
   },
   CrystalCountScene: {
     namespace: "crystalCount",

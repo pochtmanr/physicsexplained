@@ -1,0 +1,60 @@
+{
+  "statement": "Carbon dioxide, CO₂, is a straight molecule: three atoms in a line. (a) Count its vibrations, then all the squares in its energy, and find the C_V that classical equipartition predicts. (b) At 298 K the measured molar heat capacity at constant pressure is 37.1 J/(mol·K). Find the measured C_V and how much of their full classical share the vibrations hold, on average, as a percentage. Use R = 8.314 J/(mol·K) and treat the gas as ideal.",
+  "steps": {
+    "vibrations": {
+      "prompt": "Three atoms have 3 × 3 = 9 independent motions. How many of them are vibrations in a straight molecule?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Three: 9 − 3 of flight − 3 of turning.",
+          "why": "That is right for a bent molecule such as water. A straight molecule turns about only two axes, so one more motion is left for vibration."
+        },
+        {
+          "id": "b",
+          "text": "Four: 9 − 3 of flight − 2 of turning."
+        },
+        {
+          "id": "c",
+          "text": "Two: one for each bond.",
+          "why": "Two is the number of stretching vibrations. The molecule can also bend, in two directions."
+        },
+        {
+          "id": "d",
+          "text": "Nine: every motion of an atom is a vibration.",
+          "why": "Some combinations carry the molecule along or turn it as a whole without changing its shape. Those are not vibrations."
+        }
+      ]
+    },
+    "f": {
+      "prompt": "Find the number f of squares in the classical energy.",
+      "hint": "Three of flight, two of turning, and two for each vibration.",
+      "commonMistakes": [
+        "counted each vibration once: it has a kinetic and an elastic square"
+      ]
+    },
+    "C_classical": {
+      "prompt": "Find the C_V that classical equipartition predicts.",
+      "hint": "C_V = (f/2) R.",
+      "commonMistakes": [
+        "used f R"
+      ]
+    },
+    "C_V": {
+      "prompt": "Find the measured C_V at 298 K.",
+      "hint": "For an ideal gas C_P − C_V = R.",
+      "commonMistakes": [
+        "added R instead of taking it off"
+      ]
+    },
+    "vib": {
+      "prompt": "Find how much of their full share the four vibrations hold, in percent.",
+      "hint": "Take 5/2 R for flight and turning from the measured C_V. Divide what is left by the full share of the vibrations, 4R.",
+      "commonMistakes": [
+        "divided by the whole classical C_V",
+        "forgot to take off the 5/2 R of flight and turning"
+      ]
+    }
+  },
+  "finalAnswerProse": "f = 13 and the classical C_V is 54.0 J/(mol·K). The measured one is 28.8 J/(mol·K), and the vibrations hold about 24 % of their full share.",
+  "walkthrough": "Nine motions, less three of flight and two of turning, leave four vibrations: two stretches and a bend that can happen in two directions.\n\nf = 3 + 2 + 2 × 4 = 13, so classical physics predicts C_V = 6.5 × 8.314 = 54.0 J/(mol·K).\n\nMeasured: C_V = 37.1 − 8.314 = 28.8 J/(mol·K), which is 3.46 R. Flight and turning take 2.5 R, and 0.96 R is left for the vibrations. Their full share is 4R, so they hold 0.96/4 = 24 %.\n\nMost of this is in the bend. Its quantum corresponds to 960 K, low enough to be partly awake in a room, while the two stretches need 1997 K and 3380 K. The formula for one vibration gives 0.45 R for each direction of bending at 298 K, 0.06 R for the slower stretch and almost nothing for the faster one: 0.96 R in all, as measured."
+}

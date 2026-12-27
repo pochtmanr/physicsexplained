@@ -32,7 +32,7 @@ import {
 } from "./plot";
 
 /**
- * FIG.16b — the Boltzmann factor exp(−E/kT) on a logarithmic axis, where each
+ * FIG.18c — the Boltzmann factor exp(−E/kT) on a logarithmic axis, where each
  * temperature is a straight line of slope −1/kT. The barrier E_a cuts all
  * four lines; the readouts give the factor at each crossing.
  */

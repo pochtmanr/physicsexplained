@@ -757,14 +757,14 @@ numbers into a `ScenePanel` with a `SceneReadout`. 36 of these also build rows w
 - classical-mechanics (15): ActionReaction, Beats, Collision, CoupledPendulum, DampedPendulum,
   DragRegimes, EnergyBowl, FMa, FirstLaw, FreeFall, FrictionRamp, InclinedPlane, KinematicsGraph,
   TangentZoom, TerminalVelocity
-- thermodynamics (48): BicyclePump, BoltzmannFactor, BrownianWalk,
+- thermodynamics (45): BicyclePump, BoltzmannFactor, BrownianWalk,
   CalorimeterMixture, CarnotCycle, ClausiusVsKelvin, CloudFormation, CoinMultiplicity, CvCpPiston,
   CycleWork, DegreesOfFreedom, EngineEfficiencyBars, EntropyMixing, EquipartitionFailure,
-  FirstLawAccounting, FluctuationScaling, FourFreeEnergies, GasLawsTriple, HeatingCurve,
+  FirstLawAccounting, FluctuationScaling, FourFreeEnergies, HeatingCurve,
   IdealVsRealGas, IsothermalVsAdiabatic, JohnsonNyquist, JoulePaddle, LoschmidtReversal,
   MaxwellBoltzmann, MaxwellsDemon, MolecularPressure, MultiplicityToEntropy, PartitionToThermo,
-  PerpetualMotion, PerrinCounting, PhaseDiagram, PvDiagram, ReversibleMovies,
-  ReversibleVsIrreversibleDs, ReversibleVsIrreversible, RmsSpeed, RumfordCannon, SpecificHeatBar,
+  PerpetualMotion, PhaseDiagram, PvDiagram, ReversibleMovies,
+  ReversibleVsIrreversibleDs, ReversibleVsIrreversible, RumfordCannon, SpecificHeatBar,
   SternExperiment, Supercooling, SzilardEngine, ThermalEquilibrium, Thermoscope, TsDiagramRedux,
   TsDiagram, TwoBoxGas, TwoLevelSystem
 - electromagnetism (11): CapacitorCharging, ConductorChargeDistribution, EnergyDensity,

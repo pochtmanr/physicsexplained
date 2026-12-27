@@ -1825,5 +1825,230 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eddington_Memorial_on_Príncipe.jpg",
     "modified": null
+  },
+  "johannes-van-der-waals/with-kamerlingh-onnes.avif": {
+    "width": 691,
+    "height": 980,
+    "credit": "Unknown photographer, about 1908, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heike_Kamerlingh_Onnes_and_Johannes_Diderik_van_der_Waals.jpg",
+    "modified": null
+  },
+  "johannes-van-der-waals/isotherms-1881.avif": {
+    "width": 960,
+    "height": 1548,
+    "credit": "J. D. van der Waals, Die Continuität des gasförmigen und flüssigen Zustandes, 1881, via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/diecontinuittde00waalgoog",
+    "modified": "Cropped"
+  },
+  "daniel-bernoulli/hydrodynamica-title-1738.avif": {
+    "width": 883,
+    "height": 1214,
+    "credit": "D. Bernoulli, Hydrodynamica, 1738, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:HYDRODYNAMICA,_Danielis_Bernoulli.png",
+    "modified": null
+  },
+  "daniel-bernoulli/gas-piston-1738.avif": {
+    "width": 567,
+    "height": 655,
+    "credit": "D. Bernoulli, Hydrodynamica, 1738, via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/bub_gb_VP5xrx373N4C",
+    "modified": "Cropped"
+  },
+  "august-kronig/grundzuege-page-317.avif": {
+    "width": 946,
+    "height": 1571,
+    "credit": "A. Krönig, Annalen der Physik 99, 1856, via Zenodo",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://zenodo.org/records/1423642",
+    "modified": "Cropped"
+  },
+  "august-kronig/antikritik-title-1865.avif": {
+    "width": 900,
+    "height": 1561,
+    "credit": "A. Krönig, Wie kritisirt man chemische Lehrbücher?, 1865, via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/wiekritisirtmanc00kruoft",
+    "modified": null
+  },
+  "otto-stern/zurich-1913.avif": {
+    "width": 1280,
+    "height": 865,
+    "credit": "Unknown photographer, 1913, ETH-Bibliothek Zürich, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Einstein,_Albert_und_Kollegen_am_Physik-Labor_ETH-Portrait-Portr_10750.tif",
+    "modified": null
+  },
+  "otto-stern/frankfurt-plaque.avif": {
+    "width": 1100,
+    "height": 959,
+    "credit": "Frank Behnsen, 2010, via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FFM_Physikalischer_Verein_Stern-Gerlach-Tafel.jpg",
+    "modified": "Cropped"
+  },
+  "robert-boyle/air-pump-1662.avif": {
+    "width": 980,
+    "height": 1597,
+    "credit": "Robert Boyle, New Experiments Physico-Mechanical, 2nd edition, Oxford, 1662; Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/bim_early-english-books-1641-1700_new-experiments-physico-_boyle-robert_1662",
+    "modified": "Cropped"
+  },
+  "robert-boyle/compression-table-1662.avif": {
+    "width": 1300,
+    "height": 1339,
+    "credit": "Robert Boyle, A Defence of the Doctrine Touching the Spring and Weight of the Air, London, 1662, p. 60; Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/bim_early-english-books-1641-1700_a-defence-of-the-doctrin_boyle-robert_1662",
+    "modified": "Cropped"
+  },
+  "jacques-charles/gonesse-1783.avif": {
+    "width": 820,
+    "height": 1592,
+    "credit": "Unknown engraver, 1783, published by Esnauts et Rapilly, Paris; Bibliothèque nationale de France",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chute_du_1er_Globe_enlevé_le_27_Août_au_Champ_de_Mars_près_le_Bourg_de_Gonnesse._12_-_estampe_-_btv1b550016439.jpg",
+    "modified": null
+  },
+  "jacques-charles/tuileries-1783.avif": {
+    "width": 1130,
+    "height": 1594,
+    "credit": "Unknown engraver, 1783, published by Vachez, Paris; Musée Carnavalet, Paris",
+    "license": "CC0",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Départ_de_M._M._Charles_%26_Robert,_du_Jardin_des_Tuileries_dans_leur_Machine_Aërostatique,_le_1er_Décembre_1783._G.43169.jpg",
+    "modified": null
+  },
+  "joseph-louis-gay-lussac/expansion-apparatus-1802.avif": {
+    "width": 1300,
+    "height": 1352,
+    "credit": "W. W. Randall (ed.), The Expansion of Gases by Heat, New York, 1902, p. 39; Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/expansionofgases00randrich",
+    "modified": "Cropped"
+  },
+  "joseph-louis-gay-lussac/balloon-1804.avif": {
+    "width": 972,
+    "height": 1422,
+    "credit": "Romanet & Cie, Paris, about 1890 to 1900; Library of Congress",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Early_flight_02561u_(5).jpg",
+    "modified": null
+  },
+  "amedeo-avogadro/essay-1811.avif": {
+    "width": 1080,
+    "height": 1599,
+    "credit": "Journal de physique, de chimie et d'histoire naturelle, vol. 73, Paris, 1811, p. 58; Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/journaldephysiqu73pari",
+    "modified": "Cropped"
+  },
+  "amedeo-avogadro/ammonia-volumes.avif": {
+    "width": 618,
+    "height": 431,
+    "credit": "Antoni Salvà, 2009, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AvogadroNH3.png",
+    "modified": null
+  },
+  "robert-brown/clarkia-1814.avif": {
+    "width": 786,
+    "height": 1317,
+    "credit": "Frederick Pursh, Flora Americae Septentrionalis, London, 1814, plate 11, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ClarkiaPulchella.jpg",
+    "modified": null
+  },
+  "robert-brown/brief-account.avif": {
+    "width": 865,
+    "height": 1400,
+    "credit": "The Miscellaneous Botanical Works of Robert Brown, volume 1, London, 1866, via the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/miscellaneousbot01brow",
+    "modified": "Cropped"
+  },
+  "jean-baptiste-perrin/grain-layers-1909.avif": {
+    "width": 1277,
+    "height": 1600,
+    "credit": "Jean Perrin, Mouvement brownien et molécules, Journal de physique, 1910, scan by F0x1, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mouvement_brownien_et_mol%C3%A9cules-f1.png",
+    "modified": null
+  },
+  "jean-baptiste-perrin/three-tracks-1909.avif": {
+    "width": 1376,
+    "height": 1059,
+    "credit": "Jean Perrin, Mouvement brownien et molécules, Journal de physique, 1910, scan by F0x1, via Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mouvement_brownien_et_mol%C3%A9cules-f2.png",
+    "modified": null
+  },
+  "marian-smoluchowski/paper-1906.avif": {
+    "width": 892,
+    "height": 1600,
+    "credit": "Annalen der Physik, volume 21, 1906, copy of the Jagiellonian University, via the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/jbc.bj.uj.edu.pl.FIZART_SMOLUCHOWSKI_00065",
+    "modified": null
+  },
+  "marian-smoluchowski/copernicus-society.avif": {
+    "width": 1500,
+    "height": 1264,
+    "credit": "Unknown photographer, before 1913, Archiwum Nauki PAN i PAU, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cz%C5%82onkowie_Polskiego_Towarzystwa_Przyrodnik%C3%B3w_im._Kopernika.jpg",
+    "modified": null
+  },
+  "marian-smoluchowski/recurrence-1915.avif": {
+    "width": 1068,
+    "height": 1600,
+    "credit": "Physikalische Zeitschrift, volume 16, 1915, copy of the Jagiellonian University, via the Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/jbc.bj.uj.edu.pl.FIZART_SMOLUCHOWSKI_00045",
+    "modified": null
+  },
+  "peter-debye/powder-camera.avif": {
+    "width": 1200,
+    "height": 1200,
+    "credit": "Armin Kübelbeck, 2010, via Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Debye-Scherrer-Kamera_01.jpg",
+    "modified": null
+  },
+  "peter-debye/powder-films.avif": {
+    "width": 1332,
+    "height": 499,
+    "credit": "Oguenther, 2011, via Wikimedia Commons",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pulveraufnahmen.jpg",
+    "modified": null
   }
 }

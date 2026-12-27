@@ -5,97 +5,156 @@ import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { MolecularPressureScene } from "@/components/physics/pressure-from-molecular-collisions/molecular-pressure-scene";
-import { RmsSpeedScene } from "@/components/physics/pressure-from-molecular-collisions/rms-speed-scene";
+import { MeanFreePathScene } from "@/components/physics/pressure-from-molecular-collisions/mean-free-path-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Daniel Bernoulli", href: "/physicists/daniel-bernoulli" },
   { type: "physicist", label: "August Krönig", href: "/physicists/august-kronig" },
+  { type: "physicist", label: "Rudolf Clausius", href: "/physicists/rudolf-clausius" },
   { type: "physicist", label: "James Clerk Maxwell", href: "/physicists/james-clerk-maxwell" },
+  { type: "physicist", label: "Josef Loschmidt", href: "/physicists/josef-loschmidt" },
   { type: "term", label: "Kinetic theory", href: "/dictionary/kinetic-theory" },
+  { type: "term", label: "Pressure", href: "/dictionary/pressure" },
   { type: "term", label: "RMS speed", href: "/dictionary/rms-speed" },
   { type: "term", label: "Mean free path", href: "/dictionary/mean-free-path" },
-  { type: "term", label: "Pressure", href: "/dictionary/pressure" },
+  { type: "term", label: "Viscosity", href: "/dictionary/viscosity" },
 ]}>
 
 <TopicHeader
   eyebrow="FIG.17 · KINETIC THEORY"
   title="PRESSURE FROM MOLECULAR COLLISIONS"
-  subtitle="Temperature, it turns out, is just kinetic energy per molecule."
+  subtitle="A gas pushes on its walls with countless small blows, and their strength tells its temperature."
 />
 
-<Section index={1} title="A picture a century too early">
+<Section index={1} title="A piston held up by blows">
 
-In 1738, deep in his *Hydrodynamica*, <PhysicistLink slug="daniel-bernoulli" /> drew a picture no one was ready for. A gas, he wrote, is not a continuous fluid but a crowd of minute particles flying in all directions, and the pressure it exerts on the walls of its container is simply the accumulated patter of those particles striking the wall and bouncing back. Compress the gas into half the space and the particles strike twice as often — there is Boyle's law, falling out of mechanics rather than measurement.
+In 1738 <PhysicistLink slug="daniel-bernoulli">Daniel Bernoulli</PhysicistLink>, professor at Basel, published the *Hydrodynamica*, a book about moving water. Its tenth section is about air. Imagine, he wrote, an upright cylinder closed by a piston with a weight on it, and let the space below "contain very minute corpuscles, which are driven hither and thither with a very rapid motion" (from the translation in Magie's *Source Book in Physics*). They strike the piston again and again. Their blows hold it up, and we call the result the <Term slug="pressure">pressure</Term> of the air.
 
-The idea was 120 years ahead of its time. Chemists went on treating gases as continuous media, and Bernoulli's collision picture lay dormant until <Term slug="kinetic-theory" /> was reborn in the 1850s — first in a terse 1856 paper by <PhysicistLink slug="august-kronig" />, then in Rudolf Clausius's fuller 1857 treatment, and finally in the hands of <PhysicistLink slug="james-clerk-maxwell" />. What Bernoulli had glimpsed, they made exact.
+He then drew consequences from the picture. Push the piston down, and the pressure grows for two reasons: more particles lie next to the piston, and each of them comes back to it sooner. Taking both together, and the particles as very small, he found that pressure goes as one over volume. That is the law [Boyle had measured](/thermodynamics/the-ideal-gas-law), now with a cause. Heating the air makes the particles faster. The pressure must then grow as the *square* of their speed, because faster particles strike both more often and harder.
+
+It was all correct, and for more than a century hardly anyone used it. This page follows his argument in modern letters, and then asks what he did not: how far does one of these particles get before it meets another?
 
 </Section>
 
-<Section index={2} title="From one molecule to the whole wall">
+<Section index={2} title="One molecule, one wall">
 
-Follow a single molecule of mass $m$ in a cubic box of side $L$, moving toward the right-hand wall with $x$-velocity $v_x$. It strikes, rebounds elastically, and reverses its $x$-momentum. The wall therefore receives
+Put $N$ molecules, each of mass $m$, into a cubic box of side $L$. Follow one of them. Only the part of its velocity that points at a given wall matters for that wall; call it $v_x$. The molecule strikes and rebounds in an <Term slug="elastic-collision">elastic collision</Term>. Its <Term slug="momentum">momentum</Term> towards the wall was $mv_x$ before and $-mv_x$ after, so the wall has received the difference:
 
-<EquationBlock id="EQ.01">$$\Delta p = 2 m v_x$$</EquationBlock>
+<EquationBlock id="EQ.01">
+$$\Delta p = 2 m v_x$$
+</EquationBlock>
 
-In words: each bounce hands the wall twice the molecule's $x$-momentum, because the molecule arrives with $+mv_x$ and leaves with $-mv_x$. Between hits the molecule crosses the box and back, a round trip of $2L$, so it strikes that wall $v_x/2L$ times per second. The force from one molecule is $\Delta p$ times that rate, $m v_x^2 / L$; summing over all $N$ molecules and dividing by the wall area $L^2$ gives the pressure. Averaging the three directions ($\langle v_x^2\rangle = \tfrac13\langle v^2\rangle$) yields the central result of kinetic theory:
+It comes back to the same wall after crossing the box and returning, a distance $2L$, so it strikes $v_x/2L$ times a second. Force is momentum delivered per second. From this one molecule the wall feels, on average, the force $2mv_x \cdot v_x/2L = m v_x^2/L$. Here is Bernoulli's square: one factor of $v_x$ from the strength of a blow, one from the number of blows.
 
-<EquationBlock id="EQ.02">$$P V = \tfrac{1}{3} N m \langle v^2 \rangle$$</EquationBlock>
+Now add up all $N$ molecules and divide by the area $L^2$ of the wall. The pressure is $P = N m \langle v_x^2\rangle/L^3$, where the angle brackets mean an average over the molecules, and $L^3$ is the volume $V$. No direction in the box is special, so $\langle v_x^2\rangle$, $\langle v_y^2\rangle$ and $\langle v_z^2\rangle$ are equal, and by Pythagoras they add up to $\langle v^2\rangle$. Each is a third of it:
 
-In words: the pressure times the volume equals one-third of the total molecular mass times the average squared speed. No chemistry enters — only mass, count, and motion.
+<EquationBlock id="EQ.02">
+$$P V = \tfrac{1}{3} N m \langle v^2 \rangle$$
+</EquationBlock>
 
-<SceneCard caption="FIG.17a — pressure as bookkeeping over collisions. Point molecules bounce off the walls; the scene sums the impulse 2m·|v⊥| delivered at every bounce and divides by the wall length to get a measured pressure, shown beside the kinetic-theory prediction Nm⟨v²⟩/2A. Raise the molecule count or the temperature and the two readouts climb together — direct evidence that pressure is nothing but collisions.">
+The molecules in this argument never meet. Real ones do, all the time. But in a thin gas a collision only passes momentum from one molecule to another, and what one fails to bring to the wall the other brings instead.
+
+<SceneCard caption="FIG.17a — pressure, counted blow by blow. Point molecules fly about in a flat box, and every push they give its walls is added up. The bars show the pressure measured in each short stretch of time, the solid line is their mean, and the dashed line is what the kinetic theory expects." className="w-full">
   <MolecularPressureScene />
 </SceneCard>
 
+The figure does the bookkeeping. Its world is a sheet with two dimensions, so a third becomes a half and the pressure is a force per length of wall, but the argument is the same. Halve the length of the box and the pressure doubles, as Boyle found. Double the temperature and it doubles again, with blows that are $\sqrt2$ times stronger and $\sqrt2$ times as frequent. The bars never stop jumping, because the wall is hit by a finite number of molecules. A square centimetre of your skin receives about $3\times10^{23}$ blows a second from the air, and with numbers like that the jumps are far too small to feel.
+
 </Section>
 
-<Section index={3} title="What temperature really is">
+<Section index={3} title="What the temperature measures">
 
-Set the kinetic result beside the empirical ideal gas law from the [previous topic](/thermodynamics/the-ideal-gas-law), $PV = N k_B T$. The left sides are identical, so the right sides must be too:
+Experiment gives another expression for the same product, the [ideal gas law](/thermodynamics/the-ideal-gas-law) $PV = Nk_BT$. Set it equal to EQ.02, and the number of molecules drops out:
 
-<EquationBlock id="EQ.03">$$\tfrac{1}{2} m \langle v^2 \rangle = \tfrac{3}{2} k_B T$$</EquationBlock>
+<EquationBlock id="EQ.03">
+$$\tfrac{1}{2} m \langle v^2 \rangle = \tfrac{3}{2} k_B T$$
+</EquationBlock>
 
-In words: the average translational kinetic energy of a molecule is exactly $\tfrac{3}{2} k_B T$ — three halves of Boltzmann's constant times the absolute temperature, and nothing else. This is one of the deepest sentences in physics. Temperature is not a substance, not a fluid, not "caloric." It *is* the mean kinetic energy of molecular motion, measured in the currency of $k_B$. A hotter gas is a faster gas; that is all "hot" means at the molecular level.
+In a gas, <Term slug="temperature">temperature</Term> tells us the mean <Term slug="kinetic-energy">kinetic energy</Term> with which a molecule travels. At 300 K it is $6.21\times10^{-21}\ \text{J}$, whatever the gas. Molecules can also turn and vibrate, and that energy is not counted here; it belongs to [equipartition](/thermodynamics/equipartition-and-degrees-of-freedom). Nor is EQ.03 the definition of temperature. It holds for the flight of molecules that obey classical mechanics, and it fails for the electrons in a metal or the light in an oven. The definition that covers everything is [the one through entropy](/thermodynamics/microstates-and-macrostates).
+
+Solve for the speed, and we get the root-mean-square speed, or <Term slug="rms-speed">rms speed</Term>:
+
+<EquationBlock id="EQ.04">
+$$v_{\text{rms}} = \sqrt{\langle v^2 \rangle} = \sqrt{\frac{3 k_B T}{m}}$$
+</EquationBlock>
+
+For nitrogen at 300 K it is 517 m/s. That is faster than sound, which crosses the same gas at 353 m/s, and it has to be: a sound wave is handed on by these very molecules and cannot outrun them. Hydrogen, fourteen times lighter, has 1927 m/s.
 
 <Callout variant="intuition">
-Two gases at the same temperature — hydrogen and xenon, say — have the *same* average kinetic energy per molecule, not the same speed. Since the energy is $\tfrac12 m v^2$, the light molecule must move much faster to carry the same energy. Temperature equalises energy, not velocity.
+Mix hydrogen and xenon and wait. They come to the same temperature, so their molecules have the same mean energy. They do not have the same speed. The light ones are eight times faster, and that is just enough to make up for their small mass.
 </Callout>
 
+This is part of the reason why the Earth has kept its nitrogen and holds almost no free hydrogen. What counts is the thin top of the atmosphere, at roughly 1000 K. Hydrogen is there as single atoms with an rms speed near 5 km/s, about half of what it takes to escape, so the fast few in the gas do get away. Nitrogen molecules at the same temperature reach less than 1 km/s and stay. Heat is not the only exit: much of the hydrogen that leaves today gets its speed from electric and magnetic processes up there.
+
 </Section>
 
-<Section index={4} title="Root-mean-square speed">
+<Section index={4} title="A century of neglect">
 
-Solving the energy relation for the speed gives the root-mean-square velocity, the natural "typical" speed of the distribution:
+Bernoulli's idea was found again more than once. In 1821 John Herapath published a theory of heat as motion in the *Annals of Philosophy*. In December 1845 the Royal Society received a paper from John James Waterston, a Scottish engineer teaching in Bombay. It contained the square of the speed, the link with temperature, and the equal mean energies of light and heavy molecules. One referee called it "nothing but nonsense, unfit even for reading before the Society". Only an abstract appeared, and Waterston had kept no copy. <PhysicistLink slug="john-william-strutt-rayleigh">Lord Rayleigh</PhysicistLink> found the manuscript in the archives and had it published in 1892, nine years after its author's death. He thought that the refusal had held back the subject by ten or fifteen years.
 
-<EquationBlock id="EQ.04">$$v_{\text{rms}} = \sqrt{\langle v^2 \rangle} = \sqrt{\frac{3 k_B T}{m}}$$</EquationBlock>
+By then others had built the theory. <PhysicistLink slug="august-kronig">August Krönig</PhysicistLink>, a teacher in Berlin, published a short account in 1856. It moved <PhysicistLink slug="rudolf-clausius">Rudolf Clausius</PhysicistLink> to print his own fuller version in 1857. Clausius worked out the speeds for gases at the melting point of ice: 461 m/s for oxygen, 492 for nitrogen, 1844 for hydrogen. This was the start of the <Term slug="kinetic-theory">kinetic theory</Term> that is taught today, and at once it ran into trouble.
 
-In words: the typical molecular speed grows with the square root of temperature and falls with the square root of mass. Put numbers in. Nitrogen at room temperature moves at about $510$ m/s — faster than a rifle bullet. Hydrogen, fourteen times lighter, races at about $1900$ m/s. That mass dependence has a planetary consequence: a molecule can escape Earth's gravity if a meaningful fraction of the distribution exceeds the escape speed of $11.2$ km/s. For light, fast hydrogen and helium the high-speed tail leaks away over geological time, which is why Earth's atmosphere is almost devoid of them; heavy, sluggish nitrogen and oxygen stay bound. The <Term slug="rms-speed" /> is the bridge between a laboratory thermometer and the composition of a planet's air.
+</Section>
 
-<SceneCard caption="FIG.17b — the spread of speeds at a given temperature. Six thousand molecules sampled from the gas, histogrammed by speed, with the most-probable, mean, and root-mean-square speeds marked (they always fall in that order). Switch the species: lighter gases shift right, heavier gases left. Raise the temperature and the whole distribution slides toward higher speeds and flattens — the high-speed tail that lets hydrogen escape.">
-  <RmsSpeedScene />
+<Section index={5} title="How far a molecule gets">
+
+The objection came in 1858 from Christophorus Buys Ballot, a Dutch meteorologist. If molecules cross a room in a hundredth of a second, why does tobacco smoke hang in it in layers? Why does it take so long before we smell a gas released at the far end?
+
+Clausius answered the same year. A molecule does move at hundreds of metres a second, but not for long in one direction. It has a size, so it soon hits another and flies off somewhere else. What matters is the average distance between two collisions, the <Term slug="mean-free-path">mean free path</Term> $\lambda$.
+
+Take the molecules as hard spheres of diameter $d$. Two of them collide when their centres come within $d$ of each other. A moving molecule therefore sweeps out a tube of cross-section $\pi d^2$, and it hits every molecule whose centre lies inside. With $n = N/V$ molecules in each unit of volume, a path of length $\ell$ meets $n\pi d^2\ell$ of them. That would give one collision in every $1/(n\pi d^2)$ if the others stood still. They move too. For two molecules of a gas the mean speed *relative to each other* is $\sqrt2$ times the mean speed of one, so the collisions come $\sqrt2$ times as often:
+
+<EquationBlock id="EQ.05">
+$$\lambda = \frac{1}{\sqrt{2}\,\pi d^2 n} = \frac{k_B T}{\sqrt{2}\,\pi d^2 P}$$
+</EquationBlock>
+
+For nitrogen, with $d = 0.37\ \text{nm}$, at 300 K and one atmosphere, $\lambda = 67\ \text{nm}$. This is some 180 times the size of the molecule and 20 times the average distance to its neighbours. At its mean speed of 476 m/s it covers that in $1.4\times10^{-10}\ \text{s}$, so it is hit about seven billion times a second.
+
+<SceneCard caption="FIG.17b — the path of one molecule, from hit to hit. Set how many molecules there are and how large they are. Below the window the path is pulled straight, with a mark at every collision, beside a ruler marked in steps of the mean free path that the formula for a flat gas gives." className="w-full">
+  <MeanFreePathScene />
 </SceneCard>
 
-</Section>
+The figure tests the idea on a flat gas of discs. There a disc sweeps a strip of width $2d$, not a tube, and the formula becomes $\lambda = 1/(2\sqrt2\,d\,n)$, with $n$ counted per area. Single paths are of all lengths, and only their average settles down. In the sheet, discs twice as wide make the path half as long. In space the same change makes it four times shorter, because the target is an area.
 
-<Section index={5} title="Hotter means faster">
-
-It is worth dwelling on how much this picture overturned. For Galileo, heat was a quality; for the eighteenth century, an invisible fluid called caloric that flowed from hot to cold. Bernoulli glimpsed the truth, but it was Clausius and Maxwell who made it quantitative: the "hotness" of a body is the disordered kinetic energy of its molecules, and temperature is that energy per molecule per degree of freedom.
-
-The qualifier "translational" matters. The $\tfrac{3}{2} k_B T$ counts only the energy of a molecule moving through space — its three directions of travel. A molecule that can also spin or vibrate stores energy in those motions too, and the bookkeeping of how energy spreads across every available mode is the subject of [equipartition](/thermodynamics/equipartition-and-degrees-of-freedom). For a single atom with nowhere to put energy but motion, though, the translational energy is the whole story, and temperature and speed are one and the same.
+So Buys Ballot had his answer. A molecule that changes direction billions of times a second gets nowhere fast. It performs a [random walk](/thermodynamics/brownian-motion), and by <Term slug="diffusion">diffusion</Term> alone a scent would need about 14 hours to spread over one metre. When it reaches you sooner, moving air has carried it.
 
 </Section>
 
-<Section index={6} title="And in a liquid?">
+<Section index={6} title="Thin air rubs as hard as thick">
 
-If pressure in a gas is molecular bombardment, what is pressure in a liquid? The same mechanism, but obscured. In a liquid the molecules are packed shoulder to shoulder and pull on one another with strong cohesive forces; the outward pressure they exert by their thermal motion is opposed by that inward attraction. The net pressure you measure is the small difference between two large quantities — the kinetic "bombardment" pushing out and the cohesion pulling in. It is why a liquid is nearly incompressible and why its pressure rises so steeply with depth. The full treatment belongs to the fluids branch; here it is enough to note that the collision picture does not stop at the edge of the gas phase — it merely gets harder to see.
+A gas has <Term slug="viscosity">viscosity</Term>: layers that slide past each other drag on each other. Kinetic theory explains why. Molecules cross all the time from the faster layer into the slower one and bring their extra momentum with them, while others cross the opposite way with too little. Each carries the momentum of the place of its last collision, about one $\lambda$ away. The more molecules cross, the faster they move and the further they come, the stronger the drag:
+
+<EquationBlock id="EQ.06">
+$$\eta = \tfrac{1}{3}\, \rho\, \bar v\, \lambda$$
+</EquationBlock>
+
+Here $\rho = nm$ is the density and $\bar v$ the mean speed. The factor $\tfrac13$ comes from a rough average over directions. For nitrogen at 300 K the formula gives 12 µPa·s, where the measured value is 17.9. A full calculation for hard spheres puts 0.50 in the place of $\tfrac13$ and removes the gap.
+
+Now look at the pressure. Pump out half the gas, and $\rho$ is halved. But $\lambda$ is doubled, since it goes as $1/n$. Their product does not change. Half as many molecules carry momentum twice as far, and the viscosity of the gas does not depend on its pressure.
+
+<PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink> derived this in his "Illustrations of the Dynamical Theory of Gases" of 1860. "Such a consequence of a mathematical theory is very startling," he wrote, "and the only experiment I have met with on the subject does not seem to confirm it." From a measurement by Stokes he worked out the free path in air, one part in 447 000 of an inch, or 57 nm. Then he built an experiment of his own. Three glass discs hung on a wire between fixed ones, inside a glass receiver that could be pumped out. He set them swinging to and fro and timed how fast the swings died away. The report was read to the Royal Society on 8 February 1866. Between 30 inches of mercury and half an inch, a factor of sixty, the drag of the air was the same.
+
+<Callout variant="note">
+The drag of air also led to the size of molecules. The free path contains their number and their width in one combination, and the volume of the same matter as a liquid contains them in another. In 1865 <PhysicistLink slug="josef-loschmidt">Josef Loschmidt</PhysicistLink> solved for both.
+</Callout>
+
+The experiment also showed where the picture was too simple. For hard spheres, warming the gas changes the drag only through $\bar v$, so it should grow as $\sqrt T$. Maxwell found it growing almost as $T$ itself. Later measurements put air between the two. Molecules are not hard: a fast one can press closer to another before it is turned away, so to a fast molecule the others look smaller.
+
+And there is a limit to the thinness. At a pressure of 1 Pa the free path in nitrogen is 7 mm. Once it is longer than the gap between the walls, molecules fly from wall to wall without meeting, and $\lambda$ in EQ.06 is replaced by the size of the gap. From there on the drag does fall with the pressure. So does the heat that the gas conducts, which is why the space between the walls of a vacuum flask has to be pumped out so well. Taking out half the air would achieve almost nothing.
 
 </Section>
 
-<Section index={7} title="Not all the same speed">
+<Section index={7} title="Where the crowd is too dense">
 
-The scene above already gives the game away: the molecules do not all move at $v_{\text{rms}}$. They spread across a whole range of speeds, from nearly still to several times the average, and the *shape* of that spread is not arbitrary. It is fixed by the same symmetry and statistics that govern any large collection of independent random motions.
+The derivation needs molecules that are small compared with the distances between them and that act on each other only when they touch. Compress a gas far enough and neither is true. The molecules take up room themselves, which raises the pressure, and they attract one another at short range, which lowers it. The [ideal gas law](/thermodynamics/the-ideal-gas-law) page shows how real gases stray to both sides.
 
-Pinning down that shape — deriving the precise probability of finding a molecule at any given speed — was Maxwell's achievement of 1859, and it produced the [first probability distribution in the history of physics](/thermodynamics/the-maxwell-boltzmann-distribution). With the average speed in hand from this topic, the next asks the harder question: how are the speeds distributed about it, and why does the answer look the way it does?
+In a liquid the molecules are always in touch. They have the same mean kinetic energy as in a gas at the same temperature, and by themselves their blows would amount to a pressure of more than a thousand atmospheres in water. Attraction holds almost all of it back. What a gauge reads is the small difference between two large quantities. A free path no longer means anything, and the viscosity has another cause: molecules have to squeeze past their neighbours, which is easier when they are hot. So warm honey runs faster, while warm air drags more.
+
+</Section>
+
+<Section index={8} title="What's next — not all at the same speed">
+
+Everything on this page rests on averages. One $\langle v^2\rangle$ gave the pressure and the temperature, and one $\bar v$ gave the viscosity. But the average is not the gas. Collisions make some molecules fast and others slow, over and over, and yet the share that moves at any given speed stays fixed. Which share, and why? The escape of hydrogen, the evaporation of a puddle and the rate of a chemical reaction all depend on the fast few and not on the average. Next: [the Maxwell–Boltzmann distribution](/thermodynamics/the-maxwell-boltzmann-distribution).
 
 </Section>
 

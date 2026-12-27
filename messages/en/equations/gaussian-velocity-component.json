@@ -1,0 +1,15 @@
+{
+  "name": "Gaussian Distribution of a Velocity Component",
+  "whatItSolves": "Gives the distribution of one component of molecular velocity, say along x, in a gas in equilibrium. It is a bell curve centred on zero whose variance is k_B T/m.",
+  "whenToUse": "Questions about motion along one line: the Doppler broadening of a spectral line, the rate at which molecules reach a wall, or building the distribution of speeds from its three components.",
+  "whenNotTo": "For the speed, which is never negative and follows the Maxwell–Boltzmann speed distribution. For quantum gases at low temperature or high density.",
+  "commonMistakes": "Taking the most probable component, zero, for the most probable speed. Reading g(v_x) as a probability; it must be multiplied by a range of velocity. Using the molar mass with k_B.",
+  "validity": "Holds for a classical gas in thermal equilibrium and at rest as a whole. A gas that flows has the same curve centred on the velocity of the flow. The area under the curve is 1.",
+  "symbols": {
+    "g": "Probability per unit velocity of finding a molecule with the component v_x.",
+    "v_x": "Component of the velocity along one direction, positive or negative.",
+    "m": "Mass of one molecule.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

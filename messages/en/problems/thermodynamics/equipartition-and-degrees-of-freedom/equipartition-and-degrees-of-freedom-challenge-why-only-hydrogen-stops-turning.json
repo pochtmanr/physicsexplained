@@ -1,0 +1,54 @@
+{
+  "statement": "The energy of a turning molecule comes in steps whose size is set by the rotational temperature θ_rot = ħ²/(2Ik), where I is the moment of inertia about an axis through the middle, across the bond. Take a hydrogen molecule as two atoms of mass 1.674 × 10⁻²⁷ kg held 75.1 pm apart, and a nitrogen molecule as two atoms of mass 23.25 × 10⁻²⁷ kg held 110 pm apart. Use ħ = 1.0546 × 10⁻³⁴ J·s and k = 1.3806 × 10⁻²³ J/K. Find θ_rot for both, and explain why cold hydrogen gas loses its heat capacity of turning and cold nitrogen gas does not.",
+  "steps": {
+    "I_H": {
+      "prompt": "Find the moment of inertia of the hydrogen molecule, in units of 10⁻⁴⁸ kg·m².",
+      "hint": "Each atom is d/2 from the middle, so I = 2 × m (d/2)² = m d²/2.",
+      "commonMistakes": [
+        "used the whole bond length as the distance from the axis",
+        "forgot that there are two atoms"
+      ]
+    },
+    "theta_H": {
+      "prompt": "Find θ_rot for hydrogen, in kelvin.",
+      "hint": "θ_rot = ħ²/(2Ik), with everything in SI units.",
+      "commonMistakes": [
+        "used h instead of ħ, which makes the result 39 times too large",
+        "left picometres unconverted"
+      ]
+    },
+    "theta_N": {
+      "prompt": "Find θ_rot for nitrogen, in kelvin.",
+      "hint": "The same formula with the mass and bond length of nitrogen. The result should be far smaller.",
+      "commonMistakes": [
+        "kept the hydrogen bond length"
+      ]
+    },
+    "verdict": {
+      "prompt": "At atmospheric pressure hydrogen boils at 20 K and nitrogen at 77 K. Why does only hydrogen show the loss?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nitrogen molecules attract each other, and that keeps them turning.",
+          "why": "Attraction would hinder turning, not help it, and in a thin gas it hardly matters. The size of the energy step decides."
+        },
+        {
+          "id": "b",
+          "text": "Hydrogen molecules are lighter, so they move faster and have no time to turn.",
+          "why": "At one temperature both gases have the same average energy of flight. Speed of flight does not enter θ_rot."
+        },
+        {
+          "id": "c",
+          "text": "Nitrogen has a larger θ_rot, so its turning is harder to stop.",
+          "why": "It is the other way round: θ_rot of nitrogen is smaller, and a small step is easy to climb."
+        },
+        {
+          "id": "d",
+          "text": "Nitrogen turns liquid at 77 K, long before it is as cold as its θ_rot; hydrogen is still a gas far below its own."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "I ≈ 4.72 × 10⁻⁴⁸ kg·m², θ_rot ≈ 85 K for hydrogen and about 2.9 K for nitrogen.",
+  "walkthrough": "For two equal atoms I = m d²/2. Hydrogen: I = 1.674 × 10⁻²⁷ × (75.1 × 10⁻¹²)² / 2 = 4.72 × 10⁻⁴⁸ kg·m².\n\nθ_rot = (1.0546 × 10⁻³⁴)² / (2 × 4.72 × 10⁻⁴⁸ × 1.3806 × 10⁻²³) = 85.3 K.\n\nNitrogen: the atoms are 13.9 times as heavy and the bond is 1.46 times as long, so I is 29.8 times as large and θ_rot is 85.3/29.8 = 2.86 K.\n\nHydrogen is a gas down to 20 K, a quarter of its θ_rot, so its turning can be frozen out while it is still a gas. Nitrogen is a liquid below 77 K, 27 times its θ_rot. In every state in which nitrogen is a gas at ordinary pressure, the steps are tiny beside kT and the molecules turn as classical physics says. This is why the first crack in equipartition for gases was found in hydrogen."
+}

@@ -1,0 +1,116 @@
+{
+  "glossary": [
+    {
+      "slug": "boyles-law",
+      "title": "Boyle's law",
+      "subtitle": "At a fixed temperature the pressure of a gas is inversely proportional to its volume: half the space, twice the pressure.",
+      "definition": [
+        "Boyle's law says that the pressure of a fixed amount of gas is inversely proportional to its volume, as long as the temperature does not change. Squeeze a gas into half the space and its pressure doubles. The product PV stays the same.",
+        "The reason lies in the molecules. In half the space there are twice as many in every cubic centimetre. They are just as fast as before, so twice as many blows land on the walls each second.",
+        "The law holds well for thin gases. Nitrogen at 300 K, squeezed from 1 to 40 bar, takes 0.3% less room than it says; carbon dioxide takes 23% less. A gas squeezed fast grows hot, and then its pressure rises by more than the law says."
+      ],
+      "history": "Robert Boyle printed 25 readings on air squeezed by mercury in a bent glass tube in 1662; none is more than 1.2% off the law. Richard Towneley and Henry Power had been working on the same question. Edme Mariotte published the law in France in 1679, and there it carries his name.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "robert-boyle"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ideal-gas-law"
+        }
+      ]
+    },
+    {
+      "slug": "charles-law",
+      "title": "Charles's law",
+      "subtitle": "At constant pressure the volume of a gas is proportional to its temperature in kelvin, for every gas alike.",
+      "definition": [
+        "Charles's law says that a gas kept at constant pressure takes up a volume proportional to its temperature, counted from absolute zero. From 300 K to 600 K the volume doubles. For every degree of warming a gas gains 1/273 of the volume it has at 0 °C.",
+        "A hot-air balloon flies by this law. Warmed from 15 °C to 100 °C, each cubic metre of air needs 1.295 cubic metres. The surplus leaves through the open mouth, and the balloon can lift as much as the air it has lost.",
+        "On a graph of volume against temperature the lines of all gases aim at zero volume near −273.15 °C. No gas follows its line that far, because each one turns liquid first."
+      ],
+      "history": "Joseph Louis Gay-Lussac read his measurements to the Institute in Paris on 31 January 1802 and mentioned that Jacques Charles had noticed the same 15 years before without publishing it. John Dalton had reported equal expansion of all gases in October 1801. Some books call the rule Gay-Lussac's law.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "jacques-charles",
+        "joseph-louis-gay-lussac"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ideal-gas-law"
+        }
+      ]
+    },
+    {
+      "slug": "gas-constant",
+      "title": "Gas constant",
+      "subtitle": "R = 8.314 J/(mol·K), the one number that links pressure, volume and temperature for a mole of any thin gas.",
+      "definition": [
+        "The gas constant R is the number that links the pressure, volume and temperature of one mole of any thin gas: R = PV/nT = 8.314 J/(mol·K). It is the R in PV = nRT. Real gases give slightly different values, and all of them approach R as the pressure goes to zero.",
+        "R is an energy for each mole and each kelvin. One mole of gas warmed by one kelvin at constant pressure does 8.314 joules of work as it swells. For the same reason its heat capacity at constant pressure is larger than the one at constant volume by R.",
+        "Divided by Avogadro's number, R becomes the Boltzmann constant, which belongs to a single molecule. Both factors have had fixed values since 2019, so R is exact: 8.31446261815324 J/(mol·K). With litres and atmospheres it is 0.08206 L·atm/(mol·K)."
+      ],
+      "history": "Benoît Clapeyron used the letter R in 1834, for a constant that differed from gas to gas; he did not say why he chose it. August Horstmann wrote the law with one constant for a mole of any gas in 1873, and Dmitri Mendeleev did the same in 1874. In 1988 the speed of sound in argon gave R to 1.7 parts in a million. Since 2019 it needs no measuring.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "amedeo-avogadro"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ideal-gas-law"
+        }
+      ]
+    },
+    {
+      "slug": "ideal-gas-law",
+      "title": "Ideal gas law",
+      "subtitle": "PV = nRT: any one of the pressure, volume, temperature and amount of a thin gas follows from the other three.",
+      "definition": [
+        "The ideal gas law says how the pressure P, volume V, temperature T and amount n of a gas hang together: PV = nRT, with the gas constant R = 8.314 J/(mol·K). Know three of them, and the fourth follows. T must be in kelvin and P above vacuum.",
+        "An ideal gas is one that obeys the law exactly: its molecules take up no room and feel nothing of one another except when they collide. Boyle's, Charles's and Avogadro's laws are the special cases in which two of the four quantities are held fixed.",
+        "Real gases come close when they are thin and well above the temperature at which they turn liquid. Air in a room is within 0.1%. At 300 K and 40 bar nitrogen is off by 0.4% and carbon dioxide by 23%."
+      ],
+      "history": "Benoît Clapeyron joined the laws of pressure and temperature in one equation in 1834. August Krönig in 1856 and Rudolf Clausius in 1857 derived it from molecules in motion. In 1873 August Horstmann wrote it for one mole with the same constant for every gas, and Johannes van der Waals extended it to dense gases.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "robert-boyle",
+        "jacques-charles",
+        "amedeo-avogadro"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ideal-gas-law"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "pressure-from-molecular-collisions"
+        }
+      ]
+    },
+    {
+      "slug": "mole",
+      "title": "Mole",
+      "subtitle": "The unit for an amount of matter: 6.02214076 × 10²³ particles of any kind. Symbol mol.",
+      "definition": [
+        "A mole is the unit for an amount of matter, counted in particles. One mole of anything is 6.02214076 × 10²³ of it, a number called Avogadro's number. It is a counting word like dozen, for things as small as atoms.",
+        "The mass of a mole in grams is the mass of one particle in atomic mass units: 18.0 grams for water, 55.8 for iron. Dividing a mass by this molar mass gives the number of moles. A mole of any gas takes the same room, 24.6 litres at 300 K and one atmosphere.",
+        "Chemical reactions are recipes that count particles. Two moles of hydrogen and one of oxygen make two moles of water: in grams, 4.0 and 32 make 36."
+      ],
+      "history": "Wilhelm Ostwald called the molecular weight in grams a Mol in a laboratory handbook of 1893, from the German word for molecule. In 1971 the mole became a base unit of the SI, as the number of atoms in 12 grams of carbon-12. Since 20 May 2019 the number itself is fixed.",
+      "category": "unit",
+      "relatedPhysicists": [
+        "amedeo-avogadro"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-ideal-gas-law"
+        }
+      ]
+    }
+  ]
+}

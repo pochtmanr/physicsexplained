@@ -1,0 +1,61 @@
+{
+  "statement": "A steel tank holds nitrogen. A gauge shows that the pressure is P = 1.80 × 10⁵ Pa, and weighing the tank shows that the density of the gas is rho = 2.00 kg/m³. Write the rms speed of the molecules in terms of P and rho, and find its value. Then find the temperature and the mean free path. A molecule has a mass of 4.65 × 10⁻²⁶ kg and a diameter of 0.37 nm, and k_B = 1.380649 × 10⁻²³ J/K.",
+  "steps": {
+    "approach": {
+      "prompt": "You know neither the number of molecules nor the volume of the tank. Can you still find the rms speed?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "No. PV = ⅓Nm⟨v²⟩ needs both N and V.",
+          "why": "It needs them only in the combination Nm/V, and that is the density."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because Nm/V is the density, which has been measured."
+        },
+        {
+          "id": "c",
+          "text": "Yes, but only if the temperature is measured as well.",
+          "why": "The temperature is another way to the same speed. Pressure and density are enough, and then they give the temperature."
+        },
+        {
+          "id": "d",
+          "text": "Yes, because the pressure alone fixes the speed.",
+          "why": "A dense gas of slow molecules and a thin gas of fast ones can have the same pressure."
+        }
+      ]
+    },
+    "v_formula": {
+      "prompt": "Write the rms speed as a formula in P and rho.",
+      "hint": "Divide PV = ⅓Nm⟨v²⟩ by V and use rho = Nm/V.",
+      "commonMistakes": [
+        "left out the factor of 3",
+        "forgot the square root"
+      ]
+    },
+    "v": {
+      "prompt": "Find the rms speed.",
+      "hint": "Put P in pascals and rho in kg/m³ into your formula.",
+      "commonMistakes": [
+        "used 180 for the pressure"
+      ]
+    },
+    "T": {
+      "prompt": "Find the temperature.",
+      "hint": "m·v² = 3·k_B·T.",
+      "commonMistakes": [
+        "used m·v² = 2·k_B·T, which belongs to the most probable speed"
+      ]
+    },
+    "lam": {
+      "prompt": "Find the mean free path, in nanometres.",
+      "hint": "λ = 1/(√2·π·d²·n), and n = rho/m.",
+      "commonMistakes": [
+        "used the density in kg/m³ for n",
+        "used the radius of the molecule"
+      ]
+    }
+  },
+  "finalAnswerProse": "The rms speed is √(3P/ρ) = 520 m/s, the temperature 303 K, and the mean free path 38.2 nm.",
+  "walkthrough": "Divide PV = ⅓Nm⟨v²⟩ by V. The combination Nm/V is the density, so P = ⅓ρ⟨v²⟩ and the rms speed is √(3P/ρ) = √(3 × 1.80 × 10⁵/2.00) = 520 m/s. A gauge and a balance have measured the speed of molecules.\n\nThe temperature is T = mv²/(3k_B) = 4.65 × 10⁻²⁶ × 2.70 × 10⁵/(3 × 1.380649 × 10⁻²³) = 303 K, or 30 °C.\n\nThere are n = 2.00/(4.65 × 10⁻²⁶) = 4.30 × 10²⁵ molecules in a cubic metre. The free path is 1/(6.08 × 10⁻¹⁹ × 4.30 × 10²⁵) = 3.82 × 10⁻⁸ m, or 38.2 nm. It is shorter than the 67 nm at one atmosphere because the gas is denser. If the closed tank is heated, the pressure and the speeds rise, but the free path stays as it is: neither n nor d has changed."
+}

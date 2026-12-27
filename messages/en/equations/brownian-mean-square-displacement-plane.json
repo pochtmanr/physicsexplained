@@ -1,0 +1,13 @@
+{
+  "name": "Mean Square Displacement in a Plane",
+  "whatItSolves": "Gives the average of the squared distance, seen in a plane, that a diffusing particle has moved after a time t. It is the sum of the equal shares 2Dt of the two axes.",
+  "whenToUse": "Analysing tracks seen through a microscope or a camera, which show motion in a plane. Finding the diffusion coefficient D from the slope of the mean square distance against time.",
+  "whenNotTo": "For the displacement along a single axis, which has 2Dt, or in space, which has 6Dt. When the fluid flows: a drift adds a part that grows as the square of the time.",
+  "commonMistakes": "Using the factor 2 or 6 for a picture in a plane. Averaging the distances and then squaring, which gives a smaller number than averaging the squares. Reading D from one short track, whose squared distance can be far from the average.",
+  "validity": "Holds for free diffusion in a still fluid, for times long compared with the time in which the particle forgets its velocity. For a grain of one micrometre in water that is less than a millionth of a second.",
+  "symbols": {
+    "r2": "Mean of the squared distance in the plane, taken over many particles or over many stretches of one track.",
+    "D": "Diffusion coefficient of the particle in the fluid.",
+    "t": "Time elapsed."
+  }
+}

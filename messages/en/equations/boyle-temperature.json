@@ -1,0 +1,14 @@
+{
+  "name": "Boyle Temperature",
+  "whatItSolves": "Gives the temperature at which a thin gas follows Boyle's law best, because the attraction between its molecules and the room they take up cancel. This is the estimate of the van der Waals equation.",
+  "whenToUse": "Judging which way a real gas departs from the ideal gas law: below this temperature its compressibility factor first falls below 1 as the pressure rises, above it the factor is larger than 1 from the start.",
+  "whenNotTo": "For accurate values: the equation gives 426 K for nitrogen, where measurements give about 325 K. At high pressure, where the two effects no longer cancel.",
+  "commonMistakes": "Confusing it with the boiling point or with the critical temperature, which is 8/27 of it in the van der Waals equation. Using a and b in units that do not match R.",
+  "validity": "An estimate from the van der Waals equation, for a gas at low density.",
+  "symbols": {
+    "T_B": "Boyle temperature.",
+    "a": "Van der Waals constant for the attraction between molecules.",
+    "b": "Van der Waals constant for the volume of the molecules, per mole.",
+    "R": "Molar gas constant."
+  }
+}

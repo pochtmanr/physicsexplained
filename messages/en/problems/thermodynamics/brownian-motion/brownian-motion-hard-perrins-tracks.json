@@ -1,0 +1,55 @@
+{
+  "statement": "In a series from Jean Perrin's laboratory, published in 1909, 50 grains of radius 0.212 µm were marked every 30 s in water at 290 K, whose viscosity is 1.1 mPa·s. The mean square of the displacement along one axis in 30 s was 50.2 µm². What does it give for Avogadro's number? Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "D": {
+      "prompt": "Find the diffusion coefficient, in µm²/s.",
+      "hint": "Along one axis the mean square displacement is 2Dt.",
+      "commonMistakes": [
+        "divided by 4t, which belongs to the distance in the plane",
+        "divided by t only"
+      ]
+    },
+    "k": {
+      "prompt": "Find the Boltzmann constant from it, in units of 10⁻²³ J/K.",
+      "hint": "Solve the Stokes–Einstein relation for k_B: k_B = 6πηrD/T. One µm²/s is 10⁻¹² m²/s.",
+      "commonMistakes": [
+        "turned µm²/s into m²/s with 10⁻⁶ in place of 10⁻¹²",
+        "used the diameter of the grain"
+      ]
+    },
+    "N": {
+      "prompt": "Find Avogadro's number, in units of 10²³ per mole.",
+      "hint": "Divide the gas constant by the k_B you found.",
+      "commonMistakes": [
+        "multiplied R by k_B",
+        "used today's k_B, which gives back today's N_A and tests nothing"
+      ]
+    },
+    "approach": {
+      "prompt": "Each grain was followed for 2 minutes, so about 200 displacements were measured. Chance alone then leaves an uncertainty of about 7%. How should the result be judged against today's 6.02 × 10²³?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It is about 9% too high, a little more than one standard deviation. It agrees as well as such a series can."
+        },
+        {
+          "id": "b",
+          "text": "It is wrong, since it differs from the exact value.",
+          "why": "A measured value without its uncertainty says nothing. The difference is about as large as chance alone would make it."
+        },
+        {
+          "id": "c",
+          "text": "It proves that Stokes's drag does not hold for such small grains.",
+          "why": "A failure of the law would have to exceed the uncertainty of the measurement. Perrin also tested the law separately and found that it holds."
+        },
+        {
+          "id": "d",
+          "text": "It is exact, because the errors of 200 displacements cancel.",
+          "why": "They cancel only in part. The error falls as one over the root of the number, and for 200 it is still 7%."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "D is 0.837 µm²/s, which gives k_B = 1.27 × 10⁻²³ J/K and N_A = 6.56 × 10²³ per mole. Perrin printed 66 × 10²² for this line of his table.",
+  "walkthrough": "D = 50.2/(2 × 30) = 0.837 µm²/s = 8.37 × 10⁻¹³ m²/s.\n\nThe drag coefficient is 6π × 1.1 × 10⁻³ × 0.212 × 10⁻⁶ = 4.396 × 10⁻⁹ kg/s. Then k_B = 4.396 × 10⁻⁹ × 8.367 × 10⁻¹³/290 = 1.268 × 10⁻²³ J/K.\n\nN_A = 8.314/(1.268 × 10⁻²³) = 6.56 × 10²³ per mole.\n\nToday's value is 6.022 × 10²³, so this one is 9% too high. With 200 displacements in the plane the standard deviation is 1/√200 = 7%. Other lines of the same table, with fewer displacements, run from 59 to 89 × 10²², as one should expect."
+}

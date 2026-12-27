@@ -5,97 +5,154 @@ import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { BrownianWalkScene } from "@/components/physics/brownian-motion/brownian-walk-scene";
-import { PerrinCountingScene } from "@/components/physics/brownian-motion/perrin-counting-scene";
+import { BrownianEnsembleScene } from "@/components/physics/brownian-motion/brownian-ensemble-scene";
+import { PerrinHeightScene } from "@/components/physics/perrin-height-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Robert Brown", href: "/physicists/robert-brown" },
   { type: "physicist", label: "Albert Einstein", href: "/physicists/albert-einstein" },
+  { type: "physicist", label: "Marian Smoluchowski", href: "/physicists/marian-smoluchowski" },
   { type: "physicist", label: "Jean Perrin", href: "/physicists/jean-baptiste-perrin" },
   { type: "term", label: "Brownian motion", href: "/dictionary/brownian-motion" },
+  { type: "term", label: "Random walk", href: "/dictionary/random-walk" },
   { type: "term", label: "Diffusion", href: "/dictionary/diffusion" },
   { type: "term", label: "Einstein relation", href: "/dictionary/einstein-relation" },
-  { type: "term", label: "Random walk", href: "/dictionary/random-walk" },
+  { type: "term", label: "Avogadro's number", href: "/dictionary/avogadro-number" },
 ]}>
 
 <TopicHeader
   eyebrow="FIG.20 · KINETIC THEORY"
   title="BROWNIAN MOTION"
-  subtitle="The jitter of pollen grains that finally made atoms undeniable."
+  subtitle="The jitter of tiny grains in water that finally made atoms undeniable."
 />
 
-<Section index={1} title="The jitter that would not stop">
+<Section index={1} title="Particles that would not keep still">
 
-In the summer of 1827 the Scottish botanist <PhysicistLink slug="robert-brown" /> set a microscope on pollen grains of the wildflower *Clarkia pulchella* suspended in water. Inside the grains were still smaller particles, and those particles would not hold still. They jiggled, ceaselessly and erratically, with no current to push them and no pattern to follow. Brown's first thought was that he was watching life — pollen, after all, is the male gamete of a plant. So he tried pollen from plants dead for a century. It jittered too. He tried ground glass, powdered coal, even a fragment chipped from the Sphinx. Everything small enough jittered. Whatever caused <Term slug="brownian-motion" />, it was not alive.
+In June 1827, in London, the botanist <PhysicistLink slug="robert-brown">Robert Brown</PhysicistLink> put pollen of the wildflower *Clarkia pulchella* in water and looked at it through a lens with a focal length of less than a millimetre. The pollen grains contain much smaller particles, some 6 to 8 micrometres long. Those particles were moving. They wandered, turned and never came to rest. After watching many times he was satisfied that neither currents in the water nor its slow evaporation was the cause.
 
-For seventy-eight years no one could say what it was. The motion was too persistent to be convection, too universal to be chemistry, too fine to be vibration of the bench. It sat in the literature as a curiosity — an itch physics could not scratch.
+At first he thought he had found something that belongs to living matter. So he tried matter that had never lived. He crushed a piece of window glass, and the fine dust moved in the same way. So did powdered granite, and a crumb of the Sphinx. Anything ground fine enough to float for a while would do. Later he shook water into almond oil, which left tiny drops wrapped in oil, some with a single particle inside. There was no neighbour to push it and hardly any evaporation, and it went on moving "with undiminished activity".
+
+Brown did not know why. He had shown what <Term slug="brownian-motion">Brownian motion</Term> is not: not life, not a current, not a drying drop. In 1829 he complained that people reported him as saying that the particles were alive.
 
 </Section>
 
-<Section index={2} title="Einstein's reluctant atoms">
+<Section index={2} title="Who suspected the molecules">
 
-The answer came in 1905, from a 26-year-old patent clerk who was not even trying to explain Brown. <PhysicistLink slug="albert-einstein" /> was after bigger game: a way to prove that atoms exist. In one of his *annus mirabilis* papers — *Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen* ("On the motion of small particles suspended in a stationary liquid, as required by the molecular-kinetic theory of heat") — he argued that a visible grain immersed in water is ceaselessly bombarded by the water's molecules. At any instant the kicks from one side slightly outnumber those from the other, and the grain lurches. A moment later the imbalance points elsewhere. The grain executes a <Term slug="random-walk" />.
+Most physicists took the motion for something like dust dancing in a sunbeam, and left it there. A few looked harder. In 1863 Christian Wiener in Karlsruhe concluded that the cause lay in the liquid itself. Others in Italy and Belgium named the molecules outright. In 1888 Louis-Georges Gouy in Lyon made the best observations so far. The smaller the grain, the livelier it is. What it is made of does not matter. Heat makes it livelier, a thick liquid slows it, two close neighbours move without regard to each other, and it never stops. Gouy traced it to the thermal motion of the liquid, though he thought that the molecules had to move together in groups to have any effect. So the idea that molecules are behind it is much older than its proof.
 
-Einstein's triumph was to make this quantitative. He showed that the average of the *squared* displacement of the grain grows in direct proportion to time:
+The proof needed a number. On 11 May 1905 the *Annalen der Physik* received a paper by <PhysicistLink slug="albert-einstein">Albert Einstein</PhysicistLink>, then a patent clerk in Bern. If heat is the motion of molecules, he argued, then visible grains in a liquid must move too, and he worked out how far. He did not claim to have explained Brown. It was possible, he wrote, that the motions he predicted were the same as the Brownian ones, but what he knew of those was "so imprecise that I could not form a judgement on the question". Soon afterwards a colleague in Jena told him that Gouy, among others, was already convinced of the molecular cause. His next paper on the subject, sent in that December, has Brownian motion in its title.
 
-<EquationBlock id="EQ.01">$$\langle x^2 \rangle = 2 D t$$</EquationBlock>
+</Section>
 
-In words: track the grain's wandering along one axis, square how far it has drifted, average over many grains, and that average rises as a straight line in time — with a slope set by the <Term slug="diffusion" /> coefficient $D$. Not the displacement but its *square* is the well-behaved quantity, because the wandering is as likely to go left as right and the raw displacement averages to nothing.
+<Section index={3} title="The track of one grain">
 
-<SceneCard caption="FIG.20a — one grain on its random walk, kicked anew every frame. The trail fades behind it; beside the box the running mean-square displacement ⟨r²⟩ climbs in a straight line — the diffusion law ⟨r²⟩ = 4Dt in two dimensions. Crank the kick magnitude: the line steepens (D grows) but the path stays a wander, never a drift.">
+Why should a grain move at all, when molecules strike it from every side? It is struck about $10^{20}$ times a second, by the estimate of <PhysicistLink slug="marian-smoluchowski">Marian Smoluchowski</PhysicistLink>, who worked out his own theory of the motion in 1906. The blows nearly cancel, but not exactly, just as a million tosses of a coin hardly ever give exactly half a million heads. A little is always left over, now this way, now that.
+
+A grain of radius $0.5\ \mu\text{m}$ shares in the heat like any molecule, and [equipartition](/thermodynamics/equipartition-and-degrees-of-freedom) gives it an rms speed of about $5\ \text{mm/s}$. Nobody saw such a speed. Observers had measured a few micrometres per second, a thousand times less, and this was held against the molecular explanation. Smoluchowski and Einstein saw the reason. The drag of the water makes the grain forget its velocity in less than a ten-millionth of a second. What the eye follows is the sum of countless short darts, each far too small to see.
+
+<SceneCard caption="FIG.20a — the track of one grain, marked at equal intervals. A simulated grain of radius 0.5 µm wanders in water for 25 minutes. The line joins the places where it was marked, every 30 seconds to begin with, as in Jean Perrin's drawings of 1909. Mark the same track more often and the line grows longer, though the grain has done nothing different. The dashed ring is the root mean square distance of many such grains. One grain owes it nothing.">
   <BrownianWalkScene />
 </SceneCard>
 
+So the speed read from such a track means nothing. Mark the same grain every second and not every 30 seconds, and the line becomes more than five times as long. Mark it still more often and the line grows again. Perrin remarked that the curve reminded him of the curves without a tangent that mathematicians had invented. What does have a meaning is the distance between two marks.
+
 </Section>
 
-<Section index={3} title="Why the square root">
+<Section index={4} title="Why the square is the thing to measure">
 
-The random walk hides a counter-intuitive arithmetic. Take $N$ steps, each of root-mean-square length $\ell$, in independent random directions. You do *not* travel a distance $N\ell$ — that would require every step to point the same way. Because the directions are random, the displacements partly cancel, and the typical distance from the start grows only as the square root of the number of steps:
+After a while the velocity is forgotten, and each stretch of the track is independent of the one before. This is a <Term slug="random-walk">random walk</Term>. Let the steps be $\mathbf{s}_1, \mathbf{s}_2, \dots, \mathbf{s}_N$. The square of the distance from the start is
 
-<EquationBlock id="EQ.02">$$\sqrt{\langle r^2 \rangle} \sim \ell \sqrt{N}$$</EquationBlock>
+$$r^2 = (\mathbf{s}_1 + \mathbf{s}_2 + \dots + \mathbf{s}_N)^2 = \sum_i s_i^2 + 2\sum_{i<j} \mathbf{s}_i\cdot\mathbf{s}_j$$
 
-In words: a drunkard taking a hundred random steps ends up only about ten step-lengths from the lamppost, not a hundred. Quadruple the time and you only double the distance. This square-root law is the fingerprint of diffusion everywhere it appears — heat spreading through metal, perfume crossing a room, a pollutant dispersing in groundwater. It is why a still room takes minutes, not seconds, to carry a scent across it, even though the molecules themselves move at hundreds of metres per second.
+Now average over many grains. The product of two independent steps is as often positive as negative, so the second sum averages to zero. Only the squares are left. If the steps have the root mean square length $\ell$,
+
+<EquationBlock id="EQ.01">
+$$\langle r^2 \rangle = N\ell^2, \qquad \sqrt{\langle r^2\rangle} = \ell\sqrt N$$
+</EquationBlock>
+
+A hundred steps carry a walker ten steps from the start, not a hundred. And since the number of steps grows with time, the mean *square* grows evenly with time. How fast it does so is described by the <Term slug="diffusion">diffusion coefficient</Term> $D$. For the displacement along one axis the convention is
+
+<EquationBlock id="EQ.02">
+$$\langle x^2 \rangle = 2Dt$$
+</EquationBlock>
+
+and in the plane of a microscope, where two axes contribute equally,
+
+<EquationBlock id="EQ.03">
+$$\langle r^2 \rangle = \langle x^2 \rangle + \langle y^2 \rangle = 4Dt$$
+</EquationBlock>
+
+These are statements about many grains, or about many stretches of one track. A single grain can be back near its start after an hour.
 
 <Callout variant="intuition">
-Ballistic motion covers distance ∝ time. Diffusion covers distance ∝ √time. The difference is the whole reason mixing by diffusion alone is so slow — and why life invented stirring, blood flow, and lungs to beat it.
+Twice the distance takes four times as long. Molecules of a scent diffuse in air with a coefficient of about $10^{-5}\ \text{m}^2/\text{s}$. To spread five metres that way they would need about two weeks. When you smell coffee from across the room within a minute, moving air has brought it.
 </Callout>
 
 </Section>
 
-<Section index={4} title="Einstein–Stokes: the bridge to atoms">
+<Section index={5} title="What sets the pace">
 
-Einstein went further and pinned down $D$ itself. A grain being kicked is also being dragged: the same water that jostles it resists its motion with viscous friction. Balancing the two — the thermal energy driving the walk against the Stokes drag opposing it — gives the <Term slug="einstein-relation" />:
+Einstein found $D$ by an argument that never mentions a single collision. Think of many equal grains in a tall vessel of water, under some steady force. Take their weight: gravity pulls them down, and the jitter spreads them upwards. In the end their number stops changing at every height. Two things can be said about that state.
 
-<EquationBlock id="EQ.03">$$D = \frac{k_B T}{6\pi \eta r}$$</EquationBlock>
+First, the grains behave like a gas. If there are $n$ of them per unit volume, they exert a pressure $nk_BT$, just as molecules do. In a layer of thickness $dh$ this pressure must change by just enough to hold the grains up: $k_BT\,dn = -n\,m'g\,dh$, where $m'g$ is the weight of a grain less the lift of the water. The solution is an exponential, the same as for the air above us:
 
-In words: the diffusion coefficient equals the thermal energy $k_B T$ divided by the drag a sphere of radius $r$ feels in a fluid of viscosity $\eta$. Every quantity on the right except $k_B$ was measurable in 1905. So a measurement of $D$ — obtained simply by watching grains wander and timing them — would yield Boltzmann's constant, and through $N_A = R/k_B$, the number of molecules in a mole. Einstein had turned a microscope into a scale for atoms.
+<EquationBlock id="EQ.04">
+$$n(h) = n_0\,e^{-m'gh/k_BT}$$
+</EquationBlock>
 
-</Section>
+Second, traffic in both directions is equal. A grain of radius $r$ sinks at the speed where <Term slug="stokes-law">Stokes's</Term> drag $6\pi\eta r v$ equals its weight in water, so a stream $n\,m'g/(6\pi\eta r)$ goes down. Diffusion sends a stream of size $D\,|dn/dh| = D\,n\,m'g/k_BT$ upwards. Set them equal. The number of grains drops out, and so does their weight:
 
-<Section index={5} title="Perrin counts the atoms">
+<EquationBlock id="EQ.05">
+$$D = \frac{k_BT}{6\pi\eta r}$$
+</EquationBlock>
 
-The measurement fell to <PhysicistLink slug="jean-baptiste-perrin" /> in Paris, 1908–1909. He prepared emulsions of gamboge and mastic resin, fractioning them by centrifuge until his spheres were uniform to a known radius. Then he tracked them under the microscope, marking each bead's position at fixed intervals and tallying the displacements. The histogram of displacements was a Gaussian whose width widened as the square root of time, exactly as Einstein required. From its spread he extracted $D$, inverted the Einstein–Stokes relation, and got Avogadro's number: about $6 \times 10^{23}$ per mole — in agreement with values from utterly unrelated methods.
+This is the Stokes–Einstein relation. William Sutherland in Melbourne found it independently and published it in the same year. The weight was only a tool. It is gone from the result, which therefore holds for a grain that does not sink at all. The density of the grain does not appear either, which is what Gouy had noticed. A general law stands behind it, the <Term slug="einstein-relation">Einstein relation</Term>, for which the drag need not be that of a sphere in water. It belongs to the page on [fluctuations and dissipation](/thermodynamics/fluctuations-and-dissipation).
 
-<SceneCard caption="FIG.20b — Perrin's experiment in miniature. A field of suspended spheres jitters; each observation records how far a bead has wandered after a fixed time t. Thousands of those displacements pile into a histogram, and a Gaussian emerges whose width σ = √(2Dt) grows as √t — drag the time and watch it widen. The readout runs the inversion with laboratory η, r and T: measured spread → D → Boltzmann's constant → Avogadro's number.">
-  <PerrinCountingScene />
+For $r = 0.5\ \mu\text{m}$ in water at 20 °C, where $\eta = 1.0\times10^{-3}\ \text{Pa·s}$, it gives $D = 4.3\times10^{-13}\ \text{m}^2/\text{s}$. In 30 seconds such a grain moves $\sqrt{2Dt} = 5.1\ \mu\text{m}$ along each axis, ten times its own radius. That is easy to see and to measure. And everything in the relation can be measured in a laboratory except $k_B$. So a microscope, a clock and a thermometer can weigh a molecule:
+
+$$k_B = \frac{6\pi\eta r D}{T}, \qquad N_A = \frac{R}{k_B}$$
+
+<SceneCard caption="FIG.20b — many grains, and the constant read from their tracks. All simulated grains are drawn as if they had started at one point. The graph shows the mean of r² against time, beside the line 4Dt. Every 30 seconds each grain is marked, and the squares of the displacements give a value of D with its statistical error. With the radius, the viscosity and the temperature it gives back k and Avogadro's number. Choose the grains and the liquid, and see how many grains a good value takes.">
+  <BrownianEnsembleScene />
 </SceneCard>
 
-That agreement was decisive. For decades Ernst Mach and Wilhelm Ostwald had insisted atoms were a convenient fiction, never to be seen. Perrin's beads were visible, and what moved them could be counted. He collected the 1926 Nobel Prize "for his work on the discontinuous structure of matter," and the atomic hypothesis stopped being a hypothesis.
+The figure is a rehearsal, not evidence, since today's $k_B$ was put into it. What it shows is how good a count can be. With 50 grains and four displacements each there are 200 squares to average, and chance alone leaves an uncertainty of $1/\sqrt{200}$, or 7 %. Perrin's student did the experiment with series of just that size.
 
 </Section>
 
-<Section index={6} title="The deeper symmetry — and the modern reach">
+<Section index={6} title="Perrin's atmosphere in a drop">
 
-Buried in Einstein's analysis is a profound idea. The very molecular collisions that *kick* the grain into motion are the same collisions that *damp* it through viscous drag. Fluctuation and dissipation are two faces of one mechanism: you cannot have a force that randomly drives a particle without also having one that randomly resists it, because they are the same force averaged two different ways. Einstein already sensed this in 1905; it was made into a general theorem — the fluctuation-dissipation theorem — by Nyquist, Callen, Welton and Kubo decades later, and we return to it as the capstone of statistical mechanics.
+In 1908 <PhysicistLink slug="jean-baptiste-perrin">Jean Perrin</PhysicistLink> in Paris began not with the jitter but with EQ.04. If it is true for grains, there must be a tiny atmosphere in every drop of a suspension. He made round grains of gamboge, a yellow resin used as paint, by pouring its solution in alcohol into water. Then he sorted them by size in a centrifuge, again and again for months. In a cell $0.1\ \text{mm}$ deep he counted the grains at one level after another.
 
-Brownian motion long ago outgrew physics. The same mathematics — a random walk with a square-root spreading law — describes a diffusing protein finding its target on DNA, a foraging bacterium, the path of a stock price (Bachelier wrote down the equations for the Paris Bourse in 1900, five years *before* Einstein), and the Black–Scholes model that prices the options traded on it. A thermodynamic idea about pollen grains became a universal language for randomness.
+His most careful series used grains of radius $0.212\ \mu\text{m}$. He counted 13,000 of them at four levels 30 µm apart, and found numbers in the ratio 100 : 47 : 22.6 : 12. Every 30 µm the count falls by about half. In the air over our heads the same takes more than five kilometres.
+
+<SceneCard caption="FIG.20c — the grains thin out with height like the air. The dots are Perrin's own counts at four levels. The solid curve and the drawn grains are what the exponential law predicts for the value of Avogadro's number you choose. The dashed curve belongs to today's value. More molecules in a mole would mean weaker blows, and the grains would lie at the bottom.">
+  <PerrinHeightScene />
+</SceneCard>
+
+The weight of one such grain in water, $8.1\times10^{-17}\ \text{N}$, followed from its size and density. The counts then gave $k_BT$, and with it $N_A = 7.05\times10^{23}$ per mole. Before the experiment nobody could have promised that the count would change at all over a few micrometres, or that the grains would not all end up on the floor. The first would have meant that $N_A$ is nearly zero, the second that it is enormous. The grains chose a value close to the one already guessed from the properties of gases. This work on the settled grains is what the citation of his Nobel Prize of 1926 singles out.
 
 </Section>
 
-<Section index={7} title="The debate closed">
+<Section index={7} title="How good were the numbers">
 
-With Perrin's count, the long argument that ran through this whole module reached its end. The [Maxwell–Boltzmann distribution](/thermodynamics/the-maxwell-boltzmann-distribution) had given molecules a spread of speeds; [equipartition](/thermodynamics/equipartition-and-degrees-of-freedom) had given them a share of energy; now Brownian motion let you *watch* their handiwork and *count* them. Ludwig Boltzmann, who had staked his career on the reality of atoms and died in 1906 amid fierce opposition, did not live to see the verdict — but the verdict was his.
+Then came the tracks. Perrin's student Chaudesaigues marked grains every 30 seconds, 50 grains to a series, and drew the displacements on squared paper. The mean squares grew in proportion to time, and the displacements scattered in the bell curve that a random walk demands. His two best series gave $N_A = 7.3\times10^{23}$ and $6.8\times10^{23}$.
 
-The molecular picture was secure. What remained was to build its machinery in full: to count microstates, define a partition function, and derive thermodynamics from probability. That is statistical mechanics proper, and it is where the thermodynamics story turns next.
+It is often told as if one clean answer had come out. It had not. With the height method, separate series gave $6.5$, $7.0$, $7.2$ and $7.5\times10^{23}$, and one rough series only a range from $5$ to $8$. The tracks gave anything from $5.6$ to $9.4$. Today's value is $6.022\times10^{23}$, so the best series was 17 % too high. Counting explains part of the spread. Some of the errors were not chance. The radius enters EQ.04 as its cube, so a radius wrong by 5 % spoils the result by 15 %. Later René Costantin, in Perrin's laboratory, noticed that a wall close by slows a grain down. Perrin's most careful tracks had been made 6 µm above the bottom of the cell, and gave $6.9$. Measured far from the walls, they gave $6.4$.
+
+What convinced people was the agreement of methods that have nothing to do with each other. The heights of the grains, their wandering and their slow turning each gave an average between $6$ and $7.5\times10^{23}$. Within a few years so did the blue of the sky, the glow of hot bodies and the charge of the electron. If molecules were only a manner of speaking, there would be no reason for such numbers to meet. Wilhelm Ostwald, who had long wanted a science without atoms, [accepted them in 1909](/thermodynamics/boltzmanns-entropy-formula).
+
+<Callout variant="note">
+A motion that never stops looks like a free supply of work. Gouy already worried about this. But the grain takes its energy from the heat of the water and hands it back through the drag, and at one temperature nothing can be gained from the exchange on average.
+</Callout>
+
+The same mathematics had appeared somewhere else before Einstein. In 1900 Louis Bachelier described prices on the Paris stock exchange as a random walk. And the method is still in use: a camera follows particles far too small to have a visible shape, and EQ.05, read for $r$, gives their size.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+The exponential of EQ.04 has now turned up twice in this module: here for heavy grains, and before that for the [speeds of molecules](/thermodynamics/the-maxwell-boltzmann-distribution). In both cases it compares an energy with $k_BT$. That is no accident. Any system in contact with a large body at temperature $T$ shares out its states by the same rule, and adding up all those exponentials gives a single quantity from which its whole thermodynamics can be read. It is the subject of [the partition function](/thermodynamics/the-partition-function).
 
 </Section>
 

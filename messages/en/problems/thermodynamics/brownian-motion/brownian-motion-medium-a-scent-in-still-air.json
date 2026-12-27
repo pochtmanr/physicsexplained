@@ -1,0 +1,47 @@
+{
+  "statement": "Someone opens a bottle of perfume in a room where the air is perfectly still. The molecules of the scent diffuse in air with D = 1.0 × 10⁻⁵ m²/s. How long do they typically need to spread 5.0 m in one direction? How far do they get in an hour?",
+  "steps": {
+    "approach": {
+      "prompt": "Molecules in air move at hundreds of metres per second. Why does that speed not give the answer?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The molecules of a scent are too heavy to move that fast.",
+          "why": "They are slower than air molecules, but only a few times. Even at 100 m/s five metres would take a twentieth of a second."
+        },
+        {
+          "id": "b",
+          "text": "Gravity pulls the scent to the floor before it can spread.",
+          "why": "The weight of a molecule matters only over kilometres. It does not hold the scent back in a room."
+        },
+        {
+          "id": "c",
+          "text": "The speeds of the molecules average to zero, so the scent never moves.",
+          "why": "The average velocity is zero, but the mean square displacement grows all the time."
+        },
+        {
+          "id": "d",
+          "text": "A collision changes the direction every fraction of a micrometre, so the molecules wander and make little headway."
+        }
+      ]
+    },
+    "days": {
+      "prompt": "Find the time after which the root mean square displacement along one axis is 5.0 m, in days.",
+      "hint": "Set 2Dt equal to the square of 5.0 m. A day has 86 400 s.",
+      "commonMistakes": [
+        "did not square the distance",
+        "left the answer in seconds"
+      ]
+    },
+    "x": {
+      "prompt": "Find the root mean square displacement along one axis after one hour, in centimetres.",
+      "hint": "Take the root of 2 × 1.0 × 10⁻⁵ × 3600 m².",
+      "commonMistakes": [
+        "used the time in hours",
+        "scaled the distance in proportion to the time"
+      ]
+    }
+  },
+  "finalAnswerProse": "Diffusion alone needs 14.5 days to carry the scent 5 m. In an hour it gets 26.8 cm. In a real room it is moving air that brings the smell.",
+  "walkthrough": "From x² = 2Dt the time is t = 25/(2 × 1.0 × 10⁻⁵) = 1.25 × 10⁶ s = 14.5 days.\n\nIn one hour the mean square displacement is 2 × 1.0 × 10⁻⁵ × 3600 = 0.072 m², and its root is 0.268 m.\n\nAn hour is 1/347 of the 14.5 days, and the distance is 1/18.6 of 5 m, the root of that ratio.\n\nThat a smell crosses a room in a minute shows that the air is never still. Warm bodies, draughts and breathing keep stirring it."
+}

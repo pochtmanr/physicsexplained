@@ -1,7 +1,7 @@
 {
   "name": "Root-Mean-Square Speed",
-  "whatItSolves": "Gives the root-mean-square speed of the molecules of a gas from its temperature and the mass of one molecule. Nitrogen at room temperature moves at about 510 m/s, hydrogen at about 1900 m/s.",
-  "whenToUse": "Estimating typical molecular speeds. Comparing gases: light molecules move faster at the same temperature, which is why hydrogen and helium escape from the Earth's atmosphere.",
+  "whatItSolves": "Gives the root-mean-square speed of the molecules of a gas from its temperature and the mass of one molecule. At 300 K it is 517 m/s for nitrogen and 1927 m/s for hydrogen.",
+  "whenToUse": "Estimating typical molecular speeds. Comparing gases: at the same temperature light molecules move faster, which is part of the reason why hydrogen and helium escape from the top of the Earth's atmosphere.",
   "whenNotTo": "As the mean speed or the most probable speed, which are smaller: the three stand in the ratio 1.225 : 1.128 : 1.",
   "commonMistakes": "Using the molar mass in grams per mole with k_B. Use the mass of one molecule in kilograms, or the equivalent form with R and the molar mass in kg/mol. Using a temperature in degrees Celsius.",
   "validity": "Holds for a classical ideal gas in thermal equilibrium.",

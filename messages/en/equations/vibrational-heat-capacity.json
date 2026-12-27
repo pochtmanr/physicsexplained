@@ -1,0 +1,17 @@
+{
+  "name": "Heat Capacity of a Quantum Vibration",
+  "whatItSolves": "Gives what one vibration adds to the molar heat capacity at temperature T. Far below the characteristic temperature θ it adds almost nothing; far above θ it adds a full R, the classical value.",
+  "whenToUse": "The vibration of a two-atom molecule in a hot gas. The heat capacity of a solid in Einstein's model, with three such vibrations per atom, which multiplies the result by 3.",
+  "whenNotTo": "For rotation, whose energy levels are spaced differently. For a solid at very low temperature, where the many frequencies of a real lattice give a law in T³. Close to the temperature at which the molecule breaks up.",
+  "commonMistakes": "Taking θ as the temperature at which the vibration is fully awake: at T = θ it holds 92 percent of R, and at a third of θ about 50 percent. Forgetting to square the denominator. Using it once for a solid and forgetting the three directions.",
+  "validity": "Holds for a harmonic oscillator in thermal equilibrium. Real bonds soften when they stretch, so real molecules hold somewhat more at high temperature.",
+  "symbols": {
+    "C_vib": "Contribution of one vibration to the molar heat capacity.",
+    "R": "Molar gas constant.",
+    "theta": "Characteristic temperature of the vibration: the energy of one quantum divided by the Boltzmann constant.",
+    "T": "Absolute temperature.",
+    "h": "Planck constant.",
+    "nu": "Frequency of the vibration.",
+    "k_B": "Boltzmann constant."
+  }
+}

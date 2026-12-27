@@ -12,13 +12,16 @@ export interface Plot {
   top: number;
   width: number;
   height: number;
+  /** Value at the left edge. Default 0. */
+  xMin?: number;
   xMax: number;
   /** Value at the bottom edge and at the top edge. */
   yMin: number;
   yMax: number;
 }
 
-export const plotX = (p: Plot, x: number) => p.left + (x / p.xMax) * p.width;
+export const plotX = (p: Plot, x: number) =>
+  p.left + ((x - (p.xMin ?? 0)) / (p.xMax - (p.xMin ?? 0))) * p.width;
 export const plotY = (p: Plot, y: number) =>
   p.top + p.height - ((y - p.yMin) / (p.yMax - p.yMin)) * p.height;
 
@@ -30,7 +33,8 @@ export function plotHoverX(p: Plot, pointer: ScenePointer | null): number | null
     pointer.x <= p.left + p.width &&
     pointer.y >= p.top &&
     pointer.y <= p.top + p.height;
-  return inside ? ((pointer.x - p.left) / p.width) * p.xMax : null;
+  const min = p.xMin ?? 0;
+  return inside ? min + ((pointer.x - p.left) / p.width) * (p.xMax - min) : null;
 }
 
 interface FrameOptions {
@@ -52,7 +56,8 @@ export function drawPlotFrame(
 ): void {
   const u = (n: number) => n * tokens.scale;
   const bottom = p.top + p.height;
-  const x = niceTicks(0, p.xMax, p.width / u(95));
+  const xMin = p.xMin ?? 0;
+  const x = niceTicks(xMin, p.xMax, p.width / u(95));
   const auto = niceTicks(p.yMin, p.yMax, p.height / u(50));
   const ys = yTicks ?? auto.ticks.map((value) => ({ value, label: formatTick(value, auto.step) }));
 
@@ -60,7 +65,7 @@ export function drawPlotFrame(
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (const tick of x.ticks) {
-    if (tick === 0) continue;
+    if (tick === xMin) continue;
     ctx.moveTo(plotX(p, tick), p.top);
     ctx.lineTo(plotX(p, tick), bottom);
   }
@@ -113,7 +118,8 @@ export function drawCurve(
   ctx.lineJoin = "round";
   ctx.beginPath();
   for (let i = 0; i <= steps; i++) {
-    const x = (i / steps) * p.xMax;
+    const min = p.xMin ?? 0;
+    const x = min + (i / steps) * (p.xMax - min);
     if (i === 0) ctx.moveTo(plotX(p, x), plotY(p, f(x)));
     else ctx.lineTo(plotX(p, x), plotY(p, f(x)));
   }

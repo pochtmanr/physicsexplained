@@ -1,206 +1,236 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useSceneHover,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
+import { ChoiceRow } from "@/components/physics/dictionary-thermodynamics/m14-choice-row";
+import { hollowDot, strokeLine } from "@/components/physics/dictionary-thermodynamics/heat-kit";
+import { gammaAt } from "@/lib/physics/thermodynamics/gas-gamma";
 import {
-  R_GAS,
-  cvOfT,
-  THETA_ROT_H2,
-  THETA_VIB_H2,
-} from "@/lib/physics/thermodynamics/equipartition";
+  HYDROGEN_BREAKUP_FROM,
+  HYDROGEN_TABLE,
+  HYDROGEN_THETA_ROT,
+  HYDROGEN_THETA_VIB,
+  hydrogenShares,
+} from "@/lib/physics/thermodynamics/equipartition-figures";
+
+/** Ends of the logarithmic temperature axis, K. */
+const T_LO = 20;
+const T_HI = 6000;
+const TICKS = [20, 50, 100, 200, 500, 1000, 2000, 5000];
+const FEW_TICKS = [20, 100, 500, 2000];
+/** The vertical axis starts at 1 R and ends at 4 R. */
+const C_LO = 1;
+const C_HI = 4;
+const LEVELS = [
+  [1.5, "3/2"],
+  [2.5, "5/2"],
+  [3.5, "7/2"],
+] as const;
+const CLASSICAL = 3.5;
+const PRESETS = ["50", "100", "300", "1000", "3000"] as const;
+const STEPS = 160;
+const fraction = (T: number) => Math.log(T / T_LO) / Math.log(T_HI / T_LO);
+const temperatureAt = (f: number) => T_LO * Math.pow(T_HI / T_LO, f);
+type Part = "translation" | "rotation" | "vibration";
 
 /**
- * FIG.17b — the heat capacity of hydrogen, where equipartition visibly fails.
- * Classical physics says C_v should be a constant (7/2)R. Instead H₂ climbs a
- * staircase as it warms: (3/2)R while only translation is alive, (5/2)R once
- * rotation thaws near 100 K, (7/2)R once vibration thaws above 1000 K. The
- * steps sit at the rotational and vibrational characteristic temperatures —
- * the fingerprints of quantised energy on a classical-looking curve. Drag the
- * temperature to read C_v off the staircase.
+ * FIG.19b: C_V of ordinary hydrogen gas against temperature, from the levels
+ * of the rotor and the oscillator in gas-gamma.ts, with published table values
+ * as rings and the classical count 7/2 as a line.
  */
-
-const LOG_T_MIN = 1; // 10^1 = 10 K
-const LOG_T_MAX = 4.7; // ~50000 K
-const CV_MIN = 1.0; // in units of R
-const CV_MAX = 4.0;
-
 export function EquipartitionFailureScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const t = useTranslations("scenes.equipartitionFailure");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-  const [logT, setLogT] = useState(2.4); // ~250 K
+  const { width, height } = useSceneSize(containerRef, { ratio: 0.58, maxHeight: 400, minHeight: 300, fullView: "fill" });
+  const [temperature, setTemperature] = useState(300);
+  const now = hydrogenShares(temperature);
 
-  const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.5,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 260,
+  // ---- Layout ----
+  const u = (n: number) => n * tokens.scale;
+  const plot = { left: u(34), right: width - u(14), top: u(28), bottom: height - u(42) };
+  const toX = (T: number) => plot.left + fraction(T) * (plot.right - plot.left);
+  const toT = (x: number) => temperatureAt((x - plot.left) / (plot.right - plot.left));
+  const toY = (c: number) => plot.bottom - ((c - C_LO) / (C_HI - C_LO)) * (plot.bottom - plot.top);
+  const inPlot = (x: number, y: number) => x >= plot.left && x <= plot.right && y >= plot.top && y <= plot.bottom;
+
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    if (!inPlot(x, y)) return null;
+    if (HYDROGEN_TABLE.some((p) => Math.hypot(x - toX(p.T), y - toY(p.cv)) < u(8))) return "table";
+    const s = hydrogenShares(toT(x));
+    if (Math.abs(y - toY(s.total)) < u(9)) return "cv";
+    if (Math.abs(y - toY(CLASSICAL)) < u(9)) return "classical";
+    if (Math.abs(x - toX(HYDROGEN_THETA_ROT)) < u(5) || Math.abs(x - toX(HYDROGEN_THETA_VIB)) < u(5)) return "thetas";
+    const c = C_LO + ((plot.bottom - y) / (plot.bottom - plot.top)) * (C_HI - C_LO);
+    if (c < 1.5) return "translation";
+    if (c < 1.5 + s.rotation) return "rotation";
+    return c < s.total ? "vibration" : null;
   });
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
+    const ctx = syncCanvas(canvas, width, height);
     if (!ctx) return;
-    draw(ctx, tokens, logT, width, height);
-  }, [tokens, logT, width, height]);
+    const on = (key: string) => activeKey === key;
+    const small = { bounds: { width, height }, color: tokens.textLabel, font: tokens.fontHudSmall, scale: tokens.scale } as const;
+    const prose = { ...small, direction: "inherit" } as const;
+    const color: Record<Part, string> = { translation: tokens.cyan, rotation: tokens.amber, vibration: tokens.magenta };
 
-  const T = Math.pow(10, logT);
-  const cv = cvOfT(T);
+    // ---- Axes ----
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = tokens.grid;
+    for (const [c, name] of LEVELS) {
+      if (c !== CLASSICAL) strokeLine(ctx, plot.left, toY(c), plot.right, toY(c));
+      drawLabel(ctx, name, plot.left - u(6), toY(c), { ...small, align: "right", margin: 2 });
+    }
+    ctx.strokeStyle = tokens.axes;
+    strokeLine(ctx, plot.left, plot.top, plot.left, plot.bottom);
+    strokeLine(ctx, plot.left, plot.bottom, plot.right, plot.bottom);
+    for (const T of plot.right - plot.left < u(290) ? FEW_TICKS : TICKS) {
+      strokeLine(ctx, toX(T), plot.bottom, toX(T), plot.bottom + u(4));
+      drawLabel(ctx, String(T), toX(T), plot.bottom + u(13), { ...small, align: "center" });
+    }
+    drawLabel(ctx, "C_V / R", u(6), plot.top - u(14), small);
+    drawLabel(ctx, t("temperatureAxis"), (plot.left + plot.right) / 2, plot.bottom + u(31), { ...prose, align: "center" });
+
+    // ---- The three parts under the curve ----
+    const samples = Array.from({ length: STEPS + 1 }, (_, i) => {
+      const T = temperatureAt(i / STEPS);
+      return { T, x: toX(T), s: hydrogenShares(T) };
+    });
+    const band = (part: Part, low: (i: number) => number, high: (i: number) => number) => {
+      ctx.fillStyle = hexToRgba(color[part], on(part) ? 0.36 : 0.13);
+      ctx.beginPath();
+      samples.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, toY(high(i))) : ctx.lineTo(p.x, toY(high(i)))));
+      for (let i = STEPS; i >= 0; i--) ctx.lineTo(samples[i].x, toY(low(i)));
+      ctx.closePath();
+      ctx.fill();
+    };
+    const turned = (i: number) => 1.5 + samples[i].s.rotation;
+    band("translation", () => C_LO, () => 1.5);
+    band("rotation", () => 1.5, turned);
+    band("vibration", turned, (i) => samples[i].s.total);
+
+    // ---- The classical count ----
+    ctx.strokeStyle = on("classical") ? tokens.textBright : tokens.textDim;
+    ctx.lineWidth = u(on("classical") ? 3 : 1.75);
+    strokeLine(ctx, plot.left, toY(CLASSICAL), plot.right, toY(CLASSICAL));
+
+    // ---- Characteristic temperatures ----
+    ctx.strokeStyle = on("thetas") ? tokens.textBright : tokens.textDim;
+    ctx.lineWidth = u(on("thetas") ? 1.75 : 1);
+    ctx.setLineDash([u(2), u(4)]);
+    for (const theta of [HYDROGEN_THETA_ROT, HYDROGEN_THETA_VIB]) strokeLine(ctx, toX(theta), plot.top, toX(theta), plot.bottom);
+    ctx.setLineDash([]);
+
+    // ---- The curve, dashed where the molecules themselves begin to break up ----
+    ctx.strokeStyle = tokens.textBright;
+    ctx.lineWidth = u(on("cv") || on("gamma") ? 3.5 : 2.25);
+    for (const hot of [false, true]) {
+      ctx.setLineDash(hot ? [u(6), u(4)] : []);
+      ctx.beginPath();
+      samples
+        .filter((p) => (hot ? p.T >= HYDROGEN_BREAKUP_FROM * 0.965 : p.T <= HYDROGEN_BREAKUP_FROM))
+        .forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, toY(p.s.total)) : ctx.lineTo(p.x, toY(p.s.total))));
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // ---- Published values ----
+    for (const p of HYDROGEN_TABLE) hollowDot(ctx, toX(p.T), toY(p.cv), u(on("table") ? 5 : 3.5), tokens.mint, tokens.bg, u(on("table") ? 2.5 : 1.5));
+
+    // ---- The chosen temperature ----
+    const x = toX(temperature);
+    const marked = on("temperature") || on("presets");
+    ctx.strokeStyle = marked ? tokens.textBright : tokens.textDim;
+    ctx.lineWidth = u(marked ? 1.75 : 1);
+    ctx.setLineDash([u(4), u(3)]);
+    strokeLine(ctx, x, plot.top, x, plot.bottom);
+    ctx.setLineDash([]);
+    hollowDot(ctx, x, toY(now.total), u(5.5), tokens.textBright, tokens.textBright, u(1));
+
+    // ---- Names ----
+    const plate = { plate: tokens.bg } as const;
+    drawLabel(ctx, t("classical"), plot.left + u(5), toY(CLASSICAL) - u(12), { ...prose, ...plate, color: tokens.textBright });
+    drawLabel(ctx, t("table"), plot.left + u(5), toY(CLASSICAL) + u(13), { ...prose, ...plate, color: tokens.mint });
+    drawLabel(ctx, "θ_rot", toX(HYDROGEN_THETA_ROT) + u(3), plot.bottom - u(10), { ...small, ...plate });
+    drawLabel(ctx, "θ_vib", toX(HYDROGEN_THETA_VIB) - u(3), plot.bottom - u(10), { ...small, ...plate, align: "right" });
+    const name = (part: Part, T: number, c: number) =>
+      drawLabel(ctx, t(`parts.${part}`), toX(T), toY(c), { ...prose, ...plate, color: color[part], align: "center" });
+    name("translation", 700, 1.25);
+    name("rotation", 700, 2);
+    name("vibration", 3300, 2.8);
+
+    // ---- Measurement at the pointer ----
+    if (pointer && inPlot(pointer.x, pointer.y)) {
+      const T = toT(pointer.x);
+      const c = hydrogenShares(T).total;
+      ctx.strokeStyle = tokens.textBright;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([u(4), u(3)]);
+      strokeLine(ctx, plot.left, toY(c), pointer.x, toY(c));
+      strokeLine(ctx, pointer.x, toY(c), pointer.x, plot.bottom);
+      ctx.setLineDash([]);
+      hollowDot(ctx, pointer.x, toY(c), u(4), tokens.textBright, tokens.bg1, u(2));
+      const box = { ...small, color: tokens.textBright, plate: tokens.bg1 } as const;
+      drawLabel(ctx, c.toFixed(2), plot.left - u(2), toY(c), { ...box, align: "right", margin: 1 });
+      drawLabel(ctx, T.toFixed(0), pointer.x, plot.bottom + u(13), { ...box, align: "center" });
+    }
+  });
 
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="The molar heat capacity of hydrogen versus temperature on a logarithmic axis, climbing a staircase from three-halves R to five-halves R to seven-halves R as rotational then vibrational modes unfreeze."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-44 shrink-0">
-          T: {T < 1000 ? T.toFixed(0) : (T / 1000).toFixed(1) + "k"} K · C_v ={" "}
-          {(cv / R_GAS).toFixed(2)}R
-        </span>
-        <input
-          type="range"
-          min={LOG_T_MIN}
-          max={LOG_T_MAX}
-          step={0.01}
-          value={logT}
-          onChange={(e) => setLogT(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-cyan)" }}
-        />
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas ref={canvasRef} role="img" aria-label={t("aria")} className={SCENE_CANVAS_CLASS} style={{ width, height }} />
+        </SceneStage>
+        <ScenePanel>
+          <SceneReadout
+            items={[
+              { label: "C_V", value: `${now.total.toFixed(2)} R`, guideKey: "cv" },
+              { label: t("parts.translation"), value: `${now.translation.toFixed(2)} R`, color: "var(--color-cyan)", guideKey: "translation" },
+              { label: t("parts.rotation"), value: `${now.rotation.toFixed(2)} R`, color: "var(--color-amber)", guideKey: "rotation" },
+              { label: t("parts.vibration"), value: `${now.vibration.toFixed(2)} R`, color: "var(--color-magenta)", guideKey: "vibration" },
+              { label: "γ", value: gammaAt("hydrogen", temperature).toFixed(3), guideKey: "gamma" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider
+            label={t("temperature")}
+            guideKey="temperature"
+            value={fraction(temperature)}
+            min={0}
+            max={1}
+            step={0.001}
+            onChange={(f) => setTemperature(Math.round(temperatureAt(f)))}
+            display={`${temperature} K`}
+          />
+          <ChoiceRow
+            guideKey="presets"
+            label={t("goTo")}
+            value={String(temperature) as (typeof PRESETS)[number]}
+            onChange={(key) => setTemperature(Number(key))}
+            options={PRESETS.map((key) => ({ key, label: `${key} K` }))}
+          />
+        </SceneControlGroup>
       </div>
     </div>
   );
-}
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  logT: number,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-  drawSectionTitle(ctx, 30, 8, "C_v(T) FOR H₂ — THE STAIRCASE", tokens.textMute);
-
-  const padL = 44;
-  const padR = 16;
-  const padT = 26;
-  const padB = 30;
-  const gx0 = padL;
-  const gx1 = W - padR;
-  const gy0 = padT;
-  const gy1 = H - padB;
-
-  const xOf = (lt: number) =>
-    gx0 + ((lt - LOG_T_MIN) / (LOG_T_MAX - LOG_T_MIN)) * (gx1 - gx0);
-  const yOf = (cvR: number) =>
-    gy1 - ((cvR - CV_MIN) / (CV_MAX - CV_MIN)) * (gy1 - gy0);
-
-  // horizontal plateau guides at 3/2, 5/2, 7/2
-  ctx.font = FONT_HUD_SMALL;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "middle";
-  for (const [cvR, label] of [
-    [1.5, "(3/2)R"],
-    [2.5, "(5/2)R"],
-    [3.5, "(7/2)R"],
-  ] as [number, string][]) {
-    ctx.strokeStyle = hexToRgba(tokens.gridHeavy, 0.25);
-    ctx.lineWidth = 1;
-    ctx.setLineDash([3, 4]);
-    ctx.beginPath();
-    ctx.moveTo(gx0, yOf(cvR));
-    ctx.lineTo(gx1, yOf(cvR));
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = tokens.textFaint;
-    ctx.fillText(label, gx0 - 4, yOf(cvR));
-  }
-
-  // decade gridlines + labels on x
-  ctx.textAlign = "center";
-  ctx.textBaseline = "top";
-  for (let d = Math.ceil(LOG_T_MIN); d <= Math.floor(LOG_T_MAX); d++) {
-    ctx.strokeStyle = hexToRgba(tokens.gridHeavy, 0.18);
-    ctx.beginPath();
-    ctx.moveTo(xOf(d), gy0);
-    ctx.lineTo(xOf(d), gy1);
-    ctx.stroke();
-    ctx.fillStyle = tokens.textFaint;
-    ctx.fillText(`10^${d}`, xOf(d), gy1 + 6);
-  }
-
-  // mark θ_rot and θ_vib
-  for (const [theta, label, color] of [
-    [THETA_ROT_H2, "θ_rot", tokens.amber],
-    [THETA_VIB_H2, "θ_vib", tokens.magenta],
-  ] as [number, string, string][]) {
-    const lt = Math.log10(theta);
-    ctx.strokeStyle = hexToRgba(color, 0.6);
-    ctx.lineWidth = 1;
-    ctx.setLineDash([2, 3]);
-    ctx.beginPath();
-    ctx.moveTo(xOf(lt), gy0);
-    ctx.lineTo(xOf(lt), gy1);
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = color;
-    ctx.textAlign = "left";
-    ctx.fillText(label, xOf(lt) + 3, gy0 + 2);
-  }
-
-  // axes
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(gx0, gy0);
-  ctx.lineTo(gx0, gy1);
-  ctx.lineTo(gx1, gy1);
-  ctx.stroke();
-  ctx.fillStyle = tokens.textMute;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "top";
-  ctx.fillText("T (K, log) →", gx1, gy1 + 16);
-
-  // the curve
-  ctx.strokeStyle = tokens.cyan;
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  const N = 240;
-  for (let i = 0; i <= N; i++) {
-    const lt = LOG_T_MIN + (i / N) * (LOG_T_MAX - LOG_T_MIN);
-    const cvR = cvOfT(Math.pow(10, lt)) / R_GAS;
-    const x = xOf(lt);
-    const y = yOf(cvR);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.stroke();
-
-  // marker at the chosen temperature
-  const cvR = cvOfT(Math.pow(10, logT)) / R_GAS;
-  ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.5);
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(xOf(logT), gy0);
-  ctx.lineTo(xOf(logT), gy1);
-  ctx.stroke();
-  ctx.fillStyle = tokens.cyan;
-  ctx.beginPath();
-  ctx.arc(xOf(logT), yOf(cvR), 5, 0, Math.PI * 2);
-  ctx.fill();
 }

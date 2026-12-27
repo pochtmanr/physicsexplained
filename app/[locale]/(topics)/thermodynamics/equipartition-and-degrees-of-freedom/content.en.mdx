@@ -9,10 +9,15 @@ import { EquipartitionFailureScene } from "@/components/physics/equipartition-an
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "James Clerk Maxwell", href: "/physicists/james-clerk-maxwell" },
-  { type: "physicist", label: "Peter Debye", href: "/physicists/peter-debye" },
+  { type: "physicist", label: "Ludwig Boltzmann", href: "/physicists/ludwig-boltzmann" },
+  { type: "physicist", label: "Lord Kelvin", href: "/physicists/lord-kelvin" },
+  { type: "physicist", label: "Walther Nernst", href: "/physicists/walther-nernst" },
   { type: "physicist", label: "Albert Einstein", href: "/physicists/albert-einstein" },
+  { type: "physicist", label: "Peter Debye", href: "/physicists/peter-debye" },
   { type: "term", label: "Equipartition theorem", href: "/dictionary/equipartition-theorem" },
   { type: "term", label: "Degrees of freedom", href: "/dictionary/degrees-of-freedom" },
+  { type: "term", label: "Molar heat capacity", href: "/dictionary/molar-heat-capacity" },
+  { type: "term", label: "Adiabatic exponent", href: "/dictionary/adiabatic-exponent" },
   { type: "term", label: "Debye temperature", href: "/dictionary/debye-temperature" },
   { type: "term", label: "Phonon", href: "/dictionary/phonon" },
 ]}>
@@ -23,79 +28,135 @@ import { EquipartitionFailureScene } from "@/components/physics/equipartition-an
   subtitle="One theorem for every heat capacity — and three cracks that let the quantum in."
 />
 
-<Section index={1} title="The democracy of energy">
+<Section index={1} title="The greatest difficulty yet encountered">
 
-By 1860 <PhysicistLink slug="james-clerk-maxwell" /> had the distribution of molecular speeds; now he asked how energy shares itself out among the *ways* a molecule can move. His answer, sharpened by Boltzmann over the next decade, is one of the most powerful counting arguments in physics. In thermal equilibrium energy distributes itself with perfect democracy: every independent quadratic term in the energy — every <Term slug="degrees-of-freedom">degree of freedom</Term> that enters as a square — carries, on average, exactly the same amount, $\tfrac{1}{2}k_B T$.
+On 18 February 1875 <PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink> lectured to the Chemical Society in London on the evidence that matter is made of molecules. Most of it was good news. Then he came to a number that would not fit, and he told the chemists that they were "face to face with the greatest difficulty which the molecular theory has yet encountered".
 
-A monatomic atom can only fly through space, so it has three quadratic terms, one for each component of velocity: $\tfrac{1}{2}mv_x^2 + \tfrac{1}{2}mv_y^2 + \tfrac{1}{2}mv_z^2$. A diatomic molecule can also tumble end over end, adding two rotational terms. A bound atom in a crystal can store energy in the stretch of its bonds as well as in its motion. Count the squares and equipartition hands you the energy.
+The number was 1.408, the measured ratio of the two <Term slug="cv-cp">heat capacities</Term> of air and several other gases. From that ratio Maxwell could work out how many independent ways a molecule has of holding energy, and the answer was 4.9. A molecule that was a mere point would have 3. A molecule that could change its shape, as the lines in its spectrum showed that it could, would need at least 6. Nothing sensible gave 4.9.
+
+The difficulty was not new to him. In September 1859, at the British Association in Aberdeen, he had presented his first paper on the theory of gases. The printed version, of 1860, ends by admitting that a system of hard particles that are not spheres "could not possibly satisfy the known relation between the two specific heats of all gases". The theory explained the pressure of a gas, its friction and its [spread of speeds](/thermodynamics/the-maxwell-boltzmann-distribution), and it failed on how much heat a gas takes to warm. This page is about the simple rule behind that prediction, how much it gets right, and why it had to fail.
 
 </Section>
 
-<Section index={2} title="The theorem">
+<Section index={2} title="Count the squares">
 
-If a molecule's energy contains $f$ quadratic degrees of freedom, the <Term slug="equipartition-theorem" /> says its average energy is $f$ helpings of $\tfrac{1}{2}k_B T$:
+An atom of helium can hold thermal energy in only one way: by flying. Its kinetic energy has three parts, one for each direction of space, $\tfrac12 m v_x^2 + \tfrac12 m v_y^2 + \tfrac12 m v_z^2$. Each part is a square with a constant in front of it.
 
-<EquationBlock id="EQ.01">$$\langle E \rangle = \frac{f}{2}\,N k_B T$$</EquationBlock>
+A nitrogen molecule is a pair of atoms joined by a bond, and has more to count. The pair flies: three squares. It turns about two axes across the bond, and each turn holds $\tfrac12 I\omega^2$, where $I$ is the <Term slug="moment-of-inertia">moment of inertia</Term>: two squares. And the bond can stretch and shrink like a spring. A vibration holds energy of motion and energy of stretch, $\tfrac12 \mu u^2 + \tfrac12 K s^2$, so it brings two squares, not one. That makes seven. An atom in a crystal is held by its neighbours in all three directions. It has three squares of motion and three of stretch: six.
 
-In words: the internal energy of $N$ molecules is just the number of quadratic degrees of freedom, times $\tfrac{1}{2}k_B T$, times the number of molecules. Nothing about the chemistry survives — only the *count* $f$ matters. Helium with $f = 3$, nitrogen with $f = 5$, a crystal atom with $f = 6$: each is a different value of one small integer.
+The number of squares in the energy of one molecule is written $f$. The usual name for it is the number of <Term slug="degrees-of-freedom">degrees of freedom</Term>, which is slightly loose, since a vibration is one way of moving and counts twice. What matters for heat is the number of squares.
 
-<SceneCard caption="FIG.19a — the degrees of freedom made visible. Helium (f = 3) can only translate; a nitrogen dumbbell (f = 5) also rotates, and once hot (f = 7) its bond vibrates; a crystal atom (f = 6) jitters on six springs of kinetic and potential energy. Toggle the cases — the heat-capacity readout is simply (f/2)R, the live motions counted up.">
+<SceneCard caption="FIG.19a — the ways a molecule holds energy, counted. Choose a molecule. Each motion is drawn in the box, and each square in its energy is a tile below. The heat capacity is ½R for every tile that takes its share. The motions are schematic; the count is exact." className="w-full">
   <DegreesOfFreedomScene />
 </SceneCard>
 
-</Section>
-
-<Section index={3} title="Heat capacities, predicted">
-
-Differentiate the energy with respect to temperature and you have the heat capacity — the energy it takes to warm the substance by one degree:
-
-<EquationBlock id="EQ.02">$$C_v = \frac{f}{2} N k_B \quad\Longrightarrow\quad C_v^{\text{molar}} = \frac{f}{2} R$$</EquationBlock>
-
-In words: each degree of freedom contributes $\tfrac{1}{2}R$ — about $4.16$ J/(mol·K) — to the molar heat capacity. Monatomic gases should sit at $\tfrac{3}{2}R \approx 12.5$, diatomic gases at $\tfrac{5}{2}R \approx 20.8$, and simple solids at $3R \approx 24.9$. That last number is the Dulong–Petit law, measured forty years before anyone could explain it — and here it falls out of pure counting, $f = 6$ for an atom held by springs in three directions. A single theorem reproduces a table of heat capacities that took a century of calorimetry to assemble.
+The figure starts with nitrogen at 300 K: five full tiles, and two empty ones for a vibration that takes almost nothing at that temperature. Why it is empty is the main question of this page. Choose very hot nitrogen to see all seven filled, and helium to see what is left when there is no bond at all.
 
 </Section>
 
-<Section index={4} title="The adiabatic exponent, recovered">
+<Section index={3} title="Why every square gets the same">
 
-Equipartition also delivers a number promised earlier in the branch. The ratio of heat capacities at constant pressure and constant volume,
+In a gas at temperature $T$ the molecules trade energy at every collision. The claim is that each square ends up with the same average energy, whatever it stands for: a heavy molecule or a light one, a stiff bond or a soft one. The reason is short once one fact is granted, the <Term slug="boltzmann-factor">Boltzmann factor</Term> from the [previous page](/thermodynamics/the-maxwell-boltzmann-distribution): a state of energy $E$ turns up with a probability proportional to $e^{-E/k_BT}$.
 
-<EquationBlock id="EQ.03">$$\gamma = \frac{C_p}{C_v} = \frac{f+2}{f}$$</EquationBlock>
+Take one square, $E = \tfrac12 a x^2$, where $x$ may be a velocity, an angular velocity or a stretch, and $a$ is the constant in front. Its average is the sum over all values of $x$, each weighted by the factor:
 
-In words: $\gamma$ is fixed entirely by the degrees of freedom, because heating at constant pressure always costs one extra $R$ of expansion work. For a monatomic gas $f = 3$ gives $\gamma = \tfrac{5}{3}$; for a diatomic gas at room temperature $f = 5$ gives $\gamma = \tfrac{7}{5}$. Those are exactly the values that set the speed of sound in air and the steepness of an adiabat — the empirical exponents from the study of isothermal and adiabatic processes, now explained rather than measured.
+$$\left\langle \tfrac12 a x^2 \right\rangle = \frac{\displaystyle\int_{-\infty}^{\infty} \tfrac12 a x^2\, e^{-a x^2/2k_BT}\,dx}{\displaystyle\int_{-\infty}^{\infty} e^{-a x^2/2k_BT}\,dx}$$
+
+Now measure $x$ in a unit that suits it: put $x = y\sqrt{2k_BT/a}$. The exponent becomes $-y^2$ and the energy becomes $k_BT\,y^2$. The constant $a$ is gone. What remains is $k_BT$ times the average of $y^2$ over the curve $e^{-y^2}$, which is a pure number, one half:
+
+<EquationBlock id="EQ.01">
+$$\left\langle \tfrac12 a x^2 \right\rangle = \tfrac12 k_B T$$
+</EquationBlock>
+
+This is the <Term slug="equipartition-theorem">equipartition theorem</Term>. A larger $a$ does not mean more energy. It means a smaller $x$: heavy molecules move slowly and stiff springs stretch little, by exactly the amount that keeps the energy the same. For $N$ molecules with $f$ squares each,
+
+<EquationBlock id="EQ.02">
+$$\langle E \rangle = \frac{f}{2}\,N k_B T$$
+</EquationBlock>
+
+The proof used two things. The energy must depend on $x$ through a square, and $x$ must be free to take every value, however small the energy. The first is nearly always a good approximation. The second is an assumption about nature, and nobody in 1875 had a reason to doubt it.
+
+</Section>
+
+<Section index={4} title="From a count to a heat capacity">
+
+The heat capacity at constant volume is the energy needed per kelvin. For one mole $Nk_B = R$, so
+
+<EquationBlock id="EQ.03">
+$$C_V = \frac{f}{2}\,R$$
+</EquationBlock>
+
+Each square adds $\tfrac12 R = 4.16\ \text{J/(mol·K)}$, and nothing else about the substance enters. A gas of single atoms should have $12.5\ \text{J/(mol·K)}$, whatever the atom. A solid element, with six squares, should have $3R = 24.9\ \text{J/(mol·K)}$. That is the law [Dulong and Petit](/thermodynamics/heat-capacity-and-calorimetry) had found by experiment in 1819, and <PhysicistLink slug="ludwig-boltzmann">Ludwig Boltzmann</PhysicistLink> explained it in this way in the 1870s.
+
+A gas that is warmed at constant pressure also does work as it expands, which costs one more $R$ per mole. So $C_P = \tfrac{f}{2}R + R$, and the ratio of the two, the <Term slug="adiabatic-exponent">adiabatic exponent</Term>, is
+
+<EquationBlock id="EQ.04">
+$$\gamma = \frac{C_P}{C_V} = \frac{f+2}{f}$$
+</EquationBlock>
+
+This ratio can be measured without any heat at all, because it sets the speed of sound and the slope of an [adiabat](/thermodynamics/isothermal-and-adiabatic-processes). In the 1870s August Kundt and Emil Warburg sent sound through hot mercury vapour, which chemists believed to consist of single atoms, and found $\gamma = 1.67$. The rule says $5/3$. Argon and helium, discovered in the 1890s, gave nearly the same.
 
 <Callout variant="math">
-The extra $+2$ in $\gamma = (f+2)/f$ is the two halves of $R$ that a gas at constant pressure must spend doing work against its surroundings as it expands — one $R$ on top of the $C_v$ it would have needed at constant volume.
+Turn the formula round and a sound measurement counts for you: $f = 2/(\gamma - 1)$. Maxwell's 1.408 gives $f = 4.9$. Modern values for nitrogen give $\gamma = 1.400$ and $f = 5.0$.
 </Callout>
 
 </Section>
 
-<Section index={5} title="Crack one: rotation freezes out">
+<Section index={5} title="Five, when it should be seven">
 
-The theorem is too good. If every degree of freedom always carried $\tfrac{1}{2}k_B T$, heat capacities would be constants of nature. They are not. Cool hydrogen gas below about $100$ K and its heat capacity slides from $\tfrac{5}{2}R$ down to $\tfrac{3}{2}R$ — the molecule stops rotating, behaving like a monatomic atom. Classically this is impossible: a dumbbell can always be set spinning, however gently.
+So the ordinary two-atom gases behave as if they had five squares. Boltzmann proposed the obvious picture in 1876: a rigid dumbbell, three squares of flight and two of turning, no vibration. It gives $\gamma = 7/5$, close to the measured value. But the objections Maxwell had raised the year before still stood. No molecule is perfectly rigid. Its spectrum shows that it vibrates, and a vibration, however stiff the bond, must take its full $k_BT$. The theorem has no exceptions for small or stiff things. That is what the vanishing of $a$ in section 3 means.
 
-<SceneCard caption="FIG.19b — the heat capacity of H₂ across the temperature decades. The classical prediction is a flat (7/2)R; reality is a staircase. Rotation thaws near 100 K (lifting C_v to (5/2)R) and vibration only above ~1000 K (to (7/2)R). The steps sit at the rotational and vibrational characteristic temperatures — quantisation, written on a heat-capacity curve. Drag the temperature to read off each plateau.">
+In April 1900 <PhysicistLink slug="lord-kelvin">Lord Kelvin</PhysicistLink> spoke at the Royal Institution of two clouds over the physics of heat and light. The second was "the Maxwell-Boltzmann doctrine regarding the partition of energy", and the heat capacities of gases were his evidence. A two-atom gas, he worked out, could have a ratio of $9/7 = 1.29$ at most. Air has 1.40. He thought the doctrine was simply false.
+
+It was the second assumption that failed. The energy of a vibration cannot take every value. It comes in steps of $h\nu$, where $\nu$ is the frequency and $h$ the <Term slug="planck-constant">Planck constant</Term>. If a step is much larger than $k_BT$, hardly any collision can supply one, and the vibration stays in its lowest state and takes no part in the sharing. The step corresponds to a temperature $\theta = h\nu/k_B$, and the vibration adds to the molar heat capacity
+
+<EquationBlock id="EQ.05">
+$$C_{\text{vib}} = R\left(\frac{\theta}{T}\right)^{2}\frac{e^{\theta/T}}{\left(e^{\theta/T}-1\right)^{2}}$$
+</EquationBlock>
+
+Far above $\theta$ this is $R$, two full squares. Far below, it is practically nothing. For nitrogen $\theta = 3353\ \text{K}$, and at 300 K the formula gives $0.002R$. The bond is not rigid. It is asleep. Each man had been right about something: the vibration is there, and it does not count.
+
+</Section>
+
+<Section index={6} title="The first crack: hydrogen in the cold">
+
+If steps can silence a vibration, they can silence turning too. The levels of a turning molecule are $J(J+1)\,k_B\theta_{\text{rot}}$ for $J = 0, 1, 2, \dots$, with
+
+<EquationBlock id="EQ.06">
+$$\theta_{\text{rot}} = \frac{\hbar^2}{2 I k_B}$$
+</EquationBlock>
+
+A small moment of inertia means large steps. For nitrogen $\theta_{\text{rot}}$ is about 3 K, and nitrogen turns liquid long before it is that cold. Hydrogen has the lightest atoms and a short bond: 85 K, while the gas can be cooled to 20 K. The same formula explains the axis that was never counted. Along the bond only the electrons have any moment of inertia to speak of, and the step is so large that no ordinary gas ever climbs it.
+
+Hydrogen was the test. In 1912, in <PhysicistLink slug="walther-nernst">Walther Nernst's</PhysicistLink> laboratory in Berlin, Arnold Eucken measured its heat capacity down to about 30 K. It fell from nearly $\tfrac52 R$ to $\tfrac32 R$. Molecules of two atoms were behaving like single atoms.
+
+<SceneCard caption="FIG.19b — the heat capacity of hydrogen gas, from 20 K to 6000 K. Classical physics predicts the flat line at 7/2. The curve comes from the energy levels of the molecule, and the rings are published values. Move the temperature and read off what flight, turning and vibration each add." className="w-full">
   <EquipartitionFailureScene />
 </SceneCard>
 
-The resolution is quantum. Rotational energy comes in discrete steps of size $\sim\hbar^2/I$, and when $k_B T$ falls below that gap there is simply not enough thermal energy to excite even the first rotation. The mode goes silent — it *freezes out*. Equipartition assumed energy was continuous; it is not.
+The curve has steps, and they are not sharp. Below 50 K only flight is left, at $1.50R$. At 100 K the heat capacity is $1.71R$, at 200 K $2.27R$, and only near room temperature, at $2.46R$, does turning hold almost its full share. Vibration has a temperature of 5987 K. It adds $0.09R$ at 1000 K and $0.73R$ at 3000 K, by which time some of the molecules are breaking into atoms. The classical $\tfrac72 R$ is never quite reached before the gas stops being H₂.
+
+Turning wakes up late for a reason that took fifteen more years to find. The nuclei of the two atoms are identical, and quantum mechanics then allows a molecule either only even values of $J$ or only odd ones, depending on how the spins of the nuclei stand. Ordinary hydrogen is a mixture, one part even (para) to three parts odd (ortho), and a molecule changes from one kind to the other very slowly. So each must climb two levels at a time: the first steps are $6\theta_{\text{rot}} = 512\ \text{K}$ and $10\theta_{\text{rot}} = 853\ \text{K}$. David Dennison built this into the theory in 1927, and the calculated curve at last fitted the measurements.
 
 </Section>
 
-<Section index={6} title="Crack two: solids fall silent">
+<Section index={7} title="Two more cracks: solids and light">
 
-The same failure strikes solids from the other direction. Dulong–Petit holds at room temperature, but cool a crystal and its heat capacity collapses toward zero — far below the classical $3R$. <PhysicistLink slug="albert-einstein" /> took the first quantum shot at it in 1907, treating every atom as an identical oscillator with quantised energy; the curve bent the right way but fell too fast. In 1912 <PhysicistLink slug="peter-debye" /> did it properly, treating the vibrations as collective sound-like waves of the whole lattice — quantised, and now called <Term slug="phonon">phonons</Term>.
+The second crack was already known. Diamond at room temperature has only a quarter of $3R$. In 1907 <PhysicistLink slug="albert-einstein">Albert Einstein</PhysicistLink> applied EQ.05 to a solid, three vibrations for each atom, all of one frequency. For diamond, light atoms on stiff bonds, he needed a $\theta$ of about 1300 K, and the measured fall of its heat capacity with temperature followed his curve closely. He predicted that every solid would lose its heat capacity in the cold, and by 1910 Nernst's laboratory had seen it in several.
 
-The temperature scale of the collapse is the <Term slug="debye-temperature" />: above it a solid behaves classically and obeys Dulong–Petit; below it the high-frequency lattice modes freeze out one by one and $C_v$ falls as $T^3$. Diamond's Debye temperature is over $2000$ K, which is why diamond's heat capacity is anomalously low at room temperature — most of its vibrational modes are still frozen. A second warning bell that classical physics was incomplete.
+Einstein's curve falls too steeply near absolute zero, because the atoms of a crystal do not vibrate one by one. They move together, in waves like sound, some of them slow. In 1912 <PhysicistLink slug="peter-debye">Peter Debye</PhysicistLink> counted those waves, whose quanta are now called <Term slug="phonon">phonons</Term>. The longest waves have the smallest steps and stay awake at the lowest temperatures, so the heat capacity dies away only as $T^3$. The scale is the <Term slug="debye-temperature">Debye temperature</Term>: 105 K for lead, 343 K for copper, 2230 K for diamond. This is why lead obeys Dulong and Petit in an ordinary room and diamond does not.
+
+The third crack is light. A hollow hot box contains standing waves of the electromagnetic field, each of them is a vibration entitled to $k_BT$, and there is no limit to how short they can be, so classical physics gives the box an infinite energy. How that absurdity is avoided, and how <PhysicistLink slug="max-planck">Planck</PhysicistLink> came to the quantum by another road, is told in [black-body radiation](/quantum/black-body-radiation).
+
+<Callout variant="intuition">
+Equipartition was not thrown away. It is what quantum physics gives whenever the steps are small compared with $k_BT$. The question to ask of any motion is the size of its step in kelvin. If the temperature is well above it, count the squares. If it is well below, leave them out.
+</Callout>
 
 </Section>
 
-<Section index={7} title="Crack three: the catastrophe">
+<Section index={8} title="What's next">
 
-The third failure was fatal. Apply equipartition to the electromagnetic field in a hot cavity and you must give $\tfrac{1}{2}k_B T$ to *each* of its standing-wave modes — and there are infinitely many of them, packed ever more densely toward short wavelengths. The predicted energy diverges: every warm object should blaze with infinite ultraviolet light. This is the ultraviolet catastrophe, and it is equipartition pushed to the point of absurdity.
-
-In 1900 Max Planck stopped it the only way it could be stopped — by declaring that the modes could not take energy continuously, only in quanta $E = h\nu$. High-frequency modes need a quantum too large for the available $k_B T$, so they stay dark, and the energy is finite. Planck thought he was patching thermodynamics; he had started quantum mechanics. Equipartition, the triumph of the classical kinetic theory, turned out to be the precise place where that theory broke — three cracks, each opening onto the quantum world told in full in the QM branch.
-
-Behind all three cracks stands the same molecular picture that gives the [Maxwell–Boltzmann distribution](/thermodynamics/the-maxwell-boltzmann-distribution) its shape and makes [Brownian motion](/thermodynamics/brownian-motion) visible — a picture that, by 1910, no one could any longer deny.
+One square is always safe to count: the flight of something large. A whole grain of dust in water, some ten thousand million times heavier than a water molecule, has the same $\tfrac12 k_BT$ for each direction as the molecules that strike it, and its steps of energy are far too fine to matter. It moves far more slowly than they do, but it moves, and it is big enough to see in a microscope. Following such a grain made it possible to count molecules. Next: [Brownian motion](/thermodynamics/brownian-motion).
 
 </Section>
 

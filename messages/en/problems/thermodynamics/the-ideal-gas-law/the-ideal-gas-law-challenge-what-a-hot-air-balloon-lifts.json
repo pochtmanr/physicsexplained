@@ -1,0 +1,52 @@
+{
+  "statement": "A hot-air balloon holds 2800 m³. The air outside is at 288 K, the air inside is heated to 373 K, and the pressure is 101 325 Pa both inside and outside, because the balloon is open at the bottom. Air has a molar mass of 0.02896 kg/mol, and R = 8.314462618 J/(mol·K). Find the density of the air outside, the density of the air inside, and the total mass that the balloon can just hold up: fabric, burner, basket and people.",
+  "steps": {
+    "approach": {
+      "prompt": "Why does the hot balloon rise?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The pressure inside is higher and pushes it up.",
+          "why": "The balloon is open at the bottom, so the pressures inside and outside are equal there."
+        },
+        {
+          "id": "b",
+          "text": "At the same pressure hot air is thinner, so the balloon has less mass than the air it pushes aside."
+        },
+        {
+          "id": "c",
+          "text": "Hot molecules are lighter than cold ones.",
+          "why": "The molecules keep their mass. There are fewer of them in each cubic metre."
+        },
+        {
+          "id": "d",
+          "text": "Heat itself rises and carries the balloon along.",
+          "why": "Heat has no upward direction. Warm air rises only because cooler, denser air sinks around it."
+        }
+      ]
+    },
+    "ro": {
+      "prompt": "Find the density of the air outside, in kg/m³.",
+      "hint": "From PV = nRT, the density is PM/(RT).",
+      "commonMistakes": [
+        "used the molar mass in grams"
+      ]
+    },
+    "ri": {
+      "prompt": "Find the density of the air inside, in kg/m³.",
+      "hint": "The same formula with the higher temperature.",
+      "commonMistakes": [
+        "multiplied by 373/288 in place of dividing"
+      ]
+    },
+    "m": {
+      "prompt": "Find the total mass that the balloon can hold up, in kg.",
+      "hint": "Floating means that balloon, load and hot air together weigh as much as the outside air they displace.",
+      "commonMistakes": [
+        "forgot the mass of the hot air inside"
+      ]
+    }
+  },
+  "finalAnswerProse": "The air outside has a density of 1.225 kg/m³ and the air inside 0.946 kg/m³. The balloon can hold up about 780 kg.",
+  "walkthrough": "Outside, ρ = 101 325 × 0.02896/(8.314 × 288) = 1.225 kg/m³. Inside, the temperature is 373/288 = 1.295 times higher and the density that many times lower: 0.946 kg/m³.\n\nThe balloon pushes aside 2800 × 1.225 = 3431 kg of cool air and holds 2800 × 0.946 = 2649 kg of hot air. The difference, 782 kg, is left for everything else.\n\nOn a hot day the air outside is thinner and the same balloon carries less. At 303 K outside it could hold up only 612 kg."
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Boltzmann Factor for Two States",
+  "whatItSolves": "Gives how much less likely a state of higher energy is than a state of lower energy, for a system in contact with surroundings at a fixed temperature. Only the difference of the two energies matters, measured in units of k_B T.",
+  "whenToUse": "Comparing the occupations of two levels: excited atoms in a flame, molecules at two heights, spins in a magnetic field. The partition function is not needed.",
+  "whenNotTo": "For the fraction of molecules above an energy, which needs a sum over all states above it. For an isolated system.",
+  "commonMistakes": "Reading the factor as the fraction of molecules above the energy. Leaving out the number of states when several share an energy. Using degrees Celsius. Mixing electronvolts with k_B in joules per kelvin.",
+  "validity": "Holds for single states of a system in thermal equilibrium with much larger surroundings. If g states share an energy, the occupation of the whole level is g times larger.",
+  "symbols": {
+    "p_1": "Probability of the state with energy E_1.",
+    "p_2": "Probability of the state with energy E_2.",
+    "E_1": "Energy of the first state.",
+    "E_2": "Energy of the second state.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

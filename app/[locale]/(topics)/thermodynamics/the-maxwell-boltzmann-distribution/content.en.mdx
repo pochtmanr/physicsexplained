@@ -5,15 +5,18 @@ import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { MaxwellBoltzmannScene } from "@/components/physics/the-maxwell-boltzmann-distribution/maxwell-boltzmann-scene";
-import { BoltzmannFactorScene } from "@/components/physics/the-maxwell-boltzmann-distribution/boltzmann-factor-scene";
 import { SternExperimentScene } from "@/components/physics/the-maxwell-boltzmann-distribution/stern-experiment-scene";
+import { BoltzmannFactorScene } from "@/components/physics/the-maxwell-boltzmann-distribution/boltzmann-factor-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "James Clerk Maxwell", href: "/physicists/james-clerk-maxwell" },
+  { type: "physicist", label: "Ludwig Boltzmann", href: "/physicists/ludwig-boltzmann" },
   { type: "physicist", label: "Otto Stern", href: "/physicists/otto-stern" },
   { type: "term", label: "Maxwell–Boltzmann distribution", href: "/dictionary/maxwell-boltzmann-distribution" },
   { type: "term", label: "Most probable speed", href: "/dictionary/most-probable-speed" },
+  { type: "term", label: "RMS speed", href: "/dictionary/rms-speed" },
   { type: "term", label: "Boltzmann factor", href: "/dictionary/boltzmann-factor" },
+  { type: "term", label: "Boltzmann distribution", href: "/dictionary/boltzmann-distribution" },
   { type: "term", label: "Arrhenius equation", href: "/dictionary/arrhenius-equation" },
 ]}>
 
@@ -23,89 +26,149 @@ import { SternExperimentScene } from "@/components/physics/the-maxwell-boltzmann
   subtitle="How fast the molecules of a gas move, and how many move at each speed."
 />
 
-<Section index={1} title="Maxwell's symmetry argument">
+<Section index={1} title="A question asked in Aberdeen">
 
-Aberdeen, 1859. <PhysicistLink slug="james-clerk-maxwell" /> is twenty-eight, a year from his work on the rings of Saturn and a decade from the equations of electromagnetism. He sets himself a question no one had posed quantitatively: in a gas at equilibrium, the molecules cannot all share one speed — collisions constantly reshuffle them — so what *fraction* of them moves at each speed?
+On 21 September 1859 the British Association for the Advancement of Science was meeting in Aberdeen, and a professor from the city's own Marischal College read a paper on gases. <PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink> was 28. That spring he had read <PhysicistLink slug="rudolf-clausius">Rudolf Clausius</PhysicistLink>, who explained the [pressure of a gas](/thermodynamics/pressure-from-molecular-collisions) by the average energy of its flying molecules, and he had seen what an average leaves out.
 
-His argument is almost pure geometry. Resolve a molecule's velocity into components $v_x, v_y, v_z$. Space has no preferred direction, so the distribution of $v_x$ cannot depend on $v_y$ or $v_z$ — the three components are statistically independent. Maxwell showed that the only distribution that is both independent in each component *and* isotropic (depending only on the total speed) is the Gaussian. Each component is therefore normally distributed about zero, with a spread set by temperature. The speed $v = \sqrt{v_x^2 + v_y^2 + v_z^2}$ is then the length of a three-dimensional Gaussian vector — and that length has a distribution all its own. It was the first time a probability distribution was derived from physical principles, the birth of statistical physics.
+The molecules of a gas cannot all have one speed. Suppose they did for a moment. Two of them meet at an angle, and one leaves faster than it came and the other slower. After a few collisions each there is a wide spread. Collisions go on for ever, yet a gas left alone settles into a state whose pressure and temperature no longer change. Maxwell asked what the spread looks like then. Out of all the molecules, how many move at each speed?
+
+He did not try to follow a single molecule. He asked for a proportion, and looked for a law that the proportion must obey. It was the first law of physics that says nothing about any one body and speaks only of the share of bodies in each state.
 
 </Section>
 
-<Section index={2} title="The formula and its three speeds">
+<Section index={2} title="A bell curve from symmetry">
 
-Combining three Gaussian components and accounting for all the directions a given speed can point gives the <Term slug="maxwell-boltzmann-distribution" />:
+Split the velocity of a molecule into three components, $v_x$, $v_y$ and $v_z$. Let $g(v_x)$ describe how the first is spread: $g(v_x)\,dv_x$ is the share of molecules whose component lies in a small range $dv_x$. The gas is the same in every direction, so the other two components have the same function.
 
-<EquationBlock id="EQ.01">$$f(v) = 4\pi \left(\frac{m}{2\pi k_B T}\right)^{3/2} v^2 \, e^{-mv^2 / 2k_B T}$$</EquationBlock>
+Maxwell then assumed that the components are independent: knowing $v_x$ tells nothing about $v_y$. The share of molecules with a given velocity is then a product of three factors. But the axes were our own choice, and the gas knows nothing of them. The product can depend only on the length of the velocity, whatever its direction:
 
-In words: the probability of finding a molecule near speed $v$ rises as $v^2$ at low speed, then is cut down by the exponential at high speed; the peak sits where the two effects balance. The curve has a long high-speed tail and a hard floor at $v = 0$.
+$$g(v_x)\,g(v_y)\,g(v_z) = h(v_x^2 + v_y^2 + v_z^2)$$
 
-Three characteristic speeds drop out, and they always appear in the same order. The <Term slug="most-probable-speed" /> sits at the peak; the mean is a little higher; the root-mean-square — the speed that sets the kinetic energy — is higher still:
+Take the logarithm, and the product becomes a sum of three terms, one for each component. This sum may depend only on $v_x^2 + v_y^2 + v_z^2$. That works in one way: each logarithm must be a constant minus a multiple of the square of its component. So $g$ is proportional to $e^{-b v_x^2}$, with $b$ positive, since otherwise there would be more molecules the faster they went.
 
-<EquationBlock id="EQ.02">$$v_{\text{mp}} = \sqrt{\tfrac{2k_B T}{m}} \;<\; \langle v\rangle = \sqrt{\tfrac{8k_B T}{\pi m}} \;<\; v_{\text{rms}} = \sqrt{\tfrac{3k_B T}{m}}$$</EquationBlock>
+The number $b$ follows from the temperature. The mean energy of motion along one direction is $\tfrac12 m\langle v_x^2\rangle = \tfrac12 k_BT$, and for this curve $\langle v_x^2\rangle = 1/2b$. Hence $b = m/2k_BT$. With a factor in front that makes all the shares add up to 1,
 
-In words: the most probable, mean, and rms speeds stand in the fixed ratio $1 : 1.128 : 1.225$, no matter the gas or the temperature. Heat the gas and all three slide right together; pick a heavier molecule and they all shrink.
+<EquationBlock id="EQ.01">
+$$g(v_x) = \sqrt{\frac{m}{2\pi k_B T}}\; e^{-m v_x^2/2k_B T}$$
+</EquationBlock>
 
-<SceneCard caption="FIG.18a — the Maxwell–Boltzmann speed distribution. Choose a gas and a temperature: heating shifts the whole curve to higher speed and flattens it, while a heavier molecule pulls it back. The three dashed markers keep their fixed order v_mp < ⟨v⟩ < v_rms. Drag the threshold to shade the high-speed tail and read off the 'fast fraction'.">
+This is the bell curve that astronomers already used for the errors of their measurements. For nitrogen at 300 K its width $\sqrt{k_BT/m}$ is 298 m/s. The most common value of the component is zero, because as many molecules move one way as the other.
+
+Symmetry alone did not give this. The independence was an extra assumption, and Maxwell came to distrust it. In 1867 he called it "precarious" and derived the same law in another way: he asked which spread of velocities the collisions leave unchanged.
+
+</Section>
+
+<Section index={3} title="From velocity to speed">
+
+The peak at zero seems to say that most molecules stand almost still. It does not. To be slow, a molecule must have all three components small at once, and that is rare.
+
+Picture every molecule as a point in a space whose axes are $v_x$, $v_y$ and $v_z$. The distance of a point from the centre is the speed $v$. The points are packed most densely at the centre. But the molecules with speeds between $v$ and $v + dv$ fill a thin shell with the volume $4\pi v^2\,dv$, and close to the centre a shell holds almost no room. The number in a shell is its volume times the density of points, and the density is the product of three bell curves. This gives the <Term slug="maxwell-boltzmann-distribution">Maxwell–Boltzmann distribution</Term>:
+
+<EquationBlock id="EQ.02">
+$$f(v) = 4\pi \left(\frac{m}{2\pi k_B T}\right)^{3/2} v^2\, e^{-mv^2/2k_B T}$$
+</EquationBlock>
+
+At low speed the growing shells win, and the curve climbs as $v^2$. At high speed the exponential wins. Between them is a peak, and beyond it a long tail that never quite reaches zero.
+
+<Callout variant="intuition">
+Slow molecules are rare because there are so few ways to be slow. A molecule at rest has one velocity. A fast one can have any of the velocities on a large sphere.
+</Callout>
+
+Three speeds sum up the curve. The <Term slug="most-probable-speed">most probable speed</Term> is at the peak, where the slope of $f$ is zero. The mean lies above it, because the tail pulls it up. The <Term slug="rms-speed">root-mean-square speed</Term>, the one that goes with the average energy, is higher still:
+
+<EquationBlock id="EQ.03">
+$$v_{\text{mp}} = \sqrt{\frac{2k_BT}{m}}, \qquad \langle v\rangle = \sqrt{\frac{8k_BT}{\pi m}}, \qquad v_{\text{rms}} = \sqrt{\frac{3k_BT}{m}}$$
+</EquationBlock>
+
+For nitrogen at 300 K they are 422, 476 and 517 m/s. Their ratio, $1 : 1.128 : 1.225$, is the same for every gas at every temperature. There is really only one curve. Another gas or another temperature only stretches it along the axis of speed, and lowers it so that the area stays 1.
+
+<SceneCard caption="FIG.18a — one curve, stretched by temperature and by mass. Choose a gas and heat it: the peak moves to higher speeds and drops, and the area stays the same. The dashed lines mark the most probable, mean and rms speeds, always in this order. Move the speed v* to shade the tail and read off the share of molecules in it.">
   <MaxwellBoltzmannScene />
 </SceneCard>
 
-</Section>
-
-<Section index={3} title="Why the v-squared factor">
-
-Why does $f(v)$ vanish at $v = 0$ when the exponential there is largest? Because speed is a magnitude, not a coordinate. There is exactly one way to have zero speed — stand still — but an enormous number of ways to have a large speed, since the velocity can point anywhere on a sphere of radius $v$. The surface area of that sphere grows as $v^2$, and that is the $v^2$ in the formula: the *phase-space volume* of states with a given speed.
-
-So $f(v)$ is a tug-of-war. The geometric factor $v^2$ pulls the curve up at higher speeds; the Boltzmann exponential $e^{-mv^2/2k_B T}$ — the cost of kinetic energy — pulls it down. Their product peaks at the most probable speed and decays into the tail beyond it.
-
-<Callout variant="intuition">
-Slow speeds are rare not because they are energetically costly — they are cheap — but because there is almost no *room* for them. A molecule at rest occupies a single point in velocity space; a fast molecule has an entire sphere of directions to choose from.
-</Callout>
+The tail behaves differently from the peak. In nitrogen at 300 K about 1 % of the molecules are faster than 1000 m/s. Heat the gas to 600 K, and the mean speed rises by 41 %, but the share beyond 1000 m/s grows to 13 %. Whatever only the fastest molecules can do, such as leaving the surface of a liquid, depends far more strongly on temperature than the average does.
 
 </Section>
 
-<Section index={4} title="The tail does the work">
+<Section index={4} title="Silver atoms on a turning plate">
 
-Most of physics that depends on this distribution depends on its *tail* — the rare, fast molecules far to the right of the peak. Whether a molecule can escape a planet's gravity, evaporate from a liquid surface, or carry enough energy to react chemically is decided not by the average molecule but by the fraction above some threshold.
+For sixty years nobody had measured the speed of a molecule directly. <PhysicistLink slug="otto-stern">Otto Stern</PhysicistLink> did it in Frankfurt, and reported the result in April 1920. In a glass vessel pumped empty of air he stretched a platinum wire coated with silver, and heated it until silver evaporated. Two narrow slits, 8 mm and 30 mm from the wire, let a thin beam through to a polished brass plate at 60 mm, where the atoms stuck and left a faint line. Then he set wire, slits and plate turning together, up to 45 times a second.
 
-That fraction is governed by the Boltzmann exponential, and when the threshold is an activation energy $E_a$ it gives the <Term slug="arrhenius-equation" /> that chemists had found empirically decades earlier:
+While an atom flies, the plate moves on, and the atom lands beside the old line. Seen from the turning frame, it is pushed aside by the <Term slug="coriolis-force">Coriolis acceleration</Term> $2\omega v$. It covers a distance $x$ in the time $x/v$, so its path is a parabola in which the sideways distance grows as $\tfrac12(2\omega v)(x/v)^2 = \omega x^2/v$. The parabola must pass through both slits, at $x_1$ and $x_2$. On the plate, at the distance $\ell$, it is then away from the straight line by
 
-<EquationBlock id="EQ.03">$$k_{\text{rate}} = A \, e^{-E_a / k_B T}$$</EquationBlock>
+<EquationBlock id="EQ.04">
+$$s = \frac{\omega\,(\ell - x_1)(\ell - x_2)}{v}$$
+</EquationBlock>
 
-In words: a reaction's rate is set by the small fraction of collisions energetic enough to clear the barrier $E_a$, and that fraction grows explosively with temperature. This is why a ten-degree rise can roughly double a reaction rate, and why food keeps longer in a refrigerator: you are not stopping the fast molecules, only making them rarer.
+With 25 turns a second and $v = 600\ \text{m/s}$ this is 0.4 mm. Stern turned the frame one way and then the other, which doubled the distance, and measured it under a microscope. He found about 600 m/s. For silver at its melting point, 1235 K, Maxwell's law gives an rms speed of 534 m/s. He blamed the difference on the temperature, which was hard to measure.
 
-</Section>
-
-<Section index={5} title="Boltzmann's generalisation">
-
-In 1871 Ludwig Boltzmann lifted Maxwell's result out of the special case of molecular speeds and made it universal. For *any* system in thermal contact with a reservoir at temperature $T$, the probability of finding it in a microstate of energy $E$ is proportional to the <Term slug="boltzmann-factor" />:
-
-<EquationBlock id="EQ.04">$$P(E) \propto e^{-E / k_B T}$$</EquationBlock>
-
-In words: high-energy states are exponentially less likely than low-energy ones, and the temperature sets how steep that penalty is. It does not matter whether the energy is the kinetic energy of a gas molecule, the height of a colloidal particle in gravity, or the alignment of a magnetic spin — the same exponential governs them all. This single factor is the engine of statistical mechanics; the partition function and the free energies of the next module are built entirely on top of it.
-
-<SceneCard caption="FIG.18b — the Boltzmann factor exp(−E/kT) on a logarithmic axis, so each temperature is a straight line. Slide the activation energy E_a: the fraction of molecules above it (the per-temperature readout) plummets as the gas cools and climbs steeply as it heats. The whole of chemical kinetics lives in the spread between these lines.">
-  <BoltzmannFactorScene />
-</SceneCard>
-
-</Section>
-
-<Section index={6} title="Stern weighs the molecules">
-
-A distribution is only physics if it can be measured. In the 1920s <PhysicistLink slug="otto-stern" />, master of the molecular beam, did exactly that. Molecules streamed from a hot oven through a slit and toward a rapidly spinning disc with a narrow slot. A molecule slipped through only if its flight time matched the rotation; faster molecules arrived sooner and were deposited at a different angle than slower ones. The film behind the chopper recorded a smear whose density, read off against position, was the speed distribution itself.
-
-The measured profile matched Maxwell's $f(v)$ — derived sixty years earlier from nothing but symmetry — and it has been confirmed countless times since. Stern's molecular-beam methods earned him the 1943 Nobel Prize.
-
-<SceneCard caption="FIG.18c — Stern's rotating-disc experiment. Molecules leave the hot oven, pass the slit, and reach the chopper; only those whose flight time matches the disc's rotation slip through the slot to the detector, where they pile up by speed. Watch the deposition histogram climb over a few seconds to match Maxwell's predicted curve. Raise the oven temperature and the whole profile shifts to higher speeds.">
+<SceneCard caption="FIG.18b — two lines of silver, and the speed that sets them apart. A glowing wire, two slits and a plate turn together, first one way and then the other. Seen from the turning frame the atoms bend aside, the slow ones most. The bars show the silver on the plate. The solid curve is calculated for a beam, the dashed one for the speeds inside a gas. Change the rotation and the temperature of the wire.">
   <SternExperimentScene />
 </SceneCard>
 
+That summer the experiment was discussed at a seminar in Berlin, and <PhysicistLink slug="albert-einstein">Albert Einstein</PhysicistLink> went to the blackboard. The atoms in a beam, he pointed out, are not a fair sample of the vapour they come from. A fast atom arrives at an opening more often than a slow one, in proportion to its speed. So the speeds in the beam carry one more factor of $v$:
+
+<EquationBlock id="EQ.05">
+$$f_b(v) = \frac{m^2}{2(k_BT)^2}\, v^3\, e^{-mv^2/2k_BT}$$
+</EquationBlock>
+
+The mean of $v^2$ in this distribution is $4k_BT/m$, where the gas has $3k_BT/m$. The expected speed rises from 534 to 617 m/s, and in October Stern sent in a correction: his measurement agreed with Maxwell better than he had thought.
+
+He had one speed, though, and a line somewhat widened, but not yet the curve. That came later. In the 1940s Stern, Immanuel Estermann and Oliver Simpson sent a beam of caesium atoms 2 m through a vacuum and measured how far they fell on the way, a fraction of a millimetre and more for the slow ones. The atoms were spread very nearly as Maxwell's law says.
+
 </Section>
 
-<Section index={7} title="From the crowd to the single particle">
+<Section index={5} title="Boltzmann's step">
 
-Maxwell's distribution describes the *crowd* — the statistical spread of an unimaginable number of molecules we never see individually. The natural next question is whether that invisible crowd leaves any visible trace. It does. A single particle large enough to watch under a microscope, suspended in a fluid, is ceaselessly battered by the molecules around it, and its resulting jitter — [Brownian motion](/thermodynamics/brownian-motion) — turns the statistics of the unseen into something you can measure with a ruler and a stopwatch.
+In 1868 <PhysicistLink slug="ludwig-boltzmann">Ludwig Boltzmann</PhysicistLink> took up Maxwell's law and asked what becomes of it when forces act on the gas. The simplest case is a tall column of air at one temperature. Each layer has to carry the weight of the air above it, so over a height $dh$ the pressure falls by $dP = -nmg\,dh$, where $n$ is the number of molecules per volume. With $P = nk_BT$ this becomes $dn/dh = -(mg/k_BT)\,n$, and the solution is
 
-That same battering is what we treated, in bulk, as [pressure on the container walls](/thermodynamics/pressure-from-molecular-collisions): the distribution of speeds we have just drawn is the distribution of those impacts. Maxwell gave us the shape of the crowd; Einstein and Perrin, a generation later, used a single jittering grain to count its members.
+$$n(h) = n(0)\, e^{-mgh/k_BT}$$
+
+Compare the two results. In the column the exponent holds the energy of height, $mgh$. In Maxwell's law it holds the energy of motion, $\tfrac12 mv^2$. Both are divided by $k_BT$, and the gas does not care which kind of energy it is. This suggests a general rule. In any system in contact with surroundings at a temperature $T$, the probabilities of two states depend only on the difference of their energies:
+
+<EquationBlock id="EQ.06">
+$$\frac{p_2}{p_1} = e^{-(E_2 - E_1)/k_BT}$$
+</EquationBlock>
+
+The right-hand side is the <Term slug="boltzmann-factor">Boltzmann factor</Term>. We have read it off two examples. The proof, which works for a system of any kind, belongs to the page on the [partition function](/thermodynamics/the-partition-function), and it also turns these ratios into the full <Term slug="boltzmann-distribution">Boltzmann distribution</Term>.
+
+The scale is set by $k_BT$, which is 0.026 eV at 300 K. A state 0.026 eV higher than another is occupied $1/e = 0.37$ times as often. A state 1 eV higher, as in an excited atom, is occupied about $10^{-17}$ times as often.
+
+<SceneCard caption="FIG.18c — the Boltzmann factor compares a state of energy E with one of energy 0. On a logarithmic axis each temperature is a straight line, steeper when it is colder. Move the energy and read off, for four temperatures, how often such a state is occupied for each time the lowest one is. The factor is a ratio of two occupations. It is not the share of molecules with more energy than E.">
+  <BoltzmannFactorScene />
+</SceneCard>
+
+The last point is easily missed. Take the energy $10\,k_BT$. The factor is $4.5 \times 10^{-5}$, but the share of gas molecules with more kinetic energy than this is $1.7 \times 10^{-4}$, almost four times as large. The factor compares single states, and at high speed there are more of them. That is the $v^2$ of the Maxwell–Boltzmann distribution, at work again.
+
+</Section>
+
+<Section index={6} title="Why warmth speeds up chemistry">
+
+Thirty years after Maxwell's lecture the chemist Svante Arrhenius looked at measured rates of reactions. Near room temperature many of them double when the temperature rises by ten degrees. The molecules cannot be colliding twice as often, for their mean speed grows by less than 2 %. He concluded that only a small part of the molecules can react, and that this part grows quickly with temperature. In the form used today, the rate constant is
+
+<EquationBlock id="EQ.07">
+$$k_{\text{rate}} = A\, e^{-E_a/k_BT}$$
+</EquationBlock>
+
+Here $E_a$ is the activation energy, the barrier that a reaction has to get over, and $A$ is the rate there would be without it. This is the <Term slug="arrhenius-equation">Arrhenius equation</Term>, and the exponential in it is the Boltzmann factor of the barrier.
+
+Take a barrier of 0.55 eV, about 21 times $k_BT$. From 300 to 310 K the exponent changes by only 3 %, from $-21.3$ to $-20.6$. But that is a difference of 0.69, and $e^{0.69} = 2$. The rate doubles. In a refrigerator the same rule works the other way and food keeps for longer. The fast molecules have not gone away. They have become rarer.
+
+</Section>
+
+<Section index={7} title="Where the law holds">
+
+Nothing in the distribution depends on how the molecules collide, on their shape, or on what the gas is made of. Only the mass and the temperature enter. A mixture has one temperature and several curves: in air the argon atoms are slower than the nitrogen molecules, and the average energy of their flight is the same. The velocities in a liquid follow the same law, although its molecules are never free, because the energy of motion is simply added to the energy of the forces between them.
+
+The law does need equilibrium. In a gas just struck by a shock wave, or in thin plasma far from any wall, there may be too few collisions to bring it about, and then a single temperature does not describe the speeds.
+
+It also needs molecules that rarely compete for the same quantum state. In ordinary gases they hardly ever do. The electrons in a metal do so all the time, and near absolute zero so do helium atoms. For them the exponential has to be replaced by other laws, which quantum physics supplies.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+Maxwell's curve gives each direction of flight the same average energy, $\tfrac12 k_BT$, whatever the mass. A molecule can also spin and vibrate. Does each of these motions get the same share? The answer decides how much heat a gas can store, and it works well until it suddenly fails: [equipartition and degrees of freedom](/thermodynamics/equipartition-and-degrees-of-freedom).
 
 </Section>
 

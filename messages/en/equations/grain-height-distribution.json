@@ -1,0 +1,20 @@
+{
+  "name": "Height Distribution of Suspended Grains",
+  "whatItSolves": "Gives the number of equal grains per volume at a height h in a liquid at rest, compared with the number at the bottom. It falls exponentially, as the density of the air does in an atmosphere of one temperature.",
+  "whenToUse": "Finding how high small grains float above the floor of a vessel. Finding the Boltzmann constant and Avogadro's number from counts of grains at several heights, as Jean Perrin did in 1908.",
+  "whenNotTo": "Before the grains have had time to settle into balance, which can take hours. In a liquid that flows or is warmer at one end. For crowded suspensions, where the grains push one another apart.",
+  "commonMistakes": "Using the full weight of the grain: the lift of the liquid must be taken off, so the difference of the two densities counts. Using the diameter in place of the radius. Forgetting that the radius enters as its cube, so a small error in it becomes three times as large.",
+  "validity": "Holds for equal grains in thermal equilibrium at one temperature, so dilute that they do not affect one another.",
+  "symbols": {
+    "n": "Number of grains per volume at the height h.",
+    "n_0": "Number of grains per volume at the height zero.",
+    "m_eff": "Mass of a grain less the mass of the liquid it displaces.",
+    "g": "Acceleration of free fall.",
+    "h": "Height above the level where the number is n₀.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature of the liquid.",
+    "r": "Radius of a grain.",
+    "rho": "Density of the grain.",
+    "rho_0": "Density of the liquid."
+  }
+}

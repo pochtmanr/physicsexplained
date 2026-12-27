@@ -1,0 +1,53 @@
+{
+  "statement": "Nitrogen at 300 K and one atmosphere has a measured viscosity η = 1.79 × 10⁻⁵ Pa·s. Its density is ρ = 1.138 kg/m³, the mean speed of its molecules is v = 476 m/s, and there are n = 2.446 × 10²⁵ of them in a cubic metre. Use the simple theory, η = ⅓·ρ·v·λ, to find the mean free path. Then write the diameter d of a molecule in terms of eta, rho, v and n, and find its value.",
+  "steps": {
+    "approach": {
+      "prompt": "Would the same diameter come out if the viscosity had been measured at half the pressure?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes. The viscosity would be the same, and the product n·λ that contains the diameter does not depend on the pressure."
+        },
+        {
+          "id": "b",
+          "text": "No. The viscosity would be half as large, so the molecules would seem larger.",
+          "why": "The viscosity of a gas does not fall with the pressure. Half as many molecules carry momentum twice as far."
+        },
+        {
+          "id": "c",
+          "text": "No. The free path would be twice as long, so the molecules would seem smaller.",
+          "why": "The free path is twice as long, but there are also half as many molecules. The diameter depends on the product of the two."
+        },
+        {
+          "id": "d",
+          "text": "Yes, because neither the free path nor the density would change.",
+          "why": "Both change, by factors of 2 and ½. Only their product stays the same."
+        }
+      ]
+    },
+    "lam": {
+      "prompt": "Find the mean free path, in nanometres.",
+      "hint": "λ = 3η/(ρ·v). One metre is 10⁹ nm.",
+      "commonMistakes": [
+        "left out the factor of 3"
+      ]
+    },
+    "d_formula": {
+      "prompt": "Write the diameter d as a formula in eta, rho, v and n.",
+      "hint": "Solve λ = 1/(√2·π·d²·n) for d and put in λ = 3η/(ρ·v).",
+      "commonMistakes": [
+        "forgot the square root",
+        "solved for the radius"
+      ]
+    },
+    "d": {
+      "prompt": "Find the diameter, in nanometres.",
+      "hint": "Put the numbers into your formula and multiply by 10⁹.",
+      "commonMistakes": [
+        "gave the answer in metres"
+      ]
+    }
+  },
+  "finalAnswerProse": "The free path comes out as 99.1 nm and the diameter as 0.305 nm.",
+  "walkthrough": "The free path is λ = 3 × 1.79 × 10⁻⁵/(1.138 × 476) = 9.91 × 10⁻⁸ m, or 99.1 nm.\n\nFrom λ = 1/(√2·π·d²·n) follows d² = 1/(√2·π·n·λ), and with the first result d = √(ρ·v/(3·√2·π·n·η)). The numbers give d = 3.05 × 10⁻¹⁰ m = 0.305 nm.\n\nThe article uses 0.37 nm and 67 nm. The difference lies in the factor ⅓, which is a rough average. With 0.50 in its place, as the full theory of hard spheres requires, the same viscosity gives a free path of 66 nm and a diameter of 0.37 nm. Even the rough version finds the size of a molecule to within a fifth, from the drag of a gas on something that moves through it."
+}

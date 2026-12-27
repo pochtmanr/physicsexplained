@@ -132,13 +132,13 @@ FIG.08 in `branches.ts`, module `conservation-laws`. Hebrew article: yes.
 
 ### thermodynamics/the-maxwell-boltzmann-distribution
 
-FIG.18 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+FIG.18 in `branches.ts`, module `kinetic-theory`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 18a | `MaxwellBoltzmannScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 1 formatted numbers |
-| 18b | `BoltzmannFactorScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 5 formatted numbers |
-| 18c | `SternExperimentScene` | current | todo | no | simulation | no | web | to check | no | group A+E; raw `Slider`; 1 formatted numbers |
+| 18a | `MaxwellBoltzmannScene` | current | done | yes | static | yes | web | `ThermodynamicsM5PartAGoldenTests` (golden) | no | rewritten 2026-12-27; gas is a menu; probe left out |
+| 18b | `SternExperimentScene` | current | done | yes | simulation | yes | web | `ThermodynamicsM5PartAGoldenTests` (golden) | no | rewritten 2026-12-27; curves made off the main thread |
+| 18c | `BoltzmannFactorScene` | current | done | yes | static | yes | web | existing `DistributionsTests` | no | rewritten 2026-12-27; probe left out |
 
 ### classical-mechanics/the-wobbling-earth
 
@@ -451,39 +451,41 @@ FIG.15 in `branches.ts`, module `entropy-and-time`. Hebrew article: yes. `Maxwel
 
 ### thermodynamics/the-ideal-gas-law
 
-FIG.16 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+FIG.16 in `branches.ts`, module `kinetic-theory`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 16a | `GasLawsTripleScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
-| 16b | `IdealVsRealGasScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 16a | `BoyleTubeScene` | current | done | yes | static | yes | web | `ThermodynamicsM5PartAGoldenTests` (golden) | no | new port 2026-12-27; axis choice is a menu |
+| 16b | `GasLawLinesScene` | current | done | yes | static | yes | web | `ThermodynamicsM5PartAGoldenTests` (golden) | no | new port 2026-12-27; pressure and gas are menus |
+| 16c | `IdealVsRealGasScene` | current | done | yes | static | yes | web | `ThermodynamicsM5PartAGoldenTests` (golden) | no | rewritten 2026-12-27; temperature and gas are menus |
 
 ### thermodynamics/pressure-from-molecular-collisions
 
-FIG.17 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+FIG.17 in `branches.ts`, module `kinetic-theory`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 17a | `MolecularPressureScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 5 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 17b | `RmsSpeedScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
+| 17a | `MolecularPressureScene` | current | done | yes | simulation | yes | web | `ThermodynamicsM5PartAGoldenTests` (golden) | no | rewritten 2026-12-27; gas is a menu |
+| 17b | `MeanFreePathScene` | current | done | yes | duration 40 s, scrub | yes | web | `ThermodynamicsM5PartAGoldenTests` (golden, first 40 ps) | no | new port 2026-12-27; run made off the main thread |
 
 ### thermodynamics/equipartition-and-degrees-of-freedom
 
-FIG.19 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+FIG.19 in `branches.ts`, module `kinetic-theory`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 19a | `DegreesOfFreedomScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 19b | `EquipartitionFailureScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 19a | `DegreesOfFreedomScene` | current | done | yes | duration 12 s, scrub, note | yes | web | `ThermodynamicsM5PartBGoldenTests` (golden) | no | rewritten 2026-12-27; molecule is a menu |
+| 19b | `EquipartitionFailureScene` | current | done | yes | static | yes | web | `ThermodynamicsM5PartBGoldenTests` (golden) | no | rewritten 2026-12-27; temperatures are a menu; probe left out |
 
 ### thermodynamics/brownian-motion
 
-FIG.20 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+FIG.20 in `branches.ts`, module `kinetic-theory`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 20a | `BrownianWalkScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 20b | `PerrinCountingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 20a | `BrownianWalkScene` | current | done | yes | duration 1500 s, rate 60, scrub, note | yes | web | `ThermodynamicsM5PartBGoldenTests` (golden) | no | also in `brownian-motion` (term); rewritten 2026-12-27; interval is a menu; time of a mark under the pointer left out |
+| 20b | `BrownianEnsembleScene` | current | done | yes | duration 120 s, rate 10, scrub, note | yes | web | `ThermodynamicsM5PartBGoldenTests` (golden) | no | also in `einstein-relation`; new port 2026-12-27; probe left out |
+| 20c | `PerrinHeightScene` | current | done | yes | static | yes | web | `AtomsAndTimeGoldenTests` (golden) | no | also in `avogadro-number`; compared with the web 2026-12-27: no difference; no pointer guidelines (touch) |
 
 ### thermodynamics/the-partition-function
 
@@ -1216,3 +1218,38 @@ Registered in `SceneRegistry+ThermodynamicsM4.swift` and `…M4PartB.swift`; Swi
 | poincare-recurrence | `EhrenfestUrnScene` | current | done | yes | duration 14 s, scrub | yes | web | `ThermodynamicsM4PartEGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
 | past-hypothesis | `TwoPastsScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartEGoldenTests` (golden) | no | new port 2026-12-27; what we use is a menu; probe left out |
 | maxwells-demon | `SortingDoorScene` | current | done | yes | duration 24, rate 1.5, scrub | yes | web | `ThermodynamicsM4PartEGoldenTests` (golden) | no | new port 2026-12-27; door is a menu; run worked out off the main thread; probe left out |
+
+### dictionary, Thermodynamics module 5
+
+Registered in `SceneRegistry+ThermodynamicsM5.swift` and `…M5PartB.swift`; Swift files in `Scenes/dictionary/`, maths in `PXMath/Thermodynamics/`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| boyles-law | `BagAtDepthScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets12GoldenTests` (golden) | no | new port 2026-12-27; depth filled at is a menu; probe left out |
+| charles-law | `HotAirLiftScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets12GoldenTests` (golden) | no | new port 2026-12-27; air outside is a menu; probe left out |
+| gas-constant | `GasConstantLimitScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets12GoldenTests` (golden) | no | new port 2026-12-27; gas is a menu; probe left out |
+| ideal-gas-law | `GasLawRectangleScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets12GoldenTests` (golden) | no | new port 2026-12-27; the answer is a menu; probe left out |
+| mole | `MoleCubesScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets12GoldenTests` (golden) | no | new port 2026-12-27; substance is a menu |
+| mole | `HydrogenRecipeScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets12GoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| compressibility-factor | `VolumeRatioCylindersScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets12GoldenTests` (golden) | no | new port 2026-12-27; gas is a menu |
+| van-der-waals-equation | `ExcludedVolumeScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets12GoldenTests` (golden) | no | new port 2026-12-27; gas is a menu |
+| van-der-waals-equation | `VdwCorrectionsScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets12GoldenTests` (golden) | no | new port 2026-12-27; gas is a menu; probe left out |
+| kinetic-theory | `GasDragPressureScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets12GoldenTests` (golden) | no | new port 2026-12-27; gap is a menu; probe left out |
+| mean-free-path | `FreePathScaleScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets12GoldenTests` (golden) | no | new port 2026-12-27; vessel and gas are menus; probe left out |
+| brownian-motion | `WanderOrSinkScene` | current | done | yes | static | yes | web | `ThermodynamicsM5PartBGoldenTests` (golden) | no | new port 2026-12-27; time and material are menus; probe left out |
+| random-walk | `CoinWalkScene` | current | done | yes | duration 12 s, scrub | yes | web | `ThermodynamicsM5PartBGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| random-walk | `WayHomeScene` | current | done | yes | static | yes | web | `ThermodynamicsM5PartBGoldenTests` (golden) | no | new port 2026-12-27; chances worked out once, off the main thread; probe left out |
+| diffusion | `SpreadingDyeScene` | current | done | yes | duration 12 s, scrub | yes | web | `ThermodynamicsM5PartBGoldenTests` (golden) | no | new port 2026-12-27; substance is a menu; probe left out |
+| diffusion | `DiffusionClockScene` | current | done | yes | static | yes | web | `ThermodynamicsM5PartBGoldenTests` (golden) | no | new port 2026-12-27; substance is a menu; probe left out |
+| einstein-relation | `PushedCloudScene` | current | done | yes | duration 12 s, scrub, note | yes | web | `ThermodynamicsM5PartBGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| rms-speed | `RmsRecipeScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27 |
+| rms-speed | `RmsGasesScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27; gas is a menu; probe left out |
+| most-probable-speed | `PeakBalanceScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27 |
+| maxwell-boltzmann-distribution | `SpeedCensusScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27; width is a menu |
+| boltzmann-factor | `AirLayersScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27; gas is a menu |
+| boltzmann-distribution | `LevelSharesScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27; system is a menu; a very small Z is written with a power of ten |
+| boltzmann-distribution | `RotorLevelsScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27 |
+| equipartition-theorem | `EqualSquaresScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27; energy is a menu; probe left out |
+| phonon | `PhononChainScene` | current | done | yes | duration 12 s, scrub, note | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27 |
+| debye-temperature | `DebyeFitScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27; go to, solid and view are menus; probe left out |
+| debye-temperature, phonon | `DebyeModesScene` | current | done | yes | static | yes | web | `ThermodynamicsM5Sets34GoldenTests` (golden) | no | new port 2026-12-27; solid and view are menus; probe left out; a very small number of phonons is written with a power of ten |

@@ -1,265 +1,258 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
-  FONT_HUD_SMALL,
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawFocusRing,
+  drawLabel,
   hexToRgba,
-  drawSectionTitle,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
-  useSceneTick,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { mulberry32, type Rng } from "@/lib/physics/thermodynamics/random";
-import { gaussianStep2D } from "@/lib/physics/thermodynamics/brownian";
+} from "@/components/physics/_shared";
+import {
+  TRACK,
+  TRACK_D,
+  TRACK_REACH,
+  grainTrack,
+  markedLength,
+  rmsInPlane,
+  trackAt,
+} from "@/lib/physics/thermodynamics/brownian-figures";
+import { drawScaleBar } from "./brownian-kit";
 
-/**
- * FIG.18a — a single grain on its random walk. Each frame the particle takes an
- * independent Gaussian kick on both axes; its path fades behind it. Beside the
- * box, the running mean-square displacement ⟨r²⟩ is plotted against time — and
- * it climbs in a straight line, the signature Einstein predicted: ⟨r²⟩ = 4Dt in
- * two dimensions. Crank the kick magnitude and the line steepens (D grows) while
- * the walk stays a walk — never a straight drift.
- */
+const MICRON = 1e-6;
+/** Grain seconds per second of the reader. */
+const RATE = 60;
+/** Distance from the start to the nearer edge: every one of the eight tracks fits. */
+const HALF_WINDOW = TRACK_REACH * 1.07;
+const GRID = 10 * MICRON;
 
-const STEPS_PER_FRAME = 1;
-const MAX_TRAIL = 1400;
-const MSD_WINDOW = 600; // time steps shown on the ⟨r²⟩ plot
-
-export function BrownianWalkScene() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const tokens = useSceneTokens();
-  const [kick, setKick] = useState(1.0);
-  const tickRef = useSceneTick(true);
-
-  const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.5,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 280,
-  });
-
-  // simulation state lives in refs so the animation doesn't re-render React
-  const rngRef = useRef<Rng>(mulberry32(20051905));
-  const trailRef = useRef<{ x: number; y: number }[]>([{ x: 0, y: 0 }]);
-  const posRef = useRef({ x: 0, y: 0 });
-  const msdRef = useRef<number[]>([0]);
-  const kickRef = useRef(kick);
-  kickRef.current = kick;
-  const lastStepRef = useRef(0);
-
-  // reset on demand
-  const reset = () => {
-    rngRef.current = mulberry32(20051905);
-    trailRef.current = [{ x: 0, y: 0 }];
-    posRef.current = { x: 0, y: 0 };
-    msdRef.current = [0];
-    lastStepRef.current = 0;
-  };
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = applyDpr(canvas, width, height);
-    if (!ctx) return;
-
-    let raf = 0;
-    const loop = () => {
-      // advance the walk a fixed number of kicks per frame
-      for (let s = 0; s < STEPS_PER_FRAME; s++) {
-        const { dx, dy } = gaussianStep2D(rngRef.current, kickRef.current);
-        posRef.current = { x: posRef.current.x + dx, y: posRef.current.y + dy };
-        trailRef.current.push({ ...posRef.current });
-        if (trailRef.current.length > MAX_TRAIL) trailRef.current.shift();
-        const r2 = posRef.current.x ** 2 + posRef.current.y ** 2;
-        msdRef.current.push(r2);
-        if (msdRef.current.length > MSD_WINDOW) msdRef.current.shift();
-      }
-      draw(ctx, tokens, trailRef.current, msdRef.current, kickRef.current, width, height);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-    // tickRef intentionally referenced to keep the ticker mounted
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tokens, width, height]);
-
+function LinkedRow({ guideKey, children }: { guideKey: string; children: React.ReactNode }) {
+  const { props } = useFigureLinkTarget(guideKey, "scene");
   return (
-    <div ref={containerRef} className="relative w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="A particle taking a two-dimensional random walk, leaving a fading trail. Beside it, the mean-square displacement is plotted against time and rises in a straight line, confirming the diffusion law."
-      />
-      <div className="mt-3 flex items-center gap-3 font-mono text-xs text-[var(--color-fg-2)]">
-        <span className="w-40 shrink-0">kick magnitude: {kick.toFixed(2)}</span>
-        <input
-          type="range"
-          min={0.2}
-          max={2.5}
-          step={0.05}
-          value={kick}
-          onChange={(e) => setKick(parseFloat(e.target.value))}
-          className="flex-1"
-          style={{ accentColor: "var(--color-cyan)" }}
-        />
-        <button
-          type="button"
-          onClick={reset}
-          className="cursor-pointer rounded-sm border px-2 py-0.5"
-          style={{ borderColor: "var(--color-fg-4)", color: "var(--color-fg-3)" }}
-        >
-          reset
-        </button>
-      </div>
+    <div className="figure-link flex flex-wrap items-center gap-2" {...props}>
+      {children}
     </div>
   );
 }
 
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  trail: { x: number; y: number }[],
-  msd: number[],
-  kick: number,
-  W: number,
-  H: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
+/**
+ * FIG.20a — the track of one grain in water, marked at equal intervals as
+ * Perrin did. The path is fixed; the reader chooses how often it is marked.
+ * Nothing here is an average: the ring shows where many such grains would be.
+ */
+export function BrownianWalkScene() {
+  const t = useTranslations("scenes.brownianWalk");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tokens = useSceneTokens();
+  const { width, height } = useSceneSize(containerRef, {
+    ratio: 0.6,
+    maxHeight: 420,
+    minHeight: 300,
+    fullView: "fill",
+  });
+  const [grain, setGrain] = useState(1);
+  const [every, setEvery] = useState<number>(TRACK.marks[0]);
+  const track = useMemo(() => grainTrack(grain), [grain]);
 
-  const gap = 18;
-  const leftW = Math.min(H, W * 0.5);
-  const walkX0 = 0;
-  drawWalk(ctx, tokens, trail, walkX0, leftW, H);
-  const plotX0 = leftW + gap;
-  drawMsd(ctx, tokens, msd, kick, plotX0, W - plotX0, H);
-}
+  const u = (n: number) => n * tokens.scale;
+  const perMetre = Math.min(width, height) / 2 / HALF_WINDOW;
+  const X = (x: number) => width / 2 + x * perMetre;
+  const Y = (y: number) => height / 2 - y * perMetre;
+  const clock = useRef(0);
 
-function drawWalk(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  trail: { x: number; y: number }[],
-  x0: number,
-  panelW: number,
-  H: number,
-) {
-  drawSectionTitle(ctx, x0 + 12, 8, "RANDOM WALK", tokens.textMute);
-  const cx = x0 + panelW / 2;
-  const cy = H / 2;
+  /** The mark nearest to a point of the canvas, within reach. */
+  const markNear = (x: number, y: number): number | null => {
+    let best = u(9);
+    let found: number | null = null;
+    for (let i = 0; i <= clock.current + 1e-9; i += every) {
+      const d = Math.hypot(X(track.xs[i]) - x, Y(track.ys[i]) - y);
+      if (d < best) {
+        best = d;
+        found = i;
+      }
+    }
+    return found;
+  };
 
-  // auto-scale so the whole trail fits with margin
-  let maxAbs = 10;
-  for (const p of trail) maxAbs = Math.max(maxAbs, Math.abs(p.x), Math.abs(p.y));
-  const scale = (Math.min(panelW, H) / 2 - 24) / maxAbs;
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    const now = trackAt(track, clock.current);
+    if (Math.hypot(X(now.x) - x, Y(now.y) - y) < u(11)) return "distance";
+    if (markNear(x, y) !== null) return "length";
+    const ring = rmsInPlane(TRACK_D, clock.current) * perMetre;
+    return Math.abs(Math.hypot(x - width / 2, y - height / 2) - ring) < u(8) ? "typical" : null;
+  });
 
-  // faint origin crosshair
-  ctx.strokeStyle = hexToRgba(tokens.gridHeavy, 0.25);
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(x0 + 12, cy);
-  ctx.lineTo(x0 + panelW - 12, cy);
-  ctx.moveTo(cx, 24);
-  ctx.lineTo(cx, H - 12);
-  ctx.stroke();
+  const draw = (time: number) => {
+    clock.current = time;
+    const canvas = canvasRef.current;
+    const ctx = canvas && syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const line = (x0: number, y0: number, x1: number, y1: number) => {
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    };
 
-  // fading trail
-  ctx.lineWidth = 1.5;
-  for (let i = 1; i < trail.length; i++) {
-    const a = i / trail.length; // older = fainter
-    ctx.strokeStyle = hexToRgba(tokens.cyan, 0.08 + 0.5 * a);
+    // ---- Squared paper, 10 µm a square ----
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = hexToRgba(tokens.colors.fg3, 0.28);
+    const across = Math.floor(width / 2 / perMetre / GRID);
+    for (let i = -across; i <= across; i++) line(X(i * GRID), 0, X(i * GRID), height);
+    const up = Math.floor(height / 2 / perMetre / GRID);
+    for (let i = -up; i <= up; i++) line(0, Y(i * GRID), width, Y(i * GRID));
+
+    // ---- Where many grains would be by now ----
+    const ring = rmsInPlane(TRACK_D, time) * perMetre;
+    ctx.strokeStyle = tokens.amber;
+    ctx.lineWidth = u(activeKey === "typical" ? 2.5 : 1.5);
+    ctx.setLineDash([u(6), u(5)]);
     ctx.beginPath();
-    ctx.moveTo(cx + trail[i - 1].x * scale, cy - trail[i - 1].y * scale);
-    ctx.lineTo(cx + trail[i].x * scale, cy - trail[i].y * scale);
+    ctx.arc(width / 2, height / 2, ring, 0, Math.PI * 2);
     ctx.stroke();
-  }
+    ctx.setLineDash([]);
 
-  // origin marker
-  ctx.fillStyle = hexToRgba(tokens.textFaint, 0.7);
-  ctx.beginPath();
-  ctx.arc(cx, cy, 2.5, 0, Math.PI * 2);
-  ctx.fill();
+    // ---- The marks, joined by straight lines ----
+    const strong = activeKey === "length";
+    const now = trackAt(track, time);
+    const lastMark = Math.floor(time / every + 1e-9) * every;
+    ctx.strokeStyle = tokens.cyan;
+    ctx.lineJoin = "round";
+    ctx.lineWidth = u((every >= 10 ? 1.5 : 1) + (strong ? 0.8 : 0));
+    ctx.beginPath();
+    ctx.moveTo(X(0), Y(0));
+    for (let i = every; i <= lastMark; i += every) ctx.lineTo(X(track.xs[i]), Y(track.ys[i]));
+    ctx.stroke();
+    ctx.strokeStyle = hexToRgba(tokens.cyan, 0.4);
+    line(X(track.xs[lastMark]), Y(track.ys[lastMark]), X(now.x), Y(now.y));
+    if (every >= 10) {
+      ctx.fillStyle = tokens.cyan;
+      for (let i = every; i <= lastMark; i += every) {
+        ctx.beginPath();
+        ctx.arc(X(track.xs[i]), Y(track.ys[i]), u(every === 30 ? 2.6 : 1.8), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
-  // current particle
-  const last = trail[trail.length - 1];
-  ctx.fillStyle = tokens.amber;
-  ctx.beginPath();
-  ctx.arc(cx + last.x * scale, cy - last.y * scale, 5, 0, Math.PI * 2);
-  ctx.fill();
-}
+    // ---- From the start to the grain ----
+    ctx.strokeStyle = tokens.magenta;
+    ctx.lineWidth = u(activeKey === "distance" ? 2.5 : 1.5);
+    ctx.setLineDash([u(4), u(3)]);
+    line(X(0), Y(0), X(now.x), Y(now.y));
+    ctx.setLineDash([]);
+    ctx.fillStyle = tokens.bg;
+    ctx.strokeStyle = tokens.textBright;
+    ctx.lineWidth = u(1.8);
+    ctx.beginPath();
+    ctx.rect(X(0) - u(4), Y(0) - u(4), u(8), u(8));
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = tokens.magenta;
+    ctx.beginPath();
+    ctx.arc(X(now.x), Y(now.y), u(5), 0, Math.PI * 2);
+    ctx.fill();
+    if (activeKey === "distance") drawFocusRing(ctx, X(now.x), Y(now.y), u(10), tokens.magenta, tokens.scale);
 
-function drawMsd(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  msd: number[],
-  kick: number,
-  x0: number,
-  panelW: number,
-  H: number,
-) {
-  drawSectionTitle(ctx, x0 + 30, 8, "⟨r²⟩ vs TIME", tokens.textMute);
-  const padL = 30;
-  const padR = 12;
-  const padT = 26;
-  const padB = 24;
-  const gx0 = x0 + padL;
-  const gx1 = x0 + panelW - padR;
-  const gy0 = padT;
-  const gy1 = H - padB;
+    // ---- Labels ----
+    const plate = { bounds, font: tokens.fontHudSmall, plate: tokens.bg, scale: tokens.scale } as const;
+    if (ring > u(30)) {
+      drawLabel(ctx, "√(4Dt)", width / 2, height / 2 - ring, { ...plate, color: tokens.amber, align: "center" });
+    }
+    drawScaleBar(ctx, tokens, bounds, 20 * MICRON * perMetre, "20 µm");
+    if (pointer) {
+      const mark = markNear(pointer.x, pointer.y);
+      if (mark !== null) {
+        const x = X(track.xs[mark]);
+        const y = Y(track.ys[mark]);
+        drawFocusRing(ctx, x, y, u(7), tokens.cyan, tokens.scale);
+        drawLabel(ctx, `t = ${mark} s`, x, y - u(12), { ...plate, color: tokens.cyan, align: "center", baseline: "bottom" });
+      }
+    }
+  };
 
-  const n = msd.length;
-  let maxR2 = 1;
-  for (const v of msd) maxR2 = Math.max(maxR2, v);
-  // smooth the ceiling so the curve doesn't jump every frame
-  maxR2 *= 1.1;
+  const playback = useScenePlayback({ elementRef: containerRef, draw, duration: TRACK.duration, rate: RATE });
+  const now = trackAt(track, playback.time);
+  const length = markedLength(track, every, playback.time);
+  const marked = Math.floor(playback.time / every + 1e-9) * every;
 
-  const xOf = (i: number) => gx0 + (i / Math.max(1, MSD_WINDOW - 1)) * (gx1 - gx0);
-  const yOf = (v: number) => gy1 - (v / maxR2) * (gy1 - gy0);
-
-  // axes
-  ctx.strokeStyle = tokens.axes;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(gx0, gy0);
-  ctx.lineTo(gx0, gy1);
-  ctx.lineTo(gx1, gy1);
-  ctx.stroke();
-
-  // theoretical line ⟨r²⟩ = 4D t, with D = kick²/2 ⇒ slope = 2·kick² per step
-  const slope = 2 * kick * kick;
-  ctx.strokeStyle = hexToRgba(tokens.mint, 0.7);
-  ctx.setLineDash([5, 4]);
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(xOf(0), yOf(0));
-  ctx.lineTo(xOf(MSD_WINDOW - 1), yOf(slope * (MSD_WINDOW - 1)));
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // measured curve
-  ctx.strokeStyle = tokens.cyan;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  for (let i = 0; i < n; i++) {
-    const x = xOf(i);
-    const y = yOf(msd[i]);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.stroke();
-
-  // labels
-  ctx.font = FONT_HUD_SMALL;
-  ctx.fillStyle = hexToRgba(tokens.mint, 0.9);
-  ctx.textAlign = "left";
-  ctx.textBaseline = "bottom";
-  ctx.fillText("⟨r²⟩ = 4Dt", gx0 + 6, gy0 + 14);
-  ctx.fillStyle = tokens.textMute;
-  ctx.textAlign = "right";
-  ctx.textBaseline = "top";
-  ctx.fillText("time →", gx1, gy1 + 6);
+  return (
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
+          />
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="run" note={t("speed", { rate: RATE })} noteKey="run" />
+          <SceneReadout
+            items={[
+              {
+                label: t("distance"),
+                value: `${(Math.hypot(now.x, now.y) / MICRON).toFixed(1)} µm`,
+                color: "var(--color-magenta)",
+                guideKey: "distance",
+              },
+              {
+                label: t("typical"),
+                value: `${(rmsInPlane(TRACK_D, playback.time) / MICRON).toFixed(1)} µm`,
+                color: "var(--color-amber)",
+                guideKey: "typical",
+              },
+              {
+                label: t("length"),
+                value: `${(length / MICRON).toFixed(0)} µm`,
+                color: "var(--color-cyan)",
+                guideKey: "length",
+              },
+              {
+                label: t("apparent"),
+                value: marked > 0 ? `${(length / marked / MICRON).toFixed(2)} µm/s` : "—",
+                guideKey: "apparent",
+              },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <LinkedRow guideKey="every">
+            <span className="font-mono text-xs text-[var(--color-fg-2)]">{t("every")}</span>
+            {TRACK.marks.map((s) => (
+              <Button key={s} active={every === s} aria-pressed={every === s} onClick={() => setEvery(s)}>
+                {`${s} s`}
+              </Button>
+            ))}
+          </LinkedRow>
+          <SceneSlider
+            label={t("grain")}
+            guideKey="grain"
+            value={grain}
+            min={1}
+            max={TRACK.grains}
+            step={1}
+            onChange={setGrain}
+            display={`${grain} / ${TRACK.grains}`}
+          />
+        </SceneControlGroup>
+      </div>
+    </div>
+  );
 }

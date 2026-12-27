@@ -1,0 +1,14 @@
+{
+  "name": "Mean Energy of One Quadratic Term",
+  "whatItSolves": "Gives the average thermal energy held by any part of the energy that is proportional to the square of a coordinate or a velocity. It is ½ k_B T, whatever the constant in front of the square. This is the equipartition theorem for one term.",
+  "whenToUse": "The kinetic energy of a molecule or a grain along one direction, the energy stored in a spring, or the energy of a turning body about one axis. Finding how far a spring or a mirror trembles because of heat.",
+  "whenNotTo": "When the energy depends on the quantity in another way, for example in proportion to its size or its fourth power. When the energy comes in steps larger than k_B T.",
+  "commonMistakes": "Giving a whole vibration ½ k_B T: it has two squares, kinetic and elastic, and holds k_B T. Expecting a heavier body or a stiffer spring to hold more energy; it holds the same and moves less.",
+  "validity": "Holds in classical thermal equilibrium when the quantity can take any value from minus infinity to infinity and enters the energy only through this square.",
+  "symbols": {
+    "a": "Constant in front of the square. For the stretch of a spring it is the stiffness; for a velocity in m/s it is the mass, in kg.",
+    "x": "The coordinate that enters the energy as a square, here a length. It can also be a velocity or an angular velocity.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

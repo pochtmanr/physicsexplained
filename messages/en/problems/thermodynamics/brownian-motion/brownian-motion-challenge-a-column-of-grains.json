@@ -1,0 +1,55 @@
+{
+  "statement": "Perrin counted equal grains of gamboge in water at 293 K. Their radius was 0.212 µm, and their density exceeded that of water by 206.7 kg/m³. Between two levels 90 µm apart the count fell from 100 to 12. Find Avogadro's number. Use g = 9.81 m/s² and R = 8.314 J/(mol·K).",
+  "steps": {
+    "w": {
+      "prompt": "Find the weight of one grain in water, in units of 10⁻¹⁷ N.",
+      "hint": "Multiply the volume of the grain by the difference of the densities and by g.",
+      "commonMistakes": [
+        "used the full density of the resin and forgot the lift of the water",
+        "used the diameter in the formula for the volume"
+      ]
+    },
+    "H": {
+      "prompt": "Find the climb over which the count falls by a factor e, in micrometres.",
+      "hint": "The count falls as e^(−h/H), so H = h/ln(100/12).",
+      "commonMistakes": [
+        "used the logarithm to base 10",
+        "divided the height by the ratio of the counts and not by its logarithm"
+      ]
+    },
+    "N": {
+      "prompt": "Find Avogadro's number, in units of 10²³ per mole.",
+      "hint": "H is k_B T divided by the weight, and k_B is R/N_A. So N_A = RT/(weight × H).",
+      "commonMistakes": [
+        "left H in micrometres",
+        "multiplied by the weight where it should divide"
+      ]
+    },
+    "approach": {
+      "prompt": "Suppose the true radius of the grains was 5% smaller than Perrin believed. What would that do to his result?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nothing, because the counts do not depend on the radius he believed.",
+          "why": "The counts stay, but the weight computed from the radius enters the result."
+        },
+        {
+          "id": "b",
+          "text": "His value would be 5% too low.",
+          "why": "The weight depends on the cube of the radius, so the error is about three times as large as that of the radius."
+        },
+        {
+          "id": "c",
+          "text": "His value would be about 15% too low."
+        },
+        {
+          "id": "d",
+          "text": "His value would be about 15% too high.",
+          "why": "With too large a radius he takes the grains for heavier than they are, and N_A is RT divided by weight times height. A larger weight makes it smaller."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "One grain weighs 8.09 × 10⁻¹⁷ N in water, the count falls by a factor e every 42.4 µm, and N_A comes out as 7.09 × 10²³ per mole. Perrin gave 7.05 × 10²³.",
+  "walkthrough": "The volume of a grain is 4/3 × π × (0.212 × 10⁻⁶)³ = 3.99 × 10⁻²⁰ m³. Its weight in water is 3.99 × 10⁻²⁰ × 206.7 × 9.81 = 8.09 × 10⁻¹⁷ N.\n\nln(100/12) = 2.12, so H = 90/2.12 = 42.4 µm.\n\nN_A = RT/(weight × H) = 8.314 × 293/(8.09 × 10⁻¹⁷ × 42.4 × 10⁻⁶) = 7.09 × 10²³ per mole.\n\nPerrin used all four of his levels and got 7.05 × 10²³, which is 17% above today's value. Counting errors on 13,000 grains cannot explain so much. The radius can: its cube enters the weight, so an error of 5% in the radius moves the result by about 15%."
+}

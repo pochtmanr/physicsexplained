@@ -1,0 +1,16 @@
+{
+  "name": "Combined Gas Law",
+  "whatItSolves": "Compares two states of the same sealed amount of gas. Pressure times volume divided by absolute temperature stays the same, so any one of the six quantities follows from the other five.",
+  "whenToUse": "A sealed sample whose pressure, volume and temperature all change: a weather balloon that rises, gas in a cylinder with a piston, a tyre that warms up.",
+  "whenNotTo": "When gas enters or leaves. At high pressure or near condensation.",
+  "commonMistakes": "Using degrees Celsius. Using gauge pressure in place of absolute pressure. Mixing up the two states.",
+  "validity": "Holds for a fixed amount of ideal gas, with absolute pressures and temperatures. The two states must be in equilibrium; the way between them does not matter.",
+  "symbols": {
+    "P1": "Initial absolute pressure.",
+    "V1": "Initial volume.",
+    "T1": "Initial absolute temperature.",
+    "P2": "Final absolute pressure.",
+    "V2": "Final volume.",
+    "T2": "Final absolute temperature."
+  }
+}

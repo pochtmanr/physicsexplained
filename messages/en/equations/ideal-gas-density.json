@@ -1,0 +1,15 @@
+{
+  "name": "Density of an Ideal Gas",
+  "whatItSolves": "Gives the mass per unit volume of a gas from its pressure, its temperature and its molar mass. Hot gas is thinner than cold, and a gas of heavy molecules denser than one of light molecules.",
+  "whenToUse": "The lift of a hot-air or helium balloon, the density of air on a mountain or a hot day, the molar mass of an unknown gas from its measured density.",
+  "whenNotTo": "At high pressure or near condensation; divide by the compressibility factor. For liquids.",
+  "commonMistakes": "Using the molar mass in grams per mole without turning it into kilograms per mole. Using degrees Celsius. Using gauge pressure.",
+  "validity": "Holds for an ideal gas in equilibrium. For a mixture such as air, use the mean molar mass, 0.029 kg/mol.",
+  "symbols": {
+    "rho": "Density of the gas.",
+    "P": "Absolute pressure.",
+    "M": "Molar mass of the gas.",
+    "R": "Molar gas constant.",
+    "T": "Absolute temperature."
+  }
+}

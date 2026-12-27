@@ -1,0 +1,47 @@
+{
+  "statement": "A rigid bottle holds 2.00 mol of nitrogen gas, N₂. The sun warms it from 290 K to 320 K. Count the ways a nitrogen molecule holds energy at these temperatures, and find how much heat the gas takes in. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "approach": {
+      "prompt": "How many squares in the energy of a nitrogen molecule take a full share ½kT near 300 K?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Three: one for each direction of flight.",
+          "why": "That is the count for single atoms, such as helium. A nitrogen molecule is a pair and also turns, which adds two squares."
+        },
+        {
+          "id": "b",
+          "text": "Six: three of flight and three of turning.",
+          "why": "Turning about the line through both atoms does not count. The atoms' mass lies on that line, and the first step of energy for such a turn is far too large."
+        },
+        {
+          "id": "c",
+          "text": "Five: three of flight and two of turning."
+        },
+        {
+          "id": "d",
+          "text": "Seven: three of flight, two of turning and two of vibration.",
+          "why": "The bond could hold two more shares, but its energy comes in steps of k × 3353 K. At 300 K almost no molecule has even one step."
+        }
+      ]
+    },
+    "C_V": {
+      "prompt": "Find the molar heat capacity of the gas at constant volume.",
+      "hint": "Each square adds ½R, so C_V = (f/2) R.",
+      "commonMistakes": [
+        "used f R and forgot the half",
+        "used C_P, which has one more R"
+      ]
+    },
+    "Q": {
+      "prompt": "Find the heat the gas takes in.",
+      "hint": "The bottle is rigid, so no work is done and Q = n C_V ΔT.",
+      "commonMistakes": [
+        "used a temperature instead of the 30 K rise",
+        "left out the 2 moles"
+      ]
+    }
+  },
+  "finalAnswerProse": "C_V ≈ 20.8 J/(mol·K), and the gas takes in about 1250 J.",
+  "walkthrough": "A nitrogen molecule near 300 K flies in three directions and turns about two axes. Its energy has five squares that are fully awake: f = 5.\n\nC_V = (5/2) × 8.314 = 20.8 J/(mol·K).\n\nThe volume is fixed, so all the heat becomes internal energy: Q = 2.00 × 20.8 × 30 = 1247 J.\n\nThe same bottle filled with 2 moles of helium would need only 748 J, because f = 3. The nitrogen molecules reach the same average energy of flight, but they must fill two more shares on the way."
+}

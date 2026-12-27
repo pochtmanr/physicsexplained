@@ -1,0 +1,47 @@
+{
+  "statement": "A round grain of radius 0.50 µm floats in water at 293 K, whose viscosity is 1.00 mPa·s. How far does it typically move along one axis in 30 s? Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "D": {
+      "prompt": "Find the diffusion coefficient of the grain, in units of 10⁻¹³ m²/s.",
+      "hint": "Use D = k_B T/(6πηr), with η = 1.00 × 10⁻³ Pa·s and r = 0.50 × 10⁻⁶ m.",
+      "commonMistakes": [
+        "used the diameter in place of the radius",
+        "took the viscosity in mPa·s without the factor 10⁻³"
+      ]
+    },
+    "x": {
+      "prompt": "Find the root mean square displacement along one axis in 30 s, in micrometres.",
+      "hint": "The mean square is 2Dt. Take its root.",
+      "commonMistakes": [
+        "used 4Dt, which belongs to the distance in the plane",
+        "forgot the square root"
+      ]
+    },
+    "approach": {
+      "prompt": "The same grain is watched for 120 s, four times as long. How does its typical displacement change?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It becomes four times as large.",
+          "why": "That would be so for motion at a steady speed. The steps of a random walk partly cancel, so the distance grows more slowly."
+        },
+        {
+          "id": "b",
+          "text": "It becomes twice as large."
+        },
+        {
+          "id": "c",
+          "text": "It stays the same, because the average displacement is zero.",
+          "why": "The average is zero because both directions are equally likely. The typical size of the displacement still grows."
+        },
+        {
+          "id": "d",
+          "text": "It becomes sixteen times as large.",
+          "why": "The mean square grows in proportion to the time, not to its square. The distance is the root of the mean square."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The diffusion coefficient is 4.29 × 10⁻¹³ m²/s, and in 30 s the grain typically moves 5.08 µm along one axis, about ten times its radius.",
+  "walkthrough": "k_B T = 1.381 × 10⁻²³ × 293 = 4.05 × 10⁻²¹ J. The drag coefficient is 6π × 1.00 × 10⁻³ × 0.50 × 10⁻⁶ = 9.42 × 10⁻⁹ kg/s.\n\nTheir ratio is D = 4.29 × 10⁻¹³ m²/s, or 0.429 µm²/s.\n\nThe mean square displacement along one axis is 2 × 0.429 × 30 = 25.8 µm². Its root is 5.08 µm.\n\nIn 120 s the mean square is four times as large, and the root twice as large: 10.2 µm."
+}

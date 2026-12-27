@@ -1,0 +1,54 @@
+{
+  "statement": "A good pump and a well-baked steel chamber can reach a pressure of 10⁻⁸ Pa, a ten-million-millionth of an atmosphere. The chamber is at 300 K. Find how many gas molecules are left in each cubic centimetre, how wide a cube of space each of them has to itself, and how many times wider that is than in air at 101 325 Pa and the same temperature. The Boltzmann constant is 1.380649 × 10⁻²³ J/K.",
+  "steps": {
+    "approach": {
+      "prompt": "What decides the number of molecules per cubic metre of a thin gas?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The pressure and the mass of a molecule.",
+          "why": "The mass does not enter PV = N k_B T. Light molecules move faster, and that makes up for their small mass."
+        },
+        {
+          "id": "b",
+          "text": "The pressure alone.",
+          "why": "At the same pressure a hot gas has fewer molecules per cubic metre than a cold one."
+        },
+        {
+          "id": "c",
+          "text": "The pressure, the temperature and the kind of gas.",
+          "why": "At a given pressure and temperature the number is the same for every thin gas: Avogadro's law."
+        },
+        {
+          "id": "d",
+          "text": "The pressure and the temperature."
+        }
+      ]
+    },
+    "n": {
+      "prompt": "Find the number of molecules per cubic centimetre.",
+      "hint": "N/V = P/(k_B T) gives the number per cubic metre. A cubic metre is 10⁶ cubic centimetres.",
+      "commonMistakes": [
+        "used R in place of k_B",
+        "divided by 100 in place of 10⁶"
+      ]
+    },
+    "d": {
+      "prompt": "Find the width of the cube that each molecule has to itself, in micrometres.",
+      "hint": "Its volume is V/N. Take the cube root, and 1 m is 10⁶ µm.",
+      "commonMistakes": [
+        "took the square root",
+        "used the number per cubic centimetre with metres"
+      ]
+    },
+    "ratio": {
+      "prompt": "Find how many times wider this cube is than in ordinary air.",
+      "hint": "At one temperature the volume per molecule goes as 1/P, and the width as its cube root.",
+      "commonMistakes": [
+        "gave the ratio of the pressures"
+      ]
+    }
+  },
+  "finalAnswerProse": "About 2.4 million molecules remain in each cubic centimetre. Each has a cube 75 µm wide to itself, 21 600 times wider than in air.",
+  "walkthrough": "N/V = 10⁻⁸/(1.380649 × 10⁻²³ × 300) = 2.41 × 10¹² per cubic metre, or 2.41 × 10⁶ per cubic centimetre. Even the emptiest places we can make hold millions of molecules in a thimble.\n\nEach molecule has 1/(2.41 × 10¹²) = 4.14 × 10⁻¹³ m³, a cube 7.45 × 10⁻⁵ m wide. That is 75 µm, about the width of a hair.\n\nIn air the cube is 3.44 nm wide. The ratio is the cube root of 101 325/10⁻⁸ = 1.01 × 10¹³, which is 21 600. The pressure has dropped ten million million times, but the distance between neighbours has grown only some twenty thousand times."
+}

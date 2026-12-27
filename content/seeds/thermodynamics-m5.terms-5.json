@@ -1,0 +1,100 @@
+{
+  "glossary": [
+    {
+      "slug": "brownian-motion",
+      "title": "Brownian motion",
+      "subtitle": "The endless random jitter of small particles in a liquid or gas, kept up by the blows of its molecules.",
+      "definition": [
+        "Brownian motion is the endless, irregular jitter of small particles in a liquid or a gas. The molecules around a particle strike it from all sides, about 10²⁰ times a second in water, and the blows never quite cancel. What is left over pushes the particle now this way, now that.",
+        "The distance a particle gets grows with the square root of the time: ⟨x²⟩ = 2Dt along one line. A grain 1 µm across in water at 20 °C has D = 4.3 × 10⁻¹³ m²/s. It wanders about 0.9 µm in a second and 7 µm in a minute. The motion is livelier for smaller grains, thinner liquids and higher temperatures, and what the grain is made of does not matter.",
+        "Only small things show it. In one second a quartz grain 1 µm across sinks as far as it wanders. Larger grains simply fall, while much smaller ones stay afloat for a very long time."
+      ],
+      "history": "Robert Brown described the motion in 1827 in particles from inside pollen, found it in every fine powder, and ruled out life, currents and evaporation. Louis-Georges Gouy studied it closely in 1888. Albert Einstein in 1905 and Marian Smoluchowski in 1906 worked out how far a grain gets, and the experiments of Jean Perrin, published from 1908 on, bore them out. The true speed of such a grain was first measured in 2010.",
+      "category": "phenomenon",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "brownian-motion"
+        }
+      ],
+      "relatedPhysicists": [
+        "robert-brown",
+        "albert-einstein",
+        "jean-baptiste-perrin"
+      ]
+    },
+    {
+      "slug": "random-walk",
+      "title": "Random walk",
+      "subtitle": "A path of steps whose directions are left to chance; after N steps it leads typically only √N steps away.",
+      "definition": [
+        "A random walk is a path made of steps whose directions are left to chance, each independent of the ones before. The simplest one is decided by a coin: heads, one step forward; tails, one step back.",
+        "On average the walker ends where it began, but the typical distance from the start grows as the square root of the number of steps: ℓ√N for steps of length ℓ. A hundred steps lead about ten steps away, and twice the distance takes four times as many steps. This is why diffusion is quick over short distances and slow over long ones.",
+        "On a line or in a plane a walker who goes on for ever is certain to return to the start. In space only about 34% of walkers ever do. Random walks describe molecules in a gas, grains in water, long thread-like molecules such as DNA and, roughly, prices on a stock exchange."
+      ],
+      "history": "Lord Rayleigh solved the problem in 1880 for sound vibrations with random phases. Louis Bachelier used it for stock prices in 1900. Karl Pearson gave it its name in a letter to Nature in 1905, and Marian Smoluchowski treated Brownian motion as a random walk in 1906. George Pólya proved in 1921 when a walker is sure to return.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "brownian-motion"
+        }
+      ],
+      "relatedPhysicists": [
+        "albert-einstein",
+        "marian-smoluchowski"
+      ]
+    },
+    {
+      "slug": "diffusion",
+      "title": "Diffusion",
+      "subtitle": "The spreading of a substance by the random motion of its molecules, from where there is much of it to where there is little.",
+      "definition": [
+        "Diffusion is the spreading of a substance through another by the random motion of its molecules. No force drives it. Each molecule wanders without aim, but more of them set out from the crowded side because more are there, so on balance the substance moves to where there is less of it.",
+        "Fick's law says that the stream is proportional to the slope of the concentration: J = −D ∂c/∂x. The time to spread over a distance L is about L²/2D, so ten times the distance takes a hundred times as long. Oxygen in water, with D = 2.1 × 10⁻⁹ m²/s, needs 24 milliseconds for 10 µm and more than 6 hours for 1 cm.",
+        "This is why single cells can live on diffusion while large animals need lungs and a heart, and why we stir our tea. In gases diffusion is about ten thousand times faster than in water, and in solids at room temperature it is usually far slower."
+      ],
+      "history": "Thomas Graham made the first careful measurements, on gases, and reported them in 1831. Adolf Fick found the law in 1855, on the model of Fourier's law for heat. William Roberts-Austen measured diffusion in a solid, gold in lead, in 1896. In 1905 Albert Einstein tied the diffusion coefficient to the random steps of single particles and to the drag on them.",
+      "category": "phenomenon",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "brownian-motion"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "how-heat-travels"
+        }
+      ],
+      "relatedPhysicists": [
+        "albert-einstein"
+      ]
+    },
+    {
+      "slug": "einstein-relation",
+      "title": "Einstein relation",
+      "subtitle": "D = μk_BT: how fast particles spread by themselves is fixed by how easily they are pushed, and by the temperature.",
+      "definition": [
+        "The Einstein relation says that the diffusion coefficient D of a particle equals its mobility μ, the steady speed it reaches per unit of force, times k_BT. A particle that is easy to push also wanders easily, because the same molecules both kick it and hold it back.",
+        "For a ball of radius r in a liquid of viscosity η it becomes the Stokes–Einstein relation, D = k_BT/(6πηr). For a charge q it reads D = μ_e k_BT/q, with the electrical mobility μ_e. In silicon at 300 K an electron mobility of 1400 cm²/(V·s) gives D = 36 cm²/s.",
+        "The relation gave a way to find the Boltzmann constant, and with it Avogadro's number, from the wandering of visible grains. Today it is used to find the size of proteins and other small particles from the way they spread. It holds at thermal equilibrium and is the first clear case of the fluctuation–dissipation theorem."
+      ],
+      "history": "Walther Nernst (1888) and John Townsend (1900) had the essence of it for ions. William Sutherland presented the relation for a ball in January 1904 and published it correctly in June 1905, and Albert Einstein found it independently in his thesis and his paper of 1905. Jean Perrin's experiments on grains confirmed it from 1908 on, and in 1952 it was checked directly for electrons and holes in germanium.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "brownian-motion"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "fluctuations-and-dissipation"
+        }
+      ],
+      "relatedPhysicists": [
+        "albert-einstein",
+        "jean-baptiste-perrin"
+      ]
+    }
+  ]
+}

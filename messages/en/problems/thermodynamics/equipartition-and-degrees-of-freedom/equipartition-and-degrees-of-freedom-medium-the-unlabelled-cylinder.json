@@ -1,0 +1,47 @@
+{
+  "statement": "A gas cylinder has lost its label. Weighing gives the molar mass of the gas, 0.03995 kg/mol, and in a tube at 300 K sound travels through it at 322.6 m/s. The speed of sound in an ideal gas is v = √(γRT/M). Find γ, then the number f of squares that hold energy, and decide what the molecules are like. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "gamma": {
+      "prompt": "Find γ, the ratio of the two heat capacities.",
+      "hint": "Square the formula for the speed of sound and solve it: γ = M v² / (R T).",
+      "commonMistakes": [
+        "forgot to square the speed",
+        "put the molar mass in grams, which makes γ a thousand times too large"
+      ]
+    },
+    "f": {
+      "prompt": "Find f from γ.",
+      "hint": "γ = (f + 2)/f = 1 + 2/f, so f = 2/(γ − 1).",
+      "commonMistakes": [
+        "used f = 2/γ",
+        "turned the fraction over: f is a small number near 3, 5 or 7"
+      ]
+    },
+    "molecule": {
+      "prompt": "What does this value of f say about the molecules?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "They are single atoms: all their thermal energy is in flight."
+        },
+        {
+          "id": "b",
+          "text": "They are pairs of atoms that turn but do not vibrate.",
+          "why": "Pairs that turn have f = 5 and γ = 1.40. Sound in such a gas of the same molar mass would travel at 296 m/s."
+        },
+        {
+          "id": "c",
+          "text": "They are pairs of atoms that turn and vibrate.",
+          "why": "That would be f = 7 and γ = 1.29, further still from the measured value."
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because the molar mass alone fixes the speed of sound.",
+          "why": "Two gases of equal molar mass can have different speeds of sound. The speed depends on γ too, and γ depends on how the molecules hold energy."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "γ ≈ 1.67 and f ≈ 3: the molecules are single atoms. The gas is argon.",
+  "walkthrough": "From v² = γRT/M: γ = 0.03995 × 322.6² / (8.314 × 300) = 1.667.\n\nFrom γ = 1 + 2/f: f = 2/0.667 = 3.00.\n\nThree squares are the three directions of flight, and there is nothing else. The molecules do not turn or vibrate, so they are single atoms. With a molar mass of 39.95 g/mol the gas is argon.\n\nThis is how the first such gas was recognised. In the 1870s August Kundt and Emil Warburg measured the speed of sound in hot mercury vapour and found a ratio of 1.67. When argon and helium were discovered in the 1890s, they gave about the same value, and that was the evidence that they too consist of single atoms."
+}

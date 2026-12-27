@@ -1,0 +1,15 @@
+{
+  "name": "Number Density of an Ideal Gas",
+  "whatItSolves": "Gives the number of molecules per unit volume of a gas from its pressure and temperature. It does not depend on which gas it is.",
+  "whenToUse": "Finding how many molecules are in a cubic metre of air or in a vacuum chamber, or how far apart they are on average. A first step to the mean free path.",
+  "whenNotTo": "For dense gases, liquids and solids.",
+  "commonMistakes": "Using R in place of the Boltzmann constant, which gives moles per cubic metre. Forgetting that a cubic metre is a million cubic centimetres. Using degrees Celsius.",
+  "validity": "Holds for an ideal gas in equilibrium.",
+  "symbols": {
+    "N": "Number of molecules.",
+    "V": "Volume.",
+    "P": "Absolute pressure.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature."
+  }
+}

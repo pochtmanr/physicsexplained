@@ -1,0 +1,52 @@
+{
+  "statement": "In the last reading of his table, Robert Boyle had squeezed the air in the short arm of his tube from 12 inches to 3 inches. The mercury in the open arm stood 88.4375 inches above the mercury in the short one, and the atmosphere that day balanced 29.125 inches of mercury. Find the pressure on the trapped air, the pressure that Boyle's law predicts, and how far the two are apart in per cent. All pressures are in inches of mercury.",
+  "steps": {
+    "approach": {
+      "prompt": "What pressed on the trapped air?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Only the mercury column, 88.4375 inches.",
+          "why": "The long arm was open at the top, so the atmosphere pressed on the mercury and through it on the air."
+        },
+        {
+          "id": "b",
+          "text": "Only the atmosphere, 29.125 inches.",
+          "why": "That was so at the start, when the mercury stood level in both arms."
+        },
+        {
+          "id": "c",
+          "text": "The mercury column and the atmosphere together."
+        },
+        {
+          "id": "d",
+          "text": "The mercury column less the atmosphere.",
+          "why": "The atmosphere pushes down on the open end, in the same direction as the weight of the mercury. The two add."
+        }
+      ]
+    },
+    "P": {
+      "prompt": "Find the pressure on the trapped air.",
+      "hint": "Add the height of the mercury and the atmosphere.",
+      "commonMistakes": [
+        "left out the atmosphere"
+      ]
+    },
+    "Pb": {
+      "prompt": "Find the pressure that Boyle's law predicts for 3 inches of air.",
+      "hint": "PV is the same as at the start, when the air was 12 inches long and bore the atmosphere alone.",
+      "commonMistakes": [
+        "multiplied by 3/12 in place of 12/3"
+      ]
+    },
+    "off": {
+      "prompt": "Find by how many per cent the measured pressure exceeds the prediction.",
+      "hint": "Divide the measured pressure by the predicted one and subtract 1.",
+      "commonMistakes": [
+        "gave the difference in inches"
+      ]
+    }
+  },
+  "finalAnswerProse": "The air bore 117.56 inches of mercury. Boyle's law predicts 116.50, so the reading is 0.91 % above it.",
+  "walkthrough": "The pressure is 88.4375 + 29.125 = 117.5625 inches of mercury, close to four atmospheres.\n\nAt the start PV was 29.125 × 12 = 349.5. With 3 inches of air the pressure should be 349.5/3 = 116.5 inches.\n\n117.5625/116.5 = 1.0091, so the reading lies 0.91 % above the law. An error of 0.03 inch in the length of the air would be enough to explain it. Boyle himself put such differences down to a want of exactness that is hard to avoid in so delicate an experiment."
+}

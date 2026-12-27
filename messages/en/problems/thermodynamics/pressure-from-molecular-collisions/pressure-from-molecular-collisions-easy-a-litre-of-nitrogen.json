@@ -1,0 +1,54 @@
+{
+  "statement": "A glass bulb of 1.00 litre holds 2.50 × 10²² molecules of nitrogen. Each has a mass of 4.65 × 10⁻²⁶ kg, and their rms speed is 517 m/s. Find the pressure in the bulb, the mean kinetic energy with which a molecule travels, and the temperature of the gas. Use k_B = 0.01380649 zJ/K, where 1 zJ is 10⁻²¹ J.",
+  "steps": {
+    "approach": {
+      "prompt": "Some molecules in the bulb are slow and some are fast. Which average of the speed sets the pressure?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The mean of the speeds, squared afterwards.",
+          "why": "The fast molecules count for more, because the push and the number of hits both grow with speed. Squaring first keeps that. Squaring the mean speed loses it and gives a pressure that is too low."
+        },
+        {
+          "id": "b",
+          "text": "The mean of the velocities.",
+          "why": "As many molecules fly one way as the other, so the mean velocity of a gas at rest is zero. The pressure is not."
+        },
+        {
+          "id": "c",
+          "text": "The mean of the squared speeds, which is the square of the rms speed."
+        },
+        {
+          "id": "d",
+          "text": "The speed of the fastest molecules, since they strike hardest.",
+          "why": "They do strike hardest, but there are few of them. All molecules contribute, each according to its squared speed."
+        }
+      ]
+    },
+    "P": {
+      "prompt": "Find the pressure, in kPa.",
+      "hint": "P = N·m·v²/(3V), with V = 0.001 m³.",
+      "commonMistakes": [
+        "left out the factor of one third",
+        "used 1 litre as 1 m³"
+      ]
+    },
+    "E": {
+      "prompt": "Find the mean kinetic energy of a molecule, in zJ.",
+      "hint": "One half of m·v², then multiply by 10²¹.",
+      "commonMistakes": [
+        "forgot to square the speed"
+      ]
+    },
+    "T": {
+      "prompt": "Find the temperature.",
+      "hint": "The mean energy is (3/2)·k_B·T.",
+      "commonMistakes": [
+        "used (1/2)·k_B·T, the share of one direction",
+        "gave the answer in degrees Celsius"
+      ]
+    }
+  },
+  "finalAnswerProse": "The pressure is 104 kPa, a molecule has 6.21 zJ on average, and the gas is at 300 K.",
+  "walkthrough": "The pressure is 2.50 × 10²² × 4.65 × 10⁻²⁶ × 517²/(3 × 0.001) = 1.04 × 10⁵ Pa, or 104 kPa. That is just above the pressure of the air outside.\n\nThe mean energy is ½ × 4.65 × 10⁻²⁶ × 517² = 6.21 × 10⁻²¹ J, or 6.21 zJ. The temperature is 2 × 6.21/(3 × 0.01380649) = 300 K.\n\nThe energy of one molecule is tiny, but there are 2.50 × 10²² of them. Together their flight amounts to 155 J, as much as a 1 kg weight gains when it falls 16 m."
+}

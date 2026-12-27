@@ -100,7 +100,7 @@ export const thermodynamicsSeo: BranchTopicSeo = {
   "pressure-from-molecular-collisions": {
     title: { en: "Kinetic Theory of Gases: Pressure from Molecular Collisions" },
     description: {
-      en: "Gas pressure is molecules hitting the walls. Kinetic theory derives PV = ⅓Nm⟨v²⟩ and shows temperature is average kinetic energy: ½m⟨v²⟩ = (3/2)kT.",
+      en: "Gas pressure is molecules hitting the walls. Kinetic theory derives PV = ⅓Nm⟨v²⟩ and ties temperature to average kinetic energy: ½m⟨v²⟩ = (3/2)kT.",
     },
   },
   "the-maxwell-boltzmann-distribution": {
@@ -112,7 +112,7 @@ export const thermodynamicsSeo: BranchTopicSeo = {
   "equipartition-and-degrees-of-freedom": {
     title: { en: "Equipartition Theorem and Degrees of Freedom" },
     description: {
-      en: "The equipartition theorem gives each degree of freedom ½kT of energy. It predicts heat capacities of gases and solids, and fails where quantum effects start.",
+      en: "The equipartition theorem gives each quadratic term in the energy ½kT. It predicts heat capacities of gases and solids, and fails where quantum effects start.",
     },
   },
   "brownian-motion": {

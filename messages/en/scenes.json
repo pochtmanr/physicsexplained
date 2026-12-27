@@ -2131,7 +2131,7 @@
         },
         "mean": {
           "label": "Mean",
-          "text": "The average speed: √(8kT/πm). The long tail pulls it to the right of the peak."
+          "text": "The average speed: √(8kT/πm). The long tail pulls it above the peak."
         },
         "rms": {
           "label": "rms",
@@ -2143,7 +2143,7 @@
         },
         "temperature": {
           "label": "Temperature",
-          "text": "Heating moves the curve to the right and flattens it. The faint dashed curve stays at 300 K for comparison."
+          "text": "Heating moves the curve to higher speeds and flattens it. The faint dashed curve stays at 300 K for comparison."
         },
         "threshold": {
           "label": "Speed v*",
@@ -2155,7 +2155,7 @@
         "speeds": "The three speeds always come in this order, for any gas at any temperature."
       },
       "try": {
-        "1": "Go from 300 K to 600 K. The peak moves right by a factor of √2, not 2, and drops by the same factor.",
+        "1": "Go from 300 K to 600 K. The peak moves to a speed √2 times higher, not twice as high, and drops by the same factor.",
         "2": "Set v* to about 1000 m/s and heat the gas. The shaded share grows far faster than the mean speed does.",
         "3": "Switch from N₂ to H₂ and read the speed axis. Hydrogen is 14 times lighter, so its molecules are about 3.7 times faster."
       },
@@ -2185,11 +2185,11 @@
         },
         "barrier": {
           "label": "Barrier Eₐ",
-          "text": "The energy a molecule needs. Each dot marks the factor at that energy for one temperature."
+          "text": "An energy, for example the one a molecule needs to react. Each dot marks the factor at that energy for one temperature."
         }
       },
       "formulas": {
-        "factor": "How likely a state of energy E is, compared with one of zero energy.",
+        "factor": "How likely a single state of energy E is, compared with one of zero energy. It is a ratio, not the share of molecules above E.",
         "log": "On a logarithmic axis the exponential becomes a straight line with slope set by 1/T."
       },
       "try": {
@@ -2201,44 +2201,56 @@
     }
   },
   "sternExperiment": {
-    "aria": "An oven sends a beam of molecules through a slit to a spinning disc with a slot. Bursts pass the slot and spread out on the way to a detector. Below, a histogram of their speeds fills up to match Maxwell's curve",
-    "oven": "oven",
-    "disc": "disc",
-    "detector": "detector",
-    "caught": "molecules caught",
-    "peak": "peak of Maxwell's curve",
-    "temperature": "Oven",
-    "discRate": "Disc",
+    "aria": "Seen from above, a turning frame with a glowing silver-coated wire on its axis, two slits and a plate on each side. Beside it one arm of the frame, where silver atoms bend away from the straight line. Below, two lines of silver grow on the plate, one for each sense of rotation, along with the curve calculated for a beam and the one for a gas",
+    "wire": "wire",
+    "slits": "slits",
+    "plate": "plate",
+    "axis": "silver per mm",
+    "separation": "between the lines",
+    "speed": "speed from the lines",
+    "beam": "rms speed in the beam",
+    "gas": "rms speed in the gas",
+    "rate": "Rotation",
+    "temperature": "Wire",
     "turnsPerSecond": "{value} turns/s",
     "guide": {
       "items": {
-        "caught": {
-          "label": "Molecules caught",
-          "text": "How many have reached the detector. The bars sort them by speed."
+        "separation": {
+          "label": "Between the lines",
+          "text": "The distance between the densest places of the two lines, one for each sense of rotation. It is twice the shift s."
         },
-        "peak": {
-          "label": "Peak of Maxwell's curve",
-          "text": "The most probable speed the theory gives for nitrogen at the oven's temperature."
+        "speed": {
+          "label": "Speed from the lines",
+          "text": "The speed an atom must have to land at the densest place. This is the number Stern was after."
+        },
+        "beam": {
+          "label": "rms speed in the beam",
+          "text": "√(4kT/m), the prediction for atoms that leave through a small opening. The solid curve is the deposit such a beam should make."
+        },
+        "gas": {
+          "label": "rms speed in the gas",
+          "text": "√(3kT/m), the prediction for silver vapour in a closed box. The dashed curve is the deposit if the beam had the speeds of that vapour."
+        },
+        "rate": {
+          "label": "Rotation",
+          "text": "How often the whole frame turns each second. A change starts a clean plate."
         },
         "temperature": {
-          "label": "Oven",
-          "text": "A hotter oven sends out faster molecules. Changing it starts a clean film."
-        },
-        "disc": {
-          "label": "Disc",
-          "text": "The slot lets one burst through per turn. A faster disc fills the histogram sooner and does not change its shape."
+          "label": "Wire",
+          "text": "The temperature of the silver on the wire, from its melting point upwards. A change starts a clean plate."
         }
       },
       "formulas": {
-        "flight": "Every molecule in a burst covers the same distance L, so its arrival time gives its speed.",
-        "density": "Maxwell's prediction: the amber curve."
+        "shift": "The wire is on the axis, the slits at 8 mm and 30 mm from it, the plate at 60 mm. A slow atom is shifted further.",
+        "beam": "Fast atoms leave more often, so the speeds in the beam carry one more factor of v than the speeds in the gas."
       },
       "try": {
-        "1": "Press Replay and watch the first bursts. Ragged bars settle onto the curve as the count grows.",
-        "2": "Set the oven to 200 K, then to 1200 K. The peak moves to a higher speed and the bars spread out.",
-        "3": "Change the disc speed only. The bars arrive sooner or later, in the same places."
+        "1": "Set the rotation to 0. Both halves of the run fall on one line, as wide as the slits make it.",
+        "2": "Set 25 turns per second and 1235 K, the melting point of silver. The lines are 0.78 mm apart, close to the 0.8 mm of Stern's plates.",
+        "3": "Set 45 turns per second. Stern published 1.26 mm, and the figure gives 1.33 mm. Heat the wire until the two agree, at about 1380 K. Stern himself thought that his wire was hotter than the melting point.",
+        "4": "Let a run finish and compare the bars with the two curves. They follow the solid one. This is the correction that Einstein asked for."
       },
-      "limits": "The flight is slowed down about a thousand times, and each dot stands for many molecules. A real beam holds extra fast molecules, because they leave the oven more often; here that is already corrected for."
+      "limits": "The atoms are simulated, and the dimensions are those of Stern's apparatus. The turning and the flight are slowed, each by its own amount, and sideways distances in the arm are enlarged. A plate at rest is given a line 0.4 mm wide. This blur is why the speed from the lines differs from the rms speed in the beam by up to 8%. A few of the slowest atoms land outside the graph."
     }
   },
   "pendulumForces": {
@@ -26855,6 +26867,2143 @@
         "4": "Move the limit. A high one lets few molecules into B, but very fast ones: B gets hotter and emptier."
       },
       "limits": "A flat gas of 200 molecules in slow motion. Molecules close to each other collide now and then by lot, so that each half keeps the speeds that belong to its temperature. The demon is only a rule here. What it costs to know the speeds and to forget them again is not in the figure, and that is where the lost entropy has to be paid for."
+    }
+  },
+  "brownianWalk": {
+    "aria": "The track of one grain wandering in water, seen from above on squared paper. Straight lines join the places where it was marked at equal intervals. A square shows its start and a dashed ring the typical distance of many such grains",
+    "distance": "From its start",
+    "typical": "Many grains, √(4Dt)",
+    "length": "Length of the line",
+    "apparent": "Length ÷ time",
+    "every": "Mark every",
+    "grain": "Grain",
+    "speed": "{rate}× speed",
+    "guide": {
+      "items": {
+        "distance": {
+          "label": "From its start",
+          "text": "How far this one grain is from the square where it began, in a straight line. It rises and falls: the grain may well come back."
+        },
+        "typical": {
+          "label": "Many grains, √(4Dt)",
+          "text": "The root mean square distance of a great many such grains after the same time, drawn as the dashed ring. It says nothing about where this grain is."
+        },
+        "length": {
+          "label": "Length of the line",
+          "text": "All the straight pieces between marks added together. Point at a mark to see its time."
+        },
+        "apparent": {
+          "label": "Length ÷ time",
+          "text": "What an observer might take for the speed of the grain. It changes with the interval between marks, so it is not a property of the grain."
+        },
+        "every": {
+          "label": "Mark every",
+          "text": "How often the place of the grain is noted. The track itself stays the same."
+        },
+        "grain": {
+          "label": "Grain",
+          "text": "Eight grains of the same size, each with a track of its own."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Moves through the 25 minutes. The run is shown sixty times faster than it would be."
+        }
+      },
+      "formulas": {
+        "ring": "The radius of the ring. Four times the time makes it twice as wide.",
+        "coefficient": "The diffusion coefficient of a grain of radius r: 0.43 µm²/s for this one."
+      },
+      "try": {
+        "1": "Let grain 1 run. After 750 s it is less than 4 µm from its start. At the end it is 46 µm away.",
+        "2": "Now mark it every second. The line grows from 314 to 1,708 µm, and the length per time from 0.21 to 1.14 µm/s. The grain has done nothing different.",
+        "3": "Compare grains 2 and 4 at the end. One is 69 µm away, the other 20 µm. The ring stands at 51 µm for both.",
+        "4": "Drag the time to 375 s and look at the ring. At the end, four times later, it is just twice as wide."
+      },
+      "limits": "A simulated track, the same on every visit: one random step a second on each axis, with the size that the Stokes–Einstein formula gives for a radius of 0.5 µm in water at 20 °C. Between two seconds the real path is just as tangled as the part you see. The grain is drawn far larger than it is, and its motion up and down is left out."
+    }
+  },
+  "brownianEnsemble": {
+    "aria": "A cloud of {n} simulated grains spreading from one point, and a graph of their mean square displacement against time beside the straight line 4Dt",
+    "cloud": "Displacements from the start",
+    "timeAxis": "Time (s)",
+    "squareAxis": "Mean of r² (µm²)",
+    "formula": "D by the formula",
+    "measured": "D from the tracks",
+    "count": "Displacements used",
+    "boltzmann": "k from the tracks",
+    "avogadro": "Avogadro's number",
+    "radius": "Radius of a grain",
+    "viscosity": "Viscosity",
+    "temperature": "Temperature",
+    "grains": "Grains",
+    "fresh": "Fresh grains",
+    "speed": "{rate}× speed",
+    "guide": {
+      "items": {
+        "formula": {
+          "label": "D by the formula",
+          "text": "The Stokes–Einstein value for the chosen radius, viscosity and temperature. It fixes the dashed line and the dashed ring, whose radius is √(4Dt)."
+        },
+        "measured": {
+          "label": "D from the tracks",
+          "text": "The mean square of all displacements over 30 s, divided by 4 × 30 s, with one standard deviation. The solid curve is another view of the same tracks: the mean of r² since the start."
+        },
+        "count": {
+          "label": "Displacements used",
+          "text": "Every grain is marked each 30 s, so each gives four displacements in two minutes. The first ones are complete after 30 s."
+        },
+        "boltzmann": {
+          "label": "k from the tracks",
+          "text": "The Boltzmann constant that follows from the measured D. Today's exact value is 1.380649 × 10⁻²³ J/K."
+        },
+        "avogadro": {
+          "label": "Avogadro's number",
+          "text": "The gas constant divided by this k. The exact value is 6.022 × 10²³."
+        },
+        "radius": {
+          "label": "Radius of a grain",
+          "text": "From 0.2 to 1 µm. Twice the radius halves D."
+        },
+        "viscosity": {
+          "label": "Viscosity",
+          "text": "How thick the liquid is. Water at 20 °C has 1.0 mPa·s."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Sets how hard the molecules strike. Only this effect is counted here. A real liquid also becomes thinner when heated: water at 350 K has about a quarter of its viscosity at 275 K."
+        },
+        "grains": {
+          "label": "Grains",
+          "text": "How many are followed, from 10 to 500. The shaded wedge around the line shows the scatter to expect of the mean, 1/√n for n grains."
+        },
+        "fresh": {
+          "label": "Fresh grains",
+          "text": "Repeats the experiment with new random kicks."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Moves through the two minutes. The run is shown ten times faster than it would be."
+        }
+      },
+      "formulas": {
+        "spread": "The mean square distance in the plane grows evenly with time.",
+        "boltzmann": "The constant, from quantities that can all be measured.",
+        "error": "The uncertainty of D and of k from chance alone, for n displacements."
+      },
+      "try": {
+        "1": "Let the first run finish. The tracks of 50 grains give k = 1.30 ± 0.09. The true value, 1.38, lies within the error.",
+        "2": "Take 500 grains. The error shrinks to about 2%, and k comes out as 1.37 ± 0.03.",
+        "3": "Double the radius to 1 µm, then double the viscosity. The cloud shrinks and D halves each time. The value of k does not change, because the same kicks are used and the formula allows for the rest.",
+        "4": "Take 10 grains and press Fresh grains a few times. The curve strays far from the line, and k jumps about by 16% or more. A single lucky value would prove little."
+      },
+      "limits": "These are simulated grains, not measurements. Their steps were made with today's value of k, so getting it back tests the method and its error, not the theory. Only chance errors are shown. In a laboratory the radius, the viscosity and the marking add errors of their own. The scale of the cloud never changes, the scale of the graph does. The grains are drawn from one origin and much larger than they are. They do not meet, and no wall is near."
+    }
+  },
+  "degreesOfFreedom": {
+    "aria": {
+      "helium": "A helium atom flies about in a box. Three arrows mark the three directions it can move in. Below it, three tiles, one for each square in its energy, each marked one half k T.",
+      "nitrogen": "A pair of nitrogen atoms flies about in a box and turns. Below it, seven tiles: three for flight and two for turning are marked one half k T, and two for vibration are empty.",
+      "hotNitrogen": "A pair of nitrogen atoms flies about in a box, turns, and its bond stretches and shrinks. Below it, seven tiles, all marked one half k T.",
+      "crystal": "An atom shakes between six neighbours, tied to each by a spring. Below it, six tiles, three for its motion and three for the springs, each marked one half k T."
+    },
+    "schematic": "schematic motion",
+    "case": "Molecule",
+    "cases": {
+      "helium": "Helium",
+      "nitrogen": "Nitrogen, 300 K",
+      "hotNitrogen": "Nitrogen, very hot",
+      "crystal": "Atom in a crystal"
+    },
+    "groups": {
+      "translation": "flight",
+      "rotation": "turning",
+      "vibration": "vibration"
+    },
+    "crystalGroups": {
+      "translation": "motion",
+      "vibration": "springs"
+    },
+    "guide": {
+      "items": {
+        "count": {
+          "label": "f",
+          "text": "How many squares in the energy of one molecule take a full share: the number of solid tiles."
+        },
+        "heat": {
+          "label": "C_V",
+          "text": "Molar heat capacity at constant volume. Each square adds ½R, which is 4.16 J/(mol·K), so the value is f times that."
+        },
+        "gamma": {
+          "label": "γ",
+          "text": "Ratio of the heat capacities at constant pressure and constant volume, (f + 2)/f for an ideal gas. It is not given for the crystal, to which that formula does not apply."
+        },
+        "translation": {
+          "label": "Flight, or motion",
+          "text": "Kinetic energy along the three directions of space, one square each. For a gas molecule it is the flight of the whole molecule. For the crystal atom it is the atom's motion about its place."
+        },
+        "rotation": {
+          "label": "Turning",
+          "text": "Rotational energy about the two axes across the bond. A single atom has none. The axis along the bond is not counted, because turning about it needs a step of energy far too large for any ordinary gas."
+        },
+        "vibration": {
+          "label": "Vibration, or springs",
+          "text": "A vibration has two squares: u is the speed at which the bond changes length and s is its stretch. For the crystal atom the kinetic squares are listed under motion, and these three tiles are the energy stored in the springs."
+        },
+        "case": {
+          "label": "Molecule",
+          "text": "Helium flies as single atoms, nitrogen as pairs. At 300 K the bond of nitrogen holds almost none of its share, so its two tiles are dashed. The last choice is one atom inside a solid."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Moves through the 12 seconds of the animation. The count does not depend on it."
+        },
+        "schematic": {
+          "label": "Schematic motion",
+          "text": "The drawing shows which motions exist. Their speeds and sizes are chosen so that each can be seen."
+        }
+      },
+      "formulas": {
+        "pair": "The energy of a two-atom molecule. M is its mass, I its moment of inertia about an axis across the bond, μ the reduced mass of the two atoms and K the stiffness of the bond. Seven squares.",
+        "heat": "Heat capacity of one mole, from the count f.",
+        "gamma": "Adiabatic exponent of an ideal gas, from the same count."
+      },
+      "try": {
+        "1": "Start with nitrogen at 300 K. Five solid tiles give 20.8 J/(mol·K) and γ = 1.400, the measured values for nitrogen and nearly those of air.",
+        "2": "Choose helium. Two tiles are gone, and with them R: 12.5 J/(mol·K), γ = 1.667.",
+        "3": "Choose very hot nitrogen. One vibration adds two tiles, so C_V rises by a whole R, to 29.1 J/(mol·K).",
+        "4": "Choose the atom in a crystal. Six tiles give 24.9 J/(mol·K), the value of Dulong and Petit."
+      },
+      "limits": "The motions are slowed more than a million million times, and they are not to scale: a real nitrogen bond at these temperatures stretches by a few percent. The third direction is drawn slanted. A real pair of molecules also collides with others, which is what shares the energy out, and that is not shown. The hot nitrogen is the classical limit; at 2000 K the vibration has 0.80 of its full R."
+    }
+  },
+  "equipartitionFailure": {
+    "aria": "Graph of the heat capacity of hydrogen gas, divided by R, against temperature from 20 to 6000 kelvin on a logarithmic axis. It lies at three halves below 50 kelvin, climbs to five halves near 400 kelvin, stays there, and climbs again above 1000 kelvin. A horizontal line marks the classical value, seven halves. Small rings mark values from published tables.",
+    "temperatureAxis": "Temperature (K)",
+    "classical": "classical count: 7/2",
+    "table": "rings: published tables",
+    "parts": {
+      "translation": "flight",
+      "rotation": "turning",
+      "vibration": "vibration"
+    },
+    "temperature": "Temperature",
+    "goTo": "Go to",
+    "guide": {
+      "items": {
+        "cv": {
+          "label": "C_V",
+          "text": "Molar heat capacity of hydrogen gas at constant volume, in units of R = 8.314 J/(mol·K). It is the height of the curve and the sum of the three parts below."
+        },
+        "translation": {
+          "label": "Flight",
+          "text": "Three squares, 1.50 R at every temperature. The vertical axis starts at 1 R, so only the top of this part is drawn."
+        },
+        "rotation": {
+          "label": "Turning",
+          "text": "What the rotation of the molecules adds. Two squares would give 1.00 R. The curve is summed over the energy levels of the rotor."
+        },
+        "vibration": {
+          "label": "Vibration",
+          "text": "What the vibration of the bond adds. Two squares would give 1.00 R."
+        },
+        "gamma": {
+          "label": "γ",
+          "text": "Ratio of the two heat capacities, 1 + R/C_V. This is the number that the speed of sound measures."
+        },
+        "classical": {
+          "label": "Line at 7/2",
+          "text": "What classical physics says for a molecule of two atoms on a spring: seven squares, all awake at every temperature."
+        },
+        "table": {
+          "label": "Rings",
+          "text": "Values for ordinary hydrogen from two published tables: the National Bureau of Standards (1948) up to 300 K and NIST-JANAF above. The tables are calculated from measured spectra, and heat measurements agree with them."
+        },
+        "thetas": {
+          "label": "θ_rot and θ_vib",
+          "text": "The scales of the two energy steps, turned into temperatures: 85.3 K for turning and 5987 K for vibration."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 20 K, where hydrogen boils, to 6000 K. The axis is logarithmic: equal distances multiply the temperature by the same number."
+        },
+        "presets": {
+          "label": "Go to",
+          "text": "Five temperatures worth reading."
+        }
+      },
+      "formulas": {
+        "rotor": "Energy levels of a turning molecule, J = 0, 1, 2, … Each level contains 2J + 1 states.",
+        "thetaRot": "Rotational temperature. I is the moment of inertia, small for hydrogen because its atoms are light and close together.",
+        "vibration": "What one vibration adds to the heat capacity. θ_vib is the energy of one quantum divided by the Boltzmann constant.",
+        "gamma": "The ratio of heat capacities follows from C_V."
+      },
+      "try": {
+        "1": "Read 300 K: C_V = 2.46 R, close to 5/2. Hydrogen in a room turns almost freely and does not vibrate.",
+        "2": "Go to 100 K. C_V is 1.71 R: only a fifth of the full share of turning is left.",
+        "3": "Go to 50 K. C_V is 1.50 R and γ is 1.665. The molecules of two atoms behave like single atoms.",
+        "4": "Go to 1000 K. Vibration has begun, with 0.09 R. At 3000 K it has 0.73 R, still short of a full R."
+      },
+      "limits": "The curve is for ordinary hydrogen, three parts ortho to one part para, a mixture that keeps its proportions when the gas is cooled quickly. Hydrogen that has settled at each temperature, or pure para-hydrogen, has a different curve below room temperature. The bond is taken as a perfect spring and the length of the molecule as fixed. Real bonds soften, so the rings rise above the curve: 4 percent at 2000 K and 7 percent at 3000 K. The curve is dashed above 2500 K, where the molecules break into atoms: at a pressure of 1 bar about 0.1 percent are broken at 2000 K, 1 percent at 2500 K and 8 percent at 3000 K. Breaking takes much heat, so the heat capacity of the real hot gas is far larger than the curve."
+    }
+  },
+  "molecularPressure": {
+    "aria": "Molecules in a flat box bounce off its walls. Below, bars show the pressure measured in each short stretch of time, with their mean and the pressure that kinetic theory expects",
+    "pressureAxis": "Pressure on the walls, mN/m",
+    "timeAxis": "800 ps, one bar for every 20",
+    "pace": "{pace} ps per second",
+    "measured": "Measured",
+    "expected": "Expected",
+    "hits": "Hits in 100 ps",
+    "push": "Mean push",
+    "gas": {
+      "H₂": "Hydrogen",
+      "N₂": "Nitrogen",
+      "Xe": "Xenon"
+    },
+    "count": "Molecules",
+    "kelvin": "Temperature",
+    "length": "Length of the box",
+    "guide": {
+      "items": {
+        "measured": {
+          "label": "Measured",
+          "text": "All the pushes on the four walls since the last change, divided by the time and by the length of the walls. Each bar in the graph is the same sum over 20 ps, and the solid line is the mean so far. Bars from before the change are fainter."
+        },
+        "expected": {
+          "label": "Expected",
+          "text": "What the kinetic theory gives for this number of molecules, temperature and box. It is the dashed line in the graph."
+        },
+        "hits": {
+          "label": "Hits",
+          "text": "How many times molecules strike the walls in 100 ps. Each hit leaves a short mark on the wall."
+        },
+        "push": {
+          "label": "Mean push",
+          "text": "The momentum an average hit gives to the wall, 2mvₓ, with vₓ the part of the velocity that points at that wall."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Hydrogen, nitrogen or xenon, all at the temperature you set. A xenon molecule is a single atom, 65 times as heavy as a molecule of hydrogen."
+        },
+        "count": {
+          "label": "Molecules",
+          "text": "From 20 to 200."
+        },
+        "kelvin": {
+          "label": "Temperature",
+          "text": "From 100 K to 600 K. It sets the mean square of the speeds."
+        },
+        "length": {
+          "label": "Length of the box",
+          "text": "From 20 nm to 40 nm. The height stays at 25 nm. The temperature is held fixed while the box changes."
+        },
+        "pace": {
+          "label": "Pace",
+          "text": "One second of viewing shows 20 picoseconds of flight."
+        }
+      },
+      "formulas": {
+        "flat": "The law of this flat box. A is its area, and the pressure is a force per length of wall. The one half stands where a gas in space has one third, because there are two directions and not three.",
+        "push": "What one hit gives to a wall."
+      },
+      "try": {
+        "1": "Let it run. The bars jump about, often by a fifth, while the mean settles close to the expected 0.414 mN/m.",
+        "2": "Shorten the box from 40 nm to 20 nm. The expected pressure doubles to 0.828 mN/m, and the new bars follow. This is Boyle's law.",
+        "3": "Go back to 40 nm and raise the temperature from 300 K to 600 K. The pressure doubles. The mean push grows from about 35 to 49 and the hits from about 155 to 219, a factor of √2 each.",
+        "4": "At 300 K, compare the gases. Hydrogen strikes about 580 times in 100 ps with light pushes, xenon about 70 times with heavy ones. The expected pressure is the same for all three.",
+        "5": "Set 20 molecules. The bars now scatter much more widely, and some reach nearly twice the expected level."
+      },
+      "limits": "The gas is two-dimensional, and its pressures are forces per length, so they cannot be compared with those of a real gas. The molecules are drawn far too large and pass through each other: they are points that never meet. That leaves the mean pressure of a thin gas as it is. The walls are smooth and send every molecule back at the speed it came with. The starting places and speeds are simulated, and chosen so that the energy fits the temperature exactly."
+    }
+  },
+  "meanFreePath": {
+    "aria": "One molecule followed among many others in a flat window, with its path drawn from collision to collision. Below, the path is pulled straight beside a ruler marked in steps of the expected mean free path",
+    "track": "The path pulled straight",
+    "ruler": "Steps of the expected length",
+    "pace": "{pace} ps per second",
+    "hits": "Collisions",
+    "one": "Its mean path",
+    "all": "All molecules",
+    "formula": "Formula",
+    "count": "Molecules in the window",
+    "diameter": "Diameter",
+    "guide": {
+      "items": {
+        "hits": {
+          "label": "Collisions",
+          "text": "How often the followed molecule has been hit so far. The dots on its path show where."
+        },
+        "one": {
+          "label": "Its mean path",
+          "text": "The distance the followed molecule has covered, divided by its collisions. With few collisions this is still a matter of luck. Point at the straight path to read the length of a single stretch."
+        },
+        "all": {
+          "label": "All molecules",
+          "text": "The same mean taken over every molecule in the window. It has many more collisions to work with, so it settles much sooner."
+        },
+        "formula": {
+          "label": "Formula",
+          "text": "The mean free path expected for a thin gas of discs. The ruler below the path is marked in steps of this length."
+        },
+        "count": {
+          "label": "Molecules in the window",
+          "text": "From 40 to 120 in 40 nm by 25 nm."
+        },
+        "diameter": {
+          "label": "Diameter",
+          "text": "From 0.25 nm to 0.80 nm. Nitrogen has about 0.37 nm. The pale band along the path is two diameters wide: it hits every molecule whose centre lies in that band."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Drag through the run. One second of viewing shows 20 picoseconds of flight, and the whole run lasts 800 ps."
+        }
+      },
+      "formulas": {
+        "flat": "The mean free path in this flat gas. n is the number of molecules per area, and 2d is the width of the band in which a molecule is hit.",
+        "space": "The same in space. The target is a circle of area πd², and n is the number per volume."
+      },
+      "try": {
+        "1": "Play the run to the end. The followed molecule has had 27 collisions and a mean path of 9.8 nm. All molecules together give 10.4 nm, and the formula says 10.6 nm.",
+        "2": "Halve the number of molecules, from 90 to 45. The formula doubles to 21.2 nm, and the mean over all molecules follows.",
+        "3": "Go back to 90 and double the diameter from 0.37 nm to 0.74 nm. The path is halved, to 5.3 nm. In space it would be four times shorter.",
+        "4": "Set 120 molecules of 0.80 nm. The measured mean is now 3.3 nm and the formula says 3.7 nm. In a crowd this dense the discs take room from each other, and collisions come sooner."
+      },
+      "limits": "The gas is two-dimensional: discs in a sheet, at 300 K and with the mass of nitrogen. In space the free path depends on the square of the diameter and is not the same length. What leaves the window at one edge comes in at the opposite one, as if the gas went on for ever, so there are no walls. The positions and speeds at the start are simulated, and so is every collision; the result is not made to fit the formula. The smallest discs are drawn a little larger than they are. The formula supposes a thin gas."
+    }
+  },
+  "boyleTube": {
+    "aria": "A bent glass tube drawn to scale, with mercury in the bend and in the tall open arm, and air sealed in the short arm. Beside it a graph of the pressure on the air, with Boyle's readings as dots along a dashed line for constant pressure times volume.",
+    "air": "air",
+    "pressureAxis": "pressure (in Hg)",
+    "axis": {
+      "inverse": "1/V (at the start = 1)",
+      "volume": "length of the air (in)"
+    },
+    "readout": {
+      "air": "air",
+      "mercury": "mercury h",
+      "pressure": "pressure",
+      "law": "against PV = const"
+    },
+    "pour": "Mercury poured",
+    "graph": "Plot against",
+    "option": {
+      "inverse": "1/V",
+      "volume": "V"
+    },
+    "guide": {
+      "items": {
+        "air": {
+          "label": "Air",
+          "text": "Length of the air column in the short arm, in inches (1 inch is 2.54 cm). In a tube of even bore it stands for the volume."
+        },
+        "mercury": {
+          "label": "Mercury h",
+          "text": "How much higher the mercury stands in the open arm than in the sealed one. This column rests on the air."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "The height h and 29⅛ inches for the atmosphere together, in inches of mercury. It is the large dot on the graph."
+        },
+        "law": {
+          "label": "Against PV = const",
+          "text": "How far this reading lies above or below the dashed line, which is fixed by the first reading alone."
+        },
+        "pour": {
+          "label": "Mercury poured",
+          "text": "Each step is one of Boyle's 25 readings. The graph keeps those already taken."
+        },
+        "graph": {
+          "label": "Plot against",
+          "text": "The same readings against one over the volume, or against the volume itself."
+        }
+      },
+      "formulas": {
+        "boyle": "Boyle's law: at a fixed temperature, pressure times volume keeps one value. It is the dashed line.",
+        "pressure": "The pressure on the trapped air: the height of the mercury and the weight of the atmosphere above it."
+      },
+      "try": {
+        "1": "Go to reading 13, where the air has half its first length, 6 inches. The mercury stands 29.7 inches higher in the open arm, about one more atmosphere.",
+        "2": "Go to the last reading, 3 inches. A quarter of the space goes with four times the pressure: 117.6 inches against 29.1.",
+        "3": "Switch between the two graphs. A bend is hard to test by eye; whether points lie on a straight line through zero is easy.",
+        "4": "Step through all the readings and watch how far each is off the line. The most is 1.2 %, at 8½ inches."
+      },
+      "limits": "The readings are those of Boyle's Defence of the Doctrine Touching the Spring and Weight of the Air (1662), chapter V. The pressures are worked out from his heights; at 4 inches the total printed in the book is 10/16 of an inch larger than its own sum, a slip of the pen or the printer. Heights in the tube are to scale, but its width is not. The mercury columns of different steps come from his table, so nothing is shown between them. The temperature was that of the staircase, and he did not record it."
+    }
+  },
+  "gasLawLines": {
+    "aria": "A graph of volume against temperature for helium, hydrogen, nitrogen and carbon dioxide at one pressure. The points of the four gases nearly coincide on a rising straight line. A dashed line through two of them runs back to zero volume near minus 273 degrees Celsius.",
+    "volumeAxis": "volume (L)",
+    "temperatureAxis": "temperature (°C, K below)",
+    "readout": {
+      "volume": "volume",
+      "ideal": "ideal gas",
+      "zero": "line reaches zero at"
+    },
+    "notGas": "no data",
+    "temperature": "Temperature",
+    "amount": "Amount",
+    "pressure": "Pressure",
+    "gas": "Gas",
+    "guide": {
+      "items": {
+        "volume": {
+          "label": "Volume",
+          "text": "Volume of the chosen gas at the chosen temperature, from reference data. Below the ring there are no data for the gas."
+        },
+        "ideal": {
+          "label": "Ideal gas",
+          "text": "Volume from V = nRT/P for the same amount, temperature and pressure. It is the same for every gas."
+        },
+        "zero": {
+          "label": "Line reaches zero at",
+          "text": "Where the dashed line meets the axis. The line is drawn through the volumes at 0 °C and 100 °C, so this is worked out from data."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Moves the upright dashed line and the large dot."
+        },
+        "amount": {
+          "label": "Amount",
+          "text": "From a quarter of a mole to one mole. The volume follows in proportion: Avogadro's law."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "Held constant along each line. Doubling it nearly halves every volume: Boyle's law."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "The gas whose line is drawn. The other three stay as fainter marks."
+        }
+      },
+      "formulas": {
+        "charles": "Charles's law, with the temperature counted from absolute zero.",
+        "zero": "The end of a straight line through the volumes at 0 °C and at 100 °C, in degrees Celsius.",
+        "ideal": "The ideal gas law solved for the volume. It holds all three laws of this figure."
+      },
+      "try": {
+        "1": "Step through the four gases at 1 bar. Their marks lie almost on top of one another, yet their molecules differ in mass up to 22 times.",
+        "2": "Compare 1 bar and 2 bar at 27 °C for nitrogen: 25.0 and 12.5 litres. Then set 1 bar and half a mole: 12.5 litres again.",
+        "3": "Choose CO₂ at 4 bar. Its line ends at −255.8 °C. At 2 bar it ends at −264.4, at 1 bar at −268.8: the thinner the gas, the nearer to −273.15.",
+        "4": "Choose N₂ and move the temperature below the ring, at −196 °C for 1 bar. The gas has turned liquid, and only the line goes on."
+      },
+      "limits": "The points come from the NIST Chemistry WebBook, which computes them from equations fitted to measurements. For carbon dioxide the list starts at −50 °C; at these pressures it turns solid some way below that. Not every point of the table is drawn where they would crowd. Gay-Lussac used the same two temperatures, but had less exact numbers: his line ends at −266.66 °C."
+    }
+  },
+  "idealVsRealGas": {
+    "aria": "A graph of the compressibility factor Z against pressure on a logarithmic axis from 1 to 1000 bar. A dashed level line at 1 is the ideal gas. One curve with points shows a real gas and another the van der Waals equation; they dip below 1 or rise above it.",
+    "pressureAxis": "pressure (bar, log scale)",
+    "condenses": "condenses",
+    "names": {
+      "vdw": "van der Waals",
+      "ideal": "ideal gas"
+    },
+    "readout": {
+      "real": "Z, real gas",
+      "vdw": "Z, van der Waals",
+      "ideal": "Z, ideal gas"
+    },
+    "pressure": "Pressure",
+    "temperature": "Temperature",
+    "gas": "Gas",
+    "guide": {
+      "items": {
+        "real": {
+          "label": "Z, real gas",
+          "text": "Pressure times volume over nRT for the real gas, the curve with points. At 0.5 it takes up half the space the ideal law gives."
+        },
+        "vdw": {
+          "label": "Z, van der Waals",
+          "text": "The same from the van der Waals equation, the plain curve, with its constants a and b for this gas."
+        },
+        "ideal": {
+          "label": "Z, ideal gas",
+          "text": "Exactly 1 at every pressure and temperature: the dashed level line."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "From 1 to 1000 bar. Slider and axis move in equal ratios, so that thin and dense gas both have room."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Five temperatures for each gas, cold and hot by its own measure. All four have 300 K, a warm room."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Helium, hydrogen, nitrogen or carbon dioxide. If the new gas lacks the temperature on show, the figure goes to 300 K."
+        }
+      },
+      "formulas": {
+        "z": "The compressibility factor: 1 for an ideal gas, less where attraction wins, more where the size of the molecules does.",
+        "vdw": "The van der Waals equation: a for the attraction between molecules, b for the room they take up."
+      },
+      "try": {
+        "1": "Set 300 K and step through the gases. Nitrogen stays close to 1 up to 100 bar, hydrogen and helium only rise, and carbon dioxide falls and then drops.",
+        "2": "Choose H₂ at 40 K. Now hydrogen dips too, to about 0.49 near 30 bar. No gas is special; each has its own idea of cold.",
+        "3": "Choose N₂ at 110 K and move the pressure past 14.7 bar. Z falls from 0.72 to 0.07 in one step, because the gas turns liquid.",
+        "4": "Compare the two curves for N₂ at 300 K and 1000 bar: Z is 1.97 for the gas and 2.25 for van der Waals, off the top of the graph."
+      },
+      "limits": "The points come from the NIST Chemistry WebBook, which computes them from equations fitted to measurements. Between points the figure draws straight steps, good to 0.004 in Z. Where gas and liquid can exist together, the van der Waals equation by itself gives a wave that no fluid at rest shows. The figure leaves the wave out and joins gas and liquid at one pressure, set by Maxwell's rule of equal areas. That pressure is not quite the measured one: 19 bar in place of 14.7 for nitrogen at 110 K. Curves are cut off above Z = 2.2."
+    }
+  },
+  "wanderOrSink": {
+    "aria": "A graph of distance against the diameter of a grain in still water, both on logarithmic axes. The distance wandered falls slowly with size, the distance sunk rises steeply, and the two lines cross",
+    "distanceAxis": "Distance (µm)",
+    "sizeAxis": "Diameter of the grain (µm)",
+    "wanderLine": "wanders",
+    "sinkLine": "sinks",
+    "wander": "Wanders",
+    "sink": "Sinks",
+    "even": "Equal at a diameter of",
+    "size": "Diameter",
+    "time": "In one",
+    "second": "second",
+    "minute": "minute",
+    "hour": "hour",
+    "day": "day",
+    "stuff": "Grain of",
+    "quartz": "quartz",
+    "resin": "resin",
+    "plastic": "plastic",
+    "guide": {
+      "items": {
+        "wander": {
+          "label": "Wanders",
+          "text": "The root mean square distance along one line that Brownian motion carries such a grain in the chosen time, from the Stokes–Einstein formula. A grain a hundred times smaller goes ten times as far."
+        },
+        "sink": {
+          "label": "Sinks",
+          "text": "How far the same grain settles in the same time, by Stokes' law. A grain ten times wider sinks a hundred times as fast."
+        },
+        "even": {
+          "label": "Equal at a diameter of",
+          "text": "The size at which both distances are the same. In the shaded part, to the side of smaller grains, wandering wins."
+        },
+        "size": {
+          "label": "Diameter",
+          "text": "From a hundredth of a micrometre, the size of a large protein, to ten, the size of a grain of silt."
+        },
+        "time": {
+          "label": "In one",
+          "text": "How long you watch. Sinking grows with the time and wandering only with its square root, so a longer watch favours sinking."
+        },
+        "stuff": {
+          "label": "Grain of",
+          "text": "Quartz is 2.65 times as dense as water, the resin of Perrin's grains 1.21 times, the plastic of laboratory beads 1.05 times."
+        }
+      },
+      "formulas": {
+        "wander": "The typical distance wandered along one line in the time t.",
+        "sink": "The distance sunk by a sphere of diameter d that is denser than the water by Δρ."
+      },
+      "try": {
+        "1": "Start with quartz, 1 µm and one second. It wanders 0.93 µm and sinks 0.90 µm: a grain of this size dances while it falls.",
+        "2": "Move to 10 µm. In a second the grain sinks 90 µm and wanders 0.29 µm. Under a microscope it simply falls.",
+        "3": "Move to 0.10 µm. Now it wanders 2.9 µm and sinks 0.009 µm. Nobody would guess that it is heavy.",
+        "4": "Choose one day. Even at 0.10 µm quartz now sinks almost as far as it wanders, because sinking adds up and wandering partly undoes itself."
+      },
+      "limits": "Calculated for smooth spheres in still water at 20 °C, far from any wall. Below about 0.01 µm a grain is no longer much larger than the molecules around it, and the formulas become rough. The distances are those in deep water: in a glass a small grain that reaches the bottom wanders up again. Real water is also stirred by warmth and by every touch, which moves small grains farther than either effect."
+    }
+  },
+  "coinWalk": {
+    "aria": "Paths of {n} walkers who step up or down at random, place against number of steps, between two curves that widen as the square root of the steps. Beside them, how many walkers are at each place",
+    "placeAxis": "Place (steps from the start)",
+    "stepAxis": "Steps taken",
+    "steps": "Steps, N",
+    "law": "√N",
+    "spread": "Typical distance",
+    "mean": "Mean place",
+    "place": "The one followed",
+    "walkers": "Walkers",
+    "followed": "Follow walker",
+    "fresh": "New walkers",
+    "guide": {
+      "items": {
+        "steps": {
+          "label": "Steps, N",
+          "text": "How many times every walker has tossed the coin. Drag to go back and forth."
+        },
+        "law": {
+          "label": "√N",
+          "text": "The distance the theory gives for the typical walker, drawn as the dashed curves on both sides of the start."
+        },
+        "spread": {
+          "label": "Typical distance",
+          "text": "The root mean square of the walkers' distances from the start, counted from the walkers themselves. The bars show how many are at each height, beside the bell curve that is expected."
+        },
+        "mean": {
+          "label": "Mean place",
+          "text": "The average of all places, with those on one side counted as positive and on the other as negative. It stays near zero."
+        },
+        "place": {
+          "label": "The one followed",
+          "text": "Where the walker drawn in bold is now."
+        },
+        "walkers": {
+          "label": "Walkers",
+          "text": "20, 100 or 1000. At most 40 paths are drawn, but all are counted."
+        },
+        "followed": {
+          "label": "Follow walker",
+          "text": "Picks the one drawn in bold."
+        },
+        "fresh": {
+          "label": "New walkers",
+          "text": "Repeats everything with new tosses."
+        }
+      },
+      "formulas": {
+        "rms": "The typical distance after N steps of length ℓ.",
+        "bell": "The share of walkers per step of length, at the distance x."
+      },
+      "try": {
+        "1": "Let 100 walkers run. After 100 steps their typical distance is 11, after 400 it is 19.6. Four times the steps, twice the distance.",
+        "2": "Follow walker 1. It is 28 steps out after 100 steps and only 2 out after 400. Its path tells you nothing about √N.",
+        "3": "Follow walker 8, who ends 58 steps out. In a crowd of 100 one such stray is no surprise.",
+        "4": "Take 1000 walkers. The typical distance after 400 steps is now 19.9, and the bars fit the curve."
+      },
+      "limits": "The tosses are random numbers from a fixed list, so the same walkers return on every visit. Each step is one unit long and depends on none before it. A real molecule or grain steps in three dimensions and by unequal lengths. That changes the numbers but not the square root."
+    }
+  },
+  "wayHome": {
+    "aria": "A graph of the chance to have returned to the start against the number of steps. On a line it climbs close to one, in a plane it climbs ever more slowly, in space it levels off at about one third",
+    "chanceAxis": "Has been back at the start",
+    "stepAxis": "Steps",
+    "lineCurve": "on a line",
+    "planeCurve": "in a plane",
+    "spaceCurve": "in space",
+    "line": "On a line",
+    "plane": "In a plane",
+    "space": "In space",
+    "limit": "In space, for ever",
+    "steps": "Steps",
+    "guide": {
+      "items": {
+        "line": {
+          "label": "On a line",
+          "text": "The share of walkers who have stood at the start again at least once, when each step goes one way or the other along a line."
+        },
+        "plane": {
+          "label": "In a plane",
+          "text": "The same for a city of square blocks, with four ways to go at every corner."
+        },
+        "space": {
+          "label": "In space",
+          "text": "The same for a lattice of cubes, with six ways to go."
+        },
+        "limit": {
+          "label": "In space, for ever",
+          "text": "Pólya's number, the share of walkers who ever return in space. The dashed line marks it. On a line and in a plane the share for ever is 100%."
+        },
+        "steps": {
+          "label": "Steps",
+          "text": "How long the walkers go on, from 2 to 10,000. The axis is logarithmic."
+        }
+      },
+      "formulas": {
+        "line": "The chance to be back at the start after exactly N steps on a line, for large N. In a plane it falls as 1/N, in space faster still."
+      },
+      "try": {
+        "1": "Go to 2 steps. The chance to be back is 1/2, 1/4 and 1/6: one of the ways to go undoes the first step.",
+        "2": "Take 100 steps. On a line 92% have been home, in a plane 58%, in space 31%.",
+        "3": "Take 10,000. In space the share has hardly moved, from 31% to 34%. Who has not come back by now is lost.",
+        "4": "Watch the plane between 1000 and 10,000 steps. It climbs from 68% to 74%. It will reach 100%, but with terrible patience."
+      },
+      "limits": "The curves are exact, not simulated. They follow from counting the walks on each lattice that end where they began. The walkers live on a lattice. A grain in water never returns to exactly the same point, but whether it comes back into a small region follows the same rule."
+    }
+  },
+  "spreadingDye": {
+    "aria": "A small closed tank with molecules that all start in one half and spread, above a graph of how crowded each slice of the tank is and the smooth curve of Fick's law",
+    "crowdAxis": "Crowding (start = 100%)",
+    "placeAxis": "Place along the tank (mm)",
+    "time": "Time (min:s)",
+    "over": "Crossed over, last minute",
+    "back": "Crossed back",
+    "clear": "In the clear half",
+    "fick": "By Fick's law",
+    "grains": "Molecules",
+    "substance": "Substance",
+    "oxygenWater": "oxygen",
+    "sugar": "sugar",
+    "protein": "protein",
+    "guide": {
+      "items": {
+        "time": {
+          "label": "Time",
+          "text": "Ten minutes in the tank, shown in twelve seconds."
+        },
+        "over": {
+          "label": "Crossed over, last minute",
+          "text": "How many molecules passed the middle into the half that was clear."
+        },
+        "back": {
+          "label": "Crossed back",
+          "text": "How many passed the middle the other way in the same minute. The difference between the two is the diffusion you see."
+        },
+        "clear": {
+          "label": "In the clear half",
+          "text": "The share of the molecules that are there now, counted."
+        },
+        "fick": {
+          "label": "By Fick's law",
+          "text": "The same share worked out from Fick's equation, which knows nothing of molecules. The smooth curve in the graph comes from it, the bars from the count."
+        },
+        "grains": {
+          "label": "Molecules",
+          "text": "100, 400 or 1600. Fewer make the bars rougher."
+        },
+        "substance": {
+          "label": "Substance",
+          "text": "Oxygen, table sugar and a small protein, each dissolved in water. The protein is the green one that biologists use as a lamp."
+        }
+      },
+      "formulas": {
+        "flux": "Fick's first law: the stream J through a unit of area runs down the slope of the concentration c.",
+        "change": "Fick's second law: a hollow in the curve fills and a hump sinks."
+      },
+      "try": {
+        "1": "Run sugar with 400 molecules. In the first minute 260 cross over and 184 come back. No molecule has any wish to go there. There are simply more on the full side.",
+        "2": "Look at ten minutes. The crossings have not stopped: 219 each way in the last minute. The two streams are equal, and nothing changes any more.",
+        "3": "Choose protein. After ten minutes only about a quarter has crossed. Large molecules wander slowly.",
+        "4": "Take 100 molecules of oxygen. The count jumps about, and the smooth curve is a poor guide to so few. Take 1600, and it fits."
+      },
+      "limits": "Simulated, with diffusion coefficients measured in water near 25 °C. The tank is 1 mm long and its water perfectly still. Only the place along the tank is worked out, and each molecule keeps its height in the picture. Places are taken every two seconds. In truth a molecule at the middle crosses to and fro far more often between two looks, equally in both directions, so only the difference of the two counts has a meaning of its own."
+    }
+  },
+  "diffusionClock": {
+    "aria": "A graph of time against distance on logarithmic axes. Five steep lines give the time to spread by diffusion, for oxygen in air, oxygen, sugar and protein in water, and a grain. A less steep dashed line gives the time a steady current needs",
+    "timeAxis": "Time needed",
+    "distanceAxis": "Distance",
+    "unit": {
+      "µs": "{n} µs",
+      "ms": "{n} ms",
+      "s": "{n} s",
+      "min": "{n} min",
+      "h": "{n} h",
+      "day": "{n} d",
+      "year": "{n} yr"
+    },
+    "million": "{n} million",
+    "diffusion": "By diffusion",
+    "carried": "By the current",
+    "even": "Equal at",
+    "distance": "Distance",
+    "current": "Speed of the current",
+    "substance": "Substance",
+    "oxygenAir": "oxygen in air",
+    "oxygenWater": "oxygen in water",
+    "sugar": "sugar in water",
+    "protein": "protein in water",
+    "grain": "grain of 1 µm",
+    "guide": {
+      "items": {
+        "diffusion": {
+          "label": "By diffusion",
+          "text": "The time in which the typical distance along one line grows to the chosen one. Ten times the distance takes a hundred times as long."
+        },
+        "carried": {
+          "label": "By the current",
+          "text": "The time a steady stream needs for the same distance, the dashed line. Ten times the distance takes ten times as long."
+        },
+        "even": {
+          "label": "Equal at",
+          "text": "The distance at which both take the same time. Below it diffusion is quicker, above it the current."
+        },
+        "distance": {
+          "label": "Distance",
+          "text": "From a micrometre, the size of a bacterium, to ten metres."
+        },
+        "current": {
+          "label": "Speed of the current",
+          "text": "From 1 µm/s to 1 m/s. In the finest blood vessels blood moves at about 0.3 mm/s."
+        },
+        "substance": {
+          "label": "Substance",
+          "text": "Five cases, near room temperature. The one chosen is drawn in bold and the others stay faint."
+        }
+      },
+      "formulas": {
+        "time": "The time to spread over the distance L along one line.",
+        "even": "The distance at which a current of speed v draws level."
+      },
+      "try": {
+        "1": "Start with oxygen in water over 0.1 mm. It takes 2.4 s. Move to 1 cm, and it takes 6.6 hours.",
+        "2": "Choose sugar in water and 5 cm, a cup of tea. It needs 28 days. Use a spoon.",
+        "3": "Look at a protein over 1 µm, the width of a bacterium: 5.7 ms. So small a cell needs no pump.",
+        "4": "Choose oxygen in air. Against a current of 1 mm/s it wins up to 4.2 cm. In water it wins only up to 4.2 µm."
+      },
+      "limits": "Calculated from measured diffusion coefficients at 20 to 25 °C. The formula gives a typical time, not the first arrival: a few molecules are always earlier. Water and air without any movement hardly exist over centimetres, and in life currents nearly always take over long before the times shown at the top of the graph."
+    }
+  },
+  "pushedCloud": {
+    "aria": "Grains let go at one place in water under a steady push. The cloud moves along and widens. Below it a graph shows the share of grains at each place, with bell curves for earlier moments",
+    "shareAxis": "Share of the grains in 2.5 µm",
+    "placeAxis": "Distance from the start (µm)",
+    "mobility": "Mobility, from the drift",
+    "spread": "D, from the width",
+    "ratio": "D ÷ mobility",
+    "thermal": "kT",
+    "force": "Push on each grain",
+    "viscosity": "Viscosity",
+    "temperature": "Temperature",
+    "speed": "{rate}× speed",
+    "guide": {
+      "items": {
+        "mobility": {
+          "label": "Mobility, from the drift",
+          "text": "The speed of the cloud's middle divided by the push, counted from the grains. The bold upright line shows where the middle should be."
+        },
+        "spread": {
+          "label": "D, from the width",
+          "text": "The diffusion coefficient: the mean square distance of the grains from the middle of their cloud, divided by twice the time."
+        },
+        "ratio": {
+          "label": "D ÷ mobility",
+          "text": "The two measured numbers divided. It is an energy, and it should be kT."
+        },
+        "thermal": {
+          "label": "kT",
+          "text": "The Boltzmann constant times the temperature you chose."
+        },
+        "force": {
+          "label": "Push on each grain",
+          "text": "From 0 to 4 femtonewtons. The weight in water of a quartz grain this size would be about 8."
+        },
+        "viscosity": {
+          "label": "Viscosity",
+          "text": "Water at 20 °C has 1.0 mPa·s. A thicker liquid slows the drift and the widening alike."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "It changes the widening and not the drift. The viscosity stays as you set it. In a real liquid it would fall as well."
+        },
+        "run": {
+          "label": "Time",
+          "text": "One minute, shown in twelve seconds. The faint curves are the cloud after 15, 30 and 45 seconds."
+        }
+      },
+      "formulas": {
+        "relation": "The Einstein relation. μ is the mobility, speed per force.",
+        "sphere": "The mobility of a sphere of radius r in a liquid of viscosity η."
+      },
+      "try": {
+        "1": "Let it run. The middle moves 12.5 µm in a minute and the cloud is 7 µm wide to each side. The ratio comes out as 3.9 × 10⁻²¹ J, and kT is 4.05.",
+        "2": "Double the push to 4 fN. The drift doubles, the width does not change, and neither do the mobility nor D.",
+        "3": "Make the liquid five times as thick. Drift and D both fall to a fifth. Their ratio stays at 4.0.",
+        "4": "Go to 350 K. The drift is the same, the cloud is wider, and the ratio rises to 4.7 along with kT."
+      },
+      "limits": "800 simulated grains of radius 0.5 µm in water, the same kicks on every visit. Their steps were made with today's Boltzmann constant, so the figure shows how the two measurements fit together and does not prove the relation. With 800 grains chance alone leaves an error of about 5% in D, and more in the mobility when the push is weak. The heights in the picture have no meaning. A push of zero gives no mobility."
+    }
+  },
+  "bagAtDepth": {
+    "aria": "A graph of the volume of a closed bag of air against depth in the sea, down to 40 metres, with depth running downwards. Beside it the bag hangs in the water at the chosen depth and is drawn smaller the deeper it is.",
+    "depthAxis": "depth (m)",
+    "volumeAxis": "volume (L)",
+    "sea": "sea",
+    "pressure": "pressure",
+    "volume": "volume",
+    "product": "P × V",
+    "depth": "Depth",
+    "filled": "Filled with 1 L at",
+    "guide": {
+      "items": {
+        "pressure": {
+          "label": "Pressure",
+          "text": "The atmosphere and the water above the bag together, in atmospheres. Ten metres of sea add 0.99 of an atmosphere."
+        },
+        "volume": {
+          "label": "Volume",
+          "text": "Room the air takes at this depth. The bag is drawn to match, always with the same number of dots, because no air gets in or out."
+        },
+        "product": {
+          "label": "P × V",
+          "text": "Pressure times volume. It stays the same however deep the bag goes, which is Boyle's law."
+        },
+        "depth": {
+          "label": "Depth",
+          "text": "Moves the bag and the dashed line, from the surface to 40 metres."
+        },
+        "filled": {
+          "label": "Filled with 1 L at",
+          "text": "The depth at which the bag got its one litre of air and was closed: the ring on the curve. Air taken in deeper is denser to begin with."
+        }
+      },
+      "formulas": {
+        "boyle": "Boyle's law between two depths: the volume shrinks in the ratio in which the pressure grows.",
+        "pressure": "The pressure at depth d under the sea surface. P₀ is one atmosphere, ρ the density of sea water, 1025 kg/m³."
+      },
+      "try": {
+        "1": "Fill the bag at 0 m and go down to 10 m, then 20, 30 and 40. The volumes are 0.50, 0.34, 0.25 and 0.20 litres. The first ten metres cost half, the last ten only a twentieth.",
+        "2": "Watch P × V while you move. It stays at 1.00 L·atm all the way.",
+        "3": "Fill the bag at 30 m, where a litre holds four times as much air. Bring it to 20 m: 1.33 litres. To 10 m: 2.00 litres. To the surface: 3.98 litres.",
+        "4": "Compare the last ten metres of that ascent with the first ten. The bag gains 0.33 litres at the start and 1.98 at the end. The danger to a diver who holds a breath is greatest near the surface."
+      },
+      "limits": "The bag is ideal: soft, closed and without any pull of its own, so the air inside has the pressure of the water around it. The water has one temperature at every depth. A real rubber balloon squeezes its air a little, and real sea water is usually colder further down, which makes the volume smaller still. The size of the bag is not to the scale of the depth."
+    }
+  },
+  "hotAirLift": {
+    "aria": "A hot-air balloon with an open mouth, filled with dots that stand for air, beside a graph of the mass it can lift against the temperature of the air inside. The curve rises from zero at the outside temperature and bends slightly.",
+    "insideAxis": "air inside (°C)",
+    "liftAxis": "lift (kg)",
+    "cubic": "1 m³ becomes",
+    "spilled": "air pushed out",
+    "lift": "lift",
+    "inside": "Air inside",
+    "outside": "Air outside",
+    "guide": {
+      "items": {
+        "cubic": {
+          "label": "1 m³ becomes",
+          "text": "Room taken by a cubic metre of the outside air once it is as hot as the air inside. This is Charles's law."
+        },
+        "spilled": {
+          "label": "Air pushed out",
+          "text": "The balloon cannot grow, so the surplus leaves through the mouth. This share of the cool air is gone, and the same share of the dots."
+        },
+        "lift": {
+          "label": "Lift",
+          "text": "The mass of the air that has left. The balloon can hold up that much: fabric, burner, basket and people together."
+        },
+        "inside": {
+          "label": "Air inside",
+          "text": "Average temperature of the air in the balloon, up to 120 °C, about the most that nylon fabric is flown at."
+        },
+        "outside": {
+          "label": "Air outside",
+          "text": "Three mornings. Cold air is denser, so there is more of it to push out."
+        }
+      },
+      "formulas": {
+        "charles": "Charles's law for the air that is heated at constant pressure. T must be in kelvin.",
+        "lift": "The lift: mass of the cool air that would fill the balloon, less the hot air that fills it. T₀ is the temperature outside, ρ₀ the density there, V the volume, 2800 m³."
+      },
+      "try": {
+        "1": "Set 15 °C outside and 100 °C inside. Each cubic metre becomes 1.295 m³, 23% of the air leaves, and the lift is 781 kg.",
+        "2": "Leave the inside at 100 °C and change the morning. At 0 °C outside the balloon lifts 970 kg, at 30 °C only 611 kg.",
+        "3": "Look for the inside temperature that lifts 600 kg on each morning: about 55 °C at 0 °C outside, 77 °C at 15 °C and 99 °C at 30 °C.",
+        "4": "Set 30 °C outside and 30 °C inside. No air has left and the lift is zero. Hot air lifts nothing by itself; the difference does."
+      },
+      "limits": "The balloon has the size of a common sport balloon. The air is treated as an ideal gas, dry, at one atmosphere and at one temperature throughout; in a real balloon the top is hotter than the mouth. One dot stands for a ninetieth of the cool air. At 1000 metres the air is thinner and the lift is less."
+    }
+  },
+  "gasConstantLimit": {
+    "aria": "A graph of P V over n T against pressure for helium, hydrogen, nitrogen and carbon dioxide at 300 kelvin. The four lines fan out as the pressure grows and meet at 8.314 at zero pressure. A dashed line through two readings of the chosen gas runs back to zero pressure.",
+    "pressureAxis": "pressure (bar)",
+    "full": "at {bar} bar",
+    "half": "at {bar} bar",
+    "zero": "line at zero",
+    "exact": "R, exact",
+    "pressure": "Pressure",
+    "gas": "Gas",
+    "guide": {
+      "items": {
+        "full": {
+          "label": "At the chosen pressure",
+          "text": "PV/nT of the chosen gas at 300 K, from reference data: the dot further from the axis."
+        },
+        "half": {
+          "label": "At half of it",
+          "text": "The same gas at half that pressure: the nearer dot. The deviation is about half as large."
+        },
+        "zero": {
+          "label": "Line at zero",
+          "text": "Where the straight dashed line through the two readings meets zero pressure. It is an estimate of R from two measurements."
+        },
+        "exact": {
+          "label": "R, exact",
+          "text": "The value that has been fixed since 2019, the thin level line."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "Pressure of the first reading. The second is always taken at half of it."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "The gas that is measured. The other three stay as fainter lines."
+        }
+      },
+      "formulas": {
+        "limit": "R is what PV/nT comes to as the pressure goes to zero, for any gas.",
+        "line": "The dashed line: r is PV/nT, read at P and at P/2."
+      },
+      "try": {
+        "1": "Choose CO₂ and 40 bar. The gas gives 6.381, far from R. The line through 20 and 40 bar ends at 8.505, too high, because the curve is not straight.",
+        "2": "Lower the pressure to 10 bar, then to 2. The line now ends at 8.322 and 8.315. The thinner the gas, the better the answer.",
+        "3": "Step through the four gases at 10 bar. The lines of helium, hydrogen and nitrogen end between 8.313 and 8.315: three gases, one number.",
+        "4": "Notice that helium and hydrogen come down to R and carbon dioxide comes up. Nitrogen lies just below."
+      },
+      "limits": "The points come from the NIST Chemistry WebBook, which computes them from equations fitted to measurements, for every whole bar from 1 to 40. The vertical axis starts at 6.2, not at zero. Real measurements carry errors that grow as the gas gets thinner, since there is less of it to weigh; the figure has none."
+    }
+  },
+  "gasLawRectangle": {
+    "aria": "A vessel with a piston and dots for the gas, beside a graph of pressure against volume. A falling curve belongs to the chosen temperature and amount. A dot on it marks the state, and the rectangle between the dot and the axes is shaded.",
+    "volumeAxis": "volume (L)",
+    "pressureAxis": "pressure (bar)",
+    "names": {
+      "P": "pressure",
+      "V": "volume",
+      "T": "temperature",
+      "n": "amount"
+    },
+    "answer": "Let the gas set its",
+    "guide": {
+      "items": {
+        "P": {
+          "label": "Pressure",
+          "text": "Height of the dot. It is the absolute pressure, not the excess that a tyre gauge shows."
+        },
+        "V": {
+          "label": "Volume",
+          "text": "Height of the piston and distance of the dot from the axis."
+        },
+        "T": {
+          "label": "Temperature",
+          "text": "In kelvin. A hotter gas has a curve further out."
+        },
+        "n": {
+          "label": "Amount",
+          "text": "The dots in the vessel. More gas also moves the curve out, in the same way as a higher temperature."
+        },
+        "product": {
+          "label": "PV = nRT",
+          "text": "The shaded area, in joules. One litre times one bar is 100 joules."
+        },
+        "answer": {
+          "label": "Let the gas set its",
+          "text": "The quantity that follows from the others. If it would leave the range of the figure, the slider stops instead."
+        }
+      },
+      "formulas": {
+        "law": "The ideal gas law. Any one of the four quantities follows from the other three.",
+        "pressure": "Solved for the pressure: with T and n fixed it falls as one over the volume, which is the curve."
+      },
+      "try": {
+        "1": "Let the gas set its pressure and move the volume from 25 to 12.5 litres. The pressure doubles to 2 bar. The rectangle changes its shape but keeps its area, 2494 J.",
+        "2": "Back at 25 litres, raise the temperature from 300 to 600 K. Pressure and area double.",
+        "3": "Now let the gas set its volume. From 300 to 600 K at 1 bar the piston rises from 24.9 to 49.9 litres.",
+        "4": "Halve the amount and double the temperature. The curve comes back to the same place. The law cannot tell a little hot gas from more cool gas."
+      },
+      "limits": "The gas is ideal: this is the formula, not a measurement. Real air would differ by less than 2% over the range of the figure. The dots only show how much gas there is; their number and size are not to scale and they do not move."
+    }
+  },
+  "moleCubes": {
+    "aria": "Two cubes on one floor, drawn to the same scale. The filled one holds the chosen number of moles of the chosen substance. The dashed one, far larger than any solid, is the room the same number of moles of any gas would take.",
+    "anyGas": "any gas",
+    "mass": "mass",
+    "particles": "particles",
+    "volume": "volume",
+    "gas": "as a gas",
+    "sample": "Substance",
+    "names": {
+      "water": "water",
+      "sugar": "sugar",
+      "salt": "salt",
+      "iron": "iron",
+      "gold": "gold",
+      "hydrogen": "hydrogen",
+      "nitrogen": "nitrogen"
+    },
+    "amount": "Amount",
+    "guide": {
+      "items": {
+        "mass": {
+          "label": "Mass",
+          "text": "What a balance shows for this amount: moles times the molar mass."
+        },
+        "particles": {
+          "label": "Particles",
+          "text": "Molecules of water, sugar, hydrogen or nitrogen, atoms of iron or gold, and for salt pairs of one sodium and one chlorine. It depends on the amount alone."
+        },
+        "volume": {
+          "label": "Volume",
+          "text": "Room the substance takes, the filled cube. Solids and water are at about 20 °C, gases at 300 K and one atmosphere."
+        },
+        "gas": {
+          "label": "As a gas",
+          "text": "Room the same number of particles would take as an ideal gas at 300 K and one atmosphere, the dashed cube."
+        },
+        "sample": {
+          "label": "Substance",
+          "text": "Five that you could hold and two gases."
+        },
+        "amount": {
+          "label": "Amount",
+          "text": "From a tenth of a mole to two moles."
+        }
+      },
+      "formulas": {
+        "mass": "Mass from the amount n and the molar mass M.",
+        "count": "Number of particles from the amount and the Avogadro constant."
+      },
+      "try": {
+        "1": "Go through the substances at 1.0 mol. The balance shows 18 g for water, 55.8 g for iron and 342 g for sugar, and the number of particles is the same each time.",
+        "2": "Compare iron with gold. A mole of gold is three and a half times heavier, but its cube is hardly larger: 10.2 cm³ against 7.1.",
+        "3": "Choose hydrogen, then nitrogen. The masses are 2.02 g and 28.0 g, the volume is 24.6 litres for both.",
+        "4": "Choose water. Its cube of 18 cm³ would become the dashed one if the molecules flew apart as a gas, over a thousand times the room."
+      },
+      "limits": "The cubes are to scale with each other and with the bar of 10 cm. Sugar and salt are shown as solid crystals; in a spoon there are gaps between the grains, and they take more room. Water at 300 K and one atmosphere is a liquid, and iron and gold are solids: for them the dashed cube only shows the room that so many particles would need as an ideal gas."
+    }
+  },
+  "hydrogenRecipe": {
+    "aria": "A graph of the water made against the hydrogen supplied, for a fixed mass of oxygen. The line rises steeply and then turns level. Beside it two stacked bars of equal height show the masses before and after: oxygen and hydrogen, then water and whatever is left over.",
+    "waterAxis": "water made (g)",
+    "hydrogenAxis": "hydrogen (g)",
+    "before": "before",
+    "after": "after",
+    "water": "water",
+    "hydrogenLeft": "H₂ left",
+    "oxygenLeft": "O₂ left",
+    "hydrogen": "Hydrogen",
+    "oxygen": "Oxygen",
+    "guide": {
+      "items": {
+        "water": {
+          "label": "Water",
+          "text": "Water made, in grams and in moles. The line of the graph shows it for every mass of hydrogen."
+        },
+        "hydrogenLeft": {
+          "label": "H₂ left",
+          "text": "Hydrogen that found no oxygen to burn with."
+        },
+        "oxygenLeft": {
+          "label": "O₂ left",
+          "text": "Oxygen that found no hydrogen."
+        },
+        "hydrogen": {
+          "label": "Hydrogen",
+          "text": "Mass put in, and the same amount in moles."
+        },
+        "oxygen": {
+          "label": "Oxygen",
+          "text": "Mass put in, and the same amount in moles. The dashed line on the graph moves with it: there nothing is left over."
+        }
+      },
+      "formulas": {
+        "reaction": "The recipe in molecules, and so in moles: two of hydrogen, one of oxygen, two of water.",
+        "moles": "From grams to moles: divide by the molar mass."
+      },
+      "try": {
+        "1": "Set 4 g of hydrogen and 32 g of oxygen, close to 2 mol and 1 mol. Almost nothing is left over, and the water weighs 35.7 g.",
+        "2": "Raise the hydrogen to 8 g. The water stops at 36.0 g and 4.0 g of hydrogen is left. More of one ingredient does not help when the other has run out.",
+        "3": "Now try equal masses, 8 g and 8 g. The oxygen runs out first by far: only 9.0 g of water, and 7.0 g of hydrogen left.",
+        "4": "Compare the two bars for any setting. They are equally high: atoms change partners, and no mass is lost."
+      },
+      "limits": "The figure assumes that the gases burn until one of them is gone. The molar masses are 2.016 g for hydrogen, 31.998 g for oxygen and 18.015 g for water. Names are left out of the thinnest parts of the bars."
+    }
+  },
+  "volumeRatioCylinders": {
+    "aria": "Two cylinders with pistons, holding the same number of molecules at the same temperature and pressure. One holds an ideal gas, the other a real one. The real gas stands lower or higher than the ideal one, and the ratio of the heights is Z",
+    "ideal": "ideal gas",
+    "liquid": "liquid",
+    "readout": {
+      "ideal": "1 mol, ideal gas",
+      "real": "1 mol, real gas",
+      "z": "Ratio Z",
+      "bottle": "50 L bottle: real (ideal)"
+    },
+    "pressure": "Pressure",
+    "gas": "Gas",
+    "guide": {
+      "items": {
+        "ideal": {
+          "label": "1 mol, ideal gas",
+          "text": "The volume the ideal gas law gives, nRT/P. Its piston is always drawn at the same height, so the scale of the picture changes with the pressure."
+        },
+        "real": {
+          "label": "1 mol, real gas",
+          "text": "The volume the real gas takes up at the same temperature and pressure."
+        },
+        "z": {
+          "label": "Ratio Z",
+          "text": "The real volume divided by the ideal one: the height of the real gas, measured against the dashed level."
+        },
+        "bottle": {
+          "label": "50 L bottle: real (ideal)",
+          "text": "How much gas a bottle of 50 litres holds at this pressure. In brackets, what the ideal gas law promises. A small Z means that more fits in."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "From 1 to 1000 bar, on both pistons. The slider moves in equal ratios."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Helium, hydrogen, nitrogen or carbon dioxide, always at 300 K."
+        }
+      },
+      "formulas": {
+        "z": "Z as a ratio of two volumes at the same temperature and pressure.",
+        "mass": "The mass in a bottle of volume V. M is the molar mass."
+      },
+      "try": {
+        "1": "Start with CO₂ at 50 bar. Its molecules pull it together: it fills 0.69 of the ideal volume, and the bottle holds 6.4 kg where the ideal law says 4.4.",
+        "2": "Raise the pressure slowly past 67 bar. The gas turns liquid, and Z drops from 0.44 to 0.17.",
+        "3": "Switch to N₂. Up to 100 bar the two pistons stay almost level. At 1000 bar nitrogen takes up twice the ideal volume, and the bottle holds only half of what the ideal law promises.",
+        "4": "Choose H₂ and go to about 700 bar, the pressure in the tank of a hydrogen car. Z is 1.45. The bottle holds about 2.0 kg, not 2.9."
+      },
+      "limits": "The volumes come from the NIST Chemistry WebBook, which computes them from equations fitted to measurements; between the stored points Z is good to 0.004. The dots stand for the same number of molecules in both cylinders. They are not to scale and do not move. Above 67 bar carbon dioxide at 300 K is a liquid, and Z then describes the liquid."
+    }
+  },
+  "excludedVolume": {
+    "aria": "Two round molecules of the same size, one inside a dashed ball twice as wide as itself that the centre of the other cannot enter. Below, a bar shows which share of the vessel the molecules lose in this way",
+    "closed": "closed to the other centre",
+    "touching": "touching: no closer than d",
+    "vessel": "the vessel V",
+    "diameter": "Diameter d",
+    "own": "Molecules themselves",
+    "lost": "Lost room, nb",
+    "free": "Left for flight",
+    "distance": "Distance between centres",
+    "volume": "Volume of 1 mol",
+    "gas": "Gas",
+    "guide": {
+      "items": {
+        "diameter": {
+          "label": "Diameter d",
+          "text": "The size of a hard ball that gives this gas its constant b. It is worked backwards from b, so it is an estimate."
+        },
+        "own": {
+          "label": "Molecules themselves",
+          "text": "The share of the vessel that the molecules fill."
+        },
+        "lost": {
+          "label": "Lost room, nb",
+          "text": "The share that the van der Waals equation takes off the volume. It is four times the molecules' own."
+        },
+        "free": {
+          "label": "Left for flight",
+          "text": "The share V − nb in which the centres of the molecules can move."
+        },
+        "distance": {
+          "label": "Distance between centres",
+          "text": "Counted in diameters. At 1 the two molecules touch and cannot come closer."
+        },
+        "volume": {
+          "label": "Volume of 1 mol",
+          "text": "How much room each mole of gas has, from 0.1 to 25 litres. At 1 bar and 300 K it is 25."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Helium, hydrogen, nitrogen or carbon dioxide, each with its own b."
+        }
+      },
+      "formulas": {
+        "pair": "The closed ball has radius d and eight times the volume of a molecule. Two molecules share it, so each accounts for four.",
+        "b": "Added up over a mole, this is b."
+      },
+      "try": {
+        "1": "Bring the distance down to 1. The molecules touch, and the centre of the second lies on the edge of the dashed ball.",
+        "2": "Set the volume to 25 L, a gas at 1 bar. The lost room is 0.15% of the vessel, and nobody would miss it.",
+        "3": "Go to 0.1 L. The molecules themselves fill 9.7%, but 38.7% of the vessel is lost.",
+        "4": "Stay at 0.1 L and compare the gases. Carbon dioxide loses the most, 42.7%, and helium the least, 23.8%."
+      },
+      "limits": "Real molecules are not hard balls. The rule of four holds only for a thin gas, where one pair is far from the next. In a crowd the closed balls overlap and the loss per molecule is smaller, as van der Waals himself pointed out. So the shares for the smallest volumes show what his equation says and not what a real gas does."
+    }
+  },
+  "vdwCorrections": {
+    "aria": "A graph of pressure against density with two curves that start at zero. One is the pressure added by the size of the molecules, the other the pressure taken away by their attraction. Where they cross, the two cancel",
+    "pressureAxis": "Correction (bar)",
+    "densityAxis": "Density (mol/L)",
+    "names": {
+      "size": "added by size",
+      "attraction": "taken by attraction"
+    },
+    "ideal": "Ideal gas",
+    "size": "Size adds",
+    "attraction": "Attraction takes",
+    "result": "Van der Waals",
+    "boyle": "Boyle temperature",
+    "density": "Density",
+    "temperature": "Temperature",
+    "gas": "Gas",
+    "guide": {
+      "items": {
+        "ideal": {
+          "label": "Ideal gas",
+          "text": "The pressure without any correction, nRT/V. It is not drawn."
+        },
+        "size": {
+          "label": "Size adds",
+          "text": "The solid curve. The molecules have less room, so they strike the walls more often. This part grows with the temperature."
+        },
+        "attraction": {
+          "label": "Attraction takes",
+          "text": "The dashed curve, an²/V². It grows with the square of the density and does not depend on the temperature."
+        },
+        "result": {
+          "label": "Van der Waals",
+          "text": "The ideal pressure with both corrections. The thick stroke between the curves is their difference."
+        },
+        "boyle": {
+          "label": "Boyle temperature",
+          "text": "Where the two corrections cancel in a thin gas, a/(Rb). Above it the size of the molecules wins at every density."
+        },
+        "density": {
+          "label": "Density",
+          "text": "Up to 8 moles in a litre. A gas at 1 bar and 300 K has 0.04."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Each gas has its own range, from just above its critical temperature to five times that."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Helium, hydrogen, nitrogen or carbon dioxide, with its own a and b."
+        }
+      },
+      "formulas": {
+        "parts": "The van der Waals equation, sorted into the ideal pressure and two corrections. v is the volume of one mole.",
+        "boyle": "The temperature at which the corrections cancel in a thin gas."
+      },
+      "try": {
+        "1": "Nitrogen at 300 K and 4 mol/L: size adds 18.3 bar, attraction takes 21.9. The gas presses a little less than an ideal one.",
+        "2": "Move the density to the ring, at 7.6 mol/L. The corrections cancel, and the pressure is that of an ideal gas, although neither correction is small.",
+        "3": "Raise the temperature. The ring moves to lower densities, and at the Boyle temperature, 426 K, it reaches zero.",
+        "4": "Choose CO₂ at 400 K and 8 mol/L. Attraction takes 233 bar, and the gas is left with 171 instead of 266."
+      },
+      "limits": "Everything here is calculated from the van der Waals equation, with a and b constant. A real gas differs: nitrogen at 300 K and 8 mol/L has a measured pressure of about 213 bar, where the equation gives 201. Its measured Boyle temperature is near 325 K, not 426. Below the critical temperature part of the curve would describe a mixture of gas and liquid, so the figure does not go there."
+    }
+  },
+  "gasDragPressure": {
+    "aria": "A graph of the drag of nitrogen between two plates against pressure on a logarithmic axis. The curve rises from zero in a vacuum, stays level over a wide range of pressures and turns up again in a dense gas",
+    "dragAxis": "Drag between plates (µPa·s)",
+    "pressureAxis": "Pressure (Pa, log scale)",
+    "maxwell": "Maxwell, 1866",
+    "meet": "path = gap",
+    "drag": "Drag between the plates",
+    "viscosity": "Viscosity of the gas",
+    "crowd": "Molecules",
+    "path": "Mean free path",
+    "pressure": "Pressure",
+    "gap": "Gap between plates",
+    "guide": {
+      "items": {
+        "drag": {
+          "label": "Drag between the plates",
+          "text": "The curve. One plate slides past the other, and this is the viscosity the gas between them seems to have."
+        },
+        "viscosity": {
+          "label": "Viscosity of the gas",
+          "text": "The same for a very wide gap. In a thin gas it does not depend on the pressure."
+        },
+        "crowd": {
+          "label": "Molecules",
+          "text": "How many there are in a cubic centimetre."
+        },
+        "path": {
+          "label": "Mean free path",
+          "text": "The average distance between two collisions. The dashed upright line marks the pressure at which it is as long as the gap."
+        },
+        "maxwell": {
+          "label": "Maxwell, 1866",
+          "text": "The shaded band: the pressures over which James Clerk Maxwell found the same drag in air, from half an inch to 30 inches of mercury."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "From 10 mPa, a good vacuum, to 25 MPa, about 250 times the atmosphere. The axis moves in equal ratios."
+        },
+        "gap": {
+          "label": "Gap between plates",
+          "text": "0.1 mm, 1 mm or 1 cm."
+        }
+      },
+      "formulas": {
+        "viscosity": "Kinetic theory of the viscosity. The density ρ grows with the pressure and the free path λ shrinks in step, so the product stays the same.",
+        "plates": "What the figure draws. h is the gap; where λ is much smaller, the drag is η."
+      },
+      "try": {
+        "1": "Start at 100 kPa and halve the pressure, then halve it again. The number of molecules falls, and the drag stays at 17.9 µPa·s.",
+        "2": "Go down to 1 Pa with a gap of 1 mm. The free path, 6.8 mm, is longer than the gap. The drag has fallen to 1.2 µPa·s.",
+        "3": "Stay at 1 Pa and widen the gap to 1 cm. The drag is back to 7.6 µPa·s, because molecules meet each other again on the way across.",
+        "4": "Go to the highest pressure. The drag reaches 25 µPa·s. The molecules are crowded and act on one another all the time, which the simple theory leaves out."
+      },
+      "limits": "Nitrogen at 300 K. The viscosities above 1 bar are reference values from the NIST Chemistry WebBook; below 1 bar the value at 1 bar is used. The fall at low pressure is calculated, with walls that catch every molecule and send it off again at random. It is right for a gap much wider and much narrower than the free path, and an estimate in between. Maxwell's own measurements were made in air, with other gaps, and are not plotted."
+    }
+  },
+  "freePathScale": {
+    "aria": "A graph of length against pressure, both on logarithmic axes. The mean free path falls in a straight line as the pressure rises. A flatter line shows the distance between neighbouring molecules, and a level line the size of the vessel",
+    "lengthAxis": "Length (log scale)",
+    "pressureAxis": "Pressure (Pa, log scale)",
+    "names": {
+      "path": "free path",
+      "spacing": "to a neighbour",
+      "vessel": "vessel"
+    },
+    "path": "Mean free path",
+    "spacing": "To the next molecule",
+    "hits": "Collisions of one molecule",
+    "ratio": "Free path ÷ vessel",
+    "pressure": "Pressure",
+    "vessel": "Size of the vessel",
+    "gas": "Gas",
+    "guide": {
+      "items": {
+        "path": {
+          "label": "Mean free path",
+          "text": "The solid line. Ten times the pressure makes it ten times shorter."
+        },
+        "spacing": {
+          "label": "To the next molecule",
+          "text": "The dotted line: the side of the cube of space that belongs to one molecule. It changes much less, by a factor of 2.2 for ten times the pressure."
+        },
+        "hits": {
+          "label": "Collisions of one molecule",
+          "text": "The mean speed divided by the mean free path."
+        },
+        "ratio": {
+          "label": "Free path ÷ vessel",
+          "text": "The Knudsen number. Far below 1 the gas behaves like a fluid. Above 1, in the shaded range, molecules mostly fly from wall to wall."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "From 1 µPa, a very good vacuum, to 10 MPa, about a hundred times the atmosphere."
+        },
+        "vessel": {
+          "label": "Size of the vessel",
+          "text": "A gap of 1 µm, a tube of 1 cm or a chamber of 1 m: the dashed level line."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Hydrogen, helium, nitrogen or carbon dioxide, all at 300 K."
+        }
+      },
+      "formulas": {
+        "path": "The mean free path of balls of diameter d at temperature T and pressure P.",
+        "ratio": "The Knudsen number: the free path compared with the size L of the vessel."
+      },
+      "try": {
+        "1": "Leave the pressure at 100 kPa, the air around us. A nitrogen molecule flies 68 nm between collisions, some 20 times the distance to its neighbours.",
+        "2": "Go down to 1 Pa. The free path is now 6.8 mm, close to the size of the tube. One step further down, molecules hardly meet each other.",
+        "3": "Choose the gap of 1 µm at 100 kPa. The ratio is 0.068. For so small a gap even the air of a room is not quite a fluid.",
+        "4": "Compare helium with nitrogen at any pressure. Its atoms are small targets, and the free path is about three times as long."
+      },
+      "limits": "The lines are calculated for hard balls at 300 K. The diameter of nitrogen is 0.37 nm; those of the other gases are chosen so that the balls would give the viscosity in the NIST Chemistry WebBook: 0.27 nm for hydrogen, 0.22 for helium, 0.46 for carbon dioxide. At the highest pressures the free path is as short as the distance between neighbours. There the formula no longer applies, and carbon dioxide would be liquid."
+    }
+  },
+  "equalSquares": {
+    "aria": "Two graphs over the same axis x. Above, the energy one half a x squared, a curve like a cup, with a dashed line at its average value. Below, how often each x occurs at the chosen temperature, a bell curve. Two dots mark where the energy equals its average.",
+    "energyAxis": "energy ½ax² or ½ax⁴ (meV)",
+    "weightAxis": "how often each x occurs",
+    "xAxis": "x",
+    "average": "average energy",
+    "mean": "average energy",
+    "typical": "typical x",
+    "constant": "Constant a",
+    "temperature": "Temperature",
+    "shape": "Energy",
+    "guide": {
+      "items": {
+        "energy": {
+          "label": "Upper curve",
+          "text": "The energy that goes with each value of x. For a molecule x may be a velocity and a its mass; for a bond x is the stretch and a the stiffness."
+        },
+        "weight": {
+          "label": "Lower curve",
+          "text": "How often each x turns up at the chosen temperature, from the Boltzmann factor of its energy. The curve is drawn with its peak always at the same height, so only its width tells anything."
+        },
+        "mean": {
+          "label": "Average energy",
+          "text": "The energy averaged over all x, each counted as often as it occurs. It is the dashed line, given in millielectronvolts and as a multiple of the thermal energy."
+        },
+        "typical": {
+          "label": "Typical x",
+          "text": "The x whose energy equals the average, marked by the dots. For a square it is the root-mean-square value of x."
+        },
+        "thermal": {
+          "label": "k_BT",
+          "text": "The thermal energy at this temperature: 25.9 meV at 300 K."
+        },
+        "constant": {
+          "label": "a",
+          "text": "The constant in front of the square, a mass or a stiffness, from 0.25 to 4. The unit is chosen so that a = 1 and x = 1 have an energy of one half k_B times 300 K."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 100 K to 600 K."
+        },
+        "shape": {
+          "label": "Energy",
+          "text": "The energy may grow as the square of x or as its fourth power. The theorem in its usual form holds for squares only."
+        }
+      },
+      "formulas": {
+        "weight": "How often x occurs: the Boltzmann factor of its energy.",
+        "mean": "The equipartition theorem for one square. The constant a has dropped out.",
+        "fourth": "A fourth power gets half as much. The average still does not depend on a."
+      },
+      "try": {
+        "1": "At 300 K and a = 1 the average energy is 12.9 meV, which is 0.50 k_BT. The dots stand at x = 1.",
+        "2": "Raise a to 4. The cup closes in and the typical x falls to 0.50. The dashed line has not moved.",
+        "3": "Double the temperature to 600 K. The line rises to 25.9 meV, twice as high, whatever a is.",
+        "4": "Go back to 300 K and choose x⁴. The average drops to 6.5 meV, a quarter of k_BT. Not every way to hold energy gets the same share: every square does."
+      },
+      "limits": "This is classical physics: x can take any value. If the energy comes in steps larger than k_BT, the average falls below one half k_BT, and the theorem fails. The averages are worked out by adding up over the curve, not taken from the formula. The scale of x is arbitrary."
+    }
+  },
+  "phononChain": {
+    "aria": "A chain of 25 atoms with a wave running along it. Below it, a graph of frequency against the number of waves along the chain, which bends over to a highest frequency, and a ladder of equally spaced energies with the present one marked.",
+    "frequencyAxis": "ν (THz)",
+    "wavesAxis": "waves along the chain",
+    "energyAxis": "E (meV)",
+    "wavelength": "wavelength",
+    "spacings": "{value} spacings",
+    "mean": "average number at 300 K",
+    "waves": "Waves",
+    "phonons": "Phonons",
+    "slowed": "slowed 9 million million times",
+    "guide": {
+      "items": {
+        "wavelength": {
+          "label": "Wavelength",
+          "text": "Length of one wave, counted in spacings between neighbouring atoms. Nothing shorter than two spacings makes sense, because there are no atoms in between to move."
+        },
+        "frequency": {
+          "label": "ν",
+          "text": "Frequency of the wave, from the curve. The small dots are the twelve waves that fit along this chain, and the ring is the chosen one."
+        },
+        "step": {
+          "label": "hν",
+          "text": "The energy of one phonon of this wave: the distance between two rungs of the ladder. The second value is the same step divided by the Boltzmann constant, a temperature."
+        },
+        "energy": {
+          "label": "E",
+          "text": "Energy of the wave with the chosen number of phonons, the thick rung. With no phonons at all it still has half a step, the energy of rest that quantum mechanics demands."
+        },
+        "mean": {
+          "label": "Average number at 300 K",
+          "text": "How many phonons this wave holds on average in a crystal at 300 K."
+        },
+        "sound": {
+          "label": "Dashed line",
+          "text": "What the frequency would be if every wave ran at the speed of sound. Long waves follow it. Short waves fall behind."
+        },
+        "waves": {
+          "label": "Waves",
+          "text": "How many wavelengths fit along the chain, from 1 to 12."
+        },
+        "phonons": {
+          "label": "Phonons",
+          "text": "How many quanta the wave holds, from 0 to 5. More phonons means a wave that swings wider, not faster."
+        },
+        "scrub": {
+          "label": "Time bar",
+          "text": "Moves through the 12 seconds of the animation."
+        },
+        "slowed": {
+          "label": "Slowed",
+          "text": "The fastest wave really swings 7.1 million million times a second. Here it takes 1.2 seconds for one swing."
+        }
+      },
+      "formulas": {
+        "chain": "Frequency of a wave of length λ in a chain of equal atoms a distance a apart, joined by equal springs. This is the dispersion relation of the chain.",
+        "ladder": "Allowed energies of one wave: n is the number of phonons, h the Planck constant.",
+        "mean": "Average number of phonons in the wave at temperature T."
+      },
+      "try": {
+        "1": "Three waves fit, and each phonon carries 11.3 meV. Move the phonons from 0 to 5: the energy climbs the ladder in equal steps and the wave swings wider.",
+        "2": "Choose 1 wave. The rungs move close together, 3.9 meV apart. A long wave takes energy in small steps, and at 300 K it holds 6.2 phonons on average.",
+        "3": "Choose 12 waves. Neighbouring atoms now move against each other. The step is 29.6 meV, and the average number at 300 K is only 0.47.",
+        "4": "Compare the curve with the dashed line. At 3 waves the wave is 3 percent short of the line, at 12 waves 36 percent."
+      },
+      "limits": "A model of one row of equal atoms with forces between neighbours only. A real crystal has waves in every direction, three for each direction and wavelength, and more if its unit cell has several atoms. The highest frequency is set to 7.1 THz, the Debye frequency of copper. The swing is exaggerated many times and drawn across the chain so that it can be seen; in a sound wave the atoms may also move along it. A wave with an exact number of phonons does not really swing like a string: the drawing shows how large its motion is."
+    }
+  },
+  "debyeFit": {
+    "aria": "Graph of the molar heat capacity of a solid from 0 to 300 kelvin. Rings are measured values. A curve from Debye's theory rises from zero towards the dashed line at three times the gas constant, and its position is set by the Debye temperature.",
+    "heatAxis": "C (J/(mol·K))",
+    "shareAxis": "share of 3R",
+    "temperatureAxis": "Temperature (K)",
+    "miss": "typical miss",
+    "model": "curve at 300 K",
+    "measured": "measured at 300 K",
+    "einstein": "Einstein",
+    "theta": "Debye temperature",
+    "goTo": "Go to",
+    "presets": {
+      "table": "Table: {value} K",
+      "best": "Closest fit: {value} K"
+    },
+    "solid": "Solid",
+    "solids": {
+      "lead": "Lead",
+      "copper": "Copper",
+      "aluminium": "Aluminium",
+      "diamond": "Diamond"
+    },
+    "view": "View",
+    "views": {
+      "plain": "Against T",
+      "cold": "Against T/θ_D, log scales"
+    },
+    "guide": {
+      "items": {
+        "miss": {
+          "label": "Typical miss",
+          "text": "Root-mean-square distance between the curve and the rings. The smaller it is, the better the chosen Debye temperature describes the solid."
+        },
+        "model": {
+          "label": "Curve at 300 K",
+          "text": "Molar heat capacity from Debye's formula with the chosen Debye temperature."
+        },
+        "measured": {
+          "label": "Measured at 300 K",
+          "text": "The last of the rings, which are measured heat capacities from tables of the US National Bureau of Standards (1960), turned from grams to moles."
+        },
+        "classical": {
+          "label": "Line at 3R",
+          "text": "The value of Dulong and Petit, which classical physics predicts at every temperature."
+        },
+        "cube": {
+          "label": "Line T³",
+          "text": "In the second view: Debye's law for the cold. On these scales a cube is a straight line that climbs three powers of ten for each one in temperature."
+        },
+        "einstein": {
+          "label": "Curve “Einstein”",
+          "text": "In the second view: Einstein's model of 1907, with one frequency for all atoms. It drops away far too fast in the cold."
+        },
+        "theta": {
+          "label": "θ_D",
+          "text": "The Debye temperature of the curve, from 40 K to 2500 K. It is the only number the theory lets you adjust."
+        },
+        "presets": {
+          "label": "Go to",
+          "text": "The value in the tables, found from the heat capacity close to absolute zero, and the value whose curve passes closest to all the rings shown."
+        },
+        "solid": {
+          "label": "Solid",
+          "text": "Chooses the rings. Lead is soft and heavy, diamond stiff and light."
+        },
+        "view": {
+          "label": "View",
+          "text": "Against T each solid needs its own curve. Against T/θ_D there is one curve for all. The small rings are the other three solids, placed with their table values."
+        }
+      },
+      "formulas": {
+        "debye": "Debye's formula. The heat capacity depends on the ratio T/θ_D alone.",
+        "cube": "Far below the Debye temperature the formula becomes the T³ law.",
+        "limit": "Far above it, the classical value."
+      },
+      "try": {
+        "1": "Start with copper and θ_D = 150 K. The curve lies far above the rings. Move θ_D up until it meets them.",
+        "2": "Choose “Table: 343 K”. The curve now runs a little below the rings; the closest fit to all of them is 306 K, with a typical miss of 0.34 J/(mol·K).",
+        "3": "Choose diamond and its closest fit, 1856 K: the curve goes through every ring. The table value, 2230 K, is right only for the deep cold, and gives 4.1 J/(mol·K) at 300 K where 6.2 is measured.",
+        "4": "Change the view. The rings of lead, copper, aluminium and diamond gather along one curve, which starts as the straight line T³."
+      },
+      "limits": "The rings are measured at constant pressure and the curve is for constant volume. Expansion adds little for copper and diamond, but it is part of the reason why lead ends above 3R. In metals the electrons also take up some heat, which matters below about 10 K. Debye's theory treats a crystal as an even, springy block, and real crystals have a more uneven set of vibrations, so no single θ_D fits all temperatures. In the second view, points outside the frame are not drawn."
+    }
+  },
+  "debyeModes": {
+    "aria": "Graph of the vibrations of a solid sorted by frequency. Their number grows as the square of the frequency and stops at a cut-off. A shaded part shows how much of them is awake at the chosen temperature.",
+    "awakeAxis": "vibrations per atom",
+    "phononAxis": "phonons per atom",
+    "frequencyAxis": "frequency (THz)",
+    "share": "awake",
+    "phonons": "phonons per atom",
+    "temperature": "Temperature",
+    "solid": "Solid",
+    "solids": {
+      "lead": "Lead",
+      "copper": "Copper",
+      "aluminium": "Aluminium",
+      "diamond": "Diamond"
+    },
+    "view": "Show",
+    "views": {
+      "awake": "What is awake",
+      "phonons": "Phonons"
+    },
+    "guide": {
+      "items": {
+        "all": {
+          "label": "Outline",
+          "text": "How many vibrations the crystal has at each frequency, per atom. The area under it is 3: each atom brings three. High frequencies are the most common, because many more short waves than long ones fit into a block."
+        },
+        "share": {
+          "label": "Awake",
+          "text": "The shaded part of the outline, as a share of the whole. It counts each vibration by how much of its classical share of heat it takes. The same share of 3R is the molar heat capacity, given beside it."
+        },
+        "phonons": {
+          "label": "Phonons per atom",
+          "text": "All the phonons in the crystal at this temperature, divided by the number of atoms. In the second view it is the area under the curve."
+        },
+        "cutoff": {
+          "label": "ν_D",
+          "text": "The Debye frequency, the highest one in the model. It is the Debye temperature turned into a frequency."
+        },
+        "thermal": {
+          "label": "k_BT/h",
+          "text": "The frequency whose quantum equals the thermal energy. Vibrations well below it are awake, those well above it asleep. The line leaves the graph when the temperature passes the Debye temperature."
+        },
+        "reduced": {
+          "label": "T/θ_D",
+          "text": "The temperature as a share of the Debye temperature. The shape of the picture depends on nothing else."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 5 K to 2000 K, on a logarithmic scale."
+        },
+        "solid": {
+          "label": "Solid",
+          "text": "Sets the Debye temperature: 105 K for lead, 343 K for copper, 428 K for aluminium, 2230 K for diamond."
+        },
+        "view": {
+          "label": "Show",
+          "text": "Either the part of the vibrations that is awake, or the number of phonons at each frequency."
+        }
+      },
+      "formulas": {
+        "cutoff": "The link between the Debye temperature and the highest frequency.",
+        "modes": "Vibrations per atom at each frequency. The area up to the cut-off is 3. The graph gives it per step of one Debye frequency, so that it ends at 9.",
+        "number": "Average number of phonons in one vibration."
+      },
+      "try": {
+        "1": "Copper at 60 K: 29 percent of the vibrations are awake, those of low frequency. The heat capacity is 7.3 J/(mol·K).",
+        "2": "Raise the temperature to 343 K, the Debye temperature. The thermal line meets the cut-off and 95 percent is awake.",
+        "3": "Choose diamond and set 300 K. Most of its vibrations are still asleep: 17 percent is awake. Lead at 300 K has 99 percent.",
+        "4": "Show the phonons, for copper at 300 K: 2.6 phonons for each atom. Cool to 10 K and only 0.0005 are left, one for every 1900 atoms."
+      },
+      "limits": "The outline is Debye's simplification: the crystal is treated as an even block in which every wave runs at the speed of sound, and the count is cut off at three per atom. Measured outlines of real crystals have peaks and gaps, though they too start as the square of the frequency. The Debye temperatures are the ones found near absolute zero; for diamond at room temperature a value near 1860 K fits better and gives 25 percent awake. The electrons of a metal are left out."
+    }
+  },
+  "rmsRecipe": {
+    "aria": "Eight molecules with their speeds as bars and, under each, the square of its speed, with lines for the mean speed, the mean of the squares and the root-mean-square speed",
+    "speedAxis": "Speed (m/s)",
+    "squareAxis": "Speed squared (10⁶ m²/s²)",
+    "mean": "Mean speed",
+    "meanSquare": "Mean of the squares",
+    "rms": "Its square root: rms speed",
+    "spread": "Spread of the speeds",
+    "guide": {
+      "items": {
+        "mean": {
+          "label": "Mean speed",
+          "text": "The eight speeds added up and divided by eight. It is the dashed line, and the slider does not move it."
+        },
+        "meanSquare": {
+          "label": "Mean of the squares",
+          "text": "The eight squares added up and divided by eight, drawn as a line across the lower bars. The energy of the gas depends on this number."
+        },
+        "rms": {
+          "label": "rms speed",
+          "text": "The square root of the mean of the squares, the solid line. If all eight moved at this one speed, they would have the same total energy as they do now."
+        },
+        "spread": {
+          "label": "Spread of the speeds",
+          "text": "At 100 % the speeds are those of nitrogen at 300 K. At 0 % all eight are equal. Above 100 % they are further apart than in a real gas."
+        }
+      },
+      "formulas": {
+        "recipe": "Square, average, take the root. Read the name backwards and you have the recipe.",
+        "spread": "The gap between the two averages comes only from the spread of the speeds, σ."
+      },
+      "try": {
+        "1": "Set the spread to 0 %. All speeds are equal, and the two averages are the same.",
+        "2": "Return to 100 %. The mean is still 474 m/s, but the rms speed is 509 m/s.",
+        "3": "At 100 %, compare the slowest and the fastest molecule. The speeds differ about four times, and the squares almost eighteen times. The fast ones decide the average of the squares."
+      },
+      "limits": "The eight speeds are the middle values of eight equal groups of a nitrogen gas at 300 K. Eight values cannot show the fast tail, so their averages, 474 and 509 m/s, are a little below the 476 and 517 m/s of the whole gas."
+    }
+  },
+  "rmsGases": {
+    "aria": "The rms speed of five gases against temperature from 0 to 1000 kelvin: five curves that rise steeply at first and then more slowly, hydrogen highest and xenon lowest",
+    "speedAxis": "rms speed (m/s)",
+    "temperatureAxis": "temperature (K)",
+    "rms": "rms speed",
+    "energy": "Mean energy of one molecule",
+    "double": "Twice as fast at",
+    "temperature": "Temperature",
+    "gas": "Gas",
+    "guide": {
+      "items": {
+        "rms": {
+          "label": "rms speed",
+          "text": "The ring on the curve of the chosen gas."
+        },
+        "energy": {
+          "label": "Mean energy of one molecule",
+          "text": "Energy of flight alone, 3/2 kT. It has the same value for every gas at the same temperature."
+        },
+        "double": {
+          "label": "Twice as fast at",
+          "text": "Four times the temperature. It may lie beyond the end of the axis."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "In kelvin, counted from absolute zero. Room temperature is about 300 K."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Hydrogen, helium, water vapour, nitrogen and xenon. The lighter the molecule, the higher its curve."
+        }
+      },
+      "formulas": {
+        "rms": "T is the temperature in kelvin and m the mass of one molecule in kilograms."
+      },
+      "try": {
+        "1": "Start with nitrogen at 300 K: 517 m/s. Move to 600 K. The speed becomes 731 m/s, only 1.41 times as much.",
+        "2": "Go back to 300 K and change the gas. The speed runs from 239 m/s for xenon to 1927 m/s for hydrogen, and the mean energy does not change.",
+        "3": "Move the pointer along the curve of helium to where it reads 517 m/s. That is near 43 K."
+      },
+      "limits": "The curves are the formula for an ideal gas. Real gases condense when they are cold enough: at ordinary pressure water vapour at 373 K, nitrogen at 77 K. Hydrogen starts to break up into atoms only far above 1000 K."
+    }
+  },
+  "peakBalance": {
+    "aria": "Three curves against the speed of nitrogen molecules: the room for velocities, which rises, the crowding of molecules, which falls, and the number of molecules, which has a peak between them",
+    "yAxis": "each curve on its own scale",
+    "speedAxis": "speed (m/s)",
+    "ways": "1 % faster: room",
+    "crowd": "1 % faster: crowding",
+    "both": "1 % faster: molecules",
+    "peak": "Most probable speed",
+    "speed": "Speed v",
+    "temperature": "Temperature",
+    "guide": {
+      "items": {
+        "ways": {
+          "label": "Room",
+          "text": "How many different velocities have this speed. They fill a sphere, whose surface grows as v². One per cent more speed always gives 2 % more room. Long dashes."
+        },
+        "crowd": {
+          "label": "Crowding",
+          "text": "How densely molecules fill that room. It is greatest at rest and falls ever faster. Short dashes."
+        },
+        "both": {
+          "label": "Molecules",
+          "text": "Room times crowding: how many molecules have about this speed. While this change is positive, the curve still climbs. The solid curve."
+        },
+        "peak": {
+          "label": "Most probable speed",
+          "text": "Where the gain in room and the loss in crowding are equal, so that a small step changes nothing."
+        },
+        "speed": {
+          "label": "Speed v",
+          "text": "The place where the three changes are worked out."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Heating thins the crowd more slowly. The room does not depend on temperature."
+        }
+      },
+      "formulas": {
+        "product": "The first factor is the room, the second the crowding.",
+        "peak": "Where the product is largest."
+      },
+      "try": {
+        "1": "At 250 m/s the room grows by 2.0 % and the crowding falls by 0.7 %. The number of molecules still rises.",
+        "2": "Move v to 422 m/s, the most probable speed at 300 K. Now +2.0 % meets −2.0 %, and the sum is zero.",
+        "3": "Go on to 844 m/s, twice as fast. The room still gains 2.0 %, but the crowding loses 7.7 %.",
+        "4": "Heat the gas to 900 K. Three times the temperature moves the peak out 1.73 times, to 731 m/s."
+      },
+      "limits": "Nitrogen as an ideal gas. Each curve is drawn on a scale of its own: the room is 1 at the end of the axis, the crowding is 1 at rest, and the solid curve is 1 at its peak, so its fall in height on heating does not show."
+    }
+  },
+  "speedCensus": {
+    "aria": "A bar chart of the speeds of simulated nitrogen molecules at 300 kelvin, sorted into ranges, with the curve of the Maxwell–Boltzmann law over it",
+    "shareAxis": "share in each range (%)",
+    "speedAxis": "speed (m/s)",
+    "range": "Range",
+    "counted": "Counted in it",
+    "expected": "Expected by the law",
+    "molecules": "Molecules counted",
+    "speed": "Range at",
+    "width": "Width of a range",
+    "guide": {
+      "items": {
+        "range": {
+          "label": "Range",
+          "text": "The highlighted range of speeds."
+        },
+        "counted": {
+          "label": "Counted in it",
+          "text": "How many of the simulated molecules have a speed in this range, out of all that were counted."
+        },
+        "expected": {
+          "label": "Expected by the law",
+          "text": "The number of molecules times the area under the curve over this range. The curve is drawn as a share per range."
+        },
+        "molecules": {
+          "label": "Molecules counted",
+          "text": "From a hundred to a hundred thousand. A larger count includes the smaller one."
+        },
+        "speed": {
+          "label": "Range at",
+          "text": "Moves the highlight to the range that holds this speed."
+        },
+        "width": {
+          "label": "Width of a range",
+          "text": "How finely the speeds are sorted. Half the width holds about half as many molecules."
+        }
+      },
+      "formulas": {
+        "share": "The share of molecules in a narrow range is the height of the curve times the width of the range."
+      },
+      "try": {
+        "1": "With 100 molecules the bars are ragged. In the range from 400 to 500 m/s there are 20, and the law expects 19.3.",
+        "2": "Count 100,000. The bars now follow the curve closely: 19,530 against 19,336 expected.",
+        "3": "Change the width to 50 m/s. The bars become half as high, because a range half as wide holds about half as many. No molecule has exactly 425 m/s.",
+        "4": "Move to 1000 m/s. Of 100 molecules one is in that range, a matter of luck. Of 100,000 there are 749, close to the 702 expected."
+      },
+      "limits": "The molecules are simulated. Each gets three independent velocity components from a bell curve, which is what the law assumes, so the figure shows how a count approaches the law and does not test the law itself. Molecules above 1600 m/s, about one in 400,000, are off the axis."
+    }
+  },
+  "airLayers": {
+    "aria": "A tall column of gas in which molecules thin out with height, with two layers marked, and beside it a curve of the density against height",
+    "heightAxis": "height (km)",
+    "densityShort": "density",
+    "densityAxis": "ground = 1",
+    "energy": "Extra energy, mgh",
+    "ratio": "In units of kT",
+    "factor": "Boltzmann factor",
+    "height": "Upper layer at",
+    "temperature": "Temperature",
+    "gas": "Gas",
+    "guide": {
+      "items": {
+        "energy": {
+          "label": "Extra energy",
+          "text": "What it takes to lift one molecule from the lower layer to the upper one: its mass times g times the height."
+        },
+        "ratio": {
+          "label": "In units of kT",
+          "text": "The same energy divided by the thermal energy kT. Only this number enters the factor."
+        },
+        "factor": {
+          "label": "Boltzmann factor",
+          "text": "Molecules in the upper layer for each molecule in the lower one. It is also the density up there compared with the ground, the ring on the curve."
+        },
+        "height": {
+          "label": "Upper layer at",
+          "text": "The height of the upper layer. Both layers are 1 km thick, so they offer the same room."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "The same at every height, which is what the simple formula needs."
+        },
+        "gas": {
+          "label": "Gas",
+          "text": "Helium, nitrogen or xenon. Heavier molecules need more energy to rise."
+        }
+      },
+      "formulas": {
+        "factor": "The factor for a difference in energy of mgh."
+      },
+      "try": {
+        "1": "Start with nitrogen at 300 K and 9 km, about the height of Everest. The energy is 0.99 kT and the factor 0.371, close to 1/e.",
+        "2": "Double the height to 18 km. The factor becomes 0.138, which is 0.371 times 0.371. Equal steps in energy multiply the number by the same amount.",
+        "3": "Heat the column to 600 K. At 9 km the factor rises to 0.609.",
+        "4": "Choose xenon at 300 K and 9 km: 0.010. Then helium: 0.868. The energy differs and the rule does not."
+      },
+      "limits": "One gas at one temperature. The real air is mixed by winds and grows colder with height up to about 11 km, so its density does not follow this curve exactly, and its gases do not separate. The molecules drawn are a sample; a real layer holds enormously more."
+    }
+  },
+  "levelShares": {
+    "aria": "The states of a small system drawn at their energies, and under each a bar with the probability of finding the system in it",
+    "energyAxis": "energy",
+    "shareAxis": "probability (%)",
+    "stateAxis": "state",
+    "sum": "Partition function Z",
+    "lowest": "In the lowest state",
+    "above": "In all the others together",
+    "temperature": "Temperature",
+    "shift": "Raise every energy by",
+    "system": "States",
+    "systems": {
+      "two": "two",
+      "ladder": "a ladder of six",
+      "crowd": "one and five"
+    },
+    "guide": {
+      "items": {
+        "sum": {
+          "label": "Partition function Z",
+          "text": "The sum of the Boltzmann factors of all states. Dividing by it makes the probabilities add up to 1."
+        },
+        "lowest": {
+          "label": "In the lowest state",
+          "text": "The probability of finding the system in state 1. No other single state is more likely."
+        },
+        "above": {
+          "label": "In all the others together",
+          "text": "What is left of 100 %."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Given as kT, in units of the energy step ε."
+        },
+        "shift": {
+          "label": "Raise every energy by",
+          "text": "Moves all states up together, as if energy were counted from a lower zero."
+        },
+        "system": {
+          "label": "States",
+          "text": "Two states one step apart; six states in equal steps; or one low state and five that share one higher energy."
+        }
+      },
+      "formulas": {
+        "share": "The probability of state i is its Boltzmann factor divided by Z.",
+        "sum": "The sum runs over all the states."
+      },
+      "try": {
+        "1": "Start with the ladder at kT = 1 ε. The probabilities are 63, 23, 8.6, 3.2, 1.2 and 0.4 %. Each is 0.37 times the one before it.",
+        "2": "Raise every energy by 2 ε. Z drops from 1.578 to 0.214, and not one probability changes.",
+        "3": "Choose one and five, at kT = 1 ε. Each upper state has 13 %, less than the 35 % of the lowest. Together the five have 65 %.",
+        "4": "Turn the temperature up to 10 ε. The bars level out: when kT is large, all states become about equally likely. Turn it down to 0.2 ε and nearly everything is in state 1."
+      },
+      "limits": "The systems are simplified models with a few states. Real ones often have endless ladders of states, and then Z keeps growing with temperature. The system must be able to exchange energy with surroundings at a fixed temperature."
+    }
+  },
+  "rotorLevels": {
+    "aria": "Bars for the share of carbon monoxide molecules in each level of rotation, which rise to a maximum and fall again, with a dashed line for the Boltzmann factor of a single state",
+    "shareAxis": "share of the molecules (%)",
+    "levelAxis": "level of rotation, J",
+    "share": "Share in level J",
+    "factor": "Factor of one state",
+    "states": "States in the level",
+    "fullest": "Fullest level",
+    "sum": "Partition function Z",
+    "temperature": "Temperature",
+    "level": "Level",
+    "guide": {
+      "items": {
+        "share": {
+          "label": "Share in level J",
+          "text": "The part of all molecules in the chosen level: factor times number of states, divided by Z."
+        },
+        "factor": {
+          "label": "Factor of one state",
+          "text": "The Boltzmann factor of a single state of the level, compared with the state of no rotation. The dashed line follows it. It starts at the height of the fullest bar and only falls."
+        },
+        "states": {
+          "label": "States in the level",
+          "text": "A molecule in level J can be turned in 2J + 1 ways, all with the same energy."
+        },
+        "fullest": {
+          "label": "Fullest level",
+          "text": "The level that holds the most molecules at this temperature."
+        },
+        "sum": {
+          "label": "Partition function Z",
+          "text": "The sum over all states. It is roughly the number of states that are within reach at this temperature."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 5 to 600 K."
+        },
+        "level": {
+          "label": "Level",
+          "text": "The level whose numbers are shown. J counts portions of rotation."
+        }
+      },
+      "formulas": {
+        "share": "Number of states times the factor of each, divided by Z.",
+        "energy": "Energy of level J. For carbon monoxide hcB/k is 2.77 K."
+      },
+      "try": {
+        "1": "Start at 300 K. Level 7 is the fullest, with 8.2 %. Only 0.9 % of the molecules do not rotate at all.",
+        "2": "Look at the factor of one state in level 7: 0.597. Each of its states holds fewer molecules than the state J = 0, but there are fifteen of them.",
+        "3": "Cool the gas to 10 K. Now most molecules are in levels 0, 1 and 2, and level 1 is the fullest, with 43 %.",
+        "4": "Cool on to 5 K. The lowest level, with 46 %, is the fullest at last."
+      },
+      "limits": "Calculated from the measured rotational constant of carbon monoxide, with the molecule treated as rigid. The stretching of a fast-spinning molecule is left out; its effect here is far too small to see."
     }
   }
 }

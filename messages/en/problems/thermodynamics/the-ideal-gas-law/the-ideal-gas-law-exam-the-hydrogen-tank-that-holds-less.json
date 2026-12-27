@@ -1,0 +1,53 @@
+{
+  "statement": "The tank of a hydrogen car has a volume of 125 litres and is filled to 700 bar (7 × 10⁷ Pa) at 300 K. At that pressure and temperature the compressibility factor of hydrogen is 1.449. Its molar mass is 0.002016 kg/mol, and R = 8.314462618 J/(mol·K). Find the mass of hydrogen that the ideal gas law promises, the mass that is really in the tank, and how many per cent less that is.",
+  "steps": {
+    "approach": {
+      "prompt": "Z is larger than 1. What does that tell about the hydrogen in the tank?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The attraction between the molecules wins, so more gas fits in.",
+          "why": "Attraction pulls Z below 1. For hydrogen at 300 K it never wins."
+        },
+        {
+          "id": "b",
+          "text": "The tank holds 1.449 times the ideal amount.",
+          "why": "Z is PV over nRT. With P, V and T fixed, a larger Z means a smaller n."
+        },
+        {
+          "id": "c",
+          "text": "The room the molecules take up wins, so less gas fits in."
+        },
+        {
+          "id": "d",
+          "text": "The hydrogen has turned liquid.",
+          "why": "Hydrogen is far above its critical temperature of 33 K. No pressure makes it liquid at 300 K."
+        }
+      ]
+    },
+    "ideal": {
+      "prompt": "Find the mass that the ideal gas law promises, in kg.",
+      "hint": "n = PV/(RT), with the volume in cubic metres. Multiply by the molar mass.",
+      "commonMistakes": [
+        "left the volume in litres",
+        "used 700 bar as 700 Pa"
+      ]
+    },
+    "m": {
+      "prompt": "Find the mass that is really in the tank, in kg.",
+      "hint": "n = PV/(ZRT).",
+      "commonMistakes": [
+        "multiplied by Z in place of dividing"
+      ]
+    },
+    "less": {
+      "prompt": "Find by how many per cent the real mass is smaller.",
+      "hint": "The real mass is 1/Z of the ideal one.",
+      "commonMistakes": [
+        "gave 44.9 %, which is how much larger the ideal mass is"
+      ]
+    }
+  },
+  "finalAnswerProse": "The ideal gas law promises 7.07 kg. The tank really holds 4.88 kg, 31 % less.",
+  "walkthrough": "The ideal amount is PV/(RT) = 7 × 10⁷ × 0.125/(8.314 × 300) = 3508 mol, or 7.07 kg.\n\nThe real amount is smaller by the factor Z: 3508/1.449 = 2421 mol, or 4.88 kg. The share missing is 1 − 1/1.449 = 0.31.\n\nThis is why doubling the pressure of a hydrogen tank does not double its range. At 350 bar Z is only about 1.22, so the first half of the pressure stores far more gas than the second."
+}

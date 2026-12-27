@@ -16,6 +16,7 @@ export const THERMODYNAMICS_MORE_EXPRS: Readonly<Record<string, Readonly<Record<
 
   // ── Brownian motion ─────────────────────────────────────────────────────
   "brownian-mean-square-displacement": { x2: "2*D*t", D: "x2/(2*t)", t: "x2/(2*D)" },
+  "brownian-mean-square-displacement-plane": { r2: "4*D*t", D: "r2/(4*t)", t: "r2/(4*D)" },
   "random-walk-distance": { r_rms: "l*sqrt(N)", N: "(r_rms/l)^2", l: "r_rms/sqrt(N)" },
   "stokes-einstein-relation": {
     D: "k_B*T/(6*pi*eta*r)",
@@ -196,6 +197,18 @@ export const THERMODYNAMICS_MORE_EXPRS: Readonly<Record<string, Readonly<Record<
   "ideal-gas-law": { P: "n*R*T/V", V: "n*R*T/P", n: "P*V/(R*T)", T: "P*V/(n*R)" },
   "ideal-gas-law-molecular": { P: "N*k_B*T/V", V: "N*k_B*T/P", N: "P*V/(k_B*T)", T: "P*V/(N*k_B)" },
   "boltzmann-constant-from-gas-constant": { k_B: "R/N_A", R: "N_A*k_B", N_A: "R/k_B" },
+  "avogadros-law": { V2: "V1*n2/n1", V1: "V2*n1/n2", n2: "n1*V2/V1", n1: "n2*V1/V2" },
+  "combined-gas-law": {
+    P2: "P1*V1*T2/(V2*T1)",
+    V2: "P1*V1*T2/(P2*T1)",
+    T2: "T1*P2*V2/(P1*V1)",
+    P1: "P2*V2*T1/(V1*T2)",
+    V1: "P2*V2*T1/(P1*T2)",
+    T1: "T2*P1*V1/(P2*V2)",
+  },
+  "ideal-gas-number-density": { N: "P*V/(k_B*T)", V: "N*k_B*T/P", P: "N*k_B*T/V", T: "P*V/(N*k_B)" },
+  "ideal-gas-density": { rho: "P*M/(R*T)", M: "rho*R*T/P", T: "P*M/(rho*R)", P: "rho*R*T/M" },
+  "boyle-temperature": { T_B: "a/(R*b)", a: "R*b*T_B", b: "a/(R*T_B)" },
   "compressibility-factor": {
     Z: "P*V/(n*R*T)",
     P: "Z*n*R*T/V",

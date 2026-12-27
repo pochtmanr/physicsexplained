@@ -1,0 +1,14 @@
+{
+  "name": "Viscosity of a Gas from Kinetic Theory",
+  "whatItSolves": "Estimates the viscosity of a gas from its density, the mean speed of its molecules and their mean free path. Since the density and the free path change in opposite ways, the viscosity does not depend on the pressure.",
+  "whenToUse": "Explaining why thin air drags as much as dense air, and why the viscosity of a gas grows with temperature. Estimating the free path or the size of molecules from a measured viscosity.",
+  "whenNotTo": "For liquids, whose viscosity has another cause and falls with temperature. For a gas so thin that the free path is longer than the gap between the walls. For an exact value: the factor one third is rough, and 0.50 fits hard spheres.",
+  "commonMistakes": "Concluding that a denser gas must be more viscous, and forgetting that its free path is shorter. Using the rms speed in place of the mean speed. Mixing the density in kilograms per cubic metre with the number of molecules per cubic metre.",
+  "validity": "An estimate for a thin gas, usually good to within a factor of two. The free path must be much longer than a molecule and much shorter than the container.",
+  "symbols": {
+    "eta": "Viscosity of the gas.",
+    "rho": "Density of the gas, mass per volume.",
+    "v_mean": "Mean speed of the molecules.",
+    "lambda": "Mean free path of the molecules."
+  }
+}

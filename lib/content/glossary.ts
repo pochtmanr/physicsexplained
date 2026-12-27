@@ -4001,7 +4001,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "ideal-gas-law",
     category: "concept",
-    visualization: "GasLawsTripleScene",
+    visualization: "GasLawRectangleScene",
     relatedPhysicists: ["robert-boyle", "jacques-charles", "amedeo-avogadro"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
@@ -4011,7 +4011,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "boyles-law",
     category: "concept",
-    visualization: "GasLawsTripleScene",
+    visualization: "BoyleTubeScene",
     relatedPhysicists: ["robert-boyle"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
@@ -4020,7 +4020,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "charles-law",
     category: "concept",
-    visualization: "GasLawsTripleScene",
+    visualization: "GasLawLinesScene",
     relatedPhysicists: ["jacques-charles", "joseph-louis-gay-lussac"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
@@ -4039,6 +4039,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "gas-constant",
     category: "concept",
+    visualization: "GasConstantLimitScene",
     relatedPhysicists: ["amedeo-avogadro"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
@@ -4048,7 +4049,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
     slug: "compressibility-factor",
     category: "concept",
     visualization: "IdealVsRealGasScene",
-    relatedPhysicists: ["heike-kamerlingh-onnes"],
+    relatedPhysicists: ["johannes-van-der-waals", "heike-kamerlingh-onnes"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
     ],
@@ -4121,8 +4122,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "rms-speed",
     category: "concept",
-    visualization: "RmsSpeedScene",
-    relatedPhysicists: ["james-clerk-maxwell"],
+    visualization: "RmsRecipeScene",
+    relatedPhysicists: ["james-clerk-maxwell", "rudolf-clausius"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "pressure-from-molecular-collisions" },
       { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
@@ -4131,6 +4132,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "mean-free-path",
     category: "concept",
+    visualization: "MeanFreePathScene",
     relatedPhysicists: ["james-clerk-maxwell"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "pressure-from-molecular-collisions" },
@@ -4139,8 +4141,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "maxwell-boltzmann-distribution",
     category: "concept",
-    visualization: "MaxwellBoltzmannScene",
-    relatedPhysicists: ["james-clerk-maxwell", "otto-stern"],
+    visualization: "SpeedCensusScene",
+    relatedPhysicists: ["james-clerk-maxwell", "otto-stern", "ludwig-boltzmann"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
     ],
@@ -4148,8 +4150,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "boltzmann-factor",
     category: "concept",
-    visualization: "BoltzmannFactorScene",
-    relatedPhysicists: ["james-clerk-maxwell"],
+    visualization: "AirLayersScene",
+    relatedPhysicists: ["james-clerk-maxwell", "ludwig-boltzmann"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
     ],
@@ -4157,7 +4159,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "most-probable-speed",
     category: "concept",
-    visualization: "MaxwellBoltzmannScene",
+    visualization: "PeakBalanceScene",
     relatedPhysicists: ["james-clerk-maxwell"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
@@ -4175,7 +4177,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "equipartition-theorem",
     category: "concept",
-    visualization: "DegreesOfFreedomScene",
+    visualization: "EqualSquaresScene",
     relatedPhysicists: ["james-clerk-maxwell", "peter-debye", "albert-einstein"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "equipartition-and-degrees-of-freedom" },
@@ -4302,7 +4304,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "debye-temperature",
     category: "concept",
-    visualization: "EquipartitionFailureScene",
+    visualization: "DebyeFitScene",
     relatedPhysicists: ["peter-debye", "albert-einstein"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "equipartition-and-degrees-of-freedom" },
@@ -4311,6 +4313,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "phonon",
     category: "concept",
+    visualization: "PhononChainScene",
     relatedPhysicists: ["peter-debye", "albert-einstein"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "equipartition-and-degrees-of-freedom" },
@@ -4328,26 +4331,28 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "diffusion",
     category: "phenomenon",
-    visualization: "BrownianWalkScene",
+    visualization: "SpreadingDyeScene",
     relatedPhysicists: ["albert-einstein"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      { branchSlug: "thermodynamics", topicSlug: "how-heat-travels" },
     ],
   },
   {
     slug: "einstein-relation",
     category: "concept",
-    visualization: "PerrinCountingScene",
+    visualization: "BrownianEnsembleScene",
     relatedPhysicists: ["albert-einstein", "jean-baptiste-perrin"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      { branchSlug: "thermodynamics", topicSlug: "fluctuations-and-dissipation" },
     ],
   },
   {
     slug: "random-walk",
     category: "concept",
-    visualization: "BrownianWalkScene",
-    relatedPhysicists: ["albert-einstein"],
+    visualization: "CoinWalkScene",
+    relatedPhysicists: ["albert-einstein", "marian-smoluchowski"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
     ],
@@ -4513,8 +4518,8 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "boltzmann-distribution",
     category: "concept",
-    visualization: "TwoLevelSystemScene",
-    relatedPhysicists: ["josiah-willard-gibbs"],
+    visualization: "LevelSharesScene",
+    relatedPhysicists: ["josiah-willard-gibbs", "ludwig-boltzmann"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-partition-function" },
       { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
@@ -5515,6 +5520,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "van-der-waals-equation",
     category: "concept",
+    visualization: "VdwCorrectionsScene",
     relatedPhysicists: ["johannes-van-der-waals"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
@@ -5523,6 +5529,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "mole",
     category: "unit",
+    visualization: "MoleCubesScene",
     relatedPhysicists: ["amedeo-avogadro"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },

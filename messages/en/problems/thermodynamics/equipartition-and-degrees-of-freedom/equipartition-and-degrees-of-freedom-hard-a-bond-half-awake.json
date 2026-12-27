@@ -1,0 +1,61 @@
+{
+  "statement": "In a flame at 1000 K the bond of a nitrogen molecule begins to vibrate. One quantum of its vibration has the energy k × 3353 K, so θ = 3353 K. Turning and flight are fully awake. Find what share of a full R the vibration adds to the molar heat capacity, then C_V and γ of nitrogen at 1000 K. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "approach": {
+      "prompt": "Classical equipartition gives a vibration a whole R. Why does this one add less at 1000 K?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The molecules have no time to vibrate between collisions.",
+          "why": "The bond completes thousands of vibrations between two collisions. Time is not what is missing."
+        },
+        {
+          "id": "b",
+          "text": "Its energy comes in steps of k × 3353 K, more than three times kT, so most molecules have not taken even one."
+        },
+        {
+          "id": "c",
+          "text": "Vibration has only one square, so its full share is ½R.",
+          "why": "It has two: the kinetic energy of the atoms and the energy stored in the stretched bond. Its full share is R, reached far above 3353 K."
+        },
+        {
+          "id": "d",
+          "text": "The heat goes into breaking the bonds instead.",
+          "why": "Breaking the bond of N₂ takes about 34 times the energy of one quantum. At 1000 K practically no molecule breaks."
+        }
+      ]
+    },
+    "x": {
+      "prompt": "Find x = θ/T.",
+      "hint": "Divide the size of the quantum by the temperature, both in kelvin.",
+      "commonMistakes": [
+        "divided T by θ"
+      ]
+    },
+    "share": {
+      "prompt": "Find the share of R that the vibration adds.",
+      "hint": "c = x² eˣ / (eˣ − 1)², with x = 3.353 and eˣ = 28.6.",
+      "commonMistakes": [
+        "forgot to square the bracket below the line",
+        "used e^(−x) in one place and e^x in the other"
+      ]
+    },
+    "C_V": {
+      "prompt": "Find C_V of the gas.",
+      "hint": "Flight adds 3/2 R and turning adds R. C_V = R (5/2 + c).",
+      "commonMistakes": [
+        "added the share to 7/2, which counts the vibration twice",
+        "forgot to multiply the share by R"
+      ]
+    },
+    "gamma": {
+      "prompt": "Find γ of nitrogen at 1000 K.",
+      "hint": "C_P = C_V + R, so γ = 1 + R/C_V.",
+      "commonMistakes": [
+        "used (f + 2)/f with f = 7"
+      ]
+    }
+  },
+  "finalAnswerProse": "x = 3.35 and the share is 0.42 of R, so C_V ≈ 24.3 J/(mol·K) and γ ≈ 1.34.",
+  "walkthrough": "The size of a quantum compared with the thermal energy is x = 3353/1000 = 3.353.\n\nThe share is c = x² eˣ / (eˣ − 1)² = 11.24 × 28.59 / 27.59² = 0.422.\n\nFlight and turning give 5/2 R, so C_V = 8.314 × (2.5 + 0.422) = 24.3 J/(mol·K), and γ = 1 + 1/2.922 = 1.342.\n\nThe count f would have to be 5.84, which is not the number of anything. A motion that wakes up holds a fraction of its share, and only far above θ does counting work. At 300 K the same formula gives 0.0017, which is why nitrogen in a room counts as f = 5."
+}

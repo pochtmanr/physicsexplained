@@ -1,0 +1,15 @@
+{
+  "name": "Speed Distribution in an Effusive Beam",
+  "whatItSolves": "Gives the distribution of speeds among the molecules that leave a gas through a small hole. Fast molecules reach the hole more often, so the distribution in the gas is weighted once more by the speed, which turns v² into v³.",
+  "whenToUse": "Molecular and atomic beams from an oven, and any detector that counts the molecules arriving through a slit.",
+  "whenNotTo": "For the molecules inside the container, which follow the Maxwell–Boltzmann speed distribution. For a jet of dense gas, whose molecules collide on their way out.",
+  "commonMistakes": "Using the v² distribution for a beam. Expecting the rms speed of the gas: in the beam it is the square root of 4k_B T/m, 15% higher.",
+  "validity": "Holds when the hole is small compared with the mean free path, so that molecules pass it one by one. The distribution is normalised: its integral over all speeds is 1.",
+  "symbols": {
+    "f_b": "Probability per unit speed of finding a molecule of the beam at speed v.",
+    "m": "Mass of one molecule.",
+    "k_B": "Boltzmann constant.",
+    "T": "Absolute temperature of the gas the beam comes from.",
+    "v": "Speed."
+  }
+}
