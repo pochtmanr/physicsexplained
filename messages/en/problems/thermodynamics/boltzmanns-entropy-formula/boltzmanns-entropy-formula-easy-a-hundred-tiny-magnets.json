@@ -1,0 +1,47 @@
+{
+  "statement": "A hundred tiny magnets are fixed in a crystal. Each points either up or down, independently of the others, and every arrangement has the same energy. Find the entropy of the set. Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "ln": {
+      "prompt": "Find the natural logarithm of the number of arrangements.",
+      "hint": "There are 2¹⁰⁰ arrangements, and ln 2¹⁰⁰ = 100 ln 2.",
+      "commonMistakes": [
+        "used 100² arrangements in place of 2¹⁰⁰",
+        "used the logarithm to base 10, which gives 30.1"
+      ]
+    },
+    "S": {
+      "prompt": "Find the entropy, in units of 10⁻²² J/K.",
+      "hint": "Multiply the logarithm by k_B. In these units k_B is 0.1381.",
+      "commonMistakes": [
+        "left out the constant and gave a pure number",
+        "slipped by a power of ten: 10⁻²³ is a tenth of 10⁻²²"
+      ]
+    },
+    "approach": {
+      "prompt": "A second crystal, exactly like the first, is put beside it. What happens to the number of arrangements and to the entropy of the pair?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Both double.",
+          "why": "There are 2²⁰⁰ arrangements for the pair. That is the square of 2¹⁰⁰, not twice as many."
+        },
+        {
+          "id": "b",
+          "text": "The number is squared and the entropy doubles."
+        },
+        {
+          "id": "c",
+          "text": "Both are squared.",
+          "why": "The logarithm of a square is twice the logarithm. An entropy in J/K squared would not even have the right unit."
+        },
+        {
+          "id": "d",
+          "text": "The number doubles and the entropy grows by k_B ln 2.",
+          "why": "That would be so if one single magnet were added. Here a hundred are added, and each one doubles the number."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The logarithm is 69.3 and the entropy 9.57 × 10⁻²² J/K. For two such crystals the number of arrangements is squared and the entropy doubles.",
+  "walkthrough": "Each magnet has two directions, so 100 of them have 2¹⁰⁰ arrangements, about 1.27 × 10³⁰.\n\nThe logarithm is 100 × ln 2 = 100 × 0.6931 = 69.3.\n\nThe entropy is S = k_B ln Ω = 1.381 × 10⁻²³ × 69.3 = 9.57 × 10⁻²² J/K.\n\nWith a second crystal there are 2¹⁰⁰ × 2¹⁰⁰ = 2²⁰⁰ arrangements. The logarithm is 200 ln 2, twice what it was, and so is the entropy."
+}

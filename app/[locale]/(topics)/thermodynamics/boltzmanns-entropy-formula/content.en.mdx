@@ -4,18 +4,19 @@ import { SceneCard } from "@/components/layout/scene-card";
 import { EquationBlock } from "@/components/math/equation-block";
 import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
-import { BoltzmannTombstoneScene } from "@/components/physics/boltzmanns-entropy-formula/boltzmann-tombstone-scene";
+import { MultiplyAddScene } from "@/components/physics/boltzmanns-entropy-formula/multiply-add-scene";
 import { MultiplicityToEntropyScene } from "@/components/physics/boltzmanns-entropy-formula/multiplicity-to-entropy-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Ludwig Boltzmann", href: "/physicists/ludwig-boltzmann" },
-  { type: "physicist", label: "Ernst Mach", href: "/physicists/ernst-mach" },
+  { type: "physicist", label: "Max Planck", href: "/physicists/max-planck" },
+  { type: "physicist", label: "Josiah Willard Gibbs", href: "/physicists/josiah-willard-gibbs" },
   { type: "physicist", label: "Wilhelm Ostwald", href: "/physicists/wilhelm-ostwald" },
   { type: "term", label: "Boltzmann entropy formula", href: "/dictionary/boltzmann-entropy-formula" },
   { type: "term", label: "Boltzmann constant", href: "/dictionary/boltzmann-constant" },
+  { type: "term", label: "Gibbs paradox", href: "/dictionary/gibbs-paradox" },
   { type: "term", label: "Extensive quantity", href: "/dictionary/extensive-quantity" },
-  { type: "term", label: "Intensive quantity", href: "/dictionary/intensive-quantity" },
-  { type: "term", label: "Entropy", href: "/dictionary/entropy" },
+  { type: "term", label: "Entropy of mixing", href: "/dictionary/entropy-of-mixing" },
 ]}>
 
 <TopicHeader
@@ -24,93 +25,145 @@ import { MultiplicityToEntropyScene } from "@/components/physics/boltzmanns-entr
   subtitle="The equation they carved on his tombstone."
 />
 
-<Section index={1} title="One line on a headstone">
+<Section index={1} title="A formula on a grave">
 
-In the Zentralfriedhof in Vienna, above a marble bust of a bearded man who looks tired, there is a single equation carved into the stone:
+On 4 July 1933 a monument was unveiled in the Zentralfriedhof, Vienna's great cemetery. It is a marble bust, the work of the sculptor Gustinus Ambrosi, on the grave of <PhysicistLink slug="ludwig-boltzmann">Ludwig Boltzmann</PhysicistLink>, who had died in 1906. There is a photograph of it on his page. Cut into the marble behind it is a short line:
 
 $$S = k \log W$$
 
-[Ludwig Boltzmann](/physicists/ludwig-boltzmann) did not put it there — he was dead by the time the monument went up — but it is the truest possible epitaph, because it is the sentence in which the macroscopic world of [entropy](/dictionary/entropy) and temperature was first reduced to the microscopic act of counting. He arrived at it in 1877, in the middle of a decades-long argument about whether atoms were real. The formula assumes they are, and from that assumption rebuilds all of thermodynamics.
+Boltzmann never wrote it. What he did, in a long paper of 1877, was to count. He asked in how many ways a given amount of energy can be shared among the molecules of a gas, took the logarithm of that number, and showed that for a gas it follows Clausius's <Term slug="entropy">entropy</Term> step for step. The short formula is <PhysicistLink slug="max-planck">Max Planck's</PhysicistLink>. It stands, with an added constant, in his paper of 1901 on the radiation of hot bodies, where he pointed to its close connection with a theorem from the theory of gases.
 
-<SceneCard caption="FIG.14a — The Zentralfriedhof headstone. Hover any symbol — S, k, log, W — to read its meaning; the W is Boltzmann's W for Wahrscheinlichkeit, 'probability', and is this branch's multiplicity Ω. Press Derive to step through the logic that forces the formula: count the microstates, take a logarithm because entropy adds while multiplicity multiplies, and bridge to joules-per-kelvin with k.">
-  <BoltzmannTombstoneScene />
-</SceneCard>
+The $W$ is a number of arrangements. A <Term slug="macrostate">macrostate</Term> is what can be measured from outside, such as the volume and the energy of a gas. A <Term slug="microstate">microstate</Term> is one exact arrangement of all its molecules. [Many microstates](/thermodynamics/microstates-and-macrostates) belong to one macrostate, and their number is its <Term slug="multiplicity">multiplicity</Term>. We write it $\Omega$, because $W$ in this branch is work. The logarithm is the natural one. In today's letters the line on the stone reads
 
-The formula in modern notation is:
+<EquationBlock id="EQ.01">
+$$S = k_B \ln \Omega$$
+</EquationBlock>
 
-<EquationBlock id="EQ.01">$$S = k_{\mathrm B}\,\ln \Omega$$</EquationBlock>
-
-The entropy of a macrostate is Boltzmann's constant times the natural logarithm of $\Omega$, the [number of microstates](/thermodynamics/microstates-and-macrostates) that realise it. Three symbols carry the whole of statistical mechanics; the rest of this page is an unpacking of why each one has to be there.
+It says that the entropy of a body measures how many ways its parts can be arranged without anyone noticing a difference from outside. Why there has to be a logarithm, what the constant is for, and what exactly to count, are the questions of this page.
 
 </Section>
 
 <Section index={2} title="Why a logarithm">
 
-Take two independent systems — two boxes of gas, say — with multiplicities $\Omega_1$ and $\Omega_2$. The combined system can be in any pairing of a microstate of the first with a microstate of the second, so its multiplicity is the *product* $\Omega_1 \Omega_2$. Multiplicities multiply.
+Put three coins on one table and two on another. The three can lie in $2^3 = 8$ ways, the two in $2^2 = 4$. Any of the 8 can occur together with any of the 4, so the five coins together have $8 \times 4 = 32$ arrangements. For independent systems the numbers of arrangements multiply:
 
-But entropy is <Term slug="extensive-quantity">extensive</Term>: put two equal systems together and you expect twice the entropy, not its square. Mass adds, energy adds, entropy adds. Temperature and pressure, by contrast, are <Term slug="intensive-quantity">intensive</Term> — they don't change when you double the system. Entropy belongs firmly in the additive camp, and that single requirement fixes the form of the formula:
+$$\Omega = \Omega_1\,\Omega_2$$
 
-<EquationBlock id="EQ.02">$$S = k\,\ln(\Omega_1 \Omega_2) = k\,\ln\Omega_1 + k\,\ln\Omega_2 = S_1 + S_2.$$</EquationBlock>
+Entropy does something else. Two litres of water at the same temperature and pressure hold twice the entropy of one, just as they hold twice the energy. Such a quantity is called <Term slug="extensive-quantity">extensive</Term>, and for two separate bodies its values add. If the entropy depends only on $\Omega$, it must be a function that turns a product into a sum: $S(\Omega_1\Omega_2) = S(\Omega_1) + S(\Omega_2)$.
 
-Only the logarithm turns a product into a sum. No other function reconciles an additive entropy with a multiplicative count. The $\log$ on the headstone is not a convenience; it is forced.
+This condition leaves little choice. Let $\Omega_1$ vary a little while $\Omega_2$ stays fixed. The slopes of the two sides must agree, so $\Omega_2\,S'(\Omega_1\Omega_2) = S'(\Omega_1)$. Now set $\Omega_1 = 1$. The slope at $\Omega_2$ is some constant $k$ divided by $\Omega_2$, and the only smooth function with that slope that adds in this way is $k \ln \Omega$:
+
+<EquationBlock id="EQ.02">
+$$S = k_B\ln(\Omega_1\Omega_2) = k_B\ln\Omega_1 + k_B\ln\Omega_2 = S_1 + S_2$$
+</EquationBlock>
+
+<SceneCard caption="FIG.14a — the counts multiply, their logarithms add. Two sets of coins, A and B, know nothing of each other. The table has one square for every arrangement of A paired with every arrangement of B. In the bars the counts of A and B are laid end to end, and fall short of the count for both. Their logarithms, laid end to end, are exactly as long as the logarithm for both. Add coins to either set and compare.">
+  <MultiplyAddScene />
+</SceneCard>
+
+With three coins and two, the counts laid end to end reach only 12, and the true number is 32. The logarithms are 2.08 and 1.39, and their sum, 3.47, is the logarithm of 32. Double a set of coins and its count is squared, while its logarithm merely doubles. A logarithm grows with the size of a thing, as an entropy should.
 
 <Callout variant="intuition">
-Multiplicity multiplies; entropy adds. The logarithm is the unique bridge between the two — which is why $S = k \ln \Omega$ and not $S = k\,\Omega$ or anything else.
+A mole of gas is far more than twice as richly arranged as half a mole: the count is squared. Its entropy is only twice as large. The logarithm translates one way of speaking into the other.
 </Callout>
 
-</Section>
-
-<Section index={3} title="Why Boltzmann's constant">
-
-The count $\Omega$ is a pure number, so $\ln \Omega$ is dimensionless. Yet entropy, as Clausius defined it through $\mathrm{d}S = \mathrm{d}Q/T$, carries units of joules per kelvin. Something has to supply those units, and that something is the <Term slug="boltzmann-constant" />:
-
-$$k_{\mathrm B} = 1.380649 \times 10^{-23}\ \mathrm{J/K}.$$
-
-It is best understood not as a fundamental dial of the universe but as a *conversion factor* between two units that history happened to define separately — the kelvin, invented for thermometers, and the joule, invented for mechanics. Boltzmann's constant is the exchange rate. The product $k_{\mathrm B} T$ is the natural energy scale of thermal agitation: about $4 \times 10^{-21}$ joules at room temperature, the typical kinetic jiggle of a single molecule. Whenever temperature appears in physics as an energy — in the [Maxwell–Boltzmann distribution](/thermodynamics/the-maxwell-boltzmann-distribution), in chemical reaction rates, in semiconductor physics — it appears multiplied by $k_{\mathrm B}$.
-
-Had physicists measured temperature in energy units from the start, $k_{\mathrm B}$ would equal one and vanish from the formula, leaving $S = \ln \Omega$. Its presence is a fossil of nineteenth-century unit conventions, frozen into the most famous equation in statistical mechanics.
+One condition is hidden here. The two systems must not affect each other's arrangements. For boxes of gas or blocks of metal that is an excellent approximation, because only the few molecules at the boundary feel the neighbour. For stars held together by their own gravity it fails, and there entropy is not simply additive.
 
 </Section>
 
-<Section index={4} title="Recovering thermodynamics">
+<Section index={3} title="What the constant is for">
 
-A formula that merely *defines* a new entropy would be bookkeeping. Boltzmann's does more: counting microstates regenerates the entire edifice of classical thermodynamics. Feed in the microstate count of a monatomic ideal gas — the number of ways $N$ molecules can be arranged in volume $V$ with total energy $U$, computed as a volume in phase space — and out comes the Sackur–Tetrode equation:
+A count has no unit, and neither has its logarithm. The entropy that <PhysicistLink slug="rudolf-clausius">Clausius</PhysicistLink> defined is [heat over temperature](/thermodynamics/entropy-and-the-clausius-inequality), in joules per kelvin. The constant must turn one into the other, and one experiment is enough to find it.
 
-<EquationBlock id="EQ.03">$$S = N k_{\mathrm B}\!\left[\ln\!\left(\frac{V}{N}\left(\frac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \frac{5}{2}\right].$$</EquationBlock>
+Let $N$ molecules of an ideal gas double their volume at a fixed temperature. Each has twice as many places to be in, and none cares where the others are. The number of arrangements grows by a factor of 2 for every molecule, that is by $2^N$, and so the entropy grows by $Nk_B\ln 2$. Clausius's way of measuring gives $nR\ln 2$ for the same change. Both must be right. With $N = nN_A$ molecules in $n$ moles,
 
-This is the absolute entropy of an ideal gas, in joules per kelvin, derived from nothing but counting and a factor of Planck's constant $h$ to fix the size of a microstate. Differentiate it and the [ideal gas law](/thermodynamics/the-ideal-gas-law) $PV = N k_{\mathrm B} T$ falls straight out, along with the heat capacities and every reversible process of the [first](/thermodynamics/internal-energy-and-the-first-law) and [second](/thermodynamics/the-second-law) laws. Thermodynamics, painstakingly assembled over a century of steam engines and calorimeters, turns out to be a theorem about combinatorics.
+<EquationBlock id="EQ.03">
+$$k_B = \frac{R}{N_A}$$
+</EquationBlock>
 
-The cleanest demonstration is the entropy of mixing. Two gases, each of $N$ molecules, separated by a partition; remove it and each gas doubles the volume it can explore, multiplying its spatial multiplicity by $2^N$. The entropy change is therefore $k_{\mathrm B}\ln(2^N \cdot 2^N) = 2N k_{\mathrm B}\ln 2$ — precisely the [thermodynamic entropy of mixing](/thermodynamics/entropy-and-the-clausius-inequality) computed from $\int \mathrm{d}Q/T$, with no heat added at all.
+The <Term slug="boltzmann-constant">Boltzmann constant</Term> is the gas constant shared out among the molecules of a mole. Its value is $1.380649 \times 10^{-23}\ \text{J/K}$, exactly, because since 2019 the kelvin is defined by it. Before that the kelvin was tied to a certain state of water, and the constant had to be measured.
 
-<SceneCard caption="FIG.14b — Two gases of N molecules each, red and blue, on either side of a partition. Model each half as M cells, so each gas has Ω = Mᴺ spatial microstates and S/k = N ln M. Remove the partition and every molecule doubles its cells, M → 2M; each gas gains N ln 2, for a total ΔS = 2N k ln 2. The absolute S/k depends on the arbitrary cell size M — but ΔS does not, and it equals the FIG.12 entropy of mixing exactly. That cancellation is the bridge made visible.">
+It converts one unit into another. If temperature had always been measured in joules, no such constant would be needed. What nature sets is the energy $k_BT$. At 300 K it is $4.14 \times 10^{-21}\ \text{J}$, and a molecule of any gas flies about with $\tfrac32 k_BT = 6.21 \times 10^{-21}\ \text{J}$ on average.
+
+Planck was the first to give the constant a letter and a value of its own. In 1901 he obtained $1.346 \times 10^{-23}\ \text{J/K}$ from the light of hot bodies, about 2.5 % below today's figure. In his Nobel lecture of 1920 he remarked that it was often called Boltzmann's constant, "although, to my knowledge, Boltzmann himself never introduced it".
+
+</Section>
+
+<Section index={4} title="Two gases, counted">
+
+The formula can be tested on a box with a wall in the middle, nitrogen on one side and argon on the other, $N$ molecules of each, at the same temperature and pressure. Divide the box in thought into small cells of equal size, $M$ in each half. While the wall stands, each molecule can be in any of $M$ cells, and the $N$ molecules of one gas in $M^N$ arrangements. Take the wall away, and every molecule has $2M$ cells.
+
+Each gas has gained a factor of $(2M)^N/M^N = 2^N$. The two together have gained $2^{2N}$, and the entropy grows by
+
+<EquationBlock id="EQ.04">
+$$\Delta S = k_B \ln 2^{2N} = 2N k_B\ln 2$$
+</EquationBlock>
+
+The size of the cells has dropped out. For one mole of each gas this is $2 \times 8.314 \times 0.693 = 11.5\ \text{J/K}$, exactly the <Term slug="entropy-of-mixing">entropy of mixing</Term> that Clausius's definition gives. No heat was measured and none flowed. We only counted places.
+
+The factor behind this modest figure is beyond imagining. For two moles it is 10 raised to the power $3.6 \times 10^{23}$. Written out in digits it would not fit into all the books ever printed.
+
+</Section>
+
+<Section index={5} title="One gas, and a paradox">
+
+Now fill both halves with the *same* gas. The argument of the last section does not seem to notice. Every molecule still has twice the room, and the count still says 11.5 J/K. But nothing has happened. Take the wall away and put it back, and no measurement can tell the box from what it was before. In 1876 <PhysicistLink slug="josiah-willard-gibbs">Josiah Willard Gibbs</PhysicistLink> pointed out how odd the case is. Two different gases, however alike, gain the full amount on mixing, and two portions of the same gas "would also mix, but there would be no increase of entropy". This is the <Term slug="gibbs-paradox">Gibbs paradox</Term>.
+
+The mistake is in the counting. We treated the molecules as if each carried a number. Exchange two argon atoms, and we counted a new arrangement. Yet it is the same gas, with an atom here and an atom there. $N$ molecules can be exchanged among themselves in $N! = N(N-1)\cdots 2\cdot 1$ ways, and all of these are one arrangement. So the count for $N$ molecules of one kind in $M$ cells is
+
+<EquationBlock id="EQ.05">
+$$\Omega = \frac{M^N}{N!}$$
+</EquationBlock>
+
+This holds as long as there are many more cells than molecules, so that two of them hardly ever share a cell. Gibbs himself, in 1902, proposed to count in this way when particles are "entirely similar".
+
+Go back to the box. With the same gas on both sides there are two groups of $N$ before the wall goes, and one group of $2N$ after it. The room adds the factor $2^{2N}$. But now a molecule from one half can also be exchanged with a molecule from the other, which gives $(2N)!/(N!\,N!)$ new swaps to divide by, and that number is very nearly $2^{2N}$ as well. The two cancel. With different gases, a nitrogen molecule in the place of an argon atom really is a new arrangement. There are no new swaps, and the full 11.5 J/K remains.
+
+<SceneCard caption="FIG.14b — take the wall away, and put it back. Nothing is counted until the wall goes. Then every molecule can reach twice as many cells, which raises the entropy. With the same gas on both sides, exchanging molecules between the halves changes nothing, and dividing by these swaps takes the same amount off again. Put the wall back: two mixed gases stay mixed, and the entropy does not come down.">
   <MultiplicityToEntropyScene />
 </SceneCard>
 
-</Section>
+They do not cancel exactly. For a mole on each side a factor remains whose logarithm is 28. It comes from the slightly uneven numbers that the open box allows, and it is worth $4 \times 10^{-22}\ \text{J/K}$, beside the $11.5\ \text{J/K}$ of two gases. No instrument could find it. And if the wall is put back between two different gases once they have mixed, it does not sort them. Each half then holds a mixture, and the entropy stays where it was.
 
-<Section index={5} title="The second law as a counting truth">
+The $N!$ also repairs something that had gone wrong quietly. For large $N$, $\ln N!$ is close to $N\ln N - N$, and so $\ln\Omega \approx N\ln(M/N) + N$. The number of cells per molecule, $M/N$, depends only on the density. Twice as much gas in twice the volume has twice the entropy, as section 2 demanded. Without the $N!$ it would have more.
 
-With $S = k_{\mathrm B}\ln\Omega$ in hand, the second law stops being a mysterious imposition and becomes arithmetic. An isolated system left alone wanders among its accessible microstates, each equally probable. It is overwhelmingly likely to be found in whichever macrostate commands the most microstates — and as it evolves toward equilibrium, $\Omega$ climbs, so $S = k_{\mathrm B}\ln\Omega$ climbs with it.
-
-Entropy increases not because a law commands it but because high-entropy macrostates are simply more numerous, by factors like $10^{(10^{23})}$. The "tendency toward disorder" is nothing but the system being swept into the largest bin by sheer weight of numbers. There is no force pushing it there; there is only counting. This is the deepest thing the formula says, and it is why the next topic can locate the entire [arrow of time](/thermodynamics/the-arrow-of-time) inside it.
+Why identical molecules may be exchanged without a trace was argued over for decades, and one can defend the $N!$ without any quantum theory. Quantum mechanics gives the plainest reason. Two argon atoms of the same isotope carry no mark that could tell them apart, and exchanging them does not lead to another state.
 
 </Section>
 
-<Section index={6} title="Boltzmann's tragedy">
+<Section index={6} title="The whole entropy of a gas">
 
-The formula cost its author dearly. In the 1890s the reality of atoms was still genuinely contested, and Boltzmann's statistical mechanics — which assumed atoms not merely as a calculational convenience but as the literal furniture of the world — drew fierce opposition. <PhysicistLink slug="ernst-mach" />, the great positivist physicist-philosopher, held that science should speak only of what can be observed, and atoms could not be seen; he is said to have needled Boltzmann in seminars with "Have you ever seen one?" The chemist <PhysicistLink slug="wilhelm-ostwald" /> led a rival school, "energetics," that tried to build physics from energy alone, with no atoms at all.
+One thing is still arbitrary. Differences of entropy do not depend on the size of the cells, but the entropy itself does. To count the states of a gas we need cells for position and for momentum together, and classical physics offers no natural size for them. Quantum physics does. For each direction of motion, position times momentum comes in cells of <Term slug="planck-constant">Planck's constant</Term> $h$. In 1912 Otto Sackur and Hugo Tetrode, working separately, put this into the count together with the $N!$. Tetrode was 17. The result is the entropy of a gas in full, with no constant left open:
 
-Boltzmann fought back in print and in person for two decades, increasingly isolated, suffering from what we would now recognise as bipolar depression. On a family holiday at Duino, near Trieste, on 5 September 1906, he hanged himself while his wife and daughter were swimming. He was 62.
+<EquationBlock id="EQ.06">
+$$S = N k_B\left[\ln\!\left(\frac{V}{N}\left(\frac{4\pi m U}{3 N h^2}\right)^{3/2}\right) + \frac{5}{2}\right]$$
+</EquationBlock>
 
-The cruelty of the timing is hard to overstate. The year before, in 1905, an unknown patent clerk named <PhysicistLink slug="albert-einstein" /> had published a quantitative theory of [Brownian motion](/thermodynamics/brownian-motion) — the jitter of pollen grains under molecular bombardment — that made atoms measurable and, within a few years, undeniable. Jean Perrin's experiments confirmed it; Ostwald himself conceded the existence of atoms in 1909. Boltzmann's vindication had already begun. He did not live to see it settle.
+Here $m$ is the mass of an atom and $U = \tfrac32 Nk_BT$ the energy of the gas. The Sackur–Tetrode equation is derived on the page about the [partition function](/thermodynamics/the-partition-function). For argon at 298.15 K and 1 bar it gives 154.8 J/K per mole. Under these conditions there are about ten million cells for every atom, which is why sharing a cell can be ignored.
+
+The test that counted was made on mercury, whose vapour consists of single atoms. The entropy of the vapour decides how much of the liquid evaporates, so the equation, with Planck's value of $h$ in it, predicts the pressure over liquid mercury. In the autumn of 1912 Sackur found agreement with the measured pressures to within 30 %. Tetrode went the other way, and found from such data that the cells have about the size $h$. A constant found in the light of hot bodies was at work in the vapour of a metal.
+
+The formula contains more than a number. Ask how $S$ changes with volume at fixed energy, and only the term $Nk_B\ln V$ matters, with the slope $Nk_B/V$. Thermodynamics says that this slope is $P/T$. So $PV = Nk_BT$: the [ideal gas law](/thermodynamics/the-ideal-gas-law) follows from the fact that each molecule can be anywhere in the box, whatever the others do.
+
+It has its limits. It holds for gases of single atoms, such as helium, argon or mercury vapour. A molecule of nitrogen also turns, and that adds arrangements of its own. And in a gas cold and dense enough for the cells to fill up, the formula fails, and would in the end make the entropy negative. The count must then follow the rules of quantum statistics.
 
 </Section>
 
-<Section index={7} title="What's next — the direction of time">
+<Section index={7} title="The law, and the man">
 
-$S = k_{\mathrm B}\ln\Omega$ is the hinge of this entire branch. It converts the abstract, thermodynamic entropy of Clausius into a count you can in principle enumerate, and it explains the second law as the overwhelming numerical advantage of large macrostates.
+The formula changes what the <Term slug="second-law-of-thermodynamics">second law</Term> means. Take the open box of two gases. Every arrangement of the molecules is as likely as any other, and the unmixed ones are among them. They are simply outnumbered, by the factor of section 4. The gases mix because nearly all arrangements are mixed ones. No force drives them. The second law says that a system left alone goes from the few to the many, and for a large one the odds are so extreme that we call it a law.
 
-But it raises a sharper question than it answers. If entropy increases simply because high-$\Omega$ macrostates are more numerous, and if the microscopic laws of motion are perfectly reversible, then *why* does the count only ever go up? Run the molecules backward and every collision is still legal. The [arrow of time](/thermodynamics/the-arrow-of-time) — the reason a smashed glass never reassembles though no law of motion forbids it — lives in exactly this gap between reversible microphysics and the one-way climb of $\Omega$.
+Many of Boltzmann's colleagues did not want to rest physics on molecules that no one had seen. <PhysicistLink slug="ernst-mach">Ernst Mach</PhysicistLink> held atoms to be a useful picture at best, and <PhysicistLink slug="wilhelm-ostwald">Wilhelm Ostwald</PhysicistLink> wanted to build science on energy alone. At a meeting in Lübeck in 1895 Boltzmann took Ostwald's programme apart in public. The story is often told as one lonely man against all, but it was not so simple. He and Ostwald remained on good terms, and it was Ostwald who helped to bring him to Leipzig in 1900.
+
+Boltzmann had suffered for years from violent swings of mood. In May 1906 he was given leave from his lectures. On 5 September, on holiday with his family at Duino near Trieste, he took his own life. He was 62. That the quarrel over atoms drove him to it is often said, and there is little evidence for it.
+
+The matter was settled soon after. In 1905 <PhysicistLink slug="albert-einstein">Albert Einstein</PhysicistLink> had worked out how far a small grain in water should wander under the blows of molecules, and from 1908 Jean Perrin's [measurements of such grains](/thermodynamics/brownian-motion) agreed. In the edition of his textbook that appeared in 1909, Ostwald cited them and accepted atoms.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+Entropy grows because there are more ways to be mixed than to be sorted. But the molecules themselves know nothing of this. Every collision could just as well happen backwards, and a film of two atoms does not show which way it is running. If the laws of motion are the same in both directions, where does the direction come from? Boltzmann was asked this by a friend, and his answer is the subject of [the arrow of time](/thermodynamics/the-arrow-of-time).
 
 </Section>
 

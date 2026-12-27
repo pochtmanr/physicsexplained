@@ -1,0 +1,47 @@
+{
+  "statement": "One mole of an ideal gas is to gain exactly 1 J/K of entropy at a constant temperature of 300 K. By what factor must its volume grow, and by what power of ten does its number of arrangements grow? Use R = 8.314 J/(mol·K) and k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "approach": {
+      "prompt": "What does the number of arrangements do when the volume grows by a factor r?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It grows by the factor r.",
+          "why": "That is the factor for one molecule. Each of the N molecules brings its own."
+        },
+        {
+          "id": "b",
+          "text": "It grows by the factor N r.",
+          "why": "The choices of different molecules are independent, so their factors multiply and do not add."
+        },
+        {
+          "id": "c",
+          "text": "It grows by the factor r to the power N."
+        },
+        {
+          "id": "d",
+          "text": "It stays the same, because the energy does not change.",
+          "why": "The speeds have as many arrangements as before, but each molecule has more places to be in."
+        }
+      ]
+    },
+    "r": {
+      "prompt": "Find the factor by which the volume grows.",
+      "hint": "ΔS = nR ln r with n = 1, so r = exp(ΔS/R).",
+      "commonMistakes": [
+        "used the logarithm to base 10, which gives 1.32",
+        "gave ln r = 0.120 as the answer"
+      ]
+    },
+    "p": {
+      "prompt": "Find the power of ten by which the number of arrangements grows, in units of 10²².",
+      "hint": "ln of the factor is ΔS/k_B. Divide by ln 10 = 2.303 to get a power of ten.",
+      "commonMistakes": [
+        "left the natural logarithm, which gives 7.24",
+        "found the factor for a single molecule"
+      ]
+    }
+  },
+  "finalAnswerProse": "The volume grows by a factor of 1.128, about 13 %, and the number of arrangements by 10 to the power 3.14 × 10²².",
+  "walkthrough": "Each molecule has r times as many places, and the N molecules are independent, so Ω grows by r^N. Then ΔS = N k_B ln r = nR ln r.\n\nWith n = 1 and ΔS = 1 J/K, ln r = 1/8.314 = 0.1203 and r = 1.128.\n\nFor the number of arrangements, ln(Ω₂/Ω₁) = ΔS/k_B = 1/(1.381 × 10⁻²³) = 7.24 × 10²². Divided by 2.303 this is 3.14 × 10²², the power of ten.\n\nThe temperature is not needed. A change that looks small, one joule per kelvin, stands for a number with more than 10²² digits."
+}

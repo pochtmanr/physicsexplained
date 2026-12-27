@@ -1,230 +1,256 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
+import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
   hexToRgba,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-  type SceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
+} from "@/components/physics/_shared";
 import {
-  createRng,
-  randomRange,
-  type Rng,
-} from "@/lib/physics/thermodynamics/random";
-import {
-  BOLTZMANN_K,
-  mixingEntropyEqualGases,
-} from "@/lib/physics/thermodynamics/boltzmann-entropy";
+  growthExponent,
+  homeShare,
+  mixingCount,
+  powerOfTen,
+  startDiscs,
+  stepDiscs,
+} from "@/lib/physics/thermodynamics/boltzmann-figures";
+
+type Wall = "start" | "open" | "back";
+
+const MOLES = { min: 0.1, max: 2, step: 0.1 } as const;
+const DS_MAX = mixingCount(MOLES.max, 0.5, 0.5, false).change;
+/** Cells drawn in each half of the box, across and up. */
+const CELLS = { across: 6, up: 5 } as const;
+const ROW = 30;
+const LEDGER = 20 + 3 * ROW;
+
+const signed = (v: number) => (Math.abs(v) < 0.05 ? "0" : `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}`);
 
 /**
- * FIG.12b — From multiplicity to entropy: the mixing bridge.
- *
- * Two ideal gases of N molecules each, red on the left and blue on the right,
- * share a box split by a removable partition. Model each half as M discrete
- * cells; a gas of N molecules then has Ω = (cells)ᴺ spatial microstates, so its
- * Boltzmann entropy in units of k is ln Ω = N ln(cells). Remove the partition
- * and every molecule doubles its accessible cells, M → 2M, so each gas gains
- * N ln 2 — and the total entropy of mixing, ΔS = 2 N k ln 2, is exactly the
- * FIG.10 thermodynamic result. The absolute count depends on the cell size M;
- * the *change* does not, which is why the statistical and thermodynamic numbers
- * agree.
+ * FIG.14b — two gases and a wall, counted. Nothing has a value until the wall
+ * goes. Then every molecule has more cells to be in, which raises the entropy;
+ * for one gas on both sides, swaps that change nothing take the same amount
+ * off again. Putting the wall back does not sort the gases.
  */
-
-const CELLS_PER_HALF = 64; // arbitrary coarse-graining M
-const SEED = 0x5e1f_b0c2 | 0;
-
-interface Mol {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  species: 0 | 1; // 0 = red (left origin), 1 = blue (right origin)
-}
-
-function makeMols(n: number, rng: Rng): Mol[] {
-  const mols: Mol[] = [];
-  for (let s = 0 as 0 | 1; s <= 1; s = (s + 1) as 0 | 1) {
-    for (let i = 0; i < n; i++) {
-      const angle = randomRange(rng, 0, Math.PI * 2);
-      const speed = 0.16;
-      mols.push({
-        x: s === 0 ? randomRange(rng, 0.02, 0.48) : randomRange(rng, 0.52, 0.98),
-        y: randomRange(rng, 0.02, 0.98),
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        species: s,
-      });
-    }
-  }
-  return mols;
-}
-
 export function MultiplicityToEntropyScene() {
+  const t = useTranslations("scenes.multiplicityToEntropy");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-
-  const [n, setN] = useState(40);
-  const [open, setOpen] = useState(false);
-
-  const openRef = useRef(open);
-  openRef.current = open;
-  const molsRef = useRef<Mol[]>([]);
-  const rngRef = useRef<Rng>(createRng(SEED));
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.5,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 280,
+    ratio: 0.62,
+    maxHeight: 420,
+    minHeight: 340,
+    fullView: "fill",
+  });
+  const [same, setSame] = useState(false);
+  const [moles, setMoles] = useState(1);
+  const [wall, setWall] = useState<Wall>("start");
+  const wallRef = useRef<Wall>(wall);
+  wallRef.current = wall;
+  const discsRef = useRef(startDiscs());
+
+  const count = () =>
+    wallRef.current === "start" ? null : mixingCount(moles, homeShare(discsRef.current, "a"), homeShare(discsRef.current, "b"), same);
+
+  // ---- Layout: the box above, the account of the entropy below ----
+  const u = (n: number) => n * tokens.scale;
+  const ledgerTop = height - u(LEDGER);
+  const box = { left: u(8), right: width - u(8), top: u(24), bottom: ledgerTop - u(8) };
+  const middle = (box.left + box.right) / 2;
+  const rowTop = (i: number) => ledgerTop + u(20 + i * ROW);
+  const rows = [
+    { key: "room", color: tokens.amber },
+    { key: "swaps", color: tokens.blue },
+    { key: "change", color: tokens.mint },
+  ] as const;
+
+  const { activeKey } = useSceneHover(canvasRef, (x, y) => {
+    if (y > box.top && y < box.bottom) return Math.abs(x - middle) < u(10) ? "wall" : "gases";
+    const i = Math.floor((y - rowTop(0)) / u(ROW));
+    return rows[i]?.key ?? null;
   });
 
-  useEffect(() => {
-    rngRef.current = createRng(SEED + n);
-    molsRef.current = makeMols(n, rngRef.current);
-    setOpen(false);
-  }, [n]);
+  const draw = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const small = { bounds, font: tokens.fontHudSmall, margin: 0 } as const;
+    const line = (x0: number, y0: number, x1: number, y1: number) => {
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    };
+    const open = wall === "open";
 
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: (_t, dt) => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = applyDpr(canvas, width, height);
-      if (!ctx) return;
-
-      const step = Math.min(dt, 0.05);
-      const isOpen = openRef.current;
-      for (const m of molsRef.current) {
-        m.x += m.vx * step;
-        m.y += m.vy * step;
-        // Outer walls.
-        if (m.x < 0) { m.x = -m.x; m.vx = -m.vx; }
-        else if (m.x > 1) { m.x = 2 - m.x; m.vx = -m.vx; }
-        if (m.y < 0) { m.y = -m.y; m.vy = -m.vy; }
-        else if (m.y > 1) { m.y = 2 - m.y; m.vy = -m.vy; }
-        // Central partition (only when closed): each species stays in its half.
-        if (!isOpen) {
-          if (m.species === 0 && m.x > 0.5) { m.x = 0.5; m.vx = -Math.abs(m.vx); }
-          if (m.species === 1 && m.x < 0.5) { m.x = 0.5; m.vx = Math.abs(m.vx); }
-        }
+    // ---- Box, cells, wall and molecules ----
+    ctx.strokeStyle = tokens.grid;
+    ctx.lineWidth = 1;
+    for (let i = 1; i < 2 * CELLS.across; i++) {
+      const x = box.left + (i / (2 * CELLS.across)) * (box.right - box.left);
+      line(x, box.top, x, box.bottom);
+    }
+    for (let i = 1; i < CELLS.up; i++) {
+      const y = box.top + (i / CELLS.up) * (box.bottom - box.top);
+      line(box.left, y, box.right, y);
+    }
+    ctx.strokeStyle = tokens.textDim;
+    ctx.lineWidth = u(2);
+    ctx.strokeRect(box.left, box.top, box.right - box.left, box.bottom - box.top);
+    ctx.strokeStyle = open ? hexToRgba(tokens.textLabel, 0.6) : tokens.textBright;
+    ctx.lineWidth = u((open ? 1 : 3) + (activeKey === "wall" ? 1.5 : 0));
+    ctx.setLineDash(open ? [u(4), u(4)] : []);
+    line(middle, box.top, middle, box.bottom);
+    ctx.setLineDash([]);
+    const r = u(2.6);
+    const inner = r + u(2);
+    for (const d of discsRef.current) {
+      const half = d.x < 0.5 ? 0 : 1;
+      // Each half has its own margin, so that no disc is drawn across the wall.
+      const lo = half === 0 ? box.left : middle;
+      const x = lo + inner + (d.x - half / 2) * 2 * (middle - box.left - 2 * inner);
+      const y = box.top + inner + d.y * (box.bottom - box.top - 2 * inner);
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      if (d.gas === "a" || same) {
+        ctx.fillStyle = tokens.red;
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = tokens.cyan;
+        ctx.lineWidth = u(1.4);
+        ctx.stroke();
       }
+    }
+    const title = { bounds, font: tokens.fontLabel, direction: "inherit" } as const;
+    if (wall === "start" || same) {
+      drawLabel(ctx, `● ${t("gasA")}`, box.left, u(12), { ...title, color: tokens.red });
+      drawLabel(ctx, same ? `● ${t("gasA")}` : `○ ${t("gasB")}`, box.right, u(12), {
+        ...title, color: same ? tokens.red : tokens.cyan, align: "right",
+      });
+    } else {
+      drawLabel(ctx, `● ${t("gasA")}  ○ ${t("gasB")}`, middle, u(12), { ...title, color: tokens.textDim, align: "center" });
+    }
 
-      drawScene(ctx, tokens, width, height, molsRef.current, isOpen, n);
+    // ---- The account ----
+    const stage = wall === "start" ? "stageStart" : wall === "open" ? "stageOpen" : same ? "stageBackSame" : "stageBack";
+    drawLabel(ctx, t(stage), middle, ledgerTop + u(8), {
+      ...title, margin: 0, color: tokens.textBright, align: "center",
+    });
+    const now = count();
+    const halfSpan = middle - box.left;
+    rows.forEach((row, i) => {
+      const y = rowTop(i);
+      const on = activeKey === row.key;
+      drawLabel(ctx, t(row.key), box.left, y + u(6), {
+        ...small, color: on ? tokens.textBright : tokens.textLabel, direction: "inherit",
+      });
+      ctx.fillStyle = hexToRgba(tokens.textLabel, on ? 0.22 : 0.09);
+      ctx.fillRect(box.left, y + u(14), 2 * halfSpan, u(9));
+      if (now) {
+        const value = now[row.key];
+        const length = (value / DS_MAX) * halfSpan;
+        ctx.fillStyle = row.color;
+        ctx.fillRect(Math.min(middle, middle + length), y + u(14), Math.abs(length), u(9));
+        drawLabel(ctx, `${signed(value)} J/K`, box.right, y + u(6), { ...small, color: tokens.textBright, align: "right" });
+      }
+      ctx.fillStyle = tokens.textDim;
+      ctx.fillRect(middle - u(0.75), y + u(12), u(1.5), u(13));
+    });
+  };
+
+  const playback = useScenePlayback({
+    elementRef: containerRef,
+    draw,
+    simulation: {
+      step: (dt) => {
+        discsRef.current = stepDiscs(discsRef.current, dt, wallRef.current === "open");
+      },
+      reset: () => {
+        discsRef.current = startDiscs();
+        wallRef.current = "start";
+        setWall("start");
+      },
+      isDone: () => false,
     },
   });
+  const moveWall = () => {
+    setWall(wall === "open" ? "back" : "open");
+    if (playback.status !== "playing") playback.play();
+  };
 
-  // ── Entropy bookkeeping (cell-model). Units of k for the per-state numbers.
-  const lnBefore = n * Math.log(CELLS_PER_HALF) + n * Math.log(CELLS_PER_HALF);
-  const lnAfter =
-    n * Math.log(2 * CELLS_PER_HALF) + n * Math.log(2 * CELLS_PER_HALF);
-  const deltaOverK = lnAfter - lnBefore; // = 2N ln2
-  const deltaJ = mixingEntropyEqualGases(n);
+  const now = count();
+  const none = "–";
+  const jk = (v: number | undefined) => (v === undefined ? none : `${signed(v)} J/K`);
+  const growth = !now ? none : now.change < 0.05 ? "1" : `10^(${powerOfTen(growthExponent(now.change))})`;
+  const even = same ? 0 : mixingCount(moles, 0.5, 0.5, false).change;
+  const { props: gasLink } = useFigureLinkTarget("gases", "scene");
+  const { props: wallLink } = useFigureLinkTarget("wall", "scene");
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label="Two gases either side of a partition; removing it lets them interdiffuse, raising the entropy by 2N k ln2."
-      />
-      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <label className="block w-full font-mono text-xs text-[var(--color-fg-3)] sm:max-w-[14rem]">
-          <div className="mb-1 flex items-center justify-between">
-            <span>N per gas</span>
-            <span className="text-[var(--color-fg-2)]">{n}</span>
-          </div>
-          <input
-            type="range"
-            min={10}
-            max={200}
-            step={5}
-            value={n}
-            onChange={(e) => setN(parseInt(e.target.value, 10))}
-            className="w-full"
-            style={{ accentColor: "var(--color-cyan)" }}
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria")}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
           />
-        </label>
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          className={`shrink-0 rounded-sm border px-3 py-1 font-mono text-xs transition-colors ${
-            open
-              ? "border-[var(--color-amber)] text-[var(--color-amber)]"
-              : "border-[var(--color-fg-4)] text-[var(--color-fg-3)] hover:border-[var(--color-cyan)] hover:text-[var(--color-cyan)]"
-          }`}
-        >
-          {open ? "Replace partition" : "Remove partition"}
-        </button>
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} />
+          <SceneReadout
+            items={[
+              { label: t("room"), value: jk(now?.room), color: "var(--color-amber)", guideKey: "room" },
+              { label: t("swaps"), value: jk(now?.swaps), color: "var(--color-blue)", guideKey: "swaps" },
+              { label: t("change"), value: jk(now?.change), color: "var(--color-mint)", guideKey: "change" },
+              { label: t("growth"), value: growth, guideKey: "growth" },
+              { label: t("even"), value: now ? jk(even) : none, guideKey: "even" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <div className="figure-link flex flex-wrap items-center gap-2" {...wallLink}>
+            <Button onClick={moveWall}>{wall === "open" ? t("putBack") : t("takeAway")}</Button>
+          </div>
+          <div className="figure-link flex flex-wrap items-center gap-2" {...gasLink}>
+            <Button active={!same} aria-pressed={!same} onClick={() => setSame(false)}>
+              {t("different")}
+            </Button>
+            <Button active={same} aria-pressed={same} onClick={() => setSame(true)}>
+              {t("same")}
+            </Button>
+          </div>
+          <SceneSlider
+            label={t("amount")}
+            guideKey="amount"
+            value={moles}
+            min={MOLES.min}
+            max={MOLES.max}
+            step={MOLES.step}
+            onChange={setMoles}
+            display={`${moles.toFixed(1)} mol`}
+          />
+        </SceneControlGroup>
       </div>
-      <div className="mt-2 grid grid-cols-1 gap-1 font-mono text-[11px] text-[var(--color-fg-3)] sm:grid-cols-3">
-        <span>
-          before: S/k = <span className="text-[var(--color-fg-2)]">{lnBefore.toFixed(1)}</span>
-        </span>
-        <span>
-          after: S/k = <span className="text-[var(--color-fg-2)]">{lnAfter.toFixed(1)}</span>
-        </span>
-        <span>
-          ΔS = 2N k ln2 = <span className="text-[var(--color-amber)]">{deltaOverK.toFixed(1)} k</span>{" "}
-          = {deltaJ.toExponential(2)} J/K
-        </span>
-      </div>
-      <p className="mt-1 font-mono text-[11px] text-[var(--color-fg-3)]">
-        The absolute S/k depends on the cell size; ΔS = 2N&nbsp;k&nbsp;ln2 does
-        not — and it matches the FIG.10 entropy of mixing exactly.
-      </p>
     </div>
   );
-}
-
-function drawScene(
-  ctx: CanvasRenderingContext2D,
-  tokens: SceneTokens,
-  W: number,
-  H: number,
-  mols: Mol[],
-  open: boolean,
-  n: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const pad = 6;
-  const boxW = W - pad * 2;
-  const boxH = H - pad * 2;
-  const bx = pad;
-  const by = pad;
-
-  ctx.strokeStyle = tokens.gridHeavy;
-  ctx.lineWidth = 1;
-  ctx.strokeRect(bx + 0.5, by + 0.5, boxW, boxH);
-
-  // Partition at the centre — solid when closed, faint dashed when open.
-  const midX = bx + boxW / 2;
-  if (open) {
-    ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.4);
-    ctx.setLineDash([4, 6]);
-  } else {
-    ctx.strokeStyle = tokens.textMute;
-    ctx.setLineDash([]);
-  }
-  ctx.lineWidth = open ? 1 : 2.5;
-  ctx.beginPath();
-  ctx.moveTo(midX, by);
-  ctx.lineTo(midX, by + boxH);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  const r = Math.max(1.6, boxW / (Math.sqrt(n) * 16));
-  for (const m of mols) {
-    ctx.fillStyle = m.species === 0 ? tokens.red : tokens.blue;
-    ctx.beginPath();
-    ctx.arc(bx + m.x * boxW, by + m.y * boxH, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
 }

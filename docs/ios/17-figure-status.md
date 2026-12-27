@@ -422,31 +422,32 @@ FIG.12 in `branches.ts`, module `second-law`. Hebrew article: yes.
 
 ### thermodynamics/microstates-and-macrostates
 
-FIG.13 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
+FIG.13 in `branches.ts`, module `entropy-and-time`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 13a | `CoinMultiplicityScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 13b | `TwoBoxGasScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 13a | `CoinMultiplicityScene` | current | done | yes | duration 12 s, scrub | yes | web | `ThermodynamicsM4PartAGoldenTests` (golden) | no | rewritten 2026-12-27; view is a menu; probe left out |
+| 13b | `TwoBoxGasScene` | current | done | yes | duration 16 s, scrub | yes | web | `ThermodynamicsM4PartAGoldenTests` (golden) | no | rewritten 2026-12-27; probe left out |
+| 13c | `EnergySharingScene` | current | done | yes | duration 14 s, scrub, no autoplay | yes | web | `ThermodynamicsM4PartAGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
 
 ### thermodynamics/boltzmanns-entropy-formula
 
-FIG.14 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
+FIG.14 in `branches.ts`, module `entropy-and-time`. Hebrew article: yes.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 14a | `BoltzmannTombstoneScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide, own loop |
-| 14b | `MultiplicityToEntropyScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 14a | `MultiplyAddScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartAGoldenTests` (golden) | no | new port 2026-12-27 |
+| 14b | `MultiplicityToEntropyScene` | current | done | yes | simulation, open-ended | yes | web | `ThermodynamicsM4PartAGoldenTests` (golden) | no | rewritten 2026-12-27; gases are a menu |
 
 ### thermodynamics/the-arrow-of-time
 
-FIG.15 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
+FIG.15 in `branches.ts`, module `entropy-and-time`. Hebrew article: yes. `MaxwellsDemonScene` left this page 2026-12-27; its port and registration stay until wave 6.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 15a | `ReversibleMoviesScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide, own loop |
-| 15b | `LoschmidtReversalScene` | current | done | yes | duration 3.2, rate 0.4, scrub | yes | web | `AtomsAndTimeGoldenTests` (golden start, then behaviour) | no | rewritten with the web scene: 144 hard discs that collide; the run is worked out off the main thread when a slider settles; no pointer guidelines (touch) |
-| 15c | `MaxwellsDemonScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 15a | `ReversibleMoviesScene` | current | done | yes | duration 1.5, rate 0.25, scrub | yes | web | `ThermodynamicsM4PartBGoldenTests` (golden) | no | rewritten 2026-12-27; As filmed / Backwards is a menu, Surprise me a button; probe left out |
+| 15b | `LoschmidtReversalScene` | current | done | yes | duration 3.2, rate 0.4, scrub | yes | web | `AtomsAndTimeGoldenTests` (golden start, then behaviour) | no | compared with the web 2026-12-27: no difference; no pointer guidelines (touch) |
+| 15c | `DraggedBeadScene` | current | done | yes | duration 3 s, rate 0.5, scrub, note | yes | web | `AtomsAndTimeGoldenTests` (golden) | no | also in `arrow-of-time`; compared with the web 2026-12-27: no difference; no pointer guidelines (touch) |
 
 ### thermodynamics/the-ideal-gas-law
 
@@ -1187,3 +1188,31 @@ Registered in `SceneRegistry+ThermodynamicsM3PartC.swift` and `…PartD.swift`; 
 | perpetual-motion | `OverbalancedWheelScene` | current | done | yes | duration 16 s, scrub | yes | web | `ThermodynamicsM3PartDGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
 | clausius-inequality | `ClausiusSumScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartDGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
 | entropy-of-mixing | `UnmixingCostScene` | current | done | yes | static | yes | web | `ThermodynamicsM3PartDGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+
+### dictionary, Thermodynamics module 4
+
+Registered in `SceneRegistry+ThermodynamicsM4.swift` and `…M4PartB.swift`; Swift files in `Scenes/dictionary/`, maths in `PXMath/Thermodynamics/DictionaryM4Set1.swift` to `…Set4.swift`.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| microstate | `GasListScene` | current | done | yes | duration 16 s, scrub | yes | web | `ThermodynamicsM4PartDGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| microstate | `DiceGridScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartDGoldenTests` (golden) | no | new port 2026-12-27; counting is a menu; probe left out |
+| macrostate | `GaugeReadingScene` | current | done | yes | duration 16 s, scrub | yes | web | `ThermodynamicsM4PartDGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| multiplicity | `MultiplicityPeakScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartDGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| fundamental-postulate-of-statistical-mechanics | `EqualVisitsScene` | current | done | yes | duration 14 s, scrub | yes | web | `ThermodynamicsM4PartDGoldenTests` (golden) | no | new port 2026-12-27; hop rule is a menu; probe left out |
+| boltzmann-entropy-formula | `ArrangementScaleScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartDGoldenTests` (golden) | no | new port 2026-12-27; example slider is a menu; probe left out |
+| boltzmann-constant | `ThermalEnergyLineScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartDGoldenTests` (golden) | no | new port 2026-12-27; comparison slider is a menu; probe left out |
+| boltzmann-constant | `BoltzmannMeasuredScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartDGoldenTests` (golden) | no | new port 2026-12-27; source slider is a menu; probe left out |
+| residual-entropy | `IceRuleScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartDGoldenTests` (golden) | no | new port 2026-12-27; placing is a menu; probe left out |
+| residual-entropy | `LeftoverEntropyScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartDGoldenTests` (golden) | no | new port 2026-12-27; range is a menu; probe left out |
+| gibbs-paradox | `MixingJumpScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartDGoldenTests` (golden) | no | new port 2026-12-27; pair slider and kind are menus; probe left out |
+| ensemble | `EnsembleCopiesScene` | current | done | yes | duration 20 s, scrub | yes | web | `ThermodynamicsM4PartCGoldenTests` (golden) | no | new port 2026-12-27; walls are a menu; probe left out |
+| microcanonical-ensemble | `FixedEnergyStatesScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartCGoldenTests` (golden) | no | new port 2026-12-27 |
+| extensive-quantity, intensive-quantity | `AddingUpScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartCGoldenTests` (golden) | no | new port 2026-12-27 |
+| extensive-quantity | `ExtensiveRangeScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartCGoldenTests` (golden) | no | new port 2026-12-27; shares above 100% written in full; probe left out |
+| intensive-quantity | `WeightedMeanScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartCGoldenTests` (golden) | no | new port 2026-12-27; quantity is a menu; probe left out |
+| h-theorem | `SettlingGasScene` | current | done | yes | duration 14 s, scrub | yes | web | `ThermodynamicsM4PartEGoldenTests` (golden) | no | new port 2026-12-27; start and size are menus; run worked out off the main thread; probe left out |
+| poincare-recurrence | `ReturningHandsScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartEGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| poincare-recurrence | `EhrenfestUrnScene` | current | done | yes | duration 14 s, scrub | yes | web | `ThermodynamicsM4PartEGoldenTests` (golden) | no | new port 2026-12-27; probe left out |
+| past-hypothesis | `TwoPastsScene` | current | done | yes | static | yes | web | `ThermodynamicsM4PartEGoldenTests` (golden) | no | new port 2026-12-27; what we use is a menu; probe left out |
+| maxwells-demon | `SortingDoorScene` | current | done | yes | duration 24, rate 1.5, scrub | yes | web | `ThermodynamicsM4PartEGoldenTests` (golden) | no | new port 2026-12-27; door is a menu; run worked out off the main thread; probe left out |

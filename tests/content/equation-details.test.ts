@@ -41,6 +41,9 @@ const COMPLETE: readonly Equation[] = [
   thermodynamics.engineCycles,
   thermodynamics.secondLaw,
   thermodynamics.entropy,
+  thermodynamics.microstates,
+  thermodynamics.boltzmannEntropy,
+  thermodynamics.arrowOfTime,
 ].flatMap((topic) => topic.equations);
 
 const LOCALES = ["en", "he"] as const;

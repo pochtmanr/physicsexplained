@@ -25,7 +25,7 @@ saying so; invented data shown as measurements.
 | Latent heat | $L_f$, $L_v$ per mass; $L$ per mole where stated | |
 | Heat engine | $Q_h$, $Q_c$, $W$ positive amounts; $\eta = W/Q_h$ | |
 | Refrigerator, heat pump | $\mathrm{COP}_{\text{fridge}} = Q_c/W$, $\mathrm{COP}_{\text{pump}} = Q_h/W$ | They differ by exactly 1. |
-| Entropy | $S$; $S = k_B \ln W$ in the text, "S = k log W" only when quoting the grave | |
+| Entropy | $S$; $S = k_B \ln \Omega$ in the text, "S = k log W" only when quoting the grave | $\Omega$ is the number of microstates; $W$ is kept for work. A page that shows both says that Boltzmann's W is our Ω. |
 | Molecules, moles | $N$, $n$; $PV = nRT = Nk_BT$ | $n$ as number density only where defined. |
 | Partition function | $Z$; $\beta = 1/k_BT$ | |
 | Free energies | $F = U - TS$, $H = U + PV$, $G = H - TS$ | |

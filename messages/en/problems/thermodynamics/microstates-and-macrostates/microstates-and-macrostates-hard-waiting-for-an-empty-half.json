@@ -1,0 +1,47 @@
+{
+  "statement": "A tiny box holds 60 molecules of a thin gas. Suppose that it takes up a new, independent arrangement every nanosecond (1 × 10⁻⁹ s). How long must one wait on average until all of them are in the first half? And how many molecules would make that wait as long as the age of the universe, 4.35 × 10¹⁷ s?",
+  "steps": {
+    "approach": {
+      "prompt": "What is the chance that one arrangement has all 60 molecules in the first half?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "1/61, one possible count out of 61.",
+          "why": "The counts from 0 to 60 are not equally likely. The arrangements behind them are."
+        },
+        {
+          "id": "b",
+          "text": "1/2⁶⁰, one arrangement out of 2⁶⁰."
+        },
+        {
+          "id": "c",
+          "text": "Zero, because the second law forbids it.",
+          "why": "The second law is a statement about what is likely. For a few molecules an empty half is rare, and does happen."
+        },
+        {
+          "id": "d",
+          "text": "1/120, one half for each of 60 molecules.",
+          "why": "The chances of independent events multiply, one half for each molecule. They are not added or divided by the number of molecules."
+        }
+      ]
+    },
+    "t_wait": {
+      "prompt": "Find the mean waiting time, in seconds.",
+      "hint": "On average 2⁶⁰ arrangements are needed, one every 10⁻⁹ s.",
+      "commonMistakes": [
+        "multiplied by 60 in place of raising 2 to the power 60",
+        "left the answer as a number of arrangements, 1.15 × 10¹⁸"
+      ]
+    },
+    "N_U": {
+      "prompt": "Find the number of molecules for which the wait is 4.35 × 10¹⁷ s.",
+      "hint": "Set 2^N × 10⁻⁹ s = 4.35 × 10¹⁷ s and take logarithms: N = ln(4.35 × 10²⁶)/ln 2.",
+      "commonMistakes": [
+        "scaled in proportion, as if twice the wait needed twice the molecules",
+        "used the logarithm of the time without dividing by the nanosecond"
+      ]
+    }
+  },
+  "finalAnswerProse": "Sixty molecules empty one half about once in 37 years. With 88 or 89 the wait is already the age of the universe.",
+  "walkthrough": "Each molecule is in the first half with a chance of 1/2, and they are independent, so all 60 are there in one arrangement out of 2⁶⁰ = 1.15 × 10¹⁸.\n\nAt one arrangement per nanosecond the mean wait is 1.15 × 10¹⁸ × 10⁻⁹ s = 1.15 × 10⁹ s, about 37 years.\n\nFor the age of the universe, 2^N = 4.35 × 10¹⁷/10⁻⁹ = 4.35 × 10²⁶, so N = ln(4.35 × 10²⁶)/ln 2 = 88.5.\n\nCheck: 28.5 more molecules multiply the wait by 2^28.5, about 380 million, and 37 years times that is 14 thousand million years. A cubic centimetre of air holds more than 10¹⁹ molecules."
+}

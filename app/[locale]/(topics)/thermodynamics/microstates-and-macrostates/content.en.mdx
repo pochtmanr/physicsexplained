@@ -6,15 +6,18 @@ import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { CoinMultiplicityScene } from "@/components/physics/microstates-and-macrostates/coin-multiplicity-scene";
 import { TwoBoxGasScene } from "@/components/physics/microstates-and-macrostates/two-box-gas-scene";
+import { EnergySharingScene } from "@/components/physics/microstates-and-macrostates/energy-sharing-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Ludwig Boltzmann", href: "/physicists/ludwig-boltzmann" },
-  { type: "physicist", label: "James Clerk Maxwell", href: "/physicists/james-clerk-maxwell" },
+  { type: "physicist", label: "Albert Einstein", href: "/physicists/albert-einstein" },
+  { type: "physicist", label: "Rudolf Clausius", href: "/physicists/rudolf-clausius" },
   { type: "term", label: "Microstate", href: "/dictionary/microstate" },
   { type: "term", label: "Macrostate", href: "/dictionary/macrostate" },
   { type: "term", label: "Multiplicity", href: "/dictionary/multiplicity" },
   { type: "term", label: "Fundamental postulate", href: "/dictionary/fundamental-postulate-of-statistical-mechanics" },
-  { type: "term", label: "Ensemble", href: "/dictionary/ensemble" },
+  { type: "term", label: "Fluctuation", href: "/dictionary/fluctuation" },
+  { type: "term", label: "Temperature", href: "/dictionary/temperature" },
 ]}>
 
 <TopicHeader
@@ -23,89 +26,147 @@ import { TwoBoxGasScene } from "@/components/physics/microstates-and-macrostates
   subtitle="Ten coins fall all heads in one way out of 1024. Entropy starts from that count."
 />
 
-<Section index={1} title="Ten coins on the table">
+<Section index={1} title="Ten thousand tosses in an internment camp">
 
-Toss ten coins. Count the heads. You will almost always get four, five, or six; you will almost never get ten. Nothing in the laws of physics forbids ten heads — each coin is fair, each sequence HHHHHHHHHH and HTHTHHTHTH is exactly as likely as any other. The asymmetry is not about the *sequences*. It is about how many sequences belong to each *count*.
+In April 1940 the mathematician John Kerrich was visiting his wife's family in Copenhagen when the German army occupied Denmark. He was interned at Hald, near Viborg in Jutland, and he had time on his hands. With a fellow internee, Eric Christensen, he tossed a coin ten thousand times and wrote down every result. It came up heads 5067 times.
 
-The exact arrangement of all ten coins — this one heads, that one tails, in order — is a <Term slug="microstate" />. The thing you actually bothered to record, "five heads," is a <Term slug="macrostate" />. A single macrostate is a label for an entire family of microstates that look the same from the outside. And those families are wildly unequal in size:
+Nobody finds that number strange. Ten thousand heads would have been unbelievable, and yet no law of physics forbids it. The coin does not remember its past. Each toss is as free as the one before.
 
-<EquationBlock id="EQ.01">$$\Omega(N,k) = \binom{N}{k} = \frac{N!}{k!\,(N-k)!}$$</EquationBlock>
+Ten coins are enough to see where the difference comes from. Each can fall in two ways, so there are $2^{10} = 1024$ different rows of heads and tails, and with fair coins each row is as likely as any other. The row HHHHHHHHHH comes up once in 1024 throws on average. So does HTHHTTHTHT. If you had bet on that exact row, you would lose just as often.
 
-The number of microstates in a macrostate is its <Term slug="multiplicity" /> $\Omega$. For ten coins, "ten heads" has $\Omega = \binom{10}{10} = 1$, while "five heads" has $\Omega = \binom{10}{5} = 252$. You see five-ish heads not because the universe prefers it, but because there are two hundred and fifty-two ways to be five and only one way to be ten. Thermodynamics is this single idea, scaled up to $10^{23}$ coins.
-
-</Section>
-
-<Section index={2} title="A microstate for a real gas">
-
-Replace coins with molecules. A microstate of a gas is a complete specification of every molecule's position and velocity — all six numbers, $(x, y, z, v_x, v_y, v_z)$, for each of the $\sim 10^{24}$ molecules in a mole. It is a single point in a phase space of $6 \times 10^{24}$ dimensions, and it is utterly inaccessible: no instrument can read it, and it changes completely on the timescale of a molecular collision, $\sim 10^{-13}$ seconds.
-
-A macrostate, by contrast, is what a laboratory can measure: the pressure $P$, the volume $V$, the temperature $T$, the number of particles $N$. Four numbers, give or take, standing in for $10^{24}$. The entire project of statistical mechanics is to connect the two — to explain the handful of macroscopic numbers as the overwhelmingly probable consequence of counting the microscopic ones.
-
-The leap of faith that makes the bridge stable is deferred to [Ludwig Boltzmann](/physicists/ludwig-boltzmann)'s formula in the [next topic](/thermodynamics/boltzmanns-entropy-formula). Here we only need to learn to count.
+What differs is the number of heads. Only one row has ten of them. There are 252 rows with five. We expect about five heads because there are so many ways to get them, and for no other reason. This page follows that thought from coins to a gas, and from a gas to temperature.
 
 </Section>
 
-<Section index={3} title="The multiplicity Ω">
+<Section index={2} title="One exact arrangement, and what you write down">
 
-Multiplicity is the engine of the whole subject, so it is worth being concrete about what it counts. For the two-state problem — heads/tails, spin up/down, left-half/right-half — a macrostate is fixed by saying how many of the $N$ objects are in the first state. The count of microstates is then the binomial coefficient $\binom{N}{k}$, the number of ways to choose *which* $k$ of the $N$ objects are in that state.
+A complete list, coin by coin, is a <Term slug="microstate">microstate</Term>. The thing you record afterwards, "five heads", is a <Term slug="macrostate">macrostate</Term>. It is a description that many different microstates fit.
 
-Multiplicities grow with terrifying speed. Twenty coins: "ten heads" has $\binom{20}{10} = 184{,}756$ microstates; "twenty heads" still has exactly one. A hundred coins: the central macrostate has $\binom{100}{50} \approx 1.01 \times 10^{29}$. The factorials in $\Omega$ outrun every other quantity in physics — which is precisely why entropy, their logarithm, is so well-behaved.
+For a gas both words become much larger. A microstate says where every molecule is and how it moves. That is three numbers for the place and three for the velocity, so for one mole of a simple gas it takes $6 \times 6.02\times10^{23} = 3.6\times10^{24}$ numbers. Nobody can read them, and they do not stay the same. In air at normal pressure a molecule is hit by another about every $1.4\times10^{-10}\ \text{s}$.
+
+The macrostate is what a laboratory can measure: the volume, the energy, the amount of gas, and the pressure and temperature that follow from them. A handful of numbers stands for $10^{24}$. That such a poor description works at all needs an explanation. Two bottles of nitrogen at the same temperature and pressure never share a microstate, and still they behave in the same way. The reason is that nearly all the microstates that fit the description look alike.
 
 <Callout variant="intuition">
-A macrostate is a *description*; a microstate is a *configuration*. The number of configurations matching a description is its multiplicity — and macrostates with more configurations are not preferred, only more numerous.
+A macrostate belongs to the describer as well as to the thing. Decide to record something else, such as whether the first coin fell heads, and the same rows are sorted into other heaps. In thermodynamics the choice is made for us: volume, energy and amount are what can be controlled from outside.
 </Callout>
 
 </Section>
 
-<Section index={4} title="The fundamental postulate">
+<Section index={3} title="Counting the ways">
 
-What licenses us to count microstates as though each were equally likely? A single assumption, the load-bearing wall of statistical mechanics:
+The number of microstates that fit a macrostate is its <Term slug="multiplicity">multiplicity</Term>, written $\Omega$. For coins it can be worked out. Choose which $k$ of the $N$ coins are to be heads. The first can be any of $N$, the second any of the $N-1$ left, and so on. This lists every choice in every possible order, and $k$ coins can be put in order in $k!$ ways, so divide by that:
 
-> **The <Term slug="fundamental-postulate-of-statistical-mechanics" />:** all microstates of an isolated system in equilibrium are equally probable.
+<EquationBlock id="EQ.01">
+$$\Omega(N,k) = \binom{N}{k} = \frac{N!}{k!\,(N-k)!}$$
+</EquationBlock>
 
-It looks innocent, almost like a definition of ignorance, and in a sense it is — it says we have no reason to favour one accessible microstate over another, so we favour none. But its consequences are not innocent at all. If every microstate is equally probable, then the probability of a macrostate is just its share of the total microstate count:
+For five heads out of ten this gives $10\cdot9\cdot8\cdot7\cdot6/120 = 252$. The numbers grow fast. Ten heads out of twenty can come about in 184,756 ways, and fifty out of a hundred in about $1.01\times10^{29}$. All heads can still come about in only one.
 
-<EquationBlock id="EQ.02">$$P(\text{macrostate}) = \frac{\Omega(\text{macrostate})}{\Omega_{\text{total}}}, \qquad P(N,k) = \frac{1}{2^N}\binom{N}{k}$$</EquationBlock>
+To turn ways into chances we need one assumption: that every row is equally likely. For fair coins it is what "fair" means. For matter it is a law of its own, the <Term slug="fundamental-postulate-of-statistical-mechanics">fundamental postulate</Term> of statistical mechanics: *an isolated system in equilibrium is equally likely to be in any of the microstates open to it.* The chance of a macrostate is then its share of all the microstates. For coins there are $2^N$, and
 
-The probability of finding $k$ of $N$ molecules on the left is the multiplicity of that split divided by $2^N$, the total over all splits. Everything thermodynamic — why heat flows from hot to cold, why gases fill their containers, why the entropy of an isolated system can only grow — is this equation, read for systems too large to ever fluctuate appreciably.
+<EquationBlock id="EQ.02">
+$$P(N,k) = \frac{1}{2^N}\binom{N}{k}$$
+</EquationBlock>
+
+Five heads out of ten have a chance of $252/1024$, or 24.6 %. Four, five or six heads together have 66 %.
+
+The postulate has not been derived from the laws of motion for gases in general. Mechanics does supply an argument in its favour: a swarm of microstates that starts out evenly spread stays evenly spread as it moves. But the main reason to believe it is that what follows from it agrees with experiment, from the pressure of a gas to the heat capacity of a crystal. Physicists often picture it with an <Term slug="ensemble">ensemble</Term>, a great many imagined copies of the system, one for each microstate that it could be in.
 
 </Section>
 
-<Section index={5} title="Why we always see large Ω">
+<Section index={4} title="The heap that grows and narrows">
 
-Suppose one macrostate has $\Omega = 10^{20}$ microstates and a competitor has $\Omega = 10$. With every microstate equally likely, the system spends a fraction $10/(10^{20}+10) \approx 10^{-19}$ of its time in the second. Not zero — just so close to zero that you would wait many ages of the universe to catch it there. The low-multiplicity macrostate is not forbidden. It is *overwhelmed*.
+Throw $N$ coins together thousands of times, and count the heads each time. The counts pile up in a heap around $N/2$. How wide is it?
 
-The coin histogram below makes the overwhelming visible. Toss $N$ fair coins thousands of times and tally the heads count; the bars pile up into a bell. Slide $N$ upward and watch the peak sharpen — and notice the crucial subtlety: the bell does not get narrower in absolute terms. Its width grows. What collapses is the width *relative* to the mean.
+Give each coin the value 1 for heads and 0 for tails. Its mean is $\tfrac12$, and it always lies exactly $\tfrac12$ away from it, so the mean of the squared distance is $\tfrac14$. Now add up $N$ coins and square the total distance from the mean. The square contains a term for each coin, and a cross term for each pair. The cross terms are positive as often as negative, because the coins take no notice of each other, and they average to zero. What is left is $N$ times $\tfrac14$. The spread $\sigma$, the standard deviation, is the root of that:
 
-<SceneCard caption="FIG.13a — Toss N fair coins, over and over, and histogram the heads count (cyan bars). The amber curve is the Gaussian limit √(2/πN)·exp(−2(k−N/2)²/N) that the binomial collapses onto. Drag N from 10 to 1000: the absolute width √N/2 grows, but the relative width 1/√N shrinks, so the distribution tightens around N/2. Reset clears the tally.">
+<EquationBlock id="EQ.03">
+$$\sigma = \sqrt{\frac{N}{4}} = \frac{\sqrt N}{2}$$
+</EquationBlock>
+
+For Kerrich's ten thousand tosses $\sigma = 50$. His 5067 lies 67 above the mean, which is 1.3 spreads. A fair coin strays at least that far in about 18 % of such trials, so his result says nothing against the coin.
+
+<SceneCard caption="FIG.13a — throw N coins together, and count the heads each time. The coins at the top are the last throw, one microstate. Its number of heads adds one to a bar of the heap below. After a few throws there is no pattern. After thousands the bars follow the bell curve, whose spread is √N/2. Change the number of coins and see what becomes of the width.">
   <CoinMultiplicityScene />
 </SceneCard>
 
-The bell is no accident. For large $N$ the binomial $\binom{N}{k}/2^N$ converges — this is the de Moivre–Laplace theorem, the oldest instance of the central limit theorem — to a Gaussian centred at $N/2$ with standard deviation
+With more coins the heap gets wider: a spread of 1.6 heads for ten coins, 16 for a thousand. But the mean grows faster. Compared with the mean, $N/2$, the spread is
 
-<EquationBlock id="EQ.03">$$\sigma = \sqrt{N/4} = \frac{\sqrt{N}}{2}, \qquad \frac{\sigma}{\langle k\rangle} = \frac{1}{\sqrt{N}}.$$</EquationBlock>
+<EquationBlock id="EQ.04">
+$$\frac{\sigma}{\langle k\rangle} = \frac{1}{\sqrt N}$$
+</EquationBlock>
 
-The mean number of heads is $N/2$; the typical fluctuation about it is $\sqrt{N}/2$. The ratio of the two — the size of a *relative* deviation you should expect to see — falls off as $1/\sqrt{N}$.
+This is 32 % for ten coins, 3.2 % for a thousand and 1 % for ten thousand. To halve it you need four times as many coins. Almost everything that makes large bodies predictable is in this one formula.
 
 </Section>
 
-<Section index={6} title="The two-box gas">
+<Section index={5} title="A gas in two halves">
 
-Now drop the coins and let molecules bounce. The box below is a single container, notionally split down the middle, with nothing physical stopping a molecule from crossing. The live histogram records how many molecules sit in the left half, frame after frame. The macrostate "$k$ on the left" again has multiplicity $\binom{N}{k}$, peaked at $k = N/2$.
+Think of a box of gas as two halves, with nothing between them. Every molecule is in one half or the other, like a coin that is heads or tails, and in a thin gas it takes no notice of where the rest are. The count of the first half therefore obeys the same formulas as the heads.
 
-<SceneCard caption="FIG.13b — N molecules bounce freely in a box split at the centre line; the histogram on the right tallies the left-half occupancy over time. For N = 10 the fraction swings wildly between 0.2 and 0.8 — small numbers fluctuate. Slide N to 500 and the histogram welds itself to ½, because the spread of the fraction is 1/(2√N). No wall enforces the even split; it simply has overwhelmingly the most microstates.">
+<SceneCard caption="FIG.13b — how many molecules are in the first half of the box? The molecules are free to cross, and the picture follows them in slow motion. The bars collect many counts, with a long pause between one and the next. The curve joins the chances from the formula. With a few molecules the share swings widely. With hundreds it stays close to one half.">
   <TwoBoxGasScene />
 </SceneCard>
 
-Watch the small-$N$ gas and you will see the second law *fail*, briefly and constantly: now sixty per cent on the left, now thirty, a visible breeze of fluctuation. This is not a flaw in the simulation; it is real physics. A box of ten molecules genuinely does un-mix itself every few seconds. The reason we never see a roomful of air rush into one corner is purely a matter of size. For $N = 10^{23}$, the relative fluctuation $1/\sqrt{N}$ is about $3 \times 10^{-12}$ — a deviation of one part in $10^{10}$ would already be a once-in-the-history-of-the-cosmos event. The arrow of the second law is sharp not because the underlying rule is strict, but because the numbers are large.
+With four molecules the whole gas is in the first half once in $2^4 = 16$ counts. This is no violation of the [second law](/thermodynamics/the-second-law). The gas has made a <Term slug="fluctuation">fluctuation</Term>, and small systems make them all the time. The law speaks of what is overwhelmingly likely, and with four molecules nothing is.
+
+Now take $10^{23}$ molecules, about four litres of the air around you. The typical imbalance between the halves is $1/\sqrt{N} = 3.2\times10^{-12}$ of the half's content. That is still 160 thousand million molecules, and no pressure gauge will ever notice them. An imbalance of one part in ten thousand million is thirty-two spreads out, and its chance is about 1 in $10^{219}$. If the gas took up a new arrangement at every collision time since the Big Bang, it would have tried about $3\times10^{27}$ of them.
+
+No force holds the gas evenly spread. A molecule in the fuller half is not pushed towards the emptier one. The even macrostate simply contains nearly all the microstates, so whatever arrangement the molecules wander into next, it will almost certainly be one of those. This is what <Term slug="thermal-equilibrium">equilibrium</Term> looks like from inside.
 
 </Section>
 
-<Section index={7} title="What's next — from counting to entropy">
+<Section index={6} title="Two bodies share their energy">
 
-We now have a microscopic quantity, the multiplicity $\Omega$, that grows when a system spreads into more configurations and that pins large systems to their most probable macrostate. It behaves exactly as entropy behaves: it increases, it is maximal at equilibrium, it is a property of the macrostate rather than the microstate. The resemblance is not a coincidence.
+The same counting explains why heat flows. We need a body whose microstates can be counted when energy moves about in it. Take a solid made of $N$ oscillators, each of which can hold 0, 1, 2 or more equal portions of energy $\varepsilon$. <PhysicistLink slug="albert-einstein">Albert Einstein</PhysicistLink> treated crystals this way in 1907, with real quanta. <PhysicistLink slug="ludwig-boltzmann">Ludwig Boltzmann</PhysicistLink> had used such portions thirty years earlier as a device for counting. In a paper of 1877 he let seven molecules share seven portions, found 15 ways to describe the result and 1716 microstates behind them, and noted that the likeliest description alone had 420.
 
-In 1877 [Ludwig Boltzmann](/physicists/ludwig-boltzmann) wrote down the bridge in a single line — $S = k \log W$ — and turned the entropy of [heat-over-temperature](/thermodynamics/entropy-and-the-clausius-inequality) into a [count of arrangements](/thermodynamics/boltzmanns-entropy-formula). From there it is a short step to the deepest statement of all: that the [arrow of time](/thermodynamics/the-arrow-of-time) itself is just multiplicity, increasing.
+To count, draw the $q$ portions as dots in a row, and put $N-1$ bars between them to mark where one oscillator ends and the next begins. Every row of dots and bars is one microstate. There are $q+N-1$ signs, and $q$ of them are dots:
+
+<EquationBlock id="EQ.05">
+$$\Omega(N,q) = \binom{q+N-1}{q}$$
+</EquationBlock>
+
+With $N = q = 7$ this is Boltzmann's 1716.
+
+Put two such solids in contact, $A$ and $B$, and close them off from everything else. The total energy is fixed, but its split is not. For each microstate of $A$ the other solid can be in any of its own, so the numbers of ways multiply: $\Omega_{\text{total}} = \Omega_A\,\Omega_B$. Take three oscillators in each and six quanta in all. With everything in $A$ there are $28 \times 1 = 28$ ways. With three quanta in each there are $10 \times 10 = 100$. Over all the splits it adds up to 462.
+
+<SceneCard caption="FIG.13c — two solids share a fixed number of quanta. Above is the chance of every split of the energy, below are the entropies of A, of B and of both. The slopes at the present split give the two temperatures. Press Play, and quanta hop at random between the oscillators. The energy drifts to the split where the slopes match, and stays near it.">
+  <EnergySharingScene />
+</SceneCard>
+
+In the figure $A$ has 100 oscillators, $B$ has 200, and they share 150 quanta. Let $A$ begin with 135 of them. That split has about $10^{31}$ times fewer ways than the likeliest one, 50 and 100. So quanta that hop about at random, with no preference at all, carry energy from $A$ to $B$. Once the split is near 50 and 100 it stays there and trembles. Nothing told the energy which way to go.
+
+<Callout variant="note">
+Heat flows from hot to cold because there are more ways for the energy to be shared than for it to stay where it was. In a small system it sometimes runs back. In a large one nobody will live to see it.
+</Callout>
+
+</Section>
+
+<Section index={7} title="What temperature is">
+
+At the likeliest split the product $\Omega_A\Omega_B$ is at its peak. A product is awkward, so take the logarithm, which turns it into a sum. The next page shows that the entropy is this logarithm times the <Term slug="boltzmann-constant">Boltzmann constant</Term>, $S = k_B\ln\Omega$. For the two solids together, then, $S = S_A + S_B$.
+
+Pass a little energy $dU$ from $B$ to $A$. The entropy of $A$ changes by $dU$ times the slope $\partial S_A/\partial U_A$, and that of $B$ by $-dU$ times the slope $\partial S_B/\partial U_B$. At the peak a small step changes nothing, so the slopes are equal:
+
+$$\frac{\partial S_A}{\partial U_A} = \frac{\partial S_B}{\partial U_B}$$
+
+Away from the peak, energy moves to the body with the steeper slope, the one whose entropy gains more from each joule. So this slope is a property of each body separately, equal for two bodies in equilibrium, and largest for the body that takes heat in. That is what a thermometer reads, upside down. The slope is large when the body is cold:
+
+<EquationBlock id="EQ.06">
+$$\frac{1}{T} = \frac{\partial S}{\partial U}$$
+</EquationBlock>
+
+Volume and amount of matter are held fixed. The choice of $1/T$, and not some other falling function, makes the result agree with <PhysicistLink slug="rudolf-clausius">Clausius</PhysicistLink>. At fixed volume no work is done, all the heat goes into internal energy, and [his definition](/thermodynamics/entropy-and-the-clausius-inequality) $dS = \delta Q_{\text{rev}}/T$ becomes $dS = dU/T$. It is the same statement.
+
+This is the general meaning of <Term slug="temperature">temperature</Term>. That it measures the mean kinetic energy of molecules holds for a classical gas. The slope of the entropy serves for a gas, a magnet or a crystal near absolute zero alike.
+
+It also puts a size to the counting. Give a body at 300 K an energy of $k_BT = 4.14\times10^{-21}\ \text{J}$, which hardly changes its temperature. Its entropy grows by $k_B$, so its number of microstates is multiplied by $e = 2.72$. The body does not matter, and neither does its size. Give it one joule instead, and the number is multiplied by $e$ about $2.4\times10^{20}$ times over.
+
+</Section>
+
+<Section index={8} title="What's next">
+
+We have a number, $\Omega$, that belongs to every macrostate and is largest at equilibrium. When two bodies are put together it multiplies, while [the entropy of Clausius](/thermodynamics/entropy-and-the-clausius-inequality) adds. A logarithm joins the two, and the line that says so is carved on a grave in Vienna: [Boltzmann's formula](/thermodynamics/boltzmanns-entropy-formula). After that comes a harder question. The molecules move just as well backwards as forwards, so why does the count only ever seem to grow? That is [the arrow of time](/thermodynamics/the-arrow-of-time).
 
 </Section>
 

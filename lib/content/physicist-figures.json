@@ -1735,5 +1735,95 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Station%C3%A4rer_Dieselmotor,_Prototyp_1897,_Deutsches_Museum-L1001401.jpg",
     "modified": "Cropped"
+  },
+  "josef-loschmidt/formulas-1861.avif": {
+    "width": 1600,
+    "height": 596,
+    "credit": "J. Loschmidt, Chemische Studien, Vienna, Gerold, 1861, plate 1; Bayerische Staatsbibliothek, via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/1861-loschmidt/page/n59/mode/1up",
+    "modified": "Turned and cropped"
+  },
+  "josef-loschmidt/benzene-1861.avif": {
+    "width": 1600,
+    "height": 515,
+    "credit": "J. Loschmidt, Chemische Studien, Vienna, Gerold, 1861, plate 4; Bayerische Staatsbibliothek, via Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/1861-loschmidt/page/n62/mode/1up",
+    "modified": "Cropped, one row set as two"
+  },
+  "ernst-zermelo/recurrence-1896.avif": {
+    "width": 1090,
+    "height": 1700,
+    "credit": "E. Zermelo, Annalen der Physik und Chemie, vol. 57, 1896, p. 485; Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/sim_annalen-der-physik_1896_57_3/page/n88/mode/1up",
+    "modified": "Cropped"
+  },
+  "ernst-zermelo/choice-1904.avif": {
+    "width": 1240,
+    "height": 1610,
+    "credit": "E. Zermelo, Mathematische Annalen, vol. 59, 1904, p. 516; Internet Archive",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://archive.org/details/sim_mathematische-annalen_1904_59/page/n519/mode/1up",
+    "modified": "Cropped"
+  },
+  "ludwig-boltzmann/graz-1887.avif": {
+    "width": 1024,
+    "height": 685,
+    "credit": "Unknown photographer, 1887; University of Graz",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boltzmann-grp.jpg",
+    "modified": null
+  },
+  "ludwig-boltzmann/grave.avif": {
+    "width": 1200,
+    "height": 1600,
+    "credit": "Bautsch, 2021",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ludwig.Boltzmann.Grabstein.P1093929.jpg",
+    "modified": null
+  },
+  "wilhelm-ostwald/laboratory-with-van-t-hoff.avif": {
+    "width": 1500,
+    "height": 1154,
+    "credit": "Zeitschrift für physikalische Chemie, vol. 50, 1905; photogravure F. Bruckmann",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Van_'t_Hoff_und_Ostwald_01.jpg",
+    "modified": null
+  },
+  "wilhelm-ostwald/farbenfibel-1921.avif": {
+    "width": 1200,
+    "height": 1552,
+    "credit": "W. Ostwald, Die Farbenfibel, 1921, p. 14; Science History Institute",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Die_farbenfibel_by_Wilhelm_Ostwald_1921_page_25.tif",
+    "modified": null
+  },
+  "arthur-eddington/eclipse-1919-sobral.avif": {
+    "width": 700,
+    "height": 899,
+    "credit": "F. W. Dyson, A. S. Eddington and C. Davidson, 1919; IAU",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1919_eclipse_(iau1907c).tif",
+    "modified": null
+  },
+  "arthur-eddington/principe-memorial.avif": {
+    "width": 900,
+    "height": 1200,
+    "credit": "Jialiang Gao, www.peace-on-earth.org, 2022",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eddington_Memorial_on_Príncipe.jpg",
+    "modified": null
   }
 }

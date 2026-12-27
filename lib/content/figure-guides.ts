@@ -2434,8 +2434,8 @@ const FIGURE_GUIDES: Readonly<Record<string, FigureGuide>> = {
     trySteps: 4,
     terms: ["entropy", "second-law-of-thermodynamics", "brownian-motion"],
     physicists: [],
-    equations: [],
-    problems: [],
+    equations: ["fluctuation-theorem"],
+    problems: ["the-arrow-of-time-exam-the-bead-that-ran-ahead"],
   },
   PerrinHeightScene: {
     namespace: "perrinHeight",

@@ -1,0 +1,107 @@
+{
+  "glossary": [
+    {
+      "slug": "boltzmann-entropy-formula",
+      "title": "Boltzmann entropy formula (S = k log W)",
+      "subtitle": "Entropy is Boltzmann's constant times the logarithm of the number of arrangements that look the same from outside: S = k_B ln Ω.",
+      "definition": [
+        "The Boltzmann entropy formula, S = k_B ln Ω, finds entropy by counting. Ω is the number of microstates, the exact arrangements of the atoms and their energy that look the same from outside. The entropy is the natural logarithm of that number times Boltzmann's constant, in joules per kelvin.",
+        "The logarithm is needed because arrangements of independent systems multiply while their entropies add. It also tames the numbers. When a mole of gas doubles its volume, Ω grows by a factor with about 1.8 × 10²³ digits, and the entropy by 5.76 J/K. The formula assumes that all the microstates counted are equally likely.",
+        "On Boltzmann's grave the formula reads S = k log W. The W is the same number, from the German word for probability, and the log is the natural logarithm."
+      ],
+      "history": "Ludwig Boltzmann tied the entropy of a gas to a number of arrangements in 1877, but wrote neither the constant nor the short equation. Max Planck did, in his paper of 1901 on heat radiation with an added constant, and without it in his lectures of 1906. The line was carved on the monument unveiled on Boltzmann's grave in Vienna in 1933.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "boltzmanns-entropy-formula"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "microstates-and-macrostates"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-arrow-of-time"
+        }
+      ],
+      "relatedPhysicists": [
+        "ludwig-boltzmann",
+        "max-planck"
+      ]
+    },
+    {
+      "slug": "boltzmann-constant",
+      "title": "Boltzmann constant (k_B)",
+      "subtitle": "The number that turns a temperature into an energy: k_B = 1.380649 × 10⁻²³ J/K, exactly.",
+      "definition": [
+        "The Boltzmann constant k_B turns a temperature into the energy that goes with it for a single particle. Its value is 1.380649 × 10⁻²³ joules per kelvin, exact by definition since 2019. At 300 K the product k_BT is 4.14 × 10⁻²¹ J, or 0.0259 eV, and a gas molecule flies about with one and a half times as much on average.",
+        "It is the gas constant for one molecule: k_B = R/N_A, with N_A the number of molecules in a mole. It appears in the gas law PV = Nk_BT, in the Boltzmann factor exp(−E/k_BT), which tells how rare a state of high energy is, and in the entropy S = k_B ln Ω.",
+        "The constant is an exchange rate between two units, the kelvin and the joule. If temperature had always been measured in joules it would not be needed."
+      ],
+      "history": "Boltzmann himself never used the constant. Max Planck introduced it and in 1901 found 1.346 × 10⁻²³ J/K from the light of hot bodies, 2.5% below today's value. Jean Perrin's count of molecules in 1909 and Robert Millikan's in 1917 gave it in other ways, and the best later values came from the speed of sound in gases. Since 20 May 2019 its value is fixed, and the kelvin is defined by it.",
+      "category": "unit",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "boltzmanns-entropy-formula"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-maxwell-boltzmann-distribution"
+        }
+      ],
+      "relatedPhysicists": [
+        "max-planck",
+        "ludwig-boltzmann"
+      ]
+    },
+    {
+      "slug": "residual-entropy",
+      "title": "Residual entropy",
+      "subtitle": "The entropy a solid still has at absolute zero, because its molecules are frozen in one of many possible arrangements.",
+      "definition": [
+        "Residual entropy is the entropy a substance still has when it is cooled to absolute zero. It appears when the molecules of a solid can sit in several ways that cost almost the same energy, and freeze as chance has placed them. With w ways for each molecule it is R ln w per mole.",
+        "In ordinary ice every oxygen has two protons near it and two far. That rule leaves about (3/2)^N arrangements for N molecules, which gives R ln(3/2) = 3.37 J/(mol·K), and 3.4 ± 0.2 is measured. Carbon monoxide molecules can lie either way round. Chance alone would give 5.76 J/(mol·K), and about 4.6 is measured. Glasses keep a leftover because they hold the jumble of the liquid.",
+        "It shows as a difference. The entropy found by adding up heat from absolute zero upwards is too small, compared with the one counted from the states of the gas molecules. The third law is not broken, because it speaks of perfect crystals in equilibrium, and these solids are stuck."
+      ],
+      "history": "George Gibson and William Giauque showed in 1923 that glycerol glass keeps more entropy than the crystal. Linus Pauling explained the missing entropy of ice in 1935, and Giauque and John Stout measured it carefully in 1936. In 1982 ice with a trace of potassium hydroxide was seen to order its protons near 72 K and to lose most of it. In 1999 a magnetic crystal, called spin ice, was found to keep a similar amount.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "linus-pauling",
+        "william-giauque"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-third-law"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "boltzmanns-entropy-formula"
+        }
+      ]
+    },
+    {
+      "slug": "gibbs-paradox",
+      "title": "Gibbs paradox",
+      "subtitle": "Two different gases gain the same entropy on mixing however alike they are, and a gas mixed with itself gains none.",
+      "definition": [
+        "The Gibbs paradox is a puzzle about mixing. A mole each of two different ideal gases gains 11.5 J/K when they mix, no matter how similar the gases are. Two portions of the same gas gain nothing. The entropy of mixing does not shrink with the difference: it jumps.",
+        "The jump follows from the way matter is made. Kinds of molecule differ in steps, so two gases can either be told apart and separated or they are the same gas. Where a difference can shrink smoothly, as with the direction of spin of the atoms, quantum theory lets the gain shrink smoothly as well.",
+        "A second puzzle of the same name concerns counting. If molecules of one gas are treated as if they were numbered, the count gives a gain even for one gas. Exchanging identical molecules makes no new arrangement, so the count must be divided by N!, and the gain disappears."
+      ],
+      "history": "Josiah Willard Gibbs described the case in 1876, without calling it a paradox. Otto Wiedeburg gave it the name in 1894. In 1902 Gibbs proposed to count arrangements that differ only by an exchange of similar particles as one, and in 1912 Hugo Tetrode used this to calculate the whole entropy of a gas. Whether the rule needs quantum theory is still discussed.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "josiah-willard-gibbs"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "boltzmanns-entropy-formula"
+        }
+      ]
+    }
+  ]
+}

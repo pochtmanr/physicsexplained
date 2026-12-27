@@ -1,0 +1,54 @@
+{
+  "statement": "A plastic bead is pulled through water at 303 K by a moving trap of light. You are shown a short film of one run, which is as likely to be played backwards as forwards. In the film the kicks of the water carry the bead ahead of the trap, and the trap does −10 zJ of work on it (1 zJ is 10⁻²¹ J, k_B = 0.01380649 zJ/K). Find the entropy made in the film in units of k_B, how often such a run occurs compared with one in which the trap does +10 zJ, and the chance that the film is running forwards.",
+  "steps": {
+    "approach": {
+      "prompt": "What does the negative work tell you?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The film must be running backwards, because entropy cannot fall.",
+          "why": "In a system this small it falls now and then. The film may be a true picture of a rare run."
+        },
+        {
+          "id": "b",
+          "text": "The film is more likely to be running backwards, but it may be a rare run shown forwards."
+        },
+        {
+          "id": "c",
+          "text": "Nothing: the laws of motion are the same in both directions, so the chances are equal.",
+          "why": "The laws allow both. But runs that make entropy are more common than runs that lose it, and that is evidence."
+        },
+        {
+          "id": "d",
+          "text": "The film must be running forwards, since the bead moves with the trap.",
+          "why": "Played backwards, the film would show bead and trap moving together as well."
+        }
+      ]
+    },
+    "s": {
+      "prompt": "Find the entropy made in the film, divided by k_B.",
+      "hint": "S = W/T, with W = −10 zJ. Then divide by k_B.",
+      "commonMistakes": [
+        "dropped the minus sign",
+        "used 30 °C in place of 303 K"
+      ]
+    },
+    "ratio": {
+      "prompt": "Find how often such a run occurs, compared with one that makes the same amount of entropy.",
+      "hint": "The ratio is e to the power S/k_B, with the negative S.",
+      "commonMistakes": [
+        "gave the ratio the other way up"
+      ]
+    },
+    "p": {
+      "prompt": "Find the chance that the film is running forwards.",
+      "hint": "The film is a run at −S shown forwards or a run at +S shown backwards. Their weights are r and 1, so p = r/(1 + r).",
+      "commonMistakes": [
+        "gave the ratio r itself as the chance",
+        "gave the chance that the film is reversed"
+      ]
+    }
+  },
+  "finalAnswerProse": "The film shows S = −2.39 k_B. Such runs are 0.0916 times as common as their opposites, and the chance that the film is running forwards is 0.0839.",
+  "walkthrough": "k_B T at 303 K is 4.18 zJ, so S/k_B = −10/4.18 = −2.39.\n\nBy the fluctuation theorem such a run is e^(−2.39) = 0.0916 times as common as one that makes the same amount, about one for every eleven.\n\nThe film is one of two things: a run at −2.39 k_B shown forwards, or a run at +2.39 k_B shown backwards. Their weights are 0.0916 and 1, so the chance of forwards is 0.0916/1.0916 = 0.0839. You would bet on backwards, and lose about once in twelve times.\n\nThe work here is a number chosen for the problem. The experiment it imitates was made in Canberra in 2002."
+}

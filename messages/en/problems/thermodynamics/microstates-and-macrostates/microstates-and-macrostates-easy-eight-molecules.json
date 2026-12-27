@@ -1,0 +1,55 @@
+{
+  "statement": "Eight molecules move about in a box and take no notice of one another. Think of the box as two equal halves. How likely is it that a count finds exactly four molecules in each half?",
+  "steps": {
+    "Omega_all": {
+      "prompt": "In how many ways can the eight molecules be placed in the two halves?",
+      "hint": "Each molecule has two possibilities, and they do not depend on each other: 2 × 2 × 2 and so on.",
+      "commonMistakes": [
+        "gave 16, which is 8 × 2: the choices multiply",
+        "counted the macrostates, of which there are 9"
+      ]
+    },
+    "Omega_even": {
+      "prompt": "In how many of them are exactly four molecules in the first half?",
+      "hint": "Choose which four of the eight: 8!/(4! 4!).",
+      "commonMistakes": [
+        "gave 1680: divided by 4! only once, so every choice was counted in all its orders",
+        "gave 1, as if it did not matter which four they are"
+      ]
+    },
+    "approach": {
+      "prompt": "Why may the second number be divided by the first to give the chance?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Because every number from 0 to 8 is equally likely.",
+          "why": "The numbers are macrostates, and they are far from equally likely: 8 has one way, 4 has seventy."
+        },
+        {
+          "id": "b",
+          "text": "Because the molecules push each other apart until the halves are even.",
+          "why": "These molecules take no notice of one another. The even split is likely only because it has the most ways."
+        },
+        {
+          "id": "c",
+          "text": "Because every placing of the eight molecules is equally likely."
+        },
+        {
+          "id": "d",
+          "text": "Because the gas passes through each placing in turn, in a fixed order.",
+          "why": "No order is needed. The postulate says only that each microstate is as likely as any other."
+        }
+      ]
+    },
+    "P_even": {
+      "prompt": "Find the chance of four and four.",
+      "hint": "Divide the ways with four in each half by the number of all the ways.",
+      "commonMistakes": [
+        "gave one half, as if the only outcomes were even and uneven",
+        "gave 1/9, one macrostate out of nine"
+      ]
+    }
+  },
+  "finalAnswerProse": "An even split turns up in 70 of 256 cases, a chance of 27 %.",
+  "walkthrough": "Each of the eight molecules is in one half or the other, so there are 2⁸ = 256 microstates.\n\nThe number of ways to choose four of the eight for the first half is 8!/(4! 4!) = 1680/24 = 70.\n\nAll 256 are equally likely, so the chance is 70/256 = 0.273.\n\nThe even split is the most likely macrostate, and it is still missed in almost three counts out of four. All eight in the first half has a chance of 1/256."
+}

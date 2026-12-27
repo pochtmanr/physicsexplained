@@ -757,7 +757,7 @@ numbers into a `ScenePanel` with a `SceneReadout`. 36 of these also build rows w
 - classical-mechanics (15): ActionReaction, Beats, Collision, CoupledPendulum, DampedPendulum,
   DragRegimes, EnergyBowl, FMa, FirstLaw, FreeFall, FrictionRamp, InclinedPlane, KinematicsGraph,
   TangentZoom, TerminalVelocity
-- thermodynamics (49): BicyclePump, BoltzmannFactor, BoltzmannTombstone, BrownianWalk,
+- thermodynamics (48): BicyclePump, BoltzmannFactor, BrownianWalk,
   CalorimeterMixture, CarnotCycle, ClausiusVsKelvin, CloudFormation, CoinMultiplicity, CvCpPiston,
   CycleWork, DegreesOfFreedom, EngineEfficiencyBars, EntropyMixing, EquipartitionFailure,
   FirstLawAccounting, FluctuationScaling, FourFreeEnergies, GasLawsTriple, HeatingCurve,

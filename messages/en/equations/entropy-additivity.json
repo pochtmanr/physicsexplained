@@ -1,0 +1,16 @@
+{
+  "name": "Additivity of Entropy",
+  "whatItSolves": "Gives the entropy of two independent systems taken together. Their numbers of microstates multiply, and the logarithm turns the product into a sum.",
+  "whenToUse": "Combining systems that hardly affect each other, such as two boxes of gas or two blocks of metal. Splitting a large system into parts. Explaining why Boltzmann's formula needs a logarithm.",
+  "whenNotTo": "For systems whose arrangements depend on each other, such as strongly coupled parts or bodies held together by their own gravity. For two portions of the same gas that are free to exchange molecules, unless swaps of identical molecules are left out of the count.",
+  "commonMistakes": "Adding the numbers of microstates in place of multiplying them. Multiplying the entropies. Forgetting that doubling a system squares its number of microstates.",
+  "validity": "Holds when each microstate of one system can occur together with every microstate of the other. For large bodies with short-range forces the error from the boundary between them is negligible.",
+  "symbols": {
+    "S": "Entropy of the two systems together.",
+    "k_B": "Boltzmann constant.",
+    "Omega_1": "Number of microstates of the first system.",
+    "Omega_2": "Number of microstates of the second system.",
+    "S_1": "Entropy of the first system.",
+    "S_2": "Entropy of the second system."
+  }
+}

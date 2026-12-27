@@ -83,8 +83,25 @@ import { heatReservoir } from "./heat-reservoir";
 import { clausiusStatement } from "./clausius-statement";
 import { kelvinPlanckStatement } from "./kelvin-planck-statement";
 import { perpetualMotion } from "./perpetual-motion";
+import { maxwellsDemon } from "./maxwells-demon";
+import { pastHypothesis } from "./past-hypothesis";
+import { poincareRecurrence } from "./poincare-recurrence";
+import { loschmidtParadox } from "./loschmidt-paradox";
+import { hTheorem } from "./h-theorem";
 import { clausiusInequality } from "./clausius-inequality";
 import { entropyOfMixing } from "./entropy-of-mixing";
+import { boltzmannEntropyFormula } from "./boltzmann-entropy-formula";
+import { boltzmannConstant } from "./boltzmann-constant";
+import { residualEntropy } from "./residual-entropy";
+import { gibbsParadox } from "./gibbs-paradox";
+import { fundamentalPostulateOfStatisticalMechanics } from "./fundamental-postulate-of-statistical-mechanics";
+import { macrostate } from "./macrostate";
+import { microstate } from "./microstate";
+import { multiplicity } from "./multiplicity";
+import { ensemble } from "./ensemble";
+import { extensiveQuantity } from "./extensive-quantity";
+import { intensiveQuantity } from "./intensive-quantity";
+import { microcanonicalEnsemble } from "./microcanonical-ensemble";
 import { freeExpansion } from "./free-expansion";
 import { irreversibleProcess } from "./irreversible-process";
 import { epicycle } from "./epicycle";
@@ -351,8 +368,21 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "clausius-statement": clausiusStatement,
   "kelvin-planck-statement": kelvinPlanckStatement,
   "perpetual-motion": perpetualMotion,
+  "maxwells-demon": maxwellsDemon,
+  "past-hypothesis": pastHypothesis,
+  "poincare-recurrence": poincareRecurrence,
+  "loschmidt-paradox": loschmidtParadox,
+  "h-theorem": hTheorem,
   "clausius-inequality": clausiusInequality,
   "entropy-of-mixing": entropyOfMixing,
+  "fundamental-postulate-of-statistical-mechanics": fundamentalPostulateOfStatisticalMechanics,
+  macrostate: macrostate,
+  microstate: microstate,
+  multiplicity: multiplicity,
+  ensemble: ensemble,
+  "extensive-quantity": extensiveQuantity,
+  "intensive-quantity": intensiveQuantity,
+  "microcanonical-ensemble": microcanonicalEnsemble,
   "free-expansion": freeExpansion,
   "irreversible-process": irreversibleProcess,
   epicycle,
@@ -475,6 +505,10 @@ const ARTICLES: Readonly<Record<string, TermArticle>> = {
   "state-function": stateFunction,
   "internal-energy": internalEnergy,
   phase,
+  "boltzmann-entropy-formula": boltzmannEntropyFormula,
+  "boltzmann-constant": boltzmannConstant,
+  "residual-entropy": residualEntropy,
+  "gibbs-paradox": gibbsParadox,
 };
 
 /** The full article about a term; undefined if it has only its stored text. */

@@ -1,0 +1,55 @@
+{
+  "statement": "A wall divides a box into a quarter and three quarters. The small part holds 0.50 mol of helium, the large part 1.50 mol of argon, at the same temperature and pressure. The wall is removed. Find the entropy each gas gains, and the total. Use R = 8.314 J/(mol·K).",
+  "steps": {
+    "DS_he": {
+      "prompt": "Find the entropy gained by the helium, in J/K.",
+      "hint": "Each helium atom has four times as many places as before: 0.50 × 8.314 × ln 4.",
+      "commonMistakes": [
+        "used ln 2: the helium starts in a quarter of the box, not in half",
+        "used ln(1/4), which would make the entropy fall"
+      ]
+    },
+    "DS_ar": {
+      "prompt": "Find the entropy gained by the argon, in J/K.",
+      "hint": "Each argon atom has 4/3 times as many places: 1.50 × 8.314 × ln(4/3).",
+      "commonMistakes": [
+        "used ln 4 for the argon as well",
+        "used the factor 3/4"
+      ]
+    },
+    "DS": {
+      "prompt": "Find the total change of entropy, in J/K.",
+      "hint": "The atoms of an ideal gas take no notice of one another, so the two changes add.",
+      "commonMistakes": [
+        "multiplied the two: it is the numbers of arrangements that multiply",
+        "used 11.5 J/K, the value for equal amounts"
+      ]
+    },
+    "approach": {
+      "prompt": "Now both parts hold argon, 0.50 mol and 1.50 mol, at the same temperature and pressure as before. What does the total become?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The same, since each atom again has more places to be in.",
+          "why": "That counts an exchange of two argon atoms as a new arrangement. Dividing by N! takes this out again, and nothing of the gain is left."
+        },
+        {
+          "id": "b",
+          "text": "Half as much, because there is only one gas.",
+          "why": "The gain does not go down in steps with the number of gases. It is there in full or not at all."
+        },
+        {
+          "id": "c",
+          "text": "A little less, because argon atoms are heavier than helium atoms.",
+          "why": "The mass does not enter. For two different gases the result is the same whatever they are."
+        },
+        {
+          "id": "d",
+          "text": "Zero, because the box is in the same state with the wall and without it."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "The helium gains 5.76 J/K and the argon 3.59 J/K, together 9.35 J/K. With argon in both parts nothing is gained.",
+  "walkthrough": "At equal temperature and pressure the volumes are in the ratio of the amounts, 1 to 3, as stated.\n\nHelium goes from a quarter of the box to all of it: 0.50 × 8.314 × ln 4 = 5.76 J/K.\n\nArgon goes from three quarters to all of it: 1.50 × 8.314 × ln(4/3) = 3.59 J/K.\n\nTogether 9.35 J/K.\n\nWith argon on both sides, an atom from one part and an atom from the other can change places and nothing is new. The number of such swaps cancels the gain in room, and the entropy does not change by any amount that could be measured."
+}

@@ -1331,6 +1331,7 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "relativity", topicSlug: "the-classical-tests-summary" },
       { branchSlug: "relativity", topicSlug: "the-schwarzschild-metric" },
       { branchSlug: "relativity", topicSlug: "mercurys-perihelion" },
+      { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
     ],
   },
   {
@@ -1807,6 +1808,11 @@ export const PHYSICISTS: readonly Physicist[] = [
     died: "1906",
     nationality: "Austrian",
     relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
+      { branchSlug: "thermodynamics", topicSlug: "microstates-and-macrostates" },
+      { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
+      { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
+      { branchSlug: "quantum", topicSlug: "black-body-radiation" },
       { branchSlug: "thermodynamics", topicSlug: "entropy-and-the-clausius-inequality" },
     ],
   },
@@ -1818,6 +1824,7 @@ export const PHYSICISTS: readonly Physicist[] = [
     nationality: "Baltic-German",
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
+      { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
     ],
   },
 

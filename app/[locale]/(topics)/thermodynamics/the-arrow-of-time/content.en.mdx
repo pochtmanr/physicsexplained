@@ -6,17 +6,20 @@ import { Callout } from "@/components/layout/callout";
 import { TopicPageLayout } from "@/components/layout/topic-page-layout";
 import { ReversibleMoviesScene } from "@/components/physics/the-arrow-of-time/reversible-movies-scene";
 import { LoschmidtReversalScene } from "@/components/physics/the-arrow-of-time/loschmidt-reversal-scene";
-import { MaxwellsDemonScene } from "@/components/physics/the-arrow-of-time/maxwells-demon-scene";
+import { DraggedBeadScene } from "@/components/physics/dragged-bead-scene";
 
 <TopicPageLayout aside={[
   { type: "physicist", label: "Arthur Eddington", href: "/physicists/arthur-eddington" },
+  { type: "physicist", label: "Ludwig Boltzmann", href: "/physicists/ludwig-boltzmann" },
   { type: "physicist", label: "Josef Loschmidt", href: "/physicists/josef-loschmidt" },
   { type: "physicist", label: "Ernst Zermelo", href: "/physicists/ernst-zermelo" },
   { type: "term", label: "Arrow of time", href: "/dictionary/arrow-of-time" },
+  { type: "term", label: "H-theorem", href: "/dictionary/h-theorem" },
   { type: "term", label: "Loschmidt's paradox", href: "/dictionary/loschmidt-paradox" },
   { type: "term", label: "Poincaré recurrence", href: "/dictionary/poincare-recurrence" },
   { type: "term", label: "Past hypothesis", href: "/dictionary/past-hypothesis" },
   { type: "term", label: "Maxwell's demon", href: "/dictionary/maxwells-demon" },
+  { type: "term", label: "Irreversible process", href: "/dictionary/irreversible-process" },
 ]}>
 
 <TopicHeader
@@ -25,89 +28,144 @@ import { MaxwellsDemonScene } from "@/components/physics/the-arrow-of-time/maxwe
   subtitle="Why a smashing glass never reassembles, though no law of motion forbids it."
 />
 
-<Section index={1} title="A movie you can run backward — and one you can't">
+<Section index={1} title="Edinburgh, 1927">
 
-Film a few billiard balls colliding and play the reel backward. Nothing looks wrong: every collision in reverse is still an elastic collision, every trajectory still obeys Newton. Now film a wine glass falling off a table and shattering, and play *that* backward. Shards leap off the floor, gather themselves into a vessel, and hop up onto the table. Everyone in the room laughs, because everyone knows it never happens. Yet the second movie is made of nothing but the first — atoms colliding — and not one of those collisions is illegal in reverse.
+From January to March 1927 the astronomer <PhysicistLink slug="arthur-eddington">Arthur Eddington</PhysicistLink> gave a course of lectures at the University of Edinburgh. He asked his listeners to imagine a vessel with a partition across the middle, air on one side and nothing on the other. Pull out the partition, and in a fraction of a second the air is everywhere. It never goes back. So if you see the molecules spread out and then, a moment later, all in one half, he said, "your consciousness is going backwards, and you had better consult a doctor".
 
-<SceneCard caption="FIG.15a — Two movies. Left: elastic billiard collisions. Press ⇄ and the reel runs backward; it is just as lawful, because elastic collisions are time-symmetric. Right: a wine glass shatters. Forward, it is ordinary; backward, the shards leap up and reassemble — absurd. Same microscopic laws, opposite verdicts. The difference is entropy: shattering multiplies the number of microstates astronomically, and the reverse path is one configuration in unthinkably many.">
-  <ReversibleMoviesScene />
-</SceneCard>
+Behind the joke was a serious claim. In the book made from the lectures Eddington gave the one-way property of time a name, "time's arrow", and looked for it in the laws of physics. He found it in one place only. "So far as physics is concerned time's arrow is a property of entropy alone."
 
-This is the deepest puzzle in thermodynamics. The fundamental laws — Newton's, <PhysicistLink slug="james-clerk-maxwell" />'s electromagnetism, Schrödinger's equation — are all invariant under time reversal $t \to -t$. Newton's second law,
-
-<EquationBlock id="EQ.01">$$\mathbf{F} = m\,\frac{\mathrm{d}^2 \mathbf{x}}{\mathrm{d}t^2},$$</EquationBlock>
-
-contains $t$ only squared, so replacing $t$ with $-t$ leaves it untouched: any solution run backward is also a solution. The microscopic world has no preferred direction. And yet the macroscopic world is drenched in direction — we remember the past and not the future, we age, eggs scramble and never unscramble. The English astrophysicist <PhysicistLink slug="arthur-eddington" /> gave the puzzle its name in 1927: the "<Term slug="arrow-of-time" />," which he said is "a property of entropy alone."
+That is stranger than it sounds. <Term slug="entropy">Entropy</Term> is a count of how molecules can be arranged, and the laws that move the molecules have no direction at all. This page is about how an <Term slug="arrow-of-time">arrow</Term> can come out of laws that have none, and about the two sharp objections that made <PhysicistLink slug="ludwig-boltzmann">Ludwig Boltzmann</PhysicistLink> work out the answer.
 
 </Section>
 
-<Section index={2} title="The arrow is statistical, not dynamical">
+<Section index={2} title="Laws that run both ways">
 
-The resolution begins with a distinction that the [microstate picture](/thermodynamics/microstates-and-macrostates) makes precise. The laws of motion are reversible, but the *behaviour of large collections* is not — not because any new law intervenes, but because of overwhelming numbers. A shattered glass corresponds to vastly more microstates than an intact one; a scrambled egg to vastly more than a whole one. Entropy, $S = k_{\mathrm B}\ln\Omega$, is just the [logarithm of that count](/thermodynamics/boltzmanns-entropy-formula), and it climbs because the system is swept toward the macrostates with the most microstates.
+Take molecules that push on each other with forces that depend only on where they are. [Newton's second law](/classical-mechanics/newtons-three-laws) says
 
-So the arrow is *statistical*. The reverse process is not forbidden; it is merely so improbable that "never" is an excellent approximation. The probability that the molecules of a broken glass happen to have exactly the velocities needed to reassemble it is not zero — it is roughly one in $10^{(10^{24})}$, a number with more zeros than there are atoms in the observable universe. The second law is not a law in the sense that conservation of energy is a law. It is a statement about what is overwhelmingly likely, made certain only by the size of Avogadro's number.
+<EquationBlock id="EQ.01">
+$$m\,\frac{d^2\mathbf{x}}{dt^2} = \mathbf{F}(\mathbf{x})$$
+</EquationBlock>
+
+Suppose $\mathbf{x}(t)$ is a motion that obeys it. Play the film backwards, and at time $t$ it shows $\mathbf{x}(-t)$. Each derivative with respect to time brings out one minus sign. The velocity has one and changes sign. The acceleration has two, and they cancel. At every position the reversed film shows the same acceleration, and the force is the same as well. The reversed film obeys the law too.
+
+<SceneCard caption="FIG.15a — two films, each of which may be running backwards. Four discs move about in one box. In the other a crowd is let out of the top half. Both films obey the same laws of collision in both directions. Press Surprise me, watch to the end, and say which of them was reversed." className="w-full">
+  <ReversibleMoviesScene />
+</SceneCard>
+
+The four discs give nothing away. Whichever way their film runs, it shows four discs that bump into each other. The crowd betrays itself at once, though not one of its collisions is wrong. Make the crowd smaller and the certainty melts. With two discs, going from both in the top half to one in each half is only twice as likely as going back, and the film gives little away.
+
+The laws of electromagnetism and quantum mechanics can be reversed in the same way, if magnetic fields are turned round along with the velocities. One known exception, in the weak interaction, is described on the page about [the second law](/thermodynamics/the-second-law). It is far too small and too rare to break a glass. The arrow has to come from somewhere else.
+
+</Section>
+
+<Section index={3} title="Counting the two directions">
+
+The figure suggests that numbers matter, and we can say exactly how. Let $A$ and $B$ be two <Term slug="macrostate">macrostates</Term> of a closed box, for example "all in the top half" and "evenly spread". Both say where the molecules are, and nothing about which way they move. They contain $\Omega_A$ and $\Omega_B$ <Term slug="microstate">microstates</Term>. Of those in $A$, some number $n$ lead to $B$ within a second. If all the microstates of $A$ are equally likely, the chance of going from $A$ to $B$ is $n/\Omega_A$.
+
+Now take the $n$ microstates that have arrived in $B$ and turn every velocity round. Each is still in $B$, since $B$ says nothing about directions. And each leads back to $A$ within a second, because the reversed film obeys the laws. Mechanics never merges two states into one, so there are $n$ of them again, and every road from $B$ to $A$ is one of these. If all the microstates of $B$ are equally likely too, the chance of going from $B$ to $A$ is $n/\Omega_B$. Divide the two, and the unknown $n$ drops out:
+
+<EquationBlock id="EQ.02">
+$$\frac{P(A \to B)}{P(B \to A)} = \frac{\Omega_B}{\Omega_A} = e^{(S_B - S_A)/k_B}$$
+</EquationBlock>
+
+The last step is [Boltzmann's formula](/thermodynamics/boltzmanns-entropy-formula), $S = k_B\ln\Omega$. There are exactly as many roads down as up. But those that lead down begin somewhere among the vast number of states in $B$, and a system in $B$ will almost never be standing at the start of one.
+
+Put in numbers. A mole of gas that doubles its volume gains 5.76 J/K, which is $4.2\times10^{23}$ times $k_B$. The odds for spreading, against gathering again, are $10^{1.8\times10^{23}}$ to 1. Or drop a wine glass of 100 g from a height of one metre. About one joule ends up as heat in the floor, the air and the pieces. At 300 K that alone is an entropy of 3.3 mJ/K, and the odds against the film running backwards are about $10^{10^{20}}$ to 1. No law forbids it. Nobody will ever see it.
+
+The same reasoning gives the chance of finding a system that has long been left alone in a state of lower entropy than its greatest:
+
+<EquationBlock id="EQ.03">
+$$P \approx e^{-(S_{\text{max}} - S)/k_B}$$
+</EquationBlock>
+
+For $N$ molecules all in the top half the entropy is short by $Nk_B\ln 2$, and $P = 2^{-N}$. That is one in sixteen for the four discs, and one in $10^{30}$ for a hundred.
 
 <Callout variant="intuition">
-Reversibility lives in the equations of motion; irreversibility lives in the counting. Nothing forbids the glass reassembling — there is simply, for all practical purposes, only one way to do it and astronomically many ways not to.
+Every road can be travelled in both directions. The traffic goes one way because the starting points of the return roads are lost in a country so large that no traveller ever comes across one.
 </Callout>
 
 </Section>
 
-<Section index={3} title="Loschmidt's paradox">
+<Section index={4} title="Loschmidt turns the molecules round">
 
-If the microscopic laws are reversible, how can a one-way macroscopic law be *derived* from them at all? You cannot get an arrow out of arrowless equations by pure logic. This was the objection pressed on [Ludwig Boltzmann](/physicists/ludwig-boltzmann) in 1876 by his friend and colleague <PhysicistLink slug="josef-loschmidt" /> — the same Loschmidt who had first estimated the size of air molecules. It is <Term slug="loschmidt-paradox">Loschmidt's paradox</Term>, and it is sharp: take any gas evolving toward equilibrium with its entropy rising, and at some instant reverse every molecular velocity. The gas must now retrace its path exactly, entropy *falling*, un-mixing itself back to where it began. Every reversed trajectory is a legal solution of the equations. So the equations cannot, by themselves, forbid entropy from decreasing.
+Boltzmann had first hoped for more. In 1872 he took a gas of colliding molecules and showed that a certain quantity, later called $H$, can only fall until the gas is in equilibrium. Minus $H$ behaves like the entropy. This <Term slug="h-theorem">H-theorem</Term> looked like a proof of the second law from mechanics.
 
-The scene below stages exactly Loschmidt's reversal. A gas starts in one corner and spreads; at the moment you choose, every velocity is reversed and, if the turn is exact, the gas retraces its path and un-mixes. Boltzmann's answer is built into what happens next.
+In 1876 his Vienna colleague <PhysicistLink slug="josef-loschmidt">Josef Loschmidt</PhysicistLink> remarked, almost in passing, that this could not be so. Let a gas run, stop it, and turn every velocity exactly round. It goes back the way it came, and whatever had grown now shrinks. If mechanics allows the first motion, it allows the second. No theorem that follows from mechanics alone can say that entropy always rises. This is <Term slug="loschmidt-paradox">Loschmidt's paradox</Term>.
 
-<SceneCard caption="FIG.15b — Loschmidt's reversal. 144 hard discs spread from the shaded corner, and their entropy climbs. At the marked moment every velocity is turned round. With no error the discs retrace every collision and gather in the corner again, and after that they spread once more. Give each reversed velocity an error of one part in a million and part of the gas never finds its way back, because each collision makes the error many times larger. The way back is real, but it is fragile; the way forward survives any nudge.">
+<SceneCard caption="FIG.15b — turn every molecule round, and the gas goes home. 144 discs spread from the shaded corner while their entropy climbs. At the marked moment every velocity is reversed. With no error they gather in the corner again, and then spread once more. An error of one part in a million is enough for part of the gas to miss its way." className="w-full">
   <LoschmidtReversalScene />
 </SceneCard>
 
-Boltzmann's reply was not to deny the paradox but to relocate the asymmetry. The equations are reversible; the *initial conditions* are not. Entropy increases toward the future because the system started in an exceptionally low-entropy state, and there is nowhere to go but up. A reversed, entropy-decreasing trajectory exists — but to realise it you would have to prepare the molecular velocities with impossible precision, and the slightest error (the error slider) sends entropy climbing again. The arrow is not in the dynamics. It is in the boundary condition.
+So something other than mechanics had slipped into the H-theorem. It was the assumption that two molecules about to collide know nothing of each other, that their velocities are independent. For a gas released from a corner this is an excellent assumption. For the reversed gas it is false. Its molecules have met before, and their velocities are matched so precisely that each will hit the partner it hit on the way out. That matching is the memory of the corner. Spoil it a little, as the error slider does, and the assumption is good again and the entropy climbs.
+
+Boltzmann replied in January 1877. The states that Loschmidt had described exist, he agreed, but they are vastly outnumbered by those that lead to an even gas. The argument grew into the counting of states that he published later that year. The second law had become a statement about probability.
 
 </Section>
 
-<Section index={4} title="Zermelo's recurrence paradox">
+<Section index={5} title="Zermelo waits long enough">
 
-A second objection arrived in 1896, from the mathematician <PhysicistLink slug="ernst-zermelo" /> — later famous for the axioms of set theory. He wielded a theorem of Poincaré: any bounded mechanical system, left alone, will eventually return arbitrarily close to its initial state. This is <Term slug="poincare-recurrence">Poincaré recurrence</Term>. If a gas must eventually come back to its starting configuration, then its entropy must eventually come back down too — so how can entropy increase *monotonically* and forever?
+Twenty years later came the second objection. <PhysicistLink slug="ernst-zermelo">Ernst Zermelo</PhysicistLink>, an assistant of Max Planck in Berlin, took up a theorem that Henri Poincaré had proved in 1890. A mechanical system in a closed box returns, after a finite time, as near as you like to almost any state it started from. This is <Term slug="poincare-recurrence">Poincaré recurrence</Term>. If the state returns, so does the entropy. It cannot grow for ever.
 
-Boltzmann's answer was a single devastating estimate: yes, the gas recurs — but the recurrence time is unthinkable. For a system of $N$ particles the time to return scales like
+Boltzmann answered that the theorem was right and proved nothing against him. A player who throws dice and never sees a thousand ones in a row should not conclude that the dice are loaded. He should ask how long it takes. For an order of magnitude, say that the system moves on to a new microstate every $\tau_0$ seconds and wanders through all of them before it comes back:
 
-<EquationBlock id="EQ.02">$$t_{\text{rec}} \sim \tau_0\,\mathrm{e}^{S/k_{\mathrm B}} = \tau_0\,\Omega,$$</EquationBlock>
+<EquationBlock id="EQ.04">
+$$t_{\text{rec}} \sim \tau_0\,\Omega = \tau_0\,e^{S/k_B}$$
+</EquationBlock>
 
-proportional to the number $\Omega$ of accessible microstates, and so exponential in the entropy. For a mole of gas the exponent is of order $10^{23}$, so the recurrence time, in any units you like — seconds, or ages of the universe — is $10$ raised to a power of $10^{23}$. The present age of the cosmos is a rounding error against it. Recurrence is real and changes nothing: on every timescale a human or a galaxy will ever experience, entropy rises and does not come back.
+This is an estimate, good only for showing how the time grows. To see it at work, ask for much less than a full return: that $N$ molecules of nitrogen happen to be in one chosen half of a box 10 cm wide. A molecule crosses the box in about 0.2 ms, so the gas tries a new arrangement about that often, and one in $2^N$ will do.
+
+- For 20 molecules the wait is about four minutes.
+- For 100 molecules it is $8\times10^{18}$ years, some 600 million times the age of the universe.
+
+Boltzmann estimated the full return for one cubic centimetre of air, to within small errors in every position and velocity. He did not give the number of seconds. He gave the number of its digits, about $10^{19}$. The recurrence is real, and nothing that anyone will ever observe depends on it.
 
 </Section>
 
-<Section index={5} title="The past hypothesis">
+<Section index={6} title="Where the arrow blurs">
 
-Boltzmann's resolution of Loschmidt only pushes the question back one step: *why* did the universe start in a low-entropy state? Nothing in the dynamics requires it. A high-entropy beginning is overwhelmingly more probable; a low-entropy one is fantastically fine-tuned. Yet the low-entropy beginning is precisely what we observe — it is the reason the past looks different from the future at all.
+If the arrow is a matter of odds, it should be possible to catch it pointing the wrong way. The gain in entropy only has to be a few $k_B$. In 2002 a group in Canberra pulled a plastic bead 6.3 µm wide through water with a trap made of light. The entropy made is the work the trap has done, divided by the temperature. Usually it grows. But the kicks of the water molecules can carry the bead ahead of the trap, and then the water does the work.
 
-Modern cosmology turns this into an explicit premise, the <Term slug="past-hypothesis" />: the observable universe began, at the Big Bang, in a state of extraordinarily low entropy, and everything since has been the long relaxation toward equilibrium. Every familiar arrow — that we remember the past, that causes precede effects, that stars shine, that life metabolises — is downstream of that one boundary condition. Roger Penrose has quantified the fine-tuning: the initial state was special to about one part in $10^{10^{123}}$, an estimate that makes the recurrence numbers look modest. The arrow of time, on this view, is not a law of physics but a fact of cosmic history — a statement about how the universe was switched on, not about how it runs.
-
-</Section>
-
-<Section index={6} title="Maxwell's demon">
-
-There is one last way the arrow seems to fail, and it is the most instructive. In 1867 <PhysicistLink slug="james-clerk-maxwell" /> imagined "a being whose faculties are so sharpened that he can follow every molecule in its course." Station this <Term slug="maxwells-demon">demon</Term> at a tiny trap-door in a wall dividing a gas, and let it open the door only for fast molecules heading right and slow molecules heading left. With no expenditure of work, one side grows hot and the other cold — a temperature difference built from nothing, entropy falling, the second law apparently broken by a clever doorman.
-
-<SceneCard caption="FIG.15c — Maxwell's demon. The demon at the central door passes fast (red) molecules right and slow (blue) molecules left; the right chamber heats, the left cools, and the gas's entropy falls. Toggle 'account for memory': every decision the demon makes writes one bit into its memory, and when that memory is erased each bit dumps k ln 2 of entropy into the surroundings (the amber ledger). Turn the accounting off and you get the naked paradox — entropy falling for free. Turn it on and the books balance.">
-  <MaxwellsDemonScene />
+<SceneCard caption="FIG.15c — a film in which time can seem to run backwards. A trap of light pulls a bead through water, and the graph counts the entropy made. Over three seconds it nearly always rises. Over one second it falls in about one run out of seven, and such a film looks more natural in reverse." className="w-full">
+  <DraggedBeadScene />
 </SceneCard>
 
-It took a century to find the flaw, and the answer reshaped physics. The demon must *measure* each molecule and *record* the result — and its memory is finite. Leó Szilárd (1929) reduced the demon to a one-molecule engine and saw that information was the currency; Rolf Landauer (1961) proved that erasing one bit of memory must dissipate at least
+For such runs there is a rule very like the one we derived by counting. It compares the runs that make an amount of entropy $S$ with those that use up the same amount:
 
-<EquationBlock id="EQ.03">$$\Delta S \geq k_{\mathrm B}\ln 2 \qquad (\text{equivalently } W \geq k_{\mathrm B} T \ln 2)$$</EquationBlock>
+<EquationBlock id="EQ.05">
+$$\frac{P(+S)}{P(-S)} = e^{S/k_B}$$
+</EquationBlock>
 
-of entropy; and Charles Bennett (1982) closed the case by showing that measurement itself can be done reversibly, so it is the *erasure* — resetting the memory to take the next reading — that pays the second law's bill. The entropy the demon removes from the gas is exactly recovered, with interest, when it clears its notebook. The demon is not a loophole; it is a lesson that information is physical. We unpack the full resolution, with the free energies it rests on, in [FIG.22](/thermodynamics/free-energies-and-maxwells-demon).
+It is called the fluctuation theorem. A run at $-4k_B$ is 55 times rarer than one at $+4k_B$, but among a thousand runs of the bead there will be a few. At $-100k_B$ it would be hopeless. The second law is what remains of this rule when the amounts are large.
+
+Could someone clever collect the lucky moments? <PhysicistLink slug="james-clerk-maxwell">James Clerk Maxwell</PhysicistLink> asked this in 1867, in a letter about a small being who watches the molecules and opens a door for the fast ones only. <Term slug="maxwells-demon">Maxwell's demon</Term> would make one side hot and the other cold without doing work. The answer took more than a century. The demon must keep a record of what it has seen, and to go on working it must wipe that record clean. In 1961 Rolf Landauer argued that wiping one bit gives the surroundings an entropy of at least
+
+<EquationBlock id="EQ.06">
+$$\Delta S \ge k_B\ln 2$$
+</EquationBlock>
+
+In 1982 Charles Bennett argued that this is enough to pay for the demon's gain. The whole account is on the page about [free energies and Maxwell's demon](/thermodynamics/free-energies-and-maxwells-demon).
 
 </Section>
 
-<Section index={7} title="What's next — from disorder to distributions">
+<Section index={7} title="Why the past was different">
 
-The arrow of time is the conceptual summit of this branch: the second law is statistical, its monotonic climb a fact about low-entropy initial conditions rather than a feature of the reversible laws beneath. Loschmidt and Zermelo were right that the dynamics permit decrease; Boltzmann was right that decrease is, on any human scale, impossibly improbable; and Maxwell's demon teaches that even an intelligent agent cannot escape the ledger.
+One gap is left, and it is the deepest. The counting of section 3 has no arrow in it either. Find a half-melted ice cube in a glass, with no other information, and ask what it looked like an hour ago. Counting says that nearly all the states that look like this one came from a glass with *less* ice in it, just as nearly all of them lead to one. Yet we know that there was more ice. The odds predict the future well, and the past badly.
 
-From here the subject turns concrete. If temperature is the average kinetic energy of molecules, what is the full distribution of their speeds? <PhysicistLink slug="james-clerk-maxwell" /> answered that in 1860 with the first probability distribution in physics — the [Maxwell–Boltzmann distribution](/thermodynamics/the-maxwell-boltzmann-distribution). And the jitter that finally proved atoms real, vindicating Boltzmann a year too late, is the random walk of [Brownian motion](/thermodynamics/brownian-motion).
+What we add for the past is a fact: the glass began in a special state. So did the freezer, the power station, and the fuel it burned. Followed back far enough, all these beginnings lead to one. The assumption that the universe itself began with very low entropy was named the <Term slug="past-hypothesis">past hypothesis</Term> by the philosopher David Albert in 2000. With it the odds point the right way at every later time, for every glass, and in the same direction everywhere.
+
+The early universe was a hot, almost perfectly even gas, which sounds like high entropy. For a gas in a box it would be. But gravity pulls matter together, and with gravity the even state is the unlikely one. The clumped states, with stars and black holes, have far more entropy. Roger Penrose compared the beginning with the most the matter we can see could reach, about $10^{123}k_B$ if it all fell into one black hole. By the estimate at the end of section 3, a start picked at random would be as smooth as ours about once in $10^{10^{123}}$ tries.
+
+Boltzmann had seen the choice in 1897. Either the universe began in a very improbable state, or it is in equilibrium as a whole and our part of it is a passing <Term slug="fluctuation">fluctuation</Term>. The same estimate speaks against the second. A small fluctuation is enormously more likely than a large one, so we should expect to see one ordered corner with chaos around it. We see order as far as telescopes reach. Most physicists accept the special beginning. Whether it needs an explanation, or can have one, is still debated.
+
+Looked at the other way, the arrow has an end. If everything evens out, no process is left that could tell the two directions apart. This is the idea of the <Term slug="heat-death">heat death</Term>. It carries a law tested on engines and gases over to the whole universe for all time, and it assumes that no new source of low entropy turns up. Eddington put it simply: when the random element has reached its limit, "the arrow does not know which way to point".
+
+</Section>
+
+<Section index={8} title="What's next">
+
+The laws of motion are the same in both directions. The arrow comes from two things together: the number of states, which makes the way up so much wider than the way down, and a beginning so low that there has been room to climb ever since. Loschmidt and Zermelo were right about the mechanics, and Boltzmann was right about the odds.
+
+So far the molecules have only been counted. The next pages follow them one by one. The [ideal gas law](/thermodynamics/the-ideal-gas-law) comes first, and after it the [speeds of molecules](/thermodynamics/the-maxwell-boltzmann-distribution) and the [restless grains in water](/thermodynamics/brownian-motion) that ended the argument about atoms.
 
 </Section>
 

@@ -1,0 +1,55 @@
+{
+  "statement": "Interned in Denmark during the Second World War, John Kerrich tossed a coin 10,000 times and got 5067 heads. Find how far that is from the mean of a fair coin, in units of the standard deviation. Then find how many tosses it would take to bring the standard deviation down to 0.1 % of the mean.",
+  "steps": {
+    "sigma": {
+      "prompt": "Find the standard deviation of the number of heads in 10,000 tosses of a fair coin.",
+      "hint": "σ = √N/2.",
+      "commonMistakes": [
+        "gave √N = 100, twice too much",
+        "gave N/4 = 2500, which is the square of σ"
+      ]
+    },
+    "z": {
+      "prompt": "How many standard deviations above the mean is 5067?",
+      "hint": "The mean is 5000. Divide the distance from it by σ.",
+      "commonMistakes": [
+        "divided 67 by the mean in place of σ",
+        "divided by 100, which gives 0.67"
+      ]
+    },
+    "approach": {
+      "prompt": "What does the result say about the coin?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It is what a fair coin often gives, so there is no sign of a bias."
+        },
+        {
+          "id": "b",
+          "text": "The coin is biased, because a fair one would give exactly 5000.",
+          "why": "Exactly 5000 heads has a chance of only 0.8 %. A fair coin almost always misses the mean by some tens."
+        },
+        {
+          "id": "c",
+          "text": "The coin is proved to be fair.",
+          "why": "A small bias would hardly show in 10,000 tosses. The result agrees with a fair coin, and also with a very slightly unfair one."
+        },
+        {
+          "id": "d",
+          "text": "There were 67 heads too many, so the next tosses must bring more tails.",
+          "why": "The coin does not remember. Later tosses do not make up for the excess, they only make it small beside the total."
+        }
+      ]
+    },
+    "N_new": {
+      "prompt": "How many tosses make the standard deviation 0.1 % of the mean?",
+      "hint": "σ divided by the mean is 1/√N. Set it equal to 0.001.",
+      "commonMistakes": [
+        "multiplied 10,000 by ten: the ratio falls only as the square root",
+        "took 0.1 % of N in place of 0.1 % of the mean, which is N/2"
+      ]
+    }
+  },
+  "finalAnswerProse": "Kerrich's result is 1.34 standard deviations above the mean. A million tosses are needed for a spread of 0.1 %.",
+  "walkthrough": "For N = 10,000 the mean is 5000 and σ = √10,000/2 = 50.\n\n5067 lies 67 above the mean, which is 67/50 = 1.34 standard deviations. A fair coin strays at least that far, up or down, in about 18 % of such trials.\n\nThe spread as a part of the mean is (√N/2)/(N/2) = 1/√N. It is 1 % for 10,000 tosses. For 0.1 % we need √N = 1000, so N = 1,000,000.\n\nCheck: ten times the precision costs a hundred times the tosses."
+}

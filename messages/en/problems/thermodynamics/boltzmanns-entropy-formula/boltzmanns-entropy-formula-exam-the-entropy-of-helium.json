@@ -1,0 +1,55 @@
+{
+  "statement": "Find the molar entropy of helium at 300 K and 100 kPa from the Sackur–Tetrode equation. With U = (3/2)N k_B T it can be written S = R [ln(v/λ³) + 5/2] per mole, where v is the volume per atom and λ = h/√(2π m k_B T). Use m = 6.646 × 10⁻²⁷ kg, h = 6.626 × 10⁻³⁴ J·s, k_B = 1.381 × 10⁻²³ J/K and R = 8.314 J/(mol·K).",
+  "steps": {
+    "lam": {
+      "prompt": "Find the length λ, in picometres.",
+      "hint": "2π m k_B T = 1.730 × 10⁻⁴⁶ kg²·m²/s². Take its root and divide h by it.",
+      "commonMistakes": [
+        "used the mass of a mole of helium in place of that of one atom",
+        "forgot the square root"
+      ]
+    },
+    "v": {
+      "prompt": "Find the volume per atom, in cubic nanometres.",
+      "hint": "From PV = N k_B T, v = k_B T/P. One cubic nanometre is 10⁻²⁷ m³.",
+      "commonMistakes": [
+        "used 100 in place of 100 000 Pa",
+        "gave the volume of a mole"
+      ]
+    },
+    "S": {
+      "prompt": "Find the molar entropy, in J/(mol·K).",
+      "hint": "v/λ³ is about 324 000. Take the natural logarithm, add 2.5 and multiply by R.",
+      "commonMistakes": [
+        "left out the 5/2, which gives 105",
+        "did not turn picometres and nanometres into the same unit"
+      ]
+    },
+    "approach": {
+      "prompt": "Why would the same equation give too low a value for nitrogen at 300 K, even with the right mass?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nitrogen molecules are heavier, and the equation holds only for light ones.",
+          "why": "A larger mass is in the equation, and makes the entropy larger. Argon is heavier than nitrogen and is described very well."
+        },
+        {
+          "id": "b",
+          "text": "Nitrogen molecules attract one another strongly at this temperature.",
+          "why": "At 300 K and 100 kPa nitrogen is very nearly an ideal gas. Attraction would also lower the entropy, not raise it."
+        },
+        {
+          "id": "c",
+          "text": "Nitrogen molecules also turn, and the equation counts only their places and velocities."
+        },
+        {
+          "id": "d",
+          "text": "Two nitrogen atoms in a molecule are identical, so there is an additional N!.",
+          "why": "A further division would lower the count. The real entropy is higher than the equation gives, not lower."
+        }
+      ]
+    }
+  },
+  "finalAnswerProse": "λ is 50.4 pm, the volume per atom 41.4 nm³, and the molar entropy 126 J/(mol·K). Nitrogen has more, because its molecules also turn.",
+  "walkthrough": "2π m k_B T = 6.283 × 6.646 × 10⁻²⁷ × 1.381 × 10⁻²³ × 300 = 1.730 × 10⁻⁴⁶. The root is 1.315 × 10⁻²³ kg·m/s, and λ = 6.626 × 10⁻³⁴/1.315 × 10⁻²³ = 5.04 × 10⁻¹¹ m = 50.4 pm.\n\nThe volume per atom is 1.381 × 10⁻²³ × 300/10⁵ = 4.14 × 10⁻²⁶ m³ = 41.4 nm³.\n\nThe ratio v/λ³ is 41.43/(0.05038)³ = 3.24 × 10⁵. That is the number of cells for each atom, much greater than 1, so the equation may be used.\n\nIts logarithm is 12.69. The entropy is 8.314 × (12.69 + 2.5) = 126 J/(mol·K).\n\nNitrogen molecules can also turn. Each direction of the axis and each state of rotation multiplies the count, and the equation knows nothing of them."
+}

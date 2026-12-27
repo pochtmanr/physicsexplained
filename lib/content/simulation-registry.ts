@@ -2108,8 +2108,26 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   TwoBoxGasScene: lazyScene(() =>
     import("@/components/physics/microstates-and-macrostates/two-box-gas-scene").then((m) => ({ default: m.TwoBoxGasScene })),
   ),
-  BoltzmannTombstoneScene: lazyScene(() =>
-    import("@/components/physics/boltzmanns-entropy-formula/boltzmann-tombstone-scene").then((m) => ({ default: m.BoltzmannTombstoneScene })),
+  EnergySharingScene: lazyScene(() =>
+    import("@/components/physics/microstates-and-macrostates/energy-sharing-scene").then((m) => ({ default: m.EnergySharingScene })),
+  ),
+  GasListScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/gas-list-scene").then((m) => ({ default: m.GasListScene })),
+  ),
+  DiceGridScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/dice-grid-scene").then((m) => ({ default: m.DiceGridScene })),
+  ),
+  GaugeReadingScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/gauge-reading-scene").then((m) => ({ default: m.GaugeReadingScene })),
+  ),
+  MultiplicityPeakScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/multiplicity-peak-scene").then((m) => ({ default: m.MultiplicityPeakScene })),
+  ),
+  EqualVisitsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/equal-visits-scene").then((m) => ({ default: m.EqualVisitsScene })),
+  ),
+  MultiplyAddScene: lazyScene(() =>
+    import("@/components/physics/boltzmanns-entropy-formula/multiply-add-scene").then((m) => ({ default: m.MultiplyAddScene })),
   ),
   MultiplicityToEntropyScene: lazyScene(() =>
     import("@/components/physics/boltzmanns-entropy-formula/multiplicity-to-entropy-scene").then((m) => ({ default: m.MultiplicityToEntropyScene })),
@@ -2859,6 +2877,21 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ClausiusSumScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/clausius-sum-scene").then((m) => ({ default: m.ClausiusSumScene })),
   ),
+  EnsembleCopiesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/ensemble-copies-scene").then((m) => ({ default: m.EnsembleCopiesScene })),
+  ),
+  FixedEnergyStatesScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/fixed-energy-states-scene").then((m) => ({ default: m.FixedEnergyStatesScene })),
+  ),
+  AddingUpScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/adding-up-scene").then((m) => ({ default: m.AddingUpScene })),
+  ),
+  ExtensiveRangeScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/extensive-range-scene").then((m) => ({ default: m.ExtensiveRangeScene })),
+  ),
+  WeightedMeanScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/weighted-mean-scene").then((m) => ({ default: m.WeightedMeanScene })),
+  ),
   UnmixingCostScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/unmixing-cost-scene").then((m) => ({ default: m.UnmixingCostScene })),
   ),
@@ -2877,6 +2910,41 @@ export const SIMULATION_REGISTRY: Record<string, ComponentType<any>> = {
   ),
   SteamPlantScene: lazyScene(() =>
     import("@/components/physics/dictionary-thermodynamics/steam-plant-scene").then((m) => ({ default: m.SteamPlantScene })),
+  ),
+  // Thermodynamics dictionary, wave 4 set 3
+  ArrangementScaleScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/arrangement-scale-scene").then((m) => ({ default: m.ArrangementScaleScene })),
+  ),
+  ThermalEnergyLineScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/thermal-energy-line-scene").then((m) => ({ default: m.ThermalEnergyLineScene })),
+  ),
+  BoltzmannMeasuredScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/boltzmann-measured-scene").then((m) => ({ default: m.BoltzmannMeasuredScene })),
+  ),
+  IceRuleScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/ice-rule-scene").then((m) => ({ default: m.IceRuleScene })),
+  ),
+  LeftoverEntropyScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/leftover-entropy-scene").then((m) => ({ default: m.LeftoverEntropyScene })),
+  ),
+  MixingJumpScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/mixing-jump-scene").then((m) => ({ default: m.MixingJumpScene })),
+  ),
+  // Thermodynamics dictionary, wave 4 set 4
+  SettlingGasScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/settling-gas-scene").then((m) => ({ default: m.SettlingGasScene })),
+  ),
+  ReturningHandsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/returning-hands-scene").then((m) => ({ default: m.ReturningHandsScene })),
+  ),
+  EhrenfestUrnScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/ehrenfest-urn-scene").then((m) => ({ default: m.EhrenfestUrnScene })),
+  ),
+  TwoPastsScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/two-pasts-scene").then((m) => ({ default: m.TwoPastsScene })),
+  ),
+  SortingDoorScene: lazyScene(() =>
+    import("@/components/physics/dictionary-thermodynamics/sorting-door-scene").then((m) => ({ default: m.SortingDoorScene })),
   ),
 };
 

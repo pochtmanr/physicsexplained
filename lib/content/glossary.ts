@@ -1336,8 +1336,9 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "poincare-recurrence",
     category: "phenomenon",
-    relatedPhysicists: ["henri-poincare", "joseph-liouville"],
+    relatedPhysicists: ["henri-poincare", "ernst-zermelo", "ludwig-boltzmann"],
     relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
       { branchSlug: "classical-mechanics", topicSlug: "phase-space" },
     ],
   },
@@ -4066,7 +4067,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "microstate",
     category: "concept",
-    relatedPhysicists: ["james-clerk-maxwell"],
+    relatedPhysicists: ["ludwig-boltzmann", "james-clerk-maxwell"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "microstates-and-macrostates" },
       { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
@@ -4075,7 +4076,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "macrostate",
     category: "concept",
-    relatedPhysicists: ["james-clerk-maxwell"],
+    relatedPhysicists: ["ludwig-boltzmann", "james-clerk-maxwell"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "microstates-and-macrostates" },
       { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
@@ -4084,6 +4085,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "multiplicity",
     category: "concept",
+    relatedPhysicists: ["ludwig-boltzmann"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "microstates-and-macrostates" },
       { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
@@ -4092,6 +4094,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "fundamental-postulate-of-statistical-mechanics",
     category: "concept",
+    relatedPhysicists: ["ludwig-boltzmann"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "microstates-and-macrostates" },
       { branchSlug: "thermodynamics", topicSlug: "the-partition-function" },
@@ -4100,6 +4103,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "ensemble",
     category: "concept",
+    relatedPhysicists: ["josiah-willard-gibbs", "james-clerk-maxwell", "ludwig-boltzmann"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "microstates-and-macrostates" },
       { branchSlug: "thermodynamics", topicSlug: "the-partition-function" },
@@ -4108,6 +4112,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "boltzmann-constant",
     category: "unit",
+    relatedPhysicists: ["max-planck", "ludwig-boltzmann"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
       { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
@@ -4471,6 +4476,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "boltzmann-entropy-formula",
     category: "concept",
+    relatedPhysicists: ["ludwig-boltzmann", "max-planck"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
       { branchSlug: "thermodynamics", topicSlug: "microstates-and-macrostates" },
@@ -4525,8 +4531,9 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "microcanonical-ensemble",
     category: "concept",
-    relatedPhysicists: ["josiah-willard-gibbs"],
+    relatedPhysicists: ["josiah-willard-gibbs", "ludwig-boltzmann"],
     relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "microstates-and-macrostates" },
       { branchSlug: "thermodynamics", topicSlug: "the-partition-function" },
       { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
     ],
@@ -4543,7 +4550,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "loschmidt-paradox",
     category: "concept",
-    relatedPhysicists: ["josef-loschmidt"],
+    relatedPhysicists: ["josef-loschmidt", "ludwig-boltzmann"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
     ],
@@ -4551,6 +4558,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "past-hypothesis",
     category: "concept",
+    relatedPhysicists: ["ludwig-boltzmann"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
     ],
@@ -4558,7 +4566,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "maxwells-demon",
     category: "concept",
-    relatedPhysicists: ["james-clerk-maxwell"],
+    relatedPhysicists: ["james-clerk-maxwell", "leo-szilard", "rolf-landauer", "charles-bennett"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
       { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
@@ -5385,7 +5393,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "residual-entropy",
     category: "concept",
-    visualization: "ThirdLawEntropyScene",
+    visualization: "LeftoverEntropyScene",
     relatedPhysicists: ["linus-pauling", "william-giauque"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-third-law" },
@@ -5499,7 +5507,7 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
   {
     slug: "h-theorem",
     category: "concept",
-    relatedPhysicists: ["ludwig-boltzmann", "josef-loschmidt"],
+    relatedPhysicists: ["ludwig-boltzmann", "josef-loschmidt", "ernst-zermelo"],
     relatedTopics: [
       { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
     ],

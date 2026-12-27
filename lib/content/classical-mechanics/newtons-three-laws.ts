@@ -127,7 +127,7 @@ export const equations: readonly Equation[] = [
       { solvesFor: "a", tex: "\\mathbf a = \\frac{\\sum \\mathbf F}{m}" },
       { solvesFor: "m", tex: "m = \\frac{\\left|\\sum \\mathbf F\\right|}{|\\mathbf a|}" },
     ],
-    relatedTopicSlugs: [T, "circular-motion", "friction-and-drag"],
+    relatedTopicSlugs: [T, "circular-motion", "friction-and-drag", "the-arrow-of-time"],
     relatedEquations: ["newtons-first-law", "newtons-second-law-momentum", "net-force-summation", "weight-equation", "centripetal-force", "sliding-acceleration-on-slope", "acceleration-definition", "free-fall-acceleration", "apparent-weight", "fictitious-force-linear", "rotating-frame-second-law"],
     terms: ["newtons-laws-of-motion", "force", "mass", "acceleration"],
   },

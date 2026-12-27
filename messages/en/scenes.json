@@ -25289,5 +25289,1572 @@
       },
       "limits": "An ideal cycle with the properties of real water (IAPWS). The machines are not drawn to scale, and the time spent in each has no meaning. The heat enters and leaves at a steady rate here. Real turbines and pumps lose work, and large plants also use reheating and feed-water heating. With an open exhaust the air plays the part of the condenser, and the boiler gets fresh water."
     }
+  },
+  "coinMultiplicity": {
+    "aria": "{n} coins, some heads and some tails, above a histogram of how many heads came up in many throws, with a bell curve drawn over the bars",
+    "lastTitle": "Last throw",
+    "heads": "heads",
+    "tails": "tails",
+    "axisHeads": "heads in one throw, k",
+    "axisShare": "Share of throws (%)",
+    "throws": "Throws of all the coins",
+    "last": "Heads in the last throw",
+    "ways": "Ways to get that many",
+    "spread": "Spread counted",
+    "expected": "Spread √N/2",
+    "relative": "Spread / mean",
+    "coins": "Coins thrown together (N)",
+    "whole": "All counts, 0 to N",
+    "closeUp": "Close-up of the middle",
+    "guide": {
+      "items": {
+        "throws": {
+          "label": "Throws of all the coins",
+          "text": "How many times all N coins have been thrown together. Each throw adds one to a single bar."
+        },
+        "last": {
+          "label": "Heads in the last throw",
+          "text": "The macrostate of the last throw. The coins above show its microstate: which of them are heads. The dot under the bars marks the count."
+        },
+        "ways": {
+          "label": "Ways to get that many",
+          "text": "The multiplicity: how many different rows of heads and tails have this number of heads."
+        },
+        "spread": {
+          "label": "Spread counted",
+          "text": "The standard deviation of the counts so far. The shaded band reaches one predicted spread on either side of the mean."
+        },
+        "expected": {
+          "label": "Spread √N/2",
+          "text": "The value the theory gives. The curve is the bell curve of this width."
+        },
+        "relative": {
+          "label": "Spread / mean",
+          "text": "The spread as a part of the mean, N/2. It equals one over the square root of N."
+        },
+        "coins": {
+          "label": "Coins",
+          "text": "From 10 to 1000 coins in one throw. A new number starts a new tally."
+        },
+        "view": {
+          "label": "View",
+          "text": "The whole range of possible counts, or the part around the middle, four and a half spreads to each side."
+        },
+        "run": {
+          "label": "Time",
+          "text": "One throw at first, then faster and faster, up to 5000 throws."
+        }
+      },
+      "formulas": {
+        "ways": "The number of ways to choose which k of the N coins are heads.",
+        "spread": "The width of the heap of counts, and its share of the mean N/2."
+      },
+      "try": {
+        "1": "Set 10 coins and let the run finish. About one throw in four gives five heads. Now drag the time back to the start: a few throws show no pattern at all.",
+        "2": "Go to 1000 coins with the whole range in view. The heap is now a needle in the middle, though the spread has grown from 1.6 heads to 16.",
+        "3": "Switch to the close-up and move between 100 and 1000 coins. The bell has the same shape both times. Only the numbers under it change.",
+        "4": "Drag the time slowly and watch the coins. Their pattern is new every time, while the number of heads hardly moves."
+      },
+      "limits": "The throws are simulated, with coins that are exactly fair and take no notice of each other, and always from the same start. The bell curve is an approximation: for ten coins it stands 2.5 % too high in the middle, and from a hundred on the difference cannot be seen. The bars are one per number of heads. At a thousand coins in the whole view they are thinner than a pixel."
+    }
+  },
+  "twoBoxGas": {
+    "aria": "{n} molecules moving in a box thought of as two halves, and a histogram of how many of them were found in the first half",
+    "first": "first half",
+    "second": "second half",
+    "axisCount": "molecules in the first half, k",
+    "axisShare": "Share of counts (%)",
+    "now": "First half now",
+    "counts": "Counts made",
+    "spread": "Typical swing",
+    "all": "All in the first half: 1 count in",
+    "molecules": "Molecules (N)",
+    "guide": {
+      "items": {
+        "now": {
+          "label": "First half now",
+          "text": "How many of the drawn molecules are in the first half at this moment. The dot under the bars marks the number."
+        },
+        "counts": {
+          "label": "Counts made",
+          "text": "How often the first half has been counted for the bars. Between two counts the gas is left alone long enough to forget the one before."
+        },
+        "spread": {
+          "label": "Typical swing",
+          "text": "One standard deviation of the share found in the first half, 1/(2√N). It is the shaded band."
+        },
+        "all": {
+          "label": "All in the first half",
+          "text": "On average one count in 2 to the power N finds every molecule there."
+        },
+        "molecules": {
+          "label": "Molecules",
+          "text": "From 4 to 500 molecules in the same box."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Moves through the run. The molecules are followed in slow motion, while the counting goes ever faster."
+        }
+      },
+      "formulas": {
+        "chance": "The chance of finding k of the N molecules in the first half. The curve joins these values.",
+        "swing": "The typical swing of the share in the first half."
+      },
+      "try": {
+        "1": "Take 4 molecules and let the run finish. In one count out of 16 the whole gas is in the first half. No push was needed.",
+        "2": "Take 20. The even split is still the most likely one, but it turns up in fewer than one count out of five.",
+        "3": "Go to 500. The share of the first half now stays within about two per cent of one half in two counts out of three, and the picture looks uniform.",
+        "4": "Drag the time with 10 molecules and follow the dot. It wanders inside the shaded band most of the time, and now and then well outside it."
+      },
+      "limits": "A flat box in slow motion, with molecules that pass through one another and bounce only off the walls. The bars are not taken from the slow picture: each count is a fresh random microstate, with every molecule as likely to be in one half as in the other, which is what a long wait would give. The run always starts the same way."
+    }
+  },
+  "energySharing": {
+    "aria": "Solid A of {a} oscillators and solid B of {b} share {q} quanta. Above, the chance of every split of the energy; below, the entropies of A, of B and of both together, with the slopes of the first two",
+    "axisChance": "Chance of the split (%)",
+    "axisEntropy": "Entropy (k_B)",
+    "axisQuanta": "quanta in A",
+    "split": "Quanta in A + B",
+    "tA": "Temperature of A",
+    "tB": "Temperature of B",
+    "waysA": "Ways for A",
+    "waysB": "Ways for B",
+    "both": "Ways for both",
+    "peak": "Most probable split",
+    "flow": "Energy tends to go",
+    "aToB": "from A to B",
+    "bToA": "from B to A",
+    "none": "neither way",
+    "start": "Quanta in A at the start",
+    "sizeA": "Oscillators in A",
+    "sizeB": "Oscillators in B",
+    "quanta": "Quanta in all",
+    "toPeak": "Go to the most probable split",
+    "guide": {
+      "items": {
+        "split": {
+          "label": "Quanta in A + B",
+          "text": "How the energy is divided at this moment. It is the upright line in both graphs."
+        },
+        "tA": {
+          "label": "Temperature of A",
+          "text": "One over the slope of A's entropy at the present split, the solid line through its dot. A steep slope means a cold body."
+        },
+        "tB": {
+          "label": "Temperature of B",
+          "text": "The same for B. Its entropy, the dashed curve, falls to the end of the graph, because every quantum given to A is one that B has lost."
+        },
+        "waysA": {
+          "label": "Ways for A",
+          "text": "The number of ways to spread A's quanta over its oscillators."
+        },
+        "waysB": {
+          "label": "Ways for B",
+          "text": "The same for solid B."
+        },
+        "both": {
+          "label": "Ways for both",
+          "text": "The product of the two numbers. The bars show it as a share of all microstates, the thick curve shows its logarithm."
+        },
+        "peak": {
+          "label": "Most probable split",
+          "text": "The split with the most ways, marked by the dashed upright line."
+        },
+        "flow": {
+          "label": "Energy tends to go",
+          "text": "Towards the split with more ways, which is from the hotter solid to the colder one."
+        },
+        "start": {
+          "label": "Quanta in A at the start",
+          "text": "Places the energy by hand and stops the run."
+        },
+        "sizes": {
+          "label": "Oscillators",
+          "text": "The size of each solid. Every oscillator can hold any whole number of quanta."
+        },
+        "quanta": {
+          "label": "Quanta in all",
+          "text": "The total energy, which never changes while the solids exchange it."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Play lets single quanta hop between oscillators chosen at random."
+        }
+      },
+      "formulas": {
+        "ways": "Ways to spread q quanta over N oscillators.",
+        "slope": "One over the temperature is the slope of the entropy against the energy."
+      },
+      "try": {
+        "1": "Press Play with the first settings. A starts with 135 of the 150 quanta, and in a few seconds it is down to about 50. No rule told the energy where to go.",
+        "2": "Drag the start from one end to the other and compare the two slopes. Before the peak A's is the steeper, beyond it B's. At the peak they are equally steep, one up and one down.",
+        "3": "Go to the most probable split. The two temperatures agree to within one per cent, although B holds twice as many quanta as A.",
+        "4": "Give each solid 10 oscillators and 10 quanta to share, and play. The split swings widely now, and energy often runs from the colder solid to the hotter."
+      },
+      "limits": "A model: identical oscillators, one size of quantum, and a contact that lets energy through and nothing else. The time scale is invented. Entropy is drawn in units of the Boltzmann constant, temperature in units of one quantum divided by it. For small solids the peak and equal temperatures can differ by a quantum or so, and a solid with no quanta has no useful temperature by this formula. With more matter both blemishes vanish."
+    }
+  },
+  "multiplyAdd": {
+    "aria": "Two sets of coins, A and B. A table has one square for every arrangement of A paired with every arrangement of B. Bars compare the counts and their logarithms, laid end to end and for both sets together",
+    "pairs": "Arrangements of A with B",
+    "counts": "Counts",
+    "logs": "Their logarithms",
+    "endToEnd": "A, then B",
+    "together": "both",
+    "omegaA": "Arrangements of A",
+    "omegaB": "Arrangements of B",
+    "omega": "Arrangements of both",
+    "sum": "Logarithms of A and B added",
+    "joined": "Logarithm for both",
+    "entropy": "Entropy of both",
+    "coinsA": "Coins in A",
+    "coinsB": "Coins in B",
+    "pair": "One arrangement",
+    "guide": {
+      "items": {
+        "omegaA": {
+          "label": "Arrangements of A",
+          "text": "Each coin shows one of two faces, so n coins can lie in 2ⁿ ways. A full disc is heads, a ring is tails."
+        },
+        "omegaB": {
+          "label": "Arrangements of B",
+          "text": "The same for the second set. Its coins stand along the side of the table."
+        },
+        "omega": {
+          "label": "Arrangements of both",
+          "text": "The number of squares in the table: the count of A times the count of B."
+        },
+        "sum": {
+          "label": "Logarithms of A and B added",
+          "text": "The natural logarithm of each count, one laid after the other."
+        },
+        "joined": {
+          "label": "Logarithm for both",
+          "text": "The natural logarithm of the number of squares. It always equals the sum."
+        },
+        "entropy": {
+          "label": "Entropy of both",
+          "text": "That logarithm times the Boltzmann constant. It counts only the ways the coins can lie, not the far larger entropy of the metal."
+        },
+        "coinsA": {
+          "label": "Coins in A",
+          "text": "The size of the first set, from 1 to 5. Every coin doubles the number of its arrangements."
+        },
+        "coinsB": {
+          "label": "Coins in B",
+          "text": "The size of the second set, from 1 to 5."
+        },
+        "pair": {
+          "label": "One arrangement",
+          "text": "Steps through the squares of the table one by one, and shows how the coins lie in each."
+        }
+      },
+      "formulas": {
+        "product": "The counts of two independent systems multiply.",
+        "sum": "The logarithm turns the product into a sum, so the entropies add."
+      },
+      "try": {
+        "1": "Start with 3 coins and 2. The counts laid end to end reach 12, but there are 32 squares. The two logarithms, 2.08 and 1.39, end exactly where the logarithm for both ends.",
+        "2": "Raise A from 2 coins to 4. Its count goes from 4 to 16, the square. Its logarithm goes from 1.39 to 2.77, the double.",
+        "3": "Set one coin each. Now 2 + 2 and 2 × 2 are both 4. It is a coincidence: add a single coin and the counts no longer match, while the logarithms still do.",
+        "4": "Move through the arrangements with the last slider. Every lie of A comes up once with every lie of B. That is why the counts multiply."
+      },
+      "limits": "The bars for the counts are drawn so that the count for both fills the width. The bars for the logarithms keep one scale, which ends at ten coins, so their growth can be compared. The coins stand for any two systems that do not affect each other. For a real gas the counts have some 10²⁴ digits, and no table could show them."
+    }
+  },
+  "multiplicityToEntropy": {
+    "aria": "A box divided into small cells, with a gas on either side of a wall. The wall can be taken away and put back. Below, bars show how much the entropy changes because of the added room and because of swaps that do not count",
+    "gasA": "gas A",
+    "gasB": "gas B",
+    "stageStart": "Wall in place: no change yet",
+    "stageOpen": "Wall gone: more cells for all",
+    "stageBack": "Wall back: still mixed",
+    "stageBackSame": "Wall back: as it was before",
+    "room": "More room",
+    "swaps": "Swaps that do not count",
+    "change": "Change of entropy",
+    "growth": "Arrangements multiplied by",
+    "even": "Once spread evenly",
+    "takeAway": "Take the wall away",
+    "putBack": "Put the wall back",
+    "different": "Two gases",
+    "same": "The same gas twice",
+    "amount": "Amount of each",
+    "guide": {
+      "items": {
+        "room": {
+          "label": "More room",
+          "text": "The entropy gained because each molecule can be in twice as many cells, counted as if every molecule carried a number."
+        },
+        "swaps": {
+          "label": "Swaps that do not count",
+          "text": "Exchanging two molecules of one gas makes no new arrangement. With the same gas on both sides this takes off all that the room had added. With two gases it takes off nothing, because an exchange across the box does make a new arrangement."
+        },
+        "change": {
+          "label": "Change of entropy",
+          "text": "The two entries together, measured from the start."
+        },
+        "growth": {
+          "label": "Arrangements multiplied by",
+          "text": "The factor by which the number of arrangements has grown. The number in brackets is a power of ten, and is itself enormous."
+        },
+        "even": {
+          "label": "Once spread evenly",
+          "text": "The change of entropy when each gas is half on one side and half on the other. For two gases it is 2N k ln 2."
+        },
+        "wall": {
+          "label": "Wall",
+          "text": "Takes the wall away or puts it back. A molecule stays in the half where the returning wall finds it."
+        },
+        "gases": {
+          "label": "Gases",
+          "text": "Two different gases, or one gas on both sides."
+        },
+        "amount": {
+          "label": "Amount of each",
+          "text": "Moles of gas on each side at the start. Twice the amount gives twice the entropy."
+        }
+      },
+      "formulas": {
+        "mixing": "Each of the 2N molecules has twice as many cells. The size of the cells does not matter.",
+        "swaps": "The number of arrangements of N identical molecules in M cells."
+      },
+      "try": {
+        "1": "Before you touch the wall, look at the bars. They are empty, because nothing has changed yet.",
+        "2": "Take the wall away with two gases. The entropy climbs to about 11.5 J/K for a mole of each, and the number of arrangements has grown by a factor of 10 to the power 3.6 × 10²³.",
+        "3": "Put the wall back. The gases do not sort themselves, and the entropy stays where it was. Only starting again brings the first state back.",
+        "4": "Choose the same gas twice and take the wall away. The molecules wander just as before, but what the room adds, the swaps take off. The change is zero."
+      },
+      "limits": "A simulation in two dimensions with 80 molecules on each side that do not collide with each other. Each stands for a very large number of real ones. The cells are drawn large so that they can be seen; any smaller size gives the same change. With so few molecules the shares tremble, and the entropy with them. For one gas the exact count leaves a remainder of about 10⁻²² J/K, far too small to show, and the figure calls it zero."
+    }
+  },
+  "reversibleMovies": {
+    "aria": "Two boxes of discs side by side, four discs in one and a crowd in the other, each above a graph of how many discs are in the top half as the film runs",
+    "few": "A few discs",
+    "crowd": "A crowd",
+    "topAxis": "In the top half",
+    "timeAxis": "Film time",
+    "fewOdds": "Few discs, odds for forwards",
+    "crowdOdds": "Crowd, odds for forwards",
+    "odds": "{odds} to 1",
+    "forwards": "As filmed",
+    "backwards": "Backwards",
+    "surprise": "Surprise me",
+    "count": "Discs in the crowd",
+    "asFilmed": "Both films run as they were taken.",
+    "reversed": "Both films run backwards. Every collision still obeys the same laws.",
+    "guess": "Each film may be running either way. Watch to the end, then see if you were right.",
+    "fewForthCrowdForth": "Neither film was reversed.",
+    "fewBackCrowdForth": "The few discs ran backwards. The crowd ran as filmed.",
+    "fewForthCrowdBack": "The few discs ran as filmed. The crowd ran backwards.",
+    "fewBackCrowdBack": "Both films ran backwards.",
+    "guide": {
+      "items": {
+        "few": {
+          "label": "Few discs",
+          "text": "Four discs that start anywhere in the box. The film opens and closes with two of them in the top half, so nothing favours either direction. The odds are even."
+        },
+        "crowd": {
+          "label": "Crowd",
+          "text": "All its discs start in the top half. The odds compare the number of ways to share them out as at the end of the film with the one way to have them all in the top half."
+        },
+        "direction": {
+          "label": "Direction",
+          "text": "Show both films as they were taken, or both in reverse. Surprise me picks a direction for each film by chance and tells you at the end."
+        },
+        "count": {
+          "label": "Discs in the crowd",
+          "text": "From 2 to 100. The crowd always starts in the top half."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "Drag through the film. The graphs show how many discs are in the top half at each moment."
+        }
+      },
+      "formulas": {
+        "odds": "The odds for a film running forwards. Ω counts the ways to share the discs between the two halves, at the start and at the end."
+      },
+      "try": {
+        "1": "Play both films as filmed, then backwards. The few discs look natural both ways. The crowd gathers in the top half, and nobody would believe it.",
+        "2": "Press Surprise me a few times. You will be right about the crowd every time, and about the four discs only by luck.",
+        "3": "Set the crowd to 2. The odds fall to 2 to 1, and its film no longer gives much away.",
+        "4": "Go up from there: 5 to 1 with 5 discs, 252 to 1 with 10, and about 10²⁹ to 1 with 100."
+      },
+      "limits": "The discs move in two dimensions, in slow motion, and those of the crowd are drawn larger than they are. A film run backwards is the same film in reverse order. Discs whose velocities are turned round do follow it: that was checked by moving them with the laws of collision. The odds look only at how the discs are shared between the halves at the two ends of the film. They belong to the film as it was taken, whichever way it is being shown, and they suppose that a film is as likely to begin with the one sharing as with the other. In a box left alone for a long time, spreading and gathering would be equally frequent."
+    }
+  },
+  "ensembleCopies": {
+    "aria": "Above, many copies of one box with eight molecules, all at the same instant, with one copy marked. Below, a graph against time of the number of molecules in the first half: the mean over time for the marked copy, and the mean over all copies at each instant",
+    "snapshot": "{count} copies at one instant",
+    "countAxis": "Molecules in the first half",
+    "timeAxis": "time (s)",
+    "now": "In the marked copy now",
+    "timeMean": "Its mean over time so far",
+    "copyMean": "Mean over the copies now",
+    "expected": "Mean over all states",
+    "wall": "Middle walls",
+    "open": "Open",
+    "closed": "Closed",
+    "copies": "Copies",
+    "copy": "Marked copy",
+    "guide": {
+      "items": {
+        "now": {
+          "label": "In the marked copy now",
+          "text": "How many of its eight molecules are in the first half. The faint line follows this number through time."
+        },
+        "timeMean": {
+          "label": "Its mean over time so far",
+          "text": "Watch one copy and average everything seen since the start. The thick line settles slowly, because it needs time."
+        },
+        "copyMean": {
+          "label": "Mean over the copies now",
+          "text": "Look at every copy at one instant and average. No waiting is needed, but the number of copies limits how exact it is."
+        },
+        "expected": {
+          "label": "Mean over all states",
+          "text": "Each molecule is as likely to be in one half as in the other, so the mean is 4 of 8. It is the dashed level line."
+        },
+        "wall": {
+          "label": "Middle walls",
+          "text": "Open, the molecules cross at random times. Closed, every copy keeps for ever the number it started with."
+        },
+        "copies": {
+          "label": "Copies",
+          "text": "The size of the ensemble. The real idea has no limit on it."
+        },
+        "copy": {
+          "label": "Marked copy",
+          "text": "Chooses the copy that is followed through time."
+        },
+        "run": {
+          "label": "Time",
+          "text": "Twenty seconds of the model. A molecule crosses 1.5 times a second on average."
+        }
+      },
+      "formulas": {
+        "copies": "The ensemble average: add up the value in every copy at one instant, divide by the number of copies.",
+        "time": "The time average: follow one copy for a long time."
+      },
+      "try": {
+        "1": "Let it run to the end. The mean over time of the marked copy settles near 4, and the mean over 40 copies has been near 4 all along.",
+        "2": "Close the middle walls. The marked copy started with 6 molecules in the first half and keeps them, so its mean over time is 6 for ever. The mean over the copies is still close to 4.",
+        "3": "With the walls closed, mark other copies in turn. Each has its own steady number. One system can no longer stand for all of them.",
+        "4": "Open the walls and go from 60 copies down to 5. The mean over the copies now jumps about: a small ensemble is a rough one."
+      },
+      "limits": "A model of an ideal gas: each molecule crosses at random and takes no notice of the others. Real molecules follow laws of motion, and whether their time average equals the ensemble average is then a question about those laws. An ensemble in theory has as many copies as you like. Here there are at most 60."
+    }
+  },
+  "fixedEnergyStates": {
+    "aria": "A solid of {oscillators} oscillators holds {quanta} quanta of energy. Above, all {count} ways of sharing them, one small picture each. Below, the share of these states in which the first oscillator holds each number of quanta",
+    "all": "All {count} states",
+    "shareAxis": "Share of the states (%)",
+    "quantaAxis": "quanta on the first oscillator",
+    "states": "States in all",
+    "holding": "With {n} on the first",
+    "share": "Their share",
+    "huge": "In a solid without end",
+    "chosen": "Quanta on the first",
+    "oscillators": "Oscillators",
+    "quanta": "Quanta in all",
+    "guide": {
+      "items": {
+        "states": {
+          "label": "States in all",
+          "text": "Every way of sharing the energy. Each picture is one state: a column for every oscillator, a block for every quantum."
+        },
+        "holding": {
+          "label": "With this number on the first",
+          "text": "How many of the states leave the first oscillator with the chosen number of quanta. They are the tinted pictures."
+        },
+        "share": {
+          "label": "Their share",
+          "text": "Since all states are equally likely, this share is a probability. It is the strong bar."
+        },
+        "huge": {
+          "label": "In a solid without end",
+          "text": "The same probability if the solid were endless, with the same energy per oscillator. It is the dashed line, and it falls by one fixed factor for every quantum."
+        },
+        "chosen": {
+          "label": "Quanta on the first",
+          "text": "Picks the states to tint. The first oscillator is the first column of every picture."
+        },
+        "oscillators": {
+          "label": "Oscillators",
+          "text": "From two to four, so that every state still fits on the screen."
+        },
+        "quanta": {
+          "label": "Quanta in all",
+          "text": "The fixed energy of the solid. No state with another energy belongs to the ensemble."
+        }
+      },
+      "formulas": {
+        "all": "The number of states of N oscillators with q quanta.",
+        "share": "Fix n quanta on one oscillator and count the ways to share the rest among the others."
+      },
+      "try": {
+        "1": "Start with four oscillators and six quanta: 84 states. In 28 of them, one third, the first oscillator has nothing at all.",
+        "2": "Raise the number on the first oscillator step by step. The states number 28, 21, 15, 10, 6, 3 and 1. Every quantum it takes leaves fewer for the others to arrange.",
+        "3": "Set two oscillators. All bars are now equal, because the second oscillator has exactly one way to take what is left. It is the other oscillators that make the bars fall.",
+        "4": "Set one quantum and go from two to four oscillators. The first has the quantum in 1 state of 2, then 1 of 3, then 1 of 4."
+      },
+      "limits": "A model solid with one size of quantum. The dashed line joins values that exist only at whole numbers. For four oscillators the bars only roughly follow it; for real solids, with some 10²³ atoms, no measurement could tell the two apart."
+    }
+  },
+  "addingUp": {
+    "aria": "A tank of argon gas divided by a line into part A and part B. Bars for mass, volume, energy, heat capacity and entropy lie end to end and give the value of the whole. Bars for temperature, pressure and density have the same length in both parts",
+    "extensive": "Extensive: end to end",
+    "intensive": "Intensive: the same in each part",
+    "mass": "Mass",
+    "volume": "Volume",
+    "energy": "Energy",
+    "heatCapacity": "Heat capacity",
+    "entropy": "Entropy",
+    "temperature": "Temperature",
+    "pressure": "Pressure",
+    "density": "Density",
+    "partA": "Gas in part A",
+    "partB": "Gas in part B",
+    "guide": {
+      "items": {
+        "mass": {
+          "label": "Mass",
+          "text": "39.9 g for each mole of argon."
+        },
+        "volume": {
+          "label": "Volume",
+          "text": "24.9 L for each mole at 300 K and 1 bar."
+        },
+        "energy": {
+          "label": "Energy",
+          "text": "The energy of motion of the atoms, 3.74 kJ for each mole."
+        },
+        "heatCapacity": {
+          "label": "Heat capacity",
+          "text": "The heat that warms the gas by one kelvin at constant volume, 12.5 J/K for each mole."
+        },
+        "entropy": {
+          "label": "Entropy",
+          "text": "155 J/K for each mole in this state."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "300 K in A, 300 K in B, and 300 K in the whole. Adding the two would mean nothing."
+        },
+        "pressure": {
+          "label": "Pressure",
+          "text": "1 bar everywhere. The two parts push on each other equally, which is why the border stays where it is."
+        },
+        "density": {
+          "label": "Density",
+          "text": "Mass divided by volume. Both grow together, so the ratio stays."
+        },
+        "partA": {
+          "label": "Gas in part A",
+          "text": "How much of the gas lies on A's side of the line."
+        },
+        "partB": {
+          "label": "Gas in part B",
+          "text": "How much lies on B's side."
+        }
+      },
+      "formulas": {
+        "adds": "An extensive quantity of the whole is the sum over the parts.",
+        "ratio": "The ratio of two extensive quantities is intensive: the size cancels."
+      },
+      "try": {
+        "1": "Start with 1 mol and 2 mol. The first five bars of B are twice as long as those of A. The last three are equal.",
+        "2": "Set 1 mol and 1.5 mol, then double both to 2 and 3. Every end-to-end bar becomes twice as long. The equal bars do not move.",
+        "3": "Divide the energy by the mass for any setting. It is 93.7 J/g every time. A ratio of two extensive quantities does not know the size.",
+        "4": "Give both parts the same amount. The whole then has exactly twice of every extensive quantity. That is the usual test."
+      },
+      "limits": "An ideal gas whose two parts are in the same state. If A and B were at different temperatures, mass, energy and entropy would still add, but there would be no single temperature for the whole until heat had passed between them. Energy leaves out what is stored inside the atoms, which does not change here."
+    }
+  },
+  "extensiveRange": {
+    "aria": "A graph with powers of ten on both axes. Against the radius of a ball of water, one falling line shows how much its surface matters and one rising line how much its own gravity matters. They cross near eleven metres, far below one part in a thousand million",
+    "shareAxis": "Share of the evaporation energy",
+    "radiusAxis": "radius of the ball",
+    "molecules": "Molecules",
+    "surface": "Surface",
+    "gravity": "Own gravity",
+    "doubling": "Twice the water, energy",
+    "radius": "Radius",
+    "guide": {
+      "items": {
+        "molecules": {
+          "label": "Molecules",
+          "text": "How many molecules of water a ball of this radius holds."
+        },
+        "surface": {
+          "label": "Surface",
+          "text": "Molecules at the surface have fewer neighbours and are easier to take away. This is what the surface saves, as a share of the heat that evaporates the water."
+        },
+        "gravity": {
+          "label": "Own gravity",
+          "text": "The extra energy needed to pull the ball apart against the attraction of all its parts for one another, as the same kind of share."
+        },
+        "doubling": {
+          "label": "Twice the water, energy",
+          "text": "What happens to the energy that takes the ball apart if the ball holds twice the water. For an extensive quantity the factor is exactly 2."
+        },
+        "radius": {
+          "label": "Radius",
+          "text": "From one nanometre to ten thousand kilometres. Every step multiplies the radius by 1.26, which doubles the water."
+        }
+      },
+      "formulas": {
+        "surface": "Surface energy, the surface tension times the area, against the heat of evaporation. It falls as 1/r.",
+        "gravity": "Energy of the ball's own gravity against the same heat. It grows as r²."
+      },
+      "try": {
+        "1": "Start at 1 nm, a droplet of 140 molecules. The surface takes 8.9% off the energy, and twice the water needs 2.04 times the energy.",
+        "2": "Go to 1 mm, a small raindrop. The share of the surface is below one part in ten million. Twice the water, twice the energy.",
+        "3": "Find where the two lines cross, near 11 m. There both effects are under one part in a hundred thousand million. Water is never closer to extensive than here.",
+        "4": "Go to 4000 km, somewhat bigger than Mars. Gravity now asks for as much energy as evaporation does, and doubling the water multiplies the energy by about 2.6."
+      },
+      "limits": "The ball is at 25 °C, with the same density and surface tension at every size. Both are rough for a droplet of a hundred molecules, and a real ball of water as large as a planet would be squeezed and hot inside. The shares show where proportion fails, not exact energies."
+    }
+  },
+  "weightedMean": {
+    "aria": "Above, two bodies A and B drawn as long as their shares of the weight. Below, a straight line from the value of B to the value of A. The value of the pair is the point on the line above the border between the two bodies",
+    "temperature": "Temperature",
+    "density": "Density",
+    "pressure": "Pressure",
+    "temperatureAxis": "Final temperature (°C)",
+    "densityAxis": "Mean density (kg/L)",
+    "pressureAxis": "Final pressure (bar)",
+    "temperatureShare": "A's share of heat capacity (%)",
+    "densityShare": "A's share of volume (%)",
+    "pressureShare": "A's share of volume (%)",
+    "a": "Body A",
+    "b": "Body B",
+    "weight": "Weight of A",
+    "joined": "The pair",
+    "plain": "Plain mean",
+    "quantity": "Quantity",
+    "sizeA": "Size of A",
+    "sizeB": "Size of B",
+    "valueB": "Value of B",
+    "guide": {
+      "items": {
+        "a": {
+          "label": "Body A",
+          "text": "Water at 20 °C, a block of cork, or a tank of gas at 1 bar."
+        },
+        "b": {
+          "label": "Body B",
+          "text": "Copper, a block of a heavier material (iron at the start), or a second tank of the same gas."
+        },
+        "weight": {
+          "label": "Weight of A",
+          "text": "The part A plays in the mean. For temperature it is A's share of the heat capacity, for the other two its share of the volume."
+        },
+        "joined": {
+          "label": "The pair",
+          "text": "The value for both bodies together, the large ring on the line."
+        },
+        "plain": {
+          "label": "Plain mean",
+          "text": "Half of the sum of the two values, the dotted level line. It is right only if the two weights are equal."
+        },
+        "line": {
+          "label": "The line",
+          "text": "Where the pair can lie. It never leaves the range between the two values, however large the bodies are."
+        },
+        "quantity": {
+          "label": "Quantity",
+          "text": "Temperature: the bodies touch and share heat. Density: the blocks are glued together. Pressure: a tap between the tanks is opened."
+        },
+        "sizes": {
+          "label": "Size of A and of B",
+          "text": "Kilograms for the temperature, litres for the density and the pressure."
+        },
+        "valueB": {
+          "label": "Value of B",
+          "text": "The value of the second body before the two are joined."
+        }
+      },
+      "formulas": {
+        "temperature": "Final temperature of two bodies with constant heat capacities.",
+        "ratio": "The density of the pair: mass and volume add, and the ratio is taken last."
+      },
+      "try": {
+        "1": "Start with 1 kg of water at 20 °C and 1 kg of copper at 80 °C. They end at 25.1 °C, not at 50 °C. Water carries 92% of the heat capacity.",
+        "2": "Take 10 kg of copper. Even now the water holds more than half of the heat capacity, and the end is at 48.7 °C.",
+        "3": "Choose density. One litre of cork and one of iron have a mean of 4.06 kg/L and sink in water. It takes ten times as much cork to come down to 0.93 kg/L, and the pair floats.",
+        "4": "Choose pressure, with 1 bar in A and 5 bar in B. Equal tanks end at 3 bar. Make A three times as large and they end at 2 bar."
+      },
+      "limits": "No heat is lost to the surroundings, the heat capacities do not change with temperature, and nothing melts. The gas is ideal, at one temperature before and after. Blocks are glued and not mixed: liquids that mix can shrink, and then the volumes no longer add."
+    }
+  },
+  "gasList": {
+    "aria": "{n} nitrogen molecules moving in a flat box, with a table of the place and velocity of each one",
+    "numbers": "Numbers in the list",
+    "time": "Time",
+    "energy": "Energy of all molecules",
+    "molecules": "Molecules",
+    "guide": {
+      "items": {
+        "numbers": {
+          "label": "Numbers in the list",
+          "text": "Two for the place and two for the velocity of every molecule. Together they are the microstate."
+        },
+        "time": {
+          "label": "Time",
+          "text": "Time that passes for the gas, in picoseconds. One picosecond is a millionth of a millionth of a second."
+        },
+        "energy": {
+          "label": "Energy of all molecules",
+          "text": "The energy of motion, added up over the whole list. It stays the same while every line of the list changes."
+        },
+        "molecules": {
+          "label": "Molecules",
+          "text": "Adds a molecule to the box, and a line to the list."
+        },
+        "place": {
+          "label": "x and y",
+          "text": "Where the molecule is, measured from a corner of the box, in nanometres."
+        },
+        "motion": {
+          "label": "vₓ and vᵧ",
+          "text": "How fast it moves along each side, in metres per second. The arrows show the same. At a wall one of the two changes its sign."
+        },
+        "run": {
+          "label": "Time slider",
+          "text": "Moves through the run. The same moment always gives the same list."
+        }
+      },
+      "formulas": {
+        "numbers": "Numbers that fix the microstate of N simple molecules, in this flat box and in a real one."
+      },
+      "try": {
+        "1": "Stop the run and read one line. It tells you where that molecule is and where it will go next.",
+        "2": "Let it run and watch the energy. All the numbers in the table change, and this one does not.",
+        "3": "Go from 1 molecule to 6. The list grows from 4 numbers to 24. A real gas needs six for each molecule, not four.",
+        "4": "Put the pointer on a line of the table. A ring marks the molecule it belongs to."
+      },
+      "limits": "Nitrogen at 300 K in a flat box with sides of 10 nm, slowed down 200 thousand million times. The molecules are drawn much too large, pass through one another and bounce only off the walls. A real molecule also turns and vibrates, which adds more numbers. In quantum physics place and velocity cannot both be listed exactly, and a microstate is a quantum state instead."
+    }
+  },
+  "diceGrid": {
+    "aria": "A table of the 36 results of two dice with those that add up to {sum} marked, and a bar graph of the chance of every sum beside the shares found in 3600 throws",
+    "grid": "First die across, second down",
+    "chanceAxis": "Chance (%)",
+    "sumAxis": "sum of the two dice",
+    "thrownShort": "thrown",
+    "ways": "Results with this sum",
+    "chance": "Chance by counting",
+    "thrown": "Share of 3600 throws",
+    "sum": "Sum",
+    "count": "5 + 6 and 6 + 5 are",
+    "ordered": "two results",
+    "unordered": "one result",
+    "guide": {
+      "items": {
+        "ways": {
+          "label": "Results with this sum",
+          "text": "The marked squares, out of all squares. Each square is one microstate of the pair: what the first die shows and what the second shows."
+        },
+        "chance": {
+          "label": "Chance by counting",
+          "text": "The marked squares as a share of all, if every square is equally likely. The bars show it for each sum."
+        },
+        "thrown": {
+          "label": "Share of 3600 throws",
+          "text": "How often each sum came up in a run of simulated throws, drawn as rings."
+        },
+        "sum": {
+          "label": "Sum",
+          "text": "The macrostate: all that you note down if you only add up the dice."
+        },
+        "count": {
+          "label": "How to count",
+          "text": "Two dice that show 5 and 6 can do so in two ways. Taking them for one leaves 21 squares, and gives chances that the throws do not follow."
+        }
+      },
+      "formulas": {
+        "chance": "Chance of a sum: the results that give it, divided by all results."
+      },
+      "try": {
+        "1": "Start at 7. Six squares lie on the slanting line, more than for any other sum, so 7 has the best chance: 1 in 6.",
+        "2": "Move to 12. A single square is left, and the chance is 2.8 %.",
+        "3": "Compare 11 with 12. Eleven has two squares, and in the throws it came up nearly twice as often.",
+        "4": "Now count 5 + 6 and 6 + 5 as one result. Eleven and twelve get the same bar, and the rings no longer sit on the bars. The throws tell you which list was right."
+      },
+      "limits": "The throws are simulated with fair, independent dice. They are always the same 3600, so the rings do not lie exactly on the bars. More throws would bring them closer."
+    }
+  },
+  "gaugeReading": {
+    "aria": "{n} molecules moving in a box and striking a wall with a pressure gauge, and a graph of what the gauge shows",
+    "gauge": "gauge",
+    "readingAxis": "Pressure (mean = 1)",
+    "timeAxis": "time (box crossings)",
+    "reading": "Gauge now",
+    "swing": "Typical swing",
+    "blows": "Blows per reading",
+    "numbers": "Numbers in the microstate",
+    "molecules": "Molecules",
+    "window": "Averaging time",
+    "guide": {
+      "items": {
+        "reading": {
+          "label": "Gauge now",
+          "text": "The push of the molecules on the thick wall, averaged over the last moments and divided by its mean over a long time."
+        },
+        "swing": {
+          "label": "Typical swing",
+          "text": "How far the reading strays from its mean, as a root mean square over the whole run. It is the shaded band."
+        },
+        "blows": {
+          "label": "Blows per reading",
+          "text": "How many molecules strike the wall, on average, while the gauge forms one reading."
+        },
+        "numbers": {
+          "label": "Numbers in the microstate",
+          "text": "Four for each molecule of this flat gas. All of them change while the gauge shows a single number."
+        },
+        "molecules": {
+          "label": "Molecules",
+          "text": "From 10 to 10,000. The total energy per molecule is always the same. Up to 120 are drawn."
+        },
+        "window": {
+          "label": "Averaging time",
+          "text": "How slow the gauge is. The unit is the time a typical molecule needs to cross the box."
+        },
+        "run": {
+          "label": "Time slider",
+          "text": "Moves through the run."
+        }
+      },
+      "formulas": {
+        "mean": "The mean pressure depends on the number of molecules, the volume and the temperature, and on nothing else in the microstate."
+      },
+      "try": {
+        "1": "Take 10 molecules. The gauge jumps between nothing and twice the mean. It has no steady reading to give.",
+        "2": "Go to 10,000. The reading keeps within about 2 % of the mean, though 40,000 numbers underneath are changing all the time.",
+        "3": "Stay with 100 molecules and make the gauge slower. Each reading now collects more blows, and the line grows calmer.",
+        "4": "Make the gauge as quick as it gets, with 10,000 molecules. The swing grows from 2 % to about 5 %. A steady reading belongs to the instrument as well as to the gas."
+      },
+      "limits": "A flat gas whose molecules pass through one another and bounce off smooth walls. Pressure is shown as a share of its mean, time in crossings of the box. In a real gauge a thousandth of a second brings about 3 × 10²⁰ blows on each square centimetre, and the swing is far too small to see."
+    }
+  },
+  "multiplicityPeak": {
+    "aria": "{n} small magnets that point up or down, and a graph of the number of ways to have a given share of them up",
+    "sample": "{drawn} of {n} magnets",
+    "all": "{n} magnets, one arrangement",
+    "waysAxis": "Ways (most = 1)",
+    "upAxis": "magnets that point up (%)",
+    "up": "Magnets up",
+    "here": "Ways, Ω",
+    "most": "Most ways, at half up",
+    "ratio": "Times fewer than the most",
+    "width": "Width of the peak",
+    "magnets": "Magnets (N)",
+    "share": "Share up",
+    "guide": {
+      "items": {
+        "up": {
+          "label": "Magnets up",
+          "text": "How many point up, drawn as full pointers. This number is the macrostate. Which ones they are is the microstate."
+        },
+        "here": {
+          "label": "Ways, Ω",
+          "text": "The multiplicity: in how many ways that number of magnets can be chosen. It is the ring on the curve."
+        },
+        "most": {
+          "label": "Most ways",
+          "text": "The multiplicity when half point up, the top of the curve."
+        },
+        "ratio": {
+          "label": "Times fewer than the most",
+          "text": "The largest multiplicity divided by the one chosen."
+        },
+        "width": {
+          "label": "Width of the peak",
+          "text": "Distance between the two places where the number of ways has fallen to half, as a share of all magnets."
+        },
+        "magnets": {
+          "label": "Magnets",
+          "text": "From 10 to a million. The dashed curve keeps the shape for 10 in view."
+        },
+        "share": {
+          "label": "Share up",
+          "text": "Turns magnets over, one after another. The number is rounded to whole magnets."
+        }
+      },
+      "formulas": {
+        "ways": "Ways to choose which k of the N magnets point up.",
+        "width": "Width of the peak at half its height, as a share of N, for large N."
+      },
+      "try": {
+        "1": "Start with 100 magnets and 60 % up. There are still 1.37 × 10²⁸ ways, only 7.3 times fewer than at one half.",
+        "2": "Keep 60 % and go to 1000 magnets. Now it is about 540 million times fewer.",
+        "3": "Set 100 %. Whatever the number of magnets, there is one way.",
+        "4": "Go to a million magnets and 51 %. The peak has become a needle, 0.12 % wide, and even this small excess has 7 × 10⁸⁶ times fewer ways."
+      },
+      "limits": "The magnets do not influence one another and no outside field acts on them, so every arrangement has the same energy. Each has two directions, as the magnet of an electron has. Between whole numbers of magnets the curve is a smooth continuation. The height of the peak is always drawn as 1, although the number behind it grows enormously."
+    }
+  },
+  "equalVisits": {
+    "aria": "Three oscillators that pass quanta to one another, and one bar for each of their {n} microstates showing the share of time spent in it",
+    "shareAxis": "Share of time (%)",
+    "stateAxis": "quanta in A, B and C",
+    "now": "Microstate now",
+    "steps": "Steps taken",
+    "visited": "Microstates visited",
+    "expected": "Share in the long run",
+    "rule": "Hops",
+    "fair": "fair",
+    "cut": "C cut off",
+    "loaded": "A holds back",
+    "quanta": "Quanta",
+    "guide": {
+      "items": {
+        "now": {
+          "label": "Microstate now",
+          "text": "How many quanta A, B and C hold at this moment. Its bar is the strongly marked one."
+        },
+        "steps": {
+          "label": "Steps taken",
+          "text": "At each step one quantum may hop from an oscillator chosen at random to another. The run speeds up as it goes."
+        },
+        "visited": {
+          "label": "Microstates visited",
+          "text": "How many of all the ways to share the energy have come up so far. The three rows of digits under the bars name them."
+        },
+        "expected": {
+          "label": "Share in the long run",
+          "text": "The share of time each microstate gets if the run goes on for ever, calculated. It is the level line across each bar."
+        },
+        "rule": {
+          "label": "Hops",
+          "text": "Fair: a hop is as likely as the hop back. C cut off: no quantum gets into C or out of it. A holds back: a quantum leaves A only at every second chance."
+        },
+        "quanta": {
+          "label": "Quanta",
+          "text": "The total energy. It never changes during a run."
+        },
+        "run": {
+          "label": "Time slider",
+          "text": "Moves through the run."
+        }
+      },
+      "formulas": {
+        "equal": "The postulate: each of the Ω microstates open to the system has the same probability.",
+        "count": "Ways to share q quanta among three oscillators."
+      },
+      "try": {
+        "1": "Let the fair run finish. The bars are ragged at first and end almost level: each of the 21 microstates gets close to 4.8 % of the time.",
+        "2": "Cut C off. It began with one quantum and keeps it, so only 5 of the 21 microstates ever come up. Those five share the time equally.",
+        "3": "Let A hold back. All 21 are visited, but the one with all the energy in A gets 32 times the time of the one with none there.",
+        "4": "Set 2 quanta with fair hops. There are 6 microstates, and in 4 of them A holds one quantum or none. Equal microstates do not make equal macrostates."
+      },
+      "limits": "A model with invented rules, played with a seeded random number generator. It shows what the postulate says, and does not prove it for real matter: here the fair rule is put in by hand. The last rule is no isolated body with ordinary laws of motion. It is there to show what the postulate excludes."
+    }
+  },
+  "arrangementScale": {
+    "aria": "A graph with entropy against the number of digits in the number of arrangements. Eight examples, from one coin to a mole of argon, lie on one straight line",
+    "entropyAxis": "Entropy (J/K)",
+    "digitsAxis": "Digits in Ω",
+    "example": "Example",
+    "count": "Number of arrangements Ω",
+    "entropy": "k ln Ω",
+    "written": "Ω written out, 2 mm a digit",
+    "lightYears": "{n} light years",
+    "examples": {
+      "coin": "one coin",
+      "seven": "7 molecules sharing 7 portions of energy",
+      "cards": "a shuffled pack of 52 cards",
+      "books": "1000 books in any order",
+      "memory": "1 GB of memory, any content",
+      "doubling": "1 mol of gas doubles its volume",
+      "iceCube": "a 30 g ice cube melts",
+      "argon": "1 mol of argon at 25 °C"
+    },
+    "guide": {
+      "items": {
+        "count": {
+          "label": "Number of arrangements Ω",
+          "text": "In how many ways the thing can be arranged. For the gas that doubles its volume and for the melting ice it is the factor by which the number grows. A second power, as in 10^(1.8 × 10²³), means a 1 followed by 1.8 × 10²³ zeros."
+        },
+        "entropy": {
+          "label": "k ln Ω",
+          "text": "The Boltzmann constant times the natural logarithm of that number: the straight line. For the cards, books and memory it is the part of the entropy that belongs to their order or content alone."
+        },
+        "written": {
+          "label": "Ω written out",
+          "text": "How long the number would be on paper with one digit every two millimetres."
+        },
+        "example": {
+          "label": "Example",
+          "text": "Moves from one example to the next. Point at a dot to see its name."
+        }
+      },
+      "formulas": {
+        "entropy": "The entropy that goes with Ω arrangements.",
+        "digits": "The same formula with a logarithm to base 10. It counts, apart from a fraction, the digits of Ω."
+      },
+      "try": {
+        "1": "Start with the cards. There are 8.1 × 10⁶⁷ orders, a number 14 cm long on paper, and yet k ln Ω is only 2.16 × 10⁻²¹ J/K.",
+        "2": "Go to the memory of 1 GB. The number of possible contents would be 4,800 km long, and the entropy is still far below anything a calorimeter could notice.",
+        "3": "Let a mole of gas double its volume. The entropy grows by 5.76 J/K, and the factor for the arrangements would be 38,000 light years long.",
+        "4": "Compare one coin with the 1 GB of memory. The memory is 8 × 10⁹ coins, and its entropy is 8 × 10⁹ times as large. Twice the digits, twice the entropy."
+      },
+      "limits": "Both axes are logarithmic. The coin, the cards, the books and the memory are idealised: each arrangement is taken to be equally likely, and the far larger entropy of the metal, paper or chip itself is left out. The seven molecules are Boltzmann's own example of 1877, with 1716 arrangements. The entropy of argon is calculated from the Sackur–Tetrode equation at 1 bar."
+    }
+  },
+  "thermalEnergyLine": {
+    "aria": "A graph with the thermal energy kT against temperature, both on logarithmic axes. Horizontal lines show the energy it takes to evaporate helium, evaporate water, make visible light, tear the electron from hydrogen and split a deuteron",
+    "energyAxis": "Energy (eV)",
+    "temperatureAxis": "Temperature (K)",
+    "thermal": "kT",
+    "flight": "Mean energy of flight",
+    "ratio": "Chosen energy ÷ kT",
+    "equal": "kT would equal it at",
+    "temperature": "Temperature",
+    "mark": "Compare with",
+    "marks": {
+      "helium": "helium boils",
+      "water": "water boils",
+      "light": "visible light",
+      "hydrogen": "split hydrogen atom",
+      "deuteron": "split deuteron"
+    },
+    "guide": {
+      "items": {
+        "thermal": {
+          "label": "kT",
+          "text": "The Boltzmann constant times the temperature, the sloping line. It sets the size of the energy that heat gives to a molecule."
+        },
+        "flight": {
+          "label": "Mean energy of flight",
+          "text": "Three halves of kT: what a molecule of any ordinary gas has on average from flying about."
+        },
+        "ratio": {
+          "label": "Chosen energy ÷ kT",
+          "text": "How many portions of kT the chosen event costs. When the number is large the event is rare. When it is about 1 or less, heat alone does it easily."
+        },
+        "equal": {
+          "label": "kT would equal it at",
+          "text": "The chosen energy divided by the Boltzmann constant: where its line and the sloping line cross."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "From 1 K to 3 × 10¹⁰ K, on a logarithmic scale."
+        },
+        "mark": {
+          "label": "Compare with",
+          "text": "The energy it takes to free one atom from liquid helium, one molecule from boiling water, to make a photon of 550 nm, to tear the electron from a hydrogen atom, and to split a deuteron into its proton and neutron."
+        }
+      },
+      "formulas": {
+        "thermal": "Energy on one side, temperature on the other, and the constant between them.",
+        "equal": "The temperature that belongs to an energy E."
+      },
+      "try": {
+        "1": "Start at 300 K. kT is 25.9 meV, about a fortieth of an electronvolt. To free a water molecule takes 16 times as much, so only a few molecules at a time have enough.",
+        "2": "Go to 373 K. The ratio is still 13, and yet water boils. A few molecules always have far more than the average.",
+        "3": "Choose helium and go to 4.2 K. The ratio is 2.4. A substance whose atoms hold together 490 times more weakly boils at a temperature 88 times lower.",
+        "4": "Choose the hydrogen atom and go to 5770 K, the surface of the Sun. The ratio is 27, and nearly all the hydrogen there keeps its electron. At 16 million kelvin, in the Sun's centre, it is about 0.01, and no atom stays whole."
+      },
+      "limits": "The horizontal lines are energies for one particle, taken as fixed; the heat of evaporation in fact changes a little with temperature. The figure compares sizes only. How often an event happens at a given ratio is told by the Boltzmann factor, and it depends on density as well. Above some 10⁹ K the electrons, and at the end of the scale all but the heaviest particles, move at close to the speed of light, and the mean energy of flight is no longer three halves of kT."
+    }
+  },
+  "boltzmannMeasured": {
+    "aria": "A graph of ten values of the Boltzmann constant between 1901 and 2017. For each it shows how far the value lay from the one fixed in 2019, and the uncertainty stated with it, on a logarithmic scale",
+    "shareAxis": "Share of the value",
+    "yearAxis": "Year",
+    "distanceKey": "distance from today's value",
+    "statedKey": "uncertainty stated",
+    "value": "Value",
+    "distance": "Distance from today's value",
+    "stated": "Uncertainty stated",
+    "source": "Value of",
+    "sources": {
+      "planck": "Planck",
+      "perrin": "Perrin",
+      "millikan": "Millikan",
+      "codata": "CODATA"
+    },
+    "guide": {
+      "items": {
+        "value": {
+          "label": "Value",
+          "text": "Planck gave k itself. Perrin and Millikan gave the number of molecules in a mole. It is turned into k here by dividing today's gas constant by it. The others are the values recommended by CODATA, the committee that weighs all the measurements."
+        },
+        "distance": {
+          "label": "Distance from today's value",
+          "text": "How far the value lies from 1.380649 × 10⁻²³ J/K, drawn as a ring. A minus sign means too small. One ppm is one part in a million."
+        },
+        "stated": {
+          "label": "Uncertainty stated",
+          "text": "How far off the authors thought their value might well be, drawn as a bar. For Planck and Perrin none is shown."
+        },
+        "source": {
+          "label": "Value of",
+          "text": "Moves from one value to the next."
+        }
+      },
+      "formulas": {
+        "avogadro": "The constant is the gas constant shared out among the molecules of a mole, so counting molecules is a way to measure it.",
+        "sound": "How the best values were found: from the speed of sound v in a gas of single atoms of mass m, at a known temperature."
+      },
+      "try": {
+        "1": "Start with Planck in 1901. From the light of hot bodies he came within 2.5% of today's value.",
+        "2": "Go to Perrin, who counted grains in water under a microscope. His value is 15% low, but it came by a path that had nothing to do with light.",
+        "3": "Look at Millikan in 1917. The ring lies above the bar: he was 0.66% off and had stated 0.2%. The viscosity of air that he used was wrong.",
+        "4": "Follow the bars from 1973 to 2017. They sink from 32 to 0.37 ppm. The vertical line stands for 2019, when the constant was given an exact value and the measuring of it ended."
+      },
+      "limits": "The scale is logarithmic: each step of the grid is a factor of 100. The bars are standard uncertainties, so a ring somewhat above its bar would be no surprise. The exact value of 2019 was chosen to agree with the measurements of 2017, which is why that ring lies so low. It is no sign of luck."
+    }
+  },
+  "iceRule": {
+    "aria": "A flat sheet of 24 oxygen atoms, each joined to four neighbours, with one proton on every bond near one of its ends. Below, the sixteen possible patterns round one oxygen with the number of oxygens that have each",
+    "patterns": "Oxygens with each pattern",
+    "kept": "Oxygens with two protons near",
+    "of": "{n} of {all}",
+    "free": "Placements without the rule",
+    "pauling": "With the rule, Pauling's count",
+    "exact": "Exact number for this sheet",
+    "entropy": "Pauling's entropy per mole",
+    "placing": "Protons",
+    "rule": "By the rule",
+    "any": "Anywhere",
+    "arrangement": "Arrangement",
+    "guide": {
+      "items": {
+        "kept": {
+          "label": "Oxygens with two protons near",
+          "text": "In ice every oxygen has two protons near it, its own, and two far, which belong to its neighbours. The six patterns with a frame obey this. An oxygen that breaks the rule is crossed out."
+        },
+        "free": {
+          "label": "Placements without the rule",
+          "text": "Every one of the 48 bonds has two places for its proton, which gives 2⁴⁸."
+        },
+        "pauling": {
+          "label": "With the rule, Pauling's count",
+          "text": "Of the 16 patterns round an oxygen 6 are allowed. If each oxygen keeps that share of the placements, (3/2)²⁴ are left."
+        },
+        "exact": {
+          "label": "Exact number for this sheet",
+          "text": "All the arrangements of this small sheet that obey the rule, counted by computer. Pauling treated the oxygens as independent, which they are not quite, so his count is a little low per molecule."
+        },
+        "entropy": {
+          "label": "Pauling's entropy per mole",
+          "text": "The gas constant times the logarithm of 3/2. The measured value for ice is 3.4 ± 0.2 J/(mol·K)."
+        },
+        "placing": {
+          "label": "Protons",
+          "text": "Places the protons so that the rule holds everywhere, or at a random end of every bond."
+        },
+        "arrangement": {
+          "label": "Arrangement",
+          "text": "Steps through different arrangements. When the rule holds, each step moves the protons along one closed loop of bonds, drawn thick. That is the smallest change that leaves two near every oxygen."
+        }
+      },
+      "formulas": {
+        "count": "Four ways for the two protons of each molecule, of which six in sixteen are allowed: three halves for each molecule.",
+        "entropy": "The entropy left in a mole of ice."
+      },
+      "try": {
+        "1": "Set the first arrangement. All the oxygens have the same pattern. This is one orderly arrangement among 98,466.",
+        "2": "Move the slider. Each step turns one loop, and the sheet still obeys the rule everywhere. Nothing in the energy favours the orderly start enough to bring it back.",
+        "3": "Choose protons placed anywhere. About six oxygens in sixteen, or nine of these 24, still have two near. The others are no water molecules.",
+        "4": "Look at the numbers under the patterns while you change the arrangement. With the rule only the first six are used, in ever new shares."
+      },
+      "limits": "Real ice is not flat: its oxygens sit at the corners of a network of tetrahedra. The sheet has the same four neighbours and the same rule. It closes on itself, so a bond that leaves at one edge comes back at the opposite one. With so few molecules the exact number is large for its size, 1.61 ways for each. For an endless flat sheet it is 1.540, for real ice 1.507, and Pauling's count gives 1.5 for both. Sizes of atoms and lengths of bonds are not to scale."
+    }
+  },
+  "leftoverEntropy": {
+    "aria": "A graph of the entropy of a mole of ice against temperature. One curve is built up from the heat it takes in and starts at zero. The other starts at 3.4 joules per kelvin and stays above it by the same amount",
+    "entropyAxis": "Entropy of 1 mol of ice (J/K)",
+    "temperatureAxis": "Temperature (K)",
+    "wholeCurve": "whole entropy",
+    "heatedCurve": "from heat",
+    "heated": "From heat",
+    "leftover": "Left at absolute zero",
+    "whole": "Whole entropy",
+    "ways": "Ways per molecule at zero",
+    "temperature": "Temperature",
+    "range": "Show",
+    "rangeWhole": "0 to 273 K",
+    "rangeClose": "0 to 20 K",
+    "guide": {
+      "items": {
+        "heated": {
+          "label": "From heat",
+          "text": "What a calorimeter finds: heat added in small steps from absolute zero, each divided by its temperature. The curve starts at zero because nothing has been added there."
+        },
+        "leftover": {
+          "label": "Left at absolute zero",
+          "text": "The residual entropy, the band between the curves. It has the same width at every temperature."
+        },
+        "whole": {
+          "label": "Whole entropy",
+          "text": "The two together. A count of all the arrangements of the molecules, made from the spectrum of water vapour, agrees with this curve and not with the other."
+        },
+        "ways": {
+          "label": "Ways per molecule at zero",
+          "text": "How many arrangements for each molecule the leftover stands for: slightly more than Pauling's 3/2."
+        },
+        "temperature": {
+          "label": "Temperature",
+          "text": "Moves the point along both curves."
+        },
+        "range": {
+          "label": "Show",
+          "text": "All of the solid's range up to its melting point, or only the coldest 20 K."
+        }
+      },
+      "formulas": {
+        "heated": "Heat over temperature, added up from absolute zero, with the heat capacity C of a mole.",
+        "whole": "The whole entropy is the leftover and what the heat has added."
+      },
+      "try": {
+        "1": "At 100 K heating has given the ice 12.94 J/K. Its whole entropy is 16.35 J/K. The difference is what it had all along.",
+        "2": "Show the first 20 K and go down to 0. The heat curve runs into zero, the other stops at 3.41 J/K.",
+        "3": "Stop at 20 K. Heat has added only 0.72 J/K, so most of the entropy of very cold ice is the leftover.",
+        "4": "Go to 273 K. The leftover is now 8% of the whole, and easy to miss without careful measurements."
+      },
+      "limits": "The heat curve is calculated from the international equation of state for ordinary ice (IAPWS R10-06), which rests on measured heat capacities. The leftover is the value used there, from Nagle's improved count. The measurement of 1936 gave 3.4 ± 0.2 J/(mol·K). Ice that could rearrange its protons for long enough would lose most of the leftover in an ordering near 72 K, which ordinary ice is too slow to show."
+    }
+  },
+  "mixingJump": {
+    "aria": "Two gases and a graph of the entropy gained when a mole of each mixes, against how much they differ. For different kinds of gas it is always 11.5 joules per kelvin, and zero only for the same gas. For two directions of spin it falls smoothly to zero",
+    "gainAxis": "Entropy gained (J/K)",
+    "differenceAxis": "Relative difference in mass",
+    "angleAxis": "Angle between the spins",
+    "none": "none",
+    "gain": "Entropy gained",
+    "difference": "Difference in mass",
+    "lead": "Lighter gas is faster by",
+    "overlap": "Overlap of the two states",
+    "kind": "Compare",
+    "gases": "Kinds of gas",
+    "spins": "Directions of spin",
+    "pair": "Gases",
+    "angle": "Angle",
+    "pairs": {
+      "same": "nitrogen with nitrogen",
+      "hydrogen": "cold para- and orthohydrogen",
+      "monoxide": "carbon monoxide and nitrogen",
+      "uranium": "two uranium hexafluorides",
+      "air": "nitrogen and oxygen",
+      "deuterium": "hydrogen and deuterium",
+      "noble": "helium and argon"
+    },
+    "guide": {
+      "items": {
+        "gain": {
+          "label": "Entropy gained",
+          "text": "What one mole of each gains when the wall between them is taken away, at the same temperature and pressure."
+        },
+        "difference": {
+          "label": "Difference in mass",
+          "text": "How much heavier a molecule of the second gas is, as a share of the first."
+        },
+        "lead": {
+          "label": "Lighter gas is faster by",
+          "text": "At one temperature lighter molecules fly faster. This lead, like most properties, fades away as the gases become alike."
+        },
+        "overlap": {
+          "label": "Overlap of the two states",
+          "text": "1 when the spins are parallel and nothing can tell them apart, 0 when they are opposite and a filter can separate them completely."
+        },
+        "kind": {
+          "label": "Compare",
+          "text": "Two kinds of gas, or two portions of one gas whose atoms have their spins in two directions."
+        },
+        "pair": {
+          "label": "Gases",
+          "text": "Seven pairs, from no difference at all to a large one."
+        },
+        "angle": {
+          "label": "Angle",
+          "text": "The angle between the two directions of spin."
+        }
+      },
+      "formulas": {
+        "gases": "For any two kinds of gas, one mole of each.",
+        "spins": "For two directions of spin at the angle θ, one mole of each. The mixture is worth as much as one of two separable gases in the shares p and 1 − p."
+      },
+      "try": {
+        "1": "Go down from helium and argon to carbon monoxide and nitrogen. The difference in mass falls to 0.04%, and the entropy gained does not move.",
+        "2": "Choose para- and orthohydrogen, two forms of one molecule. The mass differs by one part in 10¹¹, and still the gain is 11.53 J/K.",
+        "3": "Choose nitrogen with nitrogen. Now the gain is zero. No pair of gases lies between.",
+        "4": "Switch to directions of spin. At 180° the gain is again 11.53 J/K, at 90° 6.93, at 10° 0.23, and it reaches zero without a jump."
+      },
+      "limits": "Ideal gases, one mole of each. The logarithmic scale cannot show a difference of zero, so the pair of equal gases stands beyond a break in the axis. Masses are those of the most common isotopes, except for uranium. The mass of ortho- and parahydrogen differs only by the energy of rotation between their lowest states. The curve for spins follows from von Neumann's quantum entropy. Whether that is always the entropy of thermodynamics is still discussed."
+    }
+  },
+  "settlingGas": {
+    "aria": "A bar chart of the speeds of colliding molecules settling onto Maxwell's curve, beside a graph on which Boltzmann's H falls to its lowest value and then trembles",
+    "speedAxis": "Share of the molecules",
+    "speed": "Speed",
+    "hAxis": "H above its lowest (k per molecule)",
+    "collisions": "Collisions per molecule",
+    "h": "H above its lowest",
+    "swing": "Swing once settled",
+    "start": "Start",
+    "one": "One speed",
+    "two": "Slow and fast",
+    "size": "Molecules",
+    "guide": {
+      "items": {
+        "h": {
+          "label": "H above its lowest",
+          "text": "How far the speeds still are from Maxwell's curve, for each molecule. The scale of the graph is in powers of ten. With a minus sign it is the entropy the gas has still to gain, in units of k."
+        },
+        "swing": {
+          "label": "Swing once settled",
+          "text": "How much H still trembles when the gas has settled. It is the shaded band, and it narrows as the number of molecules grows."
+        },
+        "start": {
+          "label": "Start",
+          "text": "All molecules at one speed, or half of them slow and half fast. Both starts have the same energy."
+        },
+        "size": {
+          "label": "Molecules",
+          "text": "200, 1000 or 20,000 molecules in the same run."
+        },
+        "scrub": {
+          "label": "Collisions per molecule",
+          "text": "Time, counted in collisions. In air each molecule has about seven billion of them in a second."
+        }
+      },
+      "formulas": {
+        "h": "H for a gas in which f(v) says how the velocities are shared out. The figure shows H minus the value for Maxwell's curve.",
+        "entropy": "For a dilute gas, minus k times H is the entropy, apart from a constant."
+      },
+      "try": {
+        "1": "Play the run with 1000 molecules. After three collisions each, H is down to less than a fiftieth of where it began.",
+        "2": "Drag the time back to the first collisions. A few are enough to make a single speed spread over the whole curve.",
+        "3": "Take 200 molecules. The curve of H now has small steps upwards on its way down, and at the end it never comes to rest.",
+        "4": "Take 20,000. The way down is smooth, and the trembling at the bottom is about fifty times smaller than with 200."
+      },
+      "limits": "The collisions are those of hard balls. Nobody's place is followed: the partners are picked by lot, more often if they approach fast, so they are strangers to each other every time. That is the assumption Boltzmann made. The speeds are sorted into bins a quarter of a unit wide, one unit being the typical speed along one direction, and the height of H at the start depends on that width."
+    }
+  },
+  "returningHands": {
+    "aria": "Dials whose hands turn at rates without a common beat, above a graph of how close all of them together have come to their starting position against the length of the wait",
+    "closestAxis": "Closest return so far",
+    "waitAxis": "Wait (turns of the first hand)",
+    "closest": "Closest so far",
+    "first": "First back at turn",
+    "mean": "Average wait between returns",
+    "later": "over 10,000",
+    "wait": "Wait",
+    "near": "Counts as back within",
+    "hands": "Hands",
+    "turns": "{n} turns",
+    "guide": {
+      "items": {
+        "closest": {
+          "label": "Closest so far",
+          "text": "The angle of the hand that is furthest from the top, at the best moment within the wait. The dials show that moment, and the steps on the graph are the records."
+        },
+        "first": {
+          "label": "First back at turn",
+          "text": "When all the hands were first within the chosen angle of the top at once. It is the ring on the dashed line."
+        },
+        "mean": {
+          "label": "Average wait between returns",
+          "text": "The average over an endless run. It is worked out from the angles alone, without following the hands."
+        },
+        "wait": {
+          "label": "Wait",
+          "text": "How long the hands have been turning, from 1 to 10,000 turns of the first hand. Each step of the slider makes the wait a quarter longer."
+        },
+        "near": {
+          "label": "Counts as back",
+          "text": "How close to the top every hand has to be. It is the shaded wedge on the dials and the dashed line on the graph."
+        },
+        "hands": {
+          "label": "Hands",
+          "text": "Two, three or four hands. While the first makes one turn, the others make √2, √3 and √5."
+        }
+      },
+      "formulas": {
+        "mean": "Average wait between returns, in turns of the first hand, for n hands that turn rᵢ times as fast as the first. ε is the angle that counts as back.",
+        "rate": "The rates used here. Since no whole numbers of turns ever agree, the hands never come back exactly."
+      },
+      "try": {
+        "1": "With three hands move the wait from 1 to 10,000 turns. The hands come nearer and nearer to the top, and never reach it exactly.",
+        "2": "Set the angle to 10° and change the number of hands. The average wait goes from 7.5 turns with two hands to 78 with three and 914 with four.",
+        "3": "Keep four hands and set the angle to 5°. The average wait grows to about 7300 turns.",
+        "4": "Set 60° and three hands. Now they are back after about three turns: a rough return is cheap."
+      },
+      "limits": "The hands stand for a system without friction whose parts keep their own rhythm, such as a set of pendulums that do not touch each other. The path is worked out exactly, without chance. Molecules in a box also collide, which makes their path far more tangled, but the theorem covers them too."
+    }
+  },
+  "ehrenfestUrn": {
+    "aria": "{n} numbered balls in two halves of a box, one of which changes sides at every step, above a graph of how many are in the first half",
+    "first": "First half",
+    "second": "Second half",
+    "countAxis": "Balls in the first half",
+    "stepAxis": "Step",
+    "step": "Step",
+    "returns": "Times all came back",
+    "counted": "Steps per return, counted",
+    "expected": "Steps per return, expected",
+    "balls": "Balls",
+    "guide": {
+      "items": {
+        "returns": {
+          "label": "Times all came back",
+          "text": "How often every ball has been in the first half again. Each time is a dot on the top line of the graph."
+        },
+        "counted": {
+          "label": "Steps per return, counted",
+          "text": "The average wait in this run so far."
+        },
+        "expected": {
+          "label": "Steps per return, expected",
+          "text": "Two to the power of the number of balls. It is the average over an endless run."
+        },
+        "balls": {
+          "label": "Balls",
+          "text": "From 2 to 12. A new number starts a new list of draws."
+        },
+        "scrub": {
+          "label": "Step",
+          "text": "One draw. The film shows them one by one at first and then faster and faster, 4000 in all."
+        }
+      },
+      "formulas": {
+        "wait": "Average number of steps between two moments when all N balls are in the first half."
+      },
+      "try": {
+        "1": "Play the run with 6 balls. The count hangs about 3, yet all six come back every 60 steps or so.",
+        "2": "Take 3 balls. They come back so often that nobody would speak of an arrow of time.",
+        "3": "Take 10 balls. The expected wait is 1024 steps. This run happens to have eight returns, more than its share.",
+        "4": "Take 12. The wait is 4096 steps, longer than the whole run, and here only one return comes in time."
+      },
+      "limits": "The draws are random numbers from a fixed list, so every run is the same each time. This is a model with chance in it. Poincaré's theorem is about motion without chance, but the average wait follows the same rule: one divided by the share of the time spent in the state."
+    }
+  },
+  "twoPasts": {
+    "aria": "Three pictures of a gas in two halves of a box, before, now and after, above a graph of entropy against time with two different pasts",
+    "before": "Before",
+    "now": "Now",
+    "after": "After",
+    "entropyAxis": "Entropy (share of the most)",
+    "timeAxis": "Time from now",
+    "entropyBefore": "Entropy before",
+    "entropyNow": "Entropy now",
+    "entropyAfter": "Entropy after",
+    "luckNow": "The present by luck",
+    "luckStart": "The start by luck",
+    "oneIn": "1 in {n}",
+    "known": "What we use",
+    "only": "Only the present",
+    "start": "A special start too",
+    "age": "Age",
+    "look": "Look away by",
+    "guide": {
+      "items": {
+        "before": {
+          "label": "Before",
+          "text": "The most likely state at the chosen time before now. It depends on what we use."
+        },
+        "now": {
+          "label": "Now",
+          "text": "The present state, the same in both cases: some molecules have crossed, most have not."
+        },
+        "after": {
+          "label": "After",
+          "text": "The most likely state as long after now. Both cases agree about it."
+        },
+        "luckNow": {
+          "label": "The present by luck",
+          "text": "How often a gas left alone for ever would be found as uneven as it is now, or more, with the same half full."
+        },
+        "luckStart": {
+          "label": "The start by luck",
+          "text": "How often it would be found with all 100 molecules in that one half."
+        },
+        "known": {
+          "label": "What we use",
+          "text": "Count the states that fit the present, and nothing else. Or add that all the molecules began in one half."
+        },
+        "age": {
+          "label": "Age",
+          "text": "Time since the special start. One unit is the average time between two crossings of the same molecule."
+        },
+        "look": {
+          "label": "Look away by",
+          "text": "How far before and after now the outer pictures are."
+        }
+      },
+      "formulas": {
+        "share": "Expected share in the emptier half at a time t from now, if only its present share x₀ is known. It does not matter whether t is before or after.",
+        "entropy": "Entropy of the sharing for each molecule. x is the share in one half."
+      },
+      "try": {
+        "1": "Use only the present. The past is the mirror of the future, with more entropy than now: 89% against 77%.",
+        "2": "Add the special start. The past now has less entropy, and at the full age it is zero. The future does not change.",
+        "3": "Compare the two chances. The present by luck is 1 in 36 million, the start 1 in 10³⁰. Luck alone would nearly always make the present directly, without any such past.",
+        "4": "Raise the age to 1.2. The gas is almost even, its entropy is 99%, and there is little left to say which way time runs."
+      },
+      "limits": "100 molecules that change halves at random and do not notice each other. The curves are averages, and a single gas would tremble about them. Only the sharing between the halves is counted. The universe is not a gas in a box: this shows the argument, not its history."
+    }
+  },
+  "sortingDoor": {
+    "aria": "Fast and slow molecules in two halves of a box with a door between them, beside graphs of the two temperatures and of the entropy of the gas",
+    "tempAxis": "Temperature (K)",
+    "entropyAxis": "Entropy of the gas (k)",
+    "timeAxis": "Time",
+    "cold": "Half A",
+    "hot": "Half B",
+    "entropy": "Entropy change of the gas",
+    "judged": "Let through",
+    "of": "{passed} of {judged}",
+    "keeper": "Door",
+    "demon": "Demon at work",
+    "open": "Left open",
+    "limit": "Counts as fast above",
+    "guide": {
+      "items": {
+        "cold": {
+          "label": "Half A",
+          "text": "The half that gives its fast molecules away. Its temperature follows from the average energy of the molecules in it."
+        },
+        "hot": {
+          "label": "Half B",
+          "text": "The half that gives away its slow ones. Its average energy rises."
+        },
+        "entropy": {
+          "label": "Entropy change",
+          "text": "The entropy of the gas in both halves compared with the start, in units of k. It is worked out from the number of molecules and the temperature of each half."
+        },
+        "judged": {
+          "label": "Let through",
+          "text": "How many molecules the door has let through, out of all that came to it. The demon has to decide about each one."
+        },
+        "keeper": {
+          "label": "Door",
+          "text": "With the demon, fast molecules may go only from A to B and slow ones only from B to A. Or the door is simply left open."
+        },
+        "limit": {
+          "label": "Counts as fast above",
+          "text": "The speed that separates fast from slow, as a multiple of the typical speed at the start. Filled discs are faster, open rings slower."
+        },
+        "scrub": {
+          "label": "Time",
+          "text": "One unit is about the time a molecule needs to cross one half."
+        }
+      },
+      "formulas": {
+        "entropy": "Entropy of the gas compared with the start. Nᵢ and Tᵢ are the number and the temperature in each half, N and T those of the whole gas. This form is for a flat gas; in space the temperature term is one and a half times as large."
+      },
+      "try": {
+        "1": "Play the run. By the end half A is far below 200 K and half B above 500 K, and nobody has done any work on the gas.",
+        "2": "Follow the entropy. It is down by about 70 k for 200 molecules, which no gas left to itself would ever show.",
+        "3": "Leave the door open. The temperatures tremble but do not part, and the entropy stays close to zero.",
+        "4": "Move the limit. A high one lets few molecules into B, but very fast ones: B gets hotter and emptier."
+      },
+      "limits": "A flat gas of 200 molecules in slow motion. Molecules close to each other collide now and then by lot, so that each half keeps the speeds that belong to its temperature. The demon is only a rule here. What it costs to know the speeds and to forget them again is not in the figure, and that is where the lost entropy has to be paid for."
+    }
   }
 }

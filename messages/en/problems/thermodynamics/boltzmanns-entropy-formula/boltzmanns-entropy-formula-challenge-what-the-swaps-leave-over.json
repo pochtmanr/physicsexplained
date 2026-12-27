@@ -1,0 +1,55 @@
+{
+  "statement": "A speck of gas has 10⁶ identical molecules on each side of a wall. The wall is removed. Compare two counts: one in which every molecule carries a number, and the correct one, in which swaps of identical molecules are left out. For large N, (2N)!/(N! N!) is close to 2²ᴺ divided by the square root of πN. Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "L": {
+      "prompt": "Count with numbered molecules. Find the logarithm of the factor by which the arrangements grow, in units of 10⁶.",
+      "hint": "Each of the 2N molecules has twice as many cells, so the logarithm is 2N ln 2.",
+      "commonMistakes": [
+        "used N ln 2, forgetting the molecules of the second side",
+        "used the logarithm to base 10"
+      ]
+    },
+    "approach": {
+      "prompt": "What must this factor be divided by to leave out the swaps that have become possible?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "(2N)!/(N! N!), the number of ways to choose which N of the 2N molecules are on one side."
+        },
+        {
+          "id": "b",
+          "text": "(2N)!, the number of ways to exchange all the molecules.",
+          "why": "The swaps within each side, N! for each, had to be left out before the wall went as well. Only the additional ones matter."
+        },
+        {
+          "id": "c",
+          "text": "N!, the number of ways to exchange the molecules of one side.",
+          "why": "These swaps were possible with the wall in place too. They change nothing in the comparison."
+        },
+        {
+          "id": "d",
+          "text": "2, since there are two sides.",
+          "why": "Exchanging the two sides as a whole is only one of a vast number of swaps."
+        }
+      ]
+    },
+    "l": {
+      "prompt": "Find the logarithm of the factor that remains.",
+      "hint": "2²ᴺ cancels, and the square root of πN is left: ½ ln(πN).",
+      "commonMistakes": [
+        "forgot the square root, which gives 15.0",
+        "took the remainder to be exactly zero"
+      ]
+    },
+    "S": {
+      "prompt": "Find the entropy this corresponds to, in units of 10⁻²² J/K.",
+      "hint": "Multiply by k_B, which is 0.1381 in these units.",
+      "commonMistakes": [
+        "slipped by a power of ten",
+        "used the first logarithm, which belongs to numbered molecules"
+      ]
+    }
+  },
+  "finalAnswerProse": "Numbered molecules would give a logarithm of 1.386 × 10⁶. The correct count leaves only 7.48, an entropy of 1.03 × 10⁻²² J/K.",
+  "walkthrough": "With numbered molecules each of the 2N has twice as many cells. The logarithm of the factor is 2 × 10⁶ × 0.6931 = 1.386 × 10⁶.\n\nWithout numbers the count before is M^N/N! for each side, and after it (2M)^(2N)/(2N)!. The ratio is 2^(2N) × N! N!/(2N)!.\n\nWith the approximation given, the powers of two cancel and the square root of πN remains. Its logarithm is ½ ln(3.14 × 10⁶) = 7.48.\n\nThe entropy is 1.381 × 10⁻²³ × 7.48 = 1.03 × 10⁻²² J/K. It is there because the open box also allows slightly uneven numbers on the two sides. Compared with the first count it is smaller by a factor of about 185 000. For a mole on each side the remainder has grown only to 28, while the first count has reached 8.3 × 10²³."
+}

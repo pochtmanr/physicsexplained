@@ -888,15 +888,15 @@
     "modified": "Cropped"
   },
   "ludwig-boltzmann": {
-    "width": 378,
-    "height": 425,
-    "focusX": 47,
+    "width": 960,
+    "height": 1016,
+    "focusX": 45,
     "focusY": 33,
     "note": null,
     "credit": "Unknown photographer, 1902",
     "license": "Public domain",
     "licenseUrl": null,
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boltzmann-Ludwig.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boltzmann2_(signature_cropped_out).jpg",
     "modified": null
   },
   "marian-smoluchowski": {
@@ -1486,5 +1486,17 @@
     "licenseUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rudolf_Diesel2.jpg",
     "modified": null
+  },
+  "wilhelm-ostwald": {
+    "width": 960,
+    "height": 1342,
+    "focusX": 48,
+    "focusY": 40,
+    "note": null,
+    "credit": "Georg Brokesch, Leipzig, 1899; Science History Institute",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Wilhelm_Ostwald,_1899_-_DPLA_-_4be57a4cab0b791cb0f412448c3129c7_(page_1).jpg",
+    "modified": "Cropped"
   }
 }

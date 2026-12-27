@@ -1,0 +1,106 @@
+{
+  "glossary": [
+    {
+      "slug": "microstate",
+      "title": "Microstate",
+      "subtitle": "One exact and complete arrangement of a system. For a gas, the place and velocity of every molecule at one moment.",
+      "definition": [
+        "A microstate is one complete and exact arrangement of a system, with nothing left out. For two dice it is what each die shows, and there are 36. For a gas it is the place and the velocity of every molecule at one moment.",
+        "For N simple molecules that takes 6N numbers, or 3.6 × 10²⁴ for one mole. Nobody can read them, and they change without pause. What instruments show is the macrostate: volume, energy, pressure, temperature. A great many microstates fit the same macrostate.",
+        "Microstates are useful because they can be counted. In quantum physics they are the separate quantum states of the whole system, so their number is definite. The logarithm of that number, times the Boltzmann constant, is the entropy."
+      ],
+      "history": "Ludwig Boltzmann listed the energy of each molecule in turn in his paper of 1877 and called such a list a Komplexion; seven molecules that share seven portions of energy have 1716. In 1924 Satyendra Nath Bose found the law of heat radiation by counting the states of photons without telling one photon from another.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "ludwig-boltzmann",
+        "james-clerk-maxwell"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "microstates-and-macrostates"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "boltzmanns-entropy-formula"
+        }
+      ]
+    },
+    {
+      "slug": "macrostate",
+      "title": "Macrostate",
+      "subtitle": "A system as instruments see it: a few measured quantities such as volume, energy and amount. Very many microstates fit it.",
+      "definition": [
+        "A macrostate is the state of a system as described by the few quantities you can measure from outside, such as its volume, its energy and the amount of matter in it. It says nothing about single molecules.",
+        "A few numbers are enough because nearly all the microstates that fit them look alike to an instrument. In air at 300 K and one atmosphere about 2.9 × 10²³ molecules strike each square centimetre of wall in a second, and a gauge shows only their total push. In a cube of air ten nanometres wide, with some 24 molecules, the number inside swings by a fifth, and a steady density no longer exists.",
+        "The number of microstates of a macrostate is its multiplicity. A system left alone is nearly always found in the macrostate with the most, which is the state of equilibrium."
+      ],
+      "history": "Laws that link macrostates are older than any knowledge of molecules: Robert Boyle published his rule for the pressure and volume of a gas in 1662. In 1738 Daniel Bernoulli explained pressure by the blows of many tiny particles. Ludwig Boltzmann counted in 1877 how many arrangements lie behind a state, and Josiah Willard Gibbs turned the idea into a general method in 1902.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "ludwig-boltzmann",
+        "james-clerk-maxwell"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "microstates-and-macrostates"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "boltzmanns-entropy-formula"
+        }
+      ]
+    },
+    {
+      "slug": "multiplicity",
+      "title": "Multiplicity (Ω)",
+      "subtitle": "The number of microscopic arrangements that give the same overall result. Its logarithm, times the Boltzmann constant, is the entropy.",
+      "definition": [
+        "The multiplicity Ω of a macrostate is the number of microstates that belong to it. If k of N two-state objects are in the first state, Ω = N!/(k!(N − k)!). For 100 small magnets there is one way for all to point up, and about 10²⁹ ways for half of them to do so.",
+        "The more objects there are, the sharper the peak. Compare 60 % up with 50 % up: for 10 magnets the ways are nearly equal in number, for 1000 the even split has 540 million times as many. The width of the peak shrinks as one over the square root of the number of objects. That is why large systems behave so reliably.",
+        "When two independent systems are put together, their multiplicities multiply, while their entropies add. A logarithm joins the two rules: S = k_B ln Ω."
+      ],
+      "history": "Galileo counted the results of three dice: 27 add up to 10 and 25 to 9. Abraham de Moivre printed the bell curve for many coin tosses in 1738. In 1877 Ludwig Boltzmann showed that the logarithm of the number of arrangements of a gas behaves as its entropy does, and in 1901 Max Planck printed the formula with the constant k.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "microstates-and-macrostates"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "boltzmanns-entropy-formula"
+        }
+      ],
+      "relatedPhysicists": [
+        "ludwig-boltzmann"
+      ]
+    },
+    {
+      "slug": "fundamental-postulate-of-statistical-mechanics",
+      "title": "Fundamental postulate of statistical mechanics",
+      "subtitle": "The assumption that an isolated system in equilibrium is equally likely to be in any of the microstates open to it.",
+      "definition": [
+        "The fundamental postulate of statistical mechanics says that an isolated system in equilibrium is equally likely to be in any of the microstates open to it. It is also called the postulate of equal a priori probabilities.",
+        "Equal microstates do not make equal results. The chance of a macrostate is its share of all the microstates, so what can come about in the most ways is seen most often. For a body that exchanges energy with its surroundings the postulate holds for the two together, and the body alone then follows the Boltzmann distribution.",
+        "It is an assumption. The laws of motion keep an even spread of microstates even, which speaks for it, but it has not been derived from them for matter in general. The idea that a system passes through all its microstates, the ergodic hypothesis, is false as first stated, and too slow to explain what is seen in a laboratory. The postulate is trusted because its results agree with experiment."
+      ],
+      "history": "In 1868 Ludwig Boltzmann took the probability of a state of a whole gas to be the share of time spent there. Rosenthal and Plancherel proved in 1913 that no system can pass through every state of its energy. Richard Tolman's textbook of 1938 calls equal a priori probabilities a postulate that can be justified only by its agreement with experience.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "microstates-and-macrostates"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-partition-function"
+        }
+      ],
+      "relatedPhysicists": [
+        "ludwig-boltzmann"
+      ]
+    }
+  ]
+}

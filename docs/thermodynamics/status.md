@@ -55,14 +55,14 @@ Wave briefs and prompts: `.claude/thermo/` (local, not in git).
 
 | FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 13 | microstates-and-macrostates | — | — | — | — | — | — | — | — | old version |
-| 14 | boltzmanns-entropy-formula | — | — | — | — | — | — | — | — | old version |
-| 15 | the-arrow-of-time | — | — | — | — | — | — | — | — | old version |
+| 13 | microstates-and-macrostates | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
+| 14 | boltzmanns-entropy-formula | ✅ | ✅ 2 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 2 | — | old version |
+| 15 | the-arrow-of-time | ✅ | ✅ 3 | ✅ | ✅ 5 | ✅ | ✅ | ✅ 3 | — | old version |
 
 | Also in the wave | State |
 |---|---|
-| Dictionary: 17 full articles | — |
-| Scientists: Boltzmann, Ostwald, Eddington, Loschmidt, Zermelo | — |
+| Dictionary: 17 full articles, 21 new figures | ✅ English and Hebrew, web and iOS; read by the lead, no review agent; not published |
+| Scientists: Boltzmann, Ostwald, Eddington, Loschmidt, Zermelo | ✅ English and Hebrew, not published; Ostwald has a portrait for the first time; the rights to Loschmidt's picture are not confirmed |
 
 ## Wave 5 · Kinetic Theory of Gases
 

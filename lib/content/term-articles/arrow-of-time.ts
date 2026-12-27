@@ -162,7 +162,7 @@ export const arrowOfTime: TermArticle = {
       title: { en: "Wait long enough", he: "לחכות די זמן" },
       text: {
         en: "[[person:ernst-zermelo|Ernst Zermelo]] adds that a closed system must one day return close to where it started, the [[term:poincare-recurrence|Poincaré recurrence]].",
-        he: "[[person:ernst-zermelo|ארנסט צרמלו]] מוסיף שמערכת סגורה חייבת לחזור יום אחד קרוב לנקודת ההתחלה, [[term:poincare-recurrence|החזרה של פואנקרה]].",
+        he: "[[person:ernst-zermelo|ארנסט צרמלו]] מוסיף שמערכת סגורה חייבת לחזור יום אחד קרוב לנקודת ההתחלה, [[term:poincare-recurrence|הישנות פואנקרה]].",
       },
     },
     {

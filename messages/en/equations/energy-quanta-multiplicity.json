@@ -1,0 +1,13 @@
+{
+  "name": "Ways to Share Energy Quanta",
+  "whatItSolves": "Gives the number of ways to spread q equal quanta of energy over N oscillators, each of which can hold any number of them. Seven quanta over seven oscillators can be spread in 1716 ways.",
+  "whenToUse": "Counting the microstates of a crystal in Einstein's model, and with them its entropy and temperature. Finding the most probable split of energy between two such solids in contact.",
+  "whenNotTo": "For a gas, whose molecules have a continuous range of energies and move about. For oscillators of different frequencies, whose quanta are not equal. For units that can hold at most one quantum each, such as spins, where the count is N choose q.",
+  "commonMistakes": "Using N choose q, which allows each oscillator only one quantum. Counting atoms in place of oscillators: an atom in a crystal is three oscillators. Adding the counts of two solids; they multiply.",
+  "validity": "Exact for N distinguishable oscillators of one frequency that share exactly q quanta. The energy of the zero-point motion is left out, since it cannot be exchanged.",
+  "symbols": {
+    "Omega": "Multiplicity: the number of microstates with this energy.",
+    "N": "Number of oscillators.",
+    "q": "Number of energy quanta shared among them."
+  }
+}

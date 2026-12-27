@@ -1,0 +1,63 @@
+{
+  "statement": "Solid A has 3 oscillators and solid B has 6. They are in contact and share 6 equal quanta of energy. At first all six are in A. Compare the number of ways for that split with the number for 2 quanta in A and 4 in B.",
+  "steps": {
+    "Omega_all": {
+      "prompt": "How many microstates are there in all, over every split?",
+      "hint": "Treat the two as one solid of 9 oscillators with 6 quanta: (6 + 8)!/(6! 8!).",
+      "commonMistakes": [
+        "used 9 choose 6 = 84, which lets no oscillator hold more than one quantum",
+        "used 9⁶, which treats the quanta as if they could be told apart"
+      ]
+    },
+    "Omega_hot": {
+      "prompt": "In how many ways can all six quanta be in A?",
+      "hint": "Six quanta over 3 oscillators: 8!/(6! 2!). B has none, which is one way.",
+      "commonMistakes": [
+        "gave 0 ways for the empty solid B: having nothing is one way",
+        "forgot the minus one in q + N − 1, which gives 84"
+      ]
+    },
+    "Omega_2": {
+      "prompt": "In how many ways can 2 quanta be in A and 4 in B?",
+      "hint": "A has 4!/(2! 2!) ways and B has 9!/(4! 5!). For each way of A, B can be in any of its own.",
+      "commonMistakes": [
+        "added 6 and 126: the numbers of ways multiply",
+        "used the size of A for both solids"
+      ]
+    },
+    "approach": {
+      "prompt": "What decides which of the two splits is seen more often?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The energy, which is lower when it is spread out.",
+          "why": "The total energy is six quanta in both cases. Nothing has gone downhill in energy."
+        },
+        {
+          "id": "b",
+          "text": "A force that drives quanta from the fuller solid to the emptier one.",
+          "why": "There is none. Each quantum is as ready to hop one way as the other."
+        },
+        {
+          "id": "c",
+          "text": "Nothing: every split is equally likely.",
+          "why": "Every microstate is equally likely. The splits contain different numbers of them."
+        },
+        {
+          "id": "d",
+          "text": "The number of microstates in each, since all microstates are equally likely."
+        }
+      ]
+    },
+    "ratio": {
+      "prompt": "How many times more likely is the split 2 + 4 than 6 + 0?",
+      "hint": "Divide the two numbers of ways. The number of all microstates cancels.",
+      "commonMistakes": [
+        "compared the quanta, 6 against 2",
+        "took the difference of the two numbers"
+      ]
+    }
+  },
+  "finalAnswerProse": "The split 2 + 4 has 756 ways and 6 + 0 has 28, so it is 27 times more likely.",
+  "walkthrough": "Spreading q quanta over N oscillators can be done in (q + N − 1)!/(q! (N − 1)!) ways.\n\nFor both solids as one, with 9 oscillators and 6 quanta, that is 14!/(6! 8!) = 3003.\n\nAll six in A: 8!/(6! 2!) = 28 ways for A times 1 way for the empty B, together 28.\n\nTwo in A and four in B: 4!/(2! 2!) = 6 ways for A and 9!/(4! 5!) = 126 for B, together 6 × 126 = 756.\n\nThe ratio is 756/28 = 27.\n\nCheck: over all splits from 0 to 6 quanta in A the products are 462, 756, 756, 560, 315, 126 and 28, and they add up to 3003. The splits with 1 and 2 quanta in A tie for the most ways, close to the share 6 × 3/9 = 2 that A would get if every oscillator held the same."
+}

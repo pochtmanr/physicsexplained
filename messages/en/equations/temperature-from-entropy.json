@@ -1,0 +1,13 @@
+{
+  "name": "Temperature as the Slope of Entropy",
+  "whatItSolves": "Gives the general definition of temperature: one over the temperature is the entropy a system gains per joule of energy added, with its volume and amount of matter held fixed.",
+  "whenToUse": "Finding the temperature of any system whose entropy is known as a function of energy, such as a crystal, a set of spins or an ideal gas. Showing that two bodies in contact are in equilibrium when their temperatures are equal.",
+  "whenNotTo": "When the volume or the amount of matter changes as well, unless their own terms are added. For a system that is not in equilibrium and has no single temperature.",
+  "commonMistakes": "Turning it over: the slope is 1/T, so a steep slope means a cold body. Forgetting what is held fixed. Taking temperature to be mean kinetic energy in every case, which holds only for classical motion.",
+  "validity": "Holds for every system in equilibrium, at fixed volume and amount of matter. For very small systems the energy comes in steps, and the slope is only roughly defined.",
+  "symbols": {
+    "T": "Absolute temperature.",
+    "S": "Entropy of the system.",
+    "U": "Internal energy of the system."
+  }
+}

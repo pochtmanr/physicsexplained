@@ -1,0 +1,17 @@
+{
+  "name": "Odds of a Process Against Its Reverse",
+  "whatItSolves": "Compares the chance that a closed system goes from one macrostate to another with the chance that it goes back in the same time. The ratio is that of the numbers of microstates, so it grows exponentially with the gain in entropy.",
+  "whenToUse": "Showing how laws of motion that work in both directions still give events a direction. Estimating how unlikely it is that a spread gas gathers again, or that a broken glass mends.",
+  "whenNotTo": "For a system that exchanges energy with its surroundings, unless their entropy is counted too. When the starting state was specially prepared, as in Loschmidt's reversal, so that its microstates are not equally likely.",
+  "commonMistakes": "Reading the ratio as the chance of the process itself. Using the entropy of one part of the system when the total is needed. Leaving out Boltzmann's constant.",
+  "validity": "Needs laws of motion that can be reversed, equally likely microstates in the starting macrostate, and macrostates that do not depend on the direction of the velocities.",
+  "symbols": {
+    "P_AB": "Chance that a system in macrostate A is found in macrostate B after a given time.",
+    "P_BA": "Chance of going from B to A in the same time.",
+    "Omega_A": "Number of microstates in A.",
+    "Omega_B": "Number of microstates in B.",
+    "S_A": "Entropy of A.",
+    "S_B": "Entropy of B.",
+    "k_B": "Boltzmann constant."
+  }
+}

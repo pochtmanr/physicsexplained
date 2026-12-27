@@ -1,0 +1,125 @@
+{
+  "glossary": [
+    {
+      "slug": "h-theorem",
+      "title": "H-theorem",
+      "subtitle": "Boltzmann's result that collisions drive a gas to Maxwell's spread of speeds while a quantity H falls. Minus H acts as the entropy.",
+      "definition": [
+        "The H-theorem is a result of Ludwig Boltzmann about how a gas settles. Whatever speeds its molecules start with, collisions spread them out until they follow Maxwell's distribution. On the way a quantity called H can only fall.",
+        "H measures how far the gas is from that final state. For a dilute gas, H with a minus sign is the entropy, up to a constant factor. The fall is quick: after about three collisions for each molecule, less than half a billionth of a second in air, little is left to do.",
+        "The theorem rests on the assumption that two molecules about to collide are independent of each other. That is nearly always true, but it does not follow from the laws of motion. A gas with all its velocities turned round breaks it, and there H rises. So the theorem says what is overwhelmingly likely, not what mechanics alone enforces."
+      ],
+      "history": "Boltzmann published the theorem in 1872 and wrote E for the quantity; Samuel Burbury used the letter H in 1890. Josef Loschmidt objected in 1876. In a debate in Nature in 1894 and 1895 Burbury pointed to the hidden condition. In 1975 Oscar Lanford derived Boltzmann's equation from the motion of hard balls, for a short time.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "ludwig-boltzmann",
+        "josef-loschmidt",
+        "ernst-zermelo"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-arrow-of-time"
+        }
+      ]
+    },
+    {
+      "slug": "loschmidt-paradox",
+      "title": "Loschmidt's paradox",
+      "subtitle": "If the laws of motion work in both directions of time, how can entropy only rise? The objection Josef Loschmidt raised in 1876.",
+      "definition": [
+        "Loschmidt's paradox is a question about the second law of thermodynamics. The laws that move molecules work equally well in both directions of time. How can they lead to a law in which entropy always rises?",
+        "Let a gas spread out, and then turn the velocity of every molecule exactly round. Each goes back the way it came, the gas gathers where it began, and its entropy falls. No law of motion is broken. So the second law cannot follow from the laws of motion alone.",
+        "The answer has two parts. States that run back exist, but they are vastly outnumbered by states that lead to an even gas. And things begin in special states of low entropy. In practice the way back is never found: in air each collision makes an error in the reversal about 360 times larger."
+      ],
+      "history": "Josef Loschmidt made the remark in 1876, aimed at Boltzmann's H-theorem. William Thomson had described the same reversal in 1874. Boltzmann's reply of 1877 led him to count the states of a gas. In 1950 Erwin Hahn's spin echo turned a drift of nuclear spins back in the laboratory.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "josef-loschmidt",
+        "ludwig-boltzmann"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-arrow-of-time"
+        }
+      ]
+    },
+    {
+      "slug": "poincare-recurrence",
+      "title": "Poincaré recurrence",
+      "subtitle": "The return of a closed mechanical system to a state very close to one it was in before. It always comes, after a wait that can be immense.",
+      "definition": [
+        "Poincaré recurrence is the return of a closed mechanical system to a state very close to one it was in before. Shut in a limited space and left alone, a system comes back as near as you like to almost every state it starts from, again and again.",
+        "The reason is that states never run together: by Liouville's theorem a group of states keeps its volume as it moves. In a limited space it cannot go on covering new ground for ever, so it must meet its starting place again. The theorem needs a limited space and no friction.",
+        "The wait grows enormously with the number of parts. For 20 molecules to gather in one half of a 10 cm box takes about four minutes, for 100 about 8 × 10¹⁸ years. Recurrence therefore does not contradict the second law in anything we can observe, but it shows that entropy cannot rise for ever without exception."
+      ],
+      "history": "Henri Poincaré proved the theorem in 1890, in his paper on three bodies under gravity. In 1896 Ernst Zermelo turned it against Boltzmann's explanation of the second law. Paul and Tatiana Ehrenfest gave a simple model in 1907. A quantum version followed in 1957.",
+      "category": "phenomenon",
+      "relatedPhysicists": [
+        "henri-poincare",
+        "ernst-zermelo",
+        "ludwig-boltzmann"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-arrow-of-time"
+        },
+        {
+          "branchSlug": "classical-mechanics",
+          "topicSlug": "phase-space"
+        }
+      ]
+    },
+    {
+      "slug": "past-hypothesis",
+      "title": "Past hypothesis",
+      "subtitle": "The assumption that the universe began with very low entropy. It explains why the past differs from the future, and is still debated.",
+      "definition": [
+        "The past hypothesis is the assumption that the universe began in a state of very low entropy. It is meant to explain why entropy has been rising ever since, and why the past looks so different from the future.",
+        "Counting states tells us that an uneven gas will most likely be more even later. But the same count says that it was more even earlier too, which is wrong. Only a fact about the beginning puts this right. The early universe was hot and even, and because of gravity that was a state of low entropy: matter could still fall together.",
+        "The rival idea, that our world is a chance fluctuation, fails because small fluctuations are far more likely than large ones. The hypothesis is widely held, but it is an assumption. People disagree about whether it needs an explanation, and whether it can be stated exactly for the whole universe."
+      ],
+      "history": "Ludwig Boltzmann weighed an improbable beginning against a fluctuation in 1897. Arthur Eddington showed the weakness of the second in 1931, and Roger Penrose linked the low entropy of the start to gravity in 1979. The philosopher David Albert gave the assumption its name in 2000.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-arrow-of-time"
+        }
+      ],
+      "relatedPhysicists": [
+        "ludwig-boltzmann"
+      ]
+    },
+    {
+      "slug": "maxwells-demon",
+      "title": "Maxwell's demon",
+      "subtitle": "An imagined being that sorts fast and slow molecules at a tiny door and seems to beat the second law, until its memory is counted.",
+      "definition": [
+        "Maxwell's demon is an imagined being, small and quick enough to see single molecules, that guards a tiny door between two halves of a gas. It lets fast molecules through one way and slow ones the other way. One half grows hot and the other cold, though nobody has done any work.",
+        "This seems to break the second law of thermodynamics, because the entropy of the gas goes down. The usual answer is that the demon needs a memory. It must record what it sees, and to go on for ever it must wipe the record. Rolf Landauer argued that erasing one bit gives the surroundings at least k ln 2 of entropy, and that is enough to make up for what the gas has lost.",
+        "An automatic one-way door does not work either, because it is shaken by the same molecules. Small demons have been built with single beads and electrons. The apparatus that runs them uses far more energy than they gain."
+      ],
+      "history": "James Clerk Maxwell described the being in a letter to Peter Guthrie Tait of 11 December 1867 and in his Theory of Heat of 1871. William Thomson called it a demon in 1874. Leo Szilard linked it to information in 1929, Landauer argued in 1961 that erasing costs heat, and Charles Bennett put the two together in 1982. Landauer's bound was measured in 2012.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "james-clerk-maxwell",
+        "leo-szilard",
+        "rolf-landauer",
+        "charles-bennett"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-arrow-of-time"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "free-energies-and-maxwells-demon"
+        }
+      ]
+    }
+  ]
+}

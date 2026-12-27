@@ -1,0 +1,53 @@
+{
+  "statement": "One mole of an ideal gas spreads into twice its volume, without heat or work. The odds that it does this and not the reverse are 10 to the power D, to 1. Find the gain in entropy and the number D. Then suppose the odds are printed as an ordinary number, on sheets that hold 5000 digits each and are 0.1 mm thick. Find the height of the stack in light-years (1 light-year = 9.461 × 10¹⁵ m). Use k_B = 1.380649 × 10⁻²³ J/K.",
+  "steps": {
+    "approach": {
+      "prompt": "The odds are e to the power ΔS/k_B. How do you find the number of digits?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Divide ΔS by k_B. The result is the number of digits.",
+          "why": "That is the exponent for the base e. A number of digits belongs to the base 10."
+        },
+        {
+          "id": "b",
+          "text": "Work out the odds first and then count.",
+          "why": "The number is far too long for a calculator, or for the memory of any computer."
+        },
+        {
+          "id": "c",
+          "text": "Divide ΔS/k_B by ln 10, since e to the power x is 10 to the power x/ln 10."
+        },
+        {
+          "id": "d",
+          "text": "Multiply ΔS/k_B by ln 10.",
+          "why": "This is the conversion the wrong way round. The base 10 is larger than e, so its exponent must be smaller."
+        }
+      ]
+    },
+    "dS": {
+      "prompt": "Find the gain in entropy, in J/K.",
+      "hint": "The volume doubles, so ΔS = R·ln 2 for one mole.",
+      "commonMistakes": [
+        "took ΔS = 0 because no heat flows in"
+      ]
+    },
+    "digits": {
+      "prompt": "Find D, the power of ten in the odds.",
+      "hint": "D = ΔS/(k_B·ln 10).",
+      "commonMistakes": [
+        "left out ln 10",
+        "divided by R in place of k_B"
+      ]
+    },
+    "height": {
+      "prompt": "Find the height of the stack, in light-years.",
+      "hint": "D/5000 sheets, each 10⁻⁴ m thick, divided by 9.461 × 10¹⁵ m.",
+      "commonMistakes": [
+        "used 0.1 m for the thickness of a sheet"
+      ]
+    }
+  },
+  "finalAnswerProse": "The entropy grows by 5.76 J/K. The odds have about 1.81 × 10²³ digits, and the stack would be 0.383 light-years high.",
+  "walkthrough": "The gain is R ln 2 = 5.76 J/K. No heat has flowed. The entropy grows because each molecule has twice the room.\n\nDivided by k_B this is 4.17 × 10²³, and divided by ln 10 = 2.303 it gives D = 1.81 × 10²³. The odds for spreading are 1 followed by that many zeros.\n\nAt 5000 digits a sheet this takes 3.6 × 10¹⁹ sheets. At 0.1 mm each they are 3.6 × 10¹⁵ m high, or 0.383 light-years. The stack is not the odds. It is only the space needed to write them down."
+}

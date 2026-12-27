@@ -1,0 +1,55 @@
+{
+  "statement": "A body at 310 K touches a body at 300 K. An energy of 1.00 × 10⁻¹⁸ J, about 6 electronvolts, passes from the warm body to the cold one. Both are large, so their temperatures do not change. By what factor does the number of microstates of the two together grow? Use k_B = 1.381 × 10⁻²³ J/K.",
+  "steps": {
+    "DS_c": {
+      "prompt": "Find the change of entropy of the cold body, in units of k_B.",
+      "hint": "1/T is the entropy gained per joule, so ΔS = Q/T. Divide by k_B: ΔS/k_B = Q/(k_B × 300 K).",
+      "commonMistakes": [
+        "multiplied the energy by the temperature",
+        "left out k_B, which gives 3.3 × 10⁻²¹ J/K"
+      ]
+    },
+    "DS_h": {
+      "prompt": "Find the change of entropy of the warm body, in units of k_B.",
+      "hint": "It loses the same energy at 310 K. Mind the sign.",
+      "commonMistakes": [
+        "gave a positive number, though the body lost energy",
+        "used 300 K again, which would make the total zero"
+      ]
+    },
+    "approach": {
+      "prompt": "How does the total change of entropy give the factor for the number of microstates?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The factor is ΔS/k_B itself.",
+          "why": "Entropy is the logarithm of the number of microstates, so a change of entropy adds to the logarithm. It does not multiply the number directly."
+        },
+        {
+          "id": "b",
+          "text": "The factor is e to the power ΔS/k_B."
+        },
+        {
+          "id": "c",
+          "text": "The factor is ΔS/k_B for the cold body divided by ΔS/k_B for the warm one.",
+          "why": "The entropies add, with their signs. Their ratio is only 310/300 and has no meaning as a count."
+        },
+        {
+          "id": "d",
+          "text": "There is no change, because no energy was lost.",
+          "why": "The energy is the same as before, but it can now be spread in more ways. That is what the entropy counts."
+        }
+      ]
+    },
+    "ratio": {
+      "prompt": "Find the factor.",
+      "hint": "Add the two changes, about 7.8, and take e to that power. Keep all the figures until the end: the two numbers nearly cancel.",
+      "commonMistakes": [
+        "rounded 241.4 and 233.6 too early",
+        "used 10 in place of e, which gives about 6 × 10⁷"
+      ]
+    }
+  },
+  "finalAnswerProse": "The number of microstates grows about 2400 times. The same energy is that many times less likely to go back than to come.",
+  "walkthrough": "The cold body gains Q/(k_B T_c) = 10⁻¹⁸/(1.381 × 10⁻²³ × 300) = 241.4 units of k_B.\n\nThe warm body loses 10⁻¹⁸/(1.381 × 10⁻²³ × 310) = 233.6 units.\n\nTogether they gain 7.786 units. Since S = k_B ln Ω, the number of microstates is multiplied by e to the power 7.786, about 2400.\n\nCheck: this is a very small amount of heat. For a thousand times as much, 10⁻¹⁵ J, still far too little to feel, the exponent is 7786 and the factor has more than 3300 figures. This is why nobody has seen heat run uphill by itself."
+}

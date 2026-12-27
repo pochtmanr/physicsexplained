@@ -1,249 +1,199 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useAnimationFrame } from "@/lib/animation/use-animation-frame";
+import { useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import {
   SCENE_CANVAS_CLASS,
-  SCENE_HEIGHT_DEFAULT,
-  applyDpr,
+  SceneControlGroup,
+  SceneControls,
+  ScenePanel,
+  SceneReadout,
+  SceneSlider,
+  SceneStage,
+  drawLabel,
   hexToRgba,
+  syncCanvas,
+  useFigureLinkTarget,
+  useSceneHover,
+  useScenePlayback,
   useSceneSize,
   useSceneTokens,
-} from "@/components/physics/_shared/scene-tokens";
-import { createRng, type Rng } from "@/lib/physics/thermodynamics/random";
+} from "@/components/physics/_shared";
 import {
   gaussianProbability,
-  macrostateProbability,
+  lnBinomial,
   occupancyStdDev,
+  macrostateProbability,
+  relativeFluctuation,
 } from "@/lib/physics/thermodynamics/multiplicity";
+import { COINS, microstate, sampleCounts, samplesBy, tally, tallySpread } from "@/lib/physics/thermodynamics/state-counting";
+import { drawCountAxes, drawCountBars, drawCountReading, formatWays, percent, plotX, plotY, type CountPlot } from "./counting-kit";
+
+const CURVE_POINTS = 300;
+/** Half-width of the close-up, in standard deviations. */
+const CLOSE_UP = 4.5;
+
+/** Rows and columns that give `n` coins the largest cells in the area. */
+function coinGrid(n: number, width: number, height: number, largest: number) {
+  let best = { cell: 0, cols: n };
+  for (let rows = 1; rows <= n; rows++) {
+    const cols = Math.ceil(n / rows);
+    const cell = Math.min(width / cols, height / rows, largest);
+    if (cell > best.cell) best = { cell, cols };
+    if (height / rows < best.cell) break;
+  }
+  return best;
+}
 
 /**
- * FIG.11a — Coin-toss multiplicity.
- *
- * Toss N fair coins, over and over, and tally how many come up heads. The
- * empirical histogram (cyan bars) piles up around N/2 and is traced ever more
- * tightly by the de Moivre–Laplace Gaussian (amber curve) of width √N/2. Slide
- * N from 10 to 1000 and the peak sharpens: the absolute width grows like √N,
- * but the *relative* width 1/√N collapses — which is why a macroscopic number
- * of coins (or molecules) is pinned to its most-probable macrostate.
- *
- * The sampling is live and seeded (reproducible); "Reset" clears the tally.
+ * FIG.13a — N coins are thrown together, again and again. The coins of the
+ * last throw are one microstate; the number of heads among them is the
+ * macrostate, and it adds one to the bar of that number.
  */
-export function CoinMultiplicityScene() {
+export function CoinMultiplicityScene({ coins = 50 }: { coins?: number }) {
+  const t = useTranslations("scenes.coinMultiplicity");
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tokens = useSceneTokens();
-
-  const [n, setN] = useState(50);
-  const [trials, setTrials] = useState(0);
-
   const { width, height } = useSceneSize(containerRef, {
-    ratio: 0.6,
-    maxHeight: SCENE_HEIGHT_DEFAULT,
-    minHeight: 300,
+    ratio: 0.62,
+    maxHeight: 420,
+    minHeight: 330,
+    fullView: "fill",
+  });
+  const [n, setN] = useState(coins);
+  const [closeUp, setCloseUp] = useState(false);
+  const counts = useMemo(() => sampleCounts(COINS.seed, n, COINS.throws), [n]);
+  const sigma = occupancyStdDev(n);
+  const peak = macrostateProbability(n, Math.round(n / 2));
+
+  // ---- Layout: the last throw above, the tally below ----
+  const u = (v: number) => v * tokens.scale;
+  const strip = { left: u(8), right: width - u(8), top: u(24), bottom: u(24) + Math.max(u(40), height * 0.17) };
+  const lo = closeUp ? Math.max(0, n / 2 - CLOSE_UP * sigma) - 0.5 : -0.5;
+  const plotOf = (max: number): CountPlot => ({
+    left: u(38),
+    right: width - u(16),
+    top: strip.bottom + u(30),
+    bottom: height - u(38),
+    lo,
+    hi: n - lo,
+    max,
+  });
+  const frame = plotOf(1);
+
+  const { activeKey, pointer } = useSceneHover(canvasRef, (x, y) => {
+    if (y < strip.bottom + u(6)) return "last";
+    if (x < frame.left || y < frame.top || y > frame.bottom) return null;
+    return Math.abs(x - plotX(frame, n / 2)) < plotX(frame, sigma) - plotX(frame, 0) ? "spread" : "throws";
   });
 
-  // Empirical tally: counts[k] = number of trials with k heads. Lives in a ref
-  // so the animation loop can mutate it without forcing a React re-render.
-  const countsRef = useRef<Int32Array>(new Int32Array(n + 1));
-  const trialsRef = useRef(0);
-  const rngRef = useRef<Rng>(createRng(SEED_BASE));
+  const draw = (time: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = syncCanvas(canvas, width, height);
+    if (!ctx) return;
+    const bounds = { width, height };
+    const taken = samplesBy(time, COINS.duration, COINS.throws);
+    const bins = tally(counts, n, taken);
+    const last = counts[taken - 1];
 
-  // Reset the tally whenever N changes (a different macrostate axis).
-  useEffect(() => {
-    countsRef.current = new Int32Array(n + 1);
-    trialsRef.current = 0;
-    rngRef.current = createRng(SEED_BASE + n);
-    setTrials(0);
-  }, [n]);
+    // ---- The coins of the last throw ----
+    drawLabel(ctx, `${t("lastTitle")} (● ${t("heads")}, ○ ${t("tails")})`, strip.left, u(12), {
+      bounds, font: tokens.fontHudSmall, direction: "inherit",
+      color: activeKey === "last" ? tokens.textBright : tokens.textLabel,
+    });
+    const thrown = microstate(COINS.seed, taken - 1, n);
+    const { cell, cols } = coinGrid(n, strip.right - strip.left, strip.bottom - strip.top, u(26));
+    const rows = Math.ceil(n / cols);
+    const x0 = (strip.left + strip.right - cols * cell) / 2;
+    const y0 = (strip.top + strip.bottom - rows * cell) / 2;
+    const r = cell * 0.38;
+    ctx.fillStyle = tokens.magenta;
+    ctx.strokeStyle = activeKey === "last" ? tokens.textDim : tokens.textLabel;
+    ctx.lineWidth = Math.min(u(1.2), Math.max(0.5, cell * 0.12));
+    for (let i = 0; i < n; i++) {
+      ctx.beginPath();
+      ctx.arc(x0 + ((i % cols) + 0.5) * cell, y0 + (Math.floor(i / cols) + 0.5) * cell, r, 0, Math.PI * 2);
+      if (thrown[i]) ctx.fill();
+      else ctx.stroke();
+    }
 
-  const reset = () => {
-    countsRef.current = new Int32Array(n + 1);
-    trialsRef.current = 0;
-    // Vary the seed by N so "Reset" gives a fresh-but-reproducible stream.
-    rngRef.current = createRng(SEED_BASE + n * 7 + 1);
-    setTrials(0);
+    // ---- The tally ----
+    const plot = plotOf(Math.max(peak * 1.18, (Math.max(...bins) / taken) * 1.05));
+    const share = (k: number) => bins[k] / taken;
+    const band = [Math.max(plot.left, plotX(plot, n / 2 - sigma)), Math.min(plot.right, plotX(plot, n / 2 + sigma))];
+    ctx.fillStyle = hexToRgba(tokens.amber, activeKey === "spread" || activeKey === "relative" ? 0.26 : 0.1);
+    ctx.fillRect(band[0], plot.top, band[1] - band[0], plot.bottom - plot.top);
+    drawCountAxes(ctx, tokens, plot, { x: t("axisHeads"), y: t("axisShare") }, bounds);
+    drawCountBars(ctx, tokens, plot, share, activeKey === "throws");
+    ctx.strokeStyle = tokens.amber;
+    ctx.lineWidth = u(activeKey === "expected" ? 3 : 1.8);
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    for (let i = 0; i <= CURVE_POINTS; i++) {
+      const k = plot.lo + (i / CURVE_POINTS) * (plot.hi - plot.lo);
+      const x = plotX(plot, k);
+      const y = plotY(plot, gaussianProbability(n, k));
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    if (last >= plot.lo && last <= plot.hi) {
+      ctx.fillStyle = tokens.magenta;
+      ctx.beginPath();
+      ctx.arc(plotX(plot, last), plot.bottom, u(activeKey === "last" ? 5.5 : 4), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (pointer && pointer.x > plot.left && pointer.x < plot.right && pointer.y > plot.top && pointer.y < plot.bottom) {
+      const k = Math.min(n, Math.max(0, Math.round(plot.lo + ((pointer.x - plot.left) / (plot.right - plot.left)) * (plot.hi - plot.lo))));
+      drawCountReading(ctx, tokens, plot, k, { counted: share(k), expected: macrostateProbability(n, k) }, bounds);
+    }
   };
 
-  // Theoretical peak probability sets the y-scale; precompute per N.
-  const peakProb = useMemo(() => macrostateProbability(n, Math.round(n / 2)), [n]);
-
-  useAnimationFrame({
-    elementRef: containerRef,
-    onFrame: () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = applyDpr(canvas, width, height);
-      if (!ctx) return;
-
-      // ── Draw one batch of fresh trials (work-per-frame capped ~30k flips).
-      const rng = rngRef.current;
-      const counts = countsRef.current;
-      const batch = Math.max(15, Math.floor(30000 / n));
-      for (let t = 0; t < batch; t++) {
-        let heads = 0;
-        for (let c = 0; c < n; c++) if (rng() < 0.5) heads++;
-        counts[heads]++;
-      }
-      trialsRef.current += batch;
-
-      draw(ctx, tokens, width, height, n, counts, trialsRef.current, peakProb);
-
-      // Throttle the React trial-counter update to once every ~20 frames.
-      if (trialsRef.current % (batch * 20) < batch) {
-        setTrials(trialsRef.current);
-      }
-    },
-  });
-
-  const sigma = occupancyStdDev(n);
+  const playback = useScenePlayback({ elementRef: containerRef, draw, duration: COINS.duration });
+  const taken = samplesBy(playback.time, COINS.duration, COINS.throws);
+  const last = counts[taken - 1];
+  const { props: viewLink } = useFigureLinkTarget("view", "scene");
 
   return (
-    <div ref={containerRef} className="w-full pb-4">
-      <canvas
-        ref={canvasRef}
-        style={{ width, height, display: "block" }}
-        className={SCENE_CANVAS_CLASS}
-        aria-label={`Histogram of heads counts from tossing ${n} fair coins, converging to a Gaussian of width sqrt(N)/2 centred at N/2.`}
-      />
-      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <label className="block w-full font-mono text-xs text-[var(--color-fg-3)] sm:max-w-xs">
-          <div className="mb-1 flex items-center justify-between">
-            <span>N (coins)</span>
-            <span className="text-[var(--color-fg-2)]">{n}</span>
-          </div>
-          <input
-            type="range"
-            min={10}
-            max={1000}
-            step={10}
-            value={n}
-            onChange={(e) => setN(parseInt(e.target.value, 10))}
-            className="w-full"
-            style={{ accentColor: "var(--color-cyan)" }}
+    <div ref={containerRef} className="scene-root w-full pb-4">
+      <div className="mx-auto" style={{ width }}>
+        <SceneStage>
+          <canvas
+            ref={canvasRef}
+            role="img"
+            aria-label={t("aria", { n })}
+            className={SCENE_CANVAS_CLASS}
+            style={{ width, height }}
           />
-        </label>
-        <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--color-fg-3)]">
-          <span>
-            σ = √(N/4) ={" "}
-            <span className="text-[var(--color-amber)]">{sigma.toFixed(2)}</span>
-          </span>
-          <span>
-            σ/⟨k⟩ ={" "}
-            <span className="text-[var(--color-amber)]">
-              {(1 / Math.sqrt(n)).toFixed(3)}
-            </span>
-          </span>
-          <button
-            type="button"
-            onClick={reset}
-            className="rounded-sm border border-[var(--color-fg-4)] px-2 py-1 text-[var(--color-fg-3)] transition-colors hover:border-[var(--color-cyan)] hover:text-[var(--color-cyan)]"
-          >
-            Reset
-          </button>
-        </div>
+        </SceneStage>
+        <ScenePanel>
+          <SceneControls playback={playback} scrub scrubKey="run" />
+          <SceneReadout
+            items={[
+              { label: t("throws"), value: taken.toLocaleString("en-US"), color: "var(--color-cyan)", guideKey: "throws" },
+              { label: t("last"), value: `${last} / ${n}`, color: "var(--color-magenta)", guideKey: "last" },
+              { label: t("ways"), value: formatWays(lnBinomial(n, last)), guideKey: "ways" },
+              { label: t("spread"), value: tallySpread(tally(counts, n, taken)).toFixed(2), guideKey: "spread" },
+              { label: t("expected"), value: sigma.toFixed(2), color: "var(--color-amber)", guideKey: "expected" },
+              { label: t("relative"), value: percent(relativeFluctuation(n)), color: "var(--color-amber)", guideKey: "relative" },
+            ]}
+          />
+        </ScenePanel>
+        <SceneControlGroup>
+          <SceneSlider label={t("coins")} guideKey="coins" value={n} min={10} max={1000} step={10} onChange={setN} />
+          <div className="figure-link flex flex-wrap items-center gap-2" {...viewLink}>
+            <Button active={!closeUp} aria-pressed={!closeUp} onClick={() => setCloseUp(false)}>
+              {t("whole")}
+            </Button>
+            <Button active={closeUp} aria-pressed={closeUp} onClick={() => setCloseUp(true)}>
+              {t("closeUp")}
+            </Button>
+          </div>
+        </SceneControlGroup>
       </div>
-      <p className="mt-2 font-mono text-[11px] text-[var(--color-fg-3)]">
-        {trials.toLocaleString()} tosses tallied. The bars are experiment; the
-        amber curve is the Gaussian limit √(2/πN)·exp(−2(k−N/2)²/N).
-      </p>
     </div>
   );
 }
-
-function draw(
-  ctx: CanvasRenderingContext2D,
-  tokens: ReturnType<typeof useSceneTokens>,
-  W: number,
-  H: number,
-  n: number,
-  counts: Int32Array,
-  trials: number,
-  peakProb: number,
-) {
-  ctx.fillStyle = tokens.bg;
-  ctx.fillRect(0, 0, W, H);
-
-  const padL = 16;
-  const padR = 16;
-  const padT = 20;
-  const padB = 34;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-  const baseline = padT + plotH;
-
-  // x maps heads-count k ∈ [0, N] across the plot; y maps probability.
-  const xOf = (k: number) => padL + (k / n) * plotW;
-  // Scale so the theoretical peak sits at ~88% height.
-  const yScale = plotH / (peakProb * 1.15);
-  const yOf = (p: number) => baseline - p * yScale;
-
-  // ── Axis baseline
-  ctx.strokeStyle = tokens.gridHeavy;
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(padL, baseline + 0.5);
-  ctx.lineTo(padL + plotW, baseline + 0.5);
-  ctx.stroke();
-
-  // ── Mean marker at N/2
-  const meanX = xOf(n / 2);
-  ctx.strokeStyle = hexToRgba(tokens.textFaint, 0.6);
-  ctx.setLineDash([3, 3]);
-  ctx.beginPath();
-  ctx.moveTo(meanX, padT);
-  ctx.lineTo(meanX, baseline);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // ── ±σ band
-  const sigma = Math.sqrt(n / 4);
-  const sxL = xOf(n / 2 - sigma);
-  const sxR = xOf(n / 2 + sigma);
-  ctx.fillStyle = hexToRgba(tokens.amber, 0.08);
-  ctx.fillRect(sxL, padT, sxR - sxL, plotH);
-
-  // ── Empirical histogram bars (probability = counts/trials)
-  if (trials > 0) {
-    const barW = Math.max(1, plotW / (n + 1) - (n < 120 ? 1 : 0));
-    ctx.fillStyle = tokens.cyan;
-    for (let k = 0; k <= n; k++) {
-      const c = counts[k];
-      if (c === 0) continue;
-      const p = c / trials;
-      const x = xOf(k) - barW / 2;
-      const y = yOf(p);
-      ctx.fillRect(x, y, barW, baseline - y);
-    }
-  }
-
-  // ── Gaussian limit curve (amber)
-  ctx.strokeStyle = tokens.amber;
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  for (let px = 0; px <= plotW; px++) {
-    const k = (px / plotW) * n;
-    const p = gaussianProbability(n, k);
-    const x = padL + px;
-    const y = yOf(p);
-    if (px === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.stroke();
-
-  // ── Labels
-  ctx.fillStyle = tokens.textMute;
-  ctx.font = tokens.fontHud;
-  ctx.textBaseline = "top";
-  ctx.fillText("0", padL, baseline + 6);
-  const nLabel = `${n}`;
-  ctx.fillText(nLabel, padL + plotW - ctx.measureText(nLabel).width, baseline + 6);
-  ctx.fillStyle = tokens.textFaint;
-  ctx.fillText("N/2", meanX + 4, padT);
-  ctx.fillStyle = tokens.textMute;
-  const axisLabel = "heads count k";
-  ctx.fillText(axisLabel, padL + plotW / 2 - ctx.measureText(axisLabel).width / 2, baseline + 18);
-}
-
-// Fixed base seed (no Math.random — it is banned and would break reproducibility).
-const SEED_BASE = 0x9e3779b1;

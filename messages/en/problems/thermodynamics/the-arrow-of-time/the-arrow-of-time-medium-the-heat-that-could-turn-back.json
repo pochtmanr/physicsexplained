@@ -1,0 +1,54 @@
+{
+  "statement": "Heat flows from hot to cold, but for a small enough amount the direction is a matter of odds. A body at 310 K touches one at 290 K, and in a short time 100 zJ of heat passes from the hot one to the cold one (1 zJ is 10⁻²¹ J). The temperatures hardly change. Find the gain in total entropy, the same in units of Boltzmann's constant (k_B = 0.01380649 zJ/K), and how many times likelier this is than the same heat passing the other way.",
+  "steps": {
+    "approach": {
+      "prompt": "What decides how much likelier the flow from hot to cold is?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The change in the total entropy of both bodies, compared with k_B."
+        },
+        {
+          "id": "b",
+          "text": "The ratio of the two temperatures, 310 to 290.",
+          "why": "The ratio does not know how much heat has passed. For a tiny amount the odds are nearly even at any two temperatures."
+        },
+        {
+          "id": "c",
+          "text": "The entropy gained by the cold body alone.",
+          "why": "The hot body loses entropy at the same time. Only the total counts."
+        },
+        {
+          "id": "d",
+          "text": "Nothing: heat always flows from hot to cold.",
+          "why": "That is what large amounts do. For amounts near k_B times the temperature the flow does turn back now and then."
+        }
+      ]
+    },
+    "dS": {
+      "prompt": "Find the gain in total entropy, in zJ/K.",
+      "hint": "The cold body gains Q/T_c and the hot body loses Q/T_h.",
+      "commonMistakes": [
+        "divided by the temperature difference",
+        "added the two terms"
+      ]
+    },
+    "s": {
+      "prompt": "Divide it by Boltzmann's constant.",
+      "hint": "k_B = 0.01380649 zJ/K.",
+      "commonMistakes": [
+        "multiplied by k_B"
+      ]
+    },
+    "odds": {
+      "prompt": "Find how many times likelier this is than the same heat passing back.",
+      "hint": "The ratio is e to the power ΔS/k_B.",
+      "commonMistakes": [
+        "gave ΔS/k_B itself as the odds",
+        "used 10 in place of e"
+      ]
+    }
+  },
+  "finalAnswerProse": "The total entropy grows by 0.0222 zJ/K, or 1.61 k_B, so the flow from hot to cold is 5.01 times likelier than the reverse.",
+  "walkthrough": "The cold body gains 100/290 = 0.3448 zJ/K and the hot one loses 100/310 = 0.3226 zJ/K. The total grows by 0.0222 zJ/K.\n\nDivided by k_B this is 1.61, and e^1.61 = 5.01. Of six such events, about five go from hot to cold and one goes back.\n\n100 zJ is only about 24 times k_B T at these temperatures. With ten times as much heat the odds are 5.01¹⁰, about ten million to 1. With one joule they are beyond printing. That is why nobody has seen a cup of coffee take heat from the table."
+}

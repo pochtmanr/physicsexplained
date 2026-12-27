@@ -1,0 +1,13 @@
+{
+  "name": "Arrangements of Identical Molecules",
+  "whatItSolves": "Counts the ways to place N identical molecules in M cells when exchanging two of them makes no new arrangement. The factorial makes the entropy of a gas proportional to its amount.",
+  "whenToUse": "Counting the positions of a dilute gas of identical molecules. Showing that two portions of the same gas gain no entropy when they are joined. Deriving the absolute entropy of a gas.",
+  "whenNotTo": "When cells are likely to hold more than one molecule, as in a very cold or dense gas; the Bose–Einstein or Fermi–Dirac count is needed there. For atoms fixed at the sites of a crystal, which are told apart by their places. For molecules of different kinds, where each kind gets its own factorial.",
+  "commonMistakes": "Leaving out the factorial, which gives a false entropy of mixing for one gas. Using a single factorial for a mixture of two gases. Reading the exclamation mark as punctuation: N! is the product of all whole numbers from 1 to N.",
+  "validity": "Holds when there are many more cells than molecules, so that two molecules hardly ever share a cell.",
+  "symbols": {
+    "Omega": "Number of distinct arrangements.",
+    "M": "Number of cells that each molecule can be in.",
+    "N": "Number of identical molecules."
+  }
+}

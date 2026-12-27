@@ -1,0 +1,14 @@
+{
+  "name": "Probability of an Entropy Dip",
+  "whatItSolves": "Estimates how likely it is to find a closed system in equilibrium in a state whose entropy lies below the maximum. Each missing amount equal to Boltzmann's constant makes it 2.7 times less likely.",
+  "whenToUse": "Finding the chance that all the molecules of a gas are in one half of a box, or that a small system is briefly out of balance. Showing why large dips are never seen.",
+  "whenNotTo": "For a system that has not had time to reach equilibrium. For the odds of a change that starts from a given state, which take the ratio of the two numbers of microstates.",
+  "commonMistakes": "Dividing the entropy by the gas constant when the count is of molecules. Forgetting that the missing entropy grows with the number of molecules. Concluding that a small chance means impossible.",
+  "validity": "For an isolated system in equilibrium whose microstates are equally likely. The greatest entropy stands for all the microstates, which leaves out factors that hardly matter for large systems.",
+  "symbols": {
+    "P": "Probability of finding the system in the state with entropy S.",
+    "S_max": "Greatest entropy, that of equilibrium.",
+    "S": "Entropy of the state in question.",
+    "k_B": "Boltzmann constant."
+  }
+}

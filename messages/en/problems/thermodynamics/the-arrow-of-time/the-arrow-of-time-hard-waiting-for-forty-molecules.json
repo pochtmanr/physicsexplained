@@ -1,0 +1,53 @@
+{
+  "statement": "A box 10 cm wide holds 40 molecules of nitrogen at 300 K, whose mean speed is 476 m/s. Estimate how long you would have to wait until all 40 are in the top half at once. Take it that the gas tries a new arrangement each time a molecule could cross the box. Give the crossing time, the wait in seconds, and the wait in years (1 year = 31557600 s).",
+  "steps": {
+    "approach": {
+      "prompt": "How does the wait depend on the number of molecules N?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It grows in proportion to N.",
+          "why": "Each further molecule does not add to the wait. It halves the chance, so it doubles the wait."
+        },
+        {
+          "id": "b",
+          "text": "It doubles with every molecule added."
+        },
+        {
+          "id": "c",
+          "text": "It does not depend on N, since all molecules move at the same speed.",
+          "why": "The speed sets how often the gas tries again. The chance of success at each try depends strongly on N."
+        },
+        {
+          "id": "d",
+          "text": "It is infinite, because the second law forbids it.",
+          "why": "For 40 molecules the wait is long but finite. The law speaks of what is likely."
+        }
+      ]
+    },
+    "tau": {
+      "prompt": "Find the time a molecule needs to cross the box, in milliseconds.",
+      "hint": "τ = L/v. One second is 1000 ms.",
+      "commonMistakes": [
+        "left the answer in seconds"
+      ]
+    },
+    "t": {
+      "prompt": "Estimate the wait, in seconds.",
+      "hint": "One arrangement in 2⁴⁰ will do, and a new one comes along every τ. Use τ in seconds.",
+      "commonMistakes": [
+        "used 40² in place of 2⁴⁰",
+        "used τ in milliseconds"
+      ]
+    },
+    "years": {
+      "prompt": "Express the wait in years.",
+      "hint": "Divide by 31557600 s per year.",
+      "commonMistakes": [
+        "multiplied by the seconds in a year instead of dividing"
+      ]
+    }
+  },
+  "finalAnswerProse": "A molecule crosses the box in 0.210 ms, and the wait is about 2.31 × 10⁸ s, or 7.32 years.",
+  "walkthrough": "The crossing time is 0.1/476 = 2.10 × 10⁻⁴ s, or 0.210 ms.\n\nEach molecule is in the top half with chance 1/2, so one arrangement in 2⁴⁰ = 1.10 × 10¹² has them all there. The wait is about 1.10 × 10¹² × 2.10 × 10⁻⁴ s = 2.31 × 10⁸ s, which is 7.32 years.\n\nThis is an order of magnitude and no more, since successive arrangements are not really independent. The growth is what matters. With 20 molecules the wait is about four minutes, with 60 it is 7.7 million years, and with 100 it is 600 million times the age of the universe."
+}

@@ -1,0 +1,46 @@
+{
+  "statement": "A box holds 12 molecules of a thin gas and has been left alone for a long time. Each molecule is as likely to be in the top half as in the bottom half, whatever the others do. For the moments when all 12 are in the top half, find how far the entropy lies below its greatest value, in units of Boltzmann's constant, and the probability of finding the gas like this.",
+  "steps": {
+    "approach": {
+      "prompt": "Does it break the second law if all 12 molecules are in the top half for a moment?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, so it never happens.",
+          "why": "No law of motion forbids it, and with 12 molecules it happens often enough to be seen."
+        },
+        {
+          "id": "b",
+          "text": "No, because the entropy of the gas has not changed.",
+          "why": "The entropy is lower: there are fewer ways to place the molecules in half the room."
+        },
+        {
+          "id": "c",
+          "text": "Yes, but only while the molecules are colliding.",
+          "why": "The collisions obey the same laws at every moment. They have nothing to do with whether the state is allowed."
+        },
+        {
+          "id": "d",
+          "text": "No. It is a fluctuation, and in so small a system it is not even rare."
+        }
+      ]
+    },
+    "s": {
+      "prompt": "Find how far the entropy lies below its greatest value, divided by k_B.",
+      "hint": "Half the room halves the number of places for each molecule, so the count of states is divided by 2 twelve times.",
+      "commonMistakes": [
+        "used log base 10 in place of the natural logarithm",
+        "took ln 12 in place of 12·ln 2"
+      ]
+    },
+    "P": {
+      "prompt": "Find the probability of finding all 12 in the top half.",
+      "hint": "P = e to the power −ΔS/k_B, which is one half multiplied by itself 12 times.",
+      "commonMistakes": [
+        "multiplied by 12 in place of raising to the power 12"
+      ]
+    }
+  },
+  "finalAnswerProse": "The entropy is 8.32 k_B below its greatest value, and the probability is 1/4096 = 2.44 × 10⁻⁴.",
+  "walkthrough": "With only half the room, each molecule has half as many places. The number of microstates is divided by 2¹² = 4096, so the entropy is lower by k_B ln 4096 = 12 k_B ln 2 = 8.32 k_B.\n\nThe probability is e^(−8.32) = 1/4096 = 2.44 × 10⁻⁴. The same number follows from tossing 12 coins and getting 12 heads.\n\nLook at the gas four thousand times, with enough time between the looks, and you can expect to see it about once. With 100 molecules the chance would be 1 in 10³⁰. The rule is the same, and only the number of molecules has changed."
+}

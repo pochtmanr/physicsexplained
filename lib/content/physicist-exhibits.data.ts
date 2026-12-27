@@ -9158,4 +9158,530 @@ export const EXHIBITS: Readonly<Record<string, PhysicistExhibits>> = {
     ],
     terms: ["diesel-cycle", "heat-engine", "efficiency", "carnot-cycle", "carnot-efficiency", "adiabatic-process", "isobaric-process", "pv-diagram"],
   },
+  "josef-loschmidt": {
+    figures: [
+      figure("josef-loschmidt/formulas-1861.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "Molecules as touching circles, 1861", he: "מולקולות כעיגולים נוגעים, 1861" },
+        caption: {
+          en: "The first plate of Chemische Studien, with drawings 1 to 60. A plain circle is carbon, a small one hydrogen, a double ring oxygen. Number 3 is methane, 4 carbon dioxide, 6 methyl alcohol and 19 ordinary alcohol. In number 56, ethylene, two strokes cross the place where the carbons overlap: a double bond. In number 59, acetylene, there are three.",
+          he: "הלוח הראשון של Chemische Studien, ובו ציורים 1 עד 60. עיגול פשוט הוא פחמן, עיגול קטן הוא מימן, וטבעת כפולה היא חמצן. מספר 3 הוא מתאן, 4 פחמן דו־חמצני, 6 כוהל מתילי ו־19 כוהל רגיל. במספר 56, אתילן, שני קווים חוצים את המקום שבו הפחמנים חופפים: קשר כפול. במספר 59, אצטילן, יש שלושה.",
+        },
+        alt: {
+          en: "Rows of numbered line drawings in which large, small and double circles touch or overlap to form molecules.",
+          he: "שורות של ציורי קו ממוספרים, שבהם עיגולים גדולים, קטנים וכפולים נוגעים או חופפים ויוצרים מולקולות.",
+        },
+      }),
+      figure("josef-loschmidt/benzene-1861.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "Six carbons he left undecided", he: "שישה פחמנים שהשאיר בלי הכרעה" },
+        caption: {
+          en: "Drawings 181 to 188 from the same booklet. The first two are ways to join the six carbon atoms of benzene, a chain and a double layer; 183 does the same for naphthalene. He found no ground to choose, so he took circle 184 as a sign for the whole group. Number 185 is benzene, the circle with six hydrogens, and 186 is phenol. The circle is a symbol, not a claim that the atoms form a ring.",
+          he: "ציורים 181 עד 188 מאותה חוברת. שני הראשונים הם דרכים לחבר את ששת אטומי הפחמן של הבנזן, שרשרת ושכבה כפולה; 183 עושה אותו דבר לנפתלן. הוא לא מצא סיבה לבחור, ולכן לקח את עיגול 184 כסימן לקבוצה כולה. מספר 185 הוא בנזן, העיגול עם שישה מימנים, ו־186 הוא פנול. העיגול הוא סמל, ולא טענה שהאטומים מסודרים בטבעת.",
+        },
+        alt: {
+          en: "Two rows of numbered drawings: chains and layers of equal circles, one large empty circle, and large circles with small ones around them.",
+          he: "שתי שורות של ציורים ממוספרים: שרשראות ושכבות של עיגולים שווים, עיגול גדול ריק, ועיגולים גדולים עם עיגולים קטנים סביבם.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "s = 8\\,\\varepsilon\\,\\ell",
+        text: {
+          en: "His formula of 1865 for the diameter s of a molecule. ℓ is the mean free path, the average flight between two collisions. ε is the share of the gas volume that the molecules themselves fill, found from how much a gas shrinks when it becomes liquid. With ε = 8.66 × 10⁻⁴ and ℓ = 140 nm the diameter is 0.97 nm.",
+          he: "הנוסחה שלו מ־1865 לקוטר s של מולקולה. ℓ הוא המהלך החופשי הממוצע, המעוף הממוצע בין שתי התנגשויות. ε הוא החלק מנפח הגז שהמולקולות עצמן ממלאות, והוא נמצא מתוך מידת ההתכווצות של גז שנעשה נוזל. עם ⁦ε = 8.66 × 10⁻⁴⁩ ו־⁦ℓ = 140 nm⁩ הקוטר הוא ⁦0.97 nm⁩.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "pressure-from-molecular-collisions" },
+      },
+      {
+        tex: "n = \\frac{6\\,\\varepsilon}{\\pi s^3}",
+        text: {
+          en: "The number n of molecules in a unit of volume follows from the same two quantities: divide the volume they fill, ε, by the volume of one ball. His figures give 1.8 × 10¹⁸ in a cubic centimetre, about 15 times too few, because the error in s enters three times. The value today, 2.69 × 10¹⁹ at 0 °C and one atmosphere, is called the Loschmidt constant.",
+          he: "המספר n של מולקולות ביחידת נפח נובע מאותם שני גדלים: מחלקים את הנפח שהן ממלאות, ε, בנפח של כדור אחד. מהמספרים שלו מקבלים ⁦1.8 × 10¹⁸⁩ בסנטימטר מעוקב, בערך פי 15 פחות מדי, כי הטעות ב־s נכנסת שלוש פעמים. הערך של היום, ⁦2.69 × 10¹⁹⁩ ב־⁦0 °C⁩ ובלחץ של אטמוספרה אחת, נקרא קבוע לושמידט.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "pressure-from-molecular-collisions" },
+      },
+      {
+        tex: "\\mathbf v_i \\to -\\mathbf v_i \\ \\text{at}\\ t = \\tau \\quad\\Rightarrow\\quad \\mathbf r_i(2\\tau) = \\mathbf r_i(0)",
+        text: {
+          en: "The reversal objection. Let a gas run for a time τ, then turn the velocity of every molecule round. The laws of mechanics take each one back along its own path, and after another τ all of them stand where they began. If the entropy grew on the way out, it falls on the way back.",
+          he: "טענת ההיפוך. תנו לגז לרוץ במשך זמן τ, ואז הפכו את המהירות של כל מולקולה. חוקי המכניקה מחזירים כל אחת לאורך המסלול שלה, ואחרי עוד τ כולן עומדות במקום שבו התחילו. אם האנטרופיה גדלה בדרך הלוך, היא יורדת בדרך חזור.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
+      },
+    ],
+    table: {
+      title: { en: "The size of a molecule, 1865", he: "הגודל של מולקולה, 1865" },
+      intro: {
+        en: "Loschmidt's numbers for air beside those of today. He took the mean free path from Oskar Emil Meyer; Maxwell's older value, 62 nm, was closer and would have given a diameter of 0.43 nm. The number in a cubic centimetre is worked out here from his figures.",
+        he: "המספרים של לושמידט לאוויר לצד אלה של היום. את המהלך החופשי הממוצע לקח מאוסקר אמיל מאייר; הערך הישן יותר של מקסוול, ⁦62 nm⁩, היה קרוב יותר והיה נותן קוטר של ⁦0.43 nm⁩. המספר בסנטימטר מעוקב חושב כאן מתוך הנתונים שלו.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Loschmidt", he: "לושמידט" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Mean free path", he: "מהלך חופשי ממוצע" }, "140 nm", "67 nm"],
+        [{ en: "Diameter of a molecule", he: "קוטר של מולקולה" }, "0.97 nm", "0.37 nm"],
+        [{ en: "Molecules in 1 cm³", he: "מולקולות ב־⁦1 cm³⁩" }, "1.8 × 10¹⁸", "2.7 × 10¹⁹"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/1861-loschmidt/page/n59/mode/1up",
+        label: { en: "Chemische Studien, 1861: the whole booklet, open at the first plate", he: "Chemische Studien‏, 1861: החוברת כולה, פתוחה בלוח הראשון" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://physicstoday.aip.org/features/joseph-loschmidt-physicist-and-chemist",
+        label: { en: "Josef Loschmidt, physicist and chemist: how he found the size of a molecule", he: "יוזף לושמידט, פיזיקאי וכימאי: איך מצא את הגודל של מולקולה" },
+        publisher: "Physics Today",
+      },
+      {
+        url: "https://plato.stanford.edu/entries/statphys-Boltzmann/",
+        label: { en: "Boltzmann's work in statistical physics: the reversal objection in Loschmidt's words", he: "עבודתו של בולצמן בפיזיקה סטטיסטית: טענת ההיפוך במילים של לושמידט" },
+        publisher: "Stanford Encyclopedia of Philosophy",
+      },
+      {
+        url: "https://www.deutsche-biographie.de/sfz54313.html",
+        label: { en: "Loschmidt: two biographies, in German", he: "לושמידט: שתי ביוגרפיות, בגרמנית" },
+        publisher: "Deutsche Biographie",
+      },
+    ],
+    terms: ["loschmidt-paradox", "mean-free-path", "kinetic-theory", "avogadro-number", "h-theorem", "arrow-of-time", "diffusion", "second-law-of-thermodynamics"],
+  },
+  "ernst-zermelo": {
+    figures: [
+      figure("ernst-zermelo/recurrence-1896.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "The recurrence objection, 1896", he: "טענת ההישנות, 1896" },
+        caption: {
+          en: "The first page of his paper in the Annalen der Physik und Chemie, volume 57. The long passage in italics is Poincaré's theorem: a state of motion must return, if not exactly then as closely as you like, and as often as you like. The words in italics just after it draw the conclusion, irreversible processes are impossible, and the next lines name entropy as the quantity that cannot grow without end.",
+          he: "העמוד הראשון של המאמר שלו ב־Annalen der Physik und Chemie‏, כרך 57. הקטע הארוך באותיות נטויות הוא המשפט של פואנקרה: מצב תנועה חייב לחזור, אם לא בדיוק אז קרוב כרצונכם, ופעמים רבות כרצונכם. המילים הנטויות מיד אחריו מסיקות שתהליכים בלתי הפיכים אינם אפשריים, והשורות הבאות נוקבות באנטרופיה כגודל שלא יכול לגדול בלי סוף.",
+        },
+        alt: {
+          en: "A printed German page headed Ueber einen Satz der Dynamik und die mechanische Wärmetheorie, with a passage in italics and a footnote on Poincaré.",
+          he: "עמוד מודפס בגרמנית שכותרתו Ueber einen Satz der Dynamik und die mechanische Wärmetheorie, עם קטע באותיות נטויות והערת שוליים על פואנקרה.",
+        },
+        term: "poincare-recurrence",
+      }),
+      figure("ernst-zermelo/choice-1904.avif", {
+        beside: "biography",
+        at: 4,
+        title: { en: "The axiom of choice is spelled out, 1904", he: "אקסיומת הבחירה נאמרת במפורש, 1904" },
+        caption: {
+          en: "The last page of his proof that every set can be well ordered. The paragraph that begins “Der vorliegende Beweis” says what the proof rests on: even for an infinite collection of sets there is always a rule that gives each set one of its own members. He writes that this principle cannot be reduced to a simpler one, but is used everywhere in mathematics without a second thought. At the end he thanks Erhard Schmidt for the idea.",
+          he: "העמוד האחרון של ההוכחה שלו שכל קבוצה ניתנת לסידור טוב. הפסקה שמתחילה במילים ״Der vorliegende Beweis״ אומרת על מה ההוכחה נשענת: גם לאוסף אינסופי של קבוצות יש תמיד התאמה שנותנת לכל קבוצה אחד מאיבריה. הוא כותב שאי אפשר להעמיד את העיקרון הזה על עיקרון פשוט יותר, אבל משתמשים בו בכל מקום במתמטיקה בלי היסוס. בסוף הוא מודה לארהרד שמידט על הרעיון.",
+        },
+        alt: {
+          en: "Page 516 of a German mathematical journal, with one line of formulas and the date Münden, 24 September 1904 at the end.",
+          he: "עמוד 516 בכתב עת מתמטי בגרמנית, עם שורת נוסחאות אחת, ובסופו התאריך מינדן, 24 בספטמבר 1904.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\frac{\\partial X_1}{\\partial x_1} + \\frac{\\partial X_2}{\\partial x_2} + \\dots + \\frac{\\partial X_n}{\\partial x_n} = 0",
+        text: {
+          en: "Equation (2) of the paper of 1896, the heart of the proof. The numbers x₁ to xₙ are the positions and velocities of all the molecules, and each X says how fast one of them changes. When the sum is zero, a cloud of possible states keeps its volume as it moves, like a drop of water that cannot be squeezed. In a space of limited size such a cloud cannot find new room for ever, so it must run into its own beginning.",
+          he: "משוואה (2) במאמר של 1896, לב ההוכחה. המספרים ⁦x₁⁩ עד ⁦xₙ⁩ הם המקומות והמהירויות של כל המולקולות, וכל X אומר כמה מהר משתנה אחד מהם. כשהסכום הוא אפס, ענן של מצבים אפשריים שומר על נפחו בזמן שהוא נע, כמו טיפת מים שאי אפשר לדחוס. במרחב מוגבל ענן כזה לא יכול למצוא מקום חדש לנצח, ולכן הוא חייב להיתקל בהתחלה של עצמו.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
+      },
+      {
+        tex: "S(t_{\\text{rec}}) \\approx S(0)",
+        text: {
+          en: "The objection in one line. If the gas returns almost to its first state after a time t_rec, its entropy returns almost to its first value. Whatever was gained on the way must have been lost again. The second law, read as “entropy never falls”, cannot be a theorem of mechanics.",
+          he: "הטענה בשורה אחת. אם הגז חוזר כמעט למצבו הראשון אחרי זמן ⁦t_rec⁩, גם האנטרופיה שלו חוזרת כמעט לערכה הראשון. כל מה שנוסף בדרך חייב היה ללכת שוב לאיבוד. החוק השני, במובן של ״האנטרופיה לעולם לא יורדת״, לא יכול להיות משפט של המכניקה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
+      },
+      {
+        tex: "t_{\\text{rec}} \\sim 10^{10^{19}}\\ \\text{s}",
+        text: {
+          en: "How long Boltzmann's estimate of 1896 makes the wait for one cubic centimetre of air: a number of seconds with about 10¹⁹ digits. Give every star in the best telescope as many planets as the Sun has, and every planet as many people as the Earth, he wrote, and let each live 10¹⁸ years. All their seconds together make a number of fewer than 50 digits.",
+          he: "כמה ארוכה ההמתנה לסנטימטר מעוקב אחד של אוויר לפי האומדן של בולצמן מ־1896: מספר שניות שיש בו בערך ⁦10¹⁹⁩ ספרות. תנו לכל כוכב שנראה בטלסקופ הטוב ביותר כוכבי לכת כמספר אלה של השמש, כתב, ולכל כוכב לכת אנשים כמספר תושבי כדור הארץ, ותנו לכל אחד לחיות ⁦10¹⁸⁩ שנים. כל השניות שלהם יחד הן מספר שיש בו פחות מ־50 ספרות.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
+      },
+      {
+        tex: "M_i \\neq \\varnothing \\ \\text{for all}\\ i \\in I \\quad\\Rightarrow\\quad \\prod_{i \\in I} M_i \\neq \\varnothing",
+        text: {
+          en: "The axiom of choice as the page of 1904 puts it. If none of the sets Mᵢ is empty, their product is not empty either: there is at least one way to take a member from each. For a finite number of sets this can be proved. For infinitely many it has to be assumed.",
+          he: "אקסיומת הבחירה כפי שהיא מנוסחת בעמוד מ־1904. אם אף אחת מהקבוצות ⁦Mᵢ⁩ אינה ריקה, גם המכפלה שלהן אינה ריקה: יש לפחות דרך אחת לקחת איבר מכל קבוצה. למספר סופי של קבוצות אפשר להוכיח זאת. לאינסוף קבוצות צריך להניח זאת.",
+        },
+      },
+    ],
+    table: {
+      title: { en: "Boltzmann's reply in numbers, 1896", he: "התשובה של בולצמן במספרים, 1896" },
+      intro: {
+        en: "What he put into his estimate for one cubic centimetre of air. The last column has values of today at 300 K and one atmosphere. His count of molecules was still too low, so the true wait is longer.",
+        he: "מה שהכניס לאומדן שלו לסנטימטר מעוקב אחד של אוויר. בטור האחרון ערכים של היום ב־⁦300 K⁩ ובלחץ של אטמוספרה אחת. מספר המולקולות שלו עדיין היה נמוך מדי, ולכן ההמתנה האמיתית ארוכה יותר.",
+      },
+      header: [
+        { en: "Quantity", he: "גודל" },
+        { en: "Boltzmann", he: "בולצמן" },
+        { en: "Today", he: "היום" },
+      ],
+      rows: [
+        [{ en: "Molecules in 1 cm³", he: "מולקולות ב־⁦1 cm³⁩" }, "10¹⁸", "2.4 × 10¹⁹"],
+        [{ en: "Speed of a molecule", he: "מהירות של מולקולה" }, "500 m/s", "476 m/s"],
+        [{ en: "Collisions of one molecule in a second", he: "התנגשויות של מולקולה אחת בשנייה" }, "4 × 10⁹", "7 × 10⁹"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/sim_annalen-der-physik_1896_57_3/page/n88/mode/1up",
+        label: { en: "Ueber einen Satz der Dynamik und die mechanische Wärmetheorie, 1896, in German", he: "Ueber einen Satz der Dynamik und die mechanische Wärmetheorie‏, 1896, בגרמנית" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://archive.org/details/sim_mathematische-annalen_1904_59/page/n519/mode/1up",
+        label: { en: "The proof that every set can be well ordered, 1904, in German, last page", he: "ההוכחה שכל קבוצה ניתנת לסידור טוב, 1904, בגרמנית, העמוד האחרון" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://plato.stanford.edu/entries/zermelo-set-theory/",
+        label: { en: "Zermelo's axioms of set theory, and what each one says", he: "האקסיומות של צרמלו לתורת הקבוצות, ומה אומרת כל אחת" },
+        publisher: "Stanford Encyclopedia of Philosophy",
+      },
+      {
+        url: "https://plato.stanford.edu/entries/statphys-Boltzmann/",
+        label: { en: "Boltzmann's work in statistical physics: the dispute and its background", he: "עבודתו של בולצמן בפיזיקה סטטיסטית: הוויכוח והרקע שלו" },
+        publisher: "Stanford Encyclopedia of Philosophy",
+      },
+      {
+        url: "https://www.deutsche-biographie.de/sfz143025.html",
+        label: { en: "Ernst Zermelo: biography, in German", he: "ארנסט צרמלו: ביוגרפיה, בגרמנית" },
+        publisher: "Neue Deutsche Biographie",
+      },
+    ],
+    terms: ["poincare-recurrence", "h-theorem", "past-hypothesis", "arrow-of-time", "second-law-of-thermodynamics", "entropy", "liouvilles-theorem", "phase-space", "irreversible-process"],
+  },
+  "ludwig-boltzmann": {
+    figures: [
+      figure("ludwig-boltzmann/graz-1887.avif", {
+        beside: "biography",
+        at: 1,
+        title: { en: "Boltzmann's circle in Graz, 1887", he: "החוג של בולצמן בגראץ, 1887" },
+        caption: {
+          en: "Boltzmann sits in the middle, at the small table, in October 1887. Standing behind him are Walther Nernst, Heinrich Streintz, Svante Arrhenius and Richard Hiecke. Nernst later wrote the third law of thermodynamics. Arrhenius had shown that salts in water split into ions.",
+          he: "בולצמן יושב באמצע, ליד השולחן הקטן, באוקטובר 1887. מאחוריו עומדים ולטר נרנסט, היינריך שטריינץ, סוונטה ארניוס וריכרד היקה. נרנסט ניסח אחר כך את החוק השלישי של התרמודינמיקה. ארניוס הראה שמלחים במים מתפרקים ליונים.",
+        },
+        alt: {
+          en: "An old group photograph of nine men in dark suits, four standing and five seated around a small table.",
+          he: "תצלום קבוצתי ישן של תשעה גברים בחליפות כהות, ארבעה עומדים וחמישה יושבים סביב שולחן קטן.",
+        },
+        term: "kinetic-theory",
+      }),
+      figure("ludwig-boltzmann/grave.avif", {
+        beside: "formulas",
+        at: 0,
+        title: { en: "The formula on the grave", he: "הנוסחה על המצבה" },
+        caption: {
+          en: "S = k. log W, above his bust in the Zentralfriedhof in Vienna. The letters are Planck's: k is the constant now named after Boltzmann, log is the natural logarithm, and W is the number of arrangements that this site calls Ω. The monument, by Gustinus Ambrosi, was unveiled in 1933. His wife Henriette and other members of the family share the grave.",
+          he: "S = k. log W‏, מעל הפסל שלו בבית הקברות המרכזי בווינה. האותיות הן של פלאנק: k הוא הקבוע שנקרא היום על שם בולצמן, log הוא הלוגריתם הטבעי, ו־W הוא מספר הסידורים, שבאתר הזה נקרא Ω. המצבה, מעשה ידיו של גוסטינוס אמברוזי, נחנכה ב־1933. אשתו הנרייטה ובני משפחה נוספים קבורים איתו.",
+        },
+        alt: {
+          en: "A marble monument between hedges: a bearded bust on a column with the name Ludwig Boltzmann and the years 1844 to 1906, and a short formula carved in the slab above it.",
+          he: "מצבת שיש בין שיחים: פסל ראש מזוקן על עמוד עם השם לודוויג בולצמן והשנים 1844 עד 1906, ומעליו נוסחה קצרה חרותה בלוח.",
+        },
+        term: "boltzmann-entropy-formula",
+      }),
+    ],
+    formulas: [
+      {
+        tex: "S = k_B \\ln \\Omega",
+        text: {
+          en: "Entropy measures the number Ω of microstates, the detailed arrangements of molecules that look the same from outside. Two systems side by side multiply their numbers, and the logarithm turns that into a sum. When one mole of an ideal gas doubles its volume, Ω grows by a factor of 2 for every molecule and the entropy by 5.76 J/K.",
+          he: "האנטרופיה מודדת את המספר Ω של המיקרו־מצבים, הסידורים המפורטים של המולקולות שנראים אותו דבר מבחוץ. בשתי מערכות זו לצד זו המספרים מוכפלים, והלוגריתם הופך את הכפל לחיבור. כשמול אחד של גז אידאלי מכפיל את נפחו, Ω גדל פי 2 על כל מולקולה, והאנטרופיה גדלה ב־⁦5.76 J/K⁩.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
+      },
+      {
+        tex: "\\Omega = \\frac{N!}{n_0!\\,n_1!\\,n_2!\\cdots}",
+        text: {
+          en: "The count of 1877. N molecules share out energy in equal portions: n₀ of them have none, n₁ have one portion, n₂ have two, and so on. The fraction gives the number of ways to choose which molecule has what. The table shows his own example with seven molecules.",
+          he: "הספירה של 1877. N מולקולות מחלקות ביניהן אנרגיה במנות שוות: ל־n₀ מהן אין אף מנה, ל־n₁ יש מנה אחת, ל־n₂ יש שתיים, וכן הלאה. השבר נותן את מספר הדרכים לבחור לאיזו מולקולה יש כמה. הטבלה מציגה את הדוגמה שלו עצמו, עם שבע מולקולות.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "microstates-and-macrostates" },
+      },
+      {
+        tex: "p \\propto e^{-E/k_BT}",
+        text: {
+          en: "The Boltzmann factor, from 1868. At temperature T a molecule is found in a state of energy E less often the higher E is. A state that lies k_BT higher is 2.72 times rarer. This is why air thins out with height.",
+          he: "גורם בולצמן, מ־1868. בטמפרטורה T, ככל שהאנרגיה E של מצב גבוהה יותר, כך מוצאים בו מולקולה לעתים רחוקות יותר. מצב שגבוה ב־k_BT נדיר פי 2.72. לכן האוויר נעשה דליל עם הגובה.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-maxwell-boltzmann-distribution" },
+      },
+      {
+        tex: "H = \\int f \\ln f \\, d^3v, \\qquad \\frac{dH}{dt} \\le 0",
+        text: {
+          en: "The H-theorem of 1872. Here f says how many molecules have each velocity. If the velocities of two molecules are unrelated before they collide, collisions can only lower H, and it stops at Maxwell's distribution. Loschmidt's objection showed that this assumption is where the direction of time comes in.",
+          he: "משפט H מ־1872. כאן f אומרת לכמה מולקולות יש כל מהירות. אם אין קשר בין המהירויות של שתי מולקולות לפני שהן מתנגשות, ההתנגשויות יכולות רק להקטין את H, והוא נעצר בהתפלגות של מקסוול. טענת ההיפוך של לושמידט הראתה שדרך ההנחה הזאת נכנס כיוון הזמן.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
+      },
+      {
+        tex: "\\frac{P}{A} = \\sigma T^4",
+        text: {
+          en: "The Stefan–Boltzmann law: the power P that a black body radiates from an area A. Stefan found it in measurements in 1879 and Boltzmann derived it in 1884. Twice the temperature gives sixteen times the radiation. The constant σ is 5.67 × 10⁻⁸ W/(m²·K⁴).",
+          he: "חוק סטפן–בולצמן: ההספק P שגוף שחור קורן משטח A. סטפן מצא אותו במדידות ב־1879, ובולצמן גזר אותו ב־1884. פי שניים בטמפרטורה הם פי שישה־עשר בקרינה. הקבוע σ הוא ⁦5.67 × 10⁻⁸ W/(m²·K⁴)⁩.",
+        },
+        topic: { branchSlug: "quantum", topicSlug: "black-body-radiation" },
+      },
+    ],
+    table: {
+      title: { en: "Seven molecules share seven portions, 1877", he: "שבע מולקולות מחלקות שבע מנות, 1877" },
+      intro: {
+        en: "Six of the fifteen ways to split the energy, from the paper of October 1877. All fifteen together have 1,716 arrangements. The most common split has a quarter of them.",
+        he: "שש מתוך חמש־עשרה הדרכים לחלק את האנרגיה, מתוך המאמר של אוקטובר 1877. לכל החמש־עשרה יחד יש 1,716 סידורים. לחלוקה הנפוצה ביותר יש רבע מהם.",
+      },
+      header: [
+        { en: "Portions of the seven molecules", he: "המנות של שבע המולקולות" },
+        { en: "Arrangements", he: "סידורים" },
+      ],
+      rows: [
+        ["1 1 1 1 1 1 1", "1"],
+        ["0 0 0 0 0 0 7", "7"],
+        ["0 0 0 0 0 1 6", "42"],
+        ["0 0 0 1 1 1 4", "140"],
+        ["0 0 1 1 1 2 2", "210"],
+        ["0 0 0 1 1 2 3", "420"],
+      ],
+    },
+    links: [
+      {
+        url: "https://doi.org/10.3390/e17041971",
+        label: { en: "The paper of October 1877 in English, with an introduction (Sharp and Matschinsky, 2015)", he: "המאמר מאוקטובר 1877 באנגלית, עם מבוא (Sharp ו־Matschinsky‏, 2015)" },
+        publisher: "Entropy, MDPI",
+      },
+      {
+        url: "https://plato.stanford.edu/entries/statphys-Boltzmann/",
+        label: { en: "Boltzmann's work in statistical physics", he: "עבודתו של בולצמן בפיזיקה סטטיסטית" },
+        publisher: "Stanford Encyclopedia of Philosophy",
+      },
+      {
+        url: "https://www.nobelprize.org/prizes/physics/1918/planck/lecture/",
+        label: { en: "Planck's Nobel lecture, on who introduced the constant k", he: "הרצאת הנובל של פלאנק, ובה מי הכניס את הקבוע k" },
+        publisher: "The Nobel Prize",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Boltzmann/",
+        label: { en: "Ludwig Boltzmann: biography", he: "לודוויג בולצמן: ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["boltzmann-entropy-formula", "boltzmann-constant", "boltzmann-factor", "microstate", "multiplicity", "h-theorem", "loschmidt-paradox", "poincare-recurrence", "kinetic-theory"],
+  },
+  "wilhelm-ostwald": {
+    figures: [
+      figure("wilhelm-ostwald/laboratory-with-van-t-hoff.avif", {
+        beside: "biography",
+        at: 2,
+        title: { en: "With van 't Hoff in the laboratory", he: "עם ואן 'ט הוף במעבדה" },
+        caption: {
+          en: "Ostwald, with the full beard, and Jacobus van 't Hoff, who founded the journal with him. Both signed the print. The picture was printed in 1905 in volume 50 of that journal, the Zeitschrift für physikalische Chemie. Van 't Hoff had received the first Nobel Prize in Chemistry in 1901.",
+          he: "אוסטוולד, בעל הזקן המלא, ויעקובוס ואן 'ט הוף, שייסד איתו את כתב העת. שניהם חתומים על ההדפס. התמונה נדפסה ב־1905 בכרך 50 של אותו כתב עת, Zeitschrift für physikalische Chemie‏. ואן 'ט הוף קיבל ב־1901 את פרס נובל הראשון לכימיה.",
+        },
+        alt: {
+          en: "Two men in dark jackets lean over a large jar on a laboratory bench crowded with glassware and wires, with two signatures below.",
+          he: "שני גברים במקטורנים כהים רוכנים מעל כד גדול על שולחן מעבדה עמוס בכלי זכוכית ובחוטים, ומתחת לתמונה שתי חתימות.",
+        },
+      }),
+      figure("wilhelm-ostwald/farbenfibel-1921.avif", {
+        beside: "biography",
+        at: 7,
+        title: { en: "A ring of eight colours", he: "טבעת של שמונה צבעים" },
+        caption: {
+          en: "Page 14 of the colour primer, Die Farbenfibel, in a copy of 1921. Eight colour samples, numbered 69 to 76, form a ring. Each looks most like its two neighbours, so the row of hues has no end and closes on itself.",
+          he: "עמוד 14 באלפון הצבעים, Die Farbenfibel‏, בעותק מ־1921. שמונה דוגמאות צבע, ממוספרות 69 עד 76, יוצרות טבעת. כל אחת דומה ביותר לשתי שכנותיה, ולכן לשורת הגוונים אין סוף והיא נסגרת על עצמה.",
+        },
+        alt: {
+          en: "A printed German page with eight small squares of different colours in black frames, set in a ring.",
+          he: "עמוד מודפס בגרמנית עם שמונה ריבועים קטנים בצבעים שונים במסגרות שחורות, מסודרים בטבעת.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "K = \\frac{\\alpha^2\\, c}{1 - \\alpha}",
+        text: {
+          en: "The dilution law of 1888. A weak acid of concentration c splits partly into ions, and α is the share that has split. K is fixed for each acid at a given temperature. Add water, c falls, and α must grow. For small α, a hundred times as much water makes the share about ten times larger.",
+          he: "חוק המיהול מ־1888. חומצה חלשה בריכוז c מתפרקת בחלקה ליונים, ו־α הוא החלק שהתפרק. K קבוע לכל חומצה בטמפרטורה נתונה. מוסיפים מים, c יורד, ו־α חייב לגדול. כש־α קטן, פי מאה מים מגדילים את החלק הזה בערך פי עשרה.",
+        },
+      },
+      {
+        tex: "\\alpha = \\frac{\\Lambda}{\\Lambda_\\infty}",
+        text: {
+          en: "How α is measured. Only ions carry current. Λ is the conductivity for each mole of dissolved acid, and Λ∞ is the value it approaches when so much water is added that every molecule has split. Their ratio is the share that has split. For weak acids the rule is still good.",
+          he: "איך מודדים את α. רק יונים נושאים זרם. Λ היא המוליכות לכל מול של חומצה מומסת, ו־Λ∞ הוא הערך שהיא מתקרבת אליו כשמוסיפים כל כך הרבה מים שכל מולקולה התפרקה. היחס ביניהם הוא החלק שהתפרק. לחומצות חלשות הכלל עדיין טוב.",
+        },
+      },
+      {
+        tex: "\\overline{x^2} = 2Dt, \\qquad D = \\mu k_BT",
+        text: {
+          en: "The test that convinced him, though the formula is Einstein's of 1905. A grain in water wanders so that its mean squared displacement grows in step with time, and the rate depends on the size of k_B, that is, on how large molecules are. Perrin measured the grains and found the molecules' size.",
+          he: "המבחן ששכנע אותו, אף שהנוסחה היא של איינשטיין מ־1905. גרגיר במים משוטט כך שממוצע ריבוע ההעתק שלו גדל ביחס ישר לזמן, והקצב תלוי בגודל של k_B, כלומר בשאלה כמה גדולות המולקולות. פרן מדד את הגרגירים ומצא את גודל המולקולות.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "brownian-motion" },
+      },
+    ],
+    table: {
+      title: { en: "Acetic acid and water", he: "חומצה אצטית ומים" },
+      intro: {
+        en: "From his Outlines of General Chemistry, in the English edition. Every row has twice as much water as the one above it. The share that has split grows tenfold down the table, and the constant stays put.",
+        he: "מתוך ״יסודות הכימיה הכללית״ שלו, במהדורה האנגלית. בכל שורה יש פי שניים מים מבשורה שמעליה. החלק שהתפרק גדל פי עשרה לאורך הטבלה, והקבוע נשאר במקומו.",
+      },
+      header: [
+        { en: "Litres per mole", he: "ליטרים למול" },
+        { en: "Share split into ions", he: "החלק שהתפרק ליונים" },
+        { en: "Constant K, mol/L", he: "הקבוע K, מול לליטר" },
+      ],
+      rows: [
+        ["8", "1.19 %", "1.80 × 10⁻⁵"],
+        ["16", "1.67 %", "1.79 × 10⁻⁵"],
+        ["32", "2.38 %", "1.82 × 10⁻⁵"],
+        ["64", "3.33 %", "1.79 × 10⁻⁵"],
+        ["128", "4.68 %", "1.79 × 10⁻⁵"],
+        ["256", "6.56 %", "1.80 × 10⁻⁵"],
+        ["512", "9.14 %", "1.80 × 10⁻⁵"],
+        ["1024", "12.66 %", "1.77 × 10⁻⁵"],
+      ],
+    },
+    links: [
+      {
+        url: "https://archive.org/details/outlinesofgenera00ostwrich",
+        label: { en: "Outlines of General Chemistry, 1912, with the preface of November 1908", he: "Outlines of General Chemistry‏, 1912, עם ההקדמה מנובמבר 1908" },
+        publisher: "Internet Archive",
+      },
+      {
+        url: "https://www.nobelprize.org/prizes/chemistry/1909/ostwald/biographical/",
+        label: { en: "Wilhelm Ostwald: biography", he: "וילהלם אוסטוולד: ביוגרפיה" },
+        publisher: "The Nobel Prize",
+      },
+      {
+        url: "https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/ostwald-friedrich-wilhelm",
+        label: { en: "Ostwald: life, chemistry and the quarrel over atoms", he: "אוסטוולד: חייו, הכימיה והוויכוח על האטומים" },
+        publisher: "Dictionary of Scientific Biography, on Encyclopedia.com",
+      },
+      {
+        url: "https://archiv.gdch.de/fileadmin/downloads/GDCh/historische_staetten/ostwald.pdf",
+        label: { en: "Friedrich Wilhelm Ostwald, a booklet on his house and work, in German", he: "Friedrich Wilhelm Ostwald‏, חוברת על ביתו ועבודתו, בגרמנית" },
+        publisher: "Gesellschaft Deutscher Chemiker",
+      },
+    ],
+    terms: ["brownian-motion", "mole", "kinetic-theory", "perpetual-motion", "second-law-of-thermodynamics", "thermal-equilibrium"],
+  },
+  "arthur-eddington": {
+    figures: [
+      figure("arthur-eddington/eclipse-1919-sobral.avif", {
+        beside: "biography",
+        at: 3,
+        title: { en: "The eclipse of 29 May 1919", he: "ליקוי החמה של 29 במאי 1919" },
+        caption: {
+          en: "One of the plates taken in Sobral with the 4-inch lens. The Moon hides the Sun, and only the glow of the corona shows around it. Short dashes, faint in this print, mark the images of stars. Andrew Crommelin and Charles Davidson took it in Brazil while Eddington stood under cloud on Príncipe. These plates gave the most exact result, 1.98 seconds of arc.",
+          he: "אחד הלוחות שצולמו בסוברל בעדשה של 4 אינץ׳. הירח מסתיר את השמש, ורק הזוהר של העטרה נראה סביבה. קווים קצרים, חלשים בהדפסה הזאת, מסמנים את תמונות הכוכבים. אנדרו קרומלין וצ׳ארלס דייווידסון צילמו אותו בברזיל, בזמן שאדינגטון עמד מתחת לעננים בפרינסיפה. הלוחות האלה נתנו את התוצאה המדויקת ביותר, 1.98 שניות קשת.",
+        },
+        alt: {
+          en: "An old photograph of a total eclipse: a dark disc with a bright ragged glow around it on a dark sky.",
+          he: "תצלום ישן של ליקוי חמה מלא: עיגול כהה ומסביבו זוהר בהיר ולא אחיד על רקע שמיים כהים.",
+        },
+        term: "gravitational-lensing",
+      }),
+      figure("arthur-eddington/principe-memorial.avif", {
+        beside: "formulas",
+        at: 2,
+        title: { en: "The place on Príncipe", he: "המקום בפרינסיפה" },
+        caption: {
+          en: "The memorial at Roça Sundy, where Eddington observed the eclipse. The plaque, in Portuguese, is dated 23 May 1989. The tiles at the foot carry formulas from his subjects. The largest gives the brightness limit of a star: 33,000 Suns for every solar mass.",
+          he: "האנדרטה ברוסה סונדי, המקום שממנו צפה אדינגטון בליקוי. הלוח, בפורטוגלית, נושא את התאריך 23 במאי 1989. על האריחים שלמרגלותיה כתובות נוסחאות מהתחומים שלו. הגדולה שבהן נותנת את גבול הבהירות של כוכב: 33,000 שמשות לכל מסת שמש.",
+        },
+        alt: {
+          en: "A white stone pillar with an inscribed plaque in a tropical garden, standing on pale tiles with formulas on them.",
+          he: "עמוד אבן לבן עם לוח כתוב בגן טרופי, עומד על אריחים בהירים שעליהם נוסחאות.",
+        },
+      }),
+    ],
+    formulas: [
+      {
+        tex: "\\Delta\\varphi = \\frac{4GM}{c^2 b}",
+        text: {
+          en: "The angle by which light bends when it passes a mass M at a distance b. For light that grazes the Sun it is 1.75 seconds of arc. Newton's gravity, applied to light as if it were a stream of particles, gives half of that. The eclipse had to decide between the two.",
+          he: "הזווית שבה האור מתכופף כשהוא עובר ליד מסה M במרחק b. לאור שמשיק לשמש היא 1.75 שניות קשת. הכבידה של ניוטון, אם מתייחסים לאור כזרם של חלקיקים, נותנת חצי מזה. ליקוי החמה היה צריך להכריע בין השתיים.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "light-deflection-and-lensing" },
+      },
+      {
+        tex: "\\Delta S \\ge 0",
+        text: {
+          en: "The arrow of time. In an isolated system entropy does not fall, and Eddington used this to say which way time points: the direction with more disorder is the future. The laws for single molecules look the same in both directions.",
+          he: "חץ הזמן. במערכת מבודדת האנטרופיה לא יורדת, ואדינגטון השתמש בזה כדי לומר לאן הזמן מצביע: הכיוון שבו יש יותר אי־סדר הוא העתיד. החוקים של מולקולות בודדות נראים אותו דבר בשני הכיוונים.",
+        },
+        topic: { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
+      },
+      {
+        tex: "L_{\\text{Edd}} = \\frac{4\\pi G M c}{\\kappa}",
+        text: {
+          en: "The Eddington luminosity. Light pushes on the gas it passes through, and κ says how strongly the gas stops it. If a star of mass M shone brighter than this, its light would blow its outer layers away. For hot hydrogen κ is about 0.040 m²/kg, and the limit is 1.3 × 10³¹ W for one solar mass, some 33,000 times what the Sun gives.",
+          he: "בהירות אדינגטון. האור דוחף את הגז שהוא עובר דרכו, ו־κ אומר באיזו עוצמה הגז עוצר אותו. אילו כוכב במסה M זרח חזק יותר מזה, האור שלו היה מעיף את השכבות החיצוניות שלו. למימן חם κ הוא בערך ⁦0.040 m²/kg⁩, והגבול הוא ⁦1.3 × 10³¹ W⁩ למסת שמש אחת, בערך פי 33,000 ממה שהשמש נותנת.",
+        },
+      },
+      {
+        tex: "\\Delta E = \\left(4\\,m_{\\text{H}} - m_{\\text{He}}\\right)c^2",
+        text: {
+          en: "The energy of the stars, as he argued in 1920. Four hydrogen atoms weigh more than the helium atom made from them, and the difference leaves as energy. He took it as 1 part in 120. Today's masses give 0.71 per cent, or 1 part in 140.",
+          he: "האנרגיה של הכוכבים, כפי שטען ב־1920. ארבעה אטומי מימן שוקלים יותר מאטום ההליום שנוצר מהם, וההפרש יוצא כאנרגיה. הוא העריך אותו בחלק אחד מ־120. המסות של היום נותנות 0.71 אחוז, או חלק אחד מ־140.",
+        },
+        topic: { branchSlug: "relativity", topicSlug: "mass-energy-equivalence" },
+      },
+    ],
+    table: {
+      title: { en: "How far the Sun bends starlight, 1919", he: "כמה השמש מכופפת את אור הכוכבים, 1919" },
+      intro: {
+        en: "The shift at the edge of the Sun in seconds of arc, from the report of 1920. The error is the probable error the authors gave. The last column is from a new measurement of the Sobral plates in 1979.",
+        he: "ההסטה בשפת השמש בשניות קשת, מתוך הדוח של 1920. השגיאה היא השגיאה הסבירה שנתנו המחברים. הטור האחרון הוא ממדידה חדשה של הלוחות מסוברל ב־1979.",
+      },
+      header: [
+        { en: "Source", he: "מקור" },
+        { en: "1920", he: "1920" },
+        { en: "1979", he: "1979" },
+      ],
+      rows: [
+        [{ en: "Sobral, 4-inch lens", he: "סוברל, עדשה של 4 אינץ׳" }, "1.98 ± 0.12", "1.90 ± 0.11"],
+        [{ en: "Príncipe, two plates", he: "פרינסיפה, שני לוחות" }, "1.61 ± 0.30", "—"],
+        [{ en: "Sobral, astrographic telescope", he: "סוברל, טלסקופ אסטרוגרפי" }, "0.93", "1.55 ± 0.34"],
+        [{ en: "Einstein's theory", he: "התורה של איינשטיין" }, "1.75", "1.75"],
+        [{ en: "Newton's gravity", he: "הכבידה של ניוטון" }, "0.87", "0.87"],
+      ],
+    },
+    links: [
+      {
+        url: "https://doi.org/10.1098/rsta.1920.0009",
+        label: { en: "The report of the two eclipse expeditions, 1920", he: "הדוח של שתי משלחות הליקוי, 1920" },
+        publisher: "Philosophical Transactions of the Royal Society",
+      },
+      {
+        url: "https://arxiv.org/abs/0709.0685",
+        label: { en: "Did Eddington choose his numbers? A history by Daniel Kennefick", he: "האם אדינגטון בחר את המספרים שלו? מאמר היסטורי של דניאל קנפיק" },
+        publisher: "arXiv",
+      },
+      {
+        url: "https://www.gutenberg.org/ebooks/72963",
+        label: { en: "The Nature of the Physical World, 1928: chapter IV has time's arrow", he: "The Nature of the Physical World‏, 1928: חץ הזמן נמצא בפרק הרביעי" },
+        publisher: "Project Gutenberg",
+      },
+      {
+        url: "https://mathshistory.st-andrews.ac.uk/Biographies/Eddington/",
+        label: { en: "Arthur Eddington: biography", he: "ארתור אדינגטון: ביוגרפיה" },
+        publisher: "MacTutor, University of St Andrews",
+      },
+    ],
+    terms: ["arrow-of-time", "entropy", "second-law-of-thermodynamics", "heat-death", "gravitational-lensing", "einstein-field-equations", "schwarzschild-metric", "mass-energy-equivalence", "past-hypothesis"],
+  },
 };

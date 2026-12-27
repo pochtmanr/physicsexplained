@@ -1,0 +1,14 @@
+{
+  "name": "Fluctuation Theorem",
+  "whatItSolves": "Compares how often a small driven system makes an amount of entropy with how often it uses up the same amount. The ratio grows exponentially with the amount.",
+  "whenToUse": "Judging how often entropy falls for a while in small systems, such as a bead pulled through water by a trap of light. Finding the chance that a film of such a system is being shown forwards.",
+  "whenNotTo": "For large amounts of entropy, where runs that lose it never occur in practice. For predicting what a single run will do.",
+  "commonMistakes": "Taking it for a violation of the second law: on average the entropy still grows. Forgetting to divide the work by the temperature before comparing it with Boltzmann's constant.",
+  "validity": "In this form for a system that starts in equilibrium and is then driven steadily, in surroundings at one temperature. S is the work done by the driving force divided by that temperature.",
+  "symbols": {
+    "P_plus": "Probability density of runs that make the entropy S.",
+    "P_minus": "Probability density of runs that use up the same amount.",
+    "S": "Entropy made in the run.",
+    "k_B": "Boltzmann constant."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "glossary": [
+    {
+      "slug": "ensemble",
+      "title": "Ensemble",
+      "subtitle": "A great number of imagined copies of one system, each in its own microstate. Averages over the copies give the predictions of statistical mechanics.",
+      "definition": [
+        "An ensemble is a great number of imagined copies of one system, all prepared in the same way, each in a microstate of its own. To predict what a measurement will give, statistical mechanics takes the average over all the copies. Every member is a complete system, for example a whole flask of gas, and the copies take no notice of each other.",
+        "A real gauge follows one system for some time. If a system wanders through its states so that the average over time equals the average over the copies, it is called ergodic. Not every system is. For large bodies there is a plainer reason why ensembles work: almost all microstates look alike to a gauge, so nearly any one of them gives the average.",
+        "The ensemble has to match what is held fixed. The microcanonical ensemble has a fixed energy, the canonical ensemble a fixed temperature, and in the grand canonical ensemble the number of particles can vary too. For ordinary large systems all three give the same results."
+      ],
+      "history": "Ludwig Boltzmann took an average over many systems in 1871, and James Clerk Maxwell preferred this view in 1879. Boltzmann studied such collections in 1884 under names of his own. The word ensemble is from the book of Josiah Willard Gibbs of 1902, which built statistical mechanics on it.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "microstates-and-macrostates"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-partition-function"
+        }
+      ],
+      "relatedPhysicists": [
+        "josiah-willard-gibbs",
+        "james-clerk-maxwell",
+        "ludwig-boltzmann"
+      ]
+    },
+    {
+      "slug": "microcanonical-ensemble",
+      "title": "Microcanonical ensemble",
+      "subtitle": "All the microstates an isolated system can have at one fixed energy, each of them equally likely.",
+      "definition": [
+        "The microcanonical ensemble is the collection of all microstates that an isolated system can have at one fixed energy, all of them equally likely. The volume and the number of particles are fixed too, so it is also called the NVE ensemble.",
+        "Temperature is not given but follows from counting. The number of states Ω gives the entropy, S = k_B ln Ω, and the slope of the entropy against the energy is one over the temperature. Four oscillators that share six quanta of energy have 84 states, a thousand with a thousand about 10⁶⁰⁰.",
+        "Only the whole has a fixed energy. A small part of it may hold any amount, and large amounts are rarer because they leave fewer states for the rest. In a large system the chance falls exponentially with the energy: the Boltzmann distribution. In practice the canonical ensemble is easier to calculate with and gives the same results, except for systems such as star clusters."
+      ],
+      "history": "Ludwig Boltzmann worked with systems of one fixed total energy in 1868 and called such a collection an ergode in 1884. James Clerk Maxwell used it in 1879. Josiah Willard Gibbs gave it its present name in 1902, as the limit of a range of energies that is made ever narrower.",
+      "category": "concept",
+      "relatedPhysicists": [
+        "josiah-willard-gibbs",
+        "ludwig-boltzmann"
+      ],
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "microstates-and-macrostates"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "the-partition-function"
+        },
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "boltzmanns-entropy-formula"
+        }
+      ]
+    },
+    {
+      "slug": "extensive-quantity",
+      "title": "Extensive quantity",
+      "subtitle": "A quantity that adds up when parts are put together, such as mass, volume, energy or entropy. Twice the substance, twice the quantity.",
+      "definition": [
+        "An extensive quantity is one that adds up. The value for the whole is the sum of the values for its parts, so two equal amounts of the same substance have twice as much of it as one. Mass, volume, energy, entropy and heat capacity are extensive. Temperature, pressure and density are not: they are intensive.",
+        "The ratio of two extensive quantities is intensive, because the size cancels. Mass over volume is density, heat capacity over mass is specific heat capacity. Entropy is extensive because the numbers of arrangements of two bodies multiply, and the logarithm turns the product into a sum.",
+        "The rule holds when the parts hardly notice each other. It fails for very small things, where the surface matters: it takes about 9% off the energy that evaporates a droplet of water 1 nm in radius. It fails for stars and planets, where every part attracts every other. The entropy of a black hole is in proportion to the area of its horizon and not to a volume."
+      ],
+      "history": "Josiah Willard Gibbs used in 1873 that the volume, entropy and energy of a body are the sums over its parts. Georg Helm split each form of energy into an intensity and a quantity in 1887 and later proposed the word Extensität. Richard Tolman sorted the quantities of physics into extensive and intensive ones in 1917, with the test of putting two equal systems together.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "boltzmanns-entropy-formula"
+        }
+      ]
+    },
+    {
+      "slug": "intensive-quantity",
+      "title": "Intensive quantity",
+      "subtitle": "A quantity that does not depend on the size of a body, such as temperature, pressure or density. Each half has the same value as the whole.",
+      "definition": [
+        "An intensive quantity does not depend on how much there is. Cut a uniform body in two, and each half has the same value as the whole. Temperature, pressure and density are intensive, and so is every ratio of two extensive quantities, such as energy per kilogram.",
+        "When two bodies of different temperature are joined, the temperatures do not add, and in general they do not simply average. If the heat capacities are constant and no heat is lost, the final temperature is a mean weighted by the heat capacities. One kilogram of copper at 80 °C and one kilogram of water at 20 °C end at 25.1 °C, not at 50 °C.",
+        "Temperature, pressure and chemical potential have a further part to play: they level out. Heat passes until the temperatures are equal, a movable wall shifts until the pressures are equal, and matter spreads until the chemical potentials are. Density does not level out, as ice floating in water shows."
+      ],
+      "history": "In 1876 James Clerk Maxwell explained the work of Josiah Willard Gibbs with this distinction: volume, entropy and mass are summed over the parts of a body, while temperature, pressure and the potentials represent an intensity and are the same in all parts in equilibrium. Georg Helm used the word intensity for each form of energy in 1887, and Richard Tolman set out the two classes in 1917.",
+      "category": "concept",
+      "relatedTopics": [
+        {
+          "branchSlug": "thermodynamics",
+          "topicSlug": "boltzmanns-entropy-formula"
+        }
+      ]
+    }
+  ]
+}
