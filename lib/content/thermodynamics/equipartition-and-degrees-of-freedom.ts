@@ -1,6 +1,7 @@
 // Thermodynamics · equipartition-and-degrees-of-freedom — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { K_B, R } from "./constants";
 
 const TOPIC = "equipartition-and-degrees-of-freedom";
@@ -54,3 +55,7 @@ export const equations: readonly Equation[] = [
     terms: ["adiabatic-exponent", "degrees-of-freedom", "cv-cp"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

@@ -1,6 +1,7 @@
 // Thermodynamics · the-approach-to-absolute-zero — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { K_B, R } from "./constants";
 
 const TOPIC = "the-approach-to-absolute-zero";
@@ -102,3 +103,7 @@ export const equations: readonly Equation[] = [
     terms: ["adiabatic-demagnetisation", "third-law-of-thermodynamics", "absolute-zero"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

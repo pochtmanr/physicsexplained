@@ -1,6 +1,7 @@
 // Thermodynamics · boltzmanns-entropy-formula — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { H, K_B } from "./constants";
 
 const TOPIC = "boltzmanns-entropy-formula";
@@ -49,3 +50,7 @@ export const equations: readonly Equation[] = [
     terms: ["entropy", "boltzmann-entropy-formula", "phase-space"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

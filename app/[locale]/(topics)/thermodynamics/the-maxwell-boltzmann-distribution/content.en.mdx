@@ -18,9 +18,9 @@ import { SternExperimentScene } from "@/components/physics/the-maxwell-boltzmann
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.16 · KINETIC THEORY"
+  eyebrow="FIG.18 · KINETIC THEORY"
   title="THE MAXWELL-BOLTZMANN DISTRIBUTION"
-  subtitle="The first probability distribution in the history of physics."
+  subtitle="How fast the molecules of a gas move, and how many move at each speed."
 />
 
 <Section index={1} title="Maxwell's symmetry argument">
@@ -45,7 +45,7 @@ Three characteristic speeds drop out, and they always appear in the same order. 
 
 In words: the most probable, mean, and rms speeds stand in the fixed ratio $1 : 1.128 : 1.225$, no matter the gas or the temperature. Heat the gas and all three slide right together; pick a heavier molecule and they all shrink.
 
-<SceneCard caption="FIG.16a — the Maxwell–Boltzmann speed distribution. Choose a gas and a temperature: heating shifts the whole curve to higher speed and flattens it, while a heavier molecule pulls it back. The three dashed markers keep their fixed order v_mp < ⟨v⟩ < v_rms. Drag the threshold to shade the high-speed tail and read off the 'fast fraction'.">
+<SceneCard caption="FIG.18a — the Maxwell–Boltzmann speed distribution. Choose a gas and a temperature: heating shifts the whole curve to higher speed and flattens it, while a heavier molecule pulls it back. The three dashed markers keep their fixed order v_mp < ⟨v⟩ < v_rms. Drag the threshold to shade the high-speed tail and read off the 'fast fraction'.">
   <MaxwellBoltzmannScene />
 </SceneCard>
 
@@ -83,7 +83,7 @@ In 1871 Ludwig Boltzmann lifted Maxwell's result out of the special case of mole
 
 In words: high-energy states are exponentially less likely than low-energy ones, and the temperature sets how steep that penalty is. It does not matter whether the energy is the kinetic energy of a gas molecule, the height of a colloidal particle in gravity, or the alignment of a magnetic spin — the same exponential governs them all. This single factor is the engine of statistical mechanics; the partition function and the free energies of the next module are built entirely on top of it.
 
-<SceneCard caption="FIG.16b — the Boltzmann factor exp(−E/kT) on a logarithmic axis, so each temperature is a straight line. Slide the activation energy E_a: the fraction of molecules above it (the per-temperature readout) plummets as the gas cools and climbs steeply as it heats. The whole of chemical kinetics lives in the spread between these lines.">
+<SceneCard caption="FIG.18b — the Boltzmann factor exp(−E/kT) on a logarithmic axis, so each temperature is a straight line. Slide the activation energy E_a: the fraction of molecules above it (the per-temperature readout) plummets as the gas cools and climbs steeply as it heats. The whole of chemical kinetics lives in the spread between these lines.">
   <BoltzmannFactorScene />
 </SceneCard>
 
@@ -95,7 +95,7 @@ A distribution is only physics if it can be measured. In the 1920s <PhysicistLin
 
 The measured profile matched Maxwell's $f(v)$ — derived sixty years earlier from nothing but symmetry — and it has been confirmed countless times since. Stern's molecular-beam methods earned him the 1943 Nobel Prize.
 
-<SceneCard caption="FIG.16c — Stern's rotating-disc experiment. Molecules leave the hot oven, pass the slit, and reach the chopper; only those whose flight time matches the disc's rotation slip through the slot to the detector, where they pile up by speed. Watch the deposition histogram climb over a few seconds to match Maxwell's predicted curve. Raise the oven temperature and the whole profile shifts to higher speeds.">
+<SceneCard caption="FIG.18c — Stern's rotating-disc experiment. Molecules leave the hot oven, pass the slit, and reach the chopper; only those whose flight time matches the disc's rotation slip through the slot to the detector, where they pile up by speed. Watch the deposition histogram climb over a few seconds to match Maxwell's predicted curve. Raise the oven temperature and the whole profile shifts to higher speeds.">
   <SternExperimentScene />
 </SceneCard>
 

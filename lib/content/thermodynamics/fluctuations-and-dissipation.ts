@@ -1,6 +1,7 @@
 // Thermodynamics · fluctuations-and-dissipation — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { K_B } from "./constants";
 
 const TOPIC = "fluctuations-and-dissipation";
@@ -76,3 +77,7 @@ export const equations: readonly Equation[] = [
     terms: ["einstein-relation", "fluctuation-dissipation-theorem", "diffusion"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

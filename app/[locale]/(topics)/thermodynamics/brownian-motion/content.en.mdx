@@ -18,7 +18,7 @@ import { PerrinCountingScene } from "@/components/physics/brownian-motion/perrin
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.18 · KINETIC THEORY"
+  eyebrow="FIG.20 · KINETIC THEORY"
   title="BROWNIAN MOTION"
   subtitle="The jitter of pollen grains that finally made atoms undeniable."
 />
@@ -41,7 +41,7 @@ Einstein's triumph was to make this quantitative. He showed that the average of 
 
 In words: track the grain's wandering along one axis, square how far it has drifted, average over many grains, and that average rises as a straight line in time — with a slope set by the <Term slug="diffusion" /> coefficient $D$. Not the displacement but its *square* is the well-behaved quantity, because the wandering is as likely to go left as right and the raw displacement averages to nothing.
 
-<SceneCard caption="FIG.18a — one grain on its random walk, kicked anew every frame. The trail fades behind it; beside the box the running mean-square displacement ⟨r²⟩ climbs in a straight line — the diffusion law ⟨r²⟩ = 4Dt in two dimensions. Crank the kick magnitude: the line steepens (D grows) but the path stays a wander, never a drift.">
+<SceneCard caption="FIG.20a — one grain on its random walk, kicked anew every frame. The trail fades behind it; beside the box the running mean-square displacement ⟨r²⟩ climbs in a straight line — the diffusion law ⟨r²⟩ = 4Dt in two dimensions. Crank the kick magnitude: the line steepens (D grows) but the path stays a wander, never a drift.">
   <BrownianWalkScene />
 </SceneCard>
 
@@ -75,7 +75,7 @@ In words: the diffusion coefficient equals the thermal energy $k_B T$ divided by
 
 The measurement fell to <PhysicistLink slug="jean-baptiste-perrin" /> in Paris, 1908–1909. He prepared emulsions of gamboge and mastic resin, fractioning them by centrifuge until his spheres were uniform to a known radius. Then he tracked them under the microscope, marking each bead's position at fixed intervals and tallying the displacements. The histogram of displacements was a Gaussian whose width widened as the square root of time, exactly as Einstein required. From its spread he extracted $D$, inverted the Einstein–Stokes relation, and got Avogadro's number: about $6 \times 10^{23}$ per mole — in agreement with values from utterly unrelated methods.
 
-<SceneCard caption="FIG.18b — Perrin's experiment in miniature. A field of suspended spheres jitters; each observation records how far a bead has wandered after a fixed time t. Thousands of those displacements pile into a histogram, and a Gaussian emerges whose width σ = √(2Dt) grows as √t — drag the time and watch it widen. The readout runs the inversion with laboratory η, r and T: measured spread → D → Boltzmann's constant → Avogadro's number.">
+<SceneCard caption="FIG.20b — Perrin's experiment in miniature. A field of suspended spheres jitters; each observation records how far a bead has wandered after a fixed time t. Thousands of those displacements pile into a histogram, and a Gaussian emerges whose width σ = √(2Dt) grows as √t — drag the time and watch it widen. The readout runs the inversion with laboratory η, r and T: measured spread → D → Boltzmann's constant → Avogadro's number.">
   <PerrinCountingScene />
 </SceneCard>
 

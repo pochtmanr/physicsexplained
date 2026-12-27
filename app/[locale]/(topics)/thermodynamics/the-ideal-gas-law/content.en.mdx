@@ -20,9 +20,9 @@ import { IdealVsRealGasScene } from "@/components/physics/the-ideal-gas-law/idea
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.14 · KINETIC THEORY"
+  eyebrow="FIG.16 · KINETIC THEORY"
   title="THE IDEAL GAS LAW"
-  subtitle="Three centuries of laboratory arithmetic, collapsed into one line."
+  subtitle="The laws of Boyle, Charles and Avogadro, collapsed into one line."
 />
 
 <Section index={1} title="A spring in the air">
@@ -43,7 +43,7 @@ A century and a quarter later the second variable came loose. <PhysicistLink slu
 
 In words: warm a gas at constant pressure and its volume grows in lockstep with its absolute temperature. The hidden gift in <Term slug="charles-law" /> is what happens when you run the straight line of $V$ versus temperature *backward*. Every gas, extrapolated, reaches zero volume at the same place: $-273\ ^\circ\text{C}$. A volume cannot go negative, so this is a floor — the first hint, decades before the laws of thermodynamics, that temperature has an absolute bottom. The middle panel of the scene shows that extrapolation striking $V = 0$ at $-273\ ^\circ\text{C}$.
 
-<SceneCard caption="FIG.14a — the three classical gas laws sharing one temperature knob. Left (Boyle): P versus 1/V is a straight line whose slope steepens as you raise T. Middle (Charles): V versus temperature is a straight line that, extended, hits zero volume at −273 °C — absolute zero, sighted from a balloon. Right (the collapse): PV/nR versus T is the single line onto which helium, nitrogen and carbon dioxide all fall at low density. Drag the temperature and watch all three respond together.">
+<SceneCard caption="FIG.16a — the three classical gas laws sharing one temperature knob. Left (Boyle): P versus 1/V is a straight line whose slope steepens as you raise T. Middle (Charles): V versus temperature is a straight line that, extended, hits zero volume at −273 °C — absolute zero, sighted from a balloon. Right (the collapse): PV/nR versus T is the single line onto which helium, nitrogen and carbon dioxide all fall at low density. Drag the temperature and watch all three respond together.">
   <GasLawsTripleScene />
 </SceneCard>
 
@@ -93,7 +93,7 @@ The word *ideal* hides an assumption: that molecules are dimensionless points ex
 
 In words: $Z$ is the ratio of a real gas's $PV$ to what the ideal gas law predicts. For a perfect gas $Z = 1$ exactly, at every pressure. A real gas tells a two-part story. At moderate pressure the molecules' mutual *attraction* helps them crowd together, so the gas compresses more than ideal and $Z$ dips below 1. Squeeze harder and the molecules' own *volume* starts to resist — they cannot overlap — so $Z$ climbs back through 1 and above it. The van der Waals equation, $\left(P + a n^2/V^2\right)(V - nb) = nRT$, captures both effects: $a$ for the pull, $b$ for the bulk.
 
-<SceneCard caption="FIG.14b — the compressibility factor Z = PV/nRT. The dashed line at Z = 1 is the ideal gas. Choose a gas and a temperature: the real-gas curve first dips below 1 (attraction lets it over-compress) then rises above 1 (the finite molecular size pushes back). Cool the gas toward its critical region and the dip deepens — the prelude to condensation.">
+<SceneCard caption="FIG.16b — the compressibility factor Z = PV/nRT. The dashed line at Z = 1 is the ideal gas. Choose a gas and a temperature: the real-gas curve first dips below 1 (attraction lets it over-compress) then rises above 1 (the finite molecular size pushes back). Cool the gas toward its critical region and the dip deepens — the prelude to condensation.">
   <IdealVsRealGasScene />
 </SceneCard>
 

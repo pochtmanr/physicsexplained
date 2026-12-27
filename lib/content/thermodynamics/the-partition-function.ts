@@ -1,6 +1,7 @@
 // Thermodynamics · the-partition-function — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation, EquationSymbol } from "../types";
+import type { Equation, EquationSymbol, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { H, K_B } from "./constants";
 
 const TOPIC = "the-partition-function";
@@ -154,3 +155,7 @@ export const equations: readonly Equation[] = [
     terms: ["entropy", "partition-function", "de-broglie-wavelength"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

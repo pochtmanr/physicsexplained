@@ -1,6 +1,7 @@
 // Thermodynamics · internal-energy-and-the-first-law — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 
 const TOPIC = "internal-energy-and-the-first-law";
 
@@ -23,3 +24,7 @@ export const equations: readonly Equation[] = [
     terms: ["first-law-of-thermodynamics", "internal-energy", "heat", "work-thermodynamic", "state-function"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

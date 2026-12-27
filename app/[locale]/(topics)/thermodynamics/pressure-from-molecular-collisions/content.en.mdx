@@ -18,7 +18,7 @@ import { RmsSpeedScene } from "@/components/physics/pressure-from-molecular-coll
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.15 · KINETIC THEORY"
+  eyebrow="FIG.17 · KINETIC THEORY"
   title="PRESSURE FROM MOLECULAR COLLISIONS"
   subtitle="Temperature, it turns out, is just kinetic energy per molecule."
 />
@@ -43,7 +43,7 @@ In words: each bounce hands the wall twice the molecule's $x$-momentum, because 
 
 In words: the pressure times the volume equals one-third of the total molecular mass times the average squared speed. No chemistry enters — only mass, count, and motion.
 
-<SceneCard caption="FIG.15a — pressure as bookkeeping over collisions. Point molecules bounce off the walls; the scene sums the impulse 2m·|v⊥| delivered at every bounce and divides by the wall length to get a measured pressure, shown beside the kinetic-theory prediction Nm⟨v²⟩/2A. Raise the molecule count or the temperature and the two readouts climb together — direct evidence that pressure is nothing but collisions.">
+<SceneCard caption="FIG.17a — pressure as bookkeeping over collisions. Point molecules bounce off the walls; the scene sums the impulse 2m·|v⊥| delivered at every bounce and divides by the wall length to get a measured pressure, shown beside the kinetic-theory prediction Nm⟨v²⟩/2A. Raise the molecule count or the temperature and the two readouts climb together — direct evidence that pressure is nothing but collisions.">
   <MolecularPressureScene />
 </SceneCard>
 
@@ -71,7 +71,7 @@ Solving the energy relation for the speed gives the root-mean-square velocity, t
 
 In words: the typical molecular speed grows with the square root of temperature and falls with the square root of mass. Put numbers in. Nitrogen at room temperature moves at about $510$ m/s — faster than a rifle bullet. Hydrogen, fourteen times lighter, races at about $1900$ m/s. That mass dependence has a planetary consequence: a molecule can escape Earth's gravity if a meaningful fraction of the distribution exceeds the escape speed of $11.2$ km/s. For light, fast hydrogen and helium the high-speed tail leaks away over geological time, which is why Earth's atmosphere is almost devoid of them; heavy, sluggish nitrogen and oxygen stay bound. The <Term slug="rms-speed" /> is the bridge between a laboratory thermometer and the composition of a planet's air.
 
-<SceneCard caption="FIG.15b — the spread of speeds at a given temperature. Six thousand molecules sampled from the gas, histogrammed by speed, with the most-probable, mean, and root-mean-square speeds marked (they always fall in that order). Switch the species: lighter gases shift right, heavier gases left. Raise the temperature and the whole distribution slides toward higher speeds and flattens — the high-speed tail that lets hydrogen escape.">
+<SceneCard caption="FIG.17b — the spread of speeds at a given temperature. Six thousand molecules sampled from the gas, histogrammed by speed, with the most-probable, mean, and root-mean-square speeds marked (they always fall in that order). Switch the species: lighter gases shift right, heavier gases left. Raise the temperature and the whole distribution slides toward higher speeds and flattens — the high-speed tail that lets hydrogen escape.">
   <RmsSpeedScene />
 </SceneCard>
 

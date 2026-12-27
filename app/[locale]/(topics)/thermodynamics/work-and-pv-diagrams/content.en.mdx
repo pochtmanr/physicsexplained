@@ -20,7 +20,7 @@ import { ReversibleVsIrreversibleScene } from "@/components/physics/work-and-pv-
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.06 · THE FIRST LAW"
+  eyebrow="FIG.07 · THE FIRST LAW"
   title="WORK, PV DIAGRAMS, AND REVERSIBILITY"
   subtitle="When Clapeyron drew Carnot's prose, engineers could read thermodynamics."
 />
@@ -31,7 +31,7 @@ In 1824 a young French engineer named <PhysicistLink slug="sadi-carnot" /> publi
 
 Ten years later <PhysicistLink slug="benoit-clapeyron" /> picked it up and did one decisive thing: he drew it. He put pressure on the vertical axis and volume on the horizontal, and suddenly every state of a gas was a *point* on a plane, every process a *curve*, and every engine cycle a *closed loop*. The abstract became visible. Engineers who would never follow Carnot's verbal reasoning could now read a heat engine off a chart. That chart is the <Term slug="pv-diagram" />, and it is still how physicists think about gases two centuries later.
 
-<SceneCard caption="FIG.06a — the pressure–volume plane. A gas starts at the amber point. Pick a process and drag the end point to set the final volume: the path draws itself, and the shaded region beneath it is the work W = ∫P dV. Expand and the area is positive (the gas does work, shaded cyan); compress and it flips negative (work is done on the gas, shaded red). The isochore is the exception — a vertical line encloses no area, so a constant-volume process does no work at all.">
+<SceneCard caption="FIG.07a — the pressure–volume plane. A gas starts at the amber point. Pick a process and drag the end point to set the final volume: the path draws itself, and the shaded region beneath it is the work W = ∫P dV. Expand and the area is positive (the gas does work, shaded cyan); compress and it flips negative (work is done on the gas, shaded red). The isochore is the exception — a vertical line encloses no area, so a constant-volume process does no work at all.">
   <PvDiagramScene />
 </SceneCard>
 
@@ -67,7 +67,7 @@ Every curve drawn so far assumes something subtle: that the gas has a single, we
 
 A <Term slug="quasi-static-process" /> that is also frictionless can be run backwards through the very same states — that is a <Term slug="reversible-process" />. No real process is reversible; it is a limiting ideal, like a frictionless plane. But it is an indispensable one, because the maximum work a process can deliver, and the entire Second Law, are stated in terms of reversible paths.
 
-<SceneCard caption="FIG.06c — two routes from the same start to the same finish. On the left the gas expands quasi-statically, staying in step with a slowly lowered pressure; it traces the full isotherm and does the maximum work W_rev = nRT·ln(V₂/V₁). On the right the restraint is pulled away and the gas expands suddenly against the low final pressure, doing only W_irr = P₂·ΔV. Same ΔV, same endpoints — but the slow path extracts more work, and only it can be reversed step for step. Press release to compare.">
+<SceneCard caption="FIG.07c — two routes from the same start to the same finish. On the left the gas expands quasi-statically, staying in step with a slowly lowered pressure; it traces the full isotherm and does the maximum work W_rev = nRT·ln(V₂/V₁). On the right the restraint is pulled away and the gas expands suddenly against the low final pressure, doing only W_irr = P₂·ΔV. Same ΔV, same endpoints — but the slow path extracts more work, and only it can be reversed step for step. Press release to compare.">
   <ReversibleVsIrreversibleScene />
 </SceneCard>
 
@@ -93,7 +93,7 @@ Close the path into a loop — return the gas to exactly the state it started in
 
 In words: over a cycle, the net heat absorbed equals the net work done, and both equal the area inside the loop on the PV diagram. The direction matters. A **clockwise** loop encloses positive work — it takes in heat and delivers net work, a heat engine. Run the same loop **counter-clockwise** and the work flips sign: now net work goes *in* and heat is pumped from cold to hot — a refrigerator.
 
-<SceneCard caption="FIG.06b — a four-corner cycle (two isobaric legs, two isochoric legs). Press run and the marker walks the loop; over one lap the gas returns to its exact starting state, so ΔU = 0 and the net work is just the enclosed area, ∮P dV, printed at the centre. Clockwise the area counts positive — a heat engine delivering work. Hit reverse and the identical loop runs counter-clockwise: the area turns negative and the device becomes a refrigerator, consuming work to move heat.">
+<SceneCard caption="FIG.07b — a four-corner cycle (two isobaric legs, two isochoric legs). Press run and the marker walks the loop; over one lap the gas returns to its exact starting state, so ΔU = 0 and the net work is just the enclosed area, ∮P dV, printed at the centre. Clockwise the area counts positive — a heat engine delivering work. Hit reverse and the identical loop runs counter-clockwise: the area turns negative and the device becomes a refrigerator, consuming work to move heat.">
   <CycleWorkScene />
 </SceneCard>
 

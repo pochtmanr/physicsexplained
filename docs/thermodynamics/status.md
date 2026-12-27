@@ -1,0 +1,134 @@
+# § 03 Thermodynamics — status of the rewrite
+
+Legend: ✅ done · 🔶 in progress · — not started. Rules: [`charter.md`](charter.md).
+Plan (2026-12-27): 33 topics, 146 dictionary articles, 63 scientists, two labs, in nine waves. Each wave finishes one module on web
+(English and Hebrew) and iOS, commits, and waits for the owner's check; publishing is a separate step. Three topics are new
+(`how-heat-travels`, `engine-cycles`, `bose-and-fermi-statistics`) and figures were renumbered; addresses did not change.
+Wave briefs and prompts: `.claude/thermo/` (local, not in git).
+
+"On the site" says whether readers can open the page at all: 21 topics are live at the older standard.
+
+## Wave 1 · Temperature and Heat
+
+| FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 01 | what-is-temperature | — | — | — | — | — | — | — | — | old version |
+| 02 | heat-and-the-caloric-theory | — | — | — | — | — | — | — | — | old version |
+| 03 | heat-capacity-and-calorimetry | — | — | — | — | — | — | — | — | old version |
+| 04 | how-heat-travels | — | — | — | — | — | — | — | — | no, unwritten |
+| 05 | phase-changes-and-latent-heat | — | — | — | — | — | — | — | — | old version |
+
+| Also in the wave | State |
+|---|---|
+| Dictionary: 26 full articles | — |
+| Scientists: Fahrenheit, Celsius, Rumford, Davy, Mayer, Black, Dulong, Petit | — |
+
+## Wave 2 · The First Law
+
+| FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 06 | internal-energy-and-the-first-law | — | — | — | — | — | — | — | — | old version |
+| 07 | work-and-pv-diagrams | — | — | — | — | — | — | — | — | old version |
+| 08 | isothermal-and-adiabatic-processes | — | — | — | — | — | — | — | — | old version |
+
+| Also in the wave | State |
+|---|---|
+| Dictionary: 17 full articles | — |
+| Scientists: Helmholtz, Clapeyron | — |
+| Gas Lab, `/play/gas-lab`, web and iOS | — |
+
+## Wave 3 · The Second Law
+
+| FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 09 | heat-engines-and-carnot | — | — | — | — | — | — | — | — | old version |
+| 10 | engine-cycles | — | — | — | — | — | — | — | — | no, unwritten |
+| 11 | the-second-law | — | — | — | — | — | — | — | — | old version |
+| 12 | entropy-and-the-clausius-inequality | — | — | — | — | — | — | — | — | old version |
+
+| Also in the wave | State |
+|---|---|
+| Dictionary: 15 full articles | — |
+| Scientists: S. Carnot, L. Carnot, Clausius, Planck, Otto, Diesel | — |
+
+## Wave 4 · Entropy and the Arrow of Time
+
+| FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 13 | microstates-and-macrostates | — | — | — | — | — | — | — | — | old version |
+| 14 | boltzmanns-entropy-formula | — | — | — | — | — | — | — | — | old version |
+| 15 | the-arrow-of-time | — | — | — | — | — | — | — | — | old version |
+
+| Also in the wave | State |
+|---|---|
+| Dictionary: 17 full articles | — |
+| Scientists: Boltzmann, Ostwald, Eddington, Loschmidt, Zermelo | — |
+
+## Wave 5 · Kinetic Theory of Gases
+
+| FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | the-ideal-gas-law | — | — | — | — | — | — | — | — | old version |
+| 17 | pressure-from-molecular-collisions | — | — | — | — | — | — | — | — | old version |
+| 18 | the-maxwell-boltzmann-distribution | — | — | — | — | — | — | — | — | old version |
+| 19 | equipartition-and-degrees-of-freedom | — | — | — | — | — | — | — | — | old version |
+| 20 | brownian-motion | — | — | — | — | — | — | — | — | old version |
+
+| Also in the wave | State |
+|---|---|
+| Dictionary: 22 full articles | — |
+| Scientists: Boyle, Charles, Gay-Lussac, Avogadro, van der Waals, D. Bernoulli, Krönig, Stern, Brown, Perrin, Smoluchowski, Debye | — |
+
+## Wave 6 · Statistical Mechanics
+
+| FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 21 | the-partition-function | — | — | — | — | — | — | — | — | old version |
+| 22 | free-energies-and-maxwells-demon | — | — | — | — | — | — | — | — | old version |
+| 23 | fluctuations-and-dissipation | — | — | — | — | — | — | — | — | old version |
+| 24 | bose-and-fermi-statistics | — | — | — | — | — | — | — | — | no, unwritten |
+
+| Also in the wave | State |
+|---|---|
+| Dictionary: 15 full articles | — |
+| Scientists: Szilárd, Landauer, Bennett, Johnson, Nyquist, Kubo, Bose | — |
+
+## Wave 7 · Phase Transitions
+
+| FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 25 | the-clausius-clapeyron-relation | — | — | — | — | — | — | — | — | no, written |
+| 26 | critical-phenomena-and-universality | — | — | — | — | — | — | — | — | no, written |
+| 27 | the-ising-model | — | — | — | — | — | — | — | — | no, written |
+
+| Also in the wave | State |
+|---|---|
+| Dictionary: 16 full articles | — |
+| Scientists: Andrews, Wilson, Landau, Onsager, Lenz, Ising | — |
+| Phase Lab, `/play/phase-lab`, web and iOS | — |
+
+## Wave 8a · Applications and the Third Law: cold
+
+| FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 28 | refrigerators-and-heat-pumps | — | — | — | — | — | — | — | — | no, written |
+| 29 | the-approach-to-absolute-zero | — | — | — | — | — | — | — | — | no, written |
+| 30 | the-third-law | — | — | — | — | — | — | — | — | no, written |
+
+| Also in the wave | State |
+|---|---|
+| Dictionary: 12 full articles | — |
+| Scientists: Perkins, Midgley, Molina, Rowland, Kamerlingh Onnes, Dewar, Giauque, Nernst, Pauling | — |
+
+## Wave 8b · Applications and the Third Law: condensate, universe, life
+
+| FIG | Topic | EN essay | Figures | Formulas | Problems | Review | HE | iOS | Published | On the site |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 31 | bose-einstein-condensation | — | — | — | — | — | — | — | — | no, unwritten |
+| 32 | thermodynamics-of-the-universe | — | — | — | — | — | — | — | — | no, unwritten |
+| 33 | thermodynamics-meets-life | — | — | — | — | — | — | — | — | no, unwritten |
+
+| Also in the wave | State |
+|---|---|
+| Dictionary: 6 full articles | — |
+| Scientists: Chu, Cohen-Tannoudji, Phillips, Cornell, Wieman, Ketterle, Schrödinger, Prigogine | — |

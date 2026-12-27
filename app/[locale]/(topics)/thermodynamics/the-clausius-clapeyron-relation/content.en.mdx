@@ -19,9 +19,9 @@ import { BoilingAltitudeScene } from "@/components/physics/the-clausius-clapeyro
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.22 · PHASE TRANSITIONS"
+  eyebrow="FIG.25 · PHASE TRANSITIONS"
   title="THE CLAUSIUS-CLAPEYRON RELATION"
-  subtitle="Why an ice-skater glides on a film of water she makes herself."
+  subtitle="How pressure moves the melting and boiling points of a substance."
 />
 
 <Section index={1} title="A line on a diagram, and where it leans">
@@ -36,11 +36,11 @@ The relation that connects the two is among the most useful in physical science.
 
 <Section index={2} title="Coexistence curves">
 
-Most of the P–T plane is boring: pick a temperature and a pressure at random and H₂O has one right answer — ice, or water, or steam. The interesting states are the curves where that answer becomes *two*. On a **coexistence curve**, two phases sit in genuine equilibrium, neither one winning. A pot at 100 °C and 1 atm holds liquid and vapour together indefinitely; add heat and you get more steam at the same temperature, not hotter water. That is the plateau of FIG.04's heating curve, seen now from above.
+Most of the P–T plane is boring: pick a temperature and a pressure at random and H₂O has one right answer — ice, or water, or steam. The interesting states are the curves where that answer becomes *two*. On a **coexistence curve**, two phases sit in genuine equilibrium, neither one winning. A pot at 100 °C and 1 atm holds liquid and vapour together indefinitely; add heat and you get more steam at the same temperature, not hotter water. That is the plateau of FIG.05's heating curve, seen now from above.
 
 Three such curves exist, and they are not independent — they meet. The solid–vapour curve (sublimation) climbs from low temperature to the **triple point**; there it meets the solid–liquid curve (melting) heading up, and the liquid–vapour curve (vaporisation) heading right. Follow vaporisation far enough and it does something the other two never do: it *stops*, at the **critical point**, in the middle of the plane, ending in nothing at all. That ending is the subject of the next topic.
 
-<SceneCard caption="FIG.22a — the P–T phase diagram for H₂O and CO₂. Pressure runs logarithmically over six decades; the three coexistence curves meet at the triple point and the liquid–vapour line dies at the critical point. Drag the marker and the readout names the phase. Then hit the toggle: water's melting line (magenta) leans left, CO₂'s leans right. The lean is only a few kelvin across the whole plot, so the inset magnifies the melting line forty-fold in temperature — the sign of its slope is the entire physics of this topic.">
+<SceneCard caption="FIG.25a — the P–T phase diagram for H₂O and CO₂. Pressure runs logarithmically over six decades; the three coexistence curves meet at the triple point and the liquid–vapour line dies at the critical point. Drag the marker and the readout names the phase. Then hit the toggle: water's melting line (magenta) leans left, CO₂'s leans right. The lean is only a few kelvin across the whole plot, so the inset magnifies the melting line forty-fold in temperature — the sign of its slope is the entire physics of this topic.">
   <ClausiusClapeyronScene />
 </SceneCard>
 
@@ -106,7 +106,7 @@ Invert EQ.03 and it answers the practical question directly: a liquid boils when
 
 Lower the air pressure and $T_b$ falls; raise it and $T_b$ climbs. A pressure cooker holds about 2 atm and reaches roughly 120 °C, which is why it cooks in a third of the time — the chemistry of cooking cares about temperature, not about bubbles.
 
-<SceneCard caption="FIG.22b — where water boils, as a function of where you stand. Elevation runs up the vertical axis from the Dead Sea to Everest's summit; the cyan curve is the boiling point, computed live from elevation → barometric pressure → EQ.04. Nothing here is tabulated. Drag the slider: at 8848 m the air holds a third of an atmosphere and water boils at about 70 °C — bubbling furiously, and far too cool to hard-boil an egg.">
+<SceneCard caption="FIG.25b — where water boils, as a function of where you stand. Elevation runs up the vertical axis from the Dead Sea to Everest's summit; the cyan curve is the boiling point, computed live from elevation → barometric pressure → EQ.04. Nothing here is tabulated. Drag the slider: at 8848 m the air holds a third of an atmosphere and water boils at about 70 °C — bubbling furiously, and far too cool to hard-boil an egg.">
   <BoilingAltitudeScene />
 </SceneCard>
 

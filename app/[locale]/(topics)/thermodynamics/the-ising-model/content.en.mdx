@@ -21,7 +21,7 @@ import { IsingPhaseScene } from "@/components/physics/the-ising-model/ising-phas
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.24 · PHASE TRANSITIONS"
+  eyebrow="FIG.27 · PHASE TRANSITIONS"
   title="THE ISING MODEL"
   subtitle="The most-studied model in physics, dismissed by the man who solved it."
 />
@@ -49,7 +49,7 @@ The first sum runs over neighbouring pairs. With $J > 0$, a pair that agrees con
 The tension is entirely between two terms of the free energy $F = E - TS$. Energy wants order — every spin aligned, all bonds happy. Entropy wants disorder — there are astronomically more scrambled configurations than aligned ones, exactly as [microstates and macrostates](/thermodynamics/microstates-and-macrostates) laid out. Temperature sets the exchange rate. At $T = 0$ energy wins outright; at $T = \infty$ entropy does. The question is what happens in between: does the changeover come gradually, or at a sharp temperature?
 
 <Callout variant="intuition">
-Nothing about EQ.01 says "magnet". Read $\sigma_i = \pm1$ as *this lattice site holds an atom of copper rather than zinc* and you have a binary alloy. Read it as *this cell of the fluid is liquid rather than gas* and you have the critical point of FIG.23. Read it as *this neuron is firing or not* and you are in a Hopfield network. The model is a currency, and that is exactly why it matters.
+Nothing about EQ.01 says "magnet". Read $\sigma_i = \pm1$ as *this lattice site holds an atom of copper rather than zinc* and you have a binary alloy. Read it as *this cell of the fluid is liquid rather than gas* and you have the critical point of FIG.26. Read it as *this neuron is firing or not* and you are in a Hopfield network. The model is a currency, and that is exactly why it matters.
 </Callout>
 
 </Section>
@@ -64,7 +64,7 @@ Now count the entropy that break buys. The wall can sit at any of $N$ places, so
 
 and the verdict is immediate. For any temperature above zero, however small, $\ln N$ grows without bound as the chain gets longer, so $\Delta F$ eventually goes **negative**. Making a domain wall always lowers the free energy. So the chain makes one, then another, then as many as it likes — and long-range order is destroyed at every $T > 0$. Order exists only at $T = 0$ exactly. This is Ising's result, and the argument (due to Landau, and later made rigorous by Peierls) fits in a paragraph.
 
-<SceneCard caption="FIG.24a — the 1D chain under Monte Carlo, and why Ising gave up. Drag the temperature down to 0.4 — far below the 2D model's T_c of 2.269, where a square lattice would be frozen solid — and the chain still refuses to order. Domain walls (amber) appear, drift and dissolve; m(t) wanders around zero and never commits. The dashed green lines mark where a 2D lattice would be pinned at the same temperature: that gap is the whole surprise.">
+<SceneCard caption="FIG.27a — the 1D chain under Monte Carlo, and why Ising gave up. Drag the temperature down to 0.4 — far below the 2D model's T_c of 2.269, where a square lattice would be frozen solid — and the chain still refuses to order. Domain walls (amber) appear, drift and dissolve; m(t) wanders around zero and never commits. The dashed green lines mark where a 2D lattice would be pinned at the same temperature: that gap is the whole surprise.">
   <Ising1dScene />
 </SceneCard>
 
@@ -86,13 +86,13 @@ An exact critical temperature, in closed form, containing $\sqrt{2}$ — the sor
 
 Look at the exponent. Not $1/2$, as every mean-field theory of the day insisted, but $1/8$. Near $T_c$ this behaves as $m \sim (T_c - T)^{1/8}$ — and Onsager's $1/8$ was the first exact critical exponent anyone had ever seen, hard proof that mean-field theory was not merely imprecise but wrong about the *shape* of the transition. It took the physics community years to absorb.
 
-<SceneCard caption="FIG.24b — the 2D Ising model, running. A 96×96 torus under Glauber dynamics; every pixel is the Monte Carlo actually stepping. Drag across T_c = 2.269 and watch three regimes fall out of one rule: salt-and-pepper above, one domain below, and — at T_c — clusters of every size at once. Snap to T_c and look closely: the pattern is scale-invariant, the discrete twin of FIG.23a's milky CO₂. The trace tracks m(t) against Onsager's exact ±⟨|m|⟩.">
+<SceneCard caption="FIG.27b — the 2D Ising model, running. A 96×96 torus under Glauber dynamics; every pixel is the Monte Carlo actually stepping. Drag across T_c = 2.269 and watch three regimes fall out of one rule: salt-and-pepper above, one domain below, and — at T_c — clusters of every size at once. Snap to T_c and look closely: the pattern is scale-invariant, the discrete twin of FIG.26a's milky CO₂. The trace tracks m(t) against Onsager's exact ±⟨|m|⟩.">
   <Ising2dScene />
 </SceneCard>
 
 Three things in that scene deserve to be noticed. Above $T_c$ the correlations die within a site or two — the lattice has no memory. Below $T_c$ a single domain takes over, and *which* one is not determined by anything in EQ.01: up and down are exactly equally good, and the system picks. That is spontaneous symmetry breaking, seen directly. And at $T_c$ the clusters have no characteristic size at all. Zoom in and the picture looks the same. That is the diverging correlation length of [critical phenomena](/thermodynamics/critical-phenomena-and-universality), made of pixels.
 
-<SceneCard caption="FIG.24c — the order parameter, measured rather than plotted. This anneals a 32×32 lattice from T = 4 down to T = 0.8, stopping at forty temperatures to equilibrate and average ⟨|m|⟩. Onsager's exact curve is the target underneath. Notice the shape: the curve does not ramp up at T_c, it comes off the axis vertically — an eighth-root has infinite slope. Order arrives fully formed. The points sitting slightly above zero past T_c are not a bug: on a finite lattice ⟨|m|⟩ keeps a 1/√N residue that only vanishes as N → ∞.">
+<SceneCard caption="FIG.27c — the order parameter, measured rather than plotted. This anneals a 32×32 lattice from T = 4 down to T = 0.8, stopping at forty temperatures to equilibrate and average ⟨|m|⟩. Onsager's exact curve is the target underneath. Notice the shape: the curve does not ramp up at T_c, it comes off the axis vertically — an eighth-root has infinite slope. Order arrives fully formed. The points sitting slightly above zero past T_c are not a bug: on a finite lattice ⟨|m|⟩ keeps a 1/√N residue that only vanishes as N → ∞.">
   <IsingPhaseScene />
 </SceneCard>
 

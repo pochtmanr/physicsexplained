@@ -1,6 +1,7 @@
 // Thermodynamics § 01 · what-is-temperature — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 
 const TOPIC = "what-is-temperature";
 
@@ -51,3 +52,7 @@ export const equations: readonly Equation[] = [
     terms: ["thermal-equilibrium", "temperature"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

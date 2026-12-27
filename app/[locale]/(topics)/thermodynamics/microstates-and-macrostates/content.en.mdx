@@ -18,9 +18,9 @@ import { TwoBoxGasScene } from "@/components/physics/microstates-and-macrostates
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.11 · ENTROPY AND THE ARROW OF TIME"
+  eyebrow="FIG.13 · ENTROPY AND THE ARROW OF TIME"
   title="MICROSTATES AND MACROSTATES"
-  subtitle="You never see ten heads — there's only one way to do it and a hundred others not to."
+  subtitle="Ten coins fall all heads in one way out of 1024. Entropy starts from that count."
 />
 
 <Section index={1} title="Ten coins on the table">
@@ -77,7 +77,7 @@ Suppose one macrostate has $\Omega = 10^{20}$ microstates and a competitor has $
 
 The coin histogram below makes the overwhelming visible. Toss $N$ fair coins thousands of times and tally the heads count; the bars pile up into a bell. Slide $N$ upward and watch the peak sharpen — and notice the crucial subtlety: the bell does not get narrower in absolute terms. Its width grows. What collapses is the width *relative* to the mean.
 
-<SceneCard caption="FIG.11a — Toss N fair coins, over and over, and histogram the heads count (cyan bars). The amber curve is the Gaussian limit √(2/πN)·exp(−2(k−N/2)²/N) that the binomial collapses onto. Drag N from 10 to 1000: the absolute width √N/2 grows, but the relative width 1/√N shrinks, so the distribution tightens around N/2. Reset clears the tally.">
+<SceneCard caption="FIG.13a — Toss N fair coins, over and over, and histogram the heads count (cyan bars). The amber curve is the Gaussian limit √(2/πN)·exp(−2(k−N/2)²/N) that the binomial collapses onto. Drag N from 10 to 1000: the absolute width √N/2 grows, but the relative width 1/√N shrinks, so the distribution tightens around N/2. Reset clears the tally.">
   <CoinMultiplicityScene />
 </SceneCard>
 
@@ -93,7 +93,7 @@ The mean number of heads is $N/2$; the typical fluctuation about it is $\sqrt{N}
 
 Now drop the coins and let molecules bounce. The box below is a single container, notionally split down the middle, with nothing physical stopping a molecule from crossing. The live histogram records how many molecules sit in the left half, frame after frame. The macrostate "$k$ on the left" again has multiplicity $\binom{N}{k}$, peaked at $k = N/2$.
 
-<SceneCard caption="FIG.11b — N molecules bounce freely in a box split at the centre line; the histogram on the right tallies the left-half occupancy over time. For N = 10 the fraction swings wildly between 0.2 and 0.8 — small numbers fluctuate. Slide N to 500 and the histogram welds itself to ½, because the spread of the fraction is 1/(2√N). No wall enforces the even split; it simply has overwhelmingly the most microstates.">
+<SceneCard caption="FIG.13b — N molecules bounce freely in a box split at the centre line; the histogram on the right tallies the left-half occupancy over time. For N = 10 the fraction swings wildly between 0.2 and 0.8 — small numbers fluctuate. Slide N to 500 and the histogram welds itself to ½, because the spread of the fraction is 1/(2√N). No wall enforces the even split; it simply has overwhelmingly the most microstates.">
   <TwoBoxGasScene />
 </SceneCard>
 

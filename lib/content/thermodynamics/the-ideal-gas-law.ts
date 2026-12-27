@@ -1,6 +1,7 @@
 // Thermodynamics · the-ideal-gas-law — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { K_B, N_A, R } from "./constants";
 
 const TOPIC = "the-ideal-gas-law";
@@ -139,3 +140,7 @@ export const equations: readonly Equation[] = [
     terms: ["compressibility-factor", "ideal-gas-law", "critical-point", "mean-field-theory"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

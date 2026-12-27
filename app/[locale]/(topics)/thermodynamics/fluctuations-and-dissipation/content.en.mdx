@@ -19,7 +19,7 @@ import { JohnsonNyquistScene } from "@/components/physics/fluctuations-and-dissi
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.21 · STATISTICAL MECHANICS"
+  eyebrow="FIG.23 · STATISTICAL MECHANICS"
   title="FLUCTUATIONS AND DISSIPATION"
   subtitle="The hiss in every amplifier is the second law made audible."
 />
@@ -40,7 +40,7 @@ In the canonical ensemble, a system in contact with a heat bath does not hold a 
 
 The mean-square energy fluctuation equals $k_B T^2$ times the heat capacity. This is a startling statement on its own: the *spontaneous* wobble of a system at equilibrium (the left side) is set by how strongly it *responds* to being heated (the right side). A system that soaks up a lot of heat for a small temperature rise is also one that fluctuates wildly on its own. That linkage — fluctuation tied to response — is the seed of everything that follows.
 
-<SceneCard caption="FIG.21a — fluctuations and the law of large numbers. A canonical system of N molecules trades energy with a bath; its instantaneous E(t) jitters around the mean ⟨E⟩, with a shaded ±σ band. Slide N: the relative wobble σ/⟨E⟩ = √(2/3N) shrinks as 1/√N. At N = 100 the trace is wild; crank N toward Avogadro and it flattens onto its mean — why bulk thermodynamics can pretend the energy is fixed.">
+<SceneCard caption="FIG.23a — fluctuations and the law of large numbers. A canonical system of N molecules trades energy with a bath; its instantaneous E(t) jitters around the mean ⟨E⟩, with a shaded ±σ band. Slide N: the relative wobble σ/⟨E⟩ = √(2/3N) shrinks as 1/√N. At N = 100 the trace is wild; crank N toward Avogadro and it flattens onto its mean — why bulk thermodynamics can pretend the energy is fixed.">
   <FluctuationScalingScene />
 </SceneCard>
 
@@ -68,7 +68,7 @@ Nyquist's 1928 result put a precise number on Johnson's hiss. The mean-square op
 
 Read it term by term: the noise power rises linearly with temperature (hotter electrons jiggle harder), linearly with resistance, and linearly with the bandwidth you listen over. What is *absent* is as telling as what is present — there is no dependence on the resistor's material, shape, or how it was made. Carbon, metal film, a column of salt water: at the same $R$ and $T$ they hiss identically. That universality is the fingerprint of a thermodynamic result, and it is why Nyquist could derive it without ever modelling an electron.
 
-<SceneCard caption="FIG.21b — Johnson–Nyquist noise on an oscilloscope. The trace is the random voltage across a resistor; its RMS amplitude is V = √(4k_BTRΔf). Slide T and R: the trace and its shaded ±V_rms band grow as √T and √R. The full-scale is fixed, so cooling the resistor or lowering its resistance visibly flattens the hiss toward silence — the noise floor of every amplifier ever built.">
+<SceneCard caption="FIG.23b — Johnson–Nyquist noise on an oscilloscope. The trace is the random voltage across a resistor; its RMS amplitude is V = √(4k_BTRΔf). Slide T and R: the trace and its shaded ±V_rms band grow as √T and √R. The full-scale is fixed, so cooling the resistor or lowering its resistance visibly flattens the hiss toward silence — the noise floor of every amplifier ever built.">
   <JohnsonNyquistScene />
 </SceneCard>
 

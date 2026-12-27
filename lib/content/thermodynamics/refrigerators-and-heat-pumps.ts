@@ -1,7 +1,8 @@
 // Thermodynamics · refrigerators-and-heat-pumps — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
 // The energy balance Q_h = Q_c + W is `heat-engine-work` (heat-engines-and-carnot.ts).
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 
 const TOPIC = "refrigerators-and-heat-pumps";
 
@@ -90,3 +91,7 @@ export const equations: readonly Equation[] = [
     terms: ["coefficient-of-performance", "heat-pump", "refrigerator"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

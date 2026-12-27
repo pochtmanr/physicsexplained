@@ -1,6 +1,7 @@
 // Thermodynamics · heat-engines-and-carnot — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 
 const TOPIC = "heat-engines-and-carnot";
 
@@ -78,3 +79,7 @@ export const equations: readonly Equation[] = [
     terms: ["carnot-efficiency", "carnot-cycle", "reversible-process", "heat-engine"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

@@ -20,7 +20,7 @@ import { ReversibleVsIrreversibleDsScene } from "@/components/physics/entropy-an
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.10 · THE SECOND LAW"
+  eyebrow="FIG.12 · THE SECOND LAW"
   title="ENTROPY AS HEAT OVER TEMPERATURE"
   subtitle="The quantity that holds steady on reversible trips and grows on every other one."
 />
@@ -53,7 +53,7 @@ For an ideal gas the integrals are clean. Expand it isothermally and reversibly 
 
 The most revealing case is the reversible *adiabat*. No heat crosses the boundary, so $dQ_{\text{rev}} = 0$ and therefore $dS = 0$: the entropy does not change at all. A reversible adiabatic process is an <Term slug="isentropic-process" />, and adiabats are also called isentropes. This is exactly why the Carnot cycle was a rectangle in the temperature–entropy plane — its two adiabatic legs are vertical lines of constant entropy.
 
-<SceneCard caption="FIG.10c — cycles as shapes in the T–S plane. With entropy as an axis, every reversible cycle becomes a closed loop whose enclosed area, ∮ T dS, is the net work. Carnot is the clean rectangle (flat isotherms, vertical adiabats); the Otto cycle closes top and bottom with constant-volume curves; the Diesel cycle adds heat along a gentler constant-pressure curve. Switch between the three and read the enclosed area.">
+<SceneCard caption="FIG.12c — cycles as shapes in the T–S plane. With entropy as an axis, every reversible cycle becomes a closed loop whose enclosed area, ∮ T dS, is the net work. Carnot is the clean rectangle (flat isotherms, vertical adiabats); the Otto cycle closes top and bottom with constant-volume curves; the Diesel cycle adds heat along a gentler constant-pressure curve. Switch between the three and read the enclosed area.">
   <TsDiagramReduxScene />
 </SceneCard>
 
@@ -63,7 +63,7 @@ The most revealing case is the reversible *adiabat*. No heat crosses the boundar
 
 Here is where entropy stops being mere heat-bookkeeping and starts to look like something deeper. Put a red gas on one side of a partition and a blue gas on the other, at the same temperature and pressure. Pull the partition out. The gases interdiffuse until each fills the whole box. No heat was added. No work was done. The temperature never changed. And yet the entropy rose.
 
-<SceneCard caption="FIG.10a — the entropy of mixing. Red and blue gases sit either side of a partition; remove it and they interdiffuse. The live curve tracks ΔS climbing to its saturation value (n_A + n_B)·R·ln 2 for equal amounts, then flattening — even though not one joule of heat was added. Entropy here is plainly about available configurations, not about heat at all.">
+<SceneCard caption="FIG.12a — the entropy of mixing. Red and blue gases sit either side of a partition; remove it and they interdiffuse. The live curve tracks ΔS climbing to its saturation value (n_A + n_B)·R·ln 2 for equal amounts, then flattening — even though not one joule of heat was added. Entropy here is plainly about available configurations, not about heat at all.">
   <EntropyMixingScene />
 </SceneCard>
 
@@ -87,7 +87,7 @@ Now the payoff. Tally the entropy change of a system *and* of its surroundings o
 
 — the entropy of the universe holds steady for a reversible process and strictly increases for every real, irreversible one. Equality is the unreachable ideal; inequality is the world we live in. This single line contains the Clausius statement, the Kelvin–Planck statement, and the impossibility of perpetual motion of the second kind, all at once.
 
-<SceneCard caption="FIG.10b — the same heat, two ways. Move heat Q from hot to cold by direct conduction and the universe's entropy jumps by Q(1/T_c − 1/T_h) > 0. Route the identical Q through a reversible Carnot engine and ΔS_universe = 0 — and the difference reappears as recoverable work. Drag the temperatures: the entropy the direct path generates is exactly the work it squanders.">
+<SceneCard caption="FIG.12b — the same heat, two ways. Move heat Q from hot to cold by direct conduction and the universe's entropy jumps by Q(1/T_c − 1/T_h) > 0. Route the identical Q through a reversible Carnot engine and ΔS_universe = 0 — and the difference reappears as recoverable work. Drag the temperatures: the entropy the direct path generates is exactly the work it squanders.">
   <ReversibleVsIrreversibleDsScene />
 </SceneCard>
 

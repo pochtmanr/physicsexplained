@@ -19,7 +19,7 @@ import { CloudFormationScene } from "@/components/physics/isothermal-and-adiabat
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.07 · THE FIRST LAW"
+  eyebrow="FIG.08 · THE FIRST LAW"
   title="ISOTHERMAL AND ADIABATIC PROCESSES"
   subtitle="Why a bicycle pump scalds when fast and barely warms when slow."
 />
@@ -28,7 +28,7 @@ import { CloudFormationScene } from "@/components/physics/isothermal-and-adiabat
 
 Pump a bicycle tyre fast and the barrel of the pump grows hot enough to be uncomfortable. Pump it slowly and the same barrel barely warms, even though you have compressed exactly the same air to the same pressure. The air does not know how hard you are breathing; what differs is *time* — whether the heat of compression has a chance to leak away before the next stroke. That single difference is the gap between the two most important idealised processes in thermodynamics, and it is built into every tyre valve on Earth.
 
-<SceneCard caption="FIG.07b — one stroke of a bicycle pump, fast or slow. The slider sets how long the stroke takes. Take half a minute and the heat leaks into the barrel and the room as quickly as it is made: the gas stays near room temperature, almost an isothermal process. Finish in a tenth of a second and the heat is trapped, almost an adiabatic process, and the temperature climbs sharply. Same air, same compression, opposite outcome, decided entirely by speed.">
+<SceneCard caption="FIG.08b — one stroke of a bicycle pump, fast or slow. The slider sets how long the stroke takes. Take half a minute and the heat leaks into the barrel and the room as quickly as it is made: the gas stays near room temperature, almost an isothermal process. Finish in a tenth of a second and the heat is trapped, almost an adiabatic process, and the temperature climbs sharply. Same air, same compression, opposite outcome, decided entirely by speed.">
   <BicyclePumpScene />
 </SceneCard>
 
@@ -62,7 +62,7 @@ How much does an adiabatic gas cool as it expands? The answer turns on the <Term
 
 In words: $\gamma$ is the constant-pressure heat capacity divided by the constant-volume one, and along an adiabat the product $PV^{\gamma}$ stays fixed. Its value is 5/3 for a monatomic gas like helium and 7/5 for a diatomic gas like the nitrogen and oxygen of air — numbers that come from counting each molecule's ways of storing energy, a story told in full by [equipartition and degrees of freedom](/thermodynamics/equipartition-and-degrees-of-freedom). The relation $PV^{\gamma} = \text{const}$ was first derived by <PhysicistLink slug="simeon-denis-poisson" /> in 1823, which is why these are sometimes called Poisson's equations.
 
-<SceneCard caption="FIG.07a — same squeeze, two laws. Both curves start at the amber point and are compressed to the same final volume. The isotherm (red) obeys PV = const; the adiabat (cyan) obeys the steeper PVᵞ = const and ends both higher in pressure and hotter, because its trapped work has raised its temperature. Drag the slider to change how far you compress, and switch γ between monatomic and diatomic. The adiabat always finishes above the isotherm.">
+<SceneCard caption="FIG.08a — same squeeze, two laws. Both curves start at the amber point and are compressed to the same final volume. The isotherm (red) obeys PV = const; the adiabat (cyan) obeys the steeper PVᵞ = const and ends both higher in pressure and hotter, because its trapped work has raised its temperature. Drag the slider to change how far you compress, and switch γ between monatomic and diatomic. The adiabat always finishes above the isotherm.">
   <IsothermalVsAdiabaticScene />
 </SceneCard>
 
@@ -78,7 +78,7 @@ These are not blackboard idealisations; the adiabat runs real machines and real 
 
 The same physics paints the sky. A parcel of warm, moist air that is nudged upward finds lower pressure above it and expands. Sealed from the surrounding air, it expands adiabatically and cools at about 9.8 K per kilometre. Lift it far enough and it reaches its dew point; the water vapour it carries condenses into droplets, and a cloud is born. The flat base of every fair-weather cumulus is the altitude — the lifting condensation level — where rising air first cools to saturation.
 
-<SceneCard caption="FIG.07c — a cloud from an adiabat. Drag the moist parcel upward. Pressure drops with height, so it expands and cools adiabatically at 9.8 K per kilometre. When its temperature meets the dew point — the dashed lifting condensation level — the vapour condenses into droplets and a cloud forms. That altitude is the flat bottom you see on cumulus clouds: the height at which the air first cools to saturation.">
+<SceneCard caption="FIG.08c — a cloud from an adiabat. Drag the moist parcel upward. Pressure drops with height, so it expands and cools adiabatically at 9.8 K per kilometre. When its temperature meets the dew point — the dashed lifting condensation level — the vapour condenses into droplets and a cloud forms. That altitude is the flat bottom you see on cumulus clouds: the height at which the air first cools to saturation.">
   <CloudFormationScene />
 </SceneCard>
 

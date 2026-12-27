@@ -21,9 +21,9 @@ import { EngineEfficiencyBarsScene } from "@/components/physics/heat-engines-and
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.08 · THE SECOND LAW"
+  eyebrow="FIG.09 · THE SECOND LAW"
   title="HEAT ENGINES AND SADI CARNOT"
-  subtitle="The deepest book in thermodynamics, written by a man who died thinking he'd failed."
+  subtitle="How much work can heat do? Sadi Carnot's answer holds for every engine."
 />
 
 <Section index={1} title="A book nobody read">
@@ -64,7 +64,7 @@ Carnot's genius was to refuse the engineer's habit of tinkering with valves and 
 
 To find the ceiling, Carnot imagined the most wasteless engine possible: one in which every step is *reversible*, run so gently that it could be driven backward through the same states with no loss. His idealised cycle has four legs, two at constant temperature and two with no heat exchange at all.
 
-<SceneCard caption="FIG.08a — the Carnot cycle in the pressure–volume plane. Starting at corner 1, the gas expands along the hot isotherm at T_h, drinking in Q_h; expands adiabatically until it cools to T_c; is compressed along the cold isotherm, expelling Q_c; and is compressed adiabatically back to the start. Press 'run cycle' to walk the gas around the loop, and drag the two temperatures — the measured efficiency W/Q_h tracks the bound 1 − T_c/T_h to the last digit.">
+<SceneCard caption="FIG.09a — the Carnot cycle in the pressure–volume plane. Starting at corner 1, the gas expands along the hot isotherm at T_h, drinking in Q_h; expands adiabatically until it cools to T_c; is compressed along the cold isotherm, expelling Q_c; and is compressed adiabatically back to the start. Press 'run cycle' to walk the gas around the loop, and drag the two temperatures — the measured efficiency W/Q_h tracks the bound 1 − T_c/T_h to the last digit.">
   <CarnotCycleScene />
 </SceneCard>
 
@@ -84,7 +84,7 @@ That cancellation is the whole result. Dividing $Q_c$ by $Q_h$, the logarithms v
 
 Read it slowly: the best possible efficiency depends *only* on the two absolute temperatures — not on the gas, not on the design, not on the pressure. A <Term slug="carnot-efficiency" /> of 60% between 600 K and 240 K is the same whether your working substance is steam, helium, or air. This independence is so surprising that it is easiest to believe by drawing the cycle in a different plane.
 
-<SceneCard caption="FIG.08c — the same cycle plotted as temperature against entropy. Here it stops being a lens and becomes a clean rectangle: the isotherms are flat lines at T_h and T_c, the reversible adiabats are vertical (constant entropy), and the enclosed area ΔS·(T_h − T_c) is exactly the net work. Drag the temperatures and the entropy span; the area, the heat in T_h·ΔS, and the efficiency all move together. This is the picture that makes entropy feel like an axis.">
+<SceneCard caption="FIG.09c — the same cycle plotted as temperature against entropy. Here it stops being a lens and becomes a clean rectangle: the isotherms are flat lines at T_h and T_c, the reversible adiabats are vertical (constant entropy), and the enclosed area ΔS·(T_h − T_c) is exactly the net work. Drag the temperatures and the entropy span; the area, the heat in T_h·ΔS, and the efficiency all move together. This is the picture that makes entropy feel like an axis.">
   <TsDiagramScene />
 </SceneCard>
 
@@ -100,7 +100,7 @@ Why can no engine beat this? Carnot's theorem says none can, and the proof is a 
 
 Suppose someone hands you a "super-Carnot" engine, more efficient than the reversible one between the same two reservoirs. Run your reversible Carnot engine *backward* as a refrigerator, using the super-engine's work to drive it. The super-engine produces more work per unit of $Q_h$, so it needs to draw less heat from the hot reservoir than the refrigerator returns to it. Wire them together and the pair, taking in no net work, would carry heat from the cold reservoir to the hot one all by itself — a flow uphill with nothing else changing. That is impossible. The only assumption that fails is the one we made: no engine can be more efficient than the reversible Carnot engine.
 
-<SceneCard caption="FIG.08b — real engines against their Carnot ceilings. Each faint dashed bar marks the limit 1 − T_c/T_h; each solid bar is the measured efficiency. The coal plant reaches about two-thirds of its limit, the car engine far less. Muscle is the deliberate exception — it overshoots the tiny limit that body-versus-air temperatures would set, because it is not a heat engine at all but a direct chemical converter. Hover any pair for the story.">
+<SceneCard caption="FIG.09b — real engines against their Carnot ceilings. Each faint dashed bar marks the limit 1 − T_c/T_h; each solid bar is the measured efficiency. The coal plant reaches about two-thirds of its limit, the car engine far less. Muscle is the deliberate exception — it overshoots the tiny limit that body-versus-air temperatures would set, because it is not a heat engine at all but a direct chemical converter. Hover any pair for the story.">
   <EngineEfficiencyBarsScene />
 </SceneCard>
 

@@ -15,6 +15,7 @@ import { MECHANICS_GUIDES } from "./classical-mechanics";
 import { ELECTROMAGNETISM_GUIDES } from "./electromagnetism";
 import { QUANTUM_GUIDES } from "./quantum";
 import { RELATIVITY_GUIDES } from "./relativity";
+import { THERMODYNAMICS_GUIDES } from "./thermodynamics";
 
 export interface FigureGuideItem {
   /** Key of the `label` / `text` pair under `<scene>.guide.items`. */
@@ -614,70 +615,6 @@ const FIGURE_GUIDES: Readonly<Record<string, FigureGuide>> = {
     physicists: ["james-watt"],
     equations: ["mechanical-power"],
     problems: ["energy-and-work-challenge-power-to-climb-a-hill"],
-  },
-  MaxwellBoltzmannScene: {
-    namespace: "maxwellBoltzmann",
-    prose: { before: 1, after: 0 },
-    readouts: [
-      { key: "mostProbable", color: "var(--color-mint)" },
-      { key: "mean", color: "var(--color-amber)" },
-      { key: "rms", color: "var(--color-orange)" },
-      { key: "fast", color: "var(--color-magenta)" },
-    ],
-    controls: [{ key: "temperature" }, { key: "threshold" }],
-    formulas: [
-      {
-        key: "density",
-        tex: "f(v) = 4\\pi \\left(\\dfrac{m}{2\\pi k_B T}\\right)^{3/2} v^2 \\, e^{-mv^2 / 2k_B T}",
-      },
-      { key: "speeds", tex: "v_{\\text{mp}} < \\langle v\\rangle < v_{\\text{rms}}" },
-    ],
-    trySteps: 3,
-    terms: ["maxwell-boltzmann-distribution", "most-probable-speed", "rms-speed", "temperature"],
-    physicists: ["james-clerk-maxwell"],
-    equations: [],
-    problems: [],
-  },
-  BoltzmannFactorScene: {
-    namespace: "boltzmannFactor",
-    prose: { before: 1, after: 0 },
-    readouts: [
-      { key: "t300", color: "var(--color-blue)" },
-      { key: "t600", color: "var(--color-mint)" },
-      { key: "t1200", color: "var(--color-amber)" },
-      { key: "t2400", color: "var(--color-red)" },
-    ],
-    controls: [{ key: "barrier" }],
-    formulas: [
-      { key: "factor", tex: "P(E) \\propto e^{-E / k_B T}" },
-      { key: "log", tex: "\\log_{10} e^{-E / k_B T} = -\\dfrac{E}{k_B T \\ln 10}" },
-    ],
-    trySteps: 3,
-    terms: ["boltzmann-factor", "arrhenius-equation", "boltzmann-constant"],
-    physicists: ["ludwig-boltzmann"],
-    equations: [],
-    problems: [],
-  },
-  SternExperimentScene: {
-    namespace: "sternExperiment",
-    prose: { before: 2, after: 0 },
-    readouts: [
-      { key: "caught", color: "var(--color-cyan)" },
-      { key: "peak", color: "var(--color-amber)" },
-    ],
-    controls: [{ key: "temperature" }, { key: "disc" }],
-    formulas: [
-      { key: "flight", tex: "v = \\dfrac{L}{t}" },
-      {
-        key: "density",
-        tex: "f(v) = 4\\pi \\left(\\dfrac{m}{2\\pi k_B T}\\right)^{3/2} v^2 \\, e^{-mv^2 / 2k_B T}",
-      },
-    ],
-    trySteps: 3,
-    terms: ["maxwell-boltzmann-distribution", "most-probable-speed"],
-    physicists: ["otto-stern", "james-clerk-maxwell"],
-    equations: [],
-    problems: [],
   },
   EnergyLedgerScene: {
     namespace: "energyLedger",
@@ -2150,32 +2087,6 @@ const FIGURE_GUIDES: Readonly<Record<string, FigureGuide>> = {
     equations: [],
     problems: [],
   },
-  ClausiusVsKelvinScene: {
-    namespace: "clausiusVsKelvin",
-    prose: { before: 1, after: 1 },
-    readouts: [
-      { key: "hot", color: "var(--color-red)" },
-      { key: "cold", color: "var(--color-blue)" },
-      { key: "work", color: "var(--color-mint)" },
-      { key: "entropy", color: "var(--color-red)" },
-      { key: "broken", color: "var(--color-red)" },
-    ],
-    controls: [{ key: "wiring" }, { key: "hotSide" }, { key: "coldSide" }],
-    formulas: [
-      { key: "fridge", tex: "Q_c = W\\,\\dfrac{T_c}{T_h - T_c}" },
-      { key: "engine", tex: "Q_c = Q_h\\,\\dfrac{T_c}{T_h}" },
-    ],
-    trySteps: 4,
-    terms: [
-      "clausius-statement",
-      "kelvin-planck-statement",
-      "second-law-of-thermodynamics",
-      "perpetual-motion",
-    ],
-    physicists: ["rudolf-clausius", "lord-kelvin", "max-planck"],
-    equations: [],
-    problems: [],
-  },
   GasSpreadingScene: {
     namespace: "gasSpreading",
     prose: { before: 2, after: 0 },
@@ -2222,52 +2133,6 @@ const FIGURE_GUIDES: Readonly<Record<string, FigureGuide>> = {
     trySteps: 4,
     terms: ["entropy", "latent-heat", "specific-heat-capacity"],
     physicists: ["rudolf-clausius"],
-    equations: [],
-    problems: [],
-  },
-  BicyclePumpScene: {
-    namespace: "bicyclePump",
-    prose: { before: 1, after: 1 },
-    readouts: [
-      { key: "temperature", color: "var(--color-red)" },
-      { key: "pressure" },
-      { key: "ratio" },
-      { key: "escaped", color: "var(--color-mint)" },
-      { key: "sealed", color: "var(--color-amber)" },
-      { key: "room", color: "var(--color-cyan)" },
-    ],
-    controls: [{ key: "stroke" }, { key: "presets" }],
-    formulas: [
-      { key: "limit", tex: "T = T_0\\left(\\dfrac{V_1}{V}\\right)^{\\gamma-1}" },
-      {
-        key: "leak",
-        tex: "\\dfrac{dT}{dt} = -(\\gamma-1)\\,\\dfrac{T}{V}\\,\\dfrac{dV}{dt} - \\dfrac{T-T_0}{\\tau}",
-      },
-    ],
-    trySteps: 4,
-    terms: ["adiabatic-process", "isothermal-process", "first-law-of-thermodynamics"],
-    physicists: ["simeon-denis-poisson"],
-    equations: [],
-    problems: [],
-  },
-  IsothermalVsAdiabaticScene: {
-    namespace: "isothermalVsAdiabatic",
-    prose: { before: 1, after: 1 },
-    readouts: [
-      { key: "adPressure", color: "var(--color-cyan)" },
-      { key: "adTemperature", color: "var(--color-cyan)" },
-      { key: "adWork", color: "var(--color-cyan)" },
-      { key: "isoPressure", color: "var(--color-red)" },
-      { key: "isoWork", color: "var(--color-red)" },
-    ],
-    controls: [{ key: "volume" }, { key: "gas" }],
-    formulas: [
-      { key: "adiabat", tex: "p = p_1\\left(\\dfrac{V_1}{V}\\right)^{\\gamma}" },
-      { key: "isotherm", tex: "p = \\dfrac{p_1V_1}{V}" },
-    ],
-    trySteps: 4,
-    terms: ["adiabatic-process", "isothermal-process", "pv-diagram"],
-    physicists: ["simeon-denis-poisson"],
     equations: [],
     problems: [],
   },
@@ -2550,21 +2415,6 @@ const FIGURE_GUIDES: Readonly<Record<string, FigureGuide>> = {
     trySteps: 4,
     terms: ["amperes-law-term", "current-density", "skin-depth"],
     physicists: ["andre-marie-ampere"],
-    equations: [],
-    problems: [],
-  },
-  LoschmidtReversalScene: {
-    namespace: "loschmidtReversal",
-    prose: { before: 1, after: 1 },
-    readouts: [
-      { key: "entropy", color: "var(--color-cyan)" },
-      { key: "home", color: "var(--color-mint)" },
-    ],
-    controls: [{ key: "scrub" }, { key: "turn", color: "var(--color-amber)" }, { key: "error" }],
-    formulas: [{ key: "entropy", tex: "S = -k\\sum_i p_i \\ln p_i" }],
-    trySteps: 4,
-    terms: ["entropy", "loschmidt-paradox", "second-law-of-thermodynamics"],
-    physicists: ["josef-loschmidt", "ludwig-boltzmann"],
     equations: [],
     problems: [],
   },
@@ -3138,6 +2988,7 @@ const FIGURE_GUIDES: Readonly<Record<string, FigureGuide>> = {
   ...ELECTROMAGNETISM_GUIDES,
   ...QUANTUM_GUIDES,
   ...RELATIVITY_GUIDES,
+  ...THERMODYNAMICS_GUIDES,
 };
 
 /** The guide for a scene, by its component name; undefined if it has none. */

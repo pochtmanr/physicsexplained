@@ -1,6 +1,7 @@
 // Thermodynamics · free-energies-and-maxwells-demon — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { K_B } from "./constants";
 
 const TOPIC = "free-energies-and-maxwells-demon";
@@ -124,3 +125,7 @@ export const equations: readonly Equation[] = [
     terms: ["landauer-principle", "maxwells-demon", "szilard-engine", "entropy"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

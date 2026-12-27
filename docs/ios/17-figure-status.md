@@ -132,13 +132,13 @@ FIG.08 in `branches.ts`, module `conservation-laws`. Hebrew article: yes.
 
 ### thermodynamics/the-maxwell-boltzmann-distribution
 
-FIG.16 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+FIG.18 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 16a | `MaxwellBoltzmannScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 1 formatted numbers |
-| 16b | `BoltzmannFactorScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 5 formatted numbers |
-| 16c | `SternExperimentScene` | current | todo | no | simulation | no | web | to check | no | group A+E; raw `Slider`; 1 formatted numbers |
+| 18a | `MaxwellBoltzmannScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 1 formatted numbers |
+| 18b | `BoltzmannFactorScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 5 formatted numbers |
+| 18c | `SternExperimentScene` | current | todo | no | simulation | no | web | to check | no | group A+E; raw `Slider`; 1 formatted numbers |
 
 ### classical-mechanics/the-wobbling-earth
 
@@ -324,162 +324,162 @@ FIG.03 in `branches.ts`, module `temperature-and-heat`. Hebrew article: no.
 
 ### thermodynamics/phase-changes-and-latent-heat
 
-FIG.04 in `branches.ts`, module `temperature-and-heat`. Hebrew article: no.
+FIG.05 in `branches.ts`, module `temperature-and-heat`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 04a | `HeatingCurveScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 04b | `PhaseDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 04c | `SupercoolingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 05a | `HeatingCurveScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 05b | `PhaseDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 05c | `SupercoolingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
 
 ### thermodynamics/internal-energy-and-the-first-law
-
-FIG.05 in `branches.ts`, module `first-law`. Hebrew article: no.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 05a | `FirstLawAccountingScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
-| 05b | `ThreeDiscoveriesTimelineScene` | outdated | todo | no | after web step | no | none | to check | no | group B; web lacks: cards, hover link, strings, guide |
-
-### thermodynamics/work-and-pv-diagrams
 
 FIG.06 in `branches.ts`, module `first-law`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 06a | `PvDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 06b | `CycleWorkScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 06c | `ReversibleVsIrreversibleScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 06a | `FirstLawAccountingScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
+| 06b | `ThreeDiscoveriesTimelineScene` | outdated | todo | no | after web step | no | none | to check | no | group B; web lacks: cards, hover link, strings, guide |
 
-### thermodynamics/isothermal-and-adiabatic-processes
+### thermodynamics/work-and-pv-diagrams
 
 FIG.07 in `branches.ts`, module `first-law`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 07a | `IsothermalVsAdiabaticScene` | current | done | yes | static | yes | web | `ProcessesTests`, `PvPlotTests` | no | gas buttons are a menu; no pointer guidelines (touch) |
-| 07b | `BicyclePumpScene` | current | done | yes | duration (time of the stroke, shown in 3 s), scrub | yes | web | `AdiabaticGoldenTests` (golden) | no | rewritten with the web scene: one stroke with a heat leak; stroke buttons are a menu; no pointer guidelines (touch) |
-| 07c | `CloudFormationScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 07a | `PvDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 07b | `CycleWorkScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 07c | `ReversibleVsIrreversibleScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
 
-### thermodynamics/heat-engines-and-carnot
+### thermodynamics/isothermal-and-adiabatic-processes
 
-FIG.08 in `branches.ts`, module `second-law`. Hebrew article: no.
+FIG.08 in `branches.ts`, module `first-law`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 08a | `CarnotCycleScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 5 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 08b | `EngineEfficiencyBarsScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 2 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 08c | `TsDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 08a | `IsothermalVsAdiabaticScene` | current | done | yes | static | yes | web | `ProcessesTests`, `PvPlotTests` | no | gas buttons are a menu; no pointer guidelines (touch) |
+| 08b | `BicyclePumpScene` | current | done | yes | duration (time of the stroke, shown in 3 s), scrub | yes | web | `AdiabaticGoldenTests` (golden) | no | rewritten with the web scene: one stroke with a heat leak; stroke buttons are a menu; no pointer guidelines (touch) |
+| 08c | `CloudFormationScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
 
-### thermodynamics/the-second-law
+### thermodynamics/heat-engines-and-carnot
 
 FIG.09 in `branches.ts`, module `second-law`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 09a | `ClausiusVsKelvinScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 8 formatted numbers |
-| 09b | `PerpetualMotionScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 09a | `CarnotCycleScene` | outdated | todo | no | after web step | no | none | to check | no | group A+C+E; `SceneTicker`; raw `Slider`; 5 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 09b | `EngineEfficiencyBarsScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 2 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 09c | `TsDiagramScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/the-second-law
+
+FIG.11 in `branches.ts`, module `second-law`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 11a | `ClausiusVsKelvinScene` | current | todo | no | static | no | web | to check | no | group A+E; raw `Slider`; 8 formatted numbers |
+| 11b | `PerpetualMotionScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
 
 ### thermodynamics/entropy-and-the-clausius-inequality
 
-FIG.10 in `branches.ts`, module `second-law`. Hebrew article: no.
+FIG.12 in `branches.ts`, module `second-law`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10a | `EntropyMixingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 10b | `ReversibleVsIrreversibleDsScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 10c | `TsDiagramReduxScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 12a | `EntropyMixingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 12b | `ReversibleVsIrreversibleDsScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 6 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 12c | `TsDiagramReduxScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
 
 ### thermodynamics/microstates-and-macrostates
-
-FIG.11 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 11a | `CoinMultiplicityScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 11b | `TwoBoxGasScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-
-### thermodynamics/boltzmanns-entropy-formula
-
-FIG.12 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 12a | `BoltzmannTombstoneScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide, own loop |
-| 12b | `MultiplicityToEntropyScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-
-### thermodynamics/the-arrow-of-time
 
 FIG.13 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 13a | `ReversibleMoviesScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide, own loop |
-| 13b | `LoschmidtReversalScene` | current | done | yes | duration 3.2, rate 0.4, scrub | yes | web | `AtomsAndTimeGoldenTests` (golden start, then behaviour) | no | rewritten with the web scene: 144 hard discs that collide; the run is worked out off the main thread when a slider settles; no pointer guidelines (touch) |
-| 13c | `MaxwellsDemonScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 13a | `CoinMultiplicityScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 13b | `TwoBoxGasScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/boltzmanns-entropy-formula
+
+FIG.14 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 14a | `BoltzmannTombstoneScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide, own loop |
+| 14b | `MultiplicityToEntropyScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/the-arrow-of-time
+
+FIG.15 in `branches.ts`, module `entropy-and-time`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 15a | `ReversibleMoviesScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide, own loop |
+| 15b | `LoschmidtReversalScene` | current | done | yes | duration 3.2, rate 0.4, scrub | yes | web | `AtomsAndTimeGoldenTests` (golden start, then behaviour) | no | rewritten with the web scene: 144 hard discs that collide; the run is worked out off the main thread when a slider settles; no pointer guidelines (touch) |
+| 15c | `MaxwellsDemonScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
 
 ### thermodynamics/the-ideal-gas-law
 
-FIG.14 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+FIG.16 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 14a | `GasLawsTripleScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
-| 14b | `IdealVsRealGasScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 16a | `GasLawsTripleScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
+| 16b | `IdealVsRealGasScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
 
 ### thermodynamics/pressure-from-molecular-collisions
-
-FIG.15 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 15a | `MolecularPressureScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 5 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 15b | `RmsSpeedScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
-
-### thermodynamics/equipartition-and-degrees-of-freedom
 
 FIG.17 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 17a | `DegreesOfFreedomScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 17b | `EquipartitionFailureScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 17a | `MolecularPressureScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 5 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 17b | `RmsSpeedScene` | outdated | todo | no | after web step | no | none | to check | no | group A; raw `Slider`; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/equipartition-and-degrees-of-freedom
+
+FIG.19 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 19a | `DegreesOfFreedomScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 19b | `EquipartitionFailureScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide |
 
 ### thermodynamics/brownian-motion
 
-FIG.18 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
+FIG.20 in `branches.ts`, module `kinetic-theory`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 18a | `BrownianWalkScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 18b | `PerrinCountingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 20a | `BrownianWalkScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 20b | `PerrinCountingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 4 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
 
 ### thermodynamics/the-partition-function
-
-FIG.19 in `branches.ts`, module `statistical-mechanics`. Hebrew article: no.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 19a | `TwoLevelSystemScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
-| 19b | `PartitionToThermoScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
-
-### thermodynamics/free-energies-and-maxwells-demon
-
-FIG.20 in `branches.ts`, module `statistical-mechanics`. Hebrew article: no.
-
-| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 20a | `FourFreeEnergiesScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide |
-| 20b | `SzilardEngineScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-
-### thermodynamics/fluctuations-and-dissipation
 
 FIG.21 in `branches.ts`, module `statistical-mechanics`. Hebrew article: no.
 
 | Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 21a | `FluctuationScalingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
-| 21b | `JohnsonNyquistScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 7 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 21a | `TwoLevelSystemScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+| 21b | `PartitionToThermoScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 1 formatted numbers; web lacks: cards, hover link, strings, guide |
+
+### thermodynamics/free-energies-and-maxwells-demon
+
+FIG.22 in `branches.ts`, module `statistical-mechanics`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 22a | `FourFreeEnergiesScene` | outdated | todo | no | after web step | no | none | to check | no | group A; web lacks: cards, hover link, strings, guide |
+| 22b | `SzilardEngineScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; 3 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+
+### thermodynamics/fluctuations-and-dissipation
+
+FIG.23 in `branches.ts`, module `statistical-mechanics`. Hebrew article: no.
+
+| Fig | Scene id | Web | Status | Kit | Playback | Readouts | Guide | Tests | Owner | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 23a | `FluctuationScalingScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 2 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
+| 23b | `JohnsonNyquistScene` | outdated | todo | no | after web step | no | none | to check | no | group A+E; raw `Slider`; 7 formatted numbers; web lacks: cards, hover link, strings, guide, own loop |
 
 ### No topic page
 

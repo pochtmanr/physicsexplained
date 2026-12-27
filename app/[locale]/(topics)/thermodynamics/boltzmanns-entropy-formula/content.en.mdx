@@ -19,7 +19,7 @@ import { MultiplicityToEntropyScene } from "@/components/physics/boltzmanns-entr
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.12 · ENTROPY AND THE ARROW OF TIME"
+  eyebrow="FIG.14 · ENTROPY AND THE ARROW OF TIME"
   title="BOLTZMANN'S FORMULA: S = k log W"
   subtitle="The equation they carved on his tombstone."
 />
@@ -32,7 +32,7 @@ $$S = k \log W$$
 
 [Ludwig Boltzmann](/physicists/ludwig-boltzmann) did not put it there — he was dead by the time the monument went up — but it is the truest possible epitaph, because it is the sentence in which the macroscopic world of [entropy](/dictionary/entropy) and temperature was first reduced to the microscopic act of counting. He arrived at it in 1877, in the middle of a decades-long argument about whether atoms were real. The formula assumes they are, and from that assumption rebuilds all of thermodynamics.
 
-<SceneCard caption="FIG.12a — The Zentralfriedhof headstone. Hover any symbol — S, k, log, W — to read its meaning; the W is Boltzmann's W for Wahrscheinlichkeit, 'probability', and is this branch's multiplicity Ω. Press Derive to step through the logic that forces the formula: count the microstates, take a logarithm because entropy adds while multiplicity multiplies, and bridge to joules-per-kelvin with k.">
+<SceneCard caption="FIG.14a — The Zentralfriedhof headstone. Hover any symbol — S, k, log, W — to read its meaning; the W is Boltzmann's W for Wahrscheinlichkeit, 'probability', and is this branch's multiplicity Ω. Press Derive to step through the logic that forces the formula: count the microstates, take a logarithm because entropy adds while multiplicity multiplies, and bridge to joules-per-kelvin with k.">
   <BoltzmannTombstoneScene />
 </SceneCard>
 
@@ -82,7 +82,7 @@ This is the absolute entropy of an ideal gas, in joules per kelvin, derived from
 
 The cleanest demonstration is the entropy of mixing. Two gases, each of $N$ molecules, separated by a partition; remove it and each gas doubles the volume it can explore, multiplying its spatial multiplicity by $2^N$. The entropy change is therefore $k_{\mathrm B}\ln(2^N \cdot 2^N) = 2N k_{\mathrm B}\ln 2$ — precisely the [thermodynamic entropy of mixing](/thermodynamics/entropy-and-the-clausius-inequality) computed from $\int \mathrm{d}Q/T$, with no heat added at all.
 
-<SceneCard caption="FIG.12b — Two gases of N molecules each, red and blue, on either side of a partition. Model each half as M cells, so each gas has Ω = Mᴺ spatial microstates and S/k = N ln M. Remove the partition and every molecule doubles its cells, M → 2M; each gas gains N ln 2, for a total ΔS = 2N k ln 2. The absolute S/k depends on the arbitrary cell size M — but ΔS does not, and it equals the FIG.10 entropy of mixing exactly. That cancellation is the bridge made visible.">
+<SceneCard caption="FIG.14b — Two gases of N molecules each, red and blue, on either side of a partition. Model each half as M cells, so each gas has Ω = Mᴺ spatial microstates and S/k = N ln M. Remove the partition and every molecule doubles its cells, M → 2M; each gas gains N ln 2, for a total ΔS = 2N k ln 2. The absolute S/k depends on the arbitrary cell size M — but ΔS does not, and it equals the FIG.12 entropy of mixing exactly. That cancellation is the bridge made visible.">
   <MultiplicityToEntropyScene />
 </SceneCard>
 

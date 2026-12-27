@@ -2,7 +2,11 @@
 
 Energy flows one way. Entropy only grows. Out of these two facts come steam engines, refrigerators, the arrow of time, and the heat death of the universe.
 
-Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 through FIG.30). Voice = same Galileo-chandelier tone as Module 1. Every hook names a specific person or a specific moment.
+Eight modules, 33 topics. FIG numbering restarts for this branch (FIG.01 through FIG.33).
+
+> **2026-12-27:** three topics were added and the figures renumbered: FIG.04 `how-heat-travels`, FIG.10 `engine-cycles`, FIG.24 `bose-and-fermi-statistics`. The outlines below predate the rewrite and contain errors of fact. [`docs/thermodynamics/charter.md`](../thermodynamics/charter.md) is binding where they differ, and progress is in [`status.md`](../thermodynamics/status.md).
+
+ Voice = same Galileo-chandelier tone as Module 1. Every hook names a specific person or a specific moment.
 
 ---
 
@@ -54,7 +58,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 - `thermal-equilibrium` — concept
 - `zeroth-law-of-thermodynamics` — concept
 - `kelvin-scale` — concept
-- `absolute-zero` — concept (stub here; deep-dive in FIG.29)
+- `absolute-zero` — concept (stub here; deep-dive in FIG.32)
 
 **Reading minutes:** 9.
 
@@ -104,12 +108,12 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 **Sections (7):**
 
 1. **Specific heat** — the energy to raise one gramme of a substance by one kelvin. Water: 4.186 J/(g·K), absurdly high. Lead: 0.13. Why oceans moderate climate and iron skillets heat fast.
-2. **Molar heat capacity** — for gases and solids, per-mole is more fundamental. The Dulong-Petit law: most simple solids sit near 3R per mole. Why — preview of equipartition (FIG.17).
+2. **Molar heat capacity** — for gases and solids, per-mole is more fundamental. The Dulong-Petit law: most simple solids sit near 3R per mole. Why — preview of equipartition (FIG.19).
 3. **C_v vs C_p** — constant volume vs constant pressure. For gases they differ by R (ideal gas). A gas does work when it expands at constant P, so more heat is needed for the same ΔT.
 4. **The method of mixtures** — drop a hot solid into cool water in an insulated calorimeter, measure final T. Solve m_s C_s ΔT_s = m_w C_w ΔT_w. The experimental workhorse of 19th-century thermo.
-5. **Joseph Black and latent heat** — Black also discovered that ice absorbs heat while melting *without changing temperature*. The heat is "latent" — hidden in the phase change. → FIG.04.
+5. **Joseph Black and latent heat** — Black also discovered that ice absorbs heat while melting *without changing temperature*. The heat is "latent" — hidden in the phase change. → FIG.05.
 6. **Why water is weird** — hydrogen bonds. The enormous specific heat of liquid water is not a universal feature of liquids; it's a consequence of the molecular network. Climate, biology, and cooking all depend on this anomaly.
-7. **What's next** — what happens at the phase transition itself? → FIG.04.
+7. **What's next** — what happens at the phase transition itself? → FIG.05.
 
 **Scenes to build (3):**
 
@@ -135,7 +139,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.04 — Phase Changes and Latent Heat
+### FIG.05 — Phase Changes and Latent Heat
 
 **Hook.** Black again, same Glasgow laboratory. He set a beaker of ice-water on a warm hearth and watched the ice slowly melt — for half an hour — while his thermometer refused to budge from 0 °C. The heat was going in, but the temperature was standing still. Something was eating the energy.
 
@@ -144,8 +148,8 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 1. **Four phases** — solid, liquid, gas, plasma. (For our purposes, three: plasma lives in the astrophysics module.) Each is a different arrangement of molecular bonds.
 2. **Latent heat of fusion** — the energy to melt a kilogram at its melting point, without changing temperature. Water: 334 kJ/kg. That's the same energy as heating the water from 0 °C to 80 °C. Ice is a thermal buffer.
 3. **Latent heat of vaporisation** — boiling is even more expensive. Water: 2260 kJ/kg. Why sweat cools you (the evaporation steals the heat) and why steam burns are vicious.
-4. **Phase diagrams** — P–T plot. Solid, liquid, vapour regions separated by coexistence curves. The triple point (where all three meet) and the critical point (where liquid and gas stop being distinguishable). → FIG.23, FIG.24.
-5. **Clausius-Clapeyron, first look** — the slope of the coexistence curve. dP/dT = L / (T ΔV). Ice's curve slopes the wrong way (negative); that's why you can skate. Full derivation in FIG.24.
+4. **Phase diagrams** — P–T plot. Solid, liquid, vapour regions separated by coexistence curves. The triple point (where all three meet) and the critical point (where liquid and gas stop being distinguishable). → FIG.26, FIG.27.
+5. **Clausius-Clapeyron, first look** — the slope of the coexistence curve. dP/dT = L / (T ΔV). Ice's curve slopes the wrong way (negative); that's why you can skate. Full derivation in FIG.27.
 6. **Supercooling and superheating** — water can be held as liquid below 0 °C, or as vapour below the boiling point, if no nucleation sites are available. A pebble dropped into supercooled water flash-freezes the whole vessel.
 7. **What's next** — energy in, energy out. Is it all conserved? → Module 2.
 
@@ -168,7 +172,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 - `latent-heat-of-fusion` — concept
 - `latent-heat-of-vaporisation` — concept
 - `triple-point` — concept
-- `critical-point` — concept (stub; deep dive in FIG.23)
+- `critical-point` — concept (stub; deep dive in FIG.26)
 
 **Reading minutes:** 11.
 
@@ -176,7 +180,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ## Module 2 · The First Law
 
-### FIG.05 — Internal Energy and the First Law
+### FIG.06 — Internal Energy and the First Law
 
 **Hook.** Julius von Mayer, a ship's doctor, opened a Javanese sailor's vein in 1840 and noticed the venous blood was brighter red than at home in Heilbronn. In the tropics the body burned less fuel to stay warm, so less oxygen came out. From this clinical observation he deduced — alone, without a laboratory — the conservation of energy. He published in 1842, a year before Joule's paddle-wheel paper.
 
@@ -188,7 +192,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 4. **Mayer, Joule, Helmholtz — three discoveries of the same law** — Mayer (1842, philosophical), Joule (1843, experimental), Helmholtz (1847, mathematical). Three men, no contact. Energy conservation was in the air.
 5. **Perpetual motion of the first kind** — a machine that creates energy from nothing. The first law forbids it. Patent offices stopped examining perpetuum mobile proposals by 1775 (Académie Française). Still get sent them today.
 6. **Why U, not Q** — heat and work are not state functions. You cannot say "how much heat is *in* a body." You can only say how much heat *crossed the boundary*. Internal energy is the only legitimate stored quantity.
-7. **What's next** — how does work get done? What does the W term look like for a gas? → FIG.06.
+7. **What's next** — how does work get done? What does the W term look like for a gas? → FIG.07.
 
 **Scenes to build (2):**
 
@@ -213,7 +217,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.06 — Work, PV Diagrams, and Reversibility
+### FIG.07 — Work, PV Diagrams, and Reversibility
 
 **Hook.** Clapeyron, 1834. He took Carnot's prose from 1824 and drew it. Pressure on the vertical axis, volume on the horizontal, a closed loop on the plane. Everything a heat engine does became a picture. Engineers could now *read* thermodynamics.
 
@@ -225,7 +229,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 4. **Reversibility — the physicist's fiction** — a reversible process is quasi-static, frictionless, and can be run backwards. No real process is reversible. But reversible processes are the limiting ideal, and the Second Law is stated about them.
 5. **Path dependence of work and heat** — between the same two states, different paths do different amounts of work and transfer different amounts of heat. Only ΔU cares about the endpoints.
 6. **Cycles and net work** — a closed loop returns U to its starting value. ΔU = 0 over a cycle, so Q_net = W_net = area of the loop. Clockwise = engine (work out); counter-clockwise = refrigerator (work in).
-7. **What's next** — specific processes at constant T or with zero heat exchange behave very differently. → FIG.07.
+7. **What's next** — specific processes at constant T or with zero heat exchange behave very differently. → FIG.08.
 
 **Scenes to build (3):**
 
@@ -236,16 +240,16 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 | `reversible-vs-irreversible-scene.tsx` | Two piston animations side-by-side. Left: slow, quasi-static expansion. Right: sudden release. Both reach the same final state; the left does more work and can be reversed. |
 
 **Physicists (aside):**
-- Benoît Clapeyron *(exists — introduced in FIG.04)*
+- Benoît Clapeyron *(exists — introduced in FIG.05)*
 - Sadi Carnot *(NEW — French military engineer, 1796-1832, son of Napoleon's "Organiser of Victory," wrote the founding work of thermodynamics at age 28 — *Réflexions sur la puissance motrice du feu* (1824) — then died in the Paris cholera epidemic at 36. His notebooks, published posthumously, show he had already anticipated the first law.)*
 
 **Glossary terms:**
-- `work-thermodynamic` — concept (reuse from FIG.05)
+- `work-thermodynamic` — concept (reuse from FIG.06)
 - `pv-diagram` — concept
 - `isobaric-process` — concept
 - `isochoric-process` — concept
-- `isothermal-process` — concept (stub; detailed in FIG.07)
-- `adiabatic-process` — concept (stub; detailed in FIG.07)
+- `isothermal-process` — concept (stub; detailed in FIG.08)
+- `adiabatic-process` — concept (stub; detailed in FIG.08)
 - `reversible-process` — concept
 - `quasi-static-process` — concept
 
@@ -253,7 +257,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.07 — Isothermal and Adiabatic Processes
+### FIG.08 — Isothermal and Adiabatic Processes
 
 **Hook.** Pump a bicycle tyre fast and the pump barrel gets hot; pump it slow and it barely warms. Same air, same pressure change, totally different temperature outcome. The difference between adiabatic and isothermal is built into every tyre valve on Earth.
 
@@ -261,7 +265,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 1. **Isothermal processes** — T held constant (by a slow pump against a heat reservoir). For an ideal gas, U depends only on T, so ΔU = 0. Therefore Q = W = nRT ln(V₂/V₁).
 2. **Adiabatic processes** — Q = 0 (fast, or perfectly insulated). No heat crosses the boundary. ΔU = −W. The gas cools when it expands, heats when it's compressed.
-3. **The adiabatic exponent γ** — ratio of heat capacities C_p/C_v. Monatomic gas: 5/3. Diatomic at room T: 7/5. Why = equipartition (FIG.17). For now: empirical.
+3. **The adiabatic exponent γ** — ratio of heat capacities C_p/C_v. Monatomic gas: 5/3. Diatomic at room T: 7/5. Why = equipartition (FIG.19). For now: empirical.
 4. **PV^γ = constant** — the adiabatic curve is steeper than the isotherm on a PV plot. Derivation in two lines from the first law and dU = nC_v dT.
 5. **Diesel engines and cloud formation** — real-world adiabats. A diesel compression ratio of ~20 heats air enough to ignite fuel, no spark plug. Moist air rising in the atmosphere cools adiabatically and condenses into cloud at the dew point.
 6. **Irreversible expansion — the Joule experiment** — Joule let a gas expand into an evacuated chamber (free expansion). No work done, no heat transferred; for an ideal gas, no temperature change. Proves that for an ideal gas U = U(T) only.
@@ -292,7 +296,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ## Module 3 · The Second Law
 
-### FIG.08 — Heat Engines and Sadi Carnot
+### FIG.09 — Heat Engines and Sadi Carnot
 
 **Hook.** In 1824, a 28-year-old French military engineer named Sadi Carnot — son of Lazare Carnot, Napoleon's "Organiser of Victory" — published a single slim book: *Réflexions sur la puissance motrice du feu*. It sold poorly. No one noticed. Eight years later he died of cholera, aged 36. Clapeyron rescued the ideas a decade after; Clausius and Kelvin built the Second Law on them twenty years after that. The most important thermodynamics book ever written was written by a man who died thinking he had failed.
 
@@ -303,8 +307,8 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 3. **The central question** — can we do better? Is there a maximum efficiency set by physics, independent of the engine's design? Carnot's answer: *yes*.
 4. **The Carnot cycle** — isothermal expansion at T_h (absorbing Q_h) → adiabatic expansion (cools to T_c) → isothermal compression at T_c (dumping Q_c) → adiabatic compression (back to T_h). Four processes, all reversible.
 5. **Carnot's efficiency** — η_Carnot = 1 − T_c/T_h. Depends only on the reservoir temperatures. Not on the working substance (air, water, anything). A shocking universal result, derived without any microscopic picture at all.
-6. **Why Carnot's cycle is the best** — Carnot's theorem: no engine operating between two reservoirs can exceed Carnot efficiency. Any reversible engine hits it exactly. Proven by a *reductio*: a super-Carnot engine could drive a Carnot refrigerator to produce net work from one reservoir — forbidden by the Second Law (FIG.09).
-7. **What's next** — Carnot's result is prophetic but we haven't said *why* it's impossible to beat. That's the Second Law. → FIG.09.
+6. **Why Carnot's cycle is the best** — Carnot's theorem: no engine operating between two reservoirs can exceed Carnot efficiency. Any reversible engine hits it exactly. Proven by a *reductio*: a super-Carnot engine could drive a Carnot refrigerator to produce net work from one reservoir — forbidden by the Second Law (FIG.11).
+7. **What's next** — Carnot's result is prophetic but we haven't said *why* it's impossible to beat. That's the Second Law. → FIG.11.
 
 **Scenes to build (3):**
 
@@ -312,10 +316,10 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 |---|---|
 | `carnot-cycle-scene.tsx` | PV diagram with the four Carnot segments. "Run cycle" animates the working gas around the loop. Readouts: Q_h absorbed, Q_c released, W = Q_h − Q_c, η = W/Q_h, and the theoretical η = 1 − T_c/T_h. They match. |
 | `engine-efficiency-bars-scene.tsx` | Bar chart: real engines vs Carnot limit. Coal power plant (~40%, Carnot limit ~60%), car engine (~25%, Carnot ~55%), steam turbine (~45%), human muscle (~25%). Hover for one-line explanation. |
-| `ts-diagram-scene.tsx` | The less-famous T-S (temperature vs entropy) diagram. Carnot cycle on T-S is a *rectangle* — the cleanest possible representation. Previews entropy, setting up FIG.10. |
+| `ts-diagram-scene.tsx` | The less-famous T-S (temperature vs entropy) diagram. Carnot cycle on T-S is a *rectangle* — the cleanest possible representation. Previews entropy, setting up FIG.12. |
 
 **Physicists (aside):**
-- Sadi Carnot *(exists — introduced in FIG.06 aside; fully profiled here)*
+- Sadi Carnot *(exists — introduced in FIG.07 aside; fully profiled here)*
 - Lazare Carnot *(NEW — Sadi's father, mathematician, politician, "Organiser of Victory" under the French Revolution and Napoleon, exiled after 1815, wrote on mechanics and geometry. His scientific interests shaped Sadi.)*
 
 **Glossary terms:**
@@ -323,14 +327,14 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 - `carnot-cycle` — concept
 - `carnot-efficiency` — concept
 - `efficiency` — concept
-- `heat-reservoir` — concept (reuse from FIG.07)
+- `heat-reservoir` — concept (reuse from FIG.08)
 - `working-substance` — concept
 
 **Reading minutes:** 13.
 
 ---
 
-### FIG.09 — The Second Law (Clausius and Kelvin)
+### FIG.11 — The Second Law (Clausius and Kelvin)
 
 **Hook.** Rudolf Clausius, Zürich, 1865. He has the equations. He needs a name. From the Greek *trope* (transformation) he forges *Entropie* — deliberately modelled on *Energie*, so that the two central words of physics would rhyme. He writes two sentences that still chill: "The energy of the universe is constant. The entropy of the universe tends to a maximum."
 
@@ -341,8 +345,8 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 3. **Kelvin-Planck statement** — no process can convert heat entirely into work with no other effect. A 100%-efficient engine is forbidden. You always have to dump waste heat somewhere.
 4. **Equivalence of the two statements** — prove that violating one lets you violate the other. A classic *reductio* proof, done in a page. Both statements are the Second Law in different dress.
 5. **Perpetual motion of the second kind** — an engine that extracts work from a single reservoir (say, the ocean). Doesn't violate the first law. Does violate the second. The US Patent Office still requires a working model for any "perpetual motion" claim; this is why.
-6. **Clausius's inequality** — for any cycle, ∮ dQ/T ≤ 0, with equality for reversible cycles. The seed from which entropy is about to grow. → FIG.10.
-7. **What's next** — if ∮ dQ/T = 0 for reversible cycles, then dQ_rev/T is the differential of some state function. Clausius christens it S, for entropy. → FIG.10.
+6. **Clausius's inequality** — for any cycle, ∮ dQ/T ≤ 0, with equality for reversible cycles. The seed from which entropy is about to grow. → FIG.12.
+7. **What's next** — if ∮ dQ/T = 0 for reversible cycles, then dQ_rev/T is the differential of some state function. Clausius christens it S, for entropy. → FIG.12.
 
 **Scenes to build (2):**
 
@@ -367,7 +371,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.10 — Entropy as Heat-Over-Temperature
+### FIG.12 — Entropy as Heat-Over-Temperature
 
 **Hook.** Clausius, again, 1854. He notices that for any reversible cycle, the quantity ∮ dQ/T vanishes. That means dQ_rev/T is an exact differential — the differential of something. Something is conserved on reversible trips, and grows on irreversible ones. He names it entropy, S, and drops it into physics with the certainty of a man who knows he's found the pivot of the universe.
 
@@ -375,11 +379,11 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 1. **The definition** — dS = dQ_rev/T. Entropy change between two states is ∫ dQ/T along *any reversible path* connecting them. A state function, like U.
 2. **Entropy of an ideal gas** — compute ΔS for isothermal, isochoric, isobaric, and adiabatic processes. A reversible adiabat is *isentropic* — ΔS = 0. That's why adiabats are also called isentropes.
-3. **The entropy of mixing** — two gases initially separated; remove the partition; they interdiffuse. ΔS > 0 even though no heat was added. Entropy is about *available configurations*, previewing the statistical picture (FIG.13).
+3. **The entropy of mixing** — two gases initially separated; remove the partition; they interdiffuse. ΔS > 0 even though no heat was added. Entropy is about *available configurations*, previewing the statistical picture (FIG.15).
 4. **Entropy in the universe** — for any process, ΔS_system + ΔS_surroundings ≥ 0. Equality only for reversible. This is the Second Law in its sharpest form.
-5. **Heat death — Clausius sets the stage** — if S always grows, eventually it maxes out. The universe runs down to uniform temperature, no gradients, no engines, no life. Clausius spelled this out in 1865. We'll return to it in FIG.30.
+5. **Heat death — Clausius sets the stage** — if S always grows, eventually it maxes out. The universe runs down to uniform temperature, no gradients, no engines, no life. Clausius spelled this out in 1865. We'll return to it in FIG.33.
 6. **Worked examples** — (a) heat Q flowing from hot T_h to cold T_c. ΔS = Q(1/T_c − 1/T_h) > 0. (b) Free expansion of an ideal gas: ΔS = nR ln(V₂/V₁). Both irreversible, both positive.
-7. **What's next** — what *is* entropy, really? → FIG.13 (Boltzmann).
+7. **What's next** — what *is* entropy, really? → FIG.15 (Boltzmann).
 
 **Scenes to build (3):**
 
@@ -391,14 +395,14 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 **Physicists (aside):**
 - Rudolf Clausius *(exists)*
-- Ludwig Boltzmann *(NEW — cameo here; full profile in FIG.13. Austrian physicist, 1844-1906, tied entropy to molecular disorder. Took his own life in Duino; his tombstone in Vienna carries S = k log W.)*
+- Ludwig Boltzmann *(NEW — cameo here; full profile in FIG.15. Austrian physicist, 1844-1906, tied entropy to molecular disorder. Took his own life in Duino; his tombstone in Vienna carries S = k log W.)*
 
 **Glossary terms:**
 - `entropy` — concept
 - `entropy-of-mixing` — concept
 - `isentropic-process` — concept
 - `second-law-of-thermodynamics` — concept (cross-ref)
-- `heat-death` — concept (stub; full treatment in FIG.30)
+- `heat-death` — concept (stub; full treatment in FIG.33)
 
 **Reading minutes:** 12.
 
@@ -406,7 +410,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ## Module 4 · Entropy & the Arrow of Time
 
-### FIG.11 — Microstates and Macrostates
+### FIG.13 — Microstates and Macrostates
 
 **Hook.** Toss ten coins. The macrostate "five heads" can come from 252 different microstates; the macrostate "ten heads" from exactly one. You never see ten heads not because it's forbidden, but because there's only one way to do it and a hundred twenty other things to be instead. Thermodynamics is that idea, applied to 10²³ coins.
 
@@ -418,7 +422,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 4. **The fundamental postulate of stat mech** — all microstates of an isolated system in equilibrium are equally probable. A seemingly innocent assumption; everything follows from it.
 5. **Why we see large Ω** — simple counting. If one macrostate has Ω = 10²⁰ microstates and another has Ω = 10, the system spends essentially all its time in the first. Not because the second is forbidden; because it's *overwhelmed*.
 6. **The two-box gas** — N molecules in a box; consider the macrostate where k are on the left. The multiplicity is C(N,k), binomially peaked at k = N/2 with standard deviation √(N/4). For N = 10²³, deviations of one part in 10¹¹ are already unheard of.
-7. **What's next** — a formula connecting Ω to entropy. → FIG.12.
+7. **What's next** — a formula connecting Ω to entropy. → FIG.14.
 
 **Scenes to build (2):**
 
@@ -428,7 +432,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 | `two-box-gas-scene.tsx` | N molecules bouncing in a two-chamber box. N slider (10 → 500). Live histogram of left-chamber occupancy. For small N you see wild fluctuations; for large N the ratio sits near 0.5 forever. |
 
 **Physicists (aside):**
-- Ludwig Boltzmann *(exists — introduced in FIG.10 aside)*
+- Ludwig Boltzmann *(exists — introduced in FIG.12 aside)*
 - James Clerk Maxwell *(NEW here but crossovers into EM branch — Scottish physicist, 1831-1879, introduced statistical methods into gas theory with the Maxwell distribution 1860, formulated electromagnetism, died at 48 of the same cancer that took his mother at the same age.)*
 
 **Glossary terms:**
@@ -436,13 +440,13 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 - `macrostate` — concept
 - `multiplicity` — concept
 - `fundamental-postulate-of-statistical-mechanics` — concept
-- `ensemble` — concept (stub; full in FIG.19)
+- `ensemble` — concept (stub; full in FIG.21)
 
 **Reading minutes:** 10.
 
 ---
 
-### FIG.12 — Boltzmann's Formula: S = k log W
+### FIG.14 — Boltzmann's Formula: S = k log W
 
 **Hook.** Ludwig Boltzmann, Vienna, 1877. He writes S = k log W, connecting the macroscopic entropy to the microscopic count of arrangements. The formula is so central that after he dies in 1906, his colleagues carve it on his tombstone in the Vienna Zentralfriedhof. It's still there.
 
@@ -453,15 +457,15 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 3. **Why Boltzmann's constant** — it sets the unit bridge between microscopic counting (dimensionless Ω) and macroscopic joules-per-kelvin. Really it's a conversion factor between kelvin and joules: k_B T is the natural energy scale of thermal motion.
 4. **Recovering thermodynamics** — from S = k ln Ω and the counting of microstates for an ideal gas, you recover the Sackur-Tetrode equation and PV = NkT. Thermodynamics *derived* from molecules.
 5. **The microscopic second law** — isolated systems evolve toward macrostates of higher Ω simply because there are more of them. Not a mystical law; a counting truth.
-6. **Boltzmann's tragedy** — his statistical vision was fiercely opposed by Mach and Ostwald, who denied atoms existed. Boltzmann battled depression and isolation; he hanged himself during a family holiday in Duino, 1906. Einstein's 1905 work on Brownian motion (FIG.18) had already made atoms undeniable, but Boltzmann never fully knew his vindication had arrived.
-7. **What's next** — if entropy always grows, time has a direction. → FIG.13.
+6. **Boltzmann's tragedy** — his statistical vision was fiercely opposed by Mach and Ostwald, who denied atoms existed. Boltzmann battled depression and isolation; he hanged himself during a family holiday in Duino, 1906. Einstein's 1905 work on Brownian motion (FIG.20) had already made atoms undeniable, but Boltzmann never fully knew his vindication had arrived.
+7. **What's next** — if entropy always grows, time has a direction. → FIG.15.
 
 **Scenes to build (2):**
 
 | File | Purpose |
 |---|---|
 | `boltzmann-tombstone-scene.tsx` | A stylised rendering of the Vienna Zentralfriedhof bust with the formula carved. Hover on each symbol (S, k, log, W) for the meaning. Click "derive" to animate the steps from multiplicity counting to the formula. |
-| `multiplicity-to-entropy-scene.tsx` | Two gas chambers. Compute Ω₁, Ω₂ for each macrostate (before and after mixing). Display k ln(Ω) for each. The difference matches the mixing entropy from FIG.10, confirming the bridge. |
+| `multiplicity-to-entropy-scene.tsx` | Two gas chambers. Compute Ω₁, Ω₂ for each macrostate (before and after mixing). Display k ln(Ω) for each. The difference matches the mixing entropy from FIG.12, confirming the bridge. |
 
 **Physicists (aside):**
 - Ludwig Boltzmann *(exists — full profile here)*
@@ -478,7 +482,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.13 — The Arrow of Time
+### FIG.15 — The Arrow of Time
 
 **Hook.** A video of a wine glass smashing can be run backwards; no law of Newtonian mechanics is violated. Yet we all know which direction time flows. Arthur Eddington called this "the arrow of time" in 1927, and pointed directly at entropy.
 
@@ -489,8 +493,8 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 3. **Loschmidt's paradox** — Josef Loschmidt, Boltzmann's friend and rival, 1876: if microscopic laws are time-symmetric, how can you derive a one-way macroscopic law? Boltzmann's answer: initial conditions. The universe started in a low-entropy state.
 4. **Zermelo's recurrence paradox** — Ernst Zermelo, 1896: Poincaré proved that any bounded system returns arbitrarily close to its starting state. Doesn't that forbid a monotonic entropy growth? Boltzmann's answer: yes, but the recurrence time is unthinkably long (for a mole of gas, many times the age of the universe to a huge power).
 5. **The past hypothesis** — modern answer to Loschmidt. The observed arrow of time reflects the fact that the Big Bang began in an extraordinarily low-entropy state. Everything since has been relaxation toward equilibrium.
-6. **Maxwell's demon** — in 1867 Maxwell imagined a tiny creature who could sort fast molecules from slow ones, decreasing entropy with no work. Took a century to dissolve the paradox: Szilard, Landauer, Bennett — the demon's *memory* has to be erased, and erasure costs entropy. → FIG.20.
-7. **What's next** — entropy from microstates, counted → Maxwell-Boltzmann (FIG.17) and Brownian motion (FIG.18).
+6. **Maxwell's demon** — in 1867 Maxwell imagined a tiny creature who could sort fast molecules from slow ones, decreasing entropy with no work. Took a century to dissolve the paradox: Szilard, Landauer, Bennett — the demon's *memory* has to be erased, and erasure costs entropy. → FIG.22.
+7. **What's next** — entropy from microstates, counted → Maxwell-Boltzmann (FIG.19) and Brownian motion (FIG.20).
 
 **Scenes to build (3):**
 
@@ -503,7 +507,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 **Physicists (aside):**
 - Josef Loschmidt *(NEW — Austrian physicist-chemist, 1821-1895, estimated the size of air molecules in 1865 (Loschmidt's number ≈ Avogadro), and posed the reversibility objection to Boltzmann)*
 - Ernst Zermelo *(NEW — German mathematician, 1871-1953, better remembered for set theory (Zermelo-Fraenkel axioms), also posed the recurrence paradox to thermo in 1896)*
-- James Clerk Maxwell *(exists — introduced in FIG.11 aside)*
+- James Clerk Maxwell *(exists — introduced in FIG.13 aside)*
 - Arthur Eddington *(NEW — English astrophysicist, 1882-1944, "arrow of time" coiner (1927), measured light-bending during the 1919 eclipse to confirm general relativity)*
 
 **Glossary terms:**
@@ -519,7 +523,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ## Module 5 · Kinetic Theory of Gases
 
-### FIG.14 — The Ideal Gas Law
+### FIG.16 — The Ideal Gas Law
 
 **Hook.** Boyle's law, 1662 — pressure and volume trade off. Charles's law, 1787 — volume grows with temperature. Avogadro, 1811 — equal volumes of gas at the same P, T hold equal numbers of molecules. Three centuries of laboratory arithmetic collapse into one line: PV = nRT.
 
@@ -530,8 +534,8 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 3. **Avogadro's hypothesis** — equal volumes of gas at the same T, P contain equal numbers of molecules. Pure theory in 1811; unaccepted for fifty years. The number is 6.022 × 10²³ per mole.
 4. **The combined law** — PV = nRT. R = 8.314 J/(mol·K). Same R for every gas at low enough density. A universal number.
 5. **Rewriting in terms of N, k_B** — PV = Nk_B T. Molecules, not moles. The form statistical mechanics will use.
-6. **When it fails** — at high density (van der Waals), low temperature (quantum effects: FIG.28), or near the critical point (FIG.23). The "ideal" in ideal gas is the assumption that molecules are points with no interactions. Real gases correct by order (b − a/kT).
-7. **What's next** — why does PV = NkT work? Because of molecular collisions with the walls. → FIG.15.
+6. **When it fails** — at high density (van der Waals), low temperature (quantum effects: FIG.31), or near the critical point (FIG.26). The "ideal" in ideal gas is the assumption that molecules are points with no interactions. Real gases correct by order (b − a/kT).
+7. **What's next** — why does PV = NkT work? Because of molecular collisions with the walls. → FIG.17.
 
 **Scenes to build (2):**
 
@@ -558,7 +562,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.15 — Pressure from Molecular Collisions
+### FIG.17 — Pressure from Molecular Collisions
 
 **Hook.** Daniel Bernoulli, St Petersburg, 1738. Deep in his *Hydrodynamica*, he explains gas pressure as the patter of molecular collisions on container walls. No one notices. For a hundred and twenty years, chemists treat gases as continuous fluids. Clausius re-derives the same picture in 1857; then Maxwell generalises; then kinetic theory is born.
 
@@ -570,7 +574,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 4. **Root-mean-square speed** — v_rms = √(3kT/m). For N₂ at room T, about 510 m/s. For H₂, about 1900 m/s. Why hydrogen escapes Earth's atmosphere and nitrogen doesn't.
 5. **Temperature is kinetic energy per molecule** — at least, for the translational part. The quantitative meaning of "hotter": molecules moving faster on average. A concept Galileo didn't have; Bernoulli glimpsed it; Clausius made it exact.
 6. **What about pressure in a liquid?** — the same mechanism, obscured by strong intermolecular forces. Liquid pressure is the difference between inward cohesion and outward kinetic "bombardment." Hand-wave only; fluids branch handles it.
-7. **What's next** — molecules don't all move at the same speed. What's the distribution? → FIG.16.
+7. **What's next** — molecules don't all move at the same speed. What's the distribution? → FIG.18.
 
 **Scenes to build (2):**
 
@@ -588,14 +592,14 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 **Glossary terms:**
 - `kinetic-theory` — concept
 - `rms-speed` — concept
-- `equipartition` — concept (stub; full treatment in FIG.17)
-- `mean-free-path` — concept (stub; deep dive at end of FIG.15)
+- `equipartition` — concept (stub; full treatment in FIG.19)
+- `mean-free-path` — concept (stub; deep dive at end of FIG.17)
 
 **Reading minutes:** 11.
 
 ---
 
-### FIG.16 — The Maxwell-Boltzmann Distribution
+### FIG.18 — The Maxwell-Boltzmann Distribution
 
 **Hook.** Maxwell, Aberdeen, 1859. He's 28, a recently appointed professor, the year before *On the Stability of Saturn's Rings* and a decade before the electromagnetic equations. He derives — by pure symmetry arguments — the distribution of molecular speeds in a gas. Boltzmann will generalise it in 1871. It is the first probability distribution in physics.
 
@@ -605,9 +609,9 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 2. **The formula** — f(v) = 4π (m/2πkT)^(3/2) v² exp(−mv²/2kT). Peak at v_mp = √(2kT/m). Mean ⟨v⟩ = √(8kT/πm). RMS v_rms = √(3kT/m). v_mp < ⟨v⟩ < v_rms, always.
 3. **Why the v² factor** — the phase-space volume element: more "room" for faster-speed states than slower ones. The Gaussian suppression takes over at high v.
 4. **The tail matters** — escape velocities, chemical reaction rates, and evaporation all depend on the *tail* of the Maxwell-Boltzmann distribution. The Arrhenius factor exp(−E_a/kT) falls straight out.
-5. **Boltzmann's generalisation** — for a system in thermal contact with a reservoir at T, the probability of a microstate with energy E is proportional to exp(−E/kT). The Boltzmann factor. The engine of all of statistical mechanics. → FIG.19.
+5. **Boltzmann's generalisation** — for a system in thermal contact with a reservoir at T, the probability of a microstate with energy E is proportional to exp(−E/kT). The Boltzmann factor. The engine of all of statistical mechanics. → FIG.21.
 6. **Experimental verification — Stern and Zartman** — Otto Stern, 1920s, measured molecular speeds by spinning a disc with a slot. The distribution matched Maxwell's prediction. Confirmed again and again since.
-7. **What's next** — one molecule, thermal motion, visible under a microscope. → FIG.18.
+7. **What's next** — one molecule, thermal motion, visible under a microscope. → FIG.20.
 
 **Scenes to build (3):**
 
@@ -632,7 +636,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.17 — Equipartition and Degrees of Freedom
+### FIG.19 — Equipartition and Degrees of Freedom
 
 **Hook.** Maxwell, again, 1860. He proves that in equilibrium every quadratic degree of freedom in the Hamiltonian carries an average energy of (1/2) kT. This is the equipartition theorem. It explains heat capacities of gases and solids at a single stroke. It also fails in three specific ways — and each failure breaks thermodynamics open into quantum mechanics.
 
@@ -641,7 +645,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 1. **Degrees of freedom** — a monatomic gas has 3 (translational). A diatomic gas has 5 (3 translational + 2 rotational) — or 7 at high T (+ 2 vibrational). A solid has 6 per atom (3 × kinetic + 3 × potential springs).
 2. **The theorem** — each quadratic term in the energy contributes (1/2)kT to the average energy. Hence ⟨E⟩ = (f/2) NkT where f is the number of quadratic degrees of freedom.
 3. **Heat capacities** — C_v = (f/2) Nk. Monatomic: (3/2) R per mole ≈ 12.5 J/(mol·K). Diatomic at room T: (5/2) R ≈ 20.8. Solids: 3R ≈ 25 (the Dulong-Petit value from FIG.03).
-4. **The adiabatic exponent** — γ = (f+2)/f. Monatomic γ = 5/3. Diatomic γ = 7/5. Explains the value promised in FIG.07.
+4. **The adiabatic exponent** — γ = (f+2)/f. Monatomic γ = 5/3. Diatomic γ = 7/5. Explains the value promised in FIG.08.
 5. **Equipartition fails (1): diatomic gases at low T** — H₂ below 100 K behaves as monatomic. The rotational degrees freeze out. Classical physics forbids this; quantum mechanics explains it (kT falls below ħω_rot).
 6. **Equipartition fails (2): solids at low T** — Dulong-Petit breaks below the Debye temperature. Einstein 1907 and Debye 1912 quantised the vibrations — phonons. A second warning bell for classical physics.
 7. **Equipartition fails (3): blackbody radiation** — the ultraviolet catastrophe. Equipartition of the infinite modes of the electromagnetic field predicts infinite energy. Planck in 1900 quantises it; quantum mechanics is born. Full story in the QM branch.
@@ -669,7 +673,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.18 — Brownian Motion
+### FIG.20 — Brownian Motion
 
 **Hook.** Robert Brown, Scottish botanist, 1827, squints through a microscope at pollen grains suspended in water. They jitter incessantly. Living? Pollen from long-dead plants jitters too. For seventy-eight years nobody explains it. Then Einstein, 1905, in one of his *annus mirabilis* papers: pollen is being kicked around by the molecules we can't see. Perrin measures it three years later and the atom is no longer a hypothesis.
 
@@ -679,7 +683,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 2. **Einstein's 1905 paper** — *Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung...*. Predicted ⟨x²⟩ = 2Dt for a suspended particle, with D = kT/(6πηr) (the Einstein-Stokes relation).
 3. **Random walks** — the mathematical object underneath Brownian motion. After N steps of rms size ℓ, displacement grows as ℓ√N, not as Nℓ. The square-root law of diffusion.
 4. **Perrin's experiments** — Jean Perrin, Paris, 1908-1909. Measured ⟨x²⟩ for tiny resin spheres. Got D, solved for k_B, got Avogadro's number independently of every other method. Nobel 1926 for "confirming the discontinuous structure of matter."
-5. **The fluctuation-dissipation theorem** — Einstein's deeper insight. The *same* collisions that jiggle the particle also provide the viscous drag that slows it. Random force and friction are two faces of one mechanism. Full form: Kubo, 1957; foreshadowed in FIG.21.
+5. **The fluctuation-dissipation theorem** — Einstein's deeper insight. The *same* collisions that jiggle the particle also provide the viscous drag that slows it. Random force and friction are two faces of one mechanism. Full form: Kubo, 1957; foreshadowed in FIG.23.
 6. **Where Brownian motion shows up today** — stock prices, bacterial flagellar motion, diffusion in biology, quantitative finance (Black-Scholes uses geometric Brownian motion). A thermodynamic idea that outgrew physics.
 7. **What's next** — Einstein and Perrin together closed the atomism debate. Boltzmann's vision was right all along. On to statistical mechanics proper. → Module 6.
 
@@ -707,7 +711,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ## Module 6 · Statistical Mechanics
 
-### FIG.19 — The Boltzmann Distribution and Partition Function
+### FIG.21 — The Boltzmann Distribution and Partition Function
 
 **Hook.** Gibbs, Yale, 1902. He publishes *Elementary Principles in Statistical Mechanics* — coined the term. Working alone in New Haven, he puts thermodynamics on a new foundation that Boltzmann had only glimpsed. The partition function is the central object. From it, everything thermo flows.
 
@@ -717,7 +721,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 2. **Boltzmann distribution** — the probability of microstate i with energy E_i is p_i = exp(−βE_i)/Z where β = 1/kT. The universal form.
 3. **The partition function Z = Σ exp(−βE_i)** — sum over all microstates of the Boltzmann factor. A *normaliser*, but also the generating function of everything thermodynamic.
 4. **Free energy** — F = −kT ln Z. The Helmholtz free energy. From F all the thermodynamic observables fall out by differentiation: S = −∂F/∂T, P = −∂F/∂V, ⟨E⟩ = −∂(ln Z)/∂β, C_v = ∂⟨E⟩/∂T.
-5. **Examples** — two-level system: Z = 1 + exp(−βε). Ideal gas: Z = V^N/(λ³N!N), yielding PV = NkT and the Sackur-Tetrode entropy. Harmonic oscillator: Z = 1/(1 − exp(−βħω)), which will matter for FIG.28.
+5. **Examples** — two-level system: Z = 1 + exp(−βε). Ideal gas: Z = V^N/(λ³N!N), yielding PV = NkT and the Sackur-Tetrode entropy. Harmonic oscillator: Z = 1/(1 − exp(−βħω)), which will matter for FIG.31.
 6. **Three ensembles** — microcanonical (fixed E, N, V), canonical (fixed T, N, V), grand canonical (fixed T, μ, V). Same physics, different bookkeeping. The grand canonical is essential for quantum gases.
 7. **What's next** — phase transitions, where Z develops a non-analyticity. → Module 7.
 
@@ -744,7 +748,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.20 — Free Energies, Maxwell's Demon Resolved
+### FIG.22 — Free Energies, Maxwell's Demon Resolved
 
 **Hook.** Leo Szilard, Berlin, 1929 — a young Hungarian working with Einstein. He realises Maxwell's demon is a *measurement* problem. The demon has to know which molecule is fast before it opens the door. Szilard shows knowing costs entropy. Landauer, 1961, sharpens it: *erasing* costs k ln 2 per bit. The demon was never free; Maxwell's century-old paradox dissolves into information theory.
 
@@ -783,7 +787,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.21 — Fluctuations and the Fluctuation-Dissipation Theorem
+### FIG.23 — Fluctuations and the Fluctuation-Dissipation Theorem
 
 **Hook.** Johnson, Bell Labs, 1927. He's trying to build a quieter amplifier. He discovers that any resistor at finite temperature produces electrical noise — a hiss that can't be silenced. Nyquist, the next year, derives the noise power from thermodynamics alone. It's the same randomness that jiggles Brown's pollen. Every amplifier, every transistor, every receiver is limited by the second law.
 
@@ -793,9 +797,9 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 2. **Fluctuations scale as 1/√N** — relative fluctuations in extensive quantities drop as the system grows. For N = 10²³, they're invisible. For N = 100 (a nanostructure), they dominate.
 3. **The fluctuation-dissipation theorem** — the equilibrium fluctuations of a quantity and the response of the same quantity to a small driving force are the same thing. Kubo's 1957 formal version.
 4. **Johnson-Nyquist noise** — thermal voltage noise in a resistor: V²_noise = 4kTRΔf. Derived by Nyquist 1928 from the first law and the second; confirmed by Johnson 1927 in experiment.
-5. **Einstein revisited** — Brownian motion (FIG.18) was the first fluctuation-dissipation theorem. The same collisions driving the particle also damp it. Einstein knew this; modern notation just made it formal.
-6. **Critical opalescence** — near a phase transition, density fluctuations grow to macroscopic size. Light scatters off them. Einstein 1910, Smoluchowski 1908. A foreshadow of criticality (FIG.23).
-7. **What's next** — when fluctuations *don't* die out but diverge. → FIG.23.
+5. **Einstein revisited** — Brownian motion (FIG.20) was the first fluctuation-dissipation theorem. The same collisions driving the particle also damp it. Einstein knew this; modern notation just made it formal.
+6. **Critical opalescence** — near a phase transition, density fluctuations grow to macroscopic size. Light scatters off them. Einstein 1910, Smoluchowski 1908. A foreshadow of criticality (FIG.26).
+7. **What's next** — when fluctuations *don't* die out but diverge. → FIG.26.
 
 **Scenes to build (2):**
 
@@ -808,7 +812,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 - John B. Johnson *(NEW — Swedish-American physicist, 1887-1970, Bell Labs, discovered thermal noise 1927)*
 - Harry Nyquist *(NEW — Swedish-American engineer, 1889-1976, Bell Labs, Nyquist frequency (sampling theorem), derived Johnson noise theoretically 1928)*
 - Ryogo Kubo *(NEW — Japanese theoretical physicist, 1920-1995, linear response theory and the general fluctuation-dissipation theorem, 1957)*
-- Albert Einstein *(exists — introduced in FIG.17 aside)*
+- Albert Einstein *(exists — introduced in FIG.19 aside)*
 - Marian Smoluchowski *(NEW — Polish physicist, 1872-1917, independent derivation of the Brownian-motion diffusion law at the same time as Einstein, also co-founder of statistical fluid mechanics, died young in the 1917 dysentery epidemic)*
 
 **Glossary terms:**
@@ -823,7 +827,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ## Module 7 · Phase Transitions
 
-### FIG.22 — The Clausius-Clapeyron Relation
+### FIG.25 — The Clausius-Clapeyron Relation
 
 **Hook.** An ice-skater glides. The skate's thin blade concentrates the skater's weight, raising pressure by many atmospheres under the steel. Water's melting point *drops* with pressure — unique among common substances. A thin film of liquid water lubricates the skate. The skater is literally riding on the Clausius-Clapeyron relation.
 
@@ -834,8 +838,8 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 3. **The water anomaly** — ice is less dense than liquid water. ΔV < 0 on melting, so dP/dT < 0. The solid-liquid line has a negative slope. Unique among common substances.
 4. **Predictions that work** — the saturated vapour pressure of a liquid grows exponentially with T: ln P ≈ const − L/(RT). Why pressure cookers work (elevated boiling point at higher P), why water boils at lower T in the mountains.
 5. **The triple point** — the unique (T, P) where all three phases coexist. Water's triple point, 273.16 K / 611.657 Pa, *defined* the kelvin until the 2019 SI redefinition.
-6. **Beyond the critical point** — the liquid-vapour coexistence line ends at the critical point. Beyond it, no distinction between liquid and gas. → FIG.23.
-7. **What's next** — what happens *at* the critical point? → FIG.23.
+6. **Beyond the critical point** — the liquid-vapour coexistence line ends at the critical point. Beyond it, no distinction between liquid and gas. → FIG.26.
+7. **What's next** — what happens *at* the critical point? → FIG.26.
 
 **Scenes to build (2):**
 
@@ -851,14 +855,14 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 **Glossary terms:**
 - `clausius-clapeyron-relation` — concept
 - `coexistence-curve` — concept
-- `triple-point` — concept (upgrade from FIG.04)
+- `triple-point` — concept (upgrade from FIG.05)
 - `phase-diagram` — concept
 
 **Reading minutes:** 10.
 
 ---
 
-### FIG.23 — Critical Phenomena and Universality
+### FIG.26 — Critical Phenomena and Universality
 
 **Hook.** Thomas Andrews, Belfast, 1869. He's studying CO₂ at high pressure and finds the liquid-vapour distinction dissolves above 31 °C. The meniscus vanishes. Density fluctuations scatter light so strongly that the fluid turns milky white — *critical opalescence*. A century later, Kenneth Wilson wins the 1982 Nobel for showing that wildly different systems — magnets, fluids, polymers — have exactly the same critical behaviour, governed by a handful of universal exponents.
 
@@ -870,7 +874,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 4. **Universality** — different fluids give the *same* critical exponents as long as the dimensionality and symmetry class match. Water and argon and xenon share one set. 3D Ising magnets share a different set. Strange symmetry classes beyond physics unite through the same numbers.
 5. **Landau's mean-field theory** — Lev Landau, 1937, wrote down an expansion of free energy in powers of an order parameter. Gave a first set of critical exponents. Mostly wrong in 3D, but the framework is universal.
 6. **Wilson and the renormalisation group** — Kenneth Wilson, 1971-1974. A calculation procedure that *integrates out* short-wavelength fluctuations, flowing the system to a universal fixed point. The correct exponents fall out. Nobel 1982. One of the deepest ideas of 20th-century physics.
-7. **What's next** — the simplest model where all of this is visible. → FIG.24.
+7. **What's next** — the simplest model where all of this is visible. → FIG.27.
 
 **Scenes to build (3):**
 
@@ -887,7 +891,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 - Kenneth Wilson *(NEW — American physicist, 1936-2013, renormalisation group, Nobel 1982)*
 
 **Glossary terms:**
-- `critical-point` — concept (upgrade from FIG.04)
+- `critical-point` — concept (upgrade from FIG.05)
 - `critical-exponent` — concept
 - `universality` — concept
 - `renormalisation-group` — concept
@@ -898,7 +902,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.24 — The Ising Model
+### FIG.27 — The Ising Model
 
 **Hook.** Wilhelm Lenz handed his student, Ernst Ising, a problem in 1920: one-dimensional chains of spins with nearest-neighbour interaction. Ising solved it in his 1924 thesis and proved — correctly — that in 1D there is no phase transition. He then wrote off the model as uninteresting. A decade later, Lars Onsager cracked the 2D case (1944) and found a transition, winning a Nobel for it. The model now named for Ising is the single most-studied model in all of statistical physics.
 
@@ -908,7 +912,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 2. **1D solved by Ising** — no ordered phase at any T > 0. Any ferromagnetic order gets destroyed by the thermal flipping of any single spin along the chain. Ising's correct (and disappointing) result.
 3. **2D solved by Onsager** — Lars Onsager, 1944, solved the 2D Ising model exactly with a tour-de-force of matrix algebra. A phase transition at T_c = 2J/(k_B ln(1+√2)) ≈ 2.27 J/k_B. The spontaneous magnetisation vanishes as (T_c − T)^(1/8) below T_c.
 4. **3D not solved analytically** — 3D Ising is not exactly solvable (and probably never will be), but is known numerically to extraordinary precision. Monte Carlo and conformal-bootstrap results match.
-5. **Universality again** — 3D Ising exponents also describe the liquid-vapour transition in water, the mixing transition in binary liquid mixtures, and even some biological systems. Different microscopics, identical critical behaviour. FIG.23's claim made concrete.
+5. **Universality again** — 3D Ising exponents also describe the liquid-vapour transition in water, the mixing transition in binary liquid mixtures, and even some biological systems. Different microscopics, identical critical behaviour. FIG.26's claim made concrete.
 6. **Beyond ferromagnets** — Ising spins as a universal currency. Neural networks (Hopfield), epidemics on networks, protein folding, spin glasses. Wherever binary states interact, Ising shows up.
 7. **What's next** — applications, refrigerators, the third law. → Module 8.
 
@@ -937,7 +941,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ## Module 8 · Applications & the Third Law
 
-### FIG.25 — Refrigerators and Heat Pumps
+### FIG.28 — Refrigerators and Heat Pumps
 
 **Hook.** Jacob Perkins, a London engineer, 1834. He patents the first practical vapour-compression refrigerator. It takes ninety years to reach every kitchen. Every refrigerator, air conditioner, and heat pump on Earth runs a Carnot cycle in reverse — paying work to pump heat the wrong way. The second law doesn't forbid it; it just charges.
 
@@ -949,7 +953,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 4. **CFCs, HFCs, and the ozone hole** — Freon (CFCs), Midgley 1928, seemed a miracle. Turned out to shred ozone — Molina and Rowland 1974, vindicated by the Antarctic ozone hole 1985. Montreal Protocol 1987 replaced CFCs with HFCs, then with HFOs and CO₂. An environmental chapter on thermodynamics.
 5. **Absorption refrigeration** — Einstein and Szilard, 1926-1933, patented a fridge with no moving parts, using heat (not work) as the input. Commercially impractical at the time; the idea returned for off-grid applications and waste-heat cooling.
 6. **Heat pumps as climate technology** — a heat pump delivering 3 J of heat per J of electricity is 3× better than resistive heating, and if the electricity comes from renewables, is effectively carbon-free. The thermo-to-policy pipeline.
-7. **What's next** — can we reach T = 0? → FIG.26.
+7. **What's next** — can we reach T = 0? → FIG.29.
 
 **Scenes to build (2):**
 
@@ -976,7 +980,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.26 — Approach to Absolute Zero
+### FIG.29 — Approach to Absolute Zero
 
 **Hook.** Heike Kamerlingh Onnes, Leiden, 10 July 1908. He liquefies helium for the first time — 4.2 kelvin above absolute zero. Three years later, in the same cold liquid, he drops the resistance of a mercury wire to *exactly* zero and discovers superconductivity. His Leiden laboratory motto: *Door meten tot weten*. "Through measurement to knowledge." The coldest place in the universe was, for decades, on a Dutch workbench.
 
@@ -987,8 +991,8 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 3. **Dewar flask** — James Dewar, 1892. Double-walled vacuum flask with silvered walls. Makes cryogenics practical. Your thermos is the same invention.
 4. **Adiabatic demagnetisation** — Debye and Giauque, 1926. Magnetise a paramagnetic salt (aligns spins, releases heat). Thermally isolate. Demagnetise adiabatically. Spins disorder at the cost of thermal energy; temperature plummets. Reached millikelvin by 1933.
 5. **Dilution refrigeration** — the ³He/⁴He dilution fridge, London and Heer 1960s. Continuous operation at millikelvin. Standard equipment for quantum computing today.
-6. **Laser cooling** — Chu, Cohen-Tannoudji, Phillips 1997 Nobel. Photon recoil removes kinetic energy from atoms. Reaches microkelvin and then nanokelvin — the coldest man-made temperatures, below interstellar space. Prepares the atoms for FIG.28.
-7. **What's next** — at some point you can't get any colder. What does that mean? → FIG.27.
+6. **Laser cooling** — Chu, Cohen-Tannoudji, Phillips 1997 Nobel. Photon recoil removes kinetic energy from atoms. Reaches microkelvin and then nanokelvin — the coldest man-made temperatures, below interstellar space. Prepares the atoms for FIG.31.
+7. **What's next** — at some point you can't get any colder. What does that mean? → FIG.30.
 
 **Scenes to build (2):**
 
@@ -1015,7 +1019,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.27 — The Third Law
+### FIG.30 — The Third Law
 
 **Hook.** Walther Nernst, Berlin, 1906. He formulates what he calls his "heat theorem" — the entropy of a perfect crystal approaches a constant as T → 0. Planck sharpens it: the constant is zero. You cannot reach absolute zero. Ever. Not in any finite number of steps. The universe has a floor, and you will never quite touch it.
 
@@ -1027,7 +1031,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 4. **Residual entropy** — not every substance has unique ground state. Ice has a residual entropy at T → 0 of about k ln(3/2) per molecule (Linus Pauling 1935) due to proton disorder. CO has another small residual entropy from two possible orientations.
 5. **Why the third law is deep** — it's not derivable from the first two. It constrains the *low-T limit*, something thermo alone can't pin down. Quantum mechanics is ultimately why: discrete ground states. The classical world has no floor.
 6. **Consequences** — specific heats vanish at T = 0 (Debye's T³ law for solids, Sommerfeld's T for metals). Thermal expansion vanishes. Chemical potentials become unbounded. All measurable consequences.
-7. **What's next** — near the floor, matter does new things. → FIG.28.
+7. **What's next** — near the floor, matter does new things. → FIG.31.
 
 **Scenes to build (2):**
 
@@ -1051,7 +1055,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.28 — Bose-Einstein Condensation
+### FIG.31 — Bose-Einstein Condensation
 
 **Hook.** Satyendra Nath Bose, Dhaka, 1924. A young lecturer, stuck teaching statistical mechanics, derives Planck's formula by a new counting rule for indistinguishable photons. He sends the paper to Einstein. Einstein recognises a new statistics, extends it to atoms, and predicts — at low enough T — a strange macroscopic quantum state where every particle piles into the ground state. Seventy-one years later, Cornell and Wieman cool rubidium to 170 nanokelvin in Boulder and see the condensate for the first time. Nobel 2001.
 
@@ -1063,7 +1067,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 4. **T_c formula** — for a uniform 3D gas: k_B T_c = (2πħ²/m) (n/ζ(3/2))^(2/3). Cold + dense enough that the thermal de Broglie wavelength ≈ interparticle spacing.
 5. **Superfluid helium** — ⁴He below 2.17 K flows without viscosity. London 1938 identified it as a real-world BEC (though strongly interacting). ³He superfluidity (fermion pairs) is a cousin, discovered 1971.
 6. **Cornell, Wieman, Ketterle — 1995** — in Boulder and Cambridge MA, dilute gases of ⁸⁷Rb and ²³Na were cooled below microkelvin. The first pure BECs. Shadow images showed the condensate peak. Nobel 2001.
-7. **What's next** — the final vista of thermodynamics: the whole universe, cooling forever. → FIG.29.
+7. **What's next** — the final vista of thermodynamics: the whole universe, cooling forever. → FIG.32.
 
 **Scenes to build (3):**
 
@@ -1091,7 +1095,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.29 — Thermodynamics of the Universe
+### FIG.32 — Thermodynamics of the Universe
 
 **Hook.** Clausius, 1865, last paragraph of his memoir: "*Die Entropie der Welt strebt einem Maximum zu.*" The entropy of the universe tends to a maximum. If he's right, then the universe is running down. Stars burn out. Black holes evaporate. Eventually nothing interesting happens, forever. Lord Kelvin predicted the heat death in 1852. Modern cosmology has not so much refuted him as sharpened the picture.
 
@@ -1128,7 +1132,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 
 ---
 
-### FIG.30 — Thermodynamics Meets Life
+### FIG.33 — Thermodynamics Meets Life
 
 **Hook.** Erwin Schrödinger, Dublin, 1944. In exile from Austria, he gives three public lectures at Trinity College and publishes *What is Life?* The second chapter asks: how can an organism maintain order against the second law? Answer: by feeding on *negative entropy* — eating low-entropy food (structured molecules) and excreting high-entropy waste (disorder). A decade later, Watson and Crick cite these lectures as the spark that sent them after DNA.
 
@@ -1159,7 +1163,7 @@ Eight modules, thirty topics. FIG numbering restarts for this branch (FIG.01 thr
 - `dissipative-structure` — concept
 - `open-system` — concept
 - `metabolic-rate` — concept
-- `landauer-bound` — concept (cross-ref to FIG.20)
+- `landauer-bound` — concept (cross-ref to FIG.22)
 
 **Reading minutes:** 11.
 
@@ -1173,52 +1177,52 @@ The branch is long; build in passes rather than strictly in order.
 
 1. FIG.01 (temperature) — the entry point.
 2. FIG.02 (Rumford / Joule) — heat is energy, the conceptual pivot.
-3. FIG.05 (first law) — the accounting principle.
-4. FIG.08 (Carnot) — the pinnacle of classical thermo.
-5. FIG.09 (second law) — the twin with the first.
-6. FIG.10 (entropy) — operationalised.
+3. FIG.06 (first law) — the accounting principle.
+4. FIG.09 (Carnot) — the pinnacle of classical thermo.
+5. FIG.11 (second law) — the twin with the first.
+6. FIG.12 (entropy) — operationalised.
 
 **Pass 2 — kinetic theory & the statistical bridge (5 topics).**
 
-7. FIG.14 (ideal gas law)
-8. FIG.15 (pressure from collisions)
-9. FIG.16 (Maxwell-Boltzmann)
-10. FIG.11 (micro/macro states)
-11. FIG.12 (S = k log W)
+7. FIG.16 (ideal gas law)
+8. FIG.17 (pressure from collisions)
+9. FIG.18 (Maxwell-Boltzmann)
+10. FIG.13 (micro/macro states)
+11. FIG.14 (S = k log W)
 
 **Pass 3 — consolidation & arrows (6 topics).**
 
 12. FIG.03 (heat capacity)
-13. FIG.04 (phase changes)
-14. FIG.06 (PV diagrams)
-15. FIG.07 (isothermal / adiabatic)
-16. FIG.13 (arrow of time)
-17. FIG.17 (equipartition)
+13. FIG.05 (phase changes)
+14. FIG.07 (PV diagrams)
+15. FIG.08 (isothermal / adiabatic)
+16. FIG.15 (arrow of time)
+17. FIG.19 (equipartition)
 
 **Pass 4 — statistical mechanics proper (4 topics).**
 
-18. FIG.18 (Brownian motion)
-19. FIG.19 (partition function)
-20. FIG.20 (Maxwell's demon)
-21. FIG.21 (fluctuation-dissipation)
+18. FIG.20 (Brownian motion)
+19. FIG.21 (partition function)
+20. FIG.22 (Maxwell's demon)
+21. FIG.23 (fluctuation-dissipation)
 
 **Pass 5 — phase transitions (3 topics).**
 
-22. FIG.22 (Clausius-Clapeyron)
-23. FIG.23 (critical phenomena)
-24. FIG.24 (Ising)
+22. FIG.25 (Clausius-Clapeyron)
+23. FIG.26 (critical phenomena)
+24. FIG.27 (Ising)
 
 **Pass 6 — the cold frontier (3 topics).**
 
-25. FIG.25 (refrigerators)
-26. FIG.26 (approach to absolute zero)
-27. FIG.27 (third law)
+25. FIG.28 (refrigerators)
+26. FIG.29 (approach to absolute zero)
+27. FIG.30 (third law)
 
 **Pass 7 — the big-picture finish (3 topics).**
 
-28. FIG.28 (Bose-Einstein)
-29. FIG.29 (cosmology & heat death)
-30. FIG.30 (life & closing)
+28. FIG.31 (Bose-Einstein)
+29. FIG.32 (cosmology & heat death)
+30. FIG.33 (life & closing)
 
 Priority for a working MVP: passes 1 + 2 ship 11 topics that already tell a complete thermodynamics story end-to-end. Passes 3-7 deepen and widen.
 
@@ -1229,7 +1233,7 @@ Priority for a working MVP: passes 1 + 2 ship 11 topics that already tell a comp
 - **Shared utilities** common across this branch:
   - `lib/physics/random.ts` — seeded RNG for reproducible Monte Carlo and Brownian traces.
   - `lib/physics/distributions.ts` — PDFs for Gaussian, Maxwell-Boltzmann, Bose-Einstein, Fermi-Dirac. One file covers 6+ scenes.
-  - `lib/physics/pv-plot.ts` — PV-diagram canvas helpers (axes, isotherms, adiabats, cycle areas). Reused by FIG.06, FIG.07, FIG.08, FIG.22.
+  - `lib/physics/pv-plot.ts` — PV-diagram canvas helpers (axes, isotherms, adiabats, cycle areas). Reused by FIG.07, FIG.08, FIG.09, FIG.25.
   - `lib/physics/lattice.ts` — 2D lattice + neighbour-list helper for Ising and BEC scenes.
 - **Physicist adds:** manually edit `lib/content/physicists.ts` + `messages/en/physicists.json` (no MCP tool for this). Thermo adds ~30 new physicists across the branch; batch them in 3-5 commits rather than one per topic.
 - **Glossary adds:** direct edits to `lib/content/glossary.ts` + `messages/en/glossary.json` + `messages/he/glossary.json` + `messages/ru/glossary.json` (four files; no MCP dependency required). Cross-reference aggressively — entropy, temperature, and heat thread through nearly every topic.

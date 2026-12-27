@@ -1,6 +1,7 @@
 // Thermodynamics · work-and-pv-diagrams — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 
 const TOPIC = "work-and-pv-diagrams";
 
@@ -38,3 +39,7 @@ export const equations: readonly Equation[] = [
     terms: ["isobaric-process", "work-thermodynamic", "pv-diagram"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

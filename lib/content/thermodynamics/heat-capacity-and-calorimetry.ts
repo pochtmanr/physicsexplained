@@ -1,6 +1,7 @@
 // Thermodynamics § 03 · heat-capacity-and-calorimetry — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation, EquationSymbol } from "../types";
+import type { Equation, EquationSymbol, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 
 const TOPIC = "heat-capacity-and-calorimetry";
 const R: EquationSymbol = { key: "R", tex: "R", unit: "J/(mol·K)", value: "8.314462618" };
@@ -74,3 +75,7 @@ export const equations: readonly Equation[] = [
     terms: ["calorimetry", "specific-heat-capacity", "thermal-equilibrium"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

@@ -2263,6 +2263,79 @@ export const PHYSICISTS: readonly Physicist[] = [
       { branchSlug: "quantum", topicSlug: "the-double-slit-one-at-a-time" },
     ],
   },
+  {
+    slug: "nikolaus-otto",
+    born: "1832",
+    died: "1891",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
+    ],
+  },
+  {
+    slug: "rudolf-diesel",
+    born: "1858",
+    died: "1913",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
+    ],
+  },
+  {
+    slug: "satyendra-nath-bose",
+    born: "1894",
+    died: "1974",
+    nationality: "Indian",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "bose-and-fermi-statistics" },
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+    ],
+  },
+  {
+    slug: "eric-cornell",
+    born: "1961",
+    died: "—",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+    ],
+  },
+  {
+    slug: "carl-wieman",
+    born: "1951",
+    died: "—",
+    nationality: "American",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+    ],
+  },
+  {
+    slug: "wolfgang-ketterle",
+    born: "1957",
+    died: "—",
+    nationality: "German",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+    ],
+  },
+  {
+    slug: "erwin-schrodinger",
+    born: "1887",
+    died: "1961",
+    nationality: "Austrian",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "thermodynamics-meets-life" },
+    ],
+  },
+  {
+    slug: "ilya-prigogine",
+    born: "1917",
+    died: "2003",
+    nationality: "Belgian",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "thermodynamics-meets-life" },
+    ],
+  },
 ];
 
 export function getPhysicist(slug: string): Physicist | undefined {

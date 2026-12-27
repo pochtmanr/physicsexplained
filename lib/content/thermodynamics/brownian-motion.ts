@@ -1,6 +1,7 @@
 // Thermodynamics · brownian-motion — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { K_B } from "./constants";
 
 const TOPIC = "brownian-motion";
@@ -62,3 +63,7 @@ export const equations: readonly Equation[] = [
     terms: ["einstein-relation", "diffusion", "viscosity", "stokes-law", "boltzmann-constant"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

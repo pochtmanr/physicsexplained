@@ -1,6 +1,7 @@
 // Thermodynamics · the-third-law — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { R } from "./constants";
 
 const TOPIC = "the-third-law";
@@ -98,3 +99,7 @@ export const equations: readonly Equation[] = [
     terms: ["molar-heat-capacity", "third-law-of-thermodynamics", "electrical-conductor"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

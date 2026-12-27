@@ -12,7 +12,7 @@
 | [`connector.md`](connector.md) | You change the MCP server, its widget, or prepare a listing in the Claude or ChatGPT directory |
 | [`brand-kit.md`](brand-kit.md) | You design or restyle UI (for colours and sizes, `app/globals.css` is the newer source) |
 | [`roadmap/`](roadmap/README.md) | You plan new curriculum content; one file per branch |
-| [`classical-mechanics/`](classical-mechanics/status.md), [`electromagnetism/`](electromagnetism/status.md), [`relativity/`](relativity/status.md), [`quantum/`](quantum/status.md) | You write or check anything in that branch: `charter.md` has the rules, `status.md` the progress |
+| [`classical-mechanics/`](classical-mechanics/status.md), [`electromagnetism/`](electromagnetism/status.md), [`thermodynamics/`](thermodynamics/status.md), [`relativity/`](relativity/status.md), [`quantum/`](quantum/status.md) | You write or check anything in that branch: `charter.md` has the rules, `status.md` the progress |
 | [`ios/`](ios/README.md) | You work on the iOS app or on a web change the app depends on |
 | [`audits/`](audits/) | You want the findings and status of a past audit |
 

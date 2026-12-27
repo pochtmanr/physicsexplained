@@ -1,6 +1,7 @@
 // Thermodynamics · entropy-and-the-clausius-inequality — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { R } from "./constants";
 
 const TOPIC = "entropy-and-the-clausius-inequality";
@@ -111,3 +112,7 @@ export const equations: readonly Equation[] = [
     terms: ["entropy", "heat-reservoir", "clausius-statement", "arrow-of-time"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

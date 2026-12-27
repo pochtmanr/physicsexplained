@@ -1,7 +1,8 @@
 // Thermodynamics · the-clausius-clapeyron-relation — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
 // The slope formula itself is `clausius-clapeyron-relation` (phase-changes-and-latent-heat.ts).
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { R } from "./constants";
 
 const TOPIC = "the-clausius-clapeyron-relation";
@@ -60,3 +61,7 @@ export const equations: readonly Equation[] = [
     terms: ["clausius-clapeyron-relation", "latent-heat-of-vaporisation", "atmospheric-pressure", "phase-diagram"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

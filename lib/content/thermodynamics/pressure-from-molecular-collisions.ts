@@ -1,6 +1,7 @@
 // Thermodynamics · pressure-from-molecular-collisions — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { K_B } from "./constants";
 
 const TOPIC = "pressure-from-molecular-collisions";
@@ -79,3 +80,7 @@ export const equations: readonly Equation[] = [
     terms: ["rms-speed", "kinetic-theory", "temperature"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

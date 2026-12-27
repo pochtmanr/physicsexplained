@@ -22,7 +22,7 @@ import { RgFlowScene } from "@/components/physics/critical-phenomena-and-univers
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.23 · PHASE TRANSITIONS"
+  eyebrow="FIG.26 · PHASE TRANSITIONS"
   title="CRITICAL PHENOMENA AND UNIVERSALITY"
   subtitle="Why magnets, fluids, and alloys all obey the same handful of numbers."
 />
@@ -59,7 +59,7 @@ Now the milkiness, because it is the physical key to everything that follows.
 
 The patches have a size, the **correlation length** $\xi$ — the distance over which one region's density knows about another's — and approaching the critical point it grows without bound. That is the whole show. When $\xi$ is a nanometre the fluid is clear, because nothing in it is big enough to interact with light. When $\xi$ reaches a few hundred nanometres, the patches are the size of the *wavelength of visible light*, and they scatter it — every wavelength, in every direction. The fluid glows white. <PhysicistLink slug="albert-einstein" /> and <PhysicistLink slug="marian-smoluchowski" /> worked out the theory of it between 1908 and 1910; it is the same calculation that explains why the sky is blue, run in a regime where the scatterers have grown enormous.
 
-<SceneCard caption="FIG.23a — a CO₂ cell approaching T_c = 304 K. Below it, liquid sits under vapour with a sharp meniscus. Push the slider toward T_c and three things happen together, all driven by ξ: the density gap closes as (−t)^β and the meniscus fades; the fluctuation blobs swell until they reach the wavelength of light and the cell turns milky; and the shimmer slows to a crawl. That last one is critical slowing down — big blobs are slow blobs, so the fluctuations that scatter the light take seconds, not microseconds, to rearrange.">
+<SceneCard caption="FIG.26a — a CO₂ cell approaching T_c = 304 K. Below it, liquid sits under vapour with a sharp meniscus. Push the slider toward T_c and three things happen together, all driven by ξ: the density gap closes as (−t)^β and the meniscus fades; the fluctuation blobs swell until they reach the wavelength of light and the cell turns milky; and the shimmer slows to a crawl. That last one is critical slowing down — big blobs are slow blobs, so the fluctuations that scatter the light take seconds, not microseconds, to rearrange.">
   <CriticalOpalescenceScene />
 </SceneCard>
 
@@ -77,7 +77,7 @@ The order parameter vanishes as a power $\beta$; the compressibility diverges as
 
 Now the astonishing part, and it arrived as raw data long before anyone could explain it. In 1945 Edward Guggenheim plotted the coexistence curves of eight utterly different fluids — neon, argon, krypton, xenon, nitrogen, oxygen, carbon monoxide, methane — with critical temperatures spanning 44 K to 290 K and critical densities differing sevenfold. He plotted each in units of its own critical point. They fell on **one curve**.
 
-<SceneCard caption="FIG.23b — Guggenheim's collapse, in log-log. Eight fluids sharing no microscopic physics; T_c spanning 44 K to 290 K; ρ_c spanning 162 to 1110 kg/m³. Reduce each by its own critical point and every measurement lands on a single straight line. Straight on log-log means a power law, and the slope is the exponent β ≈ 0.326. Toggle the guides: the mean-field prediction of 1/2 is the dashed red line, and it plainly misses. Click a fluid to isolate it.">
+<SceneCard caption="FIG.26b — Guggenheim's collapse, in log-log. Eight fluids sharing no microscopic physics; T_c spanning 44 K to 290 K; ρ_c spanning 162 to 1110 kg/m³. Reduce each by its own critical point and every measurement lands on a single straight line. Straight on log-log means a power law, and the slope is the exponent β ≈ 0.326. Toggle the guides: the mean-field prediction of 1/2 is the dashed red line, and it plainly misses. Click a fluid to isolate it.">
   <CriticalExponentScene />
 </SceneCard>
 
@@ -115,7 +115,7 @@ The problem near $T_c$ is that fluctuations exist on every length scale simultan
 
 Each coarse-graining is a step, and the steps trace out a **flow** — not of a particle through space, but of a *theory* through the space of all possible theories. And this is where everything falls out.
 
-<SceneCard caption="FIG.23c — the renormalisation group, as a cartoon you can watch run. The plane is the space of theories; each arrow is one coarse-graining. Horizontal is the relevant direction (temperature), vertical an irrelevant one (all the microscopic detail). Tuned to T_c, seven wildly different bare theories flow to ONE fixed point — the details wash out, which is universality. Hit 'detuned' and a 0.4% error in temperature sweeps every trajectory away to a sink: criticality has to be tuned to.">
+<SceneCard caption="FIG.26c — the renormalisation group, as a cartoon you can watch run. The plane is the space of theories; each arrow is one coarse-graining. Horizontal is the relevant direction (temperature), vertical an irrelevant one (all the microscopic detail). Tuned to T_c, seven wildly different bare theories flow to ONE fixed point — the details wash out, which is universality. Hit 'detuned' and a 0.4% error in temperature sweeps every trajectory away to a sink: criticality has to be tuned to.">
   <RgFlowScene />
 </SceneCard>
 

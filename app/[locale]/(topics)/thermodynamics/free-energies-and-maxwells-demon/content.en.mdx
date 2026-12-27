@@ -20,7 +20,7 @@ import { SzilardEngineScene } from "@/components/physics/free-energies-and-maxwe
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.20 · STATISTICAL MECHANICS"
+  eyebrow="FIG.22 · STATISTICAL MECHANICS"
   title="FREE ENERGIES AND MAXWELL'S DEMON"
   subtitle="The demon was never free: erasing a memory costs entropy."
 />
@@ -41,7 +41,7 @@ Energy alone does not tell you which way a process will go. What governs spontan
 
 Internal energy $U$ is the raw total. Enthalpy $H$ adds the work $PV$ needed to make room for the system — the right ledger when pressure is fixed. The <Term slug="helmholtz-free-energy" /> $F$ subtracts the heat $TS$ the environment supplies for free — the right ledger at fixed temperature and volume. The <Term slug="gibbs-free-energy" /> $G$ does both, and rules the world of constant temperature and pressure where chemistry happens.
 
-<SceneCard caption="FIG.20a — the four potentials, one square. U sits at the origin; each Legendre transform trades an awkward natural variable for its easy conjugate — add PV to swap volume for pressure (U→H, F→G), subtract TS to swap entropy for temperature (U→F, H→G). Click any corner to read its definition, its natural variables, and when it is the right potential to minimize. The square closes on G.">
+<SceneCard caption="FIG.22a — the four potentials, one square. U sits at the origin; each Legendre transform trades an awkward natural variable for its easy conjugate — add PV to swap volume for pressure (U→H, F→G), subtract TS to swap entropy for temperature (U→F, H→G). Click any corner to read its definition, its natural variables, and when it is the right potential to minimize. The square closes on G.">
   <FourFreeEnergiesScene />
 </SceneCard>
 
@@ -79,7 +79,7 @@ In 1929, the Hungarian physicist <PhysicistLink slug="leo-szilard" /> stripped M
 
 a tidy packet of energy drawn from the thermal bath, one molecule at a time. Repeat the cycle and you appear to convert heat into work indefinitely — a perpetual-motion machine of the second kind. Szilard's decisive move was to notice *where the entropy went*. The engine works only because the demon **measured** which side the molecule was on, and that one bit of information — left or right — is the loose end the whole paradox hangs on.
 
-<SceneCard caption="FIG.20b — the Szilard engine on a loop. MEASURE: the demon sees the molecule's side and drops a partition. EXTRACT: the partition becomes a piston the molecule pushes out, yielding W = k_BT ln 2. ERASE: resetting the demon's one-bit memory dissipates k_BT ln 2 — Landauer's price. The ledger keeps score; the net work is zero, and the second law walks away intact.">
+<SceneCard caption="FIG.22b — the Szilard engine on a loop. MEASURE: the demon sees the molecule's side and drops a partition. EXTRACT: the partition becomes a piston the molecule pushes out, yielding W = k_BT ln 2. ERASE: resetting the demon's one-bit memory dissipates k_BT ln 2 — Landauer's price. The ledger keeps score; the net work is zero, and the second law walks away intact.">
   <SzilardEngineScene />
 </SceneCard>
 

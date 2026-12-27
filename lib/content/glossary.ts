@@ -5392,6 +5392,240 @@ export const GLOSSARY: readonly GlossaryTerm[] = [
       { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
     ],
   },
+  // ── Thermodynamics, added 2026-12-27 for the branch rewrite ──
+  {
+    slug: "thermal-expansion",
+    category: "phenomenon",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "what-is-temperature" },
+    ],
+  },
+  {
+    slug: "thermal-conduction",
+    category: "phenomenon",
+    relatedPhysicists: ["joseph-fourier"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "how-heat-travels" },
+    ],
+  },
+  {
+    slug: "convection",
+    category: "phenomenon",
+    relatedPhysicists: ["count-rumford"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "how-heat-travels" },
+    ],
+  },
+  {
+    slug: "thermal-radiation",
+    category: "phenomenon",
+    relatedPhysicists: ["gustav-kirchhoff"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "how-heat-travels" },
+    ],
+  },
+  {
+    slug: "supercooling",
+    category: "phenomenon",
+    relatedPhysicists: ["daniel-fahrenheit"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "phase-changes-and-latent-heat" },
+    ],
+  },
+  {
+    slug: "thermodynamic-system",
+    category: "concept",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "internal-energy-and-the-first-law" },
+    ],
+  },
+  {
+    slug: "equation-of-state",
+    category: "concept",
+    relatedPhysicists: ["benoit-clapeyron", "johannes-van-der-waals"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+    ],
+  },
+  {
+    slug: "irreversible-process",
+    category: "concept",
+    relatedPhysicists: ["rudolf-clausius"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "work-and-pv-diagrams" },
+      { branchSlug: "thermodynamics", topicSlug: "entropy-and-the-clausius-inequality" },
+    ],
+  },
+  {
+    slug: "carnots-theorem",
+    category: "concept",
+    relatedPhysicists: ["sadi-carnot", "rudolf-clausius"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "heat-engines-and-carnot" },
+    ],
+  },
+  {
+    slug: "otto-cycle",
+    category: "concept",
+    relatedPhysicists: ["nikolaus-otto"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
+    ],
+  },
+  {
+    slug: "diesel-cycle",
+    category: "concept",
+    relatedPhysicists: ["rudolf-diesel"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
+    ],
+  },
+  {
+    slug: "rankine-cycle",
+    category: "concept",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "engine-cycles" },
+    ],
+  },
+  {
+    slug: "gibbs-paradox",
+    category: "concept",
+    relatedPhysicists: ["josiah-willard-gibbs"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "boltzmanns-entropy-formula" },
+    ],
+  },
+  {
+    slug: "h-theorem",
+    category: "concept",
+    relatedPhysicists: ["ludwig-boltzmann", "josef-loschmidt"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-arrow-of-time" },
+    ],
+  },
+  {
+    slug: "van-der-waals-equation",
+    category: "concept",
+    relatedPhysicists: ["johannes-van-der-waals"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+    ],
+  },
+  {
+    slug: "mole",
+    category: "unit",
+    relatedPhysicists: ["amedeo-avogadro"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-ideal-gas-law" },
+    ],
+  },
+  {
+    slug: "chemical-potential",
+    category: "concept",
+    relatedPhysicists: ["josiah-willard-gibbs"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "free-energies-and-maxwells-demon" },
+      { branchSlug: "thermodynamics", topicSlug: "bose-and-fermi-statistics" },
+    ],
+  },
+  {
+    slug: "bose-einstein-distribution",
+    category: "concept",
+    relatedPhysicists: ["satyendra-nath-bose", "albert-einstein"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "bose-and-fermi-statistics" },
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+    ],
+  },
+  {
+    slug: "fermi-dirac-distribution",
+    category: "concept",
+    relatedPhysicists: ["paul-dirac"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "bose-and-fermi-statistics" },
+    ],
+  },
+  {
+    slug: "thermal-de-broglie-wavelength",
+    category: "concept",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-partition-function" },
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+    ],
+  },
+  {
+    slug: "vapour-pressure",
+    category: "concept",
+    relatedPhysicists: ["rudolf-clausius", "benoit-clapeyron"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
+    ],
+  },
+  {
+    slug: "correlation-length",
+    category: "concept",
+    relatedPhysicists: ["kenneth-wilson"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "critical-phenomena-and-universality" },
+      { branchSlug: "thermodynamics", topicSlug: "the-ising-model" },
+    ],
+  },
+  {
+    slug: "premelting",
+    category: "phenomenon",
+    relatedPhysicists: ["michael-faraday"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-clausius-clapeyron-relation" },
+    ],
+  },
+  {
+    slug: "refrigerant",
+    category: "concept",
+    relatedPhysicists: ["thomas-midgley"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "refrigerators-and-heat-pumps" },
+    ],
+  },
+  {
+    slug: "dilution-refrigerator",
+    category: "instrument",
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "the-approach-to-absolute-zero" },
+    ],
+  },
+  {
+    slug: "bose-einstein-condensate",
+    category: "phenomenon",
+    relatedPhysicists: ["satyendra-nath-bose", "albert-einstein", "eric-cornell", "carl-wieman", "wolfgang-ketterle"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+    ],
+  },
+  {
+    slug: "superfluidity",
+    category: "phenomenon",
+    relatedPhysicists: ["lev-landau"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+    ],
+  },
+  {
+    slug: "evaporative-cooling",
+    category: "concept",
+    relatedPhysicists: ["eric-cornell", "carl-wieman", "wolfgang-ketterle"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "bose-einstein-condensation" },
+    ],
+  },
+  {
+    slug: "dissipative-structure",
+    category: "concept",
+    relatedPhysicists: ["ilya-prigogine"],
+    relatedTopics: [
+      { branchSlug: "thermodynamics", topicSlug: "thermodynamics-meets-life" },
+    ],
+  },
 ];
 
 export function getTerm(slug: string): GlossaryTerm | undefined {

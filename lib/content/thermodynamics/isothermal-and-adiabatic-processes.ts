@@ -1,6 +1,7 @@
 // Thermodynamics · isothermal-and-adiabatic-processes — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { R } from "./constants";
 
 const TOPIC = "isothermal-and-adiabatic-processes";
@@ -86,3 +87,54 @@ export const equations: readonly Equation[] = [
     terms: ["adiabatic-process", "adiabatic-exponent", "isentropic-process"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {
+  BicyclePumpScene: {
+    namespace: "bicyclePump",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "temperature", color: "var(--color-red)" },
+      { key: "pressure" },
+      { key: "ratio" },
+      { key: "escaped", color: "var(--color-mint)" },
+      { key: "sealed", color: "var(--color-amber)" },
+      { key: "room", color: "var(--color-cyan)" },
+    ],
+    controls: [{ key: "stroke" }, { key: "presets" }],
+    formulas: [
+      { key: "limit", tex: "T = T_0\\left(\\dfrac{V_1}{V}\\right)^{\\gamma-1}" },
+      {
+        key: "leak",
+        tex: "\\dfrac{dT}{dt} = -(\\gamma-1)\\,\\dfrac{T}{V}\\,\\dfrac{dV}{dt} - \\dfrac{T-T_0}{\\tau}",
+      },
+    ],
+    trySteps: 4,
+    terms: ["adiabatic-process", "isothermal-process", "first-law-of-thermodynamics"],
+    physicists: ["simeon-denis-poisson"],
+    equations: [],
+    problems: [],
+  },
+  IsothermalVsAdiabaticScene: {
+    namespace: "isothermalVsAdiabatic",
+    prose: { before: 1, after: 1 },
+    readouts: [
+      { key: "adPressure", color: "var(--color-cyan)" },
+      { key: "adTemperature", color: "var(--color-cyan)" },
+      { key: "adWork", color: "var(--color-cyan)" },
+      { key: "isoPressure", color: "var(--color-red)" },
+      { key: "isoWork", color: "var(--color-red)" },
+    ],
+    controls: [{ key: "volume" }, { key: "gas" }],
+    formulas: [
+      { key: "adiabat", tex: "p = p_1\\left(\\dfrac{V_1}{V}\\right)^{\\gamma}" },
+      { key: "isotherm", tex: "p = \\dfrac{p_1V_1}{V}" },
+    ],
+    trySteps: 4,
+    terms: ["adiabatic-process", "isothermal-process", "pv-diagram"],
+    physicists: ["simeon-denis-poisson"],
+    equations: [],
+    problems: [],
+  },
+};

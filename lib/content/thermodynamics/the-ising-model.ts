@@ -1,6 +1,7 @@
 // Thermodynamics · the-ising-model — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation } from "../types";
+import type { Equation, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 import { K_B } from "./constants";
 
 const TOPIC = "the-ising-model";
@@ -107,3 +108,7 @@ export const equations: readonly Equation[] = [
     terms: ["monte-carlo-method", "ising-model", "boltzmann-factor"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

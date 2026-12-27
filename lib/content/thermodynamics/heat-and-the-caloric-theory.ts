@@ -1,6 +1,7 @@
 // Thermodynamics § 02 · heat-and-the-caloric-theory — structure only: equations.
 // Wording lives in messages/<locale>/equations/<slug>.json.
-import type { Equation, EquationSymbol } from "../types";
+import type { Equation, EquationSymbol, Problem } from "../types";
+import type { FigureGuide } from "../figure-guides";
 
 const TOPIC = "heat-and-the-caloric-theory";
 const DT: EquationSymbol = { key: "DT", tex: "\\Delta T", unit: "K" };
@@ -41,3 +42,7 @@ export const equations: readonly Equation[] = [
     terms: ["mechanical-equivalent-of-heat", "joule", "calorie"],
   },
 ];
+
+export const problems: readonly Problem[] = [];
+
+export const guides: Readonly<Record<string, FigureGuide>> = {};

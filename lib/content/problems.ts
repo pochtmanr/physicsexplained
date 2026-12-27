@@ -3,6 +3,7 @@ import { circularMotion, frictionAndDrag, newtonsLaws, projectiles, rotatingFram
 import { ELECTROMAGNETISM_PROBLEMS } from "./electromagnetism";
 import { QUANTUM_PROBLEMS } from "./quantum";
 import { RELATIVITY_PROBLEMS } from "./relativity";
+import { THERMODYNAMICS_PROBLEMS } from "./thermodynamics";
 
 /**
  * Structural metadata for every problem on the site.
@@ -984,6 +985,7 @@ export const PROBLEMS: readonly Problem[] = [
   },
   ...QUANTUM_PROBLEMS,
   ...RELATIVITY_PROBLEMS,
+  ...THERMODYNAMICS_PROBLEMS,
 ];
 
 export function getProblem(id: string): Problem | undefined {

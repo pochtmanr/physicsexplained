@@ -19,7 +19,7 @@ import { UnattainabilityScene } from "@/components/physics/the-third-law/unattai
 ]}>
 
 <TopicHeader
-  eyebrow="FIG.27 · APPLICATIONS"
+  eyebrow="FIG.30 · APPLICATIONS"
   title="THE THIRD LAW"
   subtitle="The universe has a floor, and you can never quite touch it."
 />
@@ -62,7 +62,7 @@ The first law says you cannot win. The second says you cannot break even. The th
 
 <Section index={3} title="Unattainability">
 
-<SceneCard caption="FIG.27b — the unattainability staircase. Two entropy curves for a paramagnetic salt: weak field (cyan) and strong field (magenta). One cooling cycle is a two-move hop between them — straight down (isothermal magnetisation, entropy leaving to the bath at fixed T) then straight left (adiabatic demagnetisation, entropy fixed, so temperature is the only thing that can give). Drag the step count up and watch the staircase march toward T = 0 without arriving. The red dot is the reason: both curves are pinned to the same point at T = 0, which is exactly what Nernst's theorem asserts, so the vertical gap the cycle exploits closes as fast as the staircase descends. If the curves met anywhere else, one step would land on zero.">
+<SceneCard caption="FIG.30b — the unattainability staircase. Two entropy curves for a paramagnetic salt: weak field (cyan) and strong field (magenta). One cooling cycle is a two-move hop between them — straight down (isothermal magnetisation, entropy leaving to the bath at fixed T) then straight left (adiabatic demagnetisation, entropy fixed, so temperature is the only thing that can give). Drag the step count up and watch the staircase march toward T = 0 without arriving. The red dot is the reason: both curves are pinned to the same point at T = 0, which is exactly what Nernst's theorem asserts, so the vertical gap the cycle exploits closes as fast as the staircase descends. If the curves met anywhere else, one step would land on zero.">
   <UnattainabilityScene />
 </SceneCard>
 
@@ -86,7 +86,7 @@ So unattainability is not a fourth postulate bolted onto the third law. It *is* 
 
 <Section index={4} title="Ice cheats">
 
-<SceneCard caption="FIG.27a — S(T) as T → 0 for three substances. All three carry the same Debye T³ tail and differ only in where they land at the axis: a perfect crystal (cyan) at exactly zero, ice (magenta) at Pauling's R ln(3/2) = 3.37 J/(mol·K), and a glass (amber) at whatever configurational disorder it froze in at T_g. Drag the cursor to read S off each curve. Note that ice's curve is the crystal's, shifted up by a constant — which is precisely why ice does not violate Nernst, whose claim is about entropy *differences*.">
+<SceneCard caption="FIG.30a — S(T) as T → 0 for three substances. All three carry the same Debye T³ tail and differ only in where they land at the axis: a perfect crystal (cyan) at exactly zero, ice (magenta) at Pauling's R ln(3/2) = 3.37 J/(mol·K), and a glass (amber) at whatever configurational disorder it froze in at T_g. Drag the cursor to read S off each curve. Note that ice's curve is the crystal's, shifted up by a constant — which is precisely why ice does not violate Nernst, whose claim is about entropy *differences*.">
   <ThirdLawEntropyScene />
 </SceneCard>
 
@@ -104,7 +104,7 @@ Read this as: ice has about $(3/2)^N$ equally good ground states rather than one
 
 This is <Term slug="residual-entropy" />, and ice is not alone. Carbon monoxide is nearly symmetric — CO and OC are almost the same shape — so it freezes either way round, stranding about $R\ln 2 \approx 5.76$ J/(mol·K) (measured: $4.6$). A glass strands more, for a different reason: it is not in equilibrium at all. Cooled through its glass transition it stops being able to find its ground state and freezes a snapshot of wherever it was, so its residual entropy records how fast you cooled it.
 
-So what survives? Look at FIG.27a again: ice's curve is the crystal's, *shifted up by a constant* — and a constant cancels out of every difference. Nernst's $\Delta S \to 0$ is untouched by residual entropy, which is why his theorem, the weaker-looking one, is exactly true. Planck's sharpening is the one with a qualifier, and "perfect crystal" is that qualifier doing its job. Ice does not break the third law. It breaks a stronger claim the third law was careful not to make.
+So what survives? Look at FIG.30a again: ice's curve is the crystal's, *shifted up by a constant* — and a constant cancels out of every difference. Nernst's $\Delta S \to 0$ is untouched by residual entropy, which is why his theorem, the weaker-looking one, is exactly true. Planck's sharpening is the one with a qualifier, and "perfect crystal" is that qualifier doing its job. Ice does not break the third law. It breaks a stronger claim the third law was careful not to make.
 
 </Section>
 
@@ -130,7 +130,7 @@ The practical meaning is brutal. Heat capacity is also how much heat a sample ca
 
 **Thermal expansion vanishes.** A Maxwell relation ties the expansion coefficient to an entropy derivative, $\alpha \propto (\partial S/\partial P)_T$, and since $S \to 0$ regardless of pressure, that derivative vanishes too. Below about 30 K, differential contraction between dissimilar materials essentially stops — which is why a dilution refrigerator does not tear itself apart.
 
-**Coefficients of performance collapse.** We met this in [FIG.25](/thermodynamics/refrigerators-and-heat-pumps): $\mathrm{COP}_{\text{fridge}} \to 0$ as $T_c \to 0$. The second law sets the price of pumping heat uphill; the third says the price diverges at the bottom.
+**Coefficients of performance collapse.** We met this in [FIG.28](/thermodynamics/refrigerators-and-heat-pumps): $\mathrm{COP}_{\text{fridge}} \to 0$ as $T_c \to 0$. The second law sets the price of pumping heat uphill; the third says the price diverges at the bottom.
 
 </Section>
 
