@@ -13,7 +13,6 @@ export interface PlaygroundCardData {
   added: string;
   image: string;
   focus?: "bottom" | "right";
-  tries: { id: string; title: string; text: string; href: string }[];
   topics: { href: string; title: string }[];
   terms: { href: string; title: string }[];
 }

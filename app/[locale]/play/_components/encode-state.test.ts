@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { wormholeSchema } from "@/components/playgrounds/wormhole/schema";
 import { encodeState, decodeState } from "./encode-state";
-import { stateQuery } from "./state-query";
 
 const flatSchema = z.object({
   L: z.number().default(1.0),
@@ -79,10 +78,5 @@ describe("encode-state — short mode", () => {
   it("drops one bad field, not the others", () => {
     const read = decodeState(new URLSearchParams("mode=explore&width=900&l=3&kind=square&theme=dark"), wormholeSchema, "short");
     expect(read).toEqual({ ...start, mode: "explore", l: 3 });
-  });
-
-  it("writes the wormhole's example links short and the others as before", () => {
-    expect(stateQuery("wormhole", { mode: "story", chapter: 6 })).toBe("chapter=6");
-    expect(stateQuery("black-hole", { preset: "m87" })).toMatch(/^s=/);
   });
 });

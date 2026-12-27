@@ -6,7 +6,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { ShareButton } from "@/components/saved/share-button";
 import { localePath } from "@/lib/i18n-path";
 import type { PlaygroundCardData } from "./playground-card-data";
-import { Badge3D, LaunchButton, PlaygroundPicture, RatingMark, TermLinks, TopicLinks, TryList } from "./playground-bits";
+import { Badge3D, LaunchButton, PlaygroundPicture, RatingMark, TermLinks, TopicLinks } from "./playground-bits";
 import { StarRating } from "./star-rating";
 import styles from "./playground.module.css";
 
@@ -73,8 +73,6 @@ export function PlaygroundPopup({ card, onClose }: { card: PlaygroundCardData | 
       <div className="mt-4">
         <StarRating slug={shown.slug} />
       </div>
-      <h3 className={styles.popupHeading}>{t("tryTitle")}</h3>
-      <TryList tries={shown.tries} />
       <h3 className={styles.popupHeading}>{t("topicsTitle")}</h3>
       <TopicLinks links={shown.topics} />
       <h3 className={styles.popupHeading}>{t("termsTitle")}</h3>
