@@ -87,27 +87,6 @@ export function LaunchButton({ card, className }: { card: Pick<PlaygroundCardDat
   );
 }
 
-/** The experiments to start from; each opens the simulation already set up. */
-export function TryList({ tries, wide = false }: { tries: PlaygroundCardData["tries"]; wide?: boolean }) {
-  return (
-    <ul className={clsx("grid gap-2 sm:grid-cols-2", wide && "xl:grid-cols-4")}>
-      {tries.map((item) => (
-        <li key={item.id}>
-          <Link href={item.href} prefetch={false} className={styles.tryCard}>
-            <span className={styles.tryTitle}>
-              {item.title}
-              <span aria-hidden="true" className={styles.tryPlay}>
-                <PlayMark size={11} />
-              </span>
-            </span>
-            <span className={styles.tryText}>{item.text}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /** Articles to read next. */
 export function TopicLinks({ links }: { links: PlaygroundCardData["topics"] }) {
   return (

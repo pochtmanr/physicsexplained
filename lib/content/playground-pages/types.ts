@@ -31,6 +31,7 @@ export interface PlaygroundPage {
   line: Text;
   /** Two or three sentences: what you do in it and what you see. */
   summary: Text;
+  /** Shown in the iOS app; the website has one launch button instead. */
   tries: readonly PlaygroundTry[];
   /** The physics, in short titled parts. */
   how: readonly { title: Text; text: Text }[];

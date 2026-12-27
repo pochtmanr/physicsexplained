@@ -427,60 +427,6 @@
   color: var(--color-fg-0);
 }
 
-.tryCard {
-  display: block;
-  height: 100%;
-  padding: 0.875rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--color-fg-4) 70%, transparent);
-  border-radius: var(--radius-tile);
-  background: var(--color-surface-3);
-  outline: none;
-  transition:
-    transform var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
-}
-
-.tryCard:focus-visible {
-  outline: 2px solid var(--color-magenta);
-  outline-offset: 2px;
-}
-
-.tryCard:active {
-  transform: scale(0.98);
-}
-
-.tryTitle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  color: var(--color-fg-0);
-  font-size: 1rem;
-}
-
-.tryPlay {
-  color: var(--color-fg-3);
-  transition: color var(--duration-fast) var(--ease-standard);
-}
-
-@media (hover: hover) {
-  .tryCard:hover {
-    border-color: var(--color-magenta);
-  }
-
-  .tryCard:hover .tryPlay {
-    color: var(--color-magenta);
-  }
-}
-
-.tryText {
-  display: block;
-  margin-top: 0.25rem;
-  color: var(--color-fg-2);
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-
 .topicLink {
   display: flex;
   min-height: 2.75rem;
@@ -640,7 +586,6 @@
   .card,
   .picture img,
   .play,
-  .tryCard,
   .star {
     transition: none;
   }
@@ -660,7 +605,6 @@
   .heroPicture:hover .picture img,
   .play:hover,
   .play:active,
-  .tryCard:active,
   .star:hover,
   .star:active {
     transform: none;

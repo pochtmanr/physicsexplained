@@ -23,7 +23,6 @@ import {
   RatingMark,
   TermLinks,
   TopicLinks,
-  TryList,
 } from "../_components/playground-bits";
 import { playgroundCard, playgroundCards } from "../_components/playground-data";
 import styles from "../_components/playground.module.css";
@@ -148,10 +147,6 @@ export default async function PlaygroundPage({ params }: { params: Params }) {
             </Link>
           </div>
         </section>
-
-        <Section id="try" title={t("ui.tryTitle")}>
-          <TryList tries={card.tries} wide={card.tries.length === 4} />
-        </Section>
 
         <Section id="how" title={t("ui.howTitle")}>
           <div className={clsx(surface.card, "grid gap-x-12 gap-y-8 p-5 md:p-8 lg:grid-cols-2")}>
