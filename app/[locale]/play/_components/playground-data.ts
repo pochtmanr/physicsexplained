@@ -36,7 +36,7 @@ export async function playgroundCard(info: PlaygroundInfo, locale: string): Prom
       id: item.id,
       title: textIn(item.title, locale),
       text: textIn(item.text, locale),
-      href: `/play/${info.slug}/run?${stateQuery(item.state)}`,
+      href: `/play/${info.slug}/run?${stateQuery(info.slug, item.state)}`,
     })),
     topics: info.topics
       .filter((ref) => isPublished("topic", `${ref.branch}/${ref.topic}`))

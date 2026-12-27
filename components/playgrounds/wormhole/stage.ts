@@ -6,8 +6,9 @@ import { OutsideLayer } from "./outside-layer";
 import { HALF, buildRayTable, type RayTable } from "./ray-table";
 import type { ViewId } from "./schema";
 import { ShapeLayer } from "./shape-layer";
-import { EYE_UNIFORMS, eyeFragment, eyeVertex } from "./sky-shader";
+import { EYE_IMAGES, EYE_UNIFORMS, eyeFragment, eyeVertex } from "./sky-shader";
 import type { Scene } from "./story";
+import { SkyImages } from "./textures";
 
 /** CSS pixels from the top left. */
 export interface Rect {
@@ -40,8 +41,17 @@ export class Stage {
   private shape: ShapeLayer | null = null;
   private outside: OutsideLayer | null = null;
   private shadowed = false;
+  readonly images: SkyImages;
+  /** Stands in for an image that is not there; the shader does not read it. */
+  private readonly blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
 
-  constructor(private readonly gl: THREE.WebGLRenderer) {
+  constructor(
+    private readonly gl: THREE.WebGLRenderer,
+    onProgress: (progress: number) => void,
+  ) {
+    const small = gl.capabilities.maxTextureSize < 4096 || Math.min(window.innerWidth, window.innerHeight) < 600;
+    this.images = new SkyImages(small, onProgress, (texture) => gl.initTexture(texture));
+    this.blank.needsUpdate = true;
     this.texture = new THREE.DataTexture(this.data, HALF * 2, 1, THREE.RGBAFormat, THREE.FloatType);
     this.texture.minFilter = THREE.NearestFilter;
     this.texture.magFilter = THREE.NearestFilter;
@@ -51,6 +61,8 @@ export class Stage {
         value: type === "float" ? 0 : type === "vec2" ? new THREE.Vector2() : type === "vec3" ? new THREE.Vector3() : new THREE.Vector4(),
       };
     }
+    for (const [, name] of EYE_IMAGES) uniforms[name] = { value: this.blank };
+    uniforms.uSkyTexels.value = (small ? 2048 : 4096) / (2 * Math.PI);
     uniforms.uBuoyOurs.value.set(...BUOY_OURS);
     uniforms.uBuoyOther.value.set(...BUOY_OTHER);
     this.eye = new THREE.ShaderMaterial({ vertexShader: eyeVertex, fragmentShader: eyeFragment, uniforms, depthTest: false, depthWrite: false });
@@ -132,6 +144,8 @@ export class Stage {
       u.uTime.value = seconds % 1000;
       u.uFates.value.set(FATE[table.fates[0]], FATE[table.fates[1]]);
       u.uMeets.value.set(...(table.meets.flat().map(Number) as [number, number, number, number]));
+      for (const [name, texture] of this.images.textures) u[name].value = texture;
+      u.uImages.value.set(...this.images.shown);
       u.uShow.value.set(s.grid, s.kind === "bridge" ? 0 : s.rings, s.markers, s.light);
       gl.render(this.eyeScene, this.flat);
       return;
@@ -166,6 +180,8 @@ export class Stage {
   }
 
   dispose() {
+    this.images.dispose();
+    this.blank.dispose();
     this.texture.dispose();
     this.eye.dispose();
     this.quad.dispose();

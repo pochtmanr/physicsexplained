@@ -1,11 +1,12 @@
 "use client";
-import { useMemo, type CSSProperties } from "react";
+import { useMemo, type CSSProperties, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUpRight, Atom, BookOpen, Circle, Globe, Layers, RotateCcw, Sparkles, Target } from "@/components/ui/icons";
+import { ArrowRight, ArrowUpRight, Atom, BookOpen, Globe, Layers, Moon, RotateCcw, Sparkles, Target } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
-import { PanelCardGrid, PanelReadout, PanelSection, PanelSegmented, PanelSlider, PanelToggleCard } from "@/components/playgrounds/_panel";
+import { PanelCard, PanelCardGrid, PanelReadout, PanelSection, PanelSegmented, PanelSlider, PanelToggleCard } from "@/components/playgrounds/_panel";
 import { PlaygroundSide } from "@/components/playgrounds/_panel/playground-side";
 import { closingSeconds, lengthParts, power, speedParts, timeParts, verdict } from "./format";
+import { placeEnd, stopAt, type Stop } from "./explore";
 import { BridgeGraphs, ShapeGraphs, betaOf, type FrameListeners, type GraphLabels } from "./graphs";
 import { safeSpeed, throatTensionPa, tideG, tunnelHalf, type Shape, type WormholeKind } from "./physics";
 import { KINDS, LIMITS, VIEWS, type ViewId, type WormholeState } from "./schema";
@@ -18,11 +19,14 @@ interface Props {
   open: boolean;
   dragMode: DragMode;
   listeners: FrameListeners;
+  /** The mouth is behind the traveller. */
+  away: boolean;
   onOpenChange: (open: boolean) => void;
   onChange: (next: Partial<WormholeState>) => void;
   onKind: (kind: WormholeKind) => void;
   onDragMode: (mode: DragMode) => void;
   onLookBack: () => void;
+  onFly: (stop: Stop) => void;
   onStory: () => void;
 }
 
@@ -40,8 +44,59 @@ const THEORIES = [
 ] as const;
 const TAG_COLOR = { exact: "var(--color-cyan)", exotic: "var(--color-magenta)", idea: "var(--color-amber)" } as const;
 const VERDICT_COLOR = { fine: "var(--color-cyan)", hard: "var(--color-amber)", deadly: "var(--color-magenta)" } as const;
+/** The full list, with licences: SOURCES.md. */
+const CREDITS = [
+  { id: "sky", href: "https://svs.gsfc.nasa.gov/4851" },
+  { id: "nebula", href: "https://commons.wikimedia.org/wiki/File:NGC_3372a-12k_res.jpg" },
+  { id: "planets", href: "https://www.solarsystemscope.com/textures/" },
+  { id: "licence", href: "https://creativecommons.org/licenses/by/4.0/" },
+] as const;
 /** Masses in Suns: a small black hole, Sagittarius A*, M87*. */
 const MASSES = { ten: 10, sgrA: 4.3e6, m87: 6.5e9 } as const;
+
+const DRAWING = { fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+/** A small drawing of what each view shows. */
+const VIEW_PICTURE: Record<ViewId, ReactNode> = {
+  eye: (
+    <>
+      <path d="M4 14c4.5-6.5 9-9.5 14-9.5s9.5 3 14 9.5c-4.5 6.5-9 9.5-14 9.5S8.5 20.5 4 14Z" />
+      <circle cx="18" cy="14" r="4.5" />
+    </>
+  ),
+  shape: (
+    <>
+      <ellipse cx="18" cy="5" rx="13" ry="3" />
+      <ellipse cx="18" cy="23" rx="13" ry="3" />
+      <path d="M5 5c7 1.5 9.5 5 9.5 9S12 21.5 5 23M31 5c-7 1.5-9.5 5-9.5 9s2.5 7.5 9.5 9" />
+    </>
+  ),
+  outside: (
+    <>
+      <circle cx="18" cy="14" r="5" />
+      <path d="M3 14c6-8.5 11-10.5 15-10.5S27 6 33 17M3 14c6 8.5 11 10.5 15 10.5S27 22 33 11" />
+    </>
+  ),
+};
+
+/** Our side, the throat and the other side on one line, with the traveller on it. */
+function PlaceMap({ state, labels }: { state: WormholeState; labels: Record<Stop | "you", string> }) {
+  const bridge = state.kind === "bridge";
+  const end = placeEnd(state);
+  const at = Math.min(1, Math.max(0, 0.5 - state.l / (2 * end)));
+  return (
+    <div className={styles.map} data-bridge={bridge || undefined}>
+      <div className={styles.mapLine} role="img" aria-label={`${labels.you}: ${labels[stopAt(state)]}`}>
+        <span className={styles.mapThroat} />
+        <span className={styles.mapYou} style={{ insetInlineStart: `${(at * 100).toFixed(1)}%` }} />
+      </div>
+      <div className={styles.mapNames} aria-hidden="true">
+        <span>{labels.ours}</span>
+        <span>{labels.throat}</span>
+        <span>{labels.other}</span>
+      </div>
+    </div>
+  );
+}
 
 function Slider({ label, text, ...rest }: { label: string; text: string; value: number; min: number; max: number; scale?: "linear" | "log"; step?: number; detents?: number[]; onChange: (v: number) => void }) {
   return (
@@ -55,7 +110,7 @@ function Slider({ label, text, ...rest }: { label: string; text: string; value: 
   );
 }
 
-export function SidePanel({ state, open, dragMode, listeners, onOpenChange, onChange, onKind, onDragMode, onLookBack, onStory }: Props) {
+export function SidePanel({ state, open, dragMode, listeners, away, onOpenChange, onChange, onKind, onDragMode, onLookBack, onFly, onStory }: Props) {
   const t = useTranslations("play.wormhole");
   const locale = useLocale();
   const nf = useMemo(() => new Intl.NumberFormat(locale, { maximumSignificantDigits: 3 }), [locale]);
@@ -81,7 +136,7 @@ export function SidePanel({ state, open, dragMode, listeners, onOpenChange, onCh
   );
 
   return (
-    <PlaygroundSide title={t("title")} sceneId="WormholePlayground" aiPromptKey="play.wormhole.aiPrompt" open={open} onOpenChange={onOpenChange}>
+    <PlaygroundSide title={t("title")} sceneId="WormholePlayground" aiPromptKey="play.wormhole.aiPrompt" open={open} onOpenChange={onOpenChange} openLabel={t("controls")} exitLabel={t("exit")}>
       <PanelSegmented<WormholeKind>
         label={t("pickKind")}
         value={kind}
@@ -91,8 +146,10 @@ export function SidePanel({ state, open, dragMode, listeners, onOpenChange, onCh
       />
 
       <PanelSection>
-        <p className={styles.kicker}>{t(`kinds.${kind}.kicker`)}</p>
-        <h3 className={styles.name}>{t(`kinds.${kind}.name`)}</h3>
+        <div className={styles.head}>
+          <p className={styles.kicker}>{t(`kinds.${kind}.kicker`)}</p>
+          <h3 className={styles.name}>{t(`kinds.${kind}.name`)}</h3>
+        </div>
         <p className={styles.story}>{t(`kinds.${kind}.story`)}</p>
         <button type="button" className={styles.button} onClick={onStory}>
           <BookOpen size={14} aria-hidden="true" />
@@ -106,9 +163,56 @@ export function SidePanel({ state, open, dragMode, listeners, onOpenChange, onCh
           value={state.view}
           onChange={(view) => onChange({ view })}
           columns={3}
-          options={VIEWS.filter((v) => v !== "outside" || !bridge).map((id) => ({ value: id, label: t(`views.${id}`) }))}
+          options={VIEWS.filter((v) => v !== "outside" || !bridge).map((id) => ({
+            value: id,
+            label: (
+              <span className={styles.view}>
+                <svg viewBox="0 0 36 28" aria-hidden="true" {...DRAWING}>{VIEW_PICTURE[id]}</svg>
+                {t(`views.${id}`)}
+              </span>
+            ),
+          }))}
         />
         <p className={styles.caption}>{t(`viewHints.${state.view}`)}</p>
+      </PanelSection>
+
+      <PanelSection title={t("whereTitle")}>
+        <PanelCard>
+          <PlaceMap state={state} labels={{ ours: t("stops.ours"), throat: t("stops.throat"), other: t("stops.other"), you: t("graphs.you") }} />
+        </PanelCard>
+        <div className={styles.readout}>
+          <PanelReadout
+            items={[
+              { label: t("fromThroat"), value: `${nf.format(Math.abs(state.l))} ${bridge ? "rₛ" : "ρ"}`, wide: bridge },
+              ...(bridge ? [] : [{ label: t("thatIs"), value: unit(lengthParts(Math.abs(state.l) * state.throat)) }]),
+            ]}
+          />
+        </div>
+        {bridge ? null : (
+          <div className={styles.buttons}>
+            <button type="button" className={styles.button} onClick={() => onFly(stopAt(state) === "ours" ? "other" : "ours")}>
+              <ArrowRight size={14} aria-hidden="true" className="rtl:-scale-x-100" />
+              {t(stopAt(state) === "ours" ? "flyThrough" : "where.home")}
+            </button>
+            <button type="button" className={styles.button} onClick={onLookBack}>
+              <RotateCcw size={14} aria-hidden="true" />
+              {t(away ? "where.turn" : "lookBack")}
+            </button>
+          </div>
+        )}
+        <div className={styles.drag}>
+          <span>{t("dragTitle")}</span>
+          <PanelSegmented<DragMode>
+            label={t("dragTitle")}
+            value={dragMode}
+            onChange={onDragMode}
+            options={[
+              { value: "orbit", label: t("dragOrbit") },
+              { value: "look", label: t("dragLook") },
+            ]}
+          />
+        </div>
+        <p className={styles.caption}>{t(bridge ? "dragHintBridge" : "dragHint")}</p>
       </PanelSection>
 
       {kind === "film" ? (
@@ -127,32 +231,13 @@ export function SidePanel({ state, open, dragMode, listeners, onOpenChange, onCh
         </PanelSection>
       ) : null}
 
-      <PanelSection title={t("dragTitle")}>
-        <PanelSegmented<DragMode>
-          label={t("dragTitle")}
-          value={dragMode}
-          onChange={onDragMode}
-          options={[
-            { value: "orbit", label: t("dragOrbit") },
-            { value: "look", label: t("dragLook") },
-          ]}
-        />
-        <p className={styles.caption}>{t("dragHint")}</p>
-        {bridge ? null : (
-          <button type="button" className={styles.button} onClick={onLookBack}>
-            <RotateCcw size={14} aria-hidden="true" />
-            {t("lookBack")}
-          </button>
-        )}
-      </PanelSection>
-
       <PanelSection title={t("overlaysTitle")}>
         <PanelCardGrid>
           <PanelToggleCard icon={Globe} title={t("overlays.grid.title")} text={t("overlays.grid.text")} checked={state.grid} onChange={(grid) => onChange({ grid })} />
           {bridge ? null : (
             <>
               <PanelToggleCard icon={Target} title={t("overlays.rings.title")} text={t("overlays.rings.text")} checked={state.rings} onChange={(rings) => onChange({ rings })} />
-              <PanelToggleCard icon={Circle} title={t("overlays.markers.title")} text={t("overlays.markers.text")} accent="var(--color-amber)" checked={state.markers} onChange={(markers) => onChange({ markers })} />
+              <PanelToggleCard icon={Moon} title={t("overlays.markers.title")} text={t("overlays.markers.text")} accent="var(--color-blue)" checked={state.markers} onChange={(markers) => onChange({ markers })} />
               <PanelToggleCard icon={Sparkles} title={t("overlays.rays.title")} text={t("overlays.rays.text")} checked={state.rays} onChange={(rays) => onChange({ rays })} />
               <PanelToggleCard icon={Atom} title={t("overlays.exotic.title")} text={t("overlays.exotic.text")} accent="var(--color-magenta)" checked={state.exotic} onChange={(exotic) => onChange({ exotic })} />
             </>
@@ -184,9 +269,10 @@ export function SidePanel({ state, open, dragMode, listeners, onOpenChange, onCh
               {...LIMITS.speed} onChange={(speed) => onChange({ speed })}
             />
           </div>
-          <p className={styles.verdict} style={{ "--verdict": VERDICT_COLOR[outcome] } as CSSProperties}>
-            {t(`trip.${outcome}`)}
-          </p>
+          <div className={styles.verdict} style={{ "--verdict": VERDICT_COLOR[outcome] } as CSSProperties}>
+            <span aria-hidden="true" />
+            <p>{t(`trip.${outcome}`)}</p>
+          </div>
           <PanelReadout
             items={[
               { label: t("trip.tide"), value: `${power(tide, locale)} g` },
@@ -210,6 +296,7 @@ export function SidePanel({ state, open, dragMode, listeners, onOpenChange, onCh
       </PanelSection>
 
       <PanelSection title={t("theories.title")}>
+        <PanelCard>
         <ol className={styles.theories}>
           {THEORIES.map(([id, year, tag]) => (
             <li key={id} className={styles.theory}>
@@ -222,6 +309,7 @@ export function SidePanel({ state, open, dragMode, listeners, onOpenChange, onCh
             </li>
           ))}
         </ol>
+        </PanelCard>
       </PanelSection>
 
       <PanelSection title={t("readMore")}>
@@ -237,6 +325,16 @@ export function SidePanel({ state, open, dragMode, listeners, onOpenChange, onCh
 
       <PanelSection>
         <p className="text-xs leading-relaxed text-[var(--color-fg-2)]">{t("modelNote")}</p>
+        <p className={styles.credits}>
+          {t("credits.title")}{" "}
+          {CREDITS.map(({ id, href }, i) => (
+            <span key={id}>
+              {i ? "; " : null}
+              <a href={href} target="_blank" rel="noreferrer">{t(`credits.${id}`)}</a>
+            </span>
+          ))}
+          .
+        </p>
       </PanelSection>
     </PlaygroundSide>
   );

@@ -28,8 +28,8 @@ const color = (hex: string) => new THREE.Color(hex);
 const raw = (hex: string) => new THREE.Color().setStyle(hex, THREE.LinearSRGBColorSpace);
 const OURS = color("#5CC8F5");
 const OTHER = color("#FFA24D");
-const MARKER = color("#FF7A1F");
-const MARKER_OTHER = color("#3F8CFF");
+const MARKER = color("#3F8CFF");
+const MARKER_OTHER = color("#FF7A1F");
 const WHITE = color("#F4F8FF");
 
 const VERTEX = /* glsl */ `

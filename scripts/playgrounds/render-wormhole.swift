@@ -1,5 +1,5 @@
 // Draws one still of the wormhole on this Mac's GPU. Run by render-wormhole.ts:
-//   swift render-wormhole.swift <shader.metal> <uniforms.bin> <table.bin> <columns> <width> <height> <out.png>
+//   swift render-wormhole.swift <shader.metal> <uniforms.bin> <table.bin> <columns> <width> <height> <out.png> <image>...
 import CoreGraphics
 import Foundation
 import ImageIO
@@ -24,12 +24,32 @@ let od = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, widt
 od.usage = [.shaderWrite, .shaderRead]
 od.storageMode = .shared
 let out = device.makeTexture(descriptor: od)!
-let buffer = device.makeCommandQueue()!.makeCommandBuffer()!
+let queue = device.makeCommandQueue()!
+// Each image: width and height, then its pixels.
+let images: [MTLTexture] = try a.dropFirst(8).map { path in
+    let data = try Data(contentsOf: URL(fileURLWithPath: path))
+    return data.withUnsafeBytes { raw in
+        let w = Int(raw.load(as: UInt32.self)), h = Int(raw.load(fromByteOffset: 4, as: UInt32.self))
+        let d = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: w, height: h, mipmapped: true)
+        let texture = device.makeTexture(descriptor: d)!
+        texture.replace(region: MTLRegionMake2D(0, 0, w, h), mipmapLevel: 0, withBytes: raw.baseAddress! + 8, bytesPerRow: w * 4)
+        return texture
+    }
+}
+if !images.isEmpty {
+    let mips = queue.makeCommandBuffer()!
+    let blit = mips.makeBlitCommandEncoder()!
+    for texture in images { blit.generateMipmaps(for: texture) }
+    blit.endEncoding()
+    mips.commit()
+}
+let buffer = queue.makeCommandBuffer()!
 let encoder = buffer.makeComputeCommandEncoder()!
 encoder.setComputePipelineState(pipeline)
 uniforms.withUnsafeBytes { encoder.setBytes($0.baseAddress!, length: uniforms.count, index: 0) }
 encoder.setTexture(tableTexture, index: 0)
 encoder.setTexture(out, index: 1)
+for (i, texture) in images.enumerated() { encoder.setTexture(texture, index: i + 2) }
 encoder.dispatchThreads(
     MTLSize(width: width, height: height, depth: 1), threadsPerThreadgroup: MTLSize(width: 8, height: 8, depth: 1))
 encoder.endEncoding()

@@ -1,7 +1,7 @@
 "use client";
 import type { RefObject } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowLeft, ArrowRight, Eye, Pause, Play, SlidersHorizontal } from "@/components/ui/icons";
+import { ArrowLeft, ArrowRight, EyeOff, Pause, Play, SlidersHorizontal } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { CHAPTERS } from "./story";
 import styles from "./wormhole.module.css";
@@ -82,8 +82,8 @@ export function StoryPlayer({
             <ArrowRight size={15} aria-hidden="true" className="rtl:-scale-x-100" />
           </Button>
           <span className="flex-1" />
-          <Button variant="ghost" size="icon" onClick={onClean} aria-label={t("clean.enter")} title={t("clean.enter")}>
-            <Eye size={15} aria-hidden="true" />
+          <Button variant="ghost" size="icon" onClick={onClean} aria-label={t("hideControls")} title={t("hideControls")}>
+            <EyeOff size={15} aria-hidden="true" />
           </Button>
           <Button variant={finished ? "primary" : "ghost"} size="sm" onClick={onExplore}>
             <SlidersHorizontal size={14} aria-hidden="true" />

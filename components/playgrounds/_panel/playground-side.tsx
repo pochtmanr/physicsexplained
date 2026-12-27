@@ -11,7 +11,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { PanelSide } from ".";
 import styles from "./panel.module.css";
 
-function BackLink({ className }: { className?: string }) {
+function BackLink({ className, label }: { className?: string; /** Words beside the arrow. */ label?: string }) {
   const t = useTranslations("play");
   // From a running simulation, back to the page about it; from a frame, to the index.
   const about = /(\/play\/[^/]+)\/run\/?$/.exec(usePathname() ?? "")?.[1];
@@ -22,11 +22,12 @@ function BackLink({ className }: { className?: string }) {
       title={t("back")}
       className={buttonVariants({
         variant: "ghost",
-        size: "icon",
+        size: label ? "sm" : "icon",
         className: clsx("nav-link shrink-0", className),
       })}
     >
       <ArrowLeft size={15} aria-hidden="true" className="rtl:-scale-x-100" />
+      {label}
     </Link>
   );
 }
@@ -41,6 +42,8 @@ export function PlaygroundSide({
   aiPromptKey,
   open,
   onOpenChange,
+  openLabel,
+  exitLabel,
   children,
 }: {
   title: ReactNode;
@@ -48,6 +51,10 @@ export function PlaygroundSide({
   aiPromptKey: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Text of the pill that opens the card; "Info" by default. */
+  openLabel?: string;
+  /** Writes the way back out in words while the card is closed. */
+  exitLabel?: string;
   children: ReactNode;
 }) {
   const t = useTranslations("play.controls");
@@ -56,7 +63,7 @@ export function PlaygroundSide({
       title={title}
       open={open}
       onOpenChange={onOpenChange}
-      openLabel={t("info")}
+      openLabel={openLabel ?? t("info")}
       closeLabel={t("closeInfo")}
       wide
       headerStart={<BackLink />}
@@ -69,7 +76,7 @@ export function PlaygroundSide({
           </Suspense>
         </>
       }
-      closedExtra={<BackLink className={clsx(styles.glass, styles.backPill)} />}
+      closedExtra={<BackLink label={exitLabel} className={clsx(styles.glass, exitLabel ? styles.exitPill : styles.backPill)} />}
     >
       {children}
     </PanelSide>

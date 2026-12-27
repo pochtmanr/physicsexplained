@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useLocale, useTranslations } from "next-intl";
 import { usePlaygroundState } from "@/app/[locale]/play/_components/use-playground-state";
@@ -10,26 +10,29 @@ import { AdaptiveResolution } from "@/components/playgrounds/black-hole/black-ho
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import { BRIDGE_T } from "./bridge";
 import { MAX_ELEVATION } from "./camera";
-import { CleanBar } from "./clean-view";
 import { Controls } from "./controls";
-import { DEFAULT_AIM, Explorer, fit, fromStory, placeEnd, secondOf, seenView, type Aim } from "./explore";
+import { Button } from "@/components/ui/button";
+import { Eye } from "@/components/ui/icons";
+import { DEFAULT_AIM, Explorer, facing, fit, fromStory, isAway, secondOf, seenView, stopAt, stopPlace, walk, type Aim, type Stop } from "./explore";
 import type { FrameListeners } from "./graphs";
 import type { WormholeKind } from "./physics";
-import { VideoRecorder, canRecord, videoSize, type Aspect } from "./record";
 import { wormholeSchema, type WormholeState } from "./schema";
 import { SidePanel, type DragMode } from "./side-panel";
 import { Stage, type Layout } from "./stage";
 import { CHAPTERS, captionAlpha, captionAt, storyScene, type Scene } from "./story";
 import { StoryPlayer } from "./story-player";
+import { WhereNote } from "./where-note";
 import styles from "./wormhole.module.css";
 
 const INFO_OPEN_KEY = "play.wormhole.infoOpen";
-/** If WebGL never draws, the loader still has to go. */
+/** On a slow connection, or without WebGL, the loader still has to go. */
 const LOADER_TIMEOUT_MS = 8000;
 /** Throat radii a second on the way through. */
 const FLIGHT_SPEED = 1.1;
 /** Kruskal time a second after light is sent into the bridge. */
 const BRIDGE_SPEED = 0.24;
+/** Radians a second when the traveller turns round. */
+const TURN_SPEED = 2.4;
 /** How often a moving value is written back to the controls. */
 const WRITE_EVERY = 0.12;
 /** Wide enough for the side card to stand beside the picture. */
@@ -50,10 +53,10 @@ function layoutFor(width: number, height: number, rtl: boolean, sideWidth: numbe
   };
 }
 
-type Tick = (canvas: HTMLCanvasElement, stage: Stage, width: number, height: number, delta: number) => void;
+type Tick = (stage: Stage, width: number, height: number, delta: number) => void;
 
 /** Takes over drawing from the canvas: one call a frame. */
-function Drawing({ tick, onDrawn }: { tick: RefObject<Tick>; onDrawn: () => void }) {
+function Drawing({ tick, onProgress, onReady }: { tick: RefObject<Tick>; onProgress: (progress: number) => void; onReady: () => void }) {
   const gl = useThree((s) => s.gl);
   const stage = useRef<Stage | null>(null);
   const frames = useRef(0);
@@ -66,34 +69,32 @@ function Drawing({ tick, onDrawn }: { tick: RefObject<Tick>; onDrawn: () => void
   );
   // A priority above 0 turns the canvas's own render off.
   useFrame(({ size }, delta) => {
-    stage.current ??= new Stage(gl);
-    tick.current(gl.domElement, stage.current, size.width, size.height, Math.min(delta, 0.1));
-    frames.current += 1;
-    if (frames.current === 2) onDrawn();
+    stage.current ??= new Stage(gl, onProgress);
+    tick.current(stage.current, size.width, size.height, Math.min(delta, 0.1));
+    // The first picture people see already has its images.
+    if (stage.current.images.settled) frames.current += 1;
+    if (frames.current === 2) onReady();
   }, 1);
   return null;
 }
 
-/** Enough pixels for the video while one is being saved. */
-function RecordResolution({ aspect }: { aspect: number }) {
-  const setDpr = useThree((s) => s.setDpr);
-  const height = useThree((s) => s.size.height);
-  useEffect(() => {
-    setDpr(clamp(videoSize(aspect)[1] / Math.max(1, height), 1, 3));
-  }, [setDpr, height, aspect]);
-  return null;
-}
-
 export function WormholePlayground() {
-  const [state, setState, resetUrlState] = usePlaygroundState(wormholeSchema, "blob");
+  const [state, setState, resetUrlState] = usePlaygroundState(wormholeSchema, "short");
   const t = useTranslations("play.wormhole");
   const rtl = useLocale() === "he";
   const reduced = useReducedMotion();
   const story = state.mode === "story";
 
   const [drawn, setDrawn] = useState(false);
+  const [progress, setProgress] = useState(0);
+  /** The same as `drawn`, for the frame loop: nothing moves behind the loader. */
+  const open = useRef(false);
+  const reveal = useRef(() => {
+    open.current = true;
+    setDrawn(true);
+  });
   useEffect(() => {
-    const timer = setTimeout(() => setDrawn(true), LOADER_TIMEOUT_MS);
+    const timer = setTimeout(reveal.current, LOADER_TIMEOUT_MS);
     return () => clearTimeout(timer);
   }, []);
   const [infoOpen, changeInfoOpen] = usePanelOpen(INFO_OPEN_KEY);
@@ -106,20 +107,14 @@ export function WormholePlayground() {
   const [caption, setCaption] = useState(-1);
   const [dragMode, setDragMode] = useState<DragMode>("orbit");
   const [clean, setClean] = useState(false);
-  const [captions, setCaptions] = useState(true);
-  const [aspect, setAspect] = useState<Aspect>("free");
-  const [recording, setRecording] = useState(false);
-  const [recordable, setRecordable] = useState(false);
-  useEffect(() => setRecordable(canRecord()), []);
+  /** The mouth is behind the traveller. */
+  const [away, setAway] = useState(false);
 
   const host = useRef<HTMLDivElement>(null);
-  const frame = useRef<HTMLDivElement>(null);
   const insetButton = useRef<HTMLButtonElement>(null);
   const captionLine = useRef<HTMLParagraphElement>(null);
   const scrub = useRef<HTMLInputElement>(null);
   const listeners: FrameListeners = useRef(new Set<(scene: Scene) => void>());
-  const recorder = useRef<VideoRecorder | null>(null);
-  useEffect(() => () => recorder.current?.stop(), []);
 
   /** The newest settings, also between two renders. */
   const latest = useRef(state);
@@ -137,8 +132,10 @@ export function WormholePlayground() {
   const scene = useRef<Scene>(storyScene(state.chapter, 0));
   const explorer = useRef(new Explorer());
   const aim = useRef<Aim>({ ...DEFAULT_AIM });
-  /** Which way the trip goes: −1 to the other side, 1 back. */
-  const heading = useRef(-1);
+  /** Where the trip goes. */
+  const target = useRef<Stop>("other");
+  /** The turn of the head under way. */
+  const turning = useRef<number | null>(null);
   const [sent, setSent] = useState(false);
   /** A look round during the story; it goes back by itself. */
   const nudge = useRef({ yaw: 0, tilt: 0 });
@@ -161,37 +158,56 @@ export function WormholePlayground() {
     setFinished(false);
     setCaption(-1);
     setPlaying(play);
-    update({ mode: "story", chapter });
+    // The story sets the picture itself; only the reader's own numbers stay.
+    const { throat, speed, inset, rays } = latest.current;
+    update({ ...wormholeSchema.parse({}), throat, speed, inset, rays, mode: "story", chapter });
   }
 
   function leaveStory() {
     const taken = fromStory(scene.current, latest.current);
     aim.current = taken.aim;
     explorer.current.take(scene.current);
+    turning.current = null;
     setPlaying(false);
     setSent(scene.current.pulse > 0.5);
     update(taken.state);
   }
 
+  /** Flies to one of the three places, looking the way it goes. */
+  function flyTo(stop: Stop) {
+    const now = latest.current;
+    const place = stopPlace(now, stop);
+    if (now.kind === "bridge" || Math.abs(place - now.l) < 0.01) return;
+    target.current = stop;
+    const { lookYaw } = aim.current;
+    turning.current = facing(place < now.l ? 1 : -1, lookYaw);
+    aim.current.lookPitch = 0;
+    setPlaying(true);
+  }
+
+  function turnRound() {
+    const { lookYaw } = aim.current;
+    const { l } = latest.current;
+    turning.current = isAway(l, lookYaw) ? facing(l, lookYaw) : facing(l, lookYaw) + Math.PI;
+    aim.current.lookPitch = 0;
+  }
+
   function run() {
     if (playing) {
       setPlaying(false);
+      turning.current = null;
       return;
     }
     const now = latest.current;
     if (now.kind === "bridge") {
       if (!sent || now.time >= BRIDGE_T[1] - 0.02) update({ time: BRIDGE_T[0] });
       setSent(true);
-    } else {
-      const end = placeEnd(now);
-      heading.current = now.l <= -end + 0.05 || (now.l < 0 && heading.current > 0) ? 1 : -1;
-      // Face the way of travel, by the shorter turn.
-      const target = heading.current < 0 ? 0 : Math.PI;
-      const turns = Math.round((aim.current.lookYaw - target) / (2 * Math.PI));
-      aim.current.lookYaw = target + turns * 2 * Math.PI;
-      aim.current.lookPitch = 0;
+      setPlaying(true);
+      return;
     }
-    setPlaying(true);
+    // Carry on where the trip was going; from an end, to the other end.
+    const at = stopAt(now);
+    flyTo(at === "ours" ? "other" : at === "other" ? "ours" : target.current === "ours" ? "ours" : "other");
   }
 
   function toggle() {
@@ -203,48 +219,22 @@ export function WormholePlayground() {
     else setPlaying(!playing);
   }
 
+  /** Back to our side and to the first view, with the reader's settings kept. */
+  function goHome() {
+    aim.current = { ...DEFAULT_AIM };
+    turning.current = null;
+    setPlaying(false);
+    update({ l: stopPlace(latest.current, "ours") });
+  }
+
   function reset() {
     aim.current = { ...DEFAULT_AIM };
+    turning.current = null;
     setPlaying(false);
     setSent(false);
     resetUrlState();
     // The address without settings is the story; reset stays in free exploring.
     update({ ...wormholeSchema.parse({}), mode: "explore" });
-  }
-
-  function stopRecording() {
-    recorder.current?.stop();
-    recorder.current = null;
-  }
-
-  function record() {
-    if (recording) {
-      stopRecording();
-      return;
-    }
-    const box = frame.current;
-    if (!box) return;
-    try {
-      const font = getComputedStyle(box).fontFamily;
-      const name = story ? `wormhole-${state.chapter}` : "wormhole";
-      recorder.current = new VideoRecorder(box.clientWidth / box.clientHeight, font, rtl, name, () => {
-        recorder.current = null;
-        setRecording(false);
-      });
-    } catch (error) {
-      console.error("[wormhole] recording did not start", error);
-      setRecordable(false);
-      return;
-    }
-    // A take of the story is the whole chapter, always from its first frame.
-    if (story) goToChapter(state.chapter, true);
-    setRecording(true);
-  }
-
-  function exitClean() {
-    stopRecording();
-    setClean(false);
-    setAspect("free");
   }
 
   const chapterText = (index: number) => {
@@ -253,8 +243,10 @@ export function WormholePlayground() {
   };
 
   const tick = useRef<Tick>(() => {});
-  tick.current = (canvas, stage, width, height, delta) => {
+  tick.current = (stage, width, height, passed) => {
     const now = latest.current;
+    const delta = open.current ? passed : 0;
+    stage.images.step(passed, !open.current);
     clock.current += delta;
     let shaderSeconds = clock.current;
     let alpha = 0;
@@ -263,10 +255,7 @@ export function WormholePlayground() {
       if (playing) {
         seconds.current = Math.min(length, seconds.current + delta);
         if (seconds.current >= length) {
-          if (recorder.current) {
-            stopRecording();
-            setPlaying(false);
-          } else if (now.chapter < CHAPTERS.length) goToChapter(now.chapter + 1, true);
+          if (now.chapter < CHAPTERS.length) goToChapter(now.chapter + 1, true);
           else {
             setPlaying(false);
             setFinished(true);
@@ -306,18 +295,31 @@ export function WormholePlayground() {
           moving.time = Math.min(BRIDGE_T[1], now.time + BRIDGE_SPEED * delta);
           done = moving.time >= BRIDGE_T[1];
         } else {
-          const end = placeEnd(now);
-          moving.l = clamp(now.l + heading.current * FLIGHT_SPEED * delta, -end, end);
-          done = Math.abs(moving.l) >= end && Math.sign(moving.l) === heading.current;
+          const place = stopPlace(now, target.current);
+          const step = FLIGHT_SPEED * delta;
+          done = Math.abs(place - now.l) <= step;
+          moving.l = done ? place : now.l + Math.sign(place - now.l) * step;
+          // At the end of the trip, look back at the mouth.
+          if (done && target.current !== "throat") turning.current = facing(place, aim.current.lookYaw);
         }
         latest.current = moving;
         written.current += delta;
         if (done || written.current > WRITE_EVERY) {
           written.current = 0;
-          update({ l: Math.round(moving.l * 1000) / 1000, time: Math.round(moving.time * 1000) / 1000 });
+          update({ l: moving.l, time: moving.time });
         }
         if (done) setPlaying(false);
       }
+      if (turning.current !== null) {
+        const left = turning.current - aim.current.lookYaw;
+        const step = reduced ? Infinity : TURN_SPEED * delta;
+        if (Math.abs(left) <= step) {
+          aim.current.lookYaw = turning.current;
+          turning.current = null;
+        } else aim.current.lookYaw += Math.sign(left) * step;
+      }
+      const behind = now.view === "eye" && turning.current === null && isAway(latest.current.l, aim.current.lookYaw);
+      if (behind !== away) setAway(behind);
       scene.current = explorer.current.step(latest.current, aim.current, sent, delta, reduced);
     }
 
@@ -325,12 +327,12 @@ export function WormholePlayground() {
     const wide = width >= WIDE;
     const side = !clean && !story && infoOpen && wide ? Math.min(400, width * 0.4) : 0;
     const foot = clean || !story ? 0 : wide ? 230 : 260;
-    const target = layoutFor(width, height, rtl, side, foot);
-    const at = (shift.current ??= [...target.shift]);
+    const goal = layoutFor(width, height, rtl, side, foot);
+    const at = (shift.current ??= [...goal.shift]);
     const k = reduced ? 0 : Math.exp(-6 * delta);
-    at[0] = target.shift[0] + (at[0] - target.shift[0]) * k;
-    at[1] = target.shift[1] + (at[1] - target.shift[1]) * k;
-    const layout: Layout = { ...target, shift: [at[0], at[1]] };
+    at[0] = goal.shift[0] + (at[0] - goal.shift[0]) * k;
+    at[1] = goal.shift[1] + (at[1] - goal.shift[1]) * k;
+    const layout: Layout = { ...goal, shift: [at[0], at[1]] };
     const s = scene.current;
     stage.render(s, layout, shaderSeconds);
 
@@ -341,23 +343,20 @@ export function WormholePlayground() {
       const shown = s.inset > 0.97 && s.grow < 0.01 && s.light > 0.95;
       Object.assign(button.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px`, visibility: shown ? "visible" : "hidden" });
     }
-    recorder.current?.frame(canvas, captions && story ? { text: chapterText(captionAt(latest.current.chapter, seconds.current)), alpha } : null);
     for (const listener of listeners.current) listener(s);
   };
 
   /* ---------------------------------------------------------- pointer and keys */
 
-  /** Closer or farther; near the throat it goes slower. */
+  /** Forward (below 0) or back. In the drawn views, closer or farther. */
   function move(amount: number) {
     const now = latest.current;
     const view = seenView(scene.current);
     if (view === "shape") aim.current.shapeAway = clamp(aim.current.shapeAway * Math.exp(amount), 5, 60);
     else if (view === "outside") aim.current.outAway = clamp(aim.current.outAway * Math.exp(amount), 5, 34);
     else {
-      // Away from the throat on whichever side the traveller is.
-      const step = amount * (0.4 + Math.abs(now.l)) * (now.l < 0 ? -1 : 1);
       setPlaying(false);
-      update({ l: Math.round((now.l + step) * 1000) / 1000 });
+      update({ l: walk(now, turning.current ?? aim.current.lookYaw, amount) });
     }
   }
 
@@ -376,6 +375,7 @@ export function WormholePlayground() {
       a.outYaw -= dx;
       a.outTilt = clamp(a.outTilt + dy, 0.08, MAX_ELEVATION);
     } else if (dragMode === "look") {
+      turning.current = null;
       a.lookYaw -= dx * 0.8;
       a.lookPitch = clamp(a.lookPitch + dy * 0.8, -1.4, 1.4);
     } else {
@@ -384,8 +384,8 @@ export function WormholePlayground() {
     }
   }
 
-  const act = useRef({ move, toggle, setClean, exitClean, clean, story });
-  act.current = { move, toggle, setClean, exitClean, clean, story };
+  const act = useRef({ move, clean, story });
+  act.current = { move, clean, story };
 
   useEffect(() => {
     const element = host.current;
@@ -401,9 +401,8 @@ export function WormholePlayground() {
       if (event.target instanceof Element && event.target.closest("textarea, select, [contenteditable], input:not([type=range])")) return;
       // The key's place, so that it also works on a Hebrew layout.
       if (event.code === "KeyH") {
-        if (act.current.clean) act.current.exitClean();
-        else act.current.setClean(true);
-      } else if (event.key === "Escape" && act.current.clean) act.current.exitClean();
+        setClean(!act.current.clean);
+      } else if (event.key === "Escape" && act.current.clean) setClean(false);
       else return;
       event.preventDefault();
     };
@@ -446,16 +445,10 @@ export function WormholePlayground() {
   }
 
   const second = secondOf(state.view);
-  const recordAspect = useMemo(() => {
-    if (aspect === "free") return typeof window === "undefined" ? 16 / 9 : window.innerWidth / window.innerHeight;
-    const [w, h] = aspect.split(":").map(Number);
-    return w / h;
-  }, [aspect]);
-
   return (
     <div className="absolute inset-0">
       <div className={styles.well} data-clean={clean || undefined}>
-        <div ref={frame} className={styles.frame} data-aspect={clean ? aspect : "free"}>
+        <div className={styles.frame}>
           <div
             ref={host}
             role="application"
@@ -476,14 +469,14 @@ export function WormholePlayground() {
               else if ((event.key === "+" || event.key === "=") && !story) move(-0.15);
               else if (event.key === "-" && !story) move(0.15);
               else if (event.key === " ") toggle();
-              else if (event.key === "Home" && !story) aim.current = { ...DEFAULT_AIM };
+              else if (event.key === "Home" && !story) goHome();
               else return;
               event.preventDefault();
             }}
           >
             <Canvas flat dpr={[0.75, 1.5]} gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}>
-              <Drawing tick={tick} onDrawn={() => setDrawn(true)} />
-              {recording ? <RecordResolution aspect={recordAspect} /> : <AdaptiveResolution max={1.5} />}
+              <Drawing tick={tick} onProgress={setProgress} onReady={reveal.current} />
+              <AdaptiveResolution max={1.5} />
             </Canvas>
           </div>
           <button
@@ -497,34 +490,19 @@ export function WormholePlayground() {
           >
             {story || clean ? null : <span>{t(`views.${second}`)}</span>}
           </button>
-          {clean && story && captions ? (
+          {clean && story ? (
             <p ref={captionLine} className={styles.cleanCaption}>
               {chapterText(caption)}
             </p>
           ) : null}
         </div>
-        {clean ? (
-          <CleanBar
-            aspect={aspect}
-            captions={captions}
-            story={story}
-            playing={playing}
-            recording={recording}
-            recordable={recordable}
-            onAspect={setAspect}
-            onCaptions={setCaptions}
-            onToggle={toggle}
-            onRecord={record}
-            onExit={exitClean}
-          />
-        ) : null}
         {/* Carries on from the page's loader, so it shows at once, no fade-in. */}
         <div
           aria-hidden={drawn}
           className="pointer-events-none absolute inset-0 bg-black transition-[opacity,visibility] duration-500 motion-reduce:transition-none [&_[role=status]]:animate-none [&_[role=status]]:opacity-100"
           style={{ opacity: drawn ? 0 : 1, visibility: drawn ? "hidden" : "visible" }}
         >
-          <PlaygroundLoading />
+          <PlaygroundLoading progress={progress} />
         </div>
       </div>
 
@@ -548,16 +526,25 @@ export function WormholePlayground() {
             setSent(false);
             aim.current.lookYaw = 0;
             aim.current.lookPitch = 0;
+            turning.current = null;
             update({ kind, l: kind === "bridge" ? Math.max(5, Math.abs(latest.current.l)) : latest.current.l, time: kind === "bridge" ? 0 : latest.current.time });
           }}
           onDragMode={setDragMode}
-          onLookBack={() => {
-            aim.current.lookYaw += Math.PI;
-          }}
+          away={away}
+          onLookBack={turnRound}
+          onFly={flyTo}
           onStory={() => goToChapter(finished ? 1 : state.chapter)}
         />
       )}
-      {clean ? null : story ? (
+      {clean || story || playing ? null : (
+        <WhereNote stop={stopAt(state)} away={away} bridge={state.kind === "bridge"} onTurn={turnRound} onHome={() => flyTo("ours")} />
+      )}
+      {clean ? (
+        <Button variant="secondary" size="sm" className={styles.showControls} onClick={() => setClean(false)}>
+          <Eye size={14} aria-hidden="true" />
+          {t("showControls")}
+        </Button>
+      ) : story ? (
         <StoryPlayer
           chapter={state.chapter}
           caption={caption}
@@ -578,6 +565,8 @@ export function WormholePlayground() {
           state={state}
           running={playing}
           onRun={run}
+          onFly={flyTo}
+          onStory={() => goToChapter(finished ? 1 : state.chapter)}
           onReset={reset}
           onChange={(next) => {
             setPlaying(false);

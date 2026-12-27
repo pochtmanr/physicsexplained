@@ -8,6 +8,45 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 /** Farthest place from the middle the traveller can go, on either side. */
 export const placeEnd = (s: Pick<WormholeState, "kind" | "length">) => CAMERA_OUT + (s.kind === "film" ? s.length / 2 : 0);
 
+/** The three places a trip can go to. */
+export type Stop = "ours" | "throat" | "other";
+export const STOPS: readonly Stop[] = ["ours", "throat", "other"];
+/** How far from the mouth a trip ends: where the reader started. */
+const STOP_OUT = 6;
+
+const tunnel = (s: Pick<WormholeState, "kind" | "length">) => (s.kind === "film" ? s.length / 2 : 0);
+
+export const stopPlace = (s: Pick<WormholeState, "kind" | "length">, stop: Stop) =>
+  stop === "throat" ? 0 : (stop === "ours" ? 1 : -1) * (STOP_OUT + tunnel(s));
+
+/** Which of the three the traveller is at now. Anywhere in the tunnel is the throat. */
+export function stopAt(s: Pick<WormholeState, "kind" | "length" | "l">): Stop {
+  if (s.kind === "bridge" || s.l > tunnel(s) + 0.05) return "ours";
+  return s.l < -tunnel(s) - 0.05 ? "other" : "throat";
+}
+
+/**
+ * The place after a step: forward (below 0) is the way the traveller looks,
+ * whichever side they are on, so steps forward lead in, through and out. Near
+ * the throat the steps are smaller; they are not rounded, or a slow scroll
+ * would stand still there.
+ */
+export function walk(state: WormholeState, lookYaw: number, amount: number): number {
+  const ahead = Math.cos(lookYaw) >= 0 ? 1 : -1;
+  const l = state.l + ahead * amount * (0.4 + Math.abs(state.l));
+  const end = placeEnd(state);
+  return clamp(l, state.kind === "bridge" ? 0.5 : -end, end);
+}
+
+/** The turn of the head that faces the mouth from this place, nearest to `from`. */
+export function facing(l: number, from: number): number {
+  const target = l < 0 ? Math.PI : 0;
+  return target + Math.round((from - target) / (2 * Math.PI)) * 2 * Math.PI;
+}
+
+/** Whether the mouth is behind the traveller. */
+export const isAway = (l: number, lookYaw: number) => Math.cos(lookYaw) * (l < 0 ? -1 : 1) < -0.2;
+
 /** Keeps settings that depend on each other possible. */
 export function fit(state: WormholeState): WormholeState {
   const end = placeEnd(state);
