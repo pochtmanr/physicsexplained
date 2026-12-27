@@ -54,6 +54,20 @@ describe("/api/mcp", () => {
     vi.mocked(getContentEntry).mockReset().mockResolvedValue(null);
   });
 
+  it.each(["application/json", "text/event-stream", "*/*", null])("answers a client that sends Accept: %s", async (accept) => {
+    const headers = new Headers({ "content-type": "application/json" });
+    if (accept) headers.set("accept", accept);
+    const res = await POST(
+      new Request("http://localhost/api/mcp", {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+      }),
+    );
+    expect(res.status).toBe(200);
+    expect((await res.json()).result.tools.length).toBeGreaterThan(10);
+  });
+
   it("introduces itself without a session", async () => {
     const { res, body } = await rpc("initialize", {
       protocolVersion: "2025-06-18",
@@ -67,7 +81,7 @@ describe("/api/mcp", () => {
     expect(body.result.instructions).toContain("get_lesson_outline");
   });
 
-  it("offers read-only tools, each titled and annotated as the directories require, and three prompts", async () => {
+  it("offers read-only tools, each titled and annotated as the directories require, and the prompts", async () => {
     const tools = (await rpc("tools/list")).body.result.tools as {
       name: string;
       title?: string;
@@ -89,6 +103,7 @@ describe("/api/mcp", () => {
       "show_timeline",
       "show_figure",
       "get_constant",
+      "show_examples",
     ]);
     for (const tool of tools) {
       expect(tool.title, tool.name).toBeTruthy();
@@ -100,9 +115,9 @@ describe("/api/mcp", () => {
       });
     }
     const withView = tools.filter((t) => t._meta?.ui?.resourceUri).map((t) => t.name);
-    expect(withView).toEqual(["show_equation", "plot_function", "show_timeline", "show_figure"]);
+    expect(withView).toEqual(["show_equation", "solve_equation", "plot_function", "show_timeline", "show_figure", "show_examples"]);
     const prompts = (await rpc("prompts/list")).body.result.prompts as { name: string }[];
-    expect(prompts.map((p) => p.name)).toEqual(["lesson_presentation", "worksheet", "quiz"]);
+    expect(prompts.map((p) => p.name)).toEqual(["lesson_presentation", "worksheet", "quiz", "worked_calculation", "explore_experiment"]);
   });
 
   it("searches the registries", async () => {
@@ -176,7 +191,7 @@ describe("/api/mcp", () => {
     });
     expect(result.structuredContent.symbols[0]).toMatchObject({ key: "R", unit: "m", meaning: "Range." });
     const view = result._meta?.[VIEW_META_KEY];
-    expect(view).toMatchObject({ type: "equation", dir: "ltr", name: "Range of a Projectile", validity: "No air." });
+    expect(view).toMatchObject({ type: "equation", dir: "ltr", name: "Range of a Projectile", validity: [{ text: "No air." }] });
     expect(view.formulaHtml).toContain("katex");
     // The markup is for the widget only: the model's copy stays LaTeX.
     expect(JSON.stringify(result.structuredContent)).not.toContain("katex");
@@ -331,7 +346,8 @@ describe("/api/mcp", () => {
       { name: "theta0", type: "number", description: "Initial angle (rad)", min: -1.5, max: 1.5, options: null },
       { name: "length", type: "number", description: "Pendulum length (m)", min: 0.1, max: 5, options: null },
     ]);
-    expect(plain.content[0].text).toContain("- theta0: number from -1.5 to 1.5, Initial angle (rad)");
+    expect(plain.content[0].text).not.toMatch(/theta0|params|FIG\./);
+    expect(JSON.stringify(plain)).not.toContain("figLabel");
 
     const set = await call("show_figure", { figure: "figures/DampedPendulumScene", params: { theta0: 1.2, length: 2 } });
     expect(set.isError).toBeUndefined();
@@ -381,17 +397,17 @@ describe("/api/mcp", () => {
       locale: "he",
     });
     expect(result.content[0].text).toBe("# Time dilation\n");
-    expect(contentMarkdown).toHaveBeenCalledWith(["relativity", "time-dilation"], "he");
+    expect(contentMarkdown).toHaveBeenCalledWith(["relativity", "time-dilation"], "he", expect.anything());
   });
 
   it("reads terms and physicists by slug", async () => {
     vi.mocked(contentMarkdown).mockResolvedValue("# x\n");
     await call("get_term", { slug: "entropy" });
-    expect(contentMarkdown).toHaveBeenLastCalledWith(["dictionary", "entropy"], "en");
+    expect(contentMarkdown).toHaveBeenLastCalledWith(["dictionary", "entropy"], "en", expect.anything());
     await call("get_physicist", { slug: "/physicists/isaac-newton" });
-    expect(contentMarkdown).toHaveBeenLastCalledWith(["physicists", "isaac-newton"], "en");
+    expect(contentMarkdown).toHaveBeenLastCalledWith(["physicists", "isaac-newton"], "en", expect.anything());
     await call("get_physicist", { slug: "isaac-newton", locale: "he" });
-    expect(contentMarkdown).toHaveBeenLastCalledWith(["physicists", "isaac-newton"], "he");
+    expect(contentMarkdown).toHaveBeenLastCalledWith(["physicists", "isaac-newton"], "he", expect.anything());
   });
 
   it("answers an unknown page with an error the assistant can act on", async () => {

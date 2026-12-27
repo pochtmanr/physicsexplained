@@ -138,7 +138,7 @@ const TOOL_GROUPS: readonly { key: string; icon: AppIcon; tools: readonly string
     icon: Search,
     tools: ["search", "fetch", "list_topics", "get_article", "get_term", "get_physicist", "get_lesson_outline"],
   },
-  { key: "show", icon: Sigma, tools: ["show_equation", "plot_function", "show_timeline", "show_figure"], card: true },
+  { key: "show", icon: Sigma, tools: ["show_equation", "plot_function", "show_timeline", "show_figure", "show_examples"], card: true },
   { key: "compute", icon: Calculator, tools: ["solve_equation", "get_constant"] },
 ];
 
@@ -239,7 +239,7 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
   const address = SITE.buildUrl("/api/mcp");
   const copied = t("copy.copied");
   const claudeCode = `claude mcp add --transport http ${SERVER_NAME} ${address}`;
-  const config = JSON.stringify({ mcpServers: { [SERVER_NAME]: { url: address } } }, null, 2);
+  const config = JSON.stringify({ mcpServers: { [SERVER_NAME]: { type: "http", url: address } } }, null, 2);
 
   // What the assistant shows after the first example: a picture of the card, not a live one.
   const preview = (

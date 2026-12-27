@@ -1,3 +1,6 @@
+import { buildFigureCaptionsModule, GENERATED_PATH } from "@/scripts/mcp/build-figure-captions";
+import { EDITED_FIGURES } from "@/lib/mcp/display";
+import { FIGURE_CAPTIONS_EN } from "@/lib/mcp/figure-captions-en.generated";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -32,7 +35,9 @@ describe("the figures on offer", () => {
       expect(meta.topicSlug, figure.key).toBeTruthy();
       expect(isPublished("topic", meta.topicSlug!), figure.key).toBe(true);
       expect(figure.pagePath).toBe(`/${meta.topicSlug}`);
-      expect(figure.caption.length, figure.key).toBeGreaterThanOrEqual(20);
+      expect(`${figure.title} ${figure.caption}`.length, figure.key).toBeGreaterThanOrEqual(12);
+      expect(`${figure.title} ${figure.caption}`, figure.key).not.toMatch(/FIG\.|EQ\.|§|\bHUD\b|money shot|\\u[0-9a-f]{4}/i);
+      expect(figure.title.length, figure.key).toBeLessThanOrEqual(80);
       expect(figure.caption).not.toMatch(/\\u2014|^FIG\./);
       expect(figure.title, figure.key).toBeTruthy();
     }
@@ -136,8 +141,8 @@ describe("Hebrew captions", () => {
 
   it("exist for every figure on offer, and for no other", () => {
     for (const figure of embeddableFigures()) {
-      expect(figure.captionHe, figure.id).toBeTruthy();
-      expect(figure.captionHe, figure.id).toMatch(HEBREW);
+      expect(figure.titleHe, figure.id).toBeTruthy();
+      expect(`${figure.titleHe} ${figure.captionHe}`, figure.id).toMatch(HEBREW);
     }
     const offered = new Set(figures.map((f) => f.key));
     for (const key of Object.keys(FIGURE_CAPTIONS_HE)) expect(offered.has(key), key).toBe(true);
@@ -165,7 +170,8 @@ describe("Hebrew captions", () => {
 
   it("are what a Hebrew card shows and what Hebrew words find", () => {
     const carnot = getFigure("figures/CarnotCycleScene")!;
-    expect(figureCard(carnot, "he").caption).toBe(FIGURE_CAPTIONS_HE.CarnotCycleScene);
+    const hebrew = figureCard(carnot, "he");
+    expect(`${hebrew.title}. ${hebrew.caption}`).toBe(FIGURE_CAPTIONS_HE.CarnotCycleScene);
     expect(figureCard(carnot).caption).toBe(carnot.caption);
     expect(suggestFigures("מחזור קרנו").some((f) => f.id === "figures/CarnotCycleScene")).toBe(true);
     // The article is named in Hebrew where the site has a Hebrew title for it.
@@ -275,5 +281,19 @@ describe("settings on more figures", () => {
       const own = Object.fromEntries(Object.entries(props).filter(([name]) => names(entry.id).includes(name)));
       expect(checkFigureParams(entry.id, own), entry.id).toMatchObject({ ok: true });
     }
+  });
+});
+
+describe("the captions collected from the articles", () => {
+  it("are up to date (pnpm mcp:build-captions)", () => {
+    expect(readFileSync(GENERATED_PATH, "utf8")).toBe(buildFigureCaptionsModule());
+  });
+
+  it("are edited only for figures that exist", () => {
+    for (const id of EDITED_FIGURES) expect(FIGURE_CAPTIONS_EN, id).toHaveProperty(id);
+  });
+
+  it("give every search hit a summary", () => {
+    for (const hit of searchCatalog("field", "figure", 25)) expect(hit.summary, hit.id).toBeTruthy();
   });
 });

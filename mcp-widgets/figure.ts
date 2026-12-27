@@ -73,17 +73,17 @@ function frameAddress(view: FigureView, theme: FigureHost["theme"]): URL | null 
  * page does not arrive, the frame is taken out and the card is the caption
  * with its links: complete, with no empty box.
  */
-export function renderFigure(view: FigureView, host: FigureHost): HTMLElement {
+export function renderFigure(view: FigureView, host: FigureHost, signal?: AbortSignal): HTMLElement {
   const isPlay = view.kind === "playground";
   const card = el("article", "card figure");
-  const badge = [isPlay ? view.labels.playground : view.labels.figure, view.figLabel].filter(Boolean).join(" · ");
+  const badge = isPlay ? view.labels.playground : view.labels.figure;
   card.append(el("header", "head", el("h1", "title", view.title), el("span", "badge", badge)));
-  if (view.caption) card.append(el("p", "lead", view.caption));
+  if (view.caption && view.caption !== view.title) card.append(el("p", "lead", view.caption));
 
   const foot = el(
     "footer",
     "foot",
-    link(isPlay ? view.labels.openPlayground : view.labels.openFigure, isPlay ? view.url : view.embedUrl, "link button"),
+    link(isPlay ? view.labels.openPlayground : view.labels.openFigure, view.embedUrl, "link button"),
     isPlay
       ? null
       : link(view.articleTitle ? `${view.labels.article}: ${view.articleTitle}` : view.labels.article, view.url, "link open"),
@@ -97,7 +97,8 @@ export function renderFigure(view: FigureView, host: FigureHost): HTMLElement {
   }
 
   const stage = el("div", isPlay ? "stage play" : "stage");
-  const frame = el("iframe", "frame");
+  const frame = el("iframe", "embed-frame");
+  frame.dataset.physicsFrame = "";
   frame.title = view.title;
   frame.loading = "lazy";
   frame.referrerPolicy = "no-referrer";
@@ -106,6 +107,7 @@ export function renderFigure(view: FigureView, host: FigureHost): HTMLElement {
   frame.setAttribute("allow", "");
 
   let settled = false;
+  let seen: IntersectionObserver | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const stopWatching = () => {
     settled = true;
@@ -115,7 +117,10 @@ export function renderFigure(view: FigureView, host: FigureHost): HTMLElement {
   const giveUp = () => {
     if (settled) return;
     stopWatching();
+    seen?.disconnect();
     window.removeEventListener("message", onMessage);
+    frame.remove();
+    foot.querySelector(".expand")?.remove();
     stage.replaceWith(el("p", "notice", view.labels.frameBlocked));
     card.classList.add("blocked");
   };
@@ -128,6 +133,7 @@ export function renderFigure(view: FigureView, host: FigureHost): HTMLElement {
     if (!settled) {
       stopWatching();
       stage.classList.add("loaded");
+      stage.querySelector(".loading")?.remove();
     }
     if (message.type === "size") {
       // A playground fills whatever it is given; a figure says how tall it is.
@@ -138,7 +144,7 @@ export function renderFigure(view: FigureView, host: FigureHost): HTMLElement {
       return;
     }
     try {
-      if (new URL(message.url).protocol === "https:") host.openLink(message.url);
+      if (new URL(message.url).origin === address!.origin) host.openLink(message.url);
     } catch {
       // not an address
     }
@@ -152,9 +158,9 @@ export function renderFigure(view: FigureView, host: FigureHost): HTMLElement {
   }
   document.addEventListener("securitypolicyviolation", onViolation);
   frame.addEventListener("load", () => {
+    frame.contentWindow?.postMessage({ source: "physics-host", type: "theme", theme: document.documentElement.dataset.theme ?? host.theme }, address.origin);
     if (settled) return;
-    // Something arrived, but it may be an error page: wait for the page to speak.
-    stage.classList.add("loaded");
+    // Something arrived, but it may be an error page: it stays hidden until the page speaks.
     if (timer) clearTimeout(timer);
     timer = setTimeout(giveUp, HELLO_TIMEOUT_MS);
   });
@@ -164,9 +170,9 @@ export function renderFigure(view: FigureView, host: FigureHost): HTMLElement {
     if (!settled && !timer) timer = setTimeout(giveUp, LOAD_TIMEOUT_MS);
   };
   if (typeof IntersectionObserver === "function") {
-    const seen = new IntersectionObserver((entries) => {
+    seen = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
-      seen.disconnect();
+      seen?.disconnect();
       startClock();
     });
     seen.observe(stage);
@@ -175,7 +181,9 @@ export function renderFigure(view: FigureView, host: FigureHost): HTMLElement {
   }
 
   frame.src = address.href;
-  stage.append(frame);
+  const loading = el("p", "loading", view.labels.loadingFigure);
+  loading.setAttribute("role", "status");
+  stage.append(loading, frame);
   card.append(stage);
 
   if (host.toggleFullscreen) {
@@ -190,5 +198,11 @@ export function renderFigure(view: FigureView, host: FigureHost): HTMLElement {
     foot.append(toggle);
   }
   card.append(foot);
+  signal?.addEventListener("abort", () => {
+    stopWatching();
+    seen?.disconnect();
+    window.removeEventListener("message", onMessage);
+    frame.remove();
+  }, { once: true });
   return card;
 }

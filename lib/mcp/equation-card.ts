@@ -6,7 +6,7 @@ import { getEquationDetails, getEquationStringsOrEnglish } from "@/lib/problems/
 import { titleFromSlug } from "@/lib/search/build-index";
 import { SITE } from "@/lib/seo/config";
 import { toTitleCase } from "@/lib/seo/title";
-import { texHtml } from "./math-html";
+import { richText, texHtml } from "./math-html";
 import { getEquation, solvableKeys } from "./solve";
 import { widgetDir, widgetLabels } from "./widgets/labels";
 import type { EquationView } from "./widgets/views";
@@ -14,6 +14,8 @@ import type { EquationView } from "./widgets/views";
 /** Everything the site says about one indexed equation, in one language. */
 export interface EquationCard {
   slug: string;
+  /** The language its text is in: English where the page is not translated. */
+  locale: Locale;
   name: string;
   kind: EquationKind | null;
   latex: string;
@@ -54,6 +56,7 @@ export async function loadEquationCard(slug: string, locale: Locale): Promise<Eq
   const strings = found?.strings;
   return {
     slug,
+    locale: textLocale,
     name: strings?.name ?? titleFromSlug(slug),
     kind: equation.kind ?? null,
     latex: equation.latex,
@@ -109,13 +112,16 @@ export function equationMarkdown(card: EquationCard): string {
   return parts.join("\n\n") + "\n";
 }
 
-export function equationView(card: EquationCard, locale: Locale): EquationView {
+export function equationView(card: EquationCard): EquationView {
+  const { locale } = card;
   const labels = widgetLabels(locale);
   const notes = [
     { title: labels.whenToUse, text: card.whenToUse },
     { title: labels.whenNotTo, text: card.whenNotTo },
     { title: labels.commonMistakes, text: card.commonMistakes },
-  ].filter((note) => note.text);
+  ]
+    .filter((note) => note.text)
+    .map((note) => ({ title: note.title, text: richText(note.text) }));
   return {
     type: "equation",
     dir: widgetDir(locale),
@@ -125,11 +131,11 @@ export function equationView(card: EquationCard, locale: Locale): EquationView {
     kind: card.kind,
     tex: card.latex,
     formulaHtml: texHtml(card.latex, true),
-    whatItSolves: card.whatItSolves,
-    validity: card.validity,
+    whatItSolves: richText(card.whatItSolves),
+    validity: card.validity ? richText(card.validity) : null,
     symbols: card.symbols.map((s) => ({
       html: texHtml(s.latex),
-      meaning: s.meaning,
+      meaning: richText(s.meaning),
       unit: s.unit,
       valueHtml: s.value ? texHtml(s.value) : null,
     })),

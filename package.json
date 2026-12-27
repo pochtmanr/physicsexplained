@@ -21,7 +21,10 @@
     "ask:eval": "tsx --conditions=react-server scripts/ask/eval/run.ts",
     "mcp:build-widgets": "tsx scripts/mcp/build-widgets.ts",
     "mcp:build-formulas": "tsx --conditions=react-server scripts/mcp/build-topic-formulas.ts",
+    "mcp:build-captions": "tsx --conditions=react-server scripts/mcp/build-figure-captions.ts",
+    "mcp:build-names": "tsx --conditions=react-server scripts/mcp/build-names.ts",
     "mcp:package-chatgpt": "cd integrations/chatgpt && rm -f ../physics-explained-chatgpt.zip && zip -r -X ../physics-explained-chatgpt.zip plugin.json mcp.json assets",
+    "playgrounds:export": "tsx --conditions=react-server scripts/playgrounds/export-ios.ts",
     "seo:codemod": "tsx scripts/seo/apply-codemod.ts",
     "seo:check": "tsx scripts/seo/check-uniqueness.ts",
     "seo:indexnow": "tsx scripts/seo/indexnow.ts"

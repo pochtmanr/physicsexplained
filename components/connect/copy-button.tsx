@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import clsx from "clsx";
 import { buttonVariants, type ButtonVariant } from "@/components/ui/button";
 import { ICON_CHIP, ICON_CHIP_OFF, ICON_CHIP_SIZE } from "@/components/ui/icon-chip";
@@ -29,6 +30,7 @@ export function CopyButton({
   className?: string;
   children?: React.ReactNode;
 }) {
+  const t = useTranslations("common.pages.connect.copy");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -38,10 +40,11 @@ export function CopyButton({
   }, [copied]);
 
   const copy = () => {
-    void navigator.clipboard
-      ?.writeText(text)
-      .then(() => setCopied(true))
-      .catch(() => {});
+    // Without the clipboard (a blocked permission, an insecure page) a prompt
+    // holds the text, selected, to copy by hand.
+    const byHand = () => window.prompt(t("failed"), text);
+    if (!navigator.clipboard) return void byHand();
+    void navigator.clipboard.writeText(text).then(() => setCopied(true), byHand);
   };
 
   const Icon = copied ? Check : Copy;

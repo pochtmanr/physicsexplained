@@ -8,6 +8,8 @@ import type { Block, Inline } from "@/lib/content/blocks";
 
 export interface MarkdownOptions {
   baseUrl: string;
+  /** What a live figure is called, in the document's language. */
+  figureLabel?: string;
 }
 
 export interface EntryLike {
@@ -16,8 +18,11 @@ export interface EntryLike {
   blocks: Block[];
 }
 
-function slugToWords(slug: string): string {
-  return slug.replace(/-/g, " ");
+/** What a link reads when the article gives it no words of its own ("" included). */
+function linkLabel(text: string | undefined, slug: string, isName = false): string {
+  if (text?.trim()) return text;
+  const words = slug.replace(/-/g, " ");
+  return isName ? words.replace(/(^|\s)\p{Ll}/gu, (letter) => letter.toUpperCase()) : words;
 }
 
 function absolutize(href: string, baseUrl: string): string {
@@ -42,9 +47,9 @@ function inlineToMarkdown(inline: Inline, opts: MarkdownOptions): string {
     case "link":
       return `[${inline.text}](${absolutize(inline.href, opts.baseUrl)})`;
     case "term":
-      return `[${inline.text ?? slugToWords(inline.slug)}](${opts.baseUrl}/dictionary/${inline.slug})`;
+      return `[${linkLabel(inline.text, inline.slug)}](${opts.baseUrl}/dictionary/${inline.slug})`;
     case "physicist":
-      return `[${inline.text ?? slugToWords(inline.slug)}](${opts.baseUrl}/physicists/${inline.slug})`;
+      return `[${linkLabel(inline.text, inline.slug, true)}](${opts.baseUrl}/physicists/${inline.slug})`;
   }
 }
 
@@ -72,8 +77,10 @@ function blockToMarkdown(block: Block, opts: MarkdownOptions): string {
         const img = `![${block.content.alt}](${absolutize(block.content.src, opts.baseUrl)})`;
         return caption ? `${img}\n\n${caption}` : img;
       }
-      const sim = `*[Interactive simulation: ${block.content.component} — view on the web page.]*`;
-      return caption ? `${sim}\n\n${caption}` : sim;
+      // Plain, not emphasised: captions hold formulas and asterisks of their own.
+      return block.caption
+        ? `**${opts.figureLabel ?? "Interactive figure"}:** ${block.caption}`
+        : `**${opts.figureLabel ?? "Interactive figure"}** (on the web page)`;
     }
     case "callout": {
       const label = block.variant.charAt(0).toUpperCase() + block.variant.slice(1);

@@ -15,11 +15,13 @@ import { getTermArticle, termArticleSlugs } from "@/lib/content/term-articles";
 import { parseInlines } from "@/lib/content/term-markup";
 import { inlineText } from "@/lib/present/slides";
 import { titleFromSlug } from "@/lib/search/build-index";
-import { prepareEntries, search, type SearchEntry } from "@/lib/search/match";
+import { prepareEntries, type SearchEntry } from "@/lib/search/match";
 import { SITE } from "@/lib/seo/config";
 import { isPublished } from "@/lib/seo/published";
 import { toTitleCase } from "@/lib/seo/title";
+import { resolveReferences } from "./references";
 import type { EquationCard } from "./equation-card";
+import { findEntries } from "./query";
 import { TOPIC_FORMULAS } from "./topic-formulas.generated";
 
 export const FORMULA_ID_PREFIX = "formulas/";
@@ -136,11 +138,17 @@ export function formulasOfPage(path: string): FormulaEntry[] {
   return articleFormulas().filter((f) => f.pagePath === pagePath);
 }
 
-/** What a formula is called in a list: the article, then its number or its section. */
+/** What the numbers in a formula's words refer to: its own article's figures, equations and sections. */
+const referencesOf = (formula: FormulaEntry, locale: Locale) => ({
+  topic: formula.source === "topic" ? formula.pagePath.slice(1) : null,
+  locale,
+});
+
+/** What a formula is called in a list: the section and article, without internal numbering. */
 export function formulaName(formula: FormulaEntry, locale: Locale = defaultLocale): string {
   const section = formula.section[locale] || formula.section[defaultLocale];
-  const where = formula.number ? [formula.pageTitle, formula.number] : [formula.pageTitle];
-  return section ? `${section} (${where.join(", ")})` : where.join(", ");
+  const name = section && section !== formula.pageTitle ? `${section} · ${formula.pageTitle}` : formula.pageTitle;
+  return resolveReferences(name, referencesOf(formula, locale));
 }
 
 export interface FormulaHit {
@@ -166,10 +174,7 @@ export function searchFormulas(query: string, limit = 8): FormulaHit[] {
       }),
     ),
   );
-  const { groups } = search(index, query, { categories: ["topic"], limit });
-  return groups
-    .flatMap((g) => g.hits)
-    .flatMap(({ entry, score }) => {
+  return findEntries(index, query, { categories: ["topic"], limit }).flatMap(({ entry, score }) => {
       const formula = getFormula(entry.id);
       return formula ? [{ formula, score }] : [];
     });
@@ -182,7 +187,8 @@ export function searchFormulas(query: string, limit = 8): FormulaHit[] {
  */
 export function formulaCard(formula: FormulaEntry, locale: Locale = defaultLocale): EquationCard {
   const url = SITE.localizedUrl(formula.pagePath, locale);
-  const topics = [{ title: formula.pageTitle, url }];
+  // The page the formula is on is the card's own link; only other pages are listed.
+  const topics: EquationCard["topics"] = [];
   if (formula.derivedIn) {
     const [branchSlug, topicSlug] = formula.derivedIn.split("/");
     const topic = getTopic(branchSlug, topicSlug);
@@ -193,10 +199,11 @@ export function formulaCard(formula: FormulaEntry, locale: Locale = defaultLocal
   }
   return {
     slug: formula.id,
+    locale: formula.text[locale] ? locale : defaultLocale,
     name: formulaName(formula, locale),
     kind: null,
     latex: formula.tex,
-    whatItSolves: formula.text[locale] || formula.text[defaultLocale] || "",
+    whatItSolves: resolveReferences(formula.text[locale] || formula.text[defaultLocale] || "", referencesOf(formula, locale)),
     whenToUse: "",
     whenNotTo: "",
     commonMistakes: "",

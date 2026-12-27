@@ -4,6 +4,7 @@
 
 import { compile, parse } from "mathjs";
 import { checkSafeExpr } from "@/lib/math/safe-expr";
+import { plotFraction, plotValue } from "@/lib/plots/geometry";
 
 // Piecewise curves (`x > 0 ? 1 : 0`) are legitimate, as in the tutor.
 const PLOT_EXTRA_NODES = ["ConditionalNode", "RelationalNode"];
@@ -15,6 +16,8 @@ export type Point = [number, number | null];
 export interface PlotSeries {
   label: string;
   points: Point[];
+  /** Lift the pen before these sample indices, without inventing measured coordinates. */
+  breaks?: number[];
 }
 
 export interface CurveSummary {
@@ -23,6 +26,8 @@ export interface CurveSummary {
   max: { at: number; value: number } | null;
   /** Where the curve crosses zero, to the accuracy of the sampling. */
   zeros: number[];
+  /** The curve jumps or runs off to infinity somewhere: its extremes are only those of the samples. */
+  discontinuous: boolean;
 }
 
 export type PlotResult =
@@ -88,12 +93,14 @@ function probe(run: Evaluate, expr: string, scope: Record<string, number>): stri
 
 const round = (value: number) => Number(value.toPrecision(6));
 
-function summarise(label: string, points: Point[]): CurveSummary {
+function summarise(label: string, points: Point[], breaks: readonly number[] = []): CurveSummary {
   let min: CurveSummary["min"] = null;
   let max: CurveSummary["max"] = null;
   const zeros: number[] = [];
   let previous: [number, number] | null = null;
-  for (const [x, y] of points) {
+  const breakBefore = new Set(breaks);
+  for (const [index, [x, y]] of points.entries()) {
+    if (breakBefore.has(index)) previous = null;
     if (y === null) {
       previous = null;
       continue;
@@ -103,11 +110,11 @@ function summarise(label: string, points: Point[]): CurveSummary {
     if (y === 0) zeros.push(round(x));
     else if (previous && previous[1] !== 0 && Math.sign(previous[1]) !== Math.sign(y)) {
       const [x0, y0] = previous;
-      zeros.push(round(x0 + ((x - x0) * -y0) / (y - y0)));
+      zeros.push(round(plotValue(plotFraction(0, [y0, y]), [x0, x])));
     }
     previous = [x, y];
   }
-  return { label, min, max, zeros: zeros.slice(0, 12) };
+  return { label, min, max, zeros: zeros.slice(0, 12), discontinuous: breaks.length > 0 };
 }
 
 function checkDomain(domain: readonly [number, number]): string | null {
@@ -118,11 +125,33 @@ function checkDomain(domain: readonly [number, number]): string | null {
   return null;
 }
 
+/** A sign change can be a zero or a pole/jump. Refine it before joining the samples. */
+function discontinuityBetween(run: Evaluate, scope: Record<string, number>, variable: string, a: [number, number], b: [number, number]): number | null {
+  if (a[1] === 0 || b[1] === 0 || Math.sign(a[1]) === Math.sign(b[1])) return null;
+  let [lo, hi] = [a[0], b[0]];
+  let lowY = a[1];
+  const tolerance = Math.max(Math.abs(a[1]), Math.abs(b[1])) * 1e-6;
+  if (Math.min(Math.abs(a[1]), Math.abs(b[1])) <= tolerance) return null;
+  for (let i = 0; i < 28; i++) {
+    const midpoint = plotValue(0.5, [lo, hi]);
+    let value: number | null;
+    try { value = run({ ...scope, [variable]: midpoint }); } catch { return midpoint; }
+    if (value === null) return midpoint;
+    if (value === 0 || Math.abs(value) <= tolerance) return null;
+    if (Math.sign(value) === Math.sign(lowY)) { lo = midpoint; lowY = value; }
+    else hi = midpoint;
+  }
+  // The interval converged without approaching zero: leave a break rather
+  // than drawing a fictitious zero through an off-grid singularity or jump.
+  return plotValue(0.5, [lo, hi]);
+}
+
 export interface FunctionPlot {
   curves: readonly { expr: string; label?: string }[];
   variable: string;
   domain: readonly [number, number];
   params?: Readonly<Record<string, number>>;
+  sampling?: "linear" | "log";
 }
 
 /** y = f(variable) for each curve, sampled evenly over the domain. */
@@ -130,27 +159,39 @@ export function sampleFunctions(plot: FunctionPlot): PlotResult {
   const bad = checkDomain(plot.domain);
   if (bad) return { ok: false, reason: bad };
   const [from, to] = plot.domain;
+  if (plot.sampling === "log" && from <= 0) return { ok: false, reason: "A logarithmic x axis needs a positive domain." };
   const params = plot.params ?? {};
   const series: PlotSeries[] = [];
   for (const curve of plot.curves) {
     const compiled = compileSafe(curve.expr);
     if (!compiled.ok) return compiled;
-    const failed = probe(compiled.run, curve.expr, { ...params, [plot.variable]: (from + to) / 2 });
+    const failed = probe(compiled.run, curve.expr, { ...params, [plot.variable]: plotValue(0.5, plot.domain) });
     if (failed) return { ok: false, reason: failed };
     const points: Point[] = [];
+    const breaks: number[] = [];
     for (let i = 0; i <= PLOT_SAMPLES; i++) {
-      const x = from + ((to - from) * i) / PLOT_SAMPLES;
+      const fraction = i / PLOT_SAMPLES;
+      const x = plot.sampling === "log"
+        ? (i === 0 ? from : i === PLOT_SAMPLES ? to : 10 ** plotValue(fraction, [Math.log10(from), Math.log10(to)]))
+        : plotValue(fraction, plot.domain);
       let y: number | null = null;
       try {
         y = compiled.run({ ...params, [plot.variable]: x });
       } catch {
         // A point where the expression has no value is a gap in the curve.
       }
-      points.push([round(x), y === null ? null : round(y)]);
+      const previous = points.at(-1);
+      if (previous && previous[1] !== null && y !== null) {
+        const gap = discontinuityBetween(compiled.run, params, plot.variable, [previous[0], previous[1]], [x, y]);
+        if (gap !== null) breaks.push(points.length);
+      }
+      // Preserve the data's precision. Rounding close large x values can collapse
+      // an entire valid domain into one point; summaries are rounded separately.
+      points.push([x, y]);
     }
-    series.push({ label: curve.label?.trim() || curve.expr, points });
+    series.push({ label: curve.label?.trim() || curve.expr, points, ...(breaks.length ? { breaks } : {}) });
   }
-  return { ok: true, kind: "function", series, summary: series.map((s) => summarise(s.label, s.points)) };
+  return { ok: true, kind: "function", series, summary: series.map((s) => summarise(s.label, s.points, s.breaks)) };
 }
 
 export interface ParametricPlot {
@@ -172,13 +213,15 @@ export function sampleParametric(plot: ParametricPlot): PlotResult {
   for (const expr of [plot.x, plot.y]) {
     const one = compileSafe(expr);
     if (!one.ok) return one;
-    const failed = probe(one.run, expr, { ...params, [plot.variable]: (from + to) / 2 });
+    const failed = probe(one.run, expr, { ...params, [plot.variable]: plotValue(0.5, plot.domain) });
     if (failed) return { ok: false, reason: failed };
     compiled.push(one.run);
   }
   const points: Point[] = [];
+  const breaks: number[] = [];
+  let gap = false;
   for (let i = 0; i <= PLOT_SAMPLES; i++) {
-    const t = from + ((to - from) * i) / PLOT_SAMPLES;
+    const t = plotValue(i / PLOT_SAMPLES, plot.domain);
     let x: number | null = null;
     let y: number | null = null;
     try {
@@ -188,10 +231,13 @@ export function sampleParametric(plot: ParametricPlot): PlotResult {
       // A gap, as above.
     }
     // A point needs both coordinates; without x there is nowhere to put it.
-    if (x !== null) points.push([round(x), y === null ? null : round(y)]);
+    if (x === null) { gap = true; continue; }
+    if (gap && points.length) breaks.push(points.length);
+    points.push([x, y]);
+    gap = false;
   }
   const label = plot.label?.trim() || `(${plot.x}, ${plot.y})`;
   // Zeros and extrema of y against x mean little on a closed curve: report the extent only.
-  const summary = summarise(label, points);
-  return { ok: true, kind: "parametric", series: [{ label, points }], summary: [{ ...summary, zeros: [] }] };
+  const summary = { ...summarise(label, points), discontinuous: false };
+  return { ok: true, kind: "parametric", series: [{ label, points, ...(breaks.length ? { breaks } : {}) }], summary: [{ ...summary, zeros: [] }] };
 }

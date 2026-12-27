@@ -54,7 +54,8 @@ describe("the formulas on offer", () => {
     expect(getFormula(`${first.id.replace(/EQ\.\w+$/, "")}EQ.999`)).toBeUndefined();
     expect(formulasOfPage(first.pagePath.slice(1))).toContain(first);
     expect(formulasOfPage("dictionary/compton-wavelength").length).toBeGreaterThan(1);
-    expect(formulaName(first)).toContain(first.number!);
+    expect(formulaName(first)).not.toContain(first.number!);
+    expect(formulaName(first)).toContain(first.pageTitle);
     const hits = searchFormulas("compton wavelength");
     expect(hits.some((h) => h.formula.pagePath === "/dictionary/compton-wavelength")).toBe(true);
     // Hebrew words find a formula whose article is written in Hebrew.
@@ -71,7 +72,8 @@ describe("the formulas on offer", () => {
     expect(he.whatItSolves).toMatch(/[\u0590-\u05FF]/);
     expect(en.symbols).toEqual([]);
     expect(en.canSolveFor).toEqual([]);
-    expect(en.topics[0].url).toBe(en.url);
+    // The card links its own page once; `topics` holds only other pages.
+    expect(en.topics.map((t) => t.url)).not.toContain(en.url);
   });
 
   it("join the equations index in a search for equations, and stay out of any other", () => {

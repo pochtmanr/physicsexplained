@@ -1,27 +1,21 @@
 import type { EquationView } from "@/lib/mcp/widgets/views";
-import { el, html, link } from "./dom";
+import { copyButton, el, html, link, rich } from "./dom";
 
-export function renderEquation(view: EquationView): HTMLElement {
+export function renderEquation(view: EquationView, signal?: AbortSignal): HTMLElement {
   const L = view.labels;
   const card = el("article", "card");
 
   const kind = view.kind ? el("span", "badge", L[view.kind] ?? view.kind) : null;
   card.append(el("header", "head", el("h1", "title", view.name), kind));
 
-  const copy = el("button", "ghost", L.copyTex);
-  copy.type = "button";
-  copy.addEventListener("click", () => {
-    void navigator.clipboard?.writeText(view.tex).then(
-      () => {
-        copy.textContent = L.copied;
-        setTimeout(() => (copy.textContent = L.copyTex), 1500);
-      },
-      () => {},
-    );
-  });
-  card.append(el("div", "formula", html("math", view.formulaHtml), copy));
+  const formula = el("div", "formula-scroll", html("math", view.formulaHtml));
+  formula.dir = "ltr";
+  formula.tabIndex = 0;
+  formula.setAttribute("role", "region");
+  formula.setAttribute("aria-label", view.name);
+  card.append(el("div", "formula", copyButton(view.tex, L, L.copyTex, signal), formula));
 
-  if (view.whatItSolves) card.append(el("p", "lead", view.whatItSolves));
+  if (view.whatItSolves.length > 0) card.append(rich("p", "lead", view.whatItSolves));
 
   if (view.symbols.length > 0) {
     const rows = view.symbols.map((s) =>
@@ -29,11 +23,11 @@ export function renderEquation(view: EquationView): HTMLElement {
         "tr",
         "",
         el("td", "sym", html("math", s.html)),
-        el("td", "", s.meaning),
+        el("td", "", rich("span", "", s.meaning)),
         el("td", "unit", s.valueHtml ? html("math", s.valueHtml) : null, s.unit === "1" ? "" : ` ${s.unit}`),
       ),
     );
-    card.append(el("h2", "label", L.symbols), el("table", "symbols", el("tbody", "", ...rows)));
+    card.append(el("h2", "label", L.symbols), el("div", "table-scroll", el("table", "symbols", el("tbody", "", ...rows))));
   }
 
   if (view.forms.length > 0) {
@@ -48,7 +42,7 @@ export function renderEquation(view: EquationView): HTMLElement {
     ...view.notes,
   ];
   for (const note of notes) {
-    const box = el("details", "note", el("summary", "", note.title), el("p", "", note.text));
+    const box = el("details", "note", el("summary", "", note.title), rich("p", "", note.text));
     card.append(box);
   }
 

@@ -43,7 +43,7 @@ vi.mock("@/lib/content/simulation-registry", () => ({
     },
   },
 }));
-vi.mock("@/app/[locale]/play/[slug]/playground-loader", () => ({
+vi.mock("@/app/[locale]/play/[slug]/run/playground-loader", () => ({
   PlaygroundLoader: ({ slug }: { slug: string }) => <div data-testid="playground">{slug}</div>,
 }));
 
@@ -78,7 +78,8 @@ describe("/embed/figure/[sceneId]", () => {
     show(await EmbedFigurePage(figure("en", "DampedPendulumScene")));
     expect(screen.getByTestId("scene")).toBeInTheDocument();
     expect(sceneProps.seen).toEqual(GENERATED_SCENE_META.DampedPendulumScene.defaultProps ?? {});
-    expect(screen.getByText(/FIG\.19d/)).toBeInTheDocument();
+    expect(screen.getByText(/Damped pendulum|A pendulum with friction/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/FIG\./);
 
     const links = screen.getAllByRole("link");
     expect(links).toHaveLength(1);
@@ -103,7 +104,8 @@ describe("/embed/figure/[sceneId]", () => {
 
   it("shows the caption in Hebrew on the Hebrew frame, and in English on the English one", async () => {
     show(await EmbedFigurePage(figure("he", "DampedPendulumScene")));
-    expect(screen.getByText(/FIG\.19d/).closest("figure, div")?.textContent).toMatch(/[\u0590-\u05FF]/);
+    expect(document.body.textContent).toContain("מטוטלת מרוסנת");
+    expect(document.body.textContent).not.toMatch(/FIG\./);
     cleanup();
     show(await EmbedFigurePage(figure("en", "DampedPendulumScene")));
     expect(document.body.textContent).not.toMatch(/[\u0590-\u05FF]/);
@@ -136,7 +138,7 @@ describe("/embed/play/[slug]", () => {
     expect(screen.getByTestId("playground")).toHaveTextContent("orbital-mechanics");
     expect(screen.getByRole("link", { name: /Open on Physics\.explained/ })).toHaveAttribute(
       "href",
-      "https://physics.it.com/play/orbital-mechanics",
+      "https://physics.it.com/play/orbital-mechanics/run",
     );
   });
 

@@ -2,17 +2,20 @@
 // topics, dictionary terms, physicists and equations, the formulas inside
 // the articles (./formulas.ts) and the live figures (./figures.ts). Pure, so the tests run it as is.
 
-import { locales } from "@/i18n/config";
+import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import { getBranch, getLiveBranches } from "@/lib/content/branches";
 import { EQUATIONS } from "@/lib/content/equations";
 import { GLOSSARY } from "@/lib/content/glossary";
 import { PHYSICISTS } from "@/lib/content/physicists";
 import { titleFromSlug } from "@/lib/search/build-index";
-import { prepareEntries, search, type SearchCategory, type SearchEntry } from "@/lib/search/match";
+import { prepareEntries, type SearchCategory, type SearchEntry } from "@/lib/search/match";
 import { SITE } from "@/lib/seo/config";
 import { toTitleCase } from "@/lib/seo/title";
-import { searchFigures } from "./figures";
+import homeHe from "@/messages/he/home.json";
+import { figureCard, searchFigures, suggestFigures, type FigureEntry } from "./figures";
 import { formulaName, searchFormulas } from "./formulas";
+import { EQUATION_NAMES, HEBREW_TITLES } from "./names.generated";
+import { findEntries, isHebrew, nearEntries } from "./query";
 
 export type CatalogKind = "topic" | "dictionary" | "physicist" | "equation" | "figure";
 
@@ -30,76 +33,108 @@ export interface CatalogHit {
   url: string;
 }
 
-function entries(): SearchEntry[] {
+const HEBREW_TOPICS: Record<string, { title?: string; subtitle?: string } | undefined> = homeHe.topics.items;
+const HEBREW_BRANCHES: Record<string, { title?: string } | undefined> = homeHe.branches.items;
+
+/** The Hebrew name of a page, where the site has one. */
+function hebrewTitle(path: string): string | undefined {
+  const [head, slug] = path.split("/");
+  if (head === "equations") return EQUATION_NAMES[slug]?.he;
+  return HEBREW_TITLES[path] ?? HEBREW_TOPICS[slug]?.title;
+}
+
+/**
+ * Every page, titled in one language and searchable in both: the title in the
+ * other language is a keyword. A page without a Hebrew title keeps its
+ * English one.
+ */
+function entries(locale: Locale): SearchEntry[] {
+  const he = locale === "he";
   const out: SearchEntry[] = [];
+  const add = (id: string, category: SearchCategory, path: string, title: string, subtitle: string, keywords = "") => {
+    const hebrew = hebrewTitle(path);
+    out.push({
+      id,
+      category,
+      title: (he && hebrew) || title,
+      subtitle,
+      keywords: [he ? title : hebrew, keywords].filter(Boolean).join(" "),
+      href: `/${path}`,
+    });
+  };
   for (const branch of getLiveBranches()) {
     for (const topic of branch.topics) {
       if (topic.status !== "live") continue;
-      out.push({
-        id: `topic:${branch.slug}/${topic.slug}`,
-        category: "topic",
-        title: toTitleCase(topic.title),
-        subtitle: topic.subtitle,
-        keywords: toTitleCase(branch.title),
-        href: `/${branch.slug}/${topic.slug}`,
-      });
+      const path = `${branch.slug}/${topic.slug}`;
+      const subtitle = (he && HEBREW_TOPICS[topic.slug]?.subtitle) || topic.subtitle;
+      const module = branch.modules.find((m) => m.slug === topic.module)?.title;
+      add(`topic:${path}`, "topic", path, toTitleCase(topic.title), subtitle,
+        [toTitleCase(branch.title), HEBREW_BRANCHES[branch.slug]?.title, module, he ? topic.subtitle : ""].filter(Boolean).join(" "));
     }
   }
   for (const term of GLOSSARY) {
-    out.push({
-      id: `dictionary:${term.slug}`,
-      category: "dictionary",
-      title: titleFromSlug(term.slug),
-      subtitle: `Dictionary ${term.category}`,
-      href: `/dictionary/${term.slug}`,
-    });
+    add(`dictionary:${term.slug}`, "dictionary", `dictionary/${term.slug}`, titleFromSlug(term.slug), he ? "ערך במילון" : `Dictionary term (${term.category})`);
   }
   for (const person of PHYSICISTS) {
-    out.push({
-      id: `physicist:${person.slug}`,
-      category: "physicist",
-      title: titleFromSlug(person.slug),
-      subtitle: `${person.nationality} physicist, ${person.born}–${person.died}`,
-      href: `/physicists/${person.slug}`,
-    });
+    const years = [person.born, person.died].filter(Boolean).join("–");
+    add(`physicist:${person.slug}`, "physicist", `physicists/${person.slug}`, titleFromSlug(person.slug), he ? `ביוגרפיה, ${years}` : `${person.nationality} physicist, ${years}`);
   }
   for (const equation of EQUATIONS) {
-    out.push({
-      // The site's search has no category for equations; the kind is read
-      // back from the id, so "topic" here only picks a bucket.
-      id: `equation:${equation.slug}`,
-      category: "topic",
-      title: titleFromSlug(equation.slug),
-      subtitle: `Equation: ${equation.latex}`,
-      keywords: equation.relatedTopicSlugs.map(titleFromSlug).join(" "),
-      href: `/equations/${equation.slug}`,
-    });
+    // The site's search has no category for equations; the kind is read
+    // back from the id, so "topic" here only picks a bucket.
+    add(`equation:${equation.slug}`, "topic", `equations/${equation.slug}`,
+      EQUATION_NAMES[equation.slug]?.en ?? titleFromSlug(equation.slug),
+      `${he ? "משוואה" : "Equation"}: $${equation.latex}$`,
+      [titleFromSlug(equation.slug), ...equation.relatedTopicSlugs.flatMap((slug) => [titleFromSlug(slug), HEBREW_TOPICS[slug]?.title])].filter(Boolean).join(" "));
   }
   return out;
 }
 
 const kindOf = (id: string) => id.slice(0, id.indexOf(":")) as CatalogKind;
 
-let index: ReturnType<typeof prepareEntries> | undefined;
+const indexes = new Map<Locale, ReturnType<typeof prepareEntries>>();
+function indexFor(locale: Locale) {
+  let index = indexes.get(locale);
+  if (!index) indexes.set(locale, (index = prepareEntries(entries(locale))));
+  return index;
+}
+
+/** Hebrew words are answered in Hebrew unless a language is asked for. */
+const languageOf = (query: string, locale?: Locale): Locale => locale ?? (isHebrew(query) ? "he" : defaultLocale);
+
+const pageHit = (entry: SearchEntry, locale: Locale): CatalogHit => ({
+  kind: kindOf(entry.id),
+  id: (entry.href ?? "/").slice(1),
+  title: entry.title,
+  summary: entry.subtitle,
+  path: entry.id.slice(entry.id.indexOf(":") + 1),
+  url: SITE.localizedUrl(entry.href ?? "/", locale),
+});
+
+function figureHit(figure: FigureEntry, locale: Locale): CatalogHit {
+  const card = figureCard(figure, locale);
+  return {
+    kind: "figure",
+    id: figure.id,
+    title: card.title,
+    // A title that says it all leaves no caption: name the article instead.
+    summary: card.caption || (locale === "he" ? `איור אינטראקטיבי מתוך ${card.articleTitle ?? card.title}` : `Interactive figure from the article ${card.articleTitle ?? card.title}`),
+    path: figure.id,
+    // The page a reader would open: the article the figure is in, or the playground.
+    url: card.url,
+  };
+}
 
 /**
  * Search titles and one-line summaries across the site, best match first.
- * Live figures have an index of their own and are returned only when asked
- * for by kind: there are several hundred, and they would crowd out the pages.
+ * Every subject word has to be found: an empty answer means there is no such
+ * page, and `suggestCatalog` has the closest ones. Live figures have an index
+ * of their own and are returned only when asked for by kind: there are
+ * several hundred, and they would crowd out the pages.
  */
-export function searchCatalog(query: string, kind?: CatalogKind, limit = 8): CatalogHit[] {
-  if (kind === "figure") {
-    return searchFigures(query, limit).map((figure) => ({
-      kind: "figure",
-      id: figure.id,
-      title: figure.title,
-      summary: figure.caption,
-      path: figure.id,
-      // The page a reader would open: the article the figure is in, or the playground.
-      url: SITE.buildUrl(figure.pagePath),
-    }));
-  }
-  index ??= prepareEntries(entries());
+export function searchCatalog(query: string, kind?: CatalogKind, limit = 8, locale?: Locale): CatalogHit[] {
+  const lang = languageOf(query, locale);
+  if (kind === "figure") return searchFigures(query, limit).map((figure) => figureHit(figure, lang));
   const categories: SearchCategory[] = !kind
     ? ["topic", "dictionary", "physicist"]
     : kind === "equation"
@@ -107,21 +142,10 @@ export function searchCatalog(query: string, kind?: CatalogKind, limit = 8): Cat
       : [kind];
   // Topics and equations share a bucket and the equations are many, so ask
   // for far more than the limit before sorting the hits out by kind.
-  const { groups } = search(index, query, { categories, limit: BUCKET_LIMIT });
-  const pages = groups
-    .flatMap((group) => group.hits)
+  const pages = findEntries(indexFor(lang), query, { categories, limit: BUCKET_LIMIT })
     .filter(({ entry }) => !kind || kindOf(entry.id) === kind)
-    .map(({ entry, score }) => ({
-      score,
-      hit: {
-        kind: kindOf(entry.id),
-        id: (entry.href ?? "/").slice(1),
-        title: entry.title,
-        summary: entry.subtitle,
-        path: entry.id.slice(entry.id.indexOf(":") + 1),
-        url: SITE.buildUrl(entry.href ?? "/"),
-      } satisfies CatalogHit,
-    }));
+    // Of pages that match equally well, the article comes before the entries about it.
+    .map(({ entry, score }) => ({ score: kindOf(entry.id) === "topic" ? score + 2 : score, hit: pageHit(entry, lang) }));
   // Asked for equations: the formulas inside the articles as well, by the
   // same score. An index equation wins a tie, since it can also be evaluated.
   const formulas =
@@ -131,15 +155,23 @@ export function searchCatalog(query: string, kind?: CatalogKind, limit = 8): Cat
           hit: {
             kind: "equation",
             id: formula.id,
-            title: formulaName(formula),
-            summary: `Formula: ${formula.tex}`,
+            title: formulaName(formula, lang),
+            summary: `${lang === "he" ? "נוסחה" : "Formula"}: $${formula.tex}$`,
             path: formula.id,
-            url: SITE.buildUrl(formula.pagePath),
+            url: SITE.localizedUrl(formula.pagePath, lang),
           } satisfies CatalogHit,
         }))
       : [];
   const ranked = [...pages, ...formulas].sort((a, b) => b.score - a.score);
   return (kind ? ranked.slice(0, limit) : withShares(ranked, limit)).map(({ hit }) => hit);
+}
+
+/** The closest pages to words that matched nothing as a whole; guesses, not answers. */
+export function suggestCatalog(query: string, kind?: CatalogKind, limit = 5, locale?: Locale): CatalogHit[] {
+  const lang = languageOf(query, locale);
+  if (kind === "figure") return suggestFigures(query, limit).map((figure) => figureHit(figure, lang));
+  const index = indexFor(lang).filter(({ entry }) => !kind || kindOf(entry.id) === kind);
+  return nearEntries(index, query, limit).map(({ entry }) => pageHit(entry, lang));
 }
 
 /** How many hits to take from one bucket of the site search before sorting by kind. */

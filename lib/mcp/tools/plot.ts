@@ -1,21 +1,47 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { registerAppTool } from "@modelcontextprotocol/ext-apps/server";
 import { z } from "zod";
+import { defaultLocale, type Locale } from "@/i18n/config";
 import { SITE } from "@/lib/seo/config";
 import { sampleFunctions, sampleParametric, type CurveSummary } from "../plot";
-import { widgetLabels } from "../widgets/labels";
-import { problem, READ_ONLY, widgetResult, widgetToolMeta } from "./shared";
+import { widgetDir, widgetLabels } from "../widgets/labels";
+import { localeArg, problem, READ_ONLY, widgetResult, widgetToolMeta } from "./shared";
 
 const expr = z.string().min(1).max(200);
 const point = z.object({ at: z.number(), value: z.number() }).nullable();
 
-function describe(summary: CurveSummary, variable: string): string {
+const WORDS = {
+  en: {
+    from: "from", to: "to",
+    lowest: "lowest sampled value", highest: "highest sampled value", at: "at", end: "an end of the range",
+    zero: "crosses zero near", constant: "constant at", none: "no real values on this range",
+    broken: "it jumps or diverges here, so these are not a true minimum or maximum",
+    log: "Only positive coordinates appear on logarithmic axes.",
+    note: "Read from samples of each curve, not solved exactly: a feature narrower than the spacing of the samples, or a point where the curve touches zero without crossing it, can be missed.",
+    graph: "Graph", parametric: "Parametric curve",
+  },
+  he: {
+    from: "מ־", to: "עד",
+    lowest: "הערך הנמוך ביותר שנדגם", highest: "הערך הגבוה ביותר שנדגם", at: "ב־", end: "קצה הטווח",
+    zero: "חוצה את האפס ליד", constant: "קבוע בערך", none: "אין ערכים ממשיים בטווח הזה",
+    broken: "העקומה קופצת או מתבדרת כאן, ולכן אלה אינם מינימום או מקסימום אמיתיים",
+    log: "על ציר לוגריתמי מופיעות רק קואורדינטות חיוביות.",
+    note: "הערכים נקראו מדגימות של כל עקומה ולא מפתרון מדויק: פרט צר מהמרווח בין הדגימות, או נקודה שבה העקומה נוגעת באפס בלי לחצות אותו, עלולים להתפספס.",
+    graph: "גרף", parametric: "עקומה פרמטרית",
+  },
+} as const satisfies Record<Locale, Record<string, string>>;
+
+function describe(summary: CurveSummary, variable: string, ends: readonly number[], w: Record<string, string>): string {
+  if (!summary.min || !summary.max) return `- ${summary.label}: ${w.none}`;
+  if (summary.min.value === summary.max.value) return `- ${summary.label}: ${w.constant} ${summary.min.value}`;
+  const place = (at: number) => `${w.at} ${variable} = ${at}${ends.includes(at) ? ` (${w.end})` : ""}`;
   const parts = [
-    summary.min ? `minimum ${summary.min.value} at ${variable} = ${summary.min.at}` : null,
-    summary.max ? `maximum ${summary.max.value} at ${variable} = ${summary.max.at}` : null,
-    summary.zeros.length > 0 ? `zero at ${variable} = ${summary.zeros.join(", ")}` : null,
+    `${w.lowest} ${summary.min.value} ${place(summary.min.at)}`,
+    `${w.highest} ${summary.max.value} ${place(summary.max.at)}`,
+    summary.zeros.length > 0 ? `${w.zero} ${variable} = ${summary.zeros.join(", ")}` : null,
+    summary.discontinuous ? w.broken : null,
   ].filter(Boolean);
-  return `- ${summary.label}: ${parts.join("; ") || "no real values on this domain"}`;
+  return `- ${summary.label}: ${parts.join("; ")}`;
 }
 
 export function registerPlotTools(server: McpServer): void {
@@ -25,7 +51,7 @@ export function registerPlotTools(server: McpServer): void {
     {
       title: "Plot a function",
       description:
-        "Draw a graph: up to four curves y = f(variable) on shared axes, or one parametric curve (x(t), y(t)). Expressions are plain arithmetic with ^ for powers and functions such as sin, cos, tan, exp, log, sqrt, abs (e.g. \"A*exp(-g*t)*cos(w*t)\"); give every other name a number in `params`. Returns the curves' minimum, maximum and zeros as well as the picture. Use it to show how a quantity depends on another.",
+        "Draw a graph: up to four curves y = f(variable) on shared axes, or one parametric curve (x(t), y(t)). Expressions are plain arithmetic with ^ for powers and functions such as sin, cos, tan, exp, log, sqrt, abs (e.g. \"A*exp(-g*t)*cos(w*t)\"); give every other name a number in `params`. Returns each curve's lowest and highest sampled values and where it crosses zero, as well as the picture; these are read from samples, not solved exactly. Use it to show how a quantity depends on another.",
       inputSchema: {
         curves: z
           .array(z.object({ expr, label: z.string().max(60).optional() }))
@@ -48,44 +74,54 @@ export function registerPlotTools(server: McpServer): void {
         title: z.string().max(80).optional(),
         x_label: z.string().max(40).optional().describe("Axis label with unit, e.g. \"t (s)\"."),
         y_label: z.string().max(40).optional().describe("Axis label with unit, e.g. \"x (m)\"."),
+        x_scale: z.enum(["linear", "log"]).optional().describe("Horizontal axis scale (default linear). A logarithmic axis shows only positive coordinates."),
+        y_scale: z.enum(["linear", "log"]).optional().describe("Vertical axis scale (default linear). A logarithmic axis shows only positive coordinates."),
+        locale: localeArg,
       },
       outputSchema: {
         kind: z.enum(["function", "parametric"]),
         variable: z.string(),
         from: z.number(),
         to: z.number(),
-        curves: z.array(z.object({ label: z.string(), min: point, max: point, zeros: z.array(z.number()) })),
+        curves: z.array(z.object({ label: z.string(), min: point, max: point, zeros: z.array(z.number()), discontinuous: z.boolean() })),
+        sampled: z.literal(true).describe("Extremes and zeros are read from samples, not solved exactly."),
       },
       annotations: READ_ONLY,
       _meta: widgetToolMeta("Drawing the graph", "Graph ready"),
     },
-    async ({ curves, parametric, variable, from, to, params, title, x_label, y_label }) => {
+    async ({ curves, parametric, variable, from, to, params, title, x_label, y_label, x_scale, y_scale, locale }) => {
+      const lang = locale ?? defaultLocale;
+      const w = WORDS[lang];
       if (!curves === !parametric) {
         return problem("Give either `curves` (functions of the variable) or `parametric` (x and y), not both.");
       }
       const name = variable ?? (parametric ? "t" : "x");
       const result = parametric
         ? sampleParametric({ ...parametric, variable: name, domain: [from, to], params })
-        : sampleFunctions({ curves: curves ?? [], variable: name, domain: [from, to], params });
+        : sampleFunctions({ curves: curves ?? [], variable: name, domain: [from, to], params, sampling: x_scale });
       if (!result.ok) return problem(result.reason);
 
-      const heading = title ?? (result.kind === "parametric" ? "Parametric curve" : "Graph");
+      const heading = title ?? (result.kind === "parametric" ? w.parametric : w.graph);
       const markdown = [
-        `${heading}, ${name} from ${from} to ${to}:`,
-        ...result.summary.map((s) => describe(s, result.kind === "parametric" ? "x" : name)),
+        `${heading}, ${name} ${w.from}${lang === "he" ? "" : " "}${from} ${w.to} ${to}:`,
+        ...(x_scale === "log" || y_scale === "log" ? [`x: ${x_scale ?? "linear"}, y: ${y_scale ?? "linear"}. ${w.log}`] : []),
+        ...result.summary.map((s) => describe(s, result.kind === "parametric" ? "x" : name, result.kind === "parametric" ? [] : [Number(from.toPrecision(6)), Number(to.toPrecision(6))], w)),
+        w.note,
       ].join("\n");
       return widgetResult(
         markdown,
-        { kind: result.kind, variable: name, from, to, curves: result.summary },
+        { kind: result.kind, variable: name, from, to, curves: result.summary, sampled: true as const },
         {
           type: "graph",
-          dir: "ltr",
-          url: SITE.baseUrl,
-          labels: widgetLabels("en"),
+          dir: widgetDir(lang),
+          url: SITE.localizedUrl("/connect", lang),
+          labels: widgetLabels(lang),
           kind: result.kind,
-          title: title ?? "",
+          title: heading,
           xLabel: x_label ?? (result.kind === "parametric" ? "x" : name),
           yLabel: y_label ?? (result.kind === "parametric" ? "y" : ""),
+          xScale: x_scale,
+          yScale: y_scale,
           series: result.series,
         },
       );

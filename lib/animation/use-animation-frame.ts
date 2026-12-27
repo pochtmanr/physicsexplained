@@ -47,6 +47,7 @@ export function useAnimationFrame({
   const onFrameRef = useRef(onFrame);
   /** Starts the loop if it should be running and is not already. */
   const wakeRef = useRef<() => void>(() => {});
+  const stopRef = useRef<() => void>(() => {});
 
   // Keep latest callback without re-starting the loop
   useEffect(() => {
@@ -55,7 +56,8 @@ export function useAnimationFrame({
 
   useEffect(() => {
     pausedRef.current = paused;
-    if (!paused) wakeRef.current();
+    if (paused) stopRef.current();
+    else wakeRef.current();
   }, [paused]);
 
   useEffect(() => {
@@ -102,8 +104,14 @@ export function useAnimationFrame({
       rafRef.current = null;
       lastRef.current = null;
     };
+    stopRef.current = stop;
 
-    document.addEventListener("visibilitychange", wake);
+    const updateVisibility = () => {
+      if (shouldRun()) wake();
+      else stop();
+    };
+
+    document.addEventListener("visibilitychange", updateVisibility);
 
     let observer: IntersectionObserver | null = null;
     if (alwaysOn || typeof IntersectionObserver === "undefined") {
@@ -115,7 +123,7 @@ export function useAnimationFrame({
           const entry = entries[0];
           if (!entry) return;
           visibleRef.current = entry.isIntersecting;
-          if (entry.isIntersecting) wake();
+          updateVisibility();
         },
         { threshold: 0.05 },
       );
@@ -123,9 +131,10 @@ export function useAnimationFrame({
     }
 
     return () => {
-      document.removeEventListener("visibilitychange", wake);
+      document.removeEventListener("visibilitychange", updateVisibility);
       observer?.disconnect();
       wakeRef.current = () => {};
+      stopRef.current = () => {};
       stop();
     };
   }, [elementRef, alwaysOn]);

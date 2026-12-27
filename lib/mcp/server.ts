@@ -3,22 +3,33 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { defaultLocale, type Locale } from "@/i18n/config";
 import { loadExportable } from "@/lib/present/load";
-import { contentMarkdown } from "@/lib/present/markdown";
+import { contentMarkdown, type ContentMarkdownOptions } from "@/lib/present/markdown";
 import { slidesToOutline } from "@/lib/present/outline";
 import { buildSlides } from "@/lib/present/slides";
 import { SITE } from "@/lib/seo/config";
-import { pathParts, searchCatalog, topicList } from "./catalog";
+import { toTitleCase } from "@/lib/seo/title";
+import { pathParts, searchCatalog, suggestCatalog, topicList } from "./catalog";
 import { equationMarkdown, loadEquationCard } from "./equation-card";
 import { figureCard, figureMarkdown, getFigure } from "./figures";
 import { formulaCard, getFormula } from "./formulas";
-import { lessonPrompt, quizPrompt, worksheetPrompt } from "./prompts";
+import { calculationPrompt, experimentPrompt, lessonPrompt, quizPrompt, worksheetPrompt } from "./prompts";
+import { resolveReferences, standaloneBlocks } from "./references";
 import { registerConstantTools } from "./tools/constants";
 import { registerEquationTools } from "./tools/equations";
+import { registerExampleTools } from "./tools/examples";
 import { registerFigureTools } from "./tools/figure";
 import { registerPlotTools } from "./tools/plot";
 import { localeArg as locale, problem, READ_ONLY, text } from "./tools/shared";
 import { registerTimelineTools } from "./tools/timeline";
 import { registerWidget } from "./widgets/register";
+
+/** An article as it reads away from its page: numbered references in words, titles in title case. */
+const standalone: NonNullable<ContentMarkdownOptions["prepare"]> = (entry, path, lang) => ({
+  title: toTitleCase(entry.title),
+  subtitle: entry.subtitle && resolveReferences(entry.subtitle, { topic: path, locale: lang }),
+  blocks: standaloneBlocks(entry.blocks, path, lang),
+});
+const articleMarkdown = (parts: string[], lang: Locale) => contentMarkdown(parts, lang, { prepare: standalone });
 
 /** The first line of a Markdown page, without the "# ". */
 const titleOf = (markdown: string, fallback: string) => /^#\s+(.+)$/m.exec(markdown)?.[1]?.trim() ?? fallback;
@@ -32,7 +43,7 @@ async function pageMarkdown(parts: string[], lang: Locale): Promise<string | nul
     const card = await loadEquationCard(parts[1], lang);
     return card ? equationMarkdown(card) : null;
   }
-  return contentMarkdown(parts, lang);
+  return articleMarkdown(parts, lang);
 }
 const NOT_FOUND =
   "Nothing is published at that path. Use `search` or `list_topics` to find the right one.";
@@ -40,7 +51,7 @@ const NOT_FOUND =
 export const MCP_INSTRUCTIONS = [
   `${SITE.name} (${SITE.baseUrl}) is a visual-first physics reference: long-form topic articles by branch, an index of equations, a dictionary of terms and physicist biographies, with live interactive figures.`,
   "`search` or `list_topics` finds a page; `get_article`, `get_term`, `get_physicist` and `fetch` return its full text as Markdown; `get_lesson_outline` returns a slide-by-slide outline a teacher can present.",
-  "`show_equation`, `plot_function` and `show_timeline` draw a card in the conversation where the host supports it, and return the same content as text everywhere. `show_figure` runs one of the site's interactive figures or playgrounds in the conversation where the host allows it, and returns its caption and addresses everywhere; `search` with kind \"figure\" finds them. `get_constant` returns CODATA 2022 values; `solve_equation` evaluates an indexed equation for given numbers. `search` with kind \"equation\" covers the equations index and the formulas inside topic and dictionary articles; `show_equation` shows either.",
+  "`show_examples` lists questions to start from. `show_equation`, `solve_equation`, `plot_function` and `show_timeline` draw a card in the conversation where the host supports it, and return the same content as text everywhere. `show_figure` runs one of the site's interactive figures or playgrounds in the conversation where the host allows it, and returns its caption and addresses everywhere; `search` with kind \"figure\" finds them. `get_constant` returns CODATA 2022 values; `solve_equation` evaluates an indexed equation for given numbers; its result can be explored further by plotting the same expression with `plot_function`. `search` with kind \"equation\" covers the equations index and the formulas inside topic and dictionary articles; `show_equation` shows either.",
   "Every article can be shown in class as slides with its figures running at /present/{path}, and printed from /handout/{path}.",
   "Each result carries the address of the page it came from, for citing.",
 ].join(" ");
@@ -60,7 +71,7 @@ export function createPhysicsMcpServer(): McpServer {
     {
       title: "Search Physics.explained",
       description:
-        "Find topic articles, equations, dictionary terms and physicists by title or summary. Returns each match's `id` (the page path the other tools and `fetch` take), kind, title, one-line summary and page address. With kind \"equation\" it also returns the numbered equations inside topic articles and the formulas of dictionary articles (ids starting \"formulas/\"), which `show_equation` and `fetch` take. Interactive figures and playgrounds are searched with kind \"figure\"; their ids are what `show_figure` takes.",
+        "Find topic articles, equations, dictionary terms and physicists by title or summary, in English or Hebrew, by name or by a question in plain words. Returns each match's `id` (the page path the other tools and `fetch` take), kind, title, one-line summary and page address. With kind \"equation\" it also returns the numbered equations inside topic articles and the formulas of dictionary articles (ids starting \"formulas/\"), which `show_equation` and `fetch` take. Interactive figures and playgrounds are searched with kind \"figure\"; their ids are what `show_figure` takes. When nothing matches, `results` is empty and `suggestions` lists the closest pages, which may be about something else.",
       inputSchema: {
         query: z.string().min(1).max(200).describe("Words to look for, e.g. \"pendulum period\"."),
         kind: z
@@ -68,25 +79,35 @@ export function createPhysicsMcpServer(): McpServer {
           .optional()
           .describe("Only this kind. Figures, and the formulas inside articles, are returned only when asked for."),
         limit: z.number().int().min(1).max(25).optional().describe("Most results (default 8)."),
+        locale: locale.describe("Language of the titles: en or he. Left out, a query in Hebrew is answered in Hebrew and any other in English."),
       },
       outputSchema: {
+        suggestions: z
+          .array(z.object({ id: z.string(), title: z.string(), url: z.string(), kind: z.string() }))
+          .optional()
+          .describe("Only when nothing matched: the closest pages, as guesses."),
         results: z.array(
           z.object({ id: z.string(), title: z.string(), url: z.string(), kind: z.string(), summary: z.string() }),
         ),
       },
       annotations: READ_ONLY,
     },
-    async ({ query, kind, limit }) => {
+    async ({ query, kind, limit, locale: lang }) => {
       // The shape ChatGPT's connectors expect of a `search` tool: an object
       // with `results`, repeated as a JSON string in the text content.
-      const results = searchCatalog(query, kind, limit ?? 8).map((h) => ({
+      const results = searchCatalog(query, kind, limit ?? 8, lang).map((h) => ({
         id: h.id,
         title: h.title,
         url: h.url,
         kind: h.kind,
         summary: h.summary,
       }));
-      return { ...text(JSON.stringify({ results })), structuredContent: { results } };
+      const near = results.length === 0 ? suggestCatalog(query, kind, 5, lang) : [];
+      const found = {
+        results,
+        ...(near.length > 0 ? { suggestions: near.map(({ id, title, url, kind: k }) => ({ id, title, url, kind: k })) } : {}),
+      };
+      return { ...text(JSON.stringify(found)), structuredContent: found };
     },
   );
 
@@ -98,6 +119,7 @@ export function createPhysicsMcpServer(): McpServer {
         "The full text of one page as Markdown, by the `id` a search result carries: a topic article (\"relativity/time-dilation\"), an equation (\"equations/coulombs-law\"), a dictionary term (\"dictionary/entropy\") or a physicist (\"physicists/emmy-noether\"). For a formula of an article (\"formulas/relativity/time-dilation/EQ.02\") it returns the formula with the article's words about it. For a live figure (\"figures/DampedPendulumScene\", \"play/black-hole\") it returns the caption and addresses. A page address works too.",
       inputSchema: {
         id: z.string().min(1).max(300).describe("A search result's id, or a page address."),
+        locale: locale.describe("Language of the text: en or he. Left out, an address under /he/ is read in Hebrew and anything else in English."),
       },
       outputSchema: {
         id: z.string(),
@@ -108,17 +130,18 @@ export function createPhysicsMcpServer(): McpServer {
       },
       annotations: READ_ONLY,
     },
-    async ({ id }) => {
+    async ({ id, locale: asked }) => {
       const parts = pathParts(id);
+      const lang: Locale = asked ?? (/^(?:https?:\/\/[^/]+)?\/he\//.test(id.trim()) ? "he" : defaultLocale);
       // A live figure has no page of its own: its text is the caption with
       // the addresses, and the page to cite is the article it is in.
       const figure = parts.length === 2 ? getFigure(parts.join("/")) : undefined;
       if (figure) {
-        const card = figureCard(figure);
+        const card = figureCard(figure, lang);
         const page = {
           id: card.id,
           title: card.title,
-          text: figureMarkdown(card),
+          text: figureMarkdown(card, lang),
           url: card.url,
           metadata: { source: SITE.name, kind: card.kind, live: card.embedUrl },
         };
@@ -127,7 +150,7 @@ export function createPhysicsMcpServer(): McpServer {
       // A formula of an article: the formula, the article's words and its page.
       const formula = getFormula(parts.join("/"));
       if (formula) {
-        const card = formulaCard(formula);
+        const card = formulaCard(formula, lang);
         const page = {
           id: formula.id,
           title: card.name,
@@ -137,13 +160,14 @@ export function createPhysicsMcpServer(): McpServer {
         };
         return { ...text(JSON.stringify(page)), structuredContent: page };
       }
-      const markdown = parts.length === 2 ? await pageMarkdown(parts, defaultLocale) : null;
+      const markdown = parts.length === 2 ? await pageMarkdown(parts, lang) : null;
       if (!markdown) return problem(NOT_FOUND);
       const page = {
         id: parts.join("/"),
         title: titleOf(markdown, parts[1]),
         text: markdown,
-        url: SITE.buildUrl(`/${parts.join("/")}`),
+        // The address the text itself cites: English where there is no translation.
+        url: /^(?:Source|מקור): (\S+)$/m.exec(markdown)?.[1] ?? SITE.localizedUrl(`/${parts.join("/")}`, lang),
         metadata: { source: SITE.name },
       };
       return { ...text(JSON.stringify(page)), structuredContent: page };
@@ -184,7 +208,7 @@ export function createPhysicsMcpServer(): McpServer {
       if (parts[0] === "dictionary" || parts[0] === "physicists" || parts[0] === "equations") {
         return problem("That is not a topic article. Use get_term, get_physicist or show_equation for it.");
       }
-      const markdown = await contentMarkdown(parts, lang ?? defaultLocale);
+      const markdown = await articleMarkdown(parts, lang ?? defaultLocale);
       return markdown ? text(markdown) : problem(NOT_FOUND);
     },
   );
@@ -202,7 +226,7 @@ export function createPhysicsMcpServer(): McpServer {
       annotations: READ_ONLY,
     },
     async ({ slug, locale: lang }) => {
-      const markdown = await contentMarkdown(["dictionary", pathParts(slug).at(-1) ?? ""], lang ?? defaultLocale);
+      const markdown = await articleMarkdown(["dictionary", pathParts(slug).at(-1) ?? ""], lang ?? defaultLocale);
       return markdown ? text(markdown) : problem(NOT_FOUND);
     },
   );
@@ -220,7 +244,7 @@ export function createPhysicsMcpServer(): McpServer {
       annotations: READ_ONLY,
     },
     async ({ slug, locale: lang }) => {
-      const markdown = await contentMarkdown(["physicists", pathParts(slug).at(-1) ?? ""], lang ?? defaultLocale);
+      const markdown = await articleMarkdown(["physicists", pathParts(slug).at(-1) ?? ""], lang ?? defaultLocale);
       return markdown ? text(markdown) : problem(NOT_FOUND);
     },
   );
@@ -243,7 +267,7 @@ export function createPhysicsMcpServer(): McpServer {
       const doc = await loadExportable(parts, language);
       if (!doc) return problem(`${NOT_FOUND} Outlines exist for topic articles and dictionary terms.`);
       return text(
-        slidesToOutline(buildSlides(doc), {
+        slidesToOutline(buildSlides({ ...doc, ...standalone(doc, doc.pagePath.slice(1), language) }), {
           baseUrl: SITE.baseUrl,
           url: SITE.localizedUrl(doc.pagePath, language),
           presentUrl: SITE.localizedUrl(`/present${doc.pagePath}`, language),
@@ -258,6 +282,7 @@ export function createPhysicsMcpServer(): McpServer {
   registerTimelineTools(server);
   registerFigureTools(server);
   registerConstantTools(server);
+  registerExampleTools(server);
 
   const topic = z.string().describe("A topic or term, by name or path, e.g. \"the simple pendulum\".");
   const user = (value: string) => ({
@@ -296,6 +321,26 @@ export function createPhysicsMcpServer(): McpServer {
       argsSchema: { topic, questions: z.string().optional().describe("How many questions (default 8).") },
     },
     ({ topic: subject, questions }) => user(quizPrompt(subject, questions)),
+  );
+
+  server.registerPrompt(
+    "worked_calculation",
+    {
+      title: "Worked calculation",
+      description: "Solve a problem from its equation, then show how the result depends on an input.",
+      argsSchema: { problem: z.string().describe("The problem, with its numbers.") },
+    },
+    ({ problem: question }) => user(calculationPrompt(question)),
+  );
+
+  server.registerPrompt(
+    "explore_experiment",
+    {
+      title: "Explore an experiment",
+      description: "Open a live figure and tie it to the equation behind it.",
+      argsSchema: { topic },
+    },
+    ({ topic: subject }) => user(experimentPrompt(subject)),
   );
 
   return server;

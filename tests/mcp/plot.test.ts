@@ -32,6 +32,35 @@ describe("sampleFunctions", () => {
     expect(result.ok && result.series[0].points.at(-1)).toEqual([1, 1]);
   });
 
+  it("breaks an off-grid pole instead of drawing a false zero", () => {
+    const result = sampleFunctions({ curves: [{ expr: "1/(x - 0.1234)" }], variable: "x", domain: [-1, 1] });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.series[0].breaks?.length).toBeGreaterThan(0);
+    expect(result.summary[0].zeros).toEqual([]);
+  });
+
+  it("does not report a zero at a finite step discontinuity", () => {
+    const result = sampleFunctions({ curves: [{ expr: "x < 0.1234 ? -1 : 1" }], variable: "x", domain: [-1, 1] });
+    expect(result.ok && result.summary[0].zeros).toEqual([]);
+  });
+
+  it("samples positive logarithmic domains evenly in log space", () => {
+    const result = sampleFunctions({ curves: [{ expr: "x" }], variable: "x", domain: [1, 1e8], sampling: "log" });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.series[0].points[PLOT_SAMPLES / 2][0]).toBeCloseTo(1e4);
+    expect(result.series[0].points.at(-1)?.[0]).toBe(1e8);
+    expect(sampleFunctions({ curves: [{ expr: "x" }], variable: "x", domain: [0, 1], sampling: "log" }).ok).toBe(false);
+  });
+
+  it("preserves close large coordinates and samples across huge finite domains", () => {
+    const close = sampleFunctions({ curves: [{ expr: "x - 1e10" }], variable: "x", domain: [1e10, 1e10 + 1] });
+    expect(close.ok && new Set(close.series[0].points.map((point) => point[0])).size).toBe(PLOT_SAMPLES + 1);
+    const huge = sampleFunctions({ curves: [{ expr: "x / 1e308" }], variable: "x", domain: [-1e308, 1e308] });
+    expect(huge.ok && huge.series[0].points.every(([x, y]) => Number.isFinite(x) && y !== null)).toBe(true);
+  });
+
   it("names a symbol that has no value", () => {
     const result = sampleFunctions({ curves: [{ expr: "exp(-gamma*t)" }], variable: "t", domain: [0, 1] });
     expect(!result.ok && result.reason).toContain('"gamma"');
@@ -57,6 +86,13 @@ describe("sampleFunctions", () => {
 });
 
 describe("sampleParametric", () => {
+  it("preserves a domain break when x is undefined between valid samples", () => {
+    const result = sampleParametric({ x: "sqrt(t^2 - 0.1)", y: "t", variable: "t", domain: [-1, 1] });
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.series[0].breaks).toHaveLength(1);
+    expect(result.series[0].points.every(([x, y]) => Number.isFinite(x) && y !== null)).toBe(true);
+  });
   it("traces a circle", () => {
     const result = sampleParametric({ x: "cos(t)", y: "sin(t)", variable: "t", domain: [0, 2 * Math.PI] });
     expect(result.ok).toBe(true);

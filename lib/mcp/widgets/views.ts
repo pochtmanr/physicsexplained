@@ -4,6 +4,9 @@
 
 export const VIEW_META_KEY = "physics/view";
 
+/** Words, or maths already set as KaTeX HTML by the server. */
+export type RichRuns = ({ text: string } | { math: string })[];
+
 interface ViewBase {
   dir: "ltr" | "rtl";
   /** The page this came from. */
@@ -18,11 +21,11 @@ export interface EquationView extends ViewBase {
   tex: string;
   /** The formula as KaTeX HTML, display style. */
   formulaHtml: string;
-  whatItSolves: string;
-  validity: string | null;
-  symbols: { html: string; meaning: string; unit: string; valueHtml: string | null }[];
+  whatItSolves: RichRuns;
+  validity: RichRuns | null;
+  symbols: { html: string; meaning: RichRuns; unit: string; valueHtml: string | null }[];
   forms: { html: string; tex: string }[];
-  notes: { title: string; text: string }[];
+  notes: { title: string; text: RichRuns }[];
   topics: { title: string; url: string }[];
 }
 
@@ -32,7 +35,9 @@ export interface GraphView extends ViewBase {
   title: string;
   xLabel: string;
   yLabel: string;
-  series: { label: string; points: [number, number | null][] }[];
+  xScale?: "linear" | "log";
+  yScale?: "linear" | "log";
+  series: { label: string; points: [number, number | null][]; breaks?: number[] }[];
 }
 
 export interface TimelineView extends ViewBase {
@@ -47,8 +52,6 @@ export interface FigureView extends ViewBase {
   type: "figure";
   kind: "figure" | "playground";
   title: string;
-  /** "FIG.03c" as printed in the article, when the figure is numbered. */
-  figLabel: string | null;
   caption: string;
   /** The page to frame; the widget adds `?theme=`. The host's CSP (`frameDomains`) decides whether it loads. */
   embedUrl: string;
@@ -56,4 +59,35 @@ export interface FigureView extends ViewBase {
   articleTitle: string | null;
 }
 
-export type WidgetView = EquationView | GraphView | TimelineView | FigureView;
+/** An equation evaluated for given numbers: what was put in, and what came out. */
+export interface CalculationView extends ViewBase {
+  type: "calculation";
+  /** The equation's name. */
+  name: string;
+  /** The equation as its page states it. */
+  formulaHtml: string;
+  /** The result: "R = 40.7886 m", as maths, and the same as plain text to copy. */
+  resultHtml: string;
+  resultText: string;
+  /** The rearrangement that was evaluated, when it is not the equation as stated. */
+  usedHtml: string | null;
+  /** The rearrangement with the numbers in it. */
+  substitutionHtml: string;
+  inputs: { html: string; meaning: RichRuns; value: string; standard: boolean }[];
+  /** What the same values also give, by another relation of the equation. */
+  alternatives: { label: string; value: string }[];
+  /** When the equation holds. */
+  validity: RichRuns | null;
+  /** How the number was reached and rounded. */
+  precision: string;
+}
+
+/** Things to ask for, each with what comes back. */
+export interface ExamplesView extends ViewBase {
+  type: "examples";
+  title: string;
+  lead: string;
+  examples: { title: string; prompt: string; expect: string; url: string; followUp: string }[];
+}
+
+export type WidgetView = EquationView | GraphView | TimelineView | FigureView | CalculationView | ExamplesView;

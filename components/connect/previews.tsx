@@ -10,7 +10,6 @@ import {
   GraduationCap,
   Search,
   Sigma,
-  UserRound,
   type AppIcon,
 } from "@/components/ui/icons";
 import { texHtml } from "@/lib/mcp/math-html";
@@ -170,13 +169,12 @@ export function GraphPreview({ t }: { t: T }) {
   );
 }
 
-/** Four dated events on a line, as the timeline card lists them. */
+/** Three dated events on a line, as the timeline card lists them. */
 export function TimelinePreview({ t }: { t: T }) {
   const events = [
-    ["1907", "e1"],
-    ["1915", "e2"],
-    ["1918", "e3"],
-    ["1921", "e4"],
+    ["1882", "e1"],
+    ["1918", "e2"],
+    ["1935", "e3"],
   ] as const;
   return (
     <PreviewCard title={t("previews.timeline.title")} badge={t("previews.timeline.badge")} icon={CalendarDays}>
@@ -201,7 +199,7 @@ export function SearchPreview({ t }: { t: T }) {
   const rows: readonly [string, AppIcon][] = [
     ["r1", BookOpenText],
     ["r2", Search],
-    ["r3", UserRound],
+    ["r3", Sigma],
   ];
   return (
     <div className={clsx(surface.card, "min-w-0 p-4")}>

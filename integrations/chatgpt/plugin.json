@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "physics-explained",
   "version": "1.0.0",
-  "description": "Physics reference for the chat: equations with their symbols and units, CODATA 2022 constants, calculations, graphs, timelines, live interactive figures and full articles from Physics.explained.",
+  "description": "Look up physics equations and constants, solve problems, plot functions and explore interactive figures from Physics.explained.",
   "author": {
     "name": "Simnetiq Ltd",
     "email": "hello@simnetiq.com",
@@ -15,9 +15,10 @@
       "interface": {
         "displayName": "Physics.explained",
         "shortDescription": "Physics equations and figures",
-        "longDescription": "Physics.explained is a visual-first physics reference. This plugin lets ChatGPT look things up there: it shows an equation as a card with the meaning and SI unit of every symbol, evaluates it for your numbers, returns CODATA 2022 constants with their uncertainty, plots functions, shows timelines of physicists and ideas, runs the interactive figures and playgrounds of the site inside the chat, and reads full articles, dictionary terms and biographies in English or Hebrew. It only reads published pages and needs no account.",
+        "longDescription": "Explore physics in English or Hebrew. Look up an equation, see what its symbols mean and calculate a result with your own values. Plot functions, try interactive simulations and trace discoveries on a timeline. Search articles, dictionary entries and biographies, or look up CODATA 2022 constants with their uncertainties. The plugin uses public Physics.explained content and requires no sign-in.",
         "developerName": "Simnetiq Ltd",
-        "category": "Education",
+        "category": "Education & Research",
+        "capabilities": ["Interactive"],
         "websiteURL": "https://physics.it.com",
         "supportURL": "https://physics.it.com/connect",
         "privacyPolicyURL": "https://physics.it.com/privacy",

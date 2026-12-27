@@ -151,12 +151,12 @@ describe("a figure's card with settings", () => {
     expect(card.params).toEqual([]);
   });
 
-  it("lists the settings in the Markdown, so they can be discovered", () => {
-    const text = figureMarkdown(figureCard(pendulum, "en", { length: 2 }));
-    expect(text).toContain("Settings that can be chosen with `params`:");
-    expect(text).toContain("- length: number from 0.1 to 5, Pendulum length (m)");
+  it("carries the settings as data, and keeps their documentation out of the text a reader sees", () => {
+    const card = figureCard(pendulum, "en", { length: 2 });
+    expect(card.params.map((p) => p.name)).toContain("length");
+    const text = figureMarkdown(card);
     expect(text).toContain("Shown with: length = 2");
-    expect(figureMarkdown(figureCard(pendulum, "he"), "he")).toContain("הגדרות שאפשר לבחור");
-    expect(figureMarkdown(figureCard(getFigure("play/black-hole")!))).not.toContain("params");
+    expect(text).not.toContain("params");
+    expect(figureMarkdown(figureCard(pendulum))).not.toContain("Shown with");
   });
 });

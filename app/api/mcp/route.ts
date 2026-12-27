@@ -4,7 +4,7 @@ import { enforceIpRateLimit, getClientIp } from "@/lib/rate-limit";
 
 // The public MCP server: read-only access to the site's articles for a
 // teacher's own assistant (Streamable HTTP, no sign-in, no sessions). Each
-// POST is one JSON-RPC exchange answered as JSON. See /teach for how to add it.
+// POST is one JSON-RPC exchange answered as JSON. See /connect for how to add it.
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +26,17 @@ function rpcError(status: number, code: number, message: string, extra: HeadersI
     { jsonrpc: "2.0", error: { code, message }, id: null },
     { status, headers: { ...CORS, ...extra } },
   );
+}
+
+/**
+ * The request with an Accept header the SDK takes. It answers 406 unless both
+ * JSON and an event stream are named, and some clients send only one of them,
+ * a wildcard or nothing. Every answer here is JSON, so none of them is refused.
+ */
+function acceptingJson(req: Request): Request {
+  const headers = new Headers(req.headers);
+  headers.set("Accept", "application/json, text/event-stream");
+  return new Request(req, { headers });
 }
 
 export async function POST(req: Request): Promise<Response> {
@@ -59,7 +70,7 @@ export async function POST(req: Request): Promise<Response> {
   });
   try {
     await server.connect(transport);
-    const res = await transport.handleRequest(req);
+    const res = await transport.handleRequest(acceptingJson(req));
     for (const [name, value] of Object.entries(CORS)) res.headers.set(name, value);
     return res;
   } catch (err) {

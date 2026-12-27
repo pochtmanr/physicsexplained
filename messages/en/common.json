@@ -1,4 +1,11 @@
 {
+  "plot": {
+    "title": "Graph",
+    "loading": "Loading graph…",
+    "error": "This graph could not be drawn. Check the expression and its domain.",
+    "keyboard": "Focus the graph: arrow keys pan; + and − zoom.",
+    "reset": "Reset view"
+  },
   "nav": {
     "home": "Physics.explained",
     "physicists": "Physicists",
@@ -336,7 +343,8 @@
         "address": "Copy the address",
         "command": "Copy the command",
         "config": "Copy the configuration",
-        "prompt": "Copy the prompt"
+        "prompt": "Copy the prompt",
+        "failed": "Copying is blocked here. Select the text and copy it yourself."
       },
       "what": {
         "title": "What it does",
@@ -446,22 +454,22 @@
       },
       "add": {
         "title": "How to add it",
-        "intro": "One address works everywhere. It needs no key and no sign-in.",
+        "intro": "One address works everywhere. It needs no key and no sign-in. The menus belong to Claude and ChatGPT and may change.",
         "addressLabel": "Connector address",
         "claude": {
           "title": "Claude",
           "steps": {
             "open": {
-              "title": "Open Settings, then Connectors",
-              "text": "This is where Claude keeps the list of places it may look things up."
+              "title": "Open Connectors in Claude",
+              "text": "Go to claude.ai/customize/connectors, press Add, then Add custom connector. On a Team or Enterprise plan an owner adds it in the organization's settings."
             },
             "paste": {
-              "title": "Choose Add custom connector and paste the address",
-              "text": "The address tells Claude where Physics.explained is. There is no key to enter."
+              "title": "Paste the address and add it",
+              "text": "Continue, choose No sign-in, and press Add. There is no key to enter."
             },
             "use": {
-              "title": "In a chat, switch Physics.explained on and ask",
-              "text": "From then on Claude looks physics up here when your question needs it."
+              "title": "In a chat, switch it on and ask",
+              "text": "Press +, open Connectors, and turn Physics.explained on for that chat."
             }
           }
         },
@@ -469,16 +477,16 @@
           "title": "ChatGPT",
           "steps": {
             "open": {
-              "title": "Open Settings, then Apps and connectors",
-              "text": "This is ChatGPT's list of connected apps. Developer mode may need to be on to add one."
+              "title": "Open Plugins in ChatGPT",
+              "text": "Go to chatgpt.com/plugins on the web, press plus, and choose Add custom MCP server. Which plans offer this is up to ChatGPT; a workspace may need its admin to allow it."
             },
             "paste": {
-              "title": "Choose Create and paste the address",
-              "text": "Choose no authentication: the connector has no accounts and needs no key."
+              "title": "Paste the address and create the plugin",
+              "text": "Choose no authentication, confirm the notice, and create it as a plugin. Then install it."
             },
             "use": {
-              "title": "In a chat, pick Physics.explained and ask",
-              "text": "ChatGPT then calls it for equations, graphs and articles."
+              "title": "Start a new chat, type @ and pick it",
+              "text": "A chat that was already open does not see a new plugin. Pick Physics.explained in each message that should use it."
             }
           }
         },
@@ -563,7 +571,8 @@
           "plot_function": "Draw a graph of functions or of a parametric curve.",
           "show_timeline": "Show the timeline of a physicist or of a term.",
           "show_figure": "Show an interactive figure or a playground from the site.",
-          "get_constant": "Look up a physical constant (CODATA 2022)."
+          "get_constant": "Look up a physical constant (CODATA 2022).",
+          "show_examples": "Show things worth asking, by audience."
         }
       },
       "privacy": {
@@ -591,7 +600,7 @@
       },
       "support": {
         "title": "Help",
-        "p1": "If something does not work, or an answer from the connector looks wrong, write to us and say what you asked."
+        "p1": "If the tools do not appear, start a new chat after installing, or restart the app. To check, ask for the range of a projectile at 20 m/s and 45°: an answer from here says 40.79 m, uses g = 9.80665 m/s² and links to physics.it.com. If something still does not work, or an answer looks wrong, write to us and say what you asked."
       },
       "basics": {
         "title": "New to connectors?",
@@ -624,16 +633,16 @@
         "read": {
           "query": "photoelectric effect",
           "r1": {
-            "title": "The photoelectric effect",
+            "title": "The Photoelectric Effect",
             "kind": "Article"
           },
           "r2": {
-            "title": "Photon",
+            "title": "Photoelectric Effect",
             "kind": "Dictionary"
           },
           "r3": {
-            "title": "Albert Einstein",
-            "kind": "Physicist"
+            "title": "Einstein's Photoelectric Equation",
+            "kind": "Equation"
           }
         },
         "solve": {
@@ -649,10 +658,9 @@
         "timeline": {
           "badge": "Timeline",
           "title": "Emmy Noether",
-          "e1": "Doctorate in mathematics at Erlangen",
-          "e2": "Joins Hilbert and Klein in Göttingen",
-          "e3": "Publishes the theorem linking symmetries to conservation laws",
-          "e4": "Founds the modern theory of ideals in rings"
+          "e1": "Born",
+          "e2": "Proved Noether's theorem linking continuous symmetries to conservation laws",
+          "e3": "Died"
         },
         "figure": {
           "badge": "Live figure",

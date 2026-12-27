@@ -42,3 +42,28 @@ export function quizPrompt(topic: string, questions?: string): string {
     RULES,
   ].join("\n");
 }
+
+export function calculationPrompt(problem: string): string {
+  return [
+    `Work through this problem with Physics.explained: ${problem}`,
+    "",
+    "1. Find the equation with the search tool, kind \"equation\", and call show_equation. Check that its \"holds when\" fits the problem, and say so.",
+    "2. List what is known, with units converted to SI, then call solve_equation.",
+    "3. Pick the input that matters most and call plot_function to show how the result changes with it over a sensible range.",
+    "4. State the result with a sensible number of figures, the assumptions behind it, and which are most likely to be wrong in practice.",
+    "",
+    RULES,
+  ].join("\n");
+}
+
+export function experimentPrompt(phenomenon: string): string {
+  return [
+    `Help me explore "${phenomenon}" with a live experiment.`,
+    "",
+    "1. Find a figure or playground with the search tool, kind \"figure\", and call show_figure.",
+    "2. Call show_equation for the equation that governs it, and say which control or part of the figure stands for which symbol.",
+    "3. Give me three things to try, each with a prediction from the equation first and what to look for in the figure.",
+    "",
+    RULES,
+  ].join("\n");
+}

@@ -5,7 +5,7 @@ import { EmbedFigure } from "@/components/embed/embed-figure";
 import { EmbedFrame } from "@/components/embed/embed-frame";
 import { routing } from "@/i18n/routing";
 import { GENERATED_SCENE_META, type GeneratedSceneMeta } from "@/lib/ask/scene-meta.generated";
-import { splitCaption } from "@/lib/content/figure-caption";
+import { captionParts, figureText, type CaptionParts } from "@/lib/mcp/display";
 import { figureParamSpecs } from "@/lib/embed/figure-params";
 import { FIGURE_CAPTIONS_HE } from "@/lib/mcp/figure-captions-he";
 import { SITE } from "@/lib/seo/config";
@@ -21,12 +21,14 @@ function findScene(locale: string, sceneId: string): GeneratedSceneMeta | null {
   return Object.hasOwn(GENERATED_SCENE_META, sceneId) ? GENERATED_SCENE_META[sceneId] : null;
 }
 
-/** The caption in the page's language; English where a figure has no Hebrew one. */
-function captionOf(meta: GeneratedSceneMeta, locale: string, sceneId: string): string {
-  const hebrew = locale === "he" && Object.hasOwn(FIGURE_CAPTIONS_HE, sceneId) ? FIGURE_CAPTIONS_HE[sceneId] : null;
-  const caption = hebrew || meta.caption;
-  return meta.figLabel ? `${meta.figLabel} — ${caption}` : caption;
+/** The title and caption in the page's language; English where a figure has no Hebrew one. */
+function captionOf(meta: GeneratedSceneMeta, locale: string, sceneId: string): CaptionParts {
+  if (locale === "he" && Object.hasOwn(FIGURE_CAPTIONS_HE, sceneId)) return captionParts(FIGURE_CAPTIONS_HE[sceneId]);
+  return figureText(sceneId) ?? captionParts(meta.caption, sceneId);
 }
+
+/** The two as one caption, the way the figure's card takes it. */
+const joined = ({ title, text }: CaptionParts): string => [/[.!?]$/.test(title) || !text ? title : `${title}.`, text].filter(Boolean).join(" ");
 
 /** The article the figure belongs to; the home page for a figure with none. */
 function sourceUrl(meta: GeneratedSceneMeta, locale: string): string {
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // Here as well as in the page: thrown before any HTML is sent, it is a real 404.
   if (!meta) notFound();
   return {
-    title: splitCaption(captionOf(meta, locale, sceneId)).title || sceneId,
+    title: captionOf(meta, locale, sceneId).title || sceneId,
     // The figure is part of an article; search engines should keep to the article.
     robots: { index: false, follow: true },
     alternates: { canonical: sourceUrl(meta, locale) },
@@ -58,7 +60,7 @@ export default async function EmbedFigurePage({ params }: { params: Params }) {
     <EmbedFrame openHref={sourceUrl(meta, locale)} openLabel={t("open")}>
       <EmbedFigure
         id={sceneId}
-        caption={captionOf(meta, locale, sceneId)}
+        caption={joined(captionOf(meta, locale, sceneId))}
         params={meta.defaultProps ?? {}}
         failedText={t("failed")}
         // Settings from `?p=` are read and checked in the browser, for these scenes only.

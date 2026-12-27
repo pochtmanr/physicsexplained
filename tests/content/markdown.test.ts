@@ -38,7 +38,7 @@ describe("inlinesToMarkdown", () => {
         opts,
       ),
     ).toBe(
-      "[angular momentum](https://physics.it.com/dictionary/angular-momentum) per [emmy noether](https://physics.it.com/physicists/emmy-noether)",
+      "[angular momentum](https://physics.it.com/dictionary/angular-momentum) per [Emmy Noether](https://physics.it.com/physicists/emmy-noether)",
     );
   });
 
@@ -103,8 +103,15 @@ describe("blocksToMarkdown", () => {
     ];
     expect(blocksToMarkdown(blocks, opts)).toBe(
       "![Orbit diagram](https://physics.it.com/images/orbit.png)\n\n*An orbit.*\n\n" +
-        "*[Interactive simulation: KeplerOrbits — view on the web page.]*\n\n*Try it.*",
+        "**Interactive figure:** Try it.",
     );
+  });
+
+  it("never leaves a link without words, nor a component's name in the text", () => {
+    expect(inlinesToMarkdown([{ kind: "term", slug: "phase-space", text: "" }], opts)).toContain("[phase space](");
+    expect(inlinesToMarkdown([{ kind: "physicist", slug: "isaac-newton", text: " " }], opts)).toContain("[Isaac Newton](");
+    const bare: Block[] = [{ type: "figure", content: { kind: "simulation", component: "KeplerOrbits" } }];
+    expect(blocksToMarkdown(bare, opts)).toBe("**Interactive figure** (on the web page)");
   });
 
   it("renders callouts as labelled blockquotes", () => {

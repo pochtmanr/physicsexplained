@@ -41,6 +41,7 @@ All are read-only (`readOnlyHint: true`, `destructiveHint: false`, `openWorldHin
 | `show_timeline` | Widget. A physicist's or a term's timeline, in English or Hebrew. A physicist with no Hebrew biography comes back in English |
 | `show_figure` | Widget. A live figure or playground, framed from the site |
 | `get_constant` | CODATA 2022 value, uncertainty, unit |
+| `show_examples` | Questions worth asking, for students, teachers or professionals, each with a prompt to copy |
 
 ### Widgets (MCP Apps)
 
@@ -90,6 +91,16 @@ The equation needs `symbols` in its index entry, and their meanings under `symbo
 - Tests: `pnpm test`.
 - By hand, against a running dev server: `npx @modelcontextprotocol/inspector`, transport Streamable HTTP, URL `http://localhost:3000/api/mcp`. Both directories ask that every tool has been called once this way or in the assistant.
 - In an assistant: add `https://physics.it.com/api/mcp` as a custom connector (Claude: Settings, Connectors; ChatGPT: Settings, Apps and connectors, developer mode). Widgets can only be seen there or in the `basic-host` example of the ext-apps repository.
+
+### When the plugin is installed but its tools are missing
+
+Seen on 2026-12-27 in the ChatGPT desktop app (Codex): the plugin was tagged with `@`, no Physics.explained tool was there, and the assistant answered from other sources. The chat had been opened within seconds of installing, before the app finished recording the install. The package was not at fault: the same manifest loads in a clean Codex home, and the live server answered.
+
+1. Start a new chat after the install has finished. An open chat does not pick up a new plugin.
+2. Still missing: quit the app, open it again and start another chat.
+3. To tell whether the tools ran, ask for the range of a projectile at 20 m/s and 45 degrees. The connector answers 40.7886 m with g = 9.80665 m/s² and a physics.it.com address. An answer with g = 9.81 and no address did not come from it.
+
+Plugin Creator puts the account holder's name and email into the private copy it saves, in place of those in `integrations/chatgpt/plugin.json`. Check both before sharing that copy.
 
 ## Listing in the directories
 
@@ -185,7 +196,7 @@ Every tool, prompt and the resource, called through MCP Inspector's command line
 npx @modelcontextprotocol/inspector --cli http://localhost:3000/api/mcp --transport http --method tools/call --tool-name search --tool-arg 'query=pendulum period' limit=3
 ```
 
-`tools/list`: 13 tools, each with a `title`, all three annotations (`readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`), names of 5 to 18 characters, and an `outputSchema` on the eight that return `structuredContent`. Each `structuredContent` below was validated against its tool's `outputSchema` with Ajv. The five Markdown tools declare no schema and return none.
+`tools/list`: 14 tools, each with a `title`, all three annotations (`readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`), names of 5 to 18 characters, and an `outputSchema` on the eight that return `structuredContent`. Each `structuredContent` below was validated against its tool's `outputSchema` with Ajv. The five Markdown tools declare no schema and return none.
 
 | Tool | Call | Result |
 |---|---|---|
